@@ -511,6 +511,7 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
                 engine_version=result.engine_version,
                 caveats=[
                     *screening_caveats(deck, pollutant),
+                    *([anchor.citation] if anchor.basis == "loop_centroid" else []),
                     "Every concentration in this field is [inference], never [verified].",
                 ],
                 note=result.note

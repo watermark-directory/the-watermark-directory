@@ -140,10 +140,14 @@ def aermet_cmd(
 @air_app.command(name="aermap")
 def aermap_cmd(
     center_lat: float = typer.Option(
-        None, "--lat", help="Domain centre latitude (default: settings.nasa_power_lat)."
+        None,
+        "--lat",
+        help="Domain centre latitude, with --lon (default: the facility parcel centroid).",
     ),
     center_lon: float = typer.Option(
-        None, "--lon", help="Domain centre longitude (default: settings.nasa_power_lon)."
+        None,
+        "--lon",
+        help="Domain centre longitude, with --lat (default: the facility parcel centroid).",
     ),
     utm_epsg: int = typer.Option(
         None, "--utm-epsg", help="UTM EPSG (default: settings.hydro_utm_epsg)."
@@ -172,7 +176,7 @@ def aermap_cmd(
             utm_epsg=utm_epsg,
             settings=settings,
         )
-    except aermap.AermapDemUnsupportedError as exc:
+    except ValueError as exc:  # a half-given centre, or a DEM AERMAP cannot read
         console.print(f"[red]refused:[/] {escape(str(exc))}")
         raise typer.Exit(1) from exc
 

@@ -113,6 +113,16 @@ def test_a_clean_summary_parses_the_plotfile_and_reports_warnings(
     assert "3 warning" in res.note
 
 
+def test_warnings_survive_a_run_with_no_receptors(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    binary = _fake_aermod(tmp_path, _SUMMARY.format(fatal=0, warn=2))
+    (tmp_path / "canned.plt").write_text("* header only\n", encoding="utf-8")
+    res = _run(monkeypatch, binary)
+    assert res.receptors == ()
+    assert "no plotfile receptors" in res.note and "2 warning" in res.note
+
+
 def test_naaqs_periods_come_from_the_reference_table() -> None:
     s = _settings()
     assert d.naaqs_periods("NOx", settings=s) == ("1", "ANNUAL")
@@ -194,6 +204,26 @@ def test_terrain_records_how_its_centre_was_chosen() -> None:
     assert dom.center_basis == "explicit"
 
 
+def test_the_default_offline_terrain_is_the_facility_domain(tmp_path: Path) -> None:
+    # tests/fixtures/air/ned/b9eeeb3ed3cf3858.tif is a real USGS 3DEP exportImage response for
+    # Lima's facility-centred domain, recorded at 64x64 (the live pull is ~2160 px).
+    s = _settings()
+    out = aermap.build_aermap(out_dir=tmp_path, site_label="lima", settings=s)
+    assert out.center_basis == "facility_parcels"
+    assert "11-parcel facility assemblage" in out.center_citation
+    assert (out.bbox[0] + out.bbox[2]) / 2 == pytest.approx(-84.123, abs=1e-3)
+    (pt,) = out.elevations
+    assert pt.elevation_m is not None and 230 < pt.elevation_m < 300
+    control = Path(out.control_path).read_text()
+    assert "** Domain centre (facility_parcels): centroid of the 11-parcel" in control
+    assert "basis: facility_parcels" in Path(out.elevations_path).read_text()
+
+
+def test_half_a_centre_is_refused() -> None:
+    with pytest.raises(ValueError, match="both center_lat and center_lon"):
+        ned.fetch_terrain(center_lat=41.0, settings=_settings())
+
+
 # --- AQ-19: AERMAP reads geographic NED itself; refuse what it can't read ----------------
 
 
@@ -242,3 +272,26 @@ def test_a_non_utm_projected_dem_is_refused(tmp_path: Path) -> None:
     dom = _fixture_domain().model_copy(update={"epsg": 5070})  # CONUS Albers
     with pytest.raises(aermap.AermapDemUnsupportedError, match="EPSG:5070"):
         aermap.write_aermap_inputs(dom, [], out_dir=tmp_path, site_label="x", utm_epsg=32617)
+
+
+def test_the_field_records_a_loop_centroid_substitution(monkeypatch: pytest.MonkeyPatch) -> None:
+    from watermark.air.domain import AirDomainCenter
+    from watermark.site import export
+
+    s = _settings()
+    fallback = AirDomainCenter(
+        lat=s.nasa_power_lat,
+        lon=s.nasa_power_lon,
+        basis="loop_centroid",
+        source="assumption",
+        citation="SUBSTITUTED: the site's hydrology loop centroid",
+    )
+    monkeypatch.setattr(export, "air_domain_center", lambda *_a, **_k: fallback)
+    fields = export._dispersion_field(s)
+    assert fields
+    for f in fields:
+        assert fallback.citation in f.caveats
+        assert f.geo_ref is not None and f.geo_ref.source_lat == pytest.approx(s.nasa_power_lat)
+    # ...and the facility-anchored default publishes no substitution caveat.
+    monkeypatch.undo()
+    assert not any("SUBSTITUTED" in c for f in export._dispersion_field(s) or [] for c in f.caveats)

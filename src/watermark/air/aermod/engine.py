@@ -267,9 +267,12 @@ def run(
         engine_version=version,
         fatal_errors=fatal_errors,
         warnings=warnings,
-        note=(
-            ("" if not warnings else f"AERMOD reported {warnings} warning(s) — see aermod.out")
-            if receptors
-            else "run completed but produced no plotfile receptors"
+        note="; ".join(
+            n
+            for n in (
+                "" if receptors else "run completed but produced no plotfile receptors",
+                f"AERMOD reported {warnings} warning(s) — see aermod.out" if warnings else "",
+            )
+            if n
         ),
     )
