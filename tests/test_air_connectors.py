@@ -507,8 +507,30 @@ def test_aermet_offset_is_the_zones_standard_time_not_solar(
     )
     assert inputs.utc_offset == 5
     assert inputs.utc_offset_basis == "America/Indiana/Indianapolis standard time"
-    loc = [ln for ln in Path(inputs.runstream_path).read_text().splitlines() if "LOCATION" in ln]
-    assert loc and all(ln.split()[4] == "5" for ln in loc if not ln.startswith("**"))
+    lines = Path(inputs.runstream_path).read_text().splitlines()
+    loc = [ln.split() for ln in lines if ln.split()[:1] == ["LOCATION"]]
+    # Both active directives (UPPERAIR + SURFACE), not the explanatory "**" comment.
+    assert [d[1] for d in loc] == [ua.station_id, surf.station_id]
+    assert [d[4] for d in loc] == ["5", "5"]
+
+
+def test_met_zone_is_the_sites_only_for_the_sites_stations() -> None:
+    lima = Settings(site="lima", air_surface_station="725240-14895")
+    assert aermet.resolve_met_timezone(lima) == "America/New_York"
+    # The site's own station named explicitly is not an override.
+    assert aermet.resolve_met_timezone(lima, surface_station="725240-14895") == "America/New_York"
+    # A different station: the site's zone may not hold (say, a Central-time station).
+    with pytest.raises(aermet.MetZoneUnknownError, match="--timezone"):
+        aermet.resolve_met_timezone(lima, surface_station="724340-13994")
+    with pytest.raises(aermet.MetZoneUnknownError, match="upper-air"):
+        aermet.resolve_met_timezone(lima, upperair_station="USM00074560")
+    # ...unless it names its own zone.
+    assert (
+        aermet.resolve_met_timezone(
+            lima, surface_station="724340-13994", timezone="America/Chicago"
+        )
+        == "America/Chicago"
+    )
 
 
 def test_aermet_without_a_zone_falls_back_to_solar_and_says_so(

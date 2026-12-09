@@ -113,6 +113,46 @@ def met_timezone(settings: Settings) -> str | None:
     return _STATE_TIMEZONES.get(settings.eia_state)
 
 
+class MetZoneUnknownError(ValueError):
+    """The met stations were overridden away from the site's, so the site's zone no longer applies.
+
+    The profile's ``air_met_timezone`` (or its state's zone) describes the site's representative
+    stations. A run against other stations — say, a Central-time station for an Ohio site — must
+    name its own zone or offset rather than silently inherit the site's.
+    """
+
+
+def resolve_met_timezone(
+    settings: Settings,
+    *,
+    surface_station: str | None = None,
+    upperair_station: str | None = None,
+    timezone: str | None = None,
+) -> str | None:
+    """The zone for a staged run: explicit ``timezone``, else the site's — if its stations are used.
+
+    Raises :class:`MetZoneUnknownError` when a station is overridden to one other than the site's
+    and no ``timezone`` is given; the site's zone is only known to hold for the site's stations.
+    """
+    if timezone:
+        return timezone
+    overridden = [
+        f"{kind} {given}"
+        for kind, given, own in (
+            ("surface", surface_station, settings.air_surface_station),
+            ("upper-air", upperair_station, settings.air_upperair_station),
+        )
+        if given and given != own
+    ]
+    if overridden:
+        raise MetZoneUnknownError(
+            f"station override ({', '.join(overridden)}) is not the site's representative "
+            "station, so the site's time zone may not apply — pass --timezone <IANA zone> or "
+            "--utc-offset <hours> for these stations"
+        )
+    return met_timezone(settings)
+
+
 def _resolve_offset(
     surface: SurfaceSeries, utc_offset: int | None, timezone: str | None
 ) -> tuple[int, str]:
