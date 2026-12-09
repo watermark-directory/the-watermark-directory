@@ -295,8 +295,10 @@ def _air_cap_breach_headline(settings: Settings) -> tuple[str, str] | None:
     """The modeled cap-exceedance headline + source from the committed event-anchored scenario.
 
     Reads the Tier-0 air scenario runner's committed output (``<site>.air-reliability_dispatch_
-    event_high.scenario.yaml``, epic #1172) rather than a static string: at the captured event's
-    verified authorized-window ceiling, does forced dispatch breach the synthetic-minor NSR cap?
+    event_high.scenario.yaml``, epic #1172) rather than a static string: if the fleet ran the
+    captured event's full authorized window, does forced dispatch breach the synthetic-minor NSR
+    cap? The window is `[verified]`; that the fleet runs it, and how often, is `[inference]` — so
+    the headline names the scenario as an assumption, never a verified ceiling (AQ-14).
     The figures quoted are the **cumulative** annual tonnage the cap counts (testing + dispatch,
     AQ-01). Returns ``None`` when no committed air scenario exists, or when it carries no known
     cap (AQ-03) — a peer site without the modeling degrades, it doesn't break.
@@ -335,8 +337,9 @@ def _air_cap_breach_headline(settings: Settings) -> tuple[str, str] | None:
     aux_ids = _permit_auxiliary_ids(settings)
     headline = (
         f"{_fleet_phrase(settings, modeled, fleet, aux_ids)} permitted synthetic-minor to stay "
-        f"under major-source NSR — but a reliability-forced dispatch at the captured event's "
-        f"verified {runtime:g}-hour authorized-window ceiling {verb}"
+        f"under major-source NSR — but a reliability-forced dispatch running the full "
+        f"{runtime:g}-hour window the captured order authorized (an assumed one event a year; "
+        f"no facility dispatch is on record) {verb}"
     )
     source = (
         f"data/scenarios/{path.name} (Tier-0 air emissions inventory, epic #1172; permit "

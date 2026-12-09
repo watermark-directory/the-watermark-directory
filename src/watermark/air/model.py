@@ -116,4 +116,8 @@ class FactorReconciliation(BaseModel):
     ap42_per_engine_hour_lb: float | None
     permit_per_engine_hour_lb: float | None
     ratio_ap42_over_permit: float | None  # None when either side is absent
+    # What was compared (AQ-10): both sets share this load point and per-engine rating —
+    # ``reconcile`` refuses otherwise.
+    load_regime: LoadRegime | None = None
+    engine_mw: float | None = None
     note: str = ""

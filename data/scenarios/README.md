@@ -60,7 +60,7 @@ synthetic-minor NSR caps.
 |---|---|
 | `lima.air-baseline.scenario.yaml` | Readiness-testing baseline (idle load, 100 hr/yr) — compliant. |
 | `lima.air-reliability_dispatch_event_central.scenario.yaml` | Event-anchored dispatch at the `[inference]` central intra-window duty (~18 hr/yr) — within caps. |
-| `lima.air-reliability_dispatch_event_high.scenario.yaml` | Event-anchored dispatch at the captured PJM §202(c) order's `[verified]` full 72-hour authorized-window ceiling — **breaches** the 235.62 tpy synthetic-minor NOx cap (311 tpy). |
+| `lima.air-reliability_dispatch_event_high.scenario.yaml` | Event-anchored dispatch at the captured PJM §202(c) order's full 72-hour authorized window (window `[verified]`; running it, once a year, is `[inference]`) — **breaches** the 235.62 tpy synthetic-minor NOx cap (311 tpy). |
 
 ## Conventions
 

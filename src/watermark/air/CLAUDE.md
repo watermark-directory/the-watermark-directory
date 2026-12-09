@@ -55,6 +55,14 @@ backup fleet into runtime, what is the air burden — and does forced generation
   `[derived]`; the intra-window **duty** and the annual **recurrence** stay `[inference]`;
   and `facility_dispatch_confirmed` stays **False** — the order is RTO-wide and names no
   facility, so this never asserts a specific fleet ran (omission over invention).
+  The high band is `[derived]` **only** at one event a year at full duty; any other recurrence
+  makes it an `assumption`, and no surface calls it a "verified ceiling" (AQ-14). A record with
+  no bounded window loads as `None`, never a 0-hour event; timestamps keep their zone; and the
+  facility-dispatch linkage is matched by its full key shape, not a `facility_` prefix (AQ-23).
+- **Provenance follows the basis, not the citation.** The engine rating's tag comes from
+  `SiteFacility.genset_rating_basis` — Fort Wayne's heat-input-derived rating is an `assumption`
+  though it cites an air permit (AQ-11). `reconcile()` refuses factor sets at different load
+  points or ratings (AQ-10).
 - **Site-agnostic.** Engine rating, fleet count, permit rates, and caps resolve from the
   active site's `SiteFacility` / permit extraction — never hardcoded to Bistrozzi/Lima. A
   site with `facility=None` has no fleet: the loaders return `None` (grid-backdrop only,
