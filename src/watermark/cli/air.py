@@ -199,7 +199,8 @@ def scenarios_cmd(
             f"{disp})[/]\n"
             f"  runtime band: central [bold]{runtime.runtime_hours_central.value:g}[/] / "
             f"high [bold]{runtime.runtime_hours_high.value:g}[/] hr/yr per engine "
-            f"[dim](high = full authorized window x recurrence = the {escape('[verified]')} ceiling)[/]"
+            f"[dim](high = full authorized window x {escape('[inference]')} recurrence — "
+            f"{runtime.runtime_hours_high.source}, not an annual ceiling)[/]"
         )
         for band in ("central", "high"):
             results.append(
@@ -287,7 +288,7 @@ def calibrate_cmd() -> None:
     for label, pv in (
         ("low", runtime.runtime_hours_low),
         ("central", runtime.runtime_hours_central),
-        ("high (verified ceiling)", runtime.runtime_hours_high),
+        ("high (full window x recurrence)", runtime.runtime_hours_high),
     ):
         table.add_row(label, f"{pv.value:g}", pv.source)
     console.print(table)

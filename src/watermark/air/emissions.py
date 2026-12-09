@@ -38,7 +38,7 @@ from watermark.air.model import (
 from watermark.config import Settings, get_settings
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
-from watermark.sites import active_profile
+from watermark.sites import GensetRatingBasis, active_profile
 
 log = get_logger(__name__)
 
@@ -137,14 +137,42 @@ def _load_ap42(settings: Settings) -> dict[str, Any]:
 
 
 def _engine_mw_from_profile(settings: Settings) -> ProvenancedValue | None:
-    """The site's per-engine rated output, from its disclosed facility (or ``None``)."""
+    """The site's per-engine rated output, tagged by how the rating is grounded (or ``None``).
+
+    The provenance follows ``SiteFacility.genset_rating_basis`` (#1771), not the citation's
+    source document (AQ-11): a rating the record states is ``document``; one back-derived from
+    heat input at an assumed electrical efficiency (Fort Wayne) is an ``assumption`` — an
+    ``[inference]`` — even though the citation is an air permit. The rating needs *a* citation,
+    not specifically an air permit: AP-42 needs only the rating, so a fleet cited by a site-plan
+    / filing disclosure (``disclosure_citation``) still grounds a Tier-0 inventory. (The permit
+    basis separately refuses without a wired ``air_permit_relpath``.)
+    """
     fac = active_profile(settings).campus
-    if fac is None or fac.genset_mw is None or fac.air_permit_citation is None:
-        # No facility, or a site-plan-grounded facility with no disclosed gensets / air permit —
-        # no permit-grounded engine rating to base AP-42/permit factors on.
+    if fac is None or fac.genset_mw is None or fac.genset_rating_basis is None:
+        # No facility, or a site-plan-grounded facility with no disclosed gensets.
         return None
+    citation = fac.air_permit_citation or fac.disclosure_citation
+    if citation is None:
+        # A rating with no record behind it at all — never model an uncited fleet.
+        return None
+    basis = fac.genset_rating_basis
+    if basis is GensetRatingBasis.DERIVED:
+        return ProvenancedValue.assume(
+            fac.genset_mw,
+            "MW",
+            why=(
+                "[inference] per-engine rating back-derived (no electrical rating on the record; "
+                f"genset_rating_basis=derived) — basis: {citation}"
+            ),
+        )
+    # ``disclosed`` (the issued permit states it) or ``draft_only`` (stated on the draft notice,
+    # CBI-redacted in the issued permit — still a record figure, at medium confidence; the
+    # profile's citation already names the draft).
     return ProvenancedValue.from_document(
-        fac.genset_mw, "MW", citation=fac.air_permit_citation, confidence="medium"
+        fac.genset_mw,
+        "MW",
+        citation=citation,
+        confidence="high" if basis is GensetRatingBasis.DISCLOSED else "medium",
     )
 
 
@@ -328,7 +356,23 @@ def reconcile(
 
     For each pollutant present in either source, report the per-engine-hour rates and the
     AP-42/permit ratio. Where only one source grounds a pollutant, the ratio is ``None``.
+
+    The two sets must describe the **same engine at the same load point** (AQ-10): a ratio of
+    AP-42's rated-load factor over the permit's ≤25%-load rate is noise wearing a cross-check's
+    label. Mismatched ``load_regime`` or ``engine_mw`` raises; both are recorded on every row so
+    the artifact says what was compared.
     """
+    if ap42.load_regime != permit.load_regime:
+        raise ValueError(
+            f"cannot reconcile factor sets at different load points: AP-42 at "
+            f"{ap42.load_regime!r} vs permit at {permit.load_regime!r} — request both at the "
+            f"same load_regime (AP-42 has only 'load')"
+        )
+    if ap42.engine_mw.value != permit.engine_mw.value:
+        raise ValueError(
+            f"cannot reconcile factor sets for different engine ratings: AP-42 at "
+            f"{ap42.engine_mw.value:g} MW vs permit at {permit.engine_mw.value:g} MW"
+        )
     out: list[FactorReconciliation] = []
     for pol in POLLUTANTS:
         a = ap42.factor(pol)
@@ -362,6 +406,8 @@ def reconcile(
                 ap42_per_engine_hour_lb=a_hr,
                 permit_per_engine_hour_lb=p_hr,
                 ratio_ap42_over_permit=ratio,
+                load_regime=permit.load_regime,
+                engine_mw=permit.engine_mw.value,
                 note=note,
             )
         )

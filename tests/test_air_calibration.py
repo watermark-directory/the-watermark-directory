@@ -101,13 +101,15 @@ def test_assumptions_scale_runtime_off_the_verified_window(air_settings: Setting
     assert est.runtime_hours_central.value == pytest.approx(window * 0.5 * 2.0)
     assert est.runtime_hours_low.value == pytest.approx(window * 0.1 * 2.0)
     assert est.events_per_year.value == 2.0
+    # Two events multiplies an [inference] into the high point — no longer [derived] (AQ-14).
+    assert est.runtime_hours_high.source == "assumption"
 
 
 def test_event_anchored_scenario_evaluates_against_caps(air_settings: Settings) -> None:
     """The headline: the captured event's full authorized window breaches the NOx cap.
 
     The epic's investigable question, answered against a real order. At the full authorized
-    72 h window (the [derived] ceiling), the fleet at load plus readiness testing reaches ~162% of the NOx
+    72 h window (one event's full window), the fleet at load plus readiness testing reaches ~162% of the NOx
     synthetic-minor cap — a breach. A partial (central-duty) event stays under. Both are
     [inference]/[open] on whether the facility actually ran; this dimensions the model, it
     does not assert a logged runtime.

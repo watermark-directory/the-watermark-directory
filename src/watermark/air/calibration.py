@@ -11,8 +11,9 @@ The calibration is the honest half of #1182 that Tier-0 can carry without AERMOD
 the abstract BA-wide fraction with the event's own dimensions.
 
 - The **authorized window** (e.g. Order 202-26-33's 72 h effective→expiry) is `[verified]` /
-  `[derived]` — read straight from the captured order. It is the defensible **ceiling** on
-  authorized backup-gen dispatch for one such event.
+  `[derived]` — read straight from the captured order. It bounds authorized backup-gen dispatch
+  for **one** such event; it is not an annual ceiling (further orders that season are plausible
+  but uncounted, AQ-14).
 - Whether *this* facility actually ran, and for how long inside that window, stays `[open]`
   (``facility_dispatch_confirmed=False``) — the order is RTO-wide and names no facility, and
   the corridor facility (P0138965) was pre-operational. So the per-event **duty fraction**
@@ -26,8 +27,10 @@ now" against a real event. Feeds the existing :func:`watermark.air.scenario.eval
 
 from __future__ import annotations
 
-from datetime import datetime
+import re
+from datetime import UTC, datetime, timedelta, timezone
 from typing import Any, NamedTuple, cast
+from zoneinfo import ZoneInfo
 
 import yaml
 from pydantic import BaseModel, ConfigDict
@@ -51,7 +54,7 @@ class EventAnchoredAssumptions(BaseModel):
 
     ``duty_fraction_*`` is the share of the authorized window the fleet is assumed to actually
     run (unobserved — the order authorizes availability, not a logged runtime). ``high`` = 1.0
-    is the full authorized window, the verified ceiling. ``events_per_year`` is how many such
+    is the full authorized window of one event. ``events_per_year`` is how many such
     authorized events recur annually (the captured one is a single 2026 summer §202(c) order;
     DOE issued several 202(c) orders that season, so >1 is plausible but uncounted here).
     """
@@ -97,9 +100,10 @@ class CapturedDispatchEvent(BaseModel):
 class EventAnchoredRuntime(BaseModel):
     """A backup fleet's forced runtime band anchored to a captured event (the #1182 calibration).
 
-    ``runtime_hours_*`` are per-engine hours per year. ``runtime_hours_high`` is the verified
-    ceiling (full authorized window x recurrence); the lower band points scale it by the
-    `[inference]` duty fraction. Unlike the pure escalation-fraction band, the magnitude is
+    ``runtime_hours_*`` are per-engine hours per year. ``runtime_hours_high`` is the full
+    authorized window x the `[inference]` recurrence — `[derived]` only when the recurrence is
+    exactly one event (then it *is* the captured window), `assumption` otherwise (AQ-14). The
+    lower band points also scale it by the `[inference]` duty fraction. Unlike the pure escalation-fraction band, the magnitude is
     now dimensioned by a real order's window.
     """
 
@@ -114,13 +118,63 @@ class EventAnchoredRuntime(BaseModel):
     caveats: list[str] = []
 
 
+# Trailing zone labels a captured order may carry. Fixed-offset labels map to their offset;
+# the generic "ET"/"CT" labels are wall-clock time in that zone, so they resolve through the IANA
+# zone (EST or EDT by date). Keeping the zone matters (AQ-23): an EST/EDT pair dropped to naive
+# time mis-measures the window by an hour.
+_FIXED_TZ_LABELS = {
+    "UTC": 0,
+    "GMT": 0,
+    "Z": 0,
+    "EST": -5,
+    "EDT": -4,
+    "CST": -6,
+    "CDT": -5,
+}
+_IANA_TZ_LABELS = {"ET": "America/New_York", "CT": "America/Chicago"}
+
+
 def _parse_dt(value: str) -> datetime | None:
-    """Parse an event timestamp, tolerating a trailing tz label (e.g. ``'2026-06-30T23:59 ET'``)."""
-    token = value.strip().split(" ")[0]
+    """Parse an event timestamp, keeping a trailing tz label (e.g. ``'2026-06-30T23:59 ET'``).
+
+    A labelled timestamp comes back zone-aware; an unlabelled one stays naive. An unknown label
+    is unparseable (``None``) rather than silently dropped.
+    """
+    parts = value.strip().split()
+    if not parts or len(parts) > 2:
+        return None
     try:
-        return datetime.fromisoformat(token)
+        dt = datetime.fromisoformat(parts[0])
     except ValueError:
         return None
+    if len(parts) == 1:
+        return dt
+    label = parts[1].upper()
+    if dt.tzinfo is not None:
+        return None  # an explicit offset AND a label — ambiguous, refuse
+    if label in _FIXED_TZ_LABELS:
+        return dt.replace(tzinfo=timezone(timedelta(hours=_FIXED_TZ_LABELS[label])))
+    if label in _IANA_TZ_LABELS:
+        return dt.replace(tzinfo=ZoneInfo(_IANA_TZ_LABELS[label]))
+    return None
+
+
+def _span_hours(start: datetime | None, end: datetime | None) -> float | None:
+    """Hours from ``start`` to ``end``, or ``None`` if either is missing or their zones disagree.
+
+    A zone-aware bound against a naive one has no defined difference (it would raise
+    ``TypeError``) — the window is refused rather than guessed.
+    """
+    if start is None or end is None:
+        return None
+    if (start.tzinfo is None) != (end.tzinfo is None):
+        return None
+    if start.tzinfo is not None:
+        # Python subtracts two datetimes sharing one tzinfo object (two "ET" bounds -> the same
+        # ZoneInfo) as WALL-CLOCK time, ignoring a DST transition between them. Elapsed hours
+        # need both in UTC first: a spring-forward 48 h wall span is 47 h elapsed, a fall-back 49.
+        start, end = start.astimezone(UTC), end.astimezone(UTC)
+    return round((end - start).total_seconds() / 3600.0, 1)
 
 
 class _Window(NamedTuple):
@@ -147,11 +201,8 @@ def _authorized_window(doc: dict[str, Any]) -> _Window:
         eff, exp = order.get("effective"), order.get("expires")
         if not (eff and exp):
             continue
-        start, end = _parse_dt(str(eff)), _parse_dt(str(exp))
-        if start is None or end is None:
-            continue
-        hours = round((end - start).total_seconds() / 3600.0, 1)
-        if hours <= 0:
+        hours = _span_hours(_parse_dt(str(eff)), _parse_dt(str(exp)))
+        if hours is None or hours <= 0:
             continue
         oid = order.get("id")
         return _Window(
@@ -166,39 +217,47 @@ def _authorized_window(doc: dict[str, Any]) -> _Window:
     # Fallback: the statutory emergency window (dates only) — a looser bound.
     win = (doc.get("event") or {}).get("statutory_emergency_window") or {}
     ws, we = str(win.get("start", "")), str(win.get("end", ""))
-    start, end = _parse_dt(ws), _parse_dt(we)
-    if start is not None and end is not None:
-        hours = round((end - start).total_seconds() / 3600.0, 1)
-        if hours > 0:
-            return _Window(
-                order_id=None,
-                hours=hours,
-                citation=f"statutory emergency window {ws}..{we}",
-                verified=True,
-                start=ws,
-                end=we,
-            )
+    hours = _span_hours(_parse_dt(ws), _parse_dt(we))
+    if hours is not None and hours > 0:
+        return _Window(
+            order_id=None,
+            hours=hours,
+            citation=f"statutory emergency window {ws}..{we}",
+            verified=True,
+            start=ws,
+            end=we,
+        )
     return _Window(None, 0.0, "no bounded window in the captured event", False, "", "")
 
 
-# The corridor_linkage keys this reader consumes. Facility keys carry a site-specific middle
-# (e.g. ``facility_p0138965_gensets_dispatched``), so it is matched by its stable prefix; the
-# authorization key is matched exactly. Explicit, so an unrelated entry never flips a tag.
+# The corridor_linkage keys this reader consumes. The authorization key is matched exactly.
+# The facility-dispatch key carries a site-specific permit id
+# (``facility_p0138965_gensets_dispatched``), so it is matched by its FULL shape — not by the
+# ``facility_`` prefix, which a future unrelated entry (``facility_p0138965_permit_issued``,
+# tagged [verified]) would satisfy and so flip ``facility_dispatch_confirmed`` (AQ-23). That flag
+# is the one thing standing between the model and asserting a specific fleet ran.
 _BACKUP_LINKAGE_KEY = "data_center_backup_dispatch_authorized"
-_FACILITY_LINKAGE_PREFIX = "facility_"
+_FACILITY_DISPATCH_KEY = re.compile(r"^facility_[a-z0-9]+_gensets_dispatched$")
 
 
-def _linkage_tag(doc: dict[str, Any], *key_prefixes: str) -> str | None:
-    """The provenance tag of the first ``corridor_linkage`` entry whose key starts with a prefix.
+def _linkage_tag(doc: dict[str, Any], key: str) -> str | None:
+    """The provenance tag of the ``corridor_linkage`` entry named exactly ``key``."""
+    body = (doc.get("corridor_linkage") or {}).get(key)
+    return cast("str | None", body.get("tag")) if isinstance(body, dict) else None
 
-    Prefix-anchored (not arbitrary substring), and the prefixes are the explicit keys/prefixes
-    above — so only the intended linkage entries are read.
+
+def _facility_dispatch_tag(doc: dict[str, Any]) -> str | None:
+    """The tag of the single facility-dispatch linkage entry, or ``None``.
+
+    More than one matching entry is ambiguous (which facility ran?) and reads as unconfirmed.
     """
     linkage = doc.get("corridor_linkage") or {}
-    for key, body in linkage.items():
-        if isinstance(body, dict) and any(key.startswith(p) for p in key_prefixes):
-            return cast("str | None", body.get("tag"))
-    return None
+    keys = [k for k in linkage if _FACILITY_DISPATCH_KEY.match(str(k))]
+    if len(keys) != 1:
+        if keys:
+            log.warning("air.calibration.ambiguous_facility_linkage", keys=keys)
+        return None
+    return _linkage_tag(doc, keys[0])
 
 
 def load_captured_event(
@@ -209,7 +268,9 @@ def load_captured_event(
     """Read a committed grid-reliability event record into a :class:`CapturedDispatchEvent`.
 
     Returns ``None`` when the record is absent, so a site/checkout without the captured event
-    degrades to the pure #1176 band rather than breaking.
+    degrades to the pure #1176 band rather than breaking — and likewise when the record carries
+    no bounded window. A missing window is an absence, not a 0-hour event: rendering it as zero
+    would flow into a 0 tpy, cap-compliant scenario (AQ-23, the AQ-03 rule).
     """
     settings = settings or get_settings()
     path = settings.extracted_dir / event_relpath
@@ -220,14 +281,15 @@ def load_captured_event(
 
     event = doc.get("event") or {}
     win = _authorized_window(doc)
+    if not win.verified:
+        log.warning("air.calibration.no_bounded_window", path=str(path))
+        return None
 
     backup_authorized = _linkage_tag(doc, _BACKUP_LINKAGE_KEY) == "[verified]"
-    facility_confirmed = _linkage_tag(doc, _FACILITY_LINKAGE_PREFIX) == "[verified]"
+    facility_confirmed = _facility_dispatch_tag(doc) == "[verified]"
 
-    window_pv = (
-        ProvenancedValue.from_document(win.hours, "hr", citation=win.citation, confidence="high")
-        if win.verified
-        else ProvenancedValue.assume(0.0, "hr", why=win.citation)
+    window_pv = ProvenancedValue.from_document(
+        win.hours, "hr", citation=win.citation, confidence="high"
     )
 
     caveats = [
@@ -270,12 +332,21 @@ def event_anchored_runtime(
     """Anchor the forced-runtime band to a captured event's window (the #1182 calibration).
 
     ``runtime = authorized_window_hours x duty_fraction x events_per_year`` per engine. The
-    ``high`` point (full duty) is `[derived]` from the verified window x recurrence — the
-    defensible ceiling; ``low``/``central`` scale it by the unobserved intra-window duty and
-    are `[inference]`.
+    ``high`` point (full duty) is `[derived]` only when it is exactly one verified window
+    (``events_per_year == 1`` and the window itself is a document value); any other recurrence
+    multiplies an `[inference]` into it, so it is an ``assumption`` (AQ-14). ``low``/``central``
+    scale it by the unobserved intra-window duty and are always `[inference]`. It is never an
+    annual *ceiling*: further authorized events that season are plausible but uncounted.
     """
     assumptions = assumptions or EventAnchoredAssumptions()
     window = event.authorized_window_hours.value
+    if event.authorized_window_hours.source != "document" or window <= 0:
+        # Refuse rather than dimension a band off an absent window (AQ-23): a 0 hr band would
+        # evaluate to a clean, cap-compliant scenario.
+        raise ValueError(
+            f"captured event {event.name!r} has no bounded authorized window "
+            f"({window:g} hr, {event.authorized_window_hours.source}) — cannot anchor a runtime band"
+        )
     epy = assumptions.events_per_year
 
     events_pv = ProvenancedValue.assume(
@@ -283,6 +354,14 @@ def event_anchored_runtime(
         "events/yr",
         why="assumed annual recurrence of such authorized reliability events — [inference]; "
         "the captured event is a single 2026 summer §202(c) authorization",
+    )
+
+    # The high point is a verified figure only when it is exactly one captured window: full
+    # duty, one event, and a window read from the order (not the 0-hour "no window" stand-in).
+    high_is_one_window = (
+        assumptions.duty_fraction_high == 1.0
+        and epy == 1.0
+        and event.authorized_window_hours.source == "document"
     )
 
     def _runtime(frac: float, label: str, *, derived: bool) -> ProvenancedValue:
@@ -296,22 +375,31 @@ def event_anchored_runtime(
         if derived:
             return ProvenancedValue.derived(hours, "hr/yr", citation=cite, confidence="medium")
         return ProvenancedValue.assume(
-            hours, "hr/yr", why=cite + " — [inference], intra-window duty unobserved"
+            hours, "hr/yr", why=cite + " — [inference]: intra-window duty / recurrence unobserved"
         )
 
     caveats = [
         *event.caveats,
         "Reliability / compliance stress-test only — economic peak-shaving and demand-response "
         "are out of scope for this epic.",
-        "runtime_hours_high is the verified authorized-window ceiling (full duty); the lower band "
-        "points apply an [inference] intra-window duty fraction.",
+        (
+            "runtime_hours_high is one captured event's full authorized window (full duty, "
+            "1 event/yr) — the window is [verified]; it is not an annual ceiling, since further "
+            "authorized events are plausible but uncounted."
+            if high_is_one_window
+            else f"runtime_hours_high is the authorized window x an [inference] recurrence of "
+            f"{epy:g} events/yr — an assumption, not a verified figure."
+        ),
+        "The lower band points apply an [inference] intra-window duty fraction.",
     ]
     est = EventAnchoredRuntime(
         event=event,
         events_per_year=events_pv,
         runtime_hours_low=_runtime(assumptions.duty_fraction_low, "low", derived=False),
         runtime_hours_central=_runtime(assumptions.duty_fraction_central, "central", derived=False),
-        runtime_hours_high=_runtime(assumptions.duty_fraction_high, "high", derived=True),
+        runtime_hours_high=_runtime(
+            assumptions.duty_fraction_high, "high", derived=high_is_one_window
+        ),
         assumptions=assumptions,
         caveats=caveats,
     )
