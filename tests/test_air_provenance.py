@@ -68,6 +68,10 @@ def test_ledger_headline_does_not_call_the_scenario_verified() -> None:
     assert "verified" not in headline
     assert "ceiling" not in headline
     assert "authorized" in headline and "assumed" in headline
+    # The runtime is stated as annual hours, not as the window's length (the artifact carries no
+    # recurrence, so an N-event run must not read as an N x 72 h order).
+    assert "hours a year" in headline
+    assert "-hour window" not in headline
 
 
 # --- AQ-11: the engine rating's tag follows its basis ------------------------------------------
@@ -145,6 +149,22 @@ def test_window_across_an_est_edt_boundary_measures_true_hours() -> None:
     }
     # 48 wall-clock hours, but the clocks sprang forward: 47 real hours.
     assert _authorized_window(doc).hours == pytest.approx(47.0)
+
+
+@pytest.mark.parametrize(
+    ("effective", "expires", "elapsed"),
+    [
+        ("2026-03-07T12:00 ET", "2026-03-09T12:00 ET", 47.0),  # spring forward
+        ("2026-10-31T12:00 ET", "2026-11-02T12:00 ET", 49.0),  # fall back
+        ("2026-06-30T23:59 ET", "2026-07-03T23:59 ET", 72.0),  # the captured order, no change
+    ],
+)
+def test_same_zone_window_across_dst_measures_elapsed_hours(
+    effective: str, expires: str, elapsed: float
+) -> None:
+    # Two "ET" bounds share one ZoneInfo, which Python would subtract as wall-clock time.
+    doc = {"orders": [{"id": "x", "effective": effective, "expires": expires}]}
+    assert _authorized_window(doc).hours == pytest.approx(elapsed)
 
 
 def test_mixed_aware_and_naive_bounds_are_refused_not_raised() -> None:

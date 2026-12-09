@@ -28,7 +28,7 @@ now" against a real event. Feeds the existing :func:`watermark.air.scenario.eval
 from __future__ import annotations
 
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from typing import Any, NamedTuple, cast
 from zoneinfo import ZoneInfo
 
@@ -169,6 +169,11 @@ def _span_hours(start: datetime | None, end: datetime | None) -> float | None:
         return None
     if (start.tzinfo is None) != (end.tzinfo is None):
         return None
+    if start.tzinfo is not None:
+        # Python subtracts two datetimes sharing one tzinfo object (two "ET" bounds -> the same
+        # ZoneInfo) as WALL-CLOCK time, ignoring a DST transition between them. Elapsed hours
+        # need both in UTC first: a spring-forward 48 h wall span is 47 h elapsed, a fall-back 49.
+        start, end = start.astimezone(UTC), end.astimezone(UTC)
     return round((end - start).total_seconds() / 3600.0, 1)
 
 
