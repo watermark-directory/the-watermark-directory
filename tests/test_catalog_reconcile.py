@@ -457,12 +457,20 @@ def test_committed_observed_is_in_sync_with_catalog() -> None:
     entry landed without re-reconciling, this turns red. ``reconciled_at`` is excluded (it is
     the one intentionally non-deterministic field), and LFS-materialization-sensitive fields
     are compared only for entries with no LFS storage (CI runs without LFS bytes).
+
+    ``stale`` is a function of the clock, so the fresh reconcile is evaluated *as of the
+    snapshot's own* ``reconciled_at`` — otherwise every TTL-bearing entry flips to stale as the
+    calendar passes its ``ttl_days`` and this content check fails on an untouched tree. Real
+    freshness is ``watermark catalog check``'s job (``stale`` findings), not this test's.
     """
     from watermark.catalog import load_entries
 
     committed = load_observed()
     assert committed is not None, "run `watermark catalog reconcile`"
-    fresh = reconcile(reconciled_at=committed.reconciled_at)
+    fresh = reconcile(
+        now=datetime.fromisoformat(committed.reconciled_at),
+        reconciled_at=committed.reconciled_at,
+    )
     assert set(fresh.entries) == set(committed.entries)
     lfs_ids = {e.id for e in load_entries() if any(s.lfs for s in e.storage)}
     for eid, c in committed.entries.items():
