@@ -42,6 +42,11 @@ def _no_facility(site: str) -> None:
     raise typer.Exit(0)
 
 
+def _g(value: float | None) -> str:
+    """A rate for display — ``?`` when the deck's rate didn't parse (AQ-24), never a crash."""
+    return f"{value:g}" if value is not None else "?"
+
+
 @air_app.command(name="aermet")
 def aermet_cmd(
     surface_station: str = typer.Option(
@@ -158,14 +163,18 @@ def aermap_cmd(
 
     settings = _air_settings(offline)
     out_dir = Path(out) if out else settings.air_cache_dir / "aermap"
-    outputs = aermap.build_aermap(
-        out_dir=out_dir,
-        site_label=settings.site,
-        center_lat=center_lat,
-        center_lon=center_lon,
-        utm_epsg=utm_epsg,
-        settings=settings,
-    )
+    try:
+        outputs = aermap.build_aermap(
+            out_dir=out_dir,
+            site_label=settings.site,
+            center_lat=center_lat,
+            center_lon=center_lon,
+            utm_epsg=utm_epsg,
+            settings=settings,
+        )
+    except aermap.AermapDemUnsupportedError as exc:
+        console.print(f"[red]refused:[/] {escape(str(exc))}")
+        raise typer.Exit(1) from exc
 
     console.print(
         f"[bold]AERMAP[/] terrain domain {outputs.bbox} · {outputs.dem_source} · "
@@ -330,7 +339,6 @@ def dispersion_cmd(
     against the NAAQS. Degrades cleanly (no fabricated concentration) when the engine is absent.
     """
     from watermark.air.aermod.dispersion import run_calibration_dispersion
-    from watermark.air.aermod.model import AveragePeriod
     from watermark.air.model import POLLUTANTS
     from watermark.sites import active_profile
 
@@ -340,22 +348,13 @@ def dispersion_cmd(
     if pollutant not in POLLUTANTS:
         raise typer.BadParameter(f"unknown pollutant {pollutant!r}; known: {list(POLLUTANTS)}")
 
-    # The NAAQS-relevant averaging periods per pollutant — line the run up with the operative
-    # standards (NO2 1-hr/annual, CO 1-hr/8-hr, PM10 24-hr, PM2.5 24-hr/annual, SO2 1-hr). VOC
-    # has no NAAQS, so its periods are informational only (the screen reports "no comparison").
-    naaqs_periods: dict[str, tuple[AveragePeriod, ...]] = {
-        "NOx": ("1", "ANNUAL"),
-        "CO": ("1", "8"),
-        "PM10": ("24",),
-        "PM2.5": ("24", "ANNUAL"),
-        "SO2": ("1",),
-    }
-    periods = naaqs_periods.get(pollutant, ("1", "ANNUAL"))
-    result = run_calibration_dispersion(
-        pollutant=pollutant,
-        averaging_periods=periods,
-        settings=settings,
-    )
+    # The periods come from the NAAQS table itself (AQ-24); a pollutant with none (VOC) has
+    # nothing to screen against, so it is refused rather than reported as "no exceedance".
+    try:
+        result = run_calibration_dispersion(pollutant=pollutant, settings=settings)
+    except ValueError as exc:
+        console.print(f"[yellow]{escape(str(exc))}[/]")
+        raise typer.Exit(0) from exc
     if result is None:
         console.print(f"[yellow]No wired air permit for '{settings.site}' — nothing to model.[/]")
         raise typer.Exit(0)
@@ -363,7 +362,7 @@ def dispersion_cmd(
     console.print(
         f"[bold]AERMOD dispersion screen[/] — {settings.site} {pollutant} "
         f"[dim]({result.factors_basis} rate at {result.load_regime} load; "
-        f"{result.modeled_sources} sources, {result.fleet_emission_g_s:g} g/s fleet; "
+        f"{result.modeled_sources} sources, {_g(result.fleet_emission_g_s)} g/s fleet; "
         f"stack {'assumed' if result.stack_is_assumption else 'documented'})[/]"
     )
     if result.event is not None:

@@ -131,6 +131,20 @@ def naaqs_for(
     return None
 
 
+def naaqs_periods(
+    pollutant: Pollutant, *, settings: Settings | None = None
+) -> tuple[AveragePeriod, ...]:
+    """The averaging periods the NAAQS defines for ``pollutant``, in reference-table order.
+
+    The single source of the per-pollutant period set (AQ-24) — derived from the committed
+    ``naaqs.yaml`` so the library default, the CLI and the export can't drift apart. Empty for
+    a pollutant with no NAAQS (VOC).
+    """
+    return tuple(
+        std.averaging_period for std in load_naaqs(settings=settings) if std.pollutant == pollutant
+    )
+
+
 def screen_concentrations(
     pollutant: Pollutant,
     max_conc: dict[str, float],
@@ -201,6 +215,12 @@ def screening_caveats(deck: ScreeningDeck, pollutant: Pollutant) -> list[str]:
             "that comparison HIGH; the background omission above biases it LOW. The two do not "
             "cancel by any known amount."
         )
+    if deck.profile_base_elev_m is None:
+        out.append(
+            "No AERMET surface station is wired, so the met-profile base elevation (ME PROFBASE) "
+            "is a 0 m placeholder, not the station's — supply real AERMET met before reading "
+            "these as more than a deck check."
+        )
     if deck.stack.all_assumption:
         out.append(
             "Stack geometry is a screening assumption (engine specs not in the record), applied "
@@ -215,7 +235,7 @@ def run_dispersion(
     pollutant: Pollutant = "NOx",
     basis: FactorBasis = "permit",
     load_regime: LoadRegime = "load",
-    averaging_periods: tuple[AveragePeriod, ...] = ("1", "ANNUAL"),
+    averaging_periods: tuple[AveragePeriod, ...] | None = None,
     met_files: dict[str, str] | None = None,
     surface_file: str = "canned.sfc",
     profile_file: str = "canned.pfl",
@@ -231,8 +251,22 @@ def run_dispersion(
     the result carries ``available=False`` and empty ``screens`` — the deck is real, the run
     isn't fabricated. ``met_files`` overrides the ``{surface_file, profile_file}`` contents; if
     omitted, the run is attempted with no met payload (which the absent binary short-circuits).
+
+    ``averaging_periods`` defaults to the pollutant's NAAQS periods (:func:`naaqs_periods`). A
+    requested period with no standard for the pollutant is not a screen — it is recorded in the
+    caveats, and a request in which *no* period has a standard raises ``ValueError`` rather than
+    returning an "exceeds nothing" result (AQ-24: absence is not a negative).
     """
     settings = settings or get_settings()
+    standard_periods = naaqs_periods(pollutant, settings=settings)
+    if averaging_periods is None:
+        averaging_periods = standard_periods
+    unscreenable = [str(a) for a in averaging_periods if a not in standard_periods]
+    if not averaging_periods or len(unscreenable) == len(averaging_periods):
+        raise ValueError(
+            f"no NAAQS is defined for {pollutant} at {list(averaging_periods) or 'any period'} "
+            f"(standards: {list(standard_periods) or 'none'}) — nothing to screen against"
+        )
     deck = build_screening_run(
         pollutant=pollutant,
         basis=basis,
@@ -251,6 +285,11 @@ def run_dispersion(
     grid_meta = {"half_extent_m": grid_half_extent_m, "spacing_m": grid_spacing_m}
 
     caveats = screening_caveats(deck, pollutant)
+    if unscreenable:
+        caveats.append(
+            f"Averaging period(s) {unscreenable} have no {pollutant} NAAQS — modeled but NOT "
+            "screened; they cannot show compliance or exceedance."
+        )
     if event is not None:
         caveats.append(
             "Event-anchored: modeled at the permit LOAD-point rate a real authorized dispatch "
@@ -320,7 +359,7 @@ def run_dispersion(
 def run_calibration_dispersion(
     *,
     pollutant: Pollutant = "NOx",
-    averaging_periods: tuple[AveragePeriod, ...] = ("1", "ANNUAL"),
+    averaging_periods: tuple[AveragePeriod, ...] | None = None,
     event_relpath: str | None = None,
     met_files: dict[str, str] | None = None,
     settings: Settings | None = None,

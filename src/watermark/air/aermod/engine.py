@@ -17,6 +17,7 @@ of the binary itself is documented in ``docs/AERMOD.md``.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -59,6 +60,10 @@ class AermodResult:
     max_conc: dict[str, float] = field(default_factory=dict)
     engine_version: str = ""
     note: str = ""
+    # AERMOD's own verdict, from the ``aermod.out`` message summary (AQ-24) — ``None`` when the
+    # run produced no summary to read.
+    fatal_errors: int | None = None
+    warnings: int | None = None
 
 
 def aermod_bin(settings: Settings | None = None) -> Path | None:
@@ -110,6 +115,24 @@ def _scratch_path(work: Path, name: str) -> Path:
     if not dest.is_relative_to(work.resolve()):
         raise ValueError(f"unsafe met-file name escapes the scratch dir: {name!r}")
     return dest
+
+
+_SUMMARY_RE = re.compile(r"A Total of\s+(\d+)\s+(Fatal Error|Warning) Message", re.IGNORECASE)
+
+
+def parse_message_summary(out_text: str) -> tuple[int, int] | None:
+    """``(fatal_errors, warnings)`` from the ``aermod.out`` message summary, or ``None``.
+
+    AERMOD closes ``aermod.out`` with a *Message Summary* (``A Total of   N Fatal Error
+    Message(s)`` / ``Warning Message(s)``) — its authoritative statement of whether the run is
+    usable. The process exit code is not: a run can exit 0 having reported fatal errors.
+    """
+    counts: dict[str, int] = {}
+    for m in _SUMMARY_RE.finditer(out_text):
+        counts.setdefault(m.group(2).lower(), int(m.group(1)))
+    if "fatal error" not in counts:
+        return None
+    return counts["fatal error"], counts.get("warning", 0)
 
 
 def _parse_out_banner(out_text: str) -> str:
@@ -205,6 +228,26 @@ def run(
                 note=f"AERMOD exited {proc.returncode}: {proc.stderr.strip()[:200]}",
             )
 
+        # Trust AERMOD's message summary, not the exit code (AQ-24): a fatal error or a missing
+        # summary means the plotfiles (if any) are not a usable result.
+        summary = parse_message_summary(out_text)
+        if summary is None or summary[0] > 0:
+            fatal = summary[0] if summary else None
+            log.info("aermod.run_failed", fatal_errors=fatal, summary=summary is not None)
+            return AermodResult(
+                available=True,
+                pollutant=pollutant,
+                engine_version=version,
+                fatal_errors=fatal,
+                warnings=summary[1] if summary else None,
+                note=(
+                    f"AERMOD reported {fatal} fatal error(s) — see aermod.out"
+                    if summary
+                    else "AERMOD wrote no message summary — the run's completion is unconfirmed"
+                ),
+            )
+        fatal_errors, warnings = summary
+
         receptors: list[ReceptorConc] = []
         max_conc: dict[str, float] = {}
         for ave, fname in plotfiles.items():
@@ -222,5 +265,11 @@ def run(
         receptors=tuple(receptors),
         max_conc=max_conc,
         engine_version=version,
-        note="" if receptors else "run completed but produced no plotfile receptors",
+        fatal_errors=fatal_errors,
+        warnings=warnings,
+        note=(
+            ("" if not warnings else f"AERMOD reported {warnings} warning(s) — see aermod.out")
+            if receptors
+            else "run completed but produced no plotfile receptors"
+        ),
     )

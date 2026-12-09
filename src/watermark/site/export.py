@@ -42,12 +42,14 @@ from pydantic import BaseModel
 from watermark.air.aermod.dispersion import (
     DispersionResult,
     naaqs_for,
+    naaqs_periods,
     run_calibration_dispersion,
     screening_caveats,
 )
 from watermark.air.aermod.engine import run as run_aermod
-from watermark.air.aermod.model import AveragePeriod, ReceptorGrid
+from watermark.air.aermod.model import ReceptorGrid
 from watermark.air.aermod.screening import build_screening_run
+from watermark.air.domain import air_domain_center
 from watermark.air.model import Pollutant
 from watermark.air.scenario import AirScenarioResult
 from watermark.candidates import (
@@ -388,10 +390,9 @@ def _load_air_scenarios(settings: Settings) -> list[AirScenarioResult]:
 # The two capped / short-term-critical criteria pollutants modeled by both air-dispersion feeds:
 # NOx (1-hr + annual NO2 NAAQS) and CO (1-hr + 8-hr). Averaging periods line up with the operative
 # standards. The screening receptor grid: ±2.5 km at 100 m spacing (51x51), centred on the fleet array.
-_DISPERSION_SPEC: list[tuple[Pollutant, tuple[AveragePeriod, ...]]] = [
-    ("NOx", ("1", "ANNUAL")),
-    ("CO", ("1", "8")),
-]
+# The pollutants the dispersion feeds model; each one's averaging periods come from the NAAQS
+# table (``dispersion.naaqs_periods``, AQ-24), not a copy kept here.
+_DISPERSION_POLLUTANTS: tuple[Pollutant, ...] = ("NOx", "CO")
 _FIELD_GRID_HALF_EXTENT_M = 2500.0
 _FIELD_GRID_SPACING_M = 100.0
 
@@ -410,10 +411,8 @@ def _air_dispersion(settings: Settings) -> list[DispersionResult] | None:
     if fac is None or fac.air_permit_relpath is None:
         return None
     runs: list[DispersionResult] = []
-    for pollutant, periods in _DISPERSION_SPEC:
-        dr = run_calibration_dispersion(
-            pollutant=pollutant, averaging_periods=periods, settings=settings
-        )
+    for pollutant in _DISPERSION_POLLUTANTS:
+        dr = run_calibration_dispersion(pollutant=pollutant, settings=settings)
         if dr is not None:
             runs.append(dr)
     return runs or None
@@ -424,7 +423,8 @@ def _grid_geo_ref(grid: ReceptorGrid, *, lon0: float, lat0: float) -> Dispersion
 
     A local flat-earth approximation (adequate for a ±2.5 km screening grid): metres → degrees at
     ~111,320 m/°lat and ``111,320·cos(lat)`` m/°lon. Inherits the field's ``assumption`` provenance
-    (the source anchor is the site's map centre, not a surveyed stack location).
+    (the anchor is the facility parcel centroid, ``air_domain_center`` — the campus, not a
+    surveyed stack; the same point the terrain domain centres on, AQ-20).
     """
     m_per_deg_lat = 111_320.0
     m_per_deg_lon = m_per_deg_lat * math.cos(math.radians(lat0))
@@ -457,7 +457,9 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
     if profile.campus is None:
         return None
     fields: list[DispersionField] = []
-    for pollutant, periods in _DISPERSION_SPEC:
+    anchor = air_domain_center(settings)
+    for pollutant in _DISPERSION_POLLUTANTS:
+        periods = naaqs_periods(pollutant, settings=settings)
         deck = build_screening_run(
             pollutant=pollutant,
             averaging_periods=periods,
@@ -501,7 +503,7 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
                     x0_m=rgrid.x0_m,
                     y0_m=rgrid.y0_m,
                 ),
-                geo_ref=_grid_geo_ref(rgrid, lon0=profile.map_view_lon, lat0=profile.map_view_lat),
+                geo_ref=_grid_geo_ref(rgrid, lon0=anchor.lon, lat0=anchor.lat),
                 period_receptors=per_period,
                 naaqs=naaqs,
                 available=available,

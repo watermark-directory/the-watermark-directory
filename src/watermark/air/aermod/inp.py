@@ -206,14 +206,27 @@ def meteorology_pathway(
     surface_station_id: str,
     upper_air_station_id: str,
     data_year: int,
-    base_elev_m: float,
+    profile_base_elev_m: float | None,
 ) -> str:
     """The ``ME`` (meteorology) pathway pointing at AERMET-processed surface/profile files.
 
     The files themselves come from AERMET (#1179, deferred); a committed **canned** pair
     drives the minimal acceptance run. ``SURFDATA``/``UAIRDATA`` echo the station ids/year
     the AERMET run declared (AERMOD cross-checks them against the file headers).
+
+    ``PROFBASE`` is the base elevation of the **meteorological profile** — the AERMET surface
+    station's elevation (``SurfaceSeries.elevation_m``), not a stack base (AQ-18). ``None`` means
+    no met station is wired: the keyword is mandatory, so ``0`` is emitted under a ``**`` comment
+    that says it is a placeholder, never as if it were the station's.
     """
+    if profile_base_elev_m is None:
+        profbase = [
+            "** PROFBASE placeholder: no AERMET surface station is wired, so the met-profile base",
+            "** elevation is unknown. Set it from the surface station's elevation before a real run.",
+            "ME PROFBASE  0 METERS",
+        ]
+    else:
+        profbase = [f"ME PROFBASE  {profile_base_elev_m:g} METERS"]
     return "\n".join(
         [
             "ME STARTING",
@@ -221,7 +234,7 @@ def meteorology_pathway(
             f"ME PROFFILE  {profile_file}",
             f"ME SURFDATA  {surface_station_id} {data_year}",
             f"ME UAIRDATA  {upper_air_station_id} {data_year}",
-            f"ME PROFBASE  {base_elev_m:g} METERS",
+            *profbase,
             "ME FINISHED",
         ]
     )
@@ -258,13 +271,15 @@ def build_aermod_inp(
     surface_station_id: str = "00000",
     upper_air_station_id: str = "00000",
     data_year: int = 2020,
+    profile_base_elev_m: float | None = None,
     plotfiles: dict[str, str] | None = None,
 ) -> str:
     """Assemble a complete ``aermod.inp`` deck from typed inputs.
 
-    The base elevation of the ``ME PROFBASE`` is taken from the first source's stack base.
+    ``profile_base_elev_m`` is the AERMET surface station's elevation (``ME PROFBASE``) — the
+    met profile's base, deliberately **not** a source's stack base (AQ-18). ``None`` (no station
+    wired) emits a commented placeholder.
     """
-    base_elev = sources[0].base_elev_m if sources else 0.0
     return (
         "\n".join(
             [
@@ -280,7 +295,7 @@ def build_aermod_inp(
                     surface_station_id=surface_station_id,
                     upper_air_station_id=upper_air_station_id,
                     data_year=data_year,
-                    base_elev_m=base_elev,
+                    profile_base_elev_m=profile_base_elev_m,
                 ),
                 "",
                 output_pathway(control, plotfiles=plotfiles),
