@@ -32,6 +32,7 @@ from watermark.air.aermod.model import (
     ReceptorGrid,
 )
 from watermark.air.emissions import expand_unit_ids, load_emission_factors
+from watermark.air.met_stations import MetStationRecord, load_met_station_record
 from watermark.air.model import AuxiliaryUnits, FactorBasis, LoadRegime, Pollutant
 from watermark.air.scenario import auxiliary_units_for
 from watermark.config import Settings, get_settings
@@ -70,6 +71,11 @@ class ScreeningDeck:
     # The met-profile base (``ME PROFBASE``) — the AERMET surface station's elevation, or None
     # when no station is wired and the deck carries a placeholder (AQ-18).
     profile_base_elev_m: float | None = None
+    # The site's committed AERMET station derivation, when one is committed (AQ-16/17): the
+    # source of SURFDATA / UAIRDATA / PROFBASE and of the met file names.
+    met_stations: MetStationRecord | None = None
+    surface_file: str = "canned.sfc"
+    profile_file: str = "canned.pfl"
 
 
 def array_positions(n: int, spacing_m: float) -> tuple[int, int, list[tuple[float, float]]]:
@@ -114,8 +120,8 @@ def build_screening_run(
     averaging_periods: tuple[AveragePeriod, ...] = ("1", "ANNUAL"),
     grid_half_extent_m: float = 2500.0,
     grid_spacing_m: float = 100.0,
-    surface_file: str = "canned.sfc",
-    profile_file: str = "canned.pfl",
+    surface_file: str | None = None,
+    profile_file: str | None = None,
     spacing_m: float = ARRAY_SPACING_M,
     profile_base_elev_m: float | None = None,
     settings: Settings | None = None,
@@ -126,6 +132,12 @@ def build_screening_run(
     on the chosen basis. The modeled scope matches the Tier-0 cap check
     (:mod:`watermark.air.scenario`): the profile's identical fleet plus every unit the permit
     rates separately, each at its own rate.
+
+    Met (AQ-17): with a committed station record
+    (:func:`watermark.air.met_stations.load_met_station_record`) the ``ME`` pathway names that
+    record's stations (WBAN / WMO), year and surface-station elevation (``PROFBASE``), and the
+    files AERMET's METPREP writes for the site (``<site>.sfc`` / ``<site>.pfl``). Explicit
+    arguments win; with no record the deck keeps the canned-met placeholders.
     """
     settings = settings or get_settings()
     campus = active_profile(settings).campus
@@ -189,6 +201,12 @@ def build_screening_run(
     )
     grid = ReceptorGrid.centered(half_extent_m=grid_half_extent_m, spacing_m=grid_spacing_m)
     plotfiles: dict[str, str] = {str(ave): f"{ave.lower()}.plt" for ave in averaging_periods}
+    met = load_met_station_record(settings)
+    stem = settings.site if met is not None else "canned"
+    surface_file = surface_file or f"{stem}.sfc"
+    profile_file = profile_file or f"{stem}.pfl"
+    if profile_base_elev_m is None and met is not None:
+        profile_base_elev_m = met.surface.elevation_m
     inp_text = build_aermod_inp(
         control=control,
         sources=sources,
@@ -197,6 +215,10 @@ def build_screening_run(
         profile_file=profile_file,
         profile_base_elev_m=profile_base_elev_m,
         plotfiles=plotfiles,
+        # 00000 / 2020 are build_aermod_inp's placeholders for "no station record committed".
+        surface_station_id=met.surface.wban if met is not None else "00000",
+        upper_air_station_id=met.upperair.wmo if met is not None else "00000",
+        data_year=met.year if met is not None else 2020,
     )
     return ScreeningDeck(
         inp_text=inp_text,
@@ -208,6 +230,9 @@ def build_screening_run(
         fleet_rate_g_s=round(sum(s.emission_g_s.value for s in sources), 6),
         auxiliary_ids=aux_ids,
         profile_base_elev_m=profile_base_elev_m,
+        met_stations=met,
+        surface_file=surface_file,
+        profile_file=profile_file,
     )
 
 
@@ -219,8 +244,8 @@ def build_screening_deck(
     averaging_periods: tuple[AveragePeriod, ...] = ("1", "ANNUAL"),
     grid_half_extent_m: float = 2500.0,
     grid_spacing_m: float = 100.0,
-    surface_file: str = "canned.sfc",
-    profile_file: str = "canned.pfl",
+    surface_file: str | None = None,
+    profile_file: str | None = None,
     profile_base_elev_m: float | None = None,
     settings: Settings | None = None,
 ) -> tuple[str, dict[str, str]] | None:

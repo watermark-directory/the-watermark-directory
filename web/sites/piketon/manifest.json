@@ -2,9 +2,9 @@
   "site": "piketon",
   "bundle_version": "1.0.0",
   "contract_version": "2.7.0",
-  "generated_at": "2026-11-18T01:43:22+00:00",
+  "generated_at": "2026-12-09T23:41:36+00:00",
   "feed_count": 24,
-  "row_total": 353,
+  "row_total": 354,
   "readiness": {
     "tier": "stub",
     "domains": {
@@ -159,7 +159,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 60
+      "count": 61
     },
     {
       "name": "facts",

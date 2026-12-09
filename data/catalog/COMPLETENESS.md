@@ -8,8 +8,8 @@ Snapshot reconciled: **2026-11-18T01:27:42.651875+00:00**. Regenerate with `wate
 
 ## Headline
 
-- **245** catalogued datasets — **220** reviewed.
-- **245** present and fresh · **0** stale · **0** LFS pointer (not materialized in this checkout).
+- **246** catalogued datasets — **220** reviewed.
+- **246** present and fresh · **0** stale · **0** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -72,7 +72,7 @@ Snapshot reconciled: **2026-11-18T01:27:42.651875+00:00**. Regenerate with `wate
 | extracted | wpafb | 2 | 2 | 0 | 0 |
 | extracted | xenia | 1 | 1 | 0 | 0 |
 | extracted | youngstown | 1 | 1 | 0 | 0 |
-| reference | air | 2 | 2 | 0 | 0 |
+| reference | air | 3 | 3 | 0 | 0 |
 | reference | allen-boe | 4 | 4 | 0 | 0 |
 | reference | allen-gis | 1 | 1 | 0 | 0 |
 | reference | bowling-green | 1 | 1 | 0 | 0 |
@@ -116,43 +116,43 @@ Snapshot reconciled: **2026-11-18T01:27:42.651875+00:00**. Regenerate with `wate
 
 | site | relevant | present | missing |
 | --- | --- | --- | --- |
-| akron | 59 | 43 | 16 |
-| ashville | 60 | 50 | 10 |
-| athens | 59 | 43 | 16 |
-| bowling-green | 64 | 58 | 6 |
-| bryan | 61 | 50 | 11 |
-| canton | 60 | 50 | 10 |
-| cleveland | 59 | 43 | 16 |
-| columbus | 59 | 49 | 10 |
-| coshocton | 60 | 44 | 16 |
-| defiance | 62 | 52 | 10 |
-| findlay | 72 | 66 | 6 |
-| fort-wayne | 49 | 43 | 6 |
-| fremont | 59 | 43 | 16 |
-| greenville | 60 | 50 | 10 |
-| hamilton-middletown | 60 | 50 | 10 |
-| lancaster | 59 | 43 | 16 |
-| lima | 122 | 118 | 4 |
-| lordstown | 59 | 43 | 16 |
-| mansfield | 60 | 50 | 10 |
-| new-albany | 60 | 50 | 10 |
-| ottawa | 63 | 55 | 8 |
-| piketon | 60 | 44 | 16 |
-| portsmouth | 61 | 45 | 16 |
-| sandusky | 60 | 44 | 16 |
-| shalersville | 60 | 50 | 10 |
-| sidney | 68 | 63 | 5 |
-| springfield | 59 | 50 | 9 |
-| toledo | 64 | 54 | 10 |
-| troy-piqua | 63 | 56 | 7 |
-| urbana | 62 | 55 | 7 |
-| van-wert | 68 | 62 | 6 |
-| wapakoneta | 67 | 57 | 10 |
-| west-union | 64 | 55 | 9 |
-| wilmington | 63 | 57 | 6 |
-| wpafb | 61 | 53 | 8 |
-| xenia | 60 | 50 | 10 |
-| youngstown | 59 | 43 | 16 |
+| akron | 60 | 43 | 17 |
+| ashville | 61 | 50 | 11 |
+| athens | 60 | 43 | 17 |
+| bowling-green | 65 | 58 | 7 |
+| bryan | 62 | 50 | 12 |
+| canton | 61 | 50 | 11 |
+| cleveland | 60 | 43 | 17 |
+| columbus | 60 | 49 | 11 |
+| coshocton | 61 | 44 | 17 |
+| defiance | 63 | 52 | 11 |
+| findlay | 73 | 66 | 7 |
+| fort-wayne | 50 | 44 | 6 |
+| fremont | 60 | 43 | 17 |
+| greenville | 61 | 50 | 11 |
+| hamilton-middletown | 61 | 50 | 11 |
+| lancaster | 60 | 43 | 17 |
+| lima | 123 | 119 | 4 |
+| lordstown | 60 | 43 | 17 |
+| mansfield | 61 | 50 | 11 |
+| new-albany | 61 | 50 | 11 |
+| ottawa | 64 | 55 | 9 |
+| piketon | 61 | 44 | 17 |
+| portsmouth | 62 | 45 | 17 |
+| sandusky | 61 | 44 | 17 |
+| shalersville | 61 | 50 | 11 |
+| sidney | 69 | 63 | 6 |
+| springfield | 60 | 50 | 10 |
+| toledo | 65 | 54 | 11 |
+| troy-piqua | 64 | 56 | 8 |
+| urbana | 63 | 55 | 8 |
+| van-wert | 69 | 62 | 7 |
+| wapakoneta | 68 | 57 | 11 |
+| west-union | 65 | 55 | 10 |
+| wilmington | 64 | 57 | 7 |
+| wpafb | 62 | 53 | 9 |
+| xenia | 61 | 50 | 11 |
+| youngstown | 60 | 43 | 17 |
 
 ## Integrity gaps
 

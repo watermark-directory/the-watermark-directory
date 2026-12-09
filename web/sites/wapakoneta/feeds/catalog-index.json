@@ -1,6 +1,6 @@
 {
   "site": "wapakoneta",
-  "catalog_version": "106cf2151f9cd59af863744644c1f99fb43ce6f47e349c2afc7b72bb0023a7f4",
+  "catalog_version": "e814cf604c3a9cf8e208fd62bfb8322c5d179ba77e9d0e1dc662caff1a6807ac",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "wapakoneta",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-stations",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

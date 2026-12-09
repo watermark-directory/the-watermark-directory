@@ -1,6 +1,6 @@
 {
   "site": "fremont",
-  "catalog_version": "116b0e9971c60bc47eae58a5818a38123c8859a26d454e3d3fb0597abb7c2512",
+  "catalog_version": "d1d3b616e19c3f7d5aff325ac34a7b4c76b77b0b22bd35f04e2286cff865e949",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "fremont",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:air-met-stations",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

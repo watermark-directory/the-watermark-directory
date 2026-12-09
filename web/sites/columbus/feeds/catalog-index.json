@@ -1,6 +1,6 @@
 {
   "site": "columbus",
-  "catalog_version": "131dcd7146c540aa7b7a8085d8b60912bc1e31dea34b89da662befec142499d4",
+  "catalog_version": "66c669cfff2d35e6926e80b39075eda999989058d5cdacf8073230081303279c",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "columbus",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-stations",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

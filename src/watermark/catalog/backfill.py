@@ -129,6 +129,11 @@ _PRODUCER_HINTS: dict[str, _ProducerHint] = {
     "reference/lsc": _ProducerHint(kind="connector", command="lsc"),
     "reference/orc": _ProducerHint(kind="connector", command="orc"),
     "reference/hydrology": _ProducerHint(kind="connector", connector_ref="watermark.hydrology"),
+    # Narrower than "reference/air" on purpose: the NAAQS and AP-42 tables beside it are manual
+    # transcriptions, only the per-site AERMET station record is connector-produced (AQ-16).
+    "reference/air/{site}": _ProducerHint(
+        kind="connector", command="air stations", connector_ref="watermark.air.met_stations"
+    ),
 }
 
 
@@ -360,9 +365,17 @@ def _dataset(
 
 
 def _producer_hint(scope: Scope, coll: str) -> _ProducerHint | None:
-    """The curated hint for a collection — keyed by the first segment under the scope root."""
-    first = coll.split("/")[0] if coll else ""
-    return _PRODUCER_HINTS.get(f"{scope}/{first}")
+    """The curated hint for a collection — the **longest** collection prefix with a hint.
+
+    A first-segment key (``reference/echo``) covers its whole tree, as it always has; a longer
+    key (``reference/air/{site}``) lets one sub-collection differ from its manual siblings.
+    """
+    parts = coll.split("/") if coll else [""]
+    for n in range(len(parts), 0, -1):
+        hint = _PRODUCER_HINTS.get(f"{scope}/{'/'.join(parts[:n])}")
+        if hint is not None:
+            return hint
+    return None
 
 
 # --- the scaffold/refresh writer -----------------------------------------------------------

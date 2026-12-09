@@ -1,6 +1,6 @@
 {
   "site": "troy-piqua",
-  "catalog_version": "29d5bc6dfc2ca430751bf022d2d9b54c41e440c6c641b2aa5a5f2b3e0c62a48f",
+  "catalog_version": "0eef55ea6d1968383222ba182b47f4eb45def50279eb05a8dd26f65f37a71a09",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "troy-piqua",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:air-met-stations",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "akron",
-  "catalog_version": "d9d500ed0e0fec6f31b0d113c63bd615cbbce0089ebffaf8cd722ca0aec2d989",
+  "catalog_version": "4cde12393911c31c0befce413887ecb9961b1ae871b60bb39aa22cfe1d131608",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "akron",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-stations",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

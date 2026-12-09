@@ -15,12 +15,12 @@
     },
     "geo_ref": {
       "crs": "WGS84 (EPSG:4326)",
-      "source_lon": -84.122,
-      "source_lat": 40.792,
-      "sw_lon": -84.15166343451078,
-      "sw_lat": 40.769542220625226,
-      "ne_lon": -84.09233656548922,
-      "ne_lat": 40.81445777937478
+      "source_lon": -84.123014,
+      "source_lat": 40.796534,
+      "sw_lon": -84.15267946035978,
+      "sw_lat": 40.774076220625226,
+      "ne_lon": -84.09334853964022,
+      "ne_lat": 40.81899177937478
     },
     "periods": [
       {
@@ -42,7 +42,8 @@
     "engine_version": "",
     "caveats": [
       "Fleet screen: all 115 permitted units (including P115, rated separately) modeled as separate sources firing together — the reliability-dispatch premise of the Tier-0 cap check. NO monitored background and no other nearby sources are added, which biases the screen LOW: a peak below the NAAQS is a lower bound on the ambient concentration, not a clearance. A peak above it flags the need for a full demonstration, not an automatic violation.",
-      "Array layout is a screening assumption: a 11 x 11 grid at 15 m spacing (~150 x 150 m). No record places the stacks; a real layout moves the near-field peak and its location, so where the peak falls is [inference]. Flat terrain and canned met are screening defaults too.",
+      "Array layout is a screening assumption: a 11 x 11 grid at 15 m spacing (~150 x 150 m). No record places the stacks; a real layout moves the near-field peak and its location, so where the peak falls is [inference]. Terrain is FLAT: no AERMAP-processed receptor elevations feed the deck.",
+      "Met stations are derived, not reviewed: surface KAOH (WBAN 04850, 13.1 km) and upper air WILMINGTON; OH (WMO 72426, 155 km), 2023 — the nearest with a full record (data/reference/air/lima/met-stations.yaml). Whether they are representative of the facility is [open]. lima.sfc / lima.pfl are AERMET output the modeller produces; the land-use surface characteristics METPREP needs are not modeled here.",
       "NOx is compared to the NO2 standard as if fully converted (EPA Tier 1), which biases that comparison HIGH; the background omission above biases it LOW. The two do not cancel by any known amount.",
       "Stack geometry is a screening assumption (engine specs not in the record), applied to every unit including any rated separately — the modeled concentration inherits that uncertainty; supersede with manufacturer stack data (SiteFacility.genset_stack_*).",
       "Every concentration in this field is [inference], never [verified]."
@@ -65,12 +66,12 @@
     },
     "geo_ref": {
       "crs": "WGS84 (EPSG:4326)",
-      "source_lon": -84.122,
-      "source_lat": 40.792,
-      "sw_lon": -84.15166343451078,
-      "sw_lat": 40.769542220625226,
-      "ne_lon": -84.09233656548922,
-      "ne_lat": 40.81445777937478
+      "source_lon": -84.123014,
+      "source_lat": 40.796534,
+      "sw_lon": -84.15267946035978,
+      "sw_lat": 40.774076220625226,
+      "ne_lon": -84.09334853964022,
+      "ne_lat": 40.81899177937478
     },
     "periods": [
       {
@@ -92,7 +93,8 @@
     "engine_version": "",
     "caveats": [
       "Fleet screen: all 115 permitted units (including P115, rated separately) modeled as separate sources firing together — the reliability-dispatch premise of the Tier-0 cap check. NO monitored background and no other nearby sources are added, which biases the screen LOW: a peak below the NAAQS is a lower bound on the ambient concentration, not a clearance. A peak above it flags the need for a full demonstration, not an automatic violation.",
-      "Array layout is a screening assumption: a 11 x 11 grid at 15 m spacing (~150 x 150 m). No record places the stacks; a real layout moves the near-field peak and its location, so where the peak falls is [inference]. Flat terrain and canned met are screening defaults too.",
+      "Array layout is a screening assumption: a 11 x 11 grid at 15 m spacing (~150 x 150 m). No record places the stacks; a real layout moves the near-field peak and its location, so where the peak falls is [inference]. Terrain is FLAT: no AERMAP-processed receptor elevations feed the deck.",
+      "Met stations are derived, not reviewed: surface KAOH (WBAN 04850, 13.1 km) and upper air WILMINGTON; OH (WMO 72426, 155 km), 2023 — the nearest with a full record (data/reference/air/lima/met-stations.yaml). Whether they are representative of the facility is [open]. lima.sfc / lima.pfl are AERMET output the modeller produces; the land-use surface characteristics METPREP needs are not modeled here.",
       "Stack geometry is a screening assumption (engine specs not in the record), applied to every unit including any rated separately — the modeled concentration inherits that uncertainty; supersede with manufacturer stack data (SiteFacility.genset_stack_*).",
       "Every concentration in this field is [inference], never [verified]."
     ],

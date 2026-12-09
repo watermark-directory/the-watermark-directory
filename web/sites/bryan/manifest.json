@@ -2,9 +2,9 @@
   "site": "bryan",
   "bundle_version": "1.0.0",
   "contract_version": "2.7.0",
-  "generated_at": "2026-11-18T01:41:17+00:00",
+  "generated_at": "2026-12-09T23:40:05+00:00",
   "feed_count": 28,
-  "row_total": 421,
+  "row_total": 422,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -191,7 +191,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 61
+      "count": 62
     },
     {
       "name": "facts",

@@ -1,6 +1,6 @@
 {
   "site": "bowling-green",
-  "catalog_version": "9b67b36e7ecf29bd1f7f699d52d23c32b55aa9fb42143fbd5b01040f986d2c4b",
+  "catalog_version": "979ce2a88a1ee0e4ee41700edc55f5da3a6d7293324c60ad390eee2221ab7c86",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "bowling-green",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-stations",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

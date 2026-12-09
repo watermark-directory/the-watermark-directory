@@ -1,6 +1,6 @@
 {
   "site": "new-albany",
-  "catalog_version": "eed0f430cfd9a5d659931efe9e0566d6c7408cb47c2dbb08c6bf0670583aa1f0",
+  "catalog_version": "29040a9626876bb8349b16f22ff1ad633969f06cabe12d8c661f7021e2212605",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "new-albany",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-stations",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

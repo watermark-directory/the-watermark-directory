@@ -1,6 +1,6 @@
 {
   "site": "springfield",
-  "catalog_version": "746a8a28f8c0a7a7cc7e2b5c7b6f632c2505fc45df83a201048299889a56a1a7",
+  "catalog_version": "a88698639ebeb51c1f85240c502ba0b16097aba5460ecd08d9b579f6a7a64717",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "springfield",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-stations",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

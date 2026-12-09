@@ -1,6 +1,6 @@
 {
   "site": "west-union",
-  "catalog_version": "e743522a989d3eeb73711658b2242de67ad1146ec66789a002d125da343f30c7",
+  "catalog_version": "8a02c2459d6b11f1f0c1fe111c27343d2879741e371d2e73dc97bb35ec3273aa",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -625,6 +625,14 @@
       "site": "west-union",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-stations",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

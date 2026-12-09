@@ -1,6 +1,6 @@
 {
   "site": "greenville",
-  "catalog_version": "1dbdbe3a8f2f5d75ff1289c50812708acb90b66e2a3f6d0ce221dd10f17ff046",
+  "catalog_version": "8a40c5bf03f43fb02ff4772e2f07b4b67df9caa0364fed386e6a1428213ae974",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "greenville",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:greenville:air-met-stations",
+      "kind": "dataset",
+      "site": "greenville",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

@@ -49,11 +49,17 @@ model, not a refresh of the old one.
 ## Met & terrain inputs (deferred — #1179)
 
 A real AERMOD run also needs **AERMET-processed** surface (`.SFC`) and profile (`.PFL`) met
-files, and (for elevated terrain) **AERMAP** receptor elevations. Those connectors are
-#1179. Until then:
+files, and (for elevated terrain) **AERMAP** receptor elevations. The #1179 connectors stage
+both; what reaches the deck so far:
 
-- The minimal acceptance run uses **flat terrain** (`MODELOPT ... FLAT`) and a **canned**
-  met pair supplied by the operator; the deck's `ME` pathway just names the files.
+- **Met stations are wired** (AQ-16/17): each fleet site commits its AERMET stations at
+  `data/reference/air/<site>/met-stations.yaml` (`watermark air stations`), and the deck's `ME`
+  pathway names them — `SURFDATA` (WBAN), `UAIRDATA` (WMO), the met year, `PROFBASE` (the
+  surface station's elevation) and METPREP's `<site>.sfc` / `<site>.pfl`. The `.sfc`/`.pfl`
+  themselves are AERMET output the modeller produces: METPREP needs land-use surface
+  characteristics that are not modeled here.
+- **Terrain is still flat** (`MODELOPT ... FLAT`): AERMAP output does not yet feed the deck
+  (#2112).
 - We do **not** commit a fabricated `.SFC`/`.PFL` — a met file we can't validate against a
   real engine would be an invented input, which the corpus discipline forbids. The
   end-to-end test skips until a validated canned pair (or the #1179 connector) exists.

@@ -1,6 +1,6 @@
 {
   "site": "fort-wayne",
-  "catalog_version": "bfd1767bddb66b2cfbb1daf5dba2b5fd590b263731027efa822f6549d8769ccb",
+  "catalog_version": "6f2e1b0a5afa746c34909e4ee45fcd19cbbc5be1c203ae21e3e0d7eaa3e67d49",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "fort-wayne",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:air-met-stations",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

@@ -2,9 +2,9 @@
   "site": "xenia",
   "bundle_version": "1.0.0",
   "contract_version": "2.7.0",
-  "generated_at": "2026-11-18T01:45:50+00:00",
+  "generated_at": "2026-12-09T23:42:46+00:00",
   "feed_count": 28,
-  "row_total": 422,
+  "row_total": 423,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -191,7 +191,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 60
+      "count": 61
     },
     {
       "name": "facts",
