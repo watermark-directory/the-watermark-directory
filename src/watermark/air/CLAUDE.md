@@ -101,7 +101,15 @@ backup fleet into runtime, what is the air burden — and does forced generation
   `.SFC`/`.PFL` and the AERMAP hill-height scale come from the **binaries** (#1178). Sampled
   elevations are a deterministic DEM read, tagged `[derived]`. Per-site station IDs are now
   `SiteProfile.air_surface_station` / `air_upperair_station` (**#1180**, `PROFILE_SETTINGS_FIELDS`
-  → the `air_*` `Settings` knobs); the terrain domain is the profile's centroid +
+  → the `air_*` `Settings` knobs). AERMET's GMT field resolves in order (AQ-05): an explicit
+  `--utc-offset` / `utc_offset=`; else the **standard-time** offset of the stations' IANA zone —
+  `--timezone`, or the site's (`air_met_timezone`, else the state's when the whole state keeps
+  one zone — Ohio; split-state Indiana pins it). The site's zone holds only for the site's
+  stations: a `--surface-station`/`--upperair-station` override refuses without its own
+  `--timezone`/`--utc-offset`. Only a direct `write_aermet_inputs` call with neither falls back
+  to longitude/15 (wrong by an hour across most of Ohio), logged and marked VERIFY in the runstream. The IGRA level parser follows the v2 readme (WSPD cols 47-51 →
+  `[46:51]`) and is pinned to verbatim NOAA records — don't "fix" it to `[45:50]` (#2101).
+  The terrain domain is the profile's centroid +
   `air_terrain_halfwidth_deg`. The minimal run still defaults to flat terrain + canned met.
 - **Feeds / CLI / ledger** (**#1181**, wired): the bundle exports `air-scenarios` (Tier-0) +
   `air-dispersion` (Tier-1) feeds (`site/export.py`, contract 1.17.0, facility+permit-gated);

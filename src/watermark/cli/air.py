@@ -54,7 +54,14 @@ def aermet_cmd(
         None, "--year", help="Meteorological year (default: settings.air_met_year)."
     ),
     utc_offset: int = typer.Option(
-        None, "--utc-offset", help="AERMET GMT offset (hrs local→UTC); default solar-nominal."
+        None,
+        "--utc-offset",
+        help="AERMET GMT offset (hrs local standard time→UTC); default: the stations' zone.",
+    ),
+    timezone: str = typer.Option(
+        "",
+        "--timezone",
+        help="IANA zone of the met stations (default: the site's; required with a station override).",
     ),
     out: str = typer.Option("", "--out", help="Output dir (default: <cache>/air/aermet)."),
     offline: bool = typer.Option(
@@ -76,6 +83,19 @@ def aermet_cmd(
     from watermark.air.connectors import aermet, igra, isd
 
     settings = _air_settings(offline)
+    zone: str | None = None
+    if utc_offset is None:
+        # The site's zone holds for the site's stations only; an override must name its own.
+        try:
+            zone = aermet.resolve_met_timezone(
+                settings,
+                surface_station=surface_station or None,
+                upperair_station=upperair_station or None,
+                timezone=timezone or None,
+            )
+        except aermet.MetZoneUnknownError as exc:
+            console.print(f"[red]refused:[/] {exc}")
+            raise typer.Exit(1) from exc
     surf = isd.fetch_surface(station=surface_station or None, year=year, settings=settings)
     ua = igra.fetch_upperair(station=upperair_station or None, year=year, settings=settings)
     out_dir = Path(out) if out else settings.air_cache_dir / "aermet"
@@ -86,6 +106,7 @@ def aermet_cmd(
             out_dir=out_dir,
             site_label=settings.site,
             utc_offset=utc_offset,
+            timezone=zone,
             allow_incomplete=allow_incomplete,
         )
     except aermet.InsufficientMetCoverageError as exc:
@@ -100,7 +121,7 @@ def aermet_cmd(
     quarters = " ".join(f"Q{q.quarter} {q.fraction:.1%}" for q in cov.quarters)
     console.print(
         f"surface recovery {cov.covered_hours}/{cov.hours} h ({cov.fraction:.1%}) · {quarters}"
-        f" · {inputs.n_soundings} soundings · GMT offset {inputs.utc_offset} (verify)"
+        f" · {inputs.n_soundings} soundings · GMT offset {inputs.utc_offset} ({inputs.utc_offset_basis})"
     )
     if inputs.coverage_override:
         console.print(

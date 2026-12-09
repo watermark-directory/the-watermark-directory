@@ -14,12 +14,23 @@ inputs; this emitter stages that run, it does not run it.
 
 from __future__ import annotations
 
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict
 
 from watermark.air.connectors.igra import SoundingSeries
 from watermark.air.connectors.isd import SurfaceCoverage, SurfaceSeries
+from watermark.config import Settings
+from watermark.logging import get_logger
+
+log = get_logger(__name__)
+
+# A state's civil zone, for states that keep ONE standard time statewide (AQ-05). A split state
+# (Indiana, Kentucky, …) is deliberately absent: its sites pin ``SiteProfile.air_met_timezone``
+# rather than inherit a guess. Keyed by the site's ``eia_state`` (the profile's state knob).
+_STATE_TIMEZONES = {"OH": "America/New_York"}
 
 
 class InsufficientMetCoverageError(ValueError):
@@ -44,6 +55,7 @@ class AermetInputs(BaseModel):
     start_date: str | None  # YYYY-MM-DD
     end_date: str | None
     utc_offset: int  # AERMET GMT field: hours added to local standard time to obtain UTC
+    utc_offset_basis: str  # where the offset came from: an explicit override, a zone, or solar
     surface_coverage_fraction: (
         float  # annual recovered-hour fraction (== surface_coverage.fraction)
     )
@@ -61,8 +73,111 @@ def _date_range(times: list[str]) -> tuple[str | None, str | None]:
 
 
 def _nominal_utc_offset(longitude: float | None) -> int:
-    """Solar-nominal UTC offset (hours) from longitude — flagged 'verify' in the runstream."""
+    """Solar-nominal UTC offset (hours) from longitude — a last-resort fallback only.
+
+    Civil zones do not follow 15° meridians: every Ohio site west of ~-82.5° comes out 6
+    (Central) here while keeping EST (5). Use :func:`standard_utc_offset` on the station's zone.
+    """
     return round(-longitude / 15.0) if longitude is not None else 0
+
+
+def standard_utc_offset(timezone: str, year: int) -> int:
+    """AERMET's GMT field for an IANA zone: hours added to local **standard** time to get UTC.
+
+    Standard, not daylight: AERMET works in local standard time year-round, so the DST shift is
+    removed. Raises ``ValueError`` for an unknown zone or a non-whole-hour offset (AERMET's GMT
+    field is an integer).
+    """
+    try:
+        zone = ZoneInfo(timezone)
+    except (ZoneInfoNotFoundError, ValueError) as exc:
+        raise ValueError(f"unknown IANA time zone {timezone!r}") from exc
+    probe = datetime(year, 1, 15, 12, tzinfo=zone)
+    utcoff, dst = probe.utcoffset(), probe.dst()
+    assert utcoff is not None and dst is not None  # a ZoneInfo-aware datetime always has both
+    std_hours = (utcoff - dst).total_seconds() / 3600.0
+    if std_hours != int(std_hours):
+        raise ValueError(f"{timezone} standard offset {std_hours:g} h is not a whole hour")
+    return -int(std_hours)
+
+
+def met_timezone(settings: Settings) -> str | None:
+    """The civil zone of the active site's met stations, or ``None`` if it can't be resolved.
+
+    ``Settings.air_met_timezone`` (the ``SiteProfile`` knob, env/kwarg still win) first, then the
+    site's state where the whole state keeps one standard time. A split state with no pinned
+    zone resolves to ``None`` — the caller falls back to the solar value and says so.
+    """
+    if settings.air_met_timezone:
+        return settings.air_met_timezone
+    return _STATE_TIMEZONES.get(settings.eia_state)
+
+
+class MetZoneUnknownError(ValueError):
+    """The met stations were overridden away from the site's, so the site's zone no longer applies.
+
+    The profile's ``air_met_timezone`` (or its state's zone) describes the site's representative
+    stations. A run against other stations — say, a Central-time station for an Ohio site — must
+    name its own zone or offset rather than silently inherit the site's.
+    """
+
+
+def resolve_met_timezone(
+    settings: Settings,
+    *,
+    surface_station: str | None = None,
+    upperair_station: str | None = None,
+    timezone: str | None = None,
+) -> str | None:
+    """The zone for a staged run: explicit ``timezone``, else the site's — if its stations are used.
+
+    Raises :class:`MetZoneUnknownError` when a station is overridden to one other than the site's
+    and no ``timezone`` is given; the site's zone is only known to hold for the site's stations.
+    """
+    if timezone:
+        return timezone
+    overridden = [
+        f"{kind} {given}"
+        for kind, given, own in (
+            ("surface", surface_station, settings.air_surface_station),
+            ("upper-air", upperair_station, settings.air_upperair_station),
+        )
+        if given and given != own
+    ]
+    if overridden:
+        raise MetZoneUnknownError(
+            f"station override ({', '.join(overridden)}) is not the site's representative "
+            "station, so the site's time zone may not apply — pass --timezone <IANA zone> or "
+            "--utc-offset <hours> for these stations"
+        )
+    return met_timezone(settings)
+
+
+def _resolve_offset(
+    surface: SurfaceSeries, utc_offset: int | None, timezone: str | None
+) -> tuple[int, str]:
+    """(GMT offset, basis) — override > zone standard time > solar fallback (logged loudly)."""
+    solar = _nominal_utc_offset(surface.longitude)
+    if utc_offset is not None:
+        return utc_offset, "explicit override"
+    if timezone:
+        offset = standard_utc_offset(timezone, surface.year)
+        if offset != solar:
+            log.info(
+                "aermet.utc_offset.solar_disagrees",
+                timezone=timezone,
+                standard=offset,
+                solar=solar,
+                longitude=surface.longitude,
+            )
+        return offset, f"{timezone} standard time"
+    log.warning(
+        "aermet.utc_offset.solar_fallback",
+        station=surface.station_id,
+        longitude=surface.longitude,
+        offset=solar,
+    )
+    return solar, "solar-nominal from longitude (no zone pinned) - VERIFY"
 
 
 def _xdates(start: str | None, end: str | None) -> str:
@@ -78,13 +193,16 @@ def write_aermet_inputs(
     out_dir: Path,
     site_label: str,
     utc_offset: int | None = None,
+    timezone: str | None = None,
     allow_incomplete: bool = False,
 ) -> AermetInputs:
     """Write the ISHD surface file, IGRA upper-air file, and the AERMET runstream.
 
-    ``utc_offset`` is AERMET's GMT field (hours added to local standard time to get UTC); when
-    omitted it defaults to a solar-nominal value derived from the station longitude and is
-    flagged in the runstream for the modeller to verify against the station's civil time zone.
+    ``utc_offset`` is AERMET's GMT field (hours added to local standard time to get UTC). An
+    explicit value wins; otherwise it is the **standard-time** offset of ``timezone`` (the
+    stations' IANA zone — :func:`met_timezone` resolves the site's). Only with neither does it
+    fall back to a solar-nominal value from longitude, which is wrong by an hour across most of
+    Ohio (AQ-05) — logged as a warning and flagged VERIFY in the runstream.
 
     Raises :class:`InsufficientMetCoverageError` — before writing anything — when any calendar
     quarter of the surface year recovers less than the floor, unless ``allow_incomplete``.
@@ -99,7 +217,7 @@ def write_aermet_inputs(
             "(--allow-incomplete) to stage a screening run that records the shortfall"
         )
     out_dir.mkdir(parents=True, exist_ok=True)
-    offset = _nominal_utc_offset(surface.longitude) if utc_offset is None else utc_offset
+    offset, offset_basis = _resolve_offset(surface, utc_offset, timezone)
 
     sfc_path = out_dir / f"{surface.station_id}.ishd"
     ua_path = out_dir / f"{upperair.station_id}.igra"
@@ -116,6 +234,7 @@ def write_aermet_inputs(
         ua_name=ua_path.name,
         site_label=site_label,
         offset=offset,
+        offset_basis=offset_basis,
         sfc_dates=(start, end),
         ua_dates=(ua_start, ua_end),
         coverage=coverage,
@@ -130,6 +249,7 @@ def write_aermet_inputs(
         start_date=start,
         end_date=end,
         utc_offset=offset,
+        utc_offset_basis=offset_basis,
         surface_coverage_fraction=coverage.fraction,
         surface_coverage=coverage,
         coverage_override=bool(short),
@@ -180,6 +300,7 @@ def _runstream(
     ua_name: str,
     site_label: str,
     offset: int,
+    offset_basis: str,
     sfc_dates: tuple[str | None, str | None],
     ua_dates: tuple[str | None, str | None],
     coverage: SurfaceCoverage,
@@ -192,7 +313,8 @@ def _runstream(
         *_coverage_lines(coverage),
         "** LOCATION is  StaID  longitude  latitude  GMT  [elev];  AERMET takes longitude",
         "** POSITIVE for the Western Hemisphere. GMT = hours added to local standard time to",
-        "** obtain UTC. VERIFY the longitude-sign convention + GMT offset for your AERMET/site.",
+        "** obtain UTC. VERIFY the longitude-sign convention for your AERMET build.",
+        f"** GMT offset {offset}: {offset_basis}.",
         "**",
         "JOB",
         "   REPORT    aermet_report.txt",

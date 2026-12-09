@@ -669,6 +669,9 @@ _FORT_WAYNE = SiteProfile(
     gnis_default_state="IN",
     hydro_utm_epsg=32616,  # [verified] UTM 16N (Fort Wayne ~85.14 degW; zone 16 spans 90-84 degW)
     lsc_default_ga="",  # [n/a] the LSC connector is Ohio-only (statusreport.lsc.ohio.gov); FW is in Indiana
+    # [reference] Allen County, IN keeps Eastern time (IANA America/Indiana/Indianapolis, EST
+    # standard). Indiana is split between Eastern and Central, so the state can't supply it (AQ-05).
+    air_met_timezone="America/Indiana/Indianapolis",
     # stormwater (the Atlas-14 corridor point = city centroid; cover scenario pending a site)
     design_lat=41.0891,  # [verified] city centroid = NOAA Atlas-14 point
     design_lon=-85.1439,
