@@ -289,6 +289,10 @@ class Settings(BaseSettings):
     # Per-site (SiteProfile seam → #1180): the representative upper-air station IGRA id, e.g.
     # "USM00072426" (Wilmington, OH / ILN — the region's NWS radiosonde). "" disables the pull.
     air_upperair_station: str = ""
+    # Per-site (SiteProfile seam): the met stations' civil IANA zone, e.g. "America/New_York".
+    # AERMET's GMT field is its STANDARD-time offset (AQ-05). "" = derive from the site's state
+    # where the state keeps one zone; a split state (Indiana) must pin it.
+    air_met_timezone: str = ""
     # USGS 3DEP/NED elevation — the AERMAP terrain input. The 3DEPElevation ImageServer's
     # exportImage returns a GeoTIFF DEM for a bbox (3DEP is the NED successor); rasterio samples
     # receptor/source elevations. Committed-fixture-GeoTIFF discipline (like gis/raster.py), NOT

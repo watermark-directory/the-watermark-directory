@@ -54,7 +54,9 @@ def aermet_cmd(
         None, "--year", help="Meteorological year (default: settings.air_met_year)."
     ),
     utc_offset: int = typer.Option(
-        None, "--utc-offset", help="AERMET GMT offset (hrs local→UTC); default solar-nominal."
+        None,
+        "--utc-offset",
+        help="AERMET GMT offset (hrs local standard time→UTC); default: the site zone's standard time.",
     ),
     out: str = typer.Option("", "--out", help="Output dir (default: <cache>/air/aermet)."),
     offline: bool = typer.Option(
@@ -86,6 +88,7 @@ def aermet_cmd(
             out_dir=out_dir,
             site_label=settings.site,
             utc_offset=utc_offset,
+            timezone=aermet.met_timezone(settings),
             allow_incomplete=allow_incomplete,
         )
     except aermet.InsufficientMetCoverageError as exc:
@@ -100,7 +103,7 @@ def aermet_cmd(
     quarters = " ".join(f"Q{q.quarter} {q.fraction:.1%}" for q in cov.quarters)
     console.print(
         f"surface recovery {cov.covered_hours}/{cov.hours} h ({cov.fraction:.1%}) · {quarters}"
-        f" · {inputs.n_soundings} soundings · GMT offset {inputs.utc_offset} (verify)"
+        f" · {inputs.n_soundings} soundings · GMT offset {inputs.utc_offset} ({inputs.utc_offset_basis})"
     )
     if inputs.coverage_override:
         console.print(

@@ -1291,6 +1291,10 @@ class SiteProfile(BaseModel):
     # knob — it centres on the profile's ``nasa_power_lat``/``lon`` + ``air_terrain_halfwidth_deg``.
     air_surface_station: str = ""  # NOAA ISD 'USAF-WBAN' surface station id
     air_upperair_station: str = ""  # NOAA IGRA v2 upper-air sounding station id
+    # The met stations' civil IANA zone (AQ-05) — AERMET's GMT field is its STANDARD-time offset.
+    # "" = derive from ``state`` where the whole state keeps one zone (Ohio); a site in a split
+    # state (Indiana) pins it. Validated against the tz database.
+    air_met_timezone: str = ""
 
     # --- Grid market (grid/market.py) ---------------------------------------------------
     lmp_usd_mwh: float  # zonal day-ahead LMP fallback (connector-sourced when lmp_pnode_id is set)
@@ -1390,6 +1394,19 @@ class SiteProfile(BaseModel):
         if len(keys) != len(set(keys)):
             raise ValueError(f"facility keys must be unique within a site; got {keys}")
         return self
+
+    @field_validator("air_met_timezone")
+    @classmethod
+    def _validate_met_timezone(cls, v: str) -> str:
+        """An IANA zone the tz database knows (AQ-05), or "" (derive from ``state``)."""
+        if v:
+            from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+            try:
+                ZoneInfo(v)
+            except (ZoneInfoNotFoundError, ValueError) as exc:
+                raise ValueError(f"air_met_timezone {v!r} is not an IANA time zone") from exc
+        return v
 
     @field_validator("summer_season_months", mode="before")
     @classmethod
@@ -1492,4 +1509,5 @@ PROFILE_SETTINGS_FIELDS: tuple[str, ...] = (
     "lsc_default_ga",
     "air_surface_station",
     "air_upperair_station",
+    "air_met_timezone",
 )

@@ -210,11 +210,49 @@ def test_igra_upperair_offline(air_settings: Settings) -> None:
 def test_igra_filter_year_drops_other_years() -> None:
     header_2022 = "#USM00072426 2022 01 01 00 0000    1 x        x         409780 -0851950"
     header_2023 = "#USM00072426 2023 06 15 12 1200    1 x        x         409780 -0851950"
-    level = "21 -9999 101300A  250A   15A   50   20    270    35"
+    level = "21 -9999 101300A  250A   15A   50    20   270    35"  # IGRA v2 column layout
     text = "\n".join([header_2022, level, header_2023, level])
     filtered = igra._filter_year(text, 2023)
     assert "2023" in filtered
     assert "2022" not in filtered
+
+
+# Verbatim records from NOAA's own file — USM00072426 (Wilmington, OH / ILN), first sounding of
+# access/data-y2d/USM00072426-data-beg2026.txt.zip, pulled 2026-12-09. Real level records are 52
+# characters (the 51-column layout + a trailing blank). The IGRA v2 readme
+# (doc/igra2-data-format.txt) places WSPD at columns 47-51, i.e. ``[46:51]`` 0-based.
+_REAL_IGRA = "\n".join(
+    [
+        "#USM00072426 2026 01 01 00 2301  348 ncdc-nws ncdc-gts  394214  -838217",
+        "21     0  97174B  323     7B  780    34   262    46 ",
+        "20     7  96580   374B    1B  699    48   269    70 ",
+        "20     9  96473   382B    0B  700    48   269    75 ",
+    ]
+)
+
+
+def test_igra_parses_real_noaa_records() -> None:
+    """The level parser against bytes NOAA served, not a hand-authored string (#2101).
+
+    AQ-06 proposed moving WSPD to ``[45:50]``; on real records that reads ``'    4'`` for a
+    4.6 m/s wind — every speed truncated to whole m/s and shown at a tenth of itself. This pins
+    the spec offsets to real data so that "fix" can't land.
+    """
+    ua = igra._parse(_REAL_IGRA, station="USM00072426", year=2026)
+    assert ua.latitude == pytest.approx(39.4214)
+    assert ua.longitude == pytest.approx(-83.8217)
+    (s0,) = ua.soundings
+    assert s0.time == "2026-01-01T00:00:00Z"
+    assert s0.release_time == "23:01"
+    assert s0.n_levels == 3  # no record is dropped by the width guard
+    lev = s0.levels[0]
+    assert lev.pressure_hpa == pytest.approx(971.74)
+    assert lev.height_m == 323
+    assert lev.temperature_c == pytest.approx(0.7)
+    assert lev.dewpoint_depression_c == pytest.approx(3.4)
+    assert lev.wind_dir_deg == 262
+    assert lev.wind_speed_ms == pytest.approx(4.6)
+    assert [lv.wind_speed_ms for lv in s0.levels] == pytest.approx([4.6, 7.0, 7.5])
 
 
 def test_igra_offline_unfetched_station_raises(air_settings: Settings) -> None:
@@ -440,9 +478,91 @@ def test_aermet_utc_offset_override(air_settings: Settings, tmp_path: Path) -> N
     surf = isd.fetch_surface(settings=air_settings)
     ua = igra.fetch_upperair(settings=air_settings)
     inputs = aermet.write_aermet_inputs(
-        surf, ua, out_dir=tmp_path, site_label="lima", utc_offset=5, allow_incomplete=True
+        surf,
+        ua,
+        out_dir=tmp_path,
+        site_label="lima",
+        utc_offset=4,
+        timezone="America/New_York",
+        allow_incomplete=True,
+    )
+    assert inputs.utc_offset == 4  # an explicit override beats the zone
+    assert inputs.utc_offset_basis == "explicit override"
+
+
+def test_aermet_offset_is_the_zones_standard_time_not_solar(
+    air_settings: Settings, tmp_path: Path
+) -> None:
+    """AQ-05 (#2100): KFWA at -85.195° is solar-nominal 6 (Central) but keeps EST (5)."""
+    surf = isd.fetch_surface(settings=air_settings)
+    ua = igra.fetch_upperair(settings=air_settings)
+    assert aermet._nominal_utc_offset(surf.longitude) == 6  # the old, wrong default
+    inputs = aermet.write_aermet_inputs(
+        surf,
+        ua,
+        out_dir=tmp_path,
+        site_label="fort-wayne",
+        timezone="America/Indiana/Indianapolis",
+        allow_incomplete=True,
     )
     assert inputs.utc_offset == 5
+    assert inputs.utc_offset_basis == "America/Indiana/Indianapolis standard time"
+    loc = [ln for ln in Path(inputs.runstream_path).read_text().splitlines() if "LOCATION" in ln]
+    assert loc and all(ln.split()[4] == "5" for ln in loc if not ln.startswith("**"))
+
+
+def test_aermet_without_a_zone_falls_back_to_solar_and_says_so(
+    air_settings: Settings, tmp_path: Path
+) -> None:
+    surf = isd.fetch_surface(settings=air_settings)
+    ua = igra.fetch_upperair(settings=air_settings)
+    inputs = aermet.write_aermet_inputs(
+        surf, ua, out_dir=tmp_path, site_label="x", allow_incomplete=True
+    )
+    assert inputs.utc_offset == 6
+    assert "VERIFY" in inputs.utc_offset_basis
+    assert "VERIFY" in Path(inputs.runstream_path).read_text()
+
+
+@pytest.mark.parametrize(
+    ("zone", "offset"),
+    [
+        ("America/New_York", 5),
+        ("America/Indiana/Indianapolis", 5),
+        ("America/Chicago", 6),
+        ("UTC", 0),
+    ],
+)
+def test_standard_utc_offset(zone: str, offset: int) -> None:
+    # Standard time, so a summer year-day can't leak DST into AERMET's GMT field.
+    assert aermet.standard_utc_offset(zone, 2023) == offset
+
+
+def test_standard_utc_offset_rejects_unknown_and_fractional_zones() -> None:
+    with pytest.raises(ValueError, match="unknown IANA"):
+        aermet.standard_utc_offset("Mars/Olympus_Mons", 2023)
+    with pytest.raises(ValueError, match="whole hour"):
+        aermet.standard_utc_offset("Asia/Kolkata", 2023)
+
+
+def test_every_registered_site_resolves_a_met_zone() -> None:
+    """Ohio sites inherit Eastern from the state; split-state Fort Wayne pins its own."""
+    from watermark.sites import SITES
+
+    zones = {slug: aermet.met_timezone(Settings(site=slug)) for slug in SITES}
+    assert None not in zones.values(), [s for s, z in zones.items() if z is None]
+    assert zones["fort-wayne"] == "America/Indiana/Indianapolis"
+    assert zones["lima"] == "America/New_York"
+
+
+def test_profile_rejects_a_bogus_met_zone() -> None:
+    from pydantic import ValidationError
+
+    from watermark.sites import get_profile
+
+    lima = get_profile("lima")
+    with pytest.raises(ValidationError, match="not an IANA time zone"):
+        type(lima).model_validate({**dict(lima), "air_met_timezone": "Mars/Olympus_Mons"})
 
 
 # --- AERMAP emitter ------------------------------------------------------------------
