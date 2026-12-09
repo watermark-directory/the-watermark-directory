@@ -264,7 +264,13 @@ def test_igra_offline_unfetched_station_raises(air_settings: Settings) -> None:
 
 
 def test_ned_terrain_offline(air_settings: Settings) -> None:
-    dom = ned.fetch_terrain(settings=air_settings)
+    # The committed fixture DEM is keyed to Lima's loop-centroid domain; pin that centre (the
+    # default anchor is now the facility, AQ-20 — covered by test_air_domain.py).
+    dom = ned.fetch_terrain(
+        center_lat=air_settings.nasa_power_lat,
+        center_lon=air_settings.nasa_power_lon,
+        settings=air_settings,
+    )
     assert dom.source == "fixture DEM (offline)"
     assert dom.epsg == 4326
     assert dom.width > 0 and dom.height > 0
@@ -591,7 +597,13 @@ def test_profile_rejects_a_bogus_met_zone() -> None:
 
 
 def test_aermap_build_offline(air_settings: Settings, tmp_path: Path) -> None:
-    outputs = aermap.build_aermap(out_dir=tmp_path, site_label="lima", settings=air_settings)
+    outputs = aermap.build_aermap(
+        out_dir=tmp_path,
+        site_label="lima",
+        center_lat=air_settings.nasa_power_lat,  # the fixture DEM's domain (see above)
+        center_lon=air_settings.nasa_power_lon,
+        settings=air_settings,
+    )
 
     assert outputs.n_points == 1
     assert outputs.utm_epsg == 32617  # Lima UTM 17N, profile-filled

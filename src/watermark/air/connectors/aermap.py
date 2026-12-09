@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import rasterio
 import yaml
 from pydantic import BaseModel, ConfigDict
 from pyproj import CRS, Transformer
@@ -34,6 +35,8 @@ class AermapOutputs(BaseModel):
     utm_epsg: int
     dem_path: str
     dem_source: str
+    center_basis: str  # facility_parcels / loop_centroid / explicit (AQ-20)
+    center_citation: str
     n_points: int
     elevations: list[PointElevation]
     control_path: str
@@ -53,7 +56,8 @@ def build_aermap(
     """Fetch the DEM, sample the points, and write the AERMAP inputs + elevation deliverable.
 
     ``points`` are ``(id, lat, lon)`` receptor/source locations; when omitted the DEM domain
-    centre is used (the full receptor grid is #1182). ``utm_epsg`` defaults to the site's
+    centre is used — the facility anchor (AQ-20), not the hydrology loop centroid (the full
+    receptor grid is #1182). ``utm_epsg`` defaults to the site's
     ``hydro_utm_epsg`` for the AERMAP UTM ``SO``/``RE`` records.
     """
     settings = settings or get_settings()
@@ -66,6 +70,37 @@ def build_aermap(
     )
 
 
+# Geographic CRSs AERMAP reads NED GeoTIFFs in and converts to UTM itself (it treats WGS84 and
+# NAD83 as equivalent). AERMAP User's Guide (EPA-454/B-24-008, v24142) §2.1: "standard NED data
+# are expected to be in geographic coordinates"; it does not support non-UTM projections.
+_AERMAP_GEOGRAPHIC_EPSG = frozenset({4326, 4269})
+
+
+class AermapDemUnsupportedError(ValueError):
+    """The staged DEM is one AERMAP cannot read, so no control file is written for it."""
+
+
+def _check_dem_readable(domain: TerrainDomain, utm_epsg: int) -> None:
+    """Refuse a DEM AERMAP can't consume (AQ-19), rather than emit a deck that only says so.
+
+    AERMAP reads NED GeoTIFFs that are geographic (WGS84/NAD83) or in the run's own UTM zone,
+    and only **uncompressed** ones (User's Guide §2.2: USGS-downloaded GeoTIFFs "cannot be read
+    directly by AERMAP due to the data compression method" until decompressed).
+    """
+    if domain.epsg not in _AERMAP_GEOGRAPHIC_EPSG and domain.epsg != utm_epsg:
+        raise AermapDemUnsupportedError(
+            f"DEM CRS EPSG:{domain.epsg} is neither geographic (WGS84/NAD83) nor the run's UTM "
+            f"zone EPSG:{utm_epsg}; AERMAP does not read other projections"
+        )
+    with rasterio.open(domain.dem_path) as dem:
+        compression = dem.compression
+    if compression is not None:
+        raise AermapDemUnsupportedError(
+            f"DEM {Path(domain.dem_path).name} is {compression.value}-compressed; AERMAP reads only "
+            "uncompressed GeoTIFFs — decompress it (e.g. gdal_translate -co COMPRESS=NONE) first"
+        )
+
+
 def write_aermap_inputs(
     domain: TerrainDomain,
     elevations: list[PointElevation],
@@ -74,7 +109,12 @@ def write_aermap_inputs(
     site_label: str,
     utm_epsg: int,
 ) -> AermapOutputs:
-    """Write ``aermap.inp`` + ``aermap-elevations.yaml`` for the sampled points."""
+    """Write ``aermap.inp`` + ``aermap-elevations.yaml`` for the sampled points.
+
+    Raises :class:`AermapDemUnsupportedError` — before writing anything — for a DEM AERMAP
+    can't read (a non-UTM projection, or a compressed GeoTIFF).
+    """
+    _check_dem_readable(domain, utm_epsg)
     out_dir.mkdir(parents=True, exist_ok=True)
     tf = Transformer.from_crs("EPSG:4326", f"EPSG:{utm_epsg}", always_xy=True) if utm_epsg else None
     xy = {
@@ -82,8 +122,10 @@ def write_aermap_inputs(
         for e in elevations
     }
 
-    # ANCHORXY ties one DEM point to the same point in the user (UTM) system; anchor the
-    # domain centre (reprojected once here so _control stays free of the transformer).
+    # ANCHORXY relates the USER coordinate system to UTM (not to the DEM's frame). Our SO/RE
+    # coordinates are already UTM, so the anchor is the identity — the documented usage when
+    # "Xauser and Xautm are identical" (User's Guide §3.2.7). Reprojected once here so _control
+    # stays free of the transformer.
     anchor = (
         tf.transform(domain.center_lon, domain.center_lat)
         if tf
@@ -105,6 +147,8 @@ def write_aermap_inputs(
         utm_epsg=utm_epsg,
         dem_path=domain.dem_path,
         dem_source=domain.source,
+        center_basis=domain.center_basis,
+        center_citation=domain.center_citation,
         n_points=len(elevations),
         elevations=elevations,
         control_path=str(control_path),
@@ -118,6 +162,12 @@ def _utm_zone(utm_epsg: int) -> tuple[str | None, int]:
         return None, 0
     zone = CRS.from_epsg(utm_epsg).utm_zone  # e.g. "17N" / "23S" / None
     return (zone, int(zone[:-1])) if zone else (None, 0)
+
+
+def _dem_frame(domain: TerrainDomain, utm_epsg: int) -> str:
+    if domain.epsg in _AERMAP_GEOGRAPHIC_EPSG:
+        return f"geographic (EPSG:{domain.epsg})"
+    return f"UTM (EPSG:{utm_epsg})"
 
 
 def _control(
@@ -138,16 +188,18 @@ def _control(
     lines = [
         "** AERMAP control file - generated by `watermark aermap` (#1179)",
         f"** Site: {site_label}   DEM: {dem_name} ({domain.source})",
-        f"** Coordinates are UTM zone {zone_label or '?'} (EPSG:{utm_epsg}); the DEM must be in /",
-        "** reprojected to this zone for the run. AERMAP recomputes elevations and the",
-        "** hill-height scale from the DEM (that is the #1178 binary's job).",
+        f"** Domain centre ({domain.center_basis}): {domain.center_citation}",
+        f"** SO/RE coordinates are UTM zone {zone_label or '?'} (EPSG:{utm_epsg}). The DEM is",
+        f"** {_dem_frame(domain, utm_epsg)}; AERMAP converts NED to UTM itself",
+        "** (User's Guide 2.1), so ANCHORXY is the UTM identity. NADA 0: WGS84/NAD83 are",
+        "** treated as equivalent, no NADCON shift files needed. AERMAP recomputes elevations",
+        "** and the hill-height scale from the DEM (that is the #1178 binary's job).",
         "**",
         "CO STARTING",
         f"CO TITLEONE  {site_label} terrain (NED/3DEP)",
         "CO DATATYPE  NED",
         f"CO DATAFILE  {dem_name}",
-        # ANCHORXY: DEM point (Xa Ya) tied to the same point in the user (UTM) system (Xu Yu);
-        # we anchor the domain centre to itself in UTM (identity) so DEM + receptors share one frame.
+        # ANCHORXY  Xauser Yauser  Xautm Yautm  Zone  NADA — user coords are UTM, so identity.
         f"CO ANCHORXY  {ax:.1f} {ay:.1f} {ax:.1f} {ay:.1f} {zone} 0",
         "CO RUNORNOT  RUN",
         "CO FINISHED",
@@ -181,6 +233,12 @@ def _elevation_doc(
             "subject": "AERMAP receptor/source terrain elevations",
             "site": site_label,
             "dem_source": domain.source,
+            "domain_center": {
+                "lat": domain.center_lat,
+                "lon": domain.center_lon,
+                "basis": domain.center_basis,
+                "citation": domain.center_citation,
+            },
             "dem_bbox_wgs84": list(domain.bbox),
             "dem_path": domain.dem_path,
             "utm_epsg": utm_epsg,

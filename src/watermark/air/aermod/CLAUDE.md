@@ -31,7 +31,15 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   (the #1180 seam).
 - **Parse the `PLOTFILE`, not `aermod.out`.** The plotfile is a stable columnar format
   (`X Y CONC ZELEV ZHILL ZFLAG AVE GRP NUM_HRS NET_ID`); `parse_plotfile` reads X/Y/conc and
-  skips `*`-comment lines. The human-oriented `aermod.out` is only mined for the version banner.
+  skips `*`-comment lines. The human-oriented `aermod.out` is mined for the version banner and
+  its **message summary** — the authoritative run verdict (AQ-24): a fatal error, or no summary at
+  all, means the plotfiles are not a result, whatever the exit code says.
+- **Screen against the standard's own periods.** `dispersion.naaqs_periods` derives each
+  pollutant's averaging periods from `naaqs.yaml` — the library default, CLI and export all use
+  it. A requested period with no standard is named in the caveats; a request with none at all
+  raises rather than reporting "no exceedance" (AQ-24).
+- **`ME PROFBASE` is the met station's elevation, not a stack base** (AQ-18). Until AERMET met
+  is wired (AQ-17) it is a `**`-labelled 0 m placeholder, and the screen's caveats say so.
 - **Met/terrain are #1179 (deferred).** The minimal run is **flat terrain + canned met**; the
   `ME` pathway just names the operator-supplied `.SFC`/`.PFL`. **Never commit a fabricated
   AERMET met file** — an unvalidatable invented input violates corpus discipline; the

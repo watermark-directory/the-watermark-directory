@@ -67,6 +67,9 @@ class ScreeningDeck:
     unit_rate_g_s: float  # one identical-fleet unit's rate (g/s)
     fleet_rate_g_s: float  # every modeled source summed (g/s)
     auxiliary_ids: list[str]  # source ids of the separately-rated units
+    # The met-profile base (``ME PROFBASE``) — the AERMET surface station's elevation, or None
+    # when no station is wired and the deck carries a placeholder (AQ-18).
+    profile_base_elev_m: float | None = None
 
 
 def array_positions(n: int, spacing_m: float) -> tuple[int, int, list[tuple[float, float]]]:
@@ -114,6 +117,7 @@ def build_screening_run(
     surface_file: str = "canned.sfc",
     profile_file: str = "canned.pfl",
     spacing_m: float = ARRAY_SPACING_M,
+    profile_base_elev_m: float | None = None,
     settings: Settings | None = None,
 ) -> ScreeningDeck | None:
     """Build the fleet screening deck for the active site — one ``POINT`` per permitted unit.
@@ -191,6 +195,7 @@ def build_screening_run(
         grid=grid,
         surface_file=surface_file,
         profile_file=profile_file,
+        profile_base_elev_m=profile_base_elev_m,
         plotfiles=plotfiles,
     )
     return ScreeningDeck(
@@ -202,6 +207,7 @@ def build_screening_run(
         unit_rate_g_s=sources[0].emission_g_s.value,
         fleet_rate_g_s=round(sum(s.emission_g_s.value for s in sources), 6),
         auxiliary_ids=aux_ids,
+        profile_base_elev_m=profile_base_elev_m,
     )
 
 
@@ -215,6 +221,7 @@ def build_screening_deck(
     grid_spacing_m: float = 100.0,
     surface_file: str = "canned.sfc",
     profile_file: str = "canned.pfl",
+    profile_base_elev_m: float | None = None,
     settings: Settings | None = None,
 ) -> tuple[str, dict[str, str]] | None:
     """``(inp_text, plotfiles)`` from :func:`build_screening_run` — the deck text alone."""
@@ -227,6 +234,7 @@ def build_screening_deck(
         grid_spacing_m=grid_spacing_m,
         surface_file=surface_file,
         profile_file=profile_file,
+        profile_base_elev_m=profile_base_elev_m,
         settings=settings,
     )
     return (built.inp_text, built.plotfiles) if built is not None else None

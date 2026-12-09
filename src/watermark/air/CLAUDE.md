@@ -109,8 +109,12 @@ backup fleet into runtime, what is the air burden — and does forced generation
   `--timezone`/`--utc-offset`. Only a direct `write_aermet_inputs` call with neither falls back
   to longitude/15 (wrong by an hour across most of Ohio), logged and marked VERIFY in the runstream. The IGRA level parser follows the v2 readme (WSPD cols 47-51 →
   `[46:51]`) and is pinned to verbatim NOAA records — don't "fix" it to `[45:50]` (#2101).
-  The terrain domain is the profile's centroid +
-  `air_terrain_halfwidth_deg`. The minimal run still defaults to flat terrain + canned met.
+  The terrain domain — and the published dispersion field — centre on
+  `air.domain.air_domain_center`: the facility's committed parcel centroid (`derived`), the
+  hydrology loop centroid only as a logged `assumption` substitution (AQ-20), +
+  `air_terrain_halfwidth_deg`. AERMAP reads geographic NED itself and `ANCHORXY` is the UTM
+  identity (User's Guide §3.2.7); `write_aermap_inputs` refuses a compressed or non-UTM-projected
+  DEM rather than staging one AERMAP can't read (AQ-19). The minimal run still defaults to flat terrain + canned met.
 - **Feeds / CLI / ledger** (**#1181**, wired): the bundle exports `air-scenarios` (Tier-0) +
   `air-dispersion` (Tier-1) feeds (`site/export.py`, contract 1.17.0, facility+permit-gated);
   `watermark air scenarios|calibrate|dispersion` (`cli/air.py`, alongside `aermet`/`aermap`)

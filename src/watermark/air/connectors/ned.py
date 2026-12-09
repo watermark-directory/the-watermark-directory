@@ -80,6 +80,10 @@ class TerrainDomain(BaseModel):
     # true export resolution even when the request was clamped by _MAX_PIXELS.
     dem_path: str
     source: str  # "fixture DEM (offline)" / "USGS 3DEP ImageServer" / "... (cached)"
+    # How the centre was chosen (AQ-20): the facility parcel centroid, the hydrology loop
+    # centroid substituted for a site without one, or an explicit caller-supplied point.
+    center_basis: str = "explicit"
+    center_citation: str = "caller-supplied centre"
 
 
 def _bbox(center_lat: float, center_lon: float, half: float) -> tuple[float, float, float, float]:
@@ -179,14 +183,23 @@ def fetch_terrain(
     halfwidth_deg: float | None = None,
     settings: Settings | None = None,
 ) -> TerrainDomain:
-    """Fetch (or replay) the AERMAP DEM over a square domain centred on the site.
+    """Fetch (or replay) the AERMAP DEM over a square domain centred on the facility.
 
-    The domain centre defaults to the site's ``nasa_power_lat/lon`` loop centroid (per-site,
-    profile-filled) and the half-width to ``settings.air_terrain_halfwidth_deg``.
+    The domain centre defaults to :func:`watermark.air.domain.air_domain_center` — the
+    facility's parcel centroid, falling back (logged) to the hydrology loop centroid (AQ-20) —
+    and the half-width to ``settings.air_terrain_halfwidth_deg``. A centre is both coordinates
+    or neither: half an override would be recorded as the facility's point while not being it.
     """
+    from watermark.air.domain import air_domain_center
+
+    if (center_lat is None) != (center_lon is None):
+        raise ValueError("give both center_lat and center_lon, or neither (the facility anchor)")
     settings = settings or get_settings()
-    center_lat = settings.nasa_power_lat if center_lat is None else center_lat
-    center_lon = settings.nasa_power_lon if center_lon is None else center_lon
+    basis, citation = "explicit", "caller-supplied centre"
+    if center_lat is None or center_lon is None:
+        anchor = air_domain_center(settings)
+        center_lat, center_lon = anchor.lat, anchor.lon
+        basis, citation = anchor.basis, anchor.citation
     half = settings.air_terrain_halfwidth_deg if halfwidth_deg is None else halfwidth_deg
     bbox = _bbox(center_lat, center_lon, half)
     key = cache_key({"bbox": [round(v, 6) for v in bbox], "cell": _CELLSIZE_DEG})
@@ -206,6 +219,8 @@ def fetch_terrain(
         cell_size_deg=cell,
         dem_path=str(path),
         source=source,
+        center_basis=basis,
+        center_citation=citation,
     )
 
 
