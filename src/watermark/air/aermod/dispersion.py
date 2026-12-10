@@ -188,8 +188,9 @@ def _met_caveat(deck: ScreeningDeck) -> str:
     met = deck.met_stations
     if met is None:
         return (
-            "Met is a canned placeholder pair: no AERMET station record is committed for this "
-            "site, so SURFDATA/UAIRDATA carry 00000 and nothing ties the met to the facility."
+            f"Met station unknown: no station record describes {deck.surface_file} / "
+            f"{deck.profile_file}, so SURFDATA/UAIRDATA carry 00000 and nothing here ties that "
+            "met to the facility or says where it was observed."
         )
     s, u = met.surface, met.upperair
     return (
@@ -259,6 +260,7 @@ def run_dispersion(
     met_files: dict[str, str] | None = None,
     surface_file: str | None = None,
     profile_file: str | None = None,
+    profile_base_elev_m: float | None = None,
     grid_half_extent_m: float = 2500.0,
     grid_spacing_m: float = 100.0,
     event: CapturedDispatchEvent | None = None,
@@ -271,6 +273,10 @@ def run_dispersion(
     the result carries ``available=False`` and empty ``screens`` — the deck is real, the run
     isn't fabricated. ``met_files`` overrides the ``{surface_file, profile_file}`` contents; if
     omitted, the run is attempted with no met payload (which the absent binary short-circuits).
+
+    Met file names default to the site's committed station record (``<site>.sfc``/``.pfl``,
+    with its station ids, year and ``PROFBASE``). Naming your own files opts out of the record:
+    pass ``profile_base_elev_m`` for their station, or the deck carries a labelled placeholder.
 
     ``averaging_periods`` defaults to the pollutant's NAAQS periods (:func:`naaqs_periods`). A
     requested period with no standard for the pollutant is not a screen — it is recorded in the
@@ -296,6 +302,7 @@ def run_dispersion(
         grid_spacing_m=grid_spacing_m,
         surface_file=surface_file,
         profile_file=profile_file,
+        profile_base_elev_m=profile_base_elev_m,
         settings=settings,
     )
     if deck is None:

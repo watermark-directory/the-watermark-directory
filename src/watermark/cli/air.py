@@ -96,7 +96,9 @@ def aermet_cmd(
         "", "--upperair-station", help="IGRA upper-air station id (default: settings/profile)."
     ),
     year: int = typer.Option(
-        None, "--year", help="Meteorological year (default: settings.air_met_year)."
+        None,
+        "--year",
+        help="Meteorological year (default: the site's station record's, else settings.air_met_year).",
     ),
     utc_offset: int = typer.Option(
         None,
@@ -127,8 +129,19 @@ def aermet_cmd(
     """
     from watermark.air.connectors import aermet, igra, isd
     from watermark.air.connectors.stations import igra_station
+    from watermark.air.met_stations import load_met_station_record
 
     settings = _air_settings(offline)
+    # One met year: the deck describes the station record's year, so stage that one too.
+    record = load_met_station_record(settings)
+    if year is None:
+        year = record.year if record is not None else settings.air_met_year
+    elif record is not None and year != record.year:
+        console.print(
+            f"[yellow]warning:[/] staging {year}, but the AERMOD deck describes {record.year} "
+            f"(the station record's year). Re-run `watermark air stations --year {year}` "
+            "before running this met through the deck."
+        )
     zone: str | None = None
     if utc_offset is None:
         # The site's zone holds for the site's stations only; an override must name its own.

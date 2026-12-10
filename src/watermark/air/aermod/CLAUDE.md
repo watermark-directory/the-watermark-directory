@@ -42,9 +42,13 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   committed `data/reference/air/<site>/met-stations.yaml`, the deck names that record's
   stations (`SURFDATA` WBAN / `UAIRDATA` WMO — the same ids the AERMET runstream writes, which
   AERMOD compares to the `.sfc` header), its year, `PROFBASE` = the surface station's elevation
-  (never a stack base), and METPREP's `<site>.sfc` / `<site>.pfl`. Explicit arguments win.
-  Without a record it keeps `canned.*` + `00000` and a `**`-labelled 0 m `PROFBASE`, and the
-  caveats say so.
+  (never a stack base), and METPREP's `<site>.sfc` / `<site>.pfl`. **Naming your own met files
+  opts out of the record** — they may come from any station, so the deck stamps them with no
+  site ids, year or `PROFBASE` (pass `profile_base_elev_m` for theirs). Without a record it keeps
+  `canned.*` + `00000` and a `**`-labelled 0 m `PROFBASE`, and the caveats call the station
+  unknown. `watermark air aermet` stages the record's year by default and warns on a different
+  `--year`. Station selection passes a candidate over only for a measured shortfall or an HTTP
+  404; an outage propagates and leaves the committed record alone.
 - **Terrain is still FLAT** — the AERMAP half of AQ-17 (#2112) is open: AERMAP has to process
   the screening grid itself before `TERRAIN ELEV` can follow. **Never commit a fabricated
   AERMET met file** — an unvalidatable invented input violates corpus discipline; the

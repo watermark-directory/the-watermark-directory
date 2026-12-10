@@ -331,7 +331,11 @@ def test_run_degrades_on_timeout(monkeypatch: pytest.MonkeyPatch, air_settings: 
 )
 def test_end_to_end_screening_run() -> None:  # pragma: no cover - needs the vendored binary
     settings = Settings(data_dir=REPO_ROOT / "data")
-    built = build_screening_deck(pollutant="NOx", settings=settings)
+    # Name the staged files: by default the deck asks for the site's own METPREP output
+    # (lima.sfc / lima.pfl, AQ-17), not the canned pair this test stages.
+    built = build_screening_deck(
+        pollutant="NOx", surface_file="canned.sfc", profile_file="canned.pfl", settings=settings
+    )
     assert built is not None
     inp_text, plotfiles = built
     met_dir = REPO_ROOT / "tests" / "fixtures" / "air" / "aermod"

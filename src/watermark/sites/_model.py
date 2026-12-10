@@ -1289,8 +1289,9 @@ class SiteProfile(BaseModel):
     # refuses cleanly rather than fabricating a station. A site with a genset fleet MUST pin both
     # (a test holds it to that), copied from its committed derivation,
     # ``data/reference/air/<slug>/met-stations.yaml`` (`watermark air stations`, AQ-16). The AERMAP
-    # terrain domain needs no separate knob — it centres on the facility parcel centroid
-    # (``watermark.air.domain.air_domain_center``) + ``air_terrain_halfwidth_deg``.
+    # terrain domain needs no separate knob — it centres on ``watermark.air.domain.air_domain_center``
+    # (the facility parcel centroid; with no committed parcel geometry, the hydrology loop centroid
+    # as a logged, recorded substitution — not the facility) + ``air_terrain_halfwidth_deg``.
     air_surface_station: str = ""  # NOAA ISD 'USAF-WBAN' surface station id
     air_upperair_station: str = ""  # NOAA IGRA v2 upper-air sounding station id
     # The met stations' civil IANA zone (AQ-05) — AERMET's GMT field is its STANDARD-time offset.

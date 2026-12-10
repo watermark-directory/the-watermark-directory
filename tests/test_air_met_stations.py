@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
 
+import httpx
 import pytest
 import yaml
 
@@ -112,10 +113,17 @@ class _Upper:
 def _sfc(table: dict[str, _Surface]):  # type: ignore[no-untyped-def]
     def fetch(sid: str, _year: int) -> isd.SurfaceSeries:
         if sid not in table:
-            raise FileNotFoundError(sid)
+            raise _http(404, sid)
         return cast(isd.SurfaceSeries, table[sid])
 
     return fetch
+
+
+def _http(status: int, sid: str) -> httpx.HTTPStatusError:
+    req = httpx.Request("GET", f"https://example.invalid/{sid}")
+    return httpx.HTTPStatusError(
+        str(status), request=req, response=httpx.Response(status, request=req)
+    )
 
 
 def _ua(n: int):  # type: ignore[no-untyped-def]
@@ -149,6 +157,31 @@ def test_a_nearer_station_below_the_floor_is_passed_over_with_its_reason() -> No
     assert skipped.station_id == "724298-04850" and "70.0%" in skipped.reason
     # The 1955-ended Findlay station in the fixture is never a candidate at all.
     assert all(p.station_id != "999999-14825" for p in rec.passed_over)
+
+
+def test_a_404_passes_a_station_over_but_an_outage_propagates() -> None:
+    # A confirmed absence is a reason; a 5xx or a timeout says nothing about the station, and
+    # skipping past it would commit a farther station as "the nearest qualifying" one.
+    good = {"725366-14825": _Surface(0.997, True, 247.0)}
+    rec = select_met_stations(
+        settings=_settings(), fetch_surface=_sfc(good), fetch_upperair=_ua(744)
+    )
+    assert rec.surface.icao == "KFDY"
+    assert any(p.station_id == "724298-04850" and "HTTP 404" in p.reason for p in rec.passed_over)
+
+    def outage(sid: str, year: int) -> isd.SurfaceSeries:
+        if sid == "724298-04850":
+            raise _http(503, sid)
+        return _sfc(good)(sid, year)
+
+    with pytest.raises(httpx.HTTPStatusError):
+        select_met_stations(settings=_settings(), fetch_surface=outage, fetch_upperair=_ua(744))
+
+    def timeout(sid: str, year: int) -> isd.SurfaceSeries:
+        raise httpx.ReadTimeout("slow")
+
+    with pytest.raises(httpx.ReadTimeout):
+        select_met_stations(settings=_settings(), fetch_surface=timeout, fetch_upperair=_ua(744))
 
 
 def test_no_qualifying_station_is_a_lookup_error_not_a_guess() -> None:
@@ -265,7 +298,17 @@ def test_the_deck_names_the_sites_stations_year_and_profbase() -> None:
     assert aermet.aermet_upperair_id(rec.upperair.station_id) == rec.upperair.wmo
 
 
-def test_explicit_met_arguments_still_win() -> None:
+def test_caller_named_met_files_do_not_inherit_the_sites_record() -> None:
+    # A file the caller names may come from any station: the deck must not stamp it with
+    # Lima's WBAN / WMO / year / PROFBASE.
+    deck = build_screening_run(
+        pollutant="NOx", surface_file="other.sfc", profile_file="other.pfl", settings=_settings()
+    )
+    assert deck is not None and deck.met_stations is None
+    me = deck.inp_text[deck.inp_text.index("ME STARTING") : deck.inp_text.index("ME FINISHED")]
+    assert "ME SURFFILE  other.sfc" in me and "ME PROFFILE  other.pfl" in me
+    assert "04850" not in me and "72426" not in me and "297 METERS" not in me
+    # ...unless the caller states the elevation of their own station.
     deck = build_screening_run(
         pollutant="NOx",
         surface_file="other.sfc",
@@ -273,8 +316,16 @@ def test_explicit_met_arguments_still_win() -> None:
         profile_base_elev_m=250.0,
         settings=_settings(),
     )
-    assert deck is not None
-    assert "ME SURFFILE  other.sfc" in deck.inp_text and "ME PROFBASE  250 METERS" in deck.inp_text
+    assert deck is not None and "ME PROFBASE  250 METERS" in deck.inp_text
+
+
+def test_unrecorded_met_files_are_called_unknown_not_canned() -> None:
+    res = d.run_dispersion(
+        pollutant="NOx", surface_file="mine.sfc", profile_file="mine.pfl", settings=_settings()
+    )
+    assert res is not None
+    (met,) = [c for c in res.caveats if c.startswith("Met station unknown")]
+    assert "mine.sfc" in met and "canned" not in met
 
 
 def test_the_met_caveat_names_the_stations_and_leaves_representativeness_open() -> None:

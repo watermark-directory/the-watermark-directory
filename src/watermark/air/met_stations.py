@@ -26,6 +26,7 @@ import math
 from collections.abc import Callable
 from pathlib import Path
 
+import httpx
 import yaml
 from pydantic import BaseModel, ConfigDict
 
@@ -127,6 +128,13 @@ def _upperair_candidates(
     return sorted(ranked, key=lambda t: (t[0], t[1].station_id))
 
 
+def _confirmed_absent(exc: httpx.HTTPStatusError) -> bool:
+    """Only a 404 says the station has no file. A timeout, a 5xx or an offline fixture miss says
+    nothing about the station, so it propagates — a selection that skipped past it would commit
+    a farther station as "the nearest qualifying" one without ever evaluating the nearer."""
+    return exc.response.status_code == 404
+
+
 SurfaceFetch = Callable[[str, int], "isd.SurfaceSeries"]
 UpperAirFetch = Callable[[str, int], "igra.SoundingSeries"]
 
@@ -142,7 +150,8 @@ def select_met_stations(
     """Derive the active site's surface + upper-air stations for ``year`` (default the met year).
 
     Tries up to ``max_candidates`` stations of each kind, nearest first; raises ``LookupError``
-    when none qualifies, naming what was tried. ``fetch_surface`` / ``fetch_upperair`` default to
+    when none qualifies, naming what was tried. A station is passed over only for a measured
+    shortfall or a confirmed (HTTP 404) absence; any other fetch failure propagates. ``fetch_surface`` / ``fetch_upperair`` default to
     the ISD / IGRA connectors (injectable for tests).
     """
     settings = settings or get_settings()
@@ -165,12 +174,14 @@ def select_met_stations(
     ]:
         try:
             series = get_sfc(st.station_id, year)
-        except Exception as exc:  # a missing year file is a reason to pass over, not to stop
+        except httpx.HTTPStatusError as exc:
+            if not _confirmed_absent(exc):
+                raise  # a 5xx is not evidence about the station: keep the committed record
             passed.append(
                 PassedOver(
                     station_id=st.station_id,
                     distance_km=round(dist, 1),
-                    reason=f"no {year} ISD record ({type(exc).__name__})",
+                    reason=f"no {year} ISD record (HTTP 404)",
                 )
             )
             continue
@@ -210,12 +221,14 @@ def select_met_stations(
     )[:max_candidates]:
         try:
             n = len(get_ua(ua.station_id, year).soundings)
-        except Exception as exc:
+        except httpx.HTTPStatusError as exc:
+            if not _confirmed_absent(exc):
+                raise
             passed.append(
                 PassedOver(
                     station_id=ua.station_id,
                     distance_km=round(dist, 1),
-                    reason=f"no {year} IGRA record ({type(exc).__name__})",
+                    reason="no IGRA record (HTTP 404)",
                 )
             )
             continue

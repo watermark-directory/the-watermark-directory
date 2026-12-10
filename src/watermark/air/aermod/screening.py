@@ -133,11 +133,13 @@ def build_screening_run(
     (:mod:`watermark.air.scenario`): the profile's identical fleet plus every unit the permit
     rates separately, each at its own rate.
 
-    Met (AQ-17): with a committed station record
-    (:func:`watermark.air.met_stations.load_met_station_record`) the ``ME`` pathway names that
+    Met (AQ-17): when the caller supplies **no** met file names and a station record is committed
+    (:func:`watermark.air.met_stations.load_met_station_record`), the ``ME`` pathway names that
     record's stations (WBAN / WMO), year and surface-station elevation (``PROFBASE``), and the
-    files AERMET's METPREP writes for the site (``<site>.sfc`` / ``<site>.pfl``). Explicit
-    arguments win; with no record the deck keeps the canned-met placeholders.
+    files AERMET's METPREP writes for the site (``<site>.sfc`` / ``<site>.pfl``). Caller-supplied
+    files are not described by the record, so the deck claims nothing about their station:
+    placeholder ids, and ``PROFBASE`` only from an explicit ``profile_base_elev_m``. With no
+    record the deck keeps the canned-met placeholders.
     """
     settings = settings or get_settings()
     campus = active_profile(settings).campus
@@ -201,7 +203,8 @@ def build_screening_run(
     )
     grid = ReceptorGrid.centered(half_extent_m=grid_half_extent_m, spacing_m=grid_spacing_m)
     plotfiles: dict[str, str] = {str(ave): f"{ave.lower()}.plt" for ave in averaging_periods}
-    met = load_met_station_record(settings)
+    caller_files = surface_file is not None or profile_file is not None
+    met = None if caller_files else load_met_station_record(settings)
     stem = settings.site if met is not None else "canned"
     surface_file = surface_file or f"{stem}.sfc"
     profile_file = profile_file or f"{stem}.pfl"
