@@ -58,8 +58,17 @@ both; what reaches the deck so far:
   surface station's elevation) and METPREP's `<site>.sfc` / `<site>.pfl`. The `.sfc`/`.pfl`
   themselves are AERMET output the modeller produces: METPREP needs land-use surface
   characteristics that are not modeled here.
-- **Terrain is still flat** (`MODELOPT ... FLAT`): AERMAP output does not yet feed the deck
-  (#2112).
+- **Terrain follows AERMAP's output** (AQ-17). `watermark air aermap --screening` stages an
+  AERMAP run over the screening deck's own receptors (grid and fenceline) and sources. The deck's
+  frame is true-north metres about the facility, and UTM grid north is about 2° off that at
+  Lima, so each point is reprojected to UTM individually rather than shifted by one
+  `ANCHORXY` offset; `aermap-points.yaml` records both coordinates. After the AERMAP binary runs
+  there, `watermark air dispersion --terrain-dir <dir>` reads its `aermap_receptors.rou` and
+  `aermap_sources.src` back by those coordinates and builds the deck with `MODELOPT ... ELEV`:
+  `RE ELEVUNIT METERS`, then `RE DISCCART x y zelev zhill` for every receptor, and each source's
+  base elevation. Every receptor and source must have an AERMAP value, or the run is refused: the
+  hill-height scale is AERMAP's to compute, and nothing is filled in. Without a terrain directory
+  the deck stays `FLAT`, which is what the published bundle models.
 - We do **not** commit a fabricated `.SFC`/`.PFL` — a met file we can't validate against a
   real engine would be an invented input, which the corpus discipline forbids. The
   end-to-end test skips until a validated canned pair (or the #1179 connector) exists.

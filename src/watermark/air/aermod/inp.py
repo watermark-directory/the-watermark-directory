@@ -199,13 +199,30 @@ def source_pathway(sources: list[AermodSource]) -> str:
 
 
 def receptor_pathway(
-    grid: ReceptorGrid, *, discrete: list[tuple[float, float]] | None = None
+    grid: ReceptorGrid,
+    *,
+    discrete: list[tuple[float, float]] | None = None,
+    elevated: list[tuple[float, float, float, float]] | None = None,
 ) -> str:
     """The ``RE`` (receptor) pathway: a uniform ``GRIDCART`` network plus discrete receptors.
 
     ``discrete`` adds one ``RE DISCCART x y`` per point — the fenceline receptors (AQ-08), which
     sit between grid nodes where a low-release-height peak usually falls.
+
+    ``elevated`` replaces both with AERMAP's own receptor records, ``(x, y, zelev, zhill)`` in the
+    deck frame (AQ-17): every grid node and fenceline point as ``RE DISCCART x y zelev zhill``,
+    after ``RE ELEVUNIT METERS`` (AERMAP's unit, which must open the pathway). The grid's nodes are
+    the same points either way, so the plotfiles and the published field line up unchanged.
     """
+    if elevated is not None:
+        return "\n".join(
+            [
+                "RE STARTING",
+                "RE ELEVUNIT METERS",
+                *(f"RE DISCCART  {x:g} {y:g} {z:g} {h:g}" for x, y, z, h in elevated),
+                "RE FINISHED",
+            ]
+        )
     lines = [
         "RE STARTING",
         f"RE GRIDCART {grid.net_id} STA",
@@ -308,6 +325,7 @@ def build_aermod_inp(
     profile_base_elev_m: float | None = None,
     plotfiles: dict[str, str] | None = None,
     discrete_receptors: list[tuple[float, float]] | None = None,
+    elevated_receptors: list[tuple[float, float, float, float]] | None = None,
 ) -> str:
     """Assemble a complete ``aermod.inp`` deck from typed inputs.
 
@@ -322,7 +340,7 @@ def build_aermod_inp(
                 "",
                 source_pathway(sources),
                 "",
-                receptor_pathway(grid, discrete=discrete_receptors),
+                receptor_pathway(grid, discrete=discrete_receptors, elevated=elevated_receptors),
                 "",
                 meteorology_pathway(
                     surface_file=surface_file,

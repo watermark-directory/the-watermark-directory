@@ -82,6 +82,16 @@ def _to_local_m(anchor: AirDomainCenter) -> object:
     return fn
 
 
+def local_m_to_lonlat(anchor: AirDomainCenter, x_m: float, y_m: float) -> tuple[float, float]:
+    """The deck frame back to ``(lon, lat)`` — the exact inverse of :func:`_to_local_m`.
+
+    The deck's metres are true-north-aligned offsets from the anchor, not UTM: a point bound for
+    AERMAP goes through this and then a real UTM projection, never a translation (AQ-17).
+    """
+    m_per_deg_lon = M_PER_DEG_LAT * math.cos(math.radians(anchor.lat))
+    return (anchor.lon + x_m / m_per_deg_lon, anchor.lat + y_m / M_PER_DEG_LAT)
+
+
 def _polygons(geom: BaseGeometry) -> list[Polygon]:
     if isinstance(geom, Polygon):
         return [geom]

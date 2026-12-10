@@ -151,7 +151,9 @@ backup fleet into runtime, what is the air burden — and does forced generation
   hydrology loop centroid only as a logged `assumption` substitution (AQ-20), +
   `air_terrain_halfwidth_deg`. AERMAP reads geographic NED itself and `ANCHORXY` is the UTM
   identity (User's Guide §3.2.7); `write_aermap_inputs` refuses a compressed or non-UTM-projected
-  DEM rather than staging one AERMAP can't read (AQ-19). The minimal run still defaults to flat terrain + canned met.
+  DEM rather than staging one AERMAP can't read (AQ-19). `watermark air aermap --screening` stages the screening deck's own receptors and sources for
+  AERMAP, and `air dispersion --terrain-dir` models ELEV terrain from the binary's output (AQ-17;
+  see `aermod/CLAUDE.md`). Without one the run is flat terrain + the committed or canned met.
 - **Feeds / CLI / ledger** (**#1181**, wired): the bundle exports `air-scenarios` (Tier-0) +
   `air-dispersion` (Tier-1) feeds (`site/export.py`, contract 1.17.0, facility+permit-gated);
   `watermark air scenarios|calibrate|dispersion` (`cli/air.py`, alongside `aermet`/`aermap`)

@@ -173,7 +173,8 @@ class AermodControl(BaseModel):
     """The AERMOD control pathway: pollutant, averaging periods, terrain, title.
 
     ``terrain="FLAT"`` is the minimal screening assumption (the acceptance case); ``"ELEV"``
-    needs AERMAP-processed receptor elevations (#1179, deferred). ``regulatory_default``
+    needs AERMAP-processed receptor elevations and hill-height scales for every receptor
+    (:mod:`watermark.air.aermod.terrain`, AQ-17). ``regulatory_default``
     emits ``MODELOPT DFAULT`` (the EPA regulatory option set).
     """
 

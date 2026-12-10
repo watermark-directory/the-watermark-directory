@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from watermark.air.aermod.ambient import AmbientBoundary, ambient_boundary
 from watermark.air.aermod.inp import (
@@ -34,6 +35,7 @@ from watermark.air.aermod.model import (
     ReceptorGrid,
 )
 from watermark.air.aermod.naaqs import naaqs_for, naaqs_ranks
+from watermark.air.aermod.terrain import ScreeningTerrain, deck_receptors, load_screening_terrain
 from watermark.air.emissions import expand_unit_ids, load_emission_factors
 from watermark.air.met_stations import MetStationRecord, load_met_station_record
 from watermark.air.model import AuxiliaryUnits, FactorBasis, LoadRegime, Pollutant
@@ -91,6 +93,8 @@ class ScreeningDeck:
     # Per requested period with a standard: how many years its form averages over (3 for most,
     # 1 for CO and annual NO2) — what one modeled met year stands in for.
     years_averaged: dict[str, int] = field(default_factory=dict)
+    # AERMAP's elevations for every receptor and source (AQ-17); ``None`` = flat terrain.
+    terrain: ScreeningTerrain | None = None
 
 
 def array_positions(n: int, spacing_m: float) -> tuple[int, int, list[tuple[float, float]]]:
@@ -141,6 +145,7 @@ def build_screening_run(
     profile_base_elev_m: float | None = None,
     no2_conversion: No2Conversion = "ARM2",
     ambient: bool = True,
+    terrain_dir: Path | None = None,
     settings: Settings | None = None,
 ) -> ScreeningDeck | None:
     """Build the fleet screening deck for the active site — one ``POINT`` per permitted unit.
@@ -166,6 +171,13 @@ def build_screening_run(
     files are not described by the record, so the deck claims nothing about their station:
     placeholder ids, and ``PROFBASE`` only from an explicit ``profile_base_elev_m``. With no
     record the deck keeps the canned-met placeholders.
+
+    Terrain (AQ-17): ``terrain_dir`` names a directory staged by
+    :func:`watermark.air.aermod.terrain.stage_screening_aermap` that the AERMAP binary has run
+    in. Its elevations and hill-height scales set ``MODELOPT ELEV``, every receptor's
+    ``zelev``/``zhill`` and every source's base elevation. Without it the deck is FLAT. A
+    directory that does not cover this deck raises
+    :class:`~watermark.air.aermod.terrain.TerrainMismatchError` rather than half-applying.
     """
     settings = settings or get_settings()
     campus = active_profile(settings).campus
@@ -225,7 +237,7 @@ def build_screening_run(
         ),
         pollutant=pollutant,
         averaging_periods=averaging_periods,
-        terrain="FLAT",
+        terrain="FLAT" if terrain_dir is None else "ELEV",
         # Only the requested periods: an ANNUAL-only deck asks for no 1-hr rank.
         ranks={
             a: r
@@ -237,6 +249,13 @@ def build_screening_run(
     grid = ReceptorGrid.centered(half_extent_m=grid_half_extent_m, spacing_m=grid_spacing_m)
     found = ambient_boundary(settings) if ambient else None
     boundary, fenceline = found if found is not None else (None, [])
+    terrain: ScreeningTerrain | None = None
+    elevated: list[tuple[float, float, float, float]] | None = None
+    if terrain_dir is not None:
+        receptors = deck_receptors(grid, fenceline)
+        terrain = load_screening_terrain(terrain_dir, receptors=receptors, sources=sources)
+        elevated = [(x, y, *terrain.receptors[(x, y)]) for x, y in receptors]
+        sources = [s.model_copy(update={"base_elev_m": terrain.sources[s.src_id]}) for s in sources]
     plotfiles: dict[str, str] = {str(ave): f"{ave.lower()}.plt" for ave in averaging_periods}
     caller_files = surface_file is not None or profile_file is not None
     met = None if caller_files else load_met_station_record(settings)
@@ -258,6 +277,7 @@ def build_screening_run(
         upper_air_station_id=met.upperair.wmo if met is not None else "00000",
         data_year=met.year if met is not None else 2020,
         discrete_receptors=fenceline,
+        elevated_receptors=elevated,
     )
     return ScreeningDeck(
         inp_text=inp_text,
@@ -282,6 +302,7 @@ def build_screening_run(
             for a in averaging_periods
             if (std := naaqs_for(pollutant, str(a), settings=settings)) is not None
         },
+        terrain=terrain,
     )
 
 
