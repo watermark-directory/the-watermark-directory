@@ -19,6 +19,10 @@ reviews:
     - "!data/cache/**"
     - "!.astro/**"
     - "!web/dist/**"
+    # Committed site bundles are `watermark export --committed` output, regenerated wholesale
+    # (a new catalog entry rewrites all 37). Review the exporter, not its JSON; the hand-written
+    # web/sites/README.md stays in review.
+    - "!web/sites/*/**"
 
   auto_review:
     enabled: true
