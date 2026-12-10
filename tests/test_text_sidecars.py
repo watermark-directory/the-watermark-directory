@@ -102,6 +102,61 @@ def test_the_trees_own_metadata_is_not_a_sidecar(docs: Path) -> None:
         assert sidecar_source_rel(rel, docs) is None  # ...but transcribes nothing
 
 
+def _record(documents: Path, collection: str, rels: list[str]) -> None:
+    """A committed ``vault.yaml`` naming *rels* (``documents``-relative) — the bytes absent."""
+    path = documents / collection / "vault.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    artifacts = [
+        {
+            "rel": f"{documents.name}/{rel}",
+            "sha256": f"{i:064x}",
+            "bytes": 1,
+            "media_type": "application/msword",
+            "redistributable": True,
+        }
+        for i, rel in enumerate(rels)
+    ]
+    meta = {
+        "collection": f"{documents.name}/{collection}",
+        "policy": "x",
+        "generated_at": "2026-12-10T00:00:00+00:00",
+        "generated_by": "test",
+        "counts": {"artifacts": len(rels), "bytes": len(rels), "distinct_addresses": len(rels)},
+    }
+    path.write_text(yaml.safe_dump({"meta": meta, "artifacts": artifacts}), encoding="utf-8")
+
+
+def test_an_un_hydrated_source_still_makes_its_sibling_a_sidecar_tree(tmp_path: Path) -> None:
+    """#2147: the source directory may exist only in the vault record, never on disk.
+
+    Lima's ``meetings/`` is entirely vaulted, so an un-hydrated checkout has no such directory
+    and a disk-only test read ``meetings-text/`` as an as-received folder — its 11 sidecars then
+    entered the public document feed on that checkout and nowhere else.
+    """
+    root = tmp_path / "documents"
+    _record(root, "lima", ["lima/meetings/2023.01.11 Agenda.doc"])
+    tree = root / "lima" / "meetings-text"
+    tree.mkdir(parents=True)
+    (tree / "2023.01.11 Agenda.doc.txt").write_text("agenda", encoding="utf-8")
+    assert not (root / "lima" / "meetings").exists()
+
+    rel = "lima/meetings-text/2023.01.11 Agenda.doc.txt"
+    assert in_sidecar_tree(rel, root)
+    assert sidecar_source_rel(rel, root) == PurePosixPath("lima/meetings/2023.01.11 Agenda.doc")
+
+
+def test_a_record_for_an_unrelated_directory_does_not_make_a_text_folder_a_tree(
+    tmp_path: Path,
+) -> None:
+    # The record answers "does the source directory exist", nothing looser: a vaulted
+    # `legal/other/` says nothing about an as-received `legal/exhibit-text/`.
+    root = tmp_path / "documents"
+    _record(root, "legal", ["legal/other/x.pdf"])
+    (root / "legal" / "exhibit-text").mkdir(parents=True)
+    (root / "legal" / "exhibit-text" / "note.txt").write_text("body", encoding="utf-8")
+    assert not in_sidecar_tree("legal/exhibit-text/note.txt", root)
+
+
 def test_a_sidecar_whose_source_vanished_resolves_to_nothing(docs: Path) -> None:
     tree = docs / f"{PROD}-text" / "14"
     tree.mkdir(parents=True)

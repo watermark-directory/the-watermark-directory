@@ -17,7 +17,8 @@ named with a ``-text`` suffix, mirroring the source layout one-for-one::
 The sidecar keeps the source's **full** as-received name, extension included, so the pairing is
 unambiguous even where two files differ only by extension, and survives the corpus' upper-case
 extensions. The convention is self-describing: a directory under ``data/documents/`` whose name
-ends in ``-text`` and whose de-suffixed sibling exists **is** a sidecar tree, which is how
+ends in ``-text`` and whose de-suffixed sibling exists — on disk, or in the committed vault
+record when the checkout is un-hydrated (#2147) — **is** a sidecar tree, which is how
 :func:`sidecar_source_rel` lets the readers attribute a sidecar's text back to the record it came
 from — a citation names the ``.DOC``, never the derived ``.txt``.
 
@@ -40,6 +41,7 @@ pointer stub.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import re
 import shutil
@@ -113,9 +115,54 @@ def _tree_split(
         if not part.endswith(SIDECAR_DIR_SUFFIX) or part == SIDECAR_DIR_SUFFIX:
             continue
         source_root = PurePosixPath(*rel.parts[:i], part[: -len(SIDECAR_DIR_SUFFIX)])
-        if (documents_dir / source_root).is_dir():
+        if (documents_dir / source_root).is_dir() or source_root in _recorded_dirs(documents_dir):
             return (source_root, PurePosixPath(*rel.parts[i + 1 :]))
     return None
+
+
+def _recorded(documents_dir: Path) -> tuple[frozenset[PurePosixPath], frozenset[PurePosixPath]]:
+    """``(files, dirs)`` the committed ``vault.yaml`` record names, ``documents_dir``-relative.
+
+    The **second witness** for "does the source exist" (#2147). Since the corpus moved into the
+    vault, an un-hydrated checkout holds no source bytes — so the source directory a ``-text``
+    tree transcribes is simply *absent* from disk, and a disk-only test stopped recognising the
+    tree at all. The sidecars then read as as-received documents: on such a checkout Lima's
+    document feed gained 11 derived ``.txt`` entries that a hydrated checkout never lists, so the
+    feed's contents depended on whether ``watermark documents hydrate`` had been run. The record
+    is committed, so it answers the same on every checkout.
+
+    Memoised per ``(documents_dir, manifest mtimes)``: callers ask once per file in a corpus walk,
+    and a manifest rewritten mid-process (the tests do) must not be answered from a stale read.
+    """
+    manifests = tuple(
+        (str(p), p.stat().st_mtime_ns) for p in sorted(documents_dir.glob("*/vault.yaml"))
+    )
+    return _recorded_cached(documents_dir, manifests)
+
+
+@functools.lru_cache(maxsize=8)
+def _recorded_cached(
+    documents_dir: Path, _manifests: tuple[tuple[str, int], ...]
+) -> tuple[frozenset[PurePosixPath], frozenset[PurePosixPath]]:
+    from watermark.documents.vault import recorded_rels
+
+    prefix = f"{documents_dir.name}/"
+    files = frozenset(
+        PurePosixPath(rel[len(prefix) :])
+        for rel in recorded_rels(documents_dir.parent)
+        if rel.startswith(prefix)
+    )
+    dirs = frozenset(parent for f in files for parent in f.parents if parent != PurePosixPath("."))
+    return files, dirs
+
+
+def _recorded_dirs(documents_dir: Path) -> frozenset[PurePosixPath]:
+    return _recorded(documents_dir)[1]
+
+
+def _source_exists(documents_dir: Path, source: PurePosixPath) -> bool:
+    """Whether *source* is a document — on disk, or (un-hydrated) named by the vault record."""
+    return (documents_dir / source).is_file() or source in _recorded(documents_dir)[0]
 
 
 def in_sidecar_tree(rel: str | PurePosixPath, documents_dir: Path) -> bool:
@@ -137,7 +184,7 @@ def sidecar_source_rel(rel: str | PurePosixPath, documents_dir: Path) -> PurePos
     if within.name in _TREE_METADATA or not within.name.endswith(SIDECAR_FILE_SUFFIX):
         return None
     source = source_root / within.with_name(within.name[: -len(SIDECAR_FILE_SUFFIX)])
-    return source if (documents_dir / source).is_file() else None
+    return source if _source_exists(documents_dir, source) else None
 
 
 def sidecar_for_source(rel: str | PurePosixPath, documents_dir: Path) -> PurePosixPath | None:
