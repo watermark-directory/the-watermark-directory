@@ -68,10 +68,19 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   unknown. `watermark air aermet` stages the record's year by default and warns on a different
   `--year`. Station selection passes a candidate over only for a measured shortfall or an HTTP
   404; an outage propagates and leaves the committed record alone.
-- **Terrain is still FLAT** — the AERMAP half of AQ-17 (#2112) is open: AERMAP has to process
-  the screening grid itself before `TERRAIN ELEV` can follow. **Never commit a fabricated
-  AERMET met file** — an unvalidatable invented input violates corpus discipline; the
-  end-to-end test skips until a validated `.sfc`/`.pfl` pair exists.
+- **Terrain comes from AERMAP's own output, or not at all** (AQ-17, `terrain.py`).
+  `stage_screening_aermap` stages the deck's receptors and sources, each **reprojected** to UTM
+  (deck frame → `ambient.local_m_to_lonlat` → pyproj). Never translate the deck frame onto UTM
+  with one `ANCHORXY`: grid north is ~2° off true north at Lima, which misplaces the grid's
+  corners by tens of metres. `load_screening_terrain` pairs AERMAP's `.rou`/`.src` back by the
+  manifest's UTM coordinates, and `build_screening_run(terrain_dir=)` then writes
+  `MODELOPT ELEV`, `RE ELEVUNIT METERS` + `RE DISCCART x y zelev zhill` for every receptor (no
+  `GRIDCART`; the same points, so plotfiles and the field line up) and each source's `Zs`. A
+  missing receptor or source raises `TerrainMismatchError`; **never pad a zhill** — only the
+  binary computes it, and the DEM samples staged beside it are a reading aid. The bundle export
+  stays FLAT (no AERMAP output is committed). **Never commit a fabricated AERMET met file** —
+  an unvalidatable invented input violates corpus discipline; the end-to-end test skips until a
+  validated `.sfc`/`.pfl` pair exists.
 - **Site-agnostic.** Emission rate, fleet, and (future) stack data resolve from the active
   site's profile / permit extraction via `watermark.air.emissions` — never hardcoded to
   Lima/Bistrozzi.

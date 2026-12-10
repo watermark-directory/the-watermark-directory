@@ -26,6 +26,8 @@ the NAAQS flags the need for a full demonstration, not an automatic violation. T
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from pydantic import BaseModel, ConfigDict
 
 from watermark.air.aermod.ambient import AmbientBoundary, ambient_flags
@@ -324,6 +326,23 @@ def _no2_caveat(deck: ScreeningDeck) -> str:
     )
 
 
+def _terrain_caveat(deck: ScreeningDeck) -> str:
+    """Which terrain the deck models, and what that does to the answer (AQ-17)."""
+    t = deck.terrain
+    if t is None:
+        return (
+            "Terrain is FLAT: no AERMAP-processed elevations feed the deck. Rising ground near "
+            "the stacks brings receptors closer to the plume, so flat terrain can bias the "
+            "screen LOW there; stage AERMAP with `watermark air aermap --screening` to model it."
+        )
+    return (
+        f"Terrain is ELEV: every receptor's elevation and hill-height scale, and every source's "
+        f"base elevation, come from an AERMAP run over {t.dem_source or 'the staged DEM'} "
+        f"(UTM EPSG:{t.utm_epsg}; {Path(t.aermap_dir).name}). The values are [derived] from "
+        "the DEM by the AERMAP binary, not sampled or assumed here."
+    )
+
+
 def screening_caveats(deck: ScreeningDeck, pollutant: Pollutant) -> list[str]:
     """What the screen leaves out, each stated with the direction it moves the answer (#2099).
 
@@ -347,7 +366,8 @@ def screening_caveats(deck: ScreeningDeck, pollutant: Pollutant) -> list[str]:
         f"Array layout is a screening assumption: a {lay.columns} x {lay.rows} grid at "
         f"{lay.spacing_m.value:g} m spacing (~{x_m:g} x {y_m:g} m). No record places the stacks; "
         "a real layout moves the near-field peak and its location, so where the peak falls is "
-        "[inference]. Terrain is FLAT: no AERMAP-processed receptor elevations feed the deck.",
+        "[inference].",
+        _terrain_caveat(deck),
         _met_caveat(deck),
     ]
     out.append(_ambient_caveat(deck))
@@ -383,6 +403,7 @@ def run_dispersion(
     grid_spacing_m: float = 100.0,
     no2_conversion: No2Conversion = "ARM2",
     event: CapturedDispatchEvent | None = None,
+    terrain_dir: Path | None = None,
     settings: Settings | None = None,
 ) -> DispersionResult | None:
     """Run the site's screening deck and screen the peak concentrations against the NAAQS.
@@ -423,6 +444,7 @@ def run_dispersion(
         profile_file=profile_file,
         profile_base_elev_m=profile_base_elev_m,
         no2_conversion=no2_conversion,
+        terrain_dir=terrain_dir,
         settings=settings,
     )
     if deck is None:
@@ -525,6 +547,7 @@ def run_calibration_dispersion(
     event_relpath: str | None = None,
     met_files: dict[str, str] | None = None,
     no2_conversion: No2Conversion = "ARM2",
+    terrain_dir: Path | None = None,
     settings: Settings | None = None,
 ) -> DispersionResult | None:
     """The event-anchored calibration dispersion run (#1182).
@@ -547,5 +570,6 @@ def run_calibration_dispersion(
         met_files=met_files,
         no2_conversion=no2_conversion,
         event=event,
+        terrain_dir=terrain_dir,
         settings=settings,
     )

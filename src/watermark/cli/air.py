@@ -212,17 +212,48 @@ def aermap_cmd(
     offline: bool = typer.Option(
         False, "--offline", help="Use committed fixture DEM only; never touch the network."
     ),
+    screening: bool = typer.Option(
+        False,
+        "--screening",
+        help="Stage every receptor and source of the AERMOD screening deck (AQ-17), "
+        "for `air dispersion --terrain-dir`.",
+    ),
 ) -> None:
     """Stage the AERMAP terrain inputs: pull the NED DEM, sample elevations, emit control file.
 
-    Fetches a USGS 3DEP/NED DEM over the terrain domain and bilinearly samples the domain-centre
-    ground elevation (the full receptor grid is #1182), writing an elevation deliverable and an
-    AERMAP control runstream. AERMAP's binary (#1178) recomputes elevations + hill-height scale.
+    Fetches a USGS 3DEP/NED DEM over the terrain domain and writes an AERMAP control runstream.
+    By default it stages the domain centre alone. With ``--screening`` it stages the screening
+    deck's own receptors (grid and fenceline) and sources, each reprojected to UTM, plus the
+    manifest that ``air dispersion --terrain-dir`` uses to read AERMAP's output back. The AERMAP
+    binary computes the elevations and hill-height scales the deck then uses.
     """
     from watermark.air.connectors import aermap
 
     settings = _air_settings(offline)
     out_dir = Path(out) if out else settings.air_cache_dir / "aermap"
+    if screening:
+        from watermark.air.aermod.terrain import stage_screening_aermap
+
+        if center_lat is not None or center_lon is not None or utm_epsg is not None:
+            raise typer.BadParameter(
+                "--screening stages the deck's own anchor and UTM zone; drop --lat/--lon/--utm-epsg"
+            )
+        try:
+            staged = stage_screening_aermap(out_dir=out_dir, settings=settings)
+        except ValueError as exc:
+            console.print(f"[red]refused:[/] {escape(str(exc))}")
+            raise typer.Exit(1) from exc
+        console.print(
+            f"[bold]AERMAP[/] screening stage · {staged['receptors']} receptors + "
+            f"{staged['sources']} sources · {staged['dem_source']} · UTM EPSG:{staged['utm_epsg']}"
+        )
+        for key in ("control_path", "elevations_path", "manifest_path"):
+            wrote(staged[key])
+        console.print(
+            f"[dim]Run the AERMAP binary in {escape(str(out_dir))}, then "
+            f"`watermark air dispersion --terrain-dir {escape(str(out_dir))}`.[/]"
+        )
+        return
     try:
         outputs = aermap.build_aermap(
             out_dir=out_dir,
@@ -395,6 +426,11 @@ def dispersion_cmd(
     no2_conversion: str = typer.Option(
         "ARM2", "--no2-conversion", help="NOx -> NO2: ARM2 (Tier 2, default) or full (Tier 1)."
     ),
+    terrain_dir: str = typer.Option(
+        "",
+        "--terrain-dir",
+        help="A dir staged by `air aermap --screening` that AERMAP has run in: model ELEV terrain.",
+    ),
 ) -> None:
     """Tier-1 AERMOD concentration screen vs NAAQS, event-anchored (#1178/#1182).
 
@@ -404,6 +440,7 @@ def dispersion_cmd(
     the engine is absent.
     """
     from watermark.air.aermod.dispersion import run_calibration_dispersion
+    from watermark.air.aermod.terrain import TerrainMismatchError
     from watermark.air.model import POLLUTANTS
     from watermark.sites import active_profile
 
@@ -421,8 +458,12 @@ def dispersion_cmd(
         result = run_calibration_dispersion(
             pollutant=pollutant,
             no2_conversion="full" if no2_conversion == "full" else "ARM2",
+            terrain_dir=Path(terrain_dir) if terrain_dir else None,
             settings=settings,
         )
+    except TerrainMismatchError as exc:  # a terrain dir that does not cover this deck
+        console.print(f"[red]refused:[/] {escape(str(exc))}")
+        raise typer.Exit(1) from exc
     except ValueError as exc:
         console.print(f"[yellow]{escape(str(exc))}[/]")
         raise typer.Exit(0) from exc
