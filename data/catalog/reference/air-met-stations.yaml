@@ -1,0 +1,32 @@
+id: air-met-stations
+title: AERMET Met-Station Selection (per site)
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: air stations
+  connector_ref: watermark.air.met_stations
+  source: NOAA NCEI ISD station history (isd-history.csv) and IGRA v2 station list, ranked by distance
+    from the facility anchor; surface stations checked against the met year's ISD hourly recovery floor,
+    upper-air stations against that year's IGRA soundings.
+license: U.S. public domain (NOAA / NCEI)
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: reference/air/{site}/met-stations.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.air.met_stations.MetStationRecord
+tags:
+- air
+- aermet
+- meteorology
+- dispersion
+- reference
+notes: 'The derivation behind each fleet site''s SiteProfile.air_surface_station / air_upperair_station
+  (AQ-16, #2111), regenerated with `watermark --site <slug> air stations`. Station picks are [derived];
+  whether they are representative of the facility is [open]. Read by the AERMOD screening deck for ME
+  SURFDATA / UAIRDATA / PROFBASE (AQ-17/18). See data/reference/air/README.md.'

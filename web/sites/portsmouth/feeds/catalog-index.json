@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "9fdfa1cd902cdfcc20b86ea8ffdfed12d0b493b56377843f9a59f644aae036d1",
+  "catalog_version": "ac009762a69dddc30e25585f6d16f498a110e857a8799d6e731003e47ebdf689",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "portsmouth",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-stations",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

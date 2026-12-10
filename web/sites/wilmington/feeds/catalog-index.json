@@ -1,6 +1,6 @@
 {
   "site": "wilmington",
-  "catalog_version": "1c5e450f32fe4d18900bdb52952e8e64f7875a6a603d762e688d52fd560813aa",
+  "catalog_version": "8a690c90067368756cbf2db38707c56267e41f05c928ada6a75e0283c011896d",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "wilmington",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:air-met-stations",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

@@ -162,7 +162,13 @@ def test_profbase_comes_from_the_met_station_elevation() -> None:
     assert "PROFBASE placeholder" not in inp
 
 
-def test_an_unwired_met_station_gets_a_labelled_placeholder() -> None:
+def test_an_unwired_met_station_gets_a_labelled_placeholder(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Both fleet sites now commit a station record (AQ-16); simulate a site that has none.
+    from watermark.air.aermod import screening
+
+    monkeypatch.setattr(screening, "load_met_station_record", lambda *_a, **_k: None)
     built = build_screening_deck(pollutant="NOx", settings=_settings())
     assert built is not None
     inp, _ = built

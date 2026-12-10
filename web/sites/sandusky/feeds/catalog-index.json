@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "56ff0bd080e4d36795b9b7b1fba19f511c160b389310a56cad68908975fa0e48",
+  "catalog_version": "516096d0fd53cdcb898cc249969f05eb9e8c4abf5783849a5ab7b955a86dab68",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "sandusky",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sandusky:air-met-stations",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

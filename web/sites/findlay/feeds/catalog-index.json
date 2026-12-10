@@ -1,6 +1,6 @@
 {
   "site": "findlay",
-  "catalog_version": "b2ade9787fbc4bc8cc0c44f253894983d2475251d8990fa3b14dc636c7c2f4b8",
+  "catalog_version": "e2fdf7307edd4370b2bde01cb53c9f26306d0e51c6a04fe1c7c766531460ca33",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "findlay",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:air-met-stations",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

@@ -516,7 +516,8 @@ def test_aermet_offset_is_the_zones_standard_time_not_solar(
     lines = Path(inputs.runstream_path).read_text().splitlines()
     loc = [ln.split() for ln in lines if ln.split()[:1] == ["LOCATION"]]
     # Both active directives (UPPERAIR + SURFACE), not the explanatory "**" comment.
-    assert [d[1] for d in loc] == [ua.station_id, surf.station_id]
+    # AERMET site_ids are numeric (WMO for IGRA, WBAN for ISD) — not the connectors' keys.
+    assert [d[1] for d in loc] == ["72426", "14827"]
     assert [d[4] for d in loc] == ["5", "5"]
 
 

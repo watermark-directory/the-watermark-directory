@@ -1,6 +1,6 @@
 {
   "site": "defiance",
-  "catalog_version": "5b846c9a52870ab8c2a0e100c2ba884ecbdf99ab199f6766ae7e9e6104535a71",
+  "catalog_version": "cc52c36813d719448e6886e3c52e8e58828fc4a69878e754b9d6d151d61ae27c",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "defiance",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:air-met-stations",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

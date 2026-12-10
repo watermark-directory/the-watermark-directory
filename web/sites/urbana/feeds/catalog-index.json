@@ -1,6 +1,6 @@
 {
   "site": "urbana",
-  "catalog_version": "b752d2b44a366fa11b248963f525ea6f46ef8086b6077e2ab30196f28c56f236",
+  "catalog_version": "588936756a5ae6286b8adec386037afaf9e3b43f06955b432e394a402d02a676",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "urbana",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:air-met-stations",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

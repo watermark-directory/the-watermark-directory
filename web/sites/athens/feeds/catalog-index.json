@@ -1,6 +1,6 @@
 {
   "site": "athens",
-  "catalog_version": "2482e902498efb44794f3e119dddd7bd1c9a64649eb333e2a26ba70450792177",
+  "catalog_version": "5e79ad6017f2403489e3b28d1236479638209d26fd8bdd477bf641e708f5a24b",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "athens",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:athens:air-met-stations",
+      "kind": "dataset",
+      "site": "athens",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

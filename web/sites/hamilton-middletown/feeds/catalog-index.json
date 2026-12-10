@@ -1,6 +1,6 @@
 {
   "site": "hamilton-middletown",
-  "catalog_version": "b461efb8c341d38f70fc18bd7cd6878e5401c65ac554e9ba7e1e158f641e1959",
+  "catalog_version": "e2304c7ba3d1d57ff43724cd6baa08f0b49f62358d9da9edaa06d9b1ccdd9ab5",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "hamilton-middletown",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:hamilton-middletown:air-met-stations",
+      "kind": "dataset",
+      "site": "hamilton-middletown",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

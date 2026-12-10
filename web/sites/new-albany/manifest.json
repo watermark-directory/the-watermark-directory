@@ -2,9 +2,9 @@
   "site": "new-albany",
   "bundle_version": "1.0.0",
   "contract_version": "2.7.0",
-  "generated_at": "2026-11-18T01:43:10+00:00",
+  "generated_at": "2026-12-09T23:41:27+00:00",
   "feed_count": 29,
-  "row_total": 428,
+  "row_total": 429,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -199,7 +199,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 60
+      "count": 61
     },
     {
       "name": "facts",

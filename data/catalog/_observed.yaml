@@ -59,6 +59,33 @@ entries:
     asof: null
     stale: false
     site_scope: basin-shared
+  air-met-stations:
+    exists: true
+    sha256: 8b6acdccd658a4e534f8f2cd7e15c393d31e210408fcc7bf37b99ca24a22e24e
+    size_bytes: 2870
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      fort-wayne:
+        exists: true
+        sha256: 22b609417af7749324e3ba1c028ff40fb1305629b838aaa59d32029eab452b9d
+        size_bytes: 1450
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      lima:
+        exists: true
+        sha256: 8815e144a081374d59d50ab86b37fc411d63aa85106b33367103e4cdb28dc915
+        size_bytes: 1420
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
   air-naaqs:
     exists: true
     sha256: 2aad08503a34a32a25836da094f97d60298bdc569e22af1eaf751f583fb32aec

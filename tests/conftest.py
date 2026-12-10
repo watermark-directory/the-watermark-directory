@@ -313,7 +313,9 @@ def air_settings() -> Settings:
         data_dir=REPO_ROOT / "data",
         air_offline=True,
         air_fixtures_dir=FIXTURES / "air",
-        air_surface_station="725330-14827",  # Fort Wayne Intl (KFWA) — Lima representative
+        # Fort Wayne Intl (KFWA): the station the connector fixtures were recorded for. Lima's own
+        # pick is KAOH (data/reference/air/lima/met-stations.yaml); these tests are station-agnostic.
+        air_surface_station="725330-14827",
         air_upperair_station="USM00072426",  # Wilmington, OH (ILN) radiosonde
         air_met_year=2023,
     )

@@ -1,6 +1,6 @@
 {
   "site": "toledo",
-  "catalog_version": "7556edea462060a01d0e542d92d1feed0d0e7444c4e21fb6195db4d7fc919f95",
+  "catalog_version": "2beb44848681dde73d0c928a87019856f293e16ed33da548d279abaa13aa26ba",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "toledo",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-stations",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

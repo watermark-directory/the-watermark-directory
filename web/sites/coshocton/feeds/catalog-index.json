@@ -1,6 +1,6 @@
 {
   "site": "coshocton",
-  "catalog_version": "bcd17f8447109fcec971e7ee32e2984a813c851d804262b4e2a3d8d142df4f30",
+  "catalog_version": "9addd68fca9f965b01d4a2da19cbc7157f5f6200e7cc735744cb1ff4aa9849e2",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "coshocton",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:coshocton:air-met-stations",
+      "kind": "dataset",
+      "site": "coshocton",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

@@ -1,0 +1,48 @@
+{
+ "params": {
+  "url": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt"
+ },
+ "fetched_at": "2026-12-09T23:19:30.434109+00:00",
+ "payload": [
+  {
+   "station_id": "USM00072426",
+   "latitude": 39.4214,
+   "longitude": -83.8217,
+   "elevation_m": 322.7,
+   "state": "OH",
+   "name": "WILMINGTON; OH.",
+   "first_year": 1943,
+   "last_year": 2026
+  },
+  {
+   "station_id": "USM00072520",
+   "latitude": 40.5167,
+   "longitude": -80.2167,
+   "elevation_m": 361.0,
+   "state": "PA",
+   "name": "PITTSBURGH/GREATER PITTSBURGH",
+   "first_year": 1948,
+   "last_year": 2026
+  },
+  {
+   "station_id": "USM00072532",
+   "latitude": 40.6667,
+   "longitude": -89.6833,
+   "elevation_m": 205.7,
+   "state": "IL",
+   "name": "PEORIA GTR PEORIA AP",
+   "first_year": 1956,
+   "last_year": 1995
+  },
+  {
+   "station_id": "USM00072632",
+   "latitude": 42.6989,
+   "longitude": -83.4714,
+   "elevation_m": 330.2,
+   "state": "MI",
+   "name": "WHITE LAKE; MI.",
+   "first_year": 1994,
+   "last_year": 2026
+  }
+ ]
+}

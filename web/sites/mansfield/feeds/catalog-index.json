@@ -1,6 +1,6 @@
 {
   "site": "mansfield",
-  "catalog_version": "95b3d7224b4396e61dbca6c6354d057138acd2315eb1921d139634008aff81e8",
+  "catalog_version": "f4222f3d7e2c6b945cdd186008577d5bb6e528b0a1aa39f166341c1496d9d0df",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "mansfield",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:air-met-stations",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

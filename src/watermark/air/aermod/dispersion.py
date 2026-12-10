@@ -184,6 +184,26 @@ def screen_concentrations(
     return out
 
 
+def _met_caveat(deck: ScreeningDeck) -> str:
+    met = deck.met_stations
+    if met is None:
+        return (
+            f"Met station unknown: no station record describes {deck.surface_file} / "
+            f"{deck.profile_file}, so SURFDATA/UAIRDATA carry 00000 and nothing here ties that "
+            "met to the facility or says where it was observed."
+        )
+    s, u = met.surface, met.upperair
+    return (
+        f"Met stations are derived, not reviewed: surface {s.icao or s.station_id} (WBAN "
+        f"{s.wban}, {s.distance_km:g} km) and upper air {u.name.rstrip('.')} (WMO {u.wmo}, "
+        f"{u.distance_km:g} km), {met.year} — the nearest with a full record "
+        f"(data/reference/air/{met.site}/met-stations.yaml). Whether they are representative "
+        f"of the facility is [open]. {deck.surface_file} / {deck.profile_file} are AERMET "
+        "output the modeller produces; the land-use surface characteristics METPREP needs "
+        "are not modeled here."
+    )
+
+
 def screening_caveats(deck: ScreeningDeck, pollutant: Pollutant) -> list[str]:
     """What the screen leaves out, each stated with the direction it moves the answer (#2099).
 
@@ -207,7 +227,8 @@ def screening_caveats(deck: ScreeningDeck, pollutant: Pollutant) -> list[str]:
         f"Array layout is a screening assumption: a {lay.columns} x {lay.rows} grid at "
         f"{lay.spacing_m.value:g} m spacing (~{x_m:g} x {y_m:g} m). No record places the stacks; "
         "a real layout moves the near-field peak and its location, so where the peak falls is "
-        "[inference]. Flat terrain and canned met are screening defaults too.",
+        "[inference]. Terrain is FLAT: no AERMAP-processed receptor elevations feed the deck.",
+        _met_caveat(deck),
     ]
     if pollutant == "NOx":
         out.append(
@@ -237,8 +258,9 @@ def run_dispersion(
     load_regime: LoadRegime = "load",
     averaging_periods: tuple[AveragePeriod, ...] | None = None,
     met_files: dict[str, str] | None = None,
-    surface_file: str = "canned.sfc",
-    profile_file: str = "canned.pfl",
+    surface_file: str | None = None,
+    profile_file: str | None = None,
+    profile_base_elev_m: float | None = None,
     grid_half_extent_m: float = 2500.0,
     grid_spacing_m: float = 100.0,
     event: CapturedDispatchEvent | None = None,
@@ -251,6 +273,10 @@ def run_dispersion(
     the result carries ``available=False`` and empty ``screens`` — the deck is real, the run
     isn't fabricated. ``met_files`` overrides the ``{surface_file, profile_file}`` contents; if
     omitted, the run is attempted with no met payload (which the absent binary short-circuits).
+
+    Met file names default to the site's committed station record (``<site>.sfc``/``.pfl``,
+    with its station ids, year and ``PROFBASE``). Naming your own files opts out of the record:
+    pass ``profile_base_elev_m`` for their station, or the deck carries a labelled placeholder.
 
     ``averaging_periods`` defaults to the pollutant's NAAQS periods (:func:`naaqs_periods`). A
     requested period with no standard for the pollutant is not a screen — it is recorded in the
@@ -276,6 +302,7 @@ def run_dispersion(
         grid_spacing_m=grid_spacing_m,
         surface_file=surface_file,
         profile_file=profile_file,
+        profile_base_elev_m=profile_base_elev_m,
         settings=settings,
     )
     if deck is None:

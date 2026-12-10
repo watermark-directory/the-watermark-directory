@@ -687,6 +687,57 @@
     }
   },
   {
+    "id": "air-met-stations",
+    "title": "AERMET Met-Station Selection (per site)",
+    "scope": "reference",
+    "collection": "air",
+    "status": "needs-review",
+    "producer_kind": "connector",
+    "command": "air stations",
+    "connector_ref": "watermark.air.met_stations",
+    "source": "NOAA NCEI ISD station history (isd-history.csv) and IGRA v2 station list, ranked by distance from the facility anchor; surface stations checked against the met year's ISD hourly recovery floor, upper-air stations against that year's IGRA soundings.",
+    "external_url": null,
+    "license": "U.S. public domain (NOAA / NCEI)",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "air",
+      "aermet",
+      "meteorology",
+      "dispersion",
+      "reference"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/air/{site}/met-stations.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": false,
+      "sha256": null,
+      "size_bytes": 0,
+      "lfs_materialized": true,
+      "file_count": 0,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "NOAA NCEI ISD station history (isd-history.csv) and IGRA v2 station list, ranked by distance from the facility anchor; surface stations checked against the met year's ISD hourly recovery floor, upper-air stations against that year's IGRA soundings.",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark air stations",
+      "verified": true
+    }
+  },
+  {
     "id": "air-naaqs",
     "title": "National Ambient Air Quality Standards (NAAQS)",
     "scope": "reference",

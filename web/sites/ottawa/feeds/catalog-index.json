@@ -1,6 +1,6 @@
 {
   "site": "ottawa",
-  "catalog_version": "0ebb73d1036509631460f7e1f96b4a5a2ddfaea6a1d2dc9313adf43376bc5f91",
+  "catalog_version": "8e54283ed20fe6b9dee1ec44b2f68ec3691fda119ea5b138cefa5d934f04fd0d",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "ottawa",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-stations",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

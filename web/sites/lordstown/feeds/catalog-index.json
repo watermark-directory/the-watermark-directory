@@ -1,6 +1,6 @@
 {
   "site": "lordstown",
-  "catalog_version": "ead6a9afd59e12fc2786ab6ae33f8b47e0344a9c0c264007442bf8a4a44186a3",
+  "catalog_version": "a7899f52662a6f990236feeac14ec5b31ad97ca4f14b77f9e485dfe4734f425d",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "lordstown",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-stations",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

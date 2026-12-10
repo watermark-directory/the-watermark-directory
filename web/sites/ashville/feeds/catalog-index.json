@@ -1,6 +1,6 @@
 {
   "site": "ashville",
-  "catalog_version": "9fa2c50d47e05b089a76e184e61af4d1db629d674ad4347212218af16f2bd46a",
+  "catalog_version": "04e205bd78de6b1187085cd34e53d5d61f8e3b88634a92fabd7bc60fd22af62e",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "ashville",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ashville:air-met-stations",
+      "kind": "dataset",
+      "site": "ashville",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

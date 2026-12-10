@@ -72,6 +72,12 @@ _LIMA = SiteProfile(
         "CitywideMaps/Lima_Zoning/MapServer/4"
     ),
     hydro_utm_epsg=32617,
+    # [derived] AERMET stations — nearest to the facility anchor with a full 2023 record, per
+    # data/reference/air/lima/met-stations.yaml (`watermark --site lima air stations`, AQ-16):
+    # Lima Allen County Airport (KAOH, 13.1 km) + the Wilmington, OH radiosonde (ILN, 155 km).
+    # Representativeness is [open].
+    air_surface_station="724298-04850",
+    air_upperair_station="USM00072426",
     # GIS field-maps (Allen County parcels + City of Lima zoning/floodzone)
     gis_parcel=LIMA_PARCEL_SCHEMA,
     gis_zoning=LIMA_ZONING_SCHEMA,
@@ -672,6 +678,11 @@ _FORT_WAYNE = SiteProfile(
     # [reference] Allen County, IN keeps Eastern time (IANA America/Indiana/Indianapolis, EST
     # standard). Indiana is split between Eastern and Central, so the state can't supply it (AQ-05).
     air_met_timezone="America/Indiana/Indianapolis",
+    # [derived] AERMET stations — nearest to the facility anchor with a full 2023 record, per
+    # data/reference/air/fort-wayne/met-stations.yaml (AQ-16): Fort Wayne International (KFWA,
+    # 14.7 km) + the Wilmington, OH radiosonde (ILN, 207 km). Representativeness is [open].
+    air_surface_station="725330-14827",
+    air_upperair_station="USM00072426",
     # stormwater (the Atlas-14 corridor point = city centroid; cover scenario pending a site)
     design_lat=41.0891,  # [verified] city centroid = NOAA Atlas-14 point
     design_lon=-85.1439,

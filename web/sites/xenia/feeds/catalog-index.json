@@ -1,6 +1,6 @@
 {
   "site": "xenia",
-  "catalog_version": "1fc08218cfad81ce1b66b150b1133af3be176e26e9704668eea33af4237d5088",
+  "catalog_version": "0265d96fc3307c7f4fb3cdd3e6d6e763bbd588405310ebb5e0899e81bd52661f",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "xenia",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:xenia:air-met-stations",
+      "kind": "dataset",
+      "site": "xenia",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "cleveland",
-  "catalog_version": "785c1ece0bf1f4a3df3b03131ed175160b8ae7a6bb389d69fdd20f1728f22a78",
+  "catalog_version": "36bda3c9501ec138ac12b2141d12fcc178253d0560c7e3e303d2fb6f90192a68",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "cleveland",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:cleveland:air-met-stations",
+      "kind": "dataset",
+      "site": "cleveland",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

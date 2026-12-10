@@ -1,0 +1,80 @@
+{
+ "params": {
+  "url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv"
+ },
+ "fetched_at": "2026-12-09T23:19:29.725222+00:00",
+ "payload": [
+  {
+   "usaf": "720543",
+   "wban": "00167",
+   "name": "DE KALB COUNTY AIRPORT",
+   "state": "IN",
+   "icao": "KGWB",
+   "latitude": 41.3,
+   "longitude": -85.067,
+   "elevation_m": 268.2,
+   "begin": "20090101",
+   "end": "20250825"
+  },
+  {
+   "usaf": "724298",
+   "wban": "04850",
+   "name": "LIMA ALLEN COUNTY AIRPORT",
+   "state": "OH",
+   "icao": "KAOH",
+   "latitude": 40.708,
+   "longitude": -84.021,
+   "elevation_m": 293.0,
+   "begin": "20060101",
+   "end": "20250827"
+  },
+  {
+   "usaf": "725254",
+   "wban": "04851",
+   "name": "DEFIANCE MEMORIAL AIRPORT",
+   "state": "OH",
+   "icao": "KDFI",
+   "latitude": 41.336,
+   "longitude": -84.429,
+   "elevation_m": 215.0,
+   "begin": "20060101",
+   "end": "20250827"
+  },
+  {
+   "usaf": "725330",
+   "wban": "14827",
+   "name": "FORT WAYNE INTERNATIONAL AIRPORT",
+   "state": "IN",
+   "icao": "KFWA",
+   "latitude": 40.972,
+   "longitude": -85.206,
+   "elevation_m": 243.0,
+   "begin": "19411101",
+   "end": "20250827"
+  },
+  {
+   "usaf": "725366",
+   "wban": "14825",
+   "name": "FINDLAY AIRPORT",
+   "state": "OH",
+   "icao": "KFDY",
+   "latitude": 41.014,
+   "longitude": -83.668,
+   "elevation_m": 246.5,
+   "begin": "19730101",
+   "end": "20250827"
+  },
+  {
+   "usaf": "999999",
+   "wban": "14825",
+   "name": "FINDLAY AIRPORT",
+   "state": "OH",
+   "icao": "KFDY",
+   "latitude": 41.014,
+   "longitude": -83.669,
+   "elevation_m": 247.5,
+   "begin": "19481201",
+   "end": "19550101"
+  }
+ ]
+}

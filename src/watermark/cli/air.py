@@ -47,6 +47,46 @@ def _g(value: float | None) -> str:
     return f"{value:g}" if value is not None else "?"
 
 
+@air_app.command(name="stations")
+def stations_cmd(
+    year: int = typer.Option(
+        None, "--year", help="Meteorological year (default: settings.air_met_year)."
+    ),
+    candidates: int = typer.Option(
+        5, "--candidates", help="How many of the nearest stations of each kind to try."
+    ),
+    offline: bool = typer.Option(
+        False, "--offline", help="Replay committed fixtures instead of NOAA (no network)."
+    ),
+) -> None:
+    """Derive the site's AERMET surface + upper-air stations and write the committed record.
+
+    Nearest to the facility anchor among stations active over the met year; a surface station
+    must also meet AERMET's per-quarter recovery floor that year. Writes
+    data/reference/air/<site>/met-stations.yaml, which the profile's air_*_station knobs cite.
+    """
+    from watermark.air.met_stations import select_met_stations, write_met_station_record
+
+    settings = _air_settings(offline)
+    try:
+        record = select_met_stations(year=year, max_candidates=candidates, settings=settings)
+    except LookupError as exc:
+        console.print(f"[red]no station:[/] {escape(str(exc))}")
+        raise typer.Exit(1) from exc
+    sfc, ua = record.surface, record.upperair
+    console.print(
+        f"[bold]surface[/]  {sfc.station_id} ({sfc.icao or '-'} {escape(sfc.name)}) "
+        f"{sfc.distance_km} km · {sfc.elevation_m:g} m · {sfc.coverage_fraction:.1%} recovery"
+    )
+    console.print(
+        f"[bold]upper air[/] {ua.station_id} ({escape(ua.name)}) {ua.distance_km} km · "
+        f"{ua.elevation_m:g} m · {ua.n_soundings} soundings"
+    )
+    for p in record.passed_over:
+        console.print(f"  passed over {p.station_id} ({p.distance_km} km): {escape(p.reason)}")
+    wrote(write_met_station_record(record, settings))
+
+
 @air_app.command(name="aermet")
 def aermet_cmd(
     surface_station: str = typer.Option(
@@ -56,7 +96,9 @@ def aermet_cmd(
         "", "--upperair-station", help="IGRA upper-air station id (default: settings/profile)."
     ),
     year: int = typer.Option(
-        None, "--year", help="Meteorological year (default: settings.air_met_year)."
+        None,
+        "--year",
+        help="Meteorological year (default: the site's station record's, else settings.air_met_year).",
     ),
     utc_offset: int = typer.Option(
         None,
@@ -86,8 +128,20 @@ def aermet_cmd(
     the run without fabricating meteorology.
     """
     from watermark.air.connectors import aermet, igra, isd
+    from watermark.air.connectors.stations import igra_station
+    from watermark.air.met_stations import load_met_station_record
 
     settings = _air_settings(offline)
+    # One met year: the deck describes the station record's year, so stage that one too.
+    record = load_met_station_record(settings)
+    if year is None:
+        year = record.year if record is not None else settings.air_met_year
+    elif record is not None and year != record.year:
+        console.print(
+            f"[yellow]warning:[/] staging {year}, but the AERMOD deck describes {record.year} "
+            f"(the station record's year). Re-run `watermark air stations --year {year}` "
+            "before running this met through the deck."
+        )
     zone: str | None = None
     if utc_offset is None:
         # The site's zone holds for the site's stations only; an override must name its own.
@@ -103,6 +157,7 @@ def aermet_cmd(
             raise typer.Exit(1) from exc
     surf = isd.fetch_surface(station=surface_station or None, year=year, settings=settings)
     ua = igra.fetch_upperair(station=upperair_station or None, year=year, settings=settings)
+    ua_row = igra_station(ua.station_id, settings)  # AERMET 24142+ needs the sonde's elevation
     out_dir = Path(out) if out else settings.air_cache_dir / "aermet"
     try:
         inputs = aermet.write_aermet_inputs(
@@ -113,8 +168,9 @@ def aermet_cmd(
             utc_offset=utc_offset,
             timezone=zone,
             allow_incomplete=allow_incomplete,
+            upperair_elevation_m=ua_row.elevation_m if ua_row else None,
         )
-    except aermet.InsufficientMetCoverageError as exc:
+    except (aermet.InsufficientMetCoverageError, ValueError) as exc:
         console.print(f"[red]refused:[/] {exc}")
         raise typer.Exit(1) from exc
 

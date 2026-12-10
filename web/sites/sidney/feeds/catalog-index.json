@@ -1,6 +1,6 @@
 {
   "site": "sidney",
-  "catalog_version": "3111affce317d0b988e498e18375e92f657a242c977ea12b483cdf0905c17e52",
+  "catalog_version": "28e59306cf0048b811e809dd9ca504ab213493ceabb19ab682589cfe051ee2b7",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "sidney",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-stations",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

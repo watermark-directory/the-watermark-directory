@@ -99,9 +99,17 @@ backup fleet into runtime, what is the air burden — and does forced generation
   AERMET runstream stops at MERGE — the METPREP surface characteristics (albedo/Bowen/
   roughness) are the modeller's land-use inputs, emitted only as a commented template; the
   `.SFC`/`.PFL` and the AERMAP hill-height scale come from the **binaries** (#1178). Sampled
-  elevations are a deterministic DEM read, tagged `[derived]`. Per-site station IDs are now
+  elevations are a deterministic DEM read, tagged `[derived]`. Per-site station IDs are
   `SiteProfile.air_surface_station` / `air_upperair_station` (**#1180**, `PROFILE_SETTINGS_FIELDS`
-  → the `air_*` `Settings` knobs). AERMET's GMT field resolves in order (AQ-05): an explicit
+  → the `air_*` `Settings` knobs), and **every fleet site pins both** (AQ-16, test-enforced),
+  copied from its committed derivation `data/reference/air/<site>/met-stations.yaml`
+  (`watermark air stations`, `air.met_stations`): the nearest ISD station with a WBAN whose
+  met-year recovery meets the floor, and the nearest WMO-network IGRA station with soundings
+  that year. Picks are `[derived]`; representativeness is `[open]`. The surface elevation is
+  the **ISD record's**, not the station history's (they differ; AERMET checks it, W43).
+  AERMET's `LOCATION` takes a numeric id (WBAN; WMO for IGRA, which lists no WBAN), positive
+  coordinates with **N/S/E/W suffixes** (it ignores signs), and — for upper air, from AERMET
+  24142 — the sonde's elevation from the IGRA list (User's Guide §3.3.4 / §3.4.4.1). AERMET's GMT field resolves in order (AQ-05): an explicit
   `--utc-offset` / `utc_offset=`; else the **standard-time** offset of the stations' IANA zone —
   `--timezone`, or the site's (`air_met_timezone`, else the state's when the whole state keeps
   one zone — Ohio; split-state Indiana pins it). The site's zone holds only for the site's

@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "4ed95be75c9c7f259654a07c575645be182a3379426212da1cea5f38faa691ce",
+  "catalog_version": "9a51bde3091ca9930fef6ba18d97c9b0c175e7772a8403a5cea0506ffd4e344b",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "youngstown",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:youngstown:air-met-stations",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

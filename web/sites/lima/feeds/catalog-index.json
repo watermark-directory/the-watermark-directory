@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "585db819687da1ba83b13cc60c7b78d287263e4a74da3c43d358eea66f792e69",
+  "catalog_version": "c687633a500c0c10816dc28f2a57a1dc7f58b0b31e045e9ffb292213fbf78932",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -681,6 +681,14 @@
       "site": "lima",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-stations",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "shalersville",
-  "catalog_version": "5e268b2a8b4713c0f21bc9e0d3fb9408f052f7184e069a252c3c86f80b42f6b3",
+  "catalog_version": "54952f5afad9b63ffadb81f328bf2d2574b1e992dd24c9204c16f26971e6d4af",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "shalersville",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:air-met-stations",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

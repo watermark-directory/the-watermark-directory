@@ -1,6 +1,6 @@
 {
   "site": "lancaster",
-  "catalog_version": "2494303e5591f350e05a76a71c4c0abf3d2348339cfd86df51e395dc68c7b644",
+  "catalog_version": "cd9925f6a7b8ae0db2cce65ee5ff7ed241f641e146ba59f2adad1634991820a0",
   "contract_version": "2.7.0",
   "atoms": [
     {
@@ -617,6 +617,14 @@
       "site": "lancaster",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lancaster:air-met-stations",
+      "kind": "dataset",
+      "site": "lancaster",
+      "local_id": "air-met-stations",
+      "title": "AERMET Met-Station Selection (per site)",
       "feed": "catalog"
     },
     {

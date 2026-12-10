@@ -38,12 +38,21 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   pollutant's averaging periods from `naaqs.yaml` — the library default, CLI and export all use
   it. A requested period with no standard is named in the caveats; a request with none at all
   raises rather than reporting "no exceedance" (AQ-24).
-- **`ME PROFBASE` is the met station's elevation, not a stack base** (AQ-18). Until AERMET met
-  is wired (AQ-17) it is a `**`-labelled 0 m placeholder, and the screen's caveats say so.
-- **Met/terrain are #1179 (deferred).** The minimal run is **flat terrain + canned met**; the
-  `ME` pathway just names the operator-supplied `.SFC`/`.PFL`. **Never commit a fabricated
+- **The `ME` pathway follows the site's station record** (AQ-17 met half, AQ-18). With a
+  committed `data/reference/air/<site>/met-stations.yaml`, the deck names that record's
+  stations (`SURFDATA` WBAN / `UAIRDATA` WMO — the same ids the AERMET runstream writes, which
+  AERMOD compares to the `.sfc` header), its year, `PROFBASE` = the surface station's elevation
+  (never a stack base), and METPREP's `<site>.sfc` / `<site>.pfl`. **Naming your own met files
+  opts out of the record** — they may come from any station, so the deck stamps them with no
+  site ids, year or `PROFBASE` (pass `profile_base_elev_m` for theirs). Without a record it keeps
+  `canned.*` + `00000` and a `**`-labelled 0 m `PROFBASE`, and the caveats call the station
+  unknown. `watermark air aermet` stages the record's year by default and warns on a different
+  `--year`. Station selection passes a candidate over only for a measured shortfall or an HTTP
+  404; an outage propagates and leaves the committed record alone.
+- **Terrain is still FLAT** — the AERMAP half of AQ-17 (#2112) is open: AERMAP has to process
+  the screening grid itself before `TERRAIN ELEV` can follow. **Never commit a fabricated
   AERMET met file** — an unvalidatable invented input violates corpus discipline; the
-  end-to-end test skips until a validated canned pair (or the #1179 connector) exists.
+  end-to-end test skips until a validated `.sfc`/`.pfl` pair exists.
 - **Site-agnostic.** Emission rate, fleet, and (future) stack data resolve from the active
   site's profile / permit extraction via `watermark.air.emissions` — never hardcoded to
   Lima/Bistrozzi.
