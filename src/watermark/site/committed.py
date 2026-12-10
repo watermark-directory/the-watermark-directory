@@ -13,7 +13,8 @@ Two halves, sharing one definition of what a committed bundle *is*:
 - :func:`check_committed_bundle` re-exports a site to a temp dir and reports how the committed
   tree differs — feed set, per-feed row counts, feed **bytes**, and the manifest's own claims
   (contract version, readiness, facility). Bytes matter as much as counts: a corrected figure
-  inside a row moves no count at all.
+  inside a row moves no count at all. Two things are exempt, each named below:
+  ``manifest.generated_at``, and the merge-time git dates in ``_VOLATILE_ROW_FIELDS`` (#2165).
 - :func:`refresh_committed_bundle` writes that same normalized export into ``web/sites/<slug>/``.
 
 **The lean trim.** A committed bundle is not a raw export. It drops ``schemas/`` (the site-agnostic
@@ -53,6 +54,25 @@ RETRIEVAL_FEEDS = ("passages", "passage-embeddings")
 # unchanged corpus, so it is never a finding. Everything else in the manifest is a claim about
 # content and is compared.
 _VOLATILE_MANIFEST_KEYS = frozenset({"generated_at"})
+
+# Row fields whose VALUE is a git date the merge itself rewrites (#2165). `corpus-index.updated` is
+# the date of the last commit touching a node's source; a rebase merge rewrites committer dates and
+# a squash merge mints a new commit with author == committer == merge time, so the value a data PR
+# exports on its branch is moved by its own merge and cannot be predicted before it. Comparing it
+# exactly made every data PR drift its own bundle at the instant it landed (#2160, #2227).
+#
+# The field is compared for PRESENCE only: one date becoming another is not a finding, but
+# null <-> date still is — that is the export-before-commit hazard, where an uncommitted source has
+# no date at all (#2160 shipped `updated: null` exactly so). The cost, accepted: a row carries the
+# date it had on its PR branch (typically hours to a day early) until the next re-export.
+_VOLATILE_ROW_FIELDS: dict[str, frozenset[str]] = {"corpus-index": frozenset({"updated"})}
+
+
+def _mask_volatile(row: Any, fields: frozenset[str]) -> Any:
+    """``row`` with each volatile field reduced to whether it is set — see ``_VOLATILE_ROW_FIELDS``."""
+    if not fields or not isinstance(row, dict):
+        return row
+    return {k: (v is not None) if k in fields else v for k, v in row.items()}
 
 
 @dataclass(frozen=True)
@@ -162,12 +182,23 @@ def _rows(bundle: Path, ref: dict[str, Any]) -> list[Any]:
     return parsed if ref["kind"] == "collection" else [parsed]
 
 
-def _first_differing_row(committed: Path, fresh: Path, ref: dict[str, Any]) -> str:
-    """A pointer at the first row that moved, so the report is actionable without a full dump."""
+def _first_differing_row(
+    committed: Path, fresh: Path, ref: dict[str, Any], volatile: frozenset[str] = frozenset()
+) -> str | None:
+    """A pointer at the first row that moved, so the report is actionable without a full dump.
+
+    ``None`` when the rows are equal once ``volatile`` fields are masked — the bytes differed only
+    in a merge-time date, which is not drift (#2165).
+    """
     try:
         old, new = _rows(committed, ref), _rows(fresh, ref)
     except (OSError, json.JSONDecodeError):  # pragma: no cover — a corrupt feed is its own finding
         return "content differs (unparseable)"
+    if volatile:
+        old = [_mask_volatile(r, volatile) for r in old]
+        new = [_mask_volatile(r, volatile) for r in new]
+        if old == new:
+            return None
     for i, (a, b) in enumerate(zip(old, new, strict=False)):
         if a == b:
             continue
@@ -213,7 +244,8 @@ def check_committed_bundle(
 
     An empty list means the committed bundle is current. The export is deterministic apart from
     ``manifest.generated_at``, so everything else compares byte-for-byte and a finding is a real
-    difference rather than a re-serialization artifact.
+    difference rather than a re-serialization artifact — except a feed whose bytes differ only in
+    a ``_VOLATILE_ROW_FIELDS`` date, which the merge rewrites and is compared for presence (#2165).
     """
     committed = committed_bundle_dir(slug, root=root)
     committed_manifest = _read_manifest(committed)
@@ -292,11 +324,11 @@ def _compare_feeds(
                 )
             )
         elif old_file.read_bytes() != new_file.read_bytes():
-            findings.append(
-                BundleFinding(
-                    slug, "content", name, _first_differing_row(committed, fresh_dir, old_ref)
-                )
+            detail = _first_differing_row(
+                committed, fresh_dir, old_ref, _VOLATILE_ROW_FIELDS.get(name, frozenset())
             )
+            if detail is not None:
+                findings.append(BundleFinding(slug, "content", name, detail))
     return findings
 
 

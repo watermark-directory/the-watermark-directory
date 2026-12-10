@@ -39,6 +39,12 @@ in a temp dir first and the committed tree is replaced only once it has succeede
 run leaves the old bundle intact rather than half-overwriting it, and a feed the exporter no
 longer produces is retired rather than left behind.
 
+**Commit the data first, then export.** `corpus-index.updated` is read from git history, so a
+source that is not yet committed has no date and its row exports `updated: null` — #2160's §401
+record shipped exactly so. The CI `bundles` gate fails that, so the fix is a re-export after the
+commit, never a hand edit. The same field also explains why a *merge* does not count as drift:
+see the drift guard below.
+
 This used to be a hand-run shell + Python snippet, which is how the drop step deleted committed
 retrieval evidence twice (#1969, #1993) — see the passages note below.
 
@@ -76,8 +82,16 @@ silently — three times inside epic #1265 alone, each found mid-PR while doing 
 - **`watermark export --check [--all]`** — re-exports to a temp dir and compares the committed
   tree **byte for byte** (plus the manifest's own claims, ignoring `generated_at`). This is the
   only layer that sees a corrected figure *inside* a row: when it first ran, 23 of 26 bundles were
-  publishing a stale size and sha256 for a shared dataset with every row count still equal. Too
-  slow for a per-commit gate (~13 min for the fleet); run it before a release or on a schedule.
+  publishing a stale size and sha256 for a shared dataset with every row count still equal. It
+  gates every PR that touches `data/**`, `src/watermark/**` or `web/sites/**` (CI's `bundles`
+  job, #2165 — its own parallel leg, because the fleet takes minutes), and the weekly
+  `bundle-freshness.yml` sweep runs it too.
+  **One exemption: `corpus-index.updated` is compared for presence, not value.** It is the date
+  of the last commit touching a node's source, and the merge rewrites it — a rebase moves the
+  committer date, a squash mints a new commit dated the merge — so a value exported on a PR
+  branch cannot survive its own merge. Compared exactly, every data PR drifted its bundle the
+  moment it landed (#2160, #2227). `null` ↔ a date still fails. The accepted cost: a row keeps its
+  PR-branch date (usually hours to a day early) until the next re-export.
 - **Against a fresh export, in the suite** (`tests/test_site_bundle.py`) — for the sites the
   suite already exports: matching `contract_version` + `site`, every committed feed still produced
   by the exporter, an equal `readiness` block, **equal per-feed row counts**, and internally

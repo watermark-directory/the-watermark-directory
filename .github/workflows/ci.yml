@@ -46,6 +46,7 @@ jobs:
       frontend: ${{ steps.filter.outputs.frontend_any_changed }}
       markdown: ${{ steps.filter.outputs.markdown_any_changed }}
       corpus: ${{ steps.filter.outputs.corpus_any_changed }}
+      bundles: ${{ steps.filter.outputs.bundles_any_changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: tj-actions/changed-files@v47.0.6
@@ -90,6 +91,14 @@ jobs:
               - '.yidam/config.toml'
               - '.yidam/authorship.yml'
               - 'mise.toml'
+              - '.github/workflows/ci.yml'
+            # The committed-bundle drift gate (#2165): anything an export reads (the corpus,
+            # the exporter) or anything it is compared against (the committed bundles).
+            bundles:
+              - 'data/**'
+              - 'src/watermark/**'
+              - 'web/sites/**'
+              - 'uv.lock'
               - '.github/workflows/ci.yml'
             markdown:
               - '**/*.md'
@@ -459,6 +468,36 @@ jobs:
           [ -n "$pinned_at" ] && days=", pinned $(( ( $(date +%s) - pinned_at ) / 86400 )) day(s) ago"
           echo "::notice::yidam pin is $behind commit(s) behind upstream$days — re-pin .yidam.toml to adopt."
 
+  # Committed-bundle drift gate (#2165): `web/sites/<slug>/` is a build artifact of the corpus
+  # that nothing recomputes, so a data PR that does not re-export ships a stale bundle, and one
+  # exported BEFORE its data was committed ships `corpus-index.updated: null`. Until this gate
+  # the only sweep was the weekly bundle-freshness.yml, so drift surfaced days late as a bot PR
+  # rather than in the review that caused it.
+  #
+  # The merge-time half of #2165 is NOT gated here and cannot be: a rebase or squash merge
+  # rewrites the git date `updated` carries, after this job has run. `export --check` compares
+  # that field for presence, not value (watermark.site.committed._VOLATILE_ROW_FIELDS), so the
+  # merge cannot turn a green bundle red.
+  #
+  # fetch-depth: 0 is load-bearing, not a nicety. `updated` comes from `git log -- data`, and a
+  # shallow clone does not fail — its boundary commit lists every path, so every row reads
+  # HEAD's date and a null row would be masked. blob:none keeps it a blobless partial clone
+  # (trees only), the same trade the `catalog` leg makes. Its own job, not a `catalog` step,
+  # because the full sweep is ~9 min for every registered site and runs in parallel.
+  bundles:
+    needs: changes
+    if: ${{ needs.changes.outputs.bundles == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: ./.github/actions/setup-python-env
+      - name: Committed bundles match a fresh export
+        run: uv run watermark export --check --all
+
   # The required backend status check (#682): a thin aggregator over the three legs above.
   # It keeps the job name `check` (the gate keys on it — see .github/config/index.ts
   # `requiredChecks`) and `if: always()` so it ALWAYS reports a status, never stuck
@@ -466,18 +505,18 @@ jobs:
   # PR (all legs skipped) is green, and any leg failing fails `check`. `test` is a matrix
   # (6 shards), so its rolled-up result is success only when every shard passed.
   check:
-    needs: [changes, lint, types, catalog, test, corpus]
+    needs: [changes, lint, types, catalog, test, corpus, bundles]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
       - name: Roll up backend legs
         run: |
-          echo "changes=${{ needs.changes.result }} lint=${{ needs.lint.result }} types=${{ needs.types.result }} catalog=${{ needs.catalog.result }} test=${{ needs.test.result }} corpus=${{ needs.corpus.result }}"
+          echo "changes=${{ needs.changes.result }} lint=${{ needs.lint.result }} types=${{ needs.types.result }} catalog=${{ needs.catalog.result }} test=${{ needs.test.result }} corpus=${{ needs.corpus.result }} bundles=${{ needs.bundles.result }}"
           if [ "${{ needs.changes.result }}" != "success" ]; then
             echo "::error::the changes filter job did not succeed (result: ${{ needs.changes.result }})"
             exit 1
           fi
-          for r in "${{ needs.lint.result }}" "${{ needs.types.result }}" "${{ needs.catalog.result }}" "${{ needs.test.result }}" "${{ needs.corpus.result }}"; do
+          for r in "${{ needs.lint.result }}" "${{ needs.types.result }}" "${{ needs.catalog.result }}" "${{ needs.test.result }}" "${{ needs.corpus.result }}" "${{ needs.bundles.result }}"; do
             case "$r" in
               success|skipped) ;;
               *) echo "::error::a backend check leg did not pass (result: $r)"; exit 1 ;;
