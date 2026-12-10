@@ -139,8 +139,11 @@ def test_screening_caveat_states_the_direction_of_the_error(air_settings: Settin
     assert "biases the screen LOW" in text
     assert "not a clearance" in text
     assert "115 permitted units" in text and "P115" in text
-    # NOx-as-NO2 is the one simplification that runs high, and it is said so.
-    assert "biases that comparison HIGH" in text
+    # The NO2 tier is named, and Tier 1 (full conversion) is said to run HIGH (AQ-09).
+    assert "NO2 conversion is ARM2" in text and res.no2_conversion == "ARM2"
+    full = d.run_dispersion(pollutant="NOx", no2_conversion="full", settings=air_settings)
+    assert full is not None and full.no2_conversion == "full"
+    assert "biases the comparison HIGH" in " ".join(full.caveats)
     co = d.run_dispersion(pollutant="CO", averaging_periods=("1", "8"), settings=air_settings)
     assert co is not None
     assert not any("HIGH" in c for c in co.caveats)

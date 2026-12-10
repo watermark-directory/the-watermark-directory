@@ -16,8 +16,9 @@ stacks (the permit redacts engine specs as CBI).
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
+from watermark.air.aermod.ambient import AmbientBoundary, ambient_boundary
 from watermark.air.aermod.inp import (
     build_aermod_inp,
     genset_point_source,
@@ -29,8 +30,10 @@ from watermark.air.aermod.model import (
     AveragePeriod,
     FleetLayout,
     GensetStackParams,
+    No2Conversion,
     ReceptorGrid,
 )
+from watermark.air.aermod.naaqs import naaqs_ranks
 from watermark.air.emissions import expand_unit_ids, load_emission_factors
 from watermark.air.met_stations import MetStationRecord, load_met_station_record
 from watermark.air.model import AuxiliaryUnits, FactorBasis, LoadRegime, Pollutant
@@ -76,6 +79,15 @@ class ScreeningDeck:
     met_stations: MetStationRecord | None = None
     surface_file: str = "canned.sfc"
     profile_file: str = "canned.pfl"
+    # The receptor network (AQ-08): the uniform grid, the ambient-air boundary the NAAQS screen
+    # respects (None = no committed parcels, every receptor compared), and its fenceline receptors.
+    grid: ReceptorGrid | None = None
+    boundary: AmbientBoundary | None = None
+    fenceline: list[tuple[float, float]] = field(default_factory=list)
+    # How modeled NOx becomes NO2 (AQ-09; ``None`` for any other pollutant) and the rank each
+    # short-term period reports — the statistic the NAAQS form calls for.
+    no2_conversion: No2Conversion | None = None
+    ranks: dict[str, int] = field(default_factory=dict)
 
 
 def array_positions(n: int, spacing_m: float) -> tuple[int, int, list[tuple[float, float]]]:
@@ -124,9 +136,20 @@ def build_screening_run(
     profile_file: str | None = None,
     spacing_m: float = ARRAY_SPACING_M,
     profile_base_elev_m: float | None = None,
+    no2_conversion: No2Conversion = "ARM2",
+    ambient: bool = True,
     settings: Settings | None = None,
 ) -> ScreeningDeck | None:
     """Build the fleet screening deck for the active site — one ``POINT`` per permitted unit.
+
+    Receptors (AQ-08): the uniform grid, plus — when the site's facility parcels are committed
+    and ``ambient`` is true — fenceline receptors along the ambient-air boundary
+    (:mod:`watermark.air.aermod.ambient`). The deck models every receptor; the NAAQS screen is
+    what leaves the in-property ones out.
+
+    Statistic (AQ-09): each short-term period reports the rank its NAAQS form calls for
+    (:func:`watermark.air.aermod.naaqs.naaqs_ranks`); NOx is modeled as NO2 with
+    ``no2_conversion`` (``ARM2`` Tier 2 by default, ``full`` for Tier 1).
 
     Returns ``None`` if the site has no disclosed genset fleet or the pollutant isn't grounded
     on the chosen basis. The modeled scope matches the Tier-0 cap check
@@ -200,8 +223,12 @@ def build_screening_run(
         pollutant=pollutant,
         averaging_periods=averaging_periods,
         terrain="FLAT",
+        ranks=naaqs_ranks(pollutant, settings=settings),
+        no2_conversion=no2_conversion,
     )
     grid = ReceptorGrid.centered(half_extent_m=grid_half_extent_m, spacing_m=grid_spacing_m)
+    found = ambient_boundary(settings) if ambient else None
+    boundary, fenceline = found if found is not None else (None, [])
     plotfiles: dict[str, str] = {str(ave): f"{ave.lower()}.plt" for ave in averaging_periods}
     caller_files = surface_file is not None or profile_file is not None
     met = None if caller_files else load_met_station_record(settings)
@@ -222,6 +249,7 @@ def build_screening_run(
         surface_station_id=met.surface.wban if met is not None else "00000",
         upper_air_station_id=met.upperair.wmo if met is not None else "00000",
         data_year=met.year if met is not None else 2020,
+        discrete_receptors=fenceline,
     )
     return ScreeningDeck(
         inp_text=inp_text,
@@ -236,6 +264,11 @@ def build_screening_run(
         met_stations=met,
         surface_file=surface_file,
         profile_file=profile_file,
+        grid=grid,
+        boundary=boundary,
+        fenceline=fenceline,
+        no2_conversion=no2_conversion if pollutant == "NOx" else None,
+        ranks=dict(control.ranks),
     )
 
 

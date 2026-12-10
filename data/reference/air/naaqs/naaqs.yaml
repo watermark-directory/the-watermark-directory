@@ -21,15 +21,26 @@ source:
 
 # Each entry maps one of our criteria pollutants (watermark.air.model.Pollutant) to the
 # NAAQS species AERMOD screens it as, at one averaging period (AERMOD AVE token), with the
-# primary standard in µg/m³. AERMOD models NOx as NO2 (full-conversion screening assumption),
-# so NOx is screened against the NO2 standards. VOC has no NAAQS (an ozone precursor, not a
-# directly-modeled criteria pollutant) and is intentionally absent.
+# primary standard in µg/m³. NOx is modeled as NO2 (POLLUTID NO2, with the deck's NO2
+# conversion tier — ARM2 or full conversion — recorded on each run, AQ-09) and screened against
+# the NO2 standards. VOC has no NAAQS (an ozone precursor, not a directly-modeled criteria
+# pollutant) and is intentionally absent.
+#
+# `rank` is the receptor statistic the standard's FORM calls for, which AERMOD reports in place
+# of a first-high (AQ-09; AERMOD User's Guide EPA-454/B-26-001 §3.2.16-3.2.17): the 98th
+# percentile of daily maximum 1-hr NO2 is the 8th-highest daily maximum (`daily_max: true`), the
+# 99th percentile for SO2 the 4th; the 98th percentile 24-hr PM2.5 the 8th-highest; a "not to be
+# exceeded more than once per year" form is the high-second-high (High-N+1-High over N = 1 met
+# year). Annual standards are means and carry no rank. Every form also averages over 3 years
+# (5 for NWS met); with one met year the single-year value stands in for that average.
 standards:
   - pollutant: NOx
     naaqs_species: NO2
     averaging_period: "1"
     standard_ug_m3: 188.0
     basis: primary 1-hour, 100 ppb (98th percentile of daily max 1-hr, 3-yr avg); NOx modeled as NO2
+    rank: 8
+    daily_max: true
   - pollutant: NOx
     naaqs_species: NO2
     averaging_period: ANNUAL
@@ -40,21 +51,25 @@ standards:
     averaging_period: "1"
     standard_ug_m3: 40000.0
     basis: primary 1-hour, 35 ppm (not to be exceeded more than once per year)
+    rank: 2
   - pollutant: CO
     naaqs_species: CO
     averaging_period: "8"
     standard_ug_m3: 10000.0
     basis: primary 8-hour, 9 ppm (not to be exceeded more than once per year)
+    rank: 2
   - pollutant: PM10
     naaqs_species: PM10
     averaging_period: "24"
     standard_ug_m3: 150.0
     basis: primary + secondary 24-hour, not to be exceeded more than once/yr on avg over 3 yrs
+    rank: 2
   - pollutant: PM2.5
     naaqs_species: PM2.5
     averaging_period: "24"
     standard_ug_m3: 35.0
     basis: primary + secondary 24-hour, 98th percentile averaged over 3 years
+    rank: 8
   - pollutant: PM2.5
     naaqs_species: PM2.5
     averaging_period: ANNUAL
@@ -65,3 +80,5 @@ standards:
     averaging_period: "1"
     standard_ug_m3: 196.0
     basis: primary 1-hour, 75 ppb (99th percentile of daily max 1-hr, 3-yr avg)
+    rank: 4
+    daily_max: true

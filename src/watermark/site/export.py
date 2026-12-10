@@ -39,6 +39,7 @@ if TYPE_CHECKING:
 import yaml
 from pydantic import BaseModel
 
+from watermark.air.aermod.ambient import ambient_flags
 from watermark.air.aermod.dispersion import (
     DispersionResult,
     naaqs_for,
@@ -440,6 +441,13 @@ def _grid_geo_ref(grid: ReceptorGrid, *, lon0: float, lat0: float) -> Dispersion
     )
 
 
+def _on_node(grid: ReceptorGrid, x_m: float, y_m: float) -> bool:
+    """Whether ``(x, y)`` is one of the grid's nodes (not a discrete receptor between them)."""
+    fx = (x_m - grid.x0_m) / grid.dx_m
+    fy = (y_m - grid.y0_m) / grid.dy_m
+    return abs(fx - round(fx)) < 1e-3 and abs(fy - round(fy)) < 1e-3
+
+
 def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
     """The gridded AERMOD concentration surfaces (one per pollutant) for the deck.gl field viz.
 
@@ -476,12 +484,16 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
             pollutant=pollutant,
             settings=settings,
         )
-        rgrid = ReceptorGrid.centered(
+        rgrid = deck.grid or ReceptorGrid.centered(
             half_extent_m=_FIELD_GRID_HALF_EXTENT_M, spacing_m=_FIELD_GRID_SPACING_M
         )
+        # The field is the ambient grid (AQ-08): in-property nodes are left null, as the screen
+        # leaves them out, and the off-grid fenceline receptors are not snapped onto nodes.
+        ambient = ambient_flags(deck.boundary, [(r.x_m, r.y_m) for r in result.receptors])
         per_period: dict[str, list[tuple[float, float, float]]] = {str(p): [] for p in periods}
-        for rec in result.receptors:
-            per_period.setdefault(rec.ave_period, []).append((rec.x_m, rec.y_m, rec.conc))
+        for rec, is_amb in zip(result.receptors, ambient, strict=True):
+            if is_amb and _on_node(rgrid, rec.x_m, rec.y_m):
+                per_period.setdefault(rec.ave_period, []).append((rec.x_m, rec.y_m, rec.conc))
         naaqs = {
             str(p): (
                 std.standard_ug_m3

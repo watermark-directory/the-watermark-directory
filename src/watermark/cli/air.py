@@ -391,12 +391,16 @@ def dispersion_cmd(
     pollutant: str = typer.Option(
         "NOx", "--pollutant", help="Criteria pollutant (NOx/CO/PM10/PM2.5/SO2)."
     ),
+    no2_conversion: str = typer.Option(
+        "ARM2", "--no2-conversion", help="NOx -> NO2: ARM2 (Tier 2, default) or full (Tier 1)."
+    ),
 ) -> None:
     """Tier-1 AERMOD concentration screen vs NAAQS, event-anchored (#1178/#1182).
 
-    Builds the site's single-source screening deck at the permit load-point rate and, when the
-    AERMOD binary + a canned met pair are present, runs it and screens the peak concentrations
-    against the NAAQS. Degrades cleanly (no fabricated concentration) when the engine is absent.
+    Builds the site's fleet screening deck at the permit load-point rate and, when the AERMOD
+    binary + met are present, runs it and screens each standard's own statistic over ambient
+    receptors (AQ-08/09) against the NAAQS. Degrades cleanly (no fabricated concentration) when
+    the engine is absent.
     """
     from watermark.air.aermod.dispersion import run_calibration_dispersion
     from watermark.air.model import POLLUTANTS
@@ -407,11 +411,17 @@ def dispersion_cmd(
         _no_facility(settings.site)
     if pollutant not in POLLUTANTS:
         raise typer.BadParameter(f"unknown pollutant {pollutant!r}; known: {list(POLLUTANTS)}")
+    if no2_conversion not in ("ARM2", "full"):
+        raise typer.BadParameter(f"--no2-conversion must be ARM2 or full, not {no2_conversion!r}")
 
     # The periods come from the NAAQS table itself (AQ-24); a pollutant with none (VOC) has
     # nothing to screen against, so it is refused rather than reported as "no exceedance".
     try:
-        result = run_calibration_dispersion(pollutant=pollutant, settings=settings)
+        result = run_calibration_dispersion(
+            pollutant=pollutant,
+            no2_conversion="full" if no2_conversion == "full" else "ARM2",
+            settings=settings,
+        )
     except ValueError as exc:
         console.print(f"[yellow]{escape(str(exc))}[/]")
         raise typer.Exit(0) from exc
@@ -438,12 +448,21 @@ def dispersion_cmd(
             "(docs/AERMOD.md).[/]"
         )
     else:
-        table = Table("averaging period", "modeled peak (µg/m³)", "NAAQS", "% of NAAQS", "screen")
+        table = Table(
+            "period", "statistic", "ambient peak (µg/m³)", "NAAQS", "% of NAAQS", "screen",
+            "in-property peak",
+        )  # fmt: skip
         for s in result.screens:
             naaqs = f"{s.naaqs_ug_m3:g} ({s.naaqs_species})" if s.naaqs_ug_m3 else "—"
             pct = f"{s.pct_of_naaqs:g}%" if s.pct_of_naaqs is not None else "—"
             verdict = "[red]OVER[/]" if s.exceeds_naaqs else "[green]under[/]"
-            table.add_row(s.averaging_period, f"{s.max_conc_ug_m3:g}", naaqs, pct, verdict)
+            if s.peak_at_domain_edge:
+                verdict += " [yellow](grid edge)[/]"
+            inside = f"{s.in_property_max_ug_m3:g}" if s.in_property_max_ug_m3 is not None else "—"
+            table.add_row(
+                s.averaging_period, s.statistic, f"{s.max_conc_ug_m3:g}", naaqs, pct, verdict,
+                inside,
+            )  # fmt: skip
         console.print(table)
     for c in result.caveats:
         console.print(f"[dim]· {escape(c)}[/]")

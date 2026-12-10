@@ -764,7 +764,15 @@ from watermark.sites import (
 #   Both air-dispersion feeds' caveats now state the direction of each omission (no background
 #   biases LOW) instead of reading as a conservatism disclaimer. Additive for feed READERS, but a
 #   pre-2.7 air-dispersion.schema.json rejects the new keys — MINOR, schema refresh required.
-CONTRACT_VERSION = "2.7.0"
+# 2.8.0: the `air-dispersion` screen compares ambient air, at the statistic the standard names
+#   (AQ-08/AQ-09). `DispersionResult` gains `ambient_boundary` (the facility-parcel fenceline the
+#   screen respects, an `assumption`) and `no2_conversion` (ARM2 / full); each
+#   `ConcentrationScreen` gains `statistic` + `rank` (e.g. the 8th-highest daily maximum 1-hr
+#   NO2, not a first-high), where the peak fell, whether it sits on the grid edge, and the
+#   in-property peak the boundary left out. `air-dispersion-field` nulls the in-property cells.
+#   Additive for feed READERS; a pre-2.8 air-dispersion.schema.json rejects the new keys —
+#   MINOR, schema refresh required.
+CONTRACT_VERSION = "2.8.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

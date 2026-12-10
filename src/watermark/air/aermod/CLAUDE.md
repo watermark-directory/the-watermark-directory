@@ -17,7 +17,23 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   stack geometry: no record places the stacks. Caveats come from one function,
   `dispersion.screening_caveats`, for both feeds, and each says **which way** it moves the
   answer: omitting background biases LOW (so a pass is a lower bound, never a clearance);
-  NOx-as-NO2 biases HIGH.
+  Tier-1 NO2 conversion biases HIGH; no ambient boundary biases HIGH; a grid-edge peak is a
+  lower bound.
+- **Screen ambient air, not the campus** (AQ-08, `ambient.py`). The boundary is the facility's
+  committed parcel assemblage, projected into the deck's metre frame about the
+  `air_domain_center` anchor (same flat-earth projection as the field's `geo_ref`); it is an
+  `assumption` (no record documents a fence). The deck adds fenceline `DISCCART` receptors every
+  25 m; `screen_receptors` takes the peak over receptors not strictly inside the line and keeps
+  the in-property peak beside it; the published field nulls in-property nodes and never snaps a
+  fenceline receptor onto a grid node. A site without committed parcels screens every receptor
+  and says it biases HIGH.
+- **Report the statistic the form names** (AQ-09, `naaqs.py`). Each short-term standard in
+  `naaqs.yaml` carries its `rank` (and `daily_max` for NO2/SO2 1-hr); the deck's `OU` pathway
+  asks for it (`RECTABLE 1ST-<deepest>`, `PLOTFILE <ave> ALL <rank>`; ANNUAL/PERIOD plotfiles
+  take **no** rank). NOx runs as `POLLUTID NO2` — required for the daily-max ranking and for
+  any conversion option — with `ARM2` (Tier 2) by default, `full` (Tier 1) selectable; Tier 3
+  needs in-stack ratios and ozone nobody has recorded. The screen deliberately models the fleet
+  continuously despite EPA's 2011 intermittent-emissions memo, and its caveat says why.
 - **The binary is located on disk, never imported** — AERMOD is a SCRAM Fortran build, not a
   pip wheel (unlike `pyswmm`). Resolution: `WATERMARK_AERMOD_BIN` → `aermod` on `PATH` →
   nothing. Absent ⇒ `AermodResult(available=False)`, mirroring `swmm_available()`; deck

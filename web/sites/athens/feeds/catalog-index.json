@@ -1,7 +1,7 @@
 {
   "site": "athens",
   "catalog_version": "5e79ad6017f2403489e3b28d1236479638209d26fd8bdd477bf641e708f5a24b",
-  "contract_version": "2.7.0",
+  "contract_version": "2.8.0",
   "atoms": [
     {
       "handle": "concept:athens:7q10",
