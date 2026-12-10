@@ -151,6 +151,15 @@ class ReceptorGrid(BaseModel):
 # AERMOD averaging periods: short-term hour counts, plus the special ANNUAL/PERIOD tokens.
 AveragePeriod = Literal["1", "3", "8", "24", "MONTH", "PERIOD", "ANNUAL"]
 
+# How the deck turns modeled NOx into the NO2 the standard names (AQ-09). Both run AERMOD with
+# ``POLLUTID NO2``, which is what lets it rank the 1-hr values by DAILY MAXIMUM, the form of the
+# 1-hr NO2 standard (User's Guide §3.2.17). ``full`` is Tier 1: no conversion option, every
+# modeled NOx molecule counted as NO2. ``ARM2`` is Tier 2 (``MODELOPT ARM2``, a regulatory option
+# usable with DFAULT): an empirical NO2/NOx ratio from the total modeled NOx, bounded by
+# ``CO ARMRATIO`` (default 0.50-0.90). The Tier 3 methods (OLM / PVMRM / GRSM) need in-stack
+# NO2/NOx ratios and hourly ozone that no record here supplies, so they are not offered.
+No2Conversion = Literal["full", "ARM2"]
+
 
 class AermodControl(BaseModel):
     """The AERMOD control pathway: pollutant, averaging periods, terrain, title.
@@ -168,3 +177,9 @@ class AermodControl(BaseModel):
     terrain: Literal["FLAT", "ELEV"] = "FLAT"
     regulatory_default: bool = True
     flagpole_height_m: float | None = None  # receptor height above ground; None = ground level
+    # The receptor high value each short-term period reports (AQ-09): the rank its NAAQS form
+    # calls for (``watermark.air.aermod.naaqs.naaqs_ranks``). A period absent here reports the
+    # first-high. Annual / period averages are means and take no rank.
+    ranks: dict[str, int] = Field(default_factory=dict)
+    # NOx only: how modeled NOx becomes NO2 (see ``No2Conversion``). Ignored for other species.
+    no2_conversion: No2Conversion = "ARM2"

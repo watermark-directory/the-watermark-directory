@@ -151,10 +151,16 @@ def test_control_pathway_structure() -> None:
     text = inp.control_pathway(AermodControl(pollutant="NOx", averaging_periods=("1", "ANNUAL")))
     assert text.startswith("CO STARTING")
     assert text.endswith("CO FINISHED")
-    assert "CO MODELOPT  DFAULT CONC FLAT" in text
+    # NOx is modeled as NO2 (AQ-09): the conversion options and the daily-max ranking of the
+    # 1-hr form both need POLLUTID NO2. ARM2 (Tier 2) is the default conversion.
+    assert "CO MODELOPT  DFAULT CONC ARM2 FLAT" in text
     assert "CO AVERTIME  1 ANNUAL" in text
-    assert "CO POLLUTID  NOX" in text
+    assert "CO POLLUTID  NO2" in text
     assert "CO RUNORNOT  RUN" in text
+    full = inp.control_pathway(AermodControl(pollutant="NOx", no2_conversion="full"))
+    assert "CO MODELOPT  DFAULT CONC FLAT" in full and "CO POLLUTID  NO2" in full
+    co = inp.control_pathway(AermodControl(pollutant="CO", averaging_periods=("1", "8")))
+    assert "ARM2" not in co and "CO POLLUTID  CO" in co
 
 
 def test_source_pathway_srcparam_order_and_values() -> None:
@@ -212,7 +218,7 @@ def test_build_screening_deck_uses_permit_nox_rate(air_settings: Settings) -> No
     srcparam = next(ln for ln in text.splitlines() if ln.startswith("SO SRCPARAM"))
     assert srcparam.startswith("SO SRCPARAM  P001  9.5481")
     assert set(plotfiles) == {"1", "ANNUAL"}
-    assert "CO POLLUTID  NOX" in text
+    assert "CO POLLUTID  NO2" in text
 
 
 def test_screening_deck_models_the_whole_permitted_fleet(air_settings: Settings) -> None:

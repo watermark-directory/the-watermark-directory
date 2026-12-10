@@ -86,6 +86,11 @@ backup fleet into runtime, what is the air burden — and does forced generation
   The calibration run is event-anchored (permit load-point rate, cited to the captured order);
   the window is `[verified]`, facility dispatch stays `[open]`. Absent binary ⇒ `available=False`,
   empty screens — the deck + NAAQS basis are real, no concentration is fabricated.
+  The screen compares **ambient air** at the **statistic the standard's form names** (AQ-08/09):
+  in-property receptors (inside the facility parcels — an `assumption` fenceline) are modeled
+  but not screened, with the in-property peak kept beside the ambient one. Each short-term
+  period reports its form's rank from `naaqs.yaml` (8th-highest daily-max 1-hr NO2, H2H CO,
+  …), and NOx runs as `POLLUTID NO2` with ARM2 by default. See `aermod/CLAUDE.md`.
 - **AERMET/AERMAP preprocessing connectors** (`connectors/`, #1179) **are built**: the AERMOD
   met/terrain input layer, under the same offline/cache/committed-fixture discipline as
   hydrology (`connectors/_cache.py` → `AirOfflineError`, fixtures at

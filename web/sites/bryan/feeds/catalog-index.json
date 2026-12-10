@@ -1,7 +1,7 @@
 {
   "site": "bryan",
   "catalog_version": "83670bc5bf5e61a80fa22cefff88b2e43fda7ee8bea5297e6771cde6f422f18d",
-  "contract_version": "2.7.0",
+  "contract_version": "2.8.0",
   "atoms": [
     {
       "handle": "concept:bryan:7q10",

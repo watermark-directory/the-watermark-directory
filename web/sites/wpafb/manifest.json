@@ -1,8 +1,8 @@
 {
   "site": "wpafb",
   "bundle_version": "1.0.0",
-  "contract_version": "2.7.0",
-  "generated_at": "2026-12-09T23:42:42+00:00",
+  "contract_version": "2.8.0",
+  "generated_at": "2026-12-10T15:06:01+00:00",
   "feed_count": 32,
   "row_total": 488,
   "readiness": {

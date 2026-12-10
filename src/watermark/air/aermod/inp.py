@@ -20,6 +20,7 @@ from watermark.air.aermod.model import (
     ReceptorGrid,
     lb_per_hr_to_g_per_s,
 )
+from watermark.air.aermod.naaqs import ordinal
 from watermark.air.model import Pollutant
 from watermark.config import Settings, get_settings
 from watermark.hydrology.model import ProvenancedValue
@@ -27,8 +28,11 @@ from watermark.sites import active_profile
 
 # Our Pollutant labels -> the AERMOD POLLUTID token. AERMOD has no VOC species, so VOC
 # maps to the generic OTHER (no built-in decay/chemistry assumptions apply either way).
+# NOx is modeled as NO2 (AQ-09): the NO2 conversion options and the daily-maximum ranking of the
+# 1-hr NO2 form both require ``POLLUTID NO2`` (User's Guide §3.2.2, §3.2.17); ``NOX`` gets
+# neither. The emission rates stay NOx — the conversion acts on the modeled NOx.
 _AERMOD_POLLUTID: dict[Pollutant, str] = {
-    "NOx": "NOX",
+    "NOx": "NO2",
     "CO": "CO",
     "PM10": "PM10",
     "PM2.5": "PM25",
@@ -151,6 +155,8 @@ def control_pathway(control: AermodControl) -> str:
     ``AveragePeriod`` literal), so no re-check is needed here.
     """
     modelopt = "DFAULT CONC" if control.regulatory_default else "CONC"
+    if control.pollutant == "NOx" and control.no2_conversion == "ARM2":
+        modelopt += " ARM2"  # regulatory Tier 2; default ARMRATIO bounds 0.50-0.90
     lines = [
         "CO STARTING",
         f"CO TITLEONE  {control.title}",
@@ -185,18 +191,24 @@ def source_pathway(sources: list[AermodSource]) -> str:
     return "\n".join(lines)
 
 
-def receptor_pathway(grid: ReceptorGrid) -> str:
-    """The ``RE`` (receptor) pathway: a uniform Cartesian ``GRIDCART`` network."""
-    return "\n".join(
-        [
-            "RE STARTING",
-            f"RE GRIDCART {grid.net_id} STA",
-            f"RE GRIDCART {grid.net_id} XYINC "
-            f"{grid.x0_m:g} {grid.nx} {grid.dx_m:g} {grid.y0_m:g} {grid.ny} {grid.dy_m:g}",
-            f"RE GRIDCART {grid.net_id} END",
-            "RE FINISHED",
-        ]
-    )
+def receptor_pathway(
+    grid: ReceptorGrid, *, discrete: list[tuple[float, float]] | None = None
+) -> str:
+    """The ``RE`` (receptor) pathway: a uniform ``GRIDCART`` network plus discrete receptors.
+
+    ``discrete`` adds one ``RE DISCCART x y`` per point — the fenceline receptors (AQ-08), which
+    sit between grid nodes where a low-release-height peak usually falls.
+    """
+    lines = [
+        "RE STARTING",
+        f"RE GRIDCART {grid.net_id} STA",
+        f"RE GRIDCART {grid.net_id} XYINC "
+        f"{grid.x0_m:g} {grid.nx} {grid.dx_m:g} {grid.y0_m:g} {grid.ny} {grid.dy_m:g}",
+        f"RE GRIDCART {grid.net_id} END",
+    ]
+    lines += [f"RE DISCCART  {x:g} {y:g}" for x, y in discrete or []]
+    lines.append("RE FINISHED")
+    return "\n".join(lines)
 
 
 def meteorology_pathway(
@@ -240,23 +252,38 @@ def meteorology_pathway(
     )
 
 
+_MEAN_PERIODS = frozenset({"ANNUAL", "PERIOD"})
+
+
 def output_pathway(control: AermodControl, *, plotfiles: dict[str, str] | None = None) -> str:
     """The ``OU`` (output) pathway: max-value tables + one machine-readable ``PLOTFILE``/ave.
 
-    ``plotfiles`` maps an averaging-period token to an output filename; each is emitted as
-    ``OU PLOTFILE <ave> ALL FIRST <file>`` — the stable, columnar format
-    :func:`watermark.air.aermod.engine.parse_plotfile` reads. Defaults to one plotfile per
+    ``plotfiles`` maps an averaging-period token to an output filename — the stable, columnar
+    format :func:`watermark.air.aermod.engine.parse_plotfile` reads. Defaults to one plotfile per
     averaging period, named ``<ave>.plt``.
+
+    A short-term plotfile reports the rank ``control.ranks`` gives its period (AQ-09: the NAAQS
+    form, e.g. ``8TH`` for 1-hr NO2), else the first-high; that rank must also be on
+    ``RECTABLE``, so the table spans first-high through the deepest rank asked for. An annual or
+    period plotfile takes **no** rank — its syntax is ``Aveper GrpID Filnam`` (AERMOD Quick
+    Reference, OU PLOTFILE).
     """
     if plotfiles is None:
         plotfiles = {ave: f"{ave.lower()}.plt" for ave in control.averaging_periods}
+    deepest = max([1, *(control.ranks.get(a, 1) for a in plotfiles if a not in _MEAN_PERIODS)])
     lines = [
         "OU STARTING",
-        "OU RECTABLE  ALLAVE  FIRST",
+        f"OU RECTABLE  ALLAVE  {'FIRST' if deepest == 1 else f'1ST-{ordinal(deepest)}'}",
         "OU MAXTABLE  ALLAVE  10",
     ]
     for ave, path in plotfiles.items():
-        lines.append(f"OU PLOTFILE  {ave} ALL FIRST  {path}")
+        if ave in _MEAN_PERIODS:
+            lines.append(f"OU PLOTFILE  {ave} ALL  {path}")
+        else:
+            rank = control.ranks.get(ave, 1)
+            lines.append(
+                f"OU PLOTFILE  {ave} ALL {'FIRST' if rank == 1 else ordinal(rank)}  {path}"
+            )
     lines.append("OU FINISHED")
     return "\n".join(lines)
 
@@ -273,6 +300,7 @@ def build_aermod_inp(
     data_year: int = 2020,
     profile_base_elev_m: float | None = None,
     plotfiles: dict[str, str] | None = None,
+    discrete_receptors: list[tuple[float, float]] | None = None,
 ) -> str:
     """Assemble a complete ``aermod.inp`` deck from typed inputs.
 
@@ -287,7 +315,7 @@ def build_aermod_inp(
                 "",
                 source_pathway(sources),
                 "",
-                receptor_pathway(grid),
+                receptor_pathway(grid, discrete=discrete_receptors),
                 "",
                 meteorology_pathway(
                     surface_file=surface_file,

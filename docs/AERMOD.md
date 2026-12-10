@@ -73,3 +73,35 @@ stated modeling input, never presented as the permit's. The **emission rate** *i
 (permit-certified `lb/hr` → `g/s`, `derived`). A deck is thus honestly "assumed stack
 geometry + certified emission rate"; a site that later obtains manufacturer stack data
 supplies a `document`-tagged `GensetStackParams` instead (the #1180 seam).
+
+## What the screen compares (AQ-08, AQ-09)
+
+- **Ambient air only.** A NAAQS applies where the public has access (40 CFR 50.1(e)), so the
+  screen leaves out receptors on the facility's land. The boundary is the facility's committed
+  parcel assemblage, projected into the deck's metre frame about the same anchor the grid
+  centres on (`aermod/ambient.py`). Receptors are added **on** that line (`RE DISCCART`, every
+  25 m), where a low-release-height peak usually falls. Treating the parcel line as where public
+  access ends is an `assumption`: no record documents a fence. Each screen therefore also
+  reports the in-property peak. A peak on the grid's outer ring is flagged as a lower bound:
+  the true maximum may lie beyond the domain.
+- **The standard's own statistic.** Each short-term period reports the rank its form names,
+  read from `naaqs.yaml` (AERMOD User's Guide, EPA-454/B-26-001, §3.2.16–3.2.17):
+  - 1-hr NO2: the 8th-highest **daily maximum** 1-hr value.
+  - 1-hr SO2: the 4th-highest daily maximum.
+  - 24-hr PM2.5: the 8th-highest value.
+  - The once-per-year forms (CO, PM10): the high-second-high.
+  - Annual standards: the mean.
+
+  The screen models one met year. Most forms average over three years (`years_averaged` in
+  `naaqs.yaml`): 1-hr NO2 and SO2, both PM2.5 standards, and PM10. For those, a single year's
+  value stands in for the average. CO's once-per-year forms and annual NO2 cover one year.
+  ANNUAL/PERIOD plotfiles take no rank.
+- **NOx is modeled as NO2.** `POLLUTID NO2` is what lets AERMOD rank by daily maximum, and what
+  the conversion options require. The default conversion is **ARM2** (Tier 2,
+  `MODELOPT ARM2`, default 0.50–0.90 bounds). `full` (Tier 1) is selectable. The Tier 3
+  methods (OLM, PVMRM) are not offered, because they need in-stack NO2/NOx ratios and hourly
+  ozone that no record supplies. Each run records its tier.
+- **Intermittent units are modeled anyway.** EPA's 1 March 2011 memo lets a reviewing
+  authority leave intermittent emergency units out of a 1-hr NO2 compliance demonstration. The
+  screen deliberately does not do that, and says so. It models the fleet firing every hour,
+  because its question is what a forced dispatch would do.

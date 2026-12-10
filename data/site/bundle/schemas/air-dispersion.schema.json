@@ -103,6 +103,33 @@
         "title": "Receptor Grid",
         "type": "object"
       },
+      "ambient_boundary": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/AmbientBoundary"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "no2_conversion": {
+        "anyOf": [
+          {
+            "enum": [
+              "full",
+              "ARM2"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "No2 Conversion"
+      },
       "averaging_periods": {
         "default": [],
         "items": {
@@ -168,6 +195,63 @@
     "type": "object"
   },
   "$defs": {
+    "AmbientBoundary": {
+      "additionalProperties": false,
+      "description": "The fenceline a run's NAAQS screen respects, and how much it is resting on.",
+      "properties": {
+        "basis": {
+          "const": "facility_parcels",
+          "default": "facility_parcels",
+          "title": "Basis",
+          "type": "string"
+        },
+        "source": {
+          "const": "assumption",
+          "default": "assumption",
+          "title": "Source",
+          "type": "string"
+        },
+        "citation": {
+          "title": "Citation",
+          "type": "string"
+        },
+        "parcels": {
+          "title": "Parcels",
+          "type": "integer"
+        },
+        "area_m2": {
+          "title": "Area M2",
+          "type": "number"
+        },
+        "perimeter_m": {
+          "title": "Perimeter M",
+          "type": "number"
+        },
+        "fenceline_spacing_m": {
+          "title": "Fenceline Spacing M",
+          "type": "number"
+        },
+        "fenceline_receptors": {
+          "title": "Fenceline Receptors",
+          "type": "integer"
+        },
+        "why": {
+          "default": "The parcel line is taken as where public access ends (40 CFR 50.1(e)); no record documents a fence, and owned land the public can reach is ambient air.",
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "citation",
+        "parcels",
+        "area_m2",
+        "perimeter_m",
+        "fenceline_spacing_m",
+        "fenceline_receptors"
+      ],
+      "title": "AmbientBoundary",
+      "type": "object"
+    },
     "CapturedDispatchEvent": {
       "additionalProperties": false,
       "description": "A captured, real reliability event that dimensions the dispatch model (#1174).\n\n``authorized_window_hours`` is the backup-generation authorization window read from the\ncaptured order (verified). ``backup_generation_authorized`` records that the order\nauthorized data-center backup-gen dispatch; ``facility_dispatch_confirmed`` stays ``False``\nuntil a facility-level runtime record lands — the event does **not** establish that any\nspecific facility ran (omission over invention).",
@@ -242,7 +326,7 @@
     },
     "ConcentrationScreen": {
       "additionalProperties": false,
-      "description": "A modeled peak concentration for one averaging period, screened against the NAAQS.",
+      "description": "A modeled concentration for one averaging period, screened against the NAAQS.\n\n``max_conc_ug_m3`` is the highest value of ``statistic`` over the **ambient** receptors\n(AQ-08) — the rank the standard's form calls for (AQ-09), not a first-high unless the form\nis one. ``in_property_max_ug_m3`` is the same statistic over the receptors the ambient-air\nboundary excludes, kept so the boundary's effect is on the record, not argued.",
       "properties": {
         "pollutant": {
           "title": "Pollutant",
@@ -255,6 +339,23 @@
         "max_conc_ug_m3": {
           "title": "Max Conc Ug M3",
           "type": "number"
+        },
+        "statistic": {
+          "default": "highest value at each receptor",
+          "title": "Statistic",
+          "type": "string"
+        },
+        "rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rank"
         },
         "naaqs_ug_m3": {
           "anyOf": [
@@ -308,6 +409,64 @@
           "default": false,
           "title": "Exceeds Naaqs",
           "type": "boolean"
+        },
+        "peak_x_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peak X M"
+        },
+        "peak_y_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peak Y M"
+        },
+        "peak_at_domain_edge": {
+          "default": false,
+          "title": "Peak At Domain Edge",
+          "type": "boolean"
+        },
+        "ambient_receptors": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ambient Receptors"
+        },
+        "in_property_receptors": {
+          "default": 0,
+          "title": "In Property Receptors",
+          "type": "integer"
+        },
+        "in_property_max_ug_m3": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In Property Max Ug M3"
         }
       },
       "required": [
