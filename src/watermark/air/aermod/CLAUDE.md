@@ -34,6 +34,9 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   any conversion option — with `ARM2` (Tier 2) by default, `full` (Tier 1) selectable; Tier 3
   needs in-stack ratios and ozone nobody has recorded. The screen deliberately models the fleet
   continuously despite EPA's 2011 intermittent-emissions memo, and its caveat says why.
+- **State the units** (AQ-25). `source_pathway` writes `SO EMISUNIT` from `model.EMISUNIT_*`
+  after the last `LOCATION`, and `AermodResult.unit` is `model.CONC_UNIT`, so the deck and
+  the parsed result name the same unit by construction.
 - **The binary is located on disk, never imported** — AERMOD is a SCRAM Fortran build, not a
   pip wheel (unlike `pyswmm`). Resolution: `WATERMARK_AERMOD_BIN` → `aermod` on `PATH` →
   nothing. Absent ⇒ `AermodResult(available=False)`, mirroring `swmm_available()`; deck

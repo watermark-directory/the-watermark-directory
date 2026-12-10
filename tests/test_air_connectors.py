@@ -35,7 +35,8 @@ def test_isd_surface_offline(air_settings: Settings) -> None:
     assert first.wind_speed_ms == pytest.approx(5.0)
     assert first.air_temp_c == pytest.approx(-1.1)
     assert first.dew_point_c == pytest.approx(-4.5)
-    assert first.ceiling_m == 22000
+    # ISH 22000 is the 'unlimited' sentinel, not a 22 km ceiling (AQ-25).
+    assert first.ceiling_m is None and first.ceiling_unlimited
     assert first.sea_level_pressure_hpa == pytest.approx(1015.2)
     # Raw ISHD text is passed through verbatim for the AERMET surface input.
     assert surf.raw_ishd.strip().splitlines()[0].startswith("0100725330")
@@ -191,7 +192,7 @@ def test_igra_upperair_offline(air_settings: Settings) -> None:
     assert ua.latitude == pytest.approx(40.978, abs=0.001)
     assert ua.longitude == pytest.approx(-85.195, abs=0.001)
     # The fixture payload is already year-filtered (what fetch() caches): all soundings 2023.
-    assert {s.time[:4] for s in ua.soundings} == {"2023"}
+    assert {s.date[:4] for s in ua.soundings} == {"2023"}
     assert len(ua.soundings) == 4
 
     s0 = ua.soundings[0]

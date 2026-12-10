@@ -4,7 +4,8 @@
 #
 # These are PUBLISHED FEDERAL STANDARDS (40 CFR Part 50), not facility facts — tagged
 # `reference` when surfaced as ProvenancedValues. Every threshold below is the primary
-# (health-based) standard expressed in µg/m³ so it lines up with AERMOD's output unit;
+# (health-based) standard — except the SO2 3-hour row, the secondary standard, which is the only
+# standard at that averaging period — expressed in µg/m³ so it lines up with AERMOD's output unit;
 # where the promulgated standard is a mixing-ratio (ppb/ppm), the µg/m³ value is EPA's
 # published equivalent at 25 °C / 1 atm (recorded in `basis`). Regenerable — re-transcribe
 # from the cited CFR / EPA table if a standard is revised (e.g. the 2024 annual PM2.5 cut).
@@ -94,3 +95,15 @@ standards:
     years_averaged: 3
     rank: 4
     daily_max: true
+  # The one SECONDARY (welfare) standard in this table: AERMOD's "3" averaging period has no
+  # primary standard, and without this row a 3-hr SO2 run had nothing to compare against (AQ-25).
+  - pollutant: SO2
+    naaqs_species: SO2
+    averaging_period: "3"
+    standard_ug_m3: 1300.0
+    basis: >-
+      secondary 3-hour, 0.5 ppm, not to be exceeded more than once per year (40 CFR 50.5);
+      1,300 µg/m³ is EPA's long-standing rounded equivalent (0.5 ppm at 25 °C is ~1,310), so the
+      screen compares against the slightly lower figure
+    years_averaged: 1
+    rank: 2

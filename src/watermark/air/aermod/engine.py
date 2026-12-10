@@ -24,6 +24,7 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from watermark.air.aermod.model import CONC_UNIT
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 
@@ -55,7 +56,7 @@ class AermodResult:
 
     available: bool
     pollutant: str = ""
-    unit: str = "ug/m3"
+    unit: str = CONC_UNIT  # what the deck's SO EMISUNIT card asks for (model.EMISUNIT_*)
     receptors: tuple[ReceptorConc, ...] = ()
     max_conc: dict[str, float] = field(default_factory=dict)
     engine_version: str = ""

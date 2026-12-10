@@ -233,7 +233,7 @@ def write_aermet_inputs(
     ua_path.write_text(upperair.raw_igra, encoding="latin-1")
 
     start, end = _date_range([o.time for o in surface.observations])
-    ua_start, ua_end = _date_range([s.time for s in upperair.soundings])
+    ua_start, ua_end = _date_range([s.date for s in upperair.soundings])
     runstream = _runstream(
         surface=surface,
         upperair=upperair,

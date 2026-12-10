@@ -89,13 +89,18 @@ supplies a `document`-tagged `GensetStackParams` instead (the #1180 seam).
   - 1-hr NO2: the 8th-highest **daily maximum** 1-hr value.
   - 1-hr SO2: the 4th-highest daily maximum.
   - 24-hr PM2.5: the 8th-highest value.
-  - The once-per-year forms (CO, PM10): the high-second-high.
+  - The once-per-year forms (CO, PM10, and the 3-hr SO2 secondary standard): the
+    high-second-high. The 3-hr SO2 row is the table's one secondary standard; it is there
+    because AERMOD's `3` period has no primary standard to compare against.
   - Annual standards: the mean.
 
   The screen models one met year. Most forms average over three years (`years_averaged` in
   `naaqs.yaml`): 1-hr NO2 and SO2, both PM2.5 standards, and PM10. For those, a single year's
   value stands in for the average. CO's once-per-year forms and annual NO2 cover one year.
   ANNUAL/PERIOD plotfiles take no rank.
+- **Units are stated, not defaulted.** The deck carries `SO EMISUNIT 1.0E6 GRAMS/SEC
+  MICROGRAMS/M**3`, and the parsed result's unit reads the same constant (`aermod/model.py`), so
+  the two cannot drift apart.
 - **NOx is modeled as NO2.** `POLLUTID NO2` is what lets AERMOD rank by daily maximum, and what
   the conversion options require. The default conversion is **ARM2** (Tier 2,
   `MODELOPT ARM2`, default 0.50–0.90 bounds). `full` (Tier 1) is selectable. The Tier 3

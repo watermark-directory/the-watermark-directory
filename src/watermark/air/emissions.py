@@ -187,10 +187,23 @@ def ap42_factors(
     """Build the generic AP-42 §3.4 factor set for one engine rating.
 
     Per-MWh factors are the AP-42 ``lb/hp-hr`` (power-output) values scaled to MWh; the
-    per-engine-hour factors are those times ``engine_mw`` (rated-load output). PM is split
-    into PM10/PM2.5 by the Table 3.4-2 size fractions; SO2 is evaluated at the fuel
-    sulfur; VOC is the non-methane share of AP-42 TOC. Every factor is tagged
-    ``reference`` (a published prior, not a fact about this facility).
+    per-engine-hour factors are those times ``engine_mw`` (rated-load output). SO2 is evaluated
+    at the fuel sulfur. Every factor is tagged ``reference`` (a published prior, not a fact
+    about this facility). Three bases are stated rather than corrected (AQ-25):
+
+    - **Shaft vs electrical output.** AP-42's ``hp-hr`` is the engine's brake (shaft) output;
+      ``engine_mw`` is the genset's *electrical* rating. Brake output runs a few percent above
+      it (generator losses), so applying the factor to the electrical rating puts the per-engine
+      ``lb/hr`` a few percent LOW. No record gives this fleet's generator efficiency, so none is
+      invented; the per-engine citation says so.
+    - **PM size split.** The PM10 / PM2.5 fractions come from Table 3.4-2 (filterable +
+      condensable, a fuel-input ``lb/MMBtu`` basis, a different vintage) and are applied as
+      *ratios* to the Table 3.4-1 PM factor (a power-output basis) — never added to it. PM2.5
+      takes the ``<1 µm`` filterable cut plus condensables, because Table 3.4-2 has no 2.5 µm
+      cut; the ``<3 µm`` cut differs by 0.2%, so the choice is immaterial.
+    - **TOC to VOC.** "TOC as CH4" is a methane-equivalent (FID) mass, and its non-methane share
+      (x 0.91) is not the same thing as regulatory VOC. It stands in for VOC, unadjusted; VOC is
+      uncapped here and sub-1-tpy facility-wide, so the stand-in moves nothing the screen checks.
     """
     settings = settings or get_settings()
     data = _load_ap42(settings)
@@ -228,7 +241,11 @@ def ap42_factors(
             "Table 3.4-1 PM x Table 3.4-2 (filterable <1µm + condensable) fraction",
         ),
         "SO2": (sox_out, f"Table 3.4-1 SOx at {fuel_sulfur_wt_pct:g} wt-% fuel S (ULSD)"),
-        "VOC": (voc_out, "Table 3.4-1 TOC x 0.91 non-methane fraction"),
+        "VOC": (
+            voc_out,
+            "Table 3.4-1 TOC (as CH4) x 0.91 non-methane fraction — a stand-in for regulatory "
+            "VOC, not the same quantity",
+        ),
     }
 
     factors: dict[Pollutant, EmissionFactor] = {}
@@ -244,7 +261,9 @@ def ap42_factors(
             per_engine_hour=ProvenancedValue.derived(
                 round(per_hr, 4),
                 "lb/hr",
-                citation=f"{round(per_mwh, 5):g} lb/MWh x {engine_mw.value:g} MW rated",
+                citation=f"{round(per_mwh, 5):g} lb/MWh x {engine_mw.value:g} MW rated "
+                "(electrical rating applied to a shaft-output factor: a few percent low, "
+                "generator efficiency unrecorded)",
             ),
         )
 

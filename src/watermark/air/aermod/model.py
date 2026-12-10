@@ -160,6 +160,14 @@ AveragePeriod = Literal["1", "3", "8", "24", "MONTH", "PERIOD", "ANNUAL"]
 # NO2/NOx ratios and hourly ozone that no record here supplies, so they are not offered.
 No2Conversion = Literal["full", "ARM2"]
 
+# The deck's emission/output units, stated on its ``SO EMISUNIT`` card rather than left to
+# AERMOD's defaults (AQ-25; User's Guide §3.3.13): sources in g/s, concentrations x 1.0E6 in
+# µg/m³. ``AermodResult.unit`` reads ``CONC_UNIT``, so the label and the card cannot drift apart.
+EMISUNIT_FACTOR = "1.0E6"  # card text, as the User's Guide writes it (1 g = 1.0E6 µg)
+EMISUNIT_EMISSION_LABEL = "GRAMS/SEC"
+EMISUNIT_OUTPUT_LABEL = "MICROGRAMS/M**3"
+CONC_UNIT = "ug/m3"
+
 
 class AermodControl(BaseModel):
     """The AERMOD control pathway: pollutant, averaging periods, terrain, title.

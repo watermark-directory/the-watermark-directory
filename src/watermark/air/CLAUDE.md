@@ -75,6 +75,14 @@ backup fleet into runtime, what is the air burden — and does forced generation
   over the non-emergency cap is **conditional**: whether hours under a grid emergency order count
   as emergency operation is `[open]`, and the check's `meaning` says so — never "lost emergency
   status".
+- **AP-42's bases are stated, not silently mixed** (AQ-25): the per-engine citation says the
+  shaft-output factor is applied to the electrical rating (a few percent low; no generator
+  efficiency is on record), VOC is TOC-as-CH4 x 0.91 standing in for regulatory VOC, and the PM
+  size split's basis is in `ap42_factors`'s docstring. `evaluate` / `cap_breach_runtime` refuse
+  injected factors rated for another site's engines, since fleet and caps always come from the
+  active site. The connectors keep a sentinel a sentinel: ISD's 22000 ceiling is
+  `ceiling_unlimited`, a mid-year station move is kept in `positions`, and an IGRA sounding
+  with a missing hour has `time=None` (its `date` still drives AERMET's `XDATES`).
 - **Provenance follows the basis, not the citation.** The engine rating's tag comes from
   `SiteFacility.genset_rating_basis` — Fort Wayne's heat-input-derived rating is an `assumption`
   though it cites an air permit (AQ-11). `reconcile()` refuses factor sets at different load

@@ -21,7 +21,8 @@ def test_each_short_term_standard_carries_the_rank_its_form_names(air_settings: 
     # User's Guide §3.2.16-3.2.17: 98th pct daily-max 1-hr NO2 = 8th-highest daily max, 99th pct
     # SO2 = 4th, 98th pct 24-hr PM2.5 = 8th; once-per-year forms are high-second-high.
     assert naaqs_ranks("NOx", settings=air_settings) == {"1": 8}
-    assert naaqs_ranks("SO2", settings=air_settings) == {"1": 4}
+    # SO2 also carries the 3-hr secondary standard, a once-per-year form (AQ-25).
+    assert naaqs_ranks("SO2", settings=air_settings) == {"1": 4, "3": 2}
     assert naaqs_ranks("PM2.5", settings=air_settings) == {"24": 8}
     assert naaqs_ranks("CO", settings=air_settings) == {"1": 2, "8": 2}
     assert naaqs_ranks("PM10", settings=air_settings) == {"24": 2}
@@ -187,6 +188,7 @@ def test_the_averaging_claim_is_made_only_for_forms_that_average_years(
     assert years == {
         ("NOx", "1"): 3, ("NOx", "ANNUAL"): 1, ("CO", "1"): 1, ("CO", "8"): 1,
         ("PM10", "24"): 3, ("PM2.5", "24"): 3, ("PM2.5", "ANNUAL"): 3, ("SO2", "1"): 3,
+        ("SO2", "3"): 1,
     }  # fmt: skip
     co = build_screening_run(pollutant="CO", averaging_periods=("1", "8"), settings=air_settings)
     assert co is not None and co.years_averaged == {"1": 1, "8": 1}
