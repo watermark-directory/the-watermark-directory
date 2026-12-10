@@ -1,8 +1,8 @@
 {
   "site": "wapakoneta",
   "bundle_version": "1.0.0",
-  "contract_version": "2.8.0",
-  "generated_at": "2026-12-10T15:05:45+00:00",
+  "contract_version": "2.9.0",
+  "generated_at": "2026-12-10T15:51:05+00:00",
   "feed_count": 31,
   "row_total": 564,
   "readiness": {

@@ -1,7 +1,7 @@
 {
   "site": "urbana",
   "catalog_version": "588936756a5ae6286b8adec386037afaf9e3b43f06955b432e394a402d02a676",
-  "contract_version": "2.8.0",
+  "contract_version": "2.9.0",
   "atoms": [
     {
       "handle": "concept:urbana:7q10",

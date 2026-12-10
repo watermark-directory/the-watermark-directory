@@ -225,11 +225,31 @@
       "backup_generation_authorized": true,
       "facility_dispatch_confirmed": false,
       "source_relpath": "grid/pjm-202c-emergency-2026.event.yaml",
+      "authorization_windows": [
+        {
+          "order_id": "202-26-33",
+          "start": "2026-06-30T23:59 ET",
+          "end": "2026-07-03T23:59 ET",
+          "hours": 72.0
+        }
+      ],
+      "other_orders": [
+        "202-26-32"
+      ],
+      "statutory_window_start": "2026-06-29",
+      "statutory_window_end": "2026-07-03",
+      "statutory_window_hours": 120.0,
+      "uncaptured_extensions": [
+        "202-26-33A (through 2026-07-07)"
+      ],
       "citations": [
         "DOE Order 202-26-33 2026-06-30T23:59 ET..2026-07-03T23:59 ET"
       ],
       "caveats": [
-        "The authorized window is [verified] from the captured order; whether this facility ran, and for how long inside the window, is [open] — the order is RTO-wide and names no facility. facility_dispatch_confirmed stays False until a facility runtime record lands."
+        "The authorized window is [verified] from the captured order; whether this facility ran, and for how long inside the window, is [open] — the order is RTO-wide and names no facility. facility_dispatch_confirmed stays False until a facility runtime record lands.",
+        "Order(s) 202-26-32 in the same event do not authorize backup generation (they direct specified generating units), so they neither dimension the window nor count toward recurrence.",
+        "The statutory emergency window (2026-06-29..2026-07-03, inclusive: 120 h) is wider than the backup-generation authorization (72 h); the runtime is dimensioned by the authorization, which is what permits backup generation to run.",
+        "The record notes extension(s) 202-26-33A (through 2026-07-07) it did not capture ([reference]); they would lengthen the authorization and are not used."
       ]
     },
     "caveats": [
@@ -470,11 +490,31 @@
       "backup_generation_authorized": true,
       "facility_dispatch_confirmed": false,
       "source_relpath": "grid/pjm-202c-emergency-2026.event.yaml",
+      "authorization_windows": [
+        {
+          "order_id": "202-26-33",
+          "start": "2026-06-30T23:59 ET",
+          "end": "2026-07-03T23:59 ET",
+          "hours": 72.0
+        }
+      ],
+      "other_orders": [
+        "202-26-32"
+      ],
+      "statutory_window_start": "2026-06-29",
+      "statutory_window_end": "2026-07-03",
+      "statutory_window_hours": 120.0,
+      "uncaptured_extensions": [
+        "202-26-33A (through 2026-07-07)"
+      ],
       "citations": [
         "DOE Order 202-26-33 2026-06-30T23:59 ET..2026-07-03T23:59 ET"
       ],
       "caveats": [
-        "The authorized window is [verified] from the captured order; whether this facility ran, and for how long inside the window, is [open] — the order is RTO-wide and names no facility. facility_dispatch_confirmed stays False until a facility runtime record lands."
+        "The authorized window is [verified] from the captured order; whether this facility ran, and for how long inside the window, is [open] — the order is RTO-wide and names no facility. facility_dispatch_confirmed stays False until a facility runtime record lands.",
+        "Order(s) 202-26-32 in the same event do not authorize backup generation (they direct specified generating units), so they neither dimension the window nor count toward recurrence.",
+        "The statutory emergency window (2026-06-29..2026-07-03, inclusive: 120 h) is wider than the backup-generation authorization (72 h); the runtime is dimensioned by the authorization, which is what permits backup generation to run.",
+        "The record notes extension(s) 202-26-33A (through 2026-07-07) it did not capture ([reference]); they would lengthen the authorization and are not used."
       ]
     },
     "caveats": [

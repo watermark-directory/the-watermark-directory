@@ -52,13 +52,29 @@ backup fleet into runtime, what is the air burden — and does forced generation
   The calibration reads it and dimensions the runtime band by the order's **verified
   authorization window** (`runtime = window_hours × duty_fraction × events_per_year`),
   a firmer anchor than the abstract fraction. Discipline: the window is `[verified]`/
-  `[derived]`; the intra-window **duty** and the annual **recurrence** stay `[inference]`;
+  `[derived]`; the intra-window **duty** stays `[inference]`, and the annual **recurrence** is the record's
+  count unless overridden (then `[inference]`);
   and `facility_dispatch_confirmed` stays **False** — the order is RTO-wide and names no
   facility, so this never asserts a specific fleet ran (omission over invention).
   The high band is `[derived]` **only** at one event a year at full duty; any other recurrence
   makes it an `assumption`, and no surface calls it a "verified ceiling" (AQ-14). A record with
   no bounded window loads as `None`, never a 0-hour event; timestamps keep their zone; and the
   facility-dispatch linkage is matched by its full key shape, not a `facility_` prefix (AQ-23).
+  **The window and the recurrence come from the record** (AQ-13): only orders marked
+  `backup_generation: true` dimension it (Order 202-26-32 directs generating units and is named
+  in `other_orders`, not counted); every such bounded window is kept as a set and measured by
+  their union; the statutory emergency window rides beside it with its end date **inclusive**
+  (June 29 through July 3 is 120 h, not 96); and an extension the record did not capture is
+  listed in `uncaptured_extensions`, never used. `events_per_year` defaults to `None` = the
+  record's count (one event, `derived`, "a floor, not a forecast"); a number is an `assumption`.
+- **Testing hours come from the permit** (AQ-12): `baseline_runtime` reads the permit's
+  `engine_hour_conditions.non_emergency_hr_per_yr` (Lima: 100 hr, `derived` — the fleet at its
+  whole allowance, an upper bound since the permit requires no testing), and falls back to the
+  generic 40 CFR 60.4211(f) / NFPA 110 100 hr only as a labelled `assumption`. Every scenario
+  carries `hour_checks` against the permit's non-emergency cap and PTE basis (500 hr). A dispatch
+  over the non-emergency cap is **conditional**: whether hours under a grid emergency order count
+  as emergency operation is `[open]`, and the check's `meaning` says so — never "lost emergency
+  status".
 - **Provenance follows the basis, not the citation.** The engine rating's tag comes from
   `SiteFacility.genset_rating_basis` — Fort Wayne's heat-input-derived rating is an `assumption`
   though it cites an air permit (AQ-11). `reconcile()` refuses factor sets at different load

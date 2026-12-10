@@ -2078,8 +2078,8 @@ entries:
     site_scope: basin-shared
   grid:
     exists: true
-    sha256: c4a18667231164be035c927365116d5ce692787aac05222c9c31b4ccfed1c44c
-    size_bytes: 19814
+    sha256: 8382bfc0e560d99da251fcadfba629cfcb9a5e96447b72ad2a2656e249de57de
+    size_bytes: 20132
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -3638,8 +3638,8 @@ entries:
     site_scope: basin-shared
   permits:
     exists: true
-    sha256: fc2709dbeb7eb34ddba505397c7736191f32610838035e35c864a11d2998544a
-    size_bytes: 138690
+    sha256: 5ee9c6d9c62be09eadd200179a92277d4bc4d0d648ecd34954cfd6a99490a222
+    size_bytes: 139522
     lfs_materialized: true
     file_count: 34
     missing: []

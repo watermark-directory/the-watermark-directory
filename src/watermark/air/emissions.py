@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any, cast
 
 import yaml
+from pydantic import BaseModel, ConfigDict
 
 from watermark.air.model import (
     CAPPED_POLLUTANTS,
@@ -452,6 +453,51 @@ def nsr_caps(permit_path: Path) -> dict[str, ProvenancedValue]:
                 float(caps[key]), "tpy", citation=f"{cite}: {caps.get('basis', '')}".rstrip(": ")
             )
     return out
+
+
+class EngineHourConditions(BaseModel):
+    """A permit's per-engine annual hour conditions (AQ-12), each ``document``-sourced.
+
+    ``non_emergency_hr_per_yr`` caps operation outside emergencies — maintenance and readiness
+    testing; ``pte_basis_hr_per_yr`` is the per-engine runtime the permit's potential-to-emit was
+    computed on; ``testing_required`` says whether the permit requires readiness testing at all.
+    Any of them is ``None`` where the extraction does not state it.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    non_emergency_hr_per_yr: ProvenancedValue | None = None
+    pte_basis_hr_per_yr: ProvenancedValue | None = None
+    testing_required: bool | None = None
+
+
+def engine_hour_conditions(permit_path: Path) -> EngineHourConditions:
+    """The per-engine hour conditions from a permit extraction's ``engine_hour_conditions``."""
+    data = cast("dict[str, Any]", yaml.safe_load(permit_path.read_text(encoding="utf-8")))
+    raw = (data.get("action") or {}).get("engine_hour_conditions") or {}
+    cite = f"OEPA Air PTI (data/extracted/permits/{permit_path.name}): {raw.get('source', '')}"
+
+    def hours(key: str, what: str) -> ProvenancedValue | None:
+        v = raw.get(key)
+        if v is None:
+            return None
+        return ProvenancedValue.from_document(float(v), "hr/yr", citation=f"{cite} — {what}")
+
+    testing = raw.get("testing_required")
+    return EngineHourConditions(
+        non_emergency_hr_per_yr=hours("non_emergency_hr_per_yr", "non-emergency cap per engine"),
+        pte_basis_hr_per_yr=hours("pte_basis_hr_per_yr", "per-engine PTE basis"),
+        testing_required=bool(testing) if testing is not None else None,
+    )
+
+
+def load_engine_hour_conditions(*, settings: Settings | None = None) -> EngineHourConditions | None:
+    """The active site's permit hour conditions, or ``None`` with no wired air permit."""
+    settings = settings or get_settings()
+    fac = active_profile(settings).campus
+    if fac is None or fac.air_permit_relpath is None:
+        return None
+    return engine_hour_conditions(_permit_path(settings))
 
 
 def load_nsr_caps(*, settings: Settings | None = None) -> dict[str, ProvenancedValue]:

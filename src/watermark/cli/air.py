@@ -274,7 +274,7 @@ def scenarios_cmd(
         _no_facility(settings.site)
 
     results = []
-    base = evaluate(baseline_scenario(), settings=settings)
+    base = evaluate(baseline_scenario(settings=settings), settings=settings)
     results.append(base)
 
     runtime = cal.calibrate_dispatch(settings=settings)
@@ -289,7 +289,8 @@ def scenarios_cmd(
             f"{disp})[/]\n"
             f"  runtime band: central [bold]{runtime.runtime_hours_central.value:g}[/] / "
             f"high [bold]{runtime.runtime_hours_high.value:g}[/] hr/yr per engine "
-            f"[dim](high = full authorized window x {escape('[inference]')} recurrence — "
+            f"[dim](high = full authorized window x the recurrence "
+            f"({runtime.events_per_year.value:g}/yr, {runtime.events_per_year.source}) — "
             f"{runtime.runtime_hours_high.source}, not an annual ceiling)[/]"
         )
         for band in ("central", "high"):
@@ -341,8 +342,8 @@ def scenarios_cmd(
         )
     console.print(
         "\n[dim]Caps are the facility-wide synthetic-minor NSR limits from the air permit "
-        f"(document). The event window is {escape('[verified]')}; the intra-window duty + annual "
-        f"recurrence are {escape('[inference]')}, and no claim asserts the fleet actually ran "
+        f"(document). The event window is {escape('[verified]')}; the intra-window duty is "
+        f"{escape('[inference]')}, the recurrence is the record's count unless overridden, and no claim asserts the fleet actually ran "
         f"(facility dispatch {escape('[open]')}).[/]"
     )
 

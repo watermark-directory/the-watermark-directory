@@ -772,7 +772,14 @@ from watermark.sites import (
 #   in-property peak the boundary left out. `air-dispersion-field` nulls the in-property cells.
 #   Additive for feed READERS; a pre-2.8 air-dispersion.schema.json rejects the new keys —
 #   MINOR, schema refresh required.
-CONTRACT_VERSION = "2.8.0"
+# 2.9.0: runtime from the record (AQ-12/AQ-13). Each `air-scenarios` row gains `hour_checks` —
+#   per-engine hours against the permit's own non-emergency cap and PTE basis, with what a
+#   crossing does and does not establish — and the baseline's hours come from the permit, not a
+#   generic federal allowance. The `air-dispersion` captured `event` gains
+#   `authorization_windows` (every backup-generation window, as a set), `other_orders`, the
+#   statutory window beside the order window, and `uncaptured_extensions`. Additive for feed
+#   READERS; a pre-2.9 schema rejects the new keys — MINOR, schema refresh required.
+CONTRACT_VERSION = "2.9.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

@@ -1,8 +1,8 @@
 {
   "site": "portsmouth",
   "bundle_version": "1.0.0",
-  "contract_version": "2.8.0",
-  "generated_at": "2026-12-10T15:04:59+00:00",
+  "contract_version": "2.9.0",
+  "generated_at": "2026-12-10T15:50:18+00:00",
   "feed_count": 24,
   "row_total": 452,
   "readiness": {
