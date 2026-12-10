@@ -39,6 +39,11 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   without its registry has dangling citations and fails the projection's own edge invariant.
   A citation is a **link resolving to the catalog file**, never a mention; see the root
   `CLAUDE.md` for why `rests-on` stays undeclared in every `.ont.yml`.
+- **`committed.py`** owns the committed `web/sites/<slug>/` bundles: `export --check` (gated per
+  PR by CI's `bundles` job) and `export --committed`. **Commit data before exporting** — an
+  uncommitted source exports `corpus-index.updated: null`. `updated` is a merge-time git date, so
+  the check compares it for presence only (`_VOLATILE_ROW_FIELDS`, #2165); never "fix" that by
+  making the value exact, because no pre-merge export can know it.
 - **`objectstore.py`** backs the object-store CLI (serving real source bytes from R2), not the
   bundle.
 - The legacy Python SSG (`build.py` / `render.py` / `nav` / `templates/` / `assets/`, the

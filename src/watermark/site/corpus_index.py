@@ -13,8 +13,9 @@ that point *at* it, ``lines`` replicates ``write_mirror``'s serialization so the
 ``yidam corpus-index`` exactly, and ``updated`` is the newest git-commit date over the committed
 source file(s) the node derives from (:attr:`MirrorNode.source_refs`) — null for an aggregated or
 code-derived node with no single backing file. Freshness is baked in at export because the frontend
-can run neither git nor Python; git failures (a shallow CI checkout) degrade every ``updated`` to
-null rather than aborting.
+can run neither git nor Python; a git failure degrades every ``updated`` to null rather than
+aborting. A shallow clone is NOT such a failure — it dates every row to HEAD — and the merge itself
+rewrites these dates; see :func:`_git_commit_dates` (#2165).
 """
 
 from __future__ import annotations
@@ -96,13 +97,34 @@ def _line_count(node: MirrorNode) -> int:
     return len(text.splitlines())
 
 
-def _resolve_ref(ref: str, settings: Settings, repo_root: Path) -> str | None:
+def _recorded_paths(settings: Settings, repo_root: Path) -> frozenset[str]:
+    """Repo-relative paths of every source the committed vault record names (#2147, #2165).
+
+    A vaulted source is no longer a file on an un-hydrated checkout — which is every CI runner —
+    so asking the disk alone made its node's ``updated`` null there and a date on a hydrated
+    tree: the bundle differed by checkout, not by corpus. The record is the same everywhere.
+    """
+    from watermark.documents.vault import recorded_rels
+
+    return frozenset(
+        rel
+        for rel in (
+            _rel(settings.data_dir / r, repo_root) for r in recorded_rels(settings.data_dir)
+        )
+        if rel
+    )
+
+
+def _resolve_ref(
+    ref: str, settings: Settings, repo_root: Path, recorded: frozenset[str] = frozenset()
+) -> str | None:
     """A source ref → the repo-relative path of the committed file it names, or ``None``.
 
     Handles the ``concept:<slug>`` sentinel (→ ``concepts_dir/<slug>.md``) and both repo-relative
     (``data/reference/…``) and corpus-relative (``recorder/…``, resolved under the extracted /
-    documents trees) source strings. A prose citation that isn't a real file resolves to ``None`` —
-    that node simply has no freshness, never a fabricated one.
+    documents trees) source strings. A path the vault record names counts as committed whether or
+    not its bytes are hydrated (``recorded``). A prose citation that isn't a real file resolves to
+    ``None`` — that node simply has no freshness, never a fabricated one.
     """
     ref = (ref or "").strip()
     if not ref:
@@ -118,7 +140,7 @@ def _resolve_ref(ref: str, settings: Settings, repo_root: Path) -> str | None:
         rel = posixpath.normpath(cand)
         if rel.startswith("..") or rel.startswith("/"):
             continue  # never escape the repo root
-        if (repo_root / rel).is_file():
+        if rel in recorded or (repo_root / rel).is_file():
             return rel
     return None
 
@@ -130,12 +152,14 @@ def _rel(path: Path, repo_root: Path) -> str | None:
         return None
 
 
-def _resolve_refs(refs: Iterable[str], settings: Settings, repo_root: Path) -> list[str]:
+def _resolve_refs(
+    refs: Iterable[str], settings: Settings, repo_root: Path, recorded: frozenset[str]
+) -> list[str]:
     """Every source ref of a node resolved to a repo-relative path (deduped, order-preserving)."""
     out: list[str] = []
     seen: set[str] = set()
     for ref in refs:
-        rel = _resolve_ref(ref, settings, repo_root)
+        rel = _resolve_ref(ref, settings, repo_root, recorded)
         if rel and rel not in seen:
             seen.add(rel)
             out.append(rel)
@@ -147,7 +171,19 @@ def _git_commit_dates(paths: Sequence[str], repo_root: Path) -> dict[str, str]:
 
     One ``git log --name-only`` walk over ``data`` (where every corpus source lives): git lists
     commits newest-first, so a path's *first* appearance is its last-commit date. Returns ``{}`` on
-    any git failure (missing binary, shallow checkout) — the caller degrades freshness to null.
+    any git failure (missing binary, not a repository) — the caller degrades freshness to null.
+
+    Three hazards, each met in practice (#2165):
+
+    - **The merge rewrites this date.** A rebase merge rewrites the committer date; a squash merge
+      mints a new commit whose author AND committer date are the merge time, so ``%aI`` would not
+      help either. A data PR's exported value therefore moves at its own merge, and
+      ``watermark.site.committed`` compares ``corpus-index.updated`` for presence only, not value.
+    - **A shallow clone does not fail — it lies.** Its boundary commit lists every path in the
+      tree, so every row gets HEAD's date and the call succeeds. Any job that exports needs
+      ``fetch-depth: 0`` (the weekly sweep drifted all 37 sites this way).
+    - **Export after committing the data.** A source not yet committed has no date, so its row
+      exports ``updated: null`` — which the drift gate does catch.
     """
     if not paths:
         return {}
@@ -188,8 +224,10 @@ def build_corpus_index(
     repo_root = settings.data_dir.parent
 
     indeg = _in_degrees(mirror)
+    recorded = _recorded_paths(settings, repo_root)
     node_paths = {
-        node.id: _resolve_refs(node.source_refs, settings, repo_root) for node in mirror.nodes
+        node.id: _resolve_refs(node.source_refs, settings, repo_root, recorded)
+        for node in mirror.nodes
     }
     if git_dates is None:
         all_paths = sorted({p for paths in node_paths.values() for p in paths})

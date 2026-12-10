@@ -121,6 +121,59 @@ def test_a_changed_figure_that_moves_no_count_is_still_caught(tmp_path: Path) ->
     assert "row 0" in finding.detail and "sha" in finding.detail
 
 
+def _node(updated: str | None, **extra: Any) -> dict[str, Any]:
+    return {"id": "record/x", "label": "X", "links_in": 1, "updated": updated, **extra}
+
+
+def test_a_merge_moved_date_is_not_drift(tmp_path: Path) -> None:
+    """#2165: ``corpus-index.updated`` is the date of the last commit touching a node's source, and
+    the merge rewrites it — a rebase moves the committer date, a squash mints a new commit dated
+    the merge. Compared exactly, every data PR drifted its own bundle the instant it landed (16
+    Lima rows at #2160, the whole of #2227). One date becoming another is therefore not a finding.
+    """
+    committed = _write_bundle(tmp_path / "c", "lima", {"corpus-index": [_node("2026-09-04")]})
+    fresh = _write_bundle(tmp_path / "f", "lima", {"corpus-index": [_node("2026-09-05")]})
+
+    assert _compare_feeds("lima", committed, fresh, _manifest(committed), _manifest(fresh)) == []
+
+
+@pytest.mark.parametrize(("old", "new"), [(None, "2026-09-05"), ("2026-09-05", None)])
+def test_a_date_appearing_or_vanishing_is_still_drift(
+    tmp_path: Path, old: str | None, new: str | None
+) -> None:
+    """The tolerance is for the VALUE, not the presence. ``null`` is what an export run before its
+    data was committed writes (#2160's §401 record shipped so) — that is cause 2 of #2165, and
+    the one half of it a pre-merge gate can see, so it must stay a finding."""
+    committed = _write_bundle(tmp_path / "c", "lima", {"corpus-index": [_node(old)]})
+    fresh = _write_bundle(tmp_path / "f", "lima", {"corpus-index": [_node(new)]})
+
+    (finding,) = _compare_feeds("lima", committed, fresh, _manifest(committed), _manifest(fresh))
+    assert finding.kind == "content"
+    assert "fields: updated" in finding.detail
+
+
+def test_a_real_change_beside_a_moved_date_names_only_the_real_field(tmp_path: Path) -> None:
+    """Masking the date must not hide what moved next to it, nor list the date as a culprit."""
+    committed = _write_bundle(
+        tmp_path / "c", "lima", {"corpus-index": [_node("2026-09-04", links_in=1)]}
+    )
+    fresh = _write_bundle(
+        tmp_path / "f", "lima", {"corpus-index": [_node("2026-09-05", links_in=2)]}
+    )
+
+    (finding,) = _compare_feeds("lima", committed, fresh, _manifest(committed), _manifest(fresh))
+    assert finding.detail.endswith("fields: links_in")
+
+
+def test_the_tolerance_is_scoped_to_its_feed(tmp_path: Path) -> None:
+    """An ``updated`` field in any other feed is content, compared exactly as before."""
+    committed = _write_bundle(tmp_path / "c", "lima", {"records": [_node("2026-09-04")]})
+    fresh = _write_bundle(tmp_path / "f", "lima", {"records": [_node("2026-09-05")]})
+
+    (finding,) = _compare_feeds("lima", committed, fresh, _manifest(committed), _manifest(fresh))
+    assert finding.subject == "records" and "updated" in finding.detail
+
+
 def test_a_feed_the_bundle_lacks_and_one_it_should_not_carry(tmp_path: Path) -> None:
     """Both directions. The existing suite guard is a *subset* assertion — it catches a feed the
     exporter no longer produces and is blind to one the bundle is missing, which is how Fort Wayne

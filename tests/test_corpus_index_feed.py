@@ -17,7 +17,12 @@ from typing import Any
 import yaml
 
 from watermark.config import Settings
-from watermark.site.corpus_index import _line_count, _target_id, build_corpus_index
+from watermark.site.corpus_index import (
+    _line_count,
+    _resolve_ref,
+    _target_id,
+    build_corpus_index,
+)
 from watermark.site.corpus_mirror import Mirror, MirrorLink, MirrorNode
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -159,6 +164,19 @@ def test_freshness_is_the_newest_backing_source_commit() -> None:
     # A node with no resolvable source file gets no fabricated date.
     assert rows["hypothesis/water"].updated is None
     assert rows["question/open-water"].updated is None
+
+
+def test_a_vaulted_source_resolves_from_the_record_not_the_disk(tmp_path: Path) -> None:
+    """#2165: a source held in the vault is not a file on an un-hydrated checkout — every CI
+    runner — so resolving it by ``is_file()`` alone dated its node on a hydrated tree and nulled it
+    on CI, and the new per-PR drift gate failed on the checkout rather than the corpus
+    (bowling-green, findlay). The committed record answers the same on both."""
+    settings = Settings(data_dir=tmp_path / "data", site="lima")
+    rel = "data/documents/bowling-green/minutes.pdf"
+    assert _resolve_ref(rel, settings, tmp_path) is None  # absent, unrecorded
+    assert _resolve_ref(rel, settings, tmp_path, frozenset({rel})) == rel
+    # Corpus-relative refs resolve through the record too.
+    assert _resolve_ref("bowling-green/minutes.pdf", settings, tmp_path, frozenset({rel})) == rel
 
 
 def test_rows_sorted_by_id() -> None:

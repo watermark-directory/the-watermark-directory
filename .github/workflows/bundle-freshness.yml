@@ -16,6 +16,12 @@
 #
 # NOTE: a PR opened with GITHUB_TOKEN does not auto-trigger the `check` workflow (a GitHub
 # anti-recursion rule). Reopen the PR (or push a commit) to run it.
+#
+# ⚠️ Opening the PR needs the repository setting "Allow GitHub Actions to create and approve pull
+# requests" (Settings → Actions → General → Workflow permissions). With it off, `gh pr create`
+# is refused (`GitHub Actions is not permitted to create or approve pull requests`) after the
+# branch is pushed, the run goes red, and the refresh never reaches review — every run from
+# 2026-11-09 failed exactly so (#2165). It is a repo-admin decision, deliberately not made here.
 
 name: Bundle freshness (weekly)
 
@@ -45,6 +51,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history (#2165): `corpus-index.updated` is read from `git log -- data`, and a
+          # depth-1 clone does not fail — its boundary commit lists every path, so every row
+          # reads HEAD's date. The 2026-12-07 run drifted all 37 sites this way, and
+          # its refresh would have published those dates. Blobless keeps the history cheap.
+          fetch-depth: 0
+          filter: blob:none
         # Deliberately NOT `lfs: true`: the full LFS tree is 3,662 files / 3,586 MiB of metered
         # bandwidth per run — measured 2026-09-04, re-derivable per docs/artifact-vault.md
         # § Measurements; the ~2.8 GB this said UNDERstated it. Only the catalog-OBSERVED
