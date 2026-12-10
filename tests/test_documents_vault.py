@@ -222,6 +222,49 @@ def test_media_type_comes_from_the_extension_not_a_content_sniff(data_dir: Path)
     )
 
 
+def test_a_declared_extensionless_type_reaches_the_record_without_the_bytes(
+    data_dir: Path,
+) -> None:
+    """An extensionless source whose type was read off its bytes is recorded as that type.
+
+    The extension table has nothing to say about `Flow Calculations American-Bath feb 6, 2008`, so
+    it recorded `octet-stream` while the hydrated documents feed sniffed `%PDF` — one export, two
+    answers. The declaration is keyed by name, so it reaches the record on a pointer, and on a
+    carried-forward entry whose bytes are not on this disk at all.
+    """
+    from watermark.documents.vault import (
+        EXTENSIONLESS_MEDIA_TYPES,
+        VAULTED_EXTENSIONLESS,
+        recorded_media_type,
+    )
+
+    name = "Flow Calculations American-Bath feb 6, 2008"
+    assert set(EXTENSIONLESS_MEDIA_TYPES) <= VAULTED_EXTENSIONLESS
+    assert recorded_media_type(f"documents/legal/{name}") == "application/pdf"
+
+    rel = f"documents/aedg/{name}"
+    _seed(data_dir, {rel: _pointer(_SHA, 9)})
+    write(data_dir, build(data_dir, data_dir.parent, rels=[rel]))
+    manifest = load_manifest(data_dir, "documents/aedg")
+    assert manifest is not None
+    assert [a.media_type for a in manifest.artifacts] == ["application/pdf"]
+
+    # The pre-declaration record, on a checkout holding nothing: re-derived, not carried verbatim.
+    stale = manifest.model_copy(
+        update={
+            "artifacts": [
+                manifest.artifacts[0].model_copy(update={"media_type": "application/octet-stream"})
+            ]
+        }
+    )
+    write(data_dir, [stale])
+    (data_dir / rel).unlink()
+    write(data_dir, build(data_dir, data_dir.parent, rels=[rel]))
+    manifest = load_manifest(data_dir, "documents/aedg")
+    assert manifest is not None
+    assert [a.media_type for a in manifest.artifacts] == ["application/pdf"]
+
+
 def test_two_custody_paths_to_one_blob_keep_both_entries(data_dir: Path) -> None:
     """476 files in the real corpus are byte-duplicates of another. Both rels are facts.
 

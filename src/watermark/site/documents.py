@@ -23,7 +23,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from fnmatch import fnmatch
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import quote
 
 import yaml
@@ -34,6 +34,9 @@ from watermark.site import exhibits as exhibits_mod
 from watermark.site.feeds import DocumentCollectionItem, DocumentItem, RenderClass
 from watermark.sites import CorpusScopeArg
 from watermark.text_sidecars import in_sidecar_tree
+
+if TYPE_CHECKING:  # vault imports this module lazily; a runtime import here would be circular
+    from watermark.documents.vault import VaultArtifact
 
 log = get_logger(__name__)
 
@@ -114,16 +117,28 @@ def _sniff_media(head: bytes) -> tuple[str, RenderClass] | None:
     return None
 
 
+# MIME -> render_class, for a type the vault record states rather than one the extension implies.
+_MEDIA_RENDER: dict[str, RenderClass] = dict(_EXT_MEDIA.values())
+
+
 def _media_type_and_render_class(
-    path: Path, suffix: str, *, sniffable: bool
+    path: Path, suffix: str, *, sniffable: bool, recorded_media: str | None = None
 ) -> tuple[str, RenderClass]:
     """Resolve ``(media_type, render_class)`` for a source file (epic #274 / #275).
 
     Sniffs the leading bytes and trusts a confident sniff over the extension; falls back
     to the extension table otherwise. A Git-LFS pointer has no real local bytes (its content
     is pointer text), so when the file isn't sniffable we trust the extension instead.
+
+    ``recorded_media`` is the committed ``vault.yaml`` record's type for the file (#2147). When
+    given it replaces the extension table as the fallback: it IS that table, except for an
+    extensionless source whose type was read off its bytes and declared
+    (``vault.EXTENSIONLESS_MEDIA_TYPES``). Without it such a file sniffed as a PDF on a hydrated
+    tree and fell to ``application/octet-stream`` on a fresh checkout — one export, two answers.
     """
     by_ext = _EXT_MEDIA.get(suffix, _FALLBACK_MEDIA)
+    if recorded_media is not None:
+        by_ext = (recorded_media, _MEDIA_RENDER.get(recorded_media, _FALLBACK_MEDIA[1]))
     if not sniffable:
         return by_ext
     try:
@@ -246,8 +261,8 @@ def _catalogued(rel_path: Path, documents_dir: Path) -> bool:
     return True
 
 
-def _recorded_sizes(documents_dir: Path) -> dict[str, int]:
-    """``rel -> bytes`` for every artifact the committed ``vault.yaml`` manifests name (#2147).
+def _recorded_artifacts(documents_dir: Path) -> dict[str, VaultArtifact]:
+    """``rel -> artifact`` for every artifact the committed ``vault.yaml`` manifests name (#2147).
 
     The **third witness**, and after the Git-LFS untrack the only one. A fresh checkout will hold
     no source bytes at all — not even a pointer — so a filesystem walk stops being able to see
@@ -258,12 +273,12 @@ def _recorded_sizes(documents_dir: Path) -> dict[str, int]:
     Keys are ``documents_dir``-relative, matching :class:`DocumentEntry.rel`; the manifests record
     ``data_dir``-relative paths, so the root component is stripped.
     """
-    from watermark.documents.vault import recorded_sizes
+    from watermark.documents.vault import recorded_artifacts
 
     root = documents_dir.name
     return {
-        rel.partition("/")[2]: size
-        for rel, size in recorded_sizes(documents_dir.parent).items()
+        rel.partition("/")[2]: artifact
+        for rel, artifact in recorded_artifacts(documents_dir.parent).items()
         if rel.startswith(f"{root}/")
     }
 
@@ -370,7 +385,7 @@ def build_documents(
     # manifest and skipped from disk, say — which is the divergence this third witness exists to
     # end, not to introduce. The two sets agree today (nothing in `_SKIP_*` is vaultable) and this
     # is what keeps them agreeing.
-    recorded = _recorded_sizes(documents_dir)
+    recorded = _recorded_artifacts(documents_dir)
     from_record = {rel for rel in recorded if _catalogued(Path(rel), documents_dir)}
 
     for rel in sorted(set(walked) | from_record):
@@ -385,10 +400,16 @@ def build_documents(
                 description=_collection_description(documents_dir / slug),
             )
             collections[slug] = coll
-        size, available, is_pointer = _document_stat(path, recorded.get(rel))
+        artifact = recorded.get(rel)
+        size, available, is_pointer = _document_stat(
+            path, artifact.bytes if artifact is not None else None
+        )
         suffix = path.suffix.lower().lstrip(".")
         media_type, render_class = _media_type_and_render_class(
-            path, suffix, sniffable=not is_pointer
+            path,
+            suffix,
+            sniffable=not is_pointer,
+            recorded_media=artifact.media_type if artifact is not None else None,
         )
         coll.entries.append(
             DocumentEntry(
