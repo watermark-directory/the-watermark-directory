@@ -363,6 +363,27 @@ def _append_artifact(docs: Path, collection: str, name: str, size: int, *, at_ro
     path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
 
 
+def test_a_sidecar_tree_is_not_catalogued_when_its_source_is_only_in_the_record(
+    tmp_path: Path,
+) -> None:
+    """A sidecar is a reading aid, never a citable document — on every checkout (#1757, #2147).
+
+    The exclusion once asked only the disk whether the ``-text`` tree's source directory existed.
+    After the vault untrack an un-hydrated checkout has no source directory, so the derived
+    ``.txt`` files were catalogued as documents there and not on a hydrated one: a fresh Lima
+    export grew by 11 sidecar entries depending on whether ``documents hydrate`` had run.
+    """
+    docs = tmp_path / "documents"
+    _vault_manifest(docs, "lima", [("meetings/2023.01.11 Agenda.doc", 1024)])
+    tree = docs / "lima" / "meetings-text"
+    tree.mkdir(parents=True)
+    (tree / "2023.01.11 Agenda.doc.txt").write_text("agenda", encoding="utf-8")
+    (tree / "text-sidecars.yaml").write_text("meta: {}", encoding="utf-8")
+    assert not (docs / "lima" / "meetings").exists()  # un-hydrated
+
+    assert set(_entries(docs)) == {"lima/meetings/2023.01.11 Agenda.doc"}
+
+
 def test_a_document_only_the_vault_record_names_is_catalogued(tmp_path: Path) -> None:
     """#2147: after the untrack a fresh checkout holds no source bytes — not even a pointer.
 
