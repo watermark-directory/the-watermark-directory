@@ -217,13 +217,16 @@ def screen_receptors(
         if not amb:
             continue
         peak = max(amb, key=lambda r: r.conc)
+        # Any receptor tied at the maximum on the outer ring makes the peak a lower bound, even
+        # when max() happened to pick an interior one; the reported location stays the first.
+        at_edge = any(_on_edge(grid, r.x_m, r.y_m) for r in amb if r.conc == peak.conc)
         (scr,) = screen_concentrations(pollutant, {ave: peak.conc}, settings=settings)
         out.append(
             scr.model_copy(
                 update={
                     "peak_x_m": peak.x_m,
                     "peak_y_m": peak.y_m,
-                    "peak_at_domain_edge": _on_edge(grid, peak.x_m, peak.y_m),
+                    "peak_at_domain_edge": at_edge,
                     "ambient_receptors": len(amb),
                     "in_property_receptors": len(inside),
                     "in_property_max_ug_m3": (
@@ -278,10 +281,19 @@ def _statistic_caveat(deck: ScreeningDeck, pollutant: Pollutant) -> str:
     ranked = ", ".join(
         f"{a}-hr: rank {r}" for a, r in sorted(deck.ranks.items(), key=lambda kv: kv[0])
     )
+    multi = {a: n for a, n in deck.years_averaged.items() if n > 1}
+    labels = [a if a in ("ANNUAL", "PERIOD") else f"{a}-hr" for a in multi]
+    years = (
+        f"One met year is modeled; the {', '.join(labels)} "
+        f"{'forms average' if len(multi) > 1 else 'form averages'} over "
+        f"{max(multi.values())} years, so there one year's value stands in for that average and one "
+        "unusual year moves it. "
+        if multi
+        else "One met year is modeled, which is the period each requested form covers. "
+    )
     return (
         "Each screened value is the statistic its standard's form names, not a first-high "
-        f"({ranked or 'annual means only'}; see each screen's `statistic`). One met year stands in "
-        "for the 3-year average every form specifies, so one unusual year moves it. The fleet "
+        f"({ranked or 'annual means only'}; see each screen's `statistic`). " + years + "The fleet "
         "is modeled firing every hour of that year — the sustained-dispatch premise, not a duty "
         "cycle — so the ranks are conditional on the fleet running on the worst-dispersion days."
         + (

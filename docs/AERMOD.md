@@ -92,8 +92,10 @@ supplies a `document`-tagged `GensetStackParams` instead (the #1180 seam).
   - The once-per-year forms (CO, PM10): the high-second-high.
   - Annual standards: the mean.
 
-  One met year stands in for the 3-year average every form names. ANNUAL/PERIOD plotfiles take
-  no rank.
+  The screen models one met year. Most forms average over three years (`years_averaged` in
+  `naaqs.yaml`): 1-hr NO2 and SO2, both PM2.5 standards, and PM10. For those, a single year's
+  value stands in for the average. CO's once-per-year forms and annual NO2 cover one year.
+  ANNUAL/PERIOD plotfiles take no rank.
 - **NOx is modeled as NO2.** `POLLUTID NO2` is what lets AERMOD rank by daily maximum, and what
   the conversion options require. The default conversion is **ARM2** (Tier 2,
   `MODELOPT ARM2`, default 0.50–0.90 bounds). `full` (Tier 1) is selectable. The Tier 3

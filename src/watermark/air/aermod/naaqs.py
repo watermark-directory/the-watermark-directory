@@ -10,8 +10,9 @@ and a first-high receptor value is a different, larger statistic. The table ther
 standard, the rank AERMOD reports in its place (AERMOD User's Guide, EPA-454/B-26-001, §3.2.16 and
 §3.2.17): the 8th-highest daily maximum 1-hr value for NO2, the 4th for SO2, the 8th-highest
 24-hr value for PM2.5, the high-second-high for the once-per-year forms (CO, PM10) and the mean
-for the annual standards. With one year of met the single-year rank stands in for the multi-year
-average the form names.
+for the annual standards. ``years_averaged`` records how many years each form averages over (3 for
+most; 1 for CO and annual NO2); with one year of met, a single year's value stands in where it
+is 3.
 """
 
 from __future__ import annotations
@@ -56,6 +57,9 @@ class NaaqsStandard(BaseModel):
     basis: str
     rank: int | None = Field(default=None, ge=1, le=999)
     daily_max: bool = False
+    # How many years the form averages over (3: NO2/SO2 1-hr, PM2.5, the PM10 expected-exceedance
+    # form; 1: CO's once-per-year form, annual NO2's single-year mean).
+    years_averaged: int = Field(ge=1)
 
     def model_post_init(self, _ctx: Any) -> None:
         annual = self.averaging_period in _ANNUAL_TOKENS

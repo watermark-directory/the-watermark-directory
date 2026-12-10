@@ -31,14 +31,19 @@ source:
 # percentile of daily maximum 1-hr NO2 is the 8th-highest daily maximum (`daily_max: true`), the
 # 99th percentile for SO2 the 4th; the 98th percentile 24-hr PM2.5 the 8th-highest; a "not to be
 # exceeded more than once per year" form is the high-second-high (High-N+1-High over N = 1 met
-# year). Annual standards are means and carry no rank. Every form also averages over 3 years
-# (5 for NWS met); with one met year the single-year value stands in for that average.
+# year). Annual standards are means and carry no rank.
+#
+# `years_averaged` is how many years the FORM averages over: 3 for 1-hr NO2, 1-hr SO2, both PM2.5
+# standards and the PM10 expected-exceedance form; 1 for CO (not exceeded more than once in a
+# year) and annual NO2 (one year's mean). The screen models one met year, so where the form
+# averages three, a single year's value stands in for that average.
 standards:
   - pollutant: NOx
     naaqs_species: NO2
     averaging_period: "1"
     standard_ug_m3: 188.0
     basis: primary 1-hour, 100 ppb (98th percentile of daily max 1-hr, 3-yr avg); NOx modeled as NO2
+    years_averaged: 3
     rank: 8
     daily_max: true
   - pollutant: NOx
@@ -46,39 +51,46 @@ standards:
     averaging_period: ANNUAL
     standard_ug_m3: 100.0
     basis: primary + secondary annual mean, 53 ppb; NOx modeled as NO2
+    years_averaged: 1
   - pollutant: CO
     naaqs_species: CO
     averaging_period: "1"
     standard_ug_m3: 40000.0
     basis: primary 1-hour, 35 ppm (not to be exceeded more than once per year)
+    years_averaged: 1
     rank: 2
   - pollutant: CO
     naaqs_species: CO
     averaging_period: "8"
     standard_ug_m3: 10000.0
     basis: primary 8-hour, 9 ppm (not to be exceeded more than once per year)
+    years_averaged: 1
     rank: 2
   - pollutant: PM10
     naaqs_species: PM10
     averaging_period: "24"
     standard_ug_m3: 150.0
     basis: primary + secondary 24-hour, not to be exceeded more than once/yr on avg over 3 yrs
+    years_averaged: 3
     rank: 2
   - pollutant: PM2.5
     naaqs_species: PM2.5
     averaging_period: "24"
     standard_ug_m3: 35.0
     basis: primary + secondary 24-hour, 98th percentile averaged over 3 years
+    years_averaged: 3
     rank: 8
   - pollutant: PM2.5
     naaqs_species: PM2.5
     averaging_period: ANNUAL
     standard_ug_m3: 9.0
     basis: primary annual mean (3-yr avg), lowered from 12.0 to 9.0 by the 2024 reconsideration final rule (89 FR 16202)
+    years_averaged: 3
   - pollutant: SO2
     naaqs_species: SO2
     averaging_period: "1"
     standard_ug_m3: 196.0
     basis: primary 1-hour, 75 ppb (99th percentile of daily max 1-hr, 3-yr avg)
+    years_averaged: 3
     rank: 4
     daily_max: true

@@ -33,7 +33,13 @@ def test_each_short_term_standard_carries_the_rank_its_form_names(air_settings: 
 
 
 def test_the_table_refuses_a_rank_a_form_cannot_have() -> None:
-    base = {"pollutant": "NOx", "naaqs_species": "NO2", "standard_ug_m3": 1.0, "basis": "x"}
+    base = {
+        "pollutant": "NOx",
+        "naaqs_species": "NO2",
+        "standard_ug_m3": 1.0,
+        "basis": "x",
+        "years_averaged": 1,
+    }
     with pytest.raises(ValueError, match="mean carries no rank"):
         NaaqsStandard.model_validate({**base, "averaging_period": "ANNUAL", "rank": 1})
     with pytest.raises(ValueError, match="needs the rank"):
@@ -147,3 +153,46 @@ def test_the_field_keeps_grid_nodes_and_drops_off_grid_fenceline_receptors() -> 
     grid = ReceptorGrid.centered(half_extent_m=500.0, spacing_m=100.0)
     assert _on_node(grid, -500.0, 300.0) and _on_node(grid, 0.0, 0.0)
     assert not _on_node(grid, 286.3, -964.0) and not _on_node(grid, 50.0, 0.0)
+
+
+# --- CodeRabbit on #2233 -----------------------------------------------------------------------
+
+
+def test_a_tie_at_the_maximum_on_the_edge_still_flags_the_edge(air_settings: Settings) -> None:
+    # max() keeps the first of equal values; an interior receptor listed first must not hide an
+    # edge receptor carrying the same peak.
+    grid = ReceptorGrid.centered(half_extent_m=2500.0, spacing_m=100.0)
+    recs = [_rec(-2400.0, 0.0, 50.0), _rec(2500.0, 0.0, 50.0), _rec(0.0, 1000.0, 10.0)]
+    (scr,) = d.screen_receptors("NOx", recs, boundary=None, grid=grid, settings=air_settings)
+    assert scr.peak_at_domain_edge
+    assert (scr.peak_x_m, scr.peak_y_m) == (-2400.0, 0.0)  # the reported location is unchanged
+
+
+def test_ranks_follow_only_the_requested_periods(air_settings: Settings) -> None:
+    deck = build_screening_run(
+        pollutant="NOx", averaging_periods=("ANNUAL",), settings=air_settings
+    )
+    assert deck is not None and deck.ranks == {} and deck.years_averaged == {"ANNUAL": 1}
+    assert "OU RECTABLE  ALLAVE  FIRST" in deck.inp_text
+    assert "rank" not in d._statistic_caveat(deck, "NOx").split("(")[1].split(")")[0]
+
+
+def test_the_averaging_claim_is_made_only_for_forms_that_average_years(
+    air_settings: Settings,
+) -> None:
+    years = {
+        (s.pollutant, str(s.averaging_period)): s.years_averaged
+        for s in d.load_naaqs(settings=air_settings)
+    }
+    assert years == {
+        ("NOx", "1"): 3, ("NOx", "ANNUAL"): 1, ("CO", "1"): 1, ("CO", "8"): 1,
+        ("PM10", "24"): 3, ("PM2.5", "24"): 3, ("PM2.5", "ANNUAL"): 3, ("SO2", "1"): 3,
+    }  # fmt: skip
+    co = build_screening_run(pollutant="CO", averaging_periods=("1", "8"), settings=air_settings)
+    assert co is not None and co.years_averaged == {"1": 1, "8": 1}
+    text = d._statistic_caveat(co, "CO")
+    assert "3 years" not in text and "the period each requested form covers" in text
+    nox = build_screening_run(pollutant="NOx", settings=air_settings)
+    assert nox is not None
+    text = d._statistic_caveat(nox, "NOx")
+    assert "the 1-hr form averages over 3 years" in text and "ANNUAL" not in text.split(";")[1]

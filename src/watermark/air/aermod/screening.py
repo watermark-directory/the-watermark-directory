@@ -33,7 +33,7 @@ from watermark.air.aermod.model import (
     No2Conversion,
     ReceptorGrid,
 )
-from watermark.air.aermod.naaqs import naaqs_ranks
+from watermark.air.aermod.naaqs import naaqs_for, naaqs_ranks
 from watermark.air.emissions import expand_unit_ids, load_emission_factors
 from watermark.air.met_stations import MetStationRecord, load_met_station_record
 from watermark.air.model import AuxiliaryUnits, FactorBasis, LoadRegime, Pollutant
@@ -88,6 +88,9 @@ class ScreeningDeck:
     # short-term period reports — the statistic the NAAQS form calls for.
     no2_conversion: No2Conversion | None = None
     ranks: dict[str, int] = field(default_factory=dict)
+    # Per requested period with a standard: how many years its form averages over (3 for most,
+    # 1 for CO and annual NO2) — what one modeled met year stands in for.
+    years_averaged: dict[str, int] = field(default_factory=dict)
 
 
 def array_positions(n: int, spacing_m: float) -> tuple[int, int, list[tuple[float, float]]]:
@@ -223,7 +226,12 @@ def build_screening_run(
         pollutant=pollutant,
         averaging_periods=averaging_periods,
         terrain="FLAT",
-        ranks=naaqs_ranks(pollutant, settings=settings),
+        # Only the requested periods: an ANNUAL-only deck asks for no 1-hr rank.
+        ranks={
+            a: r
+            for a, r in naaqs_ranks(pollutant, settings=settings).items()
+            if a in {str(p) for p in averaging_periods}
+        },
         no2_conversion=no2_conversion,
     )
     grid = ReceptorGrid.centered(half_extent_m=grid_half_extent_m, spacing_m=grid_spacing_m)
@@ -269,6 +277,11 @@ def build_screening_run(
         fenceline=fenceline,
         no2_conversion=no2_conversion if pollutant == "NOx" else None,
         ranks=dict(control.ranks),
+        years_averaged={
+            str(a): std.years_averaged
+            for a in averaging_periods
+            if (std := naaqs_for(pollutant, str(a), settings=settings)) is not None
+        },
     )
 
 
