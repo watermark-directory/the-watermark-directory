@@ -29,6 +29,7 @@ from pydantic import BaseModel, ConfigDict
 
 from watermark.air.connectors._cache import cached_get
 from watermark.config import Settings, get_settings
+from watermark.logging import get_logger
 
 _CONNECTOR = "isd"
 
@@ -61,6 +62,11 @@ _MISSING = {"999", "9999", "99999", "999999", "+9999", "+99999"}
 # ISH quality flags that mark a value as erroneous / rejected (keep the rest).
 _BAD_Q = {"3", "7"}
 _MANDATORY_LEN = 105
+# ISH ceiling-height dimension 22000 is the documented "unlimited" sentinel, not a measured
+# height (AQ-25): it reads as ``ceiling_unlimited``, never as a 22 km ceiling.
+_CEIL_UNLIMITED = 22000
+
+log = get_logger(__name__)
 
 # EPA's Meteorological Monitoring Guidance for Regulatory Modeling Applications
 # (EPA-454/R-99-005, §5.3.2) expects >= 90% data recovery per calendar quarter for a
@@ -79,8 +85,9 @@ class SurfaceObservation(BaseModel):
     wind_speed_ms: float | None
     air_temp_c: float | None
     dew_point_c: float | None
-    ceiling_m: int | None
+    ceiling_m: int | None  # a measured ceiling only — None when missing OR unlimited
     sea_level_pressure_hpa: float | None
+    ceiling_unlimited: bool = False  # ISH 22000: no ceiling, as distinct from a missing one
 
 
 class QuarterCoverage(BaseModel):
@@ -124,6 +131,17 @@ class SurfaceCoverage(BaseModel):
         return not self.short_quarters
 
 
+class StationPosition(BaseModel):
+    """Where the station reported from, from the first observation at that position."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    latitude: float | None
+    longitude: float | None
+    elevation_m: float | None
+    since: str  # ISO-8601 UTC time of the first observation at this position
+
+
 class SurfaceSeries(BaseModel):
     """A station-year of ISD surface obs + the raw ISHD text for the AERMET surface file."""
 
@@ -138,6 +156,10 @@ class SurfaceSeries(BaseModel):
     elevation_m: float | None
     year: int
     observations: list[SurfaceObservation]
+    # Every distinct position the year's records report, in order (AQ-25). One entry is the
+    # normal case; more means the station moved mid-year, and ``latitude``/``longitude``/
+    # ``elevation_m`` above (the FIRST position) describe only part of the record.
+    positions: list[StationPosition] = []
     raw_ishd: str  # verbatim ISH lines — AERMET's SURFACE ... ISHD input
 
     def coverage(self) -> SurfaceCoverage:
@@ -230,19 +252,27 @@ def _kept_int(raw_val: str, flag: str) -> int | None:
 def _parse(text: str, *, usaf: str, wban: str, year: int) -> SurfaceSeries:
     """Parse the ISH mandatory section of each line; keep the raw text for AERMET."""
     obs: list[SurfaceObservation] = []
-    lat = lon = elev = None
+    positions: list[StationPosition] = []
     call: str | None = None
     for line in text.splitlines():
         if len(line) < _MANDATORY_LEN:
             continue
-        if lat is None:
-            lat = _num(line[_SL_LAT], scale=1000.0, signed=True)
-            lon = _num(line[_SL_LON], scale=1000.0, signed=True)
-            elev = _num(line[_SL_ELEV], scale=1.0, signed=True)
-            call_raw = line[_SL_CALL].strip()
-            call = call_raw if call_raw and call_raw != "99999" else None
         date, hhmm = line[_SL_DATE], line[_SL_TIME]
         iso = f"{date[0:4]}-{date[4:6]}-{date[6:8]}T{hhmm[0:2]}:{hhmm[2:4]}:00Z"
+        here = (
+            _num(line[_SL_LAT], scale=1000.0, signed=True),
+            _num(line[_SL_LON], scale=1000.0, signed=True),
+            _num(line[_SL_ELEV], scale=1.0, signed=True),
+        )
+        last = positions[-1] if positions else None
+        if last is None or (last.latitude, last.longitude, last.elevation_m) != here:
+            positions.append(
+                StationPosition(latitude=here[0], longitude=here[1], elevation_m=here[2], since=iso)
+            )
+        if not obs:  # the call sign from the first record, as before
+            call_raw = line[_SL_CALL].strip()
+            call = call_raw if call_raw and call_raw != "99999" else None
+        ceiling = _kept_int(line[_SL_CEIL], line[_SL_CEIL_Q])
         obs.append(
             SurfaceObservation(
                 time=iso,
@@ -252,20 +282,31 @@ def _parse(text: str, *, usaf: str, wban: str, year: int) -> SurfaceSeries:
                 ),
                 air_temp_c=_kept(line[_SL_TEMP], line[_SL_TEMP_Q], scale=10.0, signed=True),
                 dew_point_c=_kept(line[_SL_DEW], line[_SL_DEW_Q], scale=10.0, signed=True),
-                ceiling_m=_kept_int(line[_SL_CEIL], line[_SL_CEIL_Q]),
+                ceiling_m=None if ceiling == _CEIL_UNLIMITED else ceiling,
+                ceiling_unlimited=ceiling == _CEIL_UNLIMITED,
                 sea_level_pressure_hpa=_kept(
                     line[_SL_SLP], line[_SL_SLP_Q], scale=10.0, signed=True
                 ),
             )
         )
+    if len(positions) > 1:
+        log.warning(
+            "air.isd.station_moved",
+            station=f"{usaf}-{wban}",
+            year=year,
+            positions=len(positions),
+            note="lat/lon/elevation describe the first position only",
+        )
+    first = positions[0] if positions else None
     return SurfaceSeries(
         station_id=f"{usaf}-{wban}",
         usaf=usaf,
         wban=wban,
         call_sign=call,
-        latitude=lat,
-        longitude=lon,
-        elevation_m=elev,
+        latitude=first.latitude if first else None,
+        longitude=first.longitude if first else None,
+        elevation_m=first.elevation_m if first else None,
+        positions=positions,
         year=year,
         observations=obs,
         raw_ishd=text,

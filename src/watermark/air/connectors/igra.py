@@ -52,7 +52,10 @@ class Sounding(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    time: str  # ISO-8601 UTC (from the IGRA header YEAR/MONTH/DAY/HOUR)
+    date: str  # YYYY-MM-DD (from the IGRA header YEAR/MONTH/DAY)
+    # ISO-8601 UTC from YEAR/MONTH/DAY/HOUR; ``None`` when HOUR is the missing sentinel (99) —
+    # never a substituted synoptic hour (AQ-25).
+    time: str | None
     release_time: str | None  # HH:MM balloon-release time, when reported
     n_levels: int
     levels: list[SoundingLevel]
@@ -174,9 +177,10 @@ def _sounding(header: str, levels: list[SoundingLevel]) -> Sounding:
         if reltime.isdigit() and reltime not in {"9999", "-999"}
         else None
     )
-    hh = "00" if hour.strip() in {"99", "-9"} else hour
+    date = f"{year}-{month}-{day}"
     return Sounding(
-        time=f"{year}-{month}-{day}T{hh}:00:00Z",
+        date=date,
+        time=None if hour.strip() in {"99", "-9"} else f"{date}T{hour}:00:00Z",
         release_time=rel,
         n_levels=len(levels),
         levels=levels,

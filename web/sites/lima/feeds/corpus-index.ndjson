@@ -5,7 +5,7 @@
 {"id": "artifact/american-bath-wastewater-treatment-plant-potw", "node_class": "artifact", "kind": "entity", "label": "American – Bath Wastewater Treatment Plant (POTW)", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-07-09"}
 {"id": "artifact/ashley-ward", "node_class": "artifact", "kind": "entity", "label": "Ashley Ward", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-08-23"}
 {"id": "artifact/barry-lowery", "node_class": "artifact", "kind": "entity", "label": "Barry Lowery", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-08-23"}
-{"id": "artifact/bistrozzi", "node_class": "artifact", "kind": "entity", "label": "BISTROZZI LLC", "scope": "site", "links_out": 1, "links_in": 14, "lines": 44, "updated": "2026-09-05"}
+{"id": "artifact/bistrozzi", "node_class": "artifact", "kind": "entity", "label": "BISTROZZI LLC", "scope": "site", "links_out": 1, "links_in": 14, "lines": 44, "updated": "2026-12-10"}
 {"id": "artifact/bistrozzi-addition", "node_class": "artifact", "kind": "entity", "label": "Bistrozzi Addition LLC", "scope": "site", "links_out": 1, "links_in": 4, "lines": 14, "updated": "2026-07-04"}
 {"id": "artifact/bosc", "node_class": "artifact", "kind": "entity", "label": "Bosc", "scope": "site", "links_out": 1, "links_in": 2, "lines": 13, "updated": "2026-08-23"}
 {"id": "artifact/c-t", "node_class": "artifact", "kind": "entity", "label": "C T Corporation", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-07-04"}
@@ -32,7 +32,7 @@
 {"id": "artifact/magenta-capital-ohio-llc-magenta-capital", "node_class": "artifact", "kind": "entity", "label": "Magenta Capital (Ohio) LLC (Magenta Capital LLC)", "scope": "site", "links_out": 1, "links_in": 2, "lines": 13, "updated": "2026-07-04"}
 {"id": "artifact/mayor-and-council", "node_class": "artifact", "kind": "entity", "label": "Mayor and Council, City of Lima", "scope": "site", "links_out": 1, "links_in": 3, "lines": 15, "updated": "2026-08-23"}
 {"id": "artifact/melissa-queen-darby", "node_class": "artifact", "kind": "entity", "label": "Melissa Queen Darby", "scope": "site", "links_out": 1, "links_in": 2, "lines": 14, "updated": "2026-07-04"}
-{"id": "artifact/michael-montfort", "node_class": "artifact", "kind": "entity", "label": "Michael Montfort", "scope": "site", "links_out": 1, "links_in": 4, "lines": 19, "updated": "2026-07-04"}
+{"id": "artifact/michael-montfort", "node_class": "artifact", "kind": "entity", "label": "Michael Montfort", "scope": "site", "links_out": 1, "links_in": 4, "lines": 19, "updated": "2026-12-10"}
 {"id": "artifact/mike-caprella", "node_class": "artifact", "kind": "entity", "label": "Mike Caprella", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-08-23"}
 {"id": "artifact/mr-michael-caprella", "node_class": "artifact", "kind": "entity", "label": "Mr. Michael Caprella", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-08-23"}
 {"id": "artifact/neff-farms", "node_class": "artifact", "kind": "entity", "label": "NEFF FARMS, INC.", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-07-04"}
@@ -202,7 +202,7 @@
 {"id": "record/commissioners-minutes-filename-map", "node_class": "record", "kind": "record", "label": "Canonical-name / date map for malformed minutes & agenda filenames.", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-06-12"}
 {"id": "record/commissioners-sanitary-economics", "node_class": "record", "kind": "record", "label": "sanitary economics", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-06-28"}
 {"id": "record/grid-aep-lyka-transmission-2026-project", "node_class": "record", "kind": "record", "label": "Structured project record — AEP Ohio \"Lyka Transmission Project,\" Sugar Creek Township.", "scope": "site", "links_out": 2, "links_in": 0, "lines": 23, "updated": "2026-07-11"}
-{"id": "record/grid-pjm-202c-emergency-2026-event", "node_class": "record", "kind": "record", "label": "Structured event record — PJM hot-weather FPA §202(c) emergency, June–July 2026.", "scope": "site", "links_out": 2, "links_in": 0, "lines": 23, "updated": "2026-07-04"}
+{"id": "record/grid-pjm-202c-emergency-2026-event", "node_class": "record", "kind": "record", "label": "Structured event record — PJM hot-weather FPA §202(c) emergency, June–July 2026.", "scope": "site", "links_out": 2, "links_in": 0, "lines": 23, "updated": "2026-12-10"}
 {"id": "record/history-allen-oh-leeson-1885-corpus-intersect", "node_class": "record", "kind": "record", "label": "leeson 1885 corpus intersect", "scope": "site", "links_out": 2, "links_in": 0, "lines": 15, "updated": "2026-06-27"}
 {"id": "record/history-allen-oh-leeson-1885-corpus-intersect-su", "node_class": "record", "kind": "record", "label": "Leeson (1885) — BOSC Corpus Intersection", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-06-27"}
 {"id": "record/lacrpc-american-township-zoning-zoning", "node_class": "record", "kind": "record", "label": "american township zoning · zoning", "scope": "site", "links_out": 2, "links_in": 0, "lines": 19, "updated": "2026-08-12"}
@@ -435,7 +435,7 @@
 {"id": "record/permits-4074527-epa", "node_class": "record", "kind": "record", "label": "4074527 · epa", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-07-04"}
 {"id": "record/permits-4074529-epa", "node_class": "record", "kind": "record", "label": "4074529 · epa", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-07-04"}
 {"id": "record/permits-4074551-epa", "node_class": "record", "kind": "record", "label": "4074551 · epa", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-07-04"}
-{"id": "record/permits-4132514-epa", "node_class": "record", "kind": "record", "label": "4132514 · epa", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-07-04"}
+{"id": "record/permits-4132514-epa", "node_class": "record", "kind": "record", "label": "4132514 · epa", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-12-10"}
 {"id": "record/permits-4230060-epa", "node_class": "record", "kind": "record", "label": "4230060 · epa", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-08-23"}
 {"id": "record/permits-4230061-plan", "node_class": "record", "kind": "record", "label": "Ohio EPA eDocument 4230061 — the APPROVED plan set (part 1 of 2: title, notes, plan sheets)", "scope": "site", "links_out": 2, "links_in": 0, "lines": 22, "updated": "2026-10-07"}
 {"id": "record/permits-4230062-plan", "node_class": "record", "kind": "record", "label": "Ohio EPA eDocument 4230062 — the APPROVED plan set (part 2 of 2: profiles, details, temporary", "scope": "site", "links_out": 2, "links_in": 0, "lines": 22, "updated": "2026-10-07"}

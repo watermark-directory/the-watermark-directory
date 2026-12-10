@@ -40,6 +40,7 @@ from pydantic import BaseModel, ConfigDict
 
 from watermark.air.emissions import (
     EngineHourConditions,
+    _engine_mw_from_profile,
     load_emission_factors,
     load_engine_hour_conditions,
     load_nsr_caps,
@@ -206,20 +207,19 @@ def baseline_runtime(settings: Settings | None = None) -> ProvenancedValue:
     )
 
 
-def baseline_scenario(
-    *, factors_basis: FactorBasis = "permit", settings: Settings | None = None
-) -> AirScenario:
+def baseline_scenario(*, settings: Settings | None = None) -> AirScenario:
     """The permit-baseline: maintenance + readiness testing only, no reliability event.
 
     Runs at the **idle** load point — readiness testing is low/no-load, so full-load rates
-    would badly overstate it (and the facility demonstrably complies at baseline). Needs
-    the permit basis for the idle rate. Its hours are :func:`baseline_runtime`'s (AQ-12).
+    would badly overstate it (and the facility demonstrably complies at baseline). Always the
+    permit basis: AP-42 has no idle point, so a basis choice here could only fail (AQ-25). Its
+    hours are :func:`baseline_runtime`'s (AQ-12).
     """
     return AirScenario(
         name="baseline",
         description="Emergency fleet at its non-emergency (maintenance & testing) hours only.",
         runtime_hours=baseline_runtime(settings),
-        factors_basis=factors_basis,
+        factors_basis="permit",
         load_regime="idle",
         role="baseline",
     )
@@ -323,6 +323,26 @@ def _testing_baseline_tpy(settings: Settings, fleet: int) -> dict[Pollutant, flo
     return out
 
 
+def _check_injected_factors(factors: GensetEmissionFactors, settings: Settings) -> None:
+    """Refuse an injected factor set rated for another site's engines (AQ-25).
+
+    The fleet size and the caps always resolve from the ACTIVE site, so a factor set built for
+    another site would silently combine two sites' data. The engine rating is the factor set's
+    tie to a site: it must be the active profile's rating, value and citation both.
+    """
+    mine = _engine_mw_from_profile(settings)
+    if (
+        mine is None
+        or factors.engine_mw.value != mine.value
+        or (factors.engine_mw.citation != mine.citation)
+    ):
+        raise ValueError(
+            f"injected factors are rated for {factors.engine_mw.value:g} MW "
+            f"({factors.engine_mw.citation}), not site {settings.site!r}'s engines — the fleet "
+            "and caps come from the active site, so the two would not describe one facility"
+        )
+
+
 def hour_checks(
     scenario: AirScenario, cond: EngineHourConditions | None, testing_hours: float
 ) -> list[HourConditionCheck]:
@@ -400,6 +420,8 @@ def evaluate(
     reports ``cap_status="unknown"`` and the result reports ``any_cap_exceeded=None``.
     """
     settings = settings or get_settings()
+    if factors is not None:
+        _check_injected_factors(factors, settings)
     factors = factors or load_emission_factors(
         basis=scenario.factors_basis, load_regime=scenario.load_regime, settings=settings
     )
@@ -533,6 +555,8 @@ def cap_breach_runtime(
     cap; ``None`` if the pollutant is uncapped or no cap is known for this site.
     """
     settings = settings or get_settings()
+    if factors is not None:
+        _check_injected_factors(factors, settings)
     factors = factors or load_emission_factors(
         basis="permit", load_regime="load", settings=settings
     )

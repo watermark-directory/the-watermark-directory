@@ -14,6 +14,9 @@ hardcoded to a site: the caller threads in the rate and (optionally) real stack 
 from __future__ import annotations
 
 from watermark.air.aermod.model import (
+    EMISUNIT_EMISSION_LABEL,
+    EMISUNIT_FACTOR,
+    EMISUNIT_OUTPUT_LABEL,
     AermodControl,
     AermodSource,
     GensetStackParams,
@@ -186,6 +189,10 @@ def source_pathway(sources: list[AermodSource]) -> str:
             f"{st.height_m.value:g} {st.exit_temp_k.value:g} "
             f"{st.exit_velocity_ms.value:g} {st.diameter_m.value:g}"
         )
+    # Units stated, not defaulted (AQ-25): EMISUNIT must follow every LOCATION card.
+    lines.append(
+        f"SO EMISUNIT  {EMISUNIT_FACTOR} {EMISUNIT_EMISSION_LABEL} {EMISUNIT_OUTPUT_LABEL}"
+    )
     lines.append("SO SRCGROUP  ALL")
     lines.append("SO FINISHED")
     return "\n".join(lines)
