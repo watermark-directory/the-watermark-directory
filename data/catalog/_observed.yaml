@@ -361,8 +361,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 456b925cb10571612551498b9c51861fabe06d7ce4482017351bb3b4850cf0e5
-    size_bytes: 648489
+    sha256: 4c783e364310303480cbb03637570eb6661ff66b752fd0554da6610c9c072925
+    size_bytes: 648631
     lfs_materialized: true
     file_count: 35
     missing: []
@@ -556,8 +556,8 @@ entries:
         stale: false
       sidney:
         exists: true
-        sha256: 7c2f7df04f3248178d2159528a4f4d1ffebe4c7be42f6d20735b4deda09ebd1f
-        size_bytes: 66701
+        sha256: ef347867a2fb1ba56cc86886055bdaec2facb328ddb4d798291c53ade2e39753
+        size_bytes: 66843
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -842,8 +842,8 @@ entries:
     site_scope: site:shalersville
   data-centers-sidney:
     exists: true
-    sha256: 7c2f7df04f3248178d2159528a4f4d1ffebe4c7be42f6d20735b4deda09ebd1f
-    size_bytes: 66701
+    sha256: ef347867a2fb1ba56cc86886055bdaec2facb328ddb4d798291c53ade2e39753
+    size_bytes: 66843
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -3987,8 +3987,8 @@ entries:
     site_scope: site:sidney
   sidney-regulatory-watch:
     exists: true
-    sha256: d1c2ebc9b53d87a6e9c85d74eed7ad0dda11ddc66b6da77d21e66ef3d05b835a
-    size_bytes: 149430
+    sha256: 5cfde63b6aa6911cebe2ff075aa423d50987dc2309a2c702ff61ad2974009930
+    size_bytes: 151095
     lfs_materialized: true
     file_count: 3
     missing: []

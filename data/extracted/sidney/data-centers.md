@@ -631,7 +631,9 @@ structured in [`incentive-instruments.yaml`](incentive-instruments.yaml)). What 
     City's FAQ answers a resident question premised on one existing without confirming or denying
     it, which makes it a lead, not a source. *Since answered:* the agreement exists as **ER26-2303**
     (a Construction Service Agreement, 2026-04-24), and its load table 20260424-5180 is non-public.
-    Re-checked 2026-12-10: six accessions, unchanged, and no Phase II agreement in any docket.
+    Re-checked 2026-12-10: ER26-2303 is unchanged at six accessions, and the recorded description
+    searches found no Phase II agreement elsewhere. Those searches are not exhaustive
+    (`regulatory-watch.yaml` → `pass_2026_12_10`).
 11. **PUCO 25-958-EL-AIR** — the stipulation and the DCT tariff sheets. ✅ **The docket became
     reachable on 2026-12-10**, in a rendered browser; curl and httpx are still refused. It holds 203
     documents. The Stipulation and Recommendation was filed 2026-07-21 and its tariff exhibit

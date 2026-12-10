@@ -42,16 +42,19 @@ This record already shows three things to expect. All three are set out in the r
 ## Response log
 
 Fill this in as responses arrive. Do not delete rows: a partial or late response is itself part of
-the record.
+the record. Each row lists every record its request asks for. A row is complete only when every one
+is produced or withheld with cited authority. Otherwise, name in *Produced* exactly what came back
+and leave the rest outstanding in *Notes*.
 
 | Item | Description | To | Requested | Acknowledged | Produced | Withheld / exemption cited | Notes |
 |------|-------------|----|-----------|--------------|----------|----------------------------|-------|
 | 0 | CRA Housing Council minutes of 2025-10-23, its agenda and its written recommendation | Clerk | — | — | — | — | not yet sent; the Housing Council's own 2026-02-05 minutes record that these minutes were approved, so they exist |
 | 1b | Audio/video of Council 2025-09-08, 2025-10-27, 2026-04-27 | Clerk | — | — | — | — | not yet sent; the minutes name no member of the public |
-| 3 | Site plan as approved (Zoning Code §1115.09), with the staff approval and conditions | Community Development | — | — | — | — | not yet sent; the only route to a building count |
-| 4 | SIU / pretreatment permit, BMR and self-monitoring reports | Public Works / Wastewater | — | — | — | — | not yet sent; actual load against the 390,493 gpd reservation |
-| 5 | Grading plan and storm water report (grading permit signed 2026-05-15) | Engineering | — | — | — | — | not yet sent; both are recited on the permit's face |
-| 6 | City / Clinton Twp Annexation Agreement, about 2025-03-24 | Clerk | — | — | — | — | not yet sent; replaces the old annexation/rezoning ask (draft §6 reworded 2026-12-10); check the portal's 2025 Legislation first |
+| 3 | Site plan as approved (Zoning Code §1115.09); staff approval; conditions of approval; the application; completeness and review correspondence | Community Development | — | — | — | — | not yet sent; the only route to a building count |
+| 4 | Industrial user / SIU / pretreatment permit; any pretreatment agreement; baseline monitoring report; self-monitoring and discharge reports to date | Public Works / Wastewater | — | — | — | — | not yet sent; actual load against the 390,493 gpd reservation |
+| 5 | Grading plan; storm water report (grading permit signed 2026-05-15); any approval, conditions and review correspondence | Engineering | — | — | — | — | not yet sent; both are recited on the permit's face |
+| 6 | City / Clinton Twp Annexation Agreement, about 2025-03-24; the ordinance or resolution authorizing it; any amendment | Clerk | — | — | — | — | not yet sent; replaces the old annexation/rezoning ask (draft §6 reworded 2026-12-10); check the portal's 2025 Legislation first |
+| 6b | Staff report(s) and Planning Commission recommendation on the campus zoning (A-3226), and what Council was given on the Commission's 0-4 refusal | Clerk | — | — | — | — | not yet sent; kept from the old annexation/rezoning ask, because A-3226 leaves this `[open]` |
 | 7 | Unredacted Development Agreement (Res. 27-26), incl. Exhibit D, plus the (B)(3) explanation | Clerk | — | — | — | — | not yet sent; expect 149.433 and the §8.17 notice |
 
 ### Constructive-denial watch
@@ -59,14 +62,16 @@ the record.
 Ohio sets no fixed statutory deadline. R.C. 149.43(B)(1) requires production "within a reasonable
 period of time". An unreasonable delay is treated as a **constructive denial**, and that is what
 makes a mandamus action under R.C. 149.43(C) available. `data/extracted/legal/prr-mandamus/` holds
-the worked example. Expect at least the five business days of company notice on items 3, 5 and 7
-before any production, and do not count them as delay by the City.
+the worked example. Expect the City to give the company five business days' notice on items 3, 5
+and 7 before producing. That notice is contractual, not statutory, so do not subtract it from the
+elapsed time. Record the date of the request and the date of any notice, measure the full period,
+and assess the reason given for the delay.
 
 Once a request is sent, record here:
 
 - **Date sent:** *(pending)*
 - **Date acknowledged:** *(pending)*
-- **Company notified under §32 / §8.17:** *(pending)*
+- **Company notified under §32 / §8.17 (date, and by whom):** *(pending)*
 - **Days elapsed without production:** *(pending)*
 - **Follow-up sent:** *(pending)*
 - **Assessment:** *(pending; do not call a delay a denial without the dates to support it)*
@@ -81,6 +86,7 @@ The register is [`data-centers.md`](../../data-centers.md), section "Instruments
 - Item 4 closes priority item 3.
 - Item 5 closes priority item 8.
 - Item 6 closes priority item 7's remaining `[open]`, the expedited annexation type.
+- Item 6b closes A-3226's `[open]` on what Council was told about the Planning Commission's refusal.
 - Item 7 closes priority item 13 and lead `EXHIBIT-D`.
 
 ## Routes that do not need a request, re-tested 2026-12-10
@@ -88,8 +94,9 @@ The register is [`data-centers.md`](../../data-centers.md), section "Instruments
 These are recorded in [`regulatory-watch.yaml`](../../regulatory-watch.yaml) under `pass_2026_12_10`
 and summarised here so a reader of this log knows what not to ask the City for.
 
-- **PUCO DIS 25-958-EL-AIR** opened in a rendered browser for the first time. The stipulation and
-  the tariff exhibit can now be pulled from PUCO directly.
+- **PUCO DIS 25-958-EL-AIR**: the docket index opened in a rendered browser for the first time.
+  Neither the stipulation nor the tariff exhibit was opened, so whether they can be retrieved
+  there is still unverified. Retrieving them is a separate open step.
 - **Shelby County Recorder** deeds: the host on record (`search.shelbyco.net/eservices`) shows a
   CAPTCHA and identifies itself as a CourtView court portal, not a recorder's index
   `[inference]`. The book and page numbers are known, so the route is a copy request to the

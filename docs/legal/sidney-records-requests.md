@@ -66,8 +66,9 @@ carries minutes, not audio.
 > `data/extracted/sidney/regulatory-watch.yaml` → `route_retests`.
 >
 > **Re-tested 2026-12-10, and one moved.** PUCO DIS loads in a *rendered* browser with no
-> challenge. Both earlier negatives were true of curl and httpx and silent about a browser, so the
-> stipulation in 25-958-EL-AIR is now a pull, not a request. The "Recorder" host shows a CAPTCHA and
+> challenge. Both earlier negatives were true of curl and httpx and silent about a browser. Only
+> the docket *index* has been read, so whether the stipulation can be retrieved there is still
+> unverified. Retrieving it is the next step, and no request is warranted until that has been tried. The "Recorder" host shows a CAPTCHA and
 > identifies itself as a CourtView **court** portal, so the deeds go to the Recorder as a copy
 > request by book and page. See `pass_2026_12_10` in the watch.
 
@@ -172,13 +173,21 @@ explanation with legal authority that R.C. 149.43(B)(3) requires for any partial
 > Under R.C. 149.43, I request the **Annexation Agreement between the City of Sidney and Clinton
 > Township** of on or about March 24, 2025, cited as authority in Ordinance A-3225, together with
 > the ordinance or resolution by which City Council authorized it and any amendment to it.
+>
+> I also request the **staff report(s) and the Planning Commission recommendation** on the zoning
+> of Shelby County parcel 26-03-201-002 (Ordinance A-3226), and any written material given to City
+> Council about that recommendation before it adopted A-3226.
 
 **Why.** This replaces the original ask for "any ordinance annexing, rezoning or establishing the
 zoning classification of" parcel 26-03-201-002. That ask was **answered on 2026-08-13** without a
 request: A-3225 (annexation) and A-3226 (zoning, IIM) came off the legislative portal and were
 read (`data-centers.md`, "Zoning district"). Reading them moved the question. **A-3225 cites no
 R.C. 709 provision at all**. Its stated authority is this agreement, which is not in the corpus,
-so the *expedited annexation type* stays `[open]` until the agreement is in hand. ⚠️ Try the
+so the *expedited annexation type* stays `[open]` until the agreement is in hand. The second
+paragraph keeps the part of the old ask the ordinances did **not** answer. The Planning Commission
+declined to recommend this zoning 0-4, A-3226 does not mention it, and what Council was told about
+that refusal is `[open]` (`council/2025-07-28-ord-a-3226-zoning-243-acres-iim.resolution.yaml`).
+⚠️ Try the
 portal's Legislation folders for 2025 first. If Council authorized the agreement by resolution,
 the portal may already carry it, and the lesson above applies.
 

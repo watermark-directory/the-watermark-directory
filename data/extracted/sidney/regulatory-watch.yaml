@@ -21,7 +21,7 @@ meta:
   captured_for: issue 1383 (epic 1275, readiness(sidney))
   extracted_at: '2026-07-31'
   checked_on: '2026-12-10'
-  previous_check: '2026-10-27'      # partial pass: eDoc portal DOWN. Before it 2026-09-16, before it 2026-08-11 (the #1998 re-check), the 2026-07-31 capture and 2026-07-02 (data-centers.md)
+  previous_check: '2026-10-27'      # the 2026-12-10 pass itself was partial (eDoc down that day). Before it 2026-09-16, before it 2026-08-11 (the #1998 re-check), the 2026-07-31 capture and 2026-07-02 (data-centers.md)
   recheck_2026_08_11: >-
     Five routes re-run and adversarially verified (#1998). ONE FLIPPED: an Ohio EPA air
     PTI/PTIO application was RECEIVED 2026-08-03 — three days after the previous check — and
@@ -723,9 +723,10 @@ pass_2026_12_10:
   issue: 'watermark-directory/the-watermark-directory#1998'
   ran_late: >-
     Sixteen days past the 2026-11-24 routine pass and its three triggers (the air draft, the
-    DSW401262560W public notice, FERC ER26-2303), and nine past the 2026-12-01 air expectation. The
-    lateness did NOT cost an answer that could otherwise have been had. Every eDoc trigger is
-    unanswered because of the portal, not the date.
+    DSW401262560W public notice, FERC ER26-2303), and nine past the 2026-12-01 air expectation.
+    Every eDoc trigger is unanswered because the portal failed on 2026-12-10. Whether a pass run on
+    the due date would have got an answer is UNKNOWN: nothing here says when the outage began. The
+    control docid served on 2026-10-27, and that is the last observation before this one.
   headline: >-
     THE eDOC PORTAL IS DOWN, so the air-draft question is UNANSWERED this pass, not answered "no".
     Every request to edocpub.epa.ohio.gov, including the home page and control docid 3940058,
@@ -915,15 +916,18 @@ pass_2026_12_10:
       This band was an expectation, never a deadline. Its passing is not a finding.
   - trigger: 2026-11-24 — FERC ER26-2303 / a Sidney Phase II CSA / ER26-3752
     checked_on: '2026-12-10'
-    answer: NO NEW SIDNEY FILING
+    answer: NO NEW SIDNEY FILING FOUND in the recorded searches
     tag: '[verified negative]'
-    statement: See the three FERC queries above.
+    statement: >-
+      See the three FERC queries above. ER26-2303 itself is unchanged at six accessions. Elsewhere
+      this rests on description searches, not an exhaustive review of every docket, and those
+      searches are known to miss in-window filings (search_quirk).
 
   # ── The blocked routes, re-tested ───────────────────────────────────────────
   route_retests:
   - route: dis.puc.state.oh.us — PUCO DIS
     was: '[blocked] (2026-08-13, 2026-10-27: F5 rejection to curl; JS challenge to httpx with browser headers)'
-    now: '[open] in a rendered browser; still [blocked] to curl/httpx'
+    now: '[open] in a rendered browser (docket index read; documents not yet opened); still [blocked] to curl/httpx'
     tag: '[verified]'
     evidence: >-
       The built-in browser loaded the case record and the "View All" index with no interstitial.
@@ -1767,8 +1771,8 @@ next_check:
   last_actually_checked: '2026-12-10'   # PARTIAL — eDoc portal DOWN; eDoc rows last answered 2026-10-27
   cadence: >-
     MONTHLY while the air PTI is pending and while APP262560W could go to public notice, then
-    quarterly. ⚠️ The eDoc rows have now gone unanswered for six weeks because the portal is down
-    (pass_2026_12_10). Re-try them AS SOON AS control docid 3940058 serves a PDF again, not at the
+    quarterly. ⚠️ The eDoc rows were last answered 2026-10-27. On 2026-12-10 the portal failed
+    (pass_2026_12_10); when the outage began is unknown. Re-try them AS SOON AS control docid 3940058 serves a PDF again, not at the
     next routine date. Next routine pass: 2027-01-04.
   dated_triggers:
   - date: '2026-12-17'   # one week out — or sooner, the moment control docid 3940058 serves again
