@@ -289,13 +289,25 @@ def _authorized_window(doc: dict[str, Any]) -> _Window:
             )
         )
         spans.append((a.astimezone(UTC), b.astimezone(UTC)) if a.tzinfo else (a, b))
+    if windows and len({s[0].tzinfo is None for s in spans}) > 1:
+        # Zone-aware windows beside naive ones have no common timeline — no union, no ordering.
+        # Refuse the set, as a single mixed window is refused, rather than guess a zone.
+        log.warning("air.calibration.mixed_zone_windows", orders=[w.order_id for w in windows])
+        return _Window(
+            None, 0.0, "backup-generation windows mix zoned and unzoned bounds", False, "", ""
+        )
     if windows:
-        first, last = windows[0], windows[-1]
+        # Bounds are the earliest start and the latest end, whatever order the record lists them
+        # in; the hours stay the union, which excludes gaps and counts overlap once.
+        first = windows[min(range(len(spans)), key=lambda i: spans[i][0])]
+        last = windows[max(range(len(spans)), key=lambda i: spans[i][1])]
         return _Window(
             order_id=(
-                first.order_id if len(windows) == 1 else ", ".join(str(w.order_id) for w in windows)
+                windows[0].order_id
+                if len(windows) == 1
+                else ", ".join(str(w.order_id) for w in windows)
             ),
-            hours=_union_hours(spans) if len(windows) > 1 else first.hours,
+            hours=_union_hours(spans) if len(windows) > 1 else windows[0].hours,
             citation="; ".join(f"DOE Order {w.order_id} {w.start}..{w.end}" for w in windows),
             verified=True,
             start=first.start,
@@ -412,9 +424,16 @@ def load_captured_event(
             "count toward recurrence."
         )
     if sw_hours is not None and win.windows:
+        relation = (
+            "wider than"
+            if sw_hours > win.hours
+            else "narrower than"
+            if sw_hours < win.hours
+            else "the same length as"
+        )
         caveats.append(
             f"The statutory emergency window ({sw_start}..{sw_end}, inclusive: {sw_hours:g} h) is "
-            f"wider than the backup-generation authorization ({win.hours:g} h); the runtime is "
+            f"{relation} the backup-generation authorization ({win.hours:g} h); the runtime is "
             "dimensioned by the authorization, which is what permits backup generation to run."
         )
     if extensions:

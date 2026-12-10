@@ -224,3 +224,66 @@ def test_statutory_fallback_counts_the_end_date_whole(tmp_path: Path) -> None:
 def test_lima_load_engine_hour_conditions_resolves_through_the_profile() -> None:
     cond = load_engine_hour_conditions(settings=_settings())
     assert cond is not None and cond.non_emergency_hr_per_yr is not None
+
+
+# --- review regressions (#2234) ---------------------------------------------------------------
+
+
+def test_windows_mixing_zoned_and_unzoned_bounds_are_refused_not_raised() -> None:
+    doc = {
+        "orders": [
+            _order("naive", "2026-07-01T00:00", "2026-07-02T00:00"),
+            _order("utc", "2026-07-03T00:00 UTC", "2026-07-04T00:00 UTC"),
+        ]
+    }
+    win = _authorized_window(doc)
+    assert win.verified is False and win.hours == 0.0
+
+
+def test_bounds_span_the_windows_whatever_order_they_are_listed_in() -> None:
+    doc = {
+        "orders": [
+            _order("later", "2026-07-03T00:00 UTC", "2026-07-04T00:00 UTC"),
+            _order("outer", "2026-07-01T00:00 UTC", "2026-07-05T00:00 UTC"),
+            _order("earlier", "2026-07-01T00:00 UTC", "2026-07-02T00:00 UTC"),
+        ]
+    }
+    win = _authorized_window(doc)
+    assert (win.start, win.end) == ("2026-07-01T00:00 UTC", "2026-07-05T00:00 UTC")
+    assert win.hours == pytest.approx(96.0)
+
+
+def test_statutory_caveat_states_the_relationship_it_measured(tmp_path: Path) -> None:
+    doc = {
+        "event": {
+            "name": "short statute",
+            "statutory_emergency_window": {"start": "2026-07-01", "end": "2026-07-01"},
+        },
+        "orders": [_order("b", "2026-07-01T00:00 UTC", "2026-07-03T00:00 UTC")],
+    }
+    path = tmp_path / "data" / "extracted" / "grid" / "e.event.yaml"
+    path.parent.mkdir(parents=True)
+    path.write_text(yaml.safe_dump(doc), encoding="utf-8")
+    ev = load_captured_event(
+        event_relpath="grid/e.event.yaml", settings=_settings(tmp_path / "data")
+    )
+    assert ev is not None
+    statutory = [c for c in ev.caveats if c.startswith("The statutory emergency window")]
+    assert len(statutory) == 1
+    assert (
+        "inclusive: 24 h) is narrower than the backup-generation authorization (48 h)"
+        in (statutory[0])
+    )
+    assert "wider" not in statutory[0]
+
+
+def test_hour_checks_compare_before_rounding() -> None:
+    cond = engine_hour_conditions(LIMA_PERMIT)
+    sc = baseline_scenario(settings=_settings())
+    over = sc.model_copy(
+        update={"runtime_hours": sc.runtime_hours.model_copy(update={"value": 100.004})}
+    )
+    checks = {c.condition: c for c in hour_checks(over, cond, 100.0)}
+    assert checks["non_emergency_cap"].exceeded
+    exact = {c.condition: c for c in hour_checks(sc, cond, 100.0)}
+    assert not exact["non_emergency_cap"].exceeded

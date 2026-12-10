@@ -334,12 +334,13 @@ def hour_checks(
     """
     if cond is None:
         return []
-    hours = scenario.runtime_hours.value + (testing_hours if scenario.role == "dispatch" else 0.0)
-    hours = round(hours, 2)
+    # Compare the exact total; round only what is displayed (100.004 h is over a 100 h cap).
+    exact = scenario.runtime_hours.value + (testing_hours if scenario.role == "dispatch" else 0.0)
+    hours = round(exact, 2)
     out: list[HourConditionCheck] = []
     if cond.non_emergency_hr_per_yr is not None:
         cap = cond.non_emergency_hr_per_yr
-        over = hours > cap.value
+        over = exact > cap.value
         out.append(
             HourConditionCheck(
                 condition="non_emergency_cap",
@@ -363,7 +364,7 @@ def hour_checks(
         )
     if cond.pte_basis_hr_per_yr is not None:
         pte = cond.pte_basis_hr_per_yr
-        over = hours > pte.value
+        over = exact > pte.value
         out.append(
             HourConditionCheck(
                 condition="pte_basis",
