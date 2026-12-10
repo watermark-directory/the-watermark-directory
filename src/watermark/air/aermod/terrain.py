@@ -39,7 +39,7 @@ log = get_logger(__name__)
 
 MANIFEST = "aermap-points.yaml"
 RECEPTOR_OUTPUT = "aermap_receptors.rou"  # the OU RECEPTOR name the staged runstream asks for
-SOURCE_OUTPUT = "aermap_sources.src"  # the OU SOURCE name
+SOURCE_OUTPUT = "aermap_sources.src"  # the OU SOURCLOC file
 
 # UTM coordinates are written to AERMAP at 0.1 m and echoed back at that precision or finer, so
 # a pairing within half a metre is exact for this purpose and cannot cross to a neighbour
@@ -133,6 +133,11 @@ def stage_screening_aermap(
             "air_terrain_halfwidth_deg so AERMAP has terrain for every receptor"
         )
     epsg = settings.hydro_utm_epsg
+    # A restage invalidates any earlier AERMAP output here: the point coordinates may be
+    # unchanged while the DEM or domain is not, and the loader would otherwise accept the old
+    # elevations as answers to the new inputs.
+    for stale in (RECEPTOR_OUTPUT, SOURCE_OUTPUT):
+        (out_dir / stale).unlink(missing_ok=True)
     staged = write_aermap_inputs(
         domain,
         elevations,
@@ -194,45 +199,60 @@ def _floats(tokens: list[str]) -> list[float] | None:
         return None
 
 
+def _record(line: str, pathway: str, keyword: str) -> list[str] | None:
+    """The tokens after ``keyword`` on an AERMAP output record, or ``None``.
+
+    AERMAP writes the pathway id only on its first record (``RE ELEVUNIT METERS``); the records
+    after it are continuation lines without it (User's Guide Figure 2-5). Both forms are read.
+    """
+    tok = line.split()
+    if tok[:1] == [pathway]:
+        tok = tok[1:]
+    return tok[1:] if tok[:1] == [keyword] else None
+
+
 def parse_aermap_receptors(text: str) -> list[tuple[float, float, float, float]]:
-    """``(x, y, zelev, zhill)`` from AERMAP's ``RE DISCCART`` receptor output."""
+    """``(x, y, zelev, zhill)`` from AERMAP's ``DISCCART`` receptor output records."""
     out: list[tuple[float, float, float, float]] = []
     for line in text.splitlines():
-        tok = line.split()
-        if len(tok) >= 6 and tok[0] == "RE" and tok[1] == "DISCCART":
-            vals = _floats(tok[2:6])
+        rest = _record(line, "RE", "DISCCART")
+        if rest is not None and len(rest) >= 4:
+            vals = _floats(rest[:4])
             if vals is not None:
                 out.append((vals[0], vals[1], vals[2], vals[3]))
     return out
 
 
 def parse_aermap_sources(text: str) -> dict[str, tuple[float, float, float]]:
-    """``{id: (x, y, zs)}`` from AERMAP's ``SO LOCATION id POINT x y zs`` source output."""
+    """``{id: (x, y, zs)}`` from AERMAP's ``LOCATION id POINT x y zs`` source output records."""
     out: dict[str, tuple[float, float, float]] = {}
     for line in text.splitlines():
-        tok = line.split()
-        if len(tok) >= 7 and tok[0] == "SO" and tok[1] == "LOCATION":
-            vals = _floats(tok[4:7])
+        rest = _record(line, "SO", "LOCATION")
+        if rest is not None and len(rest) >= 5:
+            vals = _floats(rest[2:5])
             if vals is not None:
-                out[tok[2]] = (vals[0], vals[1], vals[2])
+                out[rest[0]] = (vals[0], vals[1], vals[2])
     return out
 
 
 def _match(
-    want: tuple[float, float], got: dict[tuple[int, int], tuple[float, ...]]
+    want: tuple[float, float], got: dict[tuple[int, int], list[tuple[float, ...]]]
 ) -> tuple[float, ...] | None:
-    """The output row within ``_MATCH_TOL_M`` of ``want``, via a 1 m bucket and its neighbours."""
+    """The output row NEAREST ``want`` within ``_MATCH_TOL_M``, from its 1 m bucket and neighbours.
+
+    A bucket keeps every row in it: receptors closer than a metre (a sub-metre grid) share one,
+    and the first-found row would hand one receptor another's terrain.
+    """
     bx, by = round(want[0]), round(want[1])
+    best: tuple[float, ...] | None = None
+    best_d = _MATCH_TOL_M
     for dx in (-1, 0, 1):
         for dy in (-1, 0, 1):
-            row = got.get((bx + dx, by + dy))
-            if (
-                row is not None
-                and abs(row[0] - want[0]) <= _MATCH_TOL_M
-                and (abs(row[1] - want[1]) <= _MATCH_TOL_M)
-            ):
-                return row
-    return None
+            for row in got.get((bx + dx, by + dy), []):
+                ex, ey = abs(row[0] - want[0]), abs(row[1] - want[1])
+                if ex <= _MATCH_TOL_M and ey <= _MATCH_TOL_M and max(ex, ey) <= best_d:
+                    best, best_d = row, max(ex, ey)
+    return best
 
 
 def load_screening_terrain(
@@ -265,6 +285,11 @@ def load_screening_terrain(
         for p in doc.get("points") or []
         if p.get("role") == "source"
     }
+    src_deck = {
+        str(p["id"]): _key(float(p["deck_x"]), float(p["deck_y"]))
+        for p in doc.get("points") or []
+        if p.get("role") == "source"
+    }
     outputs = {name: aermap_dir / name for name in (RECEPTOR_OUTPUT, SOURCE_OUTPUT)}
     missing_files = [n for n, p in outputs.items() if not p.is_file()]
     if missing_files:
@@ -274,9 +299,9 @@ def load_screening_terrain(
         )
     rec_rows = parse_aermap_receptors(outputs[RECEPTOR_OUTPUT].read_text(encoding="utf-8"))
     src_rows = parse_aermap_sources(outputs[SOURCE_OUTPUT].read_text(encoding="utf-8"))
-    buckets: dict[tuple[int, int], tuple[float, ...]] = {
-        (round(r[0]), round(r[1])): r for r in rec_rows
-    }
+    buckets: dict[tuple[int, int], list[tuple[float, ...]]] = {}
+    for r in rec_rows:
+        buckets.setdefault((round(r[0]), round(r[1])), []).append(r)
 
     out_rec: dict[tuple[float, float], tuple[float, float]] = {}
     unstaged: list[tuple[float, float]] = []
@@ -297,8 +322,11 @@ def load_screening_terrain(
     for s in sources:
         utm = src_utm.get(s.src_id)
         row = src_rows.get(s.src_id)
+        # The same id at a different deck position (a different array spacing) is a different
+        # point: its ground elevation was not computed here.
         if (
-            utm is None
+            src_deck.get(s.src_id) != _key(s.x_m, s.y_m)
+            or utm is None
             or row is None
             or abs(row[0] - utm[0]) > _MATCH_TOL_M
             or abs(row[1] - utm[1]) > _MATCH_TOL_M

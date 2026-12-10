@@ -15,6 +15,7 @@ passes ``source_ids`` so each point is written as a source or a receptor, not bo
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 
 import rasterio
@@ -122,6 +123,13 @@ def write_aermap_inputs(
     """
     _check_dem_readable(domain, utm_epsg)
     out_dir.mkdir(parents=True, exist_ok=True)
+    # AERMAP opens DATAFILE relative to where it runs, which is this directory, and a missing
+    # file is fatal (User's Guide §3.2). The runstream names the DEM by basename, so the DEM goes
+    # beside it; a copy also keeps the name inside AERMAP's 200-character limit.
+    dem_src = Path(domain.dem_path)
+    dem_dst = out_dir / dem_src.name
+    if not dem_dst.exists() or not dem_dst.samefile(dem_src):
+        shutil.copy2(dem_src, dem_dst)
     tf = Transformer.from_crs("EPSG:4326", f"EPSG:{utm_epsg}", always_xy=True) if utm_epsg else None
     xy = {
         e.id: (tf.transform(e.longitude, e.latitude) if tf else (e.longitude, e.latitude))
@@ -209,6 +217,7 @@ def _control(
         f"CO TITLEONE  {site_label} terrain (NED/3DEP)",
         "CO DATATYPE  NED",
         f"CO DATAFILE  {dem_name}",
+        "CO TERRHGTS  EXTRACT",  # the default, stated (User's Guide §3.2.2)
         # ANCHORXY  Xauser Yauser  Xautm Yautm  Zone  NADA — user coords are UTM, so identity.
         f"CO ANCHORXY  {ax:.1f} {ay:.1f} {ax:.1f} {ay:.1f} {zone} 0",
         "CO RUNORNOT  RUN",
@@ -224,7 +233,8 @@ def _control(
         "",
         "OU STARTING",
         "OU RECEPTOR  aermap_receptors.rou",
-        "OU SOURCE    aermap_sources.src",
+        # OU takes exactly RECEPTOR and SOURCLOC (User's Guide §3.5, Table B-7) — not SOURCE.
+        "OU SOURCLOC  aermap_sources.src",
         "OU FINISHED",
         "",
     ]

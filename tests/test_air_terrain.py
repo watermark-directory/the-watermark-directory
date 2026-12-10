@@ -48,7 +48,11 @@ def _manifest(out: Path) -> list[dict[str, Any]]:
 
 
 def _fake_aermap(out: Path, *, drop_receptors: int = 0) -> None:
-    """Write AERMAP-format outputs for the staged points (elevation from the UTM easting)."""
+    """Write AERMAP-format outputs for the staged points (elevation from the UTM easting).
+
+    As AERMAP writes them: the pathway id on the first record only, continuation lines after it
+    (AERMAP User's Guide Figure 2-5).
+    """
     pts = _manifest(out)
     rec = [p for p in pts if p["role"] == "receptor"]
     src = [p for p in pts if p["role"] == "source"]
@@ -56,7 +60,7 @@ def _fake_aermap(out: Path, *, drop_receptors: int = 0) -> None:
     (out / RECEPTOR_OUTPUT).write_text(
         "RE ELEVUNIT METERS\n"
         + "".join(
-            f"   RE DISCCART  {p['utm_x']:12.2f} {p['utm_y']:12.2f} "
+            f"    DISCCART  {p['utm_x']:12.2f} {p['utm_y']:12.2f} "
             f"{250 + (p['utm_x'] % 7):8.2f} {270 + (p['utm_x'] % 7):8.2f}\n"
             for p in rec
         ),
@@ -65,7 +69,7 @@ def _fake_aermap(out: Path, *, drop_receptors: int = 0) -> None:
     (out / SOURCE_OUTPUT).write_text(
         "SO ELEVUNIT METERS\n"
         + "".join(
-            f"SO LOCATION  {p['id']:<8} POINT  {p['utm_x']:12.2f} {p['utm_y']:12.2f} 251.50\n"
+            f"   LOCATION  {p['id']:<8} POINT  {p['utm_x']:12.2f} {p['utm_y']:12.2f} 251.50\n"
             for p in src
         ),
         encoding="utf-8",
@@ -205,3 +209,63 @@ def test_caveat_says_which_terrain_the_deck_models(
     assert elev is not None
     text = d._terrain_caveat(elev)
     assert "Terrain is ELEV" in text and "AERMAP" in text and "[derived]" in text
+
+
+# --- review fixes (#2236) ---------------------------------------------------------------------
+
+
+def test_staged_runstream_names_aermaps_own_keywords_and_has_its_dem(
+    staged: tuple[Path, Settings],
+) -> None:
+    out, _ = staged
+    control = (out / "aermap.inp").read_text(encoding="ascii")
+    # OU takes RECEPTOR and SOURCLOC only (User's Guide §3.5); SOURCE is not a keyword.
+    assert "OU SOURCLOC  aermap_sources.src" in control
+    assert "OU SOURCE " not in control
+    assert "CO TERRHGTS  EXTRACT" in control
+    dem = next(ln.split()[2] for ln in control.splitlines() if ln.startswith("CO DATAFILE"))
+    assert (out / dem).is_file()  # AERMAP opens DATAFILE where it runs: here
+
+
+def test_restaging_discards_the_previous_aermap_output(
+    staged: tuple[Path, Settings], tmp_path: Path
+) -> None:
+    _, settings = staged
+    run = tmp_path / "restage"
+    stage_screening_aermap(out_dir=run, settings=settings)
+    _fake_aermap(run)
+    assert build_screening_run(settings=settings, terrain_dir=run) is not None
+    stage_screening_aermap(out_dir=run, settings=settings)
+    assert not (run / RECEPTOR_OUTPUT).exists() and not (run / SOURCE_OUTPUT).exists()
+    with pytest.raises(TerrainMismatchError, match="run the AERMAP binary"):
+        build_screening_run(settings=settings, terrain_dir=run)
+
+
+def test_moved_sources_are_refused_even_with_the_same_ids(
+    staged: tuple[Path, Settings], tmp_path: Path
+) -> None:
+    out, settings = staged
+    run = tmp_path / "moved"
+    run.mkdir()
+    (run / MANIFEST).write_bytes((out / MANIFEST).read_bytes())
+    _fake_aermap(run)
+    with pytest.raises(TerrainMismatchError, match="source"):
+        build_screening_run(settings=settings, terrain_dir=run, spacing_m=30.0)
+
+
+def test_receptors_sharing_a_metre_bucket_each_get_their_own_row(tmp_path: Path) -> None:
+    from watermark.air.aermod.terrain import _match
+
+    rows: list[tuple[float, ...]] = [(100.2, 200.2, 1.0, 9.0), (100.4, 200.4, 2.0, 8.0)]
+    got = {(100, 200): rows}
+    assert _match((100.4, 200.4), got) == rows[1]
+    assert _match((100.2, 200.2), got) == rows[0]
+
+
+def test_parsers_read_aermaps_continuation_records() -> None:
+    rec = parse_aermap_receptors(
+        "RE ELEVUNIT METERS\n    DISCCART   236446.60  4520792.80   250.10   262.00\n"
+    )
+    assert rec == [(236446.6, 4520792.8, 250.1, 262.0)]
+    src = parse_aermap_sources("SO ELEVUNIT METERS\n   LOCATION  P001  POINT  1.0 2.0 251.5\n")
+    assert src == {"P001": (1.0, 2.0, 251.5)}
