@@ -23,6 +23,12 @@ Three rules the cap check keeps (epic #2095):
   separately (Lima's P115 HUBGEN) are modeled at their own rate, not dropped.
 - **No cap is not "within cap"** (AQ-03, #2098). A site with no wired air permit reports
   ``cap_status="unknown"`` and ``any_cap_exceeded=None`` — never an affirmative ``False``.
+
+The testing baseline comes from the permit (AQ-12, #2107): its per-engine non-emergency cap where
+the extraction states one, the generic federal allowance only as a labelled fallback. Every
+result also measures its per-engine hours against the permit's own hour conditions — the
+non-emergency cap and the hours its potential-to-emit was computed on — and says what a crossing
+does and does not establish.
 """
 
 from __future__ import annotations
@@ -32,7 +38,12 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict
 
-from watermark.air.emissions import load_emission_factors, load_nsr_caps
+from watermark.air.emissions import (
+    EngineHourConditions,
+    load_emission_factors,
+    load_engine_hour_conditions,
+    load_nsr_caps,
+)
 from watermark.air.model import (
     POLLUTANTS,
     AuxiliaryUnits,
@@ -50,9 +61,10 @@ log = get_logger(__name__)
 
 LB_PER_TON = 2000.0
 
-# Standard emergency-engine maintenance & readiness-testing allowance (40 CFR 60.4211(f)
-# / NFPA 110). The baseline runtime — what the fleet runs absent any reliability event.
-_BASELINE_TEST_HOURS = 100.0
+# The generic emergency-engine maintenance & readiness-testing allowance (40 CFR 60.4211(f) /
+# NFPA 110). A FALLBACK only (AQ-12): a site whose permit states its own non-emergency hour cap
+# uses that (:func:`baseline_runtime`), and the scenario says which it used.
+_FEDERAL_TEST_HOURS = 100.0
 
 # Where one pollutant stands against the synthetic-minor cap. ``unknown`` = the site has no
 # wired air permit, so whether a cap exists (and what it is) is not established; ``uncapped`` =
@@ -104,6 +116,24 @@ class PollutantTonnage(BaseModel):
     cap_status: CapStatus = "unknown"
 
 
+class HourConditionCheck(BaseModel):
+    """Per-engine annual hours against one of the permit's own hour conditions (AQ-12).
+
+    ``engine_hours`` is what this scenario puts on each engine in the rolling year — for a
+    dispatch, the testing baseline plus the dispatch. ``meaning`` says what a crossing does and
+    does not establish: none of these is by itself a finding that the fleet lost its emergency
+    classification.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    condition: Literal["non_emergency_cap", "pte_basis"]
+    threshold_hr: ProvenancedValue
+    engine_hours: float
+    exceeded: bool
+    meaning: str
+
+
 class AirScenarioResult(BaseModel):
     """An evaluated scenario: per-pollutant tonnage, cap check, and the breach summary."""
 
@@ -119,6 +149,8 @@ class AirScenarioResult(BaseModel):
     caps_known: bool  # the site has a wired air permit, so the cap check could run
     any_cap_exceeded: bool | None  # None when no cap is known — absence is not compliance
     breached_pollutants: list[str] = []
+    # Per-engine hours vs the permit's hour conditions (AQ-12); empty with no wired permit.
+    hour_checks: list[HourConditionCheck] = []
     note: str = ""
 
 
@@ -142,22 +174,51 @@ class AirScenarioDiff(BaseModel):
     caps_newly_breached: list[str] = []
 
 
-def baseline_scenario(*, factors_basis: FactorBasis = "permit") -> AirScenario:
+def baseline_runtime(settings: Settings | None = None) -> ProvenancedValue:
+    """Per-engine testing hours a year: the permit's non-emergency cap, else the federal default.
+
+    The permit's figure is ``derived`` — read from the extraction, and applied on the stated
+    assumption that the fleet uses its whole allowance. That makes it an UPPER bound on testing:
+    a permit that requires no testing (Lima's) may see far less. Without a permit figure the
+    generic 40 CFR 60.4211(f) / NFPA 110 allowance stands in, as an ``assumption`` that says so.
+    """
+    settings = settings or get_settings()
+    cond = load_engine_hour_conditions(settings=settings)
+    cap = cond.non_emergency_hr_per_yr if cond is not None else None
+    if cap is not None:
+        upper = (
+            "; the permit requires no testing, so this is an upper bound on testing"
+            if cond is not None and cond.testing_required is False
+            else "; an upper bound on testing"
+        )
+        return ProvenancedValue.derived(
+            cap.value,
+            "hr/yr",
+            citation=f"the fleet at its permit non-emergency cap, per engine ({cap.citation})"
+            + upper,
+            confidence="medium",
+        )
+    return ProvenancedValue.assume(
+        _FEDERAL_TEST_HOURS,
+        "hr/yr",
+        why="no permit hour cap on record — the generic emergency-engine maintenance & "
+        "readiness-testing allowance (40 CFR 60.4211(f) / NFPA 110) stands in; per engine",
+    )
+
+
+def baseline_scenario(
+    *, factors_basis: FactorBasis = "permit", settings: Settings | None = None
+) -> AirScenario:
     """The permit-baseline: maintenance + readiness testing only, no reliability event.
 
     Runs at the **idle** load point — readiness testing is low/no-load, so full-load rates
     would badly overstate it (and the facility demonstrably complies at baseline). Needs
-    the permit basis for the idle rate.
+    the permit basis for the idle rate. Its hours are :func:`baseline_runtime`'s (AQ-12).
     """
     return AirScenario(
         name="baseline",
-        description="Emergency fleet at the maintenance & readiness-testing allowance only.",
-        runtime_hours=ProvenancedValue.assume(
-            _BASELINE_TEST_HOURS,
-            "hr/yr",
-            why="emergency-engine maintenance & readiness-testing allowance "
-            "(40 CFR 60.4211(f) / NFPA 110); per engine",
-        ),
+        description="Emergency fleet at its non-emergency (maintenance & testing) hours only.",
+        runtime_hours=baseline_runtime(settings),
         factors_basis=factors_basis,
         load_regime="idle",
         role="baseline",
@@ -258,7 +319,69 @@ def _testing_baseline_tpy(settings: Settings, fleet: int) -> dict[Pollutant, flo
     for pol in POLLUTANTS:
         r = _pollutant_lb_per_hr(idle, list(idle.auxiliary), pol, fleet)
         if r is not None:
-            out[pol] = _BASELINE_TEST_HOURS * r[0] / LB_PER_TON
+            out[pol] = baseline_runtime(settings).value * r[0] / LB_PER_TON
+    return out
+
+
+def hour_checks(
+    scenario: AirScenario, cond: EngineHourConditions | None, testing_hours: float
+) -> list[HourConditionCheck]:
+    """The scenario's per-engine hours against the permit's own hour conditions (AQ-12).
+
+    A dispatch adds to the testing baseline in the same year. Whether hours run under a grid
+    operator's emergency order count as *emergency* operation is not established by any record
+    here, so the non-emergency comparison is conditional on that classification, and says so.
+    """
+    if cond is None:
+        return []
+    hours = scenario.runtime_hours.value + (testing_hours if scenario.role == "dispatch" else 0.0)
+    hours = round(hours, 2)
+    out: list[HourConditionCheck] = []
+    if cond.non_emergency_hr_per_yr is not None:
+        cap = cond.non_emergency_hr_per_yr
+        over = hours > cap.value
+        out.append(
+            HourConditionCheck(
+                condition="non_emergency_cap",
+                threshold_hr=cap,
+                engine_hours=hours,
+                exceeded=over,
+                meaning=(
+                    f"{hours:g} hr/engine against the permit's {cap.value:g} hr/yr non-emergency "
+                    "cap. "
+                    + (
+                        "If dispatch under a grid-reliability order counts as NON-emergency "
+                        "operation, this exceeds that cap; whether it does is [open] — the "
+                        "classification is a regulatory question no record here settles."
+                        if over and scenario.role == "dispatch"
+                        else "Within the cap."
+                        if not over
+                        else "Testing alone exceeds the cap."
+                    )
+                ),
+            )
+        )
+    if cond.pte_basis_hr_per_yr is not None:
+        pte = cond.pte_basis_hr_per_yr
+        over = hours > pte.value
+        out.append(
+            HourConditionCheck(
+                condition="pte_basis",
+                threshold_hr=pte,
+                engine_hours=hours,
+                exceeded=over,
+                meaning=(
+                    f"{hours:g} hr/engine against the {pte.value:g} hr/yr per engine the "
+                    "permit's potential-to-emit was computed on. "
+                    + (
+                        "Operation beyond it is outside what the PTE assumed; the tonnage caps "
+                        "still govern, and are checked separately."
+                        if over
+                        else "Within the PTE basis."
+                    )
+                ),
+            )
+        )
     return out
 
 
@@ -289,6 +412,7 @@ def evaluate(
     auxiliary = auxiliary_units_for(factors, settings, caps_known)
     n_aux = sum(a.count for a in auxiliary)
     runtime = scenario.runtime_hours.value
+    testing_hours = baseline_runtime(settings).value
     testing = (
         _testing_baseline_tpy(settings, fleet) if caps_known and scenario.role == "dispatch" else {}
     )
@@ -320,7 +444,7 @@ def evaluate(
                 base_tpy = testing.get(pol, 0.0)
                 annual = base_tpy + tpy
                 annual_cite = (
-                    f"{base_tpy:.3f} tpy readiness testing ({_BASELINE_TEST_HOURS:g} hr/yr idle, "
+                    f"{base_tpy:.3f} tpy readiness testing ({testing_hours:g} hr/yr idle, "
                     f"permit rates) + {tpy:.3f} tpy this dispatch — both count against the same "
                     "rolling 12-month cap"
                 )
@@ -377,6 +501,9 @@ def evaluate(
         caps_known=caps_known,
         any_cap_exceeded=bool(breached) if caps_known else None,
         breached_pollutants=breached,
+        hour_checks=hour_checks(
+            scenario, load_engine_hour_conditions(settings=settings), testing_hours
+        ),
         note=f"{units_note} {cap_note}",
     )
     log.info(

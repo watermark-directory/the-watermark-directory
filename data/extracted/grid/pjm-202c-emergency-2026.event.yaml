@@ -56,6 +56,9 @@ orders:
     issued: '2026-06-30'
     effective: '2026-06-30T23:59 ET'
     expires: '2026-07-03T23:59 ET'
+    # Structured restatement of the §A text quoted below (AQ-13): THIS order is the one that
+    # authorizes data-center backup generation. 202-26-32 directs specified generating units.
+    backup_generation: true
     authorizes: >-
       Order §A — "From June 30, 2026, PJM, in collaboration with its Transmission
       Owners and Electric Distribution Companies, is authorized to direct backup
@@ -76,6 +79,7 @@ orders:
     issuer: U.S. Department of Energy (Secretary Chris Wright)
     issued: '2026-06-30'
     directs: PJM to dispatch specified generating units and order their operation as needed to maintain reliability.
+    backup_generation: false   # it directs specified generating units, not backup generation (AQ-13)
     source: doe-order-202-26-32.pdf p.1
     extension:
       id: 202-26-32A

@@ -110,6 +110,15 @@ action:
     psd: 'no'
     pte_basis: potential-to-emit based on 500 hr/yr per engine (U.S. EPA 1995 PTE-for-emergency-generators
       memo; Response 51)
+  # Per-engine annual hour conditions, restated as structured fields from the reviewed prose above
+  # (regulatory_status.pte_basis, Response 51) and the response_to_comments topic "Diesel Engine
+  # Emissions and Operations (BAT/Tier 2; 100-hr non-emergency cap; 500-hr PTE; no required
+  # testing)" — no new transcription (AQ-12). Read by watermark.air.emissions.engine_hour_conditions.
+  engine_hour_conditions:
+    non_emergency_hr_per_yr: 100   # the non-emergency (maintenance / readiness-testing) cap, per engine
+    pte_basis_hr_per_yr: 500       # the per-engine hours the facility's PTE was computed on (Response 51)
+    testing_required: false        # the permit requires no readiness testing
+    source: 'regulatory_status.pte_basis (Response 51); response_to_comments topic: Diesel Engine Emissions and Operations'
   emission_unit_groups:
     emergency_generators:
       ids: P001-P115

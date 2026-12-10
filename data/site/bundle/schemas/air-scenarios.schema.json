@@ -59,6 +59,14 @@
         "title": "Breached Pollutants",
         "type": "array"
       },
+      "hour_checks": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/HourConditionCheck"
+        },
+        "title": "Hour Checks",
+        "type": "array"
+      },
       "note": {
         "default": "",
         "title": "Note",
@@ -128,6 +136,44 @@
         "runtime_hours"
       ],
       "title": "AirScenario",
+      "type": "object"
+    },
+    "HourConditionCheck": {
+      "additionalProperties": false,
+      "description": "Per-engine annual hours against one of the permit's own hour conditions (AQ-12).\n\n``engine_hours`` is what this scenario puts on each engine in the rolling year — for a\ndispatch, the testing baseline plus the dispatch. ``meaning`` says what a crossing does and\ndoes not establish: none of these is by itself a finding that the fleet lost its emergency\nclassification.",
+      "properties": {
+        "condition": {
+          "enum": [
+            "non_emergency_cap",
+            "pte_basis"
+          ],
+          "title": "Condition",
+          "type": "string"
+        },
+        "threshold_hr": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "engine_hours": {
+          "title": "Engine Hours",
+          "type": "number"
+        },
+        "exceeded": {
+          "title": "Exceeded",
+          "type": "boolean"
+        },
+        "meaning": {
+          "title": "Meaning",
+          "type": "string"
+        }
+      },
+      "required": [
+        "condition",
+        "threshold_hr",
+        "engine_hours",
+        "exceeded",
+        "meaning"
+      ],
+      "title": "HourConditionCheck",
       "type": "object"
     },
     "PollutantTonnage": {

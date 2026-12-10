@@ -2,13 +2,13 @@
   {
     "scenario": {
       "name": "baseline",
-      "description": "Emergency fleet at the maintenance & readiness-testing allowance only.",
+      "description": "Emergency fleet at its non-emergency (maintenance & testing) hours only.",
       "runtime_hours": {
         "value": 100.0,
         "unit": "hr/yr",
-        "source": "assumption",
-        "citation": "emergency-engine maintenance & readiness-testing allowance (40 CFR 60.4211(f) / NFPA 110); per engine",
-        "confidence": "low",
+        "source": "derived",
+        "citation": "the fleet at its permit non-emergency cap, per engine (OEPA Air PTI (data/extracted/permits/4132514.epa.yaml): regulatory_status.pte_basis (Response 51); response_to_comments topic: Diesel Engine Emissions and Operations — non-emergency cap per engine); the permit requires no testing, so this is an upper bound on testing",
+        "confidence": "medium",
         "asof": null,
         "low": null,
         "high": null
@@ -126,6 +126,40 @@
     "caps_known": true,
     "any_cap_exceeded": false,
     "breached_pollutants": [],
+    "hour_checks": [
+      {
+        "condition": "non_emergency_cap",
+        "threshold_hr": {
+          "value": 100.0,
+          "unit": "hr/yr",
+          "source": "document",
+          "citation": "OEPA Air PTI (data/extracted/permits/4132514.epa.yaml): regulatory_status.pte_basis (Response 51); response_to_comments topic: Diesel Engine Emissions and Operations — non-emergency cap per engine",
+          "confidence": "high",
+          "asof": null,
+          "low": null,
+          "high": null
+        },
+        "engine_hours": 100.0,
+        "exceeded": false,
+        "meaning": "100 hr/engine against the permit's 100 hr/yr non-emergency cap. Within the cap."
+      },
+      {
+        "condition": "pte_basis",
+        "threshold_hr": {
+          "value": 500.0,
+          "unit": "hr/yr",
+          "source": "document",
+          "citation": "OEPA Air PTI (data/extracted/permits/4132514.epa.yaml): regulatory_status.pte_basis (Response 51); response_to_comments topic: Diesel Engine Emissions and Operations — per-engine PTE basis",
+          "confidence": "high",
+          "asof": null,
+          "low": null,
+          "high": null
+        },
+        "engine_hours": 100.0,
+        "exceeded": false,
+        "meaning": "100 hr/engine against the 500 hr/yr per engine the permit's potential-to-emit was computed on. Within the PTE basis."
+      }
+    ],
     "note": "Modeled units = 114 identical gensets + 1 rated separately by the permit (1 x P115), at each unit's own rate. Caps are the facility-wide rolling 12-month synthetic-minor limits."
   },
   {
@@ -136,7 +170,7 @@
         "value": 18.0,
         "unit": "hr/yr",
         "source": "assumption",
-        "citation": "event-anchored dispatch (central band): 18 hr/yr per engine, anchored to PJM 2026 hot-weather §202(c) emergency (Order 202-26-33) — window [verified], duty/recurrence [inference]; facility dispatch [open]",
+        "citation": "event-anchored dispatch (central band): 18 hr/yr per engine, anchored to PJM 2026 hot-weather §202(c) emergency (Order 202-26-33) — window [verified], duty [inference], recurrence derived; facility dispatch [open]",
         "confidence": "low",
         "asof": null,
         "low": null,
@@ -255,6 +289,40 @@
     "caps_known": true,
     "any_cap_exceeded": false,
     "breached_pollutants": [],
+    "hour_checks": [
+      {
+        "condition": "non_emergency_cap",
+        "threshold_hr": {
+          "value": 100.0,
+          "unit": "hr/yr",
+          "source": "document",
+          "citation": "OEPA Air PTI (data/extracted/permits/4132514.epa.yaml): regulatory_status.pte_basis (Response 51); response_to_comments topic: Diesel Engine Emissions and Operations — non-emergency cap per engine",
+          "confidence": "high",
+          "asof": null,
+          "low": null,
+          "high": null
+        },
+        "engine_hours": 118.0,
+        "exceeded": true,
+        "meaning": "118 hr/engine against the permit's 100 hr/yr non-emergency cap. If dispatch under a grid-reliability order counts as NON-emergency operation, this exceeds that cap; whether it does is [open] — the classification is a regulatory question no record here settles."
+      },
+      {
+        "condition": "pte_basis",
+        "threshold_hr": {
+          "value": 500.0,
+          "unit": "hr/yr",
+          "source": "document",
+          "citation": "OEPA Air PTI (data/extracted/permits/4132514.epa.yaml): regulatory_status.pte_basis (Response 51); response_to_comments topic: Diesel Engine Emissions and Operations — per-engine PTE basis",
+          "confidence": "high",
+          "asof": null,
+          "low": null,
+          "high": null
+        },
+        "engine_hours": 118.0,
+        "exceeded": false,
+        "meaning": "118 hr/engine against the 500 hr/yr per engine the permit's potential-to-emit was computed on. Within the PTE basis."
+      }
+    ],
     "note": "Modeled units = 114 identical gensets + 1 rated separately by the permit (1 x P115), at each unit's own rate. The cap check is cumulative: readiness testing and this dispatch share the facility-wide rolling 12-month synthetic-minor limit."
   },
   {
@@ -265,7 +333,7 @@
         "value": 72.0,
         "unit": "hr/yr",
         "source": "assumption",
-        "citation": "event-anchored dispatch (high band): 72 hr/yr per engine, anchored to PJM 2026 hot-weather §202(c) emergency (Order 202-26-33) — window [verified], duty/recurrence [inference]; facility dispatch [open]",
+        "citation": "event-anchored dispatch (high band): 72 hr/yr per engine, anchored to PJM 2026 hot-weather §202(c) emergency (Order 202-26-33) — window [verified], duty [inference], recurrence derived; facility dispatch [open]",
         "confidence": "low",
         "asof": null,
         "low": null,
@@ -386,6 +454,40 @@
     "breached_pollutants": [
       "NOx",
       "CO"
+    ],
+    "hour_checks": [
+      {
+        "condition": "non_emergency_cap",
+        "threshold_hr": {
+          "value": 100.0,
+          "unit": "hr/yr",
+          "source": "document",
+          "citation": "OEPA Air PTI (data/extracted/permits/4132514.epa.yaml): regulatory_status.pte_basis (Response 51); response_to_comments topic: Diesel Engine Emissions and Operations — non-emergency cap per engine",
+          "confidence": "high",
+          "asof": null,
+          "low": null,
+          "high": null
+        },
+        "engine_hours": 172.0,
+        "exceeded": true,
+        "meaning": "172 hr/engine against the permit's 100 hr/yr non-emergency cap. If dispatch under a grid-reliability order counts as NON-emergency operation, this exceeds that cap; whether it does is [open] — the classification is a regulatory question no record here settles."
+      },
+      {
+        "condition": "pte_basis",
+        "threshold_hr": {
+          "value": 500.0,
+          "unit": "hr/yr",
+          "source": "document",
+          "citation": "OEPA Air PTI (data/extracted/permits/4132514.epa.yaml): regulatory_status.pte_basis (Response 51); response_to_comments topic: Diesel Engine Emissions and Operations — per-engine PTE basis",
+          "confidence": "high",
+          "asof": null,
+          "low": null,
+          "high": null
+        },
+        "engine_hours": 172.0,
+        "exceeded": false,
+        "meaning": "172 hr/engine against the 500 hr/yr per engine the permit's potential-to-emit was computed on. Within the PTE basis."
+      }
     ],
     "note": "Modeled units = 114 identical gensets + 1 rated separately by the permit (1 x P115), at each unit's own rate. The cap check is cumulative: readiness testing and this dispatch share the facility-wide rolling 12-month synthetic-minor limit."
   }

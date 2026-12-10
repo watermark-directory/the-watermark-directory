@@ -252,6 +252,43 @@
       "title": "AmbientBoundary",
       "type": "object"
     },
+    "AuthorizationWindow": {
+      "additionalProperties": false,
+      "description": "One bounded backup-generation authorization window from a captured order.",
+      "properties": {
+        "order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Order Id"
+        },
+        "start": {
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "title": "End",
+          "type": "string"
+        },
+        "hours": {
+          "title": "Hours",
+          "type": "number"
+        }
+      },
+      "required": [
+        "order_id",
+        "start",
+        "end",
+        "hours"
+      ],
+      "title": "AuthorizationWindow",
+      "type": "object"
+    },
     "CapturedDispatchEvent": {
       "additionalProperties": false,
       "description": "A captured, real reliability event that dimensions the dispatch model (#1174).\n\n``authorized_window_hours`` is the backup-generation authorization window read from the\ncaptured order (verified). ``backup_generation_authorized`` records that the order\nauthorized data-center backup-gen dispatch; ``facility_dispatch_confirmed`` stays ``False``\nuntil a facility-level runtime record lands — the event does **not** establish that any\nspecific facility ran (omission over invention).",
@@ -293,6 +330,66 @@
         "source_relpath": {
           "title": "Source Relpath",
           "type": "string"
+        },
+        "authorization_windows": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AuthorizationWindow"
+          },
+          "title": "Authorization Windows",
+          "type": "array"
+        },
+        "other_orders": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Other Orders",
+          "type": "array"
+        },
+        "statutory_window_start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statutory Window Start"
+        },
+        "statutory_window_end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statutory Window End"
+        },
+        "statutory_window_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statutory Window Hours"
+        },
+        "uncaptured_extensions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncaptured Extensions",
+          "type": "array"
         },
         "citations": {
           "default": [],

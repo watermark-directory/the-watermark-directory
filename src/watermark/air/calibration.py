@@ -11,13 +11,18 @@ The calibration is the honest half of #1182 that Tier-0 can carry without AERMOD
 the abstract BA-wide fraction with the event's own dimensions.
 
 - The **authorized window** (e.g. Order 202-26-33's 72 h effective→expiry) is `[verified]` /
-  `[derived]` — read straight from the captured order. It bounds authorized backup-gen dispatch
-  for **one** such event; it is not an annual ceiling (further orders that season are plausible
-  but uncounted, AQ-14).
+  `[derived]` — read straight from the captured order that authorizes **backup generation**
+  (``backup_generation: true``; a concurrent order directing generating units is not one, AQ-13).
+  Every bounded backup-gen window in the record is kept, as a set, and the statutory emergency
+  window is reported beside them so the relationship between the two is visible. It bounds
+  authorized backup-gen dispatch for **one** event; it is not an annual ceiling (AQ-14).
+- The **recurrence** defaults to what the record counts (AQ-13): one captured backup-generation
+  authorization event. That is a floor on the year, not a forecast; an override is an
+  `assumption`.
 - Whether *this* facility actually ran, and for how long inside that window, stays `[open]`
   (``facility_dispatch_confirmed=False``) — the order is RTO-wide and names no facility, and
   the corridor facility (P0138965) was pre-operational. So the per-event **duty fraction**
-  and the **events-per-year** recurrence remain labeled `[inference]`.
+  remains labeled `[inference]`, as does any recurrence beyond the record's count.
 
 Net: ``runtime = authorized_window_hours x duty_fraction x events_per_year`` per engine, with
 the window verified and only the intra-window duty / recurrence assumed — a materially firmer
@@ -55,8 +60,9 @@ class EventAnchoredAssumptions(BaseModel):
     ``duty_fraction_*`` is the share of the authorized window the fleet is assumed to actually
     run (unobserved — the order authorizes availability, not a logged runtime). ``high`` = 1.0
     is the full authorized window of one event. ``events_per_year`` is how many such
-    authorized events recur annually (the captured one is a single 2026 summer §202(c) order;
-    DOE issued several 202(c) orders that season, so >1 is plausible but uncounted here).
+    authorized events recur annually; ``None`` (the default) takes the count the captured record
+    supports (AQ-13) — one backup-generation authorization event — and a number overrides it as
+    an ``assumption``.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -64,13 +70,24 @@ class EventAnchoredAssumptions(BaseModel):
     duty_fraction_low: float = 0.05
     duty_fraction_central: float = 0.25
     duty_fraction_high: float = 1.0
-    events_per_year: float = 1.0
+    events_per_year: float | None = None
     rationale: str = (
         "duty_fraction = share of the authorized window the fleet actually runs (unobserved — "
         "the order authorizes availability, not a logged runtime); events_per_year = annual "
-        "recurrence of such authorized events. Both [inference], overridable; the window itself "
-        "is [verified] from the captured order."
+        "recurrence of such authorized events — unset, the record's count (derived); set, [inference]. "
+        "The window itself is [verified] from the captured order."
     )
+
+
+class AuthorizationWindow(BaseModel):
+    """One bounded backup-generation authorization window from a captured order."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    order_id: str | None
+    start: str
+    end: str
+    hours: float
 
 
 class CapturedDispatchEvent(BaseModel):
@@ -93,6 +110,18 @@ class CapturedDispatchEvent(BaseModel):
     backup_generation_authorized: bool
     facility_dispatch_confirmed: bool
     source_relpath: str
+    # Every bounded backup-gen window the record carries (AQ-13) — one here; the runtime is
+    # dimensioned by their union (``authorized_window_hours``), never by the first alone.
+    authorization_windows: list[AuthorizationWindow] = []
+    # Orders in the same event that do NOT authorize backup generation (e.g. one directing
+    # specified generating units) — named so they are visibly not counted, rather than ignored.
+    other_orders: list[str] = []
+    # The statutory emergency window, beside the order window (dates are inclusive).
+    statutory_window_start: str | None = None
+    statutory_window_end: str | None = None
+    statutory_window_hours: float | None = None
+    # Extensions the record notes but did not capture — not used to dimension anything.
+    uncaptured_extensions: list[str] = []
     citations: list[str] = []
     caveats: list[str] = []
 
@@ -101,8 +130,9 @@ class EventAnchoredRuntime(BaseModel):
     """A backup fleet's forced runtime band anchored to a captured event (the #1182 calibration).
 
     ``runtime_hours_*`` are per-engine hours per year. ``runtime_hours_high`` is the full
-    authorized window x the `[inference]` recurrence — `[derived]` only when the recurrence is
-    exactly one event (then it *is* the captured window), `assumption` otherwise (AQ-14). The
+    authorized window x the recurrence (the record's count by default, AQ-13) — `[derived]` only
+    when the recurrence is exactly one event (then it *is* the captured window), `assumption`
+    otherwise (AQ-14). The
     lower band points also scale it by the `[inference]` duty fraction. Unlike the pure escalation-fraction band, the magnitude is
     now dimensioned by a real order's window.
     """
@@ -186,43 +216,100 @@ class _Window(NamedTuple):
     verified: bool
     start: str  # the same bound the hours are measured from (order effective, or emergency start)
     end: str
+    windows: tuple[AuthorizationWindow, ...] = ()
+
+
+def _backup_orders(orders: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The orders that authorize backup generation.
+
+    A record that marks ``backup_generation`` on its orders is read by that mark (AQ-13): a
+    concurrent order directing generating units must not dimension a backup-gen window. A legacy
+    record with no marks falls back to every order.
+    """
+    if any("backup_generation" in o for o in orders):
+        return [o for o in orders if o.get("backup_generation") is True]
+    return orders
+
+
+def _union_hours(spans: list[tuple[datetime, datetime]]) -> float:
+    """Elapsed hours covered by the union of ``spans`` (overlaps counted once)."""
+    total = 0.0
+    cur: tuple[datetime, datetime] | None = None
+    for a, b in sorted(spans):
+        if cur is None or a > cur[1]:
+            if cur is not None:
+                total += (cur[1] - cur[0]).total_seconds()
+            cur = (a, b)
+        else:
+            cur = (cur[0], max(cur[1], b))
+    if cur is not None:
+        total += (cur[1] - cur[0]).total_seconds()
+    return round(total / 3600.0, 1)
+
+
+def _statutory_window(doc: dict[str, Any]) -> tuple[str, str, float | None]:
+    """The statutory emergency window's bounds and hours, its end date INCLUSIVE.
+
+    "From June 29 through July 3" covers all of July 3, so a date-only end runs to the end of
+    that day: 120 h, not the 96 h a midnight-to-midnight subtraction gives.
+    """
+    win = (doc.get("event") or {}).get("statutory_emergency_window") or {}
+    ws, we = str(win.get("start", "")), str(win.get("end", ""))
+    start, end = _parse_dt(ws), _parse_dt(we)
+    if end is not None and len(we.strip()) == 10:  # a bare date: through the end of that day
+        end = end + timedelta(days=1)
+    return ws, we, _span_hours(start, end)
 
 
 def _authorized_window(doc: dict[str, Any]) -> _Window:
-    """The backup-gen authorization window: its bounds, hours, and citation as one consistent set.
+    """The backup-gen authorization window(s): bounds, hours, and citation as one consistent set.
 
-    Prefers the order carrying both ``effective`` and ``expires`` timestamps (the bounded
-    backup-generation authorization) — and reports *those* bounds, so ``start``/``end`` always
-    match the window ``hours`` measures. Falls back to the statutory-emergency window dates when
-    no order isolates an explicit window.
+    Reads every order that authorizes backup generation and carries both ``effective`` and
+    ``expires`` (AQ-13 — not just the first); the hours are the union of those windows and the
+    bounds span them, so ``start``/``end`` always match what ``hours`` measures. Falls back to the
+    statutory-emergency window (inclusive dates) when no order isolates an explicit window.
     """
-    orders = doc.get("orders") or []
-    for order in orders:
+    windows: list[AuthorizationWindow] = []
+    spans: list[tuple[datetime, datetime]] = []
+    for order in _backup_orders(doc.get("orders") or []):
         eff, exp = order.get("effective"), order.get("expires")
         if not (eff and exp):
             continue
-        hours = _span_hours(_parse_dt(str(eff)), _parse_dt(str(exp)))
-        if hours is None or hours <= 0:
+        a, b = _parse_dt(str(eff)), _parse_dt(str(exp))
+        hours = _span_hours(a, b)
+        if hours is None or hours <= 0 or a is None or b is None:
             continue
         oid = order.get("id")
+        windows.append(
+            AuthorizationWindow(
+                order_id=str(oid) if oid is not None else None,
+                start=str(eff),
+                end=str(exp),
+                hours=hours,
+            )
+        )
+        spans.append((a.astimezone(UTC), b.astimezone(UTC)) if a.tzinfo else (a, b))
+    if windows:
+        first, last = windows[0], windows[-1]
         return _Window(
-            order_id=str(oid) if oid is not None else None,
-            hours=hours,
-            citation=f"DOE Order {oid} {eff}..{exp}",
+            order_id=(
+                first.order_id if len(windows) == 1 else ", ".join(str(w.order_id) for w in windows)
+            ),
+            hours=_union_hours(spans) if len(windows) > 1 else first.hours,
+            citation="; ".join(f"DOE Order {w.order_id} {w.start}..{w.end}" for w in windows),
             verified=True,
-            start=str(eff),
-            end=str(exp),
+            start=first.start,
+            end=last.end,
+            windows=tuple(windows),
         )
 
-    # Fallback: the statutory emergency window (dates only) — a looser bound.
-    win = (doc.get("event") or {}).get("statutory_emergency_window") or {}
-    ws, we = str(win.get("start", "")), str(win.get("end", ""))
-    hours = _span_hours(_parse_dt(ws), _parse_dt(we))
+    # Fallback: the statutory emergency window (dates only, inclusive) — a looser bound.
+    ws, we, hours = _statutory_window(doc)
     if hours is not None and hours > 0:
         return _Window(
             order_id=None,
             hours=hours,
-            citation=f"statutory emergency window {ws}..{we}",
+            citation=f"statutory emergency window {ws}..{we} (inclusive)",
             verified=True,
             start=ws,
             end=we,
@@ -302,6 +389,40 @@ def load_captured_event(
             "Backup-generation dispatch authorization not asserted [verified] in this record."
         )
 
+    orders = doc.get("orders") or []
+    backup_ids = {str(o.get("id")) for o in _backup_orders(orders)}
+    other = [str(o.get("id")) for o in orders if str(o.get("id")) not in backup_ids]
+    sw_start, sw_end, sw_hours = _statutory_window(doc)
+    extensions: list[str] = []
+    for o in orders:
+        ext = o.get("extension")
+        if (
+            str(o.get("id")) in backup_ids
+            and isinstance(ext, dict)
+            and ext.get("captured") is False
+        ):
+            through = ext.get("through")
+            extensions.append(
+                f"{ext.get('id')} (through {through})" if through else str(ext.get("id"))
+            )
+    if other:
+        caveats.append(
+            f"Order(s) {', '.join(other)} in the same event do not authorize backup generation "
+            "(they direct specified generating units), so they neither dimension the window nor "
+            "count toward recurrence."
+        )
+    if sw_hours is not None and win.windows:
+        caveats.append(
+            f"The statutory emergency window ({sw_start}..{sw_end}, inclusive: {sw_hours:g} h) is "
+            f"wider than the backup-generation authorization ({win.hours:g} h); the runtime is "
+            "dimensioned by the authorization, which is what permits backup generation to run."
+        )
+    if extensions:
+        caveats.append(
+            f"The record notes extension(s) {', '.join(extensions)} it did not capture "
+            "([reference]); they would lengthen the authorization and are not used."
+        )
+
     captured = CapturedDispatchEvent(
         name=str(event.get("name") or doc.get("meta", {}).get("subject") or path.stem),
         order_id=win.order_id,
@@ -311,6 +432,12 @@ def load_captured_event(
         backup_generation_authorized=backup_authorized,
         facility_dispatch_confirmed=facility_confirmed,
         source_relpath=event_relpath,
+        authorization_windows=list(win.windows),
+        other_orders=other,
+        statutory_window_start=sw_start or None,
+        statutory_window_end=sw_end or None,
+        statutory_window_hours=sw_hours,
+        uncaptured_extensions=extensions,
         citations=[win.citation],
         caveats=caveats,
     )
@@ -347,14 +474,28 @@ def event_anchored_runtime(
             f"captured event {event.name!r} has no bounded authorized window "
             f"({window:g} hr, {event.authorized_window_hours.source}) — cannot anchor a runtime band"
         )
-    epy = assumptions.events_per_year
-
-    events_pv = ProvenancedValue.assume(
-        epy,
-        "events/yr",
-        why="assumed annual recurrence of such authorized reliability events — [inference]; "
-        "the captured event is a single 2026 summer §202(c) authorization",
-    )
+    if assumptions.events_per_year is None:
+        # What the record supports (AQ-13): one captured backup-generation authorization event.
+        # Its windows are one event however many orders carry them; other orders in it that do
+        # not authorize backup generation are not counted.
+        epy = 1.0
+        events_pv = ProvenancedValue.derived(
+            epy,
+            "events/yr",
+            citation=f"{event.name}: 1 captured backup-generation authorization event "
+            f"(Order {event.order_id})"
+            + (f"; not counted: {', '.join(event.other_orders)}" if event.other_orders else "")
+            + " — a count of what was captured, a floor on the year, not a forecast",
+            confidence="medium",
+        )
+    else:
+        epy = assumptions.events_per_year
+        events_pv = ProvenancedValue.assume(
+            epy,
+            "events/yr",
+            why="assumed annual recurrence of such authorized reliability events — [inference]; "
+            "the captured record supports one backup-generation authorization event",
+        )
 
     # The high point is a verified figure only when it is exactly one captured window: full
     # duty, one event, and a window read from the order (not the 0-hour "no window" stand-in).
@@ -375,7 +516,7 @@ def event_anchored_runtime(
         if derived:
             return ProvenancedValue.derived(hours, "hr/yr", citation=cite, confidence="medium")
         return ProvenancedValue.assume(
-            hours, "hr/yr", why=cite + " — [inference]: intra-window duty / recurrence unobserved"
+            hours, "hr/yr", why=cite + " — [inference]: intra-window duty unobserved"
         )
 
     caveats = [
@@ -448,7 +589,8 @@ def event_anchored_scenario(
         f"event-anchored dispatch ({band} band): {point.value:g} hr/yr per engine, "
         f"anchored to {ev.name}"
         + (f" (Order {ev.order_id})" if ev.order_id else "")
-        + " — window [verified], duty/recurrence [inference]; facility dispatch [open]"
+        + f" — window [verified], duty [inference], recurrence {runtime.events_per_year.source}; "
+        "facility dispatch [open]"
     )
     scenario = reliability_dispatch_scenario(
         point.value,

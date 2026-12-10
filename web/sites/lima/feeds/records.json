@@ -13761,6 +13761,12 @@
         "psd": "no",
         "pte_basis": "potential-to-emit based on 500 hr/yr per engine (U.S. EPA 1995 PTE-for-emergency-generators memo; Response 51)"
       },
+      "engine_hour_conditions": {
+        "non_emergency_hr_per_yr": 100,
+        "pte_basis_hr_per_yr": 500,
+        "testing_required": false,
+        "source": "regulatory_status.pte_basis (Response 51); response_to_comments topic: Diesel Engine Emissions and Operations"
+      },
       "emission_unit_groups": {
         "emergency_generators": {
           "ids": "P001-P115",

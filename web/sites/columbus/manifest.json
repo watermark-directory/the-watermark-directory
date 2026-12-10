@@ -1,8 +1,8 @@
 {
   "site": "columbus",
   "bundle_version": "1.0.0",
-  "contract_version": "2.8.0",
-  "generated_at": "2026-12-10T15:03:39+00:00",
+  "contract_version": "2.9.0",
+  "generated_at": "2026-12-10T15:48:59+00:00",
   "feed_count": 29,
   "row_total": 444,
   "readiness": {
