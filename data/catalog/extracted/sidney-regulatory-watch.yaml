@@ -21,7 +21,7 @@ producer:
     2026-07-21 Community Notice abandoning OHD000001, and AES Ohio's 2026-07-21 press
     release on its unopposed PUCO stipulation. The City of Sidney FAQ (sidneyoh.com/526)
     was read live and is cited by URL, not carried.
-license: Public record (state environmental permits, a filed NPDES permit and fact sheet, agency notices)
+license: Public record (state environmental permits, a filed NPDES permit and fact sheet, agency notices); the R.C. 149.43 request log under extracted/sidney/governance/records-requests/ is project-authored work product (drafted, not sent), not an agency record
 access_tier: public
 site_scope: site:sidney
 storage:
@@ -30,6 +30,9 @@ storage:
   lfs: false
 - relpath: extracted/oepa/sidney/1PD00009.npdes.yaml
   media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/sidney/governance/records-requests/2026-12-10-sidney-city.md
+  media_type: text/markdown
   lfs: false
 refresh:
   cadence: quarterly
@@ -82,3 +85,9 @@ notes: >-
   (ECHO's county filter silently dropping null-county rows; ICIS facility name not being
   the permittee name; the eDoc full-text box behaving as a loose OR) are recorded alongside
   so the next check does not mistake a broken query for an absent instrument.
+  2026-12-10 pass (#1998), partial. The eDoc portal was DOWN (HTTP 500 to browser headers and to a
+  rendered browser alike), so the five eDoc queries and the air-draft trigger are UNANSWERED rather
+  than negative, and eDoc 4158414 is still unread. PUCO DIS 25-958-EL-AIR opened in a rendered
+  browser for the first time: 203 documents and no Opinion and Order, with the stipulation still to
+  be read. The "Recorder" host is a CourtView court portal behind a CAPTCHA. Also carries the dated
+  R.C. 149.43 request log for the City (drafted, NOT SENT).

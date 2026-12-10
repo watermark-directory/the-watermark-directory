@@ -64,6 +64,13 @@ carries minutes, not audio.
 > publishes. The Shelby County Recorder and PUCO DIS were re-tested the same day under the same
 > hypothesis and are genuinely blocked over both protocols; those negatives are dated in
 > `data/extracted/sidney/regulatory-watch.yaml` → `route_retests`.
+>
+> **Re-tested 2026-12-10, and one moved.** PUCO DIS loads in a *rendered* browser with no
+> challenge. Both earlier negatives were true of curl and httpx and silent about a browser. Only
+> the docket *index* has been read, so whether the stipulation can be retrieved there is still
+> unverified. Retrieving it is the next step, and no request is warranted until that has been tried. The "Recorder" host shows a CAPTCHA and
+> identifies itself as a CourtView **court** portal, so the deeds go to the Recorder as a copy
+> request by book and page. See `pass_2026_12_10` in the watch.
 
 ## 0 · City Clerk — the CRA Housing Council minutes of 2025-10-23
 
@@ -159,20 +166,30 @@ an instrument already in the corpus. ⚠️ Expect R.C. 149.433 over parts of th
 **approval and its conditions** even if the drawing itself is withheld, and request the written
 explanation with legal authority that R.C. 149.43(B)(3) requires for any partial denial.
 
-## 6 · City Clerk — annexation / rezoning for the campus parcel
+## 6 · City Clerk — the City / Clinton Township Annexation Agreement
 
 **To:** Clerk of Council (same address)
 
-> Under R.C. 149.43, I request any **ordinance or resolution annexing, rezoning or establishing the
-> zoning classification of** Shelby County parcel **26-03-201-002** (formerly parcels 26-03-126-001,
-> -226-001, -201-001, -251-001 and -251-002), together with the staff report and the Planning
-> Commission recommendation for each.
+> Under R.C. 149.43, I request the **Annexation Agreement between the City of Sidney and Clinton
+> Township** of on or about March 24, 2025, cited as authority in Ordinance A-3225, together with
+> the ordinance or resolution by which City Council authorized it and any amendment to it.
+>
+> I also request the **staff report(s) and the Planning Commission recommendation** on the zoning
+> of Shelby County parcel 26-03-201-002 (Ordinance A-3226), and any written material given to City
+> Council about that recommendation before it adopted A-3226.
 
-**Why.** The City's own published GIS cannot answer the zoning question: the zoning layer
-(`SidneyGIS_AllLayers/270`, adopted 2016) and the annexation layer (stopping at Ord. A-3145,
-2023-08-28) both miss the campus's interior point, while the auditor's TY2025 tax district `01`
-("CLINTON TWP SIDNEY CORP") says it **is** in the city. That is a currency gap in the published
-layers, not unzoned land (#1379) — the ordinance is what closes it.
+**Why.** This replaces the original ask for "any ordinance annexing, rezoning or establishing the
+zoning classification of" parcel 26-03-201-002. That ask was **answered on 2026-08-13** without a
+request: A-3225 (annexation) and A-3226 (zoning, IIM) came off the legislative portal and were
+read (`data-centers.md`, "Zoning district"). Reading them moved the question. **A-3225 cites no
+R.C. 709 provision at all**. Its stated authority is this agreement, which is not in the corpus,
+so the *expedited annexation type* stays `[open]` until the agreement is in hand. The second
+paragraph keeps the part of the old ask the ordinances did **not** answer. The Planning Commission
+declined to recommend this zoning 0-4, A-3226 does not mention it, and what Council was told about
+that refusal is `[open]` (`council/2025-07-28-ord-a-3226-zoning-243-acres-iim.resolution.yaml`).
+⚠️ Try the
+portal's Legislation folders for 2025 first. If Council authorized the agreement by resolution,
+the portal may already carry it, and the lesson above applies.
 
 ## 7 · City Clerk — the unredacted Development Agreement exhibits
 
@@ -191,6 +208,10 @@ beside each. The ask here is deliberately for the **explanation** as much as the
 ---
 
 ## Recording the responses
+
+The dated log is
+[`data/extracted/sidney/governance/records-requests/2026-12-10-sidney-city.md`](../../data/extracted/sidney/governance/records-requests/2026-12-10-sidney-city.md).
+It carries one row per open item and the constructive-denial watch. Record sending dates there.
 
 A response — including a denial — is evidence. Shelve the produced bytes under
 `data/documents/sidney/<collection>/` with a `filename-map.yaml` entry, and record a **dated

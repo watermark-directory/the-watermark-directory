@@ -149,7 +149,7 @@
     "label": "Sidney",
     "scope": "site",
     "links_out": 3,
-    "links_in": 74,
+    "links_in": 75,
     "lines": 14,
     "updated": null
   },
@@ -1603,7 +1603,18 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-11-02"
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "record/sidney-governance-records-requests-2026-12-10-si",
+    "node_class": "record",
+    "kind": "record",
+    "label": "R.C. 149.43 requests — City of Sidney (DRAFT, NOT SENT)",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": "2026-12-10"
   },
   {
     "id": "record/sidney-groundwater",
@@ -1636,7 +1647,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-10-28"
+    "updated": "2026-12-10"
   },
   {
     "id": "record/sidney-wwtp-oh0027421-dmr",

@@ -3,7 +3,7 @@
 Discover-and-pin register for the Sidney onboarding — the **I-75 corridor** sweep required by
 #511. Base status **as of 2026-07-02**; the regulatory record re-checked and the state
 instruments **ingested 2026-07-31** (#1383); the City's own **primary instruments ingested
-2026-08-01** (#1380); a web delta sweep **added 2026-11-02** (the last section). Tags are BOSC evidentiary discipline: `[verified]` = cited public source,
+2026-08-01** (#1380); a web delta sweep **added 2026-11-02** (the last section); the standing watch re-run (partially, eDoc portal down) and the municipal requests logged **2026-12-10** (#1998). Tags are BOSC evidentiary discipline: `[verified]` = cited public source,
 `[inference]`, `[open]`, `[reference]`. Every figure is cited; none is fabricated. Do not bridge
 the Lima/Allen Bistrozzi graph onto Shelby County — there is no evidentiary link.
 
@@ -547,7 +547,10 @@ Full watch log, per-route negatives and next-check queries:
   scripted client and reads as "empty" — use `docfolder`, which returns the whole subtree.
   **Generalize it: a 403 to a scripted client may be a protocol-fingerprint block. Retry over
   HTTP/1.1 before recording a route negative.**
-- **Shelby County Recorder:** `[open]` — **route negative as of 2026-08-01**.
+- **Shelby County Recorder:** `[open]` — **route negative as of 2026-08-01, re-tested 2026-12-10**.
+  In a rendered browser the host shows an image CAPTCHA and identifies itself as **CourtView
+  Justice Solutions eAccess**, a court portal, so it is likely not the Recorder's index at all
+  (`[inference]`; `regulatory-watch.yaml` → `pass_2026_12_10`).
   `search.shelbyco.net/eservices/` answers HTTP 200 but is an Apache-Wicket application that
   posts a browser fingerprint before it will run a search; index stated to run from 1989-07-01.
   Book and page for all three campus deeds are now known from Res. 27-26, so the pull is a
@@ -626,9 +629,17 @@ structured in [`incentive-instruments.yaml`](incentive-instruments.yaml)). What 
    instruments; the SOS record would add the Ohio registration date and the statutory agent.
 10. **FERC eLibrary** — an AES Ohio / Amazon transmission service agreement naming this campus. The
     City's FAQ answers a resident question premised on one existing without confirming or denying
-    it, which makes it a lead, not a source.
-11. **PUCO 25-958-EL-AIR** — the stipulation and the DCT tariff sheets, when the docket is
-    reachable (currently WAF-blocked).
+    it, which makes it a lead, not a source. *Since answered:* the agreement exists as **ER26-2303**
+    (a Construction Service Agreement, 2026-04-24), and its load table 20260424-5180 is non-public.
+    Re-checked 2026-12-10: ER26-2303 is unchanged at six accessions, and the recorded description
+    searches found no Phase II agreement elsewhere. Those searches are not exhaustive
+    (`regulatory-watch.yaml` → `pass_2026_12_10`).
+11. **PUCO 25-958-EL-AIR** — the stipulation and the DCT tariff sheets. ✅ **The docket became
+    reachable on 2026-12-10**, in a rendered browser; curl and httpx are still refused. It holds 203
+    documents. The Stipulation and Recommendation was filed 2026-07-21 and its tariff exhibit
+    2026-09-03. As of 2026-12-10 there is no Opinion and Order. No filing *title* names Amazon,
+    Sidney or a data center. That is a negative on the index only: neither document has been
+    opened, and that read is the next pull.
 12. ~~**Ohio EPA eDoc `4158406`** — the 20 MB approved sanitary-sewer-relocation plan set.~~
     **PULLED 2026-08-11 (#1998), and it does not answer the question it was ranked for.** Eight
     sheets — cover, two of general notes, a demolition plan, four PROFILE sheets — sealed by James
@@ -640,9 +651,16 @@ structured in [`incentive-instruments.yaml`](incentive-instruments.yaml)). What 
     [`../oepa/sidney/4158406.plan.yaml`](../oepa/sidney/4158406.plan.yaml). The companion
     **application package (eDoc `4158414`, 18 pp.)** was shelved at the same time but is **unread**
     — it has NO text layer and needs a rendered/OCR read. It is the more likely of the two to state
-    a design FLOW, so it is the next thing to read for the water thread.
+    a design FLOW, so it is the next thing to read for the water thread. ⚠️ **Not read on
+    2026-12-10 either.** The eDoc portal returned HTTP 500 on every request, and this machine had
+    no vault credentials to restore the recorded bytes. It is a dated route negative, not a
+    finding about the document.
 13. **Unredacted Development Agreement exhibits** — the City published it with sewer and water
     line dimensions blacked out under R.C. 149.433. See "Records posture".
+
+The municipal asks among these (items 2, 3, 8, 13, the audio under item 1 and the annexation
+agreement under item 7) are logged, **drafted and not sent**, in
+[`governance/records-requests/2026-12-10-sidney-city.md`](governance/records-requests/2026-12-10-sidney-city.md).
 
 ## Records posture
 
