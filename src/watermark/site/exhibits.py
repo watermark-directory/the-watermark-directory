@@ -4,8 +4,9 @@ Reads ``data/site/exhibits.yaml`` (a hand-curated allowlist), copies each
 standalone PDF into ``<web>/exhibits/``, and for a ``pages`` range slices just
 those pages out of a large bundle with :mod:`pypdf` so the full (often >100 MB)
 document is never republished. Source PDFs live under ``data/documents`` and are
-Git-LFS-tracked — a missing/locally-unpulled file is reported as *unavailable*
-rather than aborting the build.
+held in the artifact vault (#2147) — :func:`build_exhibits` needs the real bytes and reports a
+missing file as *unavailable* rather than aborting; :func:`export_exhibits` reads the committed
+record and does not.
 """
 
 from __future__ import annotations
@@ -108,33 +109,35 @@ def build_exhibits(manifest_path: Path, documents_dir: Path, exhibits_dir: Path)
     return results
 
 
-def _bytes_present(src: Path) -> bool:
-    """True when the source PDF is present locally (not an unresolved Git-LFS pointer)."""
-    if not src.is_file():
-        return False
-    try:
-        with src.open("rb") as fh:
-            head = fh.read(64)
-    except OSError:
-        return False
-    return not head.startswith(b"version https://git-lfs.github.com/spec/v1")
-
-
 def export_exhibits(manifest_path: Path, documents_dir: Path) -> list[ExhibitItem]:
     """Export the curated exhibit allowlist as :class:`ExhibitItem` items.
 
     The data peer of :func:`build_exhibits` — same ``data/site/exhibits.yaml`` allowlist,
-    but read-only: it reports each exhibit's metadata and whether its source bytes are
-    present, without copying or slicing any PDF (no side effects for the bundle).
+    but read-only: it reports each exhibit's metadata and whether its source is available,
+    without copying or slicing any PDF (no side effects for the bundle).
+
+    ``available`` asks the same three witnesses as the documents feed
+    (:func:`watermark.site.documents._document_stat`): the bytes on this disk, a Git-LFS
+    pointer, or the committed ``vault.yaml`` record (#2147). It used to ask only the first, so
+    on a checkout that had not run ``watermark documents hydrate`` every exhibit read
+    "source not materialized" while the documents feed listed the same source as available —
+    the export answered differently depending on what happened to be on the disk.
     """
+    from watermark.site.documents import _document_stat, _recorded_artifacts
+
     if not manifest_path.exists():
         return []
     raw = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) or {}
     entries: list[dict[str, Any]] = raw.get("exhibits") or []
+    recorded = _recorded_artifacts(documents_dir)
     items: list[ExhibitItem] = []
     for entry in entries:
         source = str(entry["source"])
         pages = entry.get("pages")
+        artifact = recorded.get(source)
+        _, available, _ = _document_stat(
+            documents_dir / source, artifact.bytes if artifact is not None else None
+        )
         items.append(
             ExhibitItem(
                 slug=str(entry["slug"]),
@@ -142,7 +145,7 @@ def export_exhibits(manifest_path: Path, documents_dir: Path) -> list[ExhibitIte
                 caption=str(entry.get("caption", "")),
                 source=source,
                 pages=str(pages) if pages is not None else None,
-                available=_bytes_present(documents_dir / source),
+                available=available,
             )
         )
     return items

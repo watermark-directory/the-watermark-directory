@@ -5,7 +5,7 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-11-18T01:23:22+00:00'
+  generated_at: '2026-12-10T19:27:26+00:00'
   generated_by: watermark documents manifest
   counts:
     artifacts: 1599
@@ -839,7 +839,7 @@ artifacts:
     Flow Calculations/Flow Calculations American-Bath feb 6, 2008
   sha256: 3fda941fe8d3b8cb0c052d9f325cd03d83fb6f98ef15bd7db62854af56bf0a66
   bytes: 435451
-  media_type: application/octet-stream
+  media_type: application/pdf
   redistributable: true
 - rel: documents/legal/prr-mandamus/prr-production-2026-07-24-sanitary/15/Directors Final Findings & Orders/2005
     Directors Findings and Orders Corr/Shawnee & American-Bath SECAP Projects/American-Bath Trunk Sewer/Correspondence/00042.pdf
@@ -2728,7 +2728,7 @@ artifacts:
     Calculations American-Bath feb 6, 2008
   sha256: 3fda941fe8d3b8cb0c052d9f325cd03d83fb6f98ef15bd7db62854af56bf0a66
   bytes: 435451
-  media_type: application/octet-stream
+  media_type: application/pdf
   redistributable: true
 - rel: documents/legal/prr-mandamus/prr-production-2026-07-24-sanitary/9/SH & AB SSO Findings and Orders/Phase
     1 SECAP Constr Projects/Ph 1 SECAP American-Bath Trunk Sewer-URS/Bid Corr/00042.pdf

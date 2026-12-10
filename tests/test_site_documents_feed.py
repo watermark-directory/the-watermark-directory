@@ -307,8 +307,17 @@ def test_build_doc_index_reads_published_from_entries(tmp_path: Path) -> None:
     assert index["aedg/b.html"] == ("html", False)
 
 
-def _vault_manifest(docs: Path, collection: str, entries: list[tuple[str, int]]) -> None:
-    """A committed `vault.yaml` under `docs/<collection>/`, recording rels data_dir-relatively."""
+def _vault_manifest(
+    docs: Path,
+    collection: str,
+    entries: list[tuple[str, int]],
+    *,
+    media_types: dict[str, str] | None = None,
+) -> None:
+    """A committed `vault.yaml` under `docs/<collection>/`, recording rels data_dir-relatively.
+
+    Every artifact records `application/pdf` unless `media_types` names it.
+    """
     import yaml
 
     path = docs / collection / "vault.yaml"
@@ -332,7 +341,7 @@ def _vault_manifest(docs: Path, collection: str, entries: list[tuple[str, int]])
                         "rel": f"{docs.name}/{collection}/{name}",
                         "sha256": f"{i:064x}",
                         "bytes": size,
-                        "media_type": "application/pdf",
+                        "media_type": (media_types or {}).get(name, "application/pdf"),
                         "redistributable": True,
                     }
                     for i, (name, size) in enumerate(entries)
@@ -406,6 +415,42 @@ def test_a_document_only_the_vault_record_names_is_catalogued(tmp_path: Path) ->
     assert entry.name == "vaulted.pdf"
 
 
+def test_an_extensionless_source_types_the_same_hydrated_or_not(tmp_path: Path) -> None:
+    """The record answers for the type when the bytes are absent, and agrees with the sniff.
+
+    `Flow Calculations American-Bath feb 6, 2008` carries no extension. On a hydrated tree its
+    `%PDF` sniffs as a PDF; on a fresh checkout there was nothing to sniff, the extension table
+    said `octet-stream`, and the committed `documents.json` flipped two rows to `other`.
+    """
+    name = "Flow Calculations American-Bath feb 6, 2008"
+    blob = "Natale-like OLE file"
+    media = {name: "application/pdf", blob: "application/octet-stream"}
+
+    def typed(docs: Path) -> dict[str, tuple[str, str]]:
+        return {
+            e.name: (e.media_type, e.render_class)
+            for coll in build_documents(docs).collections
+            for e in coll.entries
+        }
+
+    bare = tmp_path / "bare" / "documents"
+    _vault_manifest(bare, "legal", [(name, 435_451), (blob, 10)], media_types=media)
+
+    hydrated = tmp_path / "hydrated" / "documents"
+    _vault_manifest(hydrated, "legal", [(name, 435_451), (blob, 10)], media_types=media)
+    (hydrated / "legal" / name).write_bytes(b"%PDF-1.5\r%\xe2\xe3")
+    (hydrated / "legal" / blob).write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1")
+
+    assert (
+        typed(bare)
+        == typed(hydrated)
+        == {
+            name: ("application/pdf", "pdf"),
+            blob: ("application/octet-stream", "other"),
+        }
+    )
+
+
 def test_real_bytes_win_over_the_record(tmp_path: Path) -> None:
     """The manifest is the third witness, never an override of the first."""
     docs = tmp_path / "documents"
@@ -474,3 +519,34 @@ def test_the_record_cannot_smuggle_past_the_catalogue_filters(tmp_path: Path) ->
     rels = [e.rel for coll in build_documents(docs).collections for e in coll.entries]
 
     assert rels == ["aedg/real.pdf"]
+
+
+def test_an_exhibit_whose_source_only_the_record_names_is_available(tmp_path: Path) -> None:
+    """`exhibits.json` asks the same three witnesses as `documents.json` (#2147).
+
+    It asked only the disk, so a fresh `watermark export` flipped every Lima exhibit to "source not
+    materialized" while the documents feed listed the same sources as available.
+    """
+    import yaml
+
+    from watermark.site.exhibits import export_exhibits
+
+    docs = tmp_path / "documents"
+    _vault_manifest(docs, "legal", [("NDA.pdf", 2048)])
+    (docs / "legal" / "here.pdf").write_bytes(b"%PDF-1.4 local")
+    manifest = tmp_path / "exhibits.yaml"
+    manifest.write_text(
+        yaml.safe_dump(
+            {
+                "exhibits": [
+                    {"slug": "vaulted", "source": "legal/NDA.pdf"},
+                    {"slug": "local", "source": "legal/here.pdf", "pages": "0-1"},
+                    {"slug": "nowhere", "source": "legal/missing.pdf"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    available = {it.slug: it.available for it in export_exhibits(manifest, docs)}
+    assert available == {"vaulted": True, "local": True, "nowhere": False}

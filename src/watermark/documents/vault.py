@@ -157,7 +157,7 @@ class VaultArtifact(BaseModel):
     rel: str  # data_dir-relative, as-received name verbatim (e.g. "documents/aedg/PRR-01…pdf")
     sha256: str  # the content address; equal to the Git-LFS oid while the file is LFS-tracked
     bytes: int
-    media_type: str  # from the extension table alone — deterministic across checkouts
+    media_type: str  # from the name alone (recorded_media_type) — deterministic across checkouts
     # Always written, never defaulted: yidam refuses a push per-artifact, and the refusal only
     # means anything if the assertion was made rather than omitted. See the module docstring.
     redistributable: bool
@@ -285,6 +285,32 @@ VAULTED_EXTENSIONLESS: frozenset[str] = frozenset(
     {"Flow Calculations American-Bath feb 6, 2008", "3-3-16 Natale Revised Change Order"}
 )
 
+#: The media type of an extensionless file, **read off its bytes** and declared here because the
+#: extension table has nothing to say about a name with no extension. Without it the record wrote
+#: ``application/octet-stream`` and the documents feed recovered the truth only by sniffing — so
+#: the same source was a PDF on a hydrated tree and an opaque blob on a fresh checkout, and
+#: ``watermark export`` disagreed with itself across checkouts.
+#:
+#: Content-verified, never inferred from the name: `Flow Calculations American-Bath feb 6, 2008`
+#: (sha256 ``3fda941f…``) opens ``%PDF-1.5``. A name absent here keeps the extension-table answer,
+#: which is deliberate for `3-3-16 Natale Revised Change Order`: it is an OLE compound file, which
+#: the feed's sniff does not identify either, so the record and the hydrated feed already agree.
+EXTENSIONLESS_MEDIA_TYPES: dict[str, str] = {
+    "Flow Calculations American-Bath feb 6, 2008": "application/pdf",
+}
+
+
+def recorded_media_type(rel: str) -> str:
+    """The ``media_type`` the record carries for *rel* — a declaration, or the extension table.
+
+    One function for the writer (:func:`_artifact`) and the checker (``media-changed``), so the two
+    cannot drift. Derived from the name alone, so it never needs the bytes.
+    """
+    from watermark.site.documents import media_type_by_extension
+
+    declared = EXTENSIONLESS_MEDIA_TYPES.get(PurePosixPath(rel).name)
+    return declared or media_type_by_extension(_suffix(rel))
+
 
 def vaultable(rel: str) -> bool:
     """Does this ``data_dir``-relative path belong in the vault?
@@ -368,17 +394,19 @@ def _artifact(
     committed record already says what those bytes are, and ``redistributable`` is an editorial
     statement about a licence that no amount of hashing could recover.
     """
-    from watermark.site.documents import media_type_by_extension
-
     address = content_address(data_dir / rel)
     if address is None:
-        return recorded
+        # The media type is a function of the name, not the bytes, so it is re-derived even here:
+        # a declaration added to EXTENSIONLESS_MEDIA_TYPES reaches the record on any checkout.
+        if recorded is None:
+            return None
+        return recorded.model_copy(update={"media_type": recorded_media_type(rel)})
     sha256, size = address
     return VaultArtifact(
         rel=rel,
         sha256=sha256,
         bytes=size,
-        media_type=media_type_by_extension(_suffix(rel)),
+        media_type=recorded_media_type(rel),
         # True throughout: a public-records corpus. Stated per artifact all the same — see the
         # module docstring on why this is not a default. An artifact already recorded keeps the
         # statement it was given: a `false` written by hand must not be re-derived away.
@@ -784,6 +812,16 @@ def recorded_sizes(data_dir: Path) -> dict[str, int]:
     return {artifact.rel: artifact.bytes for _, artifact in _iter_committed(data_dir)}
 
 
+def recorded_artifacts(data_dir: Path) -> dict[str, VaultArtifact]:
+    """``rel -> artifact`` for every artifact the committed manifests name.
+
+    :func:`recorded_sizes` with the rest of the record attached, for a consumer that needs more of
+    it than the size — `watermark.site.documents` reads ``media_type`` too, so that a document's
+    type on a fresh checkout is what the record says rather than what an absent file sniffs as.
+    """
+    return {artifact.rel: artifact for _, artifact in _iter_committed(data_dir)}
+
+
 class VaultFinding(BaseModel):
     """One drift between the committed manifests and the tree they describe."""
 
@@ -850,8 +888,6 @@ def _check_record(data_dir: Path) -> tuple[list[VaultFinding], dict[str, VaultAr
     point of splitting it out (#2159). Every rule held at zero findings over the corpus when it was
     added, so each one gates from the start rather than through a baseline.
     """
-    from watermark.site.documents import media_type_by_extension
-
     findings: list[VaultFinding] = []
     recorded: dict[str, VaultArtifact] = {}
     for root in VAULTED_ROOTS:
@@ -933,15 +969,14 @@ def _check_record(data_dir: Path) -> tuple[list[VaultFinding], dict[str, VaultAr
                             detail=f"{artifact.sha256!r} is not a lower-case hex sha256",
                         )
                     )
-                expected_media = media_type_by_extension(_suffix(rel))
+                expected_media = recorded_media_type(rel)
                 if expected_media != artifact.media_type:
                     findings.append(
                         VaultFinding(
                             kind="media-changed",
                             rel=rel,
                             detail=(
-                                f"records {artifact.media_type}, extension table says "
-                                f"{expected_media}"
+                                f"records {artifact.media_type}, the name says {expected_media}"
                             ),
                         )
                     )
