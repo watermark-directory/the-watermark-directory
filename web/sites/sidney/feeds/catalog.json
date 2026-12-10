@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "939a2fc0050b7fb05899a4df24b47f7920d0331563641d6bec3dc042409cdcc3",
-      "size_bytes": 65150,
+      "sha256": "7c2f7df04f3248178d2159528a4f4d1ffebe4c7be42f6d20735b4deda09ebd1f",
+      "size_bytes": 66701,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -224,8 +224,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "939a2fc0050b7fb05899a4df24b47f7920d0331563641d6bec3dc042409cdcc3",
-      "size_bytes": 65150,
+      "sha256": "7c2f7df04f3248178d2159528a4f4d1ffebe4c7be42f6d20735b4deda09ebd1f",
+      "size_bytes": 66701,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -915,14 +915,19 @@
         "relpath": "extracted/oepa/sidney/1PD00009.npdes.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
+      },
+      {
+        "relpath": "extracted/sidney/governance/records-requests/2026-12-10-sidney-city.md",
+        "media_type": "text/markdown",
+        "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "d2d01d7873fcf0985745bb778f4e91ce75f8b8e80f4ed97160eb40e54f7b15d2",
-      "size_bytes": 127181,
+      "sha256": "d1c2ebc9b53d87a6e9c85d74eed7ad0dda11ddc66b6da77d21e66ef3d05b835a",
+      "size_bytes": 149430,
       "lfs_materialized": true,
-      "file_count": 2,
+      "file_count": 3,
       "stale": false,
       "asof": null
     },

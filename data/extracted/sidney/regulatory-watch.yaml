@@ -20,8 +20,8 @@ meta:
   site: sidney
   captured_for: issue 1383 (epic 1275, readiness(sidney))
   extracted_at: '2026-07-31'
-  checked_on: '2026-10-27'
-  previous_check: '2026-09-16'      # before it 2026-08-11 (the #1998 re-check), the 2026-07-31 capture and 2026-07-02 (data-centers.md)
+  checked_on: '2026-12-10'
+  previous_check: '2026-10-27'      # partial pass: eDoc portal DOWN. Before it 2026-09-16, before it 2026-08-11 (the #1998 re-check), the 2026-07-31 capture and 2026-07-02 (data-centers.md)
   recheck_2026_08_11: >-
     Five routes re-run and adversarially verified (#1998). ONE FLIPPED: an Ohio EPA air
     PTI/PTIO application was RECEIVED 2026-08-03 — three days after the previous check — and
@@ -713,6 +713,255 @@ newly_surfaced:
       - data/documents/grid/sidney/4184081.pdf
 
 # ── What the next check should do ─────────────────────────────────────────────
+# ── The 2026-12-10 pass: the eDoc portal is DOWN, and PUCO opened ─────────────
+# Sixteen days past the 2026-11-24 routine pass and both of its triggers, and nine past the
+# 2026-12-01 air expectation. Flagged as overdue under #1998. Every eDoc trigger stays UNANSWERED.
+# The routes that DID answer are recorded as they came back.
+pass_2026_12_10:
+  ran_on: '2026-12-10'
+  previous_pass: '2026-10-27'
+  issue: 'watermark-directory/the-watermark-directory#1998'
+  ran_late: >-
+    Sixteen days past the 2026-11-24 routine pass and its three triggers (the air draft, the
+    DSW401262560W public notice, FERC ER26-2303), and nine past the 2026-12-01 air expectation. The
+    lateness did NOT cost an answer that could otherwise have been had. Every eDoc trigger is
+    unanswered because of the portal, not the date.
+  headline: >-
+    THE eDOC PORTAL IS DOWN, so the air-draft question is UNANSWERED this pass, not answered "no".
+    Every request to edocpub.epa.ohio.gov, including the home page and control docid 3940058,
+    returned HTTP 500 "Server Error in '/PublicPortal' Application" after about 60 seconds. A real
+    browser got the same error page. Five of the ten standing queries could not run. Of the routes
+    that could, ER26-2303 is unchanged at six accessions, ECHO still carries the Sidney WWTP in
+    Category-I SNC, and Envirofacts shows no new Ohio coverage. ONE ROUTE OPENED: PUCO DIS renders
+    case 25-0958-EL-AIR in a real browser, so the docket is searchable for the first time. Its
+    index of 203 documents names no Amazon, Sidney or data-center filing. The campus MW stays `[open]`.
+
+  route_hazard_new:
+    tag: '[verified]'
+    statement: >-
+      ⚠️ edocpub.epa.ohio.gov is DOWN on 2026-12-10. This is a server-side application error, not a
+      block on clients. With the repo's BROWSER_HEADERS (`watermark.civic._http`, httpx) the home
+      page, control docid 3940058 and docid 4158414 each returned HTTP 500 with the 3,432-byte
+      ASP.NET "Runtime Error" page after 63-85 s, and `watermark.oepa.fetch._browser_request` timed
+      out. The in-app browser got the same page ("Server Error in '/PublicPortal' Application.").
+      A bare desktop User-Agent with no other headers got something different: HTTP 200 and a
+      42,740-byte F5 bot-defence page that references a captcha. That page is not the portal's
+      state, and it was not worked around.
+    portal_status_this_pass: >-
+      DOWN — HTTP 500 on the home page and control docid 3940058 (2026-12-10). Re-test the control
+      before reading any eDoc result as a negative.
+    do_not: >-
+      Read this pass's eDoc rows as "unchanged". They were not run. A draft published since
+      2026-10-27 would be invisible here.
+
+  queries_rerun:
+  - query: eDoc — County = SHELBY, Program = AIR PERMIT, Entity "CMH"
+    count_at_last_check: 1
+    count_now: null
+    tag: '[open — route DOWN, UNSEARCHED]'
+    finding: Not run. The portal returned HTTP 500. This is the trigger query, and it carries forward.
+  - query: eDoc — Secondary ID "0375015024", statewide, all programs
+    count_at_last_check: 1
+    count_now: null
+    tag: '[open — route DOWN, UNSEARCHED]'
+    finding: Not run, for the same reason.
+  - query: eDoc — County = SHELBY, Program = AIR PERMIT, no entity, newest first
+    count_at_last_check: 956
+    count_now: null
+    tag: '[open — route DOWN, UNSEARCHED]'
+    finding: Not run, for the same reason.
+  - query: eDoc — County = SHELBY, Entity "SIDNEY DATA", all programs
+    count_at_last_check: 7
+    count_now: null
+    tag: '[open — route DOWN, UNSEARCHED]'
+    finding: Not run, for the same reason.
+  - query: eDoc — County = SHELBY, Entity "CMH-232", all programs
+    count_at_last_check: 62
+    count_now: null
+    tag: '[open — route DOWN, UNSEARCHED]'
+    finding: >-
+      Not run, for the same reason. The DSW401262560W public-notice trigger (2026-11-24) is
+      therefore unanswered. It is not answered "no".
+  - query: Envirofacts ICIS_PERMIT, PERMIT_NAME/CONTAINING/Amazon Data Services
+    request: GET https://data.epa.gov/efservice/ICIS_PERMIT/PERMIT_NAME/CONTAINING/Amazon%20Data%20Services/JSON
+    count_at_last_check: 46 nationwide / 16 Ohio
+    count_now: 46 nationwide / 16 Ohio
+    delta: 0 / 0
+    tag: '[verified negative — UNCONTROLLED]'
+    freshness_control_checked_first:
+      tag: '[verified]'
+      statement: >-
+        The control did NOT fire. The newest created_date anywhere in the set is still 2026-10-02
+        (MSR109935 and MSR109638), the same as on 2026-10-27. So nothing shows this table ingested a
+        new Amazon row in the last six weeks, and the Ohio flatline is uncontrolled, as on
+        2026-09-16.
+    finding: >-
+      The sixteen Ohio rows are unchanged, all created 2026-06-09. OHGC16923 still reads GPC/EFF,
+      version 0, effective 2025-12-05, expires 2028-04-22, with no termination_date. No
+      construction-stormwater coverage for the parking-lot parcel has appeared, but with the
+      control silent that absence proves little.
+  - query: ECHO dfr_rest_services.get_dfr, p_id OH0027421 (the receiving POTW)
+    request: GET https://echodata.epa.gov/echo/dfr_rest_services.get_dfr?output=JSON&p_id=OH0027421
+    tag: '[verified]'
+    system_extract_date: ICIS-NPDES 2026-12-04
+    finding: >-
+      The status is still Significant/Category I Noncompliance (CurrentSNC Yes), with 10 quarters in
+      NC and 1 in SNC. There are still 5 inspections (last 2025-06-04), 0 formal enforcement
+      actions and $0 in penalties. The compliance window still ends 2026-06-30, so Q13 is still the
+      newest quarter (Violation Identified).
+    c40_schedule_violation:
+      tag: '[verified]'
+      statement: >-
+        NOT CLEARED. The schedule event "Achieve Final Compliance With Emission or Discharge
+        Limits" (scheduled 2026-01-01) still carries violation C40 ("Schedule Event unachieved and
+        not reported", RNC category 1). It is marked in Q11 and carried ("--->") through Q12 and
+        Q13. Answers half of the 2026-12-15 trigger early.
+    e_coli:
+      tag: '[verified]'
+      statement: >-
+        Q13 now has complete months. Two E. coli (MTEC-MF) parameter rows each read LIMIT VIOLATION
+        for July, August AND September 2026. On 2026-10-27, Q13 was a partial quarter.
+    still_open:
+      tag: '[open]'
+      statement: >-
+        Whether formal enforcement follows. Q3 2026 has not rolled into the compliance window yet,
+        so the 2026-12-15 trigger stands for the rest of its question.
+  - query: ECHO dfr_rest_services.get_dfr, p_id OHGC16923
+    tag: '[open — route still broken]'
+    finding: >-
+      Still answers "ID OHGC16923 is invalid." (2026-12-10). The 2026-12-15 trigger's own caveat
+      holds: re-establish the route before it can answer.
+  - query: FERC eLibrary — docket ER26-2303
+    request: as recorded in pass_2026_10_27 (AdvancedSearch JSON POST, allDates true)
+    count_at_last_check: 6
+    count_now: 6 (totalHits 6)
+    tag: '[verified negative]'
+    finding: >-
+      UNCHANGED. The six accessions are 20260424-3101, 20260424-5179, 20260424-5180 (availCode N,
+      still non-public), 20260430-5161, 20260515-5240 and 20260623-3083. Nothing has been filed
+      after 2026-06-23.
+  - query: FERC eLibrary — a Sidney Phase II CSA in ANY docket, filed 2026-10-27 → 2026-12-10
+    tag: '[verified negative]'
+    finding: >-
+      Description searches over the window. "Amazon" returned 4 hits: Form 556s for Amazon solar QFs
+      in California and Somerset, plus Amazon Energy's intervention in ER27-454. None is a DP&L/AES
+      Ohio agreement. "Sidney" returned 0. "Dayton Power and Light Construction Service
+      Agreement" returned 0.
+    positive_control:
+      tag: '[verified]'
+      statement: >-
+        The "Amazon" description search widened to start 2026-04-01 returned 23 hits, including
+        20260424-5180, so the search still reaches Sidney's own filing.
+    search_quirk:
+      tag: '[verified]'
+      statement: >-
+        That widened search ALSO returned two filings dated inside the window that the windowed
+        search missed: 20261030-5280 (an Amazon Energy EQR extension) and 20261124-5107 (an
+        Amazon Energy intervention in EL27-12). Neither concerns Sidney. Still, the windowed
+        description search is not exhaustive, so run the widened one as well and read the dates.
+  - query: FERC eLibrary — docket ER26-3752 (Piqua, NOT Sidney), the motion to compel
+    tag: '[verified]'
+    finding: >-
+      Recorded only because the 2026-11-24 FERC trigger named it. The docket now holds 10
+      accessions. On 2026-10-16 FERC sent a deficiency letter on DP&L's 2026-09-10 filing
+      (20261016-3006), asking for more information within 30 days. Buckeye filed supplemental
+      comments on 2026-10-22 (20261022-5176). No DP&L response to the deficiency letter, and no
+      order on the motion to compel, appears through 2026-12-10. This is Piqua's agreement and its
+      customer stays `[open]`. Nothing here is Sidney's Phase II.
+  - query: PUCO DIS 25-958-EL-AIR
+    tag: '[verified] — ROUTE OPEN in a rendered browser'
+    route: >-
+      https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=25-0958-EL-AIR, then "View All"
+      (`CaseRecord.aspx?Caseno=25-0958&link=DIVA`), in the desktop app's built-in browser. There
+      was no challenge page and no CAPTCHA. The JavaScript check that rejects curl and httpx clears
+      on its own in a real browser.
+    finding: >-
+      FIRST READ OF THE DOCKET. 25-0958-EL-AIR is "The Dayton Power and Light Company d/b/a AES
+      Ohio", status OPEN, an application to increase rates, opened 2025-10-10. It holds 203
+      documents. A Stipulation and Recommendation was filed 2026-07-21 (66 pp.), with a 209-page
+      tariff exhibit to it filed 2026-09-03. Reply briefs were filed 2026-09-04. As of 2026-12-10
+      there is NO Opinion and Order. The newest filing is a returned-mail notice dated 2026-11-30.
+    negative:
+      tag: '[verified negative — index only]'
+      statement: >-
+        No document SUMMARY in the 203-row index matches Amazon, Sidney, data center, Shelby,
+        CMH, large load or hyperscale. That is a statement about the docket index. It is NOT a
+        statement about what the stipulation or tariff exhibit say inside. Neither was opened, and
+        a data-center or large-load tariff provision would sit in their text, not in a filing title.
+    next: >-
+      Pull and read the 2026-07-21 Stipulation (DocumentRecord.aspx?DocID=efefe731-9980-497b-b94d-2c74f7e4977c)
+      and the 2026-09-03 tariff exhibit (DocID=adfdb974-b473-43b1-b2c2-d96a6622d652) for any
+      large-load or data-center provision. That is a separate pull with its own shelf under
+      data/documents/grid/sidney/. Watch the docket for the Opinion and Order.
+
+  # ── The lapsed triggers ─────────────────────────────────────────────────────
+  triggers:
+  - trigger: 2026-11-24 — THE AIR DRAFT, CMH232 Campus, facility 0375015024
+    checked_on: '2026-12-10'
+    answer: UNANSWERED — eDoc portal DOWN
+    tag: '[open]'
+    statement: >-
+      Not "not published". The question could not be asked. The last answer on record is still
+      2026-10-27: no draft.
+  - trigger: 2026-11-24 — public notice on DSW401262560W
+    checked_on: '2026-12-10'
+    answer: UNANSWERED — eDoc portal DOWN
+    tag: '[open]'
+  - trigger: 2026-12-01 — non-major end of the air-PTI band
+    checked_on: '2026-12-10'
+    answer: PASSED. No final is visible, but the route that would show one is down.
+    tag: '[open]'
+    statement: >-
+      This band was an expectation, never a deadline. Its passing is not a finding.
+  - trigger: 2026-11-24 — FERC ER26-2303 / a Sidney Phase II CSA / ER26-3752
+    checked_on: '2026-12-10'
+    answer: NO NEW SIDNEY FILING
+    tag: '[verified negative]'
+    statement: See the three FERC queries above.
+
+  # ── The blocked routes, re-tested ───────────────────────────────────────────
+  route_retests:
+  - route: dis.puc.state.oh.us — PUCO DIS
+    was: '[blocked] (2026-08-13, 2026-10-27: F5 rejection to curl; JS challenge to httpx with browser headers)'
+    now: '[open] in a rendered browser; still [blocked] to curl/httpx'
+    tag: '[verified]'
+    evidence: >-
+      The built-in browser loaded the case record and the "View All" index with no interstitial.
+      The earlier negatives were right about THEIR clients. The route was never closed to a
+      browser, and no browser had been tried until now.
+  - route: search.shelbyco.net/eservices — recorded as the Shelby County Recorder
+    was: '[blocked] Apache Wicket, posts a browser fingerprint (2026-08-13)'
+    now: '[blocked] — CAPTCHA'
+    tag: '[verified]'
+    evidence: >-
+      In a rendered browser the home page shows an image CAPTCHA ("Please enter letters from
+      image.") and an "I AGREE" terms gate before any search. It was not attempted. A CAPTCHA is a
+      gate this project does not work around.
+    correction:
+      tag: '[inference]'
+      statement: >-
+        The page identifies itself as "CourtView Justice Solutions" eAccess, v1.53.02. Its notices
+        are about Sidney Municipal Court traffic citations, and it carries attorney and pro-se
+        e-filing portals and an online marriage application. That is the profile of a COURT
+        records portal (clerk of courts / probate), not a county recorder's land-records index.
+        So this host may never have been the route to the deeds at all. Confirm the Recorder's
+        actual search before the next re-test.
+    still_owed: O.R. 2329 pp. 445, 449, 454 (and /497), and Plat V37 P50.
+    next: >-
+      Find the Recorder's own index. Failing that, send a copy request to recorder@shelbyco.net by
+      book and page (`data-centers.md` already names this channel). The book/page citations are
+      known, so this is document retrieval, not a search.
+  - route: edocpub.epa.ohio.gov — Ohio EPA eDocument portal
+    was: '[open] with BROWSER_HEADERS (2026-10-27)'
+    now: '[down] — HTTP 500 server error'
+    tag: '[verified]'
+    evidence: See route_hazard_new above.
+    consequence: >-
+      Two things wait on this route: eDoc 4158414 (the unread PTI application package, priority
+      item 12) and the five eDoc queries. The 4158414 bytes are recorded in
+      data/documents/oepa/vault.yaml and are in the artifact vault. This machine had no vault
+      credentials (`yidam vault pull`), so neither route could restore them today.
+
 # ── The 2026-10-27 pass: still no air draft — and a SECOND 401 application filed yesterday ──
 # Overdue: the 2026-10-02 expectation and both 2026-10-16 triggers lapsed unchecked and were
 # flagged by `watermark corpus staleness`. This pass answers them eleven days late.
@@ -1513,45 +1762,49 @@ pass_2026_09_16:
     added_to: next_check.dated_triggers
 
 next_check:
-  set_on: '2026-10-27'
-  supersedes: the next_check written 2026-09-16
-  last_actually_checked: '2026-10-27'
+  set_on: '2026-12-10'
+  supersedes: the next_check written 2026-10-27
+  last_actually_checked: '2026-12-10'   # PARTIAL — eDoc portal DOWN; eDoc rows last answered 2026-10-27
   cadence: >-
     MONTHLY while the air PTI is pending and while APP262560W could go to public notice, then
-    quarterly. Each eDoc trigger is set about four weeks after the window it asks about, because of
-    the 1-28 day publication lag. Next routine pass: 2026-11-24.
+    quarterly. ⚠️ The eDoc rows have now gone unanswered for six weeks because the portal is down
+    (pass_2026_12_10). Re-try them AS SOON AS control docid 3940058 serves a PDF again, not at the
+    next routine date. Next routine pass: 2027-01-04.
   dated_triggers:
-  - date: '2026-11-24'
+  - date: '2026-12-17'   # one week out — or sooner, the moment control docid 3940058 serves again
     what: >-
-      THE AIR DRAFT, still. Not published as of 2026-10-27, twelve weeks after the 2026-08-04
-      completeness acknowledgement. It is still the one document that would state generator count and
-      ratings. If it is out, record the comment-period dates FIRST, because the window is measured
-      in weeks.
+      THE AIR DRAFT, still. Last answered 2026-10-27 ("not published"). It could not be asked on
+      2026-12-10. It is still the one document that would state generator count and ratings. If it
+      is out, record the comment-period dates FIRST, because the window is measured in weeks.
     route: >-
-      eDoc County=SHELBY + AIR PERMIT + Entity "CMH" (1 doc), AND Secondary ID 0375015024
-      statewide (1 doc), AND the county sweep newest-first (956 docs). Use watermark.oepa.portal
-      `_live_search`, not the 168 h cache and not bare curl.
+      Test control docid 3940058 first. Then run eDoc County=SHELBY + AIR PERMIT + Entity "CMH"
+      (1 doc at 2026-10-27), Secondary ID 0375015024 statewide (1), and the county sweep newest
+      first (956). Use watermark.oepa.portal `_live_search`, not the 168 h cache and not bare curl.
     what_it_looks_like: A row described "DRAFT FOR PUBLIC COMMENT", as docid 110550 is for OMEGA JV2 Jackson Center.
-  - date: '2026-11-24'
+  - date: '2026-12-17'   # one week out — or sooner, the moment control docid 3940058 serves again
     what: >-
-      PUBLIC NOTICE on the new 401 / Level 2 IWP application DSW401262560W (APP262560W, filed
-      2026-10-26). Look for a public-notice row, a hearing notice or a draft certification, and
-      record any comment deadline.
+      PUBLIC NOTICE on DSW401262560W (APP262560W, filed 2026-10-26). Unanswered on 2026-12-10.
     route: eDoc County=SHELBY, Entity "CMH-232" (62 docs as of 2026-10-27); and Secondary ID DSW401262560W
-  - date: '2026-12-01'
+  - date: '2026-12-17'   # one week out — or sooner, the moment control docid 3940058 serves again
     what: >-
-      The non-major end of the 60-120 day air-PTI band from the 2026-08-03 receipt. ⚠️ An
-      EXPECTATION, not a deadline. A draft must come first, and the major band runs to
-      about 2027-01-30.
-    route: as the air-draft trigger
-  - date: '2026-11-24'
+      READ eDoc 4158414, the PTI application package on DSWPTI-260517 (18 pp., no text layer). It
+      is the likelier of the pair to state a design flow. Restore its bytes from the vault (`yidam
+      vault pull` + `watermark documents hydrate`) or re-fetch them, and check the sha256 against
+      filename-map.yaml before reading.
+    route: ViewDocument.aspx?docid=4158414, or the artifact vault
+  - date: '2027-01-04'
     what: >-
-      FERC: any filing after 2026-06-23 in ER26-2303, a new DP&L/AES Ohio CSA naming Amazon or
-      Sidney, and the outcome of Buckeye's motion to compel in ER26-3752 (Piqua, NOT Sidney).
+      FERC: any filing in ER26-2303, a new DP&L/AES Ohio CSA naming Amazon or Sidney, and whether
+      FERC rules on ER26-3752 (Piqua, NOT Sidney) after its 2026-10-16 deficiency letter.
     route: >-
-      eLibrary AdvancedSearch JSON POST with docketSearches [{"docketNumber":"ER26-2303"}] and
-      allDates true, plus a description search "Amazon" filed since 2026-10-27 (full request in
-      pass_2026_10_27.queries_rerun).
+      The eLibrary AdvancedSearch JSON POST recorded in pass_2026_10_27. Run BOTH the windowed
+      "Amazon" description search and the widened one (pass_2026_12_10.search_quirk).
+  - date: '2027-01-04'
+    what: >-
+      PUCO 25-958-EL-AIR: the Opinion and Order, still pending at 2026-12-10. Also, as a one-time
+      pull, read the 2026-07-21 Stipulation and the 2026-09-03 tariff exhibit for any large-load or
+      data-center provision.
+    route: dis.puc.state.oh.us in a RENDERED browser (pass_2026_12_10). curl and httpx stay blocked.
   - date: '2026-12-15'
     what: >-
       The first ECHO compliance rollup that can contain construction on OHGC16923 (quarter ended
@@ -1587,8 +1840,8 @@ next_check:
     - Envirofacts ICIS_PERMIT, PERMIT_NAME/CONTAINING/Amazon Data Services — check the newest created_date first (46 nationwide / 16 Ohio as of 2026-10-27; newest created 2026-10-02, control FIRED)
     - ECHO dfr_rest_services.get_dfr, OH0027421 — Category-I SNC on permit-schedule violation C40 (extract 2026-10-23)
     - FERC eLibrary AdvancedSearch (JSON POST, recorded in pass_2026_10_27) — ER26-2303 accessions 20260424-3101, 20260424-5179, 20260424-5180, 20260430-5161, 20260515-5240, 20260623-3083 (6, unchanged); cite accessions, never hit counts
-    - PUCO 25-958-EL-AIR — HEADLESS BROWSER only. Bare curl gets the 244-byte rejection; browser headers get a JS challenge (2026-10-27)
-    - City of Sidney — R.C. 149.43 request for the approved site plan (APP262560W lists "CMH-232 Parking Lot Site Plan_08042026.pdf") and for any AWS significant-industrial-user permit
+    - PUCO 25-958-EL-AIR — RENDERED BROWSER only. It OPENED there on 2026-12-10 (203 documents, no Opinion and Order). curl and httpx stay blocked
+    - City of Sidney — R.C. 149.43 requests, logged at data/extracted/sidney/governance/records-requests/2026-12-10-sidney-city.md (drafted, NOT SENT as of 2026-12-10). The approved site plan (APP262560W lists "CMH-232 Parking Lot Site Plan_08042026.pdf") and for any AWS significant-industrial-user permit
   do_not:
     - Search "Project Galaxy" and treat Fayette (or Adams) County hits as Sidney's.
     - Filter ECHO by county and read a null-county absence as a negative.
