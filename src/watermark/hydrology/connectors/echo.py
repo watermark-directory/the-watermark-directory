@@ -649,7 +649,12 @@ class HucResult(BaseModel):
     as one so :func:`pull_provenance` can say so rather than drop it.
     """
     replayed: bool = False
-    """True when any of those requests was served past the connector's freshness window."""
+    """True when any of those requests was not fetched for this pull.
+
+    That is a committed fixture (whatever its age) or a cache entry served past the connector's
+    freshness window. A fresh ``cache`` hit is the earlier live fetch it was written by, so it
+    does not count.
+    """
 
 
 def _get_traced(
@@ -764,7 +769,7 @@ def fetch_huc_facilities(
         stats=stats,
         facilities=facilities,
         fetched_at=[t.fetched_at for t in traces],
-        replayed=any(t.stale for t in traces),
+        replayed=any(t.origin == "fixture" or t.stale for t in traces),
     )
 
 
@@ -951,9 +956,9 @@ def pull_provenance(results: list[HucResult]) -> dict[str, Any]:
     comes from each request's :class:`CacheTrace` and never from the clock, so a cache or
     fixture **replay** reports the date the payload was really fetched, not the date it was
     replayed: the same discipline a ``ProvenancedValue``'s ``asof`` follows (WS-21, #1621),
-    applied to a bulk artifact. ``replayed`` says when any request was served past the
-    connector's freshness window (a committed fixture, in practice), and an undated recording
-    is counted under ``undated_requests`` rather than silently left out of the range.
+    applied to a bulk artifact. ``replayed`` says when any request was not fetched for this
+    pull (a committed fixture, or a cache entry past the freshness window), and an undated
+    recording is counted under ``undated_requests`` rather than silently left out of the range.
     """
     stamps = [ts for r in results for ts in r.fetched_at]
     dates = sorted({datetime.fromisoformat(ts).astimezone(UTC).date() for ts in stamps if ts})

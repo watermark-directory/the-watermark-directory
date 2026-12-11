@@ -170,7 +170,7 @@ replay never re-dates itself). ECHO's reported count matched the rows pulled for
 construction-stormwater coverage. The Maumee lost 611 facilities (534 of them `OHGC` Ohio
 construction-stormwater coverages, which end when a project does, and most of the rest Indiana
 `INRA` Rule 5 construction permits) and gained 109. The Portage lost 166 (157 `OHGC`) and gained
-18. Every other basin grew, mostly by general-permit coverage (`OHGS`, `OHGM`, `OHGN`, `OHG8`).
+18. Ohio Brush Creek also shrank (261 → 228); every other basin grew, mostly by general-permit coverage (`OHGS`, `OHGM`, `OHGN`, `OHG8`).
 Among the departures, the Ohio individual permits are all non-POTW: Dynegy Miami Fort
 (OH0009873), Lake Erie Business Park (OH0002909), Battelle Memorial Institute (OH0005461), The
 Brook (OH0142239), the two Ohio Basic Minerals sites (OH0139734, OH0140007), Baker Elementary

@@ -298,12 +298,14 @@ def test_pull_date_is_the_recorded_retrieval_not_the_replay(
 ) -> None:
     # #2070: every emitted file says when its rows came off ECHO. The Blanchard fixture was
     # recorded 2026-11-02; replaying it today must report that date and say it is a replay,
-    # never stamp the day the replay ran.
-    result = echo.fetch_huc_facilities("04100008", settings=hydro_settings)
+    # never stamp the day the replay ran. The fetch gets an empty data dir so a local live
+    # pull's fresh cache under data/cache/ cannot stand in for the committed recording.
+    isolated = hydro_settings.model_copy(update={"data_dir": tmp_path / "data"})
+    result = echo.fetch_huc_facilities("04100008", settings=isolated)
     assert result.replayed
     assert all(ts and ts.startswith("2026-11-02") for ts in result.fetched_at)
 
-    paths = echo.write_inventory([result], tmp_path, settings=hydro_settings)
+    paths = echo.write_inventory([result], tmp_path / "out", settings=hydro_settings)
     for path in paths.values():
         meta = yaml.safe_load(path.read_text())["meta"]
         assert meta["pull"] == {"retrieved": "2026-11-02", "replayed": True}, path.name
