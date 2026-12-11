@@ -1,7 +1,7 @@
 # Lima / Allen County, OH — Data-Center Activity Register
 
 Discover-and-pin register for the **reference site** — the Ottawa River watershed point, Lima's
-municipal loop, the Cole St / Bluelick corridor. Status **as of 2026-09-16; §1 passage updated 2026-11-02**.
+municipal loop, the Cole St / Bluelick corridor. Status **as of 2026-09-16; §1 passage updated 2026-11-02; §2 web presence added 2026-12-11**.
 
 Tags are BOSC evidentiary discipline: `[verified]` = read off a cited primary instrument this
 corpus holds; `[inference]` = reasoned from `[verified]` inputs, labelled; `[reference]` =
@@ -396,6 +396,50 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
   set up. Residents on private wells beside a high-consumption cooling load is the live
   assimilative-capacity question, and no drawdown instrument exists. Magnitude `[open]`.
 
+### Public web presence (measured 2026-12-11)
+
+The developer's community site, `allencountydatacenter.com` (redirects to `www.`), titled "Allen
+County Data Center" — "a data center campus in Allen County, Ohio". Nothing on it is an instrument,
+so every claim **the site makes** is `[reference]`. The infrastructure facts below are dated
+measurements (DNS, RDAP/whois, HTTP headers, traceroute), reproducible but not held in the corpus,
+and are carried as `[reference]` for the same reason.
+
+- **Operator signal:** the contact is `ohio-data-centers@google.com`; the domain carries a
+  `google-site-verification` TXT record; the page names "Google and AEDG" as its publishers.
+  `[reference]`. Its FAQ asks "What is the relationship between Project BOSC, Bistrozzi LLC, and
+  Google?" — the developer itself putting the codename, the nominee LLC and the operator in one
+  sentence. The *instrument* behind the developer-of-record entry above is still #234; this does not
+  replace it.
+- **Registration:** created **2026-03-13** at Cloudflare's registrar; registrant organization
+  redacted, registrant state **VA**. `[reference]`. That is **three days before** the 2026-03-16 AEDG
+  release naming Google (LimaOhio, cited in `docs/legal/mandamus-analysis.md`) —
+  `[inference]`: the public-facing site was stood up ahead of the reveal, as part of it. The VA state
+  does not match Bistrozzi LLC's DC address; whose it is, is `[open]`.
+- **Hosting:** DNS on Cloudflare; `www.` on **Vercel** (anycast 216.150.1.1 / 216.150.16.1, announced
+  by AS16509 Amazon); `media.` on **Cloudflare** (AS13335). `[reference]`.
+- ⚠️ **A traceroute cannot locate the campus, and was run to prove it.** Every route ends at a CDN
+  edge chosen for *the person tracing*: from a T-Mobile home line the path left the carrier at the
+  Detroit Internet Exchange (`det-ix.net`, AS12129) and terminated at Vercel's `cle1` edge and
+  Cloudflare's `CMH` edge (`DFW` over IPv6). Vercel's `cle1` runs on AWS us-east-2, whose campuses
+  are in central Ohio — `[inference]` from public AWS siting, and **unrelated to the Allen County
+  campus** either way. Recorded so no one re-runs it expecting a geography; siting comes from the
+  parcel, permit and deed record in this section, never from a web host.
+- **The site's own project claims** — `[reference]`, none promoted: **$500M** capital investment
+  ("Fifty million more in infrastructure improvements" in a quoted endorsement); **2 data-center
+  buildings plus support buildings**; "designed to be **water-cooled**"; "working closely with **AEP
+  Ohio**" on power; **Elida Local Schools paid $250,000 a year for 15 years** as a tax-abatement
+  offset; "construction anticipated to begin in late 2026". ⚠️ That last line is static copy on a
+  page whose dated updates run to **2026-12-08** (construction-activity adjustments for American
+  Township residents) — so it is stale against both the site's own update feed and the
+  air-permit-grounded **construction** status above. The Elida figure is a lead for the CRA's
+  school-compensation terms, not a finding.
+- **A sister site — `projectspade-missouri.com`.** The Allen County page loads its icon
+  (`projectspade-missouri.com/icon.svg`) from it. That host is on **Azure Central US** (13.89.232.46,
+  rDNS `mntechprodapp1.centralus.cloudapp.azure.com`, Microsoft-IIS + Next.js) — a different stack
+  from Vercel. `[reference]` for the asset reference; `[inference]` that both sites come from one
+  builder or template. **Who "Project Spade" is, and whether it is a Google campus, is `[open]`** and
+  out of scope for this register — a lead for whichever site tracks Missouri, never a fact here.
+
 ### Corporate structure
 
 - **Bistrozzi LLC** is the permit applicant and CRA counterparty of record. `[verified]`.
@@ -465,7 +509,10 @@ Each negative is a check that was run, not an absence of curiosity.
   a "new request".
 - `[open]` Actual campus water withdrawal as metered — every draw figure here is derived.
 - `[open]` Magnitude of residential well drawdown near the campus.
-- `[open]` Capital investment: no instrument states one.
+- `[open]` Capital investment: no instrument states one. The developer's site says $500M
+  (`[reference]`, §2 public web presence).
+- `[open]` Who registered `allencountydatacenter.com` (registrant state VA), and what "Project Spade"
+  (`projectspade-missouri.com`, which serves the site's icon) is.
 
 ## Sources
 
@@ -482,3 +529,5 @@ only, used as leads and never as findings:
 - toledoblade.com, "Lima, Pioneer latest communities to pass data center moratoriums", 2026-09-15 —
   `[reference]`. Covers Pioneer (Williams County) in the same story; see guardrail 4.
 - govtech.com, "Lima, Ohio, Passes 18-Month Data Center Moratorium" — `[reference]`.
+- `https://www.allencountydatacenter.com/` — Google / AEDG community site, read 2026-12-11 —
+  `[reference]`. Developer self-description; not captured into the corpus.
