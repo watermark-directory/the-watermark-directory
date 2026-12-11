@@ -2,12 +2,15 @@ meta:
   subject: Hocking-basin NPDES wastewater dischargers
   scope: all active CWA-permitted dischargers
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Hocking River — 1 HUC-8 subbasin (05030204 Hocking), subregion 0503 (Upper
     Ohio, draining directly to the Ohio River)
   huc8s:
     '05030204': Hocking
   dedup_key: FRS RegistryID
-  count: 82
+  count: 92
   caveats:
   - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
   - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
@@ -80,6 +83,27 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030204'
+- frs_registry_id: '110064266583'
+  name: ARCADIA NURSING CENTER INC
+  npdes_id: OHGS00253
+  npdes_ids_secondary:
+  - OH0108154
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030204'
+  huc8_name: Hocking
+  huc12: '050302041003'
+  county: ATHENS
+  latitude: 39.21447
+  longitude: -81.80893
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030204'
 - frs_registry_id: '110009153575'
   name: ATHENS COUNTY 691 LANDFILL
   npdes_id: OH0124737
@@ -100,23 +124,22 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030204'
-- frs_registry_id: '110008643575'
-  name: ATHENS HOCKING C&DD/RECLAMATION CENTER LANDFILL
-  npdes_id: OHP000198
-  npdes_ids_secondary:
-  - OH0076449
+- frs_registry_id: '110072350374'
+  name: ATHENS SERVICE CENTER
+  npdes_id: OHGS00005
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
-  permit_type: Individual IU Permit (Non-NPDES)
-  design_flow_mgd: null
-  design_flow_missing: true
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
   receiving_water: null
   huc8: '05030204'
   huc8_name: Hocking
-  huc12: '050302040606'
-  county: ATHENS
-  latitude: 39.46145
-  longitude: -82.280543
+  huc12: 050302040803
+  county: null
+  latitude: 39.33191
+  longitude: -82.13001
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -139,6 +162,27 @@ facilities:
   longitude: -82.0788
   compliance_status: null
   informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '05030204'
+- frs_registry_id: '110008643575'
+  name: ATHENS-HOCKING LANDFILL
+  npdes_id: OH0076449
+  npdes_ids_secondary:
+  - OHP000198
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030204'
+  huc8_name: Hocking
+  huc12: '050302040606'
+  county: ATHENS
+  latitude: 39.46145
+  longitude: -82.280543
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030204'
 - frs_registry_id: '110009820989'
@@ -322,6 +366,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030204'
+- frs_registry_id: '110072348182'
+  name: CAMP OTTERBEIN
+  npdes_id: OHGS00138
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030204'
+  huc8_name: Hocking
+  huc12: '050302040604'
+  county: null
+  latitude: 39.49572
+  longitude: -82.36916
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030204'
 - frs_registry_id: '110006233450'
   name: CAMP WYANDOT-LODGE
   npdes_id: OH0139777
@@ -361,6 +425,26 @@ facilities:
   compliance_status: null
   informal_enf_count: 3
   formal_enf_count: 1
+  queried_huc8: '05030204'
+- frs_registry_id: '110072350583'
+  name: CARTHAGE GAP CAMPGROUND LLC
+  npdes_id: OHGS00056
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030204'
+  huc8_name: Hocking
+  huc12: '050302020302'
+  county: null
+  latitude: 39.227109
+  longitude: -81.862533
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
   queried_huc8: '05030204'
 - frs_registry_id: '110009153584'
   name: CCU COAL & CONSTRUCTION LLC D-1163
@@ -656,8 +740,8 @@ facilities:
   huc8_name: Hocking
   huc12: 050302040802
   county: ATHENS
-  latitude: 39.281306
-  longitude: -82.110194
+  latitude: 39.27976
+  longitude: -82.1078
   compliance_status: null
   informal_enf_count: 2
   formal_enf_count: null
@@ -675,7 +759,7 @@ facilities:
   huc8: '05030204'
   huc8_name: Hocking
   huc12: '050302041001'
-  county: null
+  county: ATHENS COUNTY
   latitude: 39.310047
   longitude: -81.980535
   compliance_status: Failure to Report DMR - Not Received
@@ -718,6 +802,26 @@ facilities:
   county: FAIRFIELD
   latitude: 39.749652
   longitude: -82.535183
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030204'
+- frs_registry_id: '110006196400'
+  name: LANCASTER COUNTRY CLUB, LLC
+  npdes_id: OHGS00270
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030204'
+  huc8_name: Hocking
+  huc12: '050302040404'
+  county: FAIRFIELD
+  latitude: 39.68009
+  longitude: -82.6173
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -778,6 +882,46 @@ facilities:
   county: HOCKING COUNTY
   latitude: 39.52602
   longitude: -82.460521
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030204'
+- frs_registry_id: '110072350518'
+  name: LOGAN HILLS MHP (NORTH PLANT)
+  npdes_id: OHGS00239
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.003
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030204'
+  huc8_name: Hocking
+  huc12: '050302040605'
+  county: null
+  latitude: 39.59028
+  longitude: -82.43115
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030204'
+- frs_registry_id: '110072345922'
+  name: LOGAN HILLS MHP (SOUTH PLANT)
+  npdes_id: OHGS00238
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.003
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030204'
+  huc8_name: Hocking
+  huc12: '050302040605'
+  county: null
+  latitude: 39.590833
+  longitude: -82.43
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1022,6 +1166,26 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05030204'
+- frs_registry_id: '110072350840'
+  name: PERRY CO INDUSTRIAL PARK WWTP
+  npdes_id: OHGS00108
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030204'
+  huc8_name: Hocking
+  huc12: '050302040102'
+  county: null
+  latitude: 39.710769
+  longitude: -82.183927
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030204'
 - frs_registry_id: '110046587065'
   name: PINE LAKES ESTATE NO 1
   npdes_id: OH0136387
@@ -1135,7 +1299,7 @@ facilities:
   huc8: '05030204'
   huc8_name: Hocking
   huc12: '050302040403'
-  county: null
+  county: FAIRFIELD COUNTY
   latitude: 39.74517
   longitude: -82.528907
   compliance_status: Failure to Report DMR - Not Received
@@ -1258,6 +1422,26 @@ facilities:
   county: ATHENS
   latitude: 39.33153
   longitude: -82.09302
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030204'
+- frs_registry_id: '110072345453'
+  name: SOMERSET LAKE
+  npdes_id: OHG8P0018
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030204'
+  huc8_name: Hocking
+  huc12: '050302040101'
+  county: null
+  latitude: 39.784308
+  longitude: -82.290518
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1616,7 +1800,7 @@ facilities:
   huc8: '05030204'
   huc8_name: Hocking
   huc12: '050302040502'
-  county: null
+  county: PERRY COUNTY
   latitude: 39.618056
   longitude: -82.233333
   compliance_status: Failure to Report DMR - Not Received
@@ -1641,6 +1825,26 @@ facilities:
   longitude: -82.2184
   compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: '05030204'
+- frs_registry_id: '110072346933'
+  name: WATERLOO SENIOR CENTER
+  npdes_id: OHGS00070
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030204'
+  huc8_name: Hocking
+  huc12: 050302040803
+  county: null
+  latitude: 39.32391
+  longitude: -82.218619
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030204'
 - frs_registry_id: '110024560447'

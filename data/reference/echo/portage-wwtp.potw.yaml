@@ -2,6 +2,9 @@ meta:
   subject: Portage-basin NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Portage River — 1 HUC-8 subbasin (04100010 Cedar-Portage), subregion
     0410 (Western Lake Erie, direct to the lake rather than through the Maumee)
   huc8s:
@@ -63,8 +66,7 @@ facilities:
 - frs_registry_id: '110002321005'
   name: BOWLING GREEN
   npdes_id: OH0024139
-  npdes_ids_secondary:
-  - OHGC17556
+  npdes_ids_secondary: []
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -137,7 +139,7 @@ facilities:
   county: SENECA
   latitude: 41.14183
   longitude: -83.40799
-  compliance_status: Failure to Report DMR - Not Received
+  compliance_status: null
   informal_enf_count: 5
   formal_enf_count: null
   queried_huc8: '04100010'
@@ -158,7 +160,7 @@ facilities:
   latitude: 41.58646
   longitude: -83.0963
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110039782358'
@@ -197,7 +199,7 @@ facilities:
   county: SANDUSKY
   latitude: 41.391802
   longitude: -83.321652
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
@@ -378,7 +380,7 @@ facilities:
   county: WOOD
   latitude: 41.40985
   longitude: -83.46129
-  compliance_status: null
+  compliance_status: Effluent - Non-monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
@@ -496,8 +498,8 @@ facilities:
   huc8_name: Cedar-Portage
   huc12: '041000100601'
   county: OTTAWA
-  latitude: 41.504847
-  longitude: -83.335516
+  latitude: 41.5048
+  longitude: -83.3355
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -518,9 +520,9 @@ facilities:
   county: SANDUSKY
   latitude: 41.45103
   longitude: -83.34798
-  compliance_status: Compliance/Permit Schedule - Violations
+  compliance_status: null
   informal_enf_count: 0
-  formal_enf_count: 3
+  formal_enf_count: 2
   queried_huc8: '04100010'
 - frs_registry_id: '110011016523'
   name: WAYNE WWTP

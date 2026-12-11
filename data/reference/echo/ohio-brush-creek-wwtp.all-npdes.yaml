@@ -2,12 +2,15 @@ meta:
   subject: Ohio Brush Creek-basin NPDES wastewater dischargers
   scope: all active CWA-permitted dischargers
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Ohio Brush Creek — 1 HUC-8 subbasin (05090201 Ohio Brush-Whiteoak), subregion
     0509 (direct to the Ohio River)
   huc8s:
     05090201: Ohio Brush-Whiteoak
   dedup_key: FRS RegistryID
-  count: 261
+  count: 228
   caveats:
   - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
   - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
@@ -46,66 +49,6 @@ meta:
     to this basin alone — it is not a valid Ohio River 7Q10 for a basin that meets
     the river elsewhere.
 facilities:
-- frs_registry_id: '110072227430'
-  name: 1862 GLT PROJECT (M230307) - PHASE 1
-  npdes_id: OHGC16562
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011203
-  county: null
-  latitude: 38.915833
-  longitude: -84.249722
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072219997'
-  name: 8050 AYERS ROAD
-  npdes_id: OHGC03234
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: null
-  latitude: 39.043333
-  longitude: -84.338889
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072223535'
-  name: '8062'
-  npdes_id: OHGC09986
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: null
-  latitude: 39.040833
-  longitude: -84.338611
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110071923124'
   name: 9-952.00; CID 254100
   npdes_id: KYR10T301
@@ -180,7 +123,7 @@ facilities:
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
   huc12: 050902010702
-  county: null
+  county: ADAMS COUNTY
   latitude: 38.789026
   longitude: -83.558004
   compliance_status: null
@@ -188,7 +131,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110009679749'
-  name: ADAMS COUNTY WATER CO INC
+  name: ADAMS COUNTY REGIONAL WATER DISTRICT
   npdes_id: OH0031810
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -196,7 +139,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: OHIO RIVER
+  receiving_water: null
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
   huc12: 050902010601
@@ -249,15 +192,15 @@ facilities:
   queried_huc8: 05090201
 - frs_registry_id: '110070919143'
   name: ALTURA ESTATES
-  npdes_id: KYR10R345
+  npdes_id: KYR10P148
   npdes_ids_secondary:
-  - KYR10P148
+  - KYR10R345
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: SD1 MS4
+  receiving_water: SANITATION DISTRICT NO 1
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
   huc12: 050902011207
@@ -308,9 +251,9 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072223941'
-  name: ANDERSON VALLEY
-  npdes_id: OHGC08495
+- frs_registry_id: '110072350486'
+  name: ANDERSON HILLS SWIM & TENNIS CLUB
+  npdes_id: OHGV00127
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -320,42 +263,22 @@ facilities:
   receiving_water: null
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902021406
+  huc12: 050902011208
   county: null
-  latitude: 39.07017
-  longitude: -84.35839
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072225329'
-  name: ASHBURN WOODS
-  npdes_id: OHGC04308
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011203
-  county: null
-  latitude: 38.95654
-  longitude: -84.16683
+  latitude: 39.056111
+  longitude: -84.332222
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110071370163'
   name: AUGUSTA DISTILLERY
-  npdes_id: KYR10R061
+  npdes_id: KY0113573
   npdes_ids_secondary:
-  - KY0113573
+  - KYR10R061
   ownership: NON-POTW
   facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
+  permit_type: NPDES Individual Permit
   design_flow_mgd: 0.2441
   design_flow_missing: false
   receiving_water: OHIO RIVER
@@ -366,7 +289,7 @@ facilities:
   latitude: 38.774586
   longitude: -83.999458
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110071513797'
@@ -407,7 +330,7 @@ facilities:
   latitude: 38.708611
   longitude: -84.049444
   compliance_status: null
-  informal_enf_count: 9
+  informal_enf_count: 8
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110009744036'
@@ -510,7 +433,7 @@ facilities:
   latitude: 38.59991
   longitude: -83.27849
   compliance_status: null
-  informal_enf_count: 4
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110071408143'
@@ -593,6 +516,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
+- frs_registry_id: '110072348824'
+  name: BREEZY POINT STP
+  npdes_id: OHGS00146
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.006
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090201
+  huc8_name: Ohio Brush-Whiteoak
+  huc12: 050902011208
+  county: null
+  latitude: 39.033669
+  longitude: -84.331168
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090201
 - frs_registry_id: '110022905668'
   name: BRIAN SIMS RESIDENCE
   npdes_id: KYG401864
@@ -616,8 +559,7 @@ facilities:
 - frs_registry_id: '110004719653'
   name: BROWN COUNTY LANDFILL
   npdes_id: OH0109193
-  npdes_ids_secondary:
-  - OHGC18695
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -647,7 +589,7 @@ facilities:
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
   huc12: 050902010803
-  county: null
+  county: BROWN COUNTY
   latitude: 38.86007
   longitude: -83.87786
   compliance_status: null
@@ -672,26 +614,6 @@ facilities:
   longitude: -84.24619
   compliance_status: null
   informal_enf_count: 5
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072223014'
-  name: BUCK CANYON LLC
-  npdes_id: OHGC18334
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010601
-  county: null
-  latitude: 38.65449
-  longitude: -83.67088
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110008365116'
@@ -789,30 +711,10 @@ facilities:
   huc8_name: Ohio Brush-Whiteoak
   huc12: null
   county: MASON
-  latitude: 38.622778
-  longitude: -83.666111
+  latitude: 38.607778
+  longitude: -83.651341
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 5
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072223538'
-  name: CCWRD WHITE OAK LIFT STATION
-  npdes_id: OHGC03999
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011206
-  county: null
-  latitude: 39.032105
-  longitude: -84.247192
-  compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 6
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110056139959'
@@ -915,26 +817,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072229844'
-  name: CLEPPER & GLEN ESTE DEVELOPMENT
-  npdes_id: OHGC18048
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902021305
-  county: null
-  latitude: 39.06502
-  longitude: -84.27928
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110064450507'
   name: CLOSE TO HOME CENTER
   npdes_id: OH0137502
@@ -975,66 +857,6 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072220579'
-  name: COPELAND EXT. NORTH 69KV TRANSMISSION
-  npdes_id: OHGC11557
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010702
-  county: null
-  latitude: 38.809722
-  longitude: -83.5875
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072229584'
-  name: COPELAND EXTENSION SOUTH 69KV REBUILD
-  npdes_id: OHGC11452
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010702
-  county: null
-  latitude: 38.79377
-  longitude: -83.56136
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072223455'
-  name: COPELAND SUBSTATION EXPANSION
-  npdes_id: OHGC10991
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010702
-  county: null
-  latitude: 38.79377
-  longitude: -83.56136
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110032816852'
   name: COROPLAST LLC
   npdes_id: KYR003301
@@ -1053,27 +875,7 @@ facilities:
   latitude: 38.59976
   longitude: -83.27326
   compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072228801'
-  name: CRESTVIEW MOBILE HOME PARK
-  npdes_id: OHGC04588
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010902
-  county: null
-  latitude: 39.003634
-  longitude: -83.800758
-  compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110006681590'
@@ -1294,7 +1096,7 @@ facilities:
   longitude: -84.361111
   compliance_status: null
   informal_enf_count: 0
-  formal_enf_count: 1
+  formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110070502332'
   name: DONALD MEYER RESIDENCE
@@ -1332,26 +1134,6 @@ facilities:
   county: CAMPBELL
   latitude: 38.94086
   longitude: -84.29136
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072221385'
-  name: DUKE ENERGY 1862 GLT (M230307) - PHASE 2
-  npdes_id: OHGC16563
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011201
-  county: null
-  latitude: 38.9075
-  longitude: -84.085556
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1398,24 +1180,24 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110013680837'
-  name: EASTERN REGIONAL STP
-  npdes_id: KYL105031
+  name: EASTERN REGIONAL STP- EASTERN REGIONAL
+  npdes_id: KY0105031
   npdes_ids_secondary:
-  - KY0105031
+  - KYL105031
   ownership: POTW
   facility_type: POTW
-  permit_type: Associated Permit Record
+  permit_type: NPDES Individual Permit
   design_flow_mgd: 4.0
   design_flow_missing: false
-  receiving_water: null
+  receiving_water: BRUSH CREEK, BRUSH CRK
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
-  huc12: '051001011305'
+  huc12: 050902011205
   county: CAMPBELL
   latitude: 38.94797
   longitude: -84.37049
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110067648861'
@@ -1434,26 +1216,6 @@ facilities:
   county: MASON
   latitude: 38.61946
   longitude: -83.662581
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072221766'
-  name: EIGHT MILE TOWNHOMES
-  npdes_id: OHGC10245
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: null
-  latitude: 39.07402
-  longitude: -84.32251
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1619,26 +1381,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072224757'
-  name: FORMER BECKJORD GENERATING STATION
-  npdes_id: OHGC01987
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: null
-  latitude: 38.944387
-  longitude: -84.27347
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110017701771'
   name: FRANCES BERKEMEYER RESIDENCE
   npdes_id: KYG401673
@@ -1799,26 +1541,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072224660'
-  name: GEORGETOWN ACGP STREETSCAPE IMPROVEMENTS
-  npdes_id: OHGC18104
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011003
-  county: null
-  latitude: 38.86597
-  longitude: -83.90432
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110006700249'
   name: GEORGETOWN WWTP
   npdes_id: OH0021300
@@ -1855,26 +1577,6 @@ facilities:
   county: CAMPBELL
   latitude: 38.876882
   longitude: -84.293388
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072228075'
-  name: GLOVER MEADOWS SUBDIVISION SECTIONS 1 & 2
-  npdes_id: OHGC00766
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011001
-  county: null
-  latitude: 39.021389
-  longitude: -83.906667
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2001,48 +1703,8 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072227892'
-  name: HIG-73-21.04 PID 119769
-  npdes_id: OHGC17186
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010305
-  county: null
-  latitude: 39.059167
-  longitude: -83.528889
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072222883'
-  name: HIGHLAND 2 AND HIGHLAND 4 SOLAR PROJECT
-  npdes_id: OHGC06154
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010902
-  county: null
-  latitude: 39.07693
-  longitude: -83.76937
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110024560278'
-  name: HIGHLAND CO SOUTHWEST WWTP
+  name: HIGHLAND COUNTY SOUTHWEST WASTEWATER TREATMENT PLA
   npdes_id: OH0137499
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -2050,33 +1712,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.0
   design_flow_missing: false
-  receiving_water: WHITEOAK CREEK
+  receiving_water: null
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
   huc12: 050902010902
   county: HIGHLAND
   latitude: 39.035005
   longitude: -83.741228
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072232058'
-  name: HILLSBORO - MAYSVILLLE 138KV STR. 78-237 EP
-  npdes_id: OHGC19002
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010902
-  county: null
-  latitude: 39.028404
-  longitude: -83.701054
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2117,28 +1759,8 @@ facilities:
   county: CAMPBELL
   latitude: 38.93263
   longitude: -84.28768
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 2
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110004662286'
-  name: HONDA EAST - NEW SHOWROOM & SERVICE BUILDING
-  npdes_id: OHGC15745
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: CLERMONT
-  latitude: 39.070588
-  longitude: -84.304228
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110000379812'
@@ -2501,6 +2123,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
+- frs_registry_id: '110072254077'
+  name: JORDAN & MAGGIE SMITH RESIDENCE
+  npdes_id: KYG404246
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090201
+  huc8_name: Ohio Brush-Whiteoak
+  huc12: null
+  county: MEADE
+  latitude: 39.03392
+  longitude: -84.42463
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090201
 - frs_registry_id: '110056140885'
   name: JOSEPH BRENT HAY RESIDENCE
   npdes_id: KYG402185
@@ -2556,28 +2198,8 @@ facilities:
   huc8_name: Ohio Brush-Whiteoak
   huc12: 050902011207
   county: CAMPBELL
-  latitude: 39.01373
-  longitude: -84.36445
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072222635'
-  name: KELLOGG AVENUE LANDSCAPE ENHANCEMENTS
-  npdes_id: OHGC07284
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: null
-  latitude: 39.061389
-  longitude: -84.420833
+  latitude: 39.01183
+  longitude: -84.36523
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2598,26 +2220,6 @@ facilities:
   county: CAMPBELL
   latitude: 39.01927
   longitude: -84.3373
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072228312'
-  name: KINGFISHER DEVELOPMENT LLC - STUART
-  npdes_id: OHGC12004
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010605
-  county: null
-  latitude: 38.641584
-  longitude: -83.684561
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2722,7 +2324,7 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110006349255'
+- frs_registry_id: '110072348638'
   name: LAKE WAYNOKA
   npdes_id: OHG8P0032
   npdes_ids_secondary: []
@@ -2735,9 +2337,9 @@ facilities:
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
   huc12: 050902010802
-  county: BROWN
-  latitude: 38.92565
-  longitude: -83.78427
+  county: null
+  latitude: 38.941111
+  longitude: -83.802222
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2760,6 +2362,26 @@ facilities:
   longitude: -84.233438
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090201
+- frs_registry_id: '110072248155'
+  name: LANA BUSSELL RESIDENCE
+  npdes_id: KYG405943
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090201
+  huc8_name: Ohio Brush-Whiteoak
+  huc12: null
+  county: LEWIS
+  latitude: 38.581295
+  longitude: -83.471377
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110006763467'
@@ -2859,7 +2481,7 @@ facilities:
   latitude: 38.594942
   longitude: -83.34585
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110071506591'
@@ -2899,7 +2521,7 @@ facilities:
   latitude: 38.55608
   longitude: -83.57661
   compliance_status: null
-  informal_enf_count: 4
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110069994927'
@@ -2918,6 +2540,26 @@ facilities:
   county: CAMPBELL
   latitude: 38.91369
   longitude: -84.35028
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090201
+- frs_registry_id: '110072347370'
+  name: LOCUST GROVE MOBILE HOME PARK
+  npdes_id: OHGS00048
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090201
+  huc8_name: Ohio Brush-Whiteoak
+  huc12: 050902010501
+  county: null
+  latitude: 38.990278
+  longitude: -83.377778
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3060,7 +2702,7 @@ facilities:
   latitude: 38.6234
   longitude: -83.81625
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110071865121'
@@ -3099,6 +2741,26 @@ facilities:
   county: CAMPBELL
   latitude: 39.02415
   longitude: -84.3493
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090201
+- frs_registry_id: '110072350294'
+  name: MAYSVILLE CTC PARKING LOT REPAIRS
+  npdes_id: KYR10V161
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: LAWRENCE CREEK
+  huc8: 05090201
+  huc8_name: Ohio Brush-Whiteoak
+  huc12: null
+  county: MASON
+  latitude: 38.62788
+  longitude: -83.80691
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3155,13 +2817,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 3.4
   design_flow_missing: false
-  receiving_water: OHIO RIVER
+  receiving_water: LIMESTONE CREEK, OHIO RIVER
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010605
+  huc12: '051001010704'
   county: MASON
-  latitude: 38.68653
-  longitude: -83.78868
+  latitude: 38.687222
+  longitude: -83.786667
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3184,26 +2846,6 @@ facilities:
   longitude: -83.67242
   compliance_status: null
   informal_enf_count: 4
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072230821'
-  name: MEDICAL OFFICE BUILDING - ADAMS COUNTY REGIONAL MEDICAL CENTER - MT. ORAB
-  npdes_id: OHGC16715
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902021103
-  county: null
-  latitude: 39.051086
-  longitude: -83.941909
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110009963094'
@@ -3363,6 +3005,26 @@ facilities:
   county: CLERMONT
   latitude: 38.858242
   longitude: -84.231525
+  compliance_status: Effluent - Non-monthly Average Limit
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090201
+- frs_registry_id: '110072254179'
+  name: MOTZ RIVERVIEW FARM
+  npdes_id: KYR10V063
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: EIGHTMILE CREEK
+  huc8: 05090201
+  huc8_name: Ohio Brush-Whiteoak
+  huc12: null
+  county: CAMPBELL
+  latitude: 39.028594
+  longitude: -84.356237
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3428,26 +3090,6 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072231061'
-  name: NEW RICHMOND DEVELOPMENT CORP LLC
-  npdes_id: OHGC16798
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: null
-  latitude: 39.004167
-  longitude: -84.279444
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110039726204'
   name: NEW RICHMOND WWTP
   npdes_id: OH0021156
@@ -3464,7 +3106,7 @@ facilities:
   county: CLERMONT
   latitude: 38.960784
   longitude: -84.288645
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
@@ -3485,6 +3127,26 @@ facilities:
   latitude: 39.030114
   longitude: -84.306352
   compliance_status: Failure to Report DMR - Not Received
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090201
+- frs_registry_id: '110072348882'
+  name: NKY GATE ENHANCEMENT PROJECT
+  npdes_id: KYR10V244
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: LICK RUN
+  huc8: 05090201
+  huc8_name: Ohio Brush-Whiteoak
+  huc12: null
+  county: CAMPBELL
+  latitude: 38.94974
+  longitude: -84.351963
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
@@ -3773,27 +3435,7 @@ facilities:
   latitude: 38.74046
   longitude: -83.842885
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 4
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072223551'
-  name: RIVER DAYS CAMPGROUND PHASE 2
-  npdes_id: OHGC18318
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: null
-  latitude: 38.972035
-  longitude: -84.289606
-  compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110021115791'
@@ -3812,46 +3454,6 @@ facilities:
   county: LEWIS
   latitude: 38.650278
   longitude: -83.366667
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072227593'
-  name: RIVER VIEW BLUFFS
-  npdes_id: OHGC04517
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011204
-  county: null
-  latitude: 38.96913
-  longitude: -84.28181
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072224362'
-  name: RIVERFRONT RV PARK
-  npdes_id: OHGC11681
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011204
-  county: null
-  latitude: 38.960034
-  longitude: -84.288757
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4032,7 +3634,7 @@ facilities:
   county: BROWN
   latitude: 38.8723
   longitude: -83.7832
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
@@ -4052,26 +3654,6 @@ facilities:
   county: CAMPBELL
   latitude: 38.876094
   longitude: -84.297394
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072227052'
-  name: SAGE GARDENS APARTMENTS
-  npdes_id: OHGC19044
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011002
-  county: null
-  latitude: 38.87776
-  longitude: -83.90084
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4114,46 +3696,6 @@ facilities:
   longitude: -83.03676
   compliance_status: null
   informal_enf_count: 6
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072227025'
-  name: SCI-52-15.06 PID 114303
-  npdes_id: OHGC11809
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010202
-  county: null
-  latitude: 38.713889
-  longitude: -83.055556
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072225605'
-  name: SEAMAN TO WEST UNION 69KV TRANSMISSION PROJECT
-  npdes_id: OHGC08483
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010404
-  county: null
-  latitude: 38.9373
-  longitude: -83.56383
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110071405150'
@@ -4216,46 +3758,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072230534'
-  name: SINKING SPRINGS-SOUTH LUCASVILLE 138KV LINE
-  npdes_id: OHGC06378
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010304
-  county: null
-  latitude: 39.06415
-  longitude: -83.45252
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072221142'
-  name: SLIM SALLEE MEMORIAL PARK
-  npdes_id: OHGC17587
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011003
-  county: null
-  latitude: 38.78887
-  longitude: -83.96354
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110071822479'
   name: SMRP - MAPLE ROAD
   npdes_id: KYR10S700
@@ -4272,6 +3774,26 @@ facilities:
   county: MASON
   latitude: 38.64483
   longitude: -83.746018
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090201
+- frs_registry_id: '110009674682'
+  name: SPEEDWAY 45592
+  npdes_id: OHGU01047
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090201
+  huc8_name: Ohio Brush-Whiteoak
+  huc12: 050902011208
+  county: CLERMONT
+  latitude: 39.06509
+  longitude: -84.28573
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4378,26 +3900,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072225824'
-  name: STREET EXTENSION OF APPLE STREET WEST
-  npdes_id: OHGC19191
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011001
-  county: null
-  latitude: 39.03202
-  longitude: -83.91705
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110009933965'
   name: STS PETER & PAUL ELEMENTARY SCHOOL
   npdes_id: KY0101010
@@ -4416,46 +3918,6 @@ facilities:
   longitude: -84.316036
   compliance_status: null
   informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072231614'
-  name: STUART - POINT O SAG REMEDIATION
-  npdes_id: OHGC18710
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010505
-  county: null
-  latitude: 38.773611
-  longitude: -83.492099
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072222604'
-  name: STUART TO SEAMAN LAYDOWN YARD
-  npdes_id: OHGC05263
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010403
-  county: null
-  latitude: 38.929938
-  longitude: -83.566614
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110000591271'
@@ -4635,27 +4097,6 @@ facilities:
   county: BROWN
   latitude: 38.88957
   longitude: -83.88712
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110056350381'
-  name: THE WELLS GROUP LLC
-  npdes_id: KYG110151
-  npdes_ids_secondary:
-  - KYR003479
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIBUTARY 1
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010208
-  county: LEWIS
-  latitude: 38.59585
-  longitude: -83.32249
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4898,47 +4339,7 @@ facilities:
   latitude: 38.608333
   longitude: -83.321389
   compliance_status: null
-  informal_enf_count: 8
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072222831'
-  name: VANDALIA RENTAL
-  npdes_id: OHGC03328
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: null
-  latitude: 39.072669
-  longitude: -84.298295
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072222846'
-  name: VENUE EAST
-  npdes_id: OHGC16048
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: null
-  latitude: 39.05557
-  longitude: -84.41684
-  compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 7
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110008641103'
@@ -4957,26 +4358,6 @@ facilities:
   county: BROWN
   latitude: 38.79251
   longitude: -83.96278
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072224290'
-  name: VILLAGE OF MANCHESTER WATERLINE PHASE 2
-  npdes_id: OHGC09259
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010601
-  county: null
-  latitude: 38.69115
-  longitude: -83.61256
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5041,26 +4422,6 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072227741'
-  name: VOLKSWAGEN - BEECHMONT
-  npdes_id: OHGC01849
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902011208
-  county: null
-  latitude: 39.07303
-  longitude: -84.33221
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110000874894'
   name: WALD MANUFACTURING INC
   npdes_id: KY0000477
@@ -5082,26 +4443,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110009677402'
-  name: WAYNOKA PROPERTY OWNERS ASSOCIATION
-  npdes_id: OHGC06466
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010802
-  county: BROWN
-  latitude: 38.92565
-  longitude: -83.78427
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
 - frs_registry_id: '110039783721'
   name: WAYNOKA REGIONAL W & SD
   npdes_id: OH0115771
@@ -5118,8 +4459,28 @@ facilities:
   county: BROWN
   latitude: 38.93893
   longitude: -83.79544
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: null
   informal_enf_count: 4
+  formal_enf_count: null
+  queried_huc8: 05090201
+- frs_registry_id: '110072332356'
+  name: WAYNOKA WTP
+  npdes_id: OHGW00021
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090201
+  huc8_name: Ohio Brush-Whiteoak
+  huc12: 050902010802
+  county: null
+  latitude: 38.940833
+  longitude: -83.799444
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110071238665'
@@ -5142,22 +4503,23 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090201
-- frs_registry_id: '110072225345'
-  name: WEST UNION TO POPLAR FLATS 69KV
-  npdes_id: OHGC10993
-  npdes_ids_secondary: []
+- frs_registry_id: '110056350381'
+  name: WELLS GROUP VANCEBURG
+  npdes_id: KYG110151
+  npdes_ids_secondary:
+  - KYR003479
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: null
+  receiving_water: UNNAMED TRIBUTARY 1
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010601
-  county: null
-  latitude: 38.75
-  longitude: -83.591944
+  huc12: 050902010208
+  county: LEWIS
+  latitude: 38.59585
+  longitude: -83.32249
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5201,7 +4563,7 @@ facilities:
   latitude: 38.634973
   longitude: -83.715632
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110040608955'
@@ -5220,26 +4582,6 @@ facilities:
   county: MASON
   latitude: 38.645682
   longitude: -83.761365
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090201
-- frs_registry_id: '110072226143'
-  name: WHITE OAK HIGH SCHOOL
-  npdes_id: OHGC17237
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: 05090201
-  huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010902
-  county: null
-  latitude: 39.04138
-  longitude: -83.7473
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5300,7 +4642,7 @@ facilities:
   county: CLERMONT
   latitude: 38.86083
   longitude: -84.22379
-  compliance_status: Failure to Report DMR - Not Received
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201

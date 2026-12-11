@@ -1,0 +1,32 @@
+{
+  "params": {
+    "_service": "get_effluent_chart",
+    "output": "JSON",
+    "p_id": "OH0111198",
+    "start_date": "05/01/2024",
+    "end_date": "10/31/2024",
+    "parameter_code": "00010"
+  },
+  "fetched_at": "2026-12-11T22:54:35.845332+00:00",
+  "payload": {
+    "Results": {
+      "Message": "Success",
+      "SourceId": "OH0111198",
+      "EPASystem": "ICP",
+      "RegistryId": "110000850623",
+      "Statute": "CWA",
+      "CWPName": "US ARMY JOINT SYSTEMS MFG CENTER",
+      "CWPStreet": "1155 BUCKEYE RD",
+      "CWPCity": "LIMA",
+      "CWPState": "OH",
+      "CWPZip": "45804",
+      "CWPPermitStatusDesc": "Effective",
+      "CWPMajorMinorStatusFlag": "N",
+      "CWPPermitTypeDesc": "NPDES Individual Permit",
+      "CWPCurrentSNCStatus": null,
+      "StartDate": "05/01/2024",
+      "EndDate": "10/31/2024",
+      "PermFeatures": []
+    }
+  }
+}

@@ -2,12 +2,15 @@ meta:
   subject: Portage-basin NPDES wastewater dischargers
   scope: all active CWA-permitted dischargers
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Portage River — 1 HUC-8 subbasin (04100010 Cedar-Portage), subregion
     0410 (Western Lake Erie, direct to the lake rather than through the Maumee)
   huc8s:
     '04100010': Cedar-Portage
   dedup_key: FRS RegistryID
-  count: 296
+  count: 148
   caveats:
   - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
   - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
@@ -40,182 +43,22 @@ meta:
     receiving water below a POTW outfall is that POTW's own effluent. Treat an assimilative
     ratio here as a statement about an effluent-dominated stream, not a diluted one.
 facilities:
-- frs_registry_id: '110072231038'
-  name: 008-TOL - DAYTON FREIGHT FACILITY
-  npdes_id: OHGC03937
+- frs_registry_id: '110002319982'
+  name: ADM FOSTORIA
+  npdes_id: OH0111449
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
+  permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.5616
-  longitude: -83.53789
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072231561'
-  name: 1055 S NORTH CURTICE ROAD - JOSHUA REINDEL
-  npdes_id: OHGC05436
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100704'
-  county: null
-  latitude: 41.633056
-  longitude: -83.369722
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227110'
-  name: 10566 NEIDERHOUSE ROAD - WICHMAN
-  npdes_id: OHGC09565
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: 041000090902
-  county: null
-  latitude: 41.529281
-  longitude: -83.598495
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072223804'
-  name: 2175 E GILL ROAD STORAGE DEVELOPMENT
-  npdes_id: OHGC17352
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.511773
-  longitude: -82.894791
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072222382'
-  name: 3425 PLUMEY
-  npdes_id: OHGC18545
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.59344
-  longitude: -83.463433
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224536'
-  name: 84 LUMBER
-  npdes_id: OHGC10173
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.60842
-  longitude: -83.523
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072226995'
-  name: ACCORDION-DOWLING 138KV INTERCONNECT
-  npdes_id: OHGC15929
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.4725
-  longitude: -83.632778
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230833'
-  name: AMBROSE SPEC BUILDING
-  npdes_id: OHGC16281
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.57221
-  longitude: -83.53767
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230372'
-  name: AMERICAN RAIL CENTER
-  npdes_id: OHGC08614
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.56697
-  longitude: -83.52273
+  huc12: '041000100202'
+  county: SENECA
+  latitude: 41.1494
+  longitude: -83.43295
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -240,69 +83,9 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072222072'
-  name: AMPLEX INTERNET PHASE III
-  npdes_id: OHGC16782
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100601'
-  county: null
-  latitude: 41.48102
-  longitude: -83.45387
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230091'
-  name: ANSTEAD CONSTRUCTION NORTHERN MANUFACTURING
-  npdes_id: OHGC15717
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100502'
-  county: null
-  latitude: 41.512581
-  longitude: -83.090279
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221464'
-  name: APOLLO LAYDOWN YARD
-  npdes_id: OHGC18721
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.47235
-  longitude: -83.6289
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224283'
+- frs_registry_id: '110072320571'
   name: APOLLO NORTH PIPELINE
-  npdes_id: OHGC19094
+  npdes_id: OHGH00922
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -316,46 +99,6 @@ facilities:
   county: null
   latitude: 41.469132
   longitude: -83.628913
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072223394'
-  name: APOLLO POWER GENERATION FACILITY
-  npdes_id: OHGC17963
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.45806
-  longitude: -83.6267
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110002319982'
-  name: ARCHER DANIELS MIDLAND CO
-  npdes_id: OH0111449
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: EAST BRANCH PORTAGE RIVER, UNMD TRIB E. BRACH PORTAG
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100202'
-  county: SENECA
-  latitude: 41.1494
-  longitude: -83.43295
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -421,26 +164,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072227358'
-  name: BAY MEADOWS SUBDIVISION PLAT 2
-  npdes_id: OHGC10704
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.66237
-  longitude: -83.40814
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110041945991'
   name: BAYSHORE INN
   npdes_id: OH0130273
@@ -461,102 +184,22 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072231896'
-  name: BEACH GLASS LOUNGE
-  npdes_id: OHGC09478
+- frs_registry_id: '110072347937'
+  name: BB LAND LLC
+  npdes_id: OH0151796
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
+  permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: '041000100503'
+  huc12: '041000100205'
   county: null
-  latitude: 41.531217
-  longitude: -82.820461
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072226325'
-  name: BEARD PROPERTY
-  npdes_id: OHGC16545
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100602'
-  county: null
-  latitude: 41.524444
-  longitude: -83.353889
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072222969'
-  name: BENTWOOD SUBDIVISION
-  npdes_id: OHGC07152
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.3677
-  longitude: -83.63123
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072226548'
-  name: BGSU TEIC BUILIDNG
-  npdes_id: OHGC10783
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.380858
-  longitude: -83.640282
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224288'
-  name: BGSU TURF FIELD RESTORATION
-  npdes_id: OHGC15794
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.38091
-  longitude: -83.6453
+  latitude: 41.320088
+  longitude: -83.554013
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -621,31 +264,10 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072221952'
-  name: BORDER BASIN SOLAR PROJECT
-  npdes_id: OHGC15258
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100103'
-  county: null
-  latitude: 41.108889
-  longitude: -83.571389
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110002321005'
   name: BOWLING GREEN
   npdes_id: OH0024139
-  npdes_ids_secondary:
-  - OHGC17556
+  npdes_ids_secondary: []
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -660,67 +282,6 @@ facilities:
   longitude: -83.611078
   compliance_status: null
   informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110004630748'
-  name: BOWLING GREEN HIGH SCHOOL
-  npdes_id: OHGC09961
-  npdes_ids_secondary:
-  - OHGC11511
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100601'
-  county: WOOD
-  latitude: 41.38601
-  longitude: -83.65773
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072220371'
-  name: BOWLING GREEN SENIOR LIVING SITE
-  npdes_id: OHGC16818
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.359722
-  longitude: -83.655833
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072232402'
-  name: BOWLING GREEN TRILOGY
-  npdes_id: OHGC06276
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.368757
-  longitude: -83.609628
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110000384361'
@@ -763,29 +324,29 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072230194'
-  name: BROOKFIELD PLACE NORTH
-  npdes_id: OHGC18943
+- frs_registry_id: '110072347273'
+  name: BUCKEYE PIPE LINE TOLEDO STATION
+  npdes_id: OHGS00199
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: 041000090902
+  huc12: '041000100706'
   county: null
-  latitude: 41.55492
-  longitude: -83.59172
+  latitude: 41.666118
+  longitude: -83.468591
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072231299'
-  name: BRUSH WELLMAN-GENOA 69KV REBUILD
-  npdes_id: OHGC17246
+- frs_registry_id: '110072351599'
+  name: BUCKEYE PIPELINE CO TOLEDO STATION
+  npdes_id: OHGB00029
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -795,30 +356,10 @@ facilities:
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: '041000100701'
+  huc12: '041000100706'
   county: null
-  latitude: 41.537568
-  longitude: -83.368525
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072222881'
-  name: BUCK AND GLENWOOD ROUNDABOUT
-  npdes_id: OHGC17538
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.586916
-  longitude: -83.557785
+  latitude: 41.666118
+  longitude: -83.468591
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -841,26 +382,6 @@ facilities:
   longitude: -82.68563
   compliance_status: null
   informal_enf_count: 2
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230860'
-  name: CAMP PERRY
-  npdes_id: OHGC05079
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.52962
-  longitude: -83.01812
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110006285796'
@@ -943,66 +464,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072223865'
-  name: 'CASEYS #4501 - FOSTORIA OH'
-  npdes_id: OHGC10564
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100202'
-  county: null
-  latitude: 41.16323
-  longitude: -83.42108
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072232019'
-  name: 'CASEYS #4571 WOODVILLE'
-  npdes_id: OHGC15727
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100402'
-  county: null
-  latitude: 41.4551
-  longitude: -83.37452
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229551'
-  name: CATAWBA COVE AT MIDWAY MARINA
-  npdes_id: OHGC17165
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.552485
-  longitude: -82.83872
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110006285876'
   name: CATAWBA SHORES MHP
   npdes_id: OH0146641
@@ -1019,46 +480,6 @@ facilities:
   county: OTTAWA
   latitude: 41.576418
   longitude: -82.832243
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227032'
-  name: CENTER & MAIN 2024 AMRP
-  npdes_id: OHGC06982
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100202'
-  county: null
-  latitude: 41.157222
-  longitude: -83.415278
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221047'
-  name: CHARTER STEEL
-  npdes_id: OHGC08615
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000111402'
-  county: null
-  latitude: 41.27555
-  longitude: -83.41917
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1083,46 +504,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072229382'
-  name: CHICK-FIL-A, INC. - FSU 06023 OREGON
-  npdes_id: OHGC17158
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.636811
-  longitude: -83.47986
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230073'
-  name: CHURCH STREET STORM SEWER INTERCEPTOR
-  npdes_id: OHGC09000
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100101'
-  county: null
-  latitude: 41.10624
-  longitude: -83.79533
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110000893445'
   name: CITGO- OREGON (TOLEDO) TERMINAL
   npdes_id: OH0058793
@@ -1139,86 +520,6 @@ facilities:
   county: LUCAS
   latitude: 41.6901
   longitude: -83.45243
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110006258815'
-  name: CITY OF BOWLING GREEN
-  npdes_id: OHGQ00435
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100601'
-  county: WOOD
-  latitude: 41.37694
-  longitude: -83.65206
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072222184'
-  name: CITY OF FOSTORIA
-  npdes_id: OHGQ00430
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000111004'
-  county: null
-  latitude: 41.15608
-  longitude: -83.41406
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072223707'
-  name: CITY OF NORTHWOOD
-  npdes_id: OHGQ00053
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.60873
-  longitude: -83.48137
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072220341'
-  name: CITY OF OREGON
-  npdes_id: OHGQ00410
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.65249
-  longitude: -83.42121
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1243,26 +544,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072230910'
-  name: CMP EXPANSION CAMP PERRY
-  npdes_id: OHGC18786
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.54471
-  longitude: -83.02186
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110058286322'
   name: COUZIES PLACE LLC
   npdes_id: OH0143855
@@ -1283,11 +564,10 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110001618474'
-  name: CSX IRON ORE DOCK
-  npdes_id: OHGC18176
-  npdes_ids_secondary:
-  - OH0053163
+- frs_registry_id: '110072318167'
+  name: CYGNET METER STATION
+  npdes_id: OHGH00710
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
@@ -1296,10 +576,10 @@ facilities:
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: LUCAS
-  latitude: 41.672545
-  longitude: -83.472179
+  huc12: '041000100205'
+  county: null
+  latitude: 41.228333
+  longitude: -83.621667
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1344,106 +624,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072220605'
-  name: DAYSPRING CHURCH
-  npdes_id: OHGC15748
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100601'
-  county: null
-  latitude: 41.405278
-  longitude: -83.649722
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072228517'
-  name: DOW GRAHAM ROAD
-  npdes_id: OHGC03615
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100204'
-  county: null
-  latitude: 41.29013
-  longitude: -83.46079
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230568'
-  name: DRY CREEK
-  npdes_id: OHGC18385
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.58785
-  longitude: -83.4997
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072225690'
-  name: DSJ STORAGE CONDOS/ROOTED SOULS
-  npdes_id: OHGC03012
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.531235
-  longitude: -82.82107
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229029'
-  name: EAGLE'S LANDING MOBILE HOME PARK
-  npdes_id: OHGC04106
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100103'
-  county: null
-  latitude: 41.18229
-  longitude: -83.662695
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110020690723'
   name: EAST POINT VILLAS HOMEOWNER'S ASSOCIATION
   npdes_id: OH0135895
@@ -1462,47 +642,6 @@ facilities:
   longitude: -82.790028
   compliance_status: null
   informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224399'
-  name: EDEN PARK PLAT 5
-  npdes_id: OHGC06606
-  npdes_ids_secondary:
-  - OHGC06605
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100705'
-  county: null
-  latitude: 41.64757
-  longitude: -83.42881
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221051'
-  name: EISENHOWER FOSTORIA AMRP
-  npdes_id: OHGC02371
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100202'
-  county: null
-  latitude: 41.17132
-  longitude: -83.4277
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110006259850'
@@ -1545,46 +684,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072223590'
-  name: ERIE COAST CONSTRUCTION NEW STORAGE FACILITY
-  npdes_id: OHGC17012
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100502'
-  county: null
-  latitude: 41.51946
-  longitude: -82.99165
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110071971198'
-  name: ERIE-OTTAWA INTERNATIONAL AIRPORT
-  npdes_id: OHGC10742
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000111405'
-  county: OTTAWA
-  latitude: 41.50834
-  longitude: -82.86925
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110006285652'
   name: ERNESTO'S RESTAURANT
   npdes_id: OH0126951
@@ -1599,8 +698,8 @@ facilities:
   huc8_name: Cedar-Portage
   huc12: '041000100601'
   county: OTTAWA
-  latitude: 41.506222
-  longitude: -83.321022
+  latitude: 41.515547
+  longitude: -83.335978
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1621,7 +720,7 @@ facilities:
   county: SENECA
   latitude: 41.14183
   longitude: -83.40799
-  compliance_status: Failure to Report DMR - Not Received
+  compliance_status: null
   informal_enf_count: 5
   formal_enf_count: null
   queried_huc8: '04100010'
@@ -1645,46 +744,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072232240'
-  name: FACILITY 3
-  npdes_id: OHGC08153
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.689515
-  longitude: -83.432308
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227176'
-  name: FAIRWAY COTTAGES AT CATAWBA ISLAND CLUB
-  npdes_id: OHGC08634
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.559434
-  longitude: -82.841304
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110006235939'
   name: FENWICK MARINA
   npdes_id: OH0125784
@@ -1702,108 +761,7 @@ facilities:
   latitude: 41.58646
   longitude: -83.0963
   compliance_status: null
-  informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229178'
-  name: FIRST SOLAR
-  npdes_id: OHGC15134
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100601'
-  county: null
-  latitude: 41.480556
-  longitude: -83.453889
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110070595407'
-  name: FIRST SOLAR PGT-02 ITO EXPANSION
-  npdes_id: OHGC05262
-  npdes_ids_secondary:
-  - OHGC07260
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: WOOD
-  latitude: 41.56195
-  longitude: -83.52799
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072225631'
-  name: FIRST SOLAR PGT-04
-  npdes_id: OHGC02607
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.558052
-  longitude: -83.537973
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110004734440'
-  name: FIRST SOLAR YELLOWSTONE
-  npdes_id: OHGC06262
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: WOOD
-  latitude: 41.55849
-  longitude: -83.55159
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110067091168'
-  name: FISKE BROTHERS REFINING COMPANY
-  npdes_id: OHGC18134
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: LUCAS
-  latitude: 41.621997
-  longitude: -83.509137
-  compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110040345695'
@@ -1826,7 +784,47 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072221362'
+- frs_registry_id: '110072351987'
+  name: FOSTORIA
+  npdes_id: OHGB00028
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100010'
+  huc8_name: Cedar-Portage
+  huc12: '041000100202'
+  county: null
+  latitude: 41.205556
+  longitude: -83.460556
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100010'
+- frs_registry_id: '110072350552'
+  name: FOSTORIA WATER SUPPLY RESERVOIRS 1-6
+  npdes_id: OHG8P0043
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100010'
+  huc8_name: Cedar-Portage
+  huc12: '041000100202'
+  county: null
+  latitude: 41.134439
+  longitude: -83.452319
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100010'
+- frs_registry_id: '110072348072'
   name: FOSTORIA WATER SUPPLY RESERVOIRS 1-6
   npdes_id: OHG8P0090
   npdes_ids_secondary: []
@@ -1842,6 +840,26 @@ facilities:
   county: null
   latitude: 41.134684
   longitude: -83.452566
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100010'
+- frs_registry_id: '110063163712'
+  name: FOSTORIA WEST TANK FARM
+  npdes_id: OHGB00081
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100010'
+  huc8_name: Cedar-Portage
+  huc12: '041000100202'
+  county: HANCOCK
+  latitude: 41.14316
+  longitude: -83.44516
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1886,30 +904,11 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072221528'
-  name: FT. MEIGS AUTO ELECTRIC
-  npdes_id: OHGC08903
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.602515
-  longitude: -83.52404
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110012567061'
   name: 'FUEL MART #641'
   npdes_id: OH0116041
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGU01065
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -1966,26 +965,6 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072227490'
-  name: GEARED EQUITY
-  npdes_id: OHGC06631
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.548611
-  longitude: -83.574167
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110007160017'
   name: GERKEN MATERIALS, INC., WEST MILLGROVE QUARRY
   npdes_id: OH0125547
@@ -2022,27 +1001,7 @@ facilities:
   county: SANDUSKY
   latitude: 41.391802
   longitude: -83.321652
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227420'
-  name: GRAHAM VILLAGE PLAT 2
-  npdes_id: OHGC11097
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100705'
-  county: null
-  latitude: 41.657222
-  longitude: -83.395556
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
@@ -2086,46 +1045,6 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072221267'
-  name: GSH PROPERTIES
-  npdes_id: OHGC16542
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100602'
-  county: null
-  latitude: 41.518889
-  longitude: -83.382778
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072222274'
-  name: HAMPTON INN PORT CLINTON
-  npdes_id: OHGC08752
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.525278
-  longitude: -82.858056
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110006202411'
   name: HANCOCK COUNTY SANITARY LANDFILL
   npdes_id: OH0116602
@@ -2166,66 +1085,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072223589'
-  name: HARBOR BAY ESTATES PLAT 8
-  npdes_id: OHGC05839
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000111405'
-  county: null
-  latitude: 41.53973
-  longitude: -82.73539
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072225554'
-  name: HARBORS EDGE CONDOMINIUM PHASES 6 AND 7
-  npdes_id: OHGC08160
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.569
-  longitude: -82.841
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221349'
-  name: HARMEYER PROPERTY
-  npdes_id: OHGC10965
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100602'
-  county: null
-  latitude: 41.519444
-  longitude: -83.372222
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110006202475'
   name: HEARTHSIDE FOOD SOLUTIONS LLC
   npdes_id: OHP000033
@@ -2246,26 +1105,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072229136'
-  name: HENRY CREEK WETLANDS MITIGATION BANK
-  npdes_id: OHGC18910
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100702'
-  county: null
-  latitude: 41.518279
-  longitude: -83.504957
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110072113790'
   name: HIGH STAKES FARMS
   npdes_id: OH0151766
@@ -2279,7 +1118,7 @@ facilities:
   huc8: '04100010'
   huc8_name: Cedar-Portage
   huc12: '041000100201'
-  county: null
+  county: WOOD COUNTY
   latitude: 41.19015
   longitude: -83.56377
   compliance_status: null
@@ -2287,44 +1126,23 @@ facilities:
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110008595760'
-  name: HIRZEL CANNING CO
+  name: HIRZEL CANNING CO.
   npdes_id: OH0135666
-  npdes_ids_secondary:
-  - OHGC06163
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: WOLF CREEK
+  receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
   huc12: '041000100705'
   county: WOOD
   latitude: 41.60965
   longitude: -83.47401
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 2
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221947'
-  name: HIRZEL PROPERTY
-  npdes_id: OHGC10842
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100602'
-  county: null
-  latitude: 41.51819
-  longitude: -83.43388
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110039021064'
@@ -2344,27 +1162,7 @@ facilities:
   latitude: 41.60383
   longitude: -83.13665
   compliance_status: Compliance/Permit Schedule - Violations
-  informal_enf_count: 3
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072220014'
-  name: ISLAND PINES RESIDENTIAL SUBDIVISION
-  npdes_id: OHGC16576
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.55233
-  longitude: -82.84782
-  compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 4
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110006233600'
@@ -2387,46 +1185,6 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072231410'
-  name: JABEZ HOLDINGS NEW BUILDING
-  npdes_id: OHGC08703
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.561944
-  longitude: -83.573889
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072232021'
-  name: JASON & SAMANTHA CARROLL RESIDENCE
-  npdes_id: OHGC18496
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100704'
-  county: null
-  latitude: 41.639677
-  longitude: -83.370605
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110006371746'
   name: JF WALLEYE MICRO BREWERY
   npdes_id: OH0125539
@@ -2445,26 +1203,6 @@ facilities:
   longitude: -82.81221
   compliance_status: null
   informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072225029'
-  name: JOHLIN BORROW SITE PROPERTY
-  npdes_id: OHGC10104
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.66635
-  longitude: -83.45591
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110006661068'
@@ -2544,7 +1282,7 @@ facilities:
   latitude: 41.59416
   longitude: -82.7121
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110064334144'
@@ -2563,26 +1301,6 @@ facilities:
   county: ERIE
   latitude: 41.59198
   longitude: -82.70462
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072228227'
-  name: KELLEYS ISLAND STATE PARK
-  npdes_id: OHGC11337
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: null
-  county: null
-  latitude: 41.61436
-  longitude: -82.70654
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2687,46 +1405,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072227220'
-  name: KMI WOODVILLE PLANT SITE EXPANSION
-  npdes_id: OHGC18849
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100401'
-  county: null
-  latitude: 41.442704
-  longitude: -83.344252
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110008609835'
-  name: LAKE ERIE BUSINESS PARK LLC
-  npdes_id: OH0002909
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: RUSHA CREEK
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: OTTAWA
-  latitude: 41.55392
-  longitude: -83.02956
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110063704647'
   name: LAKE ERIE LODGE
   npdes_id: OH0143898
@@ -2767,206 +1445,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072231788'
-  name: LAKO TOOL
-  npdes_id: OHGC09449
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.55955
-  longitude: -83.53992
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072225141'
-  name: LANDINGS ON ERIE
-  npdes_id: OHGC06285
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.51569
-  longitude: -82.90579
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230652'
-  name: LEMOYNE ROAD EAST FACILITY
-  npdes_id: OHGC09471
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100602'
-  county: null
-  latitude: 41.497222
-  longitude: -83.471944
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072225643'
-  name: LEMOYNE WOODVILLE FOSTORIA
-  npdes_id: OHGC06348
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100402'
-  county: null
-  latitude: 41.44965
-  longitude: -83.38452
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072228728'
-  name: LIGHTHOUSE BLUFFS LLC
-  npdes_id: OHGC07884
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.5295
-  longitude: -82.77859
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229331'
-  name: LIME CITY ROAD TEMPORARY STORAGE YARD
-  npdes_id: OHGC03555
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.560833
-  longitude: -83.566389
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224603'
-  name: LIME CITY ROAD WATER MAIN IMPROVEMENTS
-  npdes_id: OHGC11161
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.551111
-  longitude: -83.5675
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229467'
-  name: LOVES - NORTH BALTIMORE PARKING EXPANSION
-  npdes_id: OHGC19165
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100103'
-  county: null
-  latitude: 41.17272
-  longitude: -83.65294
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072231203'
-  name: LUC-2-21.72 - NAVARRE AVE ROADWAY IMPROVEMENT
-  npdes_id: OHGC16506
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.63679
-  longitude: -83.48082
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229691'
-  name: LUC-COY ROAD RESURFACING AND WIDENING
-  npdes_id: OHGC11140
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.65351
-  longitude: -83.4678
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110071711322'
   name: LUCKEY WWTP
   npdes_id: OH0058971
@@ -2999,70 +1477,10 @@ facilities:
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: '041000100702'
+  huc12: '041000100701'
   county: OTTAWA
   latitude: 41.60924
   longitude: -83.34807
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221237'
-  name: MACK NEW HOME CONSTRUCTION
-  npdes_id: OHGC16060
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100704'
-  county: null
-  latitude: 41.6627
-  longitude: -83.37071
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221843'
-  name: MALLARD CLUB WILDLIFE AREA
-  npdes_id: OHGC09297
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100704'
-  county: null
-  latitude: 41.61938
-  longitude: -83.36736
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072226560'
-  name: MARSH'S CROSSING PUD
-  npdes_id: OHGC07016
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.54068
-  longitude: -82.85
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3090,8 +1508,7 @@ facilities:
 - frs_registry_id: '110000383184'
   name: MATERION BRUSH INC
   npdes_id: OH0002518
-  npdes_ids_secondary:
-  - OHGC15026
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -3104,6 +1521,26 @@ facilities:
   county: OTTAWA
   latitude: 41.48839
   longitude: -83.21624
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100010'
+- frs_registry_id: '110072350695'
+  name: MCCOMB RESERVOIR
+  npdes_id: OHG8P0072
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100010'
+  huc8_name: Cedar-Portage
+  huc12: '041000100101'
+  county: null
+  latitude: 41.10764
+  longitude: -83.78444
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3124,6 +1561,26 @@ facilities:
   county: HANCOCK
   latitude: 41.11256
   longitude: -83.79399
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100010'
+- frs_registry_id: '110072352019'
+  name: MCCOMB WATER TREATMENT PLANT
+  npdes_id: OHG8P0094
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100010'
+  huc8_name: Cedar-Portage
+  huc12: '041000100101'
+  county: null
+  latitude: 41.45826
+  longitude: -83.63958
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3149,15 +1606,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110006299905'
-  name: MEINKE MARINA AND CAMPGROUND W
+  name: MEINKE MARINA & CAMGROUND
   npdes_id: OH0130290
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: LAKE ERIE
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
   huc12: '041000100703'
@@ -3168,9 +1625,9 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072221664'
-  name: MENNEL WAREHOUSE 3
-  npdes_id: OHGC15921
+- frs_registry_id: '110072350753'
+  name: MID-VALLEY PIPELINE CO CYGNET TRANSFER STATION
+  npdes_id: OHGB00171
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -3180,10 +1637,10 @@ facilities:
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: '041000100202'
+  huc12: '041000100103'
   county: null
-  latitude: 41.151516
-  longitude: -83.425765
+  latitude: 41.226944
+  longitude: -83.646667
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3228,9 +1685,9 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072224098'
-  name: MOLINE AMRP 2024
-  npdes_id: OHGC06695
+- frs_registry_id: '110070240389'
+  name: MPLX TERMINALS LLC - OREGON TERMINAL
+  npdes_id: OHGB00172
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -3240,50 +1697,10 @@ facilities:
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: '041000100703'
+  huc12: '041000100706'
   county: null
-  latitude: 41.558333
-  longitude: -83.51
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072222500'
-  name: MSP DOLLAR GENERAL - NORTHWOOD, OH
-  npdes_id: OHGC09345
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.599977
-  longitude: -83.461404
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221496'
-  name: NAVARRE AVE TO STARR AVE - PHASE 2 OF OREGON TRAIL
-  npdes_id: OHGC16501
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100705'
-  county: null
-  latitude: 41.63717
-  longitude: -83.46005
+  latitude: 41.6519
+  longitude: -83.45113
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3307,106 +1724,6 @@ facilities:
   longitude: -83.665936
   compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072222243'
-  name: NORTH FINDLAY WIND CAMPUS
-  npdes_id: OHGC10040
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100103'
-  county: null
-  latitude: 41.10211
-  longitude: -83.639808
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110051256500'
-  name: NORTHWESTERN WATER AND SEWER DISTRICT
-  npdes_id: OHGC11188
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: 041000090901
-  county: WOOD
-  latitude: 41.45826
-  longitude: -83.63958
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230602'
-  name: NORTHWOOD LOCAL SCHOOLS FOOTBALL STADIUM
-  npdes_id: OHGC05044
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100705'
-  county: null
-  latitude: 41.60306
-  longitude: -83.47403
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072220540'
-  name: NUTRITIONAL PRODUCT MANUFACTURING FACILITY
-  npdes_id: OHGC08916
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100601'
-  county: null
-  latitude: 41.409167
-  longitude: -83.648056
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229605'
-  name: NWO BEVERAGE
-  npdes_id: OHGC18395
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.609131
-  longitude: -83.523442
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110040035976'
@@ -3449,26 +1766,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: 1
   queried_huc8: '04100010'
-- frs_registry_id: '110072220340'
-  name: ODFL TOLEDO
-  npdes_id: OHGC05390
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.599422
-  longitude: -83.528039
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110008587939'
   name: ODNR- SOUTH BASS ISLAND STATE PARK
   npdes_id: OH0125636
@@ -3485,27 +1782,6 @@ facilities:
   county: OTTAWA
   latitude: 41.65095
   longitude: -82.82125
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110000893864'
-  name: ODOT
-  npdes_id: OHGZ00014
-  npdes_ids_secondary:
-  - OHGZ00043
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000060202'
-  county: WOOD
-  latitude: 41.38555
-  longitude: -83.64496
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3532,10 +1808,11 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072220846'
-  name: OHIO LOGISTICS-MARELLI
-  npdes_id: OHGC09996
-  npdes_ids_secondary: []
+- frs_registry_id: '110000893864'
+  name: ODOT
+  npdes_id: OHGZ00014
+  npdes_ids_secondary:
+  - OHGZ00043
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
@@ -3544,130 +1821,10 @@ facilities:
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.382778
-  longitude: -83.598333
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072231106'
-  name: OPPIDAN BOWLING GREEN DATA CENTER
-  npdes_id: OHGC15293
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.382222
-  longitude: -83.596667
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072220575'
-  name: OREGON PLACE APARTMENTS
-  npdes_id: OHGC11720
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.630556
-  longitude: -83.477222
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227120'
-  name: OREGON ROAD FLEX SPACE
-  npdes_id: OHGC18440
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.565316
-  longitude: -83.537806
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229302'
-  name: OREGON SPEC BUILDING
-  npdes_id: OHGC01957
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.65926
-  longitude: -83.44734
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221717'
-  name: OREGON TOWN CENTER AND HARBOR DRIVE EXT - PHASE 1
-  npdes_id: OHGC08246
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.65249
-  longitude: -83.42121
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072220418'
-  name: OREGON TRAIL PH 5 - OTC (PIC 121105)
-  npdes_id: OHGC18105
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100705'
-  county: null
-  latitude: 41.637164
-  longitude: -83.460346
+  huc12: '041000060202'
+  county: WOOD
+  latitude: 41.38555
+  longitude: -83.64496
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3692,66 +1849,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072221820'
-  name: OTIC 432403 - BRIDGE DECK REPAIR & REMOV
-  npdes_id: OHGC10301
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100502'
-  county: null
-  latitude: 41.448611
-  longitude: -83.261111
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227839'
-  name: OTT-163-24.16 (PID 115148)
-  npdes_id: OHGC08604
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100502'
-  county: null
-  latitude: 41.519167
-  longitude: -82.951667
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227580'
-  name: OTTAWA COUNTY & OTHERS
-  npdes_id: OHGQ00421
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000111405'
-  county: null
-  latitude: 41.50979
-  longitude: -82.94109
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110009821032'
   name: OTTAWA COUNTY REGIONAL WATER TREATMENT PLANT
   npdes_id: OH0122157
@@ -3772,26 +1869,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072222323'
-  name: OTTER CREEK STREAM FLOODPLAIN 2024
-  npdes_id: OHGC11280
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.65668
-  longitude: -83.47907
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110006259315'
   name: OTTERBEIN PORTAGE VALLEY
   npdes_id: OH0058980
@@ -3808,26 +1885,6 @@ facilities:
   county: WOOD
   latitude: 41.44673
   longitude: -83.4538
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072231986'
-  name: PACKER CREEK
-  npdes_id: OHGC15322
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100602'
-  county: null
-  latitude: 41.52949
-  longitude: -83.33929
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3888,67 +1945,7 @@ facilities:
   county: WOOD
   latitude: 41.40985
   longitude: -83.46129
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072231675'
-  name: PERRY'S VICTORY AND INTERNATIONAL PEACE MEMORIAL
-  npdes_id: OHGC00110
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: null
-  county: null
-  latitude: 41.65288
-  longitude: -82.81357
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072231988'
-  name: PERRYSBURG ACCESS ROAD
-  npdes_id: OHGC19107
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: 041000090902
-  county: null
-  latitude: 41.54144
-  longitude: -83.58698
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072226782'
-  name: PERRYSBURG DG
-  npdes_id: OHGC16055
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100702'
-  county: null
-  latitude: 41.505278
-  longitude: -83.464444
-  compliance_status: null
+  compliance_status: Effluent - Non-monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
@@ -3972,9 +1969,9 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072232419'
-  name: PERRYSBURG PLACE APARTMENTS
-  npdes_id: OHGC04902
+- frs_registry_id: '110072346805'
+  name: PETRO PERRYSBURG
+  npdes_id: OHGB00012
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -3984,70 +1981,10 @@ facilities:
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: '041000100703'
+  huc12: '041000100702'
   county: null
-  latitude: 41.55234
-  longitude: -83.59171
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110006259146'
-  name: PERRYSBURG TOWNSHIP ADMINISTRATION
-  npdes_id: OHGC16100
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: WOOD
-  latitude: 41.53849
-  longitude: -83.56761
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224390'
-  name: PHOENIX TECHNOLOGY
-  npdes_id: OHGC01525
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100601'
-  county: null
-  latitude: 41.39228
-  longitude: -83.65533
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072225978'
-  name: PID 111193 WOO-25-8.41 S MAIN STREET IMP
-  npdes_id: OHGC15064
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.36
-  longitude: -83.65
+  latitude: 41.532222
+  longitude: -83.466944
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4072,26 +2009,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072229917'
-  name: PORK CHOP'S CAMPGROUND & CABIN, LLC
-  npdes_id: OHGC15941
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.52551
-  longitude: -82.829849
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110037514589'
   name: PORKY'S PIZZA TROF
   npdes_id: OH0141712
@@ -4108,46 +2025,6 @@ facilities:
   county: OTTAWA
   latitude: 41.58573
   longitude: -83.09581
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072220745'
-  name: PORT CLINTON
-  npdes_id: OHGC11156
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.50913
-  longitude: -82.93921
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229567'
-  name: PORT CLINTON BOAT STORAGE
-  npdes_id: OHGC04505
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000111405'
-  county: null
-  latitude: 41.508518
-  longitude: -82.88903
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4215,8 +2092,7 @@ facilities:
 - frs_registry_id: '110046566024'
   name: PORTAGE VIEW CAMPGROUND
   npdes_id: OH0132420
-  npdes_ids_secondary:
-  - OHGC08726
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -4253,7 +2129,7 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072222305'
+- frs_registry_id: '110072347908'
   name: PORTSIDE MARINA
   npdes_id: OHG8P0007
   npdes_ids_secondary: []
@@ -4313,66 +2189,6 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072220193'
-  name: PROJECT ACCORDION
-  npdes_id: OHGC15219
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.45819
-  longitude: -83.63505
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227288'
-  name: PROJECT YELLOW JACKET
-  npdes_id: OHGC10568
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.543056
-  longitude: -83.5725
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229935'
-  name: PROPOSED STORAGE UNIT BUILDING
-  npdes_id: OHGC08939
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100705'
-  county: null
-  latitude: 41.63923
-  longitude: -83.40949
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110022520119'
   name: PUT-IN-BAY SYNERGY LLC DBA PUT-IN-BAY CONDOS
   npdes_id: OH0138053
@@ -4413,106 +2229,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072220800'
-  name: PUTNAM COUNTY FAIRGROUNDS EVENT CENTER
-  npdes_id: OHGC07034
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: 041000080602
-  county: null
-  latitude: 41.512108
-  longitude: -82.922103
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072231664'
-  name: 'QUIKTRIP #7101'
-  npdes_id: OHGC11424
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.37443
-  longitude: -83.61025
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227848'
-  name: 'QUIKTRIP #7104'
-  npdes_id: OHGC11443
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.587222
-  longitude: -83.556944
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224091'
-  name: RADER ROAD - NEW LIBERTY 138 KV LINE REBUILD
-  npdes_id: OHGC18636
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100103'
-  county: null
-  latitude: 41.09545
-  longitude: -83.751115
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227398'
-  name: RADER STATION
-  npdes_id: OHGC18043
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100101'
-  county: null
-  latitude: 41.11379
-  longitude: -83.79818
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110064503265'
   name: RATTLESNAKE ISLAND CLUB
   npdes_id: OH0143871
@@ -4531,86 +2247,6 @@ facilities:
   longitude: -82.84991
   compliance_status: null
   informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072227776'
-  name: RC WATERS ELEMENTARY SCHOOL
-  npdes_id: OHGC01363
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100502'
-  county: null
-  latitude: 41.50988
-  longitude: -83.14103
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230875'
-  name: RED HORSE ANG
-  npdes_id: OHGC07587
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100503'
-  county: null
-  latitude: 41.52962
-  longitude: -83.01812
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072223446'
-  name: REDWOOD - LIME CITY ROAD
-  npdes_id: OHGC11288
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: 041000090902
-  county: null
-  latitude: 41.567778
-  longitude: -83.568889
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072228948'
-  name: REDWOOD LIME CITY RD PH1
-  npdes_id: OHGC18206
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: 041000090902
-  county: null
-  latitude: 41.56495
-  longitude: -83.56908
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110028299721'
@@ -4633,106 +2269,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072222674'
-  name: RIVER ROCK PROP GROUP OREGON TOWN CENTER
-  npdes_id: OHGC15122
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100706'
-  county: null
-  latitude: 41.63678
-  longitude: -83.48142
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072232236'
-  name: ROCKY FORD SUBSTATION PROJECT
-  npdes_id: OHGC15082
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100103'
-  county: null
-  latitude: 41.108971
-  longitude: -83.569079
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224280'
-  name: ROCKY FORD WETLAND RESTORATION
-  npdes_id: OHGC17652
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100103'
-  county: null
-  latitude: 41.265405
-  longitude: -83.64321
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072232064'
-  name: ROSSFORD EXEMPTED VILLAGE SCHOOL DISTRICT NEW MIDDLE SCHOOL
-  npdes_id: OHGC17321
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: 041000090902
-  county: null
-  latitude: 41.566965
-  longitude: -83.56739
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110006429944'
-  name: ROUEN CHRYSLER DODGE JEEEP SERVICE ADDN
-  npdes_id: OHGC06184
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100601'
-  county: SANDUSKY
-  latitude: 41.47227
-  longitude: -83.41633
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110008609960'
   name: SAUNDERS RESORT SOUTH
   npdes_id: OH0126462
@@ -4740,35 +2276,15 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: LAKE ERIE
+  design_flow_mgd: 0.0045
+  design_flow_missing: false
+  receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
   huc12: null
   county: OTTAWA
   latitude: 41.642491
   longitude: -82.835723
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230424'
-  name: SCHLIEVERT FLOODPLAIN RESTORATION
-  npdes_id: OHGC17032
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100601'
-  county: null
-  latitude: 41.520801
-  longitude: -83.296087
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4813,30 +2329,9 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072220928'
-  name: 'SP #647'
-  npdes_id: OHGC18699
-  npdes_ids_secondary:
-  - OHGC18698
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: 041000090902
-  county: null
-  latitude: 41.584144
-  longitude: -83.55994
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230945'
-  name: SR 582 & DUNBRIDGE RD WATER MAIN & SEWER IMP
-  npdes_id: OHGC11178
+- frs_registry_id: '110004671935'
+  name: 'SPEEDWAY LLC #5253'
+  npdes_id: OHGU01040
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -4846,70 +2341,10 @@ facilities:
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: 041000090901
-  county: null
-  latitude: 41.458056
-  longitude: -83.639167
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224996'
-  name: STANDARD WELLNESS COMPANY LLC
-  npdes_id: OHGC19193
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100501'
-  county: null
-  latitude: 41.381433
-  longitude: -83.305247
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072230100'
-  name: STATE ROUTE 163 WATERLINE REPLACEMENT
-  npdes_id: OHGC16223
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100502'
-  county: null
-  latitude: 41.51084
-  longitude: -83.15356
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221781'
-  name: STAYAPT SUITES ROSSFORD, OH
-  npdes_id: OHGC01546
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: 041000090902
-  county: null
-  latitude: 41.56497
-  longitude: -83.57881
+  huc12: '041000100301'
+  county: WOOD
+  latitude: 41.37452
+  longitude: -83.62041
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4974,46 +2409,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072228928'
-  name: THE ASHFORD AT THE ENCLAVE
-  npdes_id: OHGC17207
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.60509
-  longitude: -83.45548
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072222512'
-  name: THE BRIDGES AT NORTHWOOD
-  npdes_id: OHGC01407
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.605
-  longitude: -83.463889
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110006195991'
   name: THE CADDY SHACK
   npdes_id: OH0119334
@@ -5034,26 +2429,6 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072220247'
-  name: THE ENCLAVE - CONTRACT A
-  npdes_id: OHGC04575
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.60104
-  longitude: -83.46042
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110010126862'
   name: THE ISLAND CLUB OWNERS ASSOC INC
   npdes_id: OH0116432
@@ -5070,7 +2445,7 @@ facilities:
   county: OTTAWA
   latitude: 41.63961
   longitude: -82.83547
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
@@ -5097,8 +2472,7 @@ facilities:
 - frs_registry_id: '110006213329'
   name: THE RESORT AT ERIE LANDING
   npdes_id: OH0102229
-  npdes_ids_secondary:
-  - OHGC09861
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -5111,7 +2485,7 @@ facilities:
   county: OTTAWA
   latitude: 41.49376
   longitude: -83.01987
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
@@ -5135,9 +2509,9 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072221698'
-  name: THE VILLAS AT BONITA FARMS
-  npdes_id: OHGC00829
+- frs_registry_id: '110072302983'
+  name: TOLEDO EDISON DUPONT RD FLYASH
+  npdes_id: OHGU00721
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -5147,10 +2521,10 @@ facilities:
   receiving_water: null
   huc8: '04100010'
   huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.574722
-  longitude: -83.535
+  huc12: '041000100706'
+  county: LUCAS COUNTY
+  latitude: 41.675387
+  longitude: -83.439441
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5256,26 +2630,6 @@ facilities:
   informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072223973'
-  name: TOUSSAINT CREEK
-  npdes_id: OHGC18002
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100603'
-  county: null
-  latitude: 41.55293
-  longitude: -83.2125
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110008590346'
   name: TOUSSAINT RIVER MARINA
   npdes_id: OH0130087
@@ -5296,26 +2650,6 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072231964'
-  name: TRACY ROAD RECONSTRUCTION
-  npdes_id: OHGC15890
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.56195
-  longitude: -83.52799
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110012160197'
   name: TROY ENERGY LLC
   npdes_id: OH0132373
@@ -5332,26 +2666,6 @@ facilities:
   county: WOOD
   latitude: 41.47416
   longitude: -83.45388
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229454'
-  name: TRUE NORTH ENERGY LLC
-  npdes_id: OHGC17570
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: 041000090902
-  county: null
-  latitude: 41.58688
-  longitude: -83.55775
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5392,28 +2706,8 @@ facilities:
   county: WOOD
   latitude: 41.3425
   longitude: -83.423611
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 2
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224642'
-  name: UHAUL
-  npdes_id: OHGC09034
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.563889
-  longitude: -83.581667
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110007384534'
@@ -5432,66 +2726,6 @@ facilities:
   county: OTTAWA
   latitude: 41.50673
   longitude: -82.87069
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072222689'
-  name: UPS
-  npdes_id: OHGC09221
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100101'
-  county: null
-  latitude: 41.18302
-  longitude: -83.719178
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072228286'
-  name: VAN BUREN SCHOOLS - PARKING EXPANSION
-  npdes_id: OHGC05951
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100103'
-  county: null
-  latitude: 41.13534
-  longitude: -83.6495
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072226003'
-  name: VAN BUREN STATE PARK
-  npdes_id: OHGC10097
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100103'
-  county: null
-  latitude: 41.13826
-  longitude: -83.64483
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5512,8 +2746,8 @@ facilities:
   county: WOOD
   latitude: 41.49251
   longitude: -83.54105
-  compliance_status: null
-  informal_enf_count: 0
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110006285625'
@@ -5550,8 +2784,28 @@ facilities:
   huc8_name: Cedar-Portage
   huc12: '041000100601'
   county: OTTAWA
-  latitude: 41.504847
-  longitude: -83.335516
+  latitude: 41.5048
+  longitude: -83.3355
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100010'
+- frs_registry_id: '110072345615'
+  name: VILLAGE OF MCCOMB
+  npdes_id: OHG8P0084
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100010'
+  huc8_name: Cedar-Portage
+  huc12: '041000100101'
+  county: null
+  latitude: 41.10764
+  longitude: -83.78444
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5592,69 +2846,9 @@ facilities:
   county: SANDUSKY
   latitude: 41.45103
   longitude: -83.34798
-  compliance_status: Compliance/Permit Schedule - Violations
-  informal_enf_count: 0
-  formal_enf_count: 3
-  queried_huc8: '04100010'
-- frs_registry_id: '110072225682'
-  name: WALGREENS TMF EXPANSION 2024
-  npdes_id: OHGC10566
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.56706
-  longitude: -83.53771
   compliance_status: null
   informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072228061'
-  name: WALNUT HILLS AMRP
-  npdes_id: OHGC01128
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.596389
-  longitude: -83.491667
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072231907'
-  name: WATERVIEW AT BAY POINT
-  npdes_id: OHGC07633
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000111405'
-  county: null
-  latitude: 41.518815
-  longitude: -82.722128
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
+  formal_enf_count: 2
   queried_huc8: '04100010'
 - frs_registry_id: '110011016523'
   name: WAYNE WWTP
@@ -5756,147 +2950,6 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100010'
-- frs_registry_id: '110072230916'
-  name: WM DRY CREEK STREAM RESTORATION
-  npdes_id: OHGC17105
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.60619
-  longitude: -83.5123
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072224824'
-  name: WOO-20-4.63 ROUNDABOUT
-  npdes_id: OHGC16206
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100703'
-  county: null
-  latitude: 41.537778
-  longitude: -83.573056
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110011910557'
-  name: WOOD COUNTY & OTHERS
-  npdes_id: OHGQ00423
-  npdes_ids_secondary:
-  - OHQ400004
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100601'
-  county: WOOD
-  latitude: 41.37598
-  longitude: -83.64811
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072221506'
-  name: WOOD COUNTY BOARD OF DD
-  npdes_id: OHGC11538
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.354683
-  longitude: -83.614876
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072220258'
-  name: WOOD COUNTY HOSPITAL PHARMACEUTICAL DIST
-  npdes_id: OHGC02244
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.36457
-  longitude: -83.60432
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110020743016'
-  name: WOOD COUNTY REGIONAL AIRPORT
-  npdes_id: OHGC11572
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: WOOD
-  latitude: 41.38538
-  longitude: -83.6333
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072229061'
-  name: WOOD LANE SCHOOL
-  npdes_id: OHGC18941
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100301'
-  county: null
-  latitude: 41.354683
-  longitude: -83.614876
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100010'
 - frs_registry_id: '110046252540'
   name: WYLIE & SONS SAND & STONE
   npdes_id: OH0146692
@@ -5931,30 +2984,10 @@ facilities:
   huc8_name: Cedar-Portage
   huc12: '041000100401'
   county: SANDUSKY
-  latitude: 41.342045
-  longitude: -83.417055
+  latitude: 41.342342
+  longitude: -83.417137
   compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: '04100010'
-- frs_registry_id: '110072232868'
-  name: ZELLER PROPERTY
-  npdes_id: OHGC10275
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '04100010'
-  huc8_name: Cedar-Portage
-  huc12: '041000100602'
-  county: null
-  latitude: 41.520833
-  longitude: -83.375833
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100010'
 - frs_registry_id: '110006373913'

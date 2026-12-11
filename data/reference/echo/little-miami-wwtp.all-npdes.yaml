@@ -2,12 +2,15 @@ meta:
   subject: Little Miami-watershed NPDES wastewater dischargers
   scope: all active CWA-permitted dischargers
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Little Miami River — 1 HUC-8 subbasin, subregion 0509 (Ohio River tributary,
     Scenic River)
   huc8s:
     05090202: Little Miami
   dedup_key: FRS RegistryID
-  count: 126
+  count: 137
   caveats:
   - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
   - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
@@ -34,8 +37,48 @@ facilities:
   county: HAMILTON COUNTY
   latitude: 39.16823
   longitude: -84.30149
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090202
+- frs_registry_id: '110072347509'
+  name: 8375 CAROLINES TRAIL
+  npdes_id: OHGV00168
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902021401
+  county: null
+  latitude: 39.24633
+  longitude: -84.33408
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
+- frs_registry_id: '110072346442'
+  name: 9550 SHAWNEE RUN
+  npdes_id: OHGV00157
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0008
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902021403
+  county: null
+  latitude: 39.17827
+  longitude: -84.30599
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110006699625'
@@ -174,7 +217,7 @@ facilities:
   county: GREENE
   latitude: 39.70285
   longitude: -84.02952
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
@@ -258,26 +301,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
-- frs_registry_id: '110006699475'
-  name: CAESAR CREEK FLEA MARKET
-  npdes_id: OH0072575
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIBUTARY OF LITTLE CREEK
-  huc8: 05090202
-  huc8_name: Little Miami
-  huc12: 050902020606
-  county: CLINTON
-  latitude: 39.48504
-  longitude: -83.95335
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090202
 - frs_registry_id: '110006223461'
   name: CAESARS LAKE MHP
   npdes_id: OH0131814
@@ -345,9 +368,9 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: FERRIS RUN
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902020801
@@ -359,7 +382,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110013794153'
-  name: CEDARVILLE WWTP
+  name: CEDARVILLE WATER RESOURCE RECLAMATION FACILITY
   npdes_id: OH0020010
   npdes_ids_secondary: []
   ownership: POTW
@@ -367,26 +390,26 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.56
   design_flow_missing: false
-  receiving_water: MASSIES CREEK
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902020203
   county: GREENE
   latitude: 39.74089
   longitude: -83.81349
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110043749726'
-  name: CINCINNATI NATURE CENTER - ROWE WOODS RECREATION
+  name: CINCINNATI NATURE CENTER - ROWE WOODS REC AREA
   npdes_id: OH0141208
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
+  design_flow_mgd: 0.0052
+  design_flow_missing: false
   receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
@@ -436,6 +459,26 @@ facilities:
   longitude: -84.24229
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090202
+- frs_registry_id: '110072347090'
+  name: CITY OF WILMINGTON RESERVOIRS
+  npdes_id: OHG8P0025
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902020604
+  county: null
+  latitude: 39.4104
+  longitude: -83.812294
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110000757057'
@@ -499,15 +542,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110069995560'
-  name: CLERMONT CO BOARD DEVELOPMENTAL DISABILITIES
+  name: CLERMONT COUNTY BOARD DEVELOPMENTAL DISABILITIES
   npdes_id: OH0147761
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: EAST FORK LITTLE MIAMI RIVER VIA UT, UT EAST FORK LMR
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902021204
@@ -639,15 +682,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110006344394'
-  name: EAST CLINTON HIGH SCHOOL
+  name: EAST CLINTON LOCAL SCHOOLS
   npdes_id: OH0123269
   npdes_ids_secondary: []
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: ANDERSON FORK
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902020301
@@ -698,27 +741,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
-- frs_registry_id: '110009423276'
-  name: ENTERPRISE REFINED PRODUCTS CO LLC - LEBANON TERMINAL
-  npdes_id: OH0122823
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: BULL RUN, BULL RUN TO CLEAR CREEK, TRIBUTARY TO 001, TRIBUTARY
-    TO 002, UNNAMED TRIB TO REEDERS RUN
-  huc8: 05090202
-  huc8_name: Little Miami
-  huc12: 050902020803
-  county: WARREN
-  latitude: 39.48044
-  longitude: -84.22627
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05090202
 - frs_registry_id: '110071253774'
   name: EVANS GRAVEL, INC.
   npdes_id: OH0150100
@@ -757,7 +779,7 @@ facilities:
   latitude: 39.14324
   longitude: -84.32842
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110011015150'
@@ -860,7 +882,7 @@ facilities:
   longitude: -84.01502
   compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
-  formal_enf_count: null
+  formal_enf_count: 1
   queried_huc8: 05090202
 - frs_registry_id: '110064671261'
   name: FUYAO GLASS AMERICA INC.
@@ -959,6 +981,26 @@ facilities:
   latitude: 39.322
   longitude: -83.68175
   compliance_status: Effluent - Non-monthly Average Limit
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090202
+- frs_registry_id: '110006699475'
+  name: HW FARREN LLC
+  npdes_id: OH0072575
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902020606
+  county: CLINTON
+  latitude: 39.48504
+  longitude: -83.95335
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
@@ -975,11 +1017,11 @@ facilities:
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902021305
-  county: null
+  county: CLERMONT COUNTY
   latitude: 39.158611
   longitude: -84.257222
   compliance_status: Effluent - Non-monthly Average Limit
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110009152790'
@@ -1003,7 +1045,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110028190918'
-  name: KEEBLER CO
+  name: KEEBLER COMPANY
   npdes_id: OH0105414
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -1011,8 +1053,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: UNAMED TRIB TO LITTLE MIAMI RIVER, UNNAMED TRIBUTARY TO LITTLE
-    MIAMI RIVER
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902021405
@@ -1057,8 +1098,8 @@ facilities:
   huc8_name: Little Miami
   huc12: 050902021405
   county: HAMILTON
-  latitude: 39.13594
-  longitude: -84.31525
+  latitude: 39.13612
+  longitude: -84.31561
   compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
@@ -1083,6 +1124,26 @@ facilities:
   informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090202
+- frs_registry_id: '110072349676'
+  name: LAKEVIEW APTS WWTP
+  npdes_id: OHGS00226
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902021202
+  county: null
+  latitude: 38.93451
+  longitude: -84.00908
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
 - frs_registry_id: '110033013824'
   name: LEBANON ACRES MHC
   npdes_id: OH0047139
@@ -1099,6 +1160,46 @@ facilities:
   county: WARREN
   latitude: 39.359074
   longitude: -84.192281
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
+- frs_registry_id: '110009423276'
+  name: LEBANON TERMINAL
+  npdes_id: OH0122823
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902020803
+  county: WARREN
+  latitude: 39.48044
+  longitude: -84.22627
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
+- frs_registry_id: '110072325047'
+  name: LINE A90 AND LINE A79 MAKE PIGGABLE - GREENE COUNTY
+  npdes_id: OHGH00862
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902020201
+  county: null
+  latitude: 39.764521
+  longitude: -83.730714
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1325,7 +1426,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110037614677'
-  name: MELVIN STONE COMPANY LLC
+  name: MELVIN STONE CO - WILMINGTON
   npdes_id: OH0105651
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -1336,7 +1437,7 @@ facilities:
   receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
-  huc12: 050902020301
+  huc12: 050902020602
   county: CLINTON
   latitude: 39.480917
   longitude: -83.711722
@@ -1421,7 +1522,7 @@ facilities:
   latitude: 39.08614
   longitude: -84.1828
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110006700374'
@@ -1440,8 +1541,8 @@ facilities:
   county: CLERMONT
   latitude: 39.168624
   longitude: -84.285432
-  compliance_status: null
-  informal_enf_count: 0
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110006345231'
@@ -1599,7 +1700,7 @@ facilities:
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902020801
-  county: null
+  county: WARREN COUNTY
   latitude: 39.391944
   longitude: -84.104444
   compliance_status: null
@@ -1623,7 +1724,7 @@ facilities:
   latitude: 39.425556
   longitude: -84.073889
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110006796020'
@@ -1640,8 +1741,8 @@ facilities:
   huc8_name: Little Miami
   huc12: 050902021305
   county: CLERMONT
-  latitude: 39.188831
-  longitude: -84.250471
+  latitude: 39.18806
+  longitude: -84.25069
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1679,7 +1780,7 @@ facilities:
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902021402
-  county: null
+  county: CLERMONT COUNTY
   latitude: 39.24617
   longitude: -84.29358
   compliance_status: null
@@ -1720,22 +1821,22 @@ facilities:
   huc8_name: Little Miami
   huc12: 050902020603
   county: CLINTON
-  latitude: 39.444031
-  longitude: -83.875177
+  latitude: 39.443611
+  longitude: -83.875278
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110069995515'
-  name: PLEASANT HILL MHP
+  name: PLEASANT HILL MOBILE HOME PARK
   npdes_id: OH0147745
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: WOLFPEN RUN
+  design_flow_mgd: 0.021
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902021305
@@ -1762,6 +1863,26 @@ facilities:
   county: HAMILTON
   latitude: 39.25019
   longitude: -84.29263
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
+- frs_registry_id: '110053053912'
+  name: R+L CARRIERS
+  npdes_id: PAC380388
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: null
+  county: CLINTON COUNTY
+  latitude: 39.52224
+  longitude: -83.83522
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1914,10 +2035,9 @@ facilities:
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIB EAST FORK LITTLE MIAMI RIVER, UNNAMED TRIBUTARY OF
-    EAST FORK LITTLE MIAMI RIVER
+  design_flow_mgd: 0.0125
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902021002
@@ -1929,7 +2049,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110009822530'
-  name: SPRING VALLEY WATERWORKS
+  name: SPRING VALLEY WATER WORKS
   npdes_id: OH0040754
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -1937,13 +2057,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: DITCH TO GLADY RUN, DITCH TO GLADYS RUN
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
-  huc12: 050902020504
+  huc12: 050902020503
   county: GREENE
-  latitude: 39.612462
-  longitude: -84.009608
+  latitude: 39.620483
+  longitude: -84.04099
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2004,7 +2124,7 @@ facilities:
   county: CLERMONT COUNTY
   latitude: 39.12036
   longitude: -84.17776
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05090202
@@ -2088,6 +2208,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
+- frs_registry_id: '110072347002'
+  name: THE CAMARGO CLUB
+  npdes_id: OHGS00222
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0075
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902021403
+  county: null
+  latitude: 39.18195
+  longitude: -84.335862
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
 - frs_registry_id: '110070601008'
   name: THE JESUIT SPIRITUAL CENTER AT MILFORD
   npdes_id: OH0148091
@@ -2121,10 +2261,10 @@ facilities:
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902020501
-  county: null
+  county: GREENE COUNTY
   latitude: 39.629506
   longitude: -84.073416
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
@@ -2168,6 +2308,27 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
+- frs_registry_id: '110006344688'
+  name: US DOA WILLIAM H HARSHA LAKE
+  npdes_id: OHGT00128
+  npdes_ids_secondary:
+  - OH0023761
+  ownership: Federal
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902021103
+  county: CLERMONT
+  latitude: 39.02004
+  longitude: -84.16365
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
 - frs_registry_id: '110015647004'
   name: USEPA EXPERIMENTAL STREAM FAC
   npdes_id: OH0096300
@@ -2184,6 +2345,26 @@ facilities:
   county: CLERMONT
   latitude: 39.14824
   longitude: -84.25708
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
+- frs_registry_id: '110072351778'
+  name: VILLAGE OF BLANCHESTER
+  npdes_id: OHG8P0028
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902020702
+  county: null
+  latitude: 39.291592
+  longitude: -83.978996
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2248,6 +2429,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
+- frs_registry_id: '110006699983'
+  name: VILLAGE OF YELLOW SPRINGS WWTP
+  npdes_id: OH0028215
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.6
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902020104
+  county: GREENE
+  latitude: 39.790552
+  longitude: -83.880306
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
 - frs_registry_id: '110015641377'
   name: WARDS CORNER REGIONAL WWTP
   npdes_id: OH0133914
@@ -2264,6 +2465,26 @@ facilities:
   county: CLERMONT
   latitude: 39.2176
   longitude: -84.28708
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
+- frs_registry_id: '110072323617'
+  name: 'WAWA #7230'
+  npdes_id: OHGU01069
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902021403
+  county: null
+  latitude: 39.20354
+  longitude: -84.2218
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2345,7 +2566,7 @@ facilities:
   latitude: 39.29316
   longitude: -84.26203
   compliance_status: Compliance/Permit Schedule - Violations
-  informal_enf_count: 3
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110006699386'
@@ -2391,7 +2612,8 @@ facilities:
 - frs_registry_id: '110024560250'
   name: WILMINGTON WTP
   npdes_id: OH0041891
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHG8P0030
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -2497,7 +2719,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: MASSIE CREEK
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902020203
@@ -2517,7 +2739,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: UNNAMED TRIBUTARY OF THE LITTLE MIAMI RIVER
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902020104
@@ -2528,22 +2750,22 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
-- frs_registry_id: '110006699983'
-  name: YELLOW SPRINGS WWTP
-  npdes_id: OH0028215
+- frs_registry_id: '110072327668'
+  name: Z50E PARK HILLS
+  npdes_id: OHGH00786
   npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.6
-  design_flow_missing: false
-  receiving_water: LITTLE MIAMI RIVER, YELLOW SPRINGS CR
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
-  huc12: 050902020104
-  county: GREENE
-  latitude: 39.790552
-  longitude: -83.880306
+  huc12: 050902020205
+  county: null
+  latitude: 39.782222
+  longitude: -84.010556
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null

@@ -2,12 +2,15 @@ meta:
   subject: Sandusky-basin NPDES wastewater dischargers
   scope: all active CWA-permitted dischargers
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Sandusky River — 1 HUC-8 subbasin (04100011 Sandusky), subregion 0410
     (Western Lake Erie, direct to the lake rather than through the Maumee)
   huc8s:
     '04100011': Sandusky
   dedup_key: FRS RegistryID
-  count: 124
+  count: 147
   caveats:
   - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
   - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
@@ -28,6 +31,26 @@ meta:
     upstream nor downstream of a Maumee or Portage one and must never borrow either
     basin's denominator.
 facilities:
+- frs_registry_id: '110072301521'
+  name: '7-ELEVEN STORE #36176'
+  npdes_id: OHGU01064
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110401'
+  county: null
+  latitude: 40.78775
+  longitude: -82.73609
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110064255568'
   name: ADAMS ACRES SUBDIV
   npdes_id: OH0079049
@@ -42,8 +65,8 @@ facilities:
   huc8_name: Sandusky
   huc12: '041000111301'
   county: SANDUSKY
-  latitude: 41.33431
-  longitude: -83.20567
+  latitude: 41.3343
+  longitude: -83.20543
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -88,6 +111,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110072350107'
+  name: ATTICA RESERVOIR 1 & 2
+  npdes_id: OHG8P0034
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: 041000110805
+  county: null
+  latitude: 41.060833
+  longitude: -82.88928
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110040036118'
   name: ATTICA STP
   npdes_id: OH0023957
@@ -124,8 +167,28 @@ facilities:
   county: SENECA
   latitude: 41.05896
   longitude: -82.89015
-  compliance_status: Failure to Report DMR - Not Received
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110072351891'
+  name: AUBURN LAKE PARK LLC
+  npdes_id: OHGS00208
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: 041000110802
+  county: null
+  latitude: 40.96049
+  longitude: -82.84362
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110042324972'
@@ -148,10 +211,31 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110072347077'
+  name: BEAVER CREEK RESERVOIR
+  npdes_id: OHG8P0083
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000111203'
+  county: null
+  latitude: 41.242234
+  longitude: -83.015016
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110006203848'
   name: BELLEVUE WTP
   npdes_id: OH0057827
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHG8P0073
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -166,26 +250,6 @@ facilities:
   longitude: -82.8281
   compliance_status: null
   informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100011'
-- frs_registry_id: '110008604910'
-  name: BETTSVILLE WWTP
-  npdes_id: OH0058211
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.175
-  design_flow_missing: false
-  receiving_water: ANOTHER NPDES, VARIOUS, WOLF CREEK
-  huc8: '04100011'
-  huc8_name: Sandusky
-  huc12: '041000111004'
-  county: SENECA
-  latitude: 41.24182
-  longitude: -83.23543
-  compliance_status: null
-  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110009823236'
@@ -268,6 +332,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110072345827'
+  name: BUCYRUS RESERVOIRS (RILEY & OUTHWAIT)
+  npdes_id: OHG8P0065
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110403'
+  county: null
+  latitude: 40.8297
+  longitude: -82.9333
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110064503274'
   name: BUCYRUS WATER TREATMENT PLANT (#2)
   npdes_id: OH0146480
@@ -286,26 +370,6 @@ facilities:
   longitude: -82.94018
   compliance_status: null
   informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100011'
-- frs_registry_id: '110004722578'
-  name: BUCYRUS WWTP
-  npdes_id: OH0052922
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 3.4
-  design_flow_missing: false
-  receiving_water: SANDUSKY RIVER
-  huc8: '04100011'
-  huc8_name: Sandusky
-  huc12: '041000110405'
-  county: CRAWFORD
-  latitude: 40.79738
-  longitude: -82.99308
-  compliance_status: null
-  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110006699876'
@@ -508,6 +572,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: 1
   queried_huc8: '04100011'
+- frs_registry_id: '110004722578'
+  name: CITY OF BUCYRUS WWTP
+  npdes_id: OH0052922
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 3.4
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110403'
+  county: CRAWFORD
+  latitude: 40.79738
+  longitude: -82.99308
+  compliance_status: null
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110002321087'
   name: CITY OF SANDUSKY WPC
   npdes_id: OH0027332
@@ -524,6 +608,26 @@ facilities:
   county: ERIE
   latitude: 41.45134
   longitude: -82.725
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110072351542'
+  name: CITY OF UPPER SANDUSKY
+  npdes_id: OHG8P0009
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110702'
+  county: null
+  latitude: 40.824661
+  longitude: -83.26865
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -608,6 +712,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110072345460'
+  name: COLONEL CRAWFORD HIGH SCHOOL
+  npdes_id: OHGS00290
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.02
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110403'
+  county: null
+  latitude: 40.789167
+  longitude: -82.854444
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110046293578'
   name: CONSUMERS PETROLEUM - SANDUSKY BULK PLANT
   npdes_id: OH0122670
@@ -668,6 +792,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110072349687'
+  name: CRANBERRY HILL GOLF COURSE
+  npdes_id: OHGS00114
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: 041000110802
+  county: null
+  latitude: 40.96042
+  longitude: -82.82726
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110009673790'
   name: CRAWFORD COUNTY LANDFILL
   npdes_id: OH0102679
@@ -686,6 +830,26 @@ facilities:
   longitude: -82.867333
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110072316017'
+  name: CRESTLINE VILLAGE WTP
+  npdes_id: OHGW00015
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110401'
+  county: null
+  latitude: 40.786944
+  longitude: -82.656944
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110071710361'
@@ -726,6 +890,27 @@ facilities:
   longitude: -82.82242
   compliance_status: null
   informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110070825631'
+  name: DOLLAR GENERAL - SOUTHINGTON TWP
+  npdes_id: OH0150428
+  npdes_ids_secondary:
+  - OH0149578
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041100040101'
+  county: TRUMBULL COUNTY
+  latitude: 41.406944
+  longitude: -83.069167
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110006328367'
@@ -802,10 +987,10 @@ facilities:
   huc8: '04100011'
   huc8_name: Sandusky
   huc12: '041000110203'
-  county: null
+  county: SENECA COUNTY
   latitude: 41.23595
   longitude: -82.85955
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
@@ -885,6 +1070,46 @@ facilities:
   county: SANDUSKY
   latitude: 41.358483
   longitude: -83.104321
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110072350313'
+  name: FREMONT WATER SUPPLY RESERVOIR
+  npdes_id: OHG8P0049
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000111302'
+  county: null
+  latitude: 41.3273
+  longitude: -83.157
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110072348365'
+  name: G & L OIL COMPANY INC.
+  npdes_id: OHGB00017
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000111103'
+  county: null
+  latitude: 41.11
+  longitude: -83.198889
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1025,8 +1250,28 @@ facilities:
   county: SANDUSKY
   latitude: 41.333611
   longitude: -83.287222
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110006209664'
+  name: HICKORY GROVE LAKE CAMPGROUND
+  npdes_id: OHGS00011
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '050600010406'
+  county: MARION
+  latitude: 40.60067
+  longitude: -83.23652
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110009009713'
@@ -1229,6 +1474,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110072349941'
+  name: LAKE ERIE COASTAL MARSHES
+  npdes_id: OHG8P0069
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000111405'
+  county: null
+  latitude: 41.468972
+  longitude: -83.002053
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110006217058'
   name: LAKOTA LOCAL SCHOOLS (LAKOTA BOARD OF EDUCATION)
   npdes_id: OH0141879
@@ -1263,8 +1528,8 @@ facilities:
   huc8_name: Sandusky
   huc12: '041000111202'
   county: SANDUSKY
-  latitude: 41.21977
-  longitude: -83.02417
+  latitude: 41.22323
+  longitude: -83.02416
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1322,7 +1587,7 @@ facilities:
   huc8: '04100011'
   huc8_name: Sandusky
   huc12: '041000110603'
-  county: null
+  county: WYANDOT COUNTY
   latitude: 40.823113
   longitude: -83.337667
   compliance_status: null
@@ -1366,7 +1631,7 @@ facilities:
   latitude: 40.987704
   longitude: -83.17043
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110000383013'
@@ -1525,7 +1790,7 @@ facilities:
   county: CRAWFORD
   latitude: 40.9742
   longitude: -82.8757
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100011'
@@ -1569,6 +1834,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110072348933'
+  name: NORTHSIDE MOBILE HOME PARK
+  npdes_id: OHGS00116
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '050400020403'
+  county: null
+  latitude: 40.839871
+  longitude: -82.720266
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110038111272'
   name: NORTHWEST OHIO CHRISTIAN YOUTH CAMP
   npdes_id: OH0141747
@@ -1605,8 +1890,8 @@ facilities:
   county: SENECA
   latitude: 41.1482
   longitude: -83.40174
-  compliance_status: null
-  informal_enf_count: 0
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110009153174'
@@ -1758,13 +2043,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: UNNAMED TRIBUTARY TO MUSKELLUNGE CREEK, UT TO MUSKELLUNGE CREEK
+  receiving_water: null
   huc8: '04100011'
   huc8_name: Sandusky
   huc12: '041000111301'
   county: SANDUSKY
-  latitude: 41.345742
-  longitude: -83.15019
+  latitude: 41.34645
+  longitude: -83.14622
   compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
@@ -1785,9 +2070,29 @@ facilities:
   county: WYANDOT
   latitude: 40.904457
   longitude: -83.337811
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: 1
+  queried_huc8: '04100011'
+- frs_registry_id: '110072345691'
+  name: RACCOON CREEK UPGROUND RESERVOIR
+  npdes_id: OHG8P0068
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110204'
+  county: null
+  latitude: 41.29284
+  longitude: -82.97497
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110064265833'
   name: RANCHWOOD COMMUNITY
@@ -1909,6 +2214,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110072314534'
+  name: ROUTE 53 SERVICE LLC
+  npdes_id: OHGU00916
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: 041000110904
+  county: SENECA COUNTY
+  latitude: 40.994167
+  longitude: -83.257222
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110041946080'
   name: SANDY SHORES NO. 2
   npdes_id: OH0141691
@@ -2025,7 +2350,7 @@ facilities:
   county: WYANDOT
   latitude: 40.95268
   longitude: -83.17493
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
@@ -2145,7 +2470,7 @@ facilities:
   county: SANDUSKY COUNTY
   latitude: 41.25591
   longitude: -83.01195
-  compliance_status: Failure to Report DMR - Not Received
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
@@ -2182,7 +2507,7 @@ facilities:
   huc8: '04100011'
   huc8_name: Sandusky
   huc12: '041000111105'
-  county: null
+  county: SENECA COUNTY
   latitude: 41.140695
   longitude: -83.170047
   compliance_status: null
@@ -2203,8 +2528,8 @@ facilities:
   huc8_name: Sandusky
   huc12: '041000111103'
   county: SENECA
-  latitude: 41.136944
-  longitude: -83.164722
+  latitude: 41.13612
+  longitude: -83.16372
   compliance_status: null
   informal_enf_count: 2
   formal_enf_count: null
@@ -2246,6 +2571,107 @@ facilities:
   latitude: 40.688184
   longitude: -83.36218
   compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110072347571'
+  name: UPPER SANDUSKY RESERVOIR 1 & 2
+  npdes_id: OHG8P0103
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110702'
+  county: null
+  latitude: 40.818292
+  longitude: -83.258958
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110072345674'
+  name: UPPER SANDUSKY RESERVOIR 1 & 2
+  npdes_id: OHG8P0102
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110702'
+  county: null
+  latitude: 40.818292
+  longitude: -83.258958
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110072351544'
+  name: UPPER SANDUSKY RESERVOIR 1 & 2
+  npdes_id: OHG8P0101
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110702'
+  county: null
+  latitude: 40.818292
+  longitude: -83.258958
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110072348868'
+  name: UPPER SANDUSKY RESERVOIR 1 & 2
+  npdes_id: OHG8P0053
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110702'
+  county: null
+  latitude: 40.818292
+  longitude: -83.258958
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
+- frs_registry_id: '110002320952'
+  name: UPPER SANDUSKY WATER TREATMENT PLANT
+  npdes_id: OHG8P0095
+  npdes_ids_secondary:
+  - OH0031534
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110702'
+  county: WYANDOT
+  latitude: 40.82828
+  longitude: -83.28296
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
@@ -2304,7 +2730,7 @@ facilities:
   huc12: '041000110201'
   county: ERIE
   latitude: 41.4446
-  longitude: -82.75139
+  longitude: -82.7514
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2329,6 +2755,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110008604910'
+  name: VILLAGE OF BETTSVILLE WWTP
+  npdes_id: OH0058211
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.175
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000111004'
+  county: SENECA
+  latitude: 41.24182
+  longitude: -83.23543
+  compliance_status: null
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110006258655'
   name: VILLAGE OF CAREY
   npdes_id: OH0020206
@@ -2345,7 +2791,7 @@ facilities:
   county: WYANDOT
   latitude: 40.94674
   longitude: -83.37024
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
@@ -2464,7 +2910,7 @@ facilities:
   huc12: '041000111001'
   county: SENECA
   latitude: 41.1236
-  longitude: -83.18841
+  longitude: -83.18843
   compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
@@ -2489,16 +2935,36 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110072350055'
+  name: WINOUS POINT MARSH
+  npdes_id: OHG8P0138
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000111405'
+  county: null
+  latitude: 41.471406
+  longitude: -83.002363
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110006341896'
-  name: WYNFORD HS & ELEM SCH
+  name: WYNFORD LOCAL SCHOOL DISTRICT
   npdes_id: OH0126667
   npdes_ids_secondary: []
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: GRASS RUN
+  design_flow_mgd: 0.025
+  design_flow_missing: false
+  receiving_water: null
   huc8: '04100011'
   huc8_name: Sandusky
   huc12: '041000110404'

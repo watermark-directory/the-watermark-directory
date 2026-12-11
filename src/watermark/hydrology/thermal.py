@@ -532,6 +532,9 @@ class CorridorPermit(NamedTuple):
     citation: str
 
 
+_INDIVIDUAL_PERMIT = "NPDES Individual Permit"
+
+
 def _corridor_permits(settings: Settings) -> list[CorridorPermit]:
     """Every NPDES permit on the active site's receiving reach, from the committed ECHO inventory.
 
@@ -561,6 +564,15 @@ def _corridor_permits(settings: Settings) -> list[CorridorPermit]:
         cited = row.get("receiving_water")
         if cited and _normalize(str(cited)) != _normalize(receiving):
             continue  # ECHO cites a different water body — not this reach
+        if not cited and str(row.get("permit_type") or "").strip() != _INDIVIDUAL_PERMIT:
+            # The coordinate box is an inference, and it is only drawn for an individual permit.
+            # A general-permit coverage (hydrostatic test water, pesticide application,
+            # construction stormwater, ...) that names no water is not assumed onto the reach:
+            # since late 2026 ECHO lists such coverages under FRS IDs of their own, and the box
+            # would otherwise seat a refinery or a WWTP a second time beside the individual
+            # permit that already screens it (#2243). A coverage ECHO cites to the reach is
+            # still admitted above, on ECHO's word rather than ours.
+            continue
         source: SourceKind = "connector" if cited else "assumption"
         citation = (
             f"EPA ECHO {npdes} — {cited}"

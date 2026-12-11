@@ -2,6 +2,9 @@ meta:
   subject: Muskingum-basin NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Muskingum River — 6 HUC-8 subbasins, subregion 0504 (Ohio River tributary;
     the largest river basin lying wholly within Ohio)
   huc8s:
@@ -183,26 +186,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
-- frs_registry_id: '110006660586'
-  name: CHIPPEWA LAKE SD NO 700
-  npdes_id: OH0026395
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.874
-  design_flow_missing: false
-  receiving_water: BUCK CREEK, UNNAMED TRIB OF CHIPPEWA CREEK
-  huc8: '05040001'
-  huc8_name: Tuscarawas
-  huc12: '050400010202'
-  county: MEDINA
-  latitude: 41.051129
-  longitude: -81.895872
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05040001'
 - frs_registry_id: '110064643998'
   name: CITY OF CANTON WATER RECLAMATION FACILITY
   npdes_id: OH0024350
@@ -243,6 +226,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110006261115'
+  name: CITY OF RITTMAN WPCF
+  npdes_id: OH0102857
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 1.6
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010204'
+  county: WAYNE
+  latitude: 40.97173
+  longitude: -81.76346
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006273923'
   name: COUNTRY LAWN CTR FOR REHAB NURSING HOME
   npdes_id: OH0129461
@@ -279,7 +282,7 @@ facilities:
   county: WAYNE
   latitude: 40.799118
   longitude: -81.690575
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -341,7 +344,7 @@ facilities:
   longitude: -81.68081
   compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 4
-  formal_enf_count: null
+  formal_enf_count: 1
   queried_huc8: '05040001'
 - frs_registry_id: '110009635430'
   name: FORMER TRUMP RD SCHOOL
@@ -360,7 +363,7 @@ facilities:
   latitude: 40.79668
   longitude: -81.31976
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006273479'
@@ -477,14 +480,14 @@ facilities:
   huc8_name: Tuscarawas
   huc12: 050400010903
   county: WAYNE
-  latitude: 40.734444
-  longitude: -81.726389
+  latitude: 40.744083
+  longitude: -81.726667
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110064334046'
-  name: LAKE HARMONY SUBDIV
+  name: LAKE HARMONY SUBDIVISION
   npdes_id: OH0083933
   npdes_ids_secondary: []
   ownership: POTW
@@ -492,13 +495,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.036
   design_flow_missing: false
-  receiving_water: SUGAR CREEK
+  receiving_water: null
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: 050400010904
   county: WAYNE
-  latitude: 40.79355
-  longitude: -81.73478
+  latitude: 40.79293
+  longitude: -81.73625
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -560,7 +563,7 @@ facilities:
   latitude: 40.68723
   longitude: -81.19042
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: 1
   queried_huc8: '05040001'
 - frs_registry_id: '110006223817'
@@ -580,7 +583,7 @@ facilities:
   latitude: 40.90496
   longitude: -81.73389
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: 1
   queried_huc8: '05040001'
 - frs_registry_id: '110000735223'
@@ -637,10 +640,30 @@ facilities:
   huc8_name: Tuscarawas
   huc12: '050400011503'
   county: HARRISON
-  latitude: 40.320034
-  longitude: -81.191548
+  latitude: 40.31787
+  longitude: -81.18735
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110006660586'
+  name: MEDINA COUNTY CHIPPEWA LAKE SEWER DISTRICT 700
+  npdes_id: OH0026395
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 1.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010202'
+  county: MEDINA
+  latitude: 41.051129
+  longitude: -81.895872
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006700070'
@@ -779,7 +802,7 @@ facilities:
   county: TUSCARAWAS
   latitude: 40.47632
   longitude: -81.42522
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -801,26 +824,6 @@ facilities:
   longitude: -81.626859
   compliance_status: null
   informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05040001'
-- frs_registry_id: '110006261115'
-  name: RITTMAN WWTP
-  npdes_id: OH0102857
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 1.6
-  design_flow_missing: false
-  receiving_water: RIVER STYX
-  huc8: '05040001'
-  huc8_name: Tuscarawas
-  huc12: '050400010204'
-  county: WAYNE
-  latitude: 40.97173
-  longitude: -81.76346
-  compliance_status: Compliance/Permit Schedule - Violations
-  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110011016827'
@@ -859,7 +862,7 @@ facilities:
   county: MEDINA
   latitude: 41.0043
   longitude: -81.86294
-  compliance_status: null
+  compliance_status: Effluent - Non-monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -1004,7 +1007,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110009822004'
-  name: UPPER TUSCARAWAS WWTP NO 36
+  name: 'UPPER TUSCARAWAS WWTP #36'
   npdes_id: OH0064017
   npdes_ids_secondary: []
   ownership: POTW
@@ -1012,7 +1015,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 4.0
   design_flow_missing: false
-  receiving_water: TUSCARAWAS RIVER, TUSCARAWAS RV
+  receiving_water: null
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400010101'
@@ -1040,7 +1043,7 @@ facilities:
   latitude: 40.4293
   longitude: -81.18934
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006700294'
@@ -1277,10 +1280,10 @@ facilities:
   huc8_name: Mohican
   huc12: '050400020601'
   county: ASHLAND
-  latitude: 40.8765
-  longitude: -82.2805
+  latitude: 40.88016
+  longitude: -82.27869
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110008587029'
@@ -1290,18 +1293,18 @@ facilities:
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: PLEASANT HILL LAKE
+  design_flow_mgd: 0.009
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05040002'
   huc8_name: Mohican
   huc12: '050400020405'
   county: ASHLAND
-  latitude: 40.63514
-  longitude: -82.33288
-  compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 2
-  formal_enf_count: null
+  latitude: 40.634122
+  longitude: -82.33391
+  compliance_status: null
+  informal_enf_count: 3
+  formal_enf_count: 1
   queried_huc8: '05040002'
 - frs_registry_id: '110000553400'
   name: CITY OF MANSFIELD WWTP
@@ -1320,7 +1323,7 @@ facilities:
   latitude: 40.74801
   longitude: -82.48436
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: 1
   queried_huc8: '05040002'
 - frs_registry_id: '110006368144'
@@ -1359,14 +1362,15 @@ facilities:
   county: ASHLAND
   latitude: 40.85733
   longitude: -82.25008
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110004667236'
   name: GB FABRICATION CO
   npdes_id: OH0126624
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGS00297
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -1479,7 +1483,7 @@ facilities:
   county: RICHLAND COUNTY
   latitude: 40.876457
   longitude: -82.296045
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
@@ -1519,7 +1523,7 @@ facilities:
   county: RICHLAND
   latitude: 40.593573
   longitude: -82.422506
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
@@ -1560,7 +1564,7 @@ facilities:
   latitude: 40.636515
   longitude: -82.235039
   compliance_status: null
-  informal_enf_count: 3
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110008596796'
@@ -1620,7 +1624,7 @@ facilities:
   latitude: 40.75546
   longitude: -81.84806
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
 - frs_registry_id: '110006203777'
@@ -1832,13 +1836,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.095
   design_flow_missing: false
-  receiving_water: SALT CREEK
+  receiving_water: null
   huc8: '05040003'
   huc8_name: Walhonding
   huc12: '050400030606'
   county: HOLMES
-  latitude: 40.63501
-  longitude: -81.92466
+  latitude: 40.63541
+  longitude: -81.92488
   compliance_status: null
   informal_enf_count: 2
   formal_enf_count: null
@@ -1957,8 +1961,8 @@ facilities:
   huc8_name: Walhonding
   huc12: '050400030603'
   county: WAYNE
-  latitude: 40.684063
-  longitude: -82.017192
+  latitude: 40.68451
+  longitude: -82.01447
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2201,7 +2205,7 @@ facilities:
   latitude: 39.88744
   longitude: -82.31526
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 2
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: '05040004'
 - frs_registry_id: '110008598268'
@@ -2298,8 +2302,8 @@ facilities:
   huc8_name: Muskingum
   huc12: '050400040602'
   county: MUSKINGUM
-  latitude: 39.97679
-  longitude: -81.85842
+  latitude: 39.97337
+  longitude: -81.86016
   compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
@@ -2341,7 +2345,7 @@ facilities:
   latitude: 39.7884
   longitude: -82.0793
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040004'
 - frs_registry_id: '110008611733'
@@ -2438,8 +2442,8 @@ facilities:
   huc8_name: Muskingum
   huc12: 050400040802
   county: MUSKINGUM
-  latitude: 39.912776
-  longitude: -82.004166
+  latitude: 39.91311
+  longitude: -82.0051
   compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
   formal_enf_count: null
@@ -2560,8 +2564,8 @@ facilities:
   county: GUERNSEY
   latitude: 39.90859
   longitude: -81.53619
-  compliance_status: null
-  informal_enf_count: 1
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
 - frs_registry_id: '110009605016'
@@ -2741,7 +2745,7 @@ facilities:
   county: LICKING
   latitude: 39.9311
   longitude: -82.48694
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
@@ -2822,7 +2826,7 @@ facilities:
   latitude: 40.11729
   longitude: -82.285
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
 - frs_registry_id: '110001123720'
@@ -3001,7 +3005,7 @@ facilities:
   county: LICKING
   latitude: 39.98462
   longitude: -82.486969
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040006'

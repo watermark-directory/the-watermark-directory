@@ -2,6 +2,9 @@ meta:
   subject: Cuyahoga-basin NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Cuyahoga River — 1 HUC-8 subbasin (04110002 Cuyahoga), subregion 0411
     (Southern Lake Erie, direct to the lake)
   huc8s:
@@ -83,7 +86,7 @@ facilities:
   latitude: 41.38324
   longitude: -81.21013
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04110002'
 - frs_registry_id: '110000735517'
@@ -441,8 +444,8 @@ facilities:
   huc8_name: Cuyahoga
   huc12: '041100020604'
   county: CUYAHOGA
-  latitude: 41.42318
-  longitude: -81.65323
+  latitude: 41.39919
+  longitude: -81.62666
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: 1
@@ -544,7 +547,7 @@ facilities:
   latitude: 41.24884
   longitude: -81.38321
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04110002'
 - frs_registry_id: '110008608024'

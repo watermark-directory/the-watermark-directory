@@ -1,44 +1,47 @@
 meta:
   subject: Maumee-watershed NPDES inventory — per-HUC counts
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Maumee River — 7 HUC-8 subbasins, subregion 0410 (Western Lake Erie)
 huc_counts:
 - huc8: '04100003'
   name: St. Joseph
-  reported_count: 381
-  rows_pulled: 381
+  reported_count: 364
+  rows_pulled: 364
   potw_rows_pulled: 19
 - huc8: '04100004'
   name: St. Marys
-  reported_count: 314
-  rows_pulled: 314
+  reported_count: 290
+  rows_pulled: 290
   potw_rows_pulled: 14
 - huc8: '04100005'
   name: Upper Maumee
-  reported_count: 185
-  rows_pulled: 185
+  reported_count: 176
+  rows_pulled: 176
   potw_rows_pulled: 8
 - huc8: '04100006'
   name: Tiffin
-  reported_count: 71
-  rows_pulled: 71
+  reported_count: 52
+  rows_pulled: 52
   potw_rows_pulled: 19
 - huc8: '04100007'
   name: Auglaize
-  reported_count: 213
-  rows_pulled: 213
+  reported_count: 131
+  rows_pulled: 131
   potw_rows_pulled: 35
 - huc8: 04100008
   name: Blanchard
-  reported_count: 97
-  rows_pulled: 97
+  reported_count: 43
+  rows_pulled: 43
   potw_rows_pulled: 14
 - huc8: 04100009
   name: Lower Maumee
-  reported_count: 401
-  rows_pulled: 401
+  reported_count: 98
+  rows_pulled: 98
   potw_rows_pulled: 21
 totals:
-  raw: 1662
-  deduped: 1579
+  raw: 1154
+  deduped: 1077
   potw: 130

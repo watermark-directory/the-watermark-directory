@@ -2,6 +2,9 @@ meta:
   subject: Ohio Brush Creek-basin NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Ohio Brush Creek — 1 HUC-8 subbasin (05090201 Ohio Brush-Whiteoak), subregion
     0509 (direct to the Ohio River)
   huc8s:
@@ -84,28 +87,28 @@ facilities:
   latitude: 38.59991
   longitude: -83.27849
   compliance_status: null
-  informal_enf_count: 4
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110013680837'
-  name: EASTERN REGIONAL STP
-  npdes_id: KYL105031
+  name: EASTERN REGIONAL STP- EASTERN REGIONAL
+  npdes_id: KY0105031
   npdes_ids_secondary:
-  - KY0105031
+  - KYL105031
   ownership: POTW
   facility_type: POTW
-  permit_type: Associated Permit Record
+  permit_type: NPDES Individual Permit
   design_flow_mgd: 4.0
   design_flow_missing: false
-  receiving_water: null
+  receiving_water: BRUSH CREEK, BRUSH CRK
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
-  huc12: '051001011305'
+  huc12: 050902011205
   county: CAMPBELL
   latitude: 38.94797
   longitude: -84.37049
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110006345268'
@@ -185,7 +188,7 @@ facilities:
   latitude: 38.55608
   longitude: -83.57661
   compliance_status: null
-  informal_enf_count: 4
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110008645332'
@@ -218,13 +221,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 3.4
   design_flow_missing: false
-  receiving_water: OHIO RIVER
+  receiving_water: LIMESTONE CREEK, OHIO RIVER
   huc8: 05090201
   huc8_name: Ohio Brush-Whiteoak
-  huc12: 050902010605
+  huc12: '051001010704'
   county: MASON
-  latitude: 38.68653
-  longitude: -83.78868
+  latitude: 38.687222
+  longitude: -83.786667
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -245,7 +248,7 @@ facilities:
   county: CLERMONT
   latitude: 38.858242
   longitude: -84.231525
-  compliance_status: null
+  compliance_status: Effluent - Non-monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
@@ -265,7 +268,7 @@ facilities:
   county: CLERMONT
   latitude: 38.960784
   longitude: -84.288645
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090201
@@ -328,7 +331,7 @@ facilities:
   latitude: 38.74046
   longitude: -83.842885
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 4
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110011016836'
@@ -347,7 +350,7 @@ facilities:
   county: BROWN
   latitude: 38.8723
   longitude: -83.7832
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090201
@@ -388,7 +391,7 @@ facilities:
   latitude: 38.608333
   longitude: -83.321389
   compliance_status: null
-  informal_enf_count: 8
+  informal_enf_count: 7
   formal_enf_count: null
   queried_huc8: 05090201
 - frs_registry_id: '110009822996'

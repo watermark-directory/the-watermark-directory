@@ -2,6 +2,9 @@ meta:
   subject: Mahoning-basin NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Mahoning River — 1 HUC-8 subbasin (05030103 Mahoning), subregion 0503
     (Upper Ohio, reaching the Ohio through the Beaver River in Pennsylvania)
   huc8s:
@@ -29,7 +32,8 @@ facilities:
 - frs_registry_id: '110000579348'
   name: ALLIANCE WWTP
   npdes_id: OH0023868
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHG8P0058
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -143,7 +147,7 @@ facilities:
   latitude: 41.26267
   longitude: -81.14835
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
 - frs_registry_id: '110002464226'
@@ -375,8 +379,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 4.0
   design_flow_missing: false
-  receiving_water: DOWNSTREAM OF WPCF, INFLUENT TO WWTP, INTERNAL BYPASS, LANDFILL,
-    MEANDER CREEK, OTHER NPDES PERMITTEE, UPSTREAM OF WPCF
+  receiving_water: null
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: '050301030703'

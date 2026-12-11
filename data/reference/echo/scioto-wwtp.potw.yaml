@@ -2,6 +2,9 @@ meta:
   subject: Scioto-watershed NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Scioto River — 3 HUC-8 subbasins, subregion 0506 (Ohio River tributary)
   huc8s:
     '05060001': Upper Scioto
@@ -177,68 +180,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110008611644'
-  name: CARDINGTON WWTP
-  npdes_id: OH0023361
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.5
-  design_flow_missing: false
-  receiving_water: WHETSTONE, WHETSTONE CREEK
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: 050600010902
-  county: MORROW
-  latitude: 40.503701
-  longitude: -82.899618
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060001'
-- frs_registry_id: '110000551251'
-  name: CITY OF COLUMBUS
-  npdes_id: OHL024741
-  npdes_ids_secondary:
-  - OH0024741
-  ownership: POTW
-  facility_type: POTW
-  permit_type: Associated Permit Record
-  design_flow_mgd: 114.0
-  design_flow_missing: false
-  receiving_water: null
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: '050600011603'
-  county: FRANKLIN
-  latitude: 39.81624
-  longitude: -82.99851
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060001'
-- frs_registry_id: '110000545456'
-  name: CITY OF COLUMBUS
-  npdes_id: OHL024732
-  npdes_ids_secondary:
-  - OH0024732
-  ownership: POTW
-  facility_type: POTW
-  permit_type: Associated Permit Record
-  design_flow_mgd: 68.0
-  design_flow_missing: false
-  receiving_water: null
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: '050600012302'
-  county: FRANKLIN
-  latitude: 39.91231
-  longitude: -83.01811
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060001'
 - frs_registry_id: '110071710570'
   name: CITY OF KENTON WWTP
   npdes_id: OH0025925
@@ -313,8 +254,8 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600011204'
   county: FRANKLIN
-  latitude: 40.05617
-  longitude: -83.15835
+  latitude: 40.059419
+  longitude: -83.160716
   compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 1
   formal_enf_count: null
@@ -473,8 +414,8 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600010401'
   county: HARDIN
-  latitude: 40.63607
-  longitude: -83.57222
+  latitude: 40.638056
+  longitude: -83.571389
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -500,7 +441,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110011017194'
-  name: FOUNTAIN PLACE WWTP SD 5A
+  name: FOUNTAIN PLACE WWTP
   npdes_id: OH0036773
   npdes_ids_secondary: []
   ownership: POTW
@@ -508,7 +449,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.1
   design_flow_missing: false
-  receiving_water: QU QUA CREEK
+  receiving_water: null
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011004'
@@ -700,6 +641,27 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110000545456'
+  name: JACKSON PIKE WATER RESOURCE RECOVERY FACILITY
+  npdes_id: OH0024732
+  npdes_ids_secondary:
+  - OHL024732
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 68.0
+  design_flow_missing: false
+  receiving_water: SCIOTO RIVER
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012302'
+  county: FRANKLIN
+  latitude: 39.91231
+  longitude: -83.01811
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110009649238'
   name: JONATHAN ALDER JUNIOR HIGH SCHOOL
   npdes_id: OH0130834
@@ -776,7 +738,7 @@ facilities:
   county: MORROW
   latitude: 40.40188
   longitude: -82.80387
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -917,7 +879,7 @@ facilities:
   latitude: 40.554634
   longitude: -83.523437
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110006347471'
@@ -936,7 +898,7 @@ facilities:
   county: CHAMPAIGN
   latitude: 40.22632
   longitude: -83.54813
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: 1
   queried_huc8: '05060001'
@@ -956,7 +918,7 @@ facilities:
   county: MARION
   latitude: 40.52019
   longitude: -83.15096
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -976,7 +938,7 @@ facilities:
   county: FRANKLIN
   latitude: 39.956721
   longitude: -83.046155
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -1056,7 +1018,7 @@ facilities:
   county: PICKAWAY
   latitude: 39.79366
   longitude: -83.16286
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -1094,8 +1056,8 @@ facilities:
   huc8_name: Upper Scioto
   huc12: 050600011905
   county: MADISON
-  latitude: 40.1036
-  longitude: -83.26073
+  latitude: 40.104362
+  longitude: -83.262872
   compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 1
   formal_enf_count: null
@@ -1197,7 +1159,7 @@ facilities:
   latitude: 40.178506
   longitude: -83.123076
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110040038955'
@@ -1216,6 +1178,27 @@ facilities:
   county: MARION
   latitude: 40.54727
   longitude: -83.07755
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110000551251'
+  name: SOUTHERLY WASTEWATER TREATMENT PLANT
+  npdes_id: OH0024741
+  npdes_ids_secondary:
+  - OHL024741
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 114.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012303'
+  county: FRANKLIN
+  latitude: 39.81624
+  longitude: -82.99851
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1336,8 +1319,8 @@ facilities:
   county: HARDIN
   latitude: 40.70704
   longitude: -83.84305
-  compliance_status: null
-  informal_enf_count: 2
+  compliance_status: Effluent - Non-monthly Average Limit
+  informal_enf_count: 1
   formal_enf_count: 1
   queried_huc8: '05060001'
 - frs_registry_id: '110006700132'
@@ -1356,8 +1339,28 @@ facilities:
   county: FAIRFIELD
   latitude: 39.84419
   longitude: -82.62407
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110008611644'
+  name: VILLAGE OF CARDINGTON WWTP
+  npdes_id: OH0023361
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.5
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: 050600010902
+  county: MORROW
+  latitude: 40.503701
+  longitude: -82.899618
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110011014883'
@@ -1576,8 +1579,8 @@ facilities:
   county: ROSS
   latitude: 39.328205
   longitude: -82.948446
-  compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 3
+  compliance_status: null
+  informal_enf_count: 5
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110009822638'
@@ -1657,7 +1660,7 @@ facilities:
   latitude: 39.116151
   longitude: -82.612557
   compliance_status: null
-  informal_enf_count: 3
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110011015052'
@@ -1777,8 +1780,8 @@ facilities:
   county: MADISON
   latitude: 39.87677
   longitude: -83.43411
-  compliance_status: Effluent - Non-monthly Average Limit
-  informal_enf_count: 5
+  compliance_status: null
+  informal_enf_count: 4
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110006298407'
@@ -1877,7 +1880,7 @@ facilities:
   county: MADISON
   latitude: 39.939
   longitude: -83.53275
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
@@ -1918,7 +1921,7 @@ facilities:
   latitude: 39.94071
   longitude: -83.3464
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110006278134'
@@ -2138,7 +2141,7 @@ facilities:
   county: PICKAWAY
   latitude: 39.57639
   longitude: -83.12105
-  compliance_status: null
+  compliance_status: Effluent - Non-monthly Average Limit
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05060002'
@@ -2316,8 +2319,8 @@ facilities:
   huc8_name: Paint
   huc12: '050600030603'
   county: ROSS
-  latitude: 39.240556
-  longitude: -83.355278
+  latitude: 39.272174
+  longitude: -83.371387
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2359,7 +2362,7 @@ facilities:
   latitude: 39.62182
   longitude: -83.48849
   compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060003'
 - frs_registry_id: '110071710914'
@@ -2458,8 +2461,8 @@ facilities:
   county: MADISON
   latitude: 39.7377
   longitude: -83.612685
-  compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 2
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: '05060003'
 - frs_registry_id: '110000914379'
@@ -2478,7 +2481,7 @@ facilities:
   county: FAYETTE
   latitude: 39.53529
   longitude: -83.42534
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060003'

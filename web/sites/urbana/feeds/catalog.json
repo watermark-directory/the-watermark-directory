@@ -343,7 +343,7 @@
       "size_bytes": 61401,
       "lfs_materialized": true,
       "file_count": 2,
-      "stale": false,
+      "stale": true,
       "asof": null
     },
     "observed_network": null,
@@ -1069,7 +1069,7 @@
     "site_scope": "basin:great-miami",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -1095,8 +1095,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "2cfc98655fe07a9da4cf0b3592744502d1a435f6f06510f93df36c6062adab8d",
-      "size_bytes": 192924,
+      "sha256": "e4628317bb49ba33d5bbafc0c43f9250deb2e980692522ca8555e82e84db9d91",
+      "size_bytes": 219828,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -2064,9 +2064,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "6cdbc7b5096a17dfd9d003c9e8f0baa77aabb5baafe048a9fb8713eeafb91a8e",
+      "sha256": null,
       "size_bytes": 7337655,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 1,
       "stale": false,
       "asof": null
@@ -2503,9 +2503,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "b0a63ca19ddcb264175bbbd47438a7e77012316a0fe4c1700a0e45a2b6f1725d",
+      "sha256": null,
       "size_bytes": 1188175,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 6,
       "stale": false,
       "asof": null
@@ -2555,9 +2555,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "d7088c0406bca54be57d6a3f4e9dbc867936645d78f4a7c928977d08a8d5059e",
+      "sha256": null,
       "size_bytes": 519135,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 1,
       "stale": false,
       "asof": null
@@ -2731,9 +2731,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44",
+      "sha256": null,
       "size_bytes": 677894,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 3,
       "stale": false,
       "asof": null
@@ -3276,9 +3276,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "914f2576686459704ce56c416e57f6ebe1f1770fc24f4660fcdc4508da790c88",
+      "sha256": null,
       "size_bytes": 26861427,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 1,
       "stale": false,
       "asof": null
@@ -3458,9 +3458,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "6394cfcbee1c698849e244e915709a04902bf32d0e48650fbed96edfdf21b9e5",
+      "sha256": null,
       "size_bytes": 16615064,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 5,
       "stale": false,
       "asof": null
