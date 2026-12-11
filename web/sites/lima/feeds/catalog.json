@@ -1161,8 +1161,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "ba1f4bca54fc7433220702b19b8b915178ea80ab55c49f7057c111d3f2c388d4",
-      "size_bytes": 35303,
+      "sha256": "87005620f31d3f35426b1a320150f194ae35e5b469be01c81d8e3b11dcaeff41",
+      "size_bytes": 39848,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -1805,7 +1805,8 @@
       "google",
       "bistrozzi",
       "moratorium",
-      "sweep"
+      "sweep",
+      "web-presence"
     ],
     "storage": [
       {
@@ -1817,14 +1818,19 @@
         "relpath": "extracted/lima/data-centers.candidates.yaml",
         "media_type": "application/yaml",
         "lfs": false
+      },
+      {
+        "relpath": "extracted/lima/data-centers.web-presence-2026-12-11.md",
+        "media_type": "text/markdown",
+        "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "43db2cf639c19805d47497a81d057f094b69cd4cbe3c66be9e3643b667654161",
-      "size_bytes": 43201,
+      "sha256": "190606580781d331ac31038f1e9ea7be8221e8675a9c8cec8530ed50599036dd",
+      "size_bytes": 52463,
       "lfs_materialized": true,
-      "file_count": 2,
+      "file_count": 3,
       "stale": false,
       "asof": null
     },
