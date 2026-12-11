@@ -402,6 +402,9 @@ attribution the corpus scope reads (#1405 — `watermark.sites._eponymous_prefix
 an extraction shelved flat lands in Lima's reference record instead of its own site's,
 and that site's record domain can never rise from permit ingest. Other sub-nesting
 (`permits/bistrozzi-permits/` → `permits/`) carries no such meaning and need not mirror.
+Ohio SOS business filings shelve under **`sos/<slug>/`** (#1952, `data/documents/sos/README.md`)
+for the same reason. Lima's three `permits/bistrozzi-permits/sos-*.pdf` are legacy placement,
+left in place on chain-of-custody grounds, not a precedent.
 
 The extract stage is **implemented as a hybrid, profile-driven read**
 (`watermark.pipeline.extract`): OCR text layer (pypdf, hint only) + 300 DPI render
