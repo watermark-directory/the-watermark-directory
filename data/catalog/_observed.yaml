@@ -361,8 +361,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: e0a3b3cd97acf29cdcda7c8a27a6a4f2c9a3cbf72a4413a69d6df0bd4dee1908
-    size_bytes: 652778
+    sha256: d5412aa6c287e07776411c92a41c1c892380558433ee39fdf92cc6140d245742
+    size_bytes: 653176
     lfs_materialized: true
     file_count: 35
     missing: []
@@ -492,8 +492,8 @@ entries:
         stale: false
       lima:
         exists: true
-        sha256: 8f06768d59673f532b7a08cb099aab94458a0d04780e4c38a8a57447b40e5434
-        size_bytes: 39450
+        sha256: 87005620f31d3f35426b1a320150f194ae35e5b469be01c81d8e3b11dcaeff41
+        size_bytes: 39848
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -772,10 +772,10 @@ entries:
     site_scope: site:lancaster
   data-centers-lima:
     exists: true
-    sha256: d49d7a4845c581ab3d1c7948cc4e32231f5a559b4b7938afda4374b647bf0191
-    size_bytes: 47348
+    sha256: 190606580781d331ac31038f1e9ea7be8221e8675a9c8cec8530ed50599036dd
+    size_bytes: 52463
     lfs_materialized: true
-    file_count: 2
+    file_count: 3
     missing: []
     asof: null
     stale: false

@@ -401,8 +401,11 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
 The developer's community site, `allencountydatacenter.com` (redirects to `www.`), titled "Allen
 County Data Center" — "a data center campus in Allen County, Ohio". Nothing on it is an instrument,
 so every claim **the site makes** is `[reference]`. The infrastructure facts below are dated
-measurements (DNS, RDAP/whois, HTTP headers, traceroute), reproducible but not held in the corpus,
-and are carried as `[reference]` for the same reason.
+measurements (DNS, whois, HTTP headers, traceroute, hop ASNs). Their raw output, with the commands
+that produced it, is committed at `data/extracted/lima/data-centers.web-presence-2026-12-11.md`,
+and the Registration, Hosting, traceroute and sister-site bullets rest on it. They are still
+`[reference]`: a
+point-in-time network observation, not an instrument.
 
 - **Operator signal:** the contact is `ohio-data-centers@google.com`; the domain carries a
   `google-site-verification` TXT record; the page names "Google and AEDG" as its publishers.
@@ -418,7 +421,7 @@ and are carried as `[reference]` for the same reason.
 - **Hosting:** DNS on Cloudflare; `www.` on **Vercel** (anycast 216.150.1.1 / 216.150.16.1, announced
   by AS16509 Amazon); `media.` on **Cloudflare** (AS13335). `[reference]`.
 - ⚠️ **A traceroute cannot locate the campus, and was run to prove it.** Every route ends at a CDN
-  edge chosen for *the person tracing*: from a T-Mobile home line the path left the carrier at the
+  edge chosen for *the person tracing*: from the tracer's home line the path left the carrier at the
   Detroit Internet Exchange (`det-ix.net`, AS12129) and terminated at Vercel's `cle1` edge and
   Cloudflare's `CMH` edge (`DFW` over IPv6). Vercel's `cle1` runs on AWS us-east-2, whose campuses
   are in central Ohio — `[inference]` from public AWS siting, and **unrelated to the Allen County
@@ -531,3 +534,5 @@ only, used as leads and never as findings:
 - govtech.com, "Lima, Ohio, Passes 18-Month Data Center Moratorium" — `[reference]`.
 - `https://www.allencountydatacenter.com/` — Google / AEDG community site, read 2026-12-11 —
   `[reference]`. Developer self-description; not captured into the corpus.
+- `data/extracted/lima/data-centers.web-presence-2026-12-11.md` — the dated DNS / whois / HTTP /
+  traceroute / ASN measurement log behind §2's infrastructure bullets — `[reference]`.

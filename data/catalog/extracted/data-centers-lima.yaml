@@ -26,6 +26,9 @@ storage:
 - relpath: extracted/lima/data-centers.candidates.yaml
   media_type: application/yaml
   lfs: false
+- relpath: extracted/lima/data-centers.web-presence-2026-12-11.md
+  media_type: text/markdown
+  lfs: false
 refresh:
   cadence: on-demand
 provenance: reference
@@ -39,6 +42,7 @@ tags:
 - bistrozzi
 - moratorium
 - sweep
+- web-presence
 notes: >-
   #1050 data-center sweep for the REFERENCE site, run 2026-09-16 — the last site in the network to
   get a register, and the only one written after its instruments had already landed. Its job is
@@ -87,3 +91,9 @@ notes: >-
   PAAC recorded it as "underway" 2025-05-01; the corpus does not hold it; Ordinance 198-26's
   preexisting-contracts sentence turns on it. It is pull priority 1 and item 5 of the drafted
   R.C. 149.43 request.
+
+  WEB-PRESENCE LOG (2026-12-11). data-centers.web-presence-2026-12-11.md is the raw DNS / whois /
+  HTTP / traceroute / hop-ASN output behind the register's §2 "Public web presence" bullets for
+  allencountydatacenter.com. It is a point-in-time network observation, so it is [reference] and
+  is never re-run into place: a later measurement gets a new dated file. Hops inside the tracer's
+  own access network are redacted, because they describe the person tracing, not the target.
