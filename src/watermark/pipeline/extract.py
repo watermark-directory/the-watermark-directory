@@ -214,7 +214,7 @@ def _collection_dir(source_path: str, settings: Settings) -> Path:
     root of ``extracted``. The directory is created.
 
     A **second** segment is mirrored only when it names a registered site
-    (``oepa/van-wert/`` → ``oepa/van-wert/``): that nesting *is* the site attribution
+    (``oepa/van-wert/`` → ``oepa/van-wert/``, ``sos/urbana/`` → ``sos/urbana/``): that nesting *is* the site attribution
     ``watermark.sites._eponymous_prefixes`` reads (#1405), so an extraction shelved
     flat at ``oepa/`` lands in Lima's reference record instead of its own site's and
     that site's record domain can never rise from permit ingest. Any other sub-nesting

@@ -37,6 +37,12 @@ the field-delineation point samples) — and are read as `*.wetland.yaml`
 | [`bistrozzi-permits/`](bistrozzi-permits/) | Bistrozzi LLC + BOSC-site filings (37 PDFs; incl. Turner's NPDES CGP coverage `2GC08468` and the DAPC trade-secret grant `3859883`/`3859888`). |
 | [`dazzler-permits/`](dazzler-permits/) | Dazzler-entity filings (10 PDFs). |
 
+**Ohio SOS business filings are not permits, and new ones do not go here.** The three
+`bistrozzi-permits/sos-*.pdf` filings (Tilted Gate, Magenta Capital, Bistrozzi Addition) are
+legacy placement. They stay put on chain-of-custody grounds and are correctly scoped to Lima.
+Every new SOS pull shelves under [`sos/<site-slug>/`](../sos/README.md), where the site
+subdirectory is what attributes it to its own site (#1952).
+
 Files are named by the EPA **Application ID** (e.g. `3702676.pdf`); the applicant,
 consultant/agent, and project details live inside each application's text. Keep the
 as-received numeric filenames — they are the authoritative document handle.

@@ -166,6 +166,7 @@ _COLLECTION_LABELS: dict[str, str] = {
     "recorder": "County Recorder (deeds)",
     "commissioners": "County Commissioners",
     "usace": "U.S. Army Corps of Engineers",
+    "sos": "Ohio Secretary of State (business filings)",
 }
 
 
