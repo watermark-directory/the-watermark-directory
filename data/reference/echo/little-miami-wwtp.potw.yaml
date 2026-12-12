@@ -2,6 +2,9 @@ meta:
   subject: Little Miami-watershed NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Little Miami River — 1 HUC-8 subbasin, subregion 0509 (Ohio River tributary,
     Scenic River)
   huc8s:
@@ -54,7 +57,7 @@ facilities:
   county: GREENE
   latitude: 39.70285
   longitude: -84.02952
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
@@ -79,7 +82,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110013794153'
-  name: CEDARVILLE WWTP
+  name: CEDARVILLE WATER RESOURCE RECLAMATION FACILITY
   npdes_id: OH0020010
   npdes_ids_secondary: []
   ownership: POTW
@@ -87,14 +90,14 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.56
   design_flow_missing: false
-  receiving_water: MASSIES CREEK
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902020203
   county: GREENE
   latitude: 39.74089
   longitude: -83.81349
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
@@ -219,15 +222,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110006344394'
-  name: EAST CLINTON HIGH SCHOOL
+  name: EAST CLINTON LOCAL SCHOOLS
   npdes_id: OH0123269
   npdes_ids_secondary: []
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: ANDERSON FORK
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902020301
@@ -477,7 +480,7 @@ facilities:
   latitude: 39.08614
   longitude: -84.1828
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110006700374'
@@ -496,8 +499,8 @@ facilities:
   county: CLERMONT
   latitude: 39.168624
   longitude: -84.285432
-  compliance_status: null
-  informal_enf_count: 0
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090202
 - frs_registry_id: '110008638340'
@@ -588,10 +591,9 @@ facilities:
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIB EAST FORK LITTLE MIAMI RIVER, UNNAMED TRIBUTARY OF
-    EAST FORK LITTLE MIAMI RIVER
+  design_flow_mgd: 0.0125
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05090202
   huc8_name: Little Miami
   huc12: 050902021002
@@ -702,6 +704,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202
+- frs_registry_id: '110006699983'
+  name: VILLAGE OF YELLOW SPRINGS WWTP
+  npdes_id: OH0028215
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.6
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090202
+  huc8_name: Little Miami
+  huc12: 050902020104
+  county: GREENE
+  latitude: 39.790552
+  longitude: -83.880306
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05090202
 - frs_registry_id: '110006700267'
   name: WAYNESVILLE REGIONAL WWTP
   npdes_id: OH0020753
@@ -740,25 +762,5 @@ facilities:
   longitude: -83.85132
   compliance_status: null
   informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: 05090202
-- frs_registry_id: '110006699983'
-  name: YELLOW SPRINGS WWTP
-  npdes_id: OH0028215
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.6
-  design_flow_missing: false
-  receiving_water: LITTLE MIAMI RIVER, YELLOW SPRINGS CR
-  huc8: 05090202
-  huc8_name: Little Miami
-  huc12: 050902020104
-  county: GREENE
-  latitude: 39.790552
-  longitude: -83.880306
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05090202

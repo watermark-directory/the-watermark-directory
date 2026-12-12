@@ -3806,7 +3806,7 @@
       "size_bytes": 61401,
       "lfs_materialized": true,
       "file_count": 2,
-      "stale": false,
+      "stale": true,
       "asof": null
     },
     "observed_network": null,
@@ -10497,9 +10497,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "910ad6ff5d76b85d61044abdae221124c497b8b162c9b2b52228035062985c7d",
+      "sha256": null,
       "size_bytes": 5720421,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 17,
       "stale": false,
       "asof": null
@@ -10794,7 +10794,7 @@
     "site_scope": "basin:cuyahoga",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -10821,8 +10821,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "c80e8c42772f80ec67aa82511b4c1c4e674b3b2f9cc703188a66935c5ebf458a",
-      "size_bytes": 95909,
+      "sha256": "78c75aa33368b1d70e9dc30666c44e04ed950e5e15cb99c964bf91217a897f5f",
+      "size_bytes": 106620,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -10855,7 +10855,7 @@
     "site_scope": "basin:great-miami",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -10881,8 +10881,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "2cfc98655fe07a9da4cf0b3592744502d1a435f6f06510f93df36c6062adab8d",
-      "size_bytes": 192924,
+      "sha256": "e4628317bb49ba33d5bbafc0c43f9250deb2e980692522ca8555e82e84db9d91",
+      "size_bytes": 219828,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -10915,7 +10915,7 @@
     "site_scope": "basin:hocking",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -10942,8 +10942,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "5121173df775934e816758577a0acea1661044a02910b4b81914b1c2d9d5d0ed",
-      "size_bytes": 57091,
+      "sha256": "1827da2579f4b474030870da155e1aa85a632a9ae9d97ea1b7f3195fd0a4b2f9",
+      "size_bytes": 62391,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -10976,7 +10976,7 @@
     "site_scope": "basin:little-miami",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -11002,8 +11002,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "32ca6dfcedb9a87e13982018fa99bb36cf3c8c79e3d4b2aea6e0d398a2ccd33c",
-      "size_bytes": 87225,
+      "sha256": "5d8672af4a5b8927363440204a4c6d2f31f4f5b532f41c55ce1c105a0c2c5dac",
+      "size_bytes": 92540,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -11036,7 +11036,7 @@
     "site_scope": "basin:mahoning",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -11064,8 +11064,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "7652e9244009154465eb95aad45331107059d6875743542d3c2415f01a4374c1",
-      "size_bytes": 134468,
+      "sha256": "15ae5fb07b74a36ac4395f2e9e884598ff9b9ed11347bdff5b5bf12f2420345f",
+      "size_bytes": 145169,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -11098,7 +11098,7 @@
     "site_scope": "basin:maumee",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": "2026-07-28",
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -11124,8 +11124,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "a0ee958158faf24267bb587b343855ae31e5a007b3aa3c3ad53616ae411a659e",
-      "size_bytes": 985135,
+      "sha256": "20ba54619230de5ffaf102c6c4b55252bf1217eb90f261243aa8d1e6c3117434",
+      "size_bytes": 702581,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -11210,7 +11210,7 @@
     "site_scope": "basin:muskingum",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -11237,8 +11237,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "e9858d5183587a18aef18a7ee0ec66af191265c0251f920413064e9c198d8453",
-      "size_bytes": 408249,
+      "sha256": "f243f7cd068f82180fa65feedec26be74262994add1027c2f8298d3d2dd7025f",
+      "size_bytes": 481074,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -11271,7 +11271,7 @@
     "site_scope": "basin:ohio-brush-creek",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -11298,8 +11298,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "65eabcca7d5c478f354173f66a20c4075270d3c30f76c7628ea9524147d8326b",
-      "size_bytes": 156546,
+      "sha256": "eaa089b8dd9a9215a9ad171ed4cb5ae64b6412250e9e64a5d0c5369d10aaf94c",
+      "size_bytes": 139617,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -11332,7 +11332,7 @@
     "site_scope": "basin:portage",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -11359,8 +11359,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "8f1f5fcd61001b542b95a78e913b506fe8d98b4dacc69660ff6f8438d7ae990d",
-      "size_bytes": 172680,
+      "sha256": "3fd6f8343f6ca7dba09cbfacd853c18dee733dc4b21a94cb516720c46fa2b851",
+      "size_bytes": 95805,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -11393,7 +11393,7 @@
     "site_scope": "basin:sandusky",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -11420,8 +11420,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "b1282d90a4f2c9a0937a05ac452e4e52b7faef6ac54239ff83e4ade65276114a",
-      "size_bytes": 83561,
+      "sha256": "c6b9383762e05c533248fbc4dc2a4b080c26477673fb3d51327c2f80cde7a408",
+      "size_bytes": 95504,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -11454,7 +11454,7 @@
     "site_scope": "basin:scioto",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-11",
     "tags": [
       "npdes",
       "cwa",
@@ -11481,8 +11481,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "b0498078bf6fd00561c30ca090835d47346ea52b63d4b3c5613b4694dab27d8e",
-      "size_bytes": 254384,
+      "sha256": "0d2bbeda32d88cb2e56ad8018d99e7677c9069c2cfdeb20ce374111421410afe",
+      "size_bytes": 299733,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -12605,8 +12605,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "3a365628580f60f63e52eb9c3f529bf4d3fda0f16ba5209a6f74478570530a30",
-      "size_bytes": 184024,
+      "sha256": "cfbfcec89e965cf766f70af860a22d6e0358893124a23f0e6d23d0b99ff497c1",
+      "size_bytes": 184014,
       "lfs_materialized": true,
       "file_count": 20,
       "stale": false,
@@ -12725,8 +12725,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "adc3bea8ad43e50e8f1de89d26d7ccc32338262f8d2a3a99a700187a480e7d62",
-      "size_bytes": 112665,
+      "sha256": "ec4085bad9ae05ea29c79b27f0de2031d8460c9d4dd401a2e000e3ec04a495bb",
+      "size_bytes": 112830,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -12835,9 +12835,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "6cdbc7b5096a17dfd9d003c9e8f0baa77aabb5baafe048a9fb8713eeafb91a8e",
+      "sha256": null,
       "size_bytes": 7337655,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 1,
       "stale": false,
       "asof": null
@@ -13575,9 +13575,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "b0a63ca19ddcb264175bbbd47438a7e77012316a0fe4c1700a0e45a2b6f1725d",
+      "sha256": null,
       "size_bytes": 1188175,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 6,
       "stale": false,
       "asof": null
@@ -13627,9 +13627,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "d7088c0406bca54be57d6a3f4e9dbc867936645d78f4a7c928977d08a8d5059e",
+      "sha256": null,
       "size_bytes": 519135,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 1,
       "stale": false,
       "asof": null
@@ -13803,9 +13803,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44",
+      "sha256": null,
       "size_bytes": 677894,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 3,
       "stale": false,
       "asof": null
@@ -14976,9 +14976,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "edfeff3d83f15689ea4fff5cb7769860b531af5817f3ee46196aad54e77b6220",
+      "sha256": null,
       "size_bytes": 315488,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 4,
       "stale": false,
       "asof": null
@@ -15081,9 +15081,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "914f2576686459704ce56c416e57f6ebe1f1770fc24f4660fcdc4508da790c88",
+      "sha256": null,
       "size_bytes": 26861427,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 1,
       "stale": false,
       "asof": null
@@ -15368,9 +15368,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "6394cfcbee1c698849e244e915709a04902bf32d0e48650fbed96edfdf21b9e5",
+      "sha256": null,
       "size_bytes": 16615064,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 5,
       "stale": false,
       "asof": null

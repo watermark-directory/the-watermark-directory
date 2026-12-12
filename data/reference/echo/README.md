@@ -146,7 +146,51 @@ Each pull prints an outcome table and records the applied set in every emitted f
 Adding a basin's overlay is a new `curation/<basin>-wwtp.receiving-water.yaml` plus a
 catalog entry — no code change. A basin with no overlay pulls exactly as before.
 
-## Headline counts (last pull)
+## Headline counts (2026-12-11 refresh, #2070)
+
+**2026-12-11** — all eleven basins re-pulled live, the first pull to stamp its own date into every
+emitted file (`meta.pull.retrieved`, read off the cached responses rather than the clock, so a
+replay never re-dates itself). ECHO's reported count matched the rows pulled for every HUC-8.
+
+| basin | rows | facilities | POTW | POTWs with no `receiving_water` | previous pull (facilities / POTW) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Maumee | 1,154 | 1,077 | 130 | 80 | 2026-07-28: 1,579 / 130 |
+| Great Miami | 341 | 338 | 81 | 42 | 2026-06-22: 286 / 81 |
+| Little Miami | 139 | 137 | 37 | 22 | 2026-07-01: 126 / 37 |
+| Ohio Brush Creek | 239 | 228 | 23 | 12 | 2026-08-05: 261 / 23 |
+| Portage | 154 | 148 | 26 | 21 | 2026-08-14: 296 / 26 |
+| Scioto | 464 | 449 | 123 | 87 | 2026-08-21: 362 / 123 |
+| Muskingum | 805 | 772 | 149 | 103 | 2026-08-21: 630 / 149 |
+| Sandusky | 150 | 147 | 31 | 25 | 2026-08-21: 124 / 31 |
+| Cuyahoga | 176 | 173 | 27 | 20 | 2026-11-02: 153 / 27 |
+| Mahoning | 237 | 234 | 39 | 26 | 2026-11-02: 213 / 39 |
+| Hocking | 93 | 92 | 24 | 15 | 2026-11-02: 82 / 24 |
+
+**The POTW count did not move in any basin.** What moved is general-permit and
+construction-stormwater coverage. The Maumee lost 611 facilities (534 of them `OHGC` Ohio
+construction-stormwater coverages, which end when a project does, and most of the rest Indiana
+`INRA` Rule 5 construction permits) and gained 109. The Portage lost 166 (157 `OHGC`) and gained
+18. Ohio Brush Creek also shrank (261 → 228); every other basin grew, mostly by general-permit coverage (`OHGS`, `OHGM`, `OHGN`, `OHG8`).
+Among the departures, the Ohio individual permits are all non-POTW: Dynegy Miami Fort
+(OH0009873), Lake Erie Business Park (OH0002909), Battelle Memorial Institute (OH0005461), The
+Brook (OH0142239), the two Ohio Basic Minerals sites (OH0139734, OH0140007), Baker Elementary
+(OH0129062), Queen of the Holy Rosary Church (OH0129054) and **Standard Power Conesville**
+(OH0151673, Muskingum). Nothing else in the repository cites any of them. Standard Power operates
+compute campuses, so its absence from an active-permit pull is a question for that permit's own
+ECHO record, not a finding.
+
+> ⚠️ **This pull is also where the dedup stopped trusting ECHO's row order** (#2243). ECHO now
+> lists general-permit coverages under the same FRS ID as a plant's individual permit and
+> sometimes returns the coverage first. Keeping the first row, as the connector used to, stripped
+> Defiance, American-Bath and Toledo Bay View (Maumee), Alliance (Mahoning) and GB Fabrication
+> (Muskingum) of their receiving water and dropped them out of the basin screen, American-Bath's
+> cited Pike Run violation with it. The individual permit now wins the primary row, and a
+> coverage's receiving water is never lent to the plant (it names a different outfall). Where the
+> table still shows POTWs without a receiving water rising (Maumee 76 → 80, for example), that is
+> upstream: ECHO itself returns null for the same permit (Pettisville, Harrod, Oakwood, Grand
+> Rapids, Bucyrus, Yellow Springs, Cedarville, …). Only a cited overlay entry recovers one of those.
+
+## Headline counts (2026-07-28 pull, Maumee)
 
 **2026-07-28** (whole-basin refresh, #1698): 1,662 active-permit rows across the 7 HUC-8s
 → **1,579 facilities** after FRS dedup: **130 POTW**, 1,447 non-POTW, 2 federal. POTW
@@ -179,7 +223,7 @@ same `p_huc` method and field shape as the Maumee, but the Lima-specific
 | 05080002 | Lower Great Miami |
 
 Whitewater (**05080003**) is predominantly Indiana drainage and is excluded (mirroring
-the Maumee's excluded WLE neighbors). **Last pull:** 289 active-permit rows across the 2
+the Maumee's excluded WLE neighbors). **2026-06-22 pull:** 289 active-permit rows across the 2
 HUC-8s → **286 facilities** after FRS dedup, **81 POTW**. The **City of Springfield WWTP**
 (OH0027481, 25 MGD, → Mad River) is present, but ECHO carries no receiving-water value for
 it, so the basin-screen reports it unscreened rather than guess — the same gap the Maumee's
@@ -194,7 +238,7 @@ actual water is what moves any of them back into the screened set.
 
 Files: `great-miami-wwtp.all-npdes.yaml`,
 `great-miami-wwtp.potw.yaml`, `great-miami-wwtp.huc-counts.yaml`. Those counts are from an
-earlier pull; the Maumee refresh (#1698) did not re-pull this basin.
+earlier pull (2026-06-22); for the current ones see the 2026-12-11 table above.
 
 ## Ohio Brush Creek basin (`ohio-brush-creek-wwtp.*`, #1120)
 
@@ -225,7 +269,7 @@ upstream nor downstream of a discharger on another.
 > given a citation they never had. Pulling the WBD HU12 sublayer for 05090201 would make
 > them citable and is open work.
 
-**Last pull (2026-08-05):** 273 active-permit rows in the one HUC-8 → **261 facilities**
+**2026-08-05 pull** (for current counts see the 2026-12-11 table above): 273 active-permit rows in the one HUC-8 → **261 facilities**
 after FRS dedup, **23 POTW** (17.87 MGD of design flow, present for 22 of 23). The
 two-bank geography makes it **majority-Kentucky**: 168 of the 261 carry KY permits
 (Campbell 111, Lewis 22, Mason 22, Bracken 11, Pendleton 2) against 93 Ohio ones (Clermont
@@ -315,7 +359,7 @@ discharges in `041000100301` (N Br Portage/Poe Ditch), so campus construction ru
 reach the plant's receiving water — a fact established from the permits in #1439 and
 reproduced by this unit's own composition.
 
-**Last pull (2026-08-14):** 310 active-permit rows in the one HUC-8 → **296 facilities**
+**2026-08-14 pull** (for current counts see the 2026-12-11 table above): 310 active-permit rows in the one HUC-8 → **296 facilities**
 after FRS dedup, **26 POTW** (34.858 MGD of design flow, present for 23 of 26). Ohio-only,
 spread across seven counties — for the POTWs, Ottawa 10, Wood 9, Seneca 2, Sandusky 2, Erie
 1, Hancock 1, Lucas 1. **Bowling Green (OH0024139, 10.0 MGD) is the largest POTW in the
@@ -671,7 +715,7 @@ Each entry under `facilities:` carries these keys (`null` = ECHO returned nothin
 
 ### `echo-cuyahoga-wwtp` — Cuyahoga-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:cuyahoga · Refresh: quarterly (ttl 180d)
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:cuyahoga · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin cuyahoga`
 
@@ -683,7 +727,7 @@ Regenerate: `watermark npdes --basin cuyahoga`
 
 ### `echo-great-miami-wwtp` — Great Miami-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:great-miami · Refresh: quarterly (ttl 180d)
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:great-miami · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin great-miami`
 
@@ -695,7 +739,7 @@ Regenerate: `watermark npdes --basin great-miami`
 
 ### `echo-hocking-wwtp` — Hocking-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:hocking · Refresh: quarterly (ttl 180d)
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:hocking · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin hocking`
 
@@ -707,7 +751,7 @@ Regenerate: `watermark npdes --basin hocking`
 
 ### `echo-little-miami-wwtp` — Little Miami-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:little-miami · Refresh: quarterly (ttl 180d)
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:little-miami · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin little-miami`
 
@@ -719,7 +763,7 @@ Regenerate: `watermark npdes --basin little-miami`
 
 ### `echo-mahoning-wwtp` — Mahoning-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:mahoning · Refresh: quarterly (ttl 180d)
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:mahoning · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin mahoning`
 
@@ -731,7 +775,7 @@ Regenerate: `watermark npdes --basin mahoning`
 
 ### `echo-maumee-npdes` — Maumee-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:maumee · Refresh: quarterly (ttl 180d), last 2026-07-28
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:maumee · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin maumee`
 
@@ -751,7 +795,7 @@ Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyNam
 
 ### `echo-muskingum-wwtp` — Muskingum-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:muskingum · Refresh: quarterly (ttl 180d)
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:muskingum · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin muskingum`
 
@@ -763,7 +807,7 @@ Regenerate: `watermark npdes --basin muskingum`
 
 ### `echo-ohio-brush-creek-wwtp` — Ohio Brush Creek-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:ohio-brush-creek · Refresh: quarterly (ttl 180d)
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:ohio-brush-creek · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin ohio-brush-creek`
 
@@ -775,7 +819,7 @@ Regenerate: `watermark npdes --basin ohio-brush-creek`
 
 ### `echo-portage-wwtp` — Portage-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:portage · Refresh: quarterly (ttl 180d)
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:portage · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin portage`
 
@@ -787,7 +831,7 @@ Regenerate: `watermark npdes --basin portage`
 
 ### `echo-sandusky-wwtp` — Sandusky-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:sandusky · Refresh: quarterly (ttl 180d)
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:sandusky · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin sandusky`
 
@@ -799,7 +843,7 @@ Regenerate: `watermark npdes --basin sandusky`
 
 ### `echo-scioto-wwtp` — Scioto-basin NPDES discharger inventory (EPA ECHO)
 
-Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:scioto · Refresh: quarterly (ttl 180d)
+Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:scioto · Refresh: quarterly (ttl 180d), last 2026-12-11
 
 Regenerate: `watermark npdes --basin scioto`
 

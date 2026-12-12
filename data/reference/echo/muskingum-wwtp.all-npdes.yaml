@@ -2,6 +2,9 @@ meta:
   subject: Muskingum-basin NPDES wastewater dischargers
   scope: all active CWA-permitted dischargers
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Muskingum River — 6 HUC-8 subbasins, subregion 0504 (Ohio River tributary;
     the largest river basin lying wholly within Ohio)
   huc8s:
@@ -12,7 +15,7 @@ meta:
     '05040005': Wills
     '05040006': Licking
   dedup_key: FRS RegistryID
-  count: 630
+  count: 772
   caveats:
   - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
   - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
@@ -84,6 +87,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072348890'
+  name: 4-H CAMP PIEDMONT
+  npdes_id: OHGS00098
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011304'
+  county: null
+  latitude: 40.156344
+  longitude: -81.183733
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072255537'
+  name: 466-472 E. CASTON ROAD
+  npdes_id: OH0151797
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010302'
+  county: SUMMIT COUNTY
+  latitude: 40.953571
+  longitude: -81.514913
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110071896866'
   name: ADVANCED DEWATERING, LLC
   npdes_id: OH0151679
@@ -97,7 +140,7 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400010504'
-  county: null
+  county: STARK COUNTY
   latitude: 40.781199
   longitude: -81.379858
   compliance_status: null
@@ -120,6 +163,26 @@ facilities:
   county: STARK
   latitude: 40.7658
   longitude: -81.40459
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072348949'
+  name: AKRON DISPERSIONS INC
+  npdes_id: OHGN00104
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010102'
+  county: null
+  latitude: 41.103611
+  longitude: -81.6375
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -240,8 +303,8 @@ facilities:
   county: STARK COUNTY
   latitude: 40.798713
   longitude: -81.607809
-  compliance_status: null
-  informal_enf_count: 1
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006270800'
@@ -284,6 +347,46 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110009674003'
+  name: BAIRD CONCRETE PRODUCTS
+  npdes_id: OHGN00103
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: 050400011904
+  county: COSHOCTON
+  latitude: 40.2765
+  longitude: -81.87073
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072348874'
+  name: BAKER NO. 6
+  npdes_id: OHGMA0010
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010605'
+  county: null
+  latitude: 40.736154
+  longitude: -81.118316
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110011016783'
   name: BALTIC WWTP
   npdes_id: OH0047783
@@ -304,6 +407,26 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072351404'
+  name: BARBERTON RESERVOIR AKA WOLF CREEK RESERVOIR
+  npdes_id: OHG8P0100
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010104'
+  county: null
+  latitude: 41.058514
+  longitude: -81.618461
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110000735296'
   name: BARBERTON WPCF
   npdes_id: OH0024007
@@ -320,6 +443,47 @@ facilities:
   county: SUMMIT
   latitude: 40.98356
   longitude: -81.60036
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110009634912'
+  name: BARBERTON WTP
+  npdes_id: OHG8P0115
+  npdes_ids_secondary:
+  - OH0117102
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010104'
+  county: SUMMIT
+  latitude: 41.05658
+  longitude: -81.61434
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072318188'
+  name: BARBERTON WTP
+  npdes_id: OHGW00145
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010104'
+  county: null
+  latitude: 41.05658
+  longitude: -81.61434
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -397,7 +561,7 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400011302'
-  county: null
+  county: BELMONT COUNTY
   latitude: 40.030556
   longitude: -81.079167
   compliance_status: Failure to Report DMR - Not Received
@@ -422,6 +586,26 @@ facilities:
   longitude: -81.02854
   compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072350457'
+  name: BOWERSTONE HILLS HEALTH & REHABILITATION CENTER
+  npdes_id: OHGS00186
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010707'
+  county: null
+  latitude: 40.44459
+  longitude: -81.203006
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006274307'
@@ -484,6 +668,47 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110000391102'
+  name: BUCKEYE TERMINALS CANTON TERMINAL
+  npdes_id: OHGB00035
+  npdes_ids_secondary:
+  - OH0006530
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010504'
+  county: STARK
+  latitude: 40.78935
+  longitude: -81.35586
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072349664'
+  name: BUTTERMILK
+  npdes_id: OHGM00272
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011304'
+  county: null
+  latitude: 40.094444
+  longitude: -81.116389
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006348078'
   name: CAMP ALDERSGATE EOC UNITED METHODIST CHURCH
   npdes_id: OH0134341
@@ -520,6 +745,26 @@ facilities:
   county: WAYNE COUNTY
   latitude: 40.79604
   longitude: -81.74558
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072351946'
+  name: CAMP PRESMONT
+  npdes_id: OHGS00192
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011304'
+  county: null
+  latitude: 40.156438
+  longitude: -81.183971
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -600,6 +845,26 @@ facilities:
   county: STARK
   latitude: 40.86299
   longitude: -81.57054
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072351564'
+  name: CANAL TAVERN OF ZOAR
+  npdes_id: OHGS00474
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0035
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011204'
+  county: null
+  latitude: 40.60821
+  longitude: -81.42854
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -700,7 +965,7 @@ facilities:
   county: HOLMES
   latitude: 40.61563
   longitude: -81.69268
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -746,6 +1011,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072326215'
+  name: CHARLEY
+  npdes_id: OHGH00918
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011402'
+  county: null
+  latitude: 40.222222
+  longitude: -81.053611
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006203544'
   name: CHARM COUNTRY VIEW INN
   npdes_id: OH0136832
@@ -766,22 +1051,22 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
-- frs_registry_id: '110006660586'
-  name: CHIPPEWA LAKE SD NO 700
-  npdes_id: OH0026395
+- frs_registry_id: '110072347120'
+  name: CHIPPEWA LAKE
+  npdes_id: OHG8P0112
   npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.874
-  design_flow_missing: false
-  receiving_water: BUCK CREEK, UNNAMED TRIB OF CHIPPEWA CREEK
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
   huc8: '05040001'
   huc8_name: Tuscarawas
-  huc12: '050400010202'
-  county: MEDINA
-  latitude: 41.051129
-  longitude: -81.895872
+  huc12: '050400010201'
+  county: null
+  latitude: 41.059686
+  longitude: -81.913898
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -846,6 +1131,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110006261115'
+  name: CITY OF RITTMAN WPCF
+  npdes_id: OH0102857
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 1.6
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010204'
+  county: WAYNE
+  latitude: 40.97173
+  longitude: -81.76346
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110000390381'
   name: CLARK AND SON
   npdes_id: OH0005614
@@ -883,7 +1188,7 @@ facilities:
   latitude: 40.85774
   longitude: -81.598656
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110071321065'
@@ -906,7 +1211,27 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
-- frs_registry_id: '110072229715'
+- frs_registry_id: '110072349303'
+  name: CLEVELAND OAK INC
+  npdes_id: OHGN00191
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010503'
+  county: null
+  latitude: 40.79704
+  longitude: -81.36777
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072314189'
   name: COAD - BARNESVILLE
   npdes_id: OHGH00869
   npdes_ids_secondary: []
@@ -919,7 +1244,7 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400011301'
-  county: null
+  county: BELMONT COUNTY
   latitude: 40.03081
   longitude: -81.212
   compliance_status: null
@@ -1007,6 +1332,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072350910'
+  name: COSHOCTON COUNTY HEAD START INC
+  npdes_id: OHGS00168
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: 050400011904
+  county: null
+  latitude: 40.27103
+  longitude: -81.81215
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006273923'
   name: COUNTRY LAWN CTR FOR REHAB NURSING HOME
   npdes_id: OH0129461
@@ -1067,6 +1412,46 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072346924'
+  name: CRESCENT VALLEY MINE
+  npdes_id: OHGM00308
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011303'
+  county: null
+  latitude: 40.16688
+  longitude: -81.12203
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072350712'
+  name: CROCKER PROPERTIES LLC
+  npdes_id: OHGS00156
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010201'
+  county: null
+  latitude: 41.09988
+  longitude: -81.93519
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006235243'
   name: CROWN HILL MANOR
   npdes_id: OH0140490
@@ -1087,6 +1472,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072349797'
+  name: D-2226-4
+  npdes_id: OHGM00292
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: 050400011801
+  county: null
+  latitude: 40.29876
+  longitude: -81.49412
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006261516'
   name: DALTON WWTP
   npdes_id: OH0021687
@@ -1103,7 +1508,7 @@ facilities:
   county: WAYNE
   latitude: 40.799118
   longitude: -81.690575
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -1205,7 +1610,7 @@ facilities:
   longitude: -81.68081
   compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 4
-  formal_enf_count: null
+  formal_enf_count: 1
   queried_huc8: '05040001'
 - frs_registry_id: '110006660675'
   name: DOYLESTOWN WTP
@@ -1243,7 +1648,7 @@ facilities:
   county: TUSCARAWAS COUNTY
   latitude: 40.586518
   longitude: -81.608314
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -1267,6 +1672,46 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072303441'
+  name: EAGLE AUTO/TRUCK PLAZA
+  npdes_id: OHGU00828
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011701'
+  county: TUSCARAWAS COUNTY
+  latitude: 40.492282
+  longitude: -81.480785
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072351627'
+  name: EAST CANTON
+  npdes_id: OHGM00221
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010604'
+  county: null
+  latitude: 40.785278
+  longitude: -81.203333
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110002112277'
   name: EDWARD C LEVY CO - OHIO
   npdes_id: OH0145483
@@ -1287,6 +1732,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072347519'
+  name: EGYPT VALLEY WILDLIFE
+  npdes_id: OHGM00303
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011304'
+  county: null
+  latitude: 40.101667
+  longitude: -81.107778
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110030738806'
   name: ENVIRITE OF OHIO, INC.
   npdes_id: OH0143286
@@ -1301,13 +1766,13 @@ facilities:
   huc8_name: Tuscarawas
   huc12: '050400010505'
   county: STARK
-  latitude: 40.77475
+  latitude: 40.77474
   longitude: -81.36986
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
-- frs_registry_id: '110072227530'
+- frs_registry_id: '110072310631'
   name: EVANS
   npdes_id: OHGH00914
   npdes_ids_secondary: []
@@ -1320,7 +1785,7 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400011303'
-  county: null
+  county: BELMONT COUNTY
   latitude: 40.16011
   longitude: -81.09393
   compliance_status: null
@@ -1387,6 +1852,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: 1
   queried_huc8: '05040001'
+- frs_registry_id: '110072321600'
+  name: 'FORMER GAS & OIL INC./GIANT #450'
+  npdes_id: OHGU01039
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010207'
+  county: null
+  latitude: 40.96025
+  longitude: -81.65795
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110009635430'
   name: FORMER TRUMP RD SCHOOL
   npdes_id: OH0129551
@@ -1404,7 +1889,7 @@ facilities:
   latitude: 40.79668
   longitude: -81.31976
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110005987664'
@@ -1422,7 +1907,7 @@ facilities:
   huc12: '050400010307'
   county: STARK
   latitude: 40.80466
-  longitude: -81.53209
+  longitude: -81.5318
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1507,6 +1992,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110046567372'
+  name: GALION-GODWIN TRUCK BODY LLC
+  npdes_id: OHGS00028
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.001
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011003'
+  county: HOLMES
+  latitude: 40.610556
+  longitude: -81.717222
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072346212'
+  name: GARRETT MINING AREA
+  npdes_id: OHGM00235
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011602'
+  county: null
+  latitude: 40.3219
+  longitude: -81.48287
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006270766'
   name: GATHER AT THE LAKES
   npdes_id: OH0131555
@@ -1587,6 +2112,46 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072331416'
+  name: 'GIANT OIL BP #447'
+  npdes_id: OHGU00974
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010503'
+  county: null
+  latitude: 40.79966
+  longitude: -81.39831
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072346465'
+  name: GILMORE
+  npdes_id: OHGM00250
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011602'
+  county: null
+  latitude: 40.312222
+  longitude: -81.36
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006698680'
   name: GLEN RIDGE MHP
   npdes_id: OH0128384
@@ -1603,7 +2168,7 @@ facilities:
   county: WAYNE
   latitude: 40.794718
   longitude: -81.79117
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -1640,7 +2205,7 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: 050301030802
-  county: null
+  county: SUMMIT COUNTY
   latitude: 41.00675
   longitude: -81.42445
   compliance_status: Failure to Report DMR - Not Received
@@ -1745,7 +2310,7 @@ facilities:
   longitude: -81.68162
   compliance_status: null
   informal_enf_count: 1
-  formal_enf_count: 1
+  formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006294358'
   name: GUILFORD APARTMENTS
@@ -1763,6 +2328,26 @@ facilities:
   county: MEDINA
   latitude: 41.025556
   longitude: -81.831667
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072346478'
+  name: HANNER AREA
+  npdes_id: OHGMA0029
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011701'
+  county: null
+  latitude: 40.49734
+  longitude: -81.56443
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1823,8 +2408,49 @@ facilities:
   county: HARRISON
   latitude: 40.29102
   longitude: -81.03846
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110000391077'
+  name: HARRISON PAINT CO
+  npdes_id: OHGN00197
+  npdes_ids_secondary:
+  - OHGN00034
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010503'
+  county: STARK
+  latitude: 40.78707
+  longitude: -81.39838
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072351348'
+  name: HARRISON RESOURCES SEXTON 2
+  npdes_id: OHGM00232
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011402'
+  county: null
+  latitude: 40.214444
+  longitude: -81.027778
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006273166'
@@ -1847,6 +2473,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072345704'
+  name: HELTER
+  npdes_id: OHGM00283
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011601'
+  county: null
+  latitude: 40.281111
+  longitude: -81.380556
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110009636493'
   name: HENDRICKSON TRAILER SUSPENSION SYSTEMS R & D
   npdes_id: OH0145271
@@ -1863,6 +2509,26 @@ facilities:
   county: STARK
   latitude: 40.78655
   longitude: -81.351563
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072346888'
+  name: HERRON-CAMPBELL OIL
+  npdes_id: OHGB00046
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010406'
+  county: null
+  latitude: 40.722157
+  longitude: -81.10831
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1927,6 +2593,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072325024'
+  name: HOLLOWAY WTP
+  npdes_id: OHGW00019
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011303'
+  county: null
+  latitude: 40.172222
+  longitude: -81.131667
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006238767'
   name: HOUSTON HALL
   npdes_id: OH0126110
@@ -1968,7 +2654,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110000389213'
-  name: HUNTSMAN ADVANCED MATERIALS AMERICAS LLC
+  name: HUNTSMAN ADVANCED MATERIALS, LLC
   npdes_id: OH0004774
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -1976,7 +2662,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: SWEITZER CREEK
+  receiving_water: null
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400010105'
@@ -2121,8 +2807,8 @@ facilities:
   huc8_name: Tuscarawas
   huc12: '050400010102'
   county: SUMMIT
-  latitude: 41.08854
-  longitude: -81.6037
+  latitude: 41.0883
+  longitude: -81.60329
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2164,7 +2850,7 @@ facilities:
   latitude: 40.64954
   longitude: -81.35791
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110039701739'
@@ -2201,8 +2887,8 @@ facilities:
   huc8_name: Tuscarawas
   huc12: 050400010903
   county: WAYNE
-  latitude: 40.734444
-  longitude: -81.726389
+  latitude: 40.744083
+  longitude: -81.726667
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2227,6 +2913,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072346948'
+  name: KIMBLE CLAY & LIMESTONE GRAVEL LICK RD
+  npdes_id: OHGM00131
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: 050400011801
+  county: null
+  latitude: 40.284722
+  longitude: -81.483611
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072345940'
+  name: KIMBLE CO - TRUEX
+  npdes_id: OHGMA0004
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: 050400011803
+  county: null
+  latitude: 40.295237
+  longitude: -81.599194
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110041506162'
   name: KIMBLE SANITARY LANDFILL
   npdes_id: OH0107883
@@ -2242,8 +2968,8 @@ facilities:
   huc8_name: Tuscarawas
   huc12: '050400011701'
   county: TUSCARAWAS
-  latitude: 40.50059
-  longitude: -81.52446
+  latitude: 40.516774
+  longitude: -81.508763
   compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
@@ -2268,8 +2994,28 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072348023'
+  name: L & M MINERAL CO - LUIKART
+  npdes_id: OHGM00014
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011604'
+  county: null
+  latitude: 40.39238
+  longitude: -81.38958
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110064334046'
-  name: LAKE HARMONY SUBDIV
+  name: LAKE HARMONY SUBDIVISION
   npdes_id: OH0083933
   npdes_ids_secondary: []
   ownership: POTW
@@ -2277,13 +3023,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.036
   design_flow_missing: false
-  receiving_water: SUGAR CREEK
+  receiving_water: null
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: 050400010904
   county: WAYNE
-  latitude: 40.79355
-  longitude: -81.73478
+  latitude: 40.79293
+  longitude: -81.73625
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2321,7 +3067,7 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400010705'
-  county: null
+  county: CARROLL COUNTY
   latitude: 40.509722
   longitude: -81.147222
   compliance_status: null
@@ -2364,7 +3110,7 @@ facilities:
   county: STARK
   latitude: 40.73609
   longitude: -81.12475
-  compliance_status: Failure to Report DMR - Not Received
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -2525,7 +3271,7 @@ facilities:
   latitude: 40.68723
   longitude: -81.19042
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: 1
   queried_huc8: '05040001'
 - frs_registry_id: '110009822451'
@@ -2564,7 +3310,7 @@ facilities:
   county: SUMMIT
   latitude: 40.94028
   longitude: -81.56918
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -2628,6 +3374,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110009821443'
+  name: MARATHON PIPE LINE EAST SPARTA STATION
+  npdes_id: OHGB00033
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010506'
+  county: STARK
+  latitude: 40.676919
+  longitude: -81.35533
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006223817'
   name: MARSHALLVILLE WWTP
   npdes_id: OH0022624
@@ -2645,7 +3411,7 @@ facilities:
   latitude: 40.90496
   longitude: -81.73389
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: 1
   queried_huc8: '05040001'
 - frs_registry_id: '110000735223'
@@ -2742,10 +3508,10 @@ facilities:
   huc8_name: Tuscarawas
   huc12: '050400011503'
   county: HARRISON
-  latitude: 40.320034
-  longitude: -81.191548
+  latitude: 40.31787
+  longitude: -81.18735
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006293536'
@@ -2766,6 +3532,26 @@ facilities:
   longitude: -81.889215
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110006660586'
+  name: MEDINA COUNTY CHIPPEWA LAKE SEWER DISTRICT 700
+  npdes_id: OH0026395
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 1.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010202'
+  county: MEDINA
+  latitude: 41.051129
+  longitude: -81.895872
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110061072486'
@@ -2808,6 +3594,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072350670'
+  name: MILLER ADJACENT D-2467-1
+  npdes_id: OHGMA0011
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011304'
+  county: null
+  latitude: 40.07812
+  longitude: -81.11166
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110061069935'
   name: MINERAL CITY LOADING FACILITY
   npdes_id: OH0124982
@@ -2825,7 +3631,7 @@ facilities:
   latitude: 40.618491
   longitude: -81.366662
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110064266663'
@@ -3008,6 +3814,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072346892'
+  name: MUSKINGUM WATERSHED CONSERVANCY DISTRICT
+  npdes_id: OHG8P0137
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011704'
+  county: null
+  latitude: 40.507476
+  longitude: -81.450271
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110070826463'
   name: MWCD - TAPPAN LAKE MARINA
   npdes_id: OH0149039
@@ -3068,6 +3894,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072350120'
+  name: NEW PHILADELPHIA BULK PETROLEUM PLANT
+  npdes_id: OHGB00024
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011704'
+  county: null
+  latitude: 40.490777
+  longitude: -81.466348
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110009489142'
   name: NEW PHILADELPHIA WWTP
   npdes_id: OH0026727
@@ -3084,7 +3930,7 @@ facilities:
   county: TUSCARAWAS
   latitude: 40.47632
   longitude: -81.42522
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -3246,7 +4092,7 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400010101'
-  county: null
+  county: SUMMIT COUNTY
   latitude: 41.01498
   longitude: -81.49181
   compliance_status: null
@@ -3313,6 +4159,26 @@ facilities:
   county: TUSCARAWAS
   latitude: 40.45569
   longitude: -81.40803
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072328221'
+  name: OH26-204 TCO E.039972 TCO LINE 20 PROJECT
+  npdes_id: OHGH00920
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010601'
+  county: null
+  latitude: 40.8256
+  longitude: -81.09948
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3457,6 +4323,86 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072347938'
+  name: PENN OHIO COAL DBA KIMBLE CLAY AND LIMESTONE - STEINER
+  npdes_id: OHGM00229
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011505'
+  county: null
+  latitude: 40.375482
+  longitude: -81.30855
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072351162'
+  name: PENN OHIO HUNT MINE
+  npdes_id: OHGM00225
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: 050400011801
+  county: null
+  latitude: 40.283927
+  longitude: -81.485991
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072349383'
+  name: PENN-OHIO COAL CO DBA KIMBLE CLAY AND LIMESTONE
+  npdes_id: OHGM00113
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011701'
+  county: null
+  latitude: 40.454488
+  longitude: -81.500682
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072348775'
+  name: PERO NORTH
+  npdes_id: OHGM00287
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010604'
+  county: null
+  latitude: 40.788056
+  longitude: -81.203333
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110070925938'
   name: PIEDMONT LAKE MARINA AND CAMPGROUND
   npdes_id: OH0149004
@@ -3474,7 +4420,7 @@ facilities:
   latitude: 40.162794
   longitude: -81.226309
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110046569003'
@@ -3553,6 +4499,26 @@ facilities:
   county: STARK
   latitude: 40.74303
   longitude: -81.45519
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072349740'
+  name: POWELL
+  npdes_id: OHGM00296
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: 050400011801
+  county: null
+  latitude: 40.268611
+  longitude: -81.535833
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3757,6 +4723,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072350393'
+  name: QUIGLEY SURFACE MINE
+  npdes_id: OHGM00222
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: 050400011801
+  county: null
+  latitude: 40.245727
+  longitude: -81.490962
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110006264602'
   name: RAVENS TRAILER SALES INC
   npdes_id: OH0127728
@@ -3912,8 +4898,8 @@ facilities:
   huc8_name: Tuscarawas
   huc12: 050400010901
   county: WAYNE
-  latitude: 40.798929
-  longitude: -81.783307
+  latitude: 40.79675
+  longitude: -81.76536
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3958,24 +4944,44 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040001'
-- frs_registry_id: '110006261115'
-  name: RITTMAN WWTP
-  npdes_id: OH0102857
+- frs_registry_id: '110072351817'
+  name: RJ WRIGHT & SONS LTD
+  npdes_id: OHGB00023
   npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 1.6
-  design_flow_missing: false
-  receiving_water: RIVER STYX
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
   huc8: '05040001'
   huc8_name: Tuscarawas
-  huc12: '050400010204'
-  county: WAYNE
-  latitude: 40.97173
-  longitude: -81.76346
-  compliance_status: Compliance/Permit Schedule - Violations
-  informal_enf_count: 3
+  huc12: 050400011804
+  county: null
+  latitude: 40.27615
+  longitude: -81.59717
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072350269'
+  name: RJ WRIGHT & SONS LTD
+  npdes_id: OHGB00022
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011704'
+  county: null
+  latitude: 40.491667
+  longitude: -81.463056
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110009647338'
@@ -3994,7 +5000,7 @@ facilities:
   county: MEDINA
   latitude: 41.09863
   longitude: -81.93549
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -4032,8 +5038,8 @@ facilities:
   huc8_name: Tuscarawas
   huc12: '050400010202'
   county: MEDINA
-  latitude: 41.076361
-  longitude: -81.864039
+  latitude: 41.07674
+  longitude: -81.86429
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4100,6 +5106,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110070667673'
+  name: ROSEBUD MINING COMPANY - GINGER BEND MINE
+  npdes_id: OH0144801
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011401'
+  county: HARRISON COUNTY
+  latitude: 40.13283
+  longitude: -81.28254
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110070687721'
   name: ROSEBUD MINING COMPANY-STAUTNER MINE
   npdes_id: OH0145122
@@ -4117,26 +5143,6 @@ facilities:
   county: CARROLL COUNTY
   latitude: 40.298611
   longitude: -81.085556
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05040001'
-- frs_registry_id: '110070667673'
-  name: ROSEBUD MINING GINGER BEND MINE
-  npdes_id: OH0144801
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: NONE, STILLWATER CREEK VIA SKULL FORK, UT TO SKULL FORK
-  huc8: '05040001'
-  huc8_name: Tuscarawas
-  huc12: 050800010705
-  county: HARRISON COUNTY
-  latitude: 40.13283
-  longitude: -81.28254
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4201,6 +5207,86 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072349301'
+  name: SANDY RIDGE
+  npdes_id: OHGMA0020
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011502'
+  county: null
+  latitude: 40.29683
+  longitude: -81.01143
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072345366'
+  name: SANDY RIDGE
+  npdes_id: OHGM00274
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011501'
+  county: null
+  latitude: 40.309444
+  longitude: -81.035278
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072347030'
+  name: SANDY RIDGE ADJACENT
+  npdes_id: OHGM00291
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011502'
+  county: null
+  latitude: 40.299167
+  longitude: -81.0325
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072347643'
+  name: SANDY RIDGE ADJACENT AREA D-2292-1
+  npdes_id: OHGM00215
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011502'
+  county: null
+  latitude: 40.294444
+  longitude: -81.022222
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110011016827'
   name: SANDYVILLE-EAST SPARTA WASTEWATER TREATMENT PLANT
   npdes_id: OH0048615
@@ -4217,6 +5303,26 @@ facilities:
   county: TUSCARAWAS
   latitude: 40.54141
   longitude: -81.44171
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072348218'
+  name: SANTIMARINO ADJACENT
+  npdes_id: OHGMA0001
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011502'
+  county: null
+  latitude: 40.307222
+  longitude: -81.049167
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4257,6 +5363,26 @@ facilities:
   county: TUSCARAWAS COUNTY
   latitude: 40.510509
   longitude: -81.573097
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072351415'
+  name: 'SCHROCKS WOODCRAFTS, INC PLANT #2'
+  npdes_id: OHGS00097
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0038
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011004'
+  county: null
+  latitude: 40.543333
+  longitude: -81.751667
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4317,6 +5443,26 @@ facilities:
   county: MEDINA
   latitude: 41.0043
   longitude: -81.86294
+  compliance_status: Effluent - Non-monthly Average Limit
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072348974'
+  name: 'SEXTON #3'
+  npdes_id: OHGM00288
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011402'
+  county: null
+  latitude: 40.2025
+  longitude: -81.025
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4338,7 +5484,7 @@ facilities:
   latitude: 40.84428
   longitude: -81.31709
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110015645113'
@@ -4397,6 +5543,26 @@ facilities:
   county: STARK
   latitude: 40.87835
   longitude: -81.2574
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072346430'
+  name: SHUGERT NORTH (FORMERLY SUGERT-MAUERSBERGER NORTH)
+  npdes_id: OHGM00300
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011304'
+  county: null
+  latitude: 40.076389
+  longitude: -81.087778
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4521,6 +5687,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110004673050'
+  name: SPEEDWAY 45296
+  npdes_id: OHGU01045
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010101'
+  county: STARK
+  latitude: 40.96835
+  longitude: -81.34862
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110004733913'
+  name: SPEEDWAY 45579
+  npdes_id: OHGU01056
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010503'
+  county: STARK
+  latitude: 40.87936
+  longitude: -81.44059
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110037514384'
   name: SPREAD EAGLE TAVERN INC
   npdes_id: OH0140422
@@ -4617,7 +5823,7 @@ facilities:
   county: STARK
   latitude: 40.84231
   longitude: -81.62859
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -4654,7 +5860,7 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: 050400011904
-  county: null
+  county: COSHOCTON COUNTY
   latitude: 40.281771
   longitude: -81.859734
   compliance_status: null
@@ -4704,7 +5910,8 @@ facilities:
 - frs_registry_id: '110009821951'
   name: STRASBURG COAL PREP PLANT
   npdes_id: OH0076970
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGM00029
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -4715,6 +5922,26 @@ facilities:
   huc8_name: Tuscarawas
   huc12: '050400011105'
   county: TUSCARAWAS
+  latitude: 40.603458
+  longitude: -81.505589
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072347259'
+  name: STRASBURG COAL PREP PLANT
+  npdes_id: OHGMA0002
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011105'
+  county: null
   latitude: 40.603458
   longitude: -81.505589
   compliance_status: null
@@ -4734,7 +5961,7 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400011002'
-  county: null
+  county: TUSCARAWAS COUNTY
   latitude: 40.5084
   longitude: -81.5974
   compliance_status: null
@@ -4754,7 +5981,7 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400010203'
-  county: null
+  county: WAYNE COUNTY
   latitude: 40.8546
   longitude: -81.77411
   compliance_status: null
@@ -4921,6 +6148,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: 1
   queried_huc8: '05040001'
+- frs_registry_id: '110072314878'
+  name: TCMSD - DUNDEE WTP
+  npdes_id: OHGW00023
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011005'
+  county: TUSCARAWAS COUNTY
+  latitude: 40.59241
+  longitude: -81.60947
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
 - frs_registry_id: '110009630783'
   name: TCMSD WILKSHIRE HILLS
   npdes_id: OH0149110
@@ -4975,11 +6222,11 @@ facilities:
   huc8_name: Tuscarawas
   huc12: '050400011105'
   county: TUSCARAWAS
-  latitude: 40.50797
-  longitude: -81.62795
+  latitude: 40.50802
+  longitude: -81.62845
   compliance_status: null
   informal_enf_count: 1
-  formal_enf_count: 1
+  formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006268608'
   name: THE MANCHESTER TAVERN
@@ -5062,15 +6309,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006219396'
-  name: THE WHISKEY STOP BAR & GRILL
+  name: THE WHISKEY STOP BAR AND GRILL
   npdes_id: OH0140414
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UT OF EAST BRANCH NIMISHILLEN CREEK
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400010502'
@@ -5137,7 +6384,7 @@ facilities:
   county: STARK
   latitude: 40.78051
   longitude: -81.52237
-  compliance_status: Failure to Report DMR - Not Received
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -5257,6 +6504,26 @@ facilities:
   county: WAYNE
   latitude: 40.95131
   longitude: -81.73153
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072349826'
+  name: TUSCARAWAS VALLEY HIGH SCHOOL WWTP
+  npdes_id: OHGS00185
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.024
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011204'
+  county: null
+  latitude: 40.59867
+  longitude: -81.40421
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5382,7 +6649,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110009822004'
-  name: UPPER TUSCARAWAS WWTP NO 36
+  name: 'UPPER TUSCARAWAS WWTP #36'
   npdes_id: OH0064017
   npdes_ids_secondary: []
   ownership: POTW
@@ -5390,7 +6657,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 4.0
   design_flow_missing: false
-  receiving_water: TUSCARAWAS RIVER, TUSCARAWAS RV
+  receiving_water: null
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400010101'
@@ -5416,7 +6683,7 @@ facilities:
   huc8_name: Tuscarawas
   huc12: '050400010204'
   county: WAYNE
-  latitude: 40.96935
+  latitude: 40.96936
   longitude: -81.77524
   compliance_status: null
   informal_enf_count: 0
@@ -5458,7 +6725,7 @@ facilities:
   county: STARK
   latitude: 40.8775
   longitude: -81.25877
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -5479,7 +6746,7 @@ facilities:
   latitude: 40.4293
   longitude: -81.18934
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006700294'
@@ -5538,7 +6805,7 @@ facilities:
   county: HARRISON COUNTY
   latitude: 40.204235
   longitude: -81.267596
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
@@ -5755,9 +7022,29 @@ facilities:
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: '050400010205'
-  county: null
+  county: WAYNE COUNTY
   latitude: 40.967627
   longitude: -81.839432
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072350676'
+  name: WELCH
+  npdes_id: OHGM00295
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: 050400011803
+  county: null
+  latitude: 40.3275
+  longitude: -81.596111
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5831,7 +7118,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: SUGAR CREEK, TRIBUTARY TO OUTFALL 001
+  receiving_water: null
   huc8: '05040001'
   huc8_name: Tuscarawas
   huc12: 050400010904
@@ -5939,7 +7226,47 @@ facilities:
   latitude: 40.50485
   longitude: -81.37284
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072347277'
+  name: WORLD KINECT ENERGY SERVICES-MASSILLON
+  npdes_id: OHGB00160
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400011202'
+  county: null
+  latitude: 40.789722
+  longitude: -81.520278
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040001'
+- frs_registry_id: '110072351510'
+  name: WRIGHT TOOL CO
+  npdes_id: OHGN00008
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040001'
+  huc8_name: Tuscarawas
+  huc12: '050400010105'
+  county: null
+  latitude: 41.02659
+  longitude: -81.58664
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
 - frs_registry_id: '110006699652'
@@ -5982,6 +7309,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040001'
+- frs_registry_id: '110072348903'
+  name: AGAPE ACRES INC
+  npdes_id: OHGS00211
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.02
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020602'
+  county: null
+  latitude: 40.925278
+  longitude: -82.318889
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
 - frs_registry_id: '110000391898'
   name: AK STEEL CORP - MANSFIELD WORKS
   npdes_id: OH0006840
@@ -6043,7 +7390,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110041568568'
-  name: ARCELORMITTAL TUBULAR PRODUCTS USA LLC
+  name: ARCELORMITTAL TUBULAR PRODUCTS USA LLC SHELBY
   npdes_id: OH0008338
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -6051,7 +7398,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: BLACK FORK
+  receiving_water: null
   huc8: '05040002'
   huc8_name: Mohican
   huc12: '050400020102'
@@ -6075,7 +7422,7 @@ facilities:
   huc8: '05040002'
   huc8_name: Mohican
   huc12: '050400020601'
-  county: null
+  county: ASHLAND COUNTY
   latitude: 40.8768
   longitude: -82.29604
   compliance_status: null
@@ -6098,8 +7445,8 @@ facilities:
   county: ASHLAND
   latitude: 40.79966
   longitude: -82.26858
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 1
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110000556586'
@@ -6136,8 +7483,29 @@ facilities:
   huc8_name: Mohican
   huc12: '050400020601'
   county: ASHLAND
-  latitude: 40.8765
-  longitude: -82.2805
+  latitude: 40.88016
+  longitude: -82.27869
+  compliance_status: null
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110006376652'
+  name: BLACK RIVER LOCAL SCHOOLS
+  npdes_id: OHGS00497
+  npdes_ids_secondary:
+  - OH0122173
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.025
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '041100010302'
+  county: ASHLAND
+  latitude: 40.867692
+  longitude: -82.320828
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6159,7 +7527,27 @@ facilities:
   latitude: 40.80247
   longitude: -82.5901
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072348380'
+  name: BROWN DERBY ROADHOUSE RESTAURANT
+  npdes_id: OHGS00205
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020301'
+  county: null
+  latitude: 40.761667
+  longitude: -82.658333
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110028299776'
@@ -6209,17 +7597,37 @@ facilities:
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: PLEASANT HILL LAKE
+  design_flow_mgd: 0.009
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05040002'
   huc8_name: Mohican
   huc12: '050400020405'
   county: ASHLAND
-  latitude: 40.63514
-  longitude: -82.33288
-  compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 2
+  latitude: 40.634122
+  longitude: -82.33391
+  compliance_status: null
+  informal_enf_count: 3
+  formal_enf_count: 1
+  queried_huc8: '05040002'
+- frs_registry_id: '110072349579'
+  name: CAMP OTYOKWAH
+  npdes_id: OHGS00231
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0096
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020403'
+  county: null
+  latitude: 40.60374
+  longitude: -82.38697
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110006279561'
@@ -6271,7 +7679,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.045
   design_flow_missing: false
-  receiving_water: CHARLES MILL LAKE
+  receiving_water: null
   huc8: '05040002'
   huc8_name: Mohican
   huc12: '050400020202'
@@ -6299,8 +7707,28 @@ facilities:
   latitude: 40.74801
   longitude: -82.48436
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: 1
+  queried_huc8: '05040002'
+- frs_registry_id: '110072345527'
+  name: CITY OF SHELBY WTP
+  npdes_id: OHG8P0087
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400030401'
+  county: null
+  latitude: 40.87543
+  longitude: -82.65786
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110006368144'
   name: CITY OF SHELBY WWTP
@@ -6318,6 +7746,47 @@ facilities:
   county: RICHLAND
   latitude: 40.9085
   longitude: -82.64478
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072351115'
+  name: CLEARFORK RESERVOIR
+  npdes_id: OHG8P0081
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020301'
+  county: null
+  latitude: 40.707203
+  longitude: -82.649756
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110059805331'
+  name: CM PLUMBING COMPANY
+  npdes_id: OHGS00275
+  npdes_ids_secondary:
+  - OH0146161
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0016
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020503'
+  county: WAYNE
+  latitude: 40.84046
+  longitude: -82.10285
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6382,7 +7851,47 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
-- frs_registry_id: '110072224497'
+- frs_registry_id: '110072348077'
+  name: CORNELL ABRAXAS OHIO
+  npdes_id: OHGS00047
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020102'
+  county: null
+  latitude: 40.863138
+  longitude: -82.638553
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072347126'
+  name: CRESTVIEW LOCAL SCHOOLS
+  npdes_id: OHGS00045
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.022
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020105'
+  county: null
+  latitude: 40.888123
+  longitude: -82.414416
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072331051'
   name: D437
   npdes_id: OHGH00899
   npdes_ids_secondary: []
@@ -6459,7 +7968,7 @@ facilities:
   latitude: 40.97245
   longitude: -82.21511
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110006661059'
@@ -6478,14 +7987,15 @@ facilities:
   county: ASHLAND
   latitude: 40.85733
   longitude: -82.25008
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110004667236'
   name: GB FABRICATION CO
   npdes_id: OH0126624
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGS00297
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -6582,6 +8092,27 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
+- frs_registry_id: '110006287008'
+  name: HICKORY GROVE COMMUNITY LLC
+  npdes_id: OHGS00256
+  npdes_ids_secondary:
+  - OH0121347
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.02
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020302'
+  county: RICHLAND
+  latitude: 40.62387
+  longitude: -82.66865
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
 - frs_registry_id: '110009689239'
   name: HIDDEN ACRES CAMPGROUND INC
   npdes_id: OH0138665
@@ -6598,6 +8129,26 @@ facilities:
   county: WAYNE
   latitude: 40.94065
   longitude: -82.14742
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072349398'
+  name: HIDDEN HOLLOW CAMP
+  npdes_id: OHGS00251
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020402'
+  county: null
+  latitude: 40.63093
+  longitude: -82.43886
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6655,7 +8206,7 @@ facilities:
   huc8: '05040002'
   huc8_name: Mohican
   huc12: '050400020701'
-  county: null
+  county: HOLMES COUNTY
   latitude: 40.664549
   longitude: -82.087839
   compliance_status: null
@@ -6702,6 +8253,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
+- frs_registry_id: '110006230426'
+  name: IN-N-OUT MART NO 103
+  npdes_id: OHGU00917
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020203'
+  county: RICHLAND
+  latitude: 40.76679
+  longitude: -82.51804
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
 - frs_registry_id: '110006309725'
   name: IRON PONY SALOON
   npdes_id: OH0117293
@@ -6720,6 +8291,26 @@ facilities:
   longitude: -82.146895
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072345679'
+  name: JAG HEALTH CARE DBA COUNTRY POINTE
+  npdes_id: OHGS00286
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0183
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020503'
+  county: null
+  latitude: 40.835277
+  longitude: -82.101666
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110071710933'
@@ -6759,7 +8350,7 @@ facilities:
   latitude: 40.61089
   longitude: -82.14457
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110024560642'
@@ -6783,21 +8374,21 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110064028092'
-  name: LAKE WAPUSUN RV RESORT
+  name: LAKE WAPUSUN CAMPGROUND
   npdes_id: OH0147176
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: LAKE FORK MOHICAN RIVER, UT TO LAKE FORK MOHICAN RIVER
+  design_flow_mgd: 0.0125
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05040002'
   huc8_name: Mohican
   huc12: '050400020701'
   county: WAYNE COUNTY
-  latitude: 40.71193
-  longitude: -82.11709
+  latitude: 40.715524
+  longitude: -82.115647
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6839,8 +8430,28 @@ facilities:
   latitude: 40.57115
   longitude: -82.22761
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: 1
+  queried_huc8: '05040002'
+- frs_registry_id: '110072348467'
+  name: LIBERTY LAWN CARE & LANDSCAPING INC
+  npdes_id: OHGS00090
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020401'
+  county: null
+  latitude: 40.599597
+  longitude: -82.515747
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110006309324'
   name: LONG LAKE PARK & CAMPGROUND E
@@ -6922,6 +8533,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
+- frs_registry_id: '110072350817'
+  name: MAPLETON JR & SR HS
+  npdes_id: OHGS00259
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0221
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020602'
+  county: null
+  latitude: 40.9675
+  longitude: -82.279167
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072349918'
+  name: MAVERICK INNOVATIVE SOLUTIONS LLC
+  npdes_id: OHGS00223
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020605'
+  county: null
+  latitude: 40.828056
+  longitude: -82.228056
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
 - frs_registry_id: '110004710803'
   name: MID-OHIO SPORTS CAR COURSE
   npdes_id: OH0136565
@@ -6936,8 +8587,8 @@ facilities:
   huc8_name: Mohican
   huc12: '050400020303'
   county: MORROW
-  latitude: 40.69025
-  longitude: -82.633735
+  latitude: 40.68071
+  longitude: -82.63916
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6949,9 +8600,9 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: MOHICAN RIVER
+  design_flow_mgd: 0.0153
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05040002'
   huc8_name: Mohican
   huc12: 050400020804
@@ -6999,10 +8650,10 @@ facilities:
   latitude: 40.59585
   longitude: -82.11289
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
-- frs_registry_id: '110072221229'
+- frs_registry_id: '110072319282'
   name: NOPV- 475 D-345 BY1 PIPE REPLACEMENT - OH
   npdes_id: OHGH00660
   npdes_ids_secondary: []
@@ -7018,6 +8669,46 @@ facilities:
   county: null
   latitude: 40.751667
   longitude: -82.647222
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110049704316'
+  name: NORTHWESTERN HIGH SCHOOL
+  npdes_id: OHGS00280
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020502'
+  county: WAYNE
+  latitude: 40.89203
+  longitude: -82.10855
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072345533'
+  name: OAK PARK TAVERN
+  npdes_id: OHGS00241
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.004
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020202'
+  county: null
+  latitude: 40.768056
+  longitude: -82.406667
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -7081,7 +8772,7 @@ facilities:
   huc8: '05040002'
   huc8_name: Mohican
   huc12: '041100010505'
-  county: null
+  county: ASHLAND COUNTY
   latitude: 40.8768
   longitude: -82.29604
   compliance_status: null
@@ -7104,7 +8795,7 @@ facilities:
   county: RICHLAND COUNTY
   latitude: 40.876457
   longitude: -82.296045
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
@@ -7144,6 +8835,26 @@ facilities:
   county: RICHLAND
   latitude: 40.78559
   longitude: -82.40748
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072348074'
+  name: OHIO SKI SLOPES INC DBA SNOW TRAILS
+  npdes_id: OHGS00233
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.012
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020402'
+  county: null
+  latitude: 40.675278
+  longitude: -82.500833
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -7188,6 +8899,66 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
+- frs_registry_id: '110072348082'
+  name: RELADYNE INC
+  npdes_id: OHGB00015
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020203'
+  county: null
+  latitude: 40.76842
+  longitude: -82.51493
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072348459'
+  name: RESERVOIR 2 & 3
+  npdes_id: OHG8P0086
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400030401'
+  county: null
+  latitude: 40.87543
+  longitude: -82.65786
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
+- frs_registry_id: '110072347679'
+  name: RESERVOIR 2 & 3
+  npdes_id: OHG8P0067
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400030401'
+  county: null
+  latitude: 40.87543
+  longitude: -82.65786
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
 - frs_registry_id: '110008644547'
   name: RIVER RUN HILLTOP RV PARK
   npdes_id: OH0125717
@@ -7228,6 +8999,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
+- frs_registry_id: '110072347178'
+  name: ROUND LAKE CHRISTIAN ASSEMBLY LODGE
+  npdes_id: OHGS00277
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0123
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040002'
+  huc8_name: Mohican
+  huc12: '050400020701'
+  county: null
+  latitude: 40.671111
+  longitude: -82.145833
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040002'
 - frs_registry_id: '110006216683'
   name: 'S&S AGGREGATE PLANT #14'
   npdes_id: OH0078239
@@ -7251,12 +9042,13 @@ facilities:
 - frs_registry_id: '110071069255'
   name: SHELBY WELDED TUBE
   npdes_id: OH0150614
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGS00012
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
   receiving_water: null
   huc8: '05040002'
   huc8_name: Mohican
@@ -7268,7 +9060,7 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
-- frs_registry_id: '110072232558'
+- frs_registry_id: '110072310990'
   name: SL2340 MAKE PIGGABLE
   npdes_id: OHGH00874
   npdes_ids_secondary: []
@@ -7281,7 +9073,7 @@ facilities:
   huc8: '05040002'
   huc8_name: Mohican
   huc12: '050400020205'
-  county: null
+  county: ASHLAND COUNTY
   latitude: 40.717376
   longitude: -82.349373
   compliance_status: null
@@ -7404,7 +9196,7 @@ facilities:
   county: RICHLAND
   latitude: 40.593573
   longitude: -82.422506
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
@@ -7465,7 +9257,7 @@ facilities:
   latitude: 40.636515
   longitude: -82.235039
   compliance_status: null
-  informal_enf_count: 3
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040002'
 - frs_registry_id: '110066913790'
@@ -7485,7 +9277,7 @@ facilities:
   latitude: 40.774174
   longitude: -82.363152
   compliance_status: Compliance/Permit Schedule - Violations
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: 1
   queried_huc8: '05040002'
 - frs_registry_id: '110006352794'
@@ -7508,7 +9300,7 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040002'
-- frs_registry_id: '110072230449'
+- frs_registry_id: '110072295078'
   name: WAYNE SL2479
   npdes_id: OHGH00758
   npdes_ids_secondary: []
@@ -7521,7 +9313,7 @@ facilities:
   huc8: '05040002'
   huc8_name: Mohican
   huc12: '050400020503'
-  county: null
+  county: WAYNE COUNTY
   latitude: 40.71333
   longitude: -82.07903
   compliance_status: null
@@ -7628,6 +9420,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
+- frs_registry_id: '110072350484'
+  name: AMISH FURNITURE CO
+  npdes_id: OHGS00184
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.004
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: '050400030702'
+  county: null
+  latitude: 40.5989
+  longitude: -81.83716
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
 - frs_registry_id: '110011017531'
   name: APPLE CREEK WWTP
   npdes_id: OH0023892
@@ -7645,7 +9457,7 @@ facilities:
   latitude: 40.75546
   longitude: -81.84806
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
 - frs_registry_id: '110011015864'
@@ -7928,6 +9740,27 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
+- frs_registry_id: '110004611910'
+  name: CRAMER OIL INC - WOOSTER BULK PLANT
+  npdes_id: OHGB00057
+  npdes_ids_secondary:
+  - OH0123536
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: '050400030602'
+  county: WAYNE
+  latitude: 40.80346
+  longitude: -81.92471
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
 - frs_registry_id: '110006261892'
   name: CRESTON STP
   npdes_id: OH0021172
@@ -8044,7 +9877,47 @@ facilities:
   county: HOLMES
   latitude: 40.50625
   longitude: -81.78559
-  compliance_status: Compliance/Permit Schedule - Violations
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
+- frs_registry_id: '110072351671'
+  name: ECHOING HILLS VILLAGE
+  npdes_id: OHGS00187
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: 050400030901
+  county: null
+  latitude: 40.256389
+  longitude: -82.090278
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
+- frs_registry_id: '110072350025'
+  name: EDGEWOOD TERRACE COMMUNITY
+  npdes_id: OHGS00395
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: 050400030908
+  county: null
+  latitude: 40.30095
+  longitude: -81.89545
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
@@ -8164,7 +10037,7 @@ facilities:
   county: WAYNE
   latitude: 40.81857
   longitude: -81.87734
-  compliance_status: null
+  compliance_status: Effluent - Non-monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
@@ -8184,7 +10057,7 @@ facilities:
   county: HOLMES
   latitude: 40.52004
   longitude: -82.09727
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
@@ -8248,6 +10121,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
+- frs_registry_id: '110072349293'
+  name: HIDDEN LAKES CAMPGROUND
+  npdes_id: OHGS00004
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.025
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: '050400030201'
+  county: null
+  latitude: 40.54512
+  longitude: -82.75853
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
 - frs_registry_id: '110006309574'
   name: HOLMES CHEESE COMPANY
   npdes_id: OH0075922
@@ -8262,8 +10155,8 @@ facilities:
   huc8_name: Walhonding
   huc12: '050400030705'
   county: HOLMES
-  latitude: 40.566688
-  longitude: -81.963276
+  latitude: 40.567841
+  longitude: -81.963263
   compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 0
   formal_enf_count: null
@@ -8317,13 +10210,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.095
   design_flow_missing: false
-  receiving_water: SALT CREEK
+  receiving_water: null
   huc8: '05040003'
   huc8_name: Walhonding
   huc12: '050400030606'
   county: HOLMES
-  latitude: 40.63501
-  longitude: -81.92466
+  latitude: 40.63541
+  longitude: -81.92488
   compliance_status: null
   informal_enf_count: 2
   formal_enf_count: null
@@ -8435,9 +10328,9 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: MILLBROOK TRIBUTARY(KILLBUCK CREEK RM 43.60)
+  design_flow_mgd: 0.0007
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05040003'
   huc8_name: Walhonding
   huc12: '050400030604'
@@ -8528,6 +10421,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040003'
+- frs_registry_id: '110072348801'
+  name: MAGNI POWER CO
+  npdes_id: OHGS00025
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: '050400030602'
+  county: null
+  latitude: 40.79883
+  longitude: -81.86979
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
 - frs_registry_id: '110024560795'
   name: MIDWEST HEALTH SERVICES HOME ONE (HOME 1)
   npdes_id: OH0139122
@@ -8544,6 +10457,26 @@ facilities:
   county: HOLMES
   latitude: 40.56878
   longitude: -81.91112
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
+- frs_registry_id: '110072351324'
+  name: MILLERSBURG OIL
+  npdes_id: OHGB00045
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: '050400030703'
+  county: null
+  latitude: 40.554444
+  longitude: -81.885
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -8608,6 +10541,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
+- frs_registry_id: '110072350345'
+  name: ODNR DIV. OF WILDLIFE - SHREVE LAKE
+  npdes_id: OHG8P0062
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: '050400030603'
+  county: null
+  latitude: 40.682778
+  longitude: -82.043611
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
 - frs_registry_id: '110006261838'
   name: OHIO FARMS PACKING CO
   npdes_id: OH0101150
@@ -8624,9 +10577,9 @@ facilities:
   county: WAYNE
   latitude: 40.982
   longitude: -81.91914
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
-  formal_enf_count: 1
+  formal_enf_count: null
   queried_huc8: '05040003'
 - frs_registry_id: '110070048265'
   name: PETRO ENV TECH INC PETRO CELL NO 5
@@ -8688,6 +10641,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
+- frs_registry_id: '110006293830'
+  name: RCE MIDWAY TAVERN INC
+  npdes_id: OHGS00249
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.002
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: '050400030502'
+  county: WAYNE
+  latitude: 41.00129
+  longitude: -82.06758
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
 - frs_registry_id: '110006111634'
   name: RIVERVIEW LOCAL SCH DIST
   npdes_id: OH0075795
@@ -8704,6 +10677,26 @@ facilities:
   county: COSHOCTON
   latitude: 40.339539
   longitude: -81.960615
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
+- frs_registry_id: '110072352049'
+  name: SCOT INDUSTRIES INC
+  npdes_id: OHGN00082
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: '050400030503'
+  county: null
+  latitude: 40.82073
+  longitude: -82.05361
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -8742,8 +10735,8 @@ facilities:
   huc8_name: Walhonding
   huc12: '050400030603'
   county: WAYNE
-  latitude: 40.684063
-  longitude: -82.017192
+  latitude: 40.68451
+  longitude: -82.01447
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -9170,6 +11163,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
+- frs_registry_id: '110072348644'
+  name: WOOSTER HYDROSTATICS INC
+  npdes_id: OHGN00040
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040003'
+  huc8_name: Walhonding
+  huc12: '050400030505'
+  county: null
+  latitude: 40.80226
+  longitude: -82.01946
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040003'
 - frs_registry_id: '110022855098'
   name: YODER LUMBER BUCKHORN DIVISION
   npdes_id: OH0136913
@@ -9184,12 +11197,32 @@ facilities:
   huc8_name: Walhonding
   huc12: 050400030803
   county: HOLMES
-  latitude: 40.505556
-  longitude: -81.884167
+  latitude: 40.505892
+  longitude: -81.883822
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040003'
+- frs_registry_id: '110072348362'
+  name: ADAMSVILLE SW
+  npdes_id: OHGM00282
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040305'
+  county: null
+  latitude: 40.015556
+  longitude: -81.960556
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
 - frs_registry_id: '110040565705'
   name: AEP- APPALACHIAN POWER - DRESDEN GENERATING PLANT
   npdes_id: OH0127892
@@ -9206,6 +11239,47 @@ facilities:
   county: MUSKINGUM
   latitude: 40.09399
   longitude: -82.02394
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110020689021'
+  name: ALTIER ELEM SCH WWTP
+  npdes_id: OHGS00345
+  npdes_ids_secondary:
+  - OH0127914
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.006
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050302040701'
+  county: MORGAN
+  latitude: 39.66862
+  longitude: -82.00523
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072350182'
+  name: BAKER-HENDERSHOT AREA
+  npdes_id: OHGM00261
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040305'
+  county: null
+  latitude: 40.037222
+  longitude: -81.967778
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -9410,6 +11484,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040004'
+- frs_registry_id: '110072350310'
+  name: CREEDMOOR APARTMENTS LLC
+  npdes_id: OHGS00087
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: 050400040802
+  county: null
+  latitude: 39.906667
+  longitude: -81.995278
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
 - frs_registry_id: '110009153316'
   name: DEERFIELD ESTATES WWTP
   npdes_id: OH0115240
@@ -9427,6 +11521,46 @@ facilities:
   county: WASHINGTON
   latitude: 39.4158
   longitude: -81.45394
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072348577'
+  name: DIETZ LANE
+  npdes_id: OHGS00086
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.004
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: 050400040802
+  county: null
+  latitude: 39.90931
+  longitude: -81.99422
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072348982'
+  name: DRAKE MOBILE HOME PARK
+  npdes_id: OHGS00132
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: 050400040802
+  county: null
+  latitude: 39.88208
+  longitude: -81.98568
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -9511,6 +11645,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040004'
+- frs_registry_id: '110072348557'
+  name: FRAZIER QUARRY
+  npdes_id: OHG8P0008
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040405'
+  county: null
+  latitude: 39.873236
+  longitude: -82.101475
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
 - frs_registry_id: '110009642574'
   name: FRIENDLY HILLS CAMP
   npdes_id: OH0148989
@@ -9528,7 +11682,7 @@ facilities:
   latitude: 40.0304
   longitude: -81.9944
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040004'
 - frs_registry_id: '110045504076'
@@ -9548,7 +11702,7 @@ facilities:
   latitude: 39.88744
   longitude: -82.31526
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 2
+  informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: '05040004'
 - frs_registry_id: '110072154918'
@@ -9664,7 +11818,7 @@ facilities:
   huc8: '05040004'
   huc8_name: Muskingum
   huc12: 050400040802
-  county: null
+  county: MUSKINGUM COUNTY
   latitude: 39.92029
   longitude: -82.00147
   compliance_status: Effluent - Monthly Average Limit
@@ -9727,8 +11881,28 @@ facilities:
   county: MUSKINGUM COUNTY
   latitude: 39.958431
   longitude: -81.922348
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 1
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072351025'
+  name: LUMI-LITE CANDLE CO INC
+  npdes_id: OHGS00084
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040602'
+  county: null
+  latitude: 39.982778
+  longitude: -81.791389
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040004'
 - frs_registry_id: '110000384575'
@@ -9911,6 +12085,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040004'
+- frs_registry_id: '110072350102'
+  name: MORGAN JR & SR HS
+  npdes_id: OHGS00331
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: 050400040808
+  county: null
+  latitude: 39.610833
+  longitude: -81.824167
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
 - frs_registry_id: '110071896671'
   name: MT PERRY 5705 LLC
   npdes_id: OH0151704
@@ -9924,11 +12118,31 @@ facilities:
   huc8: '05040004'
   huc8_name: Muskingum
   huc12: '050400040407'
-  county: null
+  county: PERRY COUNTY
   latitude: 39.866144
   longitude: -82.205756
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072328404'
+  name: MUSKINGUM CO WTP
+  npdes_id: OHGW00022
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040604'
+  county: null
+  latitude: 39.899167
+  longitude: -81.934444
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040004'
 - frs_registry_id: '110004720605'
@@ -10004,7 +12218,7 @@ facilities:
   huc8: '05040004'
   huc8_name: Muskingum
   huc12: '050400040703'
-  county: null
+  county: MORGAN COUNTY
   latitude: 39.74495
   longitude: -81.69138
   compliance_status: null
@@ -10046,9 +12260,49 @@ facilities:
   huc8_name: Muskingum
   huc12: '050400040602'
   county: MUSKINGUM
-  latitude: 39.97679
-  longitude: -81.85842
+  latitude: 39.97337
+  longitude: -81.86016
   compliance_status: Failure to Report DMR - Not Received
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072347826'
+  name: OHIO MULCH
+  npdes_id: OHGM00298
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040502'
+  county: null
+  latitude: 39.655278
+  longitude: -82.200833
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072349989'
+  name: OHIO OIL GATHERING CORP
+  npdes_id: OHGS00118
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040201'
+  county: null
+  latitude: 40.100038
+  longitude: -82.170974
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040004'
@@ -10068,6 +12322,86 @@ facilities:
   county: PERRY
   latitude: 39.904609
   longitude: -82.245667
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072346123'
+  name: 'OWENS #1'
+  npdes_id: OHGM00286
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040502'
+  county: null
+  latitude: 39.665833
+  longitude: -82.166944
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072348815'
+  name: 'OWENS #2'
+  npdes_id: OHGM00289
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040502'
+  county: null
+  latitude: 39.670833
+  longitude: -82.201667
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072348866'
+  name: 'OWENS #3'
+  npdes_id: OHGM00290
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040502'
+  county: null
+  latitude: 39.687778
+  longitude: -82.105
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072348658'
+  name: 'PAR MAR STORE #33'
+  npdes_id: OHGS00289
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400041203'
+  county: null
+  latitude: 39.48882
+  longitude: -81.44247
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -10119,8 +12453,8 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
-  design_flow_mgd: 0.404
-  design_flow_missing: false
+  design_flow_mgd: null
+  design_flow_missing: true
   receiving_water: null
   huc8: '05040004'
   huc8_name: Muskingum
@@ -10232,6 +12566,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040004'
+- frs_registry_id: '110072348045'
+  name: RIVERSIDE COUNTRY CARE CENTER FKA MORGAN CO CARE
+  npdes_id: OHGS00112
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: 050400040808
+  county: null
+  latitude: 39.610556
+  longitude: -81.822222
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
 - frs_registry_id: '110006286367'
   name: RIVERVIEW MANOR MHP
   npdes_id: OH0127647
@@ -10289,7 +12643,7 @@ facilities:
   latitude: 39.7884
   longitude: -82.0793
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040004'
 - frs_registry_id: '110008579537'
@@ -10326,9 +12680,9 @@ facilities:
   huc8_name: Muskingum
   huc12: '050400040404'
   county: MUSKINGUM
-  latitude: 39.84902
-  longitude: -82.12526
-  compliance_status: Effluent - Monthly Average Limit
+  latitude: 39.84254
+  longitude: -82.13553
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040004'
@@ -10372,26 +12726,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040004'
-- frs_registry_id: '110000605417'
-  name: STANDARD POWER CONESVILLE
-  npdes_id: OH0151673
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '05040004'
-  huc8_name: Muskingum
-  huc12: '050400040301'
-  county: COSHOCTON
-  latitude: 40.185978
-  longitude: -81.878554
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05040004'
 - frs_registry_id: '110008611733'
   name: STOCKPORT WWTP
   npdes_id: OH0020249
@@ -10408,6 +12742,26 @@ facilities:
   county: MORGAN
   latitude: 39.54351
   longitude: -81.79328
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040004'
+- frs_registry_id: '110072345848'
+  name: SUPREME COUNCIL OF THE HOUSE OF JACOB WWTP
+  npdes_id: OHGS00006
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040004'
+  huc8_name: Muskingum
+  huc12: '050400040301'
+  county: null
+  latitude: 40.272029
+  longitude: -81.85958
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -10585,7 +12939,7 @@ facilities:
   huc8: '05040004'
   huc8_name: Muskingum
   huc12: 050400040806
-  county: null
+  county: MORGAN COUNTY
   latitude: 39.70005
   longitude: -81.886063
   compliance_status: null
@@ -10606,8 +12960,8 @@ facilities:
   huc8_name: Muskingum
   huc12: 050400040802
   county: MUSKINGUM
-  latitude: 39.912776
-  longitude: -82.004166
+  latitude: 39.91311
+  longitude: -82.0051
   compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
   formal_enf_count: null
@@ -10736,6 +13090,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
+- frs_registry_id: '110072345766'
+  name: BUCKEYE TRAIL JR/SR HIGH SCHOOL
+  npdes_id: OHGS00123
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050402'
+  county: null
+  latitude: 40.048256
+  longitude: -81.444707
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
 - frs_registry_id: '110008610547'
   name: BUFFALO HILLS CAMPGROUND STP
   npdes_id: OH0135186
@@ -10753,7 +13127,7 @@ facilities:
   latitude: 39.88847
   longitude: -81.43686
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040005'
 - frs_registry_id: '110013402950'
@@ -10836,6 +13210,26 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040005'
+- frs_registry_id: '110072350517'
+  name: COCHRANS MARKET
+  npdes_id: OHGS00171
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050302'
+  county: null
+  latitude: 40.037778
+  longitude: -81.440556
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
 - frs_registry_id: '110007157218'
   name: CONESVILLE COAL PREPARATION PLANT
   npdes_id: OH0076368
@@ -10852,7 +13246,7 @@ facilities:
   county: COSHOCTON
   latitude: 40.162213
   longitude: -81.86793
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040005'
@@ -10872,6 +13266,26 @@ facilities:
   county: MORGAN
   latitude: 39.843055
   longitude: -81.662058
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072346203'
+  name: COUNTRYVIEW ASSISTED LIVING
+  npdes_id: OHGS00172
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050302'
+  county: null
+  latitude: 40.00878
+  longitude: -81.42304
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -10916,7 +13330,27 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
-- frs_registry_id: '110072224952'
+- frs_registry_id: '110072347810'
+  name: EASTERN ALLIANCE LIVING FACILITY
+  npdes_id: OHGS00170
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050501'
+  county: null
+  latitude: 39.99528
+  longitude: -81.707121
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072332472'
   name: ENGLISH PIPELINE
   npdes_id: OHGH00832
   npdes_ids_secondary: []
@@ -10936,7 +13370,7 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
-- frs_registry_id: '110072220812'
+- frs_registry_id: '110072297476'
   name: ERVIN BWL
   npdes_id: OHGH00714
   npdes_ids_secondary: []
@@ -10949,7 +13383,7 @@ facilities:
   huc8: '05040005'
   huc8_name: Wills
   huc12: '050400050102'
-  county: null
+  county: NOBLE COUNTY
   latitude: 39.902568
   longitude: -81.288568
   compliance_status: null
@@ -10976,6 +13410,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
+- frs_registry_id: '110006251340'
+  name: GARY'S BP
+  npdes_id: OHGS00281
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0006
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: 050400050508
+  county: GUERNSEY
+  latitude: 40.14615
+  longitude: -81.55151
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072346908'
+  name: GIBSON
+  npdes_id: OHGM00259
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050301'
+  county: null
+  latitude: 39.95665
+  longitude: -81.25321
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
 - frs_registry_id: '110004707988'
   name: GO MART NO 57
   npdes_id: OH0099759
@@ -10997,13 +13471,13 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05040005'
 - frs_registry_id: '110009605043'
-  name: ISLAND ASEPTICS LLC
-  npdes_id: OHP000024
+  name: KERRY INGREDIENTS
+  npdes_id: OH0076732
   npdes_ids_secondary:
-  - OH0076732
+  - OHP000024
   ownership: NON-POTW
   facility_type: NON-POTW
-  permit_type: Individual IU Permit (Non-NPDES)
+  permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
   receiving_water: null
@@ -11011,10 +13485,10 @@ facilities:
   huc8_name: Wills
   huc12: '050400050207'
   county: GUERNSEY
-  latitude: 39.98192
-  longitude: -81.5504
+  latitude: 39.98193
+  longitude: -81.55061
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040005'
 - frs_registry_id: '110070067000'
@@ -11077,7 +13551,27 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040005'
-- frs_registry_id: '110072226604'
+- frs_registry_id: '110072347744'
+  name: LIBERTY MANOR
+  npdes_id: OHGS00093
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: 050400050508
+  county: null
+  latitude: 40.1267
+  longitude: -81.5575
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072310912'
   name: LINE O-58 SARAHSVILLE ROAD SLIP REPAIR
   npdes_id: OHGH00732
   npdes_ids_secondary: []
@@ -11090,14 +13584,14 @@ facilities:
   huc8: '05040005'
   huc8_name: Wills
   huc12: '050400050204'
-  county: null
+  county: NOBLE COUNTY
   latitude: 39.866111
   longitude: -81.450833
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
-- frs_registry_id: '110072223315'
+- frs_registry_id: '110072309201'
   name: LINE SO-1451-GUERNSEY LAUNCHER AND RECEIVER
   npdes_id: OHGH00761
   npdes_ids_secondary: []
@@ -11110,9 +13604,49 @@ facilities:
   huc8: '05040005'
   huc8_name: Wills
   huc12: '050400050505'
-  county: null
+  county: GUERNSEY COUNTY
   latitude: 40.09944
   longitude: -81.63835
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072350657'
+  name: LITTLE BUFFALO MINE
+  npdes_id: OHGMA0012
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050203'
+  county: null
+  latitude: 39.81288
+  longitude: -81.42588
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072345894'
+  name: LONG HALL
+  npdes_id: OHGM00284
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050301'
+  county: null
+  latitude: 39.993056
+  longitude: -81.258611
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -11135,6 +13669,46 @@ facilities:
   longitude: -81.457222
   compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072345994'
+  name: LOWER DRINKING WATER RESERVOIR
+  npdes_id: OHG8P0001
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050501'
+  county: null
+  latitude: 39.99135
+  longitude: -81.744639
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072348675'
+  name: M.A. BLAKNEY LLC.
+  npdes_id: OHGS00105
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.025
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050105'
+  county: null
+  latitude: 39.905
+  longitude: -81.424167
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
 - frs_registry_id: '110009821354'
@@ -11177,6 +13751,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
+- frs_registry_id: '110072351145'
+  name: OAK HILL MHP
+  npdes_id: OHGS00338
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.009
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050302'
+  county: null
+  latitude: 40.03857
+  longitude: -81.46101
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
 - frs_registry_id: '110006660835'
   name: ODOT REST AREA 5-27
   npdes_id: OH0076791
@@ -11195,6 +13789,66 @@ facilities:
   longitude: -81.444319
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072349474'
+  name: 'OTSEGO #2'
+  npdes_id: OHGM00281
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050603'
+  county: null
+  latitude: 40.109722
+  longitude: -81.740278
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072348750'
+  name: OTSEGO 1 COAL MINE PERMIT (NORTHERN AREA)
+  npdes_id: OHGM00244
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050603'
+  county: null
+  latitude: 40.127778
+  longitude: -81.725
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072347999'
+  name: PIKE ELEMENTARY SCHOOL
+  npdes_id: OHGS00129
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.004
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050503'
+  county: null
+  latitude: 40.01274
+  longitude: -81.65865
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
 - frs_registry_id: '110008629270'
@@ -11233,8 +13887,8 @@ facilities:
   county: GUERNSEY
   latitude: 39.90859
   longitude: -81.53619
-  compliance_status: null
-  informal_enf_count: 1
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
 - frs_registry_id: '110006317887'
@@ -11378,6 +14032,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
+- frs_registry_id: '110072349449'
+  name: SCHOOLEY HOLLOW
+  npdes_id: OHGMA0014
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050402'
+  county: null
+  latitude: 40.00356
+  longitude: -81.22025
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
 - frs_registry_id: '110017747027'
   name: SENECA LAKE CAMP AREA
   npdes_id: OH0059102
@@ -11456,6 +14130,66 @@ facilities:
   longitude: -81.59209
   compliance_status: null
   informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072349266'
+  name: VILLAGE OF NEW CONCORD
+  npdes_id: OHG8P0023
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: '050400050501'
+  county: null
+  latitude: 39.992914
+  longitude: -81.743152
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072348525'
+  name: WARNER 1
+  npdes_id: OHGM00304
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: 050400050508
+  county: null
+  latitude: 40.135556
+  longitude: -81.702778
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040005'
+- frs_registry_id: '110072346813'
+  name: WARNER 2
+  npdes_id: OHGM00285
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040005'
+  huc8_name: Wills
+  huc12: 050400050508
+  county: null
+  latitude: 40.135556
+  longitude: -81.704167
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040005'
 - frs_registry_id: '110006257656'
@@ -11538,6 +14272,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040006'
+- frs_registry_id: '110072346983'
+  name: BUCKEYE LAKE (BUCKEYE LAKE FOR TOMORROW)
+  npdes_id: OHG8P0002
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040006'
+  huc8_name: Licking
+  huc12: '050400060403'
+  county: null
+  latitude: 39.912622
+  longitude: -82.412758
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040006'
 - frs_registry_id: '110064595335'
   name: BUCKEYE LAKE WWTP
   npdes_id: OH0039098
@@ -11554,7 +14308,7 @@ facilities:
   county: LICKING
   latitude: 39.9311
   longitude: -82.48694
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
@@ -11565,15 +14319,15 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: FIELD TILE TO BLACKMILL RUN, UNNAMED TRIBUTARY OF DUTCH FORK
+  design_flow_mgd: 0.003
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05040006'
   huc8_name: Licking
   huc12: 050400060409
   county: LICKING COUNTY
-  latitude: 39.982077
-  longitude: -82.454252
+  latitude: 39.981933
+  longitude: -82.454517
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -11595,7 +14349,7 @@ facilities:
   latitude: 39.95627
   longitude: -82.03748
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040006'
 - frs_registry_id: '110044240844'
@@ -11735,7 +14489,7 @@ facilities:
   latitude: 40.11729
   longitude: -82.285
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
 - frs_registry_id: '110006232585'
@@ -11758,7 +14512,7 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
-- frs_registry_id: '110004698140'
+- frs_registry_id: '110071818245'
   name: FREEPOINT ECO-SYSTEMS HEBRON
   npdes_id: OHGH00739
   npdes_ids_secondary: []
@@ -11771,9 +14525,49 @@ facilities:
   huc8: '05040006'
   huc8_name: Licking
   huc12: 050400060409
-  county: LICKING
-  latitude: 39.983678
-  longitude: -82.476427
+  county: LICKING COUNTY
+  latitude: 39.982396
+  longitude: -82.475269
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040006'
+- frs_registry_id: '110072329097'
+  name: GRANVILLE WTP
+  npdes_id: OHGW00004
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040006'
+  huc8_name: Licking
+  huc12: '050400060304'
+  county: null
+  latitude: 40.065336
+  longitude: -82.525471
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040006'
+- frs_registry_id: '110072348954'
+  name: GREEN MEADOWS MOBILE HOME PARK
+  npdes_id: OHGV00144
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040006'
+  huc8_name: Licking
+  huc12: '050400060204'
+  county: null
+  latitude: 40.154116
+  longitude: -82.561492
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -11839,28 +14633,8 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
-- frs_registry_id: '110071268814'
-  name: INTEL OHIO SITE
-  npdes_id: OHGH00789
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '05040006'
-  huc8_name: Licking
-  huc12: '050400060301'
-  county: LICKING
-  latitude: 40.12396
-  longitude: -82.717111
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05040006'
 - frs_registry_id: '110006304089'
-  name: JOHNSTOWN WTP
+  name: JOHNSTOWN WATER TREATMENT PLANT
   npdes_id: OH0120936
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -11868,7 +14642,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: UN TRIB RACCOON CR, UNNAMED TRIBUTARY TO RACCOON CREEK
+  receiving_water: null
   huc8: '05040006'
   huc8_name: Licking
   huc12: '050400060301'
@@ -11937,6 +14711,46 @@ facilities:
   longitude: -82.69581
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040006'
+- frs_registry_id: '110072351039'
+  name: LA-Z-ACRES
+  npdes_id: OHGS00258
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040006'
+  huc8_name: Licking
+  huc12: '050400060602'
+  county: null
+  latitude: 40.03836
+  longitude: -82.11672
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040006'
+- frs_registry_id: '110054292314'
+  name: MARATHON PIPE LINE LLC - HEATH TERMINAL
+  npdes_id: OHGB00047
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040006'
+  huc8_name: Licking
+  huc12: 050400060409
+  county: LICKING
+  latitude: 40.02355
+  longitude: -82.4695
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
 - frs_registry_id: '110020692721'
@@ -12015,7 +14829,7 @@ facilities:
   county: LICKING
   latitude: 40.186475
   longitude: -82.692474
-  compliance_status: null
+  compliance_status: Effluent - Non-monthly Average Limit
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040006'
@@ -12059,7 +14873,7 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
-- frs_registry_id: '110072229420'
+- frs_registry_id: '110072308304'
   name: O-1588 SUSPENDED PIPE
   npdes_id: OHGH00909
   npdes_ids_secondary: []
@@ -12072,7 +14886,7 @@ facilities:
   huc8: '05040006'
   huc8_name: Licking
   huc12: '050400060203'
-  county: null
+  county: KNOX COUNTY
   latitude: 40.227529
   longitude: -82.450677
   compliance_status: null
@@ -12258,7 +15072,7 @@ facilities:
   huc8: '05040006'
   huc8_name: Licking
   huc12: '050400060303'
-  county: null
+  county: LICKING COUNTY
   latitude: 40.072469
   longitude: -82.594962
   compliance_status: null
@@ -12325,6 +15139,26 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05040006'
+- frs_registry_id: '110006370514'
+  name: SPEEDWAY 45216
+  npdes_id: OHGU01041
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05040006'
+  huc8_name: Licking
+  huc12: 050400060409
+  county: LICKING
+  latitude: 40.0353
+  longitude: -82.44282
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05040006'
 - frs_registry_id: '110006304338'
   name: SUBURBAN MHP LLC
   npdes_id: OH0130737
@@ -12343,6 +15177,27 @@ facilities:
   longitude: -82.40222
   compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05040006'
+- frs_registry_id: '110006307763'
+  name: TABLE ROCK GOLF CLUB LLC
+  npdes_id: OHGS00197
+  npdes_ids_secondary:
+  - OH0142255
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.004
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05040006'
+  huc8_name: Licking
+  huc12: '050400060101'
+  county: KNOX
+  latitude: 40.28861
+  longitude: -82.70294
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
 - frs_registry_id: '110009428510'
@@ -12461,7 +15316,7 @@ facilities:
   county: LICKING
   latitude: 40.205814
   longitude: -82.705292
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
@@ -12521,7 +15376,7 @@ facilities:
   county: LICKING
   latitude: 40.223707
   longitude: -82.69354
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
@@ -12541,7 +15396,7 @@ facilities:
   county: LICKING
   latitude: 40.216169
   longitude: -82.671282
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05040006'
@@ -12621,7 +15476,7 @@ facilities:
   county: LICKING
   latitude: 39.98462
   longitude: -82.486969
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05040006'

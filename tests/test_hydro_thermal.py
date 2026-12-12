@@ -336,7 +336,8 @@ def test_the_ambient_station_owner_declares_the_circularity() -> None:
 
 
 def test_a_permit_with_no_reported_temperature_is_a_cited_absence() -> None:
-    s = _by_npdes(thermal.build_screen(_offline()), "OHGC02549")
+    # JSMC is keyed on its individual permit since #2243 (it was its stormwater coverage, OHGC02549).
+    s = _by_npdes(thermal.build_screen(_offline()), "OH0111198")
     assert s.flag == "uncharacterized"
     assert s.instream_heat_mw is None
     assert s.dmr is not None and s.dmr.n_obs == 0

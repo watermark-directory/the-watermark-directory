@@ -2,12 +2,15 @@ meta:
   subject: Great Miami-watershed NPDES wastewater dischargers
   scope: all active CWA-permitted dischargers
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Great Miami River — 2 HUC-8 subbasins, subregion 0508 (Ohio River tributary)
   huc8s:
     05080001: Upper Great Miami
     05080002: Lower Great Miami
   dedup_key: FRS RegistryID
-  count: 286
+  count: 338
   caveats:
   - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
   - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
@@ -16,6 +19,26 @@ meta:
   - Whitewater (05080003) is predominantly Indiana drainage and is excluded; cross-check
     Ohio EPA / IDEM near the basin mouth for completeness.
 facilities:
+- frs_registry_id: '110072311939'
+  name: 20  Z50 PIPELINE - MEMORIAL TO HOWELL
+  npdes_id: OHGH00713
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011903
+  county: GREENE COUNTY
+  latitude: 39.793889
+  longitude: -84.077222
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
 - frs_registry_id: '110055173146'
   name: 4000 ALPINE PKWY ZANESFIELD OH 43360 LLC
   npdes_id: OH0141356
@@ -196,6 +219,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
+- frs_registry_id: '110006218208'
+  name: BARRETT PAVING MATERIALS (MIAMI RIVER QUARRY)
+  npdes_id: OH0072079
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800010703
+  county: SHELBY
+  latitude: 40.218843
+  longitude: -84.210788
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
 - frs_registry_id: '110001621031'
   name: BARRETT PAVING MATERIALS - LUDLOW QUARRY
   npdes_id: OH0115479
@@ -212,26 +255,6 @@ facilities:
   county: MIAMI
   latitude: 39.989782
   longitude: -84.351945
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05080001
-- frs_registry_id: '110006218208'
-  name: BARRETT PAVING MATERIALS - MIAMI RIVER STONE QUARRY
-  npdes_id: OH0072079
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: GREAT MIAMI RIVER
-  huc8: 05080001
-  huc8_name: Upper Great Miami
-  huc12: 050800010703
-  county: SHELBY
-  latitude: 40.214754
-  longitude: -84.210431
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -297,7 +320,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110069997088'
-  name: BEDROCK PROPERTIES LUDLOW FALLS QUARRY
+  name: BEDROCK PROPERTIES - LUDLOW FALLS QUARRY
   npdes_id: OH0147702
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -305,10 +328,10 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: LUDLOW CREEK
+  receiving_water: null
   huc8: 05080001
   huc8_name: Upper Great Miami
-  huc12: 050800011401
+  huc12: 050800011402
   county: MIAMI COUNTY
   latitude: 39.988548
   longitude: -84.35547
@@ -372,7 +395,7 @@ facilities:
   county: CLARK
   latitude: 39.90595
   longitude: -83.87676
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
@@ -432,7 +455,7 @@ facilities:
   county: MIAMI
   latitude: 40.138125
   longitude: -84.42769
-  compliance_status: null
+  compliance_status: Effluent - Non-monthly Average Limit
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
@@ -452,8 +475,8 @@ facilities:
   county: CLARK
   latitude: 39.93556
   longitude: -83.65056
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 2
+  compliance_status: null
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110006356317'
@@ -472,8 +495,48 @@ facilities:
   county: CLARK
   latitude: 39.94796
   longitude: -83.68147
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 1
+  compliance_status: Failure to Report DMR - Not Received
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110072317723'
+  name: BULK FUEL FARM
+  npdes_id: OHGH00901
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011903
+  county: null
+  latitude: 39.815209
+  longitude: -84.04217
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110072347518'
+  name: BUSINESS EQUIPMENT CO
+  npdes_id: OHGS00236
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011805
+  county: null
+  latitude: 39.92543
+  longitude: -83.88031
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110038519975'
@@ -494,6 +557,86 @@ facilities:
   longitude: -83.85647
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110006290922'
+  name: C. F. POEPPELMAN, INC.
+  npdes_id: OH0112615
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011103
+  county: MIAMI
+  latitude: 40.105178
+  longitude: -84.430104
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110072346522'
+  name: CAMP WESLEY
+  npdes_id: OHGS00153
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.025
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800010102
+  county: null
+  latitude: 40.436389
+  longitude: -83.723056
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110072349430'
+  name: CARESOURCE
+  npdes_id: OHGN00096
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.763333
+  longitude: -84.191944
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110072346848'
+  name: CARESOURCE - PAMELA MORRIS CENTER
+  npdes_id: OHGN00114
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.76246
+  longitude: -84.189775
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110000497034'
@@ -533,7 +676,7 @@ facilities:
   latitude: 39.9894
   longitude: -83.6408
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110000394476'
@@ -556,28 +699,8 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
-- frs_registry_id: '110006290922'
-  name: CF POEPPELMAN SAND GRAVEL
-  npdes_id: OH0112615
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: GREENVILLE CREEK
-  huc8: 05080001
-  huc8_name: Upper Great Miami
-  huc12: 050800011103
-  county: MIAMI
-  latitude: 40.105339
-  longitude: -84.429557
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05080001
-- frs_registry_id: '110043788390'
-  name: CHEROKEE RUN LANDFILL INC
+- frs_registry_id: '110072353660'
+  name: CHEROKEE RUN LANDFILL, INC.
   npdes_id: OH0127191
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -588,10 +711,10 @@ facilities:
   receiving_water: null
   huc8: 05080001
   huc8_name: Upper Great Miami
-  huc12: 050800010301
+  huc12: 050800010305
   county: LOGAN
-  latitude: 40.413065
-  longitude: -83.724428
+  latitude: 40.318849
+  longitude: -83.760542
   compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
@@ -716,6 +839,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
+- frs_registry_id: '110072348493'
+  name: CREATIVE TECHNOLOGY ACCELERATOR
+  npdes_id: OHGN00095
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011904
+  county: null
+  latitude: 39.765556
+  longitude: -84.181389
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
 - frs_registry_id: '110000395787'
   name: DANONE US LLC
   npdes_id: OH0078531
@@ -737,6 +880,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: 1
   queried_huc8: 05080001
+- frs_registry_id: '110072349640'
+  name: DAYTON ART INSTITUTE
+  npdes_id: OHGN00097
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.765895
+  longitude: -84.202664
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110072345873'
+  name: DAYTON CHILDRENS HOSPITAL
+  npdes_id: OHGN00121
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011904
+  county: null
+  latitude: 39.774059
+  longitude: -84.167975
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
 - frs_registry_id: '110009645090'
   name: DAYTON INTERNATIONAL AIRPORT TERMINAL
   npdes_id: OH0096393
@@ -753,6 +936,46 @@ facilities:
   county: MONTGOMERY
   latitude: 39.896322
   longitude: -84.225404
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110072350862'
+  name: DAYTON METRO LIBRARY
+  npdes_id: OHGN00118
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.761389
+  longitude: -84.188333
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110009645036'
+  name: DAYTON WATER SUPPLY & TREATMENT
+  npdes_id: OH0151790
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011904
+  county: MONTGOMERY
+  latitude: 39.76922
+  longitude: -84.168686
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -797,6 +1020,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
+- frs_registry_id: '110006346668'
+  name: EDGEWOOD MOBILE HOME PARK
+  npdes_id: OH0123188
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011805
+  county: CLARK
+  latitude: 39.90325
+  longitude: -83.88272
+  compliance_status: null
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05080001
 - frs_registry_id: '110006290236'
   name: ENGLEWOOD WWTP
   npdes_id: OH0025011
@@ -813,7 +1056,7 @@ facilities:
   county: MONTGOMERY
   latitude: 39.86785
   longitude: -84.283
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Reporting
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
@@ -824,9 +1067,9 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAME TRIBUTARY OF THE MAD RIVER, UT OF MAD RIVER
+  design_flow_mgd: 0.0135
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05080001
   huc8_name: Upper Great Miami
   huc12: 050800011805
@@ -931,8 +1174,8 @@ facilities:
   huc8_name: Upper Great Miami
   huc12: 050800011903
   county: GREENE
-  latitude: 39.836506
-  longitude: -84.060611
+  latitude: 39.83672
+  longitude: -84.06016
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1014,7 +1257,7 @@ facilities:
   latitude: 39.78607
   longitude: -84.17513
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110006347612'
@@ -1035,26 +1278,6 @@ facilities:
   longitude: -83.908758
   compliance_status: null
   informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05080001
-- frs_registry_id: '110004621570'
-  name: GRANDVIEW HOSPITAL & MEDICAL CENTER
-  npdes_id: OH0141186
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: GREAT MIAMI RIVER
-  huc8: 05080001
-  huc8_name: Upper Great Miami
-  huc12: 050800020105
-  county: MONTGOMERY
-  latitude: 39.76899
-  longitude: -84.202895
-  compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110059808597'
@@ -1097,24 +1320,24 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
-- frs_registry_id: '110006346579'
-  name: HARMONY ESTATES MHP
-  npdes_id: OH0049603
+- frs_registry_id: '110072348061'
+  name: HARTZELL PROPELLER INC
+  npdes_id: OHGN00009
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
+  permit_type: General Permit Covered Facility
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: TRIBUTARY OF BEAVER CREEK
+  receiving_water: null
   huc8: 05080001
   huc8_name: Upper Great Miami
-  huc12: 050800011704
-  county: CLARK
-  latitude: 39.92886
-  longitude: -83.66943
+  huc12: 050800010705
+  county: null
+  latitude: 40.14099
+  longitude: -84.26892
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110006105589'
@@ -1173,6 +1396,26 @@ facilities:
   county: SHELBY
   latitude: 40.24139
   longitude: -84.1665
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110008646340'
+  name: HICKORY GROVE MHC
+  npdes_id: OH0133787
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011607
+  county: CHAMPAIGN
+  latitude: 40.0689
+  longitude: -83.76976
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1293,8 +1536,8 @@ facilities:
   county: MONTGOMERY
   latitude: 39.83036
   longitude: -84.129166
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 2
+  compliance_status: null
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110064595585'
@@ -1433,8 +1676,28 @@ facilities:
   county: LOGAN
   latitude: 40.35208
   longitude: -83.67883
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110004621570'
+  name: KETTERING HEALTH DAYTON
+  npdes_id: OH0141186
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800020105
+  county: MONTGOMERY
+  latitude: 39.76899
+  longitude: -84.202895
+  compliance_status: Failure to Report DMR - Not Received
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110009637615'
@@ -1494,7 +1757,7 @@ facilities:
   latitude: 39.99123
   longitude: -84.35274
   compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110006699607'
@@ -1617,6 +1880,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
+- frs_registry_id: '110006346579'
+  name: MT HE LLC
+  npdes_id: OH0049603
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.05
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011704
+  county: CLARK
+  latitude: 39.92886
+  longitude: -83.66943
+  compliance_status: null
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05080001
 - frs_registry_id: '110000394957'
   name: NAVISTAR INC
   npdes_id: OH0009954
@@ -1675,7 +1958,7 @@ facilities:
   county: DARKE
   latitude: 40.13376
   longitude: -84.624597
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
@@ -1759,6 +2042,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
+- frs_registry_id: '110072348107'
+  name: PIQUA HYDRAULIC SYSTEM
+  npdes_id: OHG8P0029
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800010705
+  county: null
+  latitude: 40.174101
+  longitude: -84.260394
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
 - frs_registry_id: '110006291912'
   name: PIQUA MATERIALS INC PIQUA MINERALS DIV
   npdes_id: OH0010189
@@ -1795,8 +2098,8 @@ facilities:
   huc8_name: Upper Great Miami
   huc12: 050800010705
   county: MIAMI
-  latitude: 40.13128
-  longitude: -84.23466
+  latitude: 40.13699
+  longitude: -84.238441
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1822,18 +2125,18 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110006698699'
-  name: PLEASANT VALLEY EST MHP
+  name: PLEASANT VALLEY MOBILE HOME PARK
   npdes_id: OH0127159
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIB OF MAD RIVER, UT TO MAD RIVER
+  design_flow_mgd: 0.052
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05080001
   huc8_name: Upper Great Miami
-  huc12: 050800011805
+  huc12: 050800011806
   county: CLARK
   latitude: 39.89422
   longitude: -83.90466
@@ -1934,7 +2237,7 @@ facilities:
   huc8: 05080001
   huc8_name: Upper Great Miami
   huc12: 050800011805
-  county: null
+  county: CLARK COUNTY
   latitude: 39.90124
   longitude: -83.88713
   compliance_status: null
@@ -1954,7 +2257,7 @@ facilities:
   huc8: 05080001
   huc8_name: Upper Great Miami
   huc12: 050800010603
-  county: null
+  county: SHELBY COUNTY
   latitude: 40.334059
   longitude: -84.197928
   compliance_status: null
@@ -2021,6 +2324,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
+- frs_registry_id: '110072350478'
+  name: RONALD MCDONALD HOUSE CHARITIES
+  npdes_id: OHGN00174
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800012005
+  county: null
+  latitude: 39.769192
+  longitude: -84.176898
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
 - frs_registry_id: '110037514570'
   name: ROUTE 33 EATS N' TREATS
   npdes_id: OH0141704
@@ -2042,15 +2365,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110006699046'
-  name: RUSSIA WWTP
+  name: RUSSIA WASTE WATER TREATMENT PLANT
   npdes_id: OH0115444
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: TRIBUTARY OF NINE MILE CREEK
+  design_flow_mgd: 0.075
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05080001
   huc8_name: Upper Great Miami
   huc12: 050800010601
@@ -2101,6 +2424,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
+- frs_registry_id: '110072349912'
+  name: SELLMAN ENTERPRISES CLR LLC
+  npdes_id: OHGS00566
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.001
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011607
+  county: null
+  latitude: 40.02806
+  longitude: -83.827143
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
 - frs_registry_id: '110009602714'
   name: SHAMROCK MATERIALS FT JEFFERSON LIMESTONE
   npdes_id: OH0009661
@@ -2115,8 +2458,8 @@ facilities:
   huc8_name: Upper Great Miami
   huc12: 050800011101
   county: DARKE
-  latitude: 40.003989
-  longitude: -84.674105
+  latitude: 40.004156
+  longitude: -84.667988
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2142,15 +2485,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110006329614'
-  name: SHERWOOD FOREST MHC LLC
+  name: SHERWOOD FOREST MOBILE HOME PARK
   npdes_id: OH0122793
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: BRIDGE CREEK
+  design_flow_mgd: 0.051
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05080001
   huc8_name: Upper Great Miami
   huc12: 050800011102
@@ -2197,7 +2540,7 @@ facilities:
   county: SHELBY
   latitude: 40.2709
   longitude: -84.15031
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
@@ -2241,26 +2584,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
-- frs_registry_id: '110006346668'
-  name: SSA EDGEWOOD MHP
-  npdes_id: OH0123188
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIBUTARY TO MAD RIVER, UT TO MAD RIVER
-  huc8: 05080001
-  huc8_name: Upper Great Miami
-  huc12: 050800011805
-  county: CLARK
-  latitude: 39.90325
-  longitude: -83.88272
-  compliance_status: null
-  informal_enf_count: 2
-  formal_enf_count: null
-  queried_huc8: 05080001
 - frs_registry_id: '110010578124'
   name: STILLWATER GOLF ESTATES
   npdes_id: OH0119067
@@ -2297,6 +2620,46 @@ facilities:
   county: CHAMPAIGN
   latitude: 40.05494
   longitude: -83.78139
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110072351257'
+  name: SWIFT RUN LAKE, ECHO LAKE, NORTH POND, GRAVEL PIT
+  npdes_id: OHG8P0027
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800010705
+  county: null
+  latitude: 40.175547
+  longitude: -84.261211
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110071720568'
+  name: THE ANDERSONS MARATHON HOLDINGS LLC-GREENVILLE PL
+  npdes_id: OH0151769
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800011103
+  county: DARKE
+  latitude: 40.077745
+  longitude: -84.60714
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2479,7 +2842,7 @@ facilities:
   latitude: 40.193717
   longitude: -84.784272
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110039740171'
@@ -2562,26 +2925,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
-- frs_registry_id: '110008646340'
-  name: VALLEY VIEW MHP
-  npdes_id: OH0133787
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: BOGLES RUN, STREAM
-  huc8: 05080001
-  huc8_name: Upper Great Miami
-  huc12: 050800011607
-  county: CHAMPAIGN
-  latitude: 40.0689
-  longitude: -83.76976
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05080001
 - frs_registry_id: '110007719567'
   name: VERSAILLES WWTP
   npdes_id: OH0020656
@@ -2619,7 +2962,7 @@ facilities:
   latitude: 39.995592
   longitude: -84.487687
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110009822692'
@@ -2642,6 +2985,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
+- frs_registry_id: '110072350711'
+  name: WATER STREET COMMERCIAL BLDG
+  npdes_id: OHGN00180
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.765345
+  longitude: -84.187746
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
 - frs_registry_id: '110006376359'
   name: WAYNESFIELD WWTP
   npdes_id: OH0028029
@@ -2658,20 +3021,20 @@ facilities:
   county: AUGLAIZE
   latitude: 40.58921
   longitude: -83.96996
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 0
+  compliance_status: null
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110006660951'
-  name: WEST LIBERTY SALEM SCHOOL
+  name: WEST LIBERTY - SALEM SCHOOL
   npdes_id: OH0096601
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: MACOCHEE DITCH
+  design_flow_mgd: 0.021
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05080001
   huc8_name: Upper Great Miami
   huc12: 050800011504
@@ -2698,7 +3061,7 @@ facilities:
   county: LOGAN
   latitude: 40.2465
   longitude: -83.7652
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
@@ -2738,6 +3101,26 @@ facilities:
   county: MIAMI
   latitude: 40.07363
   longitude: -84.19472
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080001
+- frs_registry_id: '110072351485'
+  name: WILLSON OUTDOOR CENTER
+  npdes_id: OHGS00190
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080001
+  huc8_name: Upper Great Miami
+  huc12: 050800010305
+  county: null
+  latitude: 40.3562
+  longitude: -83.8107
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2782,6 +3165,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
+- frs_registry_id: '110072230829'
+  name: 7900 MORGAN ROAD
+  npdes_id: OH0151781
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.001
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020906
+  county: HAMILTON COUNTY
+  latitude: 39.22827
+  longitude: -84.752
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072319219'
+  name: A97 PHASE 2 LYONS RD
+  npdes_id: OHGH00793
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020104
+  county: null
+  latitude: 39.62918
+  longitude: -84.22845
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110044273434'
   name: AAA WASTEWATER SERVICES INC
   npdes_id: OH0133604
@@ -2819,6 +3242,46 @@ facilities:
   county: BUTLER
   latitude: 39.480699
   longitude: -84.381196
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072247199'
+  name: ANGELINA SOLAR T-LINE
+  npdes_id: INRA18534
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020602
+  county: UNION COUNTY
+  latitude: 39.63939
+  longitude: -84.81468
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072345485'
+  name: ARRAY MINISTRY CENTER LLC
+  npdes_id: OHGS00195
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.013
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020403
+  county: null
+  latitude: 39.53024
+  longitude: -84.1779
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2872,13 +3335,33 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: TWIN CREEK
+  receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020205
   county: WARREN COUNTY
   latitude: 39.49767
   longitude: -84.3218
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072220581'
+  name: BERAUER RD.
+  npdes_id: OH0151780
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.001
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020905
+  county: HAMILTON COUNTY
+  latitude: 39.16232
+  longitude: -84.65219
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2920,7 +3403,7 @@ facilities:
   latitude: 39.558381
   longitude: -84.304143
   compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110002452015'
@@ -3003,26 +3486,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
-- frs_registry_id: '110009699246'
-  name: CAMDEN WWTP
-  npdes_id: OH0024317
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.35
-  design_flow_missing: false
-  receiving_water: SEVEN MILE CREEK
-  huc8: 05080002
-  huc8_name: Lower Great Miami
-  huc12: 050800020504
-  county: PREBLE
-  latitude: 39.62311
-  longitude: -84.64992
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05080002
 - frs_registry_id: '110012660441'
   name: CAMP CAMPBELL GARD
   npdes_id: OH0131865
@@ -3059,6 +3522,46 @@ facilities:
   county: HAMILTON
   latitude: 39.178628
   longitude: -84.644189
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110035811529'
+  name: CATEXEL NEASE, LLC
+  npdes_id: OH0108847
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020904
+  county: HAMILTON
+  latitude: 39.27666
+  longitude: -84.6913
+  compliance_status: Failure to Report DMR - Not Received
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072328706'
+  name: CHARLES M BOLTON WTP
+  npdes_id: OHGW00016
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020902
+  county: null
+  latitude: 39.31691
+  longitude: -84.60746
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3123,6 +3626,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
+- frs_registry_id: '110072249193'
+  name: CITY OF OXFORD WTP
+  npdes_id: OH0151774
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020604
+  county: BUTLER COUNTY
+  latitude: 39.50772
+  longitude: -84.71951
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110070237981'
   name: CLAYTON CHURCH SCHOOL ON-SITE DISPOSAL
   npdes_id: OH0147931
@@ -3160,7 +3683,7 @@ facilities:
   latitude: 39.23091
   longitude: -84.62947
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110017746947'
@@ -3184,22 +3707,41 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110009676966'
-  name: CROUSE MHP
+  name: CROUSE MHP AND SALES INC.
   npdes_id: OH0118923
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIB OF NINE MILE CREEK, UNNAMED TRIBUTARY OF NINE MILE
-    CREEK
+  design_flow_mgd: 0.04
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020505
   county: BUTLER
   latitude: 39.49314
   longitude: -84.56705
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072350446'
+  name: DAYTON ARCADE
+  npdes_id: OHGN00131
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.758302
+  longitude: -84.191998
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3284,6 +3826,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080002
+- frs_registry_id: '110072351807'
+  name: DOVETREE APTS
+  npdes_id: OHGN00133
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020104
+  county: null
+  latitude: 39.674921
+  longitude: -84.216246
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110006211465'
   name: DPL MACGREGOR PARK OFFICE BLD
   npdes_id: OH0096521
@@ -3324,26 +3886,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
-- frs_registry_id: '110000823379'
-  name: DYNEGY MIAMI FORT LLC
-  npdes_id: OH0009873
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: OHIO RIVER
-  huc8: 05080002
-  huc8_name: Lower Great Miami
-  huc12: 050902030204
-  county: HAMILTON
-  latitude: 39.11811
-  longitude: -84.8055
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05080002
 - frs_registry_id: '110006316192'
   name: EASTVIEW WATER TREATMENT INC
   npdes_id: OH0118168
@@ -3378,28 +3920,28 @@ facilities:
   huc8_name: Lower Great Miami
   huc12: 050800020501
   county: PREBLE
-  latitude: 39.73333
-  longitude: -84.63417
+  latitude: 39.73331
+  longitude: -84.63387
   compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080002
-- frs_registry_id: '110009822353'
-  name: ELDORADO WWTP
-  npdes_id: OH0049492
+- frs_registry_id: '110072350564'
+  name: ELIZABETH PLACE HOLDINGS LLC
+  npdes_id: OHGN00043
   npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.1
-  design_flow_missing: false
-  receiving_water: PRICE CREEK
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
-  huc12: 050800020204
-  county: PREBLE
-  latitude: 39.89875
-  longitude: -84.6773
+  huc12: 050800020105
+  county: null
+  latitude: 39.74604
+  longitude: -84.19965
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3525,6 +4067,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
+- frs_registry_id: '110072351908'
+  name: FOUNDATIONS
+  npdes_id: OHGS00054
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800030704
+  county: null
+  latitude: 39.839611
+  longitude: -84.732877
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110000579491'
   name: FRANKLIN REGIONAL WWTP
   npdes_id: OH0025275
@@ -3605,6 +4167,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
+- frs_registry_id: '110072351167'
+  name: GOLDEN YEARS NURSING CENTER
+  npdes_id: OHGS00242
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0105
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020803
+  county: null
+  latitude: 39.43308
+  longitude: -84.64183
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072346466'
+  name: GOODWILL EASTER SEALS MIAMI VALLEY
+  npdes_id: OHGN00115
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.749722
+  longitude: -84.188889
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110006215755'
   name: GRATIS WWTP
   npdes_id: OH0047571
@@ -3678,9 +4280,29 @@ facilities:
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020904
-  county: null
+  county: HAMILTON COUNTY
   latitude: 39.26269
   longitude: -84.67964
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072346406'
+  name: HAMILTON JUSTICE CENTER
+  npdes_id: OHGN00167
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020902
+  county: null
+  latitude: 39.391826
+  longitude: -84.555444
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3826,6 +4448,26 @@ facilities:
   informal_enf_count: 18
   formal_enf_count: null
   queried_huc8: 05080002
+- frs_registry_id: '110072349534'
+  name: IRG DAYTON 1
+  npdes_id: OHGN00074
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.734722
+  longitude: -84.206667
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110054976380'
   name: ISLAND LAKE MHP
   npdes_id: OH0141321
@@ -3866,6 +4508,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
+- frs_registry_id: '110072346792'
+  name: JEFFREY ALLEN CORP
+  npdes_id: OHGV00128
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020904
+  county: null
+  latitude: 39.23528
+  longitude: -84.5992
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110006348675'
   name: JONES ESTATES SKYVIEW ACRES LLC
   npdes_id: OH0040461
@@ -3882,9 +4544,9 @@ facilities:
   county: BUTLER
   latitude: 39.356132
   longitude: -84.594387
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
-  formal_enf_count: null
+  formal_enf_count: 1
   queried_huc8: 05080002
 - frs_registry_id: '110006290441'
   name: KAMPGROUNDS OF AMERICA, INC.
@@ -3939,10 +4601,10 @@ facilities:
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020906
-  county: null
+  county: HAMILTON COUNTY
   latitude: 39.19063
   longitude: -84.75954
-  compliance_status: Failure to Report DMR - Not Received
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080002
@@ -3999,7 +4661,7 @@ facilities:
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020907
-  county: null
+  county: DEARBORN COUNTY
   latitude: 39.13151
   longitude: -84.84036
   compliance_status: null
@@ -4103,7 +4765,7 @@ facilities:
   latitude: 39.43215
   longitude: -84.44224
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110009822923'
@@ -4127,15 +4789,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110046549810'
-  name: LIBBY MANCHESTER PLAZA SHOPPING CTR
+  name: LIBBY MANCHESTER PLAZA SHOPPING CENTER
   npdes_id: OH0072524
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIBUTARY OF TAYLOR CREEK
+  design_flow_mgd: 0.038
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020905
@@ -4182,8 +4844,28 @@ facilities:
   county: BUTLER
   latitude: 39.53229
   longitude: -84.38898
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072346014'
+  name: MALT PRODUCTS CORPORATION
+  npdes_id: OHGN00001
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020103
+  county: null
+  latitude: 39.77999
+  longitude: -84.26818
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110002112838'
@@ -4202,6 +4884,26 @@ facilities:
   county: HAMILTON
   latitude: 39.11842
   longitude: -84.80466
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072349521'
+  name: MARSHALL ELEMENTARY
+  npdes_id: OHGS00102
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0075
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020605
+  county: null
+  latitude: 39.4708
+  longitude: -84.7012
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4242,8 +4944,8 @@ facilities:
   county: HAMILTON
   latitude: 39.28728
   longitude: -84.57937
-  compliance_status: null
-  informal_enf_count: 0
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110041938384'
@@ -4282,6 +4984,26 @@ facilities:
   county: MONTGOMERY
   latitude: 39.86106
   longitude: -84.37391
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072348152'
+  name: MIAMI VALLEY HOSPITAL
+  npdes_id: OHGN00101
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.74374
+  longitude: -84.18747
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4420,8 +5142,8 @@ facilities:
   huc8_name: Lower Great Miami
   huc12: 050800020706
   county: BUTLER
-  latitude: 39.48147
-  longitude: -84.42723
+  latitude: 39.4811
+  longitude: -84.42793
   compliance_status: null
   informal_enf_count: 1
   formal_enf_count: 1
@@ -4466,6 +5188,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
+- frs_registry_id: '110072352017'
+  name: MONTGOMERY COUNTY CENTRAL UTILITY PLANT
+  npdes_id: OHGN00109
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.758124
+  longitude: -84.200689
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110004736313'
   name: NATIONAL TRAIL SCH K-12
   npdes_id: OH0118966
@@ -4483,26 +5225,6 @@ facilities:
   latitude: 39.83774
   longitude: -84.72328
   compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05080002
-- frs_registry_id: '110035811529'
-  name: NEASE CO LLC
-  npdes_id: OH0108847
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: GREAT MIAMI RIVER, GREATER CINCINNATI METROPOLITAN SEWER DISTRICT
-  huc8: 05080002
-  huc8_name: Lower Great Miami
-  huc12: 050800020904
-  county: HAMILTON
-  latitude: 39.27666
-  longitude: -84.6913
-  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
@@ -4527,15 +5249,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110009676644'
-  name: NEW LONDON HILLS WWTP
+  name: NEW LONDON HILLS WATER RECLAMATION FACILITY
   npdes_id: OH0118826
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIBUTARY OF GREAT MIAMI RIVER, UT TO GREAT MIAMI RIVER
+  design_flow_mgd: 0.02
+  design_flow_missing: false
+  receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020902
@@ -4666,6 +5388,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
+- frs_registry_id: '110072347131'
+  name: PEACH GROVE CENTER
+  npdes_id: OHGS00235
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020905
+  county: null
+  latitude: 39.232928
+  longitude: -84.627312
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110006314247'
   name: PEACHGROVE TOWNHOUSE CONDOS
   npdes_id: OH0118028
@@ -4682,6 +5424,26 @@ facilities:
   county: HAMILTON
   latitude: 39.23398
   longitude: -84.62702
+  compliance_status: null
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110046582890'
+  name: PERFORMANCE PLACE
+  npdes_id: OHGN00087
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020105
+  county: MONTGOMERY
+  latitude: 39.76126
+  longitude: -84.192287
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4702,6 +5464,26 @@ facilities:
   county: MONTGOMERY
   latitude: 39.887
   longitude: -84.387556
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110054601873'
+  name: 'PILOT TRAVEL CENTER #286'
+  npdes_id: OHGU01068
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020301
+  county: PREBLE
+  latitude: 39.831202
+  longitude: -84.629489
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4739,7 +5521,7 @@ facilities:
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020301
-  county: null
+  county: PREBLE COUNTY
   latitude: 39.7442
   longitude: -84.57242
   compliance_status: null
@@ -4783,6 +5565,46 @@ facilities:
   county: PREBLE
   latitude: 39.688082
   longitude: -84.641051
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072347975'
+  name: PREBLE SHAWNEE HIGH SCHOOL
+  npdes_id: OHGS00071
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.025
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020302
+  county: null
+  latitude: 39.62607
+  longitude: -84.55433
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072303974'
+  name: PROPOSED WAWA STORE NO. 7206
+  npdes_id: OHGU01009
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020904
+  county: null
+  latitude: 39.26351
+  longitude: -84.60453
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4907,6 +5729,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
+- frs_registry_id: '110072349160'
+  name: SCHUSTER PERFORMING ARTS CENTER
+  npdes_id: OHGN00089
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.760833
+  longitude: -84.193889
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110071408890'
   name: SELHORST EQUIPMENT SERVICES
   npdes_id: OH0151609
@@ -4967,22 +5809,22 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
-- frs_registry_id: '110006201751'
-  name: SKYRIDGE APARTMENT HOMES
-  npdes_id: OH0071803
+- frs_registry_id: '110000815084'
+  name: SINCLAIR COMMUNITY COLLEGE
+  npdes_id: OHGN00094
   npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: UNNAMED TRIBUTARY OF TAYLOR CREEK
+  receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
-  huc12: 050800020905
-  county: HAMILTON
-  latitude: 39.19156
-  longitude: -84.65484
+  huc12: 050800020105
+  county: MONTGOMERY
+  latitude: 39.75835
+  longitude: -84.19915
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5004,6 +5846,26 @@ facilities:
   latitude: 39.19079
   longitude: -84.657013
   compliance_status: null
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110006201751'
+  name: SKYRIDGE APARTMENT HOMES
+  npdes_id: OH0071803
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: UNNAMED TRIBUTARY OF TAYLOR CREEK
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020905
+  county: HAMILTON
+  latitude: 39.19156
+  longitude: -84.65484
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
@@ -5023,6 +5885,26 @@ facilities:
   county: BUTLER
   latitude: 39.33979
   longitude: -84.62215
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110004674549'
+  name: 'SPEEDWAY LLC #1197'
+  npdes_id: OHGU01020
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020705
+  county: BUTLER
+  latitude: 39.3549
+  longitude: -84.37545
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5087,6 +5969,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
+- frs_registry_id: '110072231253'
+  name: ST JUDE BALL FIELD CONCESSIONS & RESTROOM
+  npdes_id: OH0151720
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.001
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020905
+  county: HAMILTON COUNTY
+  latitude: 39.15925
+  longitude: -84.6446
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
 - frs_registry_id: '110064575927'
   name: STATE FARM INSURANCE OFFICE
   npdes_id: OH0131954
@@ -5120,7 +6022,7 @@ facilities:
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020105
-  county: MONTGOMERY COUNTY
+  county: MONTGOMERY
   latitude: 39.715707
   longitude: -84.252307
   compliance_status: null
@@ -5168,7 +6070,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110069222870'
-  name: TEXAS GAS TRANSMISSION LLC
+  name: TEXAS GAS LEBANON 44420
   npdes_id: OH0147699
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -5176,7 +6078,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: UNNAMED TRIB OF BULL RUN, UT OF BULL RUN
+  receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020403
@@ -5194,8 +6096,8 @@ facilities:
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
+  design_flow_mgd: 0.0235
+  design_flow_missing: false
   receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
@@ -5203,6 +6105,26 @@ facilities:
   county: BUTLER
   latitude: 39.44587
   longitude: -84.51456
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072349935'
+  name: THE UNIVERSITY OF DAYTON ARENA
+  npdes_id: OHGN00116
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.734395
+  longitude: -84.198226
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5344,7 +6266,7 @@ facilities:
   latitude: 39.157111
   longitude: -84.822778
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110071962503'
@@ -5367,22 +6289,62 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
-- frs_registry_id: '110064255540'
-  name: VERONA WWTP
-  npdes_id: OH0131849
+- frs_registry_id: '110072332157'
+  name: VEDO A97 AT LEITER RD
+  npdes_id: OHGH00839
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020106
+  county: null
+  latitude: 39.637894
+  longitude: -84.24588
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110009699246'
+  name: VILLAGE OF CAMDEN WWTP
+  npdes_id: OH0024317
   npdes_ids_secondary: []
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.085
+  design_flow_mgd: 0.35
   design_flow_missing: false
-  receiving_water: SWAMP CREEK
+  receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
-  huc12: 050800020203
+  huc12: 050800020503
   county: PREBLE
-  latitude: 39.90416
-  longitude: -84.48532
+  latitude: 39.62311
+  longitude: -84.64992
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110009822353'
+  name: VILLAGE OF ELDORADO
+  npdes_id: OH0049492
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.1
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020204
+  county: PREBLE
+  latitude: 39.89875
+  longitude: -84.6773
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5424,7 +6386,27 @@ facilities:
   latitude: 39.74832
   longitude: -84.37949
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 1
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110064255540'
+  name: VILLAGE OF VERONA WWTP
+  npdes_id: OH0131849
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.085
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020203
+  county: PREBLE
+  latitude: 39.90416
+  longitude: -84.48532
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110006233520'
@@ -5443,6 +6425,26 @@ facilities:
   county: HAMILTON
   latitude: 39.28232
   longitude: -84.61351
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072349240'
+  name: VORA TECHNOLOGY PARK LLC
+  npdes_id: OHGN00067
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020902
+  county: null
+  latitude: 39.38716
+  longitude: -84.56612
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5508,7 +6510,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110016760254'
-  name: WEST CARROLLTON WTP
+  name: WEST CARROLLTON WTP WASTEWATER WORKS
   npdes_id: OH0132217
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -5516,7 +6518,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: GREAT MIAMI RIVER
+  receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020106
@@ -5564,8 +6566,8 @@ facilities:
   county: UNION
   latitude: 39.559056
   longitude: -84.816167
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 4
+  compliance_status: null
+  informal_enf_count: 5
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110024560919'
@@ -5589,15 +6591,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110006312409'
-  name: WESTBROOK VILLAGE MHP
+  name: WESTBROOK VILLAGE MHP, LLC
   npdes_id: OH0147648
   npdes_ids_secondary:
   - OH0049930
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
+  design_flow_mgd: 0.1
+  design_flow_missing: false
   receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
@@ -5626,7 +6628,27 @@ facilities:
   latitude: 39.68272
   longitude: -84.25176
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072351360'
+  name: WESTMINSTER PRESBYTERIAN CHURCH
+  npdes_id: OHGN00108
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020105
+  county: null
+  latitude: 39.761111
+  longitude: -84.196111
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110015640207'
@@ -5722,9 +6744,29 @@ facilities:
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020502
-  county: null
+  county: PREBLE COUNTY
   latitude: 39.61747
   longitude: -84.6539
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110072301422'
+  name: Z50W AT DIAMOND MILL RD
+  npdes_id: OHGH00642
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020101
+  county: MONTGOMERY COUNTY
+  latitude: 39.884119
+  longitude: -84.368425
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null

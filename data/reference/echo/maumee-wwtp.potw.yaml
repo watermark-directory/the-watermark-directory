@@ -2,6 +2,9 @@ meta:
   subject: Maumee-watershed NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Maumee River — 7 HUC-8 subbasins, subregion 0410 (Western Lake Erie)
   huc8s:
     '04100003': St. Joseph
@@ -140,7 +143,7 @@ facilities:
   latitude: 41.348472
   longitude: -85.060944
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   in_lima_subbasin: false
   ottawa_discharge: false
@@ -184,7 +187,7 @@ facilities:
   county: DE KALB
   latitude: 41.433222
   longitude: -84.858889
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: null
   informal_enf_count: 4
   formal_enf_count: 2
   in_lima_subbasin: false
@@ -383,7 +386,7 @@ facilities:
   county: WILLIAMS
   latitude: 41.67839
   longitude: -84.55351
-  compliance_status: Failure to Report DMR - Not Received
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   in_lima_subbasin: false
@@ -405,7 +408,7 @@ facilities:
   county: HILLSDALE
   latitude: 41.862376
   longitude: -84.480651
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
   formal_enf_count: null
   in_lima_subbasin: false
@@ -478,25 +481,25 @@ facilities:
   ottawa_discharge: false
   queried_huc8: '04100003'
 - frs_registry_id: '110009975429'
-  name: WATERLOO WASTEWATER IMPROVEMENTS PROJECT DIV. I
-  npdes_id: INRA13463
+  name: WATERLOO WWTP
+  npdes_id: IN0020711
   npdes_ids_secondary:
-  - IN0020711
   - IN0109983
+  - INRA13463
   ownership: POTW
   facility_type: POTW
-  permit_type: General Permit Covered Facility
+  permit_type: NPDES Individual Permit
   design_flow_mgd: 0.369
   design_flow_missing: false
-  receiving_water: null
+  receiving_water: CEDAR CR TO ST JOSEPH RIVER
   huc8: '04100003'
   huc8_name: St. Joseph
-  huc12: null
+  huc12: '041000030602'
   county: DE KALB
   latitude: 41.430361
   longitude: -85.010389
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 2
   formal_enf_count: null
   in_lima_subbasin: false
   ottawa_discharge: false
@@ -518,7 +521,7 @@ facilities:
   latitude: 40.667972
   longitude: -84.946917
   compliance_status: null
-  informal_enf_count: 3
+  informal_enf_count: 2
   formal_enf_count: null
   in_lima_subbasin: false
   ottawa_discharge: false
@@ -627,7 +630,7 @@ facilities:
   county: AUGLAIZE
   latitude: 40.43808
   longitude: -84.37888
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   in_lima_subbasin: false
@@ -715,7 +718,7 @@ facilities:
   county: MERCER
   latitude: 40.697696
   longitude: -84.644072
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   in_lima_subbasin: false
@@ -757,8 +760,8 @@ facilities:
   huc8_name: St. Marys
   huc12: '041000040106'
   county: AUGLAIZE
-  latitude: 40.5424
-  longitude: -84.3861
+  latitude: 40.55801
+  longitude: -84.39356
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -847,8 +850,8 @@ facilities:
   county: ALLEN
   latitude: 41.079611
   longitude: -85.104389
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 1
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: 2
   formal_enf_count: null
   in_lima_subbasin: false
   ottawa_discharge: false
@@ -856,7 +859,8 @@ facilities:
 - frs_registry_id: '110006329026'
   name: HICKSVILLE WWTP
   npdes_id: OH0025771
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGP00020
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -914,7 +918,7 @@ facilities:
   latitude: 41.06984
   longitude: -85.0409
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 3
   formal_enf_count: null
   in_lima_subbasin: false
   ottawa_discharge: false
@@ -1052,29 +1056,6 @@ facilities:
   in_lima_subbasin: false
   ottawa_discharge: false
   queried_huc8: '04100006'
-- frs_registry_id: '110006699849'
-  name: HARRISON LAKE STATE PARK CAMPGROUND
-  npdes_id: OHGC10322
-  npdes_ids_secondary:
-  - OH0036170
-  ownership: POTW
-  facility_type: POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: 0.04
-  design_flow_missing: false
-  receiving_water: null
-  huc8: '04100006'
-  huc8_name: Tiffin
-  huc12: '041000060204'
-  county: FULTON
-  latitude: 41.640977
-  longitude: -84.374667
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  in_lima_subbasin: false
-  ottawa_discharge: false
-  queried_huc8: '04100006'
 - frs_registry_id: '110009009802'
   name: HICKORY HILLS WWTP
   npdes_id: OH0079073
@@ -1114,13 +1095,13 @@ facilities:
   latitude: 41.85338
   longitude: -84.34835
   compliance_status: null
-  informal_enf_count: 3
+  informal_enf_count: 4
   formal_enf_count: null
   in_lima_subbasin: false
   ottawa_discharge: false
   queried_huc8: '04100006'
 - frs_registry_id: '110006237759'
-  name: KUNKLE MAINTENANCE BLDG
+  name: KUNKLE MAINTENANCE BUILDING
   npdes_id: OH0126438
   npdes_ids_secondary: []
   ownership: POTW
@@ -1128,13 +1109,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.0015
   design_flow_missing: false
-  receiving_water: BEAVER CREEK, UNAMED TRIB TO BEAVER CREEK
+  receiving_water: null
   huc8: '04100006'
   huc8_name: Tiffin
   huc12: '041000060501'
   county: WILLIAMS
-  latitude: 41.6073
-  longitude: -84.49828
+  latitude: 41.606943
+  longitude: -84.497613
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1207,8 +1188,30 @@ facilities:
   in_lima_subbasin: false
   ottawa_discharge: false
   queried_huc8: '04100006'
+- frs_registry_id: '110006699849'
+  name: ODNR HARRISON LAKE STATE PARK WWTP
+  npdes_id: OH0036170
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.04
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04100006'
+  huc8_name: Tiffin
+  huc12: '041000060204'
+  county: FULTON
+  latitude: 41.640977
+  longitude: -84.374667
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  in_lima_subbasin: false
+  ottawa_discharge: false
+  queried_huc8: '04100006'
 - frs_registry_id: '110006803263'
-  name: PETTISVILLE WWTP
+  name: PETTISVILLE SEWER
   npdes_id: OH0052698
   npdes_ids_secondary: []
   ownership: POTW
@@ -1216,7 +1219,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.116
   design_flow_missing: false
-  receiving_water: TRIB TO BRUSH CREEK
+  receiving_water: null
   huc8: '04100006'
   huc8_name: Tiffin
   huc12: '041000060502'
@@ -1246,7 +1249,7 @@ facilities:
   latitude: 41.974179
   longitude: -84.344112
   compliance_status: Compliance/Permit Schedule - Reporting
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   in_lima_subbasin: false
   ottawa_discharge: false
@@ -1289,8 +1292,8 @@ facilities:
   county: FULTON
   latitude: 41.519
   longitude: -84.3049
-  compliance_status: null
-  informal_enf_count: 3
+  compliance_status: Effluent - Non-monthly Average Limit
+  informal_enf_count: 4
   formal_enf_count: null
   in_lima_subbasin: false
   ottawa_discharge: false
@@ -1430,7 +1433,8 @@ facilities:
 - frs_registry_id: '110009679650'
   name: AMERICAN II WASTEWATER TREATMENT PLANT
   npdes_id: OH0037338
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGP00002
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -1452,7 +1456,8 @@ facilities:
 - frs_registry_id: '110040029929'
   name: AMERICAN-BATH WWTP
   npdes_id: OH0023841
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGP00003
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -1650,7 +1655,8 @@ facilities:
 - frs_registry_id: '110039778005'
   name: DELPHOS WWTP
   npdes_id: OH0024929
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGP00014
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -1661,10 +1667,10 @@ facilities:
   huc8_name: Auglaize
   huc12: 041000070903
   county: ALLEN
-  latitude: 40.859746
-  longitude: -84.345151
+  latitude: 40.85513
+  longitude: -84.34265
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   in_lima_subbasin: true
   ottawa_discharge: false
@@ -1685,7 +1691,7 @@ facilities:
   county: ALLEN
   latitude: 40.79753
   longitude: -84.20382
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   in_lima_subbasin: true
@@ -1714,7 +1720,7 @@ facilities:
   ottawa_discharge: false
   queried_huc8: '04100007'
 - frs_registry_id: '110064274182'
-  name: HARROD WWTP
+  name: HARROD WASTEWATER TREATMENT PLANT
   npdes_id: OH0053678
   npdes_ids_secondary: []
   ownership: POTW
@@ -1722,13 +1728,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.09
   design_flow_missing: false
-  receiving_water: UNNAMED TRIB TO MANAHAN DITCH, UT MANAHAN DITCH
+  receiving_water: null
   huc8: '04100007'
   huc8_name: Auglaize
   huc12: '041000070101'
   county: ALLEN
-  latitude: 40.70989
-  longitude: -83.92239
+  latitude: 40.70953
+  longitude: -83.9185
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1823,7 +1829,7 @@ facilities:
   latitude: 40.72298
   longitude: -84.12747
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: 1
   in_lima_subbasin: true
   ottawa_discharge: true
@@ -1891,28 +1897,6 @@ facilities:
   longitude: -84.854167
   compliance_status: null
   informal_enf_count: 3
-  formal_enf_count: null
-  in_lima_subbasin: true
-  ottawa_discharge: false
-  queried_huc8: '04100007'
-- frs_registry_id: '110040040504'
-  name: OAKWOOD WWTP
-  npdes_id: OH0021334
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: AUGLAIZE RIVER, AUGLAZE RIVER
-  huc8: '04100007'
-  huc8_name: Auglaize
-  huc12: 041000070907
-  county: PAULDING
-  latitude: 41.0854
-  longitude: -84.37749
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   in_lima_subbasin: true
   ottawa_discharge: false
@@ -2114,7 +2098,7 @@ facilities:
   latitude: 40.91912
   longitude: -84.05659
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: 1
   in_lima_subbasin: true
   ottawa_discharge: false
@@ -2158,6 +2142,28 @@ facilities:
   latitude: 41.02114
   longitude: -84.47404
   compliance_status: null
+  informal_enf_count: 1
+  formal_enf_count: null
+  in_lima_subbasin: true
+  ottawa_discharge: false
+  queried_huc8: '04100007'
+- frs_registry_id: '110040040504'
+  name: VILLAGE OF OAKWOOD
+  npdes_id: OH0021334
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04100007'
+  huc8_name: Auglaize
+  huc12: 041000070907
+  county: PAULDING
+  latitude: 41.0854
+  longitude: -84.37749
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   in_lima_subbasin: true
@@ -2188,7 +2194,8 @@ facilities:
 - frs_registry_id: '110008645261'
   name: BLUFFTON WWTP
   npdes_id: OH0020851
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGP00006
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -2298,7 +2305,7 @@ facilities:
   latitude: 40.80177
   longitude: -83.51438
   compliance_status: Compliance/Permit Schedule - Violations
-  informal_enf_count: 4
+  informal_enf_count: 2
   formal_enf_count: null
   in_lima_subbasin: true
   ottawa_discharge: false
@@ -2407,7 +2414,7 @@ facilities:
   county: PUTNAM
   latitude: 41.03235
   longitude: -84.05249
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   in_lima_subbasin: true
@@ -2476,7 +2483,7 @@ facilities:
   longitude: -83.65202
   compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 3
-  formal_enf_count: null
+  formal_enf_count: 1
   in_lima_subbasin: true
   ottawa_discharge: false
   queried_huc8: 04100008
@@ -2527,7 +2534,8 @@ facilities:
 - frs_registry_id: '110000544082'
   name: DEFIANCE WWTP
   npdes_id: OH0024899
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGP00013
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -2577,7 +2585,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.18
   design_flow_missing: false
-  receiving_water: BEAVER CREEK
+  receiving_water: null
   huc8: 04100009
   huc8_name: Lower Maumee
   huc12: 041000090509
@@ -2717,7 +2725,7 @@ facilities:
   latitude: 41.53481
   longitude: -83.70132
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   in_lima_subbasin: false
   ottawa_discharge: false
@@ -2748,7 +2756,8 @@ facilities:
 - frs_registry_id: '110040040390'
   name: NAPOLEON WASTEWATER TREATMENT PLANT
   npdes_id: OH0020893
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGP00028
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -2803,8 +2812,8 @@ facilities:
   huc8_name: Lower Maumee
   huc12: 041000090903
   county: WOOD
-  latitude: 41.55681
-  longitude: -83.65015
+  latitude: 41.56178
+  longitude: -83.63062
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2816,6 +2825,7 @@ facilities:
   npdes_id: OH0027740
   npdes_ids_secondary:
   - MIG960020
+  - OHGP00036
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -2848,8 +2858,8 @@ facilities:
   huc8_name: Lower Maumee
   huc12: 041000090601
   county: WOOD
-  latitude: 41.42783
-  longitude: -83.74216
+  latitude: 41.427806
+  longitude: -83.742167
   compliance_status: null
   informal_enf_count: 2
   formal_enf_count: null
@@ -2859,7 +2869,8 @@ facilities:
 - frs_registry_id: '110006322247'
   name: VILLAGE OF DELTA WASTEWATER TREATMENT PLANT
   npdes_id: OH0020974
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGP00016
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -2872,7 +2883,7 @@ facilities:
   county: FULTON
   latitude: 41.568224
   longitude: -84.001861
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 2
   formal_enf_count: 1
   in_lima_subbasin: false
@@ -2881,7 +2892,8 @@ facilities:
 - frs_registry_id: '110006700285'
   name: VILLAGE OF LEIPSIC WASTEWATER TREATMENT WORKS
   npdes_id: OH0020826
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGP00022
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -2925,7 +2937,8 @@ facilities:
 - frs_registry_id: '110009823575'
   name: WAUSEON WATER RECLAMATION PLANT
   npdes_id: OH0023400
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHGP00039
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit

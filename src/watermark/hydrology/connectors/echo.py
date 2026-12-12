@@ -21,7 +21,7 @@ Call pattern, per HUC-8 (mirrors the documented ECHO flow):
    are resolved by ObjectName from the service's own ``metadata`` call on every pull, never
    typed in (:func:`_resolve_qcolumns`).
 
-Every response is recorded through :func:`_cache.cached_get` so a rerun never
+Every response is recorded through :func:`_cache.cached_get_traced` so a rerun never
 re-fetches — which also keeps us comfortably under ECHO's throttle (300 req/hr,
 1,500/day). Figures and identifiers are taken verbatim from the API; this module
 never fabricates or infers a facility, permit, or value the API did not return.
@@ -47,17 +47,18 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
 
 import httpx
 import yaml
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.config import Settings, get_settings
 from watermark.connectors import to_float, to_int, to_str
 from watermark.hydrology.connectors import echo_curation
-from watermark.hydrology.connectors._cache import cached_get
+from watermark.hydrology.connectors._cache import CacheTrace, cached_get_traced
 from watermark.hydrology.connectors.echo_curation import Curation
 from watermark.logging import get_logger
 
@@ -244,6 +245,12 @@ class Basin:
     is a false statement in the other (the curated-correction block beside it is scoped to the
     rows a file actually holds; caveats are not). State the standing properties of the basin and
     the discipline the screen applies to it, both of which survive a re-pull.
+
+    The **pull date** in each file's ``meta.pull`` is the one dated field the first rule admits,
+    and it is not typed here (#2070): it is read off the cache trace of the requests the rows
+    came from, so it moves with every pull by construction and is what makes the file's other
+    figures readable at all. A headline count would be frozen at the pull that suggested it;
+    the pull date cannot be, because nobody writes it.
     """
 
     slug: str
@@ -633,10 +640,27 @@ class HucResult(BaseModel):
     reported_count: int | None  # ECHO's QueryRows
     stats: dict[str, str]
     facilities: list[Facility]
+    fetched_at: list[str | None] = Field(default_factory=list)
+    """Retrieval time of every request this HUC's rows came from (#2070).
+
+    Read off each request's :class:`CacheTrace`, never off the clock, so a cache or fixture
+    replay carries the date the payload was actually retrieved, not the date it was replayed.
+    ``None`` is a fixture recorded before retrieval times were kept: an undated piece, kept
+    as one so :func:`pull_provenance` can say so rather than drop it.
+    """
+    replayed: bool = False
+    """True when any of those requests was not fetched for this pull.
+
+    That is a committed fixture (whatever its age) or a cache entry served past the connector's
+    freshness window. A fresh ``cache`` hit is the earlier live fetch it was written by, so it
+    does not count.
+    """
 
 
-def _get(settings: Settings, service: str, params: dict[str, Any]) -> dict[str, Any]:
-    """Perform (or replay from cache) one ECHO REST request; return ``Results``."""
+def _get_traced(
+    settings: Settings, service: str, params: dict[str, Any]
+) -> tuple[dict[str, Any], CacheTrace]:
+    """Perform (or replay from cache) one ECHO REST request; return ``Results`` + its trace."""
     query = {"output": "JSON", **params}
 
     def fetch() -> Any:
@@ -655,11 +679,18 @@ def _get(settings: Settings, service: str, params: dict[str, Any]) -> dict[str, 
         return None  # unreachable: loop either returns or raise_for_status raises
 
     # Namespace the cache key by service so get_facilities and get_qid don't collide.
-    payload = cached_get("echo", {"_service": service, **query}, fetch, settings=settings)
+    payload, trace = cached_get_traced(
+        "echo", {"_service": service, **query}, fetch, settings=settings
+    )
     results = cast("dict[str, Any]", payload).get("Results", payload)
     if isinstance(results, dict) and "Error" in results:
         raise EchoError(f"ECHO {service} error: {results['Error']}")
-    return cast("dict[str, Any]", results)
+    return cast("dict[str, Any]", results), trace
+
+
+def _get(settings: Settings, service: str, params: dict[str, Any]) -> dict[str, Any]:
+    """Perform (or replay from cache) one ECHO REST request; return ``Results``."""
+    return _get_traced(settings, service, params)[0]
 
 
 class EchoError(RuntimeError):
@@ -696,7 +727,8 @@ def fetch_huc_facilities(
     name = _HUC8_NAMES.get(huc8, huc8)
     qcolumns = _resolve_qcolumns(settings)
 
-    summary = _get(settings, "get_facilities", {"p_huc": huc8, "p_act": "Y"})
+    summary, trace = _get_traced(settings, "get_facilities", {"p_huc": huc8, "p_act": "Y"})
+    traces = [trace]
     qid = to_str(summary.get("QueryID"))
     reported = to_int(summary.get("QueryRows"))
     stats = {k: str(summary[k]) for k in _STAT_KEYS if summary.get(k) is not None}
@@ -706,11 +738,12 @@ def fetch_huc_facilities(
     if qid:
         page = 1
         while True:
-            res = _get(
+            res, trace = _get_traced(
                 settings,
                 "get_qid",
                 {"qid": qid, "pageno": page, "responseset": page_size, "qcolumns": qcolumns},
             )
+            traces.append(trace)
             rows = res.get("Facilities") or []
             facilities.extend(Facility.from_row(r, queried_huc8=huc8) for r in rows)
             # A short/empty page is the real end-of-data signal. ECHO's `reported`
@@ -735,6 +768,8 @@ def fetch_huc_facilities(
         reported_count=reported,
         stats=stats,
         facilities=facilities,
+        fetched_at=[t.fetched_at for t in traces],
+        replayed=any(t.origin == "fixture" or t.stale for t in traces),
     )
 
 
@@ -769,14 +804,35 @@ def fetch_maumee(
     return fetch_basin(MAUMEE, huc8s=huc8s, settings=settings)
 
 
+_INDIVIDUAL_PERMIT = "NPDES Individual Permit"
+
+
+def _primary_rank(fac: Facility) -> int:
+    """Lower wins the facility's primary row: an individual permit before any coverage (#2243)."""
+    return 0 if (fac.permit_type or "").strip() == _INDIVIDUAL_PERMIT else 1
+
+
 def deduplicate(results: list[HucResult]) -> list[Facility]:
     """One row per physical facility, keyed by FRS Registry ID.
 
     Facilities without an FRS ID can't be FRS-deduplicated, so each is kept
-    distinct (keyed by its NPDES SourceID) rather than collapsed. The primary
-    NPDES ID is the first seen; any others are merged into ``npdes_ids_all`` so a
-    multi-permit facility surfaces its secondary permits without losing them.
-    Two distinct FRS IDs that merely share a name are NOT collapsed.
+    distinct (keyed by its NPDES SourceID) rather than collapsed. Any other NPDES IDs
+    are merged into ``npdes_ids_all`` so a multi-permit facility surfaces its secondary
+    permits without losing them. Two distinct FRS IDs that merely share a name are NOT
+    collapsed.
+
+    **The primary row is chosen, not inherited from ECHO's row order** (#2243). ECHO lists
+    general-permit coverages (``OHGP…``, ``OHG8P…``, stormwater) under the same FRS ID as a
+    plant's individual permit and, since late 2026, sometimes returns one first. A coverage
+    row carries no receiving water, so keeping whichever row came first stripped Defiance,
+    American-Bath, Toledo Bay View and Alliance of theirs and dropped them out of the basin
+    screen. An individual permit therefore wins the primary row; among rows of equal rank the
+    first seen keeps it, so the choice is deterministic.
+
+    A missing ``receiving_water`` is deliberately **not** borrowed from another row, unlike a
+    missing design flow: each permit names its own outfall's water, so a coverage's receiving
+    water is a different outfall's, and lending it to the plant would be an attribution ECHO
+    never made.
     """
     by_key: dict[str, Facility] = {}
     for result in results:
@@ -786,14 +842,18 @@ def deduplicate(results: list[HucResult]) -> list[Facility]:
             if existing is None:
                 by_key[key] = fac.model_copy(deep=True)
                 continue
-            # Merge this permit's NPDES IDs into the kept facility's set.
-            merged = _merge_npdes(existing, fac)
-            existing.npdes_ids_all = merged
+            if _primary_rank(fac) < _primary_rank(existing):
+                kept, other = fac.model_copy(deep=True), existing
+                by_key[key] = kept
+            else:
+                kept, other = existing, fac
+            # Merge both rows' NPDES IDs, the kept row's first so its permit stays primary.
+            kept.npdes_ids_all = _merge_npdes(kept, other)
             # Prefer a POTW classification / a present design flow if the kept row lacks it.
-            if existing.design_flow_mgd is None and fac.design_flow_mgd is not None:
-                existing.design_flow_mgd = fac.design_flow_mgd
-            if not existing.is_potw and fac.is_potw:
-                existing.facility_type = fac.facility_type
+            if kept.design_flow_mgd is None and other.design_flow_mgd is not None:
+                kept.design_flow_mgd = other.design_flow_mgd
+            if not kept.is_potw and other.is_potw:
+                kept.facility_type = other.facility_type
     return list(by_key.values())
 
 
@@ -809,8 +869,9 @@ def _merge_npdes(a: Facility, b: Facility) -> str:
 
 # --- Inventory assembly (structured YAML + file writers) -------------------
 
-# Provenance shared by every inventory file. Static (no timestamp) so re-running
-# `watermark npdes` regenerates byte-identical output — no spurious git churn.
+# Provenance shared by every inventory file. Static, so re-running `watermark npdes` over the
+# same cache regenerates byte-identical output; the one date (`meta.pull`) comes from the cache
+# trace, never the clock (#2070).
 _INVENTORY_SOURCE = "EPA ECHO — cwa_rest_services (CWA v2017-10-13)"
 # Generic caveats (every basin); basin-specific ones live on Basin.caveats.
 _GENERIC_CAVEATS = [
@@ -887,10 +948,36 @@ def _dump_yaml(path: Path, data: dict[str, Any]) -> None:
     path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
 
+def pull_provenance(results: list[HucResult]) -> dict[str, Any]:
+    """When the rows in a pull were retrieved from ECHO — the ``meta.pull`` block (#2070).
+
+    ``retrieved`` is a UTC calendar date, or an ISO-8601 ``start/end`` interval when the
+    requests straddled midnight or were stitched from cache entries of different days. It
+    comes from each request's :class:`CacheTrace` and never from the clock, so a cache or
+    fixture **replay** reports the date the payload was really fetched, not the date it was
+    replayed: the same discipline a ``ProvenancedValue``'s ``asof`` follows (WS-21, #1621),
+    applied to a bulk artifact. ``replayed`` says when any request was not fetched for this
+    pull (a committed fixture, or a cache entry past the freshness window), and an undated
+    recording is counted under ``undated_requests`` rather than silently left out of the range.
+    """
+    stamps = [ts for r in results for ts in r.fetched_at]
+    dates = sorted({datetime.fromisoformat(ts).astimezone(UTC).date() for ts in stamps if ts})
+    retrieved: str | None = None
+    if dates:
+        lo, hi = dates[0].isoformat(), dates[-1].isoformat()
+        retrieved = lo if lo == hi else f"{lo}/{hi}"
+    block: dict[str, Any] = {"retrieved": retrieved, "replayed": any(r.replayed for r in results)}
+    undated = sum(1 for ts in stamps if not ts)
+    if undated:
+        block["undated_requests"] = undated
+    return block
+
+
 def _facilities_doc(
     facilities: list[Facility],
     *,
     scope: str,
+    pull: dict[str, Any] | None = None,
     basin: Basin = MAUMEE,
     curation: Curation | None = None,
 ) -> dict[str, Any]:
@@ -908,6 +995,7 @@ def _facilities_doc(
         "subject": basin.subject,
         "scope": scope,
         "source": _INVENTORY_SOURCE,
+        "pull": pull or {"retrieved": None, "replayed": False},
         "watershed": basin.watershed,
         "huc8s": dict(basin.huc8s),
         "dedup_key": "FRS RegistryID",
@@ -961,8 +1049,9 @@ def write_inventory(
     """Write the deduplicated inventory as YAML: all-NPDES, POTW, and HUC counts.
 
     Counts in the manifest are real (ECHO's reported ``QueryRows`` vs the rows we
-    actually pulled), so totals are sanity-checkable. Output is deterministic (no
-    timestamp), so re-running regenerates identical files.
+    actually pulled), so totals are sanity-checkable. Output is deterministic: the one date
+    it carries (``meta.pull``, :func:`pull_provenance`) is read off the cached responses,
+    not the clock, so re-running over the same cache regenerates identical files.
 
     The basin's curated receiving-water overlay is merged in before writing (pass an
     already-reconciled ``curated`` pair to reuse one from :func:`curate_inventory` rather
@@ -974,6 +1063,7 @@ def write_inventory(
     deduped, curation = curated or curate_inventory(results, basin=basin, settings=settings)
     out_dir.mkdir(parents=True, exist_ok=True)
     potws = [f for f in deduped if f.is_potw]
+    pull = pull_provenance(results)
 
     all_path = out_dir / f"{basin.file_stem}.all-npdes.yaml"
     potw_path = out_dir / f"{basin.file_stem}.potw.yaml"
@@ -986,6 +1076,7 @@ def write_inventory(
             scope="all active CWA-permitted dischargers",
             basin=basin,
             curation=curation,
+            pull=pull,
         ),
     )
     _dump_yaml(
@@ -995,6 +1086,7 @@ def write_inventory(
             scope="POTWs only (CWPFacilityTypeIndicator == POTW)",
             basin=basin,
             curation=curation,
+            pull=pull,
         ),
     )
     _dump_yaml(
@@ -1004,6 +1096,7 @@ def write_inventory(
                 "subject": basin.subject.replace(" wastewater dischargers", " inventory")
                 + " — per-HUC counts",
                 "source": _INVENTORY_SOURCE,
+                "pull": pull,
                 "watershed": basin.watershed,
             },
             "huc_counts": [

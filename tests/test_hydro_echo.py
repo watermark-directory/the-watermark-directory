@@ -15,7 +15,7 @@ import yaml
 
 from watermark.config import Settings
 from watermark.hydrology.connectors import echo
-from watermark.hydrology.connectors._cache import HydroOfflineError
+from watermark.hydrology.connectors._cache import CacheTrace, HydroOfflineError
 
 
 def test_maumee_is_seven_subbasins() -> None:
@@ -129,24 +129,28 @@ def test_stale_low_reported_does_not_truncate(
     page_size = 2
     rows_by_page = {1: 2, 2: 2, 3: 1}  # two full pages then a short page: 5 rows total
 
-    def fake_get(settings: Settings, service: str, params: dict[str, object]) -> dict[str, object]:
+    trace = CacheTrace("live", "2026-12-11T12:00:00+00:00", 168)
+
+    def fake_get(
+        settings: Settings, service: str, params: dict[str, object]
+    ) -> tuple[dict[str, object], CacheTrace]:
         if service == "metadata":
             return {
                 "ResultColumns": [
                     {"ObjectName": name, "ColumnID": str(i)} for i, name in enumerate(echo._COLUMNS)
                 ]
-            }
+            }, trace
         if service == "get_facilities":
-            return {"QueryID": "QID-STALE", "QueryRows": 2}  # stale-low: claims only 2
+            return {"QueryID": "QID-STALE", "QueryRows": 2}, trace  # stale-low: claims only 2
         n = rows_by_page.get(int(params["pageno"]), 0)  # type: ignore[call-overload]
         return {
             "Facilities": [
                 {"CWPName": f"F{params['pageno']}-{i}", "RegistryID": f"{params['pageno']}{i}"}
                 for i in range(n)
             ]
-        }
+        }, trace
 
-    monkeypatch.setattr(echo, "_get", fake_get)
+    monkeypatch.setattr(echo, "_get_traced", fake_get)
     result = echo.fetch_huc_facilities("04100008", page_size=page_size, settings=hydro_settings)
 
     assert result.reported_count == 2  # the stale stat is recorded verbatim...
@@ -287,3 +291,118 @@ def test_write_inventory_yaml_round_trips(hydro_settings: Settings, tmp_path: Pa
 
     counts = yaml.safe_load(paths["counts"].read_text())
     assert counts["totals"]["raw"] == 41
+
+
+def test_pull_date_is_the_recorded_retrieval_not_the_replay(
+    hydro_settings: Settings, tmp_path: Path
+) -> None:
+    # #2070: every emitted file says when its rows came off ECHO. The Blanchard fixture was
+    # recorded 2026-11-02; replaying it today must report that date and say it is a replay,
+    # never stamp the day the replay ran. The fetch gets an empty data dir so a local live
+    # pull's fresh cache under data/cache/ cannot stand in for the committed recording.
+    isolated = hydro_settings.model_copy(update={"data_dir": tmp_path / "data"})
+    result = echo.fetch_huc_facilities("04100008", settings=isolated)
+    assert result.replayed
+    assert all(ts and ts.startswith("2026-11-02") for ts in result.fetched_at)
+
+    paths = echo.write_inventory([result], tmp_path / "out", settings=hydro_settings)
+    for path in paths.values():
+        meta = yaml.safe_load(path.read_text())["meta"]
+        assert meta["pull"] == {"retrieved": "2026-11-02", "replayed": True}, path.name
+
+
+def _huc(fetched_at: list[str | None], *, replayed: bool = False) -> echo.HucResult:
+    return echo.HucResult(
+        huc8="04100008",
+        name="Blanchard",
+        query_id=None,
+        reported_count=0,
+        stats={},
+        facilities=[],
+        fetched_at=fetched_at,
+        replayed=replayed,
+    )
+
+
+def test_pull_provenance_spans_days_in_utc_and_counts_undated_requests() -> None:
+    # A pull stitched from requests on two UTC days reads as an ISO-8601 interval; a local
+    # evening timestamp is normalised to its UTC date rather than read off its wall clock.
+    block = echo.pull_provenance(
+        [
+            _huc(["2026-12-10T23:50:00+00:00"]),
+            _huc(["2026-12-10T19:30:00-05:00", None], replayed=True),  # = 2026-12-11 00:30 UTC
+        ]
+    )
+    assert block == {
+        "retrieved": "2026-12-10/2026-12-11",
+        "replayed": True,
+        "undated_requests": 1,
+    }
+
+
+def test_pull_provenance_never_invents_a_date() -> None:
+    # A pull whose every request predates the retrieval-time convention has no date to give;
+    # it says null, not today.
+    assert echo.pull_provenance([_huc([None])]) == {
+        "retrieved": None,
+        "replayed": False,
+        "undated_requests": 1,
+    }
+
+
+def _coverage_and_permit() -> tuple[echo.Facility, echo.Facility]:
+    permit = echo.Facility(
+        name="DEFIANCE WWTP",
+        frs_registry_id="110000000001",
+        npdes_id="OH0024899",
+        npdes_ids_all="OH0024899",
+        facility_type="POTW",
+        facility_type_code=None,
+        permit_type="NPDES Individual Permit",
+        design_flow_mgd=None,
+        receiving_water="MAUMEE RIVER",
+        huc8="04100009",
+        huc12=None,
+        latitude=None,
+        longitude=None,
+        county=None,
+        federal_agency=None,
+        compliance_status=None,
+        informal_enf_count=None,
+        formal_enf_count=None,
+        queried_huc8="04100009",
+    )
+    coverage = permit.model_copy(
+        update={
+            "npdes_id": "OHGP00013",
+            "npdes_ids_all": "OHGP00013",
+            "facility_type": "NON-POTW",
+            "permit_type": "General Permit Covered Facility",
+            "design_flow_mgd": 6.5,
+            "receiving_water": None,
+        }
+    )
+    return coverage, permit
+
+
+def test_dedup_prefers_the_individual_permit_whatever_echo_returns_first() -> None:
+    # #2243: ECHO returned Defiance's general-permit coverage before its individual permit, and
+    # keeping the first row stripped the plant's receiving water. Both orders must agree.
+    coverage, permit = _coverage_and_permit()
+    for rows in ([coverage, permit], [permit, coverage]):
+        (fac,) = echo.deduplicate([_huc([]).model_copy(update={"facilities": rows})])
+        assert fac.npdes_id == "OH0024899"
+        assert fac.receiving_water == "MAUMEE RIVER"
+        assert echo._secondary_npdes(fac) == ["OHGP00013"]
+        assert fac.is_potw
+        assert fac.design_flow_mgd == 6.5  # a missing design flow is still filled in
+
+
+def test_dedup_never_borrows_a_coverage_receiving_water() -> None:
+    # Each permit names its own outfall's water: a coverage's receiving water is not the plant's.
+    coverage, permit = _coverage_and_permit()
+    coverage = coverage.model_copy(update={"receiving_water": "UNNAMED DITCH"})
+    permit = permit.model_copy(update={"receiving_water": None})
+    (fac,) = echo.deduplicate([_huc([]).model_copy(update={"facilities": [coverage, permit]})])
+    assert fac.npdes_id == "OH0024899"
+    assert fac.receiving_water is None

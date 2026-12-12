@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-11-18T01:27:42.651875+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-11T23:43:36.118987+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
 - **246** catalogued datasets — **220** reviewed.
-- **246** present and fresh · **0** stale · **0** LFS pointer (not materialized in this checkout).
+- **237** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -40,7 +40,7 @@ Snapshot reconciled: **2026-11-18T01:27:42.651875+00:00**. Regenerate with `wate
 | extracted | idem | 1 | 1 | 0 | 0 |
 | extracted | lacrpc | 2 | 2 | 0 | 0 |
 | extracted | lancaster | 1 | 1 | 0 | 0 |
-| extracted | legal | 25 | 25 | 0 | 0 |
+| extracted | legal | 25 | 24 | 1 | 0 |
 | extracted | lima | 3 | 3 | 0 | 0 |
 | extracted | limaohio | 1 | 1 | 0 | 0 |
 | extracted | lordstown | 1 | 1 | 0 | 0 |
@@ -156,4 +156,6 @@ Snapshot reconciled: **2026-11-18T01:27:42.651875+00:00**. Regenerate with `wate
 
 ## Integrity gaps
 
-None — every catalogued dataset is present and within its refresh cadence.
+| dataset | scope | state |
+| --- | --- | --- |
+| `legal-datacenter-ballot-2026-11` | extracted | stale |

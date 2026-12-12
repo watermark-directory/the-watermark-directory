@@ -529,10 +529,12 @@ mainstems:
   # --- The Ohio River mainstem (the direct-to-Ohio branch) ---------------------
   # Added #1120 with the Ohio Brush Creek basin. This is the first entry in this table for the
   # Ohio River itself rather than one of its tributary networks: HUC-8 05090201 is a two-bank
-  # Ohio River corridor unit, and 5 of its 23 POTWs name the Ohio River and nothing else —
-  # including the largest plant ECHO can place at all (Maysville STP, 3.4 MGD; the basin's two
-  # largest POTWs, Eastern Regional 4.0 and Nine Mile Creek 3.0, are among the 13 with no
-  # receiving water). With no entry here every one of the five read `no_7q10`, which reports a
+  # Ohio River corridor unit, and at the 2026-08-05 pull 5 of its 23 POTWs named the Ohio River
+  # and nothing else — including the largest plant ECHO could place at all (Maysville STP,
+  # 3.4 MGD; the basin's two largest POTWs, Eastern Regional 4.0 and Nine Mile Creek 3.0, were
+  # among the 13 with no receiving water). At the 2026-12-11 pull it is 4: ECHO now gives
+  # Maysville "LIMESTONE CREEK, OHIO RIVER", two waters, which the screen refuses (#2070). With
+  # no entry here every one of them read `no_7q10`, which reports a
   # river gaged at 62,000 mi² as unscreenable in the same breath as an ungaged farm ditch.
   # `basins:` is what keeps that from becoming a licence: see the note.
   Ohio River:

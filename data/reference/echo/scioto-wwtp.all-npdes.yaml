@@ -2,13 +2,16 @@ meta:
   subject: Scioto-watershed NPDES wastewater dischargers
   scope: all active CWA-permitted dischargers
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Scioto River — 3 HUC-8 subbasins, subregion 0506 (Ohio River tributary)
   huc8s:
     '05060001': Upper Scioto
     '05060002': Lower Scioto
     '05060003': Paint
   dedup_key: FRS RegistryID
-  count: 362
+  count: 449
   caveats:
   - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
   - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
@@ -17,6 +20,26 @@ meta:
   - The New Albany cluster straddles the Scioto/Muskingum divide; its Licking River
     (Muskingum, subregion 0504) side is NOT in this Scioto inventory.
 facilities:
+- frs_registry_id: '110072351851'
+  name: ADVANCE MACHINING INC
+  npdes_id: OHGS00152
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0035
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012301'
+  county: null
+  latitude: 39.908889
+  longitude: -83.073056
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110056280251'
   name: AGG ROCK MATERIALS CO
   npdes_id: OH0055174
@@ -84,9 +107,9 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: HONEY CREEK
+  design_flow_mgd: 0.0032
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600010304'
@@ -218,15 +241,15 @@ facilities:
   formal_enf_count: 1
   queried_huc8: '05060001'
 - frs_registry_id: '110009822576'
-  name: ASHVILLE COUNTRY ESTATES
+  name: ASHVILLE COUNTRY ESTATES, LLC
   npdes_id: OH0036072
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIB TO WALNUT CREEK, UT WALNUT CREEK
+  design_flow_mgd: 0.08
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: 050600011805
@@ -254,7 +277,7 @@ facilities:
   latitude: 39.709722
   longitude: -82.958056
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110070125054'
@@ -273,6 +296,26 @@ facilities:
   county: MORROW
   latitude: 40.555616
   longitude: -82.86493
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072348952'
+  name: AUTOMATED PETROLEUM INC DBA JEN COR FOOD STORE
+  npdes_id: OHGS00232
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0032
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: 050600010801
+  county: null
+  latitude: 40.74456
+  longitude: -82.74599
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -317,26 +360,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110026172727'
-  name: BATTELLE MEMORIAL INSTITUTE
-  npdes_id: OH0005461
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: SILVER CREEK LAKE
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: '050600012102'
-  county: MADISON
-  latitude: 39.981994
-  longitude: -83.262498
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060001'
 - frs_registry_id: '110009821309'
   name: BENJAMIN LOGAN HIGH SCHOOL
   npdes_id: OH0108944
@@ -355,6 +378,26 @@ facilities:
   longitude: -83.656629
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072349962'
+  name: BENT TREE WWTP
+  npdes_id: OHGS00111
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011305'
+  county: null
+  latitude: 40.26854
+  longitude: -82.90191
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110008633871'
@@ -391,8 +434,69 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600011002'
   county: MARION
-  latitude: 40.61362
-  longitude: -83.02536
+  latitude: 40.615489
+  longitude: -83.024591
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072346486'
+  name: BRIGHTSTAR PROPANE & FUELS
+  npdes_id: OHGB00005
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011601'
+  county: null
+  latitude: 40.151944
+  longitude: -82.918333
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110001623654'
+  name: BUCKEYE TERMINALS LLC - COLUMBUS EAST
+  npdes_id: OHGB00040
+  npdes_ids_secondary:
+  - OH0054771
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011205'
+  county: FRANKLIN
+  latitude: 39.96698
+  longitude: -83.09792
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072350330'
+  name: BUCKEYE TERMINALS LLC - COLUMBUS SOUTH TERMINAL
+  npdes_id: OHGB00175
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011205'
+  county: null
+  latitude: 39.96007
+  longitude: -83.09296
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -473,6 +577,26 @@ facilities:
   county: MARION
   latitude: 40.63291
   longitude: -82.96509
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072351580'
+  name: CAMP CHRISTIAN
+  npdes_id: OHGS00043
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600010703'
+  county: null
+  latitude: 40.343056
+  longitude: -83.253611
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -597,26 +721,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110008611644'
-  name: CARDINGTON WWTP
-  npdes_id: OH0023361
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.5
-  design_flow_missing: false
-  receiving_water: WHETSTONE, WHETSTONE CREEK
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: 050600010902
-  county: MORROW
-  latitude: 40.503701
-  longitude: -82.899618
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060001'
 - frs_registry_id: '110006278170'
   name: CAROUSEL COURT MHP
   npdes_id: OH0050636
@@ -658,7 +762,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110039408496'
-  name: CENTRAL OHIO BIOENERGY LLC
+  name: CENTRAL OHIO BIOENERGY, LLC
   npdes_id: OH0142271
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -666,7 +770,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: NONE
+  receiving_water: null
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600012302'
@@ -693,7 +797,7 @@ facilities:
   county: MARION
   latitude: 40.58006
   longitude: -83.13972
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -731,50 +835,8 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600011203'
   county: FRANKLIN
-  latitude: 40.101017
-  longitude: -83.189593
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060001'
-- frs_registry_id: '110000551251'
-  name: CITY OF COLUMBUS
-  npdes_id: OHL024741
-  npdes_ids_secondary:
-  - OH0024741
-  ownership: POTW
-  facility_type: POTW
-  permit_type: Associated Permit Record
-  design_flow_mgd: 114.0
-  design_flow_missing: false
-  receiving_water: null
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: '050600011603'
-  county: FRANKLIN
-  latitude: 39.81624
-  longitude: -82.99851
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060001'
-- frs_registry_id: '110000545456'
-  name: CITY OF COLUMBUS
-  npdes_id: OHL024732
-  npdes_ids_secondary:
-  - OH0024732
-  ownership: POTW
-  facility_type: POTW
-  permit_type: Associated Permit Record
-  design_flow_mgd: 68.0
-  design_flow_missing: false
-  receiving_water: null
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: '050600012302'
-  county: FRANKLIN
-  latitude: 39.91231
-  longitude: -83.01811
+  latitude: 40.09981
+  longitude: -83.19128
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -792,9 +854,29 @@ facilities:
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600012302'
-  county: null
+  county: FRANKLIN COUNTY
   latitude: 39.96448
   longitude: -83.00293
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072346342'
+  name: CITY OF GALION RESERVOIRS
+  npdes_id: OHG8P0044
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: 050600010801
+  county: null
+  latitude: 40.72369
+  longitude: -82.80013
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -859,6 +941,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110072351089'
+  name: CLARKE (C/O FRANKLIN CTY PHD)
+  npdes_id: OHG8P0121
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011602'
+  county: null
+  latitude: 39.95439
+  longitude: -82.94553
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110000745711'
   name: COLUMBUS WEST TERMINAL
   npdes_id: OH0070661
@@ -895,7 +997,7 @@ facilities:
   county: FAIRFIELD
   latitude: 39.78176
   longitude: -82.69296
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -955,10 +1057,30 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600011204'
   county: FRANKLIN
-  latitude: 40.05617
-  longitude: -83.15835
+  latitude: 40.059419
+  longitude: -83.160716
   compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072345906'
+  name: COUNTRYVIEW OF SUNBURY
+  npdes_id: OHGS00247
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.017
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011304'
+  county: null
+  latitude: 40.264167
+  longitude: -82.790278
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110028166543'
@@ -1017,29 +1139,9 @@ facilities:
   county: DELAWARE
   latitude: 40.34944
   longitude: -83.04144
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Reporting
   informal_enf_count: 1
   formal_enf_count: 1
-  queried_huc8: '05060001'
-- frs_registry_id: '110072221658'
-  name: D239 INDIAN LAKE EXPANSION
-  npdes_id: OHGH00756
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: '050600010102'
-  county: null
-  latitude: 40.674444
-  longitude: -83.840556
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110006197114'
   name: DARBY HOUSE WASTEWATER TREATMENT PLANT
@@ -1141,6 +1243,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110031535088'
+  name: DEFENSE SUPPLY CENTER COLUMBUS OH BLDG 51
+  npdes_id: OHGU01063
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011505'
+  county: FRANKLIN
+  latitude: 39.97405
+  longitude: -82.89446
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110006236616'
   name: DEL-CO WATER CO - OLD STATE MCNAMARA FACILITY
   npdes_id: OH0124494
@@ -1161,6 +1283,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110072351442'
+  name: DEL-CO WATER CO INC
+  npdes_id: OHG8P0125
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011101'
+  county: null
+  latitude: 40.20118
+  longitude: -83.05621
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110008995739'
   name: DEL-CO WATER CO INC
   npdes_id: OH0030538
@@ -1177,6 +1319,26 @@ facilities:
   county: DELAWARE
   latitude: 40.19977
   longitude: -83.055449
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072348274'
+  name: DEL-CO WATER CO INC
+  npdes_id: OHG8P0026
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011101'
+  county: null
+  latitude: 40.20118
+  longitude: -83.05621
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1321,7 +1483,7 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110072224555'
+- frs_registry_id: '110072304273'
   name: E.02700 A A90 TURKEY RUN WOF LINE LOWERING - OH
   npdes_id: OHGH00675
   npdes_ids_secondary: []
@@ -1334,7 +1496,7 @@ facilities:
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: 050600011803
-  county: null
+  county: PICKAWAY COUNTY
   latitude: 39.680901
   longitude: -82.839118
   compliance_status: null
@@ -1441,6 +1603,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110072347484'
+  name: ENERGY TRANSFER MARKETING AND TERMINALS LP
+  npdes_id: OHGB00078
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011205'
+  county: null
+  latitude: 39.95401
+  longitude: -83.09392
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110000382595'
   name: EVANS ADHESIVE CORPORATION, LTD
   npdes_id: OH0096954
@@ -1495,8 +1677,8 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600010401'
   county: HARDIN
-  latitude: 40.63607
-  longitude: -83.57222
+  latitude: 40.638056
+  longitude: -83.571389
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1522,7 +1704,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110011017194'
-  name: FOUNTAIN PLACE WWTP SD 5A
+  name: FOUNTAIN PLACE WWTP
   npdes_id: OH0036773
   npdes_ids_secondary: []
   ownership: POTW
@@ -1530,7 +1712,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.1
   design_flow_missing: false
-  receiving_water: QU QUA CREEK
+  receiving_water: null
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011004'
@@ -1539,6 +1721,66 @@ facilities:
   longitude: -83.10267
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110009666352'
+  name: FRANKLIN COUNTY SANITARY LANDFILL
+  npdes_id: OH0070947
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012303'
+  county: FRANKLIN
+  latitude: 39.842015
+  longitude: -83.110295
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072347437'
+  name: FRANKLIN INTERNATIONAL INC
+  npdes_id: OHGN00023
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012302'
+  county: null
+  latitude: 39.92247
+  longitude: -82.98982
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072349154'
+  name: FULLER OIL CO BULK PLANT
+  npdes_id: OHGB00001
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011306'
+  county: null
+  latitude: 40.240898
+  longitude: -82.857073
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110008572703'
@@ -1580,6 +1822,46 @@ facilities:
   longitude: -82.81312
   compliance_status: null
   informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072350736'
+  name: GALLOWAY TAVERN
+  npdes_id: OHGV00143
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012201'
+  county: null
+  latitude: 39.91371
+  longitude: -83.16305
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072350546'
+  name: GFS CHEMICALS INC
+  npdes_id: OHGN00091
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011205'
+  county: null
+  latitude: 39.96286
+  longitude: -83.02261
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110000608110'
@@ -1678,7 +1960,7 @@ facilities:
   county: MADISON
   latitude: 39.94874
   longitude: -83.24091
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -1875,9 +2157,29 @@ facilities:
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011205'
-  county: null
+  county: FRANKLIN COUNTY
   latitude: 39.992778
   longitude: -83.133889
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072350188'
+  name: HOLTON PARK WWTP
+  npdes_id: OHGS00077
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.021
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012303'
+  county: null
+  latitude: 39.851667
+  longitude: -83.042222
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1915,7 +2217,7 @@ facilities:
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011202'
-  county: null
+  county: DELAWARE COUNTY
   latitude: 40.1904
   longitude: -83.14321
   compliance_status: null
@@ -2042,6 +2344,27 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110000545456'
+  name: JACKSON PIKE WATER RESOURCE RECOVERY FACILITY
+  npdes_id: OH0024732
+  npdes_ids_secondary:
+  - OHL024732
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 68.0
+  design_flow_missing: false
+  receiving_water: SCIOTO RIVER
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012302'
+  county: FRANKLIN
+  latitude: 39.91231
+  longitude: -83.01811
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110009649238'
   name: JONATHAN ALDER JUNIOR HIGH SCHOOL
   npdes_id: OH0130834
@@ -2099,7 +2422,7 @@ facilities:
   latitude: 39.909045
   longitude: -83.02351
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110006206505'
@@ -2278,12 +2601,12 @@ facilities:
   county: MORROW
   latitude: 40.40188
   longitude: -82.80387
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110004622016'
-  name: MARTEL BAKERY MIX LLC
+  name: MARTEL BAKERY MIX, LLC
   npdes_id: OH0102725
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -2291,7 +2614,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: SHUMAKER DITCH
+  receiving_water: null
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: 050600010804
@@ -2300,6 +2623,26 @@ facilities:
   longitude: -82.91508
   compliance_status: null
   informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072351998'
+  name: MARYSVILLE UPGROUND RESERVOIR
+  npdes_id: OHG8P0050
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600010602'
+  county: null
+  latitude: 40.264484
+  longitude: -83.403641
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110039783605'
@@ -2436,8 +2779,28 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600010401'
   county: HARDIN
-  latitude: 40.61282
-  longitude: -83.58933
+  latitude: 40.61311
+  longitude: -83.58566
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072351988'
+  name: MPLX TERMINALS LLC - COLUMBUS EAST TERMINAL
+  npdes_id: OHGB00074
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011205'
+  county: null
+  latitude: 39.96783
+  longitude: -83.10269
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2479,7 +2842,7 @@ facilities:
   latitude: 40.554634
   longitude: -83.523437
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110000562089'
@@ -2502,6 +2865,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110000493378'
+  name: NATIONAL ELECTRIC COIL
+  npdes_id: OH0004952
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011103'
+  county: FRANKLIN
+  latitude: 39.99101
+  longitude: -83.02893
+  compliance_status: Failure to Report DMR - Not Received
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110040323824'
   name: NATIONAL LIME & STONE CO - RADNOR FAC
   npdes_id: OH0142328
@@ -2516,8 +2899,8 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600010505'
   county: DELAWARE
-  latitude: 40.364722
-  longitude: -83.161389
+  latitude: 40.374909
+  longitude: -83.187285
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2582,11 +2965,10 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110072225015'
-  name: NCHP 20 MAINLINE PIPELINE 1B
-  npdes_id: OHGH00815
-  npdes_ids_secondary:
-  - OHGH00799
+- frs_registry_id: '110072326235'
+  name: NCHP 20  HIGH STREET REPLACEMENT-PHASE 1
+  npdes_id: OHGH00799
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
@@ -2603,7 +2985,47 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110072222963'
+- frs_registry_id: '110072309699'
+  name: NCHP 20  PIPELINE  - PHASE 1
+  npdes_id: OHGH00794
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011103'
+  county: FRANKLIN COUNTY
+  latitude: 40.023986
+  longitude: -83.015236
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072328006'
+  name: NCHP 20 MAINLINE PIPELINE 1B
+  npdes_id: OHGH00815
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011103'
+  county: null
+  latitude: 40.02408
+  longitude: -83.01509
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072296510'
   name: NCHP 20 PIPELINE REPLACEMENT-PHASE 1
   npdes_id: OHGH00796
   npdes_ids_secondary: []
@@ -2616,34 +3038,14 @@ facilities:
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011602'
-  county: null
+  county: FRANKLIN COUNTY
   latitude: 40.02174
   longitude: -82.9583
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110072227624'
-  name: NCHP 20IN PIPELINE  - PHASE 1
-  npdes_id: OHGH00794
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: '050600011103'
-  county: null
-  latitude: 40.023986
-  longitude: -83.015236
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060001'
-- frs_registry_id: '110072231343'
+- frs_registry_id: '110072306934'
   name: NCHP 8  INDIANOLA LATERAL
   npdes_id: OHGH00825
   npdes_ids_secondary: []
@@ -2656,14 +3058,14 @@ facilities:
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011103'
-  county: null
+  county: FRANKLIN COUNTY
   latitude: 40.02408
   longitude: -83.01509
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110072223998'
+- frs_registry_id: '110072300601'
   name: NCHP 8  PIPELINE REPLACEMENT-PHASE 1
   npdes_id: OHGH00795
   npdes_ids_secondary: []
@@ -2676,14 +3078,14 @@ facilities:
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011602'
-  county: null
+  county: FRANKLIN COUNTY
   latitude: 40.02505
   longitude: -82.99752
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110072223924'
+- frs_registry_id: '110072327483'
   name: NCHP PHASE 2 (RIDGEVIEW) PIPELINE
   npdes_id: OHGH00857
   npdes_ids_secondary: []
@@ -2703,9 +3105,29 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110072227210'
+- frs_registry_id: '110072295747'
   name: NCHP PHASE 2B PIPELINE REPLACEMENT
   npdes_id: OHGH00905
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011205'
+  county: FRANKLIN COUNTY
+  latitude: 40.01194
+  longitude: -83.05669
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072327073'
+  name: NCHP PHASE 2B PIPELINE REPLACEMENT - HYDROSTATIC DISHARGE
+  npdes_id: OHGH00921
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -2723,7 +3145,7 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110072232726'
+- frs_registry_id: '110072305357'
   name: NCHP PHASE 3B PIPELINE REPLACEMENT
   npdes_id: OHGH00859
   npdes_ids_secondary: []
@@ -2736,9 +3158,29 @@ facilities:
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011602'
-  county: null
-  latitude: 40.02201
-  longitude: -82.95035
+  county: FRANKLIN COUNTY
+  latitude: 40.020674
+  longitude: -82.92166
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072308048'
+  name: NCHP PHASE 4 PIPELINE SYSTEM REPLACEMENT PROJECT - HYDROSTATIC DISCHARGE
+  npdes_id: OHGH00923
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011103'
+  county: FRANKLIN COUNTY
+  latitude: 40.063523
+  longitude: -83.046367
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2760,7 +3202,7 @@ facilities:
   latitude: 40.39403
   longitude: -83.4535
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110043479697'
@@ -2839,7 +3281,7 @@ facilities:
   county: CHAMPAIGN
   latitude: 40.22632
   longitude: -83.54813
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: 1
   queried_huc8: '05060001'
@@ -2859,7 +3301,7 @@ facilities:
   county: MARION
   latitude: 40.52019
   longitude: -83.15096
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -2876,7 +3318,7 @@ facilities:
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011305'
-  county: null
+  county: DELAWARE COUNTY
   latitude: 40.286861
   longitude: -82.883111
   compliance_status: null
@@ -2925,14 +3367,14 @@ facilities:
   queried_huc8: '05060001'
 - frs_registry_id: '110009642716'
   name: ODOT - DISTRICT 6
-  npdes_id: OHGZ00082
+  npdes_id: OHGZ00080
   npdes_ids_secondary:
   - OHGZ00049
   - OHGZ00077
   - OHGZ00078
   - OHGZ00079
-  - OHGZ00080
   - OHGZ00081
+  - OHGZ00082
   - OHGZ00083
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -2942,7 +3384,7 @@ facilities:
   receiving_water: null
   huc8: '05060001'
   huc8_name: Upper Scioto
-  huc12: '050600020202'
+  huc12: '050600010702'
   county: DELAWARE
   latitude: 40.29789
   longitude: -83.0498
@@ -2970,6 +3412,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110009603170'
+  name: ODOT REST AREA 6-4
+  npdes_id: OHGS00018
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600010604'
+  county: DELAWARE
+  latitude: 40.29789
+  longitude: -83.0498
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110009678401'
   name: ODOTREST AREA 04-42 WWTP
   npdes_id: OH0088137
@@ -2986,11 +3448,11 @@ facilities:
   county: FRANKLIN
   latitude: 39.956721
   longitude: -83.046155
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110072231160'
+- frs_registry_id: '110072295513'
   name: OH25-395 M.002613 TCO-WILLIAMS-FANCHER RD. ARISTOTLE POD
   npdes_id: OHGH00877
   npdes_ids_secondary: []
@@ -3003,7 +3465,7 @@ facilities:
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011501'
-  county: null
+  county: FRANKLIN COUNTY
   latitude: 40.13072
   longitude: -82.76247
   compliance_status: null
@@ -3026,6 +3488,47 @@ facilities:
   county: FRANKLIN
   latitude: 39.816383
   longitude: -82.942009
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110024834358'
+  name: OHIO DEPARTMENT OF AGRICULTURE
+  npdes_id: OHG8P0122
+  npdes_ids_secondary:
+  - OHG8P0040
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050400030202'
+  county: LICKING
+  latitude: 39.95611
+  longitude: -82.75882
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072347210'
+  name: OHIO DEPARTMENT OF AGRICULTURE
+  npdes_id: OHG8P0120
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: 041000080205
+  county: null
+  latitude: 39.95611
+  longitude: -82.75882
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3131,7 +3634,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110000570016'
-  name: PARSONS AVE WTP
+  name: PARSONS AVENUE WATER PLANT
   npdes_id: OH0081604
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -3139,10 +3642,10 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: BIG WALNUT CREEK
+  receiving_water: null
   huc8: '05060001'
   huc8_name: Upper Scioto
-  huc12: '050600011603'
+  huc12: '050600012303'
   county: FRANKLIN
   latitude: 39.84817
   longitude: -82.99059
@@ -3166,7 +3669,7 @@ facilities:
   county: PICKAWAY
   latitude: 39.79366
   longitude: -83.16286
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -3190,6 +3693,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110072322626'
+  name: 'PILOT TRAVEL CENTER #14'
+  npdes_id: OHGU00934
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011305'
+  county: null
+  latitude: 40.265833
+  longitude: -82.923889
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110039728603'
   name: PLAIN CITY WWTP
   npdes_id: OH0027057
@@ -3204,8 +3727,8 @@ facilities:
   huc8_name: Upper Scioto
   huc12: 050600011905
   county: MADISON
-  latitude: 40.1036
-  longitude: -83.26073
+  latitude: 40.104362
+  longitude: -83.262872
   compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 1
   formal_enf_count: null
@@ -3330,23 +3853,43 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110000493378'
-  name: RAIL PRODUCTS INTL - NATIONAL ELECTRIC COIL INC
-  npdes_id: OH0004952
+- frs_registry_id: '110072345821'
+  name: POWERS RESERVOIR
+  npdes_id: OHG8P0066
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
+  permit_type: General Permit Covered Facility
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: OLENTANGY RIVER
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: 050600010801
+  county: null
+  latitude: 40.71972
+  longitude: -82.80885
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072352002'
+  name: PRESTON AVE STP
+  npdes_id: OHGS00099
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0014
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011103'
-  county: FRANKLIN
-  latitude: 39.99101
-  longitude: -83.02893
-  compliance_status: Failure to Report DMR - Not Received
+  county: null
+  latitude: 40.008565
+  longitude: -83.034202
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -3388,6 +3931,26 @@ facilities:
   longitude: -83.47273
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110060259722'
+  name: RELADYNE INC
+  npdes_id: OHGB00093
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012301'
+  county: FRANKLIN COUNTY
+  latitude: 39.91293
+  longitude: -83.03779
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110009822139'
@@ -3490,6 +4053,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110072351897'
+  name: ROSEDALE BIBLE COLLEGE
+  npdes_id: OHGS00007
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.011
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012005'
+  county: null
+  latitude: 40.0775
+  longitude: -83.45527
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110055636682'
   name: ROYAL AMERICAN LINKS GOLF
   npdes_id: OH0105813
@@ -3507,7 +4090,7 @@ facilities:
   latitude: 40.18112
   longitude: -82.8268
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110039701873'
@@ -3607,7 +4190,7 @@ facilities:
   latitude: 40.178506
   longitude: -83.123076
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110040038955'
@@ -3810,6 +4393,67 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110000551251'
+  name: SOUTHERLY WASTEWATER TREATMENT PLANT
+  npdes_id: OH0024741
+  npdes_ids_secondary:
+  - OHL024741
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 114.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012303'
+  county: FRANKLIN
+  latitude: 39.81624
+  longitude: -82.99851
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110004712874'
+  name: SPEEDWAY 45511
+  npdes_id: OHGU01043
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011103'
+  county: FRANKLIN
+  latitude: 40.0542
+  longitude: -83.06754
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110004736965'
+  name: SPEEDWAY 9371
+  npdes_id: OHGU00983
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011103'
+  county: FRANKLIN
+  latitude: 39.98903
+  longitude: -83.04992
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110004572668'
   name: 'SPEEDWAY LLC #9247'
   npdes_id: OH0102083
@@ -3848,6 +4492,26 @@ facilities:
   longitude: -83.55201
   compliance_status: null
   informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072350629'
+  name: SPRING VALLEY MHP
+  npdes_id: OHGS00227
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.018
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: 050600010801
+  county: null
+  latitude: 40.73523
+  longitude: -82.83089
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110006297961'
@@ -3890,6 +4554,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110072348443'
+  name: SUNOCO PARTNERS M&T LP. - COLUMBUS WEST TERMINAL
+  npdes_id: OHGB00070
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011205'
+  county: null
+  latitude: 39.968
+  longitude: -83.10362
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110009604357'
   name: SUNSPROUT FARMS OF CENTRAL OH LLC
   npdes_id: OH0105864
@@ -3906,26 +4590,6 @@ facilities:
   county: FRANKLIN
   latitude: 40.0193
   longitude: -82.98151
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060001'
-- frs_registry_id: '110009666352'
-  name: SWACO FRANKLIN COUNTY SANITARY LANDFILL
-  npdes_id: OH0070947
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: '050600012303'
-  county: FRANKLIN
-  latitude: 39.842015
-  longitude: -83.110295
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3990,22 +4654,42 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
-- frs_registry_id: '110043749735'
+- frs_registry_id: '110072351905'
   name: THE BROOK
-  npdes_id: OH0142239
+  npdes_id: OHGS00577
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
+  permit_type: General Permit Covered Facility
   design_flow_mgd: 0.0075
   design_flow_missing: false
-  receiving_water: ANOTHER NPDES PERMIT HOLDER, BUNKY RUN, LANDFILL
+  receiving_water: null
   huc8: '05060001'
   huc8_name: Upper Scioto
   huc12: '050600011402'
-  county: MORROW
-  latitude: 40.390623
-  longitude: -82.863649
+  county: null
+  latitude: 40.390969
+  longitude: -82.864125
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072351118'
+  name: THE GROVE COMMUNITY CHRISTIAN CHURCH
+  npdes_id: OHGS00261
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.003
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011703'
+  county: null
+  latitude: 39.90335
+  longitude: -82.65026
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4050,6 +4734,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110072351810'
+  name: THORN APPLE COUNTRY CLUB
+  npdes_id: OHGS00163
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012201'
+  county: null
+  latitude: 39.97121
+  longitude: -83.17249
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110006109558'
   name: TOLLES CAREER & TECHNICAL CENTER
   npdes_id: OH0121096
@@ -4066,7 +4770,7 @@ facilities:
   county: MADISON
   latitude: 40.05708
   longitude: -83.29086
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -4087,7 +4791,7 @@ facilities:
   latitude: 40.18006
   longitude: -83.58772
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110009615407'
@@ -4226,7 +4930,7 @@ facilities:
   county: FRANKLIN
   latitude: 39.90706
   longitude: -83.07325
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -4244,8 +4948,8 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600011101'
   county: DELAWARE
-  latitude: 40.29361
-  longitude: -83.07668
+  latitude: 40.293363
+  longitude: -83.076666
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4266,8 +4970,8 @@ facilities:
   county: HARDIN
   latitude: 40.70704
   longitude: -83.84305
-  compliance_status: null
-  informal_enf_count: 2
+  compliance_status: Effluent - Non-monthly Average Limit
+  informal_enf_count: 1
   formal_enf_count: 1
   queried_huc8: '05060001'
 - frs_registry_id: '110006700132'
@@ -4286,8 +4990,28 @@ facilities:
   county: FAIRFIELD
   latitude: 39.84419
   longitude: -82.62407
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110008611644'
+  name: VILLAGE OF CARDINGTON WWTP
+  npdes_id: OH0023361
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.5
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: 050600010902
+  county: MORROW
+  latitude: 40.503701
+  longitude: -82.899618
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110011014883'
@@ -4308,6 +5032,26 @@ facilities:
   longitude: -83.0078
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072315482'
+  name: VILLAGE OF DARBYVILLE WATER PLANT
+  npdes_id: OHGW00014
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012204'
+  county: null
+  latitude: 39.69743
+  longitude: -83.111628
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110009153067'
@@ -4386,6 +5130,26 @@ facilities:
   county: PICKAWAY
   latitude: 39.713531
   longitude: -82.965032
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110044240906'
+  name: VILLAGE OF WALDO WWTP
+  npdes_id: OH0143499
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.06
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011005'
+  county: MARION
+  latitude: 40.451691
+  longitude: -83.075775
   compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
@@ -4424,30 +5188,10 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600011704'
   county: LICKING COUNTY
-  latitude: 39.956111
-  longitude: -82.731944
+  latitude: 39.95659
+  longitude: -82.73151
   compliance_status: null
   informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060001'
-- frs_registry_id: '110044240906'
-  name: WALDO WWTP
-  npdes_id: OH0143499
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.06
-  design_flow_missing: false
-  receiving_water: OLENTANGY RIVER
-  huc8: '05060001'
-  huc8_name: Upper Scioto
-  huc12: '050600011005'
-  county: MARION
-  latitude: 40.451691
-  longitude: -83.075775
-  compliance_status: null
-  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060001'
 - frs_registry_id: '110012300312'
@@ -4526,7 +5270,7 @@ facilities:
   county: DELAWARE
   latitude: 40.13351
   longitude: -82.83686
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
@@ -4544,8 +5288,8 @@ facilities:
   huc8_name: Upper Scioto
   huc12: '050600011601'
   county: FRANKLIN
-  latitude: 40.126111
-  longitude: -82.944444
+  latitude: 40.12524
+  longitude: -82.94359
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4570,6 +5314,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060001'
+- frs_registry_id: '110072346441'
+  name: WHEELS MOTOR SALES LLC
+  npdes_id: OHGV00096
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012301'
+  county: null
+  latitude: 39.92869
+  longitude: -83.11678
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
 - frs_registry_id: '110009648177'
   name: WHIRLPOOL CORP - MARION DIV
   npdes_id: OH0126594
@@ -4586,6 +5350,46 @@ facilities:
   county: MARION
   latitude: 40.58601
   longitude: -83.16882
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072350828'
+  name: WHISPERING PINES MOBILE HOME PARK
+  npdes_id: OHGS00201
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.009
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600012203'
+  county: null
+  latitude: 39.794441
+  longitude: -83.191804
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060001'
+- frs_registry_id: '110072348905'
+  name: WOOD AVE STS
+  npdes_id: OHGS00100
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060001'
+  huc8_name: Upper Scioto
+  huc12: '050600011103'
+  county: null
+  latitude: 40.00742
+  longitude: -83.03308
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -4639,7 +5443,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: BUCKEYE CREEK
+  receiving_water: null
   huc8: '05060002'
   huc8_name: Lower Scioto
   huc12: 050600020802
@@ -4667,7 +5471,7 @@ facilities:
   latitude: 39.0606
   longitude: -82.67257
   compliance_status: null
-  informal_enf_count: 2
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110049164615'
@@ -4723,7 +5527,7 @@ facilities:
   huc8: '05060002'
   huc8_name: Lower Scioto
   huc12: '050600021602'
-  county: null
+  county: SCIOTO COUNTY
   latitude: 38.92419
   longitude: -83.04796
   compliance_status: null
@@ -4807,11 +5611,91 @@ facilities:
   latitude: 39.109534
   longitude: -82.755999
   compliance_status: null
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072347543'
+  name: CAMP OTY-OKWA
+  npdes_id: OHGS00279
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020604'
+  county: null
+  latitude: 39.44046
+  longitude: -82.56588
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072349601'
+  name: CANTERS CAVE 4-H CAMP
+  npdes_id: OHGS00243
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: 050600020805
+  county: null
+  latitude: 39.12394
+  longitude: -82.6797
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072352037'
+  name: CAROUSEL COURT MHP
+  npdes_id: OHGS00444
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.018
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020501'
+  county: null
+  latitude: 39.45332
+  longitude: -82.97156
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072347780'
+  name: CAVE LAKE LEADERSHIP CENTER
+  npdes_id: OHGS00051
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021201'
+  county: null
+  latitude: 39.09072
+  longitude: -83.33674
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110000395260'
-  name: CENTRUS ENERGY CORP AMERICAN CENTRIFUGE OPERATING LLC
+  name: CENTRUS ENERGY CORP AMERICAN CENTRIFUGE OPERATING
   npdes_id: OH0115401
   npdes_ids_secondary: []
   ownership: Federal
@@ -4819,8 +5703,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: UN. TRIB. OF SCIOTO RIVER, UT OF SCIOTO RIVER AND WEST DITCH, X-6619
-    STP
+  receiving_water: null
   huc8: '05060002'
   huc8_name: Lower Scioto
   huc12: '050600021602'
@@ -4867,8 +5750,48 @@ facilities:
   county: ROSS
   latitude: 39.328205
   longitude: -82.948446
-  compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 3
+  compliance_status: null
+  informal_enf_count: 5
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072347767'
+  name: CHOCTAW LAKE
+  npdes_id: OHG8P0118
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020102'
+  county: null
+  latitude: 39.95649
+  longitude: -83.49045
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072346273'
+  name: CHOCTAW LAKE PROPERTY OWNERS ASSC
+  npdes_id: OHG8P0057
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020102'
+  county: null
+  latitude: 39.95649
+  longitude: -83.49045
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110008605759'
@@ -4931,6 +5854,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110072328989'
+  name: CITY OF JACKSON WTP
+  npdes_id: OHGW00017
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: 050600020802
+  county: null
+  latitude: 39.058082
+  longitude: -82.679261
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110071710789'
   name: CLARKSBURG WWTP
   npdes_id: OH0021547
@@ -4968,7 +5911,27 @@ facilities:
   latitude: 39.116151
   longitude: -82.612557
   compliance_status: null
-  informal_enf_count: 3
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072351310'
+  name: COUNTRY WOODS ESTATES MHP
+  npdes_id: OHGS00306
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0124
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020304'
+  county: null
+  latitude: 39.450077
+  longitude: -83.022747
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110072182487'
@@ -4984,9 +5947,29 @@ facilities:
   huc8: '05060002'
   huc8_name: Lower Scioto
   huc12: '050600020102'
-  county: null
+  county: MADISON COUNTY
   latitude: 39.947794
   longitude: -83.41823
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072351350'
+  name: DOGWOOD LANE APARTMENTS
+  npdes_id: OHGS00104
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0105
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021301'
+  county: null
+  latitude: 39.045833
+  longitude: -83.053889
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5094,7 +6077,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110004573060'
-  name: HANSON AGGREGATES MIDWEST INC-PLUM RUN QUARRY
+  name: HANSON AGGREGATES MIDWEST LLC - PLUM RUN STONE
   npdes_id: OH0005151
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -5102,7 +6085,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: CEDAR FORK/SCIOTO BRUSH, SCIOTO BRUSH CREEK
+  receiving_water: null
   huc8: '05060002'
   huc8_name: Lower Scioto
   huc12: '050600021503'
@@ -5126,7 +6109,7 @@ facilities:
   huc8: '05060002'
   huc8_name: Lower Scioto
   huc12: '050600020405'
-  county: null
+  county: PICKAWAY COUNTY
   latitude: 39.53255
   longitude: -82.84118
   compliance_status: null
@@ -5153,6 +6136,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110072345605'
+  name: HOCKING HILLS KOA
+  npdes_id: OHGS00209
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020604'
+  county: null
+  latitude: 39.468196
+  longitude: -82.488882
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110006203438'
   name: HOCKING HILLS STATE PARK CAMPGROUND
   npdes_id: OH0037567
@@ -5170,6 +6173,66 @@ facilities:
   county: HOCKING
   latitude: 39.43366
   longitude: -82.54879
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072346554'
+  name: IZZY ONE STOP
+  npdes_id: OHGS00354
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021103'
+  county: null
+  latitude: 39.18797
+  longitude: -82.97907
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072326575'
+  name: J & D'S CARRYOUT (FORMER BETTS CARRYOUT)
+  npdes_id: OHGU00817
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: 050600020904
+  county: null
+  latitude: 39.339089
+  longitude: -82.726432
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110006234477'
+  name: JACKSON COUNTY WATER CO., INC. - TRIPPIEVILLE
+  npdes_id: OH0151795
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: 050901010302
+  county: VINTON
+  latitude: 39.18653
+  longitude: -82.75067
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -5192,6 +6255,26 @@ facilities:
   longitude: -82.65119
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072347789'
+  name: JAMJOS ENTERPRISES LLC
+  npdes_id: OHGS00285
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021605'
+  county: null
+  latitude: 38.81891
+  longitude: -83.01277
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110006278107'
@@ -5250,7 +6333,7 @@ facilities:
   county: null
   latitude: 39.617778
   longitude: -82.901111
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
@@ -5370,8 +6453,68 @@ facilities:
   county: MADISON
   latitude: 39.87677
   longitude: -83.43411
-  compliance_status: Effluent - Non-monthly Average Limit
-  informal_enf_count: 5
+  compliance_status: null
+  informal_enf_count: 4
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072347705'
+  name: 'LYKINS - CIRCLEVILLE BULK PLANT #0651'
+  npdes_id: OHGB00048
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020403'
+  county: null
+  latitude: 39.588202
+  longitude: -82.946056
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072351112'
+  name: LYKINS OIL CIRCLEVILLE BULK PLANT
+  npdes_id: OHGB00056
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020403'
+  county: null
+  latitude: 39.59271
+  longitude: -82.94663
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072350323'
+  name: M3B US 35 OUTLET
+  npdes_id: OHGS00106
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.007
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: 050901010403
+  county: null
+  latitude: 39.18743
+  longitude: -82.76139
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110006298407'
@@ -5430,7 +6573,7 @@ facilities:
   county: MADISON
   latitude: 39.789933
   longitude: -83.487038
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
@@ -5472,6 +6615,26 @@ facilities:
   longitude: -83.26061
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072345747'
+  name: MOUNTAIN VIEW MHP
+  npdes_id: OHGS00036
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.003
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020502'
+  county: null
+  latitude: 39.37916
+  longitude: -82.94156
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110009641405'
@@ -5530,49 +6693,8 @@ facilities:
   county: MADISON
   latitude: 39.939
   longitude: -83.53275
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060002'
-- frs_registry_id: '110037938328'
-  name: OHIO BASIC MINERALS INC - BARBEE
-  npdes_id: OH0139734
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: TRIB OF WHISKEY R, TRIB OF WHISKEY RUN, UNNAMED TRIBUTARY OF WHISKEY
-    RUN
-  huc8: '05060002'
-  huc8_name: Lower Scioto
-  huc12: 050600020906
-  county: ROSS
-  latitude: 39.170556
-  longitude: -82.800278
   compliance_status: null
   informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060002'
-- frs_registry_id: '110043319806'
-  name: OHIO BASIC MINERALS INC - SCIOTO
-  npdes_id: OH0140007
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UT TO CARR'S RUN, UT TO CARRS RUN
-  huc8: '05060002'
-  huc8_name: Lower Scioto
-  huc12: '050600021101'
-  county: PIKE
-  latitude: 39.128355
-  longitude: -82.828026
-  compliance_status: null
-  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110043697489'
@@ -5616,6 +6738,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110000605471'
+  name: OSCO INDUSTRIES, INC. JACKSON DIVISION
+  npdes_id: OHGN00030
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: 050600020803
+  county: JACKSON
+  latitude: 39.057751
+  longitude: -82.635408
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110069584658'
   name: OTWAY WASTEWATER IMPROVEMENTS
   npdes_id: OH0144851
@@ -5625,7 +6767,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 0.018
   design_flow_missing: false
-  receiving_water: BLOODY RUN
+  receiving_water: null
   huc8: '05060002'
   huc8_name: Lower Scioto
   huc12: '050600021504'
@@ -5653,7 +6795,7 @@ facilities:
   latitude: 39.102721
   longitude: -82.998865
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110006283477'
@@ -5676,6 +6818,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110072349453'
+  name: PICKAWAY ROSS CAREER TECH CTR WWTP
+  npdes_id: OHGS00140
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.025
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020501'
+  county: null
+  latitude: 39.43877
+  longitude: -82.96297
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110006698911'
   name: PICKETT FENCES MHP
   npdes_id: OH0121134
@@ -5693,7 +6855,7 @@ facilities:
   latitude: 39.94071
   longitude: -83.3464
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110072223527'
@@ -5709,7 +6871,7 @@ facilities:
   huc8: '05060002'
   huc8_name: Lower Scioto
   huc12: '050600021303'
-  county: null
+  county: PIKE COUNTY
   latitude: 39.04667
   longitude: -83.02021
   compliance_status: null
@@ -5738,12 +6900,12 @@ facilities:
   queried_huc8: '05060002'
 - frs_registry_id: '110001629578'
   name: PIKE SANITATION LANDFILL
-  npdes_id: OHP000221
+  npdes_id: OH0128066
   npdes_ids_secondary:
-  - OH0128066
+  - OHP000221
   ownership: NON-POTW
   facility_type: NON-POTW
-  permit_type: Individual IU Permit (Non-NPDES)
+  permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
   receiving_water: null
@@ -5858,6 +7020,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110072346346'
+  name: QUICK STOP
+  npdes_id: OHGS00062
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0012
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: 050600020906
+  county: null
+  latitude: 39.195833
+  longitude: -82.811667
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072351898'
+  name: REST AREA 9-03
+  npdes_id: OHGS00031
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021205'
+  county: null
+  latitude: 39.041284
+  longitude: -83.230148
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110037514623'
   name: RICHMOND DALE SD
   npdes_id: OH0135224
@@ -5878,6 +7080,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110072350961'
+  name: RIDGEWOOD MHP
+  npdes_id: OHGS00176
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.003
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020502'
+  county: null
+  latitude: 39.411288
+  longitude: -82.976323
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110072230444'
   name: ROSS COUNTY ODOT GARAGE
   npdes_id: OHGZ00026
@@ -5891,7 +7113,7 @@ facilities:
   huc8: '05060002'
   huc8_name: Lower Scioto
   huc12: '050600020503'
-  county: null
+  county: ROSS COUNTY
   latitude: 39.36651
   longitude: -83.02383
   compliance_status: null
@@ -5938,6 +7160,27 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110042324945'
+  name: ROZELLE CREEK MARKET
+  npdes_id: OHGS00225
+  npdes_ids_secondary:
+  - OH0139980
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021001'
+  county: ROSS
+  latitude: 39.24727
+  longitude: -82.98528
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110044255025'
   name: RUMPKE WASTE INC SCIOTO COUNTY SANITARY LANDFILL
   npdes_id: OHP000136
@@ -5954,6 +7197,26 @@ facilities:
   county: SCIOTO
   latitude: 38.830181
   longitude: -83.123966
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072348103'
+  name: RUSTIC ACRES SUBDIV
+  npdes_id: OHGS00245
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021001'
+  county: null
+  latitude: 39.41891
+  longitude: -83.05157
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6011,7 +7274,7 @@ facilities:
   huc8: '05060002'
   huc8_name: Lower Scioto
   huc12: '050600021603'
-  county: null
+  county: SCIOTO COUNTY
   latitude: 38.860074
   longitude: -82.989413
   compliance_status: null
@@ -6038,6 +7301,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110072349849'
+  name: SCIOTO TRAILS GROUP HOMES
+  npdes_id: OHGS00189
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021602'
+  county: null
+  latitude: 38.968003
+  longitude: -83.027603
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072345486'
+  name: SCIOTO VALLEY LOCAL SCHOOLS
+  npdes_id: OHGS00058
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.009
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021301'
+  county: null
+  latitude: 39.05387
+  longitude: -83.05987
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110006276485'
   name: SCIOTO WATER INC
   npdes_id: OH0115126
@@ -6054,6 +7357,26 @@ facilities:
   county: SCIOTO
   latitude: 38.911646
   longitude: -83.011385
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072349049'
+  name: SCOUT CAMP LLC
+  npdes_id: OHGS00083
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020702'
+  county: null
+  latitude: 39.21018
+  longitude: -82.73335
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6118,6 +7441,46 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110072295149'
+  name: 'SPEEDWAY LLC #5360'
+  npdes_id: OHGU01058
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020103'
+  county: MADISON COUNTY
+  latitude: 39.950278
+  longitude: -83.382778
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072351914'
+  name: SPRING VALLEY MHP
+  npdes_id: OHGS00198
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0075
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020102'
+  county: null
+  latitude: 39.925
+  longitude: -83.408333
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110000382130'
   name: STEPHENS PIPE AND STEEL INC
   npdes_id: OHP000147
@@ -6134,6 +7497,26 @@ facilities:
   county: MADISON
   latitude: 39.71381
   longitude: -83.27479
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072350843'
+  name: STONEY CREEK APARTMENTS
+  npdes_id: OHGS00214
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021603'
+  county: null
+  latitude: 38.88538
+  longitude: -83.02065
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6158,6 +7541,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110072350372'
+  name: SUNSET MOBILE HOME PARK
+  npdes_id: OHGS00202
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020203'
+  county: null
+  latitude: 39.74509
+  longitude: -83.24093
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110006660700'
   name: TAR HOLLOW STATE PARK
   npdes_id: OH0037940
@@ -6174,6 +7577,46 @@ facilities:
   county: HOCKING
   latitude: 39.37967
   longitude: -82.74224
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072350385'
+  name: THE ROSS COUNTY HUMANE SOCIETY
+  npdes_id: OHGS00466
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.002
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020503'
+  county: null
+  latitude: 39.35649
+  longitude: -82.9202
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072349095'
+  name: TOP O THE CAVES CAMPGROUND
+  npdes_id: OHGS00358
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: 050600020901
+  county: null
+  latitude: 39.409799
+  longitude: -82.53887
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6238,6 +7681,46 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: 1
   queried_huc8: '05060002'
+- frs_registry_id: '110006283413'
+  name: WAGON WHEEL MHP
+  npdes_id: OHGS00135
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0115
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020203'
+  county: PICKAWAY
+  latitude: 39.7525
+  longitude: -83.2401
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072346492'
+  name: WAKEFIELD MOUND HOLDING
+  npdes_id: OHGS00494
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.006
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600021602'
+  county: null
+  latitude: 38.9999
+  longitude: -83.02247
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
 - frs_registry_id: '110006106196'
   name: WATER DISTRICT 1 LIME LAGOON DISCHARGE
   npdes_id: OH0101940
@@ -6254,7 +7737,7 @@ facilities:
   county: MADISON
   latitude: 39.956712
   longitude: -83.506651
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
@@ -6277,6 +7760,26 @@ facilities:
   longitude: -82.98094
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072348216'
+  name: WEST ELEMENTARY
+  npdes_id: OHGS00072
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.025
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020702'
+  county: null
+  latitude: 39.272692
+  longitude: -82.60814
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
 - frs_registry_id: '110006258254'
@@ -6335,7 +7838,7 @@ facilities:
   county: PICKAWAY
   latitude: 39.57639
   longitude: -83.12105
-  compliance_status: null
+  compliance_status: Effluent - Non-monthly Average Limit
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05060002'
@@ -6399,6 +7902,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060002'
+- frs_registry_id: '110072351080'
+  name: ZANE TRACE LOCAL SCHOOLS
+  npdes_id: OHGS00019
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060002'
+  huc8_name: Lower Scioto
+  huc12: '050600020503'
+  county: null
+  latitude: 39.42851
+  longitude: -82.93784
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060002'
+- frs_registry_id: '110072351044'
+  name: AMERICAN LEGION POST 757
+  npdes_id: OHGS00179
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: '050600031003'
+  county: null
+  latitude: 39.30669
+  longitude: -82.9628
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
 - frs_registry_id: '110004586127'
   name: BLACKHORSE ENERGY LLC -  WASHINGTO C H BULK
   npdes_id: OH0121479
@@ -6415,6 +7958,26 @@ facilities:
   county: FAYETTE
   latitude: 39.5338
   longitude: -83.44662
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
+- frs_registry_id: '110072346840'
+  name: BLAIR MOBILE HOME PARK
+  npdes_id: OHGS00182
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: '050600031003'
+  county: null
+  latitude: 39.31592
+  longitude: -82.97735
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6439,6 +8002,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060003'
+- frs_registry_id: '110009668010'
+  name: CITY OF WASHINGTON COURT HOUSE WTP
+  npdes_id: OHGW00009
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: '050600030103'
+  county: FAYETTE
+  latitude: 39.54491
+  longitude: -83.44691
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
 - frs_registry_id: '110006310492'
   name: COUNTRY HOME MOBILE COURT
   npdes_id: OH0118109
@@ -6456,6 +8039,26 @@ facilities:
   latitude: 39.21208
   longitude: -83.4404
   compliance_status: Failure to Report DMR - Not Received
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
+- frs_registry_id: '110072347865'
+  name: EASTWAY RANCH OF OPPORTUNITY
+  npdes_id: OHGS00272
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.008
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: '050600030103'
+  county: null
+  latitude: 39.550853
+  longitude: -83.486297
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060003'
@@ -6515,7 +8118,7 @@ facilities:
   county: FAYETTE
   latitude: 39.448215
   longitude: -83.366496
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060003'
@@ -6586,9 +8189,9 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIBUTARY TO DODSON CREEK
+  design_flow_mgd: 0.0007
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05060003'
   huc8_name: Paint
   huc12: 050902021003
@@ -6612,7 +8215,7 @@ facilities:
   huc8: '05060003'
   huc8_name: Paint
   huc12: '050600030503'
-  county: null
+  county: HIGHLAND COUNTY
   latitude: 39.199759
   longitude: -83.597568
   compliance_status: null
@@ -6679,6 +8282,67 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060003'
+- frs_registry_id: '110072346027'
+  name: HUNTINGTON ESTATES
+  npdes_id: OHGS00294
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0035
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: '050600031002'
+  county: null
+  latitude: 39.280927
+  longitude: -83.056605
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
+- frs_registry_id: '110006278081'
+  name: HUNTINGTON LOCAL SCHOOL DISTRICT
+  npdes_id: OHGS00181
+  npdes_ids_secondary:
+  - OH0048607
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: '050600031002'
+  county: ROSS
+  latitude: 39.24418
+  longitude: -83.05797
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
+- frs_registry_id: '110072351902'
+  name: HUNTSMAN MARKET
+  npdes_id: OHGS00296
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: '050600031002'
+  county: null
+  latitude: 39.24099
+  longitude: -83.05993
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
 - frs_registry_id: '110006326813'
   name: I-71 & ST RTE 35 WATER SYSTEM
   npdes_id: OH0151650
@@ -6733,8 +8397,8 @@ facilities:
   huc8_name: Paint
   huc12: '050600030201'
   county: FAYETTE
-  latitude: 39.64155
-  longitude: -83.5519
+  latitude: 39.64323
+  longitude: -83.55094
   compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 2
   formal_enf_count: null
@@ -6799,6 +8463,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060003'
+- frs_registry_id: '110072347451'
+  name: MAYS MOBILE HOME PARK
+  npdes_id: OHGS00255
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.009
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: '050600021001'
+  county: null
+  latitude: 39.2957
+  longitude: -82.95027
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
 - frs_registry_id: '110072223376'
   name: MELVIN STONE - MARSHALL
   npdes_id: OH0151770
@@ -6812,7 +8496,7 @@ facilities:
   huc8: '05060003'
   huc8_name: Paint
   huc12: '050600030504'
-  county: null
+  county: HIGHLAND COUNTY
   latitude: 39.157222
   longitude: -83.507222
   compliance_status: null
@@ -6836,7 +8520,7 @@ facilities:
   latitude: 39.628333
   longitude: -83.531944
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05060003'
 - frs_registry_id: '110006214532'
@@ -6894,8 +8578,28 @@ facilities:
   huc8_name: Paint
   huc12: '050600030603'
   county: ROSS
-  latitude: 39.240556
-  longitude: -83.355278
+  latitude: 39.272174
+  longitude: -83.371387
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
+- frs_registry_id: '110072348136'
+  name: PAINT VALLEY SCHOOL DISTRICT
+  npdes_id: OHGS00155
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0097
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: '050600030704'
+  county: null
+  latitude: 39.239444
+  longitude: -83.213056
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -6958,7 +8662,7 @@ facilities:
   county: HIGHLAND
   latitude: 39.20691
   longitude: -83.5855
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060003'
@@ -6999,7 +8703,7 @@ facilities:
   latitude: 39.62182
   longitude: -83.48849
   compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05060003'
 - frs_registry_id: '110072110177'
@@ -7018,26 +8722,6 @@ facilities:
   county: FAYETTE COUNTY
   latitude: 39.6243
   longitude: -83.5891
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05060003'
-- frs_registry_id: '110072227875'
-  name: PROJECT GALAXY
-  npdes_id: OHGH00907
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: General Permit Covered Facility
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: null
-  huc8: '05060003'
-  huc8_name: Paint
-  huc12: '050600030304'
-  county: null
-  latitude: 39.608255
-  longitude: -83.611003
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -7158,8 +8842,28 @@ facilities:
   county: MADISON
   latitude: 39.7377
   longitude: -83.612685
-  compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 2
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: '05060003'
+- frs_registry_id: '110072347687'
+  name: SUN VALLEY MHP
+  npdes_id: OHGS00352
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.003
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: 050600030904
+  county: null
+  latitude: 39.38223
+  longitude: -83.08604
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060003'
 - frs_registry_id: '110015645195'
@@ -7242,6 +8946,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060003'
+- frs_registry_id: '110072352021'
+  name: VALLEY VIEW ALZHEIMER CARE CENTER
+  npdes_id: OHGS00039
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.006
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: 050600030902
+  county: null
+  latitude: 39.39765
+  longitude: -83.22399
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
 - frs_registry_id: '110071066676'
   name: VILLAGE OF BAINBRIDGE WWTP
   npdes_id: OH0149101
@@ -7262,6 +8986,26 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05060003'
+- frs_registry_id: '110072351121'
+  name: WASHINGTON CH/WATER DEPT/RESERVOIRS
+  npdes_id: OHG8P0117
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05060003'
+  huc8_name: Paint
+  huc12: '050600030103'
+  county: null
+  latitude: 39.543388
+  longitude: -83.457448
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05060003'
 - frs_registry_id: '110000914379'
   name: WASHINGTON COURT HOUSE WWTP
   npdes_id: OH0028002
@@ -7278,7 +9022,7 @@ facilities:
   county: FAYETTE
   latitude: 39.53529
   longitude: -83.42534
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05060003'

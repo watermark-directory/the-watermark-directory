@@ -2,12 +2,15 @@ meta:
   subject: Mahoning-basin NPDES wastewater dischargers
   scope: all active CWA-permitted dischargers
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Mahoning River — 1 HUC-8 subbasin (05030103 Mahoning), subregion 0503
     (Upper Ohio, reaching the Ohio through the Beaver River in Pennsylvania)
   huc8s:
     '05030103': Mahoning
   dedup_key: FRS RegistryID
-  count: 213
+  count: 234
   caveats:
   - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
   - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
@@ -55,11 +58,11 @@ facilities:
   permit_type: General Permit Covered Facility
   design_flow_mgd: 0.001
   design_flow_missing: false
-  receiving_water: UNT TO COFFEE RUN
+  receiving_water: UNNAMED TRIB TO COFFEE RUN, UNT TO COFFEE RUN
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: 050301030809
-  county: null
+  county: LAWRENCE COUNTY
   latitude: 41.05009
   longitude: -80.48141
   compliance_status: null
@@ -79,9 +82,29 @@ facilities:
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: 050301030809
-  county: null
+  county: LAWRENCE COUNTY
   latitude: 41.079547
   longitude: -80.486622
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072347969'
+  name: 508 ENTERPRISES LLC (CAR LOT)
+  npdes_id: OHGV00076
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030703'
+  county: null
+  latitude: 41.15881
+  longitude: -80.76899
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -170,7 +193,8 @@ facilities:
 - frs_registry_id: '110000579348'
   name: ALLIANCE WWTP
   npdes_id: OH0023868
-  npdes_ids_secondary: []
+  npdes_ids_secondary:
+  - OHG8P0058
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
@@ -221,6 +245,26 @@ facilities:
   huc8_name: Mahoning
   huc12: 050301030806
   county: MAHONING
+  latitude: 41.0072
+  longitude: -80.59827
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072347523'
+  name: AQUA OHIO STRUTHERS DIVISION
+  npdes_id: OHG8P0108
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: 050301030805
+  county: null
   latitude: 41.0072
   longitude: -80.59827
   compliance_status: null
@@ -327,6 +371,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
+- frs_registry_id: '110072347394'
+  name: ASTRO SHAPES LLC
+  npdes_id: OHGN00092
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: 050301030806
+  county: null
+  latitude: 41.05754
+  longitude: -80.58963
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
 - frs_registry_id: '110006283084'
   name: ATWATER WWTP
   npdes_id: OH0038792
@@ -360,7 +424,7 @@ facilities:
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: '050301030503'
-  county: null
+  county: TRUMBULL COUNTY
   latitude: 41.28397
   longitude: -80.768957
   compliance_status: null
@@ -387,26 +451,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
-- frs_registry_id: '110006266646'
-  name: BAKER ELEM SCH
-  npdes_id: OH0129062
-  npdes_ids_secondary: []
-  ownership: NON-POTW
-  facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UT OF SQUAW CREEK, UT TO SQUAW CREEK
-  huc8: '05030103'
-  huc8_name: Mahoning
-  huc12: '050301030704'
-  county: TRUMBULL
-  latitude: 41.224969
-  longitude: -80.669547
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '05030103'
 - frs_registry_id: '110006235868'
   name: BAZETTA CHRISTIAN CHURCH
   npdes_id: OH0128945
@@ -424,7 +468,7 @@ facilities:
   latitude: 41.330742
   longitude: -80.779456
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05030103'
 - frs_registry_id: '110070693049'
@@ -664,7 +708,7 @@ facilities:
   latitude: 41.26267
   longitude: -81.14835
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
 - frs_registry_id: '110006221604'
@@ -747,6 +791,26 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '05030103'
+- frs_registry_id: '110072349838'
+  name: BRACEVILLE TOWNSHIP TOWN HALL
+  npdes_id: OHGS00164
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030406'
+  county: null
+  latitude: 41.228889
+  longitude: -80.954167
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
 - frs_registry_id: '110029526476'
   name: BRADLEY'S PRO PRESSURE WASH INC
   npdes_id: OH0139327
@@ -767,11 +831,10 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
-- frs_registry_id: '110008615294'
+- frs_registry_id: '110072352269'
   name: BROWNING-FERRIS IND OF OH CARBON LIMESTONE LANDFILL
   npdes_id: OHP000015
-  npdes_ids_secondary:
-  - OH0103128
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: Individual IU Permit (Non-NPDES)
@@ -782,8 +845,8 @@ facilities:
   huc8_name: Mahoning
   huc12: 050301030809
   county: MAHONING
-  latitude: 41.0
-  longitude: -80.525
+  latitude: 41.01075
+  longitude: -80.51886
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -804,6 +867,26 @@ facilities:
   county: LAWRENCE COUNTY
   latitude: 40.97445
   longitude: -80.51248
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072351566'
+  name: BUCKEYE TERMINALS WARREN
+  npdes_id: OHGB00034
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030503'
+  county: null
+  latitude: 41.19948
+  longitude: -80.73177
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -915,15 +998,75 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: GUTHIEL DITCH, UT TO GITHIEL DITCH
+  design_flow_mgd: 0.0027
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: '050301030704'
   county: TRUMBULL
   latitude: 41.224492
   longitude: -80.7014
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110008615294'
+  name: CARBON LIMESTONE LANDFILL
+  npdes_id: OH0103128
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: UT TO MAHONING RIVER
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: 050301030809
+  county: MAHONING
+  latitude: 41.0
+  longitude: -80.525
+  compliance_status: null
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072350299'
+  name: CARTERS MARKET & DRIVE THRU
+  npdes_id: OHGS00165
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030502'
+  county: null
+  latitude: 41.30823
+  longitude: -80.786482
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072347236'
+  name: CAUSEWAY SPORTING GOODS
+  npdes_id: OHGS00137
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030502'
+  county: null
+  latitude: 41.38967
+  longitude: -80.73933
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1322,7 +1465,7 @@ facilities:
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: 050301030802
-  county: null
+  county: MAHONING COUNTY
   latitude: 41.015463
   longitude: -80.765067
   compliance_status: null
@@ -1436,9 +1579,9 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: MAHONING RIVER VIA UT, UT OF MAHONING RIVER
+  design_flow_mgd: 0.0008
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: '050301030603'
@@ -1710,6 +1853,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05030103'
+- frs_registry_id: '110072346341'
+  name: HOLE IN THE WALL TAVERN
+  npdes_id: OHGS00147
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0003
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030502'
+  county: null
+  latitude: 41.38963
+  longitude: -80.73768
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
 - frs_registry_id: '110009820961'
   name: HOMESTEAD MANOR MHP
   npdes_id: OH0123676
@@ -1726,6 +1889,26 @@ facilities:
   county: PORTAGE
   latitude: 41.27502
   longitude: -81.07954
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072347335'
+  name: HOWLAND ALARM CO INC
+  npdes_id: OHGS00169
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030503'
+  county: null
+  latitude: 41.2857
+  longitude: -80.73677
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1883,7 +2066,7 @@ facilities:
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: '050301030601'
-  county: null
+  county: PORTAGE COUNTY
   latitude: 41.09886
   longitude: -80.94865
   compliance_status: null
@@ -2043,7 +2226,7 @@ facilities:
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: '050301030204'
-  county: null
+  county: PORTAGE COUNTY
   latitude: 40.98834
   longitude: -81.111611
   compliance_status: null
@@ -2190,6 +2373,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
+- frs_registry_id: '110072348836'
+  name: LINDE HYDRAULICS CORP
+  npdes_id: OHGS00015
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0035
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: 050301030801
+  county: null
+  latitude: 40.98818
+  longitude: -80.74671
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
 - frs_registry_id: '110071726916'
   name: LINDY PAVING HILLSVILLE ASPHALT PLT
   npdes_id: PAG038452
@@ -2203,7 +2406,7 @@ facilities:
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: 050301030809
-  county: null
+  county: LAWRENCE COUNTY
   latitude: 41.018333
   longitude: -80.518333
   compliance_status: null
@@ -2306,6 +2509,26 @@ facilities:
   county: TRUMBULL
   latitude: 41.15516
   longitude: -80.77675
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072348985'
+  name: MAHONING VALLEY SANITARY DISTRICT
+  npdes_id: OHG8P0099
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030703'
+  county: null
+  latitude: 41.14956
+  longitude: -80.77697
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2439,8 +2662,8 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: UNNAMED TRIB TO HICKORY RUN, UNNAMED TRIB TO MAHONING RIVER, UNNAMED
-    TRIB TO MUDDY CREEK, UNT TO MAHONING RIVER
+  receiving_water: UNNAMED TRIB TO HICKORY RUN, UNNAMED TRIB TO MAHONING RIVER, UNT
+    TO MAHONING RIVER
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: 050301030809
@@ -2500,8 +2723,7 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 4.0
   design_flow_missing: false
-  receiving_water: DOWNSTREAM OF WPCF, INFLUENT TO WWTP, INTERNAL BYPASS, LANDFILL,
-    MEANDER CREEK, OTHER NPDES PERMITTEE, UPSTREAM OF WPCF
+  receiving_water: null
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: '050301030703'
@@ -2525,7 +2747,7 @@ facilities:
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: '050301030502'
-  county: null
+  county: TRUMBULL COUNTY
   latitude: 41.385329
   longitude: -80.73678
   compliance_status: null
@@ -2590,7 +2812,7 @@ facilities:
   latitude: 41.2468
   longitude: -80.66379
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05030103'
 - frs_registry_id: '110007709676'
@@ -2673,6 +2895,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
+- frs_registry_id: '110072350073'
+  name: MONTYS MOSQUITO LAKE CARRY OUT
+  npdes_id: OHGS00136
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030502'
+  county: null
+  latitude: 41.39049
+  longitude: -80.77646
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072347822'
+  name: MOSQUITO LAKE STATE PARK
+  npdes_id: OHG8P0056
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030502'
+  county: null
+  latitude: 41.360556
+  longitude: -80.754722
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
 - frs_registry_id: '110070925098'
   name: MOUNT JACKSON BARN
   npdes_id: PAC370045
@@ -2709,6 +2971,26 @@ facilities:
   county: MAHONING
   latitude: 40.93769
   longitude: -81.025796
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072348507'
+  name: MPLX TERMINALS LLC - YOUNGSTOWN TERMINAL
+  npdes_id: OHGB00073
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: 050301030803
+  county: null
+  latitude: 41.086367
+  longitude: -80.700188
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2815,6 +3097,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
+- frs_registry_id: '110072349448'
+  name: NUFLUX LLC
+  npdes_id: OHGS00217
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030503'
+  county: null
+  latitude: 41.283558
+  longitude: -80.769385
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
 - frs_registry_id: '110011017158'
   name: ODNR BEACH AREA W BRANCH SP
   npdes_id: OH0037893
@@ -2856,7 +3158,7 @@ facilities:
   formal_enf_count: null
   queried_huc8: '05030103'
 - frs_registry_id: '110064545880'
-  name: OHIO STAR FORGE CO
+  name: OHIO STAR FORGE CO.
   npdes_id: OH0133094
   npdes_ids_secondary: []
   ownership: NON-POTW
@@ -2975,6 +3277,46 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
+- frs_registry_id: '110072345429'
+  name: PERRINE' SERVICE
+  npdes_id: OHGS00203
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030405'
+  county: null
+  latitude: 41.28461
+  longitude: -80.92499
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072351589'
+  name: PIKIE BAY
+  npdes_id: OHGS00194
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0006
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030502'
+  county: null
+  latitude: 41.41353
+  longitude: -80.77691
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
 - frs_registry_id: '110013668968'
   name: PIOUS SOCIETY OF ST. PAUL
   npdes_id: OH0128414
@@ -3055,24 +3397,24 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
-- frs_registry_id: '110006234690'
-  name: QUEEN OF THE HOLY ROSARY CHURCH
-  npdes_id: OH0129054
+- frs_registry_id: '110072348807'
+  name: PUTT FAMILY HOMES
+  npdes_id: OHGS00218
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: SQUAW CREEK, UT TO GIRARD LAKE, UT TO GUTHIEL DITCH
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0008
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05030103'
   huc8_name: Mahoning
-  huc12: '050301030704'
-  county: TRUMBULL
-  latitude: 41.23666
-  longitude: -80.70808
+  huc12: '050301030406'
+  county: null
+  latitude: 41.22837
+  longitude: -80.90978
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
 - frs_registry_id: '110071655982'
@@ -3088,7 +3430,7 @@ facilities:
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: 050301030808
-  county: null
+  county: LAWRENCE COUNTY
   latitude: 40.964444
   longitude: -80.467222
   compliance_status: null
@@ -3450,7 +3792,7 @@ facilities:
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: 050301030801
-  county: null
+  county: MAHONING COUNTY
   latitude: 40.988151
   longitude: -80.744997
   compliance_status: null
@@ -3615,6 +3957,47 @@ facilities:
   longitude: -80.57041
   compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110011015873'
+  name: SUNOCO PIPELINE, L.P. BOARDMAN TANK FARM
+  npdes_id: OHGB00063
+  npdes_ids_secondary:
+  - OH0090174
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: 050301030806
+  county: MAHONING
+  latitude: 41.00563
+  longitude: -80.647833
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
+- frs_registry_id: '110072351085'
+  name: SUNOCO YOUNGSTOWN TERMINAL
+  npdes_id: OHGB00044
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: 050301030803
+  county: null
+  latitude: 41.034612
+  longitude: -80.657824
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
 - frs_registry_id: '110054894290'
@@ -3817,6 +4200,26 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05030103'
+- frs_registry_id: '110070945164'
+  name: ULTIUM CELLS LLC
+  npdes_id: OHGN00117
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030602'
+  county: TRUMBULL
+  latitude: 41.153337
+  longitude: -80.85705
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
 - frs_registry_id: '110006271337'
   name: US ARMY CORPS OF ENGINEERS - BERLIN LAKE
   npdes_id: OH0023671
@@ -3854,7 +4257,7 @@ facilities:
   latitude: 41.1485
   longitude: -80.60477
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '05030103'
 - frs_registry_id: '110009821559'
@@ -3957,6 +4360,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '05030103'
+- frs_registry_id: '110072349626'
+  name: WALBORN RESERVOIR/DEER CREEK RESERVOIR
+  npdes_id: OHG8P0096
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '05030103'
+  huc8_name: Mahoning
+  huc12: '050301030201'
+  county: null
+  latitude: 40.948397
+  longitude: -81.11531
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '05030103'
 - frs_registry_id: '110041946142'
   name: WARREN FAMILY MISSION
   npdes_id: OH0143031
@@ -3964,9 +4387,9 @@ facilities:
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: SQUAW CREEK, TRIB OF SQUAW CREEK
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: null
   huc8: '05030103'
   huc8_name: Mahoning
   huc12: '050301030704'

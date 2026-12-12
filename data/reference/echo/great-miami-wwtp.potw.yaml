@@ -2,6 +2,9 @@ meta:
   subject: Great Miami-watershed NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Great Miami River — 2 HUC-8 subbasins, subregion 0508 (Ohio River tributary)
   huc8s:
     05080001: Upper Great Miami
@@ -172,7 +175,7 @@ facilities:
   county: MIAMI
   latitude: 40.138125
   longitude: -84.42769
-  compliance_status: null
+  compliance_status: Effluent - Non-monthly Average Limit
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
@@ -193,7 +196,7 @@ facilities:
   latitude: 39.9894
   longitude: -83.6408
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110012300447'
@@ -272,7 +275,7 @@ facilities:
   county: MONTGOMERY
   latitude: 39.86785
   longitude: -84.283
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Reporting
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
@@ -290,8 +293,8 @@ facilities:
   huc8_name: Upper Great Miami
   huc12: 050800011903
   county: GREENE
-  latitude: 39.836506
-  longitude: -84.060611
+  latitude: 39.83672
+  longitude: -84.06016
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -392,7 +395,7 @@ facilities:
   county: LOGAN
   latitude: 40.35208
   longitude: -83.67883
-  compliance_status: null
+  compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
@@ -470,8 +473,8 @@ facilities:
   huc8_name: Upper Great Miami
   huc12: 050800010705
   county: MIAMI
-  latitude: 40.13128
-  longitude: -84.23466
+  latitude: 40.13699
+  longitude: -84.238441
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -552,7 +555,7 @@ facilities:
   county: SHELBY
   latitude: 40.2709
   longitude: -84.15031
-  compliance_status: null
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080001
@@ -673,7 +676,7 @@ facilities:
   latitude: 40.193717
   longitude: -84.784272
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110039740171'
@@ -772,8 +775,8 @@ facilities:
   county: AUGLAIZE
   latitude: 40.58921
   longitude: -83.96996
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 0
+  compliance_status: null
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
 - frs_registry_id: '110006302811'
@@ -792,7 +795,7 @@ facilities:
   county: LOGAN
   latitude: 40.2465
   longitude: -83.7652
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: null
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080001
@@ -832,26 +835,6 @@ facilities:
   county: MONTGOMERY
   latitude: 39.82638
   longitude: -84.4089
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05080002
-- frs_registry_id: '110009699246'
-  name: CAMDEN WWTP
-  npdes_id: OH0024317
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.35
-  design_flow_missing: false
-  receiving_water: SEVEN MILE CREEK
-  huc8: 05080002
-  huc8_name: Lower Great Miami
-  huc12: 050800020504
-  county: PREBLE
-  latitude: 39.62311
-  longitude: -84.64992
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -910,30 +893,10 @@ facilities:
   huc8_name: Lower Great Miami
   huc12: 050800020501
   county: PREBLE
-  latitude: 39.73333
-  longitude: -84.63417
+  latitude: 39.73331
+  longitude: -84.63387
   compliance_status: null
   informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: 05080002
-- frs_registry_id: '110009822353'
-  name: ELDORADO WWTP
-  npdes_id: OH0049492
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.1
-  design_flow_missing: false
-  receiving_water: PRICE CREEK
-  huc8: 05080002
-  huc8_name: Lower Great Miami
-  huc12: 050800020204
-  county: PREBLE
-  latitude: 39.89875
-  longitude: -84.6773
-  compliance_status: null
-  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110004705542'
@@ -1094,7 +1057,7 @@ facilities:
   latitude: 39.43215
   longitude: -84.44224
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110009822923'
@@ -1133,8 +1096,8 @@ facilities:
   county: HAMILTON
   latitude: 39.28728
   longitude: -84.57937
-  compliance_status: null
-  informal_enf_count: 0
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110039783936'
@@ -1171,8 +1134,8 @@ facilities:
   huc8_name: Lower Great Miami
   huc12: 050800020706
   county: BUTLER
-  latitude: 39.48147
-  longitude: -84.42723
+  latitude: 39.4811
+  longitude: -84.42793
   compliance_status: null
   informal_enf_count: 1
   formal_enf_count: 1
@@ -1254,7 +1217,7 @@ facilities:
   latitude: 39.23398
   longitude: -84.62702
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110009610787'
@@ -1298,26 +1261,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
-- frs_registry_id: '110006201751'
-  name: SKYRIDGE APARTMENT HOMES
-  npdes_id: OH0071803
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: UNNAMED TRIBUTARY OF TAYLOR CREEK
-  huc8: 05080002
-  huc8_name: Lower Great Miami
-  huc12: 050800020905
-  county: HAMILTON
-  latitude: 39.19156
-  longitude: -84.65484
-  compliance_status: null
-  informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: 05080002
 - frs_registry_id: '110006314265'
   name: SKYRIDGE APARTMENT HOMES
   npdes_id: OH0115797
@@ -1334,6 +1277,26 @@ facilities:
   county: HAMILTON
   latitude: 39.19079
   longitude: -84.657013
+  compliance_status: null
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110006201751'
+  name: SKYRIDGE APARTMENT HOMES
+  npdes_id: OH0071803
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: UNNAMED TRIBUTARY OF TAYLOR CREEK
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020905
+  county: HAMILTON
+  latitude: 39.19156
+  longitude: -84.65484
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1405,8 +1368,8 @@ facilities:
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
+  design_flow_mgd: 0.0235
+  design_flow_missing: false
   receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
@@ -1435,25 +1398,45 @@ facilities:
   latitude: 39.157111
   longitude: -84.822778
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
-- frs_registry_id: '110064255540'
-  name: VERONA WWTP
-  npdes_id: OH0131849
+- frs_registry_id: '110009699246'
+  name: VILLAGE OF CAMDEN WWTP
+  npdes_id: OH0024317
   npdes_ids_secondary: []
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.085
+  design_flow_mgd: 0.35
   design_flow_missing: false
-  receiving_water: SWAMP CREEK
+  receiving_water: null
   huc8: 05080002
   huc8_name: Lower Great Miami
-  huc12: 050800020203
+  huc12: 050800020503
   county: PREBLE
-  latitude: 39.90416
-  longitude: -84.48532
+  latitude: 39.62311
+  longitude: -84.64992
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110009822353'
+  name: VILLAGE OF ELDORADO
+  npdes_id: OH0049492
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.1
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020204
+  county: PREBLE
+  latitude: 39.89875
+  longitude: -84.6773
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1475,7 +1458,27 @@ facilities:
   latitude: 39.74832
   longitude: -84.37949
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 1
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: 05080002
+- frs_registry_id: '110064255540'
+  name: VILLAGE OF VERONA WWTP
+  npdes_id: OH0131849
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.085
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05080002
+  huc8_name: Lower Great Miami
+  huc12: 050800020203
+  county: PREBLE
+  latitude: 39.90416
+  longitude: -84.48532
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110006233520'
@@ -1575,8 +1578,8 @@ facilities:
   county: UNION
   latitude: 39.559056
   longitude: -84.816167
-  compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 4
+  compliance_status: null
+  informal_enf_count: 5
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110024560919'
@@ -1616,7 +1619,7 @@ facilities:
   latitude: 39.68272
   longitude: -84.25176
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05080002
 - frs_registry_id: '110015640207'

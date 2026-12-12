@@ -2,6 +2,9 @@ meta:
   subject: Sandusky-basin NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Sandusky River — 1 HUC-8 subbasin (04100011 Sandusky), subregion 0410
     (Western Lake Erie, direct to the lake rather than through the Maumee)
   huc8s:
@@ -42,8 +45,8 @@ facilities:
   huc8_name: Sandusky
   huc12: '041000111301'
   county: SANDUSKY
-  latitude: 41.33431
-  longitude: -83.20567
+  latitude: 41.3343
+  longitude: -83.20543
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -68,26 +71,6 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
-- frs_registry_id: '110008604910'
-  name: BETTSVILLE WWTP
-  npdes_id: OH0058211
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 0.175
-  design_flow_missing: false
-  receiving_water: ANOTHER NPDES, VARIOUS, WOLF CREEK
-  huc8: '04100011'
-  huc8_name: Sandusky
-  huc12: '041000111004'
-  county: SENECA
-  latitude: 41.24182
-  longitude: -83.23543
-  compliance_status: null
-  informal_enf_count: 1
-  formal_enf_count: null
-  queried_huc8: '04100011'
 - frs_registry_id: '110009823236'
   name: BLOOMVILLE WWTP
   npdes_id: OH0021032
@@ -106,26 +89,6 @@ facilities:
   longitude: -83.01902
   compliance_status: Effluent - Monthly Average Limit
   informal_enf_count: 0
-  formal_enf_count: null
-  queried_huc8: '04100011'
-- frs_registry_id: '110004722578'
-  name: BUCYRUS WWTP
-  npdes_id: OH0052922
-  npdes_ids_secondary: []
-  ownership: POTW
-  facility_type: POTW
-  permit_type: NPDES Individual Permit
-  design_flow_mgd: 3.4
-  design_flow_missing: false
-  receiving_water: SANDUSKY RIVER
-  huc8: '04100011'
-  huc8_name: Sandusky
-  huc12: '041000110405'
-  county: CRAWFORD
-  latitude: 40.79738
-  longitude: -82.99308
-  compliance_status: null
-  informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110006699876'
@@ -167,6 +130,26 @@ facilities:
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: 1
+  queried_huc8: '04100011'
+- frs_registry_id: '110004722578'
+  name: CITY OF BUCYRUS WWTP
+  npdes_id: OH0052922
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 3.4
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000110403'
+  county: CRAWFORD
+  latitude: 40.79738
+  longitude: -82.99308
+  compliance_status: null
+  informal_enf_count: 2
+  formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110002321087'
   name: CITY OF SANDUSKY WPC
@@ -404,7 +387,7 @@ facilities:
   county: CRAWFORD
   latitude: 40.9742
   longitude: -82.8757
-  compliance_status: null
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04100011'
@@ -524,7 +507,7 @@ facilities:
   county: WYANDOT
   latitude: 40.95268
   longitude: -83.17493
-  compliance_status: Effluent - Non-monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
@@ -542,8 +525,8 @@ facilities:
   huc8_name: Sandusky
   huc12: '041000111103'
   county: SENECA
-  latitude: 41.136944
-  longitude: -83.164722
+  latitude: 41.13612
+  longitude: -83.16372
   compliance_status: null
   informal_enf_count: 2
   formal_enf_count: null
@@ -568,6 +551,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
+- frs_registry_id: '110008604910'
+  name: VILLAGE OF BETTSVILLE WWTP
+  npdes_id: OH0058211
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  design_flow_mgd: 0.175
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04100011'
+  huc8_name: Sandusky
+  huc12: '041000111004'
+  county: SENECA
+  latitude: 41.24182
+  longitude: -83.23543
+  compliance_status: null
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '04100011'
 - frs_registry_id: '110006258655'
   name: VILLAGE OF CAREY
   npdes_id: OH0020206
@@ -584,7 +587,7 @@ facilities:
   county: WYANDOT
   latitude: 40.94674
   longitude: -83.37024
-  compliance_status: Effluent - Monthly Average Limit
+  compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04100011'
@@ -629,15 +632,15 @@ facilities:
   formal_enf_count: null
   queried_huc8: '04100011'
 - frs_registry_id: '110006341896'
-  name: WYNFORD HS & ELEM SCH
+  name: WYNFORD LOCAL SCHOOL DISTRICT
   npdes_id: OH0126667
   npdes_ids_secondary: []
   ownership: POTW
   facility_type: POTW
   permit_type: NPDES Individual Permit
-  design_flow_mgd: null
-  design_flow_missing: true
-  receiving_water: GRASS RUN
+  design_flow_mgd: 0.025
+  design_flow_missing: false
+  receiving_water: null
   huc8: '04100011'
   huc8_name: Sandusky
   huc12: '041000110404'

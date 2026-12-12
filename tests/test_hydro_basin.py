@@ -51,8 +51,11 @@ def test_basin_screen_coverage(data_settings: Settings) -> None:
     # Honest coverage: most of the basin is unscreenable, surfaced explicitly. 77 after the
     # #1698 refresh — ECHO dropped the receiving water it used to carry for Harrison Lake
     # State Park (re-keyed to a general permit) and Miller City HS, and the new Toledo row
-    # has none; 76 after the Findlay correction moved one row out of the bucket.
-    assert c.no_receiving_water == 76
+    # has none; 76 after the Findlay correction moved one row out of the bucket. 80 at the
+    # 2026-12-11 refresh (#2070): ECHO itself now returns no receiving water for Pettisville,
+    # Harrod, Oakwood, Grand Rapids and the Kunkle maintenance building, net of Toledo Bay View
+    # regaining Maumee River once the dedup stopped keeping ECHO's first row (#2243).
+    assert c.no_receiving_water == 80
     assert c.screened + c.no_receiving_water + c.no_7q10 + c.no_design_flow == c.total
     # The cited Lima-loop violation (American Bath -> Pike Run) is still caught.
     cited = [ch for ch in screen.checks if ch.design_low_flow.source == "document"]
@@ -200,9 +203,13 @@ def test_west_union_screens_the_ohio_brush_creek_inventory() -> None:
     screen = basin.check_basin_assimilative(settings=west_union)
     c = screen.coverage
     assert c.total == 23  # the committed ohio-brush-creek POTW inventory
-    assert c.screened == len(screen.checks) == 5
-    assert c.no_receiving_water == 13  # ECHO carries no CWPStateWaterBodyName
-    assert c.no_7q10 == 5
+    # 4 since the 2026-12-11 refresh (#2070): ECHO now gives Maysville STP (KY0020257)
+    # "LIMESTONE CREEK, OHIO RIVER", two waters, which is refused rather than resolved (#1120).
+    assert c.screened == len(screen.checks) == 4
+    # 12 / 7 since that refresh: Eastern Regional STP's primary row is now its individual permit
+    # KY0105031 (#2243), which names Brush Creek, a water with no 7Q10 here.
+    assert c.no_receiving_water == 12  # ECHO carries no CWPStateWaterBodyName
+    assert c.no_7q10 == 7
     assert c.no_design_flow == 0
     assert c.screened + c.no_receiving_water + c.no_7q10 + c.no_design_flow == c.total
     # Every screened row is on the Ohio River mainstem itself; no sibling tributary of Ohio

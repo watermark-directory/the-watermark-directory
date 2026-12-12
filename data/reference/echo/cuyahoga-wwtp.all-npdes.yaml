@@ -2,12 +2,15 @@ meta:
   subject: Cuyahoga-basin NPDES wastewater dischargers
   scope: all active CWA-permitted dischargers
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Cuyahoga River — 1 HUC-8 subbasin (04110002 Cuyahoga), subregion 0411
     (Southern Lake Erie, direct to the lake)
   huc8s:
     '04110002': Cuyahoga
   dedup_key: FRS RegistryID
-  count: 153
+  count: 173
   caveats:
   - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
   - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
@@ -59,7 +62,7 @@ facilities:
   huc8: '04110002'
   huc8_name: Cuyahoga
   huc12: '041100020402'
-  county: null
+  county: SUMMIT COUNTY
   latitude: 41.19634
   longitude: -81.63641
   compliance_status: Failure to Report DMR - Not Received
@@ -203,7 +206,7 @@ facilities:
   latitude: 41.38324
   longitude: -81.21013
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04110002'
 - frs_registry_id: '110000735517'
@@ -382,6 +385,87 @@ facilities:
   county: GEAUGA
   latitude: 41.47341
   longitude: -81.168901
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072349499'
+  name: 'BUCKEYE PIPE LINE CO LP MANTUA TERM #670190'
+  npdes_id: OHGB00065
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020203'
+  county: null
+  latitude: 41.28397
+  longitude: -81.21599
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072348455'
+  name: BUCKEYE PIPELINE BRADLEY ROAD STATION
+  npdes_id: OHGB00050
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020604'
+  county: null
+  latitude: 41.43642
+  longitude: -81.67275
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072350260'
+  name: BUCKEYE PIPELINE MOGADORE STATION
+  npdes_id: OHGB00031
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020302'
+  county: null
+  latitude: 41.06605
+  longitude: -81.38459
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110009423971'
+  name: BUCKEYE TERMINALS, LLC - CUYAHOGA TERMINAL
+  npdes_id: OHGB00049
+  npdes_ids_secondary:
+  - OH0000710
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020604'
+  county: CUYAHOGA
+  latitude: 41.42772
+  longitude: -81.65663
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -666,6 +750,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04110002'
+- frs_registry_id: '110072348972'
+  name: CITY OF AKRON WTP
+  npdes_id: OHG8P0005
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020203'
+  county: null
+  latitude: 41.18114
+  longitude: -81.33812
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
 - frs_registry_id: '110000737560'
   name: CITY OF BEDFORD HEIGHTS WATER RECLAMATION PLANT
   npdes_id: OH0024058
@@ -702,6 +806,46 @@ facilities:
   county: CUYAHOGA
   latitude: 41.440102
   longitude: -81.750452
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072347434'
+  name: CITY OF KENT WATER TREATMENT PLANT
+  npdes_id: OHG8P0003
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020202'
+  county: null
+  latitude: 41.14712
+  longitude: -81.31886
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072348255'
+  name: CITY OF RAVENNA WATER TREATMENT PLANT
+  npdes_id: OHG8P0107
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020202'
+  county: null
+  latitude: 41.136639
+  longitude: -81.283337
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -763,7 +907,7 @@ facilities:
   latitude: 41.532778
   longitude: -81.180278
   compliance_status: null
-  informal_enf_count: 1
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04110002'
 - frs_registry_id: '110051670205'
@@ -804,6 +948,26 @@ facilities:
   longitude: -81.11696
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072351762'
+  name: CLEVELAND - SUNOCO LLC
+  npdes_id: OHGB00011
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020605'
+  county: null
+  latitude: 41.48577
+  longitude: -81.682
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04110002'
 - frs_registry_id: '110011945681'
@@ -961,7 +1125,7 @@ facilities:
   huc12: '041100020404'
   county: SUMMIT
   latitude: 41.29775
-  longitude: -81.46568
+  longitude: -81.46498
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1099,7 +1263,7 @@ facilities:
   huc8: '04110002'
   huc8_name: Cuyahoga
   huc12: '041100020501'
-  county: null
+  county: GEAUGA COUNTY
   latitude: 41.355026
   longitude: -81.375575
   compliance_status: null
@@ -1140,8 +1304,8 @@ facilities:
   huc8_name: Cuyahoga
   huc12: '041100020603'
   county: CUYAHOGA
-  latitude: 41.4157
-  longitude: -81.7688
+  latitude: 41.41514
+  longitude: -81.76881
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1262,6 +1426,26 @@ facilities:
   county: GEAUGA
   latitude: 41.59756
   longitude: -81.14406
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072348941'
+  name: HARTVILLE MIGRANT CENTER
+  npdes_id: OHGS00200
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '050400010501'
+  county: null
+  latitude: 40.96954
+  longitude: -81.30123
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1439,7 +1623,7 @@ facilities:
   huc8: '04110002'
   huc8_name: Cuyahoga
   huc12: '041100020403'
-  county: null
+  county: CUYAHOGA COUNTY
   latitude: 41.278056
   longitude: -81.644444
   compliance_status: null
@@ -1482,6 +1666,26 @@ facilities:
   county: GEAUGA
   latitude: 41.504627
   longitude: -81.180988
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110070734396'
+  name: INLAND CORP - MOGADORE STATION
+  npdes_id: OHGB00041
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020303'
+  county: SUMMIT
+  latitude: 41.06605
+  longitude: -81.38459
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1584,6 +1788,26 @@ facilities:
   longitude: -81.63507
   compliance_status: null
   informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072351122'
+  name: KEN-TOOL
+  npdes_id: OHGN00035
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020304'
+  county: null
+  latitude: 41.08768
+  longitude: -81.49019
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04110002'
 - frs_registry_id: '110000535270'
@@ -1759,9 +1983,29 @@ facilities:
   huc8: '04110002'
   huc8_name: Cuyahoga
   huc12: '041100020103'
-  county: null
+  county: GEAUGA COUNTY
   latitude: 41.46124
   longitude: -81.05127
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072347971'
+  name: MANTALINE CORPORATION
+  npdes_id: OHGN00069
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020203'
+  county: null
+  latitude: 41.28393
+  longitude: -81.22058
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -1866,6 +2110,27 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04110002'
+- frs_registry_id: '110000849850'
+  name: MELZERLAND OF MIDDLEFIELD- (MIDDLEFIELD BULK PLANT)
+  npdes_id: OHGB00162
+  npdes_ids_secondary:
+  - OH0123552
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020103'
+  county: GEAUGA
+  latitude: 41.45916
+  longitude: -81.06961
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
 - frs_registry_id: '110011015560'
   name: MIDDLEFIELD PLASTICS, INC.
   npdes_id: OH0098141
@@ -1946,6 +2211,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04110002'
+- frs_registry_id: '110072350191'
+  name: MPLX TERMINALS LLC - BRECKSVILLE TERMINAL
+  npdes_id: OHGB00082
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020403'
+  county: null
+  latitude: 41.27845
+  longitude: -81.62724
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
 - frs_registry_id: '110006198952'
   name: MUNSON ELEMENTARY SCHOOL
   npdes_id: OH0143162
@@ -2001,8 +2286,8 @@ facilities:
   huc8_name: Cuyahoga
   huc12: '041100020604'
   county: CUYAHOGA
-  latitude: 41.42318
-  longitude: -81.65323
+  latitude: 41.39919
+  longitude: -81.62666
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: 1
@@ -2303,7 +2588,7 @@ facilities:
   huc8: '04110002'
   huc8_name: Cuyahoga
   huc12: '041100020405'
-  county: null
+  county: SUMMIT COUNTY
   latitude: 41.243342
   longitude: -81.547538
   compliance_status: Failure to Report DMR - Not Received
@@ -2406,6 +2691,26 @@ facilities:
   county: PORTAGE
   latitude: 41.2438
   longitude: -81.2872
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072346828'
+  name: RESIDENTIAL & 4 UNIT APT BLDG
+  npdes_id: OHGS00260
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: 0.001
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020505'
+  county: null
+  latitude: 41.33312
+  longitude: -81.55753
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -2747,7 +3052,7 @@ facilities:
   latitude: 41.24884
   longitude: -81.38321
   compliance_status: null
-  informal_enf_count: 0
+  informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: '04110002'
 - frs_registry_id: '110067190088'
@@ -2768,6 +3073,67 @@ facilities:
   longitude: -81.49269
   compliance_status: null
   informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110000493494'
+  name: SUNOCO PARTNERS - AKRON MARKETING & TERMINALS LP
+  npdes_id: OHGB00052
+  npdes_ids_secondary:
+  - OH0001678
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020304'
+  county: SUMMIT
+  latitude: 41.09797
+  longitude: -81.48831
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072348390'
+  name: SUNOCO PARTNERS MARKETING & TERMINALS LP CLEVELAND
+  npdes_id: OHGB00156
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020605'
+  county: null
+  latitude: 41.46558
+  longitude: -81.66708
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072350487'
+  name: SUNOCO PIPELINE LP HUDSON PUMP STATION
+  npdes_id: OHGB00066
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020305'
+  county: null
+  latitude: 41.19306
+  longitude: -81.40216
+  compliance_status: null
+  informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04110002'
 - frs_registry_id: '110000385244'
@@ -2985,8 +3351,8 @@ facilities:
   huc8_name: Cuyahoga
   huc12: '041100020402'
   county: SUMMIT
-  latitude: 41.187897
-  longitude: -81.636078
+  latitude: 41.18611
+  longitude: -81.63335
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null
@@ -3031,6 +3397,26 @@ facilities:
   informal_enf_count: 0
   formal_enf_count: null
   queried_huc8: '04110002'
+- frs_registry_id: '110006321382'
+  name: WESTERN RESERVE FARM COOPERATIVE INC
+  npdes_id: OHGB00016
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100020102'
+  county: GEAUGA
+  latitude: 41.47461
+  longitude: -81.14849
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
 - frs_registry_id: '110011015418'
   name: WINKING LIZARD OF PENINSULA
   npdes_id: OH0103063
@@ -3067,6 +3453,26 @@ facilities:
   county: CUYAHOGA
   latitude: 41.37456
   longitude: -81.52684
+  compliance_status: null
+  informal_enf_count: 0
+  formal_enf_count: null
+  queried_huc8: '04110002'
+- frs_registry_id: '110072347853'
+  name: ZENITH ENERGY TERMINALS HOLDINGS LLC-AURORA
+  npdes_id: OHGB00079
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: '04110002'
+  huc8_name: Cuyahoga
+  huc12: '041100030302'
+  county: null
+  latitude: 41.27676
+  longitude: -81.34592
   compliance_status: null
   informal_enf_count: 0
   formal_enf_count: null

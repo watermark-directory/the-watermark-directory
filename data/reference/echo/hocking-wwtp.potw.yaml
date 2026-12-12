@@ -2,6 +2,9 @@ meta:
   subject: Hocking-basin NPDES wastewater dischargers
   scope: POTWs only (CWPFacilityTypeIndicator == POTW)
   source: EPA ECHO — cwa_rest_services (CWA v2017-10-13)
+  pull:
+    retrieved: '2026-12-11'
+    replayed: false
   watershed: Hocking River — 1 HUC-8 subbasin (05030204 Hocking), subregion 0503 (Upper
     Ohio, draining directly to the Ohio River)
   huc8s:
