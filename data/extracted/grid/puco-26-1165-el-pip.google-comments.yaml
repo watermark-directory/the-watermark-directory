@@ -1,0 +1,206 @@
+# Structured read — Initial Comments of Google LLC, PUCO Case Nos. 26-1165-EL-PIP / 26-1166-EL-AAM.
+#
+# Provenance vocabulary (see docs/investigative-method/ENRICHMENT.md):
+#   [verified]  = stated in a captured primary record (cite file + page)
+#   [reference] = secondary / self-published source, not a controlling record
+#   [inference] = reasoned from verified facts, labelled as such
+#   [open]      = not established by any captured source — do NOT assert
+#
+# Source bytes: data/documents/grid/puco-26-1165-el-pip/ (see that dir's filename-map.yaml).
+#
+# ⚠️ How to read the tags here. The filing is a primary record OF WHAT GOOGLE FILED, so
+# "Google states / requests / estimates X" is [verified]. It is NOT a primary record of
+# Ohio Power's Application (filed 2026-11-16, not held): every figure Google attributes to the
+# Application is [reference] — a party's characterisation of a record the corpus does not
+# have — and Google's own Attachment A arithmetic is Google's estimate, never AEP's number.
+meta:
+  subject: >-
+    Google LLC's initial comments on Ohio Power Company's 2027 PIPP Rider update, which proposes
+    to bill Schedule DCT (data-center tariff) customers entirely at the first-block rate
+  kind: regulatory-docket-comments
+  extracted_at: '2026-12-16'
+  method: >-
+    Manual read of the PDF's native text layer (pdftotext -layout). Figures are quoted from the
+    document's own text and tables; printed page N = PDF page N for pp. 1-16. No figure is
+    recomputed or reconciled against outside data.
+  sources:
+    primary:
+      - file: data/documents/grid/puco-26-1165-el-pip/PUCOGoogle.pdf
+        dis_doc_id: c3fb499c-c3b1-44d1-935d-a096112ebdca
+        filed_at: '2026-12-10T16:57:32-05:00'   # DIS stamp, p. 17
+
+docket:
+  tag: '[verified]'
+  agency: Public Utilities Commission of Ohio
+  cases:
+    - number: 26-1165-EL-PIP
+      caption: In the Matter of the Application of Ohio Power Company for Tariff Approval
+    - number: 26-1166-EL-AAM
+      caption: In the Matter of the Application of Ohio Power Company for Approval to Change Accounting Methods
+  filing: Initial Comments of Google LLC (COM-Comments)
+  filed: '2026-12-10'
+  counsel: Dylan F. Borchers (counsel of record), Matt Pritchard — Bricker Graydon Wyatt LLP, Columbus
+  served_parties_named:
+    - Ohio Power Company
+    - Ohio Energy Group
+    - Ohio Energy Leadership Counsel   # sic, as printed on p. 16
+    - Ohio Blockchain Council, Inc.
+  source: p. 1 (caption), p. 13 (signature), p. 16 (certificate of service), p. 17 (DIS stamp)
+  application_filed:
+    tag: '[verified]'
+    value: '2026-11-16'
+    statement: Google describes the Application as "filed November 16, 2026".
+    source: p. 1
+  automatic_effect:
+    tag: '[reference]'
+    statement: >-
+      Per Google, by Commission rule the Application takes effect automatically on the 46th day
+      unless the Commission acts (citing Ohio Adm.Code 4901:1-44-03(D)). The rule text is not
+      held; counting 46 days from 2026-11-16 would put it at 2027-01-01 [inference — not stated
+      in the filing].
+    source: p. 5 & n. 13
+
+# --- What AEP Ohio proposed, as Google describes it ---------------------------------------------
+proposal_as_described:
+  tag: '[reference]'
+  why_reference: Ohio Power's Application is not held; this is Google's account of it.
+  existing_design: >-
+    A two-block design used for more than two decades: the second block, usage above 833,000 kWh
+    per month, is set at the lower of the October 1999 PIPP charge or a uniform rate; the first
+    block recovers the remainder. Each block is charged per kWh.
+  proposed_changes:
+    - Bill Schedule DCT customers entirely at the first-block rate, regardless of usage.
+    - Increase the second-block rate for other customers by 150%.
+  revenue_requirement_2027_usd: 218_800_000
+  dct_share_proposed: 0.486    # "approximately 48.6% of the $218.8 million revenue requirement"
+  dct_second_block_usage_share_existing: 0.988   # "98.8% of their usage would fall in the second block under the existing design"
+  pipp_cost_2027_usd: 210_600_000   # "about $210.6 million, or roughly $1,980 per participating household"
+  pipp_cost_per_household_usd: 1980
+  statewide_admin_and_epp_share_usd: 7_600_000
+  energy_efficiency_rider_residential_usd_per_year: 12_000_000
+  pipp_participation_growth: more than 3% annually over the past several years
+  interim_updates: >-
+    Ohio Power also asks for authority to make interim PIPP Rider updates; per Google it did not
+    expressly exclude rate-design changes from that authority.
+  application_admission: >-
+    Google quotes the Application conceding that the class reductions in its Table 3 "reflect a
+    reallocation of the rider revenue requirement among customer groups."
+  source: pp. 1-5, 8-9, 12; Application cites in nn. 1, 4-6, 10, 12, 19, 25, 32
+
+# --- Google's own estimates (Attachment A) ------------------------------------------------------
+attachment_a:
+  tag: '[verified]'
+  what_is_verified: >-
+    That Google filed these estimates. They are Google's arithmetic, derived (by its own account)
+    from Application Schedule A-2 and Tables 1-3, which "does not break out the projected usage
+    underlying its proposed rates by customer class or show class revenue responsibility under
+    the existing rate design." Not AEP Ohio's or the Commission's numbers.
+  source: pp. 14-15
+  table_1_allocation_musd:   # 2027 PIPP Rider revenue requirement, $218.8M
+    - {group: Residential,                                   existing: 94.4,  existing_share: 0.431, proposed: 48.6,  proposed_share: 0.222, change: -45.8}
+    - {group: Small/mid-size commercial,                     existing: 79.1,  existing_share: 0.362, proposed: 40.7,  proposed_share: 0.186, change: -38.4}
+    - {group: Lighting,                                      existing: 1.3,   existing_share: 0.006, proposed: 0.6,   proposed_share: 0.003, change: -0.6}
+    - {group: All other customers (incl. large non-DCT),     existing: 36.1,  existing_share: 0.165, proposed: 22.5,  proposed_share: 0.103, change: -13.6}
+    - {group: Schedule DCT,                                  existing: 8.0,   existing_share: 0.037, proposed: 106.3, proposed_share: 0.486, change: 98.3}
+    - {group: Total,                                         existing: 218.8, existing_share: 1.0,   proposed: 218.8, proposed_share: 1.0,   change: 0}
+  table_2_illustrative_charges:
+    - {customer: Residential (1,000 kWh/month), period: month,               existing_usd: 6.50,     proposed_usd: 3.35,      change_usd: -3.15}
+    - {customer: Small commercial (10,000 kWh/month), period: year,          existing_usd: 780,      proposed_usd: 402,       change_usd: -378}
+    - {customer: Mid-size commercial (500,000 kWh/month), period: year,      existing_usd: 39011,    proposed_usd: 20086,     change_usd: -18925}
+    - {customer: Large non-DCT (10 MW, 80% load factor), period: year,       existing_usd: 75543,    proposed_usd: 59839,     change_usd: -15704}
+    - {customer: Large non-DCT (100 MW, 90% load factor), period: year,      existing_usd: 201680,   proposed_usd: 375182,    change_usd: 173502}
+    - {customer: Schedule DCT (500 MW, 85% load factor), period: year,       existing_usd: 720_000,  proposed_usd: 12_460_000, change_usd: 11_740_000}
+  method_notes:
+    existing_design_rates: >-
+      Second block at the October 1999 cap of $0.0001756/kWh; first block of approximately
+      $0.0065018/kWh set to recover the remainder — about 2% above the current $0.0063634/kWh
+      (Application Table 1), so "existing design" charges run slightly above current 2026 charges.
+    dct_usage_derived_kwh: ~31_800_000_000   # "approximately 31.8 billion kWh", derived by Google, not reported by AEP
+    dct_usage_derivation: >-
+      Backed out of the Company's statements that DCT customers would fund 48.6% at the proposed
+      first-block rate and that 98.8% of their usage would fall in the second block under the
+      existing design (Application at 7). "All other customers" is the remainder.
+    differs_from_application_table_2: >-
+      Google's "existing design" differs from the Company's Application Table 2, which retains the
+      proposed 150% second-block increase.
+  narrative_figures:
+    - '[verified as Google''s statement] DCT contributions rise "from roughly $8 million to approximately $106 million" — "nearly $100 million, about 45% of the total". (p. 7)'
+    - '[verified as Google''s statement] "a 100 MW manufacturer would pay about $170,000 more per year, and a 500 MW data center about $11.7 million more per year." (p. 5)'
+
+# --- Google's position and requests --------------------------------------------------------------
+position:
+  tag: '[verified]'
+  source: pp. 1-4, 6-13
+  summary: >-
+    Google says it supports PIPP and is "open to contributing even more" toward energy
+    assistance, but argues a shift of this size cannot be decided in a 45-day rider update.
+    Its grounds: R.C. 4928.52(D) bars shifting low-income-program costs among customer classes,
+    and the Application contains no analysis under it. Commission practice since 04-1616-EL-UNC
+    has required rate-design changes to be presented by spring, leaving the fall phase to the
+    revenue true-up. And the 2025 rate case stipulation already commits that "Schedule DCT
+    customers and Schedule GS customer will be separate customer classes" in the next base-rate
+    cost-of-service study, so DCT's whole rate burden can be reviewed together there.
+  requests:
+    - Keep the existing PIPP Rider rate design pending full review; authorize Ohio Power (in 26-1166-EL-AAM) to defer the difference between what DCT customers pay under the existing and proposed designs; send the change to the forthcoming rate case or, alternatively, to further proceedings in this docket with discovery, testimony and a hearing.
+    - Direct Ohio Power to present, in its rate-case application, the results of its existing low-income efficiency and weatherization programs and the barriers that limit them.
+    - Consider in the rate case a mechanism for large customers to direct additional funding to low-income weatherization and pre-weatherization (health and safety repairs), through governmental and nonprofit partners under R.C. 4905.331(C)(5).
+    - Direct Ohio Power to track and report how those investments affect arrearages, participation and PIPP costs.
+    - Limit any interim updates to revenue-requirement and rate levels within the approved design.
+  ohio_power_prior_position:
+    tag: '[reference]'
+    statement: >-
+      Google cites Ohio Power's own 2017 joint briefs with the other Ohio EDUs (17-1377-EL-USF),
+      which opposed a rate-design change for a subset of non-residential customers as an
+      unlawful cost shift and defended the two-block design as "reasonable, time-tested, and
+      non-discriminatory". The briefs are not held; quoted as Google quotes them.
+    source: p. 8, nn. 20-24
+
+google_self_description:
+  tag: '[verified]'
+  what_is_verified: That Google says this in a filing; the underlying programs are not otherwise sourced here.
+  statements:
+    - Google signed the 25-392-EL-AIR Joint Stipulation and Recommendation (2026-01-07) as a non-opposing party. (p. 7)
+    - Google operates or is building data centers in Ohio communities; on 2026-12-02 it announced recipients of a $10 million Ohio Energy Impact Program working with community action agencies there. (p. 10, n. 29)
+    - Google has supported pre-weatherization and home-repair work with local partners in Ohio since 2025. (p. 10)
+  not_stated:
+    tag: '[open]'
+    note: >-
+      The filing names no Ohio campus, county or site, and does not say Google is itself a
+      Schedule DCT customer of Ohio Power. Nothing here links Google to the Lima (Bistrozzi /
+      Lyka) campus, whose Google attribution stays [inference] in
+      aep-lyka-transmission-2026.project.yaml. Do not cite this filing for that link.
+
+cited_proceedings:
+  tag: '[reference]'
+  note: Cited by Google; none of these records is held in the corpus.
+  list:
+    - {case: 25-392-EL-AIR, what: 'Ohio Power 2025 distribution rate case — Joint Stipulation (2026-01-07) at 14; Opinion and Order (2026-04-01) ¶ 150'}
+    - {case: 25-607-EL-USF, what: 'ODOD USF rider adjustments — Opinion and Order (2025-12-17) ¶ 6, 12-13'}
+    - {case: 04-1616-EL-UNC, what: 'origin of the two-phase annual USF process (2004-12-08)'}
+    - {case: 17-1377-EL-USF, what: 'Entry (2017-06-07) ¶ 8; EDU joint briefs (2017-08-28)'}
+    - {case: 83-303-GE-COI, what: 'PIPP created — Opinion and Order (1983-11-23) at 4'}
+    - {case: 23-23-EL-SSO, what: 'current ESP — Opinion and Order (2024-04-03); EE Rider term'}
+    - {case: 26-86-EL-RDR, what: 'Energy Efficiency Rider update — Application (2026-01-30) ¶ 2'}
+    - {case: 24-588-EL-USF, what: 'prior USF case (cited)'}
+    - {case: 21-659-EL-USF, what: 'prior USF case (cited)'}
+    - {case: 20-1103-EL-USF, what: 'prior USF case (cited)'}
+
+relation_to_corpus:
+  - tag: '[inference]'
+    note: >-
+      Schedule DCT is the same tariff read verbatim in grid/findlay/aep-dct-tariff-posture.yaml
+      (P.U.C.O. No. 22 Sheets 223-1..223-7, origin 24-508-EL-ATA). This filing adds a cost
+      dimension that read lacks: on AEP's proposal as Google reconstructs it, DCT customers would
+      carry about half of the 2027 low-income-assistance rider.
+  - tag: '[verified]'
+    note: >-
+      The comments confirm, from a party to it, the 25-392-EL-AIR stipulation term that makes
+      DCT a separate cost-of-service class in AEP Ohio's next base-rate case. (p. 7)
+
+open:
+  - tag: '[open]'
+    items:
+      - Ohio Power's Application in 26-1165-EL-PIP (2026-11-16) and its Schedule A-2 / Tables 1-3 — the record behind every figure above.
+      - The 26-1166-EL-AAM application (deferral authority).
+      - Other parties' comments (OEG, the Ohio Energy Leadership Council, the Ohio Blockchain Council, OCC if any) and reply comments.
+      - The Commission's disposition, or whether the Application took automatic effect.

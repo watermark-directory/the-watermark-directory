@@ -20,6 +20,7 @@ record; the subdirectory is named in that site's `SiteProfile.corpus_relpaths`.
 |---|---|
 | [`pjm-202c-emergency-2026.event.yaml`](pjm-202c-emergency-2026.event.yaml) | PJM hot-weather FPA §202(c) emergency (June–July 2026): DOE Orders 202-26-33 (data-center backup-generation dispatch authority) and 202-26-32 (specified-resources dispatch). |
 | [`aep-lyka-transmission-2026.project.yaml`](aep-lyka-transmission-2026.project.yaml) | AEP Ohio "Lyka Transmission Project": 345kV substation + ~4mi line, Sugar Creek Township — no OPSB case filed yet (planned "Early 2027"); Google/Bistrozzi customer attribution `[inference]` only. |
+| [`puco-26-1165-el-pip.google-comments.yaml`](puco-26-1165-el-pip.google-comments.yaml) | Google LLC's initial comments (2026-12-10) in AEP Ohio's 2027 PIPP Rider update, **PUCO 26-1165-EL-PIP / 26-1166-EL-AAM**. AEP proposes billing Schedule DCT data centers entirely at the first-block rate; Google estimates that moves DCT's share of the $218.8M rider from ~$8.0M to ~$106.3M. Google's estimates are `[verified]` only as Google's; the Application is not held, so its figures are `[reference]`. |
 
 ### `bowling-green/` — Wood County power instrument (issue #1437)
 

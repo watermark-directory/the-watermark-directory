@@ -63,6 +63,30 @@ page nor its fact sheet names a customer ("a commercial customer's facility");
 the Google/Bistrozzi attribution in local press is tracked `[inference]`, not
 `[verified]` — see the extracted record.
 
+### `puco-26-1165-el-pip/` — AEP Ohio 2027 PIPP Rider update: Google's initial comments
+
+The corpus's first filing pulled from the **PUCO Docketing Information System** itself. DIS
+rejects automated retrieval, so it was downloaded by hand in a browser and handed over as a
+file. Ohio Power Company proposes, in its 2027 PIPP Rider update (**PUCO Case No.
+26-1165-EL-PIP**, with deferral accounting in **26-1166-EL-AAM**), to bill **Schedule DCT**
+data-center customers entirely at the first-block rate. Google objects to doing that in a
+45-day rider update.
+
+| File (as received) | Document | Filed |
+|---|---|---|
+| `PUCOGoogle.pdf` | *Initial Comments of Google LLC*, 17 pp. (Bricker Graydon Wyatt LLP, D. F. Borchers counsel of record). Attachment A carries Google's own estimates of the 2027 class allocation of the $218.8M revenue requirement. | 2026-12-10 16:57:32 |
+
+Docket metadata (DocID, CMID, case numbers), sha256 and the page map are in
+[`puco-26-1165-el-pip/filename-map.yaml`](puco-26-1165-el-pip/filename-map.yaml). Structured
+read: [`data/extracted/grid/puco-26-1165-el-pip.google-comments.yaml`](../../extracted/grid/puco-26-1165-el-pip.google-comments.yaml).
+
+**Scope caveat (chain of custody).** This is one party's comments, and Ohio Power's
+Application is **not held**. Any figure the comments attribute to the Application is Google's
+account of that record. Google's own allocation estimates are labelled as Google's. The rider
+covers all of AEP Ohio's territory, so the shelf sits flat under `grid/` rather than in a site
+subdirectory. The filing names no campus and does not say that Google itself takes service under
+Schedule DCT.
+
 ### `findlay/` — Hancock County grid posture (issue #1464)
 
 Site-scoped: this subdirectory is named in `_FINDLAY.corpus_relpaths`, which is

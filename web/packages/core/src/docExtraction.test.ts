@@ -202,7 +202,7 @@ describe("the join, against the committed Lima bundle", () => {
   // `data/extracted/oepa/lima/2dp00130-surrogate-characterization.yaml`, which is deliberately
   // shaped so `corpus._classify` DECLINES it — it is a reading, not a record, and must never
   // count here.
-  it("extracts 184 of 3,425 documents — 5.4% of the corpus", () => {
+  it("extracts 184 of 3,426 documents — 5.4% of the corpus", () => {
     const entries = documents.flatMap((c) => c.entries);
     // 3,362 -> 3,382 (City of Lima PRR, #1536): the twenty committed files of the City's first
     // public-records production, under `legal/prr-mandamus/prr-production-2026-08-{22,24}-lima/`.
@@ -256,7 +256,10 @@ describe("the join, against the committed Lima bundle", () => {
     // 3,424 -> 3,425: the OCRF / SRC EvalMetrics "State of Ohio Data Centers 2026" report, shelved
     // `legal/datacenter-policy/`. A third-party study held to read and cite: committed, NOT published
     // (vault `redistributable: false`); an ordinary routable PDF.
-    expect(entries.length).toBe(3425);
+    // 3,425 -> 3,426: Google LLC's initial comments in PUCO 26-1165-EL-PIP (AEP Ohio's 2027 PIPP
+    // Rider), shelved `grid/puco-26-1165-el-pip/`. A public docket filing; its read is a
+    // `.google-comments.yaml`, not an extraction the join reads, so the numerator is unmoved.
+    expect(entries.length).toBe(3426);
     // 159 -> 160 (the American Township CUP): ONE join, from TWO records. Both the BZA decision
     // and the 2018 deed name the SAME packet as their `source.file`, and the join is per-`rel`,
     // so the numerator moves by one while `records.length` moves by two. That asymmetry is the

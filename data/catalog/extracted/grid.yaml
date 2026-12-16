@@ -17,6 +17,9 @@ storage:
 - relpath: extracted/grid/aep-lyka-transmission-2026.project.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: extracted/grid/puco-26-1165-el-pip.google-comments.yaml
+  media_type: application/x-yaml
+  lfs: false
 refresh:
   cadence: on-demand
 provenance: document

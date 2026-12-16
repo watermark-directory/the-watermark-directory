@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-09-03T12:25:50+00:00'
+  generated_at: '2026-12-16T19:25:51+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 23
-    bytes: 51445196
-    distinct_addresses: 23
+    artifacts: 24
+    bytes: 51583738
+    distinct_addresses: 24
 artifacts:
 - rel: documents/grid/aep-lyka-2026/Lyka_MapPoster2.pdf
   sha256: bc4de8082ebdcbed674045cce2b10f73de98fc95e6e783c644b1b6372e7e715f
@@ -76,6 +76,11 @@ artifacts:
 - rel: documents/grid/pjm-202c-2026/pjm-application-202-26-33.pdf
   sha256: c724f785fcd5f735c456b5e10458dc290e1cc3b7ae8e0882c5f93d3d5b2fafcc
   bytes: 156301
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/puco-26-1165-el-pip/PUCOGoogle.pdf
+  sha256: 239a11794c4d50d3d81ba43ed8c683afcf066121c41d07ae922c2b3d562376a4
+  bytes: 138542
   media_type: application/pdf
   redistributable: true
 - rel: documents/grid/sidney/4184081.pdf
