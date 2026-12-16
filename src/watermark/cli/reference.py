@@ -31,6 +31,12 @@ def npdes(
     out_dir: str | None = typer.Option(
         None, "--out", help="Output directory (default: data/reference/echo)."
     ),
+    bulk: bool = typer.Option(
+        False,
+        "--bulk",
+        help="Build from EPA's bulk downloads (echo_exporter + npdes_downloads, ~810 MB, "
+        "cached) instead of the live REST service. Its own membership rule; see echo_bulk.",
+    ),
 ) -> None:
     """Pull a basin's NPDES inventory from EPA ECHO -> deduplicated YAML.
 
@@ -62,7 +68,17 @@ def npdes(
         else (output_dir_for_command("npdes", settings=settings) or settings.reference_dir / "echo")
     )
 
-    results = echo.fetch_basin(b, settings=settings)
+    source: str = echo.INVENTORY_SOURCE
+    extra_caveats: tuple[str, ...] = ()
+    pull_extra: dict[str, object] | None = None
+    if bulk:
+        from watermark.hydrology.connectors import echo_bulk
+
+        results = echo_bulk.fetch_basin_bulk(b, settings=settings)
+        source, extra_caveats = echo_bulk.SOURCE, echo_bulk.CAVEATS
+        pull_extra = {"published": echo_bulk.published(settings)}
+    else:
+        results = echo.fetch_basin(b, settings=settings)
 
     table = Table("HUC-8", "subbasin", "reported", "pulled", "POTWs")
     for res in results:
@@ -104,7 +120,15 @@ def npdes(
                     f"({entry.echo_now!r}); retire that overlay entry.[/]"
                 )
 
-    paths = echo.write_inventory(results, target, basin=b, curated=(deduped, curation))
+    paths = echo.write_inventory(
+        results,
+        target,
+        basin=b,
+        curated=(deduped, curation),
+        source=source,
+        extra_caveats=extra_caveats,
+        pull_extra=pull_extra,
+    )
     for label, path in paths.items():
         console.print(f"[green]Wrote[/] {label}: {path}")
     console.print(

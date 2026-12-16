@@ -1,0 +1,23 @@
+meta:
+  subject: Upper-Wabash NPDES inventory — per-HUC counts
+  source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
+    + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
+  pull:
+    retrieved: '2026-12-16'
+    replayed: false
+    published:
+      echo_exporter.zip: '2026-12-13'
+      npdes_downloads.zip: '2026-12-13'
+  watershed: Upper Wabash — 1 HUC-8 subbasin (05120101 Upper Wabash), subregion 0512
+    (Wabash, reaching the Ohio River through Indiana); the downstream Wabash units
+    are not pulled
+huc_counts:
+- huc8: '05120101'
+  name: Upper Wabash
+  reported_count: null
+  rows_pulled: 500
+  potw_rows_pulled: 27
+totals:
+  raw: 500
+  deduped: 473
+  potw: 27

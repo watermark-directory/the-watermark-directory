@@ -5363,6 +5363,72 @@ _SHALERSVILLE = SiteProfile(
 )
 
 
+# Fort Recovery village / Mercer County (#2245). Registered 2026-12-15 for a community report of a
+# proposed data center near the Wabash with no public instrument behind it yet; see
+# data/extracted/fort-recovery/data-centers.md. The network's first WABASH point: the village sits
+# on the Wabash headwaters at the Ohio-Indiana line, draining Wabash -> Ohio R. -> Mississippi.
+# Registration only: identity + the verifiable knobs; every other field is an unfilled scaffold
+# TODO, `facilities=()` until an instrument is pinned. The profile gives `fort-recovery/` its own
+# eponymous corpus scope, so the register never falls into Lima's scope.
+_FORT_RECOVERY = SiteProfile(
+    slug="fort-recovery",
+    basin="wabash",  # [verified] centroid in HUC-8 05120101 Upper Wabash (USGS WBD point query, 2026-12-15)
+    nwis_sites=["TODO"],  # [open] pending a receiving-reach gage with live IV discharge
+    nasa_power_lat=40.4123,  # [verified] Census Gazetteer 2024 place centroid, Fort Recovery village (3927902)
+    nasa_power_lon=-84.7763,  # the watershed point, NOT a facility location
+    rsei_fips="39107",  # [verified] Mercer County, OH
+    econ_fips="39107",
+    eia861_utility_number=4922,  # [verified] Dayton Power & Light Co (AES Ohio), EIA-861 2024 Sales_Ult_Cust (Investor Owned, BA Code PJM)
+    eia_state="OH",
+    parcels_url="TODO",  # [open] pending the county parcel REST endpoint
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32616,  # [verified] UTM 16N (~84.78 degW; zone 16 spans 90-84 degW)
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=40.4123,  # [verified] Census Gazetteer place centroid = NOAA Atlas-14 point
+    design_lon=-84.7763,
+    corridor_name="Upper Wabash corridor (Fort Recovery)",  # [inference] the HUC-8 the centroid falls in; receiving reach [open]
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/fort-recovery/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    footprint_relpath="extracted/fort-recovery/bosc-site-footprint.yaml",  # [open] pending an identified site
+    climatology_relpath="reference/hydrology/fort-recovery/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/fort-recovery/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/fort-recovery/baseline.yaml",
+    rsei_relpath="reference/rsei/fort-recovery/inventory.yaml",
+    consumer_energy_relpath="reference/eia/fort-recovery/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/fort-recovery/demand-pressure.yaml",
+    grid_relpath="reference/eia/fort-recovery/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not instruments
+    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
+    serving_utility_citation=(
+        "[reference] The Census place centroid falls in AES Ohio's certified electric territory "
+        "(PUCO Electric_Certified_Territory MapServer layer 2, EL_BoundaryID 88; queried "
+        "2026-12-15); EIA-861 2024 utility #4922 (Dayton Power & Light Co), BA Code PJM. EIA-861 "
+        "lists no municipal electric for Fort Recovery. The territory at the WATERSHED POINT, not a "
+        "confirmed service arrangement for any proposed data center."
+    ),
+    lmp_usd_mwh=0.0,
+    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    county_name="Mercer County, OH",  # [verified] FIPS 39107
+)
+
+
 SITES: dict[str, SiteProfile] = {
     _LIMA.slug: _LIMA,
     _FINDLAY.slug: _FINDLAY,
@@ -5401,6 +5467,7 @@ SITES: dict[str, SiteProfile] = {
     _ASHVILLE.slug: _ASHVILLE,
     _CANTON.slug: _CANTON,
     _SHALERSVILLE.slug: _SHALERSVILLE,
+    _FORT_RECOVERY.slug: _FORT_RECOVERY,
 }
 
 # The per-site output relpaths `watermark onboard` writes. Each must be unique to its site so

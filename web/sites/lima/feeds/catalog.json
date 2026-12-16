@@ -533,7 +533,7 @@
     },
     "observed_network": {
       "sites_present": 9,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "Hand-authored per-site footprint record — the boundary drawn from that site's committed parcel GIS (reference/<site>/parcel-assemblage.geojson), planar acreage measured from the same geometry, hydrologic soil group from a SSURGO read over it, and every quantity tagged with its own source kind",
@@ -1169,8 +1169,8 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 35,
-      "sites_total": 37
+      "sites_present": 36,
+      "sites_total": 38
     },
     "citation": {
       "source": "BOSC site-onboarding discovery — verified public-record register of per-site data-center activity (Columbus/New Albany/Springfield)",
@@ -1517,6 +1517,54 @@
     "observed_network": null,
     "citation": {
       "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "data-centers-fort-recovery",
+    "title": "Fort Recovery / Mercer Co., OH — Data-Center Activity Register",
+    "scope": "extracted",
+    "collection": "fort-recovery",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Manual records check (2026-12-15): village council minutes 2026 (OCR of the posted scans), Census gazetteer, USGS WBD, PUCO certified territory, EIA-861 — verify every figure against its cited source before promoting status to reviewed.",
+    "external_url": null,
+    "license": "Curated from cited public sources",
+    "access_tier": "public",
+    "site_scope": "site:fort-recovery",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "data-center",
+      "fort-recovery"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/fort-recovery/data-centers.md",
+        "media_type": "text/markdown",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "6f9252699cb2a18703b86026a6d8bdaea847163251fd2c6d7aa7f8841e5ef79a",
+      "size_bytes": 6538,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Manual records check (2026-12-15): village council minutes 2026 (OCR of the posted scans), Census gazetteer, USGS WBD, PUCO certified territory, EIA-861 — verify every figure against its cited source before promoting status to reviewed.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
@@ -5605,7 +5653,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "Per-site governing bodies (e.g. City of Lima council) — published meeting documents, scraped per watershed-point site",
@@ -10047,7 +10095,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "Ohio Revised Code (5715.01 assessment ratio; 122.175 DCTE scope; 3735.671(A)(2) school-compensation floor) + Ohio Department of Taxation county sales-and-use rate + a stated commercial-millage assumption; the withheld-knob bands are cross-referenced to reference/datacenter-industry/priors.yaml",
@@ -10152,7 +10200,7 @@
     },
     "observed_network": {
       "sites_present": 2,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "NOAA NCEI ISD station history (isd-history.csv) and IGRA v2 station list, ranked by distance from the facility anchor; surface stations checked against the met year's ISD hourly recovery floor, upper-air stations against that year's IGRA soundings.",
@@ -11500,6 +11548,67 @@
     }
   },
   {
+    "id": "echo-wabash-wwtp",
+    "title": "Upper Wabash-basin NPDES discharger inventory (EPA ECHO bulk downloads)",
+    "scope": "reference",
+    "collection": "echo",
+    "status": "needs-review",
+    "producer_kind": "connector",
+    "command": "npdes",
+    "connector_ref": "watermark.hydrology.connectors.echo",
+    "source": "EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)",
+    "external_url": "https://echo.epa.gov/tools/data-downloads",
+    "license": "U.S. Government work (public domain)",
+    "access_tier": "public",
+    "site_scope": "basin:wabash",
+    "cadence": "quarterly",
+    "ttl_days": 180,
+    "last_refreshed": null,
+    "tags": [
+      "npdes",
+      "cwa",
+      "wabash",
+      "ohio-river",
+      "wastewater"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/echo/wabash-wwtp.all-npdes.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/echo/wabash-wwtp.huc-counts.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/echo/wabash-wwtp.potw.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "6561ecd25f4e9838b016d87b1e46c8b82bb7da893f0d623d8f5367436a3df4de",
+      "size_bytes": 282706,
+      "lfs_materialized": true,
+      "file_count": 3,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark npdes",
+      "verified": true
+    }
+  },
+  {
     "id": "economics-baseline",
     "title": "Allen County, OH Economic Baseline (BLS QCEW + US Census ACS)",
     "scope": "reference",
@@ -11549,7 +11658,7 @@
     },
     "observed_network": {
       "sites_present": 26,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "BLS QCEW annual averages (keyless) + US Census ACS 5-year (B01003_001E population, B19013_001E median household income)",
@@ -11659,7 +11768,7 @@
     },
     "observed_network": {
       "sites_present": 26,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "U.S. EIA — API v2 seriesid route (state residential electricity/gas price, total retail sales)",
@@ -11718,7 +11827,7 @@
     },
     "observed_network": {
       "sites_present": 10,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "Derived — facility draw (air permit, #87) sized against EIA state retail sales + residential price (#91)",
@@ -11779,7 +11888,7 @@
     },
     "observed_network": {
       "sites_present": 26,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "U.S. EIA — Form EIA-861 (serving-utility retail sales) + Form EIA-930 (balancing-authority hourly demand)",
@@ -11834,7 +11943,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "DoD MIRTA (Military Installations, Ranges, and Training Areas) site-boundary register, published via Esri US Federal Data; boundaries encompass federally owned or otherwise managed lands as defined in the Base Structure Report",
@@ -11889,7 +11998,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "DoD MIRTA (site boundary) × EPA SDWIS (public water systems) × EPA ECHO CWA (NPDES discharges) × EPA RSEI/TRI (toxic releases), joined to the enclave's committed grounding record (its CERCLA §120 Federal Facility Agreement) — a multi-source assembly",
@@ -12670,7 +12779,7 @@
     },
     "observed_network": {
       "sites_present": 26,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "NOAA NWS HDSC Atlas-14 — precipitation-frequency point query (Partial-Duration Series, English depths)",
@@ -12790,7 +12899,7 @@
     },
     "observed_network": {
       "sites_present": 26,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "NASA POWER (Prediction Of Worldwide Energy Resources) — climatology point REST API (satellite-derived monthly/annual normals)",
@@ -12917,7 +13026,7 @@
     },
     "observed_network": {
       "sites_present": 3,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "USGS NLDI navigation over the NHDPlus flowline network (per-site nav plans — Lima's mainstem gage 04187100 + WWTP snaps; Fort Wayne's three cited fork/mainstem gages; Sidney's mainstem + Loramie gages plus two campus-drainage snaps)",
@@ -12978,7 +13087,7 @@
     },
     "observed_network": {
       "sites_present": 6,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "Hand-authored per-site routing table — each WWTP→stream route and its permitted average design flow transcribed from that plant's own Ohio EPA NPDES permit or fact sheet in the corpus and cited per route; Lima's BOSC forcemain graph additionally from the Periplus watch-items forcemain features",
@@ -14331,7 +14440,7 @@
     },
     "observed_network": {
       "sites_present": 11,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "Per-site county parcel GIS via the gis_parcel field-map, pulled as f=geojson reprojected to WGS84 (Fort Wayne = Allen County, IN iMap, parcel layer 10)",
@@ -14562,7 +14671,7 @@
     },
     "observed_network": {
       "sites_present": 26,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "EPA RSEI Public Data Set v2.3.12 (EPA gaftp Public Release Data), version v2312",
@@ -15302,7 +15411,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 37
+      "sites_total": 38
     },
     "citation": {
       "source": "USASpending.gov API (api.usaspending.gov), U.S. Treasury",

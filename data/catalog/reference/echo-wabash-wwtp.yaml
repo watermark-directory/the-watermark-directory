@@ -1,0 +1,45 @@
+id: echo-wabash-wwtp
+title: Upper Wabash-basin NPDES discharger inventory (EPA ECHO bulk downloads)
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: npdes
+  connector_ref: watermark.hydrology.connectors.echo
+  source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip
+    (ICIS_FACILITIES, ICIS_PERMITS)
+  external_url: https://echo.epa.gov/tools/data-downloads
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: basin:wabash
+storage:
+- relpath: reference/echo/wabash-wwtp.all-npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: reference/echo/wabash-wwtp.huc-counts.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: reference/echo/wabash-wwtp.potw.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+provenance: connector
+schema_ref: watermark.hydrology.connectors.echo.Facility
+tags:
+- npdes
+- cwa
+- wabash
+- ohio-river
+- wastewater
+notes: 'Inventory of active CWA-permitted dischargers across HUC-8 05120101 "Upper Wabash", deduplicated
+  by FRS Registry ID. Regenerate with `watermark npdes --basin wabash --bulk`. Built from EPA''s two national
+  bulk files, not the live ECHO service, which answered the count (461) but refused every page of rows
+  2026-12-15/16; the bulk path states its own membership rule (latest ICIS permit version, status EFF/ADC/EXP/NON,
+  carried per row) and its measured field agreement with the live service in the file caveats. The unit
+  straddles the Ohio-Indiana line (WBD states=IN,OH) and is mostly Indiana, so Indiana rows hold IDEM
+  permits. Opened 2026-12-15 for the fort-recovery point (#2245), located against the USGS WBD service.
+  Only the headwaters unit is pulled; the downstream Wabash is out of scope. No Wabash gage is registered
+  in mainstem-gages.yaml, so every row reports no_7q10 or no_receiving_water: UNSCREENABLE, NEVER UNAFFECTED.
+  Headline counts for a given pull are dated in data/reference/echo/README.md rather than restated here.'

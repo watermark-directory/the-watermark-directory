@@ -30,7 +30,9 @@ sandusky`, the Sandusky / Fremont / Tiffin / Bucyrus points — a single HUC-8 `
 three single-HUC-8 basins opened by the 2026-11-02 sweep: the **Cuyahoga** (`--basin cuyahoga`,
 Akron and Shalersville — `04110002`), the **Mahoning** (`--basin mahoning`, Lordstown and
 Youngstown — `05030103`, crossing into Pennsylvania), and the **Hocking** (`--basin hocking`,
-Lancaster and Athens — `05030204`).
+Lancaster and Athens — `05030204`). The **Upper Wabash** (`--basin wabash --bulk`, Fort
+Recovery — `05120101`, mostly in Indiana) is the one basin built from EPA's **bulk downloads**
+rather than the live service; see its section for why and for what that changes.
 
 **Every basin a registered site sits on now has a committed inventory, and two guards in
 `tests/test_shared_registries.py` keep it that way.** Until they were added, three basins
@@ -644,6 +646,60 @@ Muskingum, not part of either, so neither basin's denominator applies here.
 **Nothing.** No Hocking gage is registered, so every row reports `no_7q10` or
 `no_receiving_water`: unscreenable, not unaffected.
 
+## Upper Wabash basin (`wabash-wwtp.*`, #2245)
+
+The Fort Recovery point (registered 2026-12-15). One HUC-8, straddling the Ohio-Indiana line
+and mostly Indiana, so most rows hold IDEM-issued permits:
+
+| HUC-8 | subbasin |
+| --- | --- |
+| 05120101 | Upper Wabash |
+
+**Built from the bulk downloads, not the live service.** ECHO's `get_facilities` answered for
+this unit on 2026-12-15 and again on 2026-12-16 (**461** rows reported both days), but every
+`get_qid` page of those rows came back HTTP 429 or a still-building `"Working"` result across
+three spaced attempts over two days. EPA publishes the same records as two national files,
+`echo_exporter.zip` (FRS facility, `FAC_DERIVED_HUC`) and `npdes_downloads.zip`
+(`ICIS_FACILITIES`, `ICIS_PERMITS`), and `watermark npdes --basin wabash --bulk`
+(`watermark.hydrology.connectors.echo_bulk`) reads them through the same dedup, curation and
+writer as the live path. The files' own build date is recorded as `meta.pull.published`.
+
+**2026-12-16 build** (files published 2026-12-13): 500 rows → **473 facilities** after FRS
+dedup (**27 POTW**, 1 without a design flow). 5 of the 27 carry no `receiving_water`, all of
+them Ohio permits, among them the Village of Fort Recovery (OH0025160, 0.25 MGD). Celina WWTP
+(3.0 MGD) names Beaver Creek; the larger Indiana plants (Huntington 7.5 MGD, Peru 8.0 MGD,
+Bluffton 6.0 MGD, Wabash 4.0 MGD) name the Wabash.
+
+**What the bulk path cannot match, measured 2026-12-16:**
+
+- **Membership is its own rule, not ECHO's.** The live service filters to `p_act=Y`
+  server-side; no rule over the ICIS permit status reproduces its counts. Against the 25
+  committed live HUC-8 counts, dropping expired permits under-counts every basin and keeping
+  them over-counts every basin, and no expiry window closes the gap. The bulk path keeps each
+  permit's **latest** ICIS version with status `EFF`, `ADC`, `EXP` or `NON` and records it as
+  `permit_status` on every row, so a reader can apply a stricter rule. Dropping `EXP` here
+  gives exactly ECHO's 461 rows; the 27 POTWs are the same under either rule.
+- **Field agreement.** On the Hocking and Maumee inventories, name, FRS id, POTW flag, permit
+  type, HUC-8, county and formal-action count agree with the live rows. `receiving_water` is
+  ICIS `STATE_WATER_BODY_NAME` upper-cased and agreed on about 72% of Maumee rows, because the
+  live field comes from elsewhere. `design_flow_mgd` is the latest permit version's and was
+  null on about 4% of rows that had one live. `compliance_status` is the Exporter's
+  facility-level `CWA_COMPLIANCE_STATUS`, a different vocabulary from the live per-permit
+  `CWPSNCStatus`.
+- **`reported_count` is null** in the counts file: no live `QueryRows` was retrieved together
+  with these rows.
+
+Re-pull this basin live once ECHO serves its pages, and retire the bulk build then.
+
+The Wabash is **not** an Ohio tributary basin: it reaches the Ohio River only at the
+Indiana-Illinois line, so no Great Miami, Ohio Brush Creek or Ohio mainstem denominator
+applies here.
+
+### What screens, and what does not
+
+**Nothing.** No Wabash gage is registered, so every row reports `no_7q10` or
+`no_receiving_water`: unscreenable, not unaffected.
+
 ## Known gaps & caveats (read before using)
 
 1. **No CWNS ID.** The ECHO CWA facility service has *no* CWNS column, so the
@@ -708,6 +764,11 @@ Each entry under `facilities:` carries these keys (`null` = ECHO returned nothin
 | in_lima_subbasin | derived | `true` for Auglaize or Blanchard |
 | ottawa_discharge | derived | boolean; see caveat 5 |
 | queried_huc8 | — | the `p_huc` this record was returned under |
+| permit_status | ICIS `PERMIT_STATUS_CODE` | **bulk builds only** (the Upper Wabash); absent from live rows |
+
+The table names the live service's fields. A bulk build (`--bulk`) reads the same fields from
+the ICIS-NPDES and ECHO Exporter downloads; its Upper Wabash section above lists where they
+differ.
 
 <!-- catalog:begin (generated by `watermark catalog render`; do not edit inside) -->
 
@@ -852,5 +913,17 @@ Regenerate: `watermark npdes --basin scioto`
 | `reference/echo/scioto-wwtp.all-npdes.yaml` | application/x-yaml | no |
 | `reference/echo/scioto-wwtp.huc-counts.yaml` | application/x-yaml | no |
 | `reference/echo/scioto-wwtp.potw.yaml` | application/x-yaml | no |
+
+### `echo-wabash-wwtp` — Upper Wabash-basin NPDES discharger inventory (EPA ECHO bulk downloads)
+
+Source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS) · License: U.S. Government work (public domain) · Access: public · Site scope: basin:wabash · Refresh: quarterly (ttl 180d)
+
+Regenerate: `watermark npdes`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/echo/wabash-wwtp.all-npdes.yaml` | application/x-yaml | no |
+| `reference/echo/wabash-wwtp.huc-counts.yaml` | application/x-yaml | no |
+| `reference/echo/wabash-wwtp.potw.yaml` | application/x-yaml | no |
 
 <!-- catalog:end -->
