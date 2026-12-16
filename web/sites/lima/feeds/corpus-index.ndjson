@@ -55,7 +55,7 @@
 {"id": "artifact/sarah-brenneman", "node_class": "artifact", "kind": "entity", "label": "Sarah N. Brenneman", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-07-04"}
 {"id": "artifact/scott-ziance", "node_class": "artifact", "kind": "entity", "label": "Scott Ziance", "scope": "site", "links_out": 1, "links_in": 4, "lines": 15, "updated": "2026-07-04"}
 {"id": "artifact/shawn-dershem", "node_class": "artifact", "kind": "entity", "label": "Shawn Dershem", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-08-23"}
-{"id": "artifact/site-lima", "node_class": "artifact", "kind": "site", "label": "Lima", "scope": "site", "links_out": 3, "links_in": 392, "lines": 14, "updated": null}
+{"id": "artifact/site-lima", "node_class": "artifact", "kind": "site", "label": "Lima", "scope": "site", "links_out": 3, "links_in": 393, "lines": 14, "updated": null}
 {"id": "artifact/suzanne-neighbors", "node_class": "artifact", "kind": "entity", "label": "Suzanne M. Neighbors", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-07-04"}
 {"id": "artifact/tilted-gate", "node_class": "artifact", "kind": "entity", "label": "Tilted Gate LLC", "scope": "site", "links_out": 1, "links_in": 2, "lines": 13, "updated": "2026-07-04"}
 {"id": "artifact/timothy-pieper", "node_class": "artifact", "kind": "entity", "label": "Timothy R. Pieper", "scope": "site", "links_out": 1, "links_in": 1, "lines": 13, "updated": "2026-07-04"}
@@ -203,6 +203,7 @@
 {"id": "record/commissioners-sanitary-economics", "node_class": "record", "kind": "record", "label": "sanitary economics", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-06-28"}
 {"id": "record/grid-aep-lyka-transmission-2026-project", "node_class": "record", "kind": "record", "label": "Structured project record — AEP Ohio \"Lyka Transmission Project,\" Sugar Creek Township.", "scope": "site", "links_out": 2, "links_in": 0, "lines": 23, "updated": "2026-07-11"}
 {"id": "record/grid-pjm-202c-emergency-2026-event", "node_class": "record", "kind": "record", "label": "Structured event record — PJM hot-weather FPA §202(c) emergency, June–July 2026.", "scope": "site", "links_out": 2, "links_in": 0, "lines": 23, "updated": "2026-12-10"}
+{"id": "record/grid-puco-26-1165-el-pip-google-comments", "node_class": "record", "kind": "record", "label": "Structured read — Initial Comments of Google LLC, PUCO Case Nos. 26-1165-EL-PIP / 26-1166-EL-AAM.", "scope": "site", "links_out": 2, "links_in": 0, "lines": 23, "updated": "2026-12-16"}
 {"id": "record/history-allen-oh-leeson-1885-corpus-intersect", "node_class": "record", "kind": "record", "label": "leeson 1885 corpus intersect", "scope": "site", "links_out": 2, "links_in": 0, "lines": 15, "updated": "2026-06-27"}
 {"id": "record/history-allen-oh-leeson-1885-corpus-intersect-su", "node_class": "record", "kind": "record", "label": "Leeson (1885) — BOSC Corpus Intersection", "scope": "site", "links_out": 2, "links_in": 0, "lines": 13, "updated": "2026-06-27"}
 {"id": "record/lacrpc-american-township-zoning-zoning", "node_class": "record", "kind": "record", "label": "american township zoning · zoning", "scope": "site", "links_out": 2, "links_in": 0, "lines": 19, "updated": "2026-08-12"}

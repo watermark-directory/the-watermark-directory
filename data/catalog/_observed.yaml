@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-11T23:43:36.118987+00:00'
+reconciled_at: '2026-12-16T20:49:38.487051+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -2078,10 +2078,10 @@ entries:
     site_scope: basin-shared
   grid:
     exists: true
-    sha256: 8382bfc0e560d99da251fcadfba629cfcb9a5e96447b72ad2a2656e249de57de
-    size_bytes: 20132
+    sha256: dff840525dda05d46106e3b9934deb214119d20de49c99bea0dbc04e95fd2eae
+    size_bytes: 34267
     lfs_materialized: true
-    file_count: 2
+    file_count: 3
     missing: []
     asof: null
     stale: false

@@ -279,14 +279,19 @@
         "relpath": "extracted/grid/aep-lyka-transmission-2026.project.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
+      },
+      {
+        "relpath": "extracted/grid/puco-26-1165-el-pip.google-comments.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "8382bfc0e560d99da251fcadfba629cfcb9a5e96447b72ad2a2656e249de57de",
-      "size_bytes": 20132,
+      "sha256": "dff840525dda05d46106e3b9934deb214119d20de49c99bea0dbc04e95fd2eae",
+      "size_bytes": 34267,
       "lfs_materialized": true,
-      "file_count": 2,
+      "file_count": 3,
       "stale": false,
       "asof": null
     },

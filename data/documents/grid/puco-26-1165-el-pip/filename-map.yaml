@@ -1,0 +1,76 @@
+# Capture / alias manifest — PUCO Case Nos. 26-1165-EL-PIP / 26-1166-EL-AAM
+# (Ohio Power Company's 2027 PIPP Rider update and its companion accounting case).
+#
+# The first PUCO Docketing Information System (DIS) filing held in the corpus. DIS rejects
+# automated retrieval (an F5 application-firewall page; see data/extracted/sidney/
+# regulatory-watch.yaml `puco_dis` and data/extracted/grid/findlay/aep-dct-tariff-posture.yaml),
+# so this copy was downloaded by hand in a browser and handed over as a file. Raw bytes are
+# never edited; the as-received name `PUCOGoogle.pdf` is kept and the canonical name is
+# recorded here.
+#
+# evidence: native_text = the PDF's own text layer (pdftotext), not OCR. The filing date and
+#           case numbers are read off the DIS e-filing stamp the Commission appends as the last
+#           page (PDF p. 17), never from the filename.
+meta:
+  subject: >-
+    PUCO Case Nos. 26-1165-EL-PIP / 26-1166-EL-AAM — Ohio Power Company (AEP Ohio) application
+    to update its Percentage of Income Payment Plan (PIPP) Rider for 2027, including a proposed
+    rate-design change that bills Schedule DCT (data-center tariff) customers entirely at the
+    first-block rate, and its companion request for deferral accounting authority.
+  collection: grid/
+  generated_at: '2026-12-16'
+  source: >-
+    PUCO Docketing Information System — the document record page supplied with the file:
+    https://dis.puc.state.oh.us/DocumentRecord.aspx?DocID=c3fb499c-c3b1-44d1-935d-a096112ebdca
+  policy: non-destructive — as-received bytes and name; canonical name recorded here.
+  scope_caveat: >-
+    AEP Ohio service-territory-wide, not site-specific: the rider applies to every Ohio Power
+    customer, so this shelf sits flat under grid/ (like pjm-202c-2026/) rather than in a
+    <slug>/ subdirectory. The filing names no campus, no site, and no Schedule DCT customer by
+    name — including Google itself (see the `note` below).
+
+documents:
+  - filename: PUCOGoogle.pdf
+    canonical: puco-26-1165-el-pip-google-initial-comments-2026-12-10.pdf
+    title: Initial Comments of Google LLC
+    type: regulatory-docket-filing
+    docket:
+      agency: Public Utilities Commission of Ohio
+      case_numbers:
+        - 26-1165-EL-PIP
+        - 26-1166-EL-AAM
+      document_type: COM-Comments
+      dis_doc_id: c3fb499c-c3b1-44d1-935d-a096112ebdca
+      dis_cmid: A1001001A26L10B65733F00982
+      filed_at: '2026-12-10T16:57:32-05:00'   # DIS e-filing stamp, PDF p. 17
+      filed_by: Megan S. Zemke, on behalf of Dylan F. Borchers
+    filer: Google LLC
+    counsel: Dylan F. Borchers (0090690, counsel of record) and Matt Pritchard (0088070), Bricker Graydon Wyatt LLP
+    source_url: https://dis.puc.state.oh.us/ViewImage.aspx?CMID=A1001001A26L10B65733F00982
+    landing_page: https://dis.puc.state.oh.us/DocumentRecord.aspx?DocID=c3fb499c-c3b1-44d1-935d-a096112ebdca
+    sha256: 239a11794c4d50d3d81ba43ed8c683afcf066121c41d07ae922c2b3d562376a4
+    bytes: 138542
+    content_type: application/pdf
+    pages: 17
+    pdf_created: '2026-12-10T16:46:49-05:00'   # PDF CreationDate (Power PDF Create); Title "Microsoft Word - Initial Comments of Google LLC - Final (26-1165-EL-PIP)"
+    received: '2026-12-16'
+    status: received
+    content_verified: '2026-12-10'   # DIS stamp p. 17 + certificate of service p. 16 ("this 10th day of December, 2026")
+    evidence: native_text
+    page_map: >-
+      Printed page N = PDF page N for pp. 1-16 (the caption page is printed "1"). Attachment A
+      (Google's own cost-allocation estimates) is pp. 14-15; certificate of service p. 16; the
+      Commission's DIS e-filing stamp is the unnumbered p. 17.
+    note: >-
+      Received as a file (user download from DIS); the DocumentRecord metadata above was
+      supplied alongside it and agrees with the document's own stamp page on date, time, case
+      numbers, page count, and filer. Google comments on AEP Ohio's application (filed
+      2026-11-16) to update its PIPP Rider; Ohio Power's Application itself is NOT held, so
+      every figure the comments attribute to it is a party's characterisation of a record we
+      do not have. Attachment A's allocations are Google's OWN estimates, derived (by its own
+      account) from Application Schedule A-2 and Tables 1-3. The comments say Google operates or
+      is building data centers in Ohio communities and signed the 2025 rate-case stipulation
+      (25-392-EL-AIR) as a non-opposing party; they do NOT say Google takes service under
+      Schedule DCT or name any campus. The certificate of service lists counsel e-mail
+      addresses for AEP Ohio, the Ohio Energy Group, the "Ohio Energy Leadership Counsel" (sic,
+      as printed) and the Ohio Blockchain Council — public docket matter, kept in the bytes, not copied into reads.

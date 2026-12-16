@@ -133,7 +133,10 @@ describe("documentId — the corpus it has to address", () => {
     // (vault `redistributable: false`); an ordinary routable PDF.
     // Reviewed: 3,425 rels, 3,425 distinct rels, 3,425 distinct handles — the new handle is
     // `n0b6ad7n`. Checked as a set, not inferred from the delta.
-    expect(rels.length).toBe(3425); // a corpus change should surface here, not a silent collision
+    // 3,425 -> 3,426: Google LLC's initial comments in PUCO 26-1165-EL-PIP, shelved
+    // `grid/puco-26-1165-el-pip/`. Reviewed: 3,426 rels, 3,426 distinct rels, 3,426 distinct
+    // handles — the new handle is `azxa8pkm`. Checked as a set, not inferred from the delta.
+    expect(rels.length).toBe(3426); // a corpus change should surface here, not a silent collision
     const ids = new Set(rels.map(documentId));
     expect(ids.size).toBe(rels.length);
   });
