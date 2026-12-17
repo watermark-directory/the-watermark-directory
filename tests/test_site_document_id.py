@@ -197,7 +197,11 @@ def test_no_collision_across_the_committed_corpus() -> None:
     # 3424 → 3425: the OCRF / SRC EvalMetrics "State of Ohio Data Centers 2026" report,
     # `legal/datacenter-policy/` — committed, NOT published (vault `redistributable: false`).
     # Reviewed: 3425 rels, 3425 distinct rels, 3425 distinct handles — the new handle is `n0b6ad7n`.
-    assert len(rels) == 3425, "a corpus change belongs in review, not a silent collision"
+    # 3425 → 3426: Google LLC's initial comments in PUCO 26-1165-EL-PIP / 26-1166-EL-AAM (AEP Ohio's
+    # 2027 PIPP Rider update), `grid/puco-26-1165-el-pip/PUCOGoogle.pdf` — the corpus's first filing
+    # pulled from PUCO DIS itself; flat under `grid/` because the rider is AEP-territory-wide.
+    # Reviewed: 3426 rels, 3426 distinct rels, 3426 distinct handles — the new handle is `azxa8pkm`.
+    assert len(rels) == 3426, "a corpus change belongs in review, not a silent collision"
     assert len({document_id(rel) for rel in rels}) == len(rels)
     # The count alone is a weak proxy: a delete-one-add-one leaves it unmoved. Name all four
     # committed BOSC-1A eDocs. The two plan sets were DEFERRED on the Git-LFS budget until #2090,

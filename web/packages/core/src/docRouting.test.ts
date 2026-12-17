@@ -143,7 +143,7 @@ describe("isRoutableDoc — measured against the committed Lima corpus", () => {
     // 3,424 -> 3,425: the OCRF / SRC EvalMetrics "State of Ohio Data Centers 2026" report, shelved
     // `legal/datacenter-policy/`. A third-party study held to read and cite: committed, NOT published
     // (vault `redistributable: false`); an ordinary routable PDF.
-    expect(entries.length).toBe(3425);
+    expect(entries.length).toBe(3426);
     expect(entries.filter((e) => !isRoutableDoc(e))).toHaveLength(54);
   });
 

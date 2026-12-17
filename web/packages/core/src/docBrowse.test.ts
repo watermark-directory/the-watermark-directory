@@ -146,7 +146,7 @@ describe("summarizeCollections — against the committed Lima corpus", () => {
     // 3,424 -> 3,425: the OCRF / SRC EvalMetrics "State of Ohio Data Centers 2026" report, shelved
     // `legal/datacenter-policy/`. A third-party study held to read and cite: committed, NOT published
     // (vault `redistributable: false`); an ordinary routable PDF.
-    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3425);
+    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3426);
   });
 
   it("finds the one production that is half the catalog", () => {
