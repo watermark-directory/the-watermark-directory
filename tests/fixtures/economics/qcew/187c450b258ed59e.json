@@ -3,10 +3,13 @@
     "connector": "qcew",
     "year": 2017,
     "area": "39003",
-    "agg": "a"
+    "agg": "a",
+    "reduce": 2
   },
+  "fetched_at": "2026-12-17T18:21:06.083561+00:00",
   "payload": {
     "total": {
+      "suppressed": false,
       "emp": 50931.0,
       "estabs": 2487.0,
       "pay": 43645.0,
@@ -15,6 +18,7 @@
     "sectors": [
       {
         "naics": "11",
+        "suppressed": false,
         "emp": 136.0,
         "estabs": 17.0,
         "pay": 27298.0,
@@ -23,6 +27,7 @@
       },
       {
         "naics": "21",
+        "suppressed": false,
         "emp": 37.0,
         "estabs": 3.0,
         "pay": 53510.0,
@@ -31,6 +36,7 @@
       },
       {
         "naics": "22",
+        "suppressed": false,
         "emp": 139.0,
         "estabs": 4.0,
         "pay": 85684.0,
@@ -39,6 +45,7 @@
       },
       {
         "naics": "23",
+        "suppressed": false,
         "emp": 1844.0,
         "estabs": 204.0,
         "pay": 49360.0,
@@ -47,6 +54,7 @@
       },
       {
         "naics": "31-33",
+        "suppressed": false,
         "emp": 9019.0,
         "estabs": 140.0,
         "pay": 68803.0,
@@ -55,6 +63,7 @@
       },
       {
         "naics": "42",
+        "suppressed": false,
         "emp": 2260.0,
         "estabs": 137.0,
         "pay": 50799.0,
@@ -63,6 +72,7 @@
       },
       {
         "naics": "44-45",
+        "suppressed": false,
         "emp": 5716.0,
         "estabs": 381.0,
         "pay": 25556.0,
@@ -71,6 +81,7 @@
       },
       {
         "naics": "48-49",
+        "suppressed": false,
         "emp": 1390.0,
         "estabs": 86.0,
         "pay": 46326.0,
@@ -79,6 +90,7 @@
       },
       {
         "naics": "51",
+        "suppressed": false,
         "emp": 560.0,
         "estabs": 36.0,
         "pay": 36731.0,
@@ -87,6 +99,7 @@
       },
       {
         "naics": "52",
+        "suppressed": false,
         "emp": 959.0,
         "estabs": 143.0,
         "pay": 53484.0,
@@ -95,6 +108,7 @@
       },
       {
         "naics": "53",
+        "suppressed": false,
         "emp": 344.0,
         "estabs": 79.0,
         "pay": 27914.0,
@@ -103,6 +117,7 @@
       },
       {
         "naics": "54",
+        "suppressed": false,
         "emp": 1104.0,
         "estabs": 168.0,
         "pay": 50451.0,
@@ -111,6 +126,7 @@
       },
       {
         "naics": "55",
+        "suppressed": false,
         "emp": 301.0,
         "estabs": 16.0,
         "pay": 71260.0,
@@ -119,6 +135,7 @@
       },
       {
         "naics": "56",
+        "suppressed": false,
         "emp": 2922.0,
         "estabs": 142.0,
         "pay": 35280.0,
@@ -127,6 +144,7 @@
       },
       {
         "naics": "61",
+        "suppressed": false,
         "emp": 1021.0,
         "estabs": 25.0,
         "pay": 34008.0,
@@ -135,6 +153,7 @@
       },
       {
         "naics": "62",
+        "suppressed": false,
         "emp": 10319.0,
         "estabs": 308.0,
         "pay": 46356.0,
@@ -143,6 +162,7 @@
       },
       {
         "naics": "71",
+        "suppressed": false,
         "emp": 451.0,
         "estabs": 37.0,
         "pay": 11417.0,
@@ -151,6 +171,7 @@
       },
       {
         "naics": "72",
+        "suppressed": false,
         "emp": 4754.0,
         "estabs": 212.0,
         "pay": 14509.0,
@@ -159,6 +180,7 @@
       },
       {
         "naics": "81",
+        "suppressed": false,
         "emp": 1760.0,
         "estabs": 213.0,
         "pay": 24961.0,
@@ -167,6 +189,7 @@
       },
       {
         "naics": "99",
+        "suppressed": false,
         "emp": 4.0,
         "estabs": 1.0,
         "pay": 36189.0,
@@ -178,6 +201,7 @@
       {
         "own": "1",
         "name": "Federal Government",
+        "suppressed": false,
         "emp": 318.0,
         "estabs": 15.0,
         "pay": 65713.0,
@@ -187,6 +211,7 @@
       {
         "own": "2",
         "name": "State Government",
+        "suppressed": false,
         "emp": 990.0,
         "estabs": 16.0,
         "pay": 62879.0,
@@ -196,6 +221,7 @@
       {
         "own": "3",
         "name": "Local Government",
+        "suppressed": false,
         "emp": 4584.0,
         "estabs": 106.0,
         "pay": 41968.0,

@@ -162,6 +162,12 @@ describe("topSectors / sectorEmployment", () => {
     expect(sectorEmployment(null)).toBeNull();
     expect(topSectors(null)).toEqual([]);
   });
+
+  it("withholds the sum when a sector is disclosure-suppressed — a floor is not the total", () => {
+    const eb = baseline([{ name: "Retail", lq: 1, jobs: 9000 }]);
+    eb.latest.sectors.push({ naics: "11", sector_name: "Ag", suppressed: true, annual_avg_employment: null });
+    expect(sectorEmployment(eb)).toBeNull();
+  });
 });
 
 describe("tally / roleTally / newestRefresh", () => {

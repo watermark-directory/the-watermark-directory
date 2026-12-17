@@ -1165,7 +1165,12 @@ export interface LeiInventory {
 export interface EconSector {
   naics: string;
   sector_name: string;
-  annual_avg_employment: ProvenancedValue;
+  /** QCEW `disclosure_code = N` (contract 2.10.0): BLS withheld employment, pay and the LQ to
+   *  protect an employer. Those figures are then absent — render "not disclosed", never 0.
+   *  Absent on a pre-2.10 bundle (read as `false`). */
+  suppressed?: boolean;
+  /** Null exactly when `suppressed`. */
+  annual_avg_employment?: ProvenancedValue | null;
   establishments?: ProvenancedValue | null;
   avg_annual_pay?: ProvenancedValue | null; // QCEW average annual pay per covered job (USD/year)
   avg_weekly_wage?: ProvenancedValue | null; // QCEW average weekly wage (USD/week)
@@ -1177,7 +1182,8 @@ export interface EconSector {
 export interface EconOwnership {
   ownership: string; // QCEW own_code: "1" (federal), "2" (state), "3" (local)
   ownership_name: string; // "Federal Government" | "State Government" | "Local Government"
-  annual_avg_employment: ProvenancedValue;
+  suppressed?: boolean; // as on `EconSector`: employment / pay / LQ withheld by BLS
+  annual_avg_employment?: ProvenancedValue | null; // null exactly when `suppressed`
   establishments?: ProvenancedValue | null;
   avg_annual_pay?: ProvenancedValue | null;
   avg_weekly_wage?: ProvenancedValue | null;

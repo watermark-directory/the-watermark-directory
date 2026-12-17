@@ -43,6 +43,7 @@ latest:
   sectors:
   - naics: 31-33
     sector_name: Manufacturing
+    suppressed: false
     annual_avg_employment:
       value: 9428.0
       unit: jobs
@@ -90,6 +91,7 @@ latest:
       high: null
   - naics: '62'
     sector_name: Health Care & Social Assistance
+    suppressed: false
     annual_avg_employment:
       value: 7944.0
       unit: jobs
@@ -137,6 +139,7 @@ latest:
       high: null
   - naics: 44-45
     sector_name: Retail Trade
+    suppressed: false
     annual_avg_employment:
       value: 6068.0
       unit: jobs
@@ -184,6 +187,7 @@ latest:
       high: null
   - naics: '72'
     sector_name: Accommodation & Food Services
+    suppressed: false
     annual_avg_employment:
       value: 4809.0
       unit: jobs
@@ -231,6 +235,7 @@ latest:
       high: null
   - naics: '56'
     sector_name: Administrative & Support & Waste Management
+    suppressed: false
     annual_avg_employment:
       value: 2533.0
       unit: jobs
@@ -278,6 +283,7 @@ latest:
       high: null
   - naics: '23'
     sector_name: Construction
+    suppressed: false
     annual_avg_employment:
       value: 2171.0
       unit: jobs
@@ -325,6 +331,7 @@ latest:
       high: null
   - naics: '42'
     sector_name: Wholesale Trade
+    suppressed: false
     annual_avg_employment:
       value: 1626.0
       unit: jobs
@@ -372,6 +379,7 @@ latest:
       high: null
   - naics: 48-49
     sector_name: Transportation & Warehousing
+    suppressed: false
     annual_avg_employment:
       value: 1544.0
       unit: jobs
@@ -419,6 +427,7 @@ latest:
       high: null
   - naics: '81'
     sector_name: Other Services (except Public Administration)
+    suppressed: false
     annual_avg_employment:
       value: 1325.0
       unit: jobs
@@ -466,6 +475,7 @@ latest:
       high: null
   - naics: '52'
     sector_name: Finance & Insurance
+    suppressed: false
     annual_avg_employment:
       value: 966.0
       unit: jobs
@@ -513,6 +523,7 @@ latest:
       high: null
   - naics: '54'
     sector_name: Professional, Scientific & Technical Services
+    suppressed: false
     annual_avg_employment:
       value: 893.0
       unit: jobs
@@ -560,6 +571,7 @@ latest:
       high: null
   - naics: '71'
     sector_name: Arts, Entertainment & Recreation
+    suppressed: false
     annual_avg_employment:
       value: 791.0
       unit: jobs
@@ -607,6 +619,7 @@ latest:
       high: null
   - naics: '61'
     sector_name: Educational Services
+    suppressed: false
     annual_avg_employment:
       value: 615.0
       unit: jobs
@@ -654,6 +667,7 @@ latest:
       high: null
   - naics: '53'
     sector_name: Real Estate & Rental & Leasing
+    suppressed: false
     annual_avg_employment:
       value: 374.0
       unit: jobs
@@ -701,6 +715,7 @@ latest:
       high: null
   - naics: '51'
     sector_name: Information
+    suppressed: false
     annual_avg_employment:
       value: 307.0
       unit: jobs
@@ -748,6 +763,7 @@ latest:
       high: null
   - naics: '22'
     sector_name: Utilities
+    suppressed: false
     annual_avg_employment:
       value: 137.0
       unit: jobs
@@ -795,6 +811,7 @@ latest:
       high: null
   - naics: '55'
     sector_name: Management of Companies & Enterprises
+    suppressed: false
     annual_avg_employment:
       value: 83.0
       unit: jobs
@@ -842,6 +859,7 @@ latest:
       high: null
   - naics: '99'
     sector_name: Unclassified
+    suppressed: false
     annual_avg_employment:
       value: 4.0
       unit: jobs
@@ -889,15 +907,8 @@ latest:
       high: null
   - naics: '11'
     sector_name: Agriculture, Forestry, Fishing & Hunting
-    annual_avg_employment:
-      value: 0.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2024 annual averages, area 39139
-      confidence: high
-      asof: '2024'
-      low: null
-      high: null
+    suppressed: true
+    annual_avg_employment: null
     establishments:
       value: 18.0
       unit: establishments
@@ -909,26 +920,11 @@ latest:
       high: null
     avg_annual_pay: null
     avg_weekly_wage: null
-    location_quotient:
-      value: 0.0
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2024 annual averages, area 39139
-      confidence: high
-      asof: '2024'
-      low: null
-      high: null
+    location_quotient: null
   - naics: '21'
     sector_name: Mining, Quarrying, Oil & Gas Extraction
-    annual_avg_employment:
-      value: 0.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2024 annual averages, area 39139
-      confidence: high
-      asof: '2024'
-      low: null
-      high: null
+    suppressed: true
+    annual_avg_employment: null
     establishments:
       value: 1.0
       unit: establishments
@@ -940,18 +936,11 @@ latest:
       high: null
     avg_annual_pay: null
     avg_weekly_wage: null
-    location_quotient:
-      value: 0.0
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2024 annual averages, area 39139
-      confidence: high
-      asof: '2024'
-      low: null
-      high: null
+    location_quotient: null
   government:
   - ownership: '1'
     ownership_name: Federal Government
+    suppressed: false
     annual_avg_employment:
       value: 543.0
       unit: jobs
@@ -999,6 +988,7 @@ latest:
       high: null
   - ownership: '2'
     ownership_name: State Government
+    suppressed: false
     annual_avg_employment:
       value: 1313.0
       unit: jobs
@@ -1046,6 +1036,7 @@ latest:
       high: null
   - ownership: '3'
     ownership_name: Local Government
+    suppressed: false
     annual_avg_employment:
       value: 5330.0
       unit: jobs
@@ -1091,7 +1082,8 @@ latest:
       asof: '2024'
       low: null
       high: null
-  source: BLS QCEW (annual averages, private ownership by NAICS sector)
+  source: 'BLS QCEW (annual averages): private-ownership NAICS sectors + federal/state/local
+    government ownership; excludes uniformed active-duty military'
 trend:
 - year: 2014
   total_employment:
@@ -1365,5 +1357,7 @@ coverage_note: BLS QCEW counts UI-covered (private, state, local) plus federal-c
   jobs shown here.
 note: Employment from BLS QCEW (keyless open data). Location quotient = county sector
   share / national share (export-orientation; the county-level proxy for an import/export
-  ratio). Population from US Census ACS 5-year (B01003). Median household income from
-  US Census ACS 5-year (B19013, 2023).
+  ratio). Population carried from the previously committed US Census ACS 5-year (B01003)
+  baseline — this run's live pull was unavailable, so it may be stale. Median household
+  income carried from the previously committed US Census ACS 5-year (B19013) — this
+  run's live pull was unavailable, so it may be stale.

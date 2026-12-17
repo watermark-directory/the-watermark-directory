@@ -20,6 +20,7 @@
  *
  * DOM-free and feed-reader-free (plain inputs in, plain data out) so it stays vitest-native.
  */
+import { sumEmployment } from "./econBaseline";
 import type {
   CatalogItem,
   EconSector,
@@ -86,11 +87,16 @@ export function topSectors(baseline: EconomicBaseline | null | undefined, n = 3)
     .slice(0, n);
 }
 
-/** Total covered employment across the baseline's sectors, or null when the feed carries none. */
+/**
+ * Total covered employment across the baseline's sectors, or null when the feed carries none —
+ * or when any sector's employment is unreported (e.g. QCEW disclosure-suppressed): a sum over the
+ * disclosed sectors only is a floor, and presenting it as the total would invent the rest.
+ */
 export function sectorEmployment(baseline: EconomicBaseline | null | undefined): number | null {
   const sectors = baseline?.latest.sectors ?? [];
   if (sectors.length === 0) return null;
-  return sectors.reduce((sum, s) => sum + (s.annual_avg_employment.value ?? 0), 0);
+  const sum = sumEmployment(sectors);
+  return sum.complete ? sum.total : null;
 }
 
 /** One `{label, count}` tally row. */

@@ -27,7 +27,7 @@ from watermark.site.facts import (
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-_CV = "2.9.0"
+_CV = "2.10.0"
 
 
 def _pv(value: Any, unit: str, source: str, **extra: Any) -> dict[str, Any]:
@@ -95,6 +95,32 @@ def test_economics_subject_grammar_county_and_sector() -> None:
     assert sector.subject == "sector:39003:62"
     assert sector.subject_kind == "sector"
     assert "Health Care" in sector.subject_label
+
+
+def test_economics_suppressed_sector_projects_no_withheld_fact() -> None:
+    """A QCEW disclosure-suppressed sector (found in review of #2248) projects its published
+    establishments and nothing else — no employment, pay or LQ fact, and never a zero."""
+    feed = {
+        "fips": "39131",
+        "area_name": "Pike County, Ohio",
+        "latest": {
+            "total_employment": _pv(10588.0, "jobs", "connector"),
+            "sectors": [
+                {
+                    "naics": "11",
+                    "sector_name": "Agriculture, Forestry, Fishing & Hunting",
+                    "suppressed": True,
+                    "annual_avg_employment": None,
+                    "establishments": _pv(8.0, "establishments", "connector"),
+                    "avg_annual_pay": None,
+                    "avg_weekly_wage": None,
+                    "location_quotient": None,
+                }
+            ],
+        },
+    }
+    sector = [f for f in _project_economics_baseline(feed, "piketon") if f.subject_kind == "sector"]
+    assert [f.predicate for f in sector] == ["establishments"]
 
 
 def test_consumer_energy_predicate_is_fuel_metric() -> None:

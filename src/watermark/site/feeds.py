@@ -779,7 +779,17 @@ from watermark.sites import (
 #   `authorization_windows` (every backup-generation window, as a set), `other_orders`, the
 #   statutory window beside the order window, and `uncaptured_extensions`. Additive for feed
 #   READERS; a pre-2.9 schema rejects the new keys — MINOR, schema refresh required.
-CONTRACT_VERSION = "2.9.0"
+# 2.10.0: the `economics-baseline` feed stops publishing disclosure-suppressed QCEW cells as
+#   measured zeros (found in review of #2248). BLS withholds a cell that would identify an
+#   employer (`disclosure_code = N`) and writes `0` into its employment, wage and LQ columns; the
+#   connector read those by name and committed them as "0 jobs, LQ 0.0" with connector
+#   provenance — Pike County's 2024 mix carried ten such sectors. Each `latest.sectors[]` and
+#   `latest.government[]` row gains `suppressed: bool`, and `annual_avg_employment` widens to
+#   nullable: a suppressed row carries establishments (still published) and NO employment / pay /
+#   LQ, which the model enforces both ways. Additive for feed READERS of the new key, but a
+#   pre-2.10 economics-baseline.schema.json rejects the null employment — MINOR, schema refresh
+#   required.
+CONTRACT_VERSION = "2.10.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

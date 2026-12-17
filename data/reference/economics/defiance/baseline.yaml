@@ -3,638 +3,1084 @@ area_name: Defiance County, Ohio
 latest:
   fips: '39039'
   area_name: Defiance County, Ohio
-  year: 2023
+  year: 2024
   total_employment:
-    value: 15264.0
+    value: 15518.0
     unit: jobs
     source: connector
-    citation: BLS QCEW 2023 annual averages, area 39039
+    citation: BLS QCEW 2024 annual averages, area 39039
     confidence: high
-    asof: null
+    asof: '2024'
+    low: null
+    high: null
   establishments:
-    value: 924.0
+    value: 942.0
     unit: establishments
     source: connector
-    citation: BLS QCEW 2023 annual averages, area 39039
+    citation: BLS QCEW 2024 annual averages, area 39039
     confidence: high
-    asof: null
-  avg_annual_pay: null
-  avg_weekly_wage: null
+    asof: '2024'
+    low: null
+    high: null
+  avg_annual_pay:
+    value: 52758.0
+    unit: USD/year
+    source: connector
+    citation: BLS QCEW 2024 annual averages, area 39039
+    confidence: high
+    asof: '2024'
+    low: null
+    high: null
+  avg_weekly_wage:
+    value: 1015.0
+    unit: USD/week
+    source: connector
+    citation: BLS QCEW 2024 annual averages, area 39039
+    confidence: high
+    asof: '2024'
+    low: null
+    high: null
   sectors:
   - naics: 31-33
     sector_name: Manufacturing
+    suppressed: false
     annual_avg_employment:
-      value: 2976.0
+      value: 3069.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
     establishments:
-      value: 49.0
+      value: 50.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 79500.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1529.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 2.32
+      value: 2.41
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
   - naics: 44-45
     sector_name: Retail Trade
+    suppressed: false
     annual_avg_employment:
-      value: 2279.0
+      value: 2256.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
     establishments:
-      value: 127.0
+      value: 131.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 34743.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 668.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 1.47
+      value: 1.46
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-  - naics: '62'
-    sector_name: Health Care & Social Assistance
-    annual_avg_employment:
-      value: 1930.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    establishments:
-      value: 85.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.91
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
   - naics: '72'
     sector_name: Accommodation & Food Services
+    suppressed: false
     annual_avg_employment:
-      value: 1658.0
+      value: 1664.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
     establishments:
-      value: 86.0
+      value: 88.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 18071.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 348.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 1.19
+      value: 1.18
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
   - naics: 48-49
     sector_name: Transportation & Warehousing
+    suppressed: false
     annual_avg_employment:
-      value: 876.0
+      value: 975.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
     establishments:
       value: 46.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 61600.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1185.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 1.36
+      value: 1.48
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-  - naics: '52'
-    sector_name: Finance & Insurance
-    annual_avg_employment:
-      value: 600.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    establishments:
-      value: 59.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.96
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
   - naics: '81'
     sector_name: Other Services (except Public Administration)
+    suppressed: false
     annual_avg_employment:
-      value: 591.0
+      value: 614.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
     establishments:
-      value: 77.0
+      value: 81.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 24956.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 480.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 1.3
+      value: 1.31
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-  - naics: '56'
-    sector_name: Administrative & Support & Waste Management
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '52'
+    sector_name: Finance & Insurance
+    suppressed: false
     annual_avg_employment:
-      value: 469.0
+      value: 555.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
     establishments:
-      value: 42.0
+      value: 62.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 64446.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1239.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 0.5
+      value: 0.88
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
   - naics: '23'
     sector_name: Construction
+    suppressed: false
     annual_avg_employment:
-      value: 432.0
+      value: 493.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
     establishments:
-      value: 66.0
+      value: 68.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 55715.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1071.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 0.55
+      value: 0.61
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
   - naics: '42'
     sector_name: Wholesale Trade
+    suppressed: false
     annual_avg_employment:
-      value: 427.0
+      value: 483.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
     establishments:
       value: 54.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 66785.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1284.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 0.7
+      value: 0.79
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '56'
+    sector_name: Administrative & Support & Waste Management
+    suppressed: false
+    annual_avg_employment:
+      value: 395.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 38.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 52206.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1004.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.43
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
   - naics: '54'
     sector_name: Professional, Scientific & Technical Services
+    suppressed: false
     annual_avg_employment:
-      value: 216.0
+      value: 200.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
     establishments:
-      value: 58.0
+      value: 60.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 67438.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1297.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 0.2
+      value: 0.19
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-  - naics: '61'
-    sector_name: Educational Services
-    annual_avg_employment:
-      value: 197.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    establishments:
-      value: 6.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.63
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
   - naics: '51'
     sector_name: Information
+    suppressed: false
     annual_avg_employment:
-      value: 162.0
+      value: 170.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
+      asof: '2024'
+      low: null
+      high: null
     establishments:
       value: 17.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.55
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-  - naics: '71'
-    sector_name: Arts, Entertainment & Recreation
-    annual_avg_employment:
-      value: 154.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    establishments:
-      value: 9.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.62
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-  - naics: '53'
-    sector_name: Real Estate & Rental & Leasing
-    annual_avg_employment:
-      value: 90.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    establishments:
-      value: 32.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.38
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-  - naics: '55'
-    sector_name: Management of Companies & Enterprises
-    annual_avg_employment:
-      value: 42.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    establishments:
-      value: 4.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.17
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-  - naics: '22'
-    sector_name: Utilities
-    annual_avg_employment:
-      value: 13.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    establishments:
-      value: 3.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.23
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-  - naics: '99'
-    sector_name: '99'
-    annual_avg_employment:
-      value: 1.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    establishments:
-      value: 2.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.04
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-  - naics: '11'
-    sector_name: Agriculture, Forestry, Fishing & Hunting
-    annual_avg_employment:
-      value: 0.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    establishments:
-      value: 13.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.0
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-  - naics: '21'
-    sector_name: Mining, Quarrying, Oil & Gas Extraction
-    annual_avg_employment:
-      value: 0.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    establishments:
-      value: 1.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-    avg_annual_pay: null
-    avg_weekly_wage: null
-    location_quotient:
-      value: 0.0
-      unit: ratio
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: null
-  government:
-  - ownership: '1'
-    ownership_name: Federal Government
-    annual_avg_employment:
-      value: 83.0
-      unit: jobs
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: '2023'
-    establishments:
-      value: 11.0
-      unit: establishments
-      source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
-      confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
     avg_annual_pay:
-      value: 66485.0
+      value: 51029.0
       unit: USD/year
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
     avg_weekly_wage:
-      value: 1279.0
+      value: 981.0
       unit: USD/week
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 0.28
+      value: 0.58
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
-  - ownership: '2'
-    ownership_name: State Government
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '71'
+    sector_name: Arts, Entertainment & Recreation
+    suppressed: false
     annual_avg_employment:
-      value: 69.0
+      value: 170.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
     establishments:
       value: 8.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
     avg_annual_pay:
-      value: 74236.0
+      value: 20573.0
       unit: USD/year
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
     avg_weekly_wage:
-      value: 1428.0
+      value: 396.0
       unit: USD/week
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.65
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '53'
+    sector_name: Real Estate & Rental & Leasing
+    suppressed: false
+    annual_avg_employment:
+      value: 94.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 32.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 39790.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 765.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.39
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '55'
+    sector_name: Management of Companies & Enterprises
+    suppressed: false
+    annual_avg_employment:
+      value: 43.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 4.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 86984.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1673.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.16
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '22'
+    sector_name: Utilities
+    suppressed: false
+    annual_avg_employment:
+      value: 15.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 3.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 177169.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 3407.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.25
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '99'
+    sector_name: Unclassified
+    suppressed: false
+    annual_avg_employment:
+      value: 0.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 0.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient:
+      value: 0.0
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '11'
+    sector_name: Agriculture, Forestry, Fishing & Hunting
+    suppressed: true
+    annual_avg_employment: null
+    establishments:
+      value: 14.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient: null
+  - naics: '21'
+    sector_name: Mining, Quarrying, Oil & Gas Extraction
+    suppressed: true
+    annual_avg_employment: null
+    establishments:
+      value: 1.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient: null
+  - naics: '61'
+    sector_name: Educational Services
+    suppressed: true
+    annual_avg_employment: null
+    establishments:
+      value: 6.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient: null
+  - naics: '62'
+    sector_name: Health Care & Social Assistance
+    suppressed: true
+    annual_avg_employment: null
+    establishments:
+      value: 88.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient: null
+  government:
+  - ownership: '1'
+    ownership_name: Federal Government
+    suppressed: false
+    annual_avg_employment:
+      value: 78.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 10.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 69601.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1338.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.26
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - ownership: '2'
+    ownership_name: State Government
+    suppressed: false
+    annual_avg_employment:
+      value: 70.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 8.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 77639.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1493.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39039
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
       value: 0.15
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
   - ownership: '3'
     ownership_name: Local Government
+    suppressed: false
     annual_avg_employment:
-      value: 1828.0
+      value: 1734.0
       unit: jobs
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
     establishments:
       value: 72.0
       unit: establishments
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
     avg_annual_pay:
-      value: 51808.0
+      value: 50994.0
       unit: USD/year
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
     avg_weekly_wage:
-      value: 996.0
+      value: 981.0
       unit: USD/week
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
+      asof: '2024'
+      low: null
+      high: null
     location_quotient:
-      value: 1.29
+      value: 1.19
       unit: ratio
       source: connector
-      citation: BLS QCEW 2023 annual averages, area 39039
+      citation: BLS QCEW 2024 annual averages, area 39039
       confidence: high
-      asof: '2023'
-  source: BLS QCEW (annual averages, private ownership by NAICS sector)
+      asof: '2024'
+      low: null
+      high: null
+  source: 'BLS QCEW (annual averages): private-ownership NAICS sectors + federal/state/local
+    government ownership; excludes uniformed active-duty military'
 trend:
+- year: 2014
+  total_employment:
+    value: 16025.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2014 annual averages, area 39039
+    confidence: high
+    asof: '2014'
+    low: null
+    high: null
+  establishments:
+    value: 857.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2014 annual averages, area 39039
+    confidence: high
+    asof: '2014'
+    low: null
+    high: null
+- year: 2015
+  total_employment:
+    value: 15734.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2015 annual averages, area 39039
+    confidence: high
+    asof: '2015'
+    low: null
+    high: null
+  establishments:
+    value: 871.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2015 annual averages, area 39039
+    confidence: high
+    asof: '2015'
+    low: null
+    high: null
+- year: 2016
+  total_employment:
+    value: 15625.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2016 annual averages, area 39039
+    confidence: high
+    asof: '2016'
+    low: null
+    high: null
+  establishments:
+    value: 859.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2016 annual averages, area 39039
+    confidence: high
+    asof: '2016'
+    low: null
+    high: null
+- year: 2017
+  total_employment:
+    value: 15715.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2017 annual averages, area 39039
+    confidence: high
+    asof: '2017'
+    low: null
+    high: null
+  establishments:
+    value: 873.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2017 annual averages, area 39039
+    confidence: high
+    asof: '2017'
+    low: null
+    high: null
 - year: 2018
   total_employment:
     value: 15706.0
@@ -642,8 +1088,94 @@ trend:
     source: connector
     citation: BLS QCEW 2018 annual averages, area 39039
     confidence: high
-    asof: null
-  establishments: null
+    asof: '2018'
+    low: null
+    high: null
+  establishments:
+    value: 866.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2018 annual averages, area 39039
+    confidence: high
+    asof: '2018'
+    low: null
+    high: null
+- year: 2019
+  total_employment:
+    value: 15385.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2019 annual averages, area 39039
+    confidence: high
+    asof: '2019'
+    low: null
+    high: null
+  establishments:
+    value: 860.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2019 annual averages, area 39039
+    confidence: high
+    asof: '2019'
+    low: null
+    high: null
+- year: 2020
+  total_employment:
+    value: 14361.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2020 annual averages, area 39039
+    confidence: high
+    asof: '2020'
+    low: null
+    high: null
+  establishments:
+    value: 861.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2020 annual averages, area 39039
+    confidence: high
+    asof: '2020'
+    low: null
+    high: null
+- year: 2021
+  total_employment:
+    value: 14686.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2021 annual averages, area 39039
+    confidence: high
+    asof: '2021'
+    low: null
+    high: null
+  establishments:
+    value: 886.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2021 annual averages, area 39039
+    confidence: high
+    asof: '2021'
+    low: null
+    high: null
+- year: 2022
+  total_employment:
+    value: 14850.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2022 annual averages, area 39039
+    confidence: high
+    asof: '2022'
+    low: null
+    high: null
+  establishments:
+    value: 903.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2022 annual averages, area 39039
+    confidence: high
+    asof: '2022'
+    low: null
+    high: null
 - year: 2023
   total_employment:
     value: 15264.0
@@ -651,8 +1183,37 @@ trend:
     source: connector
     citation: BLS QCEW 2023 annual averages, area 39039
     confidence: high
-    asof: null
-  establishments: null
+    asof: '2023'
+    low: null
+    high: null
+  establishments:
+    value: 924.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2023 annual averages, area 39039
+    confidence: high
+    asof: '2023'
+    low: null
+    high: null
+- year: 2024
+  total_employment:
+    value: 15518.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2024 annual averages, area 39039
+    confidence: high
+    asof: '2024'
+    low: null
+    high: null
+  establishments:
+    value: 942.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2024 annual averages, area 39039
+    confidence: high
+    asof: '2024'
+    low: null
+    high: null
 population:
   fips: '39039'
   area_name: Defiance County, Ohio
@@ -665,6 +1226,8 @@ population:
       citation: US Census ACS5 2010 B01003_001E (Defiance County, Ohio)
       confidence: high
       asof: null
+      low: null
+      high: null
   - year: 2015
     population:
       value: 38669.0
@@ -673,6 +1236,8 @@ population:
       citation: US Census ACS5 2015 B01003_001E (Defiance County, Ohio)
       confidence: high
       asof: null
+      low: null
+      high: null
   - year: 2020
     population:
       value: 38024.0
@@ -681,6 +1246,8 @@ population:
       citation: US Census ACS5 2020 B01003_001E (Defiance County, Ohio)
       confidence: high
       asof: null
+      low: null
+      high: null
   - year: 2023
     population:
       value: 38258.0
@@ -689,6 +1256,8 @@ population:
       citation: US Census ACS5 2023 B01003_001E (Defiance County, Ohio)
       confidence: high
       asof: null
+      low: null
+      high: null
   source: US Census ACS 5-year (B01003)
 median_household_income: null
 unit_caveat: null
@@ -699,4 +1268,7 @@ coverage_note: BLS QCEW counts UI-covered (private, state, local) plus federal-c
   jobs shown here.
 note: Employment from BLS QCEW (keyless open data). Location quotient = county sector
   share / national share (export-orientation; the county-level proxy for an import/export
-  ratio). Population from US Census ACS 5-year (B01003).
+  ratio). Population carried from the previously committed US Census ACS 5-year (B01003)
+  baseline — this run's live pull was unavailable, so it may be stale. Median household
+  income unavailable (no cached/committed ACS5 B19013 and the live pull could not
+  be reached).
