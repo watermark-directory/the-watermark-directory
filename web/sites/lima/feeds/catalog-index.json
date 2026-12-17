@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "54c3b4ab92ead3314aa7389b4f8866c2fe807f0d7c28976c3090f73504539e0d",
+  "catalog_version": "43a8dff9cd5ffc30394b198010dce02db9c2936834c69d53bca112e20db3abbb",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2649,6 +2649,14 @@
       "site": "lima",
       "local_id": "wwtp-oh0027952-wapakoneta",
       "title": "Wapakoneta WRF (NPDES OH0027952) Effluent Record — DMR",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:youngstown-valor-logan",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "youngstown-valor-logan",
+      "title": "Youngstown — Valor Energy 1911 Logan Ave (parcel + zoning record; SEC filings)",
       "feed": "catalog"
     },
     {

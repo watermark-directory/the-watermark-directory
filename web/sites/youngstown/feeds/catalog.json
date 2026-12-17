@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "74422457780eb4b05bb9a078f00cf00caa97b34e638372db46335e9dd6e346d3",
-      "size_bytes": 9834,
+      "sha256": "091f4f4f419d71aac0d3584e479b3f1ed803243cf2c9c0fe18fb0badf1b45355",
+      "size_bytes": 14130,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "74422457780eb4b05bb9a078f00cf00caa97b34e638372db46335e9dd6e346d3",
-      "size_bytes": 9834,
+      "sha256": "091f4f4f419d71aac0d3584e479b3f1ed803243cf2c9c0fe18fb0badf1b45355",
+      "size_bytes": 14130,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -575,6 +575,58 @@
       "confidence": "medium",
       "note": "watermark subdivisions download",
       "verified": true
+    }
+  },
+  {
+    "id": "youngstown-valor-logan",
+    "title": "Youngstown — Valor Energy 1911 Logan Ave (parcel + zoning record; SEC filings)",
+    "scope": "extracted",
+    "collection": "youngstown",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "The Mahoning County GIS public map services (PROPERTIES, ADDRESS NUMBER and ZONING DISTRICTS layers at gisapp.mahoningcountyoh.gov), queried 2026-12-17 for the two addresses in Valor Energy Inc.'s filings: 1911 Logan Ave (the project) and 1775 Logan Ave (its electricity service address). Valor's own SEC filings on the Glorious Star, LLC acquisition (8-Ks of 2026-10-22, 2026-11-09 and 2026-11-20 with exhibits, and the 10-Q for the quarter ended 2026-09-30), fetched from EDGAR 2026-12-17 under data/documents/youngstown/sec/ with a filename-map, are the source for the addresses and are read in the register's §2.",
+    "external_url": null,
+    "license": "Public record (county GIS reference data; SEC filings)",
+    "access_tier": "public",
+    "site_scope": "site:youngstown",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "youngstown",
+      "mahoning-county",
+      "data-center",
+      "parcels",
+      "zoning",
+      "sec-filing"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/youngstown/valor-logan-ave.parcels.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "926c526c6a1bbc029b1107249c14a045d86c737c8c6f65ffdda45ddb5ce48a7f",
+      "size_bytes": 5987,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "The Mahoning County GIS public map services (PROPERTIES, ADDRESS NUMBER and ZONING DISTRICTS layers at gisapp.mahoningcountyoh.gov), queried 2026-12-17 for the two addresses in Valor Energy Inc.'s filings: 1911 Logan Ave (the project) and 1775 Logan Ave (its electricity service address). Valor's own SEC filings on the Glorious Star, LLC acquisition (8-Ks of 2026-10-22, 2026-11-09 and 2026-11-20 with exhibits, and the 10-Q for the quarter ended 2026-09-30), fetched from EDGAR 2026-12-17 under data/documents/youngstown/sec/ with a filename-map, are the source for the addresses and are read in the register's §2.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {

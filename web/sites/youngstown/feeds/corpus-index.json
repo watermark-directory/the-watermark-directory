@@ -6,7 +6,7 @@
     "label": "Youngstown",
     "scope": "site",
     "links_out": 3,
-    "links_in": 4,
+    "links_in": 5,
     "lines": 14,
     "updated": null
   },
@@ -877,6 +877,17 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
+    "updated": "2026-12-17"
+  },
+  {
+    "id": "record/youngstown-valor-logan-ave-parcels",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Parcel + zoning record — the Valor Energy \"Youngstown Computing Center\" (1911 / 1775 Logan Ave).",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
     "updated": "2026-12-17"
   }
 ]

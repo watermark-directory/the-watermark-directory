@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "2aa39b156bffdb1b6b9a5b740d9cde68342a6559e47df0a880421aefe0dc560e",
+  "catalog_version": "57bd083be9a83514a160f52da73fc110c6470c7385165ca150fdcced3eb76b4a",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1089,6 +1089,14 @@
       "site": "youngstown",
       "local_id": "wqs-temperature",
       "title": "Ohio Water Quality Standards — numeric temperature criteria (OAC 3745-1)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:youngstown:youngstown-valor-logan",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "youngstown-valor-logan",
+      "title": "Youngstown — Valor Energy 1911 Logan Ave (parcel + zoning record; SEC filings)",
       "feed": "catalog"
     },
     {
