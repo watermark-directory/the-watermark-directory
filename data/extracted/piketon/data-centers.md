@@ -11,7 +11,8 @@ here is fabricated; every figure is cited or marked `[open]`.
 **The finding has moved from a designation to instruments.** On 2026-11-02 the only government
 record read was a FAST-41 press release. As of 2026-12-17 the record holds:
 
-- an OPSB certificate case for 1.77 GW of gas generation (26-746-EL-BGN);
+- an OPSB certificate case for 1.77 GW of gas generation (26-746-EL-BGN), docket indexed, evidentiary
+  hearing 2027-01-06, and a second-plant case at pre-application (26-1070-EL-BGN);
 - a DOE lease and a DOE categorical exclusion for a ~189-acre federal parcel;
 - a PJM-planned 800 MW customer load near Piketon;
 - an AEP 765-kV OPSB docket (26-0426-EL-BTX);
@@ -130,17 +131,33 @@ would double-count wherever the parcels overlap `[inference]`. The total control
   - **1.77 GW** natural-gas, **behind-the-meter** to a nearby data center;
   - ~776 ac adjacent to the DOE site, five miles south of the Village of Piketon;
   - OPSB states it has no authority over the data center itself.
-- **Hearings** `[verified]`:
-  - the local public hearing was 2026-12-10, at Piketon High School;
-  - the evidentiary hearing is **printed "Jan. 6, 2026"**, a date before the bulletin was issued.
-    It is almost certainly 2027 `[inference]`. Confirm on the docket.
+- **The docket** (DIS, read 2026-12-17) — the full record is
+  `data/extracted/grid/piketon/opsb-26-0746-el-bgn.docket.yaml`. It is `[verified]` for what DIS
+  lists; **no filing's contents have been read**, because DIS puts every document behind a
+  reCAPTCHA. It shows:
+  - the case opened 2026-07-08; the application was filed 2026-08-31 and made effective
+    2026-10-15; **103 filings** so far;
+  - the **evidentiary hearing is 2027-01-06**, at the PUCO in Columbus, per DIS's summary of the
+    2026-10-22 ALJ entry. The bulletin's printed "Jan. 6, 2026" was a typo;
+  - the rest of the schedule: the Staff Report (60 pp.) was filed 2026-12-04; 13 applicant
+    witnesses filed testimony 2026-12-16; intervenor and Staff testimony is due 12-23; a prehearing
+    conference is set for 12-29; any stipulation is due 12-30;
+  - the local public hearing was held 2026-12-10 at Piketon High School, and its 145-page
+    transcript is on the docket;
+  - **Pike County noticed intervention** (2026-09-23). The Ohio Environmental Council, the City of
+    Athens, a ~28-person landowner group (Rudolph Legal) and two pro se petitioners also sought
+    intervention. Which petitions were granted is `[open]`;
+  - **four filings are sealed**: the application narrative (121 pp.), the economic impact report,
+    a waiver motion, and a third-party system impact study.
 - **The 9.2 GW total vs. the 1.77 GW case.** The March announcement put generation at ~9.2 GW of
   gas `[reference]`. Only 1.77 GW is in an OPSB case that has been read.
-- **A "PORTS Energy Center II"** of up to 5,000 MW, as case **26-1070-EL-BGN**, appears only in an
-  advocacy slide deck `[reference]`. The deck is "PORTS Testimony and Commenting Workshop",
-  published by SaveOhioParks and BEN (Dec. 2026; file name dated 12-8-26). The claim is on slides 9
-  and 25; slide 26 says Center II's hearing is not yet scheduled. Both groups oppose the
-  certificate. **Whether the case exists is `[open]`** until the OPSB docket is read.
+- **A second plant is on the docket: OPSB 26-1070-EL-BGN, "PORTS-Pike Energy Center II"**
+  `[verified]`. Same applicant, Portsmouth Gas DevCo; opened 2026-10-15. It is still at the
+  pre-application stage: two pre-application letters and one compliance notice, with no application
+  filed. **Its size is not on the docket.** The "up to 5,000 MW" figure comes only from an advocacy
+  deck, "PORTS Testimony and Commenting Workshop" (SaveOhioParks / BEN, Dec. 2026, slides 9 and 25)
+  `[reference]`; both groups oppose the certificate. The pre-application letter is what would
+  settle the size.
 - The same deck gives Center I as 1,700 MW. OPSB's bulletin gives a 1,770 MW maximum; use OPSB's
   figure.
 - **Air PTI for the gas plants:** none found `[open]`. The S-1 says the air and wastewater permits
@@ -194,6 +211,11 @@ unnamed data center on the PORTS site that "has committed to funding" the work.
     River);
   - an Isolated Wetland Permit Level 1, an antidegradation analysis (2026-05-27), and ecological
     surveys of the "Woodburn Heights Parcels".
+- **The gas plant's water is documented, unread.** The OPSB application carries an **Exhibit K
+  Hydrology Report** (37 pp.) and an **Exhibit I Preliminary Stormwater Management Plan**
+  (3 pp.), both filed 2026-08-31 `[verified]` as filings on the docket. These are the first
+  water-specific instruments found for any part of the project. Their contents are `[open]` until
+  they are downloaded and read.
 - **Withdrawal / consumption / source:** `[open]`. The only statements are OpenAI's (2026-08-17),
   that the project will use DOE's existing onsite water system and report usage once the design is
   final, and the county fact sheet's "closed-loop cooling". Both are `[reference]`.
@@ -228,8 +250,11 @@ Piketon 03237020 and Scioto at Higby 03234500.
 
 ## Instruments to pull (priority order)
 
-1. **OPSB 26-746-EL-BGN docket.** The application, the staff report and the confirmed evidentiary
-   hearing date. Also check whether **26-1070-EL-BGN** exists.
+1. **OPSB 26-746-EL-BGN filings.** The docket is indexed. The filings themselves need a hand
+   download from DIS, which puts each one behind a reCAPTCHA. The docket record's
+   `capture_priority` lists them in order: the application narrative, the Staff Report, the
+   Exhibit K hydrology report, the site plan, the two ALJ entries, and the 26-1070 pre-application
+   letter.
 2. **The FAST-41 dashboard and initiation notice.** The permit list and schedule (still 403).
 3. **Ohio EPA eDocs: 401 application 556681545** and its attachments, especially the antidegradation
    analysis. Capturing it from the agency is what would make §4 `[verified]`.
@@ -253,6 +278,10 @@ Piketon 03237020 and Scioto at Higby 03234500.
   — Ex. 10.46, Building 1 lease, 2026-08-17 `[verified]`.
 - <https://www.energy.gov/nepa/articles/cx-270956-environmental-site-assessment-esa-batch-1-leased-property-portsmouth>
   — DOE CX-270956, 2026-04-29 `[verified]`.
+- <https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=26-0746-EL-BGN> and
+  <https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=26-1070-EL-BGN> — PUCO DIS case records and
+  filing indexes, read 2026-12-17 `[verified]`; recorded in
+  `data/extracted/grid/piketon/opsb-26-0746-el-bgn.docket.yaml`.
 - <https://content.govdelivery.com/accounts/OHPUC/bulletins/4301f41> — OPSB bulletin, 26-746-EL-BGN,
   2026-10-22 `[verified]`.
 - <https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260407/20260407-item-04---aep-supplemental-projects.pdf>
