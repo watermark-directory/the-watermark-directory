@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "6fe52ad1834b16eb8ffe9229541d1c0ed652ca22894b14fb5b89044ee9ebdd3d",
-      "size_bytes": 4687,
+      "sha256": "74422457780eb4b05bb9a078f00cf00caa97b34e638372db46335e9dd6e346d3",
+      "size_bytes": 9834,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "6fe52ad1834b16eb8ffe9229541d1c0ed652ca22894b14fb5b89044ee9ebdd3d",
-      "size_bytes": 4687,
+      "sha256": "74422457780eb4b05bb9a078f00cf00caa97b34e638372db46335e9dd6e346d3",
+      "size_bytes": 9834,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -997,11 +997,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "7d54d04536ed790168784646e0600137cb3c8e2eea1e2400312c664c36b367a9",
+      "size_bytes": 34828,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1104,11 +1104,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3",
+      "size_bytes": 5381,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1218,11 +1218,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "00b652ccd4a2143eed4d257e2f4d81ec84cce6756848f6be0ab69a97f3ded94d",
+      "size_bytes": 3584,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1800,11 +1800,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "3f1e5ff26d3b14c8218a7a3a17534579413a712acf305dc810bdcbad059b9759",
+      "size_bytes": 833,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1856,11 +1856,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "63921a99824666b639aa6843a64e9db1362d23925b5b51ed44f9c4677d7533c1",
+      "size_bytes": 2638,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3014,11 +3014,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "444d383b18bd437e1ef6e8449aa26ad7574da7aa4b93bee4cd5634a7ac4e90f8",
+      "size_bytes": 158622,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3031,6 +3031,57 @@
       "confidence": "medium",
       "note": "watermark rsei",
       "verified": true
+    }
+  },
+  {
+    "id": "subdivisions-youngstown",
+    "title": "Mahoning County Political-Subdivision Meeting-Records Registry (Youngstown)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard youngstown` (2026-12-17). No Mahoning County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site youngstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:youngstown",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "mahoning-county",
+      "youngstown",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/youngstown/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "f0e85402536796211383a5945c5c5c22d4d1cd4a12501aeee43809771afb484b",
+      "size_bytes": 1217,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard youngstown` (2026-12-17). No Mahoning County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site youngstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {

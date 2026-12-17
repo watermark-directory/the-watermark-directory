@@ -9,10 +9,9 @@ serving_utility:
       service arrangement for any proposed data center.'
     confidence: high
   holding_company:
-    value: Ohio Edison Co
+    value: FirstEnergy Corp
     source: reference
-    citation: Ohio Edison Co parent/holding company — identified from the EIA-861
-      record
+    citation: Ohio Edison is an Ohio operating company of FirstEnergy Corp
     confidence: high
   balancing_authority:
     value: PJM Interconnection

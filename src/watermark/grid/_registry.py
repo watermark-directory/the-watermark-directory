@@ -35,7 +35,8 @@ class UtilityIdentity(NamedTuple):
 
 
 # Lima/Findlay/Van Wert = Ohio Power (#14006); Fort Wayne = Indiana Michigan Power (#9324);
-# Toledo = Toledo Edison (#18997, the first non-AEP utility — PJM's ATSI zone); the Miami-basin
+# Toledo = Toledo Edison (#18997, the first non-AEP utility — PJM's ATSI zone); Mansfield/Sandusky/
+# Shalersville/Youngstown = Ohio Edison (#13998, FirstEnergy, also ATSI); the Miami-basin
 # sites (WPAFB/Xenia/Troy-Piqua/Sidney/Greenville/Wilmington) = Dayton P&L / AES Ohio (#4922,
 # PJM's DAY zone); Bryan = a municipal system (#2439) — an AMP member, not a FERC Form-1 filer.
 SERVING_UTILITIES: dict[int, UtilityIdentity] = {
@@ -70,6 +71,21 @@ SERVING_UTILITIES: dict[int, UtilityIdentity] = {
         ),
         rto_citation=(
             "PJM is the FERC-jurisdictional wholesale-market RTO for Toledo Edison (ATSI zone)"
+        ),
+    ),
+    13998: UtilityIdentity(
+        # FirstEnergy's other Ohio IOU (Mansfield, Sandusky, Shalersville, Youngstown) — same
+        # holding company and ATSI zone as Toledo Edison (#18997), a separate operating company.
+        short="FirstEnergy (Ohio Edison)",
+        operating_company="Ohio Edison Company",
+        files_form1=True,
+        holding_company="FirstEnergy Corp",
+        holding_citation="Ohio Edison is an Ohio operating company of FirstEnergy Corp",
+        ba_citation=(
+            "Ohio Edison's ATSI (FirstEnergy) transmission zone is within the PJM RTO footprint"
+        ),
+        rto_citation=(
+            "PJM is the FERC-jurisdictional wholesale-market RTO for Ohio Edison (ATSI zone)"
         ),
     ),
     2439: UtilityIdentity(
