@@ -25,6 +25,8 @@ tags:
 notes: >-
   2026-11-02 network sweep opened the register; 2026-12-17 refresh added the OPSB gas case
   (26-746-EL-BGN), the DOE lease + CX-270956, PJM need AEP-2026-OH004, the AEP 765-kV dockets, the
-  SB Energy S-1/A3 leases and the Ohio EPA 401 application. Nothing here is in the corpus yet.
+  SB Energy S-1/A3 leases and the Ohio EPA 401 application; a later 2026-12-17 pass indexed the
+  OPSB docket (see piketon-grid), fixing the evidentiary hearing at 2027-01-06 and confirming
+  26-1070-EL-BGN. Nothing here is in the corpus yet.
   Press and party self-reports are [reference]; [verified] only for instruments read — see the
   register's Sources and "Instruments to pull".

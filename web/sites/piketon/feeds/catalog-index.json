@@ -1,7 +1,7 @@
 {
   "site": "piketon",
-  "catalog_version": "549356c70f34bc4fe616b06cdb4ae3a9c8d47f2dac700de4838ebc389c655997",
-  "contract_version": "2.10.0",
+  "catalog_version": "576cc61c15c9bf50e9e5845d62007c31b26e5f6ca9562f28259940b94fea01b1",
+  "contract_version": "2.9.0",
   "atoms": [
     {
       "handle": "concept:piketon:7q10",
@@ -1020,6 +1020,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:piketon:piketon-grid",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "piketon-grid",
+      "title": "Piketon — Grid Posture (OPSB 26-0746-EL-BGN PORTS Energy Center docket and its 26-1070-EL-BGN sibling)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:piketon:pjm",
       "kind": "dataset",
       "site": "piketon",
@@ -1138,6 +1146,14 @@
       "local_id": "npdes:0PB00031",
       "title": "Piketon Wastewater Treatment Works",
       "feed": "entities"
+    },
+    {
+      "handle": "record:piketon:grid/piketon/opsb-26-0746-el-bgn.docket.yaml",
+      "kind": "record",
+      "site": "piketon",
+      "local_id": "grid/piketon/opsb-26-0746-el-bgn.docket.yaml",
+      "title": "OPSB certificate case for the PORTS Energy Center — the behind-the-meter gas generation for the SB Energy \"PORTS Technology Campus\" at the DOE Portsmouth site — and its second-plant sibling",
+      "feed": "records"
     },
     {
       "handle": "record:piketon:oepa/piketon/0PB00031.npdes.yaml",

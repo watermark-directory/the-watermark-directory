@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-17T19:17:06.020978+00:00'
+reconciled_at: '2026-12-17T18:52:07.227758+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -361,8 +361,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: cfa2abbc60dee9f5f5be6044b226cf95986091e42ac38ca41e6f6d43193147e8
-    size_bytes: 671614
+    sha256: 9482f403518a81debda338cc14962716572bda528545fe364c6f0b4831b0b73a
+    size_bytes: 673875
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -532,8 +532,8 @@ entries:
         stale: false
       piketon:
         exists: true
-        sha256: 6a0f5508d92ed1b88afec7d1ecab06ff90e35cdfbb13cdde3e90fda0372ee8ff
-        size_bytes: 16810
+        sha256: 1051e6c470d3b1be1d1315e915c0ee1cecb76376114db531dc06c4a9a5e2dcf7
+        size_bytes: 19071
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -820,8 +820,8 @@ entries:
     site_scope: site:ottawa
   data-centers-piketon:
     exists: true
-    sha256: 6a0f5508d92ed1b88afec7d1ecab06ff90e35cdfbb13cdde3e90fda0372ee8ff
-    size_bytes: 16810
+    sha256: 1051e6c470d3b1be1d1315e915c0ee1cecb76376114db531dc06c4a9a5e2dcf7
+    size_bytes: 19071
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1140,8 +1140,8 @@ entries:
     site_scope: basin:wabash
   economics-baseline:
     exists: true
-    sha256: 73f5f8c65f0d89bc1ba0e1b4fc9ff9150915400a43582bcc00d3fabcc05836b8
-    size_bytes: 860206
+    sha256: 53f2c67f3d5df7058007a90404a27664990db21b3216f4421ddc644bf635dcfa
+    size_bytes: 626495
     lfs_materialized: true
     file_count: 27
     missing: []
@@ -1151,216 +1151,216 @@ entries:
     sites:
       ashville:
         exists: true
-        sha256: cbc020c4fcea643b7ab0d56463dd0f0bc1563baf15ba6552a4bef233ad8bc96a
-        size_bytes: 30570
+        sha256: 3e5fe2b4b0cb957927d945ce78882bb6edeeb351050ce9383e29c793ed9920e3
+        size_bytes: 31582
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       bowling-green:
         exists: true
-        sha256: d85d74183ed1d11421aafe5278047bf261b14e505d81438677a3323e9302e5f6
-        size_bytes: 34794
+        sha256: 476dba2986620904ab65d1628e031fe28d84c6c73fa25195f2c0adcbc095be8e
+        size_bytes: 34200
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       bryan:
         exists: true
-        sha256: 0177f5d5c5348364fec4ccc3203333ff9655e2d222a5594f2e53c89d411af71d
-        size_bytes: 30556
+        sha256: c9822cf1c64dd2adc6546a7ebd3bd7059587b0b2825619de7a277987fe80a4c1
+        size_bytes: 18821
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       canton:
         exists: true
-        sha256: 0d78cf9aae4199327089fb70f2923489fc9699fcb262f5f7b3345ea1112bfbf9
-        size_bytes: 34828
+        sha256: 6103d22055a904410c3b64beb88566a3a09543942e325a79389c1c130297750b
+        size_bytes: 34322
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       columbus:
         exists: true
-        sha256: 57b0f67cbbf747855706623622d67ef9ebe665ee0b8eea8c027ae346c064fca0
-        size_bytes: 34904
+        sha256: e3c149eaf5f964da760a7023ab0ea606c4d74497f350fa8c8dd5a7bf81ebe3d6
+        size_bytes: 18930
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       defiance:
         exists: true
-        sha256: a29337d1170bc2d212b2826063a4fbb30c056fe1850d1d71880a20b8eb453d30
-        size_bytes: 31334
+        sha256: 9bca89bf8c50910ac81a03f01d0fc3c1e77a999c64370b671b5357745b7b00f9
+        size_bytes: 18831
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       findlay:
         exists: true
-        sha256: 655e498cb286dc424ca843198bbe9fb991e64682d1892cf373b566bee20d1e25
-        size_bytes: 33277
+        sha256: 754d94bc8eb15b6b4f828a0710d1be6121bbe90a2bd7e199ae22069e1894bdf0
+        size_bytes: 18853
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       fort-wayne:
         exists: true
-        sha256: 488bb12f75f011114590274b2ab398acb3543b1b171b08d1f30a738782c63a62
-        size_bytes: 34471
+        sha256: 15fa25e5d1bd9a02def1ffbc00cfa190f1367775aa09c8a50993cf3cea5ba177
+        size_bytes: 18260
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       greenville:
         exists: true
-        sha256: c7df0e9117b5829771456ff9e0ac1caf386d480599d5c03356f3ba711834d7fa
-        size_bytes: 30552
+        sha256: 461c406911d6a87138bd5778143d64d9b3a7d8b829d15fd7109c8cab9cb1c58e
+        size_bytes: 18810
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       hamilton-middletown:
         exists: true
-        sha256: 8368803937f93346d0eb48218c23cd81f87df6d27923c32abdddeef299dfc3a9
-        size_bytes: 33311
+        sha256: 563c77f6b3ff0a618d348ad3ff2cf8c02a2ba951ee79cd74e76ac0731aa35d47
+        size_bytes: 18873
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       lima:
         exists: true
-        sha256: aede24af6a21331967392cfda006dba9ecb01e4768b7fc3794a954b70195b01f
-        size_bytes: 31743
+        sha256: 62b437ae75140c34a80aac0b8f76738059dea3a3d774cc4d152b14e4938b3207
+        size_bytes: 28195
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       mansfield:
         exists: true
-        sha256: d709e81343a2597aefe5652d934bb5c55c286f9d81f77181bf2b90866d5c9520
-        size_bytes: 33289
+        sha256: afbd83ed5913f214cd9ec321641348b360eadf21bdc4043e034bc48ccb980f31
+        size_bytes: 33443
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       new-albany:
         exists: true
-        sha256: 6e4f8b196a2db3e0f5f797cbdfdaa239a2fe9e5b2e95bcd12583023ebbcc2de4
-        size_bytes: 34818
+        sha256: 780b4472ac6e6a6b6f46c7a75b5aff6d10c03c0de92b2f0bd475e03d30921abb
+        size_bytes: 18866
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       ottawa:
         exists: true
-        sha256: 28ab350a73ab44c5eefa661ab974da231c20c275cb4d171846f17f3a3e6a08db
-        size_bytes: 29778
+        sha256: da25892cfdfd09a14564bfeeee3ad3912b2b56476e3fece4d766a0206f737728
+        size_bytes: 18177
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       piketon:
         exists: true
-        sha256: 792326dac0d42707e27101c0dceb82ffcd1651cfdba010dc0752b202b59cd85c
-        size_bytes: 27096
+        sha256: fc24cc1134cd390daa0b2a3a24cb2c1b419b150f4cedd8fe87a637d598c489dd
+        size_bytes: 30330
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       shalersville:
         exists: true
-        sha256: a423d12fdedf8ef5e4c8df718fc6c8e9c2ab88dd826b87c0784d772826b64d8b
-        size_bytes: 33285
+        sha256: 05d2b0d6bdd53f98a02a90c3e66a462f4018d64020745d3b44f4e4fde784e1e9
+        size_bytes: 33527
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       sidney:
         exists: true
-        sha256: 14b6fcdff8f8f1171131e98d11a5eac0200e13aed312f461d30965be431a311c
-        size_bytes: 29377
+        sha256: 31ec3e072b6e00d9fc3364ec7f9d1b04c9ae4fcb6c9f505595f2c49badeafe67
+        size_bytes: 17514
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       springfield:
         exists: true
-        sha256: d32428f3234503957bfddbcc2347ffca1802ac3227427f81e5e1e80b506dbf77
-        size_bytes: 33263
+        sha256: 4c610b4acdcfe15a28e36caff149178c8e98883ce6381f6a608fbca3e4d9f994
+        size_bytes: 18842
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       toledo:
         exists: true
-        sha256: b262ff4233419fa2404cd2acabae05b2c1996697aece99e1ea122dcb92ab7ab9
-        size_bytes: 34846
+        sha256: 6aa877e00d864294ec11b8b9d73edc219c1f234304096c97dfcf20bf48b7bd62
+        size_bytes: 18877
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       troy-piqua:
         exists: true
-        sha256: 22f4400c589266adeb2cc8901a84ad4c2428f32fd60defaea9df3a2a879b9fb1
-        size_bytes: 32872
+        sha256: 9c5718210cffecbdcb619604cca3ef9528590a3ffb1d8eb08f835dbf8f896229
+        size_bytes: 18840
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       urbana:
         exists: true
-        sha256: aa0de2115dccf997e7cbfd5eba06df2306014226abfa1a394559c345348d17c6
-        size_bytes: 26745
+        sha256: 43311e288a6cdebb0fdbd265aeb896f9be0d4be1b3692ee2906e0021027054fe
+        size_bytes: 18184
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       van-wert:
         exists: true
-        sha256: d75a5b6f03407b2a951d16595e82c2c0342395903af9a642e27f186476c17d18
-        size_bytes: 29028
+        sha256: 8393aa1515c33c16a0251d15b9b235e8473da9decb804ffb768a74308089b9fb
+        size_bytes: 18190
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       wapakoneta:
         exists: true
-        sha256: ff2f195a14cfeb5c5b7f19ebf6dab7c38dfcc8e099e36daaf22b588a0abd06c1
-        size_bytes: 31350
+        sha256: 60d998abdcb44ac7c724bbc99e2aa01bffd26c4e93ef9d3c1730ee5a89b96433
+        size_bytes: 32340
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       west-union:
         exists: true
-        sha256: a73230e643aee1da8f8b46c02659917369446ad6fcb962ecd6c36f020d0ae8d6
-        size_bytes: 28988
+        sha256: fdf50127c7dda6654e2e61647467c09d40fa2537882048dcff5c6f83b3b49654
+        size_bytes: 17903
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       wilmington:
         exists: true
-        sha256: dcfabf301347fc00429891f78d8e2cd703f9d388c946e5782ecde2793ac34a58
-        size_bytes: 27906
+        sha256: 334afc36d5d61bada87aa7fe9a2fa041a10913ee1fbad6f734221846199c04a2
+        size_bytes: 18830
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       wpafb:
         exists: true
-        sha256: bce936b775387185d83df92760d37970da0ad00ac92f7ddd0925fd974262f051
-        size_bytes: 33942
+        sha256: ed6d1c8db85e85f0ee0acf6f2e068c2b2f28c7d3dce849942702208f467a12a3
+        size_bytes: 34096
         lfs_materialized: true
         file_count: 1
         asof: null
         stale: false
       xenia:
         exists: true
-        sha256: 4049befcf0cb7e3b636912dc9c46780451af544be3c37c3679fe18cb1d66cecb
-        size_bytes: 33283
+        sha256: 922ecdab470052be2b7ea2e4698bb51507419a167ae1017ec93ecd66989eca23
+        size_bytes: 18859
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1377,10 +1377,10 @@ entries:
     site_scope: basin-shared
   eia-consumer-energy:
     exists: true
-    sha256: 0cf4985a250b15deb8c33d5b7d24c4a4e3da865c70ec0271e26b9f9622d57207
-    size_bytes: 69220
+    sha256: 5047a1f0e63da42d0352cde221e32362b8bd737ab847cfcd9e13e1b436b56b66
+    size_bytes: 74601
     lfs_materialized: true
-    file_count: 26
+    file_count: 27
     missing: []
     asof: null
     stale: false
@@ -1494,6 +1494,14 @@ entries:
         exists: true
         sha256: 27e447a04909a5c9c4652a1432cc273efb858ebddc130173d1a490de9fb0a081
         size_bytes: 1232
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      piketon:
+        exists: true
+        sha256: 2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3
+        size_bytes: 5381
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1687,10 +1695,10 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: 085e5bd0bb950dffbffe959ef96b13609c2391213fba879a5a398253f753d809
-    size_bytes: 120738
+    sha256: 013032d4557d1d3507eade98890efea1114d64c3096eeff266d7e489fe73d8da
+    size_bytes: 124484
     lfs_materialized: true
-    file_count: 26
+    file_count: 27
     missing: []
     asof: null
     stale: false
@@ -1804,6 +1812,14 @@ entries:
         exists: true
         sha256: 737c0f4730622e72c014ee1e852b3af15e9c31e35ed23945022a2503e8d82303
         size_bytes: 3493
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      piketon:
+        exists: true
+        sha256: debb98816a520eec90897f579284213004184225d209a3c820eed5fb2755bc32
+        size_bytes: 3746
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3718,6 +3734,16 @@ entries:
     asof: null
     stale: false
     site_scope: lima-legacy
+  piketon-grid:
+    exists: true
+    sha256: f19d07bad3cf9fc6ba467b3f7983b3646cd72e77cf49c79ef0a29390cc3015a9
+    size_bytes: 30513
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:piketon
   pjm:
     exists: true
     sha256: eda546118c035662bd711554ca9f244432d8eaf854f3c7dd2735a48843481707

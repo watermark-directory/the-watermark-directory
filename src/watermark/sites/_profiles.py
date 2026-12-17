@@ -3884,9 +3884,12 @@ _PIKETON = SiteProfile(
     passby_secondary_cfs=0.0,  # [open]
     facilities=(),  # [open] data-center dimension = SB Energy PORTS Technology Campus; pending a pinned facility
     serving_utility_citation=(
-        "AEP Ohio (Ohio Power Co #14006, PJM AEP zone) — the PORTS Technology Campus interconnect is "
-        "AEP Ohio ($4.2B in 765-kV transmission upgrades, SB-Energy-funded); South Central Power "
-        "Company co-op serves the surrounding rural Pike County territory, not the campus. [verified]"
+        "AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PORTS load is AEP's: PJM TEAC need "
+        "AEP-2026-OH004 (2026-04-07) plans an 800 MW customer near Piketon on AEP's new Monza "
+        "345 kV station [verified]; AEP's 765-kV Piketon-area OPSB cases (Baku-Gavin "
+        "26-0426-EL-BTX et al.) are customer-funded per AEP [reference], and the $4.2B total is "
+        "announcement/county-fact-sheet only [reference]. South Central Power Company co-op serves "
+        "the surrounding rural Pike County territory, not the campus [reference]."
     ),
     lmp_usd_mwh=45.81,  # [reference] connector-sourced AEP-zone day-ahead annual mean (same PJM AEP zone as Lima)
     lmp_citation=(
