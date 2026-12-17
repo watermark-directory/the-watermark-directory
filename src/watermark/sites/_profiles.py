@@ -4950,8 +4950,11 @@ _YOUNGSTOWN = SiteProfile(
     nasa_power_lon=-80.6495,  # the watershed point, NOT a facility location
     rsei_fips="39099",  # [verified] Mahoning County, OH
     econ_fips="39099",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=13998,  # [verified] Ohio Edison Co, EIA-861 2024 Sales_Ult_Cust (Investor Owned, BA Code PJM)
     eia_state="OH",
+    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#13998), so pin the BA (Ohio Edison = PJM ATSI) —
+    # [verified] EIA-861 2024 Sales_Ult_Cust BA Code PJM
+    rto_name="PJM Interconnection",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
     floodzone_url="TODO",
@@ -4988,7 +4991,13 @@ _YOUNGSTOWN = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    serving_utility_citation=(
+        "[reference] The Census place centroid falls in Ohio Edison Co (FirstEnergy)'s certified electric "
+        "territory (PUCO Electric_Certified_Territory MapServer layer 2, company id 22, "
+        "firstenergycorp.com/ohio_edison; queried 2026-12-17); EIA-861 2024 utility #13998, BA Code PJM. "
+        "The territory at the WATERSHED POINT, not a confirmed service arrangement for any proposed "
+        "data center."
+    ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Mahoning County, OH",  # [verified] FIPS 39099
