@@ -1,10 +1,10 @@
 {
   "site": "findlay",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-17T18:24:07+00:00",
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T18:57:07+00:00",
   "feed_count": 35,
-  "row_total": 1714,
+  "row_total": 1748,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -237,7 +237,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 98
+      "count": 132
     },
     {
       "name": "open-questions",

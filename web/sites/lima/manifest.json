@@ -1,10 +1,10 @@
 {
   "site": "lima",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-17T18:21:44+00:00",
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T18:58:00+00:00",
   "feed_count": 56,
-  "row_total": 5078,
+  "row_total": 5070,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -405,7 +405,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 167
+      "count": 159
     },
     {
       "name": "open-questions",
