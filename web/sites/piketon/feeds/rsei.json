@@ -1,0 +1,1270 @@
+{
+  "meta": {
+    "subject": "RSEI toxic-release inventory — Pike County, OH",
+    "source": "EPA RSEI Public Data Set v2.3.12 (EPA gaftp Public Release Data)",
+    "version": "v2312",
+    "county_fips": "39131",
+    "facility_count": 10,
+    "scored_facility_count": 4,
+    "join": "elements -> release -> submission -> facility (+ chemical, media)",
+    "caveats": [
+      "Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements` rows. Nothing is estimated by BOSC.",
+      "Score is EPA's modeled, population-weighted Risk-Screening Score (unitless, comparative only — NOT a risk or a concentration). Hazard = pounds x toxicity weight (no exposure/population term).",
+      "A facility with reported pounds but a zero Score released only non-modeled media/chemicals in the modeled years — faithful to the data, not a gap.",
+      "RSEI tracks TRI reporters; small/unpermitted sources and non-TRI chemicals are out of scope by construction."
+    ]
+  },
+  "county_fips": "39131",
+  "county_name": "Pike County, OH",
+  "facilities": [
+    {
+      "facility_id": "45661SDPRT3930U",
+      "facility_number": "4545",
+      "name": "US DOE PORTSMOUTH GASEOUS DIFFUSION PLANT",
+      "parent_name": "US DEPARTMENT OF ENERGY",
+      "federal_facility": true,
+      "latitude": 39.01333,
+      "longitude": -82.99805,
+      "street": "3930 US RT 23 S",
+      "city": "PIKETON",
+      "state": "OH",
+      "fips": "39131",
+      "npdes_permit": null,
+      "naics": "325180",
+      "sic": null,
+      "water_releases": true,
+      "score": 417837.3,
+      "cancer_score": 417174.4,
+      "noncancer_score": 990.0,
+      "hazard": 91185391805.3,
+      "pounds": 2121589.8,
+      "pounds_by_media": {
+        "air": 1418113.2,
+        "water": 433396.0,
+        "offsite": 199198.4,
+        "land": 70882.0
+      },
+      "first_year": 1988,
+      "last_year": 2022,
+      "years": [
+        {
+          "year": 1988,
+          "score": 90920.9,
+          "cancer_score": 90890.8,
+          "noncancer_score": 102.2,
+          "hazard": 22534256758.6,
+          "pounds": 173898.0
+        },
+        {
+          "year": 1989,
+          "score": 116623.0,
+          "cancer_score": 116593.5,
+          "noncancer_score": 121.7,
+          "hazard": 24828305487.2,
+          "pounds": 99662.0
+        },
+        {
+          "year": 1990,
+          "score": 155864.7,
+          "cancer_score": 155856.5,
+          "noncancer_score": 129.8,
+          "hazard": 30298137595.7,
+          "pounds": 56643.0
+        },
+        {
+          "year": 1991,
+          "score": 53840.2,
+          "cancer_score": 53833.6,
+          "noncancer_score": 47.9,
+          "hazard": 9335103436.4,
+          "pounds": 663961.0
+        },
+        {
+          "year": 1992,
+          "score": 4.6,
+          "cancer_score": 0.0,
+          "noncancer_score": 4.6,
+          "hazard": 970079.9,
+          "pounds": 254978.0
+        },
+        {
+          "year": 1993,
+          "score": 4.8,
+          "cancer_score": 0.0,
+          "noncancer_score": 4.8,
+          "hazard": 992121.2,
+          "pounds": 168914.0
+        },
+        {
+          "year": 1994,
+          "score": 2.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 2.0,
+          "hazard": 628295.3,
+          "pounds": 2841.0
+        },
+        {
+          "year": 1995,
+          "score": 0.8,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.7,
+          "hazard": 166420.3,
+          "pounds": 2337.0
+        },
+        {
+          "year": 1997,
+          "score": 0.1,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.1,
+          "hazard": 636.9,
+          "pounds": 188.0
+        },
+        {
+          "year": 1998,
+          "score": 0.2,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.2,
+          "hazard": 683.1,
+          "pounds": 202.0
+        },
+        {
+          "year": 1999,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 5.0,
+          "pounds": 5.0
+        },
+        {
+          "year": 2000,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 24002.0,
+          "pounds": 4.0
+        },
+        {
+          "year": 2001,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 5654780.0,
+          "pounds": 245.9
+        },
+        {
+          "year": 2002,
+          "score": 0.2,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.2,
+          "hazard": 9805808.4,
+          "pounds": 22377.2
+        },
+        {
+          "year": 2003,
+          "score": 0.3,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.3,
+          "hazard": 381528402.3,
+          "pounds": 35356.4
+        },
+        {
+          "year": 2004,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 5868641.6,
+          "pounds": 323.7
+        },
+        {
+          "year": 2005,
+          "score": 0.1,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.1,
+          "hazard": 552431995.3,
+          "pounds": 24966.3
+        },
+        {
+          "year": 2006,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 284220890.5,
+          "pounds": 15200.2
+        },
+        {
+          "year": 2007,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 181486263.2,
+          "pounds": 8241.7
+        },
+        {
+          "year": 2008,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 1044395894.4,
+          "pounds": 46034.5
+        },
+        {
+          "year": 2009,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 78098819.5,
+          "pounds": 3426.6
+        },
+        {
+          "year": 2010,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 592250000.0,
+          "pounds": 25750.0
+        },
+        {
+          "year": 2011,
+          "score": 553.9,
+          "cancer_score": 0.0,
+          "noncancer_score": 553.9,
+          "hazard": 138154323.5,
+          "pounds": 107020.3
+        },
+        {
+          "year": 2012,
+          "score": 2.4,
+          "cancer_score": 0.0,
+          "noncancer_score": 2.4,
+          "hazard": 912409236.0,
+          "pounds": 73455.5
+        },
+        {
+          "year": 2013,
+          "score": 1.6,
+          "cancer_score": 0.0,
+          "noncancer_score": 1.6,
+          "hazard": 158138.0,
+          "pounds": 28163.0
+        },
+        {
+          "year": 2014,
+          "score": 1.9,
+          "cancer_score": 0.0,
+          "noncancer_score": 1.9,
+          "hazard": 38101.0,
+          "pounds": 32770.0
+        },
+        {
+          "year": 2015,
+          "score": 1.5,
+          "cancer_score": 0.0,
+          "noncancer_score": 1.5,
+          "hazard": 28880.0,
+          "pounds": 26050.0
+        },
+        {
+          "year": 2016,
+          "score": 2.6,
+          "cancer_score": 0.0,
+          "noncancer_score": 2.6,
+          "hazard": 103980.0,
+          "pounds": 46300.0
+        },
+        {
+          "year": 2017,
+          "score": 2.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 2.0,
+          "hazard": 22680.0,
+          "pounds": 36000.0
+        },
+        {
+          "year": 2018,
+          "score": 2.5,
+          "cancer_score": 0.0,
+          "noncancer_score": 2.5,
+          "hazard": 35220.0,
+          "pounds": 44030.0
+        },
+        {
+          "year": 2019,
+          "score": 2.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 2.0,
+          "hazard": 30920.0,
+          "pounds": 34134.0
+        },
+        {
+          "year": 2020,
+          "score": 1.7,
+          "cancer_score": 0.0,
+          "noncancer_score": 1.7,
+          "hazard": 30650.0,
+          "pounds": 30047.0
+        },
+        {
+          "year": 2021,
+          "score": 1.6,
+          "cancer_score": 0.0,
+          "noncancer_score": 1.6,
+          "hazard": 27982.5,
+          "pounds": 28041.4
+        },
+        {
+          "year": 2022,
+          "score": 1.7,
+          "cancer_score": 0.0,
+          "noncancer_score": 1.7,
+          "hazard": 24677.5,
+          "pounds": 30023.1
+        }
+      ],
+      "top_chemicals": [
+        {
+          "chemical": "Chromium compounds (except for chromite ore mined in the Transvaal Region of South Africa and the unreacted ore component of the chromite ore processing residue (COPR).  COPR is the solid waste remaining after aqueous extraction of oxidized chromite ore that has been combined with soda ash and kiln roasted at approximately 2,000 F.)",
+          "cas": "N090",
+          "toxicity_category": "Carcinogen",
+          "score": 417174.4,
+          "pounds": 33643.0
+        },
+        {
+          "chemical": "Sulfuric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms of any particle size)",
+          "cas": "7664-93-9",
+          "toxicity_category": "Non-carcinogen",
+          "score": 525.8,
+          "pounds": 39497.0
+        },
+        {
+          "chemical": "Hydrogen fluoride (Hydrofluoric acid)",
+          "cas": "7664-39-3",
+          "toxicity_category": "Non-carcinogen",
+          "score": 54.9,
+          "pounds": 60387.5
+        },
+        {
+          "chemical": "Hydrochloric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms of any particle size)",
+          "cas": "7647-01-0",
+          "toxicity_category": "Non-carcinogen",
+          "score": 25.5,
+          "pounds": 35000.0
+        },
+        {
+          "chemical": "Chlorine",
+          "cas": "7782-50-5",
+          "toxicity_category": "Non-carcinogen",
+          "score": 22.4,
+          "pounds": 768.0
+        },
+        {
+          "chemical": "Nitrate compounds (water dissociable; reportable only when in aqueous solution)",
+          "cas": "N511",
+          "toxicity_category": "Non-carcinogen",
+          "score": 22.3,
+          "pounds": 407989.0
+        },
+        {
+          "chemical": "Zinc compounds",
+          "cas": "N982",
+          "toxicity_category": "Non-carcinogen",
+          "score": 3.1,
+          "pounds": 2848.0
+        },
+        {
+          "chemical": "Nitric acid",
+          "cas": "7697-37-2",
+          "toxicity_category": "Non-carcinogen",
+          "score": 2.9,
+          "pounds": 3339.0
+        }
+      ],
+      "top_water_chemicals": [
+        {
+          "chemical": "Nitrate compounds (water dissociable; reportable only when in aqueous solution)",
+          "cas": "N511",
+          "water_pounds": 395944.0,
+          "reporting_years": 20
+        },
+        {
+          "chemical": "Ethylene glycol",
+          "cas": "107-21-1",
+          "water_pounds": 25161.0,
+          "reporting_years": 4
+        },
+        {
+          "chemical": "Sulfuric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms of any particle size)",
+          "cas": "7664-93-9",
+          "water_pounds": 5300.0,
+          "reporting_years": 2
+        },
+        {
+          "chemical": "Chromium compounds (except for chromite ore mined in the Transvaal Region of South Africa and the unreacted ore component of the chromite ore processing residue (COPR).  COPR is the solid waste remaining after aqueous extraction of oxidized chromite ore that has been combined with soda ash and kiln roasted at approximately 2,000 F.)",
+          "cas": "N090",
+          "water_pounds": 3527.0,
+          "reporting_years": 4
+        },
+        {
+          "chemical": "Zinc compounds",
+          "cas": "N982",
+          "water_pounds": 2272.0,
+          "reporting_years": 6
+        },
+        {
+          "chemical": "Chlorine",
+          "cas": "7782-50-5",
+          "water_pounds": 569.0,
+          "reporting_years": 4
+        },
+        {
+          "chemical": "Sodium nitrite",
+          "cas": "7632-00-0",
+          "water_pounds": 500.0,
+          "reporting_years": 2
+        },
+        {
+          "chemical": "Methanol",
+          "cas": "67-56-1",
+          "water_pounds": 122.0,
+          "reporting_years": 2
+        },
+        {
+          "chemical": "1,1,1-Trichloroethane",
+          "cas": "71-55-6",
+          "water_pounds": 1.0,
+          "reporting_years": 1
+        }
+      ]
+    },
+    {
+      "facility_id": "45690DWPCR423HO",
+      "facility_number": "25566",
+      "name": "MASCO RETAIL CABINET GROUP LLC",
+      "parent_name": "MASCO CORP",
+      "federal_facility": false,
+      "latitude": 39.114922,
+      "longitude": -82.986637,
+      "street": "423 HOPEWELL RD",
+      "city": "WAVERLY",
+      "state": "OH",
+      "fips": "39131",
+      "npdes_permit": null,
+      "naics": "337110",
+      "sic": null,
+      "water_releases": false,
+      "score": 157575.1,
+      "cancer_score": 157329.7,
+      "noncancer_score": 1475.9,
+      "hazard": 92810442367.1,
+      "pounds": 4205349.2,
+      "pounds_by_media": {
+        "offsite": 3644795.6,
+        "air": 560553.6
+      },
+      "first_year": 1989,
+      "last_year": 2010,
+      "years": [
+        {
+          "year": 1989,
+          "score": 1.4,
+          "cancer_score": 0.0,
+          "noncancer_score": 1.4,
+          "hazard": 44800.0,
+          "pounds": 1280.0
+        },
+        {
+          "year": 1990,
+          "score": 6.3,
+          "cancer_score": 0.0,
+          "noncancer_score": 6.3,
+          "hazard": 202987.0,
+          "pounds": 30294.0
+        },
+        {
+          "year": 1991,
+          "score": 5.8,
+          "cancer_score": 0.0,
+          "noncancer_score": 5.8,
+          "hazard": 195940.2,
+          "pounds": 10153.0
+        },
+        {
+          "year": 1992,
+          "score": 5.4,
+          "cancer_score": 0.0,
+          "noncancer_score": 5.4,
+          "hazard": 183882.2,
+          "pounds": 9711.0
+        },
+        {
+          "year": 1993,
+          "score": 31540.5,
+          "cancer_score": 31536.8,
+          "noncancer_score": 250.5,
+          "hazard": 1014762081.6,
+          "pounds": 80124.0
+        },
+        {
+          "year": 1994,
+          "score": 23253.1,
+          "cancer_score": 23251.2,
+          "noncancer_score": 183.9,
+          "hazard": 2635198268.9,
+          "pounds": 108434.0
+        },
+        {
+          "year": 1995,
+          "score": 10706.0,
+          "cancer_score": 10689.6,
+          "noncancer_score": 99.8,
+          "hazard": 315046564.0,
+          "pounds": 147260.0
+        },
+        {
+          "year": 1996,
+          "score": 12351.4,
+          "cancer_score": 12347.2,
+          "noncancer_score": 100.8,
+          "hazard": 322844121.0,
+          "pounds": 45080.0
+        },
+        {
+          "year": 1997,
+          "score": 5289.3,
+          "cancer_score": 5284.6,
+          "noncancer_score": 46.1,
+          "hazard": 149519082.0,
+          "pounds": 86935.0
+        },
+        {
+          "year": 1998,
+          "score": 2107.6,
+          "cancer_score": 2103.8,
+          "noncancer_score": 20.2,
+          "hazard": 24900501184.0,
+          "pounds": 656695.0
+        },
+        {
+          "year": 1999,
+          "score": 581.0,
+          "cancer_score": 576.1,
+          "noncancer_score": 9.3,
+          "hazard": 5862791863.0,
+          "pounds": 252490.0
+        },
+        {
+          "year": 2000,
+          "score": 6065.8,
+          "cancer_score": 6053.0,
+          "noncancer_score": 60.2,
+          "hazard": 9756023982.6,
+          "pounds": 339474.0
+        },
+        {
+          "year": 2001,
+          "score": 4275.5,
+          "cancer_score": 4209.1,
+          "noncancer_score": 99.3,
+          "hazard": 7927804969.0,
+          "pounds": 578407.3
+        },
+        {
+          "year": 2002,
+          "score": 4497.6,
+          "cancer_score": 4457.1,
+          "noncancer_score": 75.3,
+          "hazard": 8838411643.0,
+          "pounds": 384277.8
+        },
+        {
+          "year": 2003,
+          "score": 3388.5,
+          "cancer_score": 3384.1,
+          "noncancer_score": 30.9,
+          "hazard": 7395496488.9,
+          "pounds": 340957.3
+        },
+        {
+          "year": 2004,
+          "score": 19755.8,
+          "cancer_score": 19746.3,
+          "noncancer_score": 164.0,
+          "hazard": 8127594159.8,
+          "pounds": 355858.0
+        },
+        {
+          "year": 2005,
+          "score": 7422.1,
+          "cancer_score": 7414.5,
+          "noncancer_score": 65.6,
+          "hazard": 7038614413.5,
+          "pounds": 305784.0
+        },
+        {
+          "year": 2006,
+          "score": 16659.9,
+          "cancer_score": 16650.7,
+          "noncancer_score": 139.4,
+          "hazard": 4910910572.7,
+          "pounds": 168555.0
+        },
+        {
+          "year": 2007,
+          "score": 9608.2,
+          "cancer_score": 9598.4,
+          "noncancer_score": 84.9,
+          "hazard": 3583461510.1,
+          "pounds": 136686.0
+        },
+        {
+          "year": 2008,
+          "score": 23.1,
+          "cancer_score": 12.8,
+          "noncancer_score": 10.3,
+          "hazard": 14504894.7,
+          "pounds": 74958.4
+        },
+        {
+          "year": 2009,
+          "score": 14.2,
+          "cancer_score": 7.0,
+          "noncancer_score": 7.2,
+          "hazard": 7544379.3,
+          "pounds": 50011.0
+        },
+        {
+          "year": 2010,
+          "score": 16.6,
+          "cancer_score": 7.4,
+          "noncancer_score": 9.3,
+          "hazard": 8784579.6,
+          "pounds": 41924.4
+        }
+      ],
+      "top_chemicals": [
+        {
+          "chemical": "Formaldehyde",
+          "cas": "50-00-0",
+          "toxicity_category": "Mixed",
+          "score": 157111.6,
+          "pounds": 2011824.0
+        },
+        {
+          "chemical": "Ethylbenzene",
+          "cas": "100-41-4",
+          "toxicity_category": "Carcinogen",
+          "score": 218.1,
+          "pounds": 167773.0
+        },
+        {
+          "chemical": "Certain glycol ethers",
+          "cas": "N230",
+          "toxicity_category": "Non-carcinogen",
+          "score": 125.4,
+          "pounds": 235292.0
+        },
+        {
+          "chemical": "Xylene (mixed isomers)",
+          "cas": "1330-20-7",
+          "toxicity_category": "Non-carcinogen",
+          "score": 74.4,
+          "pounds": 868525.0
+        },
+        {
+          "chemical": "Lead",
+          "cas": "7439-92-1",
+          "toxicity_category": "Non-carcinogen",
+          "score": 37.2,
+          "pounds": 961.5
+        },
+        {
+          "chemical": "Lead compounds",
+          "cas": "N420",
+          "toxicity_category": "Non-carcinogen",
+          "score": 4.1,
+          "pounds": 614.4
+        },
+        {
+          "chemical": "Toluene",
+          "cas": "108-88-3",
+          "toxicity_category": "Non-carcinogen",
+          "score": 1.6,
+          "pounds": 547571.0
+        },
+        {
+          "chemical": "1,2,4-Trimethylbenzene",
+          "cas": "95-63-6",
+          "toxicity_category": "Non-carcinogen",
+          "score": 1.4,
+          "pounds": 20025.0
+        }
+      ],
+      "top_water_chemicals": []
+    },
+    {
+      "facility_id": "45690BRWNC611W2",
+      "facility_number": "34901",
+      "name": "BROWN COMPANY OF WAVERLY LLC",
+      "parent_name": "BHM TECHNOLOGIES CORP",
+      "federal_facility": false,
+      "latitude": 39.11782,
+      "longitude": -82.98796,
+      "street": "611 W 2ND ST",
+      "city": "WAVERLY",
+      "state": "OH",
+      "fips": "39131",
+      "npdes_permit": null,
+      "naics": "332999",
+      "sic": null,
+      "water_releases": false,
+      "score": 109456.2,
+      "cancer_score": 109067.0,
+      "noncancer_score": 4963.1,
+      "hazard": 247714951500.0,
+      "pounds": 1202638.5,
+      "pounds_by_media": {
+        "offsite": 1200883.8,
+        "air": 1754.7
+      },
+      "first_year": 2002,
+      "last_year": 2008,
+      "years": [
+        {
+          "year": 2002,
+          "score": 11885.8,
+          "cancer_score": 11843.5,
+          "noncancer_score": 539.0,
+          "hazard": 38271591600.0,
+          "pounds": 165881.6
+        },
+        {
+          "year": 2003,
+          "score": 12083.0,
+          "cancer_score": 12040.0,
+          "noncancer_score": 547.9,
+          "hazard": 39206160600.0,
+          "pounds": 169932.2
+        },
+        {
+          "year": 2004,
+          "score": 12598.1,
+          "cancer_score": 12553.3,
+          "noncancer_score": 571.3,
+          "hazard": 41213583000.0,
+          "pounds": 178632.9
+        },
+        {
+          "year": 2005,
+          "score": 15320.5,
+          "cancer_score": 15266.0,
+          "noncancer_score": 694.7,
+          "hazard": 7295113200.0,
+          "pounds": 172610.5
+        },
+        {
+          "year": 2006,
+          "score": 12407.7,
+          "cancer_score": 12363.5,
+          "noncancer_score": 562.7,
+          "hazard": 41277404400.0,
+          "pounds": 178910.0
+        },
+        {
+          "year": 2007,
+          "score": 11517.1,
+          "cancer_score": 11476.1,
+          "noncancer_score": 522.2,
+          "hazard": 40460193000.0,
+          "pounds": 168451.8
+        },
+        {
+          "year": 2008,
+          "score": 33644.0,
+          "cancer_score": 33524.6,
+          "noncancer_score": 1525.3,
+          "hazard": 39990905700.0,
+          "pounds": 168219.5
+        }
+      ],
+      "top_chemicals": [
+        {
+          "chemical": "Nickel",
+          "cas": "7440-02-0",
+          "toxicity_category": "Mixed",
+          "score": 109067.0,
+          "pounds": 254121.2
+        },
+        {
+          "chemical": "Manganese",
+          "cas": "7439-96-5",
+          "toxicity_category": "Non-carcinogen",
+          "score": 389.3,
+          "pounds": 948517.3
+        }
+      ],
+      "top_water_chemicals": []
+    },
+    {
+      "facility_id": "45661NTDST3930U",
+      "facility_number": "8682",
+      "name": "US ENRICHMENT CORP PORTSMOUTH GASEOUS DI FFUSION PLANT",
+      "parent_name": "US ENRICHMENT CORP",
+      "federal_facility": false,
+      "latitude": 39.01333,
+      "longitude": -82.99805,
+      "street": "3930 US RT 23 S",
+      "city": "PIKETON",
+      "state": "OH",
+      "fips": "39131",
+      "npdes_permit": null,
+      "naics": "325188",
+      "sic": null,
+      "water_releases": true,
+      "score": 10412.8,
+      "cancer_score": 0.0,
+      "noncancer_score": 10412.0,
+      "hazard": 2943201446.5,
+      "pounds": 5255219.7,
+      "pounds_by_media": {
+        "air": 4891101.1,
+        "water": 323232.0,
+        "offsite": 38801.0,
+        "land": 2085.6
+      },
+      "first_year": 1993,
+      "last_year": 2010,
+      "years": [
+        {
+          "year": 1993,
+          "score": 3.9,
+          "cancer_score": 0.0,
+          "noncancer_score": 3.9,
+          "hazard": 991661.0,
+          "pounds": 168784.0
+        },
+        {
+          "year": 1994,
+          "score": 20.5,
+          "cancer_score": 0.0,
+          "noncancer_score": 20.5,
+          "hazard": 5565370.2,
+          "pounds": 386946.0
+        },
+        {
+          "year": 1995,
+          "score": 14.3,
+          "cancer_score": 0.0,
+          "noncancer_score": 13.5,
+          "hazard": 3707877.8,
+          "pounds": 323076.0
+        },
+        {
+          "year": 1996,
+          "score": 0.5,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.5,
+          "hazard": 138329.2,
+          "pounds": 317427.0
+        },
+        {
+          "year": 1997,
+          "score": 779.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 779.0,
+          "hazard": 217052960.7,
+          "pounds": 424417.0
+        },
+        {
+          "year": 1998,
+          "score": 963.4,
+          "cancer_score": 0.0,
+          "noncancer_score": 963.4,
+          "hazard": 266069333.3,
+          "pounds": 506055.0
+        },
+        {
+          "year": 1999,
+          "score": 1020.1,
+          "cancer_score": 0.0,
+          "noncancer_score": 1020.1,
+          "hazard": 280077788.2,
+          "pounds": 550320.0
+        },
+        {
+          "year": 2000,
+          "score": 936.7,
+          "cancer_score": 0.0,
+          "noncancer_score": 936.7,
+          "hazard": 255661534.4,
+          "pounds": 531209.2
+        },
+        {
+          "year": 2001,
+          "score": 991.2,
+          "cancer_score": 0.0,
+          "noncancer_score": 991.2,
+          "hazard": 280298636.6,
+          "pounds": 513370.0
+        },
+        {
+          "year": 2002,
+          "score": 748.3,
+          "cancer_score": 0.0,
+          "noncancer_score": 748.3,
+          "hazard": 210196970.0,
+          "pounds": 358395.0
+        },
+        {
+          "year": 2003,
+          "score": 624.4,
+          "cancer_score": 0.0,
+          "noncancer_score": 624.4,
+          "hazard": 179711970.0,
+          "pounds": 165678.0
+        },
+        {
+          "year": 2004,
+          "score": 620.9,
+          "cancer_score": 0.0,
+          "noncancer_score": 620.9,
+          "hazard": 175769860.0,
+          "pounds": 133966.0
+        },
+        {
+          "year": 2005,
+          "score": 648.5,
+          "cancer_score": 0.0,
+          "noncancer_score": 648.5,
+          "hazard": 183936360.0,
+          "pounds": 176897.5
+        },
+        {
+          "year": 2006,
+          "score": 585.4,
+          "cancer_score": 0.0,
+          "noncancer_score": 585.4,
+          "hazard": 173416284.2,
+          "pounds": 143166.0
+        },
+        {
+          "year": 2007,
+          "score": 630.4,
+          "cancer_score": 0.0,
+          "noncancer_score": 630.4,
+          "hazard": 180049860.0,
+          "pounds": 140734.0
+        },
+        {
+          "year": 2008,
+          "score": 630.8,
+          "cancer_score": 0.0,
+          "noncancer_score": 630.8,
+          "hazard": 177925304.0,
+          "pounds": 147558.0
+        },
+        {
+          "year": 2009,
+          "score": 629.7,
+          "cancer_score": 0.0,
+          "noncancer_score": 629.7,
+          "hazard": 176958955.2,
+          "pounds": 144000.0
+        },
+        {
+          "year": 2010,
+          "score": 564.8,
+          "cancer_score": 0.0,
+          "noncancer_score": 564.8,
+          "hazard": 175672391.7,
+          "pounds": 123221.0
+        }
+      ],
+      "top_chemicals": [
+        {
+          "chemical": "Sulfuric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms of any particle size)",
+          "cas": "7664-93-9",
+          "toxicity_category": "Non-carcinogen",
+          "score": 10109.5,
+          "pounds": 787000.0
+        },
+        {
+          "chemical": "Hydrochloric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms of any particle size)",
+          "cas": "7647-01-0",
+          "toxicity_category": "Non-carcinogen",
+          "score": 233.3,
+          "pounds": 380800.0
+        },
+        {
+          "chemical": "Hydrogen fluoride (Hydrofluoric acid)",
+          "cas": "7664-39-3",
+          "toxicity_category": "Non-carcinogen",
+          "score": 25.6,
+          "pounds": 29000.0
+        },
+        {
+          "chemical": "Nitrate compounds (water dissociable; reportable only when in aqueous solution)",
+          "cas": "N511",
+          "toxicity_category": "Non-carcinogen",
+          "score": 17.5,
+          "pounds": 322354.0
+        },
+        {
+          "chemical": "Lead compounds",
+          "cas": "N420",
+          "toxicity_category": "Non-carcinogen",
+          "score": 10.9,
+          "pounds": 4948.5
+        },
+        {
+          "chemical": "Chlorine",
+          "cas": "7782-50-5",
+          "toxicity_category": "Non-carcinogen",
+          "score": 8.9,
+          "pounds": 110.0
+        },
+        {
+          "chemical": "Zinc compounds",
+          "cas": "N982",
+          "toxicity_category": "Non-carcinogen",
+          "score": 3.6,
+          "pounds": 3394.0
+        },
+        {
+          "chemical": "Nitric acid",
+          "cas": "7697-37-2",
+          "toxicity_category": "Non-carcinogen",
+          "score": 2.9,
+          "pounds": 2870.0
+        }
+      ],
+      "top_water_chemicals": [
+        {
+          "chemical": "Nitrate compounds (water dissociable; reportable only when in aqueous solution)",
+          "cas": "N511",
+          "water_pounds": 319104.0,
+          "reporting_years": 16
+        },
+        {
+          "chemical": "Zinc compounds",
+          "cas": "N982",
+          "water_pounds": 2569.0,
+          "reporting_years": 5
+        },
+        {
+          "chemical": "Methanol",
+          "cas": "67-56-1",
+          "water_pounds": 1229.0,
+          "reporting_years": 11
+        },
+        {
+          "chemical": "Ethylene glycol",
+          "cas": "107-21-1",
+          "water_pounds": 330.0,
+          "reporting_years": 1
+        }
+      ]
+    },
+    {
+      "facility_id": "45661SRMYR3930U",
+      "facility_number": "4121",
+      "name": "US ARMY RETRO EUROPE",
+      "parent_name": "US DEPARTMENT OF DEFENSE",
+      "federal_facility": true,
+      "latitude": 39.010113,
+      "longitude": -83.026022,
+      "street": "3930 US RTE 23 S",
+      "city": "PIKETON",
+      "state": "OH",
+      "fips": "39131",
+      "npdes_permit": null,
+      "naics": "325188",
+      "sic": null,
+      "water_releases": false,
+      "score": 0.0,
+      "cancer_score": 0.0,
+      "noncancer_score": 0.0,
+      "hazard": 211030.4,
+      "pounds": 9596.0,
+      "pounds_by_media": {
+        "offsite": 9588.0,
+        "air": 8.0
+      },
+      "first_year": 1995,
+      "last_year": 1997,
+      "years": [
+        {
+          "year": 1995,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 100000.0,
+          "pounds": 1000.0
+        },
+        {
+          "year": 1997,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 111030.4,
+          "pounds": 8596.0
+        }
+      ],
+      "top_chemicals": [
+        {
+          "chemical": "Ethylene glycol",
+          "cas": "107-21-1",
+          "toxicity_category": "Non-carcinogen",
+          "score": 0.0,
+          "pounds": 8208.0
+        },
+        {
+          "chemical": "Zinc compounds",
+          "cas": "N982",
+          "toxicity_category": "Non-carcinogen",
+          "score": 0.0,
+          "pounds": 1388.0
+        }
+      ],
+      "top_water_chemicals": []
+    },
+    {
+      "facility_id": "45661MRTNM3930U",
+      "facility_number": "63542",
+      "name": "LOCKHEED MARTIN UTILITY SERVICES US DOE PORTSMOUTH GASEOUS",
+      "parent_name": "LOCKHEED MARTIN UTILITY SERVICES",
+      "federal_facility": true,
+      "latitude": 39.010113,
+      "longitude": -83.026022,
+      "street": "3930 US RTE 23 S",
+      "city": "PIKETON",
+      "state": "OH",
+      "fips": "39131",
+      "npdes_permit": null,
+      "naics": null,
+      "sic": null,
+      "water_releases": false,
+      "score": 0.0,
+      "cancer_score": 0.0,
+      "noncancer_score": 0.0,
+      "hazard": 0.0,
+      "pounds": 0.0,
+      "pounds_by_media": {},
+      "first_year": null,
+      "last_year": null,
+      "years": [],
+      "top_chemicals": [],
+      "top_water_chemicals": []
+    },
+    {
+      "facility_id": "45690STHRNRT220",
+      "facility_number": "21202",
+      "name": "SOUTHERN WOOD PIEDMONT CO",
+      "parent_name": "RAYONIER INC",
+      "federal_facility": false,
+      "latitude": 39.07645,
+      "longitude": -82.96537,
+      "street": "RT 220 E",
+      "city": "WAVERLY",
+      "state": "OH",
+      "fips": "39131",
+      "npdes_permit": null,
+      "naics": "321114",
+      "sic": null,
+      "water_releases": false,
+      "score": 0.0,
+      "cancer_score": 0.0,
+      "noncancer_score": 0.0,
+      "hazard": 0.0,
+      "pounds": 0.0,
+      "pounds_by_media": {},
+      "first_year": null,
+      "last_year": null,
+      "years": [],
+      "top_chemicals": [],
+      "top_water_chemicals": []
+    },
+    {
+      "facility_id": "45661SDPRT393US",
+      "facility_number": "63561",
+      "name": "U.S. DOE PORTSMOUTH GASEOUS DIFFUSION PLANT - TPMC LLC",
+      "parent_name": null,
+      "federal_facility": true,
+      "latitude": 39.01333,
+      "longitude": -82.99805,
+      "street": "3930 U.S. RT 23 S",
+      "city": "PIKETON",
+      "state": "OH",
+      "fips": "39131",
+      "npdes_permit": null,
+      "naics": null,
+      "sic": null,
+      "water_releases": false,
+      "score": 0.0,
+      "cancer_score": 0.0,
+      "noncancer_score": 0.0,
+      "hazard": 0.0,
+      "pounds": 0.0,
+      "pounds_by_media": {},
+      "first_year": null,
+      "last_year": null,
+      "years": [],
+      "top_chemicals": [],
+      "top_water_chemicals": []
+    },
+    {
+      "facility_id": "45661SDMRT3930U",
+      "facility_number": "63540",
+      "name": "US DOE PORTSMOUTH GASEOUS DIFFUSION PLANT-FLUOR-BWXT",
+      "parent_name": "FLUOR-BWXT PORTSMOUTH LLC",
+      "federal_facility": true,
+      "latitude": 39.01333,
+      "longitude": -82.99805,
+      "street": "3930 US RT 23 S",
+      "city": "PIKETON",
+      "state": "OH",
+      "fips": "39131",
+      "npdes_permit": null,
+      "naics": null,
+      "sic": null,
+      "water_releases": false,
+      "score": 0.0,
+      "cancer_score": 0.0,
+      "noncancer_score": 0.0,
+      "hazard": 0.0,
+      "pounds": 0.0,
+      "pounds_by_media": {},
+      "first_year": null,
+      "last_year": null,
+      "years": [],
+      "top_chemicals": [],
+      "top_water_chemicals": []
+    },
+    {
+      "facility_id": "45661SDPRT393UA",
+      "facility_number": "63570",
+      "name": "US DOE PORTSMOUTH GASEOUS DIFFUSION PLANT-MCS DUF6",
+      "parent_name": "ATKINS NUCLEAR SECURED LLC",
+      "federal_facility": true,
+      "latitude": 39.013515,
+      "longitude": -83.026865,
+      "street": "3930 US RT 23 S",
+      "city": "PIKETON",
+      "state": "OH",
+      "fips": "39131",
+      "npdes_permit": null,
+      "naics": null,
+      "sic": null,
+      "water_releases": false,
+      "score": 0.0,
+      "cancer_score": 0.0,
+      "noncancer_score": 0.0,
+      "hazard": 0.0,
+      "pounds": 0.0,
+      "pounds_by_media": {},
+      "first_year": null,
+      "last_year": null,
+      "years": [],
+      "top_chemicals": [],
+      "top_water_chemicals": []
+    }
+  ]
+}

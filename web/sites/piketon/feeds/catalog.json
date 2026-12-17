@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "084f5a577bdfd6bcc645a77a51c1c00059304d3d901f41a438363db77ce6c8bb",
-      "size_bytes": 4910,
+      "sha256": "6a0f5508d92ed1b88afec7d1ecab06ff90e35cdfbb13cdde3e90fda0372ee8ff",
+      "size_bytes": 16810,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -196,7 +196,7 @@
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+    "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted PORTS Technology Campus pass (2026-12-17) — verify every figure against its cited source before promoting status to reviewed.",
     "external_url": null,
     "license": "Curated from cited public sources",
     "access_tier": "public",
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "084f5a577bdfd6bcc645a77a51c1c00059304d3d901f41a438363db77ce6c8bb",
-      "size_bytes": 4910,
+      "sha256": "6a0f5508d92ed1b88afec7d1ecab06ff90e35cdfbb13cdde3e90fda0372ee8ff",
+      "size_bytes": 16810,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -227,7 +227,7 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+      "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted PORTS Technology Campus pass (2026-12-17) — verify every figure against its cited source before promoting status to reviewed.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
@@ -1050,11 +1050,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "f0d6fa1c9fcede076687badddd389323d36f5dd9dfcd867f04226841abe0c28b",
+      "size_bytes": 29190,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1853,11 +1853,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "cf394e9cc3d288f370017e42d52ad1c2ee95fc321980f657bc2362530e08b665",
+      "size_bytes": 854,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1909,11 +1909,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "7897fb6e83df4415425f47ff70503cf11139e99c4210510c341328026363c75b",
+      "size_bytes": 2643,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3067,11 +3067,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "eabaa0f3a5a04243b75c1390e27dd47ce2aeae07a0b69b0f4b0ab7ed68097b56",
+      "size_bytes": 22625,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3084,6 +3084,57 @@
       "confidence": "medium",
       "note": "watermark rsei",
       "verified": true
+    }
+  },
+  {
+    "id": "subdivisions-piketon",
+    "title": "Pike County Political-Subdivision Meeting-Records Registry (Piketon)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site piketon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:piketon",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "pike-county",
+      "piketon",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/piketon/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "99836f9d5c481d1dd8241b84770be7d14d31e8caa48dedea1e663dd721ce1f73",
+      "size_bytes": 1196,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site piketon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {

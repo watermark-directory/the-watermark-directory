@@ -93,8 +93,9 @@ def _readme_body(place: str, slug: str, basin: str, purpose: str, source: str) -
         "by the portable reach connectors — it needs a per-jurisdiction connector "
         "(see `docs/onboarding.md`).\n\n"
         "## Regenerate\n\n"
-        f"`watermark onboard {slug}`  (or the per-connector commands: `derive-low-flows`, "
-        "`nasa-power --write`, etc.)\n"
+        f"`watermark onboard {slug}`  (or the per-connector commands, with the site selected: "
+        f"`watermark --site {slug} derive-low-flows`, `watermark --site {slug} nasa-power --write`, "
+        "etc.)\n"
     )
 
 
