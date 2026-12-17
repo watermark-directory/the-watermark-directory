@@ -13,4 +13,4 @@ Per-site onboarding tree for the Mansfield watershed point (basin: muskingum), s
 
 ## Regenerate
 
-`watermark onboard mansfield`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard mansfield`  (or the per-connector commands, with the site selected: `watermark --site mansfield derive-low-flows`, `watermark --site mansfield nasa-power --write`, etc.)

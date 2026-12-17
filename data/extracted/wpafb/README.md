@@ -13,4 +13,4 @@ Per-site onboarding tree for the Wright-Patterson AFB watershed point (basin: gr
 
 ## Regenerate
 
-`watermark onboard wpafb`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard wpafb`  (or the per-connector commands, with the site selected: `watermark --site wpafb derive-low-flows`, `watermark --site wpafb nasa-power --write`, etc.)

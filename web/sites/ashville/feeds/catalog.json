@@ -3038,10 +3038,10 @@
     "scope": "reference",
     "collection": "subdivisions",
     "status": "needs-review",
-    "producer_kind": "connector",
-    "command": "--site ashville subdivisions discover",
-    "connector_ref": "watermark.civic.registry",
-    "source": "Scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site ashville subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
     "external_url": null,
     "license": "Public records (local government open data)",
     "access_tier": "public",
@@ -3074,13 +3074,13 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "Scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
-      "source_kind": "connector",
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site ashville subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
       "page": null,
       "pages": null,
       "confidence": "medium",
-      "note": "watermark --site ashville subdivisions discover",
-      "verified": true
+      "note": null,
+      "verified": false
     }
   },
   {

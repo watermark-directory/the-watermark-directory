@@ -13,4 +13,4 @@ Per-site onboarding tree for the Toledo watershed point (basin: maumee), scaffol
 
 ## Regenerate
 
-`watermark onboard toledo`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard toledo`  (or the per-connector commands, with the site selected: `watermark --site toledo derive-low-flows`, `watermark --site toledo nasa-power --write`, etc.)

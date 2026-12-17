@@ -13,4 +13,4 @@ Per-site onboarding tree for the Hamilton · Middletown watershed point (basin: 
 
 ## Regenerate
 
-`watermark onboard hamilton-middletown`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard hamilton-middletown`  (or the per-connector commands, with the site selected: `watermark --site hamilton-middletown derive-low-flows`, `watermark --site hamilton-middletown nasa-power --write`, etc.)

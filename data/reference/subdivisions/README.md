@@ -108,9 +108,7 @@ not one fetcher. After the 2026-06-08 sweep of all 24 bodies:
 
 ### `subdivisions` — Allen County Political-Subdivision Meeting-Records Registry
 
-Source: Allen County county-published rosters (Township Trustees & Fiscal Officers; Mayors; Govt-Structure) + live-web discovery of publishing blocks · License: Public records (local government open data) · Access: public · Site scope: lima-legacy · Refresh: on-demand, last 2026-06-08
-
-Regenerate: `watermark subdivisions discover`
+Source: Allen County county-published rosters (Township Trustees & Fiscal Officers; Mayors; Govt-Structure) for every grounded fact, plus a read-only live-web discovery pass (`watermark subdivisions discover`) whose publishing blocks were folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: lima-legacy · Refresh: on-demand, last 2026-06-08
 
 | file | type | lfs |
 | --- | --- | --- |
@@ -118,9 +116,7 @@ Regenerate: `watermark subdivisions discover`
 
 ### `subdivisions-ashville` — Pickaway County Political-Subdivision Meeting-Records Registry (Ashville)
 
-Source: Scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run. · License: Public records (local government open data) · Access: public · Site scope: site:ashville · Refresh: on-demand
-
-Regenerate: `watermark --site ashville subdivisions discover`
+Source: Hand-curated registry, scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site ashville subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:ashville · Refresh: on-demand
 
 | file | type | lfs |
 | --- | --- | --- |
@@ -128,9 +124,7 @@ Regenerate: `watermark --site ashville subdivisions discover`
 
 ### `subdivisions-canton` — Stark County Political-Subdivision Meeting-Records Registry (Canton)
 
-Source: Scaffolded empty by `watermark onboard canton` (2026-11-17). No Stark County roster is committed yet, so no body is enumerated and no discovery sweep has run. · License: Public records (local government open data) · Access: public · Site scope: site:canton · Refresh: on-demand
-
-Regenerate: `watermark --site canton subdivisions discover`
+Source: Hand-curated registry, scaffolded empty by `watermark onboard canton` (2026-11-17). No Stark County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site canton subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:canton · Refresh: on-demand
 
 | file | type | lfs |
 | --- | --- | --- |
@@ -138,9 +132,7 @@ Regenerate: `watermark --site canton subdivisions discover`
 
 ### `subdivisions-findlay` — Hancock County Political-Subdivision Meeting-Records Registry (Findlay)
 
-Source: Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay/reference/) for every grounded fact, plus a live-web discovery sweep of all 32 bodies (2026-08-01) for the publishing blocks. · License: Public records (local government open data) · Access: public · Site scope: site:findlay · Refresh: on-demand, last 2026-08-01
-
-Regenerate: `watermark --site findlay subdivisions discover`
+Source: Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay/reference/) for every grounded fact, plus a read-only live-web discovery sweep of all 32 bodies (`watermark --site findlay subdivisions discover`, 2026-08-01) whose publishing blocks were folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:findlay · Refresh: on-demand, last 2026-08-01
 
 | file | type | lfs |
 | --- | --- | --- |
@@ -156,9 +148,7 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard piketon` (
 
 ### `subdivisions-shalersville` — Portage County Political-Subdivision Meeting-Records Registry (Shalersville)
 
-Source: Scaffolded empty by `watermark onboard shalersville` (2026-11-17). No Portage County roster is committed yet, so no body is enumerated and no discovery sweep has run. · License: Public records (local government open data) · Access: public · Site scope: site:shalersville · Refresh: on-demand
-
-Regenerate: `watermark --site shalersville subdivisions discover`
+Source: Hand-curated registry, scaffolded empty by `watermark onboard shalersville` (2026-11-17). No Portage County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site shalersville subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:shalersville · Refresh: on-demand
 
 | file | type | lfs |
 | --- | --- | --- |
@@ -177,9 +167,7 @@ Source: City of Sidney "Rules of the City Council, February 2024" (adopted by or
 
 ### `subdivisions-wapakoneta` — Auglaize County Political-Subdivision Meeting-Records Registry (Wapakoneta)
 
-Source: Scaffolded empty by `watermark onboard wapakoneta` (2026-10-13). No Auglaize County roster is committed yet, so no body is enumerated and no discovery sweep has run. · License: Public records (local government open data) · Access: public · Site scope: site:wapakoneta · Refresh: on-demand
-
-Regenerate: `watermark --site wapakoneta subdivisions discover`
+Source: Hand-curated registry, scaffolded empty by `watermark onboard wapakoneta` (2026-10-13). No Auglaize County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site wapakoneta subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:wapakoneta · Refresh: on-demand
 
 | file | type | lfs |
 | --- | --- | --- |

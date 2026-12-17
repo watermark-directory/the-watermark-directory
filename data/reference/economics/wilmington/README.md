@@ -13,4 +13,4 @@ Per-site onboarding tree for the Wilmington watershed point (basin: little-miami
 
 ## Regenerate
 
-`watermark onboard wilmington`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard wilmington`  (or the per-connector commands, with the site selected: `watermark --site wilmington derive-low-flows`, `watermark --site wilmington nasa-power --write`, etc.)

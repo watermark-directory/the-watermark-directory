@@ -50,7 +50,7 @@ instrument for that mass, and the two are complements.
 
 ## Regenerate
 
-`watermark onboard wpafb`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard wpafb`  (or the per-connector commands, with the site selected: `watermark --site wpafb derive-low-flows`, `watermark --site wpafb nasa-power --write`, etc.)
 
 `watermark --site wpafb enclave` for the two federal-enclave datasets above (add `--skip-rsei` to
 refresh the registers without streaming the ~447 MB RSEI archive).

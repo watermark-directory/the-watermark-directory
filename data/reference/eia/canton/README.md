@@ -13,4 +13,4 @@ Per-site onboarding tree for the Canton · Stark watershed point (basin: musking
 
 ## Regenerate
 
-`watermark onboard canton`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard canton`  (or the per-connector commands, with the site selected: `watermark --site canton derive-low-flows`, `watermark --site canton nasa-power --write`, etc.)

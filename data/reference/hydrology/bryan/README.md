@@ -13,4 +13,4 @@ Per-site onboarding tree for the Bryan watershed point (basin: maumee), scaffold
 
 ## Regenerate
 
-`watermark onboard bryan`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard bryan`  (or the per-connector commands, with the site selected: `watermark --site bryan derive-low-flows`, `watermark --site bryan nasa-power --write`, etc.)
