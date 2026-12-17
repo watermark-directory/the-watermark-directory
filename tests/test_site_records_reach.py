@@ -222,9 +222,12 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
     assert len(stems) <= 1, stems
     # The ceiling is the connector-only and DMR records that have no single source document, plus
     # `grid/van-wert/van-wert-haviland-138kv.project.yaml`, whose 612-page OPSB Letter of
-    # Notification is deliberately uncommitted — a page cite is never invented.
-    assert len(unjoined) <= 14, unjoined
+    # Notification is deliberately uncommitted — a page cite is never invented — and
+    # `grid/piketon/opsb-26-0746-el-bgn.docket.yaml`, a DIS docket INDEX of 103 filings whose bytes
+    # sit behind a reCAPTCHA: it has no single source document, so it cannot be joined to one.
+    assert len(unjoined) <= 15, unjoined
     assert "grid/van-wert/van-wert-haviland-138kv.project.yaml" in unjoined
+    assert "grid/piketon/opsb-26-0746-el-bgn.docket.yaml" in unjoined
 
 
 def test_every_record_group_is_reachable_and_labelled() -> None:
