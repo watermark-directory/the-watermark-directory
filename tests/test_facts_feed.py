@@ -97,13 +97,15 @@ def test_economics_subject_grammar_county_and_sector() -> None:
     assert "Health Care" in sector.subject_label
 
 
-def test_economics_suppressed_sector_projects_no_withheld_fact() -> None:
+def test_economics_suppressed_sector_projects_withheld_figures_as_open_facts() -> None:
     """A QCEW disclosure-suppressed sector (found in review of #2248) projects its published
-    establishments and nothing else — no employment, pay or LQ fact, and never a zero."""
+    establishments, and each withheld figure as an explicit unquantified (``open``) fact — never
+    a zero, and never silently dropped, so an aggregate can say what it did not cover."""
     feed = {
         "fips": "39131",
         "area_name": "Pike County, Ohio",
         "latest": {
+            "year": 2024,
             "total_employment": _pv(10588.0, "jobs", "connector"),
             "sectors": [
                 {
@@ -120,7 +122,21 @@ def test_economics_suppressed_sector_projects_no_withheld_fact() -> None:
         },
     }
     sector = [f for f in _project_economics_baseline(feed, "piketon") if f.subject_kind == "sector"]
-    assert [f.predicate for f in sector] == ["establishments"]
+    by_pred = {f.predicate: f for f in sector}
+    assert set(by_pred) == {
+        "annual_avg_employment",
+        "avg_annual_pay",
+        "avg_weekly_wage",
+        "location_quotient",
+        "establishments",
+    }
+    assert by_pred["establishments"].value == 8.0
+    for pred in ("annual_avg_employment", "avg_annual_pay", "avg_weekly_wage", "location_quotient"):
+        withheld = by_pred[pred]
+        assert withheld.value is None and withheld.status == "open"
+        assert withheld.evidence.citation is not None
+        assert "not disclosed" in withheld.evidence.citation
+        assert withheld.evidence.asof == "2024"
 
 
 def test_consumer_energy_predicate_is_fuel_metric() -> None:
