@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-17T22:19:17.215345+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-17T23:00:15.587937+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **251** catalogued datasets — **221** reviewed.
-- **242** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **252** catalogued datasets — **221** reviewed.
+- **243** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -72,7 +72,7 @@ Snapshot reconciled: **2026-12-17T22:19:17.215345+00:00**. Regenerate with `wate
 | extracted | wilmington | 2 | 2 | 0 | 0 |
 | extracted | wpafb | 2 | 2 | 0 | 0 |
 | extracted | xenia | 1 | 1 | 0 | 0 |
-| extracted | youngstown | 1 | 1 | 0 | 0 |
+| extracted | youngstown | 2 | 2 | 0 | 0 |
 | reference | air | 3 | 3 | 0 | 0 |
 | reference | allen-boe | 4 | 4 | 0 | 0 |
 | reference | allen-gis | 1 | 1 | 0 | 0 |
@@ -154,7 +154,7 @@ Snapshot reconciled: **2026-12-17T22:19:17.215345+00:00**. Regenerate with `wate
 | wilmington | 64 | 57 | 7 |
 | wpafb | 62 | 53 | 9 |
 | xenia | 61 | 50 | 11 |
-| youngstown | 61 | 50 | 11 |
+| youngstown | 62 | 51 | 11 |
 
 ## Integrity gaps
 
