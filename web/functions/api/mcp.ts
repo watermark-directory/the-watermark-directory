@@ -27,6 +27,7 @@ import {
   publicBudgetKey,
 } from "./_lib/mcpBudget";
 import { estimateTokens } from "./_lib/mcpGovern";
+import type { PassagesSearchEnv } from "./_lib/passagesD1";
 
 interface Env extends McpAuthEnv {
   /** Kill switch — anything but "true" disables the endpoint. */
@@ -56,6 +57,11 @@ interface Env extends McpAuthEnv {
   AI?: { run(model: string, input: { text: string[] }): Promise<{ data: number[][] }> };
   /** Optional override for the ask-embeddings asset URL (e.g. CDN-hosted). */
   ASK_EMBEDDINGS_URL?: string;
+  /** D1 database holding the passage index + its FTS5 table (search_passages). Absent ⇒ the
+   *  static `/feeds/passages.json` path, which no longer fits a Worker for the full corpus. */
+  PASSAGES_DB?: PassagesSearchEnv["PASSAGES_DB"];
+  /** Vectorize index of passage vectors (384-d cosine). Absent ⇒ FTS5 keyword ranking only. */
+  PASSAGES_INDEX?: PassagesSearchEnv["PASSAGES_INDEX"];
 }
 
 const DEFAULT_MCP_RATE_LIMIT = { max: 60, windowSec: 60 }; // 60 req/min per IP

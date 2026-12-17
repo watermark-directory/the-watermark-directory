@@ -83,6 +83,14 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * registered site, even a tracking stub with three pages of its own, costs ~5 MB of artifact. At
  * 42 sites that is ~44 KB of every page. The next lever is the switcher, not this number.
  *
+ * **Raised 440 → 480 MB on 2026-12-17**, at 4,965 files / 457 MB, when the publish policy became
+ * publish-by-default and the committed passage index grew from 8,914 to 21,815 page excerpts. What
+ * got bigger is Lima's static `/feeds/passages.json` fallback: 6 MB → 31.6 MB, now served as shards
+ * because one file would breach the 25 MiB cap (`~/lib/shardedFeed`). Production ranks those
+ * passages in D1 + Vectorize (`passagesD1.ts`), since the full set no longer fits a Worker isolate;
+ * the static copy stays the dev/preview path. Dropping it from production builds is the lever if
+ * this budget is needed back.
+ *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
  *
@@ -93,7 +101,7 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
 const FILE_BUDGET = 6_000;
-const SIZE_BUDGET = 440 * 1024 * 1024;
+const SIZE_BUDGET = 480 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
 /** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */

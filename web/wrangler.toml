@@ -133,9 +133,26 @@ preview_bucket_name = "watermark-submission-attachments-dev"
 # across all Pages Functions. Without it each degrades gracefully to BM25-only keyword retrieval.
 # The query is encoded at runtime with @cf/sentence-transformers/all-minilm-l6-v2 (384 dims),
 # the same model `bosc export` uses to precompute document vectors (skip with --no-embeddings).
-# Uncomment once `bosc export` has been run and the bundle (with ask-embeddings.json) is deployed:
-# [ai]
-# binding = "AI"
+# Bound since 2026-12-17: search_passages needs it to embed the query for its Vectorize half.
+[ai]
+binding = "AI"
+
+# --- search_passages store: D1 FTS5 + Vectorize (publish-by-default, 2026-12-17) ----------
+# Publishing every document grew the passage index past what a Worker can hold in memory (Lima:
+# ~175 MB of heap against a 128 MB isolate cap), so search_passages ranks in these stores when
+# bound and falls back to the static /feeds/passages.json path only when not
+# (web/functions/api/_lib/passagesD1.ts). The deploy workflow reloads both from
+# `watermark passages-index` before every `wrangler pages deploy`.
+# D1: created by `pulumi up` (deploy/index.ts) — id from `pulumi stack output passagesD1DatabaseId`.
+[[d1_databases]]
+binding = "PASSAGES_DB"
+database_name = "watermark-passages"
+database_id = "<from pulumi stack output passagesD1DatabaseId>"
+# Vectorize: no Pulumi resource exists, so create it once with wrangler:
+#   npx wrangler vectorize create watermark-passages --dimensions=384 --metric=cosine
+[[vectorize]]
+binding = "PASSAGES_INDEX"
+index_name = "watermark-passages"
 
 # The ask endpoint is FAIL-CLOSED (#587): with ASK_ENABLED="true" but no budget KV bound it
 # returns 503 rather than allow unbounded paid model spend behind Turnstile alone. Bind a KV

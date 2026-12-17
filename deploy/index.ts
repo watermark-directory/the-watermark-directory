@@ -194,6 +194,18 @@ const submissionAttachmentsBucketDev = new cloudflare.R2Bucket("submission-attac
     name: "watermark-submission-attachments-dev",
 });
 
+// --- search_passages store (publish-by-default, 2026-12-17) ------------------
+// D1 database holding the passage rows + their FTS5 index. Publishing every document grew the
+// passage index past a Worker isolate (Lima alone measured ~175 MB of heap against a 128 MB cap),
+// so search_passages ranks in D1 FTS5 + Vectorize instead. The schema is web/d1/passages/schema.sql;
+// the deploy workflow reloads it from `watermark passages-index` on every deploy. Bind the id as
+// PASSAGES_DB in web/wrangler.toml. The companion Vectorize index has no Pulumi resource in this
+// provider; create it once with wrangler (see wrangler.toml, PASSAGES_INDEX).
+const passagesDb = new cloudflare.D1Database("passages", {
+    accountId,
+    name: "watermark-passages",
+});
+
 // --- Submissions: private contact store (#242) --------------------------------
 // KV namespace for the submitter contact field — stored out-of-band from the public issue,
 // keyed `contact:<issue-number>`, with a TTL (default 180 days). Optional: if not bound
@@ -780,6 +792,9 @@ export const submissionAttachmentsBucketDevName = submissionAttachmentsBucketDev
 // --- Submissions: contact store (#242) ---
 /** KV namespace id → `web/wrangler.toml` `[[kv_namespaces]]` `id` (SUBMISSION_CONTACT). */
 export const submissionContactKvNamespaceId = submissionContactKv.id;
+
+// search_passages D1 database — wire as PASSAGES_DB `database_id` in web/wrangler.toml.
+export const passagesD1DatabaseId = passagesDb.id;
 
 // --- Auth: Cognito (#924) ---
 /** Cognito User Pool id → `COGNITO_USER_POOL_ID` in wrangler.toml `[vars]`. */

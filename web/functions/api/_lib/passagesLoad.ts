@@ -4,7 +4,7 @@
 // The endpoint always exists (it emits `[]` when the feed is absent), so an empty result just
 // means the active site has no published-PDF passages — search_passages then returns nothing.
 
-import { fetchWithTimeout } from "./http";
+import { fetchJsonArray } from "./shardedJson";
 
 /** One page-level passage from the `passages` bundle feed (#1589) — the row contract. */
 export interface PassageRow {
@@ -50,15 +50,9 @@ export async function loadPassages(requestUrl: string, indexUrl?: string): Promi
   const url = indexUrl ?? new URL("/feeds/passages.json", requestUrl).toString();
   const hit = cache.get(url);
   if (hit) return hit;
-  const res = await fetchWithTimeout(url);
-  if (res.status === 404) {
-    const empty: PassageRow[] = []; // feed absent (no published PDFs) → treat as empty, not a failure
-    cache.set(url, empty);
-    return empty;
-  }
-  if (!res.ok) throw new Error(`passages fetch failed: ${res.status}`);
-  const rows = (await res.json()) as PassageRow[];
-  if (!Array.isArray(rows)) throw new Error("passages is not an array");
+  // A plain array, or a shard index once the feed outgrew Cloudflare's 25 MiB per-file limit
+  // (shardedJson.ts). Absent (404) → no published-PDF passages: empty, not a failure.
+  const rows = (await fetchJsonArray<PassageRow>(url, "passages")) ?? [];
   cache.set(url, rows);
   return rows;
 }

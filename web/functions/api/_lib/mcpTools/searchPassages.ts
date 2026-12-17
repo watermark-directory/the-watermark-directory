@@ -26,6 +26,8 @@ import {
   truncateToTokens,
 } from "../mcpGovern";
 import { type PassageRow, loadPassages } from "../passagesLoad";
+import { type PassagesSearchEnv, rankPassagesD1 } from "../passagesD1";
+import type { Hit } from "../retrieval";
 import type { AskUnit } from "../retrieval";
 import { prepare } from "../retrieval";
 
@@ -118,10 +120,35 @@ const EMPTY: Governed<PassageHit> = {
   next_cursor: null,
 };
 
+/**
+ * The ranked pool and the rows it references. With the D1 binding the ranking runs in D1 FTS5 +
+ * Vectorize (../passagesD1 — the full corpus no longer fits a Worker isolate); without it, the
+ * static `/feeds/passages.json` path ranks in memory, as for dev, preview and tests.
+ */
+async function rankPassages(
+  query: string,
+  docFilter: Set<string> | null,
+  env: HybridRetrievalEnv & PassagesSearchEnv,
+  requestUrl: string,
+): Promise<{ pool: Hit[]; byId: Map<string, PassageRow> } | null> {
+  const db = env.PASSAGES_DB;
+  if (db) return rankPassagesD1({ ...env, PASSAGES_DB: db }, query, docFilter);
+  let rows = await loadPassages(requestUrl);
+  if (docFilter) rows = rows.filter((r) => docFilter.has(r.document_id));
+  if (rows.length === 0) return null;
+  // Rank the whole (filtered) pool at full depth so the hybrid RRF order is stable across cursor
+  // pages (same rationale as search_corpus), then render only the sliced window (+1 look-ahead).
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const prepared = prepare(rows.map(toUnit));
+  const embeddingsUrl = new URL("/feeds/passage-embeddings.json", requestUrl).toString();
+  const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl, embeddingsUrl);
+  return { pool, byId };
+}
+
 export async function handleSearchPassages(
   params: unknown,
   requestUrl: string,
-  env: HybridRetrievalEnv = {},
+  env: HybridRetrievalEnv & PassagesSearchEnv = {},
 ): Promise<Array<{ type: "text"; text: string }>> {
   const p = (params ?? {}) as SearchPassagesParams;
   const query = typeof p.query === "string" ? p.query.trim() : "";
@@ -135,17 +162,10 @@ export async function handleSearchPassages(
   });
   const offset = decodeCursorOffset(p.cursor);
 
-  let rows = await loadPassages(requestUrl);
   const docFilter = parseDocumentIds(p.document_ids);
-  if (docFilter) rows = rows.filter((r) => docFilter.has(r.document_id));
-  if (rows.length === 0) return governedContent(EMPTY);
-
-  // Rank the whole (filtered) pool at full depth so the hybrid RRF order is stable across cursor
-  // pages (same rationale as search_corpus), then render only the sliced window (+1 look-ahead).
-  const byId = new Map(rows.map((r) => [r.id, r]));
-  const prepared = prepare(rows.map(toUnit));
-  const embeddingsUrl = new URL("/feeds/passage-embeddings.json", requestUrl).toString();
-  const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl, embeddingsUrl);
+  const ranked = await rankPassages(query, docFilter, env, requestUrl);
+  if (!ranked) return governedContent(EMPTY);
+  const { pool, byId } = ranked;
 
   // Drop passages from a byte-identical duplicate document (its pages already appear under the
   // canonical) — but keep draft/final page variants (#1590). Full-pool pass before the cursor slice.
