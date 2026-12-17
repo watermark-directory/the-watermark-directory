@@ -196,7 +196,7 @@
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+    "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted PORTS Technology Campus pass (2026-12-17) — verify every figure against its cited source before promoting status to reviewed.",
     "external_url": null,
     "license": "Curated from cited public sources",
     "access_tier": "public",
@@ -227,7 +227,7 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+      "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted PORTS Technology Campus pass (2026-12-17) — verify every figure against its cited source before promoting status to reviewed.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
