@@ -710,7 +710,7 @@
     },
     "source_doc_rel": "grid/wilmington/20260707-item-11---dayton-supplemental-projects.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "grid/wilmington/clinton-substation-extension-2021.project.yaml",
@@ -789,7 +789,7 @@
     },
     "source_doc_rel": "grid/wilmington/2023-03-30-clinton-345kv-substation-extension-project.aes-ohio.wayback.html",
     "source_doc_render_class": "html",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "grid/wilmington/fayette-clinton-345kv.project.yaml",
@@ -1039,6 +1039,6 @@
     },
     "source_doc_rel": "grid/wilmington/2d28e900-service-of-letter-notification-fayette-to-clinton-345-kv-transmission-line-project-puco-case-25-0871-el-bln.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   }
 ]

@@ -46,7 +46,7 @@
     },
     "source_doc_rel": "permits/dazzler-permits/4071697.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/dazzler-permits/4071709.epa.yaml",
@@ -89,7 +89,7 @@
     },
     "source_doc_rel": "permits/dazzler-permits/4071709.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/dazzler-permits/4071710.epa.yaml",
@@ -137,7 +137,7 @@
     },
     "source_doc_rel": "permits/dazzler-permits/4071710.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/dazzler-permits/4081890.epa.yaml",
@@ -184,7 +184,7 @@
     },
     "source_doc_rel": "permits/dazzler-permits/4081890.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/dazzler-permits/4081896.epa.yaml",
@@ -233,7 +233,7 @@
     },
     "source_doc_rel": "permits/dazzler-permits/4081896.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/dazzler-permits/4081897.epa.yaml",
@@ -280,7 +280,7 @@
     },
     "source_doc_rel": "permits/dazzler-permits/4081897.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/dazzler-permits/4081903.epa.yaml",
@@ -326,7 +326,7 @@
     },
     "source_doc_rel": "permits/dazzler-permits/4081903.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/dazzler-permits/4081908.epa.yaml",
@@ -369,7 +369,7 @@
     },
     "source_doc_rel": "permits/dazzler-permits/4081908.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/dazzler-permits/4081909.epa.yaml",
@@ -418,7 +418,7 @@
     },
     "source_doc_rel": "permits/dazzler-permits/4081909.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/dazzler-permits/4081910.epa.yaml",
@@ -461,7 +461,7 @@
     },
     "source_doc_rel": "permits/dazzler-permits/4081910.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "oepa/portsmouth/0PD00013.npdes.yaml",

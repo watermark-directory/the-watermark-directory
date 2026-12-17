@@ -61,7 +61,7 @@
     },
     "source_doc_rel": "ottawa/warn/RKIndustries.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "ottawa/drinking-water/oh6900711-2025-ccr.epa.yaml",
@@ -100,7 +100,7 @@
     },
     "source_doc_rel": "ottawa/drinking-water/2024-CCR.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "oepa/ottawa/2PD00028.fs.npdes.yaml",

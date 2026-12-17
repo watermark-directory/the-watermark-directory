@@ -386,7 +386,7 @@
     },
     "source_doc_rel": "regulatory/west-union/Village-of-West-Union-Consent-Order-1993.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "west-union/acrwd/1993-05-13-chapter-6119-conversion.resolution.yaml",

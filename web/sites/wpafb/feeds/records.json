@@ -38,7 +38,7 @@
     },
     "source_doc_rel": "wpafb/cercla/wright-pattersonafb.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "wpafb/ssa-53fr15876.epa.yaml",
@@ -78,7 +78,7 @@
     },
     "source_doc_rel": "wpafb/ssa/SSA_greatmiaminorth_FR.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "oepa/wpafb/edoc-2090290.npdes.yaml",

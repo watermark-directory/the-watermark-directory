@@ -553,7 +553,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-07-24-sanitary/14/Shawnee Oaks/Contracts & Agreements/Shawnee Oaks Wastewater Treatment Agreement with the Village of Cridersville 2014.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/2025_CSO_Annual_Report.progress-report.yaml",
@@ -1333,7 +1333,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-11-lima/2025_CSO_Annual_Report.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "oepa/lima/edoc-1104344.progress-report.yaml",
@@ -5081,7 +5081,7 @@
     },
     "source_doc_rel": "recorder/bistrozzi-deeds/202508130008300.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "recorder/202508130008312.deed.yaml",
@@ -5126,7 +5126,7 @@
     },
     "source_doc_rel": "recorder/bistrozzi-deeds/202508130008312.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "recorder/202508130008316.deed.yaml",
@@ -5172,7 +5172,7 @@
     },
     "source_doc_rel": "recorder/bistrozzi-deeds/202508130008316.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "recorder/202511180011830-amazon-deed.deed.yaml",
@@ -5219,7 +5219,7 @@
     },
     "source_doc_rel": "recorder/port-authority/202511180011830-amazon-deed.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "recorder/202603040002064.deed.yaml",
@@ -5262,7 +5262,7 @@
     },
     "source_doc_rel": "recorder/bistrozzi-deeds/202603040002064.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "recorder/202604210003890.deed.yaml",
@@ -5310,7 +5310,7 @@
     },
     "source_doc_rel": "recorder/bistrozzi-deeds/202604210003890.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2005.order.yaml",
@@ -5404,7 +5404,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-07-24-sanitary/15/Directors Final Findings & Orders/2005 Directors Findings and Orders Corr/2005 Correspondence/2005 DFFO - Journalized Orders.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2011-extension-request.order.yaml",
@@ -5457,7 +5457,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-07-24-sanitary/15/Directors Final Findings & Orders/2014 Modified Directors Findings & Orders/2011 OEPA Sched Ext Finding and Orders.docx",
     "source_doc_render_class": "office",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2014-modified.order.yaml",
@@ -5538,7 +5538,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-07-24-sanitary/15/Directors Final Findings & Orders/2014 Modified Directors Findings & Orders/DFFO-Revised 2014.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2023-extension-letter.order.yaml",
@@ -5589,7 +5589,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-07-24-sanitary/15/Directors Final Findings & Orders/2023.02.02 Shawnee II DFFO Ext. Letter.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/prr-mandamus/prr-production-2026-07-24/sso-closure-amer-bath-2010.order.yaml",
@@ -5629,7 +5629,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-07-24-sanitary/15/Directors Final Findings & Orders/2005 Directors Findings and Orders Corr/12-9-10 OEPA Notice Closure of Amer-Bath SSO.doc",
     "source_doc_render_class": "office",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/prr-mandamus/prr-production-2026-07-24/sso-closure-cam-court-2019.order.yaml",
@@ -5667,7 +5667,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-07-24-sanitary/15/Directors Final Findings & Orders/2005 Directors Findings and Orders Corr/3-7-19 OEPA Notice Closure Shawnee Cam Court SSO.doc",
     "source_doc_render_class": "office",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "oepa/lima/edoc-1520341.order.yaml",
@@ -7783,7 +7783,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-07-24-sanitary/11/WPCLF Application.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/prr-mandamus/prr-production-2026-07-24/owda-loan-6718.award.yaml",
@@ -7833,7 +7833,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-07-24-sanitary/9/SH & AB SSO Findings and Orders/Phase 1 SECAP Constr Projects/Financing Loan No-6718 WWTP Ph 1, FM and PS/OWDA application docs FM, PS & WWTP.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "watershed/osu-lima-ag-runoff-treatment.capture.yaml",
@@ -7873,7 +7873,7 @@
     },
     "source_doc_rel": "watershed/osu-lima-ag-runoff.allenswcd.2026-06-06.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "oepa/lima/edoc-1048228.inspection.yaml",
@@ -11421,7 +11421,7 @@
     },
     "source_doc_rel": "lacrpc/February 2026 American Township Zoning Resolution_202603191409369887.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/prr-mandamus/school-district-notice-resolution.notice.yaml",
@@ -11461,7 +11461,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-06-05/School District Notice Resolution.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "lima/council/2026-09-14-ord-198-26-data-center-moratorium.resolution.yaml",
@@ -11631,7 +11631,7 @@
     },
     "source_doc_rel": "lima/council/Meetings359Packet_20260910141403791.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "oepa/lima/edoc-2955962.resolution.yaml",
@@ -12333,7 +12333,7 @@
     },
     "source_doc_rel": "maumee-tmdl/Appendix-4-Individual-NPDES-Wasteload-Allocations-Final.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "oepa/lima/2dp00130-conveyance-and-authorization.yaml",
@@ -12739,7 +12739,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3702676.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3727059.epa.yaml",
@@ -12782,7 +12782,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3727059.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3727544.epa.yaml",
@@ -12829,7 +12829,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3727544.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3788677.epa.yaml",
@@ -12876,7 +12876,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3788677.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3789048.epa.yaml",
@@ -12919,7 +12919,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3789048.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3796349.epa.yaml",
@@ -12961,7 +12961,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3796349.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3859883.epa.yaml",
@@ -13003,7 +13003,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3859883.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3866942.epa.yaml",
@@ -13049,7 +13049,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3866942.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3949585.epa.yaml",
@@ -13095,7 +13095,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3949585.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3966517.epa.yaml",
@@ -13142,7 +13142,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3966517.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3969235.epa.yaml",
@@ -13189,7 +13189,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3969235.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3974496.epa.yaml",
@@ -13236,7 +13236,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3974496.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3977737.epa.yaml",
@@ -13284,7 +13284,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3977737.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3987141.epa.yaml",
@@ -13331,7 +13331,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3987141.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3987144.epa.yaml",
@@ -13379,7 +13379,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3987144.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/4006230.epa.yaml",
@@ -13426,7 +13426,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/4006230.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/4007485.epa.yaml",
@@ -13473,7 +13473,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/4007485.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/4009043.epa.yaml",
@@ -13519,7 +13519,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/4009043.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/4074527.epa.yaml",
@@ -13565,7 +13565,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/4074527.PDF",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/4074529.epa.yaml",
@@ -13659,7 +13659,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/4074529.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/4074551.epa.yaml",
@@ -13708,7 +13708,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/4074551.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/4132514.epa.yaml",
@@ -13950,7 +13950,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/4230060.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/bosc-401-certifications.epa.yaml",
@@ -13986,7 +13986,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/4011312.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/lma1a-npdes-cgp-coverage.epa.yaml",
@@ -14032,7 +14032,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3898357.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "oepa/2DP00130.npdes.yaml",
@@ -15151,7 +15151,7 @@
     },
     "source_doc_rel": "regulatory/OHC000006.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/2023_Annual_Pretreatment_Report.pretreatment.yaml",
@@ -15267,7 +15267,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/2023_Annual_Pretreatment_Report.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/2024_Annual_Pretreatment_Report.pretreatment.yaml",
@@ -15383,7 +15383,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/2024_Annual_Pretreatment_Report.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/2025_Annual_Pretreatment_Report.pretreatment.yaml",
@@ -15503,7 +15503,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/2025_Annual_Pretreatment_Report.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/BEF_Foods_Permit_2024.idp.yaml",
@@ -15722,7 +15722,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-2/BEF_Foods_Permit_2024.PDF",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Bass_2026_Revision_02_IDP_signed.idp.yaml",
@@ -16497,7 +16497,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-2/Bass_2026_Revision_02_IDP_signed.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Bass_Lima_CWT_Temporary_Hauled_Waste_Permit_signed.idp.yaml",
@@ -16846,7 +16846,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-2/Bass_Lima_CWT_Temporary_Hauled_Waste_Permit_signed.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Ind_Permit_Ford_2024.idp.yaml",
@@ -17127,7 +17127,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-2/Ind_Permit_Ford_2024.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Ind_Permit_JSMC_Signed_2024.idp.yaml",
@@ -17379,7 +17379,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-2/Ind_Permit_JSMC_Signed_2024.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Ind_Permit_LTW_2024_-_Signed.idp.yaml",
@@ -17799,7 +17799,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-2/Ind_Permit_LTW_2024_-_Signed.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Ind_Permit_P&G_2025.idp.yaml",
@@ -18098,7 +18098,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/Ind_Permit_P&G_2025.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Ind_permit_EOLM_2023.idp.yaml",
@@ -18361,7 +18361,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-2/Ind_permit_EOLM_2023.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Keystone_Industrial_Discharge_Permit_2023-2025.idp.yaml",
@@ -18596,7 +18596,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/Keystone_Industrial_Discharge_Permit_2023-2025.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Keystone_Permit_2025.idp.yaml",
@@ -18854,7 +18854,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/Keystone_Permit_2025.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Metokote_PPG_2021_PPG_Permit.idp.yaml",
@@ -19211,7 +19211,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/Metokote_PPG_2021_PPG_Permit.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Metokote_PPG_Permit_Extension_Letter_2026.permit-extension.yaml",
@@ -19252,7 +19252,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/Metokote_PPG_Permit_Extension_Letter_2026.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Nelson_Permit_2025.idp.yaml",
@@ -19502,7 +19502,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/Nelson_Permit_2025.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/P&G_Beads_Facility_New_IDP_2025.idp.yaml",
@@ -19805,7 +19805,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/P&G_Beads_Facility_New_IDP_2025.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/P&G_Main_Permit_Extension_Letter_2026.permit-extension.yaml",
@@ -19846,7 +19846,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/P&G_Main_Permit_Extension_Letter_2026.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/P&G_Main_Permit_Extension_Letter_Number_2_2026.permit-extension.yaml",
@@ -19887,7 +19887,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/P&G_Main_Permit_Extension_Letter_Number_2_2026.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/P&G_Main_Permit_Extension_Letter_Number_3_2026.permit-extension.yaml",
@@ -19928,7 +19928,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/P&G_Main_Permit_Extension_Letter_Number_3_2026.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/Pepsi_Industrial_Discharge_Permit_2025.idp.yaml",
@@ -20187,7 +20187,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-09-22-lima-1/Pepsi_Industrial_Discharge_Permit_2025.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/sos-bistrozzi-addition-llc-2026-04-08.sos.yaml",
@@ -20271,7 +20271,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/sos-magenta-capital-llc-2025-10-17.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml",
@@ -20317,7 +20317,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/sos-tilted-gate-llc-2025-09-29.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/4230061.plan.yaml",
@@ -20399,7 +20399,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/4230061.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/4230062.plan.yaml",
@@ -20472,7 +20472,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/4230062.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "plans/4091286.engineering.yaml",
@@ -20645,7 +20645,7 @@
     },
     "source_doc_rel": "plans/4091286.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "plans/LMA1A-95-SPS-2025-10-28.plan.yaml",
@@ -20720,7 +20720,7 @@
     },
     "source_doc_rel": "plans/bistrozzi-plans/LMA1A-95-SPS-2025-10-28.odg",
     "source_doc_render_class": "office",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "grid/aep-lyka-transmission-2026.project.yaml",
@@ -20868,7 +20868,7 @@
     },
     "source_doc_rel": "grid/aep-lyka-2026/Lyka_ProjectFactsheet_V2.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/datacenter-legislation/hb983-3744.digest.yaml",
@@ -21121,7 +21121,7 @@
     },
     "source_doc_rel": "legal/datacenter-legislation/hb983_00_IN.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/records-legislation/hb314-149-43.digest.yaml",
@@ -21354,7 +21354,7 @@
     },
     "source_doc_rel": "legal/records-legislation/hb314_02_PH.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "legal/prr-mandamus/school-district-notice-letters.notice.yaml",
@@ -21422,7 +21422,7 @@
     },
     "source_doc_rel": "legal/prr-mandamus/prr-production-2026-06-05/School District Notice Letters.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "recorder/202606250006699.notice.yaml",
@@ -21484,7 +21484,7 @@
     },
     "source_doc_rel": "recorder/bistrozzi-notices/202606250006699.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3727950.wetland.yaml",
@@ -21541,7 +21541,7 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3727950.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "permits/3727951.wetland.yaml",
@@ -21599,6 +21599,6 @@
     },
     "source_doc_rel": "permits/bistrozzi-permits/3727951.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   }
 ]

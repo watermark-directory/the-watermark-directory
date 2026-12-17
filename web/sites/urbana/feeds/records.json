@@ -467,7 +467,7 @@
     },
     "source_doc_rel": "urbana/council/2024-11-19_regular_meeting_packet.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "urbana/land-assembly.yaml",
@@ -1019,7 +1019,7 @@
     },
     "source_doc_rel": "legal/thor-v-urbana/1.pdf",
     "source_doc_render_class": "pdf",
-    "source_doc_published": false
+    "source_doc_published": true
   },
   {
     "rel": "oepa/urbana/1PD00011.npdes.yaml",
