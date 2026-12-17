@@ -5,8 +5,9 @@ status: needs-review
 producer:
   kind: manual
   source: >-
-    data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure
-    against its cited source before promoting status to reviewed.
+    data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted
+    PORTS Technology Campus pass (2026-12-17) — verify every figure against its cited source
+    before promoting status to reviewed.
 license: Curated from cited public sources
 access_tier: public
 site_scope: site:piketon
@@ -22,6 +23,8 @@ tags:
 - piketon
 - sweep
 notes: >-
-  2026-11-02 network sweep. Register opened for a registered tracking site; nothing here is in the
-  corpus yet. Press is [reference]; [verified] only for instruments read in the sweep — see the
+  2026-11-02 network sweep opened the register; 2026-12-17 refresh added the OPSB gas case
+  (26-746-EL-BGN), the DOE lease + CX-270956, PJM need AEP-2026-OH004, the AEP 765-kV dockets, the
+  SB Energy S-1/A3 leases and the Ohio EPA 401 application. Nothing here is in the corpus yet.
+  Press and party self-reports are [reference]; [verified] only for instruments read — see the
   register's Sources and "Instruments to pull".
