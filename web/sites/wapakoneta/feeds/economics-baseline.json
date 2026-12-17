@@ -1480,5 +1480,5 @@
   },
   "unit_caveat": null,
   "coverage_note": "BLS QCEW counts UI-covered (private, state, local) plus federal-civilian (UCFE) employment. Uniformed active-duty military is excluded — it appears in neither the county total nor any ownership row — so at a federal enclave the covered total understates the base's real employment footprint beyond even the federal-civilian jobs shown here.",
-  "note": "Employment from BLS QCEW (keyless open data). Location quotient = county sector share / national share (export-orientation; the county-level proxy for an import/export ratio). Population carried from the previously committed US Census ACS 5-year (B01003) baseline — this run's live pull was unavailable, so it may be stale. Median household income carried from the previously committed US Census ACS 5-year (B19013) — this run's live pull was unavailable, so it may be stale."
+  "note": "Employment from BLS QCEW (keyless open data). Location quotient = county sector share / national share (export-orientation; the county-level proxy for an import/export ratio). Population from US Census ACS 5-year (B01003). Median household income from US Census ACS 5-year (B19013, 2023)."
 }

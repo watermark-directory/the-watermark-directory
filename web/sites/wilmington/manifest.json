@@ -2,9 +2,9 @@
   "site": "wilmington",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-17T18:32:47+00:00",
-  "feed_count": 32,
-  "row_total": 575,
+  "generated_at": "2026-12-17T19:21:50+00:00",
+  "feed_count": 33,
+  "row_total": 588,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -152,6 +152,14 @@
       "count": 1
     },
     {
+      "name": "energy-burden",
+      "path": "feeds/energy-burden.json",
+      "media_type": "application/json",
+      "schema": "schemas/energy-burden.schema.json",
+      "kind": "object",
+      "count": 1
+    },
+    {
       "name": "facility",
       "path": "feeds/facility.json",
       "media_type": "application/json",
@@ -237,7 +245,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 100
+      "count": 112
     },
     {
       "name": "impact-study",
