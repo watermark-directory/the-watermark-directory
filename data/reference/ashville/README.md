@@ -13,4 +13,4 @@ Per-site onboarding tree for the Ashville · Pickaway watershed point (basin: sc
 
 ## Regenerate
 
-`watermark onboard ashville`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard ashville`  (or the per-connector commands, with the site selected: `watermark --site ashville derive-low-flows`, `watermark --site ashville nasa-power --write`, etc.)

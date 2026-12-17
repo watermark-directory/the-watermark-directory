@@ -13,4 +13,4 @@ Per-site onboarding tree for the Shalersville · Portage watershed point (basin:
 
 ## Regenerate
 
-`watermark onboard shalersville`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard shalersville`  (or the per-connector commands, with the site selected: `watermark --site shalersville derive-low-flows`, `watermark --site shalersville nasa-power --write`, etc.)

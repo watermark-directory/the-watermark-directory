@@ -14795,10 +14795,10 @@
     "scope": "reference",
     "collection": "subdivisions",
     "status": "reviewed",
-    "producer_kind": "connector",
-    "command": "subdivisions discover",
-    "connector_ref": "watermark.civic.registry",
-    "source": "Allen County county-published rosters (Township Trustees & Fiscal Officers; Mayors; Govt-Structure) + live-web discovery of publishing blocks",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Allen County county-published rosters (Township Trustees & Fiscal Officers; Mayors; Govt-Structure) for every grounded fact, plus a read-only live-web discovery pass (`watermark subdivisions discover`) whose publishing blocks were folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
     "external_url": null,
     "license": "Public records (local government open data)",
     "access_tier": "public",
@@ -14830,13 +14830,13 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "Allen County county-published rosters (Township Trustees & Fiscal Officers; Mayors; Govt-Structure) + live-web discovery of publishing blocks",
-      "source_kind": "connector",
+      "source": "Allen County county-published rosters (Township Trustees & Fiscal Officers; Mayors; Govt-Structure) for every grounded fact, plus a read-only live-web discovery pass (`watermark subdivisions discover`) whose publishing blocks were folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
       "page": null,
       "pages": null,
       "confidence": "medium",
-      "note": "watermark subdivisions discover",
-      "verified": true
+      "note": null,
+      "verified": false
     }
   },
   {
@@ -14845,10 +14845,10 @@
     "scope": "reference",
     "collection": "subdivisions",
     "status": "needs-review",
-    "producer_kind": "connector",
-    "command": "--site ashville subdivisions discover",
-    "connector_ref": "watermark.civic.registry",
-    "source": "Scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site ashville subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
     "external_url": null,
     "license": "Public records (local government open data)",
     "access_tier": "public",
@@ -14881,13 +14881,13 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "Scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
-      "source_kind": "connector",
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site ashville subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
       "page": null,
       "pages": null,
       "confidence": "medium",
-      "note": "watermark --site ashville subdivisions discover",
-      "verified": true
+      "note": null,
+      "verified": false
     }
   },
   {
@@ -14896,10 +14896,10 @@
     "scope": "reference",
     "collection": "subdivisions",
     "status": "needs-review",
-    "producer_kind": "connector",
-    "command": "--site canton subdivisions discover",
-    "connector_ref": "watermark.civic.registry",
-    "source": "Scaffolded empty by `watermark onboard canton` (2026-11-17). No Stark County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard canton` (2026-11-17). No Stark County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site canton subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
     "external_url": null,
     "license": "Public records (local government open data)",
     "access_tier": "public",
@@ -14932,13 +14932,13 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "Scaffolded empty by `watermark onboard canton` (2026-11-17). No Stark County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
-      "source_kind": "connector",
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard canton` (2026-11-17). No Stark County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site canton subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
       "page": null,
       "pages": null,
       "confidence": "medium",
-      "note": "watermark --site canton subdivisions discover",
-      "verified": true
+      "note": null,
+      "verified": false
     }
   },
   {
@@ -14947,10 +14947,10 @@
     "scope": "reference",
     "collection": "subdivisions",
     "status": "reviewed",
-    "producer_kind": "connector",
-    "command": "--site findlay subdivisions discover",
-    "connector_ref": "watermark.civic.registry",
-    "source": "Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay/reference/) for every grounded fact, plus a live-web discovery sweep of all 32 bodies (2026-08-01) for the publishing blocks.",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay/reference/) for every grounded fact, plus a read-only live-web discovery sweep of all 32 bodies (`watermark --site findlay subdivisions discover`, 2026-08-01) whose publishing blocks were folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
     "external_url": "https://co.hancock.oh.us/DocumentCenter/View/841/2026-Directory-of-Officials",
     "license": "Public records (local government open data)",
     "access_tier": "public",
@@ -14983,13 +14983,13 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay/reference/) for every grounded fact, plus a live-web discovery sweep of all 32 bodies (2026-08-01) for the publishing blocks.",
-      "source_kind": "connector",
+      "source": "Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay/reference/) for every grounded fact, plus a read-only live-web discovery sweep of all 32 bodies (`watermark --site findlay subdivisions discover`, 2026-08-01) whose publishing blocks were folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
       "page": null,
       "pages": null,
       "confidence": "medium",
-      "note": "watermark --site findlay subdivisions discover",
-      "verified": true
+      "note": null,
+      "verified": false
     }
   },
   {
@@ -15049,10 +15049,10 @@
     "scope": "reference",
     "collection": "subdivisions",
     "status": "needs-review",
-    "producer_kind": "connector",
-    "command": "--site shalersville subdivisions discover",
-    "connector_ref": "watermark.civic.registry",
-    "source": "Scaffolded empty by `watermark onboard shalersville` (2026-11-17). No Portage County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard shalersville` (2026-11-17). No Portage County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site shalersville subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
     "external_url": null,
     "license": "Public records (local government open data)",
     "access_tier": "public",
@@ -15085,13 +15085,13 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "Scaffolded empty by `watermark onboard shalersville` (2026-11-17). No Portage County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
-      "source_kind": "connector",
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard shalersville` (2026-11-17). No Portage County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site shalersville subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
       "page": null,
       "pages": null,
       "confidence": "medium",
-      "note": "watermark --site shalersville subdivisions discover",
-      "verified": true
+      "note": null,
+      "verified": false
     }
   },
   {
@@ -15165,10 +15165,10 @@
     "scope": "reference",
     "collection": "subdivisions",
     "status": "needs-review",
-    "producer_kind": "connector",
-    "command": "--site wapakoneta subdivisions discover",
-    "connector_ref": "watermark.civic.registry",
-    "source": "Scaffolded empty by `watermark onboard wapakoneta` (2026-10-13). No Auglaize County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard wapakoneta` (2026-10-13). No Auglaize County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site wapakoneta subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
     "external_url": null,
     "license": "Public records (local government open data)",
     "access_tier": "public",
@@ -15201,13 +15201,13 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "Scaffolded empty by `watermark onboard wapakoneta` (2026-10-13). No Auglaize County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
-      "source_kind": "connector",
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard wapakoneta` (2026-10-13). No Auglaize County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site wapakoneta subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
       "page": null,
       "pages": null,
       "confidence": "medium",
-      "note": "watermark --site wapakoneta subdivisions discover",
-      "verified": true
+      "note": null,
+      "verified": false
     }
   },
   {

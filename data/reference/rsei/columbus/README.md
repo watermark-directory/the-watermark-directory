@@ -13,4 +13,4 @@ Per-site onboarding tree for the Columbus watershed point (basin: scioto), scaff
 
 ## Regenerate
 
-`watermark onboard columbus`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard columbus`  (or the per-connector commands, with the site selected: `watermark --site columbus derive-low-flows`, `watermark --site columbus nasa-power --write`, etc.)

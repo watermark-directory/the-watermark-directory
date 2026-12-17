@@ -13,4 +13,4 @@ Per-site onboarding tree for the New Albany watershed point (basin: scioto), sca
 
 ## Regenerate
 
-`watermark onboard new-albany`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard new-albany`  (or the per-connector commands, with the site selected: `watermark --site new-albany derive-low-flows`, `watermark --site new-albany nasa-power --write`, etc.)

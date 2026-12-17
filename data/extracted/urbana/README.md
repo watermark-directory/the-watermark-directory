@@ -13,4 +13,4 @@ Per-site onboarding tree for the Urbana watershed point (basin: great-miami), sc
 
 ## Regenerate
 
-`watermark onboard urbana`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard urbana`  (or the per-connector commands, with the site selected: `watermark --site urbana derive-low-flows`, `watermark --site urbana nasa-power --write`, etc.)

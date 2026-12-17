@@ -74,7 +74,7 @@ Per-site onboarding tree for the Ottawa watershed point (basin: maumee), scaffol
 
 ## Regenerate
 
-- Reach connectors: `watermark onboard ottawa`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+- Reach connectors: `watermark onboard ottawa`  (or the per-connector commands, with the site selected: `watermark --site ottawa derive-low-flows`, `watermark --site ottawa nasa-power --write`, etc.)
 - `parcel-assemblage.geojson`, in two steps (the Mansfield/Sidney reviewed-assemblage recipe — the campus has **two unrelated owners**, so the `parcels --owner` path cannot pull it in one call):
   1. `watermark.hydrology.connectors.allen_gis.query_parcels_geojson("PIN IN ('322220000000','322260000000')", settings=Settings(site="ottawa"))` pulls the geometry + the base props (`parcel_id` / `owner` / `situs_address` / `owner_mailing_address` / `transfer_date`) through the `putnam_gis` connector, along with the schema's full `out_fields` in the cached raw response.
   2. The remaining CAMA columns — the ones outside `PUTNAM_PARCEL_SCHEMA.out_fields`, because changing that tuple would move the connector cache key the #420 param-stability guard pins (`LEGALDESC`, `LOT`, `PURCOD`, `HALFTAX`) — are read as a second cached request against the same layer, plus `planar_acres` (measured with `watermark.hydrology.geo.parcels_total_acres`) and the detailed `bosc:provenance`. `auditor_url` is **derived** as `https://auditor.putnamcountyohio.gov/Parcel?Parcel=<PIN>` and **asserted equal** to the layer's own `PARCELURL` column on both parcels, so it is the layer's citation rather than a constructed one. The connector's `transfer_date` is renamed `last_sale_date` in the same step, matching the other committed assemblages.

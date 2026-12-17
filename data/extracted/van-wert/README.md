@@ -13,4 +13,4 @@ Per-site onboarding tree for the Van Wert watershed point (basin: maumee), scaff
 
 ## Regenerate
 
-`watermark onboard van-wert`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard van-wert`  (or the per-connector commands, with the site selected: `watermark --site van-wert derive-low-flows`, `watermark --site van-wert nasa-power --write`, etc.)

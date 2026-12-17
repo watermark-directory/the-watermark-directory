@@ -81,4 +81,4 @@ newspapers describe it**. That is an *access failure, not a denial*; the respons
 
 ## Regenerate
 
-`watermark onboard findlay`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard findlay`  (or the per-connector commands, with the site selected: `watermark --site findlay derive-low-flows`, `watermark --site findlay nasa-power --write`, etc.)

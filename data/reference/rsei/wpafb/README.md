@@ -29,4 +29,4 @@ sites and the VOC plume predate TRI. See `data/extracted/wpafb/cercla-ffa-1991.e
 
 ## Regenerate
 
-`watermark onboard wpafb`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard wpafb`  (or the per-connector commands, with the site selected: `watermark --site wpafb derive-low-flows`, `watermark --site wpafb nasa-power --write`, etc.)

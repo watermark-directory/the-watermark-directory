@@ -66,7 +66,7 @@ Per-site onboarding tree for the Sidney watershed point (basin: great-miami), sc
 
 ## Regenerate
 
-- Reach connectors: `watermark onboard sidney`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+- Reach connectors: `watermark onboard sidney`  (or the per-connector commands, with the site selected: `watermark --site sidney derive-low-flows`, `watermark --site sidney nasa-power --write`, etc.)
 - `parcel-assemblage.geojson`, in two steps (the Troy·Piqua / Urbana assemblage recipe):
   1. `WATERMARK_SITE=sidney watermark parcels --owner "AMAZON DATA SERVICES" --geojson data/reference/sidney/parcel-assemblage.geojson` pulls the geometry + the base props (`parcel_id` / `owner` / `situs_address` / `owner_mailing_address` / `transfer_date`) through the `shelby_gis` connector.
   2. The remaining CAMA columns — the ones `GisParcelSchema` has no slot for (`deed_reference` from `Deed_Volume`/`Deed_Page`, `legal_description`, the `Has_CAUV`/`Has_Exemption`/`Has_Abatement` flags, `class`, `land_use_name`, `parcel_number`, `tax_district*`, `school_district`, the appraised values) plus `planar_acres` (measured with `watermark.hydrology.geo.parcels_total_acres`) and the detailed `bosc:provenance` are added per this recipe. **The connector's `transfer_date` is renamed `last_sale_date` in the same step** — the committed file carries `last_sale_date`, not `transfer_date`, matching the Troy·Piqua / Urbana / Mansfield assemblages (it is the auditor's `Date_Conveyed`, decoded from Esri epoch-millis). Auditor vintage 2026-07-31, `Extract_ID` 5966, tax year 2025.
