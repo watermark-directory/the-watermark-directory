@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "c687633a500c0c10816dc28f2a57a1dc7f58b0b31e045e9ffb292213fbf78932",
+  "catalog_version": "961772a255b8f6934f7accce58fd9271a522d7a56855ef154b6e99d8e53edd2b",
   "contract_version": "2.9.0",
   "atoms": [
     {
@@ -916,6 +916,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:data-centers-fort-recovery",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "data-centers-fort-recovery",
+      "title": "Fort Recovery / Mercer Co., OH — Data-Center Activity Register",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:data-centers-fort-wayne",
       "kind": "dataset",
       "site": "lima",
@@ -1225,6 +1233,14 @@
       "site": "lima",
       "local_id": "echo-scioto-wwtp",
       "title": "Scioto-basin NPDES discharger inventory (EPA ECHO)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:echo-wabash-wwtp",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "echo-wabash-wwtp",
+      "title": "Upper Wabash-basin NPDES discharger inventory (EPA ECHO bulk downloads)",
       "feed": "catalog"
     },
     {

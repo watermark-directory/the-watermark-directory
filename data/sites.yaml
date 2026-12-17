@@ -778,3 +778,25 @@ sites:
     map_lat: 41.2362
     map_lon: -81.2457
     map_zoom: 12
+
+  # ── Wabash basin (the network's first Ohio-River-via-Wabash point) ──────────────────────
+  # Opened 2026-12-15 (#2245) from a community report of a proposed data center near the Wabash
+  # at Fort Recovery; no instrument found yet, so the register holds [open] leads plus what the
+  # village's own minutes show. The centroid's basin is USGS WBD HUC-8 05120101 Upper Wabash
+  # (point query, 2026-12-15).
+
+  - slug: fort-recovery
+    place: "Fort Recovery · Mercer"
+    basin_label: "Upper Wabash · headwaters"
+    basin_major: "wabash"
+    receiving_water: null
+    state: "OH"
+    county: "Mercer County, OH"
+    codename: null
+    mono: "FTR"
+    status: "tracking"
+    selectable: false
+    issue: "2245"
+    map_lat: 40.4123
+    map_lon: -84.7763
+    map_zoom: 13

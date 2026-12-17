@@ -232,6 +232,7 @@ describe("sites registry — the Watermark network (#304)", () => {
       "ashville",
       "canton",
       "shalersville",
+      "fort-recovery",
     ]);
     for (const s of soon) expect(s.issue).toBeTruthy();
   });
@@ -302,9 +303,9 @@ describe("site build phases — the four-phase clock (#308 dictate B)", () => {
       expect(s.codename).toBeNull();
     }
   });
-  it("the full network the selector depicts — 42 sites across 11 basins", () => {
-    expect(SITES.length).toBe(42);
-    expect(groupSites("basin").length).toBe(11);
+  it("the full network the selector depicts — 43 sites across 12 basins", () => {
+    expect(SITES.length).toBe(43);
+    expect(groupSites("basin").length).toBe(12);
   });
 });
 
@@ -355,7 +356,7 @@ describe("grouped selector — State / Basin lenses (#307/#308)", () => {
     expect(groups.find((g) => g.label === "Indiana")?.sites.map((s) => s.slug)).toEqual(["fort-wayne"]);
     expect(groups.find((g) => g.label === "Ohio")?.tag).toBe("OH");
   });
-  it("by basin: the eleven basins nested under four regions (design 'Site Selector')", () => {
+  it("by basin: the twelve basins nested under four regions (design 'Site Selector')", () => {
     const groups = groupSites("basin");
     // Region order (maumee → the two miamis → southeastern → northeast), basins within each.
     expect(groups.map((g) => g.label)).toEqual([
@@ -363,6 +364,7 @@ describe("grouped selector — State / Basin lenses (#307/#308)", () => {
       "Portage",
       "Great Miami",
       "Little Miami",
+      "Wabash",
       "Scioto",
       "Muskingum",
       "Hocking",

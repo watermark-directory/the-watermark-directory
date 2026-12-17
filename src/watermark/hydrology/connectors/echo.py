@@ -4,7 +4,8 @@ Pulls the inventory of CWA-permitted facilities in a watershed from ECHO's Clean
 Water Act REST services (``cwa_rest_services``) at ``echodata.epa.gov``. Used to
 build verified per-basin inventories of wastewater dischargers (the Maumee, Great
 Miami, Little Miami, Scioto, Ohio Brush Creek, Portage, Muskingum, Sandusky, Cuyahoga,
-Mahoning and Hocking today;
+Mahoning, Hocking and Wabash today — the Wabash built from EPA's bulk files by
+:mod:`.echo_bulk` because this service would not serve it;
 a basin is a :class:`Basin` registry entry, never hardcoded).
 
 A basin is a set of USGS HUC-8 subbasins (e.g. the Maumee's seven in
@@ -224,6 +225,15 @@ MAHONING_HUC8S: dict[str, str] = {
 # coordinate.
 HOCKING_HUC8S: dict[str, str] = {
     "05030204": "Hocking",
+}
+
+# The Upper Wabash (subregion 0512, Wabash): the single HUC-8 cataloging unit 05120101 "Upper
+# Wabash", from the same WBD service. WBD lists it `states=IN,OH`: the river rises at the Ohio line
+# near Fort Recovery and runs west into Indiana, so the pull returns Indiana dischargers too, and
+# most of the unit's area is Indiana. The network point, fort-recovery, was located inside it by
+# its `data/sites.yaml` coordinate (2026-12-15). The rest of the Wabash is out of scope.
+WABASH_HUC8S: dict[str, str] = {
+    "05120101": "Upper Wabash",
 }
 
 
@@ -510,6 +520,28 @@ HOCKING = Basin(
         "denominator or an Ohio River mainstem one.",
     ),
 )
+WABASH = Basin(
+    slug="wabash",
+    huc8s=WABASH_HUC8S,
+    watershed=(
+        "Upper Wabash — 1 HUC-8 subbasin (05120101 Upper Wabash), subregion 0512 (Wabash, "
+        "reaching the Ohio River through Indiana); the downstream Wabash units are not pulled"
+    ),
+    subject="Upper-Wabash NPDES wastewater dischargers",
+    file_stem="wabash-wwtp",
+    caveats=(
+        "THE INVENTORY IS PULLED; NO WABASH GAGE IS REGISTERED. mainstem-gages.yaml holds no "
+        "entry for this basin, so a discharger with a named receiving water reports no_7q10 — "
+        "UNSCREENABLE, NEVER UNAFFECTED — until one is registered with its drainage-area "
+        "rationale. A row with no receiving_water (Fort Recovery's own plant among them) reports "
+        "no_receiving_water instead, and registering a gage alone will not make it screenable.",
+        "The unit straddles the Ohio-Indiana line and most of it is in Indiana: an Indiana "
+        "discharger here holds an IDEM-issued permit, not an Ohio EPA one.",
+        "The Wabash is not an Ohio tributary basin. It reaches the Ohio River only at the "
+        "Indiana-Illinois line, so no Great Miami, Ohio Brush Creek or Ohio River mainstem "
+        "denominator applies here.",
+    ),
+)
 BASINS: dict[str, Basin] = {
     b.slug: b
     for b in (
@@ -524,6 +556,7 @@ BASINS: dict[str, Basin] = {
         CUYAHOGA,
         MAHONING,
         HOCKING,
+        WABASH,
     )
 }
 
@@ -594,6 +627,12 @@ class Facility(BaseModel):
     informal_enf_count: int | None
     formal_enf_count: int | None
     queried_huc8: str  # the p_huc this row was returned under
+    permit_status: str | None = None
+    """ICIS permit status code, set only by the bulk path (:mod:`.echo_bulk`).
+
+    The live service filters to its own "active" set server-side and returns no status, so a
+    live row leaves this ``None`` and its inventory record carries no such key.
+    """
 
     @classmethod
     def from_row(cls, row: dict[str, Any], *, queried_huc8: str) -> Facility:
@@ -657,6 +696,12 @@ class HucResult(BaseModel):
     """
 
 
+def _still_working(body: Any) -> bool:
+    """True when ECHO says the query behind this response has not finished building."""
+    results = body.get("Results") if isinstance(body, dict) else None
+    return isinstance(results, dict) and str(results.get("Message", "")).strip() == "Working"
+
+
 def _get_traced(
     settings: Settings, service: str, params: dict[str, Any]
 ) -> tuple[dict[str, Any], CacheTrace]:
@@ -667,16 +712,30 @@ def _get_traced(
         url = f"{settings.echo_base_url}/cwa_rest_services.{service}"
         # ECHO throttles at 300 req/hr; back off and retry on 429 so a transient
         # throttle mid-pull doesn't lose the (already-cached) earlier HUCs.
+        #
+        # A QID ECHO is still building answers HTTP 200 with `Message: "Working"` and an EMPTY
+        # `Facilities` page. That is "not ready", not "no rows": returned from here it would be
+        # cached and replayed as a finished, zero-row inventory (the first Upper Wabash pull,
+        # 2026-12-15, wrote 0 of 461 that way). So it is retried on the same backoff, and an
+        # answer still "Working" after the last attempt raises — nothing reaches the cache.
         for attempt in range(settings.echo_max_retries):
+            last = attempt == settings.echo_max_retries - 1
+            wait = settings.echo_retry_base_s * (2**attempt)
             resp = httpx.get(url, params=query, timeout=settings.hydro_request_timeout_s)
-            if resp.status_code == 429 and attempt < settings.echo_max_retries - 1:
-                wait = settings.echo_retry_base_s * (2**attempt)
+            if resp.status_code == 429 and not last:
                 log.info("echo.throttled", service=service, attempt=attempt, wait_s=wait)
                 time.sleep(wait)
                 continue
             resp.raise_for_status()
-            return resp.json()
-        return None  # unreachable: loop either returns or raise_for_status raises
+            body = resp.json()
+            if _still_working(body):
+                if last:
+                    raise EchoError(f"ECHO {service} query still building after every retry")
+                log.info("echo.working", service=service, attempt=attempt, wait_s=wait)
+                time.sleep(wait)
+                continue
+            return body
+        return None  # unreachable: loop either returns or raises
 
     # Namespace the cache key by service so get_facilities and get_qid don't collide.
     payload, trace = cached_get_traced(
@@ -872,7 +931,7 @@ def _merge_npdes(a: Facility, b: Facility) -> str:
 # Provenance shared by every inventory file. Static, so re-running `watermark npdes` over the
 # same cache regenerates byte-identical output; the one date (`meta.pull`) comes from the cache
 # trace, never the clock (#2070).
-_INVENTORY_SOURCE = "EPA ECHO — cwa_rest_services (CWA v2017-10-13)"
+INVENTORY_SOURCE = "EPA ECHO — cwa_rest_services (CWA v2017-10-13)"
 # Generic caveats (every basin); basin-specific ones live on Basin.caveats.
 _GENERIC_CAVEATS = [
     "ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.",
@@ -921,6 +980,7 @@ def facility_record(
         "ownership": _ownership(fac),
         "facility_type": fac.facility_type,
         "permit_type": fac.permit_type,
+        **({"permit_status": fac.permit_status} if fac.permit_status is not None else {}),
         "design_flow_mgd": fac.design_flow_mgd,
         "design_flow_missing": fac.design_flow_mgd is None,
         "receiving_water": fac.receiving_water,
@@ -980,6 +1040,9 @@ def _facilities_doc(
     pull: dict[str, Any] | None = None,
     basin: Basin = MAUMEE,
     curation: Curation | None = None,
+    source: str = INVENTORY_SOURCE,
+    extra_caveats: tuple[str, ...] = (),
+    generic_caveats: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     """One emitted inventory file (``meta`` + ``facilities``).
 
@@ -994,13 +1057,18 @@ def _facilities_doc(
     meta: dict[str, Any] = {
         "subject": basin.subject,
         "scope": scope,
-        "source": _INVENTORY_SOURCE,
+        "source": source,
         "pull": pull or {"retrieved": None, "replayed": False},
         "watershed": basin.watershed,
         "huc8s": dict(basin.huc8s),
         "dedup_key": "FRS RegistryID",
         "count": len(ordered),
-        "caveats": [*_GENERIC_CAVEATS, *basin.caveats, *echo_curation.caveats(curation, present)],
+        "caveats": [
+            *(_GENERIC_CAVEATS if generic_caveats is None else generic_caveats),
+            *extra_caveats,
+            *basin.caveats,
+            *echo_curation.caveats(curation, present),
+        ],
     }
     block = echo_curation.meta_block(curation, present)
     if block is not None:
@@ -1045,6 +1113,11 @@ def write_inventory(
     basin: Basin = MAUMEE,
     settings: Settings | None = None,
     curated: tuple[list[Facility], Curation] | None = None,
+    source: str = INVENTORY_SOURCE,
+    extra_caveats: tuple[str, ...] = (),
+    pull_extra: dict[str, Any] | None = None,
+    scopes: tuple[str, str] | None = None,
+    generic_caveats: tuple[str, ...] | None = None,
 ) -> dict[str, Path]:
     """Write the deduplicated inventory as YAML: all-NPDES, POTW, and HUC counts.
 
@@ -1059,11 +1132,19 @@ def write_inventory(
     or whose facility has vanished from it (``stale``) raises
     :class:`~watermark.hydrology.connectors.echo_curation.CurationError` and **nothing is
     written** — a re-pull must never quietly drop reviewed data (#1698).
+
+    ``source``, ``extra_caveats``, ``pull_extra``, ``scopes`` (all-file, POTW-file) and
+    ``generic_caveats`` let a non-REST path (:mod:`.echo_bulk`) name what it actually read and
+    selected; their defaults leave the live inventories byte-identical.
     """
     deduped, curation = curated or curate_inventory(results, basin=basin, settings=settings)
     out_dir.mkdir(parents=True, exist_ok=True)
     potws = [f for f in deduped if f.is_potw]
-    pull = pull_provenance(results)
+    pull = {**pull_provenance(results), **(pull_extra or {})}
+    scope_all, scope_potw = scopes or (
+        "all active CWA-permitted dischargers",
+        "POTWs only (CWPFacilityTypeIndicator == POTW)",
+    )
 
     all_path = out_dir / f"{basin.file_stem}.all-npdes.yaml"
     potw_path = out_dir / f"{basin.file_stem}.potw.yaml"
@@ -1073,20 +1154,26 @@ def write_inventory(
         all_path,
         _facilities_doc(
             deduped,
-            scope="all active CWA-permitted dischargers",
+            scope=scope_all,
             basin=basin,
             curation=curation,
             pull=pull,
+            source=source,
+            extra_caveats=extra_caveats,
+            generic_caveats=generic_caveats,
         ),
     )
     _dump_yaml(
         potw_path,
         _facilities_doc(
             potws,
-            scope="POTWs only (CWPFacilityTypeIndicator == POTW)",
+            scope=scope_potw,
             basin=basin,
             curation=curation,
             pull=pull,
+            source=source,
+            extra_caveats=extra_caveats,
+            generic_caveats=generic_caveats,
         ),
     )
     _dump_yaml(
@@ -1095,7 +1182,7 @@ def write_inventory(
             "meta": {
                 "subject": basin.subject.replace(" wastewater dischargers", " inventory")
                 + " — per-HUC counts",
-                "source": _INVENTORY_SOURCE,
+                "source": source,
                 "pull": pull,
                 "watershed": basin.watershed,
             },

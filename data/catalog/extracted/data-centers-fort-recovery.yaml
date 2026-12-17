@@ -1,0 +1,27 @@
+id: data-centers-fort-recovery
+title: "Fort Recovery / Mercer Co., OH — Data-Center Activity Register"
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Manual records check (2026-12-15): village council minutes 2026 (OCR of the posted scans),
+    Census gazetteer, USGS WBD, PUCO certified territory, EIA-861 — verify every figure against its
+    cited source before promoting status to reviewed.
+license: Curated from cited public sources
+access_tier: public
+site_scope: site:fort-recovery
+storage:
+- relpath: extracted/fort-recovery/data-centers.md
+  media_type: text/markdown
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: reference
+tags:
+- data-center
+- fort-recovery
+notes: >-
+  Register opened for a registered tracking site (#2245) from a community report with no instrument
+  behind it; nothing here is in the corpus yet. Allegations about individuals in that report are
+  deliberately not recorded. [verified] only for the village minutes and federal/state datasets read.

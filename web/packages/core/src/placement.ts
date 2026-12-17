@@ -98,6 +98,11 @@ export const BASINS: readonly MajorBasin[] = [
     region: "southeast",
     divide: "ohio",
   },
+  // The Wabash drains Ohio's far-west edge to the Ohio River via Indiana — outside every Ohio
+  // tributary basin. Fort Recovery (#2245) sits ~20 mi north of Greenville on the same
+  // Darke/Mercer till plain, so it nests in the Miamis region while grouping under its OWN basin
+  // (the Portage-in-Maumee precedent).
+  { slug: "wabash", label: "Wabash", abbr: "WAB", region: "miamis", divide: "ohio" },
 ];
 
 const BY_SLUG: ReadonlyMap<string, MajorBasin> = new Map(BASINS.map((b) => [b.slug, b]));

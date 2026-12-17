@@ -54,6 +54,7 @@ _BASIN_POTW_INVENTORY: dict[str, tuple[str, str]] = {
     "cuyahoga": ("echo", "cuyahoga-wwtp.potw.yaml"),
     "mahoning": ("echo", "mahoning-wwtp.potw.yaml"),
     "hocking": ("echo", "hocking-wwtp.potw.yaml"),
+    "wabash": ("echo", "wabash-wwtp.potw.yaml"),
 }
 _MIN_YEARS = 20  # climatic years of record needed for a defensible LP3 7Q10
 

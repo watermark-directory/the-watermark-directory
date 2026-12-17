@@ -1,0 +1,623 @@
+meta:
+  subject: Upper-Wabash NPDES wastewater dischargers
+  scope: POTWs only (ICIS_PERMITS FACILITY_TYPE_INDICATOR == POTW, on the primary
+    permit or one merged into it at the same FRS facility)
+  source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
+    + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
+  pull:
+    retrieved: '2026-12-16'
+    replayed: false
+    published:
+      echo_exporter.zip: '2026-12-13'
+      npdes_downloads.zip: '2026-12-13'
+  watershed: Upper Wabash — 1 HUC-8 subbasin (05120101 Upper Wabash), subregion 0512
+    (Wabash, reaching the Ohio River through Indiana); the downstream Wabash units
+    are not pulled
+  huc8s:
+    '05120101': Upper Wabash
+  dedup_key: FRS RegistryID
+  count: 27
+  caveats:
+  - The POTW flag rests on ICIS_PERMITS FACILITY_TYPE_INDICATOR; dedup keeps a POTW
+    designation carried by any selected permit at the same FRS facility.
+  - Facilities link to HUCs via the ECHO Exporter's FAC_DERIVED_HUC; a facility that
+    didn't geocode can be missed.
+  - design_flow_mgd is null where ICIS returned no value; it is never estimated.
+  - npdes_ids_secondary lists only other permits that passed the same selection at
+    the same FRS facility; the Exporter's NPDES_IDS association list is not used.
+  - Built from EPA's bulk downloads, not the live ECHO service; reported_count is
+    null because no live QueryRows was retrieved with the rows.
+  - 'Membership: every permit at an FRS facility whose FAC_DERIVED_HUC is in the basin,
+    on its latest ICIS version, with status EFF/ADC/EXP/NON (permit_status on each
+    row). This is not ECHO''s p_act=Y rule, which no ICIS status rule reproduced across
+    25 live HUC-8 counts.'
+  - 'Measured against live pulls (Hocking, Maumee, 2026-12-16): name, FRS id, POTW
+    flag, permit type, HUC-8, county and formal-action count agree; receiving_water
+    (ICIS STATE_WATER_BODY_NAME, upper-cased) agreed on ~72% of Maumee rows, the live
+    field being sourced elsewhere; design_flow_mgd is the latest permit version''s
+    and was null on ~4% of rows that had one live.'
+  - compliance_status is the ECHO Exporter's facility-level CWA_COMPLIANCE_STATUS,
+    a different vocabulary from the live per-permit CWPSNCStatus; a blank CWA_INFORMAL_COUNT
+    or CWA_FORMAL_ACTION_COUNT stays null (the live service reported 0 for some such
+    rows).
+  - THE INVENTORY IS PULLED; NO WABASH GAGE IS REGISTERED. mainstem-gages.yaml holds
+    no entry for this basin, so a discharger with a named receiving water reports
+    no_7q10 — UNSCREENABLE, NEVER UNAFFECTED — until one is registered with its drainage-area
+    rationale. A row with no receiving_water (Fort Recovery's own plant among them)
+    reports no_receiving_water instead, and registering a gage alone will not make
+    it screenable.
+  - 'The unit straddles the Ohio-Indiana line and most of it is in Indiana: an Indiana
+    discharger here holds an IDEM-issued permit, not an Ohio EPA one.'
+  - The Wabash is not an Ohio tributary basin. It reaches the Ohio River only at the
+    Indiana-Illinois line, so no Great Miami, Ohio Brush Creek or Ohio River mainstem
+    denominator applies here.
+facilities:
+- frs_registry_id: '110009975241'
+  name: ANDREWS WWTP, TOWN OF
+  npdes_id: IN0022268
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.35
+  design_flow_missing: false
+  receiving_water: WABASH RIVER
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: null
+  county: HUNTINGTON
+  latitude: 40.866389
+  longitude: -85.604056
+  compliance_status: No Violation Identified
+  informal_enf_count: 4
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110006645791'
+  name: AQUA INDIANA MAIN ABOITE WWTP
+  npdes_id: IN0035378
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 3.25
+  design_flow_missing: false
+  receiving_water: OR/WABASH/HUNTINGTON/GRAHAM MCCOLLC
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201011005'
+  county: ALLEN
+  latitude: 41.040917
+  longitude: -85.232583
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: 2
+  queried_huc8: '05120101'
+- frs_registry_id: '110000544260'
+  name: BLUFFTON WWTP
+  npdes_id: IN0022411
+  npdes_ids_secondary:
+  - INRA11333
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 6.0
+  design_flow_missing: false
+  receiving_water: WABASH RIVER
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: 051201010802
+  county: WELLS
+  latitude: 40.747611
+  longitude: -85.172111
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110011979485'
+  name: BRYANT WWTP
+  npdes_id: IN0055158
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.08
+  design_flow_missing: false
+  receiving_water: WABASH R/SALAMONIE R/PERRY DITCH
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010404'
+  county: JAY
+  latitude: 40.528806
+  longitude: -84.956333
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110006766927'
+  name: BUNKER HILL WWTP, TOWN OF
+  npdes_id: IN0020206
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.3
+  design_flow_missing: false
+  receiving_water: PIPE CREEK TO WABASH RIVER
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201011507'
+  county: MIAMI
+  latitude: 40.667111
+  longitude: -86.1005
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110001934373'
+  name: CELINA WWTP
+  npdes_id: OH0020320
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 3.0
+  design_flow_missing: false
+  receiving_water: BEAVER CREEK
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010302'
+  county: MERCER
+  latitude: 40.53633
+  longitude: -84.57854
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110009977873'
+  name: CONVERSE WWTP
+  npdes_id: IN0039888
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.3
+  design_flow_missing: false
+  receiving_water: PIPE CR VIA LITTLE PIPE CREEK
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201011503'
+  county: MIAMI
+  latitude: 40.587417
+  longitude: -85.879222
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110055990655'
+  name: DAWN LAKES REGIONAL SEWER DISTRICT
+  npdes_id: IN0051187
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.0183
+  design_flow_missing: false
+  receiving_water: OR/WABASH R./CLEAR CREEK
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: null
+  county: HUNTINGTON
+  latitude: 40.960556
+  longitude: -85.516167
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110009646758'
+  name: ELKS CLUB NO 2170 SOUTH
+  npdes_id: OH0132519
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: BEAVER CREEK
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010202'
+  county: MERCER
+  latitude: 40.44354
+  longitude: -84.57165
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110006765759'
+  name: GENEVA WWTP
+  npdes_id: IN0039357
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.88
+  design_flow_missing: false
+  receiving_water: WABASH RIVER TO OHIO RIVER
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010405'
+  county: ADAMS
+  latitude: 40.592
+  longitude: -84.947722
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110000759689'
+  name: HUNTINGTON WWTP
+  npdes_id: IN0023132
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 7.5
+  design_flow_missing: false
+  receiving_water: OHIO RIVER FROM WABASH RIVER
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201011104'
+  county: HUNTINGTON
+  latitude: 40.8735
+  longitude: -85.514194
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110006766482'
+  name: MARKLE WWTP
+  npdes_id: IN0023736
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.45
+  design_flow_missing: false
+  receiving_water: WABASH RIVER
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: 051201010804
+  county: HUNTINGTON
+  latitude: 40.826
+  longitude: -85.3435
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110009646972'
+  name: MONTEZUMA CLUB ISLAND WWTP
+  npdes_id: OH0078441
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.7
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010202'
+  county: MERCER
+  latitude: 40.48008
+  longitude: -84.54498
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110006766847'
+  name: OSSIAN WWTP, TOWN OF
+  npdes_id: IN0020745
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.9
+  design_flow_missing: false
+  receiving_water: OR/WABASH/LITTLE/EIGHT MILE CREEK
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: 051201010902
+  county: WELLS
+  latitude: 40.877306
+  longitude: -85.172333
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110012975806'
+  name: PERU UTILITIES - GRISSOM DIVISION
+  npdes_id: IN0024902
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 2.6
+  design_flow_missing: false
+  receiving_water: PIPE CREEK/CLINE D/MCDOWELL D.
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201011507'
+  county: MIAMI
+  latitude: 40.674306
+  longitude: -86.142
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110006367074'
+  name: PERU UTILITIES WWTP
+  npdes_id: IN0032328
+  npdes_ids_secondary:
+  - INRA14280
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 8.0
+  design_flow_missing: false
+  receiving_water: WABASH RIVER
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201011602'
+  county: MIAMI
+  latitude: 40.745194
+  longitude: -86.072194
+  compliance_status: Effluent - Non-monthly Average Limit
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110015641386'
+  name: PHILOTHEA WWTP
+  npdes_id: OH0132608
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.024
+  design_flow_missing: false
+  receiving_water: LITTLE BEAVER CREEK
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010301'
+  county: MERCER COUNTY
+  latitude: 40.451111
+  longitude: -84.655278
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110056009563'
+  name: PONETO WWTP
+  npdes_id: IN0059048
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.024
+  design_flow_missing: false
+  receiving_water: WABASH R VIA ROCK CREEK
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010701'
+  county: WELLS
+  latitude: 40.66075
+  longitude: -85.223722
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110006006721'
+  name: ROANOKE WWTP
+  npdes_id: IN0021440
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.35
+  design_flow_missing: false
+  receiving_water: LITTLE R TO WABASH RIVER
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201011006'
+  county: HUNTINGTON
+  latitude: 40.961833
+  longitude: -85.3675
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110008578137'
+  name: SAINT HENRY WWTP
+  npdes_id: OH0020028
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.867
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010203'
+  county: MERCER
+  latitude: 40.4289
+  longitude: -84.6289
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110006765946'
+  name: SWAYZEE WWTP, TOWN OF
+  npdes_id: IN0037001
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.18
+  design_flow_missing: false
+  receiving_water: PIPE CREEK VIA TAYLOR CREEK
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201011502'
+  county: GRANT
+  latitude: 40.512528
+  longitude: -85.830444
+  compliance_status: Effluent - Non-monthly Average Limit
+  informal_enf_count: 6
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110056996577'
+  name: SWEETSER WWTP, TOWN OF
+  npdes_id: IN0064165
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.15
+  design_flow_missing: false
+  receiving_water: PIPE CREEK
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201011502'
+  county: GRANT
+  latitude: 40.567194
+  longitude: -85.756917
+  compliance_status: Violation Identified
+  informal_enf_count: 5
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110009974581'
+  name: UNIONDALE WWTP
+  npdes_id: IN0051098
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.0223
+  design_flow_missing: false
+  receiving_water: WABASH RIVER
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: 051201010803
+  county: WELLS
+  latitude: 40.820667
+  longitude: -85.241417
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110006293064'
+  name: VILLAGE OF COLDWATER WWTP
+  npdes_id: OH0024694
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.9
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010302'
+  county: MERCER
+  latitude: 40.4943
+  longitude: -84.6287
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110008613875'
+  name: VILLAGE OF FORT RECOVERY
+  npdes_id: OH0025160
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.25
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010102'
+  county: MERCER
+  latitude: 40.417597
+  longitude: -84.774915
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110000732057'
+  name: WABASH WWTP
+  npdes_id: IN0024741
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 4.0
+  design_flow_missing: false
+  receiving_water: WABASH RIVER
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201011405'
+  county: WABASH
+  latitude: 40.792111
+  longitude: -85.8255
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: '05120101'
+- frs_registry_id: '110011016015'
+  name: WEST JEFFERSON WASTEWATER TREATMENT PLANT
+  npdes_id: OH0079375
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.072
+  design_flow_missing: false
+  receiving_water: null
+  huc8: '05120101'
+  huc8_name: Upper Wabash
+  huc12: '051201010302'
+  county: MERCER
+  latitude: 40.54372
+  longitude: -84.61405
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: '05120101'

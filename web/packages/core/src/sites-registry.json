@@ -671,6 +671,22 @@
       "map_lat": 41.2362,
       "map_lon": -81.2457,
       "map_zoom": 12
+    },
+    {
+      "slug": "fort-recovery",
+      "place": "Fort Recovery \u00b7 Mercer",
+      "basin": "Upper Wabash \u00b7 headwaters",
+      "basin_major": "wabash",
+      "state": "OH",
+      "county": "Mercer County, OH",
+      "codename": null,
+      "mono": "FTR",
+      "status": "tracking",
+      "selectable": false,
+      "issue": "2245",
+      "map_lat": 40.4123,
+      "map_lon": -84.7763,
+      "map_zoom": 13
     }
   ]
 }

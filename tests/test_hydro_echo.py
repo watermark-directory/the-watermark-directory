@@ -406,3 +406,51 @@ def test_dedup_never_borrows_a_coverage_receiving_water() -> None:
     (fac,) = echo.deduplicate([_huc([]).model_copy(update={"facilities": [coverage, permit]})])
     assert fac.npdes_id == "OH0024899"
     assert fac.receiving_water is None
+
+
+class _Resp:
+    def __init__(self, body: dict[str, object], status: int = 200) -> None:
+        self.status_code = status
+        self._body = body
+
+    def raise_for_status(self) -> None:
+        return None
+
+    def json(self) -> dict[str, object]:
+        return self._body
+
+
+_WORKING = {"Results": {"Message": "Working", "QueryRows": "0", "QueryID": "9", "Facilities": []}}
+_DONE = {"Results": {"Message": "Success", "QueryID": "9", "Facilities": [{"x": "1"}]}}
+
+
+def _live_settings(tmp_path: Path) -> Settings:
+    return Settings(
+        data_dir=tmp_path,
+        hydro_offline=False,
+        hydro_fixtures_dir=tmp_path / "fixtures",
+        echo_max_retries=3,
+        echo_retry_base_s=0.0,
+    )
+
+
+def test_a_still_building_qid_is_retried_not_cached_as_empty(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # ECHO answers a QID it is still building with HTTP 200 and an empty page. Read as data, that
+    # wrote the first Upper Wabash pull as 0 of 461 facilities (2026-12-15).
+    replies = iter([_Resp(_WORKING), _Resp(_DONE)])
+    monkeypatch.setattr(echo.httpx, "get", lambda *a, **k: next(replies))
+    res = echo._get(_live_settings(tmp_path), "get_qid", {"qid": "9", "pageno": 1})
+    assert res["Facilities"] == [{"x": "1"}]
+
+
+def test_a_qid_that_never_finishes_raises_and_caches_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(echo.httpx, "get", lambda *a, **k: _Resp(_WORKING))
+    settings = _live_settings(tmp_path)
+    with pytest.raises(echo.EchoError, match="still building"):
+        echo._get(settings, "get_qid", {"qid": "9", "pageno": 1})
+    cache = tmp_path / "cache"
+    assert not cache.exists() or not any(cache.rglob("*.json"))

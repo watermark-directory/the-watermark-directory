@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-16T20:49:38.487051+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-17T00:34:47.268925+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **246** catalogued datasets — **220** reviewed.
-- **237** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **248** catalogued datasets — **221** reviewed.
+- **239** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -31,6 +31,7 @@ Snapshot reconciled: **2026-12-16T20:49:38.487051+00:00**. Regenerate with `wate
 | extracted | defiance | 1 | 1 | 0 | 0 |
 | extracted | extracted | 2 | 2 | 0 | 0 |
 | extracted | findlay | 6 | 6 | 0 | 0 |
+| extracted | fort-recovery | 1 | 1 | 0 | 0 |
 | extracted | fort-wayne | 2 | 2 | 0 | 0 |
 | extracted | fremont | 1 | 1 | 0 | 0 |
 | extracted | greenville | 1 | 1 | 0 | 0 |
@@ -78,7 +79,7 @@ Snapshot reconciled: **2026-12-16T20:49:38.487051+00:00**. Regenerate with `wate
 | reference | bowling-green | 1 | 1 | 0 | 0 |
 | reference | compute | 1 | 1 | 0 | 0 |
 | reference | datacenter-industry | 1 | 1 | 0 | 0 |
-| reference | echo | 12 | 12 | 0 | 0 |
+| reference | echo | 13 | 13 | 0 | 0 |
 | reference | economics | 2 | 2 | 0 | 0 |
 | reference | eia | 4 | 4 | 0 | 0 |
 | reference | federal | 1 | 1 | 0 | 0 |
@@ -127,6 +128,7 @@ Snapshot reconciled: **2026-12-16T20:49:38.487051+00:00**. Regenerate with `wate
 | coshocton | 61 | 44 | 17 |
 | defiance | 63 | 52 | 11 |
 | findlay | 73 | 66 | 7 |
+| fort-recovery | 60 | 43 | 17 |
 | fort-wayne | 50 | 44 | 6 |
 | fremont | 60 | 43 | 17 |
 | greenville | 61 | 50 | 11 |

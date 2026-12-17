@@ -25,6 +25,16 @@ GIS, FEMA NFHL, ORC, LSC). Defers to the root [`CLAUDE.md`](../../../../CLAUDE.m
   fetch.** So tests never hit the network. A fresh connector/key needs a committed
   fixture under [`tests/fixtures/hydrology/<connector>/<key>.json`](../../../../tests/fixtures/hydrology/);
   an offline miss raises `HydroOfflineError` naming the exact key to record.
+- **The one exception: a national bulk ARCHIVE is not a `cached_get` response** (`echo_bulk.py`,
+  #2245, as `watermark.rsei` before it). EPA's ECHO Exporter and ICIS-NPDES zips are ~810 MB
+  together: no committed fixture can stand in for them, and `cached_get`'s JSON-payload cache
+  cannot hold them. They stream to `data/cache/hydrology/echo-bulk/` with a sidecar (URL,
+  `Last-Modified`, `retrieved_at`, sha256), and the discipline `cached_get` gives is kept by
+  hand: offline with no cached archive raises `HydroOfflineError`; a cached archive is used only
+  if it still hashes to its sidecar (so the published provenance is the consumed archive's);
+  a reuse past `hydro_cache_ttl_hours` marks the pull `replayed`; and `--refresh-bulk` forces a
+  fresh download. Tests build tiny stand-in zips in `tmp_path` instead of replaying a recording.
+  Don't extend this exception to an ordinary JSON/CSV endpoint.
 - **A replayed fixture is a *dated* reading, not a current one** (WS-21, #1621). A connector
   that mints a `ProvenancedValue` calls `_cache.cached_get_traced` (not `cached_get`) and uses
   the returned `CacheTrace` twice: `asof` gets the payload's own **observation** timestamp where
