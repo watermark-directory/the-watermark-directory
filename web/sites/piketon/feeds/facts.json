@@ -1,7 +1,7 @@
 [
   {
     "subject": "county:39131",
-    "subject_label": "Pike County, OH",
+    "subject_label": "Pike County, Ohio",
     "subject_kind": "county",
     "predicate": "avg_annual_pay",
     "value": 63815.0,
@@ -23,7 +23,7 @@
   },
   {
     "subject": "county:39131",
-    "subject_label": "Pike County, OH",
+    "subject_label": "Pike County, Ohio",
     "subject_kind": "county",
     "predicate": "avg_weekly_wage",
     "value": 1227.0,
@@ -45,7 +45,7 @@
   },
   {
     "subject": "county:39131",
-    "subject_label": "Pike County, OH",
+    "subject_label": "Pike County, Ohio",
     "subject_kind": "county",
     "predicate": "establishments",
     "value": 598.0,
@@ -67,7 +67,29 @@
   },
   {
     "subject": "county:39131",
-    "subject_label": "Pike County, OH",
+    "subject_label": "Pike County, Ohio",
+    "subject_kind": "county",
+    "predicate": "median_household_income",
+    "value": 49552.0,
+    "unit": "USD/yr",
+    "status": "verified",
+    "approximate": false,
+    "low": null,
+    "high": null,
+    "evidence": {
+      "source": null,
+      "source_kind": "connector",
+      "page": null,
+      "citation": "US Census ACS5 2023 B19013_001E median household income (Pike County, Ohio)",
+      "confidence": "high",
+      "asof": "2023",
+      "verified": true
+    },
+    "feed": "economics-baseline"
+  },
+  {
+    "subject": "county:39131",
+    "subject_label": "Pike County, Ohio",
     "subject_kind": "county",
     "predicate": "total_employment",
     "value": 10588.0,
@@ -397,29 +419,7 @@
   },
   {
     "subject": "sector:39131:11",
-    "subject_label": "Agriculture, Forestry, Fishing & Hunting (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "annual_avg_employment",
-    "value": 0.0,
-    "unit": "jobs",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:11",
-    "subject_label": "Agriculture, Forestry, Fishing & Hunting (Pike County, OH)",
+    "subject_label": "Agriculture, Forestry, Fishing & Hunting (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 8.0,
@@ -440,118 +440,8 @@
     "feed": "economics-baseline"
   },
   {
-    "subject": "sector:39131:11",
-    "subject_label": "Agriculture, Forestry, Fishing & Hunting (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "location_quotient",
-    "value": 0.0,
-    "unit": "ratio",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
     "subject": "sector:39131:21",
-    "subject_label": "Mining, Quarrying, Oil & Gas Extraction (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "annual_avg_employment",
-    "value": 0.0,
-    "unit": "jobs",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:21",
-    "subject_label": "Mining, Quarrying, Oil & Gas Extraction (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "establishments",
-    "value": 3.0,
-    "unit": "establishments",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:21",
-    "subject_label": "Mining, Quarrying, Oil & Gas Extraction (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "location_quotient",
-    "value": 0.0,
-    "unit": "ratio",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:22",
-    "subject_label": "Utilities (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "annual_avg_employment",
-    "value": 0.0,
-    "unit": "jobs",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:22",
-    "subject_label": "Utilities (Pike County, OH)",
+    "subject_label": "Mining, Quarrying, Oil & Gas Extraction (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 3.0,
@@ -573,11 +463,11 @@
   },
   {
     "subject": "sector:39131:22",
-    "subject_label": "Utilities (Pike County, OH)",
+    "subject_label": "Utilities (Pike County, Ohio)",
     "subject_kind": "sector",
-    "predicate": "location_quotient",
-    "value": 0.0,
-    "unit": "ratio",
+    "predicate": "establishments",
+    "value": 3.0,
+    "unit": "establishments",
     "status": "verified",
     "approximate": false,
     "low": null,
@@ -595,7 +485,7 @@
   },
   {
     "subject": "sector:39131:23",
-    "subject_label": "Construction (Pike County, OH)",
+    "subject_label": "Construction (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "annual_avg_employment",
     "value": 537.0,
@@ -617,7 +507,7 @@
   },
   {
     "subject": "sector:39131:23",
-    "subject_label": "Construction (Pike County, OH)",
+    "subject_label": "Construction (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_annual_pay",
     "value": 76637.0,
@@ -639,7 +529,7 @@
   },
   {
     "subject": "sector:39131:23",
-    "subject_label": "Construction (Pike County, OH)",
+    "subject_label": "Construction (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_weekly_wage",
     "value": 1474.0,
@@ -661,7 +551,7 @@
   },
   {
     "subject": "sector:39131:23",
-    "subject_label": "Construction (Pike County, OH)",
+    "subject_label": "Construction (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 42.0,
@@ -683,7 +573,7 @@
   },
   {
     "subject": "sector:39131:23",
-    "subject_label": "Construction (Pike County, OH)",
+    "subject_label": "Construction (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "location_quotient",
     "value": 0.97,
@@ -705,7 +595,7 @@
   },
   {
     "subject": "sector:39131:31-33",
-    "subject_label": "Manufacturing (Pike County, OH)",
+    "subject_label": "Manufacturing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "annual_avg_employment",
     "value": 893.0,
@@ -727,7 +617,7 @@
   },
   {
     "subject": "sector:39131:31-33",
-    "subject_label": "Manufacturing (Pike County, OH)",
+    "subject_label": "Manufacturing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_annual_pay",
     "value": 47037.0,
@@ -749,7 +639,7 @@
   },
   {
     "subject": "sector:39131:31-33",
-    "subject_label": "Manufacturing (Pike County, OH)",
+    "subject_label": "Manufacturing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_weekly_wage",
     "value": 905.0,
@@ -771,7 +661,7 @@
   },
   {
     "subject": "sector:39131:31-33",
-    "subject_label": "Manufacturing (Pike County, OH)",
+    "subject_label": "Manufacturing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 34.0,
@@ -793,7 +683,7 @@
   },
   {
     "subject": "sector:39131:31-33",
-    "subject_label": "Manufacturing (Pike County, OH)",
+    "subject_label": "Manufacturing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "location_quotient",
     "value": 1.03,
@@ -815,29 +705,7 @@
   },
   {
     "subject": "sector:39131:42",
-    "subject_label": "Wholesale Trade (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "annual_avg_employment",
-    "value": 0.0,
-    "unit": "jobs",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:42",
-    "subject_label": "Wholesale Trade (Pike County, OH)",
+    "subject_label": "Wholesale Trade (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 14.0,
@@ -858,30 +726,8 @@
     "feed": "economics-baseline"
   },
   {
-    "subject": "sector:39131:42",
-    "subject_label": "Wholesale Trade (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "location_quotient",
-    "value": 0.0,
-    "unit": "ratio",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
     "subject": "sector:39131:44-45",
-    "subject_label": "Retail Trade (Pike County, OH)",
+    "subject_label": "Retail Trade (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "annual_avg_employment",
     "value": 1050.0,
@@ -903,7 +749,7 @@
   },
   {
     "subject": "sector:39131:44-45",
-    "subject_label": "Retail Trade (Pike County, OH)",
+    "subject_label": "Retail Trade (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_annual_pay",
     "value": 30962.0,
@@ -925,7 +771,7 @@
   },
   {
     "subject": "sector:39131:44-45",
-    "subject_label": "Retail Trade (Pike County, OH)",
+    "subject_label": "Retail Trade (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_weekly_wage",
     "value": 595.0,
@@ -947,7 +793,7 @@
   },
   {
     "subject": "sector:39131:44-45",
-    "subject_label": "Retail Trade (Pike County, OH)",
+    "subject_label": "Retail Trade (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 82.0,
@@ -969,7 +815,7 @@
   },
   {
     "subject": "sector:39131:44-45",
-    "subject_label": "Retail Trade (Pike County, OH)",
+    "subject_label": "Retail Trade (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "location_quotient",
     "value": 0.99,
@@ -991,7 +837,7 @@
   },
   {
     "subject": "sector:39131:48-49",
-    "subject_label": "Transportation & Warehousing (Pike County, OH)",
+    "subject_label": "Transportation & Warehousing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "annual_avg_employment",
     "value": 649.0,
@@ -1013,7 +859,7 @@
   },
   {
     "subject": "sector:39131:48-49",
-    "subject_label": "Transportation & Warehousing (Pike County, OH)",
+    "subject_label": "Transportation & Warehousing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_annual_pay",
     "value": 45657.0,
@@ -1035,7 +881,7 @@
   },
   {
     "subject": "sector:39131:48-49",
-    "subject_label": "Transportation & Warehousing (Pike County, OH)",
+    "subject_label": "Transportation & Warehousing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_weekly_wage",
     "value": 878.0,
@@ -1057,7 +903,7 @@
   },
   {
     "subject": "sector:39131:48-49",
-    "subject_label": "Transportation & Warehousing (Pike County, OH)",
+    "subject_label": "Transportation & Warehousing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 27.0,
@@ -1079,7 +925,7 @@
   },
   {
     "subject": "sector:39131:48-49",
-    "subject_label": "Transportation & Warehousing (Pike County, OH)",
+    "subject_label": "Transportation & Warehousing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "location_quotient",
     "value": 1.45,
@@ -1101,7 +947,7 @@
   },
   {
     "subject": "sector:39131:51",
-    "subject_label": "Information (Pike County, OH)",
+    "subject_label": "Information (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "annual_avg_employment",
     "value": 22.0,
@@ -1123,7 +969,7 @@
   },
   {
     "subject": "sector:39131:51",
-    "subject_label": "Information (Pike County, OH)",
+    "subject_label": "Information (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_annual_pay",
     "value": 63292.0,
@@ -1145,7 +991,7 @@
   },
   {
     "subject": "sector:39131:51",
-    "subject_label": "Information (Pike County, OH)",
+    "subject_label": "Information (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_weekly_wage",
     "value": 1217.0,
@@ -1167,7 +1013,7 @@
   },
   {
     "subject": "sector:39131:51",
-    "subject_label": "Information (Pike County, OH)",
+    "subject_label": "Information (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 4.0,
@@ -1189,7 +1035,7 @@
   },
   {
     "subject": "sector:39131:51",
-    "subject_label": "Information (Pike County, OH)",
+    "subject_label": "Information (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "location_quotient",
     "value": 0.11,
@@ -1211,7 +1057,7 @@
   },
   {
     "subject": "sector:39131:52",
-    "subject_label": "Finance & Insurance (Pike County, OH)",
+    "subject_label": "Finance & Insurance (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "annual_avg_employment",
     "value": 234.0,
@@ -1233,7 +1079,7 @@
   },
   {
     "subject": "sector:39131:52",
-    "subject_label": "Finance & Insurance (Pike County, OH)",
+    "subject_label": "Finance & Insurance (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_annual_pay",
     "value": 60616.0,
@@ -1255,7 +1101,7 @@
   },
   {
     "subject": "sector:39131:52",
-    "subject_label": "Finance & Insurance (Pike County, OH)",
+    "subject_label": "Finance & Insurance (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_weekly_wage",
     "value": 1166.0,
@@ -1277,7 +1123,7 @@
   },
   {
     "subject": "sector:39131:52",
-    "subject_label": "Finance & Insurance (Pike County, OH)",
+    "subject_label": "Finance & Insurance (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 23.0,
@@ -1299,7 +1145,7 @@
   },
   {
     "subject": "sector:39131:52",
-    "subject_label": "Finance & Insurance (Pike County, OH)",
+    "subject_label": "Finance & Insurance (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "location_quotient",
     "value": 0.54,
@@ -1321,7 +1167,7 @@
   },
   {
     "subject": "sector:39131:53",
-    "subject_label": "Real Estate & Rental & Leasing (Pike County, OH)",
+    "subject_label": "Real Estate & Rental & Leasing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "annual_avg_employment",
     "value": 53.0,
@@ -1343,7 +1189,7 @@
   },
   {
     "subject": "sector:39131:53",
-    "subject_label": "Real Estate & Rental & Leasing (Pike County, OH)",
+    "subject_label": "Real Estate & Rental & Leasing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_annual_pay",
     "value": 62797.0,
@@ -1365,7 +1211,7 @@
   },
   {
     "subject": "sector:39131:53",
-    "subject_label": "Real Estate & Rental & Leasing (Pike County, OH)",
+    "subject_label": "Real Estate & Rental & Leasing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_weekly_wage",
     "value": 1208.0,
@@ -1387,7 +1233,7 @@
   },
   {
     "subject": "sector:39131:53",
-    "subject_label": "Real Estate & Rental & Leasing (Pike County, OH)",
+    "subject_label": "Real Estate & Rental & Leasing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 13.0,
@@ -1409,7 +1255,7 @@
   },
   {
     "subject": "sector:39131:53",
-    "subject_label": "Real Estate & Rental & Leasing (Pike County, OH)",
+    "subject_label": "Real Estate & Rental & Leasing (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "location_quotient",
     "value": 0.32,
@@ -1431,29 +1277,7 @@
   },
   {
     "subject": "sector:39131:54",
-    "subject_label": "Professional, Scientific & Technical Services (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "annual_avg_employment",
-    "value": 0.0,
-    "unit": "jobs",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:54",
-    "subject_label": "Professional, Scientific & Technical Services (Pike County, OH)",
+    "subject_label": "Professional, Scientific & Technical Services (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 44.0,
@@ -1474,52 +1298,8 @@
     "feed": "economics-baseline"
   },
   {
-    "subject": "sector:39131:54",
-    "subject_label": "Professional, Scientific & Technical Services (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "location_quotient",
-    "value": 0.0,
-    "unit": "ratio",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
     "subject": "sector:39131:55",
-    "subject_label": "Management of Companies & Enterprises (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "annual_avg_employment",
-    "value": 0.0,
-    "unit": "jobs",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:55",
-    "subject_label": "Management of Companies & Enterprises (Pike County, OH)",
+    "subject_label": "Management of Companies & Enterprises (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 1.0,
@@ -1540,30 +1320,8 @@
     "feed": "economics-baseline"
   },
   {
-    "subject": "sector:39131:55",
-    "subject_label": "Management of Companies & Enterprises (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "location_quotient",
-    "value": 0.0,
-    "unit": "ratio",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
     "subject": "sector:39131:56",
-    "subject_label": "Administrative & Support & Waste Management (Pike County, OH)",
+    "subject_label": "Administrative & Support & Waste Management (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "annual_avg_employment",
     "value": 2182.0,
@@ -1585,7 +1343,7 @@
   },
   {
     "subject": "sector:39131:56",
-    "subject_label": "Administrative & Support & Waste Management (Pike County, OH)",
+    "subject_label": "Administrative & Support & Waste Management (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_annual_pay",
     "value": 106267.0,
@@ -1607,7 +1365,7 @@
   },
   {
     "subject": "sector:39131:56",
-    "subject_label": "Administrative & Support & Waste Management (Pike County, OH)",
+    "subject_label": "Administrative & Support & Waste Management (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_weekly_wage",
     "value": 2044.0,
@@ -1629,7 +1387,7 @@
   },
   {
     "subject": "sector:39131:56",
-    "subject_label": "Administrative & Support & Waste Management (Pike County, OH)",
+    "subject_label": "Administrative & Support & Waste Management (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 29.0,
@@ -1651,7 +1409,7 @@
   },
   {
     "subject": "sector:39131:56",
-    "subject_label": "Administrative & Support & Waste Management (Pike County, OH)",
+    "subject_label": "Administrative & Support & Waste Management (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "location_quotient",
     "value": 3.5,
@@ -1673,29 +1431,7 @@
   },
   {
     "subject": "sector:39131:61",
-    "subject_label": "Educational Services (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "annual_avg_employment",
-    "value": 0.0,
-    "unit": "jobs",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:61",
-    "subject_label": "Educational Services (Pike County, OH)",
+    "subject_label": "Educational Services (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 2.0,
@@ -1716,52 +1452,8 @@
     "feed": "economics-baseline"
   },
   {
-    "subject": "sector:39131:61",
-    "subject_label": "Educational Services (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "location_quotient",
-    "value": 0.0,
-    "unit": "ratio",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
     "subject": "sector:39131:62",
-    "subject_label": "Health Care & Social Assistance (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "annual_avg_employment",
-    "value": 0.0,
-    "unit": "jobs",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:62",
-    "subject_label": "Health Care & Social Assistance (Pike County, OH)",
+    "subject_label": "Health Care & Social Assistance (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 93.0,
@@ -1782,52 +1474,8 @@
     "feed": "economics-baseline"
   },
   {
-    "subject": "sector:39131:62",
-    "subject_label": "Health Care & Social Assistance (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "location_quotient",
-    "value": 0.0,
-    "unit": "ratio",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
     "subject": "sector:39131:71",
-    "subject_label": "Arts, Entertainment & Recreation (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "annual_avg_employment",
-    "value": 0.0,
-    "unit": "jobs",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:71",
-    "subject_label": "Arts, Entertainment & Recreation (Pike County, OH)",
+    "subject_label": "Arts, Entertainment & Recreation (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 6.0,
@@ -1848,52 +1496,8 @@
     "feed": "economics-baseline"
   },
   {
-    "subject": "sector:39131:71",
-    "subject_label": "Arts, Entertainment & Recreation (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "location_quotient",
-    "value": 0.0,
-    "unit": "ratio",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
     "subject": "sector:39131:72",
-    "subject_label": "Accommodation & Food Services (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "annual_avg_employment",
-    "value": 0.0,
-    "unit": "jobs",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
-    "subject": "sector:39131:72",
-    "subject_label": "Accommodation & Food Services (Pike County, OH)",
+    "subject_label": "Accommodation & Food Services (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 48.0,
@@ -1914,30 +1518,8 @@
     "feed": "economics-baseline"
   },
   {
-    "subject": "sector:39131:72",
-    "subject_label": "Accommodation & Food Services (Pike County, OH)",
-    "subject_kind": "sector",
-    "predicate": "location_quotient",
-    "value": 0.0,
-    "unit": "ratio",
-    "status": "verified",
-    "approximate": false,
-    "low": null,
-    "high": null,
-    "evidence": {
-      "source": null,
-      "source_kind": "connector",
-      "page": null,
-      "citation": "BLS QCEW 2024 annual averages, area 39131",
-      "confidence": "high",
-      "asof": "2024",
-      "verified": true
-    },
-    "feed": "economics-baseline"
-  },
-  {
     "subject": "sector:39131:81",
-    "subject_label": "Other Services (except Public Administration) (Pike County, OH)",
+    "subject_label": "Other Services (except Public Administration) (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "annual_avg_employment",
     "value": 164.0,
@@ -1959,7 +1541,7 @@
   },
   {
     "subject": "sector:39131:81",
-    "subject_label": "Other Services (except Public Administration) (Pike County, OH)",
+    "subject_label": "Other Services (except Public Administration) (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_annual_pay",
     "value": 30351.0,
@@ -1981,7 +1563,7 @@
   },
   {
     "subject": "sector:39131:81",
-    "subject_label": "Other Services (except Public Administration) (Pike County, OH)",
+    "subject_label": "Other Services (except Public Administration) (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_weekly_wage",
     "value": 584.0,
@@ -2003,7 +1585,7 @@
   },
   {
     "subject": "sector:39131:81",
-    "subject_label": "Other Services (except Public Administration) (Pike County, OH)",
+    "subject_label": "Other Services (except Public Administration) (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 48.0,
@@ -2025,7 +1607,7 @@
   },
   {
     "subject": "sector:39131:81",
-    "subject_label": "Other Services (except Public Administration) (Pike County, OH)",
+    "subject_label": "Other Services (except Public Administration) (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "location_quotient",
     "value": 0.51,
@@ -2047,7 +1629,7 @@
   },
   {
     "subject": "sector:39131:99",
-    "subject_label": "Unclassified (Pike County, OH)",
+    "subject_label": "Unclassified (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "annual_avg_employment",
     "value": 1.0,
@@ -2069,7 +1651,7 @@
   },
   {
     "subject": "sector:39131:99",
-    "subject_label": "Unclassified (Pike County, OH)",
+    "subject_label": "Unclassified (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_annual_pay",
     "value": 103980.0,
@@ -2091,7 +1673,7 @@
   },
   {
     "subject": "sector:39131:99",
-    "subject_label": "Unclassified (Pike County, OH)",
+    "subject_label": "Unclassified (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "avg_weekly_wage",
     "value": 2000.0,
@@ -2113,7 +1695,7 @@
   },
   {
     "subject": "sector:39131:99",
-    "subject_label": "Unclassified (Pike County, OH)",
+    "subject_label": "Unclassified (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "establishments",
     "value": 1.0,
@@ -2135,7 +1717,7 @@
   },
   {
     "subject": "sector:39131:99",
-    "subject_label": "Unclassified (Pike County, OH)",
+    "subject_label": "Unclassified (Pike County, Ohio)",
     "subject_kind": "sector",
     "predicate": "location_quotient",
     "value": 0.07,
