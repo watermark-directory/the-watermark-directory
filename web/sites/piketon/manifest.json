@@ -2,16 +2,16 @@
   "site": "piketon",
   "bundle_version": "1.0.0",
   "contract_version": "2.9.0",
-  "generated_at": "2026-12-17T18:08:51+00:00",
-  "feed_count": 26,
-  "row_total": 441,
+  "generated_at": "2026-12-17T18:53:50+00:00",
+  "feed_count": 29,
+  "row_total": 463,
   "readiness": {
-    "tier": "stub",
+    "tier": "case",
     "domains": {
-      "backdrop": "seeded",
+      "backdrop": "live",
       "facility": "absent",
       "places": "absent",
-      "record": "seeded",
+      "record": "live",
       "inquiry": "seeded"
     }
   },
@@ -23,7 +23,7 @@
       "media_type": "application/json",
       "schema": "schemas/records.schema.json",
       "kind": "collection",
-      "count": 1
+      "count": 2
     },
     {
       "name": "timeline",
@@ -122,6 +122,30 @@
       "count": 1
     },
     {
+      "name": "consumer-energy",
+      "path": "feeds/consumer-energy.json",
+      "media_type": "application/json",
+      "schema": "schemas/consumer-energy.schema.json",
+      "kind": "object",
+      "count": 1
+    },
+    {
+      "name": "grid",
+      "path": "feeds/grid.json",
+      "media_type": "application/json",
+      "schema": "schemas/grid.schema.json",
+      "kind": "object",
+      "count": 1
+    },
+    {
+      "name": "energy-burden",
+      "path": "feeds/energy-burden.json",
+      "media_type": "application/json",
+      "schema": "schemas/energy-burden.schema.json",
+      "kind": "object",
+      "count": 1
+    },
+    {
       "name": "network",
       "path": "feeds/network.json",
       "media_type": "application/json",
@@ -175,7 +199,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 62
+      "count": 63
     },
     {
       "name": "facts",
@@ -183,7 +207,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 98
+      "count": 113
     },
     {
       "name": "impact-study",
@@ -207,7 +231,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 86
+      "count": 87
     },
     {
       "name": "corpus-nodes",
@@ -215,7 +239,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 86
+      "count": 87
     },
     {
       "name": "ask-embeddings",

@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "6a0f5508d92ed1b88afec7d1ecab06ff90e35cdfbb13cdde3e90fda0372ee8ff",
-      "size_bytes": 16810,
+      "sha256": "1051e6c470d3b1be1d1315e915c0ee1cecb76376114db531dc06c4a9a5e2dcf7",
+      "size_bytes": 19071,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "6a0f5508d92ed1b88afec7d1ecab06ff90e35cdfbb13cdde3e90fda0372ee8ff",
-      "size_bytes": 16810,
+      "sha256": "1051e6c470d3b1be1d1315e915c0ee1cecb76376114db531dc06c4a9a5e2dcf7",
+      "size_bytes": 19071,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -629,6 +629,59 @@
       "confidence": "medium",
       "note": null,
       "verified": true
+    }
+  },
+  {
+    "id": "piketon-grid",
+    "title": "Piketon — Grid Posture (OPSB 26-0746-EL-BGN PORTS Energy Center docket and its 26-1070-EL-BGN sibling)",
+    "scope": "extracted",
+    "collection": "grid",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "The PUCO Docketing Information System case records and full filing indexes for OPSB Case Nos. 26-0746-EL-BGN (\"PORTS Energy Center\", Portsmouth Gas DevCo, LLC; 103 filings) and 26-1070-EL-BGN (\"PORTS-Pike Energy Center II\"; 3 filings), read in a browser 2026-12-17. DIS puts every filing behind a reCAPTCHA and refuses scripted retrieval, so no filing's bytes are held; the record is the docket, not the documents.",
+    "external_url": null,
+    "license": "Public record (state siting docket)",
+    "access_tier": "public",
+    "site_scope": "site:piketon",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "grid",
+      "opsb",
+      "siting",
+      "behind-the-meter",
+      "gas-generation",
+      "piketon",
+      "pike-county"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/grid/piketon/opsb-26-0746-el-bgn.docket.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "f19d07bad3cf9fc6ba467b3f7983b3646cd72e77cf49c79ef0a29390cc3015a9",
+      "size_bytes": 30513,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "The PUCO Docketing Information System case records and full filing indexes for OPSB Case Nos. 26-0746-EL-BGN (\"PORTS Energy Center\", Portsmouth Gas DevCo, LLC; 103 filings) and 26-1070-EL-BGN (\"PORTS-Pike Energy Center II\"; 3 filings), read in a browser 2026-12-17. DIS puts every filing behind a reCAPTCHA and refuses scripted retrieval, so no filing's bytes are held; the record is the docket, not the documents.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {
@@ -1051,8 +1104,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "f0d6fa1c9fcede076687badddd389323d36f5dd9dfcd867f04226841abe0c28b",
-      "size_bytes": 29190,
+      "sha256": "fc24cc1134cd390daa0b2a3a24cb2c1b419b150f4cedd8fe87a637d598c489dd",
+      "size_bytes": 30330,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -1157,11 +1210,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3",
+      "size_bytes": 5381,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1271,11 +1324,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "debb98816a520eec90897f579284213004184225d209a3c820eed5fb2755bc32",
+      "size_bytes": 3746,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },

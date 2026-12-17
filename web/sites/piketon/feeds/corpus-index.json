@@ -28,7 +28,7 @@
     "label": "Piketon",
     "scope": "site",
     "links_out": 3,
-    "links_in": 8,
+    "links_in": 9,
     "lines": 14,
     "updated": null
   },
@@ -900,6 +900,17 @@
     "links_in": 1,
     "lines": 11,
     "updated": null
+  },
+  {
+    "id": "record/grid-piketon-opsb-26-0746-el-bgn-docket",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Docket record — OPSB Case No. 26-0746-EL-BGN, \"PORTS Energy Center\" (Portsmouth Gas DevCo, LLC),",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-17"
   },
   {
     "id": "record/oepa-piketon-0pb00031-npdes",
