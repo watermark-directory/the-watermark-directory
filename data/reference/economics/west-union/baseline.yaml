@@ -1,8 +1,8 @@
 fips: '39001'
-area_name: Adams County, OH
+area_name: Adams County, Ohio
 latest:
   fips: '39001'
-  area_name: Adams County, OH
+  area_name: Adams County, Ohio
   year: 2024
   total_employment:
     value: 6800.0
@@ -1118,8 +1118,61 @@ trend:
     asof: '2024'
     low: null
     high: null
-population: null
-median_household_income: null
+population:
+  fips: '39001'
+  area_name: Adams County, Ohio
+  points:
+  - year: 2010
+    population:
+      value: 28578.0
+      unit: people
+      source: connector
+      citation: US Census ACS5 2010 B01003_001E (Adams County, Ohio)
+      confidence: high
+      asof: '2010'
+      low: null
+      high: null
+  - year: 2015
+    population:
+      value: 28229.0
+      unit: people
+      source: connector
+      citation: US Census ACS5 2015 B01003_001E (Adams County, Ohio)
+      confidence: high
+      asof: '2015'
+      low: null
+      high: null
+  - year: 2020
+    population:
+      value: 27685.0
+      unit: people
+      source: connector
+      citation: US Census ACS5 2020 B01003_001E (Adams County, Ohio)
+      confidence: high
+      asof: '2020'
+      low: null
+      high: null
+  - year: 2023
+    population:
+      value: 27510.0
+      unit: people
+      source: connector
+      citation: US Census ACS5 2023 B01003_001E (Adams County, Ohio)
+      confidence: high
+      asof: '2023'
+      low: null
+      high: null
+  source: US Census ACS 5-year (B01003)
+median_household_income:
+  value: 49521.0
+  unit: USD/yr
+  source: connector
+  citation: US Census ACS5 2023 B19013_001E median household income (Adams County,
+    Ohio)
+  confidence: high
+  asof: '2023'
+  low: null
+  high: null
 unit_caveat: null
 coverage_note: BLS QCEW counts UI-covered (private, state, local) plus federal-civilian
   (UCFE) employment. Uniformed active-duty military is excluded — it appears in neither
@@ -1128,6 +1181,5 @@ coverage_note: BLS QCEW counts UI-covered (private, state, local) plus federal-c
   jobs shown here.
 note: Employment from BLS QCEW (keyless open data). Location quotient = county sector
   share / national share (export-orientation; the county-level proxy for an import/export
-  ratio). Population-over-time unavailable (no cached/committed ACS5 series and the
-  live pull could not be reached). Median household income unavailable (no cached/committed
-  ACS5 B19013 and the live pull could not be reached).
+  ratio). Population from US Census ACS 5-year (B01003). Median household income from
+  US Census ACS 5-year (B19013, 2023).
