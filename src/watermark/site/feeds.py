@@ -1833,8 +1833,8 @@ class PassageItem(BaseModel):
     """One page-level passage from a *published* source PDF — a page-cited excerpt (#1589).
 
     The unit the ``search_passages`` MCP tool returns instead of a whole extracted record: one
-    relevant permit page shouldn't require pulling the full extraction. Scoped to the default-deny
-    public-publish allowlist (#280) so no non-published source text ever ships in the bundle.
+    relevant permit page shouldn't require pulling the full extraction. Scoped to the public publish
+    policy (#280; publish-by-default since 2026-12-17) so no non-published source text ships.
 
     ``document_id`` is the source document's ``DocumentItem.rel`` (path relative to
     ``data/documents``) — the join key to the ``documents`` feed and ``get_document``. ``text`` is

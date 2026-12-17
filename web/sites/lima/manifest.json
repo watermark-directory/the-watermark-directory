@@ -2,9 +2,9 @@
   "site": "lima",
   "bundle_version": "1.0.0",
   "contract_version": "2.9.0",
-  "generated_at": "2026-12-17T18:20:18+00:00",
+  "generated_at": "2026-12-17T19:43:21+00:00",
   "feed_count": 56,
-  "row_total": 5077,
+  "row_total": 14892,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -429,7 +429,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/passages.schema.json",
       "kind": "collection",
-      "count": 2558
+      "count": 12373
     },
     {
       "name": "catalog-index",

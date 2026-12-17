@@ -2,9 +2,9 @@
   "site": "van-wert",
   "bundle_version": "1.0.0",
   "contract_version": "2.9.0",
-  "generated_at": "2026-12-17T18:21:45+00:00",
+  "generated_at": "2026-12-17T19:44:50+00:00",
   "feed_count": 36,
-  "row_total": 889,
+  "row_total": 913,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -269,7 +269,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/passages.schema.json",
       "kind": "collection",
-      "count": 286
+      "count": 310
     },
     {
       "name": "catalog-index",

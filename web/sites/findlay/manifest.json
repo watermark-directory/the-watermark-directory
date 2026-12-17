@@ -2,9 +2,9 @@
   "site": "findlay",
   "bundle_version": "1.0.0",
   "contract_version": "2.9.0",
-  "generated_at": "2026-12-17T18:19:26+00:00",
+  "generated_at": "2026-12-17T19:42:28+00:00",
   "feed_count": 35,
-  "row_total": 1714,
+  "row_total": 1731,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -261,7 +261,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/passages.schema.json",
       "kind": "collection",
-      "count": 949
+      "count": 966
     },
     {
       "name": "catalog-index",
