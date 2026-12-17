@@ -1334,7 +1334,7 @@ class DocumentItem(BaseModel):
     # the leading bytes), not from hand-authored metadata (epic #274 / #275).
     media_type: str  # MIME, e.g. application/pdf, image/jpeg, text/html
     render_class: RenderClass  # what the viewer dispatches on
-    # Cleared for *public* serving by the default-deny allowlist (#280); dev/preview
+    # Cleared for *public* serving by the publish policy (#280, publish-by-default); dev/preview
     # serve everything regardless. The /api/doc Function enforces the same flag.
     published: bool
     available: bool  # locally present (not an unresolved Git-LFS pointer)

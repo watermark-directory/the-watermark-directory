@@ -181,3 +181,108 @@ def documents_hydrate_cmd(
     # read. Both must fail a gate. An uncached artifact is merely absent from THIS machine.
     if counts.get("conflict") or counts.get("pointer"):
         raise typer.Exit(1)
+
+
+@documents_app.command("pii-screen")
+def documents_pii_screen_cmd(
+    check: Annotated[
+        bool,
+        typer.Option(
+            "--check",
+            help="Fail if any catalogued document has no ledger entry at its current bytes; "
+            "write nothing. Needs no source bytes.",
+        ),
+    ] = False,
+    baseline: Annotated[
+        bool,
+        typer.Option(
+            "--baseline",
+            help="Record every UNSCREENED document as `baseline` (published, no screen). "
+            "The one-time cutover step — never the way to land a new document.",
+        ),
+    ] = False,
+    rel: Annotated[
+        list[str] | None,
+        typer.Option("--rel", help="Screen (or re-screen) only these documents-relative rels."),
+    ] = None,
+) -> None:
+    """Screen new source documents for citizen PII and record the result (2026-12-17 policy).
+
+    Every document is public unless its `data/site/pii-screen.yaml` entry is `pii` or `unreadable`,
+    or it has no entry at its current sha256. This screens exactly those unscreened documents
+    (their bytes must be hydrated: `watermark documents hydrate`), so run it after
+    `watermark documents manifest` and before `watermark passages` / `watermark export`.
+    """
+    from datetime import date
+
+    from watermark.documents import pii_screen as ps
+
+    settings = get_settings()
+    documents_dir = settings.documents_dir
+    path = ps.ledger_path(settings.data_dir)
+    raw = ps.load_raw(path)
+    ledger = ps.load_ledger(path)
+    addresses = ps.current_addresses(documents_dir)
+    pending = ps.unscreened(addresses, ledger)
+    if rel:
+        wanted = {r.removeprefix("data/").removeprefix("documents/") for r in rel}
+        missing = sorted(wanted - set(addresses))
+        if missing:
+            console.print(f"[red]Not a catalogued document:[/] {', '.join(missing)}")
+            raise typer.Exit(2)
+        pending = sorted(wanted)
+
+    if check:
+        console.print(f"{len(addresses)} document(s) catalogued · {len(pending)} unscreened")
+        if not pending:
+            console.print("[green]PII ledger current[/]")
+            return
+        for r in pending[:50]:
+            console.print(f"[red]unscreened[/] {r}")
+        if len(pending) > 50:
+            console.print(f"[dim]… and {len(pending) - 50} more[/]")
+        console.print(
+            "\n[red]Unscreened documents are NOT published.[/] Hydrate them and run "
+            "`watermark documents pii-screen`."
+        )
+        raise typer.Exit(1)
+
+    today = date.today()
+    updates: dict[str, dict[str, object]] = {}
+    counts: dict[str, int] = {}
+    for r in pending:
+        if baseline:
+            updates[r] = ps.entry_dict(addresses[r], None, today=today)
+            counts["baseline"] = counts.get("baseline", 0) + 1
+            continue
+        file_path = documents_dir / r
+        if not file_path.is_file():
+            console.print(
+                f"[yellow]absent[/] {r} — hydrate it first; left unscreened (unpublished)"
+            )
+            counts["absent"] = counts.get("absent", 0) + 1
+            continue
+        outcome = ps.screen_file(file_path, documents_dir=documents_dir)
+        sha = ps.sha256_of(file_path)
+        if sha != addresses[r]:
+            console.print(f"[red]address-mismatch[/] {r} — bytes on disk disagree with the record")
+            counts["mismatch"] = counts.get("mismatch", 0) + 1
+            continue
+        updates[r] = ps.entry_dict(sha, outcome, today=today)
+        counts[outcome.result] = counts.get(outcome.result, 0) + 1
+        if outcome.result != "clean":
+            kinds = sorted({f.kind for f in outcome.findings})
+            detail = ", ".join(kinds) if kinds else f"unread pages {outcome.unread_pages}"
+            console.print(f"[yellow]{outcome.result}[/] {r} — {detail}")
+
+    merged = ps.merge_entries(raw, updates, keep=addresses)
+    ps.write_ledger(
+        path,
+        {
+            "policy": "publish-by-default; withhold a new document only on detected citizen PII",
+            "tool_version": ps.TOOL_VERSION,
+            "documents": merged,
+        },
+    )
+    summary = " · ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "nothing to screen"
+    console.print(f"[green]PII ledger written[/] ({len(merged)} entries): {summary}")

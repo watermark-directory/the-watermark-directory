@@ -49,7 +49,8 @@ The issue posed a fork: **export a passage feed into the bundle**, or **expose t
   infrastructure, breaking the static-bundle architecture.
 - The entire embedding stack is already reusable (same model both sides + the RRF kernel + the
   Workers-AI query embed), so a bundle feed is a small, additive change.
-- **Scope is bounded by the public-publish allowlist** (`data/site/published-documents.yaml`,
+- **Scope is bounded by the public publish policy** (publish-by-default since 2026-12-17: every
+  document except a new one with detected citizen PII; formerly the default-deny allowlist) (`data/site/published-documents.yaml`,
   #280): the passage index covers only documents whose bytes are already served publicly. That
   same default-deny allowlist that prevents leaking non-published source text *also* keeps the
   feed small — the agent-side full-corpus index would have leaked non-published pages **and**

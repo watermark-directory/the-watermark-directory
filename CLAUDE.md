@@ -354,6 +354,13 @@ questions where the binary saw 2, and nothing could detect the gap.
   gets **committed as a source byte no manifest records**, which is the one state the vault exists to
   make impossible. `watermark documents manifest --check` catches it wherever the bytes are, and
   `test_the_gitignore_block_matches_the_vaulted_set` fails if the constants and the block disagree.
+  **Publication is by default** (2026-12-17): every document is served by the portal and the web
+  MCP corpus *except* a **new** one in which the citizen-PII screen found PII or could not read a
+  page. So after `manifest`, run **`watermark documents pii-screen`** (bytes hydrated), then
+  `watermark passages` and `watermark export`. A document with no `data/site/pii-screen.yaml`
+  entry at its current sha256 is unscreened and **stays private**; `pii-screen --check` gates it.
+  Never `--baseline` a new document: that flag was the one-time cutover. See
+  `data/site/published-documents.README.md`.
   The `history/` sub-tree is for secondary/reference sources (public-domain books,
   surveys) and nests **by site** (`history/allen-oh/`, `history/allen-in/`, …) so
   books for different watershed points don't collide. All claims from `history/`

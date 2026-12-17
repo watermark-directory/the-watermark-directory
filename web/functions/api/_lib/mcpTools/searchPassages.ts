@@ -4,7 +4,7 @@
 // (which finds WHICH item is relevant; this finds WHICH PAGE says it). Hybrid BM25 + vector
 // (all-MiniLM-L6-v2) ranking via the shared retrieval kernel, degrading to BM25-only when the
 // Workers AI binding or the committed passage-embeddings feed is unavailable. The `passages`
-// feed only carries published documents (the default-deny publish allowlist, #280), so this
+// feed only carries published documents (the publish policy, #280: publish-by-default since 2026-12-17, minus new documents with detected citizen PII), so this
 // never surfaces non-published source text.
 //
 // Response-size governance (#1581): rendered excerpts are fitted to an explicit budget

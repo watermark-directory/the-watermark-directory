@@ -1,63 +1,85 @@
 # The public document publish policy
 
 `published-documents.yaml` is the gate that decides which source documents the **public**
-site may serve (epic #274 / #280). It is the demand-side peer of `exhibits.yaml`: where
-exhibits are a handful of curated downloads, this governs the whole `/api/doc` byte path.
+site serves. It governs both public surfaces:
 
-The policy is **publishable-by-default within reviewed scope, withhold declaratively**: a
-rel is public **iff** it falls inside a **cleared** boundary *and* is not on the
-**withhold** denylist.
+- the **portal**: the `/api/doc` byte path, and the `published` flag on every catalog entry;
+- the **web MCP corpus**: the `search_passages` index (`passages.ndjson`) and the document
+  readers.
 
-## The model: dev-full, public policy-gated
+The in-app research agent and the yidam corpus mirror read the whole corpus regardless.
 
-The object store (R2) holds the **entire** corpus, and in **dev / preview** the `/api/doc`
-Function serves all of it so the viewer works on everything. On the **public** production
-site, `/api/doc` serves a file **only** if this policy clears it. The same flag is carried
-on every `DocumentItem.published` in the content bundle — and the build emits the resolved
-public rel set to `/published-documents.json`, which the `/api/doc` Function reads — so the
-catalog UI and the server-side gate always agree (both derive from this file).
+## The model: publish by default (2026-12-17)
 
-## Cleared scope — the fail-safe eligibility gate
+**Every document is public.** There are three exceptions:
 
-A boundary is cleared with the same three rule kinds; a rel *inside* a cleared boundary
-publishes by default, so you no longer restate each file:
+1. **A new document with detected citizen PII.** "New" means it has no entry at its current
+   sha256 in [`pii-screen.yaml`](pii-screen.yaml). The screen
+   (`watermark documents pii-screen`, `src/watermark/documents/pii_screen.py`) records `pii`
+   and the document stays private.
+2. **A new document nobody could read.** The screen records `unreadable`: the text layer was
+   blank and OCR returned nothing, or it is audio, video or an archive. It stays private until a
+   person reads it and records an `override`. An unread page is not a clean page; the Van Wert
+   and Ottawa cases were both regex-clean scans that carried home addresses.
+3. **A `withhold:` entry.** The manual opt-out. Today it holds only the two licence-limited
+   (`redistributable: false`) files.
 
-- **`collections:`** — whole `data/documents/<slug>` trees (matched on the first path
-  segment).
-- **`globs:`** — `fnmatch` patterns over the `data/documents` rel.
-- **`documents:`** — exact rels.
-- **Exhibits** (`exhibits.yaml`) are **auto-included** — they're already published
-  downloads, so the existing links keep working without restating them here.
+A document never screened at all is also private. The screen is what makes it eligible, so a
+missing entry fails safe.
 
-A file in **no** cleared boundary is **never** public — an unreviewed document stays
-private by default. This is what keeps the flip safe: clearing is still a deliberate,
-reviewed act; only the *within-boundary* default changed from opt-in to opt-out.
+Everything in the corpus at the cutover is recorded `baseline` and published without a screen.
+That includes the four documents formerly withheld for personal contact details. This was the
+operator's decision: public records are not excluded for PII; only a **new** document is held
+back, and only when PII is detected.
 
-## Withhold — the declarative opt-out
+## What counts as citizen PII
 
-The `withhold:` block carves specific rels back out of the cleared scope. It accepts the
-same three rule kinds (mapping form: `collections` / `globs` / `documents`) or a bare list
-of exact rels as shorthand. **Withhold wins over everything, including the auto-included
-exhibits** — so it is the authoritative way to keep one file (a CBI page, a PII-bearing
-recorded instrument, a captured page that turned out to carry a live secret) off the public
-surface without un-clearing its whole boundary. Record the reason with each withhold entry,
-as with a clear.
+A private individual's:
 
-## The discipline (load-bearing)
+- Social Security number;
+- date of birth;
+- personal (free-mail) email;
+- phone labelled cell, mobile, home or personal;
+- a roster of home addresses (three or more non-institutional street addresses beside an
+  Ohio/Indiana ZIP, or a `Name … Address … City … Zip` table).
 
-Chain of custody holds: the source bytes are immutable and the store serves them
-verbatim. The public gate is **not** byte redaction — it is *exposure control*. A boundary
-is cleared in this file **only after a completed
-[document publication review](../../docs/legal/document-publication-review.md)** (#281)
-has confirmed it carries no material that shouldn't be republished (personal PII,
-sealed/NDA'd content). **Every cleared boundary must be traceable to that review** — record
-the reviewer + date with the entry. Because clearing now publishes a whole boundary by
-default, the review is a review of the **boundary**, not one file: clear a `collection` or
-`glob` only when you're satisfied every file it covers (including files that land in it
-later) is safe, and reach for `withhold` the moment one is not. Captured third-party web
-evidence may embed secrets/tokens — that is *evidence*, not a leak to redact (see the root
-`CLAUDE.md`); the policy (a `withhold` rule, not deletion) is how such a document is kept
-off the public surface.
+A **name alone is not PII**: public records are made of names. Agency, firm and institutional
+contact details are not flagged.
 
-When in doubt, leave it out: an uncleared file is never public, and dev/preview still serve
-it.
+## Landing a new document
+
+```sh
+watermark documents manifest      # record the bytes in the vault
+watermark documents pii-screen    # screen what is new (bytes must be hydrated)
+watermark passages                # rebuild the search_passages index
+watermark export                  # rebuild the bundles (portal + /published-documents.json)
+```
+
+`watermark documents pii-screen --check` runs in `mise run check` and in CI. It needs no bytes
+and fails when any catalogued document is unscreened.
+
+## Overriding the screen
+
+The detectors are heuristics. To release a false positive, or to withhold something the screen
+missed, add an `override` to the document's ledger entry. The generator preserves it for as long
+as the bytes are unchanged:
+
+```yaml
+  some/collection/file.pdf:
+    sha256: …
+    result: pii
+    override: { result: publish, by: <reviewer>, date: 2026-12-17, basis: false-positive-form-number }
+```
+
+## The discipline (still load-bearing)
+
+Chain of custody holds: the source bytes are immutable and the store serves them verbatim. The
+gate is **exposure control, not byte redaction**. The ledger records only page, detector and
+count, never the matched text, so the record of a withhold does not republish what it withholds.
+
+A `withhold` rel is `data/documents`-relative and collection-prefixed (`oepa/ottawa/…`). A rule
+that matches nothing fails open, so verify a new entry against the built
+`/published-documents.json`.
+
+The previous default-deny model, its cleared boundaries and their per-boundary review notes are
+in git history at commit `0e30e1c3`.
