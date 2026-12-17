@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "961772a255b8f6934f7accce58fd9271a522d7a56855ef154b6e99d8e53edd2b",
+  "catalog_version": "86ed295639c401862ec2490f7bbce0415bf7e2d4a040e472c758b8e351135211",
   "contract_version": "2.9.0",
   "atoms": [
     {
@@ -2369,6 +2369,14 @@
       "site": "lima",
       "local_id": "subdivisions-findlay",
       "title": "Hancock County Political-Subdivision Meeting-Records Registry (Findlay)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-piketon",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-piketon",
+      "title": "Pike County Political-Subdivision Meeting-Records Registry (Piketon)",
       "feed": "catalog"
     },
     {

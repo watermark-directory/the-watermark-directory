@@ -2009,7 +2009,7 @@
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+    "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted PORTS Technology Campus pass (2026-12-17) — verify every figure against its cited source before promoting status to reviewed.",
     "external_url": null,
     "license": "Curated from cited public sources",
     "access_tier": "public",
@@ -2031,8 +2031,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "084f5a577bdfd6bcc645a77a51c1c00059304d3d901f41a438363db77ce6c8bb",
-      "size_bytes": 4910,
+      "sha256": "6a0f5508d92ed1b88afec7d1ecab06ff90e35cdfbb13cdde3e90fda0372ee8ff",
+      "size_bytes": 16810,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -2040,7 +2040,7 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+      "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted PORTS Technology Campus pass (2026-12-17) — verify every figure against its cited source before promoting status to reviewed.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
@@ -11662,7 +11662,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 26,
+      "sites_present": 27,
       "sites_total": 38
     },
     "citation": {
@@ -12783,7 +12783,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 26,
+      "sites_present": 27,
       "sites_total": 38
     },
     "citation": {
@@ -12903,7 +12903,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 26,
+      "sites_present": 27,
       "sites_total": 38
     },
     "citation": {
@@ -14675,7 +14675,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 26,
+      "sites_present": 27,
       "sites_total": 38
     },
     "citation": {
@@ -14990,6 +14990,57 @@
       "confidence": "medium",
       "note": "watermark --site findlay subdivisions discover",
       "verified": true
+    }
+  },
+  {
+    "id": "subdivisions-piketon",
+    "title": "Pike County Political-Subdivision Meeting-Records Registry (Piketon)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site piketon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:piketon",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "pike-county",
+      "piketon",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/piketon/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "99836f9d5c481d1dd8241b84770be7d14d31e8caa48dedea1e663dd721ce1f73",
+      "size_bytes": 1196,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site piketon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {

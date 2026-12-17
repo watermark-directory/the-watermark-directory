@@ -146,6 +146,14 @@ Regenerate: `watermark --site findlay subdivisions discover`
 | --- | --- | --- |
 | `reference/subdivisions/findlay/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-piketon` — Pike County Political-Subdivision Meeting-Records Registry (Piketon)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site piketon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:piketon · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/piketon/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-shalersville` — Portage County Political-Subdivision Meeting-Records Registry (Shalersville)
 
 Source: Scaffolded empty by `watermark onboard shalersville` (2026-11-17). No Portage County roster is committed yet, so no body is enumerated and no discovery sweep has run. · License: Public records (local government open data) · Access: public · Site scope: site:shalersville · Refresh: on-demand
