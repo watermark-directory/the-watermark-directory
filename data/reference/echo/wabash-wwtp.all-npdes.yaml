@@ -1,6 +1,8 @@
 meta:
   subject: Upper-Wabash NPDES wastewater dischargers
-  scope: all active CWA-permitted dischargers
+  scope: selected ICIS permit records (latest version, status EFF/ADC/EXP/NON) at
+    FRS facilities in the basin; inclusion does not establish an active surface-water
+    discharge
   source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
     + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
   pull:
@@ -17,10 +19,13 @@ meta:
   dedup_key: FRS RegistryID
   count: 473
   caveats:
-  - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
-  - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
-    can be missed.
-  - design_flow_mgd is null where ECHO returned no value; it is never estimated.
+  - The POTW flag rests on ICIS_PERMITS FACILITY_TYPE_INDICATOR; dedup keeps a POTW
+    designation carried by any selected permit at the same FRS facility.
+  - Facilities link to HUCs via the ECHO Exporter's FAC_DERIVED_HUC; a facility that
+    didn't geocode can be missed.
+  - design_flow_mgd is null where ICIS returned no value; it is never estimated.
+  - npdes_ids_secondary lists only other permits that passed the same selection at
+    the same FRS facility; the Exporter's NPDES_IDS association list is not used.
   - Built from EPA's bulk downloads, not the live ECHO service; reported_count is
     null because no live QueryRows was retrieved with the rows.
   - 'Membership: every permit at an FRS facility whose FAC_DERIVED_HUC is in the basin,
@@ -33,12 +38,15 @@ meta:
     field being sourced elsewhere; design_flow_mgd is the latest permit version''s
     and was null on ~4% of rows that had one live.'
   - compliance_status is the ECHO Exporter's facility-level CWA_COMPLIANCE_STATUS,
-    a different vocabulary from the live per-permit CWPSNCStatus; informal_enf_count
-    reads a blank CWA_INFORMAL_COUNT as 0, as the live service reported every such
-    row.
+    a different vocabulary from the live per-permit CWPSNCStatus; a blank CWA_INFORMAL_COUNT
+    or CWA_FORMAL_ACTION_COUNT stays null (the live service reported 0 for some such
+    rows).
   - THE INVENTORY IS PULLED; NO WABASH GAGE IS REGISTERED. mainstem-gages.yaml holds
-    no entry for this basin, so a discharger here reports no_7q10 — UNSCREENABLE,
-    NEVER UNAFFECTED — until one is registered with its drainage-area rationale.
+    no entry for this basin, so a discharger with a named receiving water reports
+    no_7q10 — UNSCREENABLE, NEVER UNAFFECTED — until one is registered with its drainage-area
+    rationale. A row with no receiving_water (Fort Recovery's own plant among them)
+    reports no_receiving_water instead, and registering a gage alone will not make
+    it screenable.
   - 'The unit straddles the Ohio-Indiana line and most of it is in Indiana: an Indiana
     discharger here holds an IDEM-issued permit, not an Ohio EPA one.'
   - The Wabash is not an Ohio tributary basin. It reaches the Ohio River only at the
@@ -63,7 +71,7 @@ facilities:
   latitude: 40.82091
   longitude: -85.80384
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071295375'
@@ -84,7 +92,7 @@ facilities:
   latitude: 40.961151
   longitude: -85.326246
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071502508'
@@ -105,7 +113,7 @@ facilities:
   latitude: 40.901276
   longitude: -85.490785
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071446994'
@@ -126,7 +134,7 @@ facilities:
   latitude: 40.878867
   longitude: -85.534682
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071527665'
@@ -149,7 +157,7 @@ facilities:
   latitude: 40.996371
   longitude: -85.274723
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071924870'
@@ -170,7 +178,7 @@ facilities:
   latitude: 40.643008
   longitude: -84.959324
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071505205'
@@ -191,7 +199,7 @@ facilities:
   latitude: 40.606289
   longitude: -84.955755
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000400192'
@@ -212,7 +220,7 @@ facilities:
   latitude: 40.73141
   longitude: -85.19836
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071953381'
@@ -233,14 +241,13 @@ facilities:
   latitude: 40.54471
   longitude: -85.103663
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110055516008'
   name: AIR PRODUCTS AND CHEMICALS, INC.
   npdes_id: INPIU0035
-  npdes_ids_secondary:
-  - INC000135
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: Individual IU Permit (Non-NPDES)
@@ -276,7 +283,7 @@ facilities:
   latitude: 40.81641
   longitude: -85.84233
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110037103675'
@@ -319,7 +326,7 @@ facilities:
   latitude: 41.142222
   longitude: -85.245278
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072231377'
@@ -340,7 +347,7 @@ facilities:
   latitude: 41.08938
   longitude: -85.27493
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071963304'
@@ -361,7 +368,7 @@ facilities:
   latitude: 40.744
   longitude: -85.17841
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071139428'
@@ -382,7 +389,7 @@ facilities:
   latitude: 40.99303
   longitude: -85.2073
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071333346'
@@ -403,7 +410,7 @@ facilities:
   latitude: 41.128749
   longitude: -85.221459
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071883818'
@@ -424,7 +431,7 @@ facilities:
   latitude: 41.01371
   longitude: -85.303344
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006680476'
@@ -445,7 +452,7 @@ facilities:
   latitude: 40.61486
   longitude: -84.92051
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009975241'
@@ -550,7 +557,7 @@ facilities:
   latitude: 40.879301
   longitude: -85.163973
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009739202'
@@ -571,7 +578,7 @@ facilities:
   latitude: 41.126778
   longitude: -85.277472
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070115397'
@@ -592,7 +599,7 @@ facilities:
   latitude: 40.717717
   longitude: -86.025984
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071299311'
@@ -613,7 +620,7 @@ facilities:
   latitude: 40.455463
   longitude: -84.844701
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071438354'
@@ -634,7 +641,7 @@ facilities:
   latitude: 40.456276
   longitude: -84.840237
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072230368'
@@ -655,7 +662,7 @@ facilities:
   latitude: 41.099942
   longitude: -85.245966
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071147572'
@@ -676,7 +683,7 @@ facilities:
   latitude: 41.08966
   longitude: -85.32237
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071710220'
@@ -697,7 +704,7 @@ facilities:
   latitude: 41.089
   longitude: -85.3157
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071142556'
@@ -718,7 +725,7 @@ facilities:
   latitude: 41.086062
   longitude: -85.307007
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072003514'
@@ -739,7 +746,7 @@ facilities:
   latitude: 40.948924
   longitude: -85.307183
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110063851407'
@@ -760,7 +767,7 @@ facilities:
   latitude: 40.96594
   longitude: -85.31465
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070926849'
@@ -781,7 +788,7 @@ facilities:
   latitude: 40.769302
   longitude: -86.079058
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071671708'
@@ -802,7 +809,7 @@ facilities:
   latitude: 40.865046
   longitude: -85.172691
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006764947'
@@ -829,8 +836,7 @@ facilities:
 - frs_registry_id: '110070626677'
   name: BELMONT WOODS SECTION 1
   npdes_id: INRA07633
-  npdes_ids_secondary:
-  - INRA04328
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -845,7 +851,7 @@ facilities:
   latitude: 41.09925
   longitude: -85.20742
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071949621'
@@ -866,7 +872,7 @@ facilities:
   latitude: 40.641021
   longitude: -84.966343
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072224415'
@@ -887,7 +893,7 @@ facilities:
   latitude: 40.644097
   longitude: -84.969806
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071781879'
@@ -908,7 +914,7 @@ facilities:
   latitude: 40.903504
   longitude: -85.50996
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072130941'
@@ -929,7 +935,7 @@ facilities:
   latitude: 40.735711
   longitude: -85.19244
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072134020'
@@ -950,7 +956,7 @@ facilities:
   latitude: 40.756573
   longitude: -85.171132
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006679941'
@@ -971,7 +977,7 @@ facilities:
   latitude: 40.7365
   longitude: -85.157778
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071279730'
@@ -992,7 +998,7 @@ facilities:
   latitude: 40.71735
   longitude: -85.16515
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000544260'
@@ -1035,7 +1041,7 @@ facilities:
   latitude: 40.73977
   longitude: -85.17046
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071299063'
@@ -1056,7 +1062,7 @@ facilities:
   latitude: 40.798658
   longitude: -85.405225
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070948775'
@@ -1077,7 +1083,7 @@ facilities:
   latitude: 40.573611
   longitude: -85.866111
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071951970'
@@ -1098,7 +1104,7 @@ facilities:
   latitude: 40.907759
   longitude: -85.490514
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071952143'
@@ -1119,7 +1125,7 @@ facilities:
   latitude: 40.815501
   longitude: -85.831347
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071410129'
@@ -1140,7 +1146,7 @@ facilities:
   latitude: 40.716596
   longitude: -85.168134
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071785744'
@@ -1161,7 +1167,7 @@ facilities:
   latitude: 40.765642
   longitude: -86.08183
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000493797'
@@ -1182,7 +1188,7 @@ facilities:
   latitude: 41.08813
   longitude: -85.23642
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070033246'
@@ -1203,7 +1209,7 @@ facilities:
   latitude: 40.77192
   longitude: -86.05864
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110011979485'
@@ -1267,7 +1273,7 @@ facilities:
   latitude: 40.667111
   longitude: -86.1005
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072084114'
@@ -1288,7 +1294,7 @@ facilities:
   latitude: 40.96778
   longitude: -85.39618
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071913579'
@@ -1309,7 +1315,7 @@ facilities:
   latitude: 40.93938
   longitude: -85.28103
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071865838'
@@ -1330,7 +1336,7 @@ facilities:
   latitude: 40.773897
   longitude: -86.080529
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072112785'
@@ -1351,7 +1357,7 @@ facilities:
   latitude: 40.945811
   longitude: -85.273012
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071085524'
@@ -1372,7 +1378,7 @@ facilities:
   latitude: 40.92769
   longitude: -85.41767
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070938085'
@@ -1393,7 +1399,7 @@ facilities:
   latitude: 40.955501
   longitude: -85.383418
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071180827'
@@ -1414,7 +1420,7 @@ facilities:
   latitude: 40.9082
   longitude: -85.5073
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006764858'
@@ -1456,7 +1462,7 @@ facilities:
   latitude: 40.72225
   longitude: -85.16945
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072187116'
@@ -1477,7 +1483,7 @@ facilities:
   latitude: 40.87245
   longitude: -85.16734
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071439060'
@@ -1498,7 +1504,7 @@ facilities:
   latitude: 40.957504
   longitude: -85.282084
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072166803'
@@ -1519,7 +1525,7 @@ facilities:
   latitude: 40.45128
   longitude: -84.5657
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000541968'
@@ -1540,7 +1546,7 @@ facilities:
   latitude: 40.541667
   longitude: -84.573333
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110001934373'
@@ -1561,14 +1567,13 @@ facilities:
   latitude: 40.53633
   longitude: -84.57854
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071148039'
   name: CENTRAL INDIANA ETHANOL LLC
   npdes_id: INRM02756
-  npdes_ids_secondary:
-  - INRA01278
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -1583,14 +1588,13 @@ facilities:
   latitude: 40.563117
   longitude: -85.719985
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110030482047'
   name: CENTRAL INDIANA ETHANOL, LLC
   npdes_id: IN0062782
-  npdes_ids_secondary:
-  - ING670048
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -1626,7 +1630,7 @@ facilities:
   latitude: 40.83418
   longitude: -85.73586
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110003139167'
@@ -1647,7 +1651,7 @@ facilities:
   latitude: 40.894444
   longitude: -85.439167
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072108995'
@@ -1669,7 +1673,7 @@ facilities:
   latitude: 40.737769
   longitude: -85.19236
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071348767'
@@ -1690,7 +1694,7 @@ facilities:
   latitude: 41.083469
   longitude: -85.276036
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071729076'
@@ -1711,7 +1715,7 @@ facilities:
   latitude: 40.823597
   longitude: -85.847797
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072258034'
@@ -1732,7 +1736,7 @@ facilities:
   latitude: 40.760341
   longitude: -85.149919
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071448089'
@@ -1753,7 +1757,7 @@ facilities:
   latitude: 40.636177
   longitude: -84.934111
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072225108'
@@ -1774,7 +1778,7 @@ facilities:
   latitude: 40.858998
   longitude: -85.535008
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070032994'
@@ -1795,7 +1799,7 @@ facilities:
   latitude: 40.757326
   longitude: -86.060049
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072112429'
@@ -1816,7 +1820,7 @@ facilities:
   latitude: 40.836075
   longitude: -85.80626
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070264646'
@@ -1837,7 +1841,7 @@ facilities:
   latitude: 40.87578
   longitude: -85.50897
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071989619'
@@ -1858,7 +1862,7 @@ facilities:
   latitude: 40.61108
   longitude: -85.13341
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072254726'
@@ -1879,7 +1883,7 @@ facilities:
   latitude: 40.864815
   longitude: -85.171746
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072083823'
@@ -1900,7 +1904,7 @@ facilities:
   latitude: 41.005542
   longitude: -85.20728
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071502021'
@@ -1921,7 +1925,7 @@ facilities:
   latitude: 40.743664
   longitude: -85.784352
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071298819'
@@ -1942,14 +1946,13 @@ facilities:
   latitude: 40.860373
   longitude: -85.533893
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110003089149'
   name: CONTINENTAL STRUCTURAL PLASTICS
   npdes_id: INRM00017
-  npdes_ids_secondary:
-  - INR10M158
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -1964,7 +1967,7 @@ facilities:
   latitude: 40.8635
   longitude: -85.52942
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009977873'
@@ -2006,7 +2009,7 @@ facilities:
   latitude: 40.44533
   longitude: -84.78453
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009427469'
@@ -2027,7 +2030,7 @@ facilities:
   latitude: 40.427345
   longitude: -84.621545
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072082999'
@@ -2048,7 +2051,7 @@ facilities:
   latitude: 41.05007
   longitude: -85.23259
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071358914'
@@ -2069,14 +2072,13 @@ facilities:
   latitude: 40.770954
   longitude: -85.308906
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071236530'
   name: CROSSWIND LAKES SECTION 2
   npdes_id: INRA10610
-  npdes_ids_secondary:
-  - INRA09295
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
@@ -2091,7 +2093,7 @@ facilities:
   latitude: 40.876147
   longitude: -85.153243
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072159012'
@@ -2112,7 +2114,7 @@ facilities:
   latitude: 40.878425
   longitude: -85.151909
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070113951'
@@ -2133,7 +2135,7 @@ facilities:
   latitude: 40.91071
   longitude: -85.50669
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070696455'
@@ -2154,7 +2156,7 @@ facilities:
   latitude: 40.909903
   longitude: -85.50519
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072246363'
@@ -2175,7 +2177,7 @@ facilities:
   latitude: 40.96234
   longitude: -85.31459
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072084405'
@@ -2196,7 +2198,7 @@ facilities:
   latitude: 40.42134
   longitude: -84.72744
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110044261893'
@@ -2217,7 +2219,7 @@ facilities:
   latitude: 40.41962
   longitude: -84.77565
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071070146'
@@ -2238,7 +2240,7 @@ facilities:
   latitude: 41.082389
   longitude: -85.334111
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058095546'
@@ -2259,7 +2261,7 @@ facilities:
   latitude: 41.08465
   longitude: -85.24216
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110055990655'
@@ -2280,7 +2282,7 @@ facilities:
   latitude: 40.960556
   longitude: -85.516167
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110043976301'
@@ -2322,7 +2324,7 @@ facilities:
   latitude: 40.938704
   longitude: -85.565481
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071993791'
@@ -2343,7 +2345,7 @@ facilities:
   latitude: 40.74481
   longitude: -86.09279
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071296424'
@@ -2364,7 +2366,7 @@ facilities:
   latitude: 40.535663
   longitude: -84.857828
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071668240'
@@ -2385,7 +2387,7 @@ facilities:
   latitude: 40.889919
   longitude: -85.494908
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071066327'
@@ -2406,7 +2408,7 @@ facilities:
   latitude: 40.513611
   longitude: -85.825889
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058609983'
@@ -2427,7 +2429,7 @@ facilities:
   latitude: 40.788056
   longitude: -85.791667
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072074547'
@@ -2448,7 +2450,7 @@ facilities:
   latitude: 40.58945
   longitude: -85.081112
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071240148'
@@ -2469,7 +2471,7 @@ facilities:
   latitude: 40.745375
   longitude: -85.168013
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110003119508'
@@ -2490,7 +2492,7 @@ facilities:
   latitude: 40.888162
   longitude: -85.471101
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058544419'
@@ -2511,15 +2513,13 @@ facilities:
   latitude: 40.770531
   longitude: -86.104344
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110001234165'
   name: E & B PAVING LLC LOWER HUNTINGTON RD
   npdes_id: INRM02676
-  npdes_ids_secondary:
-  - IN0002585
-  - ING490059
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -2534,7 +2534,7 @@ facilities:
   latitude: 41.0051
   longitude: -85.23676
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071916141'
@@ -2555,7 +2555,7 @@ facilities:
   latitude: 40.66446
   longitude: -86.14716
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071880742'
@@ -2576,7 +2576,7 @@ facilities:
   latitude: 40.72733
   longitude: -85.140575
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000400496'
@@ -2597,7 +2597,7 @@ facilities:
   latitude: 40.890874
   longitude: -85.491069
   compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070262927'
@@ -2618,7 +2618,7 @@ facilities:
   latitude: 40.96771
   longitude: -85.36982
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000400414'
@@ -2639,7 +2639,7 @@ facilities:
   latitude: 40.59764
   longitude: -84.95636
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009646758'
@@ -2660,7 +2660,7 @@ facilities:
   latitude: 40.44354
   longitude: -84.57165
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072221615'
@@ -2681,7 +2681,7 @@ facilities:
   latitude: 40.76578
   longitude: -86.06292
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000400815'
@@ -2702,7 +2702,7 @@ facilities:
   latitude: 40.88061
   longitude: -85.17682
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110001359921'
@@ -2724,7 +2724,7 @@ facilities:
   latitude: 40.7325
   longitude: -86.34
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058455540'
@@ -2745,7 +2745,7 @@ facilities:
   latitude: 40.738028
   longitude: -86.284972
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071295487'
@@ -2766,7 +2766,7 @@ facilities:
   latitude: 41.089129
   longitude: -85.324973
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071364096'
@@ -2787,7 +2787,7 @@ facilities:
   latitude: 40.770525
   longitude: -85.166528
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071410048'
@@ -2808,7 +2808,7 @@ facilities:
   latitude: 40.898235
   longitude: -85.513273
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000613248'
@@ -2829,7 +2829,7 @@ facilities:
   latitude: 40.76817
   longitude: -86.06959
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071863327'
@@ -2850,7 +2850,7 @@ facilities:
   latitude: 40.643422
   longitude: -84.954325
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071436790'
@@ -2871,7 +2871,7 @@ facilities:
   latitude: 40.577792
   longitude: -85.864067
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071669238'
@@ -2892,7 +2892,7 @@ facilities:
   latitude: 40.889808
   longitude: -85.169753
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072074251'
@@ -2913,7 +2913,7 @@ facilities:
   latitude: 40.785434
   longitude: -85.291455
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110012139499'
@@ -2934,7 +2934,7 @@ facilities:
   latitude: 40.91475
   longitude: -85.327694
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009739266'
@@ -2955,7 +2955,7 @@ facilities:
   latitude: 40.868889
   longitude: -85.343806
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071502219'
@@ -2976,7 +2976,7 @@ facilities:
   latitude: 41.06653
   longitude: -85.221247
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071658328'
@@ -2997,7 +2997,7 @@ facilities:
   latitude: 40.966944
   longitude: -85.314722
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000401752'
@@ -3018,7 +3018,7 @@ facilities:
   latitude: 40.813874
   longitude: -85.807809
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071540756'
@@ -3040,7 +3040,7 @@ facilities:
   latitude: 40.836505
   longitude: -85.808171
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071546564'
@@ -3061,7 +3061,7 @@ facilities:
   latitude: 40.823836
   longitude: -85.325146
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071950380'
@@ -3082,7 +3082,7 @@ facilities:
   latitude: 40.74451
   longitude: -85.19364
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110017702538'
@@ -3103,7 +3103,7 @@ facilities:
   latitude: 40.576944
   longitude: -85.874444
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110008987098'
@@ -3124,7 +3124,7 @@ facilities:
   latitude: 40.960861
   longitude: -85.3715
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000395741'
@@ -3145,7 +3145,7 @@ facilities:
   latitude: 40.41943
   longitude: -84.78466
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072002353'
@@ -3166,7 +3166,7 @@ facilities:
   latitude: 40.98083
   longitude: -85.19714
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058444250'
@@ -3187,7 +3187,7 @@ facilities:
   latitude: 40.978333
   longitude: -85.194722
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009567441'
@@ -3208,7 +3208,7 @@ facilities:
   latitude: 41.08359
   longitude: -85.23358
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072349388'
@@ -3229,7 +3229,7 @@ facilities:
   latitude: 40.989954
   longitude: -85.212164
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110012133155'
@@ -3250,7 +3250,7 @@ facilities:
   latitude: 41.01627
   longitude: -85.23873
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110045476855'
@@ -3271,7 +3271,7 @@ facilities:
   latitude: 40.99629
   longitude: -85.22595
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071540504'
@@ -3292,7 +3292,7 @@ facilities:
   latitude: 40.731719
   longitude: -85.198467
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006764224'
@@ -3313,7 +3313,7 @@ facilities:
   latitude: 41.05921
   longitude: -85.32704
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110013404459'
@@ -3334,7 +3334,7 @@ facilities:
   latitude: 41.075
   longitude: -85.301
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071906694'
@@ -3355,7 +3355,7 @@ facilities:
   latitude: 40.982793
   longitude: -85.188316
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072224911'
@@ -3376,7 +3376,7 @@ facilities:
   latitude: 40.98612
   longitude: -85.19723
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072222333'
@@ -3397,7 +3397,7 @@ facilities:
   latitude: 40.983663
   longitude: -85.194517
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071953803'
@@ -3418,7 +3418,7 @@ facilities:
   latitude: 41.08891
   longitude: -85.22705
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072145501'
@@ -3439,7 +3439,7 @@ facilities:
   latitude: 40.98156
   longitude: -85.19898
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058498834'
@@ -3460,7 +3460,7 @@ facilities:
   latitude: 40.802522
   longitude: -85.895375
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072257355'
@@ -3481,18 +3481,14 @@ facilities:
   latitude: 40.967098
   longitude: -85.305152
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000792786'
   name: GENERAL MOTORS COMPANY FORT WAYNE ASSEMBLY
   npdes_id: INRM00929
   npdes_ids_secondary:
-  - IN0055689
   - INPIU007D
-  - INR10M442
-  - INR10N803
-  - INRA07807
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -3507,7 +3503,7 @@ facilities:
   latitude: 40.964311
   longitude: -85.302752
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110064650097'
@@ -3528,7 +3524,7 @@ facilities:
   latitude: 40.75497
   longitude: -86.06624
   compliance_status: Not Applicable
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009973528'
@@ -3549,7 +3545,7 @@ facilities:
   latitude: 40.58862
   longitude: -84.96149
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006765759'
@@ -3591,7 +3587,7 @@ facilities:
   latitude: 40.89268
   longitude: -85.52513
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110025333182'
@@ -3612,7 +3608,7 @@ facilities:
   latitude: 40.89268
   longitude: -85.52513
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072000873'
@@ -3633,7 +3629,7 @@ facilities:
   latitude: 41.06936
   longitude: -85.21938
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058691955'
@@ -3654,7 +3650,7 @@ facilities:
   latitude: 40.89981
   longitude: -85.447486
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000400487'
@@ -3675,7 +3671,7 @@ facilities:
   latitude: 40.897222
   longitude: -85.448056
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110032883823'
@@ -3718,7 +3714,7 @@ facilities:
   latitude: 40.51486
   longitude: -84.57959
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072350196'
@@ -3739,7 +3735,7 @@ facilities:
   latitude: 40.501996
   longitude: -84.51936
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071295018'
@@ -3760,7 +3756,7 @@ facilities:
   latitude: 40.7164
   longitude: -85.1874
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072306156'
@@ -3781,7 +3777,7 @@ facilities:
   latitude: 40.582736
   longitude: -85.075979
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071960531'
@@ -3802,15 +3798,13 @@ facilities:
   latitude: 40.651042
   longitude: -86.129973
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070030214'
   name: GRISSOM AIR RESERVE BASE
   npdes_id: INRM00746
-  npdes_ids_secondary:
-  - INR10L781
-  - INRA06870
+  npdes_ids_secondary: []
   ownership: FEDERAL
   facility_type: FEDERAL
   permit_type: NPDES Individual Permit
@@ -3825,7 +3819,7 @@ facilities:
   latitude: 40.66189
   longitude: -86.15459
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071863474'
@@ -3846,7 +3840,7 @@ facilities:
   latitude: 40.654815
   longitude: -86.155636
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071376483'
@@ -3867,7 +3861,7 @@ facilities:
   latitude: 40.661823
   longitude: -86.144649
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071816379'
@@ -3888,7 +3882,7 @@ facilities:
   latitude: 40.953551
   longitude: -85.307078
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072143989'
@@ -3909,7 +3903,7 @@ facilities:
   latitude: 40.861313
   longitude: -85.536822
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110015819159'
@@ -3930,7 +3924,7 @@ facilities:
   latitude: 40.692964
   longitude: -86.004882
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110016759373'
@@ -3951,7 +3945,7 @@ facilities:
   latitude: 41.011667
   longitude: -85.230556
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110043575841'
@@ -3972,7 +3966,7 @@ facilities:
   latitude: 40.89615
   longitude: -85.44554
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071236957'
@@ -3993,7 +3987,7 @@ facilities:
   latitude: 40.831426
   longitude: -85.797996
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071097125'
@@ -4014,7 +4008,7 @@ facilities:
   latitude: 41.0487
   longitude: -85.3341
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071863011'
@@ -4035,7 +4029,7 @@ facilities:
   latitude: 40.72217
   longitude: -85.17367
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071821276'
@@ -4056,7 +4050,7 @@ facilities:
   latitude: 41.035392
   longitude: -85.256456
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072227586'
@@ -4077,7 +4071,7 @@ facilities:
   latitude: 40.98734
   longitude: -85.27927
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071921209'
@@ -4098,15 +4092,13 @@ facilities:
   latitude: 41.03914
   longitude: -85.28432
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070109094'
   name: HOMESTEAD HIGH SCHOOL SOCCER STADIUM IMPROVEMENTS
   npdes_id: INRA09734
-  npdes_ids_secondary:
-  - INR10I101
-  - INRA05743
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
@@ -4121,7 +4113,7 @@ facilities:
   latitude: 41.0431
   longitude: -85.28432
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070939655'
@@ -4142,7 +4134,7 @@ facilities:
   latitude: 40.894601
   longitude: -85.519175
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110012020035'
@@ -4163,7 +4155,7 @@ facilities:
   latitude: 40.82444
   longitude: -85.85494
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058690643'
@@ -4184,7 +4176,7 @@ facilities:
   latitude: 40.551389
   longitude: -85.023333
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071408085'
@@ -4205,7 +4197,7 @@ facilities:
   latitude: 41.073243
   longitude: -85.308453
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000400502'
@@ -4226,7 +4218,7 @@ facilities:
   latitude: 40.863192
   longitude: -85.522926
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: 1
   queried_huc8: '05120101'
 - frs_registry_id: '110071960005'
@@ -4247,7 +4239,7 @@ facilities:
   latitude: 40.82889
   longitude: -85.50833
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071278408'
@@ -4268,7 +4260,7 @@ facilities:
   latitude: 40.859189
   longitude: -85.532021
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072106585'
@@ -4289,7 +4281,7 @@ facilities:
   latitude: 40.88805
   longitude: -85.519
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071346665'
@@ -4310,7 +4302,7 @@ facilities:
   latitude: 40.87765
   longitude: -85.50495
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110003125733'
@@ -4333,7 +4325,7 @@ facilities:
   latitude: 40.89024
   longitude: -85.50791
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071958996'
@@ -4354,7 +4346,7 @@ facilities:
   latitude: 40.878071
   longitude: -85.53267
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110064638192'
@@ -4375,14 +4367,13 @@ facilities:
   latitude: 40.91703
   longitude: -85.50057
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000579785'
   name: HUNTINGTON WATER TREATMENT PLANT
   npdes_id: IN0062260
-  npdes_ids_secondary:
-  - IN0003085
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -4397,7 +4388,7 @@ facilities:
   latitude: 40.85633
   longitude: -85.498829
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000759689'
@@ -4439,7 +4430,7 @@ facilities:
   latitude: 40.88118
   longitude: -85.4958
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071401456'
@@ -4460,7 +4451,7 @@ facilities:
   latitude: 41.009252
   longitude: -85.340271
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071448505'
@@ -4481,7 +4472,7 @@ facilities:
   latitude: 40.781757
   longitude: -85.165157
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110069586932'
@@ -4502,7 +4493,7 @@ facilities:
   latitude: 40.735556
   longitude: -86.255
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058464004'
@@ -4523,7 +4514,7 @@ facilities:
   latitude: 40.734028
   longitude: -86.343806
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072143332'
@@ -4544,7 +4535,7 @@ facilities:
   latitude: 40.80796
   longitude: -85.941958
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072248592'
@@ -4565,7 +4556,7 @@ facilities:
   latitude: 40.705456
   longitude: -86.127661
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072113477'
@@ -4586,14 +4577,13 @@ facilities:
   latitude: 40.742552
   longitude: -86.259683
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071659233'
   name: IN DOT DES. NO. 2001843 PAVEMENT REPLACEMENT
   npdes_id: INRA13423
-  npdes_ids_secondary:
-  - INRA13009
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
@@ -4608,7 +4598,7 @@ facilities:
   latitude: 40.952469
   longitude: -85.228343
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071912880'
@@ -4629,7 +4619,7 @@ facilities:
   latitude: 40.825197
   longitude: -85.820416
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071507217'
@@ -4650,7 +4640,7 @@ facilities:
   latitude: 41.07482
   longitude: -85.237633
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072248616'
@@ -4671,7 +4661,7 @@ facilities:
   latitude: 40.865055
   longitude: -85.5178
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110013793458'
@@ -4692,7 +4682,7 @@ facilities:
   latitude: 40.789444
   longitude: -85.800833
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071409441'
@@ -4713,7 +4703,7 @@ facilities:
   latitude: 40.771631
   longitude: -85.165631
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110069569906'
@@ -4756,7 +4746,7 @@ facilities:
   latitude: 40.768119
   longitude: -86.101881
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071080907'
@@ -4777,14 +4767,13 @@ facilities:
   latitude: 40.802222
   longitude: -85.357778
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110001234520'
   name: IRVING MATERIALS - HUNTINGTON
   npdes_id: IN0002623
   npdes_ids_secondary:
-  - IN0002658
   - ING490019
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -4800,7 +4789,7 @@ facilities:
   latitude: 40.89625
   longitude: -85.458083
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110064244349'
@@ -4821,7 +4810,7 @@ facilities:
   latitude: 40.5625
   longitude: -85.811111
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110002074237'
@@ -4842,7 +4831,7 @@ facilities:
   latitude: 40.764889
   longitude: -85.178917
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110064606564'
@@ -4863,14 +4852,13 @@ facilities:
   latitude: 40.766944
   longitude: -86.103611
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009980841'
   name: IRVING MATERIALS INCORPORATED SWAYZEE PIPE CR JR
   npdes_id: ING490029
-  npdes_ids_secondary:
-  - IN0025445
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
@@ -4885,7 +4873,7 @@ facilities:
   latitude: 40.465
   longitude: -85.8037
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110002066727'
@@ -4906,7 +4894,7 @@ facilities:
   latitude: 40.772611
   longitude: -86.102194
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000400575'
@@ -4927,7 +4915,7 @@ facilities:
   latitude: 40.88634
   longitude: -85.47113
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071146172'
@@ -4949,7 +4937,7 @@ facilities:
   latitude: 40.993902
   longitude: -85.272429
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071297060'
@@ -4970,7 +4958,7 @@ facilities:
   latitude: 40.993902
   longitude: -85.272429
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071358826'
@@ -4991,7 +4979,7 @@ facilities:
   latitude: 40.993902
   longitude: -85.272429
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110003095524'
@@ -5012,7 +5000,7 @@ facilities:
   latitude: 40.96938
   longitude: -85.3147
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071659722'
@@ -5033,7 +5021,7 @@ facilities:
   latitude: 40.9853
   longitude: -85.205
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072315076'
@@ -5054,7 +5042,7 @@ facilities:
   latitude: 41.05253
   longitude: -85.23045
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072194099'
@@ -5075,7 +5063,7 @@ facilities:
   latitude: 40.830998
   longitude: -85.800782
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006765161'
@@ -5117,7 +5105,7 @@ facilities:
   latitude: 40.902186
   longitude: -85.610363
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072002381'
@@ -5138,7 +5126,7 @@ facilities:
   latitude: 40.836719
   longitude: -85.795475
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071093635'
@@ -5159,7 +5147,7 @@ facilities:
   latitude: 40.830833
   longitude: -85.856667
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110030919255'
@@ -5180,7 +5168,7 @@ facilities:
   latitude: 40.784556
   longitude: -85.909333
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070267160'
@@ -5201,7 +5189,7 @@ facilities:
   latitude: 40.804801
   longitude: -85.915352
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072202717'
@@ -5222,7 +5210,7 @@ facilities:
   latitude: 40.691398
   longitude: -85.350136
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006764386'
@@ -5264,7 +5252,7 @@ facilities:
   latitude: 40.828503
   longitude: -85.175957
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110064112375'
@@ -5285,7 +5273,7 @@ facilities:
   latitude: 40.77019
   longitude: -86.0164
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071884605'
@@ -5306,7 +5294,7 @@ facilities:
   latitude: 40.76608
   longitude: -86.038705
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072001478'
@@ -5327,7 +5315,7 @@ facilities:
   latitude: 40.813802
   longitude: -85.836725
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110055159162'
@@ -5348,7 +5336,7 @@ facilities:
   latitude: 41.14781
   longitude: -85.22918
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110012138837'
@@ -5369,7 +5357,7 @@ facilities:
   latitude: 40.796139
   longitude: -85.898944
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006764643'
@@ -5411,7 +5399,7 @@ facilities:
   latitude: 40.785551
   longitude: -85.16338
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071545692'
@@ -5432,7 +5420,7 @@ facilities:
   latitude: 40.80697
   longitude: -85.81618
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070938706'
@@ -5453,7 +5441,7 @@ facilities:
   latitude: 40.753784
   longitude: -85.168762
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058667349'
@@ -5474,14 +5462,13 @@ facilities:
   latitude: 40.8662
   longitude: -85.17278
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110028076132'
   name: LITTLE TURTLE SRA
   npdes_id: IN0024112
-  npdes_ids_secondary:
-  - IN0024104
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -5496,7 +5483,7 @@ facilities:
   latitude: 40.840389
   longitude: -85.459639
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072103657'
@@ -5517,7 +5504,7 @@ facilities:
   latitude: 41.08948
   longitude: -85.29493
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072143011'
@@ -5538,7 +5525,7 @@ facilities:
   latitude: 41.088737
   longitude: -85.291705
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071707120'
@@ -5559,7 +5546,7 @@ facilities:
   latitude: 41.0875
   longitude: -85.2893
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110020049794'
@@ -5580,7 +5567,7 @@ facilities:
   latitude: 40.86631
   longitude: -85.52356
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071669347'
@@ -5601,7 +5588,7 @@ facilities:
   latitude: 40.760745
   longitude: -86.046182
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071237745'
@@ -5622,7 +5609,7 @@ facilities:
   latitude: 40.752222
   longitude: -86.361667
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058685178'
@@ -5643,7 +5630,7 @@ facilities:
   latitude: 40.470825
   longitude: -84.826198
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006766062'
@@ -5664,7 +5651,7 @@ facilities:
   latitude: 40.652472
   longitude: -86.066528
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058531986'
@@ -5685,7 +5672,7 @@ facilities:
   latitude: 40.8468
   longitude: -85.1221
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006680555'
@@ -5706,15 +5693,13 @@ facilities:
   latitude: 40.729111
   longitude: -86.296389
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110046234393'
   name: MARATHON PETROLEUM HUNTINGTON TERMINAL
   npdes_id: ING340061
-  npdes_ids_secondary:
-  - IN0025321
-  - INRA12927
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
@@ -5729,7 +5714,7 @@ facilities:
   latitude: 40.89803
   longitude: -85.45185
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071158918'
@@ -5750,7 +5735,7 @@ facilities:
   latitude: 40.837694
   longitude: -85.353669
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071849140'
@@ -5771,7 +5756,7 @@ facilities:
   latitude: 40.860232
   longitude: -85.331454
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006766482'
@@ -5792,7 +5777,7 @@ facilities:
   latitude: 40.826
   longitude: -85.3435
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110003105835'
@@ -5813,7 +5798,7 @@ facilities:
   latitude: 40.81603
   longitude: -85.84299
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071725531'
@@ -5834,7 +5819,7 @@ facilities:
   latitude: 41.087
   longitude: -85.3195
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071725329'
@@ -5855,7 +5840,7 @@ facilities:
   latitude: 41.084839
   longitude: -85.2339
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071369523'
@@ -5876,7 +5861,7 @@ facilities:
   latitude: 40.722055
   longitude: -86.128607
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071177225'
@@ -5897,7 +5882,7 @@ facilities:
   latitude: 40.740825
   longitude: -86.346802
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071961076'
@@ -5918,7 +5903,7 @@ facilities:
   latitude: 41.0688
   longitude: -85.3007
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110056333640'
@@ -5939,7 +5924,7 @@ facilities:
   latitude: 40.50087
   longitude: -84.62867
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058826533'
@@ -5960,7 +5945,7 @@ facilities:
   latitude: 40.780481
   longitude: -85.819715
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071323595'
@@ -5981,7 +5966,7 @@ facilities:
   latitude: 40.759167
   longitude: -86.068056
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070672155'
@@ -6002,7 +5987,7 @@ facilities:
   latitude: 40.798116
   longitude: -85.851467
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071322387'
@@ -6023,14 +6008,13 @@ facilities:
   latitude: 40.863194
   longitude: -85.522926
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110029240033'
   name: METALDYNE M & A LLC
   npdes_id: INRM02746
-  npdes_ids_secondary:
-  - INRM01525
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -6045,7 +6029,7 @@ facilities:
   latitude: 40.72278
   longitude: -85.17617
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072351101'
@@ -6066,7 +6050,7 @@ facilities:
   latitude: 40.416667
   longitude: -84.781667
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110054611498'
@@ -6087,7 +6071,7 @@ facilities:
   latitude: 40.41712
   longitude: -84.78285
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110003136990'
@@ -6108,7 +6092,7 @@ facilities:
   latitude: 40.64286
   longitude: -86.13147
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071444386'
@@ -6129,7 +6113,7 @@ facilities:
   latitude: 40.744863
   longitude: -86.087797
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072084723'
@@ -6150,7 +6134,7 @@ facilities:
   latitude: 41.0427
   longitude: -85.23172
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072223322'
@@ -6171,7 +6155,7 @@ facilities:
   latitude: 40.483478
   longitude: -84.824914
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009646972'
@@ -6213,7 +6197,7 @@ facilities:
   latitude: 40.469752
   longitude: -84.845074
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070831677'
@@ -6234,7 +6218,7 @@ facilities:
   latitude: 40.656389
   longitude: -86.124722
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071993986'
@@ -6255,7 +6239,7 @@ facilities:
   latitude: 40.75717
   longitude: -85.1657
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071952235'
@@ -6276,7 +6260,7 @@ facilities:
   latitude: 41.02054
   longitude: -85.20748
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071885819'
@@ -6297,7 +6281,7 @@ facilities:
   latitude: 40.836091
   longitude: -85.81057
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070917340'
@@ -6318,7 +6302,7 @@ facilities:
   latitude: 40.563508
   longitude: -85.735656
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072227424'
@@ -6339,7 +6323,7 @@ facilities:
   latitude: 40.797188
   longitude: -85.817619
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006680145'
@@ -6360,15 +6344,13 @@ facilities:
   latitude: 40.948611
   longitude: -85.538917
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006010397'
   name: NORWELL MS EXTENSION
   npdes_id: INRA09035
-  npdes_ids_secondary:
-  - IN0030538
-  - INRA03189
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
@@ -6383,7 +6365,7 @@ facilities:
   latitude: 40.830035
   longitude: -85.201887
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110010724261'
@@ -6404,7 +6386,7 @@ facilities:
   latitude: 40.881139
   longitude: -85.556083
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110060354931'
@@ -6448,7 +6430,7 @@ facilities:
   latitude: 40.832333
   longitude: -85.354472
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070032792'
@@ -6469,7 +6451,7 @@ facilities:
   latitude: 40.833253
   longitude: -85.356486
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071540102'
@@ -6490,7 +6472,7 @@ facilities:
   latitude: 40.838841
   longitude: -85.352901
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071846810'
@@ -6511,7 +6493,7 @@ facilities:
   latitude: 41.0167
   longitude: -85.2909
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006799786'
@@ -6532,14 +6514,13 @@ facilities:
   latitude: 40.579722
   longitude: -85.824444
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070109017'
   name: OAK HILL UNITED SCHOOL SOFTBALL FIELD COMPLEX
   npdes_id: INRA07793
-  npdes_ids_secondary:
-  - INR10K566
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -6554,14 +6535,13 @@ facilities:
   latitude: 40.571738
   longitude: -85.825647
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070110001'
   name: OLD DOMINION FREIGHT LINE INC - FTW
   npdes_id: INRM02619
-  npdes_ids_secondary:
-  - INR10P389
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -6576,7 +6556,7 @@ facilities:
   latitude: 41.006331
   longitude: -85.204497
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072181375'
@@ -6597,7 +6577,7 @@ facilities:
   latitude: 40.759117
   longitude: -86.071842
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071670233'
@@ -6618,7 +6598,7 @@ facilities:
   latitude: 41.017593
   longitude: -85.284661
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110003085296'
@@ -6639,7 +6619,7 @@ facilities:
   latitude: 41.083985
   longitude: -85.241026
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058182693'
@@ -6660,7 +6640,7 @@ facilities:
   latitude: 40.88494
   longitude: -85.48403
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071671388'
@@ -6681,7 +6661,7 @@ facilities:
   latitude: 40.88166
   longitude: -85.161663
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071896141'
@@ -6702,7 +6682,7 @@ facilities:
   latitude: 40.887362
   longitude: -85.172893
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071962296'
@@ -6723,7 +6703,7 @@ facilities:
   latitude: 40.88085
   longitude: -85.1583
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071659489'
@@ -6744,7 +6724,7 @@ facilities:
   latitude: 40.88995
   longitude: -85.166477
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070503251'
@@ -6765,7 +6745,7 @@ facilities:
   latitude: 40.880694
   longitude: -85.170083
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071655839'
@@ -6786,7 +6766,7 @@ facilities:
   latitude: 40.887939
   longitude: -85.166462
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071082157'
@@ -6807,7 +6787,7 @@ facilities:
   latitude: 40.873789
   longitude: -85.172347
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071345903'
@@ -6828,7 +6808,7 @@ facilities:
   latitude: 40.865792
   longitude: -85.17067
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071507841'
@@ -6849,7 +6829,7 @@ facilities:
   latitude: 40.865241
   longitude: -85.173192
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071295861'
@@ -6870,7 +6850,7 @@ facilities:
   latitude: 40.87248
   longitude: -85.168648
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006766847'
@@ -6891,18 +6871,13 @@ facilities:
   latitude: 40.877306
   longitude: -85.172333
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070109823'
   name: PALMIRA LAKES SECTION IV & LIVINGSTON LAKES SECTION II
   npdes_id: INRA07526
-  npdes_ids_secondary:
-  - INR10M193
-  - INR10N857
-  - INRA00959
-  - INRA03628
-  - INRA04277
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -6917,7 +6892,7 @@ facilities:
   latitude: 41.0896
   longitude: -85.30711
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000401725'
@@ -6938,7 +6913,7 @@ facilities:
   latitude: 40.795056
   longitude: -85.825611
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071371215'
@@ -6959,7 +6934,7 @@ facilities:
   latitude: 40.767701
   longitude: -85.15843
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071897989'
@@ -6980,7 +6955,7 @@ facilities:
   latitude: 40.771849
   longitude: -85.165657
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071436513'
@@ -7001,7 +6976,7 @@ facilities:
   latitude: 40.767508
   longitude: -85.152279
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071083878'
@@ -7022,7 +6997,7 @@ facilities:
   latitude: 40.767702
   longitude: -85.15843
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071951562'
@@ -7043,7 +7018,7 @@ facilities:
   latitude: 40.954391
   longitude: -85.373074
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009646838'
@@ -7064,7 +7039,7 @@ facilities:
   latitude: 40.52729
   longitude: -84.60512
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071951343'
@@ -7085,7 +7060,7 @@ facilities:
   latitude: 40.78764
   longitude: -86.14894
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110012975806'
@@ -7106,7 +7081,7 @@ facilities:
   latitude: 40.674306
   longitude: -86.142
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110064640991'
@@ -7127,7 +7102,7 @@ facilities:
   latitude: 40.754528
   longitude: -86.056806
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006367074'
@@ -7171,7 +7146,7 @@ facilities:
   latitude: 40.755625
   longitude: -86.057105
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072084209'
@@ -7192,7 +7167,7 @@ facilities:
   latitude: 40.7449
   longitude: -86.08599
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071296986'
@@ -7213,7 +7188,7 @@ facilities:
   latitude: 40.971972
   longitude: -85.409407
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110015641386'
@@ -7255,7 +7230,7 @@ facilities:
   latitude: 40.9468
   longitude: -85.31243
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110056009563'
@@ -7297,7 +7272,7 @@ facilities:
   latitude: 41.063722
   longitude: -85.344639
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071436998'
@@ -7318,7 +7293,7 @@ facilities:
   latitude: 40.896182
   longitude: -85.515895
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071509247'
@@ -7339,7 +7314,7 @@ facilities:
   latitude: 41.069823
   longitude: -85.260498
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072143906'
@@ -7360,7 +7335,7 @@ facilities:
   latitude: 41.070164
   longitude: -85.258171
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110012035706'
@@ -7403,7 +7378,7 @@ facilities:
   latitude: 40.77619
   longitude: -86.05566
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110028090553'
@@ -7445,7 +7420,7 @@ facilities:
   latitude: 41.100852
   longitude: -85.257214
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071159020'
@@ -7466,7 +7441,7 @@ facilities:
   latitude: 40.770817
   longitude: -85.158023
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058473423'
@@ -7487,7 +7462,7 @@ facilities:
   latitude: 40.625694
   longitude: -85.961028
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110007362932'
@@ -7508,14 +7483,13 @@ facilities:
   latitude: 40.78377
   longitude: -85.81539
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000401761'
   name: REAL ALLOY SPECIFICATION LLC
   npdes_id: INRM02437
-  npdes_ids_secondary:
-  - INRM01507
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -7530,7 +7504,7 @@ facilities:
   latitude: 40.792359
   longitude: -85.876802
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110007284456'
@@ -7551,7 +7525,7 @@ facilities:
   latitude: 40.581056
   longitude: -84.958833
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110001368831'
@@ -7572,7 +7546,7 @@ facilities:
   latitude: 41.031121
   longitude: -85.216174
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071502234'
@@ -7593,7 +7567,7 @@ facilities:
   latitude: 40.87294
   longitude: -85.48385
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071867048'
@@ -7614,7 +7588,7 @@ facilities:
   latitude: 40.96227
   longitude: -85.37071
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071925160'
@@ -7635,7 +7609,7 @@ facilities:
   latitude: 40.96105
   longitude: -85.37085
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072321634'
@@ -7656,7 +7630,7 @@ facilities:
   latitude: 40.9605
   longitude: -85.3521
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071961884'
@@ -7677,7 +7651,7 @@ facilities:
   latitude: 40.98229
   longitude: -85.3666
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071527475'
@@ -7698,7 +7672,7 @@ facilities:
   latitude: 40.956286
   longitude: -85.371291
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006006721'
@@ -7740,7 +7714,7 @@ facilities:
   latitude: 40.74466
   longitude: -86.34565
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110035855688'
@@ -7762,7 +7736,7 @@ facilities:
   latitude: 40.754167
   longitude: -85.313889
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071504847'
@@ -7783,7 +7757,7 @@ facilities:
   latitude: 40.823827
   longitude: -85.323824
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072108494'
@@ -7804,7 +7778,7 @@ facilities:
   latitude: 41.075031
   longitude: -85.220834
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071825913'
@@ -7825,7 +7799,7 @@ facilities:
   latitude: 41.023517
   longitude: -85.268265
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071408980'
@@ -7846,14 +7820,13 @@ facilities:
   latitude: 40.925232
   longitude: -85.294272
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000400012'
   name: RTX CORPORATION
   npdes_id: IN0062651
-  npdes_ids_secondary:
-  - IN0002828
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -7868,7 +7841,7 @@ facilities:
   latitude: 40.86168
   longitude: -85.59915
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071952915'
@@ -7889,7 +7862,7 @@ facilities:
   latitude: 40.35306
   longitude: -84.80708
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110008578137'
@@ -7910,7 +7883,7 @@ facilities:
   latitude: 40.4289
   longitude: -84.6289
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110055160169'
@@ -7931,7 +7904,7 @@ facilities:
   latitude: 41.086094
   longitude: -85.232696
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072165400'
@@ -7952,15 +7925,13 @@ facilities:
   latitude: 41.086094
   longitude: -85.232696
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000401636'
   name: SCHNEIDER ELECTRIC
   npdes_id: INP000071
-  npdes_ids_secondary:
-  - INR10I876
-  - INR10K806
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: SIN
@@ -7975,7 +7946,7 @@ facilities:
   latitude: 40.759438
   longitude: -86.065421
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072157225'
@@ -7996,7 +7967,7 @@ facilities:
   latitude: 40.949878
   longitude: -85.306905
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071512616'
@@ -8017,7 +7988,7 @@ facilities:
   latitude: 40.951806
   longitude: -85.307106
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072103473'
@@ -8038,7 +8009,7 @@ facilities:
   latitude: 40.73183
   longitude: -85.18402
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071949589'
@@ -8061,7 +8032,7 @@ facilities:
   latitude: 40.98615
   longitude: -85.28109
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072224337'
@@ -8082,7 +8053,7 @@ facilities:
   latitude: 40.983649
   longitude: -85.280658
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071299809'
@@ -8104,14 +8075,13 @@ facilities:
   latitude: 41.089147
   longitude: -85.281173
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110008870409'
   name: SMITHFIELD PACKAGED MEATS
   npdes_id: INP000638
-  npdes_ids_secondary:
-  - ING250049
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: Individual IU Permit (Non-NPDES)
@@ -8126,7 +8096,7 @@ facilities:
   latitude: 40.71875
   longitude: -86.024694
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110055160249'
@@ -8168,7 +8138,7 @@ facilities:
   latitude: 40.83782
   longitude: -85.35208
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071065188'
@@ -8189,7 +8159,7 @@ facilities:
   latitude: 40.960823
   longitude: -85.370396
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071927784'
@@ -8210,7 +8180,7 @@ facilities:
   latitude: 41.017554
   longitude: -85.281333
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006766339'
@@ -8232,7 +8202,7 @@ facilities:
   latitude: 40.739833
   longitude: -85.776389
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072191632'
@@ -8253,7 +8223,7 @@ facilities:
   latitude: 40.738737
   longitude: -85.800927
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006766320'
@@ -8274,7 +8244,7 @@ facilities:
   latitude: 40.741667
   longitude: -85.778278
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072203278'
@@ -8295,7 +8265,7 @@ facilities:
   latitude: 41.034751
   longitude: -85.280503
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071255690'
@@ -8316,7 +8286,7 @@ facilities:
   latitude: 40.650966
   longitude: -86.133588
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072226849'
@@ -8337,7 +8307,7 @@ facilities:
   latitude: 40.82737
   longitude: -85.34986
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110055148291'
@@ -8358,7 +8328,7 @@ facilities:
   latitude: 41.01866
   longitude: -85.207417
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110028104717'
@@ -8379,7 +8349,7 @@ facilities:
   latitude: 40.819677
   longitude: -85.508249
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110013404468'
@@ -8400,7 +8370,7 @@ facilities:
   latitude: 40.80597
   longitude: -85.81903
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058417388'
@@ -8421,7 +8391,7 @@ facilities:
   latitude: 40.8194
   longitude: -85.80458
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070033318'
@@ -8442,7 +8412,7 @@ facilities:
   latitude: 40.667881
   longitude: -86.134933
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072199113'
@@ -8463,7 +8433,7 @@ facilities:
   latitude: 41.06568
   longitude: -85.21936
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071671006'
@@ -8484,7 +8454,7 @@ facilities:
   latitude: 40.760687
   longitude: -86.069692
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110001620997'
@@ -8505,7 +8475,7 @@ facilities:
   latitude: 40.5362
   longitude: -84.65716
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070113221'
@@ -8526,7 +8496,7 @@ facilities:
   latitude: 40.86145
   longitude: -85.50252
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072130219'
@@ -8547,7 +8517,7 @@ facilities:
   latitude: 41.0444
   longitude: -85.28432
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070109629'
@@ -8568,7 +8538,7 @@ facilities:
   latitude: 41.084551
   longitude: -85.229464
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072084987'
@@ -8589,7 +8559,7 @@ facilities:
   latitude: 40.977025
   longitude: -85.387397
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110001234539'
@@ -8610,7 +8580,7 @@ facilities:
   latitude: 40.89765
   longitude: -85.45186
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072164395'
@@ -8631,7 +8601,7 @@ facilities:
   latitude: 40.75498
   longitude: -86.08878
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071813902'
@@ -8652,7 +8622,7 @@ facilities:
   latitude: 40.758747
   longitude: -85.174881
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071426066'
@@ -8673,7 +8643,7 @@ facilities:
   latitude: 41.107299
   longitude: -85.222588
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006765946'
@@ -8736,7 +8706,7 @@ facilities:
   latitude: 41.10996
   longitude: -85.221876
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072249303'
@@ -8757,7 +8727,7 @@ facilities:
   latitude: 41.061184
   longitude: -85.292211
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072102746'
@@ -8778,7 +8748,7 @@ facilities:
   latitude: 41.082421
   longitude: -85.242607
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072003843'
@@ -8799,7 +8769,7 @@ facilities:
   latitude: 41.05134
   longitude: -85.26935
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110017408287'
@@ -8820,7 +8790,7 @@ facilities:
   latitude: 40.796213
   longitude: -85.860415
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110057992212'
@@ -8841,7 +8811,7 @@ facilities:
   latitude: 40.87051
   longitude: -85.17582
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072201931'
@@ -8862,7 +8832,7 @@ facilities:
   latitude: 40.769972
   longitude: -86.076225
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071729205'
@@ -8883,7 +8853,7 @@ facilities:
   latitude: 40.716597
   longitude: -85.164805
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072131105'
@@ -8904,7 +8874,7 @@ facilities:
   latitude: 40.995328
   longitude: -85.265361
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071428496'
@@ -8925,7 +8895,7 @@ facilities:
   latitude: 40.534143
   longitude: -84.964605
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071996943'
@@ -8946,7 +8916,7 @@ facilities:
   latitude: 40.963681
   longitude: -85.365839
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071958508'
@@ -8967,7 +8937,7 @@ facilities:
   latitude: 41.05309
   longitude: -85.24615
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071670246'
@@ -8988,7 +8958,7 @@ facilities:
   latitude: 40.980606
   longitude: -85.200929
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071671970'
@@ -9009,7 +8979,7 @@ facilities:
   latitude: 40.513261
   longitude: -84.855111
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072223779'
@@ -9030,7 +9000,7 @@ facilities:
   latitude: 40.78472
   longitude: -85.16595
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072249926'
@@ -9051,7 +9021,7 @@ facilities:
   latitude: 41.033657
   longitude: -85.249454
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071726396'
@@ -9072,7 +9042,7 @@ facilities:
   latitude: 40.757032
   longitude: -85.126011
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072180047'
@@ -9093,7 +9063,7 @@ facilities:
   latitude: 40.86695
   longitude: -85.17279
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009974581'
@@ -9114,7 +9084,7 @@ facilities:
   latitude: 40.820667
   longitude: -85.241417
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058693775'
@@ -9135,7 +9105,7 @@ facilities:
   latitude: 40.657389
   longitude: -85.048972
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071345384'
@@ -9156,7 +9126,7 @@ facilities:
   latitude: 41.0875
   longitude: -85.2893
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110058503132'
@@ -9177,7 +9147,7 @@ facilities:
   latitude: 40.722139
   longitude: -85.193722
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071526199'
@@ -9198,7 +9168,7 @@ facilities:
   latitude: 41.060005
   longitude: -85.218616
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071375738'
@@ -9219,7 +9189,7 @@ facilities:
   latitude: 40.826891
   longitude: -85.349092
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070946444'
@@ -9240,7 +9210,7 @@ facilities:
   latitude: 41.0829
   longitude: -85.3269
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071310956'
@@ -9261,7 +9231,7 @@ facilities:
   latitude: 41.0824
   longitude: -85.3292
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071448701'
@@ -9282,7 +9252,7 @@ facilities:
   latitude: 41.0824
   longitude: -85.3302
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070830945'
@@ -9303,7 +9273,7 @@ facilities:
   latitude: 41.0826
   longitude: -85.3244
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006293064'
@@ -9345,7 +9315,7 @@ facilities:
   latitude: 40.417597
   longitude: -84.774915
   compliance_status: Compliance/Permit Schedule - Violations
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071950106'
@@ -9366,7 +9336,7 @@ facilities:
   latitude: 40.6457
   longitude: -84.96674
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009738221'
@@ -9387,7 +9357,7 @@ facilities:
   latitude: 41.04925
   longitude: -85.39297
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072202181'
@@ -9408,7 +9378,7 @@ facilities:
   latitude: 41.04285
   longitude: -85.24008
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072081992'
@@ -9429,7 +9399,7 @@ facilities:
   latitude: 40.78036
   longitude: -85.81971
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110040948035'
@@ -9450,7 +9420,7 @@ facilities:
   latitude: 40.7937
   longitude: -85.8669
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071881129'
@@ -9471,7 +9441,7 @@ facilities:
   latitude: 40.777479
   longitude: -85.838573
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071142300'
@@ -9492,7 +9462,7 @@ facilities:
   latitude: 40.826842
   longitude: -85.799736
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071513362'
@@ -9513,7 +9483,7 @@ facilities:
   latitude: 40.805576
   longitude: -85.848254
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072002349'
@@ -9534,7 +9504,7 @@ facilities:
   latitude: 40.838995
   longitude: -85.805607
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071401250'
@@ -9555,7 +9525,7 @@ facilities:
   latitude: 40.813414
   longitude: -85.833292
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072104454'
@@ -9576,7 +9546,7 @@ facilities:
   latitude: 40.764472
   longitude: -85.797313
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071539685'
@@ -9597,7 +9567,7 @@ facilities:
   latitude: 40.822561
   longitude: -85.803393
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071298957'
@@ -9618,7 +9588,7 @@ facilities:
   latitude: 40.743047
   longitude: -86.085404
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071878383'
@@ -9639,7 +9609,7 @@ facilities:
   latitude: 40.836312
   longitude: -85.795287
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071949789'
@@ -9660,7 +9630,7 @@ facilities:
   latitude: 40.810192
   longitude: -85.827742
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071825381'
@@ -9681,7 +9651,7 @@ facilities:
   latitude: 40.800647
   longitude: -85.814354
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110001996948'
@@ -9702,7 +9672,7 @@ facilities:
   latitude: 40.822025
   longitude: -85.800428
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000732057'
@@ -9744,7 +9714,7 @@ facilities:
   latitude: 40.79681
   longitude: -85.8206
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009153432'
@@ -9765,14 +9735,13 @@ facilities:
   latitude: 40.51008
   longitude: -84.62293
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009981458'
   name: 'WAKEUP OIL #6398, FORMER'
   npdes_id: ING080195
-  npdes_ids_secondary:
-  - ING080004
+  npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -9787,7 +9756,7 @@ facilities:
   latitude: 40.777318
   longitude: -86.129194
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110070109304'
@@ -9808,7 +9777,7 @@ facilities:
   latitude: 41.06669
   longitude: -85.21936
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000400771'
@@ -9816,7 +9785,6 @@ facilities:
   npdes_id: INRM00251
   npdes_ids_secondary:
   - INP000094
-  - INRA12462
   ownership: NON-POTW
   facility_type: NON-POTW
   permit_type: NPDES Individual Permit
@@ -9853,7 +9821,7 @@ facilities:
   latitude: 40.726389
   longitude: -85.166944
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071362533'
@@ -9874,7 +9842,7 @@ facilities:
   latitude: 40.712086
   longitude: -85.206296
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110072002037'
@@ -9895,7 +9863,7 @@ facilities:
   latitude: 40.727754
   longitude: -85.173694
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110015647567'
@@ -9916,7 +9884,7 @@ facilities:
   latitude: 40.39566
   longitude: -84.78163
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071309353'
@@ -9937,7 +9905,7 @@ facilities:
   latitude: 41.0817
   longitude: -85.3078
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110011016015'
@@ -9958,7 +9926,7 @@ facilities:
   latitude: 40.54372
   longitude: -84.61405
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110012046384'
@@ -9979,7 +9947,7 @@ facilities:
   latitude: 40.75073
   longitude: -85.78092
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071782115'
@@ -10000,7 +9968,7 @@ facilities:
   latitude: 41.01629
   longitude: -85.28491
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071409342'
@@ -10021,7 +9989,7 @@ facilities:
   latitude: 41.074879
   longitude: -85.251637
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110071996715'
@@ -10042,6 +10010,6 @@ facilities:
   latitude: 40.469752
   longitude: -84.845074
   compliance_status: Unknown
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'

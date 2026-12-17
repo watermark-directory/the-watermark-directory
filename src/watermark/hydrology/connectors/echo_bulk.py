@@ -38,8 +38,10 @@ import os
 import tempfile
 import zipfile
 from collections.abc import Iterator
-from datetime import UTC, datetime
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 from watermark.config import Settings, get_settings
 from watermark.connectors import to_float, to_int, to_str
@@ -59,6 +61,59 @@ _PERMITS_CSV = "ICIS_PERMITS.csv"
 SOURCE = (
     "EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + "
     "npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)"
+)
+
+# Every column each table is READ for — checked by name before a row is accepted, so an absent
+# column (a schema change upstream) fails loudly instead of reading as a column of blanks.
+EXPORTER_COLUMNS: tuple[str, ...] = (
+    "REGISTRY_ID",
+    "NPDES_FLAG",
+    "FAC_DERIVED_HUC",
+    "FAC_COUNTY",
+    "FAC_LAT",
+    "FAC_LONG",
+    "FAC_FEDERAL_AGENCY",
+    "CWA_COMPLIANCE_STATUS",
+    "CWA_INFORMAL_COUNT",
+    "CWA_FORMAL_ACTION_COUNT",
+)
+FACILITY_COLUMNS: tuple[str, ...] = (
+    "NPDES_ID",
+    "FACILITY_UIN",
+    "FACILITY_NAME",
+    "FACILITY_TYPE_CODE",
+)
+PERMIT_COLUMNS: tuple[str, ...] = (
+    "EXTERNAL_PERMIT_NMBR",
+    "VERSION_NMBR",
+    "PERMIT_STATUS_CODE",
+    "FACILITY_TYPE_INDICATOR",
+    "PERMIT_TYPE_CODE",
+    "TOTAL_DESIGN_FLOW_NMBR",
+    "STATE_WATER_BODY_NAME",
+    "RAD_WBD_HUC12S",
+)
+
+# The `scope` line each emitted file carries, in place of the live path's. A row here is a
+# SELECTED ICIS permit record, not a confirmed active surface-water discharge: the selection
+# admits Individual IU (non-NPDES, sewer-discharging) and Associated Permit Records too.
+SCOPE_ALL = (
+    "selected ICIS permit records (latest version, status EFF/ADC/EXP/NON) at FRS facilities in "
+    "the basin; inclusion does not establish an active surface-water discharge"
+)
+SCOPE_POTW = (
+    "POTWs only (ICIS_PERMITS FACILITY_TYPE_INDICATOR == POTW, on the primary permit or one "
+    "merged into it at the same FRS facility)"
+)
+# Replace echo._GENERIC_CAVEATS, which name the live REST fields.
+GENERIC_CAVEATS: tuple[str, ...] = (
+    "The POTW flag rests on ICIS_PERMITS FACILITY_TYPE_INDICATOR; dedup keeps a POTW "
+    "designation carried by any selected permit at the same FRS facility.",
+    "Facilities link to HUCs via the ECHO Exporter's FAC_DERIVED_HUC; a facility that didn't "
+    "geocode can be missed.",
+    "design_flow_mgd is null where ICIS returned no value; it is never estimated.",
+    "npdes_ids_secondary lists only other permits that passed the same selection at the same "
+    "FRS facility; the Exporter's NPDES_IDS association list is not used.",
 )
 
 # ICIS permit status codes kept, on the permit's latest version: effective, administratively
@@ -89,8 +144,8 @@ CAVEATS: tuple[str, ...] = (
     "sourced elsewhere; design_flow_mgd is the latest permit version's and was null on ~4% of "
     "rows that had one live.",
     "compliance_status is the ECHO Exporter's facility-level CWA_COMPLIANCE_STATUS, a different "
-    "vocabulary from the live per-permit CWPSNCStatus; informal_enf_count reads a blank "
-    "CWA_INFORMAL_COUNT as 0, as the live service reported every such row.",
+    "vocabulary from the live per-permit CWPSNCStatus; a blank CWA_INFORMAL_COUNT or "
+    "CWA_FORMAL_ACTION_COUNT stays null (the live service reported 0 for some such rows).",
 )
 
 
@@ -104,6 +159,14 @@ def cache_dir(settings: Settings) -> Path:
 
 def _sidecar(path: Path) -> Path:
     return path.with_name(path.name + ".json")
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def _download(settings: Settings, name: str, path: Path) -> None:
@@ -141,23 +204,47 @@ def _download(settings: Settings, name: str, path: Path) -> None:
     _sidecar(path).write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
 
-def ensure(settings: Settings, name: str) -> Path:
-    """The cached bulk file ``name``, downloaded once if absent (refused offline)."""
+@dataclass(frozen=True)
+class Archive:
+    """One bulk archive as consumed: its path and the sidecar VERIFIED against its bytes."""
+
+    path: Path
+    record: dict[str, Any]
+    downloaded: bool  # fetched in this run, not reused from the cache
+
+
+def ensure(settings: Settings, name: str, *, refresh: bool = False) -> Archive:
+    """The bulk file ``name`` with its verified sidecar: downloaded if absent or ``refresh``.
+
+    A cached archive is reused (offline included) only when its bytes still hash to the
+    sidecar's ``sha256``, so the provenance published with an inventory is bound to the
+    archive the rows were read from; a mismatched pair is refused, never trusted.
+    """
     path = cache_dir(settings) / name
-    if path.is_file() and _sidecar(path).is_file():
-        return path
-    if settings.hydro_offline:
-        raise HydroOfflineError(
-            f"ECHO bulk file {name} is not cached at {path} and hydro_offline is set; "
-            "run online once to download it."
+    cached = path.is_file() and _sidecar(path).is_file()
+    if refresh and settings.hydro_offline:
+        raise HydroOfflineError(f"cannot refresh ECHO bulk file {name}: hydro_offline is set")
+    downloaded = False
+    if refresh or not cached:
+        if settings.hydro_offline:
+            raise HydroOfflineError(
+                f"ECHO bulk file {name} is not cached at {path} and hydro_offline is set; "
+                "run online once to download it."
+            )
+        _download(settings, name, path)
+        downloaded = True
+    record = file_record(path)
+    if _sha256(path) != record.get("sha256"):
+        raise EchoBulkError(
+            f"{path} does not match its sidecar sha256; the cache pair is inconsistent. "
+            "Re-run with --refresh-bulk to download it again."
         )
-    _download(settings, name, path)
-    return path
+    return Archive(path=path, record=record, downloaded=downloaded)
 
 
-def file_record(path: Path) -> dict[str, object]:
+def file_record(path: Path) -> dict[str, Any]:
     """The sidecar recorded when ``path`` was downloaded."""
-    data: dict[str, object] = json.loads(_sidecar(path).read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads(_sidecar(path).read_text(encoding="utf-8"))
     return data
 
 
@@ -194,7 +281,9 @@ def facility_from_bulk(
         name=to_str(icis.get("FACILITY_NAME")),
         frs_registry_id=to_str(icis.get("FACILITY_UIN")),
         npdes_id=to_str(icis.get("NPDES_ID")),
-        npdes_ids_all=to_str(fac.get("NPDES_IDS")),
+        # Not the Exporter's NPDES_IDS: that list carries permits this selection excluded.
+        # Dedup merges the npdes_id of every SELECTED permit at the facility instead.
+        npdes_ids_all=None,
         facility_type=to_str(permit.get("FACILITY_TYPE_INDICATOR")),
         facility_type_code=to_str(icis.get("FACILITY_TYPE_CODE")),
         permit_type=PERMIT_TYPE_DESC.get(code or "", code),
@@ -207,38 +296,87 @@ def facility_from_bulk(
         county=to_str(fac.get("FAC_COUNTY")),
         federal_agency=to_str(fac.get("FAC_FEDERAL_AGENCY")),
         compliance_status=to_str(fac.get("CWA_COMPLIANCE_STATUS")),
-        informal_enf_count=to_int(fac.get("CWA_INFORMAL_COUNT")) or 0,
+        informal_enf_count=to_int(fac.get("CWA_INFORMAL_COUNT")),
         formal_enf_count=to_int(fac.get("CWA_FORMAL_ACTION_COUNT")),
         queried_huc8=queried_huc8,
         permit_status=to_str(permit.get("PERMIT_STATUS_CODE")),
     )
 
 
-def fetch_basin_bulk(basin: Basin | str, *, settings: Settings | None = None) -> list[HucResult]:
-    """The basin's facilities from the bulk files, one :class:`HucResult` per HUC-8, in order."""
+@dataclass(frozen=True)
+class BulkPull:
+    """A basin's rows from the bulk files, and the provenance of the archives they came from."""
+
+    results: list[HucResult]
+    archives: dict[str, Archive]
+
+    @property
+    def published(self) -> dict[str, str | None]:
+        """Each archive's server ``Last-Modified`` date — when EPA built the data that was read."""
+        return {name: _published(a.record) for name, a in self.archives.items()}
+
+    @property
+    def pull_extra(self) -> dict[str, Any]:
+        """The bulk-only keys merged into the inventory's ``meta.pull`` block."""
+        return {"published": self.published}
+
+
+def _published(record: dict[str, Any]) -> str | None:
+    raw = record.get("last_modified")
+    if not raw:
+        return None
+    return datetime.strptime(str(raw), "%a, %d %b %Y %H:%M:%S %Z").date().isoformat()
+
+
+def _replayed(archive: Archive, settings: Settings, now: datetime) -> bool:
+    """A reused archive older than the hydro cache window reads as a replay, as live does."""
+    if archive.downloaded:
+        return False
+    stamp = archive.record.get("retrieved_at")
+    if not stamp:
+        return True
+    age = now - datetime.fromisoformat(str(stamp)).astimezone(UTC)
+    return age > timedelta(hours=settings.hydro_cache_ttl_hours)
+
+
+def fetch_basin_bulk(
+    basin: Basin | str,
+    *,
+    settings: Settings | None = None,
+    refresh: bool = False,
+    now: datetime | None = None,
+) -> BulkPull:
+    """The basin's facilities from the bulk files, one :class:`HucResult` per HUC-8, in order.
+
+    ``refresh`` re-downloads both archives even when cached. A reused archive past
+    ``hydro_cache_ttl_hours`` marks every row ``replayed`` (``meta.pull.replayed``), so a
+    successful rebuild over old inputs never reads as a fresh acquisition.
+    """
     settings = settings or get_settings()
+    now = now or datetime.now(UTC)
     b = resolve_basin(basin)
-    exporter, npdes = ensure(settings, EXPORTER), ensure(settings, NPDES)
+    archives = {name: ensure(settings, name, refresh=refresh) for name in (EXPORTER, NPDES)}
+    exporter, npdes = archives[EXPORTER].path, archives[NPDES].path
 
     frs: dict[str, dict[str, str]] = {}
-    for row in _rows(exporter, _EXPORTER_CSV, ("REGISTRY_ID", "NPDES_FLAG", "FAC_DERIVED_HUC")):
+    for row in _rows(exporter, _EXPORTER_CSV, EXPORTER_COLUMNS):
         if row["NPDES_FLAG"] == "Y" and (row["FAC_DERIVED_HUC"] or "")[:8] in b.huc8s:
             frs[row["REGISTRY_ID"]] = row
 
     icis = {
         row["NPDES_ID"]: row
-        for row in _rows(npdes, _FACILITIES_CSV, ("NPDES_ID", "FACILITY_UIN", "FACILITY_NAME"))
+        for row in _rows(npdes, _FACILITIES_CSV, FACILITY_COLUMNS)
         if row["FACILITY_UIN"] in frs
     }
 
     latest: dict[str, dict[str, str]] = {}
-    needed = ("EXTERNAL_PERMIT_NMBR", "VERSION_NMBR", "PERMIT_STATUS_CODE")
-    for row in _rows(npdes, _PERMITS_CSV, needed):
+    for row in _rows(npdes, _PERMITS_CSV, PERMIT_COLUMNS):
         key = row["EXTERNAL_PERMIT_NMBR"]
         if key in icis and (key not in latest or _version(row) > _version(latest[key])):
             latest[key] = row
 
-    stamps = [str(file_record(p)["retrieved_at"]) for p in (exporter, npdes)]
+    stamps = [str(a.record["retrieved_at"]) for a in archives.values()]
+    replayed = any(_replayed(a, settings, now) for a in archives.values())
     by_huc: dict[str, list[Facility]] = {h: [] for h in b.huc8s}
     for npdes_id in sorted(latest):
         permit = latest[npdes_id]
@@ -260,19 +398,7 @@ def fetch_basin_bulk(basin: Basin | str, *, settings: Settings | None = None) ->
                 stats={},
                 facilities=by_huc[huc8],
                 fetched_at=list(stamps),
+                replayed=replayed,
             )
         )
-    return results
-
-
-def published(settings: Settings) -> dict[str, str | None]:
-    """Each bulk file's server ``Last-Modified`` date — when EPA built the data that was read."""
-    out: dict[str, str | None] = {}
-    for name in (EXPORTER, NPDES):
-        raw = file_record(cache_dir(settings) / name).get("last_modified")
-        out[name] = (
-            datetime.strptime(str(raw), "%a, %d %b %Y %H:%M:%S %Z").date().isoformat()
-            if raw
-            else None
-        )
-    return out
+    return BulkPull(results=results, archives=archives)

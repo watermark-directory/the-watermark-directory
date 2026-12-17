@@ -1,6 +1,7 @@
 meta:
   subject: Upper-Wabash NPDES wastewater dischargers
-  scope: POTWs only (CWPFacilityTypeIndicator == POTW)
+  scope: POTWs only (ICIS_PERMITS FACILITY_TYPE_INDICATOR == POTW, on the primary
+    permit or one merged into it at the same FRS facility)
   source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
     + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
   pull:
@@ -17,10 +18,13 @@ meta:
   dedup_key: FRS RegistryID
   count: 27
   caveats:
-  - ECHO's CWA facility service has no CWNS column; the POTW flag rests on CWPFacilityTypeIndicator.
-  - Facilities link to HUCs via WATERS (FacDerivedHuc); a permit that didn't geocode
-    can be missed.
-  - design_flow_mgd is null where ECHO returned no value; it is never estimated.
+  - The POTW flag rests on ICIS_PERMITS FACILITY_TYPE_INDICATOR; dedup keeps a POTW
+    designation carried by any selected permit at the same FRS facility.
+  - Facilities link to HUCs via the ECHO Exporter's FAC_DERIVED_HUC; a facility that
+    didn't geocode can be missed.
+  - design_flow_mgd is null where ICIS returned no value; it is never estimated.
+  - npdes_ids_secondary lists only other permits that passed the same selection at
+    the same FRS facility; the Exporter's NPDES_IDS association list is not used.
   - Built from EPA's bulk downloads, not the live ECHO service; reported_count is
     null because no live QueryRows was retrieved with the rows.
   - 'Membership: every permit at an FRS facility whose FAC_DERIVED_HUC is in the basin,
@@ -33,12 +37,15 @@ meta:
     field being sourced elsewhere; design_flow_mgd is the latest permit version''s
     and was null on ~4% of rows that had one live.'
   - compliance_status is the ECHO Exporter's facility-level CWA_COMPLIANCE_STATUS,
-    a different vocabulary from the live per-permit CWPSNCStatus; informal_enf_count
-    reads a blank CWA_INFORMAL_COUNT as 0, as the live service reported every such
-    row.
+    a different vocabulary from the live per-permit CWPSNCStatus; a blank CWA_INFORMAL_COUNT
+    or CWA_FORMAL_ACTION_COUNT stays null (the live service reported 0 for some such
+    rows).
   - THE INVENTORY IS PULLED; NO WABASH GAGE IS REGISTERED. mainstem-gages.yaml holds
-    no entry for this basin, so a discharger here reports no_7q10 — UNSCREENABLE,
-    NEVER UNAFFECTED — until one is registered with its drainage-area rationale.
+    no entry for this basin, so a discharger with a named receiving water reports
+    no_7q10 — UNSCREENABLE, NEVER UNAFFECTED — until one is registered with its drainage-area
+    rationale. A row with no receiving_water (Fort Recovery's own plant among them)
+    reports no_receiving_water instead, and registering a gage alone will not make
+    it screenable.
   - 'The unit straddles the Ohio-Indiana line and most of it is in Indiana: an Indiana
     discharger here holds an IDEM-issued permit, not an Ohio EPA one.'
   - The Wabash is not an Ohio tributary basin. It reaches the Ohio River only at the
@@ -148,7 +155,7 @@ facilities:
   latitude: 40.667111
   longitude: -86.1005
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110001934373'
@@ -169,7 +176,7 @@ facilities:
   latitude: 40.53633
   longitude: -84.57854
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009977873'
@@ -211,7 +218,7 @@ facilities:
   latitude: 40.960556
   longitude: -85.516167
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009646758'
@@ -232,7 +239,7 @@ facilities:
   latitude: 40.44354
   longitude: -84.57165
   compliance_status: Terminated Permit
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006765759'
@@ -295,7 +302,7 @@ facilities:
   latitude: 40.826
   longitude: -85.3435
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110009646972'
@@ -337,7 +344,7 @@ facilities:
   latitude: 40.877306
   longitude: -85.172333
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110012975806'
@@ -358,7 +365,7 @@ facilities:
   latitude: 40.674306
   longitude: -86.142
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006367074'
@@ -464,7 +471,7 @@ facilities:
   latitude: 40.4289
   longitude: -84.6289
   compliance_status: Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006765946'
@@ -527,7 +534,7 @@ facilities:
   latitude: 40.820667
   longitude: -85.241417
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110006293064'
@@ -569,7 +576,7 @@ facilities:
   latitude: 40.417597
   longitude: -84.774915
   compliance_status: Compliance/Permit Schedule - Violations
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'
 - frs_registry_id: '110000732057'
@@ -611,6 +618,6 @@ facilities:
   latitude: 40.54372
   longitude: -84.61405
   compliance_status: No Violation Identified
-  informal_enf_count: 0
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: '05120101'

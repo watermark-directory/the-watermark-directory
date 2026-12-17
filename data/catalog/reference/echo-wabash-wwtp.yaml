@@ -1,11 +1,11 @@
 id: echo-wabash-wwtp
 title: Upper Wabash-basin NPDES discharger inventory (EPA ECHO bulk downloads)
 scope: reference
-status: needs-review
+status: reviewed
 producer:
   kind: connector
-  command: npdes
-  connector_ref: watermark.hydrology.connectors.echo
+  command: npdes --basin wabash --bulk
+  connector_ref: watermark.hydrology.connectors.echo_bulk
   source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip
     (ICIS_FACILITIES, ICIS_PERMITS)
   external_url: https://echo.epa.gov/tools/data-downloads
@@ -25,6 +25,7 @@ storage:
 refresh:
   cadence: quarterly
   ttl_days: 180
+  last_refreshed: '2026-12-16'
 provenance: connector
 schema_ref: watermark.hydrology.connectors.echo.Facility
 tags:
@@ -33,13 +34,15 @@ tags:
 - wabash
 - ohio-river
 - wastewater
-notes: 'Inventory of active CWA-permitted dischargers across HUC-8 05120101 "Upper Wabash", deduplicated
-  by FRS Registry ID. Regenerate with `watermark npdes --basin wabash --bulk`. Built from EPA''s two national
+notes: 'Inventory of selected ICIS permit records (latest version, status EFF/ADC/EXP/NON; not
+  confirmed active surface-water discharges) across HUC-8 05120101 "Upper Wabash", deduplicated
+  by FRS Registry ID. Add --refresh-bulk to download fresh archives. Built from EPA''s two national
   bulk files, not the live ECHO service, which answered the count (461) but refused every page of rows
   2026-12-15/16; the bulk path states its own membership rule (latest ICIS permit version, status EFF/ADC/EXP/NON,
   carried per row) and its measured field agreement with the live service in the file caveats. The unit
   straddles the Ohio-Indiana line (WBD states=IN,OH) and is mostly Indiana, so Indiana rows hold IDEM
   permits. Opened 2026-12-15 for the fort-recovery point (#2245), located against the USGS WBD service.
   Only the headwaters unit is pulled; the downstream Wabash is out of scope. No Wabash gage is registered
-  in mainstem-gages.yaml, so every row reports no_7q10 or no_receiving_water: UNSCREENABLE, NEVER UNAFFECTED.
+  in mainstem-gages.yaml, so a row with a named receiving water reports no_7q10 and one without
+  (Fort Recovery''s own plant among them) reports no_receiving_water: UNSCREENABLE, NEVER UNAFFECTED.
   Headline counts for a given pull are dated in data/reference/echo/README.md rather than restated here.'

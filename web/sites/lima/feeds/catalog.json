@@ -11557,10 +11557,10 @@
     "title": "Upper Wabash-basin NPDES discharger inventory (EPA ECHO bulk downloads)",
     "scope": "reference",
     "collection": "echo",
-    "status": "needs-review",
+    "status": "reviewed",
     "producer_kind": "connector",
-    "command": "npdes",
-    "connector_ref": "watermark.hydrology.connectors.echo",
+    "command": "npdes --basin wabash --bulk",
+    "connector_ref": "watermark.hydrology.connectors.echo_bulk",
     "source": "EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)",
     "external_url": "https://echo.epa.gov/tools/data-downloads",
     "license": "U.S. Government work (public domain)",
@@ -11568,7 +11568,7 @@
     "site_scope": "basin:wabash",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-16",
     "tags": [
       "npdes",
       "cwa",
@@ -11595,8 +11595,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "6561ecd25f4e9838b016d87b1e46c8b82bb7da893f0d623d8f5367436a3df4de",
-      "size_bytes": 282706,
+      "sha256": "cd8956a766f146e510548dd8a3e184ab3df8c978d81e90359faac9582011cd58",
+      "size_bytes": 284681,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -11609,7 +11609,7 @@
       "page": null,
       "pages": null,
       "confidence": "medium",
-      "note": "watermark npdes",
+      "note": "watermark npdes --basin wabash --bulk",
       "verified": true
     }
   },

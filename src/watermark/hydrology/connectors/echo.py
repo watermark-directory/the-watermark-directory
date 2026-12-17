@@ -531,8 +531,10 @@ WABASH = Basin(
     file_stem="wabash-wwtp",
     caveats=(
         "THE INVENTORY IS PULLED; NO WABASH GAGE IS REGISTERED. mainstem-gages.yaml holds no "
-        "entry for this basin, so a discharger here reports no_7q10 — UNSCREENABLE, NEVER "
-        "UNAFFECTED — until one is registered with its drainage-area rationale.",
+        "entry for this basin, so a discharger with a named receiving water reports no_7q10 — "
+        "UNSCREENABLE, NEVER UNAFFECTED — until one is registered with its drainage-area "
+        "rationale. A row with no receiving_water (Fort Recovery's own plant among them) reports "
+        "no_receiving_water instead, and registering a gage alone will not make it screenable.",
         "The unit straddles the Ohio-Indiana line and most of it is in Indiana: an Indiana "
         "discharger here holds an IDEM-issued permit, not an Ohio EPA one.",
         "The Wabash is not an Ohio tributary basin. It reaches the Ohio River only at the "
@@ -1040,6 +1042,7 @@ def _facilities_doc(
     curation: Curation | None = None,
     source: str = INVENTORY_SOURCE,
     extra_caveats: tuple[str, ...] = (),
+    generic_caveats: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     """One emitted inventory file (``meta`` + ``facilities``).
 
@@ -1061,7 +1064,7 @@ def _facilities_doc(
         "dedup_key": "FRS RegistryID",
         "count": len(ordered),
         "caveats": [
-            *_GENERIC_CAVEATS,
+            *(_GENERIC_CAVEATS if generic_caveats is None else generic_caveats),
             *extra_caveats,
             *basin.caveats,
             *echo_curation.caveats(curation, present),
@@ -1113,6 +1116,8 @@ def write_inventory(
     source: str = INVENTORY_SOURCE,
     extra_caveats: tuple[str, ...] = (),
     pull_extra: dict[str, Any] | None = None,
+    scopes: tuple[str, str] | None = None,
+    generic_caveats: tuple[str, ...] | None = None,
 ) -> dict[str, Path]:
     """Write the deduplicated inventory as YAML: all-NPDES, POTW, and HUC counts.
 
@@ -1128,13 +1133,18 @@ def write_inventory(
     :class:`~watermark.hydrology.connectors.echo_curation.CurationError` and **nothing is
     written** — a re-pull must never quietly drop reviewed data (#1698).
 
-    ``source``, ``extra_caveats`` and ``pull_extra`` let a non-REST path (:mod:`.echo_bulk`)
-    name what it actually read; their defaults leave the live inventories byte-identical.
+    ``source``, ``extra_caveats``, ``pull_extra``, ``scopes`` (all-file, POTW-file) and
+    ``generic_caveats`` let a non-REST path (:mod:`.echo_bulk`) name what it actually read and
+    selected; their defaults leave the live inventories byte-identical.
     """
     deduped, curation = curated or curate_inventory(results, basin=basin, settings=settings)
     out_dir.mkdir(parents=True, exist_ok=True)
     potws = [f for f in deduped if f.is_potw]
     pull = {**pull_provenance(results), **(pull_extra or {})}
+    scope_all, scope_potw = scopes or (
+        "all active CWA-permitted dischargers",
+        "POTWs only (CWPFacilityTypeIndicator == POTW)",
+    )
 
     all_path = out_dir / f"{basin.file_stem}.all-npdes.yaml"
     potw_path = out_dir / f"{basin.file_stem}.potw.yaml"
@@ -1144,24 +1154,26 @@ def write_inventory(
         all_path,
         _facilities_doc(
             deduped,
-            scope="all active CWA-permitted dischargers",
+            scope=scope_all,
             basin=basin,
             curation=curation,
             pull=pull,
             source=source,
             extra_caveats=extra_caveats,
+            generic_caveats=generic_caveats,
         ),
     )
     _dump_yaml(
         potw_path,
         _facilities_doc(
             potws,
-            scope="POTWs only (CWPFacilityTypeIndicator == POTW)",
+            scope=scope_potw,
             basin=basin,
             curation=curation,
             pull=pull,
             source=source,
             extra_caveats=extra_caveats,
+            generic_caveats=generic_caveats,
         ),
     )
     _dump_yaml(
