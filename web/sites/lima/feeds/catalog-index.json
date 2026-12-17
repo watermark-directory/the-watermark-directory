@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "2cde442556b316fc46da644040da7ff8f94f04727d7c75c85072bec9ec239953",
+  "catalog_version": "6873856e32f9ceefc6b45143242ea24d64cf99d081d49302c4490637e37f7737",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2348,6 +2348,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:sos",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site) — today Youngstown's Glorious Star, LLC",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:subdivisions",
       "kind": "dataset",
       "site": "lima",
@@ -2649,14 +2657,6 @@
       "site": "lima",
       "local_id": "wwtp-oh0027952-wapakoneta",
       "title": "Wapakoneta WRF (NPDES OH0027952) Effluent Record — DMR",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lima:youngstown-glorious-star-sos",
-      "kind": "dataset",
-      "site": "lima",
-      "local_id": "youngstown-glorious-star-sos",
-      "title": "Youngstown — Glorious Star, LLC Ohio Secretary of State filings (Valor's 1911 Logan Ave target)",
       "feed": "catalog"
     },
     {

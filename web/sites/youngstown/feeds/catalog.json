@@ -578,8 +578,8 @@
     }
   },
   {
-    "id": "youngstown-glorious-star-sos",
-    "title": "Youngstown — Glorious Star, LLC Ohio Secretary of State filings (Valor's 1911 Logan Ave target)",
+    "id": "sos",
+    "title": "Ohio Secretary of State business filings (extracted, by site) — today Youngstown's Glorious Star, LLC",
     "scope": "extracted",
     "collection": "sos",
     "status": "needs-review",
@@ -590,7 +590,7 @@
     "external_url": null,
     "license": "Public record (Ohio Secretary of State business filings)",
     "access_tier": "public",
-    "site_scope": "site:youngstown",
+    "site_scope": "slug-scoped",
     "cadence": "on-demand",
     "ttl_days": null,
     "last_refreshed": null,
@@ -601,22 +601,22 @@
     ],
     "storage": [
       {
-        "relpath": "extracted/sos/youngstown/202212300322.sos.yaml",
+        "relpath": "extracted/sos/{site}/202212300322.sos.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
       },
       {
-        "relpath": "extracted/sos/youngstown/202520504058.sos.yaml",
+        "relpath": "extracted/sos/{site}/202520504058.sos.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
       },
       {
-        "relpath": "extracted/sos/youngstown/202526701982.sos.yaml",
+        "relpath": "extracted/sos/{site}/202526701982.sos.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
       },
       {
-        "relpath": "extracted/sos/youngstown/202529704946.sos.yaml",
+        "relpath": "extracted/sos/{site}/202529704946.sos.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
       }

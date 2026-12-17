@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-17T23:18:22.076684+00:00'
+reconciled_at: '2026-12-17T23:39:50.966442+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4139,6 +4139,25 @@ entries:
     asof: null
     stale: false
     site_scope: site:sidney
+  sos:
+    exists: true
+    sha256: 2d182917fdc0938e9538a44c5e602cbd3c86c34f48d23f6c2ee5e02c9e6ac584
+    size_bytes: 7582
+    lfs_materialized: true
+    file_count: 4
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      youngstown:
+        exists: true
+        sha256: 2d182917fdc0938e9538a44c5e602cbd3c86c34f48d23f6c2ee5e02c9e6ac584
+        size_bytes: 7582
+        lfs_materialized: true
+        file_count: 4
+        asof: null
+        stale: false
   subdivisions:
     exists: true
     sha256: 397cefb9dd09a4fa7beb8e54ef15879cb7df6ac2d1bfeb7a23ecc0da3fd4a89c
@@ -4528,16 +4547,6 @@ entries:
     asof: null
     stale: false
     site_scope: site:wapakoneta
-  youngstown-glorious-star-sos:
-    exists: true
-    sha256: 2d182917fdc0938e9538a44c5e602cbd3c86c34f48d23f6c2ee5e02c9e6ac584
-    size_bytes: 7582
-    lfs_materialized: true
-    file_count: 4
-    missing: []
-    asof: null
-    stale: false
-    site_scope: site:youngstown
   youngstown-valor-logan:
     exists: true
     sha256: 926c526c6a1bbc029b1107249c14a045d86c737c8c6f65ffdda45ddb5ce48a7f

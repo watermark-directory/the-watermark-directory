@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "eb10d617d4cb374c19a600ac68d93e68c46ab9772f26f994515b0575f98f5286",
+  "catalog_version": "fda1ca83e7be669345bd41d01c937082675c4d00ff66c0cad7df32573d0b74c6",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1036,6 +1036,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:youngstown:sos",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site) — today Youngstown's Glorious Star, LLC",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:youngstown:subdivisions-youngstown",
       "kind": "dataset",
       "site": "youngstown",
@@ -1089,14 +1097,6 @@
       "site": "youngstown",
       "local_id": "wqs-temperature",
       "title": "Ohio Water Quality Standards — numeric temperature criteria (OAC 3745-1)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:youngstown:youngstown-glorious-star-sos",
-      "kind": "dataset",
-      "site": "youngstown",
-      "local_id": "youngstown-glorious-star-sos",
-      "title": "Youngstown — Glorious Star, LLC Ohio Secretary of State filings (Valor's 1911 Logan Ave target)",
       "feed": "catalog"
     },
     {
