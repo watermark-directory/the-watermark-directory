@@ -1590,7 +1590,7 @@ def test_ottawa_places_activates_on_a_brownfield_not_a_campus_siting(
     assert sum(f["properties"]["acres"] for f in campus) == pytest.approx(38.234)
 
 
-@pytest.mark.parametrize("slug", ["coshocton", "piketon", "sandusky"])
+@pytest.mark.parametrize("slug", ["coshocton", "sandusky"])
 def test_stub_site_exports_at_stub_tier(slug: str, site_bundle: Callable[[str], Path]) -> None:
     readiness = _manifest(site_bundle(slug))["readiness"]
     assert readiness["tier"] == "stub", f"{slug} is profile-only, expected stub, got {readiness}"

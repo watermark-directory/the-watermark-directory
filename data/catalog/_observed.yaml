@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-17T18:19:56.073645+00:00'
+reconciled_at: '2026-12-17T18:52:07.227758+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -361,8 +361,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: cfa2abbc60dee9f5f5be6044b226cf95986091e42ac38ca41e6f6d43193147e8
-    size_bytes: 671614
+    sha256: 9482f403518a81debda338cc14962716572bda528545fe364c6f0b4831b0b73a
+    size_bytes: 673875
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -532,8 +532,8 @@ entries:
         stale: false
       piketon:
         exists: true
-        sha256: 6a0f5508d92ed1b88afec7d1ecab06ff90e35cdfbb13cdde3e90fda0372ee8ff
-        size_bytes: 16810
+        sha256: 1051e6c470d3b1be1d1315e915c0ee1cecb76376114db531dc06c4a9a5e2dcf7
+        size_bytes: 19071
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -820,8 +820,8 @@ entries:
     site_scope: site:ottawa
   data-centers-piketon:
     exists: true
-    sha256: 6a0f5508d92ed1b88afec7d1ecab06ff90e35cdfbb13cdde3e90fda0372ee8ff
-    size_bytes: 16810
+    sha256: 1051e6c470d3b1be1d1315e915c0ee1cecb76376114db531dc06c4a9a5e2dcf7
+    size_bytes: 19071
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1140,8 +1140,8 @@ entries:
     site_scope: basin:wabash
   economics-baseline:
     exists: true
-    sha256: 864bbd94657f8e37ef1b6f93331f016891d0520ac3ef019e52832601f3e10d48
-    size_bytes: 625355
+    sha256: 53f2c67f3d5df7058007a90404a27664990db21b3216f4421ddc644bf635dcfa
+    size_bytes: 626495
     lfs_materialized: true
     file_count: 27
     missing: []
@@ -1263,8 +1263,8 @@ entries:
         stale: false
       piketon:
         exists: true
-        sha256: f0d6fa1c9fcede076687badddd389323d36f5dd9dfcd867f04226841abe0c28b
-        size_bytes: 29190
+        sha256: fc24cc1134cd390daa0b2a3a24cb2c1b419b150f4cedd8fe87a637d598c489dd
+        size_bytes: 30330
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1377,10 +1377,10 @@ entries:
     site_scope: basin-shared
   eia-consumer-energy:
     exists: true
-    sha256: 0cf4985a250b15deb8c33d5b7d24c4a4e3da865c70ec0271e26b9f9622d57207
-    size_bytes: 69220
+    sha256: 5047a1f0e63da42d0352cde221e32362b8bd737ab847cfcd9e13e1b436b56b66
+    size_bytes: 74601
     lfs_materialized: true
-    file_count: 26
+    file_count: 27
     missing: []
     asof: null
     stale: false
@@ -1494,6 +1494,14 @@ entries:
         exists: true
         sha256: 27e447a04909a5c9c4652a1432cc273efb858ebddc130173d1a490de9fb0a081
         size_bytes: 1232
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      piketon:
+        exists: true
+        sha256: 2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3
+        size_bytes: 5381
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1687,10 +1695,10 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: 085e5bd0bb950dffbffe959ef96b13609c2391213fba879a5a398253f753d809
-    size_bytes: 120738
+    sha256: 013032d4557d1d3507eade98890efea1114d64c3096eeff266d7e489fe73d8da
+    size_bytes: 124484
     lfs_materialized: true
-    file_count: 26
+    file_count: 27
     missing: []
     asof: null
     stale: false
@@ -1804,6 +1812,14 @@ entries:
         exists: true
         sha256: 737c0f4730622e72c014ee1e852b3af15e9c31e35ed23945022a2503e8d82303
         size_bytes: 3493
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      piketon:
+        exists: true
+        sha256: debb98816a520eec90897f579284213004184225d209a3c820eed5fb2755bc32
+        size_bytes: 3746
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3718,6 +3734,16 @@ entries:
     asof: null
     stale: false
     site_scope: lima-legacy
+  piketon-grid:
+    exists: true
+    sha256: f19d07bad3cf9fc6ba467b3f7983b3646cd72e77cf49c79ef0a29390cc3015a9
+    size_bytes: 30513
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:piketon
   pjm:
     exists: true
     sha256: eda546118c035662bd711554ca9f244432d8eaf854f3c7dd2735a48843481707
