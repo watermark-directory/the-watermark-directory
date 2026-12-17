@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-17T00:34:47.268925+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-17T17:17:17.498981+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **248** catalogued datasets — **221** reviewed.
-- **239** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **249** catalogued datasets — **221** reviewed.
+- **240** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -103,7 +103,7 @@ Snapshot reconciled: **2026-12-17T00:34:47.268925+00:00**. Regenerate with `wate
 | reference | reference | 3 | 3 | 0 | 0 |
 | reference | rsei | 2 | 2 | 0 | 0 |
 | reference | sidney | 2 | 2 | 0 | 0 |
-| reference | subdivisions | 7 | 7 | 0 | 0 |
+| reference | subdivisions | 8 | 8 | 0 | 0 |
 | reference | thermal | 2 | 2 | 0 | 0 |
 | reference | troy-piqua | 1 | 1 | 0 | 0 |
 | reference | troy-piqua-gis | 1 | 1 | 0 | 0 |
@@ -139,7 +139,7 @@ Snapshot reconciled: **2026-12-17T00:34:47.268925+00:00**. Regenerate with `wate
 | mansfield | 61 | 50 | 11 |
 | new-albany | 61 | 50 | 11 |
 | ottawa | 64 | 55 | 9 |
-| piketon | 61 | 44 | 17 |
+| piketon | 62 | 49 | 13 |
 | portsmouth | 62 | 45 | 17 |
 | sandusky | 61 | 44 | 17 |
 | shalersville | 61 | 50 | 11 |

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-17T17:09:36.297674+00:00'
+reconciled_at: '2026-12-17T17:17:17.498981+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4105,6 +4105,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:findlay
+  subdivisions-piketon:
+    exists: true
+    sha256: 99836f9d5c481d1dd8241b84770be7d14d31e8caa48dedea1e663dd721ce1f73
+    size_bytes: 1196
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:piketon
   subdivisions-shalersville:
     exists: true
     sha256: 09a8f7133ad9990c988b20ddf64dad93f6c9473f5c8c3d95db591f060a34e774
