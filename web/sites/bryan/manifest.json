@@ -1,10 +1,10 @@
 {
   "site": "bryan",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-16T20:54:18+00:00",
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T18:29:05+00:00",
   "feed_count": 28,
-  "row_total": 422,
+  "row_total": 443,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -199,7 +199,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 79
+      "count": 100
     },
     {
       "name": "impact-study",

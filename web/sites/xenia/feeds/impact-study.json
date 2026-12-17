@@ -162,11 +162,11 @@
       "stats": [
         {
           "label": "County employment",
-          "value": "78410",
+          "value": "80197",
           "unit": "jobs",
           "evidence": "verified",
           "basis": "grounded",
-          "sub": "Greene County, Ohio · 2023",
+          "sub": "Greene County, Ohio · 2024",
           "source": "BLS QCEW",
           "warn": null
         }

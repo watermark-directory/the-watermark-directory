@@ -1,10 +1,10 @@
 {
   "site": "defiance",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-16T20:58:12+00:00",
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T18:30:00+00:00",
   "feed_count": 30,
-  "row_total": 600,
+  "row_total": 624,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -199,7 +199,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 79
+      "count": 103
     },
     {
       "name": "impact-study",

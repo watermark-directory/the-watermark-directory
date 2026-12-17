@@ -4,62 +4,99 @@
   "latest": {
     "fips": "39027",
     "area_name": "Clinton County, Ohio",
-    "year": 2023,
+    "year": 2024,
     "total_employment": {
-      "value": 18883.0,
+      "value": 19140.0,
       "unit": "jobs",
       "source": "connector",
-      "citation": "BLS QCEW 2023 annual averages, area 39027",
+      "citation": "BLS QCEW 2024 annual averages, area 39027",
       "confidence": "high",
-      "asof": null,
+      "asof": "2024",
       "low": null,
       "high": null
     },
     "establishments": {
-      "value": 959.0,
+      "value": 965.0,
       "unit": "establishments",
       "source": "connector",
-      "citation": "BLS QCEW 2023 annual averages, area 39027",
+      "citation": "BLS QCEW 2024 annual averages, area 39027",
       "confidence": "high",
-      "asof": null,
+      "asof": "2024",
       "low": null,
       "high": null
     },
-    "avg_annual_pay": null,
-    "avg_weekly_wage": null,
+    "avg_annual_pay": {
+      "value": 62998.0,
+      "unit": "USD/year",
+      "source": "connector",
+      "citation": "BLS QCEW 2024 annual averages, area 39027",
+      "confidence": "high",
+      "asof": "2024",
+      "low": null,
+      "high": null
+    },
+    "avg_weekly_wage": {
+      "value": 1211.0,
+      "unit": "USD/week",
+      "source": "connector",
+      "citation": "BLS QCEW 2024 annual averages, area 39027",
+      "confidence": "high",
+      "asof": "2024",
+      "low": null,
+      "high": null
+    },
     "sectors": [
       {
         "naics": "48-49",
         "sector_name": "Transportation & Warehousing",
+        "suppressed": false,
         "annual_avg_employment": {
-          "value": 4570.0,
+          "value": 4667.0,
           "unit": "jobs",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "establishments": {
-          "value": 45.0,
+          "value": 48.0,
           "unit": "establishments",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
+        "avg_annual_pay": {
+          "value": 80849.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 1555.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
         "location_quotient": {
-          "value": 5.75,
+          "value": 5.76,
           "unit": "ratio",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         }
@@ -67,35 +104,54 @@
       {
         "naics": "31-33",
         "sector_name": "Manufacturing",
+        "suppressed": false,
         "annual_avg_employment": {
-          "value": 3231.0,
+          "value": 3263.0,
           "unit": "jobs",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "establishments": {
-          "value": 43.0,
+          "value": 41.0,
           "unit": "establishments",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
+        "avg_annual_pay": {
+          "value": 75745.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 1457.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
         "location_quotient": {
-          "value": 2.04,
+          "value": 2.08,
           "unit": "ratio",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         }
@@ -103,71 +159,54 @@
       {
         "naics": "44-45",
         "sector_name": "Retail Trade",
+        "suppressed": false,
         "annual_avg_employment": {
-          "value": 1542.0,
+          "value": 1514.0,
           "unit": "jobs",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "establishments": {
-          "value": 122.0,
+          "value": 126.0,
           "unit": "establishments",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
+        "avg_annual_pay": {
+          "value": 36153.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 695.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
         "location_quotient": {
-          "value": 0.81,
+          "value": 0.79,
           "unit": "ratio",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "62",
-        "sector_name": "Health Care & Social Assistance",
-        "annual_avg_employment": {
-          "value": 1424.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 110.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.54,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         }
@@ -175,71 +214,54 @@
       {
         "naics": "72",
         "sector_name": "Accommodation & Food Services",
+        "suppressed": false,
         "annual_avg_employment": {
-          "value": 1366.0,
+          "value": 1460.0,
           "unit": "jobs",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "establishments": {
-          "value": 74.0,
+          "value": 77.0,
           "unit": "establishments",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
+        "avg_annual_pay": {
+          "value": 20550.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 395.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
         "location_quotient": {
-          "value": 0.79,
+          "value": 0.84,
           "unit": "ratio",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "51",
-        "sector_name": "Information",
-        "annual_avg_employment": {
-          "value": 577.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 23.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 1.57,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         }
@@ -247,35 +269,54 @@
       {
         "naics": "23",
         "sector_name": "Construction",
+        "suppressed": false,
         "annual_avg_employment": {
-          "value": 484.0,
+          "value": 458.0,
           "unit": "jobs",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "establishments": {
-          "value": 79.0,
+          "value": 81.0,
           "unit": "establishments",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
+        "avg_annual_pay": {
+          "value": 66182.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 1273.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
         "location_quotient": {
-          "value": 0.49,
+          "value": 0.46,
           "unit": "ratio",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         }
@@ -283,35 +324,54 @@
       {
         "naics": "56",
         "sector_name": "Administrative & Support & Waste Management",
+        "suppressed": false,
         "annual_avg_employment": {
-          "value": 408.0,
+          "value": 381.0,
           "unit": "jobs",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "establishments": {
-          "value": 39.0,
+          "value": 42.0,
           "unit": "establishments",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
+        "avg_annual_pay": {
+          "value": 36010.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 693.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
         "location_quotient": {
-          "value": 0.35,
+          "value": 0.34,
           "unit": "ratio",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         }
@@ -319,13 +379,14 @@
       {
         "naics": "71",
         "sector_name": "Arts, Entertainment & Recreation",
+        "suppressed": false,
         "annual_avg_employment": {
-          "value": 323.0,
+          "value": 316.0,
           "unit": "jobs",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
@@ -333,129 +394,39 @@
           "value": 13.0,
           "unit": "establishments",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
+        "avg_annual_pay": {
+          "value": 25270.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 486.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
         "location_quotient": {
-          "value": 1.05,
+          "value": 0.98,
           "unit": "ratio",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "61",
-        "sector_name": "Educational Services",
-        "annual_avg_employment": {
-          "value": 275.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 6.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.71,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "81",
-        "sector_name": "Other Services (except Public Administration)",
-        "annual_avg_employment": {
-          "value": 265.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 61.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.47,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "54",
-        "sector_name": "Professional, Scientific & Technical Services",
-        "annual_avg_employment": {
-          "value": 251.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 74.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.19,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         }
@@ -463,35 +434,54 @@
       {
         "naics": "52",
         "sector_name": "Finance & Insurance",
+        "suppressed": false,
         "annual_avg_employment": {
-          "value": 243.0,
+          "value": 258.0,
           "unit": "jobs",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "establishments": {
-          "value": 46.0,
+          "value": 48.0,
           "unit": "establishments",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
+        "avg_annual_pay": {
+          "value": 65488.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 1259.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
         "location_quotient": {
-          "value": 0.31,
+          "value": 0.33,
           "unit": "ratio",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
+          "asof": "2024",
           "low": null,
           "high": null
         }
@@ -499,321 +489,14 @@
       {
         "naics": "55",
         "sector_name": "Management of Companies & Enterprises",
+        "suppressed": false,
         "annual_avg_employment": {
-          "value": 174.0,
+          "value": 242.0,
           "unit": "jobs",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 7.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.55,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "53",
-        "sector_name": "Real Estate & Rental & Leasing",
-        "annual_avg_employment": {
-          "value": 156.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 33.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.53,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "99",
-        "sector_name": "99",
-        "annual_avg_employment": {
-          "value": 1.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 3.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.03,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "11",
-        "sector_name": "Agriculture, Forestry, Fishing & Hunting",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 28.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "21",
-        "sector_name": "Mining, Quarrying, Oil & Gas Extraction",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 1.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "22",
-        "sector_name": "Utilities",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 2.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "naics": "42",
-        "sector_name": "Wholesale Trade",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 54.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": null,
-        "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": null,
-          "low": null,
-          "high": null
-        }
-      }
-    ],
-    "government": [
-      {
-        "ownership": "1",
-        "ownership_name": "Federal Government",
-        "annual_avg_employment": {
-          "value": 126.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": "2023",
-          "low": null,
-          "high": null
-        },
-        "establishments": {
-          "value": 12.0,
-          "unit": "establishments",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": "2023",
-          "low": null,
-          "high": null
-        },
-        "avg_annual_pay": {
-          "value": 78997.0,
-          "unit": "USD/year",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": "2023",
-          "low": null,
-          "high": null
-        },
-        "avg_weekly_wage": {
-          "value": 1519.0,
-          "unit": "USD/week",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": "2023",
-          "low": null,
-          "high": null
-        },
-        "location_quotient": {
-          "value": 0.35,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": "2023",
-          "low": null,
-          "high": null
-        }
-      },
-      {
-        "ownership": "2",
-        "ownership_name": "State Government",
-        "annual_avg_employment": {
-          "value": 134.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
-          "confidence": "high",
-          "asof": "2023",
+          "asof": "2024",
           "low": null,
           "high": null
         },
@@ -821,39 +504,432 @@
           "value": 8.0,
           "unit": "establishments",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": "2023",
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "avg_annual_pay": {
-          "value": 69741.0,
+          "value": 196155.0,
           "unit": "USD/year",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": "2023",
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "avg_weekly_wage": {
-          "value": 1341.0,
+          "value": 3772.0,
           "unit": "USD/week",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": "2023",
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "location_quotient": {
-          "value": 0.23,
+          "value": 0.75,
           "unit": "ratio",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": "2023",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        }
+      },
+      {
+        "naics": "54",
+        "sector_name": "Professional, Scientific & Technical Services",
+        "suppressed": false,
+        "annual_avg_employment": {
+          "value": 239.0,
+          "unit": "jobs",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "establishments": {
+          "value": 68.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": {
+          "value": 74383.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 1430.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "location_quotient": {
+          "value": 0.18,
+          "unit": "ratio",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        }
+      },
+      {
+        "naics": "53",
+        "sector_name": "Real Estate & Rental & Leasing",
+        "suppressed": false,
+        "annual_avg_employment": {
+          "value": 158.0,
+          "unit": "jobs",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "establishments": {
+          "value": 34.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": {
+          "value": 57435.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 1105.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "location_quotient": {
+          "value": 0.53,
+          "unit": "ratio",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        }
+      },
+      {
+        "naics": "11",
+        "sector_name": "Agriculture, Forestry, Fishing & Hunting",
+        "suppressed": true,
+        "annual_avg_employment": null,
+        "establishments": {
+          "value": 28.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": null,
+        "avg_weekly_wage": null,
+        "location_quotient": null
+      },
+      {
+        "naics": "21",
+        "sector_name": "Mining, Quarrying, Oil & Gas Extraction",
+        "suppressed": true,
+        "annual_avg_employment": null,
+        "establishments": {
+          "value": 2.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": null,
+        "avg_weekly_wage": null,
+        "location_quotient": null
+      },
+      {
+        "naics": "22",
+        "sector_name": "Utilities",
+        "suppressed": true,
+        "annual_avg_employment": null,
+        "establishments": {
+          "value": 2.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": null,
+        "avg_weekly_wage": null,
+        "location_quotient": null
+      },
+      {
+        "naics": "42",
+        "sector_name": "Wholesale Trade",
+        "suppressed": true,
+        "annual_avg_employment": null,
+        "establishments": {
+          "value": 50.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": null,
+        "avg_weekly_wage": null,
+        "location_quotient": null
+      },
+      {
+        "naics": "51",
+        "sector_name": "Information",
+        "suppressed": true,
+        "annual_avg_employment": null,
+        "establishments": {
+          "value": 21.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": null,
+        "avg_weekly_wage": null,
+        "location_quotient": null
+      },
+      {
+        "naics": "61",
+        "sector_name": "Educational Services",
+        "suppressed": true,
+        "annual_avg_employment": null,
+        "establishments": {
+          "value": 5.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": null,
+        "avg_weekly_wage": null,
+        "location_quotient": null
+      },
+      {
+        "naics": "62",
+        "sector_name": "Health Care & Social Assistance",
+        "suppressed": true,
+        "annual_avg_employment": null,
+        "establishments": {
+          "value": 110.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": null,
+        "avg_weekly_wage": null,
+        "location_quotient": null
+      },
+      {
+        "naics": "81",
+        "sector_name": "Other Services (except Public Administration)",
+        "suppressed": true,
+        "annual_avg_employment": null,
+        "establishments": {
+          "value": 63.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": null,
+        "avg_weekly_wage": null,
+        "location_quotient": null
+      },
+      {
+        "naics": "99",
+        "sector_name": "Unclassified",
+        "suppressed": true,
+        "annual_avg_employment": null,
+        "establishments": {
+          "value": 1.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": null,
+        "avg_weekly_wage": null,
+        "location_quotient": null
+      }
+    ],
+    "government": [
+      {
+        "ownership": "1",
+        "ownership_name": "Federal Government",
+        "suppressed": false,
+        "annual_avg_employment": {
+          "value": 126.0,
+          "unit": "jobs",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "establishments": {
+          "value": 10.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": {
+          "value": 81100.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 1560.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "location_quotient": {
+          "value": 0.34,
+          "unit": "ratio",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        }
+      },
+      {
+        "ownership": "2",
+        "ownership_name": "State Government",
+        "suppressed": false,
+        "annual_avg_employment": {
+          "value": 128.0,
+          "unit": "jobs",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "establishments": {
+          "value": 8.0,
+          "unit": "establishments",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_annual_pay": {
+          "value": 75293.0,
+          "unit": "USD/year",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "avg_weekly_wage": {
+          "value": 1448.0,
+          "unit": "USD/week",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
+          "low": null,
+          "high": null
+        },
+        "location_quotient": {
+          "value": 0.22,
+          "unit": "ratio",
+          "source": "connector",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
+          "confidence": "high",
+          "asof": "2024",
           "low": null,
           "high": null
         }
@@ -861,61 +937,154 @@
       {
         "ownership": "3",
         "ownership_name": "Local Government",
+        "suppressed": false,
         "annual_avg_employment": {
-          "value": 1959.0,
+          "value": 1966.0,
           "unit": "jobs",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": "2023",
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "establishments": {
-          "value": 79.0,
+          "value": 78.0,
           "unit": "establishments",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": "2023",
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "avg_annual_pay": {
-          "value": 49017.0,
+          "value": 51005.0,
           "unit": "USD/year",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": "2023",
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "avg_weekly_wage": {
-          "value": 943.0,
+          "value": 981.0,
           "unit": "USD/week",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": "2023",
+          "asof": "2024",
           "low": null,
           "high": null
         },
         "location_quotient": {
-          "value": 1.11,
+          "value": 1.09,
           "unit": "ratio",
           "source": "connector",
-          "citation": "BLS QCEW 2023 annual averages, area 39027",
+          "citation": "BLS QCEW 2024 annual averages, area 39027",
           "confidence": "high",
-          "asof": "2023",
+          "asof": "2024",
           "low": null,
           "high": null
         }
       }
     ],
-    "source": "BLS QCEW (annual averages, private ownership by NAICS sector)"
+    "source": "BLS QCEW (annual averages): private-ownership NAICS sectors + federal/state/local government ownership; excludes uniformed active-duty military"
   },
   "trend": [
+    {
+      "year": 2014,
+      "total_employment": {
+        "value": 15732.0,
+        "unit": "jobs",
+        "source": "connector",
+        "citation": "BLS QCEW 2014 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2014",
+        "low": null,
+        "high": null
+      },
+      "establishments": {
+        "value": 815.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2014 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2014",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "year": 2015,
+      "total_employment": {
+        "value": 16000.0,
+        "unit": "jobs",
+        "source": "connector",
+        "citation": "BLS QCEW 2015 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2015",
+        "low": null,
+        "high": null
+      },
+      "establishments": {
+        "value": 825.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2015 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2015",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "year": 2016,
+      "total_employment": {
+        "value": 16945.0,
+        "unit": "jobs",
+        "source": "connector",
+        "citation": "BLS QCEW 2016 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2016",
+        "low": null,
+        "high": null
+      },
+      "establishments": {
+        "value": 820.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2016 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2016",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "year": 2017,
+      "total_employment": {
+        "value": 17425.0,
+        "unit": "jobs",
+        "source": "connector",
+        "citation": "BLS QCEW 2017 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2017",
+        "low": null,
+        "high": null
+      },
+      "establishments": {
+        "value": 827.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2017 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2017",
+        "low": null,
+        "high": null
+      }
+    },
     {
       "year": 2018,
       "total_employment": {
@@ -924,11 +1093,112 @@
         "source": "connector",
         "citation": "BLS QCEW 2018 annual averages, area 39027",
         "confidence": "high",
-        "asof": null,
+        "asof": "2018",
         "low": null,
         "high": null
       },
-      "establishments": null
+      "establishments": {
+        "value": 843.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2018 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2018",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "year": 2019,
+      "total_employment": {
+        "value": 18038.0,
+        "unit": "jobs",
+        "source": "connector",
+        "citation": "BLS QCEW 2019 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2019",
+        "low": null,
+        "high": null
+      },
+      "establishments": {
+        "value": 867.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2019 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2019",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "year": 2020,
+      "total_employment": {
+        "value": 17158.0,
+        "unit": "jobs",
+        "source": "connector",
+        "citation": "BLS QCEW 2020 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2020",
+        "low": null,
+        "high": null
+      },
+      "establishments": {
+        "value": 877.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2020 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2020",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "year": 2021,
+      "total_employment": {
+        "value": 18000.0,
+        "unit": "jobs",
+        "source": "connector",
+        "citation": "BLS QCEW 2021 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2021",
+        "low": null,
+        "high": null
+      },
+      "establishments": {
+        "value": 898.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2021 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2021",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "year": 2022,
+      "total_employment": {
+        "value": 18505.0,
+        "unit": "jobs",
+        "source": "connector",
+        "citation": "BLS QCEW 2022 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2022",
+        "low": null,
+        "high": null
+      },
+      "establishments": {
+        "value": 930.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2022 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2022",
+        "low": null,
+        "high": null
+      }
     },
     {
       "year": 2023,
@@ -938,11 +1208,43 @@
         "source": "connector",
         "citation": "BLS QCEW 2023 annual averages, area 39027",
         "confidence": "high",
-        "asof": null,
+        "asof": "2023",
         "low": null,
         "high": null
       },
-      "establishments": null
+      "establishments": {
+        "value": 959.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2023 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2023",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "year": 2024,
+      "total_employment": {
+        "value": 19140.0,
+        "unit": "jobs",
+        "source": "connector",
+        "citation": "BLS QCEW 2024 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2024",
+        "low": null,
+        "high": null
+      },
+      "establishments": {
+        "value": 965.0,
+        "unit": "establishments",
+        "source": "connector",
+        "citation": "BLS QCEW 2024 annual averages, area 39027",
+        "confidence": "high",
+        "asof": "2024",
+        "low": null,
+        "high": null
+      }
     }
   ],
   "population": {
@@ -1007,5 +1309,5 @@
   "median_household_income": null,
   "unit_caveat": null,
   "coverage_note": "BLS QCEW counts UI-covered (private, state, local) plus federal-civilian (UCFE) employment. Uniformed active-duty military is excluded — it appears in neither the county total nor any ownership row — so at a federal enclave the covered total understates the base's real employment footprint beyond even the federal-civilian jobs shown here.",
-  "note": "Employment from BLS QCEW (keyless open data). Location quotient = county sector share / national share (export-orientation; the county-level proxy for an import/export ratio). Population from US Census ACS 5-year (B01003)."
+  "note": "Employment from BLS QCEW (keyless open data). Location quotient = county sector share / national share (export-orientation; the county-level proxy for an import/export ratio). Population carried from the previously committed US Census ACS 5-year (B01003) baseline — this run's live pull was unavailable, so it may be stale. Median household income unavailable (no cached/committed ACS5 B19013 and the live pull could not be reached)."
 }

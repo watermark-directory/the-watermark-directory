@@ -162,11 +162,11 @@
       "stats": [
         {
           "label": "County employment",
-          "value": "196306",
+          "value": "194869",
           "unit": "jobs",
           "evidence": "verified",
           "basis": "grounded",
-          "sub": "Lucas County, Ohio · 2023",
+          "sub": "Lucas County, Ohio · 2024",
           "source": "BLS QCEW",
           "warn": null
         }

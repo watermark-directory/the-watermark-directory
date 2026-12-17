@@ -1,10 +1,10 @@
 {
   "site": "shalersville",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-16T21:09:53+00:00",
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T18:31:54+00:00",
   "feed_count": 29,
-  "row_total": 455,
+  "row_total": 451,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -207,7 +207,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 129
+      "count": 125
     },
     {
       "name": "impact-study",

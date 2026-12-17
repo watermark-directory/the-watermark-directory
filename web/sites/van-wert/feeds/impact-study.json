@@ -232,11 +232,11 @@
       "stats": [
         {
           "label": "County employment",
-          "value": "11586",
+          "value": "11519",
           "unit": "jobs",
           "evidence": "verified",
           "basis": "grounded",
-          "sub": "Van Wert County, Ohio · 2023",
+          "sub": "Van Wert County, Ohio · 2024",
           "source": "BLS QCEW",
           "warn": null
         }

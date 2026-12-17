@@ -201,11 +201,11 @@
       "stats": [
         {
           "label": "County employment",
-          "value": "6463",
+          "value": "6800",
           "unit": "jobs",
           "evidence": "verified",
           "basis": "grounded",
-          "sub": "Adams County, OH · 2023",
+          "sub": "Adams County, OH · 2024",
           "source": "BLS QCEW",
           "warn": null
         }

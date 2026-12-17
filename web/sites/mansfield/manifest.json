@@ -1,10 +1,10 @@
 {
   "site": "mansfield",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-16T21:05:16+00:00",
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T18:31:21+00:00",
   "feed_count": 32,
-  "row_total": 516,
+  "row_total": 512,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -223,7 +223,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 129
+      "count": 125
     },
     {
       "name": "open-questions",

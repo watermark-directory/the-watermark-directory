@@ -1,10 +1,10 @@
 {
   "site": "wilmington",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-16T21:17:44+00:00",
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T18:32:47+00:00",
   "feed_count": 32,
-  "row_total": 569,
+  "row_total": 575,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -237,7 +237,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 94
+      "count": 100
     },
     {
       "name": "impact-study",

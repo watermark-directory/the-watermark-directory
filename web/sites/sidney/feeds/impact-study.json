@@ -223,11 +223,11 @@
       "stats": [
         {
           "label": "County employment",
-          "value": "27149",
+          "value": "26643",
           "unit": "jobs",
           "evidence": "verified",
           "basis": "grounded",
-          "sub": "Shelby County, Ohio · 2023",
+          "sub": "Shelby County, Ohio · 2024",
           "source": "BLS QCEW",
           "warn": null
         }

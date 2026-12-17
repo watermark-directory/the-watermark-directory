@@ -1,10 +1,10 @@
 {
   "site": "greenville",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-16T21:01:15+00:00",
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T18:30:42+00:00",
   "feed_count": 28,
-  "row_total": 426,
+  "row_total": 447,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -199,7 +199,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 79
+      "count": 100
     },
     {
       "name": "impact-study",

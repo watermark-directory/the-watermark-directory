@@ -191,11 +191,11 @@
       "stats": [
         {
           "label": "County employment",
-          "value": "196725",
+          "value": "197885",
           "unit": "jobs",
           "evidence": "verified",
           "basis": "grounded",
-          "sub": "Allen County, Indiana · 2023",
+          "sub": "Allen County, Indiana · 2024",
           "source": "BLS QCEW",
           "warn": null
         }

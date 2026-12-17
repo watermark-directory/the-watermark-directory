@@ -222,11 +222,11 @@
       "stats": [
         {
           "label": "County employment",
-          "value": "10471",
+          "value": "10880",
           "unit": "jobs",
           "evidence": "verified",
           "basis": "grounded",
-          "sub": "Champaign County, Ohio · 2023",
+          "sub": "Champaign County, Ohio · 2024",
           "source": "BLS QCEW",
           "warn": null
         }

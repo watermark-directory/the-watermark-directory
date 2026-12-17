@@ -1,10 +1,10 @@
 {
   "site": "fort-wayne",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-16T20:59:45+00:00",
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T18:30:31+00:00",
   "feed_count": 34,
-  "row_total": 447,
+  "row_total": 490,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -253,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 95
+      "count": 138
     },
     {
       "name": "impact-study",

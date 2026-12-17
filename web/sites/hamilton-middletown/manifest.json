@@ -1,10 +1,10 @@
 {
   "site": "hamilton-middletown",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-16T21:02:02+00:00",
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T18:30:49+00:00",
   "feed_count": 29,
-  "row_total": 444,
+  "row_total": 478,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -199,7 +199,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 79
+      "count": 113
     },
     {
       "name": "open-questions",
