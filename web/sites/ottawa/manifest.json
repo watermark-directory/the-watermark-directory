@@ -2,9 +2,9 @@
   "site": "ottawa",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-17T19:20:37+00:00",
+  "generated_at": "2026-12-17T20:19:32+00:00",
   "feed_count": 30,
-  "row_total": 475,
+  "row_total": 495,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -215,7 +215,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 108
+      "count": 128
     },
     {
       "name": "impact-study",

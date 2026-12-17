@@ -2,9 +2,9 @@
   "site": "urbana",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-17T19:21:27+00:00",
+  "generated_at": "2026-12-17T20:20:25+00:00",
   "feed_count": 35,
-  "row_total": 515,
+  "row_total": 551,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -253,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 107
+      "count": 143
     },
     {
       "name": "open-questions",

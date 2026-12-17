@@ -2,9 +2,9 @@
   "site": "ashville",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-17T18:55:35+00:00",
+  "generated_at": "2026-12-17T20:17:25+00:00",
   "feed_count": 29,
-  "row_total": 438,
+  "row_total": 454,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -207,7 +207,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 112
+      "count": 128
     },
     {
       "name": "impact-study",

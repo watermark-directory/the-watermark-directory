@@ -2,9 +2,9 @@
   "site": "wapakoneta",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-17T18:59:30+00:00",
+  "generated_at": "2026-12-17T20:20:37+00:00",
   "feed_count": 31,
-  "row_total": 556,
+  "row_total": 572,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -215,7 +215,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 115
+      "count": 131
     },
     {
       "name": "open-questions",

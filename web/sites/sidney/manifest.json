@@ -2,9 +2,9 @@
   "site": "sidney",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-17T19:21:04+00:00",
+  "generated_at": "2026-12-17T20:20:00+00:00",
   "feed_count": 38,
-  "row_total": 1312,
+  "row_total": 1328,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -261,7 +261,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 130
+      "count": 146
     },
     {
       "name": "open-questions",
