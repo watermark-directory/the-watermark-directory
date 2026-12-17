@@ -297,12 +297,26 @@ def test_readiness_clean_for_lima() -> None:
     assert profile_readiness("lima") == []
 
 
-def test_grid_knobs_complete_flags_incomplete_and_passes_lima() -> None:
+def test_grid_knobs_complete_flags_incomplete_and_passes_lima(monkeypatch) -> None:  # type: ignore[no-untyped-def]
     """B3/#1639: the grid-knob readiness check locks an incomplete grid identity, passes Lima."""
     from watermark.sites import grid_knobs_complete
 
-    # Portsmouth is a stub: no serving utility (#0), no LMP zone → grid identity incomplete.
-    gaps = grid_knobs_complete("portsmouth")
+    # A stub built here, not borrowed from a registered site: a real stub's grid gets pinned when
+    # it is onboarded (Portsmouth was this fixture until its AEP Ohio pin), and the test must not
+    # move with it. No serving utility (#0), no LMP zone → grid identity incomplete.
+    stub = SITES["lima"].model_copy(
+        update={
+            "slug": "gridstub",
+            "eia861_utility_number": 0,
+            "serving_utility_citation": "[open] serving utility pending",
+            "lmp_usd_mwh": 0.0,
+            "lmp_citation": "[open] PJM pricing zone pending",
+            "lmp_pnode_id": 0,
+            "lmp_pnode_name": "",
+        }
+    )
+    monkeypatch.setitem(SITES, "gridstub", stub)
+    gaps = grid_knobs_complete("gridstub")
     assert set(gaps) >= {"eia861_utility_number", "serving_utility_citation", "lmp"}
     # Lima's grid identity is complete (AEP Ohio #14006, pinned AEP LMP zone).
     assert grid_knobs_complete("lima") == []
