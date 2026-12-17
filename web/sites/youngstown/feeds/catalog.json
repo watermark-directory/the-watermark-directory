@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "d96dcd6737db1c7d4b2df0d709bafd3802e2d065d497d07997586f1fc91d2425",
-      "size_bytes": 9540,
+      "sha256": "74422457780eb4b05bb9a078f00cf00caa97b34e638372db46335e9dd6e346d3",
+      "size_bytes": 9834,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "d96dcd6737db1c7d4b2df0d709bafd3802e2d065d497d07997586f1fc91d2425",
-      "size_bytes": 9540,
+      "sha256": "74422457780eb4b05bb9a078f00cf00caa97b34e638372db46335e9dd6e346d3",
+      "size_bytes": 9834,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -1219,8 +1219,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "770481f1cded541632537ce3a4dbb490077a3afce48d04c3b96bbc1e1d30842e",
-      "size_bytes": 3604,
+      "sha256": "00b652ccd4a2143eed4d257e2f4d81ec84cce6756848f6be0ab69a97f3ded94d",
+      "size_bytes": 3584,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
