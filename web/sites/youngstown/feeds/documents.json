@@ -1,5 +1,87 @@
 [
   {
+    "slug": "sos",
+    "title": "Ohio Secretary of State (business filings)",
+    "description": "**Collection:** `sos/` · immutable source evidence",
+    "entries": [
+      {
+        "rel": "sos/youngstown/202212300322.pdf",
+        "name": "202212300322.pdf",
+        "size_bytes": 71955,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "sos/youngstown/202328403266.pdf",
+        "name": "202328403266.pdf",
+        "size_bytes": 4050736,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "sos/youngstown/202520504058.pdf",
+        "name": "202520504058.pdf",
+        "size_bytes": 1831792,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "sos/youngstown/202526701982.pdf",
+        "name": "202526701982.pdf",
+        "size_bytes": 2203806,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "sos/youngstown/202529704946.pdf",
+        "name": "202529704946.pdf",
+        "size_bytes": 1663462,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      }
+    ]
+  },
+  {
     "slug": "youngstown",
     "title": "Youngstown",
     "description": "",

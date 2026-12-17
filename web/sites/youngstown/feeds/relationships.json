@@ -1,5 +1,65 @@
 [
   {
+    "src": "GLORIOUS STAR",
+    "rel": "registered_agent",
+    "dst": "INCORPORATING SERVICES",
+    "date": "2022-05-02",
+    "ref": "202212300322",
+    "source": "sos/youngstown/202212300322.sos.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
+    "src": "GLORIOUS STAR",
+    "rel": "organized_by",
+    "dst": "KE GAO",
+    "date": "2022-05-02",
+    "ref": "202212300322",
+    "source": "sos/youngstown/202212300322.sos.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
+    "src": "GLORIOUS STAR",
+    "rel": "organized_by",
+    "dst": "HAIBIN ZENG",
+    "date": "2025-07-24",
+    "ref": "202520504058",
+    "source": "sos/youngstown/202520504058.sos.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
+    "src": "GLORIOUS STAR",
+    "rel": "registered_agent",
+    "dst": "REGISTERED AGENTS",
+    "date": "2025-09-24",
+    "ref": "202526701982",
+    "source": "sos/youngstown/202526701982.sos.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
+    "src": "GLORIOUS STAR",
+    "rel": "organized_by",
+    "dst": "ROBIN JONES",
+    "date": "2025-09-24",
+    "ref": "202526701982",
+    "source": "sos/youngstown/202526701982.sos.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
+    "src": "GLORIOUS STAR",
+    "rel": "organized_by",
+    "dst": "KE GAO",
+    "date": "2025-10-24",
+    "ref": "202529704946",
+    "source": "sos/youngstown/202529704946.sos.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
     "src": "GENERAL DYNAMICS LAND SYSTEMS",
     "rel": "owned_by",
     "dst": "GENERAL DYNAMICS",

@@ -2771,8 +2771,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "091f4f4f419d71aac0d3584e479b3f1ed803243cf2c9c0fe18fb0badf1b45355",
-      "size_bytes": 14130,
+      "sha256": "9a0012464957704b29287902cbe266d1af6ab36af8498bae8dbc72813eb19bda",
+      "size_bytes": 16688,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -10101,6 +10101,70 @@
       "pages": null,
       "confidence": "medium",
       "note": "watermark dmr OH0027952 --start 2024-12-01 --end 2026-10-28 --design-flow 6.0",
+      "verified": true
+    }
+  },
+  {
+    "id": "youngstown-glorious-star-sos",
+    "title": "Youngstown — Glorious Star, LLC Ohio Secretary of State filings (Valor's 1911 Logan Ave target)",
+    "scope": "extracted",
+    "collection": "sos",
+    "status": "needs-review",
+    "producer_kind": "extracted",
+    "command": null,
+    "connector_ref": null,
+    "source": "Five Ohio Secretary of State business filings for Glorious Star, LLC (registration 4862053), downloaded from businesssearch.ohiosos.gov on 2026-12-17 in a browser session and shelved under data/documents/sos/youngstown/ with a filename-map (as-received DOC ID names, sha256, certificate-read dates). Four are extracted with `watermark extract --kind sos` and reviewed against the page images; the fifth (DOC 202328403266) is the statutory agent's own 151-page bulk address change, which lists the LLC on two pages and is recorded in the filename-map only.",
+    "external_url": null,
+    "license": "Public record (Ohio Secretary of State business filings)",
+    "access_tier": "public",
+    "site_scope": "site:youngstown",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "youngstown",
+      "data-center",
+      "sos-filing"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/sos/youngstown/202212300322.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/sos/youngstown/202520504058.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/sos/youngstown/202526701982.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/sos/youngstown/202529704946.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "2d182917fdc0938e9538a44c5e602cbd3c86c34f48d23f6c2ee5e02c9e6ac584",
+      "size_bytes": 7582,
+      "lfs_materialized": true,
+      "file_count": 4,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Five Ohio Secretary of State business filings for Glorious Star, LLC (registration 4862053), downloaded from businesssearch.ohiosos.gov on 2026-12-17 in a browser session and shelved under data/documents/sos/youngstown/ with a filename-map (as-received DOC ID names, sha256, certificate-read dates). Four are extracted with `watermark extract --kind sos` and reviewed against the page images; the fifth (DOC 202328403266) is the statutory agent's own 151-page bulk address change, which lists the LLC on two pages and is recorded in the filename-map only.",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
       "verified": true
     }
   },
