@@ -3087,6 +3087,57 @@
     }
   },
   {
+    "id": "subdivisions-piketon",
+    "title": "Pike County Political-Subdivision Meeting-Records Registry (Piketon)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "connector",
+    "command": "--site piketon subdivisions discover",
+    "connector_ref": "watermark.civic.registry",
+    "source": "Scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:piketon",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "pike-county",
+      "piketon",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/piketon/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "99836f9d5c481d1dd8241b84770be7d14d31e8caa48dedea1e663dd721ce1f73",
+      "size_bytes": 1196,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run.",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark --site piketon subdivisions discover",
+      "verified": true
+    }
+  },
+  {
     "id": "thermal",
     "title": "EPA Thermal-Discharge NPDES Permitting Guidance (EPA-833-F-23-007)",
     "scope": "reference",

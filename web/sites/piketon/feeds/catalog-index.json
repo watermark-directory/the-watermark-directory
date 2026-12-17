@@ -1,6 +1,6 @@
 {
   "site": "piketon",
-  "catalog_version": "15d2bb069680467795e7bbe73bf4bed71aa5dfd178303b443ec6dad2267a516c",
+  "catalog_version": "549356c70f34bc4fe616b06cdb4ae3a9c8d47f2dac700de4838ebc389c655997",
   "contract_version": "2.9.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "piketon",
       "local_id": "rsei-inventory",
       "title": "Pike County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:subdivisions-piketon",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "subdivisions-piketon",
+      "title": "Pike County Political-Subdivision Meeting-Records Registry (Piketon)",
       "feed": "catalog"
     },
     {
