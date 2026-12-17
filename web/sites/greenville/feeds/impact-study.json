@@ -162,11 +162,11 @@
       "stats": [
         {
           "label": "County employment",
-          "value": "18511",
+          "value": "18394",
           "unit": "jobs",
           "evidence": "verified",
           "basis": "grounded",
-          "sub": "Darke County, Ohio · 2023",
+          "sub": "Darke County, Ohio · 2024",
           "source": "BLS QCEW",
           "warn": null
         }

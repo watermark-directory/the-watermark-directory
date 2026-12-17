@@ -174,6 +174,55 @@ describe("aggregateFacts — sum / count / mean", () => {
     expect(row.derivation).toContain("3 facts");
   });
 
+  it("names the unquantified facts a sum omits — a floor, never presented as the total", () => {
+    const withheld = fact({
+      subject: "sector:39131:11",
+      subject_label: "Agriculture (Pike County, Ohio)",
+      subject_kind: "sector",
+      predicate: "annual_avg_employment",
+      value: null,
+      unit: "jobs",
+      status: "open",
+      feed: "economics-baseline",
+    });
+    const [row] = aggregateFacts(
+      [...ECON, withheld],
+      resolveMetric("sum:annual_avg_employment")!,
+      parseGroupBy("all"),
+    );
+    expect(row.value).toBe(40000);
+    expect(row.n).toBe(3);
+    expect(row.evidence_ids).not.toContain("sector:39131:11/annual_avg_employment");
+    expect(row.caveat).toContain("1 matching fact(s) carry no value");
+    expect(row.caveat).toContain("floor");
+    expect(row.caveat).toContain("Agriculture (Pike County, Ohio)");
+  });
+
+  it("refuses a value for a group with nothing quantified", () => {
+    const withheld = fact({
+      subject: "sector:39131:11",
+      subject_kind: "sector",
+      predicate: "annual_avg_employment",
+      value: null,
+      unit: "jobs",
+      status: "open",
+      feed: "economics-baseline",
+    });
+    const [row] = aggregateFacts(
+      [withheld],
+      resolveMetric("sum:annual_avg_employment")!,
+      parseGroupBy("all"),
+    );
+    expect(row.value).toBeNull();
+    expect(row.status).toBe("open");
+    expect(row.unit).toBe("jobs");
+  });
+
+  it("leaves the caveat untouched when every matching fact is quantified", () => {
+    const [row] = aggregateFacts(ECON, resolveMetric("sum:annual_avg_employment")!, parseGroupBy("all"));
+    expect(row.caveat ?? "").not.toContain("carry no value");
+  });
+
   it("means a predicate", () => {
     const [row] = aggregateFacts(ECON, resolveMetric("mean:annual_avg_employment")!, parseGroupBy("all"));
     expect(row.value).toBeCloseTo(13333.3333, 3);

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  NOT_DISCLOSED,
   employmentChange,
+  isSuppressed,
   rankByEmployment,
   reconcileEmployment,
   reportedSeries,
@@ -8,9 +10,10 @@ import {
 } from "./econBaseline";
 import type { EconOwnership, EconSector, EconTrendPoint, ProvenancedValue } from "./feeds";
 
-// Every committed site bundle today reports every sector, every year and every ownership slice,
-// so none of the absent branches below is exercised by real data — which is exactly why the
-// zero-flooring survived to #1918. These fixtures are the missing measurement.
+// Until contract 2.10.0 the committed bundles appeared to report every sector, every year and every
+// ownership slice — because the QCEW connector committed BLS's disclosure-suppressed cells as
+// measured zeros. They now arrive as `suppressed: true` with no employment, so the absent branches
+// below are exercised by real data (Pike County's 2024 mix withholds ten sectors).
 const pv = (value: number | null): ProvenancedValue => ({ value, unit: "jobs", source: "connector" });
 
 const sector = (naics: string, jobs: number | null): EconSector => ({
@@ -53,6 +56,33 @@ describe("rankByEmployment", () => {
     const rows = [sector("31", 3000), sector("62", 9452)];
     rankByEmployment(rows);
     expect(rows.map((s) => s.naics)).toEqual(["31", "62"]);
+  });
+});
+
+// The shape the connector now writes for a QCEW `disclosure_code = N` row (contract 2.10.0).
+const withheld = (naics: string): EconSector => ({
+  naics,
+  sector_name: `Sector ${naics}`,
+  suppressed: true,
+  annual_avg_employment: null,
+  establishments: pv(8),
+});
+
+describe("disclosure-suppressed rows", () => {
+  it("are recognised, and a pre-2.10 row without the key is not", () => {
+    expect(isSuppressed(withheld("11"))).toBe(true);
+    expect(isSuppressed(sector("62", 9452))).toBe(false);
+    expect(NOT_DISCLOSED).toBe("not disclosed");
+  });
+
+  it("rank unranked at the tail, behind a reported zero", () => {
+    const ranked = rankByEmployment([withheld("11"), sector("62", 9452), sector("21", 0)]);
+    expect(ranked.map((s) => s.naics)).toEqual(["62", "21", "11"]);
+  });
+
+  it("make a sum a floor, not a total", () => {
+    const sum = sumEmployment([withheld("11"), sector("62", 9452)]);
+    expect(sum).toEqual({ total: 9452, reported: 1, missing: 1, complete: false });
   });
 });
 

@@ -49,6 +49,7 @@
       {
         "naics": "56",
         "sector_name": "Administrative & Support & Waste Management",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 2182.0,
           "unit": "jobs",
@@ -103,6 +104,7 @@
       {
         "naics": "44-45",
         "sector_name": "Retail Trade",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 1050.0,
           "unit": "jobs",
@@ -157,6 +159,7 @@
       {
         "naics": "31-33",
         "sector_name": "Manufacturing",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 893.0,
           "unit": "jobs",
@@ -211,6 +214,7 @@
       {
         "naics": "48-49",
         "sector_name": "Transportation & Warehousing",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 649.0,
           "unit": "jobs",
@@ -265,6 +269,7 @@
       {
         "naics": "23",
         "sector_name": "Construction",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 537.0,
           "unit": "jobs",
@@ -319,6 +324,7 @@
       {
         "naics": "52",
         "sector_name": "Finance & Insurance",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 234.0,
           "unit": "jobs",
@@ -373,6 +379,7 @@
       {
         "naics": "81",
         "sector_name": "Other Services (except Public Administration)",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 164.0,
           "unit": "jobs",
@@ -427,6 +434,7 @@
       {
         "naics": "53",
         "sector_name": "Real Estate & Rental & Leasing",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 53.0,
           "unit": "jobs",
@@ -481,6 +489,7 @@
       {
         "naics": "51",
         "sector_name": "Information",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 22.0,
           "unit": "jobs",
@@ -535,6 +544,7 @@
       {
         "naics": "99",
         "sector_name": "Unclassified",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 1.0,
           "unit": "jobs",
@@ -589,16 +599,8 @@
       {
         "naics": "11",
         "sector_name": "Agriculture, Forestry, Fishing & Hunting",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        },
+        "suppressed": true,
+        "annual_avg_employment": null,
         "establishments": {
           "value": 8.0,
           "unit": "establishments",
@@ -611,30 +613,13 @@
         },
         "avg_annual_pay": null,
         "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        }
+        "location_quotient": null
       },
       {
         "naics": "21",
         "sector_name": "Mining, Quarrying, Oil & Gas Extraction",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        },
+        "suppressed": true,
+        "annual_avg_employment": null,
         "establishments": {
           "value": 3.0,
           "unit": "establishments",
@@ -647,30 +632,13 @@
         },
         "avg_annual_pay": null,
         "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        }
+        "location_quotient": null
       },
       {
         "naics": "22",
         "sector_name": "Utilities",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        },
+        "suppressed": true,
+        "annual_avg_employment": null,
         "establishments": {
           "value": 3.0,
           "unit": "establishments",
@@ -683,30 +651,13 @@
         },
         "avg_annual_pay": null,
         "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        }
+        "location_quotient": null
       },
       {
         "naics": "42",
         "sector_name": "Wholesale Trade",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        },
+        "suppressed": true,
+        "annual_avg_employment": null,
         "establishments": {
           "value": 14.0,
           "unit": "establishments",
@@ -719,30 +670,13 @@
         },
         "avg_annual_pay": null,
         "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        }
+        "location_quotient": null
       },
       {
         "naics": "54",
         "sector_name": "Professional, Scientific & Technical Services",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        },
+        "suppressed": true,
+        "annual_avg_employment": null,
         "establishments": {
           "value": 44.0,
           "unit": "establishments",
@@ -755,30 +689,13 @@
         },
         "avg_annual_pay": null,
         "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        }
+        "location_quotient": null
       },
       {
         "naics": "55",
         "sector_name": "Management of Companies & Enterprises",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        },
+        "suppressed": true,
+        "annual_avg_employment": null,
         "establishments": {
           "value": 1.0,
           "unit": "establishments",
@@ -791,30 +708,13 @@
         },
         "avg_annual_pay": null,
         "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        }
+        "location_quotient": null
       },
       {
         "naics": "61",
         "sector_name": "Educational Services",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        },
+        "suppressed": true,
+        "annual_avg_employment": null,
         "establishments": {
           "value": 2.0,
           "unit": "establishments",
@@ -827,30 +727,13 @@
         },
         "avg_annual_pay": null,
         "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        }
+        "location_quotient": null
       },
       {
         "naics": "62",
         "sector_name": "Health Care & Social Assistance",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        },
+        "suppressed": true,
+        "annual_avg_employment": null,
         "establishments": {
           "value": 93.0,
           "unit": "establishments",
@@ -863,30 +746,13 @@
         },
         "avg_annual_pay": null,
         "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        }
+        "location_quotient": null
       },
       {
         "naics": "71",
         "sector_name": "Arts, Entertainment & Recreation",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        },
+        "suppressed": true,
+        "annual_avg_employment": null,
         "establishments": {
           "value": 6.0,
           "unit": "establishments",
@@ -899,30 +765,13 @@
         },
         "avg_annual_pay": null,
         "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        }
+        "location_quotient": null
       },
       {
         "naics": "72",
         "sector_name": "Accommodation & Food Services",
-        "annual_avg_employment": {
-          "value": 0.0,
-          "unit": "jobs",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        },
+        "suppressed": true,
+        "annual_avg_employment": null,
         "establishments": {
           "value": 48.0,
           "unit": "establishments",
@@ -935,22 +784,14 @@
         },
         "avg_annual_pay": null,
         "avg_weekly_wage": null,
-        "location_quotient": {
-          "value": 0.0,
-          "unit": "ratio",
-          "source": "connector",
-          "citation": "BLS QCEW 2024 annual averages, area 39131",
-          "confidence": "high",
-          "asof": "2024",
-          "low": null,
-          "high": null
-        }
+        "location_quotient": null
       }
     ],
     "government": [
       {
         "ownership": "1",
         "ownership_name": "Federal Government",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 60.0,
           "unit": "jobs",
@@ -1005,6 +846,7 @@
       {
         "ownership": "2",
         "ownership_name": "State Government",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 93.0,
           "unit": "jobs",
@@ -1059,6 +901,7 @@
       {
         "ownership": "3",
         "ownership_name": "Local Government",
+        "suppressed": false,
         "annual_avg_employment": {
           "value": 1251.0,
           "unit": "jobs",

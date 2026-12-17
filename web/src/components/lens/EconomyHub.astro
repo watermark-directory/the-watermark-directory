@@ -13,6 +13,7 @@ import HubLede from "~/components/HubLede.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { EconomicBaseline } from "@watermark/core/feeds";
 import { buildGridBackdrop } from "@watermark/core/gridBackdrop";
+import { isSuppressed } from "@watermark/core/econBaseline";
 import { sectorEmployment, topSectors } from "@watermark/core/hubLede";
 import { facilityLoadAvailable, siteRouteOffered } from "@watermark/core/readiness";
 import { withBase, withSite } from "@watermark/core/site";
@@ -24,6 +25,10 @@ const eb = hasFeed("economics-baseline") ? loadFeed<EconomicBaseline>("economics
 const area = eb?.area_name ?? "the corridor";
 const jobs = sectorEmployment(eb);
 const sectorCount = eb?.latest.sectors?.length ?? 0;
+// A baseline whose sector sum is withheld (a QCEW disclosure-suppressed sector) is still a baseline:
+// state the published all-ownership total and say how much BLS withheld, never "not in the bundle".
+const withheldSectors = (eb?.latest.sectors ?? []).filter(isSuppressed).length;
+const countyJobs = eb?.latest.total_employment?.value ?? null;
 const num = (n: number): string => n.toLocaleString("en-US");
 
 // The lede (#1891): the section named its two baselines on cards and showed neither. A site
@@ -126,6 +131,20 @@ const related: { label: string; href: string; note: string }[] = [
   <p class="hublede-say">
     {jobs != null ? (
       <Fragment><span class="num">{num(Math.round(jobs))}</span> covered jobs across <span class="num">{sectorCount}</span> sectors in {area}</Fragment>
+    ) : eb ? (
+      <Fragment>
+        {countyJobs != null ? (
+          <Fragment><span class="num">{num(Math.round(countyJobs))}</span> covered jobs in {area} (all ownerships)</Fragment>
+        ) : (
+          <Fragment>{area}'s labor baseline states no covered-jobs total</Fragment>
+        )}
+        {withheldSectors > 0 && (
+          <Fragment>
+            {" "}— BLS withholds <span class="num">{withheldSectors}</span> of <span class="num">{sectorCount}</span>{" "}
+            private sectors to protect employers, so no sector-by-sector total is stated
+          </Fragment>
+        )}
+      </Fragment>
     ) : (
       <Fragment>{area}'s labor baseline is not in the bundle yet</Fragment>
     )}{grid && (

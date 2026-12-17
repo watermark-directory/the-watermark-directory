@@ -279,17 +279,27 @@ function aggregateReduce(facts: FactItem[], metric: FactMetric, dim: GroupDim): 
   // `count` with no predicate counts every scoped fact; otherwise keep the named predicate(s).
   const matching = facts.filter((f) => preds.size === 0 || preds.has(f.predicate));
   const numeric = metric.op === "count" ? matching : matching.filter(hasValue);
+  // A matching fact with no value (status `open` — e.g. a QCEW sector BLS withheld for
+  // disclosure) can't feed a sum or mean, but dropping it silently would present the reduction
+  // over the valued facts as the whole. Keep it, per group, so the result can say what it omits.
+  const unvalued = metric.op === "count" ? [] : matching.filter((f) => !hasValue(f));
 
-  const groups = new Map<string, { label: string; facts: FactItem[] }>();
+  const groups = new Map<string, { label: string; facts: FactItem[]; omitted: FactItem[] }>();
   for (const f of numeric) {
     const g = groupOf(f, dim);
-    const bucket = groups.get(g.key) ?? { label: g.label, facts: [] };
+    const bucket = groups.get(g.key) ?? { label: g.label, facts: [], omitted: [] };
     bucket.facts.push(f);
+    groups.set(g.key, bucket);
+  }
+  for (const f of unvalued) {
+    const g = groupOf(f, dim);
+    const bucket = groups.get(g.key) ?? { label: g.label, facts: [], omitted: [] };
+    bucket.omitted.push(f);
     groups.set(g.key, bucket);
   }
 
   const out: FactAggregate[] = [];
-  for (const [key, { label, facts: gFacts }] of groups) {
+  for (const [key, { label, facts: gFacts, omitted }] of groups) {
     const values = gFacts.filter(hasValue).map((f) => f.value as number);
     const n = gFacts.length;
     let value: number | null;
@@ -305,7 +315,13 @@ function aggregateReduce(facts: FactItem[], metric: FactMetric, dim: GroupDim): 
       // MW) is not summable, so refuse to emit a bogus total (value stays null, unit null).
       const resolved = reduceGroupUnit(gFacts.filter(hasValue));
       unitOut = resolved.unit;
-      if (resolved.mixed) {
+      if (values.length === 0) {
+        // Every matching fact in the group is unquantified: there is nothing to reduce, and a
+        // `0` here would be exactly the fabricated measurement the omission exists to avoid.
+        value = null;
+        unitOut = omitted.find((f) => f.unit)?.unit ?? null;
+        derivation = `no quantified values — ${omitted.length} matching fact(s) carry none`;
+      } else if (resolved.mixed) {
         mixedUnits = resolved.distinct;
         value = null;
         derivation = `not summable — mixed units (${resolved.distinct.join(", ")})`;
@@ -343,18 +359,43 @@ function aggregateReduce(facts: FactItem[], metric: FactMetric, dim: GroupDim): 
       derivation,
       n,
       confidence: weakestConfidence(confs),
-      status: weakestStatus(statuses),
-      caveat: buildCaveat(
-        metric.caveat,
-        statuses.some((s) => STATUS_RANK[s] <= STATUS_RANK.inference),
-        false,
-        mixedUnits,
+      // A group of nothing but unquantified facts asserts nothing measured: `open`, not the
+      // empty-input `inference` default.
+      status: gFacts.length === 0 && omitted.length > 0 ? "open" : weakestStatus(statuses),
+      caveat: joinCaveat(
+        buildCaveat(
+          metric.caveat,
+          statuses.some((s) => STATUS_RANK[s] <= STATUS_RANK.inference),
+          false,
+          mixedUnits,
+        ),
+        omissionNote(omitted, metric.op),
       ),
       evidence_ids: gFacts.map(factKey),
     });
   }
   out.sort((a, b) => a.group.localeCompare(b.group));
   return out;
+}
+
+/** Name the matching facts a sum / mean could not include — `null` when there are none. A sum
+ *  over a group with omissions is a floor over the quantified facts, never the group's total. */
+function omissionNote(omitted: FactItem[], op: FactMetric["op"]): string | null {
+  if (omitted.length === 0) return null;
+  const names = omitted.map((f) => f.subject_label || f.subject);
+  const shown =
+    names.length > MAX_DERIVATION_TERMS
+      ? `${names.slice(0, MAX_DERIVATION_TERMS).join("; ")}; … (${names.length} in all)`
+      : names.join("; ");
+  const what =
+    op === "sum"
+      ? "the sum is a floor over the quantified facts, not the total"
+      : `the ${op} covers only the quantified facts`;
+  return `${omitted.length} matching fact(s) carry no value (status open — e.g. withheld from disclosure) and are not included, so ${what}: ${shown}.`;
+}
+
+function joinCaveat(a: string | null, b: string | null): string | null {
+  return a && b ? `${a} ${b}` : (a ?? b);
 }
 
 /** One subject's product: one value per factor predicate, multiplied; null if any factor is absent. */

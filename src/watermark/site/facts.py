@@ -102,6 +102,16 @@ def _fact(
 # assembled. Absent/empty feeds are skipped by the caller, so a projector may assume a present payload.
 
 
+# The figures BLS withholds on a disclosure-suppressed QCEW sector, with their units — projected as
+# explicit unquantified facts so aggregation can count what it did not cover (see below).
+_QCEW_WITHHELD_FACTS: tuple[tuple[str, str], ...] = (
+    ("annual_avg_employment", "jobs"),
+    ("avg_annual_pay", "USD/year"),
+    ("avg_weekly_wage", "USD/week"),
+    ("location_quotient", "ratio"),
+)
+
+
 def _project_economics_baseline(feed: Mapping[str, Any], site: str) -> list[FactItem]:
     """County-level QCEW/ACS totals + per-NAICS-sector employment (subject = county / sector)."""
     facts: list[FactItem] = []
@@ -134,9 +144,36 @@ def _project_economics_baseline(feed: Mapping[str, Any], site: str) -> list[Fact
                 feed="economics-baseline",
             )
         )
+    year = latest.get("year")
     for sector in latest.get("sectors") or []:
         naics = str(sector.get("naics") or "")
         label = str(sector.get("sector_name") or naics)
+        if sector.get("suppressed"):
+            # BLS withheld this sector's employment, pay and LQ (QCEW disclosure_code N). Each
+            # withheld figure is projected as an explicit ``value: None`` fact (status ``open``)
+            # rather than dropped, so an aggregate over the predicate can say how many slices it
+            # did NOT cover instead of presenting a disclosed-only floor as the whole.
+            for pred, unit in _QCEW_WITHHELD_FACTS:
+                facts.append(
+                    _fact(
+                        subject=f"sector:{fips}:{naics}",
+                        subject_label=f"{label} ({area})",
+                        subject_kind="sector",
+                        predicate=pred,
+                        pv={
+                            "value": None,
+                            "unit": unit,
+                            "source": "connector",
+                            "citation": (
+                                f"BLS QCEW {year} annual averages, area {fips} — "
+                                "not disclosed (disclosure_code N)"
+                            ),
+                            "confidence": "high",
+                            "asof": str(year) if year is not None else None,
+                        },
+                        feed="economics-baseline",
+                    )
+                )
         for pred in (
             "annual_avg_employment",
             "establishments",

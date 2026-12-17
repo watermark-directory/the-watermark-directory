@@ -117,10 +117,13 @@ def test_screen_is_one_dimension_honestly_sparse(net: BasinNetwork) -> None:
 
 
 def test_economy_shape_is_universal(net: BasinNetwork) -> None:
-    # Every node is a manufacturing-concentrated, information-sector-absent county.
+    # Every node is a manufacturing-concentrated, information-sector-absent county. Where BLS
+    # disclosure-suppressed the Information sector (Lima's 2024 QCEW does) there is no LQ to
+    # compare — absent, never a fabricated 0.0 — so the bound holds only where one is published.
     for n in net.nodes:
         assert n.economy.manufacturing_lq is not None and n.economy.manufacturing_lq > 1.0, n.slug
-        assert n.economy.information_lq is not None and n.economy.information_lq < 1.0, n.slug
+        info = n.economy.information_lq
+        assert info is None or info < 1.0, n.slug
         assert n.economy.population and n.economy.population > 0, n.slug
 
 

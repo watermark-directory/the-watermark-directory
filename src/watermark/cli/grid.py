@@ -242,7 +242,11 @@ def economics(
         table.add_row(
             s.naics,
             s.sector_name[:38],
-            f"{s.annual_avg_employment.value:,.0f}",
+            (
+                f"{s.annual_avg_employment.value:,.0f}"
+                if s.annual_avg_employment is not None
+                else "[dim]not disclosed[/]"
+            ),
             estabs,
             pay,
             (f"{lq:.2f}{tag}" if lq is not None else "—"),

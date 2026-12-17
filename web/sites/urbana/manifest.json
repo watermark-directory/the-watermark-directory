@@ -1,10 +1,10 @@
 {
   "site": "urbana",
   "bundle_version": "1.0.0",
-  "contract_version": "2.9.0",
-  "generated_at": "2026-12-16T21:14:38+00:00",
-  "feed_count": 34,
-  "row_total": 498,
+  "contract_version": "2.10.0",
+  "generated_at": "2026-12-17T20:20:25+00:00",
+  "feed_count": 35,
+  "row_total": 551,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -160,6 +160,14 @@
       "count": 1
     },
     {
+      "name": "energy-burden",
+      "path": "feeds/energy-burden.json",
+      "media_type": "application/json",
+      "schema": "schemas/energy-burden.schema.json",
+      "kind": "object",
+      "count": 1
+    },
+    {
       "name": "facility",
       "path": "feeds/facility.json",
       "media_type": "application/json",
@@ -245,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 91
+      "count": 143
     },
     {
       "name": "open-questions",

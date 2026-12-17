@@ -211,11 +211,11 @@
       "stats": [
         {
           "label": "County employment",
-          "value": "18883",
+          "value": "19140",
           "unit": "jobs",
           "evidence": "verified",
           "basis": "grounded",
-          "sub": "Clinton County, Ohio · 2023",
+          "sub": "Clinton County, Ohio · 2024",
           "source": "BLS QCEW",
           "warn": null
         }
