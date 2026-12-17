@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-17T23:00:15.587937+00:00'
+reconciled_at: '2026-12-17T23:18:22.076684+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -361,8 +361,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: af2438b5d343de583451d435076d3b29d3e3127c72c3114618e9e2623d0a04f5
-    size_bytes: 683318
+    sha256: dae9ea73b2bdaeb110630ecbbe7876b32567a9b402429688997392c5304f4fa1
+    size_bytes: 685876
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -652,8 +652,8 @@ entries:
         stale: false
       youngstown:
         exists: true
-        sha256: 091f4f4f419d71aac0d3584e479b3f1ed803243cf2c9c0fe18fb0badf1b45355
-        size_bytes: 14130
+        sha256: 9a0012464957704b29287902cbe266d1af6ab36af8498bae8dbc72813eb19bda
+        size_bytes: 16688
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -960,8 +960,8 @@ entries:
     site_scope: site:xenia
   data-centers-youngstown:
     exists: true
-    sha256: 091f4f4f419d71aac0d3584e479b3f1ed803243cf2c9c0fe18fb0badf1b45355
-    size_bytes: 14130
+    sha256: 9a0012464957704b29287902cbe266d1af6ab36af8498bae8dbc72813eb19bda
+    size_bytes: 16688
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -4528,6 +4528,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:wapakoneta
+  youngstown-glorious-star-sos:
+    exists: true
+    sha256: 2d182917fdc0938e9538a44c5e602cbd3c86c34f48d23f6c2ee5e02c9e6ac584
+    size_bytes: 7582
+    lfs_materialized: true
+    file_count: 4
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:youngstown
   youngstown-valor-logan:
     exists: true
     sha256: 926c526c6a1bbc029b1107249c14a045d86c737c8c6f65ffdda45ddb5ce48a7f

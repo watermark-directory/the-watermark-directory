@@ -4,18 +4,20 @@ Discover-and-pin register for the Youngstown watershed point (**Mahoning** River
 **as of 2026-12-17** (#1292; first opened 2026-11-02). Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
-`[open]` = not found in any public source yet. **Nothing here is in the BOSC corpus yet.** This
-records the public record and the primary instruments to *pull*, cited by URL. Every figure is cited
+`[open]` = not found in any public source yet. Valor's SEC filings and Glorious Star's Ohio SOS
+filings are shelved in the corpus; everything else is cited by URL, with the primary instruments
+still to *pull* listed below. Every figure is cited
 or marked `[open]`. Do not bridge the Lima/Allen County graph onto Mahoning County; there is no
 evidentiary link.
 
 **The finding has moved from a pursuit to a project.** On 2026-11-02 the record showed City leaders
 seeking a data center with no named developer, parcel or instrument. As of 2026-12-17 the record
 holds **Valor Energy Inc.**'s SEC filings on its acquisition of a computing center project at **1911
-Logan Avenue** (§2), shelved under `data/documents/youngstown/sec/`, and the county GIS parcel and
+Logan Avenue** (§2), shelved under `data/documents/youngstown/sec/`; the county GIS parcel and
 zoning record at its electricity service address, 1775 Logan Avenue (§2a,
-`valor-logan-ave.parcels.yaml`). Those are corporate disclosures and county reference data, not a
-local approval. **No City instrument (ordinance, rezoning, permit, CRA/PILOT, moratorium) has been
+`valor-logan-ave.parcels.yaml`); and the target LLC's Ohio Secretary of State filings (§2b,
+`data/documents/sos/youngstown/`). Those are corporate disclosures, a state business register and
+county reference data, not a local approval. **No City instrument (ordinance, rezoning, permit, CRA/PILOT, moratorium) has been
 found.** Youngstown still carries no pinned facility.
 
 ## Disambiguation guardrail — run first, always
@@ -106,10 +108,33 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
 
 ## 2b — Glorious Star, LLC at the Ohio Secretary of State
 
-- The Ohio SOS record (formation date, statutory agent, filings) is `[open]`: **unsearched, not
-  missing**. On 2026-12-17 `businesssearch.ohiosos.gov` answered a script with HTTP 403 and a browser
-  with a Cloudflare "Verify you are human" challenge (the route note is #1951). The equity
-  agreement's blank for the target's "registration No." does not supply it.
+Five filings, downloaded from `businesssearch.ohiosos.gov` on 2026-12-17 in a browser session (a
+script gets HTTP 403; the route note is #1951), shelved with hashes in
+`data/documents/sos/youngstown/filename-map.yaml` and extracted to `data/extracted/sos/youngstown/`.
+Each is `[verified]` as to what it says. Dates are read off each document's SOS certificate.
+
+- **Formation:** Glorious Star, LLC is an Ohio domestic LLC, **registration 4862053**, whose Articles
+  of Organization took effect **2022-05-02** `[verified]` (DOC 202212300322). Organizer **Ke Gao**,
+  signed by DocuSign 2022-04-29; purpose "WHOLE SALE AND BUSINESS MANAGEMENT"; statutory agent
+  Incorporating Services, Ltd., Hilliard `[verified]`. The agent's acceptance block on the same form
+  reads "Statutory agent for GLORIOUS SKY, LLC" with "KE GAO" in its signature box, as filed. The
+  registration number fills the blank the SEC equity agreement left.
+- **2023-10-12:** Glorious Star is one of the entities on Incorporating Services' own bulk change of
+  agent address, to Marion OH `[verified]` (DOC 202328403266). It says nothing else about the LLC.
+- **2025-07-25 amendment:** removes member **Glorious Sky, LLC** (1052 Mahoning Ave NW, Warren OH) and
+  adds member **Hashunion Inc.**, a Texas corporation in Houston; signed by Haibin Zeng, filed
+  through a Houston accounting firm `[verified]` (DOC 202520504058). The attached form names the
+  signer's entity as Hashunion Inc.; the SOS's typed rendering shows Glorious Sky LLC.
+- **2025-09-24:** statutory agent changed to **Registered Agents Inc**, Canton OH `[verified]`
+  (DOC 202526701982).
+- **2025-10-24 amendment (4-hour expedite):** removes Hashunion Inc. and adds Glorious Sky, LLC back
+  as a member; signed **Ke Gao** `[verified]` (DOC 202529704946).
+- **What the filings do not show.** None gives an address on Logan Avenue, and none names Valor
+  Energy. The last member the five filings record is **Glorious Sky, LLC**, while the closing 8-K
+  says Valor bought 100% of Glorious Star from **Ke Gao**, an individual. The filings state no
+  members of Glorious Sky, and no SOS filing after 2025-10-24 was among those downloaded. How the
+  member of record relates to the 8-K's seller is `[open]`; that both carry the name Ke Gao is not
+  evidence that they are the same interest. Glorious Sky, LLC's own SOS record is unpulled `[open]`.
 
 ## 3 — Ark Data Centers, 1343 Belmont Avenue (existing colocation)
 
@@ -148,8 +173,9 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
 
 ## Instruments to pull (priority order)
 
-1. **Valor / 1911 Logan Ave:** the Ohio SOS filings for Glorious Star, LLC (§2b, a browser session
-   past the human check); the auditor property cards and the Recorder's deeds for parcels 628.00,
+1. **Valor / 1911 Logan Ave:** the Ohio SOS filings for Glorious Sky, LLC, the last member of record
+   Glorious Star's filings name, and any Glorious Star filing after 2025-10-24 (§2b, a browser
+   session past the human check); the auditor property cards and the Recorder's deeds for parcels 628.00,
    293.00 and 629.00 (§2a); the land use contract; and any Mahoning County building or City zoning
    permit, by records request. A permit is what would pin a `SiteFacility`; the SEC filings do not.
 2. **Youngstown City Council legislation search** for "data center" and "moratorium", plus the
@@ -172,6 +198,9 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
     (8-K, closing) and its EX-2.1, EX-99.1, EX-99.2
   - <https://www.sec.gov/Archives/edgar/data/1711012/000121390026119867/ea0311209-10q_valor.htm>
     (10-Q, quarter ended 2026-09-30)
+- Ohio Secretary of State filings for Glorious Star, LLC (registration 4862053), five documents
+  shelved with hashes in `data/documents/sos/youngstown/filename-map.yaml` `[verified]` as to each
+  filing (downloaded 2026-12-17 from <https://businesssearch.ohiosos.gov/>)
 - <https://gisapp.mahoningcountyoh.gov/arcgis/rest/services> `[verified]` (Mahoning County GIS public
   parcel, address and zoning layers; queried 2026-12-17; see `valor-logan-ave.parcels.yaml`)
 - <https://boe.co.trumbull.oh.gov/pdfs/Election%20Results%2011032026.pdf> `[verified]` (Trumbull

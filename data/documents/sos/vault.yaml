@@ -1,0 +1,39 @@
+meta:
+  collection: documents/sos
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2026-12-17T23:11:01+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 5
+    bytes: 9821751
+    distinct_addresses: 5
+artifacts:
+- rel: documents/sos/youngstown/202212300322.pdf
+  sha256: 45abca84bba48d2f72c0aa2af7c78dbdfcb03cd97721585d5a936f18485ab4db
+  bytes: 71955
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/sos/youngstown/202328403266.pdf
+  sha256: a6c75bbd99bf1023f24631a7af32ab106a88a62723f5ab5f034bc4c72cfbe809
+  bytes: 4050736
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/sos/youngstown/202520504058.pdf
+  sha256: df8b4a0204530d88d7982576ff6939ed4fbeeddf5b8b1413ad2a89882ec87836
+  bytes: 1831792
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/sos/youngstown/202526701982.pdf
+  sha256: 41ecfc94e021529a695ea776010b182183f8928fd9067698a0774f9e20c5b648
+  bytes: 2203806
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/sos/youngstown/202529704946.pdf
+  sha256: ad30280cbc9a581f97b67d9366773b14a67c320274b16ecec65c95d2107337b9
+  bytes: 1663462
+  media_type: application/pdf
+  redistributable: true
