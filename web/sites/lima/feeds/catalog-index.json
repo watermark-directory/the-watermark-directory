@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "54c3b4ab92ead3314aa7389b4f8866c2fe807f0d7c28976c3090f73504539e0d",
+  "catalog_version": "eb87937ea405fcb1c03f23429f3b37dab036a771520e545aa46c0c1cc9d63f08",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2385,6 +2385,14 @@
       "site": "lima",
       "local_id": "subdivisions-piketon",
       "title": "Pike County Political-Subdivision Meeting-Records Registry (Piketon)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-sandusky",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-sandusky",
+      "title": "Erie County Political-Subdivision Meeting-Records Registry (Sandusky)",
       "feed": "catalog"
     },
     {
