@@ -1,0 +1,121 @@
+# Parcel + zoning record — the Valor Energy "Youngstown Computing Center" (1911 / 1775 Logan Ave).
+#
+# Provenance vocabulary (see docs/investigative-method/ENRICHMENT.md):
+#   [verified]  = stated in a captured primary record (cite file / query)
+#   [reference] = secondary / self-published source, not a controlling record
+#   [inference] = reasoned from verified facts, labelled as such
+#   [open]      = not established by any captured source — do NOT assert
+#
+# WHAT THIS IS — AND IS NOT. The Mahoning County GIS (Auditor / Engineer) public map services,
+# queried 2026-12-17 for the two addresses Valor's SEC filings give: the project at 1911 Logan
+# Avenue, and its electricity service address, 1775 Logan Avenue (EX-10.1 §2.1). It is [verified]
+# for what the county's public layers return. It is NOT the auditor's property card, deed or
+# transfer history, and it does not establish which parcel holds the leased 30,888 sq ft, who the
+# lessor is, or that any parcel below is the project site. GIS attributes are the county's
+# reference data, not a survey or a recorded instrument.
+meta:
+  subject: >-
+    Parcel ownership and zoning at the Logan Avenue addresses in Valor Energy's Glorious Star, LLC
+    acquisition (1911 Logan Ave project; 1775 Logan Ave electricity service address)
+  kind: parcel-zoning-record
+  captured_for: issue 1292 (youngstown register — "pull the Valor 1911 Logan Ave records")
+  read_at: '2026-12-17'
+  method: >-
+    ArcGIS REST attribute and point-in-polygon queries against the public services at
+    https://gisapp.mahoningcountyoh.gov/arcgis/rest/services (no login). Values are copied verbatim
+    from the JSON responses; epoch-millisecond dates are converted to ISO dates (UTC); street names
+    are trimmed of their fixed-width padding. Land-use and school codes are recorded as returned and
+    not decoded.
+  sources:
+    primary:
+      - url: https://gisapp.mahoningcountyoh.gov/arcgis/rest/services/PUBLIC_WEBSITE_SQLDATA/MapServer/0
+        what: PROPERTIES — the county parcel layer with auditor attributes (owner, legal, acres, market values, last sale)
+      - url: https://gisapp.mahoningcountyoh.gov/arcgis/rest/services/PUBLIC_WEBSITE_ADDRESS/MapServer/0
+        what: ADDRESS NUMBER — county address points
+      - url: https://gisapp.mahoningcountyoh.gov/arcgis/rest/services/PUBLIC_WEBSITE_ZONING/MapServer/1
+        what: ZONING DISTRICTS — Youngstown City zoning as carried in the county GIS
+    cross_reference:
+      - data/documents/youngstown/sec/ea030944401ex10-1.htm (§2.1 — the two addresses)
+
+address_search:
+  tag: '[verified]'
+  '1911 Logan Ave':
+    parcel_layer: no parcel carries LOCNUM 1911 on LOGAN
+    address_points: no address point 1911 on LOGAN
+    reading: >-
+      [open] 1911 Logan Avenue is not a situs address in the county's parcel or address-point
+      layers. It is the address Valor's filings, the seller's notice address and the trackers use.
+      Whether it is a building or unit address within a 1775 Logan parcel, an unassigned address, or
+      an error is not established.
+  '1775 Logan Ave':
+    parcel_layer: three parcels carry situs 1775 LOGAN (below)
+    address_points:
+      - {lon: -80.63707159305834, lat: 41.12435627023449, falls_in_parcel: 53-011-0-629.00-0}
+      - {lon: -80.63777301380188, lat: 41.124298965276836, falls_in_parcel: 53-011-0-628.00-0}
+
+parcels:
+  - tag: '[verified]'
+    parcel_id: 53-011-0-628.00-0
+    owner: MIDDLEFIELD INDUSTRIAL COMPLEX INC
+    situs: 1775 LOGAN
+    municipality: Youngstown
+    legal: LOT14942,1667.34X419.42IRR,RPLTPARKER-HANNIFINPL1,
+    acres: 9.808
+    land_use_code: '330'
+    market_land: 98080
+    market_improvements: 445700
+    market_total: 543780
+    last_sale_date: '2013-10-04'
+    last_sale_amount: 415000
+  - tag: '[verified]'
+    parcel_id: 53-011-0-293.00-0
+    owner: MIDDLEFIELD INDUSTRIAL COMPLEX INC
+    situs: 1775 LOGAN
+    municipality: Youngstown
+    legal: LOT14925,123X205,LOGAN,
+    acres: 0.59
+    land_use_code: '456'
+    market_land: 4430
+    market_improvements: 5200
+    market_total: 9630
+    last_sale_date: '2013-10-04'
+    last_sale_amount: 415000
+  - tag: '[verified]'
+    parcel_id: 53-011-0-629.00-0
+    owner: STAR MANUFACTURING LLC
+    situs: 1775 LOGAN
+    municipality: Youngstown
+    legal: LOT14943,177.48X595.44IRR,RPLTOFCITYLOTNO14943INRPLTOFPARKERHAMIL
+    acres: 15.946
+    land_use_code: '330'
+    market_land: 117870
+    market_improvements: 751200
+    market_total: 869070
+    last_sale_date: '2016-12-02'
+    last_sale_amount: 623200
+  - note: >-
+      [inference] The two Middlefield parcels share a sale date and amount, which reads as one
+      multi-parcel conveyance of $415,000, not $830,000. The deed is the instrument that settles it
+      [open]. The legal descriptions place all three on a replat of the former Parker-Hannifin
+      property [verified as to the legal text].
+
+zoning:
+  tag: '[verified]'
+  district: IG
+  description_as_carried: Industrial Green
+  authority: YOUNGSTOWN CITY
+  source_layer_date: '2015-04-15'
+  covers: both 1775 Logan address points
+  reading: >-
+    Matches the City official's statement to WKBN that the land is "already zoned industrial"
+    [reference]. "Industrial Green" is the county layer's label; the district's permitted uses are in
+    the City's zoning code, not read here [open]. The layer is dated 2015, so a later rezoning would
+    not show [open].
+
+what_stays_open:
+  - Which parcel holds the ~30,888 sq ft warehouse Glorious Star leases, and who the lessor is. The
+    filings name no landlord; Middlefield Industrial Complex Inc and Star Manufacturing LLC are the
+    record owners at 1775 Logan, not established counterparties [open].
+  - The lease itself (EX-10.1 says a land use contract runs through 2030-12-31) [open].
+  - The deed and transfer history for each parcel (Mahoning County Recorder) [open].
+  - The auditor's property card (building records, square footage) for each parcel [open].

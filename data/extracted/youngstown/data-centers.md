@@ -10,11 +10,13 @@ or marked `[open]`. Do not bridge the Lima/Allen County graph onto Mahoning Coun
 evidentiary link.
 
 **The finding has moved from a pursuit to a project.** On 2026-11-02 the record showed City leaders
-seeking a data center with no named developer, parcel or instrument. As of 2026-12-17 it holds one
-primary instrument: an SEC Form 8-K in which **Valor Energy Inc.** reports closing on a computing
-center project at **1911 Logan Avenue** (§2). That is a corporate disclosure, not a local approval.
-**No City instrument (ordinance, rezoning, permit, CRA/PILOT, moratorium) has been found.** Youngstown
-still carries no pinned facility.
+seeking a data center with no named developer, parcel or instrument. As of 2026-12-17 the record
+holds **Valor Energy Inc.**'s SEC filings on its acquisition of a computing center project at **1911
+Logan Avenue** (§2), shelved under `data/documents/youngstown/sec/`, and the county GIS parcel and
+zoning record at its electricity service address, 1775 Logan Avenue (§2a,
+`valor-logan-ave.parcels.yaml`). Those are corporate disclosures and county reference data, not a
+local approval. **No City instrument (ordinance, rezoning, permit, CRA/PILOT, moratorium) has been
+found.** Youngstown still carries no pinned facility.
 
 ## Disambiguation guardrail — run first, always
 
@@ -47,15 +49,27 @@ still carries no pinned facility.
 - **Price:** **$3,600,000** cash, $360,000 paid 2026-11-03 and $3,240,000 paid 2026-11-17
   `[verified]` (8-K). The underlying agreement is dated 2026-10-17, entered 2026-10-18, and was
   amended 2026-11-03 `[verified]` (8-K).
+- **Seller:** Ke Gao, who signs as the target's CEO; the transferor's notice address is 1911 Logan
+  Ave `[verified]` (EX-2.1). The closing 8-K states that, other than the transaction, the seller "has no
+  material relationship with the Company or its affiliates, directors or officers" `[verified]`.
+  Valor has a director named Jie Gao (10-Q); a shared surname establishes nothing, and no link is
+  asserted.
 - **What was bought:** Glorious Star holds interests in a computing center project at **1911 Logan
   Avenue, Youngstown, Mahoning County**, including lease and site-use rights to about **30,888 sq ft**
-  of warehouse space and power-related contractual rights `[verified]` (8-K). Valor holds a lease,
-  not the land. The lessor and parcel number are `[open]`.
-- **Power:** an existing **23 kV** utility interconnection with about **18 MVA** of site-level
-  apparent power capacity `[verified]` (8-K). MVA is apparent power, not MW; do not restate it as a
-  MW load. The serving utility is not named in the 8-K `[open]`. The watershed-point centroid is in
-  Ohio Edison's certified territory, which makes Ohio Edison likely but unconfirmed for this parcel
-  `[inference]`.
+  of warehouse space and power-related contractual rights `[verified]` (8-K). The agreement gives
+  the project's **electricity service address as 1775 Logan Avenue** `[verified]` (EX-10.1 §2.1).
+  Valor holds a lease, not the land: the agreement describes a **land use contract valid through
+  2030-12-31**, renewable, with rent prepaid to the landlord through 2026-12-31 `[verified]`
+  (EX-10.1, an unsigned form). The landlord is not named `[open]`. The pro forma books
+  ~$823K of operating-lease right-of-use assets and ~$3.92M of intangibles "related to 18 MW
+  electrical infrastructure and transformer equipment" `[verified]` (EX-99.1).
+- **Power:** an existing **23 kV** utility interconnection with about **18 MVA** (18,000 kVA) of
+  site-level apparent power capacity, **supplied by Ohio Edison** `[verified]` as Valor's disclosure
+  (8-K of 2026-10-22; EX-10.1 §2.2; press release). Valor says it "believes" the connection is
+  "approved and energized" `[reference]`; no Ohio Edison record has been read `[open]`. **The
+  filings contradict themselves on load:** EX-10.1 §2.2 says the 18 MVA "is site apparent-power
+  capacity, not IT load", while its §3.1 and the press release call the site an "18 MW" computing
+  center. Do not restate 18 MVA as an 18 MW load.
 - **Plan:** Valor "intends to pursue conversion" to an AI/HPC data center, "subject to further
   development, required approvals and the availability of financing" `[verified]` (8-K). The
   **$700M** phased investment with a **$200M** first phase is Valor's own announcement
@@ -63,11 +77,39 @@ still carries no pinned facility.
 - **Current use:** reported as bitcoin mining `[reference]`. Not confirmed from a primary record
   `[open]`.
 - **Local posture:** a City official told WKBN the land is already zoned industrial, so the City
-  has no zoning lever `[reference]`. No building, electrical, air or water permit has been located
-  `[open]`.
+  has no zoning lever `[reference]`. The county GIS bears that out for the 1775 Logan address points
+  (§2a). No building, electrical, air or water permit has been located `[open]`: Youngstown has no
+  online permit search. City zoning permits are paper filings with the Zoning Department; building
+  permits are administered by Mahoning County Building Inspection. Either is a records request.
 - **Water:** the Mayor said closed-loop cooling would not draw water `[reference]` (WFMJ); the
   Regional Chamber's president referred to use of City water `[reference]`. Neither is a utility or
   permit record `[open]`.
+
+## 2a — Parcels and zoning at Logan Avenue (county GIS)
+
+Read 2026-12-17 from the Mahoning County GIS public map services; the record, with every query, is
+`data/extracted/youngstown/valor-logan-ave.parcels.yaml`.
+
+- **1911 Logan Ave is not a county situs address.** No parcel and no address point carries it
+  `[verified]`. What it denotes is `[open]`.
+- **1775 Logan Ave** (the electricity service address) is the situs of three parcels on a replat of
+  the former Parker-Hannifin property `[verified]`:
+  - 53-011-0-628.00-0, 9.808 ac, and 53-011-0-293.00-0, 0.59 ac: **Middlefield Industrial Complex
+    Inc**; last sale 2013-10-04, $415,000 on both, read as one conveyance `[inference]`.
+  - 53-011-0-629.00-0, 15.946 ac: **Star Manufacturing LLC**; last sale 2016-12-02, $623,200.
+  - The county's two 1775 Logan address points fall in parcels 629.00 and 628.00 `[verified]`.
+- **Which parcel holds the leased warehouse, and who the lessor is, is `[open]`.** The record owners
+  above are not established counterparties to Glorious Star's land use contract.
+- **Zoning:** both address points lie in a Youngstown City **IG** district, labelled "Industrial
+  Green" in the county layer (layer dated 2015-04-15) `[verified]`. Its permitted uses are in the
+  City zoning code, not read here `[open]`.
+
+## 2b — Glorious Star, LLC at the Ohio Secretary of State
+
+- The Ohio SOS record (formation date, statutory agent, filings) is `[open]`: **unsearched, not
+  missing**. On 2026-12-17 `businesssearch.ohiosos.gov` answered a script with HTTP 403 and a browser
+  with a Cloudflare "Verify you are human" challenge (the route note is #1951). The equity
+  agreement's blank for the target's "registration No." does not supply it.
 
 ## 3 — Ark Data Centers, 1343 Belmont Avenue (existing colocation)
 
@@ -106,20 +148,32 @@ still carries no pinned facility.
 
 ## Instruments to pull (priority order)
 
-1. **Valor / 1911 Logan Ave:** the Mahoning County Auditor parcel and owner record for 1911 Logan
-   Ave; the Ohio SOS filing for Glorious Star, LLC; the lease; any City building or electrical
-   permit. These are what would pin a `SiteFacility`.
+1. **Valor / 1911 Logan Ave:** the Ohio SOS filings for Glorious Star, LLC (§2b, a browser session
+   past the human check); the auditor property cards and the Recorder's deeds for parcels 628.00,
+   293.00 and 629.00 (§2a); the land use contract; and any Mahoning County building or City zoning
+   permit, by records request. A permit is what would pin a `SiteFacility`; the SEC filings do not.
 2. **Youngstown City Council legislation search** for "data center" and "moratorium", plus the
    2026-12-02 meeting minutes or video. This is the positive control the sweep lacked.
 3. **The WFMJ emails**, by R.C. 149.43 request to the City, if the station does not publish them.
-4. **Serving utility for 1911 Logan Ave** (Ohio Edison large-load or interconnection record).
+4. **Ohio Edison's record of the 1775 Logan Ave service** (the interconnection and its capacity),
+   which Valor's filings describe but no utility record yet confirms.
 5. **Hubbard:** the June 2026 moratorium ordinance, the 2024 NDA, and the BOE certification of the
    2026-11-03 result.
 
 ## Sources
 
-- <https://www.sec.gov/Archives/edgar/data/1711012/000121390026122707/ea0313058-8k_valor.htm>
-  `[verified]` (Valor Energy Form 8-K, closing; read 2026-12-17)
+- Valor Energy SEC filings, shelved with hashes in `data/documents/youngstown/sec/filename-map.yaml`
+  `[verified]` as to each filing (read 2026-12-17):
+  - <https://www.sec.gov/Archives/edgar/data/1711012/000121390026111763/ea0309444-8k_valor.htm>
+    (8-K, agreement) and its EX-10.1
+  - <https://www.sec.gov/Archives/edgar/data/1711012/000121390026117528/ea0311302-8k_valor.htm>
+    (8-K, Amendment No. 1) and its EX-10.1
+  - <https://www.sec.gov/Archives/edgar/data/1711012/000121390026122707/ea0313058-8k_valor.htm>
+    (8-K, closing) and its EX-2.1, EX-99.1, EX-99.2
+  - <https://www.sec.gov/Archives/edgar/data/1711012/000121390026119867/ea0311209-10q_valor.htm>
+    (10-Q, quarter ended 2026-09-30)
+- <https://gisapp.mahoningcountyoh.gov/arcgis/rest/services> `[verified]` (Mahoning County GIS public
+  parcel, address and zoning layers; queried 2026-12-17; see `valor-logan-ave.parcels.yaml`)
 - <https://boe.co.trumbull.oh.gov/pdfs/Election%20Results%2011032026.pdf> `[verified]` (Trumbull
   County BOE, 2026-11-03 general election, official results; read 2026-12-17)
 - <https://www.wfmj.com/news/watchdog-report/watchdog-report-email-records-show-youngstown-leaders-have-sought-major-data-center-for-past-year/article_de1c0d7e-977e-43ed-978f-2b3082ff30be.html>
