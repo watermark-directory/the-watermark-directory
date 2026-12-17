@@ -2771,8 +2771,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "6fe52ad1834b16eb8ffe9229541d1c0ed652ca22894b14fb5b89044ee9ebdd3d",
-      "size_bytes": 4687,
+      "sha256": "d96dcd6737db1c7d4b2df0d709bafd3802e2d065d497d07997586f1fc91d2425",
+      "size_bytes": 9540,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -11715,7 +11715,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 27,
+      "sites_present": 28,
       "sites_total": 38
     },
     "citation": {
@@ -11825,7 +11825,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 27,
+      "sites_present": 28,
       "sites_total": 38
     },
     "citation": {
@@ -11945,7 +11945,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 27,
+      "sites_present": 28,
       "sites_total": 38
     },
     "citation": {
@@ -12836,7 +12836,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 27,
+      "sites_present": 28,
       "sites_total": 38
     },
     "citation": {
@@ -12956,7 +12956,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 27,
+      "sites_present": 28,
       "sites_total": 38
     },
     "citation": {
@@ -14728,7 +14728,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 27,
+      "sites_present": 28,
       "sites_total": 38
     },
     "citation": {
@@ -15255,6 +15255,57 @@
     "observed_network": null,
     "citation": {
       "source": "Hand-curated registry, scaffolded empty by `watermark onboard wapakoneta` (2026-10-13). No Auglaize County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site wapakoneta subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "subdivisions-youngstown",
+    "title": "Mahoning County Political-Subdivision Meeting-Records Registry (Youngstown)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard youngstown` (2026-12-17). No Mahoning County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site youngstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:youngstown",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "mahoning-county",
+      "youngstown",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/youngstown/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "f0e85402536796211383a5945c5c5c22d4d1cd4a12501aeee43809771afb484b",
+      "size_bytes": 1217,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard youngstown` (2026-12-17). No Mahoning County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site youngstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
       "source_kind": "reference",
       "page": null,
       "pages": null,

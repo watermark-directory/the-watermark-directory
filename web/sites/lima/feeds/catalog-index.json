@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "15317682e82ebb6a4336c3565ea9ee8c1b5f15cc0d0a266720f21d1903dc5e11",
+  "catalog_version": "54c3b4ab92ead3314aa7389b4f8866c2fe807f0d7c28976c3090f73504539e0d",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2409,6 +2409,14 @@
       "site": "lima",
       "local_id": "subdivisions-wapakoneta",
       "title": "Auglaize County Political-Subdivision Meeting-Records Registry (Wapakoneta)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-youngstown",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-youngstown",
+      "title": "Mahoning County Political-Subdivision Meeting-Records Registry (Youngstown)",
       "feed": "catalog"
     },
     {
