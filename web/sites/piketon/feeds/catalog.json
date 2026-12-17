@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "084f5a577bdfd6bcc645a77a51c1c00059304d3d901f41a438363db77ce6c8bb",
-      "size_bytes": 4910,
+      "sha256": "a356c963be83f0f541825954f39cc88b747db7d578f8a9a963eba4f86b1b0146",
+      "size_bytes": 16185,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "084f5a577bdfd6bcc645a77a51c1c00059304d3d901f41a438363db77ce6c8bb",
-      "size_bytes": 4910,
+      "sha256": "a356c963be83f0f541825954f39cc88b747db7d578f8a9a963eba4f86b1b0146",
+      "size_bytes": 16185,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -1050,11 +1050,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "f0d6fa1c9fcede076687badddd389323d36f5dd9dfcd867f04226841abe0c28b",
+      "size_bytes": 29190,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1853,11 +1853,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "cf394e9cc3d288f370017e42d52ad1c2ee95fc321980f657bc2362530e08b665",
+      "size_bytes": 854,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1909,11 +1909,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "7897fb6e83df4415425f47ff70503cf11139e99c4210510c341328026363c75b",
+      "size_bytes": 2643,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3067,11 +3067,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "eabaa0f3a5a04243b75c1390e27dd47ce2aeae07a0b69b0f4b0ab7ed68097b56",
+      "size_bytes": 22625,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
