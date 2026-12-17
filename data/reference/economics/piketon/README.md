@@ -13,4 +13,4 @@ Per-site onboarding tree for the Piketon watershed point (basin: scioto), scaffo
 
 ## Regenerate
 
-`watermark onboard piketon`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard piketon`  (or the per-connector commands, with the site selected: `watermark --site piketon derive-low-flows`, `watermark --site piketon nasa-power --write`, etc.)

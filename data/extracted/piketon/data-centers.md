@@ -12,7 +12,7 @@ here is fabricated; every figure is cited or marked `[open]`.
 record read was a FAST-41 press release. As of 2026-12-17 the record holds:
 
 - an OPSB certificate case for 1.77 GW of gas generation (26-746-EL-BGN);
-- a DOE lease and a DOE categorical exclusion for a 189-acre federal parcel;
+- a DOE lease and a DOE categorical exclusion for a ~189-acre federal parcel;
 - a PJM-planned 800 MW customer load near Piketon;
 - an AEP 765-kV OPSB docket (26-0426-EL-BTX);
 - the developer's own SEC registration statement, which discloses 17 signed building leases.
@@ -99,7 +99,7 @@ S-1 itself says the project is still pending local approval.
 | ~776 ac | gas generation site | OPSB 26-746-EL-BGN | `[verified]` |
 | ~1,016 ac | private land, data-center complex | Ohio EPA 401 application | `[reference]` |
 | 1,300 ac | FAST-41 dashboard | search snippet only | `[reference]` |
-| 2,700 ac | FAST-41 initiation notice / WYSO | snippet / press | `[reference]` |
+| ~2,700 ac | FAST-41 initiation notice / WYSO | snippet / press | `[reference]` |
 | "several thousand" | whole project | S-1 | `[verified]` (as stated) |
 
 These figures measure different parcels and are not alternatives to choose between. Adding them up
@@ -136,8 +136,13 @@ would double-count wherever the parcels overlap `[inference]`. The total control
     It is almost certainly 2027 `[inference]`. Confirm on the docket.
 - **The 9.2 GW total vs. the 1.77 GW case.** The March announcement put generation at ~9.2 GW of
   gas `[reference]`. Only 1.77 GW is in an OPSB case that has been read.
-- **A "PORTS Energy Center II"** of up to 5 GW, as case 26-1070-EL-BGN, appears only in an advocacy
-  slide deck `[open]`. Check the OPSB docket before relying on it.
+- **A "PORTS Energy Center II"** of up to 5,000 MW, as case **26-1070-EL-BGN**, appears only in an
+  advocacy slide deck `[reference]`. The deck is "PORTS Testimony and Commenting Workshop",
+  published by SaveOhioParks and BEN (Dec. 2026; file name dated 12-8-26). The claim is on slides 9
+  and 25; slide 26 says Center II's hearing is not yet scheduled. Both groups oppose the
+  certificate. **Whether the case exists is `[open]`** until the OPSB docket is read.
+- The same deck gives Center I as 1,700 MW. OPSB's bulletin gives a 1,770 MW maximum; use OPSB's
+  figure.
 - **Air PTI for the gas plants:** none found `[open]`. The S-1 says the air and wastewater permits
   for the gas plants belong to their developer/owner, not SB Energy. SB Energy's own air permits are
   for backup generators only `[verified]` (as stated).
@@ -261,5 +266,8 @@ Piketon 03237020 and Scioto at Higby 03234500.
 - <https://openai.com/index/openai-joins-ports-pike-project> — OpenAI, 2026-08-17 `[reference]`.
 - <https://www.wyso.org/2026-03-20/feds-announce-huge-natural-gas-plant-data-center-project-in-southern-ohio>
   — announcement `[reference]`.
+- <https://docs.google.com/presentation/d/1YeR0zJn4W4ssbTCEp63W1D4BkBZau1tw/htmlpresent> — "PORTS
+  Testimony and Commenting Workshop", SaveOhioParks / BEN, Dec. 2026, slides 9, 25, 26 — advocacy
+  `[reference]`.
 - Herald-Dispatch 2026-11-21; Scioto Post 2026-11-28; Fox19 2026-12-11; WOUB 2026-06-15 — press
   `[reference]`.
