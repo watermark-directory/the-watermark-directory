@@ -173,4 +173,12 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard wapakoneta
 | --- | --- | --- |
 | `reference/subdivisions/wapakoneta/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-youngstown` — Mahoning County Political-Subdivision Meeting-Records Registry (Youngstown)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard youngstown` (2026-12-17). No Mahoning County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site youngstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:youngstown · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/youngstown/subdivisions.yaml` | application/x-yaml | no |
+
 <!-- catalog:end -->

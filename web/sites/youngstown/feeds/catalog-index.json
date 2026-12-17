@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "9a51bde3091ca9930fef6ba18d97c9b0c175e7772a8403a5cea0506ffd4e344b",
+  "catalog_version": "2aa39b156bffdb1b6b9a5b740d9cde68342a6559e47df0a880421aefe0dc560e",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1036,6 +1036,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:youngstown:subdivisions-youngstown",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "subdivisions-youngstown",
+      "title": "Mahoning County Political-Subdivision Meeting-Records Registry (Youngstown)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:youngstown:thermal",
       "kind": "dataset",
       "site": "youngstown",
@@ -1097,6 +1105,22 @@
       "site": "youngstown",
       "local_id": "GENERAL DYNAMICS LAND SYSTEMS",
       "title": "General Dynamics Land Systems Inc.",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:MARATHON PETROLEUM",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "MARATHON PETROLEUM",
+      "title": "MARATHON PETROLEUM CORPORATION",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:MPLX TERMINALS LLC YOUNGSTOWN OH TERMINAL",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "MPLX TERMINALS LLC YOUNGSTOWN OH TERMINAL",
+      "title": "MPLX TERMINALS LLC - YOUNGSTOWN OH TERMINAL",
       "feed": "entities"
     }
   ]
