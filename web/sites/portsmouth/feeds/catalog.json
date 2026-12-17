@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "8d7a76961abfbe7e0c588da6a7908c97d1cee852a8da2aaf4743c213b46a7651",
-      "size_bytes": 7010,
+      "sha256": "7c8547927e908bb88e01969d60d44ef54ed78695a61ae07cb4498d3de6248e8f",
+      "size_bytes": 13258,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "8d7a76961abfbe7e0c588da6a7908c97d1cee852a8da2aaf4743c213b46a7651",
-      "size_bytes": 7010,
+      "sha256": "7c8547927e908bb88e01969d60d44ef54ed78695a61ae07cb4498d3de6248e8f",
+      "size_bytes": 13258,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -1148,11 +1148,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "aa0c1734e13225c4bead6663e6c09027c468d3098a87dca062b7059390e12367",
+      "size_bytes": 33252,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1255,11 +1255,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3",
+      "size_bytes": 5381,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1369,11 +1369,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "c6cff32d3d3c5c2da75e40acb10586d7f60590f34d05dec2f17280f35c461484",
+      "size_bytes": 3627,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1951,11 +1951,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "ae768294b4feb0fac2bc4f9f3d72e2638ea72203821b795ab37deef7d155130d",
+      "size_bytes": 842,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -2007,11 +2007,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "cad8616565890248fa641390511c50af8547cd951f4d21f3c5bdc1670f25db4c",
+      "size_bytes": 2663,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3165,11 +3165,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "e26bad97ce0ad767cab5fa05db45a43ecd6a2cee8e9615e3af6bed34da11c039",
+      "size_bytes": 43454,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3182,6 +3182,57 @@
       "confidence": "medium",
       "note": "watermark rsei",
       "verified": true
+    }
+  },
+  {
+    "id": "subdivisions-portsmouth",
+    "title": "Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:portsmouth",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "scioto-county",
+      "portsmouth",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/portsmouth/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "5ff0d580d0edb381a46fc5d4a0ab1adcc3bfa093fd28e4c302960f5018c43721",
+      "size_bytes": 1256,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {

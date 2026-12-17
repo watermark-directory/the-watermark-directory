@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "15317682e82ebb6a4336c3565ea9ee8c1b5f15cc0d0a266720f21d1903dc5e11",
+  "catalog_version": "e9ab160263acda1f7803f1134c944fa95e1573e6517f72ac8b4bc41ac873487c",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2385,6 +2385,14 @@
       "site": "lima",
       "local_id": "subdivisions-piketon",
       "title": "Pike County Political-Subdivision Meeting-Records Registry (Piketon)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-portsmouth",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-portsmouth",
+      "title": "Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)",
       "feed": "catalog"
     },
     {
