@@ -19,7 +19,10 @@ costs, plus the stylized facility→price-pressure sensitivity. Defers to the ro
 - **`baseline.py` → `EconomicBaseline`.** QCEW across two trend years (default 2018/2023) folded
   with an optional ACS5 population series → the newest year's full sector mix (`latest`), the
   employment `trend`, `population` (omitted, not faked, when no Census key/fixture), and a
-  provenance `note`. LQ ≥ 1.2 marks an export-oriented sector. Persisted per-site to
+  provenance `note`. LQ ≥ 1.2 marks an export-oriented sector. A QCEW **disclosure-suppressed**
+  row (`disclosure_code = N`, BLS writes placeholder `0`s) is `suppressed: true` with
+  establishments only — the model refuses a suppressed slice carrying employment / pay / LQ and
+  a disclosed slice without employment, so a withheld cell can never serialize as "0 jobs". Persisted per-site to
   `baseline_relpath` (`data/reference/economics/<slug>/baseline.yaml`; Lima's is the un-slugged
   legacy path).
 - **`energy.py` → `ConsumerEnergyCosts` + `FacilityDemandPressure`.** Consumer costs are
