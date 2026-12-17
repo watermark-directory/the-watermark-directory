@@ -13,4 +13,4 @@ Per-site onboarding tree for the Fort Wayne watershed point (basin: maumee), sca
 
 ## Regenerate
 
-`watermark onboard fort-wayne`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard fort-wayne`  (or the per-connector commands, with the site selected: `watermark --site fort-wayne derive-low-flows`, `watermark --site fort-wayne nasa-power --write`, etc.)

@@ -13,4 +13,4 @@ Per-site onboarding tree for the Defiance watershed point (basin: maumee), scaff
 
 ## Regenerate
 
-`watermark onboard defiance`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard defiance`  (or the per-connector commands, with the site selected: `watermark --site defiance derive-low-flows`, `watermark --site defiance nasa-power --write`, etc.)

@@ -13,4 +13,4 @@ Per-site onboarding tree for the Ottawa watershed point (basin: maumee), scaffol
 
 ## Regenerate
 
-`watermark onboard ottawa`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard ottawa`  (or the per-connector commands, with the site selected: `watermark --site ottawa derive-low-flows`, `watermark --site ottawa nasa-power --write`, etc.)

@@ -13,4 +13,4 @@ Per-site onboarding tree for the West Union · Adams Co watershed point (basin: 
 
 ## Regenerate
 
-`bosc onboard west-union`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard west-union`  (or the per-connector commands, with the site selected: `watermark --site west-union derive-low-flows`, `watermark --site west-union nasa-power --write`, etc.)

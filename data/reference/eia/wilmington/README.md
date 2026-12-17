@@ -18,4 +18,4 @@ Per-site onboarding tree for the Wilmington watershed point (basin: little-miami
 
 ## Regenerate
 
-`watermark onboard wilmington`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.). The `demand-pressure.yaml` is written by `watermark --site wilmington eia --write` (facility-gated — it needs `SiteProfile.facility`).
+`watermark onboard wilmington`  (or the per-connector commands, with the site selected: `watermark --site wilmington derive-low-flows`, `watermark --site wilmington nasa-power --write`, etc.). The `demand-pressure.yaml` is written by `watermark --site wilmington eia --write` (facility-gated — it needs `SiteProfile.facility`).

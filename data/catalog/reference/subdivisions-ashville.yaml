@@ -3,12 +3,13 @@ title: Pickaway County Political-Subdivision Meeting-Records Registry (Ashville)
 scope: reference
 status: needs-review
 producer:
-  kind: connector
-  command: --site ashville subdivisions discover
-  connector_ref: watermark.civic.registry
+  kind: manual
   source: >-
-    Scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is
-    committed yet, so no body is enumerated and no discovery sweep has run.
+    Hand-curated registry, scaffolded empty by `watermark onboard ashville` (2026-11-17). No
+    Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep
+    has run. When one lands, publishing blocks come from a read-only discovery pass
+    (`watermark --site ashville subdivisions discover`) folded in by hand — discovery never
+    rewrites this file, so it is not a regenerator.
 license: Public records (local government open data)
 access_tier: public
 # A peer registry, slug-scoped like subdivisions-findlay / subdivisions-sidney and deliberately

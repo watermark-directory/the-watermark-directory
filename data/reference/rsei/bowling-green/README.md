@@ -13,4 +13,4 @@ Per-site onboarding tree for the Bowling Green · Middleton Twp watershed point 
 
 ## Regenerate
 
-`watermark onboard bowling-green`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard bowling-green`  (or the per-connector commands, with the site selected: `watermark --site bowling-green derive-low-flows`, `watermark --site bowling-green nasa-power --write`, etc.)

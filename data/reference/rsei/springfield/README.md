@@ -13,4 +13,4 @@ Per-site onboarding tree for the Springfield watershed point (basin: great-miami
 
 ## Regenerate
 
-`watermark onboard springfield`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard springfield`  (or the per-connector commands, with the site selected: `watermark --site springfield derive-low-flows`, `watermark --site springfield nasa-power --write`, etc.)

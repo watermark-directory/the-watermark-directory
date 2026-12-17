@@ -13,4 +13,4 @@ Per-site onboarding tree for the Findlay watershed point (basin: maumee), scaffo
 
 ## Regenerate
 
-`watermark onboard findlay`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard findlay`  (or the per-connector commands, with the site selected: `watermark --site findlay derive-low-flows`, `watermark --site findlay nasa-power --write`, etc.)

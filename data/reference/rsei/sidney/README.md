@@ -13,4 +13,4 @@ Per-site onboarding tree for the Sidney watershed point (basin: great-miami), sc
 
 ## Regenerate
 
-`watermark onboard sidney`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard sidney`  (or the per-connector commands, with the site selected: `watermark --site sidney derive-low-flows`, `watermark --site sidney nasa-power --write`, etc.)

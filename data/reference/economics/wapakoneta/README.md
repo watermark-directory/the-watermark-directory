@@ -13,4 +13,4 @@ Per-site onboarding tree for the Wapakoneta watershed point (basin: maumee), sca
 
 ## Regenerate
 
-`watermark onboard wapakoneta`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard wapakoneta`  (or the per-connector commands, with the site selected: `watermark --site wapakoneta derive-low-flows`, `watermark --site wapakoneta nasa-power --write`, etc.)

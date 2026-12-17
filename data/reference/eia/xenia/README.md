@@ -13,4 +13,4 @@ Per-site onboarding tree for the Xenia watershed point (basin: little-miami), sc
 
 ## Regenerate
 
-`watermark onboard xenia`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard xenia`  (or the per-connector commands, with the site selected: `watermark --site xenia derive-low-flows`, `watermark --site xenia nasa-power --write`, etc.)
