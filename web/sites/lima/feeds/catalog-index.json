@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "86ed295639c401862ec2490f7bbce0415bf7e2d4a040e472c758b8e351135211",
+  "catalog_version": "15317682e82ebb6a4336c3565ea9ee8c1b5f15cc0d0a266720f21d1903dc5e11",
   "contract_version": "2.9.0",
   "atoms": [
     {
@@ -2233,6 +2233,14 @@
       "site": "lima",
       "local_id": "perry-township-meetings",
       "title": "Perry Township Trustee Meeting Records",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:piketon-grid",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "piketon-grid",
+      "title": "Piketon — Grid Posture (OPSB 26-0746-EL-BGN PORTS Energy Center docket and its 26-1070-EL-BGN sibling)",
       "feed": "catalog"
     },
     {
