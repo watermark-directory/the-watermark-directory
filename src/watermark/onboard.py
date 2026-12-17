@@ -99,6 +99,44 @@ def _readme_body(place: str, slug: str, basin: str, purpose: str, source: str) -
     )
 
 
+def _extracted_readme_body(place: str, slug: str, basin: str) -> str:
+    """House-style README for the scaffolded per-site ``extracted/<slug>/`` tree.
+
+    Unlike the connector-output READMEs (``_readme_body``), this tree holds **reviewed
+    extractions** and hand-maintained registers (the ``data-centers.md`` sweep register); the one
+    file ``onboard`` writes here is ``ONBOARDING.md``, once, and never over a reviewer's check
+    marks. Pointing a maintainer at
+    ``watermark onboard`` to "regenerate" them would leave every one unchanged, so this documents
+    the review-and-update contract instead.
+    """
+    return (
+        f"# {place} ({slug}) — extractions\n\n"
+        f"Per-site extraction tree for the {place} watershed point (basin: {basin}), scaffolded "
+        f"empty by `watermark onboard {slug}` (#326). It holds **reviewed** artifacts, not "
+        "connector outputs: the data-center activity register (`data-centers.md`), the onboarding "
+        "review gate (`ONBOARDING.md`, written once by `onboard` and then checked off by hand), and "
+        "structured extractions from this site's source "
+        "documents as they land. Nothing here is fabricated; every figure is cited to its source "
+        "or marked `[open]`.\n\n"
+        "## Source\n\n"
+        "- `data-centers.md` — a hand-maintained register from the data-center-sweep method: "
+        "public records and press, cited by URL and tagged `[verified]`/`[reference]`/"
+        "`[inference]`/`[open]` under the evidentiary discipline.\n"
+        f"- Structured extractions — the ingest→extract corpus pipeline over source documents "
+        f"filed under `data/documents/**/{slug}/`, mirroring their collection.\n\n"
+        "## Known gaps & caveats\n\n"
+        "- **Review every value against its cited source before promotion** (`data/sites.yaml` "
+        "`status`/`selectable`, then `watermark sites sync`; parity-gated).\n"
+        "- Press and tracker items are leads (`[reference]`), never findings, until the "
+        "instrument itself is read.\n\n"
+        "## Update\n\n"
+        "Not regenerable by `onboard`. Edit the register by hand when a new record is read: "
+        "re-check each entry against its source, move the status date, and keep the tags honest. "
+        "Extractions are re-run from their source documents with `watermark extract` and reviewed "
+        "like any extraction.\n"
+    )
+
+
 def _civic_registry_stub(prof: SiteProfile) -> str:
     """An empty, load-clean subdivisions-registry stub for a newly onboarded site (#1524).
 
@@ -222,9 +260,12 @@ def scaffold_dirs(settings: Settings, *, dry_run: bool = False) -> tuple[list[st
         readme = path / "README.md"
         if not readme.is_file():
             if not dry_run:
-                readme.write_text(
-                    _readme_body(prof.place, slug, prof.basin, purpose, source), encoding="utf-8"
+                body = (
+                    _extracted_readme_body(prof.place, slug, prof.basin)
+                    if path == settings.data_dir / "extracted" / slug
+                    else _readme_body(prof.place, slug, prof.basin, purpose, source)
                 )
+                readme.write_text(body, encoding="utf-8")
             written.append(str(readme.relative_to(settings.data_dir)))
     return dirs, written
 

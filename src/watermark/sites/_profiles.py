@@ -3925,7 +3925,7 @@ _SANDUSKY = SiteProfile(
     rsei_fips="39043",  # [verified] Erie County, OH
     econ_fips="39043",
     eia861_utility_number=13998,  # [inference] Ohio Edison Co (FirstEnergy, PJM ATSI) — City of Sandusky aggregation points to Ohio Edison; Toledo Edison #18997 is the alternative; parcel-specific confirmation [open]
-    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#13998), so pin the BA (Ohio Edison = PJM ATSI) — B2/#1639
+    ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) — B2/#1639
     rto_name="PJM Interconnection",
     parcels_url=(  # [reference] OGRIP Ohio statewide parcels public view, scoped to County='Erie'
         "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/"
@@ -4234,7 +4234,7 @@ _MANSFIELD = SiteProfile(
     rsei_fips="39139",  # [verified] Richland County, OH
     econ_fips="39139",
     eia861_utility_number=13998,  # [verified] Ohio Edison Co — EIA-861 2024 Service_Territory file
-    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#13998), so pin the BA (Ohio Edison = PJM ATSI) — B2/#1639
+    ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) — B2/#1639
     rto_name="PJM Interconnection",
     # confirms Ohio Edison serves Richland County (Ohio Power Co/AEP #14006 also serves rural
     # Richland Co territory; City of Shelby is a separate Richland-County municipal utility, #17043
@@ -4952,7 +4952,7 @@ _YOUNGSTOWN = SiteProfile(
     econ_fips="39099",
     eia861_utility_number=13998,  # [verified] Ohio Edison Co, EIA-861 2024 Sales_Ult_Cust (Investor Owned, BA Code PJM)
     eia_state="OH",
-    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#13998), so pin the BA (Ohio Edison = PJM ATSI) —
+    ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) —
     # [verified] EIA-861 2024 Sales_Ult_Cust BA Code PJM
     rto_name="PJM Interconnection",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
@@ -5324,7 +5324,7 @@ _SHALERSVILLE = SiteProfile(
     econ_fips="39133",
     eia861_utility_number=13998,  # [verified] Ohio Edison Co, EIA-861 2024 Sales_Ult_Cust (Investor Owned, BA Code PJM)
     eia_state="OH",
-    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#13998), so pin the BA (Ohio Edison = PJM ATSI) —
+    ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) —
     # [verified] EIA-861 2024 Sales_Ult_Cust BA Code PJM
     rto_name="PJM Interconnection",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint

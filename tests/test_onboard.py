@@ -68,6 +68,21 @@ def test_scaffold_creates_per_site_dirs_with_readmes(tmp_path, monkeypatch) -> N
     assert len(written) == len(dirs)
 
 
+def test_extracted_readme_documents_review_not_regeneration(tmp_path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    # The extracted tree holds reviewed registers + extractions that `onboard` never writes, so
+    # its README must not send a maintainer to `onboard` to "regenerate" them (#2252).
+    _fw(monkeypatch)
+    scaffold_dirs(_settings(tmp_path))
+    text = (tmp_path / "extracted" / "fw" / "README.md").read_text(encoding="utf-8")
+    assert "regenerate, don't hand-edit" not in text
+    assert "## Regenerate" not in text
+    assert "Not regenerable by `onboard`" in text
+    assert "data/sites.yaml" in text
+    # The connector-output trees keep the regenerate contract.
+    hydro = (tmp_path / "reference" / "hydrology" / "fw" / "README.md").read_text(encoding="utf-8")
+    assert "## Regenerate" in hydro
+
+
 def test_scaffold_is_idempotent(tmp_path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
     _fw(monkeypatch)
     settings = _settings(tmp_path)

@@ -80,8 +80,11 @@ still carries no pinned facility.
 - After the Valor announcement, WFMJ reported Council weighing a moratorium; Ward 1 Councilman
   Julius Oliver supports one and Ward 4 Councilman Mike Ray called it "a priority" `[reference]`
   (WFMJ, 2026-11-17).
-- A community town hall on data centers was held 2026-12-03 at the McGuffey Centre `[reference]`
-  (WKBN). Public commenters urged a pause at Council's 2026-12-02 meeting `[reference]`.
+- A community town hall on data centers was **scheduled** for 2026-12-03 at the McGuffey Centre
+  `[reference]` (WKBN, a pre-event announcement). That it took place, and what was said, is `[open]`:
+  no post-event report was located.
+- Public comment urging a pause at Council's 2026-12-02 meeting surfaced only in a search summary of
+  a page that could not be read `[open]`. The meeting minutes or video are the instrument to pull.
 - **No moratorium ordinance has been introduced or passed** that we found `[open]`. This is not a
   verified negative; the City's legislative portal was not searched directly.
 
@@ -106,8 +109,8 @@ still carries no pinned facility.
 1. **Valor / 1911 Logan Ave:** the Mahoning County Auditor parcel and owner record for 1911 Logan
    Ave; the Ohio SOS filing for Glorious Star, LLC; the lease; any City building or electrical
    permit. These are what would pin a `SiteFacility`.
-2. **Youngstown City Council legislation search** for "data center" and "moratorium". This is the
-   positive control the sweep lacked.
+2. **Youngstown City Council legislation search** for "data center" and "moratorium", plus the
+   2026-12-02 meeting minutes or video. This is the positive control the sweep lacked.
 3. **The WFMJ emails**, by R.C. 149.43 request to the City, if the station does not publish them.
 4. **Serving utility for 1911 Logan Ave** (Ohio Edison large-load or interconnection record).
 5. **Hubbard:** the June 2026 moratorium ordinance, the 2024 NDA, and the BOE certification of the
