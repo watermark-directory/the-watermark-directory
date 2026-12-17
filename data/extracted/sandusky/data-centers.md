@@ -1,12 +1,25 @@
 # Sandusky / Erie Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Sandusky watershed point (Sandusky Bay → Lake Erie). Status **as
-of 2026-11-02** (#1283). Tags are BOSC evidentiary discipline: `[verified]` = cited
-primary/government source, `[reference]` = secondary source or a party's own self-report (leads
-only, never a finding), `[inference]` = arithmetic or pattern from cited inputs, `[open]` = not
-found in any public source yet. Nothing here is fabricated; every figure is cited or marked
-`[open]`. **No primary instrument has been read; every entry is `[reference]` or `[open]`.** The
-earlier findings live only in issues #1283 and #1374–#1386; this is their first committed file.
+of 2026-12-17** (#1283; first opened 2026-11-02). Tags are BOSC evidentiary discipline:
+`[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
+self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
+`[open]` = not found in any public source yet. **Nothing here is in the BOSC corpus yet**; this
+records the public record and the primary instruments to *pull*. Nothing here is fabricated; every
+figure is cited or marked `[open]`.
+
+**The finding has moved from press to local instruments.** On 2026-11-02 no primary instrument had
+been read. As of 2026-12-17 the record holds:
+
+- the Perkins Township trustees' development agreement (Res. 2023-184) and TIF (Res. 2023-214) with
+  the developer, and the 2025 Tax Incentive Review Council continuation (Res. 2025-37);
+- the Ohio Tax Credit Authority's 75%, 15-year Data Center Tax Exemption (2023-09-25);
+- the township's own written answers that the site is zoned I-2 and is served water by Erie County;
+- FirstEnergy's OPSB filing for a new 345/138 kV substation whose stated purpose is to serve the
+  developer (26-0527-EL-BLN).
+
+**The ~282 MW on-site gas generation carried since #1283 is not attributed to this site by any
+source found.** It is withdrawn to `[open]` (§3).
 
 ## Disambiguation guardrail — run first, always
 
@@ -14,30 +27,139 @@ earlier findings live only in issues #1283 and #1374–#1386; this is their firs
   (Fremont's) are excluded.
 - **Do not attribute Veolia's 350 MW "undisclosed Ohio campus"** to this site; no source places it
   here.
+- **Do not attribute the Wärtsilä 282 MW / fifteen-engine order** to this site; the order names no
+  customer (§3).
 - **Upper Sandusky** (Wyandot County) is a different place; its six-month pause is context only.
 
 ## 1 — Aligned Data Centers NEO-01, Perkins Township
 
-### 1.1 — What the press reported `[reference]`
+### 1.1 — Parties and vehicles
 
-- **129 acres at 2509 Hayes Ave, Perkins Twp** — the former KBI plant, bought for about **$52M**;
-  groundbreaking **May 2024**; four buildings, the first about **96 MW / 200k sq ft** (DCD).
-- **Perkins Twp / Perkins Local Schools economic-development agreement:** 30% of new taxes to the
-  township and schools, 70% to the project, phase 1 (Perkins Schools board notice). Whether this is a
-  TIF, and its instrument number, is `[open]`.
+- **Aligned Data Centers (NEO) Propco, LLC** is the party named in the township's development
+  agreement, at **2509 Hayes Avenue** `[verified]` (Perkins Twp trustees, 2023-11-14, Res.
+  2023-184). The minutes record that "the KBI property has transferred to a new owner." The
+  FirstEnergy filing names the customer "Aligned Data Centers NEO PropCo LLC" `[reference]`.
+- The deed and owner of record at the Erie County Auditor are `[open]`.
+- **Ownership of Aligned:** AIP, MGX and BlackRock's GIP reportedly closed their ~$40B purchase of
+  Aligned from Macquarie funds on about **2026-07-20/21** `[reference]` (company press release and
+  DCD, seen in search results only). This changes the parent, not the Propco.
 
-### 1.2 — Regulatory record
+### 1.2 — What the press reported `[reference]`
 
-- About **282 MW of on-site gas engines** is the figure carried in #1283. No OEPA air PTI and no OPSB
-  filing for it has been found `[open]`.
+- **129 acres**, the former KBI plant, bought for about **$52M**; groundbreaking **May 2024**; four
+  buildings, the first about **96 MW / 200k sq ft** (DCD).
+- First building to finish "this year" (News5 Cleveland, about March 2026); investment above
+  $200M; about 18 jobs by February 2027; cooling described as air plus a closed-loop water-glycol
+  system (company statement).
+- An aggregator (Baxtel) says phase 1 went live in **January 2026**, citing the Sandusky Register,
+  and puts building completion in H2 2027. This conflicts with News5. **Whether any capacity is
+  energized is `[open]`.**
+- **No tenant is named** in any source found `[open]`.
+
+## 2 — Local and state incentives
+
+- **Development agreement:** Res. 2023-184, adopted 2-0 on 2023-11-14 `[verified]`. Aligned pays the
+  township's outside counsel (Ice Miller) fees under it `[verified]` (same minutes). The executed
+  agreement is not in hand `[open]`.
+- **TIF:** Res. 2023-214, "Approve a Tax Increment Finance Agreement with Aligned Data Centers",
+  adopted 3-0 on 2023-12-19 `[verified]`. The administrator described it as a **70-30** agreement
+  (the prior one was 80-20) with **no bonds** issued `[verified]`. Taxes on the new development are
+  deferred; the existing taxes continue `[verified]`.
+- **One-time payment: $475,000** — $300,000 to Perkins Local Schools, $150,000 to the township,
+  $25,000 to EHOVE — "to offset the pilot payments which will not be received until 2025"
+  `[verified]` (2023-12-19 minutes). This **supersedes the ~$325k** carried from press in #1283;
+  the press figure may be the schools' share net of something unstated `[open]`.
+- **TIRC continuation:** Res. 2025-37, adopted 3-0 on 2025-03-25, continues the TIF "per current
+  agreement" `[verified]`.
+- **State:** the Ohio Tax Credit Authority approved a **75%, 15-year Data Center Tax Exemption** for
+  Aligned Data Centers (NEO) Propco, LLC, with 18 jobs and $1.6M new annual payroll `[verified]`
+  (Governor's TCA release, 2023-09-25).
+- The county session of 2025-10-01 cited in #1283 has not been read `[open]`.
+
+## 3 — Generation and transmission
+
+### Gas generation — withdrawn to `[open]`
+
+- #1283 carried **~282 MW of on-site gas engines (15 engines, late 2026/early 2027)** for this site.
+  The figure matches Wärtsilä's 2025-07-15 order for fifteen 18V50SG engines, and the trade press
+  says "The data center developer was not named" `[reference]` (Power Engineering). **No source
+  ties that order to Aligned or to Perkins Township.** It is not this site's until an instrument
+  says so.
+- No Ohio EPA air permit (PTI/PTIO/PBR) for 2509 Hayes Ave and no OPSB generation case for Aligned
+  has been found `[open]`. Ohio EPA eDocument sits behind a CAPTCHA; a draft PTI P0134570 for 132
+  diesel generators names no facility in what was seen and is **not** attached here.
+- **Backup generators:** a resident told the trustees on 2026-05-26 that generators are visible on
+  both sides of the building and "consume a large amount of diesel fuel" `[verified]` as a statement
+  made at the meeting, **not** as a fact about the equipment (Perkins Twp trustees minutes). It
+  points to diesel backup rather than gas prime power `[inference]`.
+
+### Transmission and utility
+
+- **OPSB 26-0527-EL-BLN** — ATSI and **Ohio Edison** propose a new **345/138 kV Sandusky South
+  Substation** (5.9 ac, Perkins Twp) "to provide two 138 kV retail delivery points for a new data
+  center customer, Aligned Data Centers NEO PropCo LLC" `[reference]` (FirstEnergy project page,
+  last modified 2026-04-22). Phase 2 (the 138 kV yard, 9-breaker breaker-and-a-half, four existing
+  138 kV lines reconfigured) is this filing; Phase 3 (345 kV ring bus, an existing 345 kV line
+  connected) is a future OPSB filing. No MW figure or in-service date is given. The Letter of
+  Notification itself is not read `[open]` — PUCO DIS refused automated access.
+- **Serving utility: Ohio Edison** (FirstEnergy, PJM ATSI) `[reference]` by the utility's own filing
+  description, which settles the #1385 Ohio Edison vs Toledo Edison question pending the LoN. The
+  township's 2025-03-25 answers also say Aligned "worked with Ohio Edison on supply updates"
+  `[verified]` as the township's statement.
+
+## 4 — Water and land
+
+- **Water supply: Erie County** — "Water supply to this development is supplied by Erie County"
+  `[verified]` as the township's written answer (trustees minutes, 2025-03-25). Volumes and the
+  service agreement are `[open]`.
+- **Zoning: I-2 Heavy Industrial** `[verified]` (same minutes). No rezoning was found.
+- **Wastewater:** Ohio EPA reportedly dropped the statewide data-center general NPDES permit
+  (OHD000001) on about 2026-07-21 and now reviews data-center discharges case by case
+  `[reference]` (ABC6). Any NOI coverage under it is therefore moot. The "NEO01 SITE STORM SEWER"
+  permit carried in #1283 has no public record found `[open]`.
+- **Brownfield (VAP):** a public notice says Aligned Data Centers NEO PropCo LLC submitted a
+  Proposed Interim Remedial Action Plan for the 129-acre site to Ohio EPA's Northwest District
+  (DERR/VAP) on 2026-03-23 `[reference]` (aggregator notice, now 410; seen in search results only).
 
 ## Instruments to pull (priority order)
 
-1. OEPA air PTI (or its absence) for 2509 Hayes Ave.
-2. Perkins Twp / Perkins Local Schools agreement as executed; any TIF resolution.
-3. Erie County Auditor deed for the KBI parcel(s).
+1. OPSB 26-0527-EL-BLN Letter of Notification (load, in-service date, maps) — hand download from
+   PUCO DIS.
+2. Ohio EPA VAP file for 2509 Hayes Ave (the 2026-03-23 interim RAP).
+3. Ohio EPA air permits for the site, or a documented absence (eDocument by facility address).
+4. The executed Perkins Twp development agreement and TIF agreement (Res. 2023-184 / 2023-214).
+5. Erie County Auditor deed for the KBI parcel(s); Erie County water service agreement.
+6. Erie County commissioners, 2025-10-01 session.
 
 ## Sources
 
-- DCD: <https://www.datacenterdynamics.com/en/news/aligned-breaks-ground-on-ohio-data-center-campus/> `[reference]`
+- Perkins Twp trustees, 2023-11-14 (Res. 2023-184):
+  <https://www.perkinstownship.com/wp-content/uploads/2023/12/11-14-23-Regular-Session-Meeting-1.pdf>
+  `[verified]` (sha256 `c2f2704138d9b90541252d67d722032c108452e38ec992c342b54eb472bffbdb`, read 2026-12-17)
+- Perkins Twp trustees, 2023-12-19 (Res. 2023-214):
+  <https://www.perkinstownship.com/wp-content/uploads/2024/02/12-19-23-Regular-Session-Meeting.pdf>
+  `[verified]` (sha256 `3cc7de17ed5c657142acba67b8eb333d999644d17bdc703a1d5c5798beb42dfa`, read 2026-12-17)
+- Perkins Twp trustees, 2025-03-25 (Res. 2025-37; public-forum answers):
+  <https://perkinstownship.com/wp-content/uploads/2025/10/March-25-2025-Regular-Session-Minutes.pdf>
+  `[verified]` (sha256 `787b8008032ce28a27f8f44b0afd1c82c1e016d98c76685f750f72c38743a870`, read 2026-12-17)
+- Perkins Twp trustees, 2026-05-26 (public forum):
+  <https://perkinstownship.com/wp-content/uploads/2026/06/Trustees-Meeting-Minutes-May-26-2026.pdf>
+  `[verified]` (sha256 `43fb94963c300898ff4844b72f38d4ac48547491355adef20896112952f50459`, read 2026-12-17)
+- Ohio Governor, Tax Credit Authority release, 2023-09-25:
+  <https://content.govdelivery.com/accounts/OHIOGOVERNOR/bulletins/371efc3> `[verified]`
+- FirstEnergy, Sandusky South Substation (OPSB 26-0527-EL-BLN):
+  <https://www.firstenergycorp.com/about/transmission_projects/ohio/sandusky-south-substations-and-138-kv-transmission-line-connections.html>
+  `[reference]`
+- Power Engineering on the Wärtsilä order: <https://www.power-eng.com/?p=132064> `[reference]`
+- ABC6 on OHD000001:
+  <https://abc6onyourside.com/news/local/ohio-epa-drops-plan-statewide-data-center-wastewater-permit-shifts-national-pollutant-discharge-elimination-system-environmental-protection-agency-case-by-case>
+  `[reference]`
+- News5 Cleveland:
+  <https://www.news5cleveland.com/news/local-news/one-northeast-ohio-community-is-welcoming-a-massive-data-center-others-are-pushing-back>
+  `[reference]`
+- Baxtel: <https://baxtel.com/data-center/aligned-cleveland-neo-01> `[reference]`
+- DCD, Aligned acquisition closed:
+  <https://www.datacenterdynamics.com/en/news/mgx-aip-and-blackrocks-gip-complete-40bn-acquisition-of-aligned-data-centers/>
+  `[reference]` (search result only)
+- DCD groundbreaking: <https://www.datacenterdynamics.com/en/news/aligned-breaks-ground-on-ohio-data-center-campus/> `[reference]`
 - Perkins Local Schools: <https://www.perkinsschools.org/post-detail/~board/perkins-local-school-district/post/perkins-board-to-host-special-meeting> `[reference]`
