@@ -39,7 +39,7 @@
     "label": "Sandusky · Perkins Twp",
     "scope": "site",
     "links_out": 3,
-    "links_in": 9,
+    "links_in": 10,
     "lines": 14,
     "updated": null
   },
@@ -900,6 +900,17 @@
     "links_in": 1,
     "lines": 11,
     "updated": null
+  },
+  {
+    "id": "record/grid-sandusky-sandusky-south-substation-26-0527",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Sandusky South Substation and 138 kV Transmission Line Connections — OPSB 26-0527-EL-BLN.",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": "2026-12-18"
   },
   {
     "id": "record/oepa-sandusky-2pf00001-npdes",

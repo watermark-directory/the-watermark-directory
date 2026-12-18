@@ -1,0 +1,35 @@
+id: sandusky-grid
+title: Sandusky — Grid Posture (OPSB 26-0527-EL-BLN Sandusky South Substation Letter of Notification)
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    FirstEnergy's applicant-hosted copy of the Letter of Notification filed 2026-04-27 in OPSB Case
+    No. 26-0527-EL-BLN (ATSI and Ohio Edison; 134 PDF pages, sha256 9b4b4bb8...c9bf9), fetched
+    2026-12-18 from the project page on firstenergycorp.com, and the PUCO DIS case record for the same
+    case read in a browser the same day (docket index only; DIS puts each filing behind a reCAPTCHA).
+license: Public record (state siting docket)
+access_tier: public
+site_scope: site:sandusky
+storage:
+- relpath: extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- grid
+- opsb
+- transmission
+- pjm
+- data-center
+- aligned
+- sandusky
+- erie-county
+notes: >-
+  Issue #1385. [verified] as the applicants' statement: Ohio Edison (with ATSI) is the serving
+  utility, about 155 MVA this phase. On-site generation and any tariff or reasonable arrangement
+  stay [open]. The OPSB Staff Report and the Staff data-request responses are listed in
+  data/documents/grid/sandusky/filename-map.yaml as not pulled.

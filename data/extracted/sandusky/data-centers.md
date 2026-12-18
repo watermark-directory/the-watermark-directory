@@ -38,7 +38,7 @@ source found.** It is withdrawn to `[open]` (§3).
 - **Aligned Data Centers (NEO) Propco, LLC** is the party named in the township's development
   agreement, at **2509 Hayes Avenue** `[verified]` (Perkins Twp trustees, 2023-11-14, Res.
   2023-184). The minutes record that "the KBI property has transferred to a new owner." The
-  FirstEnergy filing names the customer "Aligned Data Centers NEO PropCo LLC" `[reference]`.
+  FirstEnergy's OPSB Letter of Notification names the customer "Aligned Data Centers NEO PropCo LLC" and its parcel 32-01325.000 `[verified]`.
 - The deed and owner of record at the Erie County Auditor are `[open]`.
 - **Ownership of Aligned:** AIP, MGX and BlackRock's GIP reportedly closed their ~$40B purchase of
   Aligned from Macquarie funds on about **2026-07-20/21** `[reference]` (company press release and
@@ -95,17 +95,36 @@ source found.** It is withdrawn to `[open]` (§3).
 
 ### Transmission and utility
 
-- **OPSB 26-0527-EL-BLN** — ATSI and **Ohio Edison** propose a new **345/138 kV Sandusky South
-  Substation** (5.9 ac, Perkins Twp) "to provide two 138 kV retail delivery points for a new data
-  center customer, Aligned Data Centers NEO PropCo LLC" `[reference]` (FirstEnergy project page,
-  last modified 2026-04-22). Phase 2 (the 138 kV yard, 9-breaker breaker-and-a-half, four existing
-  138 kV lines reconfigured) is this filing; Phase 3 (345 kV ring bus, an existing 345 kV line
-  connected) is a future OPSB filing. No MW figure or in-service date is given. The Letter of
-  Notification itself is not read `[open]` — PUCO DIS refused automated access.
-- **Serving utility: Ohio Edison** (FirstEnergy, PJM ATSI) `[reference]` by the utility's own filing
-  description, which settles the #1385 Ohio Edison vs Toledo Edison question pending the LoN. The
-  township's 2025-03-25 answers also say Aligned "worked with Ohio Edison on supply updates"
-  `[verified]` as the township's statement.
+- **OPSB 26-0527-EL-BLN** — the Letter of Notification (filed 2026-04-27) is read. ATSI and **Ohio
+  Edison** propose a new **345/138 kV Sandusky South Substation** (5.9 ac, on Aligned parcel
+  32-01325.000, replacing New Departure Substation) "to provide two 138 kV retail delivery points
+  for a new data center customer, Aligned Data Centers NEO PropCo LLC" `[verified]` as the
+  applicants' statement in the filing (LoN pp. 1-2; applicant-hosted copy, `grid/sandusky/`).
+  Ohio Edison will extend two 138 kV feeds to the **customer-owned Perkins Substation**.
+- **Load: "approximately 155 MVA" for this phase** `[verified]` (LoN p. 3). It is **MVA, not MW**;
+  no MW, power factor or IT-load figure is given. A PJM TEAC slide (2024-09-13, Exhibit 4) records a
+  separate **540 MVA** request for the later 345 kV delivery point `[verified]` as that forecast.
+  PJM found no planning-criteria violation from the load and assigned supplemental project s3660.2.
+- **Schedule:** construction "as early as August 1, 2026, … completed by December 31, 2027" (LoN
+  p. 5). The 2024 TEAC slides project Phase 2 in service **2028-05-25** and Phase 3 (345 kV, a
+  future OPSB filing) **2029-11-28**. The two Phase 2 dates differ and no in-service date is stated
+  in the LoN narrative, so the in-service date is `[open]`. Cost $30.1M (Class 4), allocated among
+  ATSI, Ohio Edison and the customer.
+- **On-site generation:** the LoN is silent on it (no generation, behind-the-meter or backup-set
+  language) `[open]`. A transmission-connection filing has no reason to describe a customer's own
+  plant, so the silence neither supports nor refutes self-generation; the ~282 MW gas-engine claim
+  stays `[open]`.
+- **Serving utility: Ohio Edison** (FirstEnergy, PJM ATSI) `[verified]` as the applicants' own
+  filing (a co-applicant building the retail feeds), settling #1385 Ohio Edison vs Toledo Edison.
+  It is not a service agreement or tariff. The township's 2025-03-25 answers also say Aligned
+  "worked with Ohio Edison on supply updates" `[verified]` as the township's statement.
+- **Tariff / reasonable arrangement:** none found. The LoN names none, and a web search
+  (2026-12-18) found only AEP Ohio's data-center tariff (a different utility) `[open]`. DIS was not
+  searched by company name, so this is an absence of results, not a proven negative.
+- **Docket, not yet read:** DIS lists the OPSB Staff Report of Investigation (2026-07-17), Staff
+  data-request responses (2026-06-22, 2026-07-06) and a Construction Start Notification
+  (2026-08-03). DIS's document viewer is reCAPTCHA-gated, so these need a hand download. Structured
+  read: `data/extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml`.
 
 ## 4 — Water and land
 
@@ -127,8 +146,8 @@ source found.** It is withdrawn to `[open]` (§3).
 
 ## Instruments to pull (priority order)
 
-1. OPSB 26-0527-EL-BLN Letter of Notification (load, in-service date, maps) — hand download from
-   PUCO DIS.
+1. OPSB 26-0527-EL-BLN Staff Report (2026-07-17) and the Staff data-request responses — hand
+   download from PUCO DIS (the LoN itself is read, from the applicant's site).
 2. Ohio EPA VAP file for 2509 Hayes Ave (the reported interim RAP; submission date `[open]`).
 3. Ohio EPA air permits for the site, or a documented absence (eDocument by facility address).
 4. The executed Perkins Twp development agreement and TIF agreement (Res. 2023-184 / 2023-214).
@@ -154,6 +173,9 @@ source found.** It is withdrawn to `[open]` (§3).
 - FirstEnergy, Sandusky South Substation (OPSB 26-0527-EL-BLN):
   <https://www.firstenergycorp.com/about/transmission_projects/ohio/sandusky-south-substations-and-138-kv-transmission-line-connections.html>
   `[reference]`
+- ATSI/Ohio Edison, Letter of Notification, OPSB 26-0527-EL-BLN, 2026-04-27:
+  <https://www.firstenergycorp.com/content/dam/corporate/transmission/Ohio/Sandusky-South-SS-and-138kV-Loops-LON-26-0527.pdf>
+  `[verified]` (sha256 `9b4b4bb8015f5e1c12c305595ed88b862222d9a813010738c86509c2c33c9bf9`, read 2026-12-18)
 - Notice Registry, VAP interim RAP notice (HTTP 410 since; search-result text only, no copy kept):
   <https://www.noticeregistry.com/ohio/notice/public-hearing-sandusky-271684> `[reference]`
 - Power Engineering on the Wärtsilä order: <https://www.power-eng.com/?p=132064> `[reference]`
