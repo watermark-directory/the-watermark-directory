@@ -44,6 +44,31 @@
     "federal_obligations": null
   },
   {
+    "key": "npdes:2PD00019",
+    "display": "City of Wapakoneta WRF",
+    "kind": "facility",
+    "classification": "government_local",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "City of Wapakoneta WRF",
+      "City of Wapakoneta Water Reclamation Facility (WRF)"
+    ],
+    "signals": [],
+    "roles": {
+      "facility": 2
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/wapakoneta/2PD00019.fs.npdes.yaml",
+      "oepa/wapakoneta/2PD00019.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "CITY OF WAPAKONETA",
     "display": "City of Wapakoneta",
     "kind": "government",
@@ -57,31 +82,6 @@
     "signals": [],
     "roles": {
       "applicant": 2
-    },
-    "parcels": [],
-    "addresses": [],
-    "sources": [
-      "oepa/wapakoneta/2PD00019.fs.npdes.yaml",
-      "oepa/wapakoneta/2PD00019.npdes.yaml"
-    ],
-    "lei": null,
-    "uei": null,
-    "federal_obligations": null
-  },
-  {
-    "key": "npdes:2PD00019",
-    "display": "City of Wapakoneta WRF",
-    "kind": "government",
-    "classification": "government_local",
-    "relation_class": null,
-    "relation_basis": null,
-    "variants": [
-      "City of Wapakoneta WRF",
-      "City of Wapakoneta Water Reclamation Facility (WRF)"
-    ],
-    "signals": [],
-    "roles": {
-      "facility": 2
     },
     "parcels": [],
     "addresses": [],

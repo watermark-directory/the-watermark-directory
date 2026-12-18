@@ -91,6 +91,30 @@
     "federal_obligations": null
   },
   {
+    "key": "npdes:2GC08872",
+    "display": "QTS Data Center",
+    "kind": "facility",
+    "classification": "facility",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "QTS Data Center"
+    ],
+    "signals": [],
+    "roles": {
+      "facility": 2
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/van-wert/2GC08872.approval.npdes.yaml",
+      "oepa/van-wert/2GC08872.noi.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "npdes:2PD00006",
     "display": "Van Wert WWTP",
     "kind": "facility",
@@ -139,30 +163,6 @@
       "oepa/van-wert/2PD00006.36a58063.npdes.yaml",
       "oepa/van-wert/2PD00006.f8aaad0a.npdes.yaml",
       "oepa/van-wert/2PD00006.fs.npdes.yaml"
-    ],
-    "lei": null,
-    "uei": null,
-    "federal_obligations": null
-  },
-  {
-    "key": "npdes:2GC08872",
-    "display": "QTS Data Center",
-    "kind": "individual",
-    "classification": "individual",
-    "relation_class": null,
-    "relation_basis": null,
-    "variants": [
-      "QTS Data Center"
-    ],
-    "signals": [],
-    "roles": {
-      "facility": 2
-    },
-    "parcels": [],
-    "addresses": [],
-    "sources": [
-      "oepa/van-wert/2GC08872.approval.npdes.yaml",
-      "oepa/van-wert/2GC08872.noi.npdes.yaml"
     ],
     "lei": null,
     "uei": null,

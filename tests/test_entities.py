@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 from watermark.config import Settings
 from watermark.models import (
@@ -690,3 +692,88 @@ def test_person_org_applicant_splits_into_principal_edge() -> None:
     # The person node is an individual, not the conflated corporate "Person, LLC".
     barrera = graph.get("Randy Barrera")
     assert barrera is not None and barrera.kind == "individual"
+
+
+def test_a_permitted_facility_is_a_facility_whatever_it_is_named() -> None:
+    """#1946 — `kind` comes from the permit role, never from sniffing the display name.
+
+    The name only refines `classification`, and only where it names an operator, so the
+    municipal-operator reading survives on the second axis.
+    """
+    corpus = Corpus(
+        permits=[
+            _permit(
+                "oepa/a.npdes.yaml",
+                no="2GC08872",
+                facility="QTS Data Center",
+                applicant="",
+                water="",
+            ),
+            _permit(
+                "oepa/b.npdes.yaml",
+                no="2PD00009",
+                facility="Bowling Green Water Pollution Control",
+                applicant="",
+                water="",
+            ),
+            _permit(
+                "oepa/c.npdes.yaml",
+                no="2PD00008",
+                facility="City of Findlay Water Pollution Control Center",
+                applicant="",
+                water="",
+            ),
+            _permit(
+                "oepa/d.npdes.yaml", no="2PD00006", facility="Van Wert WWTP", applicant="", water=""
+            ),
+            # A water word in a facility's name must not make it a receiving water.
+            _permit(
+                "oepa/e.npdes.yaml",
+                no="1PV00001",
+                facility="Mill Creek Estates",
+                applicant="",
+                water="",
+            ),
+            # No permit number yet (an application): keyed by name, still a facility.
+            _permit("oepa/f.npdes.yaml", no="", facility="Bosc", applicant="", water=""),
+        ]
+    )
+    graph = build_entity_graph(corpus)
+    got = {k: (e.kind, e.classification) for k, e in graph.entities.items()}
+    assert got == {
+        "npdes:2GC08872": ("facility", "facility"),
+        "npdes:2PD00009": ("facility", "facility"),
+        "npdes:2PD00008": ("facility", "government_local"),
+        "npdes:2PD00006": ("facility", "facility"),
+        "npdes:1PV00001": ("facility", "facility"),
+        "BOSC": ("facility", "facility"),
+    }
+
+
+def test_a_facilitys_kind_does_not_depend_on_which_variant_registered_first() -> None:
+    """Defiance read `government` only because its "City of" spelling was extracted first."""
+    variants = ["City of Defiance Water Pollution Control", "Defiance Water Pollution Control WWTP"]
+    for order in (variants, variants[::-1]):
+        corpus = Corpus(
+            permits=[
+                _permit(
+                    f"oepa/{i}.npdes.yaml", no="2PD00013", facility=name, applicant="", water=""
+                )
+                for i, name in enumerate(order)
+            ]
+        )
+        ent = build_entity_graph(corpus).entities["npdes:2PD00013"]
+        assert (ent.kind, ent.classification) == ("facility", "government_local")
+
+
+def test_no_committed_bundle_carries_a_permitted_facility_under_another_kind() -> None:
+    """The #1946 acceptance, over what actually ships: every site's committed entity feed."""
+    feeds = sorted((Path(__file__).parents[1] / "web" / "sites").glob("*/feeds/entities.json"))
+    assert feeds
+    wrong = [
+        f"{feed.parts[-3]}:{e['key']} ({e['kind']})"
+        for feed in feeds
+        for e in json.loads(feed.read_text())
+        if "facility" in (e.get("roles") or {}) and e["kind"] != "facility"
+    ]
+    assert not wrong, wrong
