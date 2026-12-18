@@ -29,10 +29,10 @@ facilities:
   fips: '39171'
   naics: '333911'
   water_releases: true
-  score: 41296439.4
+  score: 41296439.3
   cancer_score: 41278144.0
   noncancer_score: 214968.3
-  hazard: 2931378349170.3
+  hazard: 2931378349170.4
   pounds: 3344254.0
   pounds_by_media:
     offsite: 2735944.9
@@ -259,7 +259,7 @@ facilities:
   water_releases: false
   score: 590188.1
   cancer_score: 589872.6
-  noncancer_score: 794.7
+  noncancer_score: 794.4
   hazard: 40205559116745.9
   pounds: 6429547.6
   pounds_by_media:
@@ -415,8 +415,8 @@ facilities:
   fips: '39171'
   naics: '336370'
   water_releases: false
-  score: 565379.0
-  cancer_score: 565079.1
+  score: 565378.8
+  cancer_score: 565079.0
   noncancer_score: 2263.5
   hazard: 2530708612500.0
   pounds: 671413.0
@@ -521,9 +521,9 @@ facilities:
   fips: '39171'
   naics: '325991'
   water_releases: false
-  score: 406172.2
+  score: 406172.3
   cancer_score: 404957.8
-  noncancer_score: 9172.7
+  noncancer_score: 9172.8
   hazard: 46606205074.9
   pounds: 47253.4
   pounds_by_media:
@@ -719,7 +719,7 @@ facilities:
   water_releases: false
   score: 218255.0
   cancer_score: 217896.8
-  noncancer_score: 2459.7
+  noncancer_score: 2459.8
   hazard: 857545038402.3
   pounds: 521676.7
   pounds_by_media:
@@ -890,9 +890,9 @@ facilities:
   fips: '39171'
   naics: '313210'
   water_releases: false
-  score: 17524.6
+  score: 17524.5
   cancer_score: 13667.0
-  noncancer_score: 17524.6
+  noncancer_score: 17524.5
   hazard: 1980105105.0
   pounds: 189750.0
   pounds_by_media:
@@ -937,10 +937,10 @@ facilities:
   fips: '39171'
   naics: '331492'
   water_releases: true
-  score: 14733.3
-  cancer_score: 3982.8
+  score: 14733.2
+  cancer_score: 3983.0
   noncancer_score: 13043.9
-  hazard: 682157877.8
+  hazard: 682157878.0
   pounds: 1284046.5
   pounds_by_media:
     offsite: 936668.5
@@ -1245,11 +1245,11 @@ facilities:
   fips: '39171'
   naics: '323111'
   water_releases: false
-  score: 9854.6
-  cancer_score: 5849.8
-  noncancer_score: 4491.5
-  hazard: 553149448.9
-  pounds: 3177891.8
+  score: 9854.5
+  cancer_score: 5849.9
+  noncancer_score: 4491.6
+  hazard: 553149449.0
+  pounds: 3177891.9
   pounds_by_media:
     offsite: 1818682.9
     air: 1359209.0
@@ -1515,7 +1515,7 @@ facilities:
   fips: '39171'
   naics: '336211'
   water_releases: false
-  score: 6074.6
+  score: 6074.7
   cancer_score: 4748.4
   noncancer_score: 6032.9
   hazard: 1005621640.0
@@ -1595,11 +1595,11 @@ facilities:
   fips: '39171'
   naics: '332812'
   water_releases: false
-  score: 2480.1
+  score: 2480.0
   cancer_score: 0.0
-  noncancer_score: 2480.1
+  noncancer_score: 2480.0
   hazard: 124391989.6
-  pounds: 701313.8
+  pounds: 701313.9
   pounds_by_media:
     air: 701313.9
   first_year: 2012
@@ -1696,9 +1696,9 @@ facilities:
   fips: '39171'
   naics: '326211'
   water_releases: true
-  score: 1326.6
-  cancer_score: 1282.8
-  noncancer_score: 68.1
+  score: 1326.7
+  cancer_score: 1282.9
+  noncancer_score: 68.0
   hazard: 50929738848.2
   pounds: 921198.9
   pounds_by_media:
@@ -1962,7 +1962,7 @@ facilities:
   fips: '39171'
   naics: '326150'
   water_releases: false
-  score: 1143.0
+  score: 1142.9
   cancer_score: 25.8
   noncancer_score: 1121.3
   hazard: 27520120.0
@@ -2355,9 +2355,9 @@ facilities:
   fips: '39171'
   naics: '332116'
   water_releases: true
-  score: 689.1
-  cancer_score: 578.1
-  noncancer_score: 7.6
+  score: 689.0
+  cancer_score: 578.3
+  noncancer_score: 7.8
   hazard: 2309602268555.9
   pounds: 3956913.0
   pounds_by_media:
@@ -2511,10 +2511,10 @@ facilities:
   fips: '39171'
   naics: '326199'
   water_releases: false
-  score: 559.7
+  score: 559.6
   cancer_score: 171.8
   noncancer_score: 384.5
-  hazard: 29905791.5
+  hazard: 29905791.6
   pounds: 2043647.0
   pounds_by_media:
     air: 1784434.0
@@ -2663,7 +2663,7 @@ facilities:
   fips: '39171'
   naics: '331420'
   water_releases: true
-  score: 391.4
+  score: 391.2
   cancer_score: 154.2
   noncancer_score: 329.6
   hazard: 348388840.4
@@ -2894,10 +2894,10 @@ facilities:
   fips: '39171'
   naics: '333415'
   water_releases: false
-  score: 246.0
+  score: 245.7
   cancer_score: 0.0
-  noncancer_score: 239.8
-  hazard: 412829483.4
+  noncancer_score: 239.9
+  hazard: 412829483.5
   pounds: 612724.0
   pounds_by_media:
     air: 366496.0
@@ -3226,126 +3226,6 @@ facilities:
     cas: 79-94-7
     water_pounds: 0.8
     reporting_years: 2
-- facility_id: 43543DLCRF700RA
-  facility_number: '43493'
-  name: KEY PLASTICS LLC
-  parent_name: KEY PLASTICS LLC
-  federal_facility: false
-  latitude: 41.57972
-  longitude: -84.61644
-  street: 700 RANDOLPH ST
-  city: MONTPELIER
-  state: OH
-  fips: '39171'
-  naics: '336399'
-  water_releases: false
-  score: 100.4
-  cancer_score: 0.0
-  noncancer_score: 99.7
-  hazard: 11817282.8
-  pounds: 1061824.9
-  pounds_by_media:
-    air: 585696.0
-    offsite: 476128.9
-  first_year: 1988
-  last_year: 2002
-  years:
-  - year: 1988
-    score: 11.2
-    cancer_score: 0.0
-    noncancer_score: 11.2
-    hazard: 715149.4
-    pounds: 113199.0
-  - year: 1989
-    score: 28.5
-    cancer_score: 0.0
-    noncancer_score: 28.5
-    hazard: 1872088.7
-    pounds: 133566.0
-  - year: 1990
-    score: 3.7
-    cancer_score: 0.0
-    noncancer_score: 3.7
-    hazard: 242091.3
-    pounds: 46319.0
-  - year: 1991
-    score: 13.7
-    cancer_score: 0.0
-    noncancer_score: 13.7
-    hazard: 1099360.1
-    pounds: 211238.0
-  - year: 1992
-    score: 2.1
-    cancer_score: 0.0
-    noncancer_score: 2.1
-    hazard: 1355882.9
-    pounds: 203212.0
-  - year: 1993
-    score: 5.3
-    cancer_score: 0.0
-    noncancer_score: 4.6
-    hazard: 2805672.0
-    pounds: 246900.0
-  - year: 1994
-    score: 0.2
-    cancer_score: 0.0
-    noncancer_score: 0.2
-    hazard: 195464.7
-    pounds: 69630.0
-  - year: 1996
-    score: 2.6
-    cancer_score: 0.0
-    noncancer_score: 2.6
-    hazard: 163258.9
-    pounds: 19048.0
-  - year: 2002
-    score: 33.1
-    cancer_score: 0.0
-    noncancer_score: 33.1
-    hazard: 3368314.8
-    pounds: 18712.9
-  top_chemicals:
-  - chemical: Certain glycol ethers
-    cas: N230
-    toxicity_category: Non-carcinogen
-    score: 54.0
-    pounds: 26285.9
-  - chemical: Xylene (mixed isomers)
-    cas: 1330-20-7
-    toxicity_category: Non-carcinogen
-    score: 38.2
-    pounds: 125912.0
-  - chemical: Methyl ethyl ketone
-    cas: 78-93-3
-    toxicity_category: Non-carcinogen
-    score: 2.9
-    pounds: 467339.0
-  - chemical: Isopropyl alcohol (Isopropanol) (only persons who manufacture by the strong acid process
-      are subject, no supplier notification)
-    cas: 67-63-0
-    toxicity_category: Non-carcinogen
-    score: 2.6
-    pounds: 27560.0
-  - chemical: Toluene
-    cas: 108-88-3
-    toxicity_category: Non-carcinogen
-    score: 1.5
-    pounds: 224006.0
-  - chemical: n-Butyl alcohol (1-Butanol)
-    cas: 71-36-3
-    toxicity_category: Non-carcinogen
-    score: 0.7
-    pounds: 23000.0
-  - chemical: Methyl isobutyl ketone
-    cas: 108-10-1
-    toxicity_category: Non-carcinogen
-    score: 0.4
-    pounds: 23724.0
-  - chemical: Acetone
-    cas: 67-64-1
-    score: 0.0
-    pounds: 143998.0
-  top_water_chemicals: []
 - facility_id: 43506LLDML222NU
   facility_number: '2355'
   name: ALLIED MOULDED PRODUCTS INC. - PLANT 1
@@ -3358,9 +3238,9 @@ facilities:
   fips: '39171'
   naics: '326199'
   water_releases: false
-  score: 100.2
+  score: 100.5
   cancer_score: 0.0
-  noncancer_score: 100.2
+  noncancer_score: 100.5
   hazard: 108439251.0
   pounds: 1872903.0
   pounds_by_media:
@@ -3592,6 +3472,126 @@ facilities:
     score: 1.3
     pounds: 1055147.0
   top_water_chemicals: []
+- facility_id: 43543DLCRF700RA
+  facility_number: '43493'
+  name: KEY PLASTICS LLC
+  parent_name: KEY PLASTICS LLC
+  federal_facility: false
+  latitude: 41.57972
+  longitude: -84.61644
+  street: 700 RANDOLPH ST
+  city: MONTPELIER
+  state: OH
+  fips: '39171'
+  naics: '336399'
+  water_releases: false
+  score: 100.3
+  cancer_score: 0.0
+  noncancer_score: 99.7
+  hazard: 11817282.8
+  pounds: 1061824.9
+  pounds_by_media:
+    air: 585696.0
+    offsite: 476128.9
+  first_year: 1988
+  last_year: 2002
+  years:
+  - year: 1988
+    score: 11.2
+    cancer_score: 0.0
+    noncancer_score: 11.2
+    hazard: 715149.4
+    pounds: 113199.0
+  - year: 1989
+    score: 28.5
+    cancer_score: 0.0
+    noncancer_score: 28.5
+    hazard: 1872088.7
+    pounds: 133566.0
+  - year: 1990
+    score: 3.7
+    cancer_score: 0.0
+    noncancer_score: 3.7
+    hazard: 242091.3
+    pounds: 46319.0
+  - year: 1991
+    score: 13.7
+    cancer_score: 0.0
+    noncancer_score: 13.7
+    hazard: 1099360.1
+    pounds: 211238.0
+  - year: 1992
+    score: 2.1
+    cancer_score: 0.0
+    noncancer_score: 2.1
+    hazard: 1355882.9
+    pounds: 203212.0
+  - year: 1993
+    score: 5.3
+    cancer_score: 0.0
+    noncancer_score: 4.6
+    hazard: 2805672.0
+    pounds: 246900.0
+  - year: 1994
+    score: 0.2
+    cancer_score: 0.0
+    noncancer_score: 0.2
+    hazard: 195464.7
+    pounds: 69630.0
+  - year: 1996
+    score: 2.6
+    cancer_score: 0.0
+    noncancer_score: 2.6
+    hazard: 163258.9
+    pounds: 19048.0
+  - year: 2002
+    score: 33.1
+    cancer_score: 0.0
+    noncancer_score: 33.1
+    hazard: 3368314.8
+    pounds: 18712.9
+  top_chemicals:
+  - chemical: Certain glycol ethers
+    cas: N230
+    toxicity_category: Non-carcinogen
+    score: 54.0
+    pounds: 26285.9
+  - chemical: Xylene (mixed isomers)
+    cas: 1330-20-7
+    toxicity_category: Non-carcinogen
+    score: 38.2
+    pounds: 125912.0
+  - chemical: Methyl ethyl ketone
+    cas: 78-93-3
+    toxicity_category: Non-carcinogen
+    score: 2.9
+    pounds: 467339.0
+  - chemical: Isopropyl alcohol (Isopropanol) (only persons who manufacture by the strong acid process
+      are subject, no supplier notification)
+    cas: 67-63-0
+    toxicity_category: Non-carcinogen
+    score: 2.6
+    pounds: 27560.0
+  - chemical: Toluene
+    cas: 108-88-3
+    toxicity_category: Non-carcinogen
+    score: 1.5
+    pounds: 224006.0
+  - chemical: n-Butyl alcohol (1-Butanol)
+    cas: 71-36-3
+    toxicity_category: Non-carcinogen
+    score: 0.7
+    pounds: 23000.0
+  - chemical: Methyl isobutyl ketone
+    cas: 108-10-1
+    toxicity_category: Non-carcinogen
+    score: 0.4
+    pounds: 23724.0
+  - chemical: Acetone
+    cas: 67-64-1
+    score: 0.0
+    pounds: 143998.0
+  top_water_chemicals: []
 - facility_id: 43506CMPNN215EA
   facility_number: '10713'
   name: COMPONENT FINISHING CORP
@@ -3604,9 +3604,9 @@ facilities:
   fips: '39171'
   naics: '326199'
   water_releases: false
-  score: 65.8
+  score: 65.7
   cancer_score: 0.0
-  noncancer_score: 65.8
+  noncancer_score: 65.7
   hazard: 2011096.5
   pounds: 311697.0
   pounds_by_media:
@@ -3680,9 +3680,9 @@ facilities:
   fips: '39171'
   naics: '442110'
   water_releases: false
-  score: 24.0
-  cancer_score: 13.3
-  noncancer_score: 12.9
+  score: 23.9
+  cancer_score: 13.2
+  noncancer_score: 12.8
   hazard: 3719015.3
   pounds: 160802.0
   pounds_by_media:
@@ -3768,7 +3768,7 @@ facilities:
   fips: '39171'
   naics: '332510'
   water_releases: false
-  score: 20.3
+  score: 20.2
   cancer_score: 0.0
   noncancer_score: 0.0
   hazard: 8863161000.6
@@ -3829,9 +3829,9 @@ facilities:
   fips: '39171'
   naics: '336214'
   water_releases: false
-  score: 16.7
+  score: 16.6
   cancer_score: 0.0
-  noncancer_score: 16.7
+  noncancer_score: 16.6
   hazard: 995387.1
   pounds: 174628.0
   pounds_by_media:
@@ -4009,9 +4009,9 @@ facilities:
   fips: '39171'
   naics: '332811'
   water_releases: false
-  score: 15.3
+  score: 15.4
   cancer_score: 0.0
-  noncancer_score: 15.3
+  noncancer_score: 15.4
   hazard: 920073.0
   pounds: 131439.0
   pounds_by_media:
@@ -4142,10 +4142,10 @@ facilities:
   fips: '39171'
   naics: '333293'
   water_releases: false
-  score: 4.8
+  score: 4.7
   cancer_score: 0.0
-  noncancer_score: 4.8
-  hazard: 226023.2
+  noncancer_score: 4.7
+  hazard: 226023.1
   pounds: 100552.0
   pounds_by_media:
     air: 99552.0
@@ -4262,11 +4262,11 @@ facilities:
   fips: '39171'
   naics: '327120'
   water_releases: false
-  score: 0.2
+  score: 0.4
   cancer_score: 0.0
-  noncancer_score: 0.2
-  hazard: 17400913350.5
-  pounds: 11975.0
+  noncancer_score: 0.4
+  hazard: 17400913350.6
+  pounds: 11975.2
   pounds_by_media:
     offsite: 11884.6
     air: 88.4

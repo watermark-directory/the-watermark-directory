@@ -5,7 +5,7 @@
     "version": "v2312",
     "county_fips": "39173",
     "facility_count": 54,
-    "scored_facility_count": 47,
+    "scored_facility_count": 49,
     "join": "elements -> release -> submission -> facility (+ chemical, media)",
     "caveats": [
       "Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements` rows. Nothing is estimated by BOSC.",
@@ -33,7 +33,7 @@
       "naics": "321114",
       "sic": null,
       "water_releases": true,
-      "score": 6613841.3,
+      "score": 6613841.2,
       "cancer_score": 6612552.6,
       "noncancer_score": 39240.3,
       "hazard": 168730612500.0,
@@ -141,11 +141,11 @@
       "naics": "334413",
       "sic": null,
       "water_releases": false,
-      "score": 553447.7,
+      "score": 553447.6,
       "cancer_score": 553142.6,
       "noncancer_score": 30555.0,
-      "hazard": 5146809912820.3,
-      "pounds": 3265737.8,
+      "hazard": 5146809912820.2,
+      "pounds": 3265737.6,
       "pounds_by_media": {
         "potw": 1884375.9,
         "offsite": 1364880.0,
@@ -354,9 +354,9 @@
       "naics": "327211",
       "sic": null,
       "water_releases": false,
-      "score": 335555.7,
+      "score": 335555.8,
       "cancer_score": 40056.0,
-      "noncancer_score": 295592.0,
+      "noncancer_score": 295592.1,
       "hazard": 6378216728.0,
       "pounds": 3084730.5,
       "pounds_by_media": {
@@ -711,8 +711,8 @@
       "score": 254209.4,
       "cancer_score": 254042.6,
       "noncancer_score": 14059.8,
-      "hazard": 1073927374075.0,
-      "pounds": 768893.5,
+      "hazard": 1073927374074.8,
+      "pounds": 768893.6,
       "pounds_by_media": {
         "potw": 563495.2,
         "offsite": 192626.6,
@@ -910,9 +910,9 @@
       "naics": "332813",
       "sic": null,
       "water_releases": true,
-      "score": 112849.1,
-      "cancer_score": 109558.1,
-      "noncancer_score": 7885.5,
+      "score": 112849.3,
+      "cancer_score": 109558.3,
+      "noncancer_score": 7885.4,
       "hazard": 2500021571837.7,
       "pounds": 20109517.8,
       "pounds_by_media": {
@@ -1294,11 +1294,11 @@
       "naics": "331210",
       "sic": null,
       "water_releases": false,
-      "score": 81415.0,
+      "score": 81415.1,
       "cancer_score": 81244.4,
       "noncancer_score": 308.7,
       "hazard": 3834161471138.0,
-      "pounds": 795778.1,
+      "pounds": 795778.3,
       "pounds_by_media": {
         "offsite": 793215.0,
         "air": 2563.3
@@ -1497,9 +1497,9 @@
       "naics": "336399",
       "sic": null,
       "water_releases": true,
-      "score": 76452.1,
+      "score": 76452.3,
       "cancer_score": 74684.8,
-      "noncancer_score": 1904.9,
+      "noncancer_score": 1904.8,
       "hazard": 1447682033197.0,
       "pounds": 4801125.0,
       "pounds_by_media": {
@@ -1763,10 +1763,10 @@
       "naics": "332999",
       "sic": null,
       "water_releases": false,
-      "score": 71518.9,
-      "cancer_score": 71518.9,
+      "score": 71518.8,
+      "cancer_score": 71518.8,
       "noncancer_score": 8585.6,
-      "hazard": 4358823500.0,
+      "hazard": 4358823499.8,
       "pounds": 290612.5,
       "pounds_by_media": {
         "offsite": 207701.5,
@@ -1861,10 +1861,10 @@
       "sic": null,
       "water_releases": true,
       "score": 34453.3,
-      "cancer_score": 25224.8,
-      "noncancer_score": 16462.5,
+      "cancer_score": 25225.0,
+      "noncancer_score": 16462.6,
       "hazard": 110689708643.8,
-      "pounds": 7182230.3,
+      "pounds": 7182230.4,
       "pounds_by_media": {
         "offsite": 5378499.0,
         "potw": 1663148.6,
@@ -2145,7 +2145,7 @@
       "naics": "336370",
       "sic": null,
       "water_releases": true,
-      "score": 26574.4,
+      "score": 26574.5,
       "cancer_score": 26453.8,
       "noncancer_score": 177.7,
       "hazard": 38645821655751.0,
@@ -2353,8 +2353,8 @@
       "naics": "332811",
       "sic": null,
       "water_releases": false,
-      "score": 12762.2,
-      "cancer_score": 4747.0,
+      "score": 12762.0,
+      "cancer_score": 4746.8,
       "noncancer_score": 7845.8,
       "hazard": 205044043.5,
       "pounds": 2176139.0,
@@ -2538,10 +2538,10 @@
       "naics": "336350",
       "sic": null,
       "water_releases": false,
-      "score": 10808.4,
-      "cancer_score": 6866.8,
-      "noncancer_score": 4230.1,
-      "hazard": 23730585264.5,
+      "score": 10808.7,
+      "cancer_score": 6866.7,
+      "noncancer_score": 4230.0,
+      "hazard": 23730585264.7,
       "pounds": 1860428.8,
       "pounds_by_media": {
         "offsite": 1017987.8,
@@ -2908,10 +2908,10 @@
       "naics": "332813",
       "sic": null,
       "water_releases": false,
-      "score": 9940.6,
+      "score": 9940.4,
       "cancer_score": 0.0,
-      "noncancer_score": 9940.6,
-      "hazard": 122490362.4,
+      "noncancer_score": 9940.4,
+      "hazard": 122490362.2,
       "pounds": 680502.0,
       "pounds_by_media": {
         "air": 540927.0,
@@ -3132,9 +3132,9 @@
       "naics": "311999",
       "sic": null,
       "water_releases": false,
-      "score": 8137.2,
+      "score": 8137.4,
       "cancer_score": 0.0,
-      "noncancer_score": 8137.2,
+      "noncancer_score": 8137.4,
       "hazard": 109462000.1,
       "pounds": 234212.0,
       "pounds_by_media": {
@@ -3462,11 +3462,11 @@
       "naics": "326291",
       "sic": null,
       "water_releases": false,
-      "score": 7228.6,
+      "score": 7229.1,
       "cancer_score": 5809.8,
-      "noncancer_score": 426.0,
-      "hazard": 295443716023.4,
-      "pounds": 3470493.8,
+      "noncancer_score": 426.5,
+      "hazard": 295443716023.3,
+      "pounds": 3470493.7,
       "pounds_by_media": {
         "offsite": 2480988.0,
         "air": 702337.2,
@@ -3833,10 +3833,10 @@
       "naics": "332321",
       "sic": null,
       "water_releases": false,
-      "score": 6529.8,
+      "score": 6529.9,
       "cancer_score": 0.0,
-      "noncancer_score": 6529.8,
-      "hazard": 108775627.5,
+      "noncancer_score": 6529.9,
+      "hazard": 108775627.4,
       "pounds": 3242.0,
       "pounds_by_media": {
         "air": 3242.0
@@ -3950,10 +3950,10 @@
       "naics": "336390",
       "sic": null,
       "water_releases": false,
-      "score": 6371.9,
-      "cancer_score": 5431.5,
-      "noncancer_score": 1095.1,
-      "hazard": 2693039785.1,
+      "score": 6372.0,
+      "cancer_score": 5431.6,
+      "noncancer_score": 1094.9,
+      "hazard": 2693039785.2,
       "pounds": 14051457.6,
       "pounds_by_media": {
         "offsite": 13442938.4,
@@ -4240,9 +4240,9 @@
       "naics": "326113",
       "sic": null,
       "water_releases": false,
-      "score": 5575.1,
+      "score": 5575.2,
       "cancer_score": 0.0,
-      "noncancer_score": 5575.1,
+      "noncancer_score": 5575.2,
       "hazard": 531063240.0,
       "pounds": 44255.3,
       "pounds_by_media": {
@@ -4679,10 +4679,10 @@
       "naics": "332812",
       "sic": null,
       "water_releases": false,
-      "score": 4993.4,
-      "cancer_score": 3613.2,
-      "noncancer_score": 4769.0,
-      "hazard": 8455333674.1,
+      "score": 4993.3,
+      "cancer_score": 3613.1,
+      "noncancer_score": 4769.1,
+      "hazard": 8455333674.2,
       "pounds": 900353.0,
       "pounds_by_media": {
         "air": 617240.0,
@@ -4888,10 +4888,10 @@
       "naics": "325991",
       "sic": null,
       "water_releases": false,
-      "score": 4405.3,
-      "cancer_score": 718.4,
-      "noncancer_score": 3799.7,
-      "hazard": 617090526.3,
+      "score": 4405.0,
+      "cancer_score": 718.5,
+      "noncancer_score": 3799.4,
+      "hazard": 617090526.4,
       "pounds": 1700247.7,
       "pounds_by_media": {
         "air": 1136198.7,
@@ -5257,9 +5257,9 @@
       "naics": "327212",
       "sic": null,
       "water_releases": false,
-      "score": 1607.0,
-      "cancer_score": 0.0,
-      "noncancer_score": 1607.0,
+      "score": 1607.2,
+      "cancer_score": 0.2,
+      "noncancer_score": 1607.2,
       "hazard": 111687918646.0,
       "pounds": 5944867.0,
       "pounds_by_media": {
@@ -5477,9 +5477,9 @@
       "naics": "325180",
       "sic": null,
       "water_releases": false,
-      "score": 1596.7,
+      "score": 1596.8,
       "cancer_score": 0.0,
-      "noncancer_score": 1596.7,
+      "noncancer_score": 1596.8,
       "hazard": 22023421.2,
       "pounds": 122352.3,
       "pounds_by_media": {
@@ -5796,9 +5796,9 @@
       "naics": "336211",
       "sic": null,
       "water_releases": false,
-      "score": 459.8,
+      "score": 459.9,
       "cancer_score": 0.0,
-      "noncancer_score": 459.8,
+      "noncancer_score": 459.9,
       "hazard": 5943000000.0,
       "pounds": 16980.0,
       "pounds_by_media": {
@@ -5868,9 +5868,9 @@
       "naics": "326199",
       "sic": null,
       "water_releases": false,
-      "score": 447.8,
-      "cancer_score": 20.9,
-      "noncancer_score": 410.9,
+      "score": 447.6,
+      "cancer_score": 21.0,
+      "noncancer_score": 410.8,
       "hazard": 1223810325.0,
       "pounds": 2752405.0,
       "pounds_by_media": {
@@ -6240,9 +6240,9 @@
       "water_releases": false,
       "score": 413.3,
       "cancer_score": 7.7,
-      "noncancer_score": 405.5,
+      "noncancer_score": 405.6,
       "hazard": 737326994.8,
-      "pounds": 70060.2,
+      "pounds": 70060.1,
       "pounds_by_media": {
         "offsite": 67545.1,
         "air": 2515.0
@@ -6553,8 +6553,8 @@
       "water_releases": false,
       "score": 270.2,
       "cancer_score": 44.3,
-      "noncancer_score": 228.0,
-      "hazard": 105250690.2,
+      "noncancer_score": 227.9,
+      "hazard": 105250690.0,
       "pounds": 76009.0,
       "pounds_by_media": {
         "offsite": 58303.0,
@@ -6833,10 +6833,10 @@
       "naics": "326291",
       "sic": null,
       "water_releases": false,
-      "score": 250.9,
+      "score": 250.8,
       "cancer_score": 0.0,
-      "noncancer_score": 250.9,
-      "hazard": 14285016.8,
+      "noncancer_score": 250.8,
+      "hazard": 14285016.9,
       "pounds": 299339.4,
       "pounds_by_media": {
         "potw": 136558.0,
@@ -7136,9 +7136,9 @@
       "naics": "326299",
       "sic": null,
       "water_releases": false,
-      "score": 173.1,
+      "score": 173.2,
       "cancer_score": 0.0,
-      "noncancer_score": 173.1,
+      "noncancer_score": 173.2,
       "hazard": 121670843.6,
       "pounds": 1736299.0,
       "pounds_by_media": {
@@ -7343,11 +7343,11 @@
       "naics": "325613",
       "sic": null,
       "water_releases": false,
-      "score": 145.3,
+      "score": 145.2,
       "cancer_score": 29.7,
-      "noncancer_score": 115.4,
-      "hazard": 6813632.7,
-      "pounds": 29818.3,
+      "noncancer_score": 115.3,
+      "hazard": 6813632.6,
+      "pounds": 29818.1,
       "pounds_by_media": {
         "offsite": 20529.1,
         "air": 8289.0,
@@ -7636,9 +7636,9 @@
       "naics": "335932",
       "sic": null,
       "water_releases": false,
-      "score": 132.2,
+      "score": 132.3,
       "cancer_score": 0.0,
-      "noncancer_score": 127.2,
+      "noncancer_score": 127.1,
       "hazard": 5926900.0,
       "pounds": 2011.0,
       "pounds_by_media": {
@@ -7776,9 +7776,9 @@
       "naics": "332811",
       "sic": null,
       "water_releases": false,
-      "score": 27.3,
+      "score": 27.4,
       "cancer_score": 0.0,
-      "noncancer_score": 27.3,
+      "noncancer_score": 27.4,
       "hazard": 748846.0,
       "pounds": 106978.0,
       "pounds_by_media": {
@@ -8081,7 +8081,7 @@
       "water_releases": false,
       "score": 16.5,
       "cancer_score": 0.0,
-      "noncancer_score": 2.1,
+      "noncancer_score": 2.2,
       "hazard": 81403.4,
       "pounds": 149942.0,
       "pounds_by_media": {
@@ -8353,9 +8353,9 @@
       "naics": "335931",
       "sic": null,
       "water_releases": false,
-      "score": 11.0,
+      "score": 11.1,
       "cancer_score": 0.0,
-      "noncancer_score": 11.0,
+      "noncancer_score": 11.1,
       "hazard": 4350434281.2,
       "pounds": 3026302.4,
       "pounds_by_media": {
@@ -8636,7 +8636,7 @@
       "cancer_score": 0.0,
       "noncancer_score": 10.9,
       "hazard": 10267888.7,
-      "pounds": 207905.5,
+      "pounds": 207905.4,
       "pounds_by_media": {
         "offsite": 117956.6,
         "air": 85275.8,
@@ -8867,8 +8867,8 @@
       "water_releases": false,
       "score": 8.6,
       "cancer_score": 0.0,
-      "noncancer_score": 3.8,
-      "hazard": 122783.7,
+      "noncancer_score": 3.7,
+      "hazard": 122783.8,
       "pounds": 119810.0,
       "pounds_by_media": {
         "air": 119810.0
@@ -9185,10 +9185,10 @@
       "naics": "325612",
       "sic": null,
       "water_releases": true,
-      "score": 3.9,
+      "score": 4.0,
       "cancer_score": 0.0,
-      "noncancer_score": 3.9,
-      "hazard": 22444376.0,
+      "noncancer_score": 4.0,
+      "hazard": 22444376.1,
       "pounds": 130071.1,
       "pounds_by_media": {
         "potw": 108620.0,
@@ -9732,86 +9732,6 @@
       "top_water_chemicals": []
     },
     {
-      "facility_id": "43447LCTRP4400M",
-      "facility_number": "17531",
-      "name": "ELECTRO PLASMA INC",
-      "parent_name": null,
-      "federal_facility": false,
-      "latitude": 41.561213,
-      "longitude": -83.480418,
-      "street": "4400 MARTIN MOLINE RD",
-      "city": "MILLBURY",
-      "state": "OH",
-      "fips": "39173",
-      "npdes_permit": null,
-      "naics": "335999",
-      "sic": null,
-      "water_releases": false,
-      "score": 0.0,
-      "cancer_score": 0.0,
-      "noncancer_score": 0.0,
-      "hazard": 0.0,
-      "pounds": 67020.0,
-      "pounds_by_media": {
-        "offsite": 44680.0,
-        "air": 22340.0
-      },
-      "first_year": 1989,
-      "last_year": 1993,
-      "years": [
-        {
-          "year": 1989,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 16000.0
-        },
-        {
-          "year": 1990,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 15400.0
-        },
-        {
-          "year": 1991,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 15000.0
-        },
-        {
-          "year": 1992,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 10580.0
-        },
-        {
-          "year": 1993,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 10040.0
-        }
-      ],
-      "top_chemicals": [
-        {
-          "chemical": "Acetone",
-          "cas": "67-64-1",
-          "toxicity_category": null,
-          "score": 0.0,
-          "pounds": 67020.0
-        }
-      ],
-      "top_water_chemicals": []
-    },
-    {
       "facility_id": "43465NTNLM30692",
       "facility_number": "53055",
       "name": "CARROLL CO",
@@ -9827,10 +9747,10 @@
       "naics": "325611",
       "sic": null,
       "water_releases": false,
-      "score": 0.0,
+      "score": 0.1,
       "cancer_score": 0.0,
-      "noncancer_score": 0.0,
-      "hazard": 9899461.3,
+      "noncancer_score": 0.1,
+      "hazard": 9899461.1,
       "pounds": 54997.0,
       "pounds_by_media": {
         "potw": 41486.0,
@@ -9983,6 +9903,204 @@
           "toxicity_category": "Non-carcinogen",
           "score": 0.1,
           "pounds": 54997.0
+        }
+      ],
+      "top_water_chemicals": []
+    },
+    {
+      "facility_id": "43551MSTRC501WE",
+      "facility_number": "2110",
+      "name": "MASTER CHEMICAL CORP",
+      "parent_name": null,
+      "federal_facility": false,
+      "latitude": 41.551242,
+      "longitude": -83.638554,
+      "street": "501 WEST BOUNDARY",
+      "city": "PERRYSBURG",
+      "state": "OH",
+      "fips": "39173",
+      "npdes_permit": null,
+      "naics": "324191",
+      "sic": null,
+      "water_releases": false,
+      "score": 0.1,
+      "cancer_score": 0.0,
+      "noncancer_score": 0.1,
+      "hazard": 91800.0,
+      "pounds": 2290.0,
+      "pounds_by_media": {
+        "offsite": 2255.0,
+        "potw": 35.0
+      },
+      "first_year": 1995,
+      "last_year": 2019,
+      "years": [
+        {
+          "year": 1995,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 255.0
+        },
+        {
+          "year": 1996,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 755.0
+        },
+        {
+          "year": 1997,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 255.0
+        },
+        {
+          "year": 1998,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 255.0
+        },
+        {
+          "year": 2000,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 255.0
+        },
+        {
+          "year": 2001,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 45900.0,
+          "pounds": 255.0
+        },
+        {
+          "year": 2002,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 45900.0,
+          "pounds": 255.0
+        },
+        {
+          "year": 2019,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 5.0
+        }
+      ],
+      "top_chemicals": [
+        {
+          "chemical": "Certain glycol ethers",
+          "cas": "N230",
+          "toxicity_category": "Non-carcinogen",
+          "score": 0.1,
+          "pounds": 510.0
+        },
+        {
+          "chemical": "Polychlorinated alkanes (C10-C13)",
+          "cas": "N583",
+          "toxicity_category": null,
+          "score": 0.0,
+          "pounds": 1775.0
+        },
+        {
+          "chemical": "Nonylphenol Ethoxylates",
+          "cas": "N535",
+          "toxicity_category": null,
+          "score": 0.0,
+          "pounds": 5.0
+        }
+      ],
+      "top_water_chemicals": []
+    },
+    {
+      "facility_id": "43447LCTRP4400M",
+      "facility_number": "17531",
+      "name": "ELECTRO PLASMA INC",
+      "parent_name": null,
+      "federal_facility": false,
+      "latitude": 41.561213,
+      "longitude": -83.480418,
+      "street": "4400 MARTIN MOLINE RD",
+      "city": "MILLBURY",
+      "state": "OH",
+      "fips": "39173",
+      "npdes_permit": null,
+      "naics": "335999",
+      "sic": null,
+      "water_releases": false,
+      "score": 0.0,
+      "cancer_score": 0.0,
+      "noncancer_score": 0.0,
+      "hazard": 0.0,
+      "pounds": 67020.0,
+      "pounds_by_media": {
+        "offsite": 44680.0,
+        "air": 22340.0
+      },
+      "first_year": 1989,
+      "last_year": 1993,
+      "years": [
+        {
+          "year": 1989,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 16000.0
+        },
+        {
+          "year": 1990,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 15400.0
+        },
+        {
+          "year": 1991,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 15000.0
+        },
+        {
+          "year": 1992,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 10580.0
+        },
+        {
+          "year": 1993,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 0.0,
+          "pounds": 10040.0
+        }
+      ],
+      "top_chemicals": [
+        {
+          "chemical": "Acetone",
+          "cas": "67-64-1",
+          "toxicity_category": null,
+          "score": 0.0,
+          "pounds": 67020.0
         }
       ],
       "top_water_chemicals": []
@@ -10149,124 +10267,6 @@
           "toxicity_category": "Non-carcinogen",
           "score": 0.0,
           "pounds": 93.0
-        }
-      ],
-      "top_water_chemicals": []
-    },
-    {
-      "facility_id": "43551MSTRC501WE",
-      "facility_number": "2110",
-      "name": "MASTER CHEMICAL CORP",
-      "parent_name": null,
-      "federal_facility": false,
-      "latitude": 41.551242,
-      "longitude": -83.638554,
-      "street": "501 WEST BOUNDARY",
-      "city": "PERRYSBURG",
-      "state": "OH",
-      "fips": "39173",
-      "npdes_permit": null,
-      "naics": "324191",
-      "sic": null,
-      "water_releases": false,
-      "score": 0.0,
-      "cancer_score": 0.0,
-      "noncancer_score": 0.0,
-      "hazard": 91800.0,
-      "pounds": 2290.0,
-      "pounds_by_media": {
-        "offsite": 2255.0,
-        "potw": 35.0
-      },
-      "first_year": 1995,
-      "last_year": 2019,
-      "years": [
-        {
-          "year": 1995,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 255.0
-        },
-        {
-          "year": 1996,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 755.0
-        },
-        {
-          "year": 1997,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 255.0
-        },
-        {
-          "year": 1998,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 255.0
-        },
-        {
-          "year": 2000,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 255.0
-        },
-        {
-          "year": 2001,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 45900.0,
-          "pounds": 255.0
-        },
-        {
-          "year": 2002,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 45900.0,
-          "pounds": 255.0
-        },
-        {
-          "year": 2019,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 0.0,
-          "pounds": 5.0
-        }
-      ],
-      "top_chemicals": [
-        {
-          "chemical": "Certain glycol ethers",
-          "cas": "N230",
-          "toxicity_category": "Non-carcinogen",
-          "score": 0.1,
-          "pounds": 510.0
-        },
-        {
-          "chemical": "Polychlorinated alkanes (C10-C13)",
-          "cas": "N583",
-          "toxicity_category": null,
-          "score": 0.0,
-          "pounds": 1775.0
-        },
-        {
-          "chemical": "Nonylphenol Ethoxylates",
-          "cas": "N535",
-          "toxicity_category": null,
-          "score": 0.0,
-          "pounds": 5.0
         }
       ],
       "top_water_chemicals": []

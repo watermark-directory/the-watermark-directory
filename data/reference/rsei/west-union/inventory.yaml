@@ -30,11 +30,11 @@ facilities:
   fips: '39001'
   naics: '221112'
   water_releases: true
-  score: 1994328.7
-  cancer_score: 1987426.4
+  score: 1994328.9
+  cancer_score: 1987426.6
   noncancer_score: 11372.1
   hazard: 1404904740764.0
-  pounds: 49919400.1
+  pounds: 49919399.8
   pounds_by_media:
     air: 34160957.4
     land: 15716149.5
@@ -272,8 +272,8 @@ facilities:
   water_releases: true
   score: 310552.4
   cancer_score: 276775.5
-  noncancer_score: 34708.2
-  hazard: 4389616622850.9
+  noncancer_score: 34708.1
+  hazard: 4389616622850.6
   pounds: 184763848.3
   pounds_by_media:
     air: 132553327.2
@@ -880,14 +880,14 @@ facilities:
     toxicity_category: Non-carcinogen
     score: 0.0
     pounds: 500.0
-  - chemical: Copper
-    cas: 7440-50-8
-    toxicity_category: Non-carcinogen
-    score: 0.0
-    pounds: 250.0
   - chemical: Chromium
     cas: 7440-47-3
     toxicity_category: Carcinogen
+    score: 0.0
+    pounds: 250.0
+  - chemical: Copper
+    cas: 7440-50-8
+    toxicity_category: Non-carcinogen
     score: 0.0
     pounds: 250.0
   top_water_chemicals: []
