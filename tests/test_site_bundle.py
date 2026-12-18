@@ -608,6 +608,7 @@ _EXPORT_GUARDED_SITES = (
     "troy-piqua",
     "urbana",
     "van-wert",
+    "wapakoneta",
     "west-union",
     "wilmington",
     "wpafb",

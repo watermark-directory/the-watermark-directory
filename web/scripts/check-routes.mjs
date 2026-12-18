@@ -83,6 +83,11 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * registered site, even a tracking stub with three pages of its own, costs ~5 MB of artifact. At
  * 42 sites that is ~44 KB of every page. The next lever is the switcher, not this number.
  *
+ * **Raised 440 → 460 MB on 2026-12-18**, at 5,104 files / 447 MB, when Wapakoneta was promoted to
+ * `selectable` (#2184). What got bigger is that site's inner pages, measured at 12 MB of `dist/`:
+ * 7 MB of it its 75 per-document pages (`network/wapakoneta/doc/`), the rest its site, study and
+ * timeline pages. That is a corpus, not chrome, so it is the cost the budget exists to surface.
+ *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
  *
@@ -93,7 +98,7 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
 const FILE_BUDGET = 6_000;
-const SIZE_BUDGET = 440 * 1024 * 1024;
+const SIZE_BUDGET = 460 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
 /** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */
