@@ -143,15 +143,30 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
   2026-12-18): a **Texas** LLC's registration as a foreign LLC in Ohio, effective **2023-12-20**,
   Ohio **registration 5155302**; statutory agent C T Corporation System, Columbus; signed for the LLC
   by Dennis B. Angers `[verified]` (DOC 202335403300). It states **no member, manager or address**.
-  - It does not show that this Texas LLC is the "Glorious Sky, LLC" at 1052 Mahoning Ave NW, Warren,
-    that Glorious Star's amendments name: the two share a name and nothing the record shows. Read as
-    one entity only `[inference]`.
-  - Glorious Star's 2022 Articles named "GLORIOUS SKY, LLC" in the agent's acceptance block about 19
-    months before this registration took effect. Whether a Glorious Sky existed then, in Texas or
-    elsewhere, is `[open]`.
-  - Who owns or manages Glorious Sky is `[open]`. Ohio's registration does not say; the Texas
-    Secretary of State's formation record (its certificate of formation and any public information
-    report) is where its organizer and managers would appear.
+- **Glorious Sky in Texas:** the Texas Comptroller's franchise-tax account status for **GLORIOUS SKY,
+  LLC** (record as of 2026-12-18; captured by the requester, shelved under
+  `data/documents/youngstown/tx-comptroller/`) shows `[verified]` as to that record:
+  - formed in Texas, SOS registration effective **2021-10-22**, Texas SOS file 0804283341; right to
+    transact business and SOS status both ACTIVE; registered agent Mosaic Paradigm Law Group PC,
+    Houston;
+  - **mailing address 1911 Logan Ave, Youngstown OH 44505**, the project address and the address the
+    equity agreement gives for the transferor (§2);
+  - its **2023 Public Information Report lists Ke Gao as President and as Director**, at a Houston
+    address.
+- **What that settles, and what it does not.**
+  - A Texas Glorious Sky existed by 2021-10-22, before Glorious Star's 2022 Articles named "GLORIOUS
+    SKY, LLC" in the agent's acceptance block `[verified]`. That the Articles meant this entity is
+    `[inference]`.
+  - The Ohio registration (5155302) and the Comptroller record agree on the name and Texas formation
+    but share no number, so reading them as one entity is `[inference]`. The same holds for the
+    Warren-address "Glorious Sky, LLC" in Glorious Star's amendments, which carries neither the
+    Logan Avenue nor the Houston address.
+  - The 8-K's seller, Glorious Star's 2022 organizer, and Glorious Sky's 2023 President and Director
+    are each named Ke Gao, and Glorious Sky's mailing address is the project's. That they are one
+    person who controls the member of record is a reasonable `[inference]`, not a finding: no record
+    here ties the three by anything but the name and the address.
+  - A PIR reports officers and managers, not owners. Who holds Glorious Sky's equity is `[open]`, and
+    so is why the 8-K names an individual rather than Glorious Sky as the seller.
 
 ## 3 — Ark Data Centers, 1343 Belmont Avenue (existing colocation)
 
@@ -190,8 +205,9 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
 
 ## Instruments to pull (priority order)
 
-1. **Valor / 1911 Logan Ave:** Glorious Sky LLC's **Texas** formation record (certificate of
-   formation, public information reports), since its Ohio registration names no member (§2b); any
+1. **Valor / 1911 Logan Ave:** Glorious Sky, LLC's **Texas SOS** filings (file 0804283341: the
+   certificate of formation, which names its organizer and initial managers or members, and the PIRs
+   themselves, from SOSDirect, a paid search) (§2b); any
    Glorious Star filing after 2025-10-24; the auditor property cards and the Recorder's deeds for parcels 628.00,
    293.00 and 629.00 (§2a); the land use contract; and any Mahoning County building or City zoning
    permit, by records request. A permit is what would pin a `SiteFacility`; the SEC filings do not.
@@ -219,6 +235,10 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
   shelved with hashes in `data/documents/sos/youngstown/filename-map.yaml` `[verified]` as to each
   filing (downloaded 2026-12-17 from <https://businesssearch.ohiosos.gov/>), and Glorious Sky LLC's
   foreign registration (registration 5155302), shelved alongside (downloaded 2026-12-18)
+- Texas Comptroller of Public Accounts, franchise tax account status for GLORIOUS SKY, LLC (taxpayer
+  32081578588), record as of 2026-12-18, shelved with its hash in
+  `data/documents/youngstown/tx-comptroller/filename-map.yaml` `[verified]` as to that record
+  (captured from <https://comptroller.texas.gov/>)
 - <https://gisapp.mahoningcountyoh.gov/arcgis/rest/services> `[verified]` (Mahoning County GIS public
   parcel, address and zoning layers; queried 2026-12-17; see `valor-logan-ave.parcels.yaml`)
 - <https://boe.co.trumbull.oh.gov/pdfs/Election%20Results%2011032026.pdf> `[verified]` (Trumbull
