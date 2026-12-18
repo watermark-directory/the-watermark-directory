@@ -3911,8 +3911,8 @@ _PIKETON = SiteProfile(
 # adjacent direct-Lake-Erie tributaries are 04100012 (Huron-Vermilion). Registered under the
 # network's `sandusky` branch (the Sandusky Bay estuary system), receiving water = Sandusky Bay,
 # NOT the Sandusky River — do not screen against a Sandusky-River 7Q10. Grid = FirstEnergy / PJM
-# ATSI (Ohio Edison #13998; Toledo Edison #18997 is the alternative — parcel-specific confirmation
-# is [open]). No committed Sandusky POTW inventory yet → basin screen degrades to empty.
+# ATSI (Ohio Edison #13998, named by FirstEnergy's OPSB 26-0527-EL-BLN substation filing for the
+# Aligned customer — see data/extracted/sandusky/data-centers.md §3).
 _SANDUSKY = SiteProfile(
     slug="sandusky",
     basin="sandusky",  # [verified as Sandusky-Bay estuary system] direct to Sandusky Bay → Lake Erie; NOT the Sandusky River mainstem (see note above)
@@ -3924,7 +3924,7 @@ _SANDUSKY = SiteProfile(
     nasa_power_lon=-82.7080,
     rsei_fips="39043",  # [verified] Erie County, OH
     econ_fips="39043",
-    eia861_utility_number=13998,  # [inference] Ohio Edison Co (FirstEnergy, PJM ATSI) — City of Sandusky aggregation points to Ohio Edison; Toledo Edison #18997 is the alternative; parcel-specific confirmation [open]
+    eia861_utility_number=13998,  # [reference] Ohio Edison Co (FirstEnergy, PJM ATSI) — FirstEnergy's OPSB 26-0527-EL-BLN Sandusky South Substation serves Aligned NEO PropCo via Ohio Edison retail delivery points
     ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) — B2/#1639
     rto_name="PJM Interconnection",
     parcels_url=(  # [reference] OGRIP Ohio statewide parcels public view, scoped to County='Erie'
@@ -3972,10 +3972,11 @@ _SANDUSKY = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] data-center dimension = Aligned NEO-01 campus; pending a pinned facility
     serving_utility_citation=(
-        "FirstEnergy / PJM ATSI zone — City of Sandusky aggregation materials point to Ohio Edison "
-        "Co (#13998) as the distribution utility; The Toledo Edison Co (#18997) also serves parts of "
-        "Erie County. The utility serving the Aligned parcel specifically is [open] pending the "
-        "interconnection/PUCO filing. [inference]"
+        "FirstEnergy / PJM ATSI zone — Ohio Edison Co (#13998) serves the Aligned parcel: ATSI and "
+        "Ohio Edison's OPSB 26-0527-EL-BLN (new 345/138 kV Sandusky South Substation, Perkins Twp) "
+        "provides 'two 138 kV retail delivery points' for Aligned Data Centers NEO PropCo LLC "
+        "[reference] (FirstEnergy project page; the Letter of Notification itself is not yet read). "
+        "Perkins Twp's 2025-03-25 minutes say Aligned 'worked with Ohio Edison on supply updates'."
     ),
     lmp_usd_mwh=45.84,  # [reference] connector-sourced PJM ATSI-zone day-ahead annual mean (committed ATSI fixture)
     lmp_citation=(
@@ -4604,7 +4605,7 @@ _BOWLING_GREEN = SiteProfile(
 )
 
 
-# Portsmouth / Scioto County — the network's lower-Scioto / Ohio-River-confluence node, registered
+# Portsmouth / Scioto County — the network's Ohio-mainstem node in Scioto County, registered
 # to HOME "Project Dazzler" (the hyperscale campus in Green Township, Scioto County — Google's LLC
 # on ~792-914 ac west of U.S. Route 52 near Franklin Furnace/Jr. Furnace, ~38.6067,-82.8392). The
 # ten Dazzler §401/PTI wetland-mitigation filings landed FLAT in `data/extracted/permits/*.epa.yaml`
@@ -4614,32 +4615,54 @@ _BOWLING_GREEN = SiteProfile(
 # this profile with `corpus_relpaths=("portsmouth", "permits/dazzler-permits")` (the extracted YAMLs
 # were relocated under that subdir to mirror the source, per the "extracted mirrors documents by
 # collection" rule) subtracts the Dazzler subtree from Lima and homes it here — the same fix pattern
-# as Troy/Piqua's #1484 relocation. Thin/registered-only for now (backdrop floor + hydrology/grid/GIS
-# knobs are follow-on onboarding, its own readiness epic); `record` is the one active domain.
+# as Troy/Piqua's #1484 relocation. Backdrop onboarded 2026-12-17 (`watermark onboard portsmouth`:
+# Atlas-14, NASA POWER, QCEW + ACS, RSEI, EIA consumer-energy + grid on AEP Ohio), so backdrop and
+# record are live; facility (no disclosed load) and places (no committed footprint) stay absent.
 _PORTSMOUTH = SiteProfile(
     slug="portsmouth",
-    # [inference] Scioto County / lower-Scioto / Ohio-confluence region (subregion 0506). The Green
-    # Township footprint discharges directly to the OHIO RIVER mainstem below the Scioto confluence
-    # (~RM 348), not the Scioto River — the precise receiving-water HUC-12 is [open] pending the
-    # source-water/POTW screen. The basin slug is the regional grouping only; no committed POTW
-    # inventory exists yet, so the basin screen degrades to empty (correct, not a gap).
+    # The basin slug is the REGIONAL grouping only, and it is not this footprint's drainage. The
+    # Dazzler filings place the footprint in HUC8 05090103 (Little Scioto-Tygarts, Middle Ohio
+    # subregion 0509) — HUC-12s 050901030106 (Ginat Creek) and 050901030107 (Grays Branch-Ohio
+    # River) [verified] (permits/dazzler-permits/4081890.epa.yaml, 4081896.epa.yaml) — draining
+    # straight to the OHIO RIVER mainstem at about -82.84 degW, i.e. UPSTREAM of Portsmouth and the
+    # Scioto confluence (-83.0 degW) [inference from the coordinates]. No Scioto water reaches it,
+    # so the Scioto basin screen says nothing about this site; a direct-Ohio basin slug is [open].
     basin="scioto",
-    nwis_sites=["TODO"],  # [open] pending the receiving-reach gage (Ohio River / Little Scioto)
+    nwis_sites=[
+        "03216600",  # [verified] Ohio River at Greenup Dam near Greenup KY — the at-reach mainstem gage
+        # ~5 km NW of the footprint; DA 62,000 mi²; DV since 1968-10, IV since 2015-10 (USGS site
+        # service, checked 2026-12-17)
+        "03216070",  # [verified] Ohio River at Ironton OH — the next mainstem gage upstream; DA
+        # 60,825 mi²; DV/IV since 2015-09 (USGS site service, checked 2026-12-17)
+    ],
     nasa_power_lat=38.606686,  # [verified] Dazzler footprint (permits/dazzler-permits/4081910.epa.yaml)
     nasa_power_lon=-82.839197,  # [verified] "approx. 38.606686 latitude, -82.839197 longitude"
     rsei_fips="39145",  # [verified] Scioto County, OH (state 39 / county 145)
     econ_fips="39145",
-    eia861_utility_number=0,  # [open] pending the Scioto County serving-utility EIA-861 id
+    eia861_utility_number=14006,  # [verified] Ohio Power Co (AEP Ohio) — PUCO Electric Service Areas layer at the footprint
     eia_state="OH",
-    parcels_url="TODO",  # [open] pending the Scioto County OH parcel FeatureServer/MapServer REST endpoint
+    parcels_url=(  # [reference] OGRIP Ohio statewide parcels public view, scoped to County='Scioto'
+        "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/"
+        "OhioStatewidePacels_full_view/FeatureServer/0"
+    ),
     zoning_url="TODO",  # [open] pending a Scioto County / Green Township zoning REST endpoint
-    floodzone_url="TODO",
+    floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28)
+        "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
+    ),
     gnis_default_state="OH",
     hydro_utm_epsg=32617,  # [verified] UTM 17N (Portsmouth area ~82.84 degW; zone 17 spans 84-78 degW)
     lsc_default_ga="136",
-    gis_parcel=None,  # [open] pending Scioto County OH parcel-layer discovery
+    gis_parcel=OHIO_STATEWIDE_PARCEL_SCHEMA.model_copy(
+        update={
+            "reference_dir": "portsmouth-gis",
+            "query_scope": "County='Scioto'",
+            # Scioto's LocalParcelIDs are alphanumeric (e.g. '23ROW'); the inherited "dashless"
+            # rule strips letters, so a lookup would query '23' and miss the stored parcel.
+            "id_normalize": "verbatim",
+        }
+    ),  # [reference] OGRIP scoped to Scioto
     gis_zoning=None,
-    gis_flood=None,
+    gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "portsmouth-gis"}),
     design_lat=38.606686,  # [verified] Dazzler footprint = NOAA Atlas-14 point
     design_lon=-82.839197,
     corridor_name="TODO",  # [open] pending the receiving-water design corridor
@@ -4666,12 +4689,20 @@ _PORTSMOUTH = SiteProfile(
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] the disclosed Project Dazzler SiteFacility — pending the site-plan/permit hunt
-    # [open] grid identity unconfirmed — Scioto County serving utility + PJM pricing zone pending
-    # (eia861_utility_number=0). Honest [open] citations, not raw "TODO" (B3/#1639): the grid-knob
-    # readiness check flags this site's grid identity as incomplete so it locks rather than renders.
-    serving_utility_citation="[open] Scioto County serving-utility EIA-861 record pending — not yet confirmed",
-    lmp_usd_mwh=0.0,
-    lmp_citation="[open] PJM pricing zone pending the Scioto County serving-utility confirmation",
+    serving_utility_citation=(
+        "AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PUCO Electric Service Areas layer "
+        "returns AEP Ohio, and no co-op, at the Dazzler footprint 38.6067,-82.8392 (queried "
+        "2026-12-17) [verified]. That AEP is building a substation alongside the campus is the "
+        "developer's own statement (projectdazzler.com) [reference]; no PUCO/OPSB/PJM filing "
+        "for it is found, and the campus load in MW is [open]."
+    ),
+    lmp_usd_mwh=45.81,  # connector-sourced AEP-zone 2025 day-ahead annual mean (same PJM AEP zone as Lima)
+    lmp_citation=(
+        "PJM Data Miner 2 da_hrl_lmps, AEP zone (pnode 8445784), 2025 day-ahead annual mean "
+        "$45.81/MWh (8760 h); connector-sourced 2026-06-21 (watermark lmp)"
+    ),
+    lmp_pnode_id=8445784,  # [verified] PJM AEP zone (same pnode as Lima and Piketon)
+    lmp_pnode_name="AEP",
     # Home the Dazzler filings here and off Lima: the relocated `permits/dazzler-permits/`
     # collection is filed by PROJECT, not by site, so no rule derives it (subtracted from Lima by
     # `_peer_scope_prefixes`, #1505). This site's own `portsmouth/` subtree is eponymous (#1405).

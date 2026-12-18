@@ -125,12 +125,15 @@ def test_ba_confirmed_map_site_is_pjm_high() -> None:
 
 def test_ba_unlisted_utility_is_unconfirmed_not_pjm() -> None:
     """B2/#1639: an off-map serving utility with no ba_code pin reports the RTO as unconfirmed,
-    NOT PJM at high confidence — Portsmouth (#0, unpinned) is the stub case."""
+    NOT PJM at high confidence. The stub is built here (#0, unpinned) rather than borrowed from a
+    registered site, whose utility gets pinned at onboard (Portsmouth was this case until then)."""
     from watermark.grid._registry import utility_identity
     from watermark.grid.utility import _balancing_authority
     from watermark.sites import get_profile
 
-    prof = get_profile("portsmouth")
+    prof = get_profile("lima").model_copy(
+        update={"slug": "gridstub", "eia861_utility_number": 0, "ba_code": ""}
+    )
     ba = _balancing_authority(prof, utility_identity(prof.eia861_utility_number, "serving utility"))
     assert ba.confirmed is False
     assert ba.ba_code == "" and "PJM" not in ba.rto_name

@@ -2,16 +2,16 @@
   "site": "youngstown",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-18T00:07:43+00:00",
+  "generated_at": "2026-12-17T23:58:37+00:00",
   "feed_count": 29,
-  "row_total": 516,
+  "row_total": 462,
   "readiness": {
-    "tier": "case",
+    "tier": "backdrop",
     "domains": {
       "backdrop": "live",
       "facility": "absent",
       "places": "absent",
-      "record": "live",
+      "record": "absent",
       "inquiry": "seeded"
     }
   },
@@ -23,7 +23,7 @@
       "media_type": "application/json",
       "schema": "schemas/records.schema.json",
       "kind": "collection",
-      "count": 4
+      "count": 0
     },
     {
       "name": "timeline",
@@ -39,7 +39,7 @@
       "media_type": "application/json",
       "schema": "schemas/entities.schema.json",
       "kind": "collection",
-      "count": 10
+      "count": 4
     },
     {
       "name": "relationships",
@@ -47,7 +47,7 @@
       "media_type": "application/json",
       "schema": "schemas/relationships.schema.json",
       "kind": "collection",
-      "count": 8
+      "count": 2
     },
     {
       "name": "people",
@@ -95,7 +95,7 @@
       "media_type": "application/json",
       "schema": "schemas/documents.schema.json",
       "kind": "collection",
-      "count": 2
+      "count": 0
     },
     {
       "name": "exhibits",
@@ -199,7 +199,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 63
+      "count": 61
     },
     {
       "name": "facts",
@@ -231,7 +231,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 97
+      "count": 80
     },
     {
       "name": "corpus-nodes",
@@ -239,7 +239,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 97
+      "count": 80
     },
     {
       "name": "ask-embeddings",

@@ -264,7 +264,9 @@ def floodzone(
         False, "--catalog", help="Pull the FEMA DFIRM flood-zone catalog -> reference YAML."
     ),
     footprint: str | None = typer.Option(
-        None, "--footprint", help="GeoJSON footprint to test (default: the Bistrozzi parcels)."
+        None,
+        "--footprint",
+        help="GeoJSON footprint to test (default: the active site's own parcels_relpath).",
     ),
     buffer_m: int = typer.Option(50, "--buffer", help="Proximity buffer (metres) for the check."),
     offline: bool = typer.Option(
@@ -277,13 +279,14 @@ def floodzone(
     """Query the FEMA floodzone layer: zone catalog, or a footprint's flood risk."""
     from watermark.hydrology.connectors import lima_gis
     from watermark.hydrology.floodplain import write_campus_floodzone
-    from watermark.sites import active_profile
+    from watermark.sites import active_profile, is_reference_site
 
     settings = get_settings()
     if offline:
         settings = Settings(hydro_offline=True)
 
-    schema = active_profile(settings).gis_flood
+    profile = active_profile(settings)
+    schema = profile.gis_flood
     if schema is None:
         console.print(
             f"[yellow]Site {settings.site!r} has no floodzone GIS configured[/] (gis_flood) — "
@@ -305,11 +308,10 @@ def floodzone(
         console.print(f"[green]Wrote[/] {len(classes)} flood-zone classes -> {path}")
         return
 
-    fp = (
-        Path(footprint)
-        if footprint
-        else settings.reference_dir / "periplus" / "bosc-parcels.geojson"
-    )
+    # The default footprint is the ACTIVE site's own geometry, never Lima's: a peer invocation
+    # that fell back to the Bistrozzi parcels would report Lima's flood exposure under the peer's
+    # name. Lima's parcels_relpath IS the Bistrozzi file, so the reference behavior is unchanged.
+    fp = Path(footprint) if footprint else settings.data_dir / profile.parcels_relpath
     if not fp.is_file():
         console.print(f"[yellow]No footprint GeoJSON[/] at {fp}.")
         raise typer.Exit(1)
@@ -326,6 +328,16 @@ def floodzone(
             f"[green]Not in floodplain[/]: parcels intersect no SFHA; "
             f"within {buffer_m} m: {', '.join(near_zones) or 'none'}."
         )
+    # campus-floodzone.yaml is ONE file, carries no site owner, and the reference build's
+    # hydrology report reads it — a peer write would overwrite Lima's finding and be read back as
+    # Lima's. Until the finding is site-scoped, a peer assessment is reported, never stored.
+    if not is_reference_site(settings.site):
+        console.print(
+            f"[yellow]Not written[/]: the campus floodzone finding is the reference site's "
+            f"(data/reference/hydrology/campus-floodzone.yaml) and is not site-scoped, so "
+            f"{settings.site!r}'s assessment is reported above but not stored."
+        )
+        return
     path = write_campus_floodzone(
         in_parcels, nearby, buffer_m=buffer_m, footprint=fp.name, settings=settings
     )

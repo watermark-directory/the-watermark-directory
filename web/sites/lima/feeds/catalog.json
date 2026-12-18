@@ -2080,8 +2080,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "8d7a76961abfbe7e0c588da6a7908c97d1cee852a8da2aaf4743c213b46a7651",
-      "size_bytes": 7010,
+      "sha256": "0bee33c1aa65dbeadfe1b4805fb1dcfa6e9c35e91021fd33a4657f3fbfa4b237",
+      "size_bytes": 13961,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -2107,7 +2107,7 @@
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+    "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted Aligned NEO-01 pass (2026-12-17) — verify every figure against its cited source before promoting status to reviewed.",
     "external_url": null,
     "license": "Curated from cited public sources",
     "access_tier": "public",
@@ -2129,8 +2129,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "e185d6979c4b39da3413858cd44b42edfc127c0405794bf62277e212f23f2d57",
-      "size_bytes": 2352,
+      "sha256": "e3b9095bbb8e2d2659c62335e99797900a1c4f0866fb9ea7197b5ea99e058654",
+      "size_bytes": 11711,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -2138,7 +2138,7 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+      "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted Aligned NEO-01 pass (2026-12-17) — verify every figure against its cited source before promoting status to reviewed.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
@@ -11834,7 +11834,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 30,
       "sites_total": 38
     },
     "citation": {
@@ -11944,7 +11944,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 30,
       "sites_total": 38
     },
     "citation": {
@@ -12064,7 +12064,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 30,
       "sites_total": 38
     },
     "citation": {
@@ -12955,7 +12955,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 30,
       "sites_total": 38
     },
     "citation": {
@@ -13075,7 +13075,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 30,
       "sites_total": 38
     },
     "citation": {
@@ -14847,7 +14847,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 30,
       "sites_total": 38
     },
     "citation": {
@@ -15207,6 +15207,108 @@
     "observed_network": null,
     "citation": {
       "source": "Hand-curated registry, scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site piketon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "subdivisions-portsmouth",
+    "title": "Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:portsmouth",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "scioto-county",
+      "portsmouth",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/portsmouth/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "5ff0d580d0edb381a46fc5d4a0ab1adcc3bfa093fd28e4c302960f5018c43721",
+      "size_bytes": 1256,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "subdivisions-sandusky",
+    "title": "Erie County Political-Subdivision Meeting-Records Registry (Sandusky)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard sandusky` (2026-12-17). No Erie County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site sandusky subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:sandusky",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "erie-county",
+      "sandusky",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/sandusky/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "ad3ca1aa84db56b7a1e60f4647dcd889788c54cfccf47db9f8afd5a997617867",
+      "size_bytes": 1248,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard sandusky` (2026-12-17). No Erie County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site sandusky subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
       "source_kind": "reference",
       "page": null,
       "pages": null,

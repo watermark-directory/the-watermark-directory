@@ -1,0 +1,38 @@
+id: subdivisions-portsmouth
+title: Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)
+scope: reference
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No
+    Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has
+    run. When one lands, publishing blocks come from a read-only discovery pass
+    (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never
+    rewrites this file, so it is not a regenerator.
+license: Public records (local government open data)
+access_tier: public
+# A peer registry, slug-scoped like subdivisions-piketon / subdivisions-ashville and deliberately
+# not a `{site}`-templated entry: each is grounded in its own county's roster and reviewed body by
+# body. Empty is the honest state until a roster lands, and it does not make `record` live.
+site_scope: site:portsmouth
+storage:
+- relpath: reference/subdivisions/portsmouth/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- scioto-county
+- portsmouth
+- meeting-records
+notes: >-
+  EMPTY SCAFFOLD (#484). Next step: commit a Scioto County directory of officials under
+  data/documents/portsmouth/reference/, enumerate the meeting-holding bodies from it (the Scioto
+  County commissioners — who approved the Project Dazzler CRA abatement on 2026-01-22 and are the
+  defendants in the Open Meetings Act suit over it — and the Green Township trustees at minimum),
+  then run discovery and fold confirmed publishing blocks in by hand.

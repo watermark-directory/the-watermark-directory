@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "9fa8b84855c7b265d570e27511af98914a11f0745e0a0f1d41613dab2b943ef6",
+  "catalog_version": "fc3c9c80efb21bd0fc371e4a8ac26cd23c8ca6cde1cd7f2c89d5561878daf574",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1044,11 +1044,11 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:sandusky:sos",
+      "handle": "dataset:sandusky:subdivisions-sandusky",
       "kind": "dataset",
       "site": "sandusky",
-      "local_id": "sos",
-      "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "local_id": "subdivisions-sandusky",
+      "title": "Erie County Political-Subdivision Meeting-Records Registry (Sandusky)",
       "feed": "catalog"
     },
     {

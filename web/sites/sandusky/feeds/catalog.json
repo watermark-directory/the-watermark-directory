@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "e185d6979c4b39da3413858cd44b42edfc127c0405794bf62277e212f23f2d57",
-      "size_bytes": 2352,
+      "sha256": "e3b9095bbb8e2d2659c62335e99797900a1c4f0866fb9ea7197b5ea99e058654",
+      "size_bytes": 11711,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -196,7 +196,7 @@
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+    "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted Aligned NEO-01 pass (2026-12-17) — verify every figure against its cited source before promoting status to reviewed.",
     "external_url": null,
     "license": "Curated from cited public sources",
     "access_tier": "public",
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "e185d6979c4b39da3413858cd44b42edfc127c0405794bf62277e212f23f2d57",
-      "size_bytes": 2352,
+      "sha256": "e3b9095bbb8e2d2659c62335e99797900a1c4f0866fb9ea7197b5ea99e058654",
+      "size_bytes": 11711,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -227,7 +227,7 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02) — verify every figure against its cited source before promoting status to reviewed.",
+      "source": "data-center-sweep skill, network-wide manual web pass (2026-11-02), refreshed by a targeted Aligned NEO-01 pass (2026-12-17) — verify every figure against its cited source before promoting status to reviewed.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
@@ -1115,11 +1115,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "6b1447f2925b622577b0c1e2b3707cefed0a92fbad289d015d751a7291a696f6",
+      "size_bytes": 31332,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1222,11 +1222,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3",
+      "size_bytes": 5381,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1336,11 +1336,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "0f460289626f5fbb5a5d30a427e8f70ea55e4710fbb72a9fa512b5d316ea7136",
+      "size_bytes": 3736,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1918,11 +1918,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "bd450a9fd14b2f6f3a363c0bc8296e31f5ba0973a659eb530084e074aa7c372f",
+      "size_bytes": 871,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1974,11 +1974,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "961a011f9b4721758e0bc6c35a153b76ec216604d60ec654092e4741bb5f1cfd",
+      "size_bytes": 2661,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3132,11 +3132,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "0aa786a713a08029a317c4d5ba4518211eba96ad1062e052ea75edf7ca270c5b",
+      "size_bytes": 110772,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3149,6 +3149,57 @@
       "confidence": "medium",
       "note": "watermark rsei",
       "verified": true
+    }
+  },
+  {
+    "id": "subdivisions-sandusky",
+    "title": "Erie County Political-Subdivision Meeting-Records Registry (Sandusky)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard sandusky` (2026-12-17). No Erie County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site sandusky subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:sandusky",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "erie-county",
+      "sandusky",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/sandusky/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "ad3ca1aa84db56b7a1e60f4647dcd889788c54cfccf47db9f8afd5a997617867",
+      "size_bytes": 1248,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard sandusky` (2026-12-17). No Erie County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site sandusky subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {

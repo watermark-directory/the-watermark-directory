@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "6873856e32f9ceefc6b45143242ea24d64cf99d081d49302c4490637e37f7737",
+  "catalog_version": "55471a858e7983cc04d6d2ec5b4cded8f5b3d61a74f8eab8a39929761682bb9b",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2348,14 +2348,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:lima:sos",
-      "kind": "dataset",
-      "site": "lima",
-      "local_id": "sos",
-      "title": "Ohio Secretary of State business filings (extracted, by site)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:lima:subdivisions",
       "kind": "dataset",
       "site": "lima",
@@ -2393,6 +2385,22 @@
       "site": "lima",
       "local_id": "subdivisions-piketon",
       "title": "Pike County Political-Subdivision Meeting-Records Registry (Piketon)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-portsmouth",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-portsmouth",
+      "title": "Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-sandusky",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-sandusky",
+      "title": "Erie County Political-Subdivision Meeting-Records Registry (Sandusky)",
       "feed": "catalog"
     },
     {
@@ -2657,14 +2665,6 @@
       "site": "lima",
       "local_id": "wwtp-oh0027952-wapakoneta",
       "title": "Wapakoneta WRF (NPDES OH0027952) Effluent Record — DMR",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lima:youngstown-valor-logan",
-      "kind": "dataset",
-      "site": "lima",
-      "local_id": "youngstown-valor-logan",
-      "title": "Youngstown — Valor Energy 1911 Logan Ave (parcel + zoning record; SEC filings)",
       "feed": "catalog"
     },
     {
