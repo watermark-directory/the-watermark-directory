@@ -2,9 +2,9 @@
   "site": "sidney",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-18T20:16:01+00:00",
+  "generated_at": "2026-12-18T20:47:01+00:00",
   "feed_count": 38,
-  "row_total": 1329,
+  "row_total": 1528,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -29,7 +29,7 @@
       "media_type": "application/json",
       "schema": "schemas/records.schema.json",
       "kind": "collection",
-      "count": 30
+      "count": 31
     },
     {
       "name": "timeline",
@@ -37,7 +37,7 @@
       "media_type": "application/json",
       "schema": "schemas/timeline.schema.json",
       "kind": "collection",
-      "count": 7
+      "count": 8
     },
     {
       "name": "entities",
@@ -285,7 +285,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/passages.schema.json",
       "kind": "collection",
-      "count": 569
+      "count": 764
     },
     {
       "name": "catalog-index",
@@ -301,7 +301,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 162
+      "count": 163
     },
     {
       "name": "corpus-nodes",
@@ -309,7 +309,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 162
+      "count": 163
     },
     {
       "name": "ask-embeddings",

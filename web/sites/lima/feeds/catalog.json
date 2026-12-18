@@ -2233,8 +2233,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "ef347867a2fb1ba56cc86886055bdaec2facb328ddb4d798291c53ade2e39753",
-      "size_bytes": 66843,
+      "sha256": "bc1320bac81b111f35f00bf171ace3095177d28e1cd75c0b315db18c1a538661",
+      "size_bytes": 67084,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -7028,14 +7028,19 @@
         "relpath": "extracted/oepa/sidney/DSW401262560W.iwp-application.epa.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
+      },
+      {
+        "relpath": "extracted/oepa/sidney/4330768.epa.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "c85e411216487c7734a029283a5b6998d61b0908c1f8eb82d19c76ec70373501",
-      "size_bytes": 47402,
+      "sha256": "67e079aba56c6f4dfbbc3bc6d85253b69a3c08963bbebcc4edfeeb4e923dc91b",
+      "size_bytes": 56735,
       "lfs_materialized": true,
-      "file_count": 11,
+      "file_count": 12,
       "stale": false,
       "asof": null
     },
@@ -8868,8 +8873,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "5cfde63b6aa6911cebe2ff075aa423d50987dc2309a2c702ff61ad2974009930",
-      "size_bytes": 151095,
+      "sha256": "b487d0add8cdea2a1b1e117592c3dc44c20e1580bbac0471806d9887ccb58060",
+      "size_bytes": 164235,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,

@@ -256,12 +256,13 @@
     ],
     "signals": [],
     "roles": {
-      "permit_contact": 1
+      "permit_contact": 2
     },
     "parcels": [],
     "addresses": [],
     "sources": [
-      "oepa/sidney/4214600.epa.yaml"
+      "oepa/sidney/4214600.epa.yaml",
+      "oepa/sidney/4330768.epa.yaml"
     ],
     "lei": null,
     "uei": null,

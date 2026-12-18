@@ -3,7 +3,7 @@
 Discover-and-pin register for the Sidney onboarding — the **I-75 corridor** sweep required by
 #511. Base status **as of 2026-07-02**; the regulatory record re-checked and the state
 instruments **ingested 2026-07-31** (#1383); the City's own **primary instruments ingested
-2026-08-01** (#1380); a web delta sweep **added 2026-11-02** (the last section); the standing watch re-run (partially, eDoc portal down) and the municipal requests logged **2026-12-10** (#1998). Tags are BOSC evidentiary discipline: `[verified]` = cited public source,
+2026-08-01** (#1380); a web delta sweep **added 2026-11-02** (the last section); the standing watch re-run (partially, eDoc portal down) and the municipal requests logged **2026-12-10** (#1998); the eDoc rows answered **2026-12-18**, when the air draft surfaced (#1998). Tags are BOSC evidentiary discipline: `[verified]` = cited public source,
 `[inference]`, `[open]`, `[reference]`. Every figure is cited; none is fabricated. Do not bridge
 the Lima/Allen Bistrozzi graph onto Shelby County — there is no evidentiary link.
 
@@ -498,15 +498,15 @@ Full watch log, per-route negatives and next-check queries:
 
 **Still open, checked and dated:**
 
-- **Ohio EPA air PTI (emergency generators):** `[open]` — **verified negative as of 2026-07-31**.
-  Ohio EPA eDocument returns zero AIR PERMIT documents for Shelby County under "SIDNEY DATA",
-  "CMH" or "AMAZON"; EPA FRS shows the site with **NPDES as its only program system**. Positive
-  control: the same query shape returns 19 Amazon air-permit documents statewide, including the
-  Licking County "AMAZON DATA SERVICES – CMH050" draft, public notice and permit. So the zero is
-  a zero, not a broken search. Generator count and ratings stay `[open]`; the `SiteFacility`
-  genset fields stay unset. Jurisdiction for the air program is Ohio EPA **NWDO** (not RAPCA,
-  which covers Clark/Darke/Greene/Miami/Montgomery/Preble) — surface water for the same county is
-  **SWDO**.
+- **Ohio EPA air PTI (emergency generators):** **DRAFT issued 2026-11-09** — P0141118, "CMH232
+  Campus", eDoc 4330768 ([extraction](../oepa/sidney/4330768.epa.yaml)). **190 emergency
+  generators**: 184 × 2.75 MW, 4 × 1.60 MW, one 400 kW, one 250 kW, ULSD or HVO; synthetic minor
+  under PSD, Title V major. `[verified]` Hearing 2026-12-15; comments closed 2026-12-18. The
+  2026-07-31 verified negative was correct on its date and was overtaken when the application
+  arrived 2026-08-03. That is about 513 MW of backup nameplate by arithmetic `[inference]`. It is
+  **not** the campus load, which stays `[open]`, and the **final** permit is still to come.
+  Jurisdiction for the air program is Ohio EPA **NWDO** (not RAPCA, which covers
+  Clark/Darke/Greene/Miami/Montgomery/Preble); surface water for the same county is **SWDO**.
 - **OHD000001 (draft data-center NPDES general permit):** **abandoned.** Ohio EPA Community Notice
   of **2026-07-21**: it "has decided not to move forward with finalizing the general permit. The
   individual NPDES permit issuance process is the most appropriate path forward." `[verified]`
@@ -600,6 +600,8 @@ structured in [`incentive-instruments.yaml`](incentive-instruments.yaml)). What 
 4. **OEPA Air PTI** — emergency-generator PTI for facility "SIDNEY DATA CENTER CAMPUS" or
    "CMH-232" (Ohio EPA **NWDO** for air; **not** RAPCA, **not** "Project Galaxy"). The
    draft-for-public-comment is the earliest signal and carries the generator count and ratings.
+   *The draft issued 2026-11-09 (eDoc 4330768, filed as "CMH232 Campus"); the final permit is what
+   is left.*
 5. **Shelby County Recorder — three deeds, not one.** `OR2329/445` (Lot 7648), `OR2329/449`
    (Lot 7647) and `OR2329/454` (Lot 7646), all grantee Amazon Data Services Inc., named in
    Res. 27-26 Exhibit A. Acreage, transfer date and aggregate price are `[verified]` from the
