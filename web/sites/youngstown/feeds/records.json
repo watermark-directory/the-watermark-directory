@@ -45,6 +45,47 @@
     "source_doc_published": false
   },
   {
+    "rel": "sos/youngstown/202335403300.sos.yaml",
+    "group": "permits-sos",
+    "title": "Glorious Sky LLC",
+    "confidence": "high",
+    "warnings": [],
+    "fields": {
+      "entity_name": "Glorious Sky LLC",
+      "filing_id": "202335403300",
+      "filing_type": "Registration of a Foreign Limited Liability Company",
+      "entity_type": "foreign LLC",
+      "jurisdiction": "TX",
+      "filing_date": "2023-12-20",
+      "effective_date": "2023-12-20",
+      "registered_agent": "C T Corporation System",
+      "agent_address": "4400 Easton Commons, Suite 125, Columbus, OH 43219",
+      "organizer": "Dennis B. Angers",
+      "organizer_address": null,
+      "principal_address": null,
+      "officers": [],
+      "note": "Form 617 Registration of a Foreign LLC (106-LFA), Ohio registration 5155302; jurisdiction of formation Texas. Statutory agent C T Corporation System (acceptance signed Laura R. Broderick, Assistant Secretary); signed for the LLC by Dennis B. Angers. Expedited. States no member, manager or address of the LLC. Reviewed 2026-12-18 against the page images."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "sos/youngstown/202335403300.sos.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "sos/youngstown/202335403300.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
     "rel": "sos/youngstown/202520504058.sos.yaml",
     "group": "permits-sos",
     "title": "Glorious Star LLC",

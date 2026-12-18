@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "d77b9ec510c19161bd53ed9fc1a6943127bc0ac2f60b7aea03c1218c20cee5d4",
-      "size_bytes": 17092,
+      "sha256": "fa9c37bffeb48a90d4645568aa0fa87ca32b42728a4f15fea15f9416b3ada8c1",
+      "size_bytes": 18264,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "d77b9ec510c19161bd53ed9fc1a6943127bc0ac2f60b7aea03c1218c20cee5d4",
-      "size_bytes": 17092,
+      "sha256": "fa9c37bffeb48a90d4645568aa0fa87ca32b42728a4f15fea15f9416b3ada8c1",
+      "size_bytes": 18264,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -606,6 +606,11 @@
         "lfs": false
       },
       {
+        "relpath": "extracted/sos/{site}/202335403300.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
         "relpath": "extracted/sos/{site}/202520504058.sos.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
@@ -623,10 +628,10 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "c4163121e7f95ed987007fa6f045861ac8bda67c025b40cc9eb60f6244a4c198",
-      "size_bytes": 7498,
+      "sha256": "6cc98125335ec4a7cc411949a2d493cb79e72077f2cab57126edab38baa089de",
+      "size_bytes": 9208,
       "lfs_materialized": true,
-      "file_count": 4,
+      "file_count": 5,
       "stale": false,
       "asof": null
     },

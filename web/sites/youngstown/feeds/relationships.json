@@ -20,6 +20,26 @@
     "relation_basis": null
   },
   {
+    "src": "GLORIOUS SKY",
+    "rel": "registered_agent",
+    "dst": "C CORPORATION SYSTEM",
+    "date": "2023-12-20",
+    "ref": "202335403300",
+    "source": "sos/youngstown/202335403300.sos.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
+    "src": "GLORIOUS SKY",
+    "rel": "organized_by",
+    "dst": "DENNIS ANGERS",
+    "date": "2023-12-20",
+    "ref": "202335403300",
+    "source": "sos/youngstown/202335403300.sos.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
     "src": "GLORIOUS STAR",
     "rel": "signed_by",
     "dst": "HAIBIN ZENG",
