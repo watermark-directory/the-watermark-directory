@@ -5,6 +5,7 @@ from __future__ import annotations
 from watermark.config import Settings
 from watermark.hydrology import toxics, units
 from watermark.hydrology.model import ProvenancedValue
+from watermark.rsei import RseiFacility
 
 
 def _by_name(inv: toxics.ToxicDischargeInventory, needle: str) -> toxics.ToxicDischargeScreen:
@@ -276,3 +277,133 @@ def test_write_load_roundtrip_preserves_chemical_screens(tmp_path: object) -> No
     ineos = _by_name(reloaded, "INEOS")
     assert ineos.chemical_screens and any(cs.criteria for cs in ineos.chemical_screens)
     assert toxics.load_screen(ref / "nonexistent") is None
+
+
+# --- permit-aware ECHO match (general-permit coverages are not "the" permit) -----------------
+# Fixtures copy the rows ECHO returned for the Maumee pull committed in #2244
+# (data/reference/echo/maumee-wwtp.all-npdes.yaml) and the RSEI facilities they were matched to
+# by distance alone. Each case is a coverage held by another operator inside the tolerance.
+_LIMA = frozenset({"LIMA"})
+
+_PCS_COVERAGE = {
+    "npdes_id": "OHGP00032",
+    "name": "PCS NITROGEN OHIO, L.P.",
+    "permit_type": "General Permit Covered Facility",
+    "receiving_water": None,
+    "latitude": 40.714167,
+    "longitude": -84.132222,
+}
+_PCS_INDIVIDUAL = {
+    "npdes_id": "OH0002615",
+    "name": "PCS NITROGEN OHIO LP",
+    "permit_type": "NPDES Individual Permit",
+    "receiving_water": None,
+    "latitude": 40.714167 + 0.00333,
+    "longitude": -84.132222,
+}
+_BUCKEYE_LIMA_STATION = {
+    "npdes_id": "OHGB00062",
+    "name": "BUCKEYE PIPE LINE CO - LP LIMA STATION",
+    "permit_type": "General Permit Covered Facility",
+    "receiving_water": None,
+    "latitude": 40.70,
+    "longitude": -84.10,
+}
+_BUCKEYE_LIMA_SOUTH = {
+    "npdes_id": "OHGB00037",
+    "name": "BUCKEYE TERMINALS LIMA SOUTH TERMINAL",
+    "permit_type": "General Permit Covered Facility",
+    "receiving_water": None,
+    "latitude": 40.69,
+    "longitude": -84.12,
+}
+
+
+def _rsei(
+    name: str,
+    lat: float,
+    lon: float,
+    *,
+    parent: str | None = None,
+    npdes: str | None = None,
+) -> RseiFacility:
+    return RseiFacility(
+        facility_id="FIXTURE",
+        facility_number="0",
+        name=name,
+        parent_name=parent,
+        fips="39003",
+        latitude=lat,
+        longitude=lon,
+        npdes_permit=npdes,
+        water_releases=True,
+    )
+
+
+def test_ineos_is_not_handed_pcs_nitrogens_coverage_at_distance_zero() -> None:
+    ineos = _rsei("INEOS NITRILES USA LLC", 40.714167, -84.132222, parent="INEOS NITRILES USA LLC")
+    # PCS's individual permit is 0.00333 deg away — outside the tolerance, so nothing matches.
+    assert toxics._match_echo(ineos, [_PCS_COVERAGE, _PCS_INDIVIDUAL], place=_LIMA) is None
+
+
+def test_mplx_is_not_handed_buckeyes_lima_station_coverage() -> None:
+    mplx = _rsei(
+        "MPLX TERMINALS LLC - LIMA OH TERMINAL",
+        40.70 + 0.00177,
+        -84.10,
+        parent="MARATHON PETROLEUM CORP",
+    )
+    assert toxics._match_echo(mplx, [_BUCKEYE_LIMA_STATION], place=_LIMA) is None
+
+
+def test_equilon_is_not_handed_buckeyes_lima_south_coverage() -> None:
+    # Probably the same terminal under a later operator — but no record here says so, and
+    # "LIMA", "SOUTH" and "TERMINAL" name a place and a kind of facility, not an operator.
+    equilon = _rsei("EQUILON ENTERPRISES LLC LIMA SOUTH TERMINAL", 40.69, -84.12)
+    assert toxics._match_echo(equilon, [_BUCKEYE_LIMA_SOUTH], place=_LIMA) is None
+
+
+def test_a_coverage_echo_cites_to_a_water_is_still_not_another_operators_permit() -> None:
+    cited = {**_PCS_COVERAGE, "receiving_water": "OTTAWA RIVER"}
+    ineos = _rsei("INEOS NITRILES USA LLC", 40.714167, -84.132222)
+    assert toxics._match_echo(ineos, [cited], place=_LIMA) is None
+
+
+def test_individual_permit_wins_over_a_nearer_coverage_of_the_same_operator() -> None:
+    # The coverage sits 0.0003 deg away, the individual permit 0.0012 — both inside tolerance.
+    pcs = _rsei("PCS NITROGEN OHIO L.P.", 40.714167 + 0.0003, -84.132222)
+    near_individual = {**_PCS_INDIVIDUAL, "latitude": 40.714167 + 0.0015}
+    match = toxics._match_echo(pcs, [_PCS_COVERAGE, near_individual], place=_LIMA)
+    assert match is not None
+    assert match["npdes_id"] == "OH0002615"
+
+
+def test_a_coverage_is_admitted_on_operator_name_agreement() -> None:
+    pcs = _rsei("PCS NITROGEN OHIO L.P.", 40.714167, -84.132222, parent="NUTRIEN US CORP A INC.")
+    match = toxics._match_echo(pcs, [_PCS_COVERAGE], place=_LIMA)
+    assert match is not None
+    assert match["npdes_id"] == "OHGP00032"
+
+
+def test_a_coverage_is_admitted_when_tri_reports_its_permit_number() -> None:
+    equilon = _rsei("EQUILON ENTERPRISES LLC LIMA SOUTH TERMINAL", 40.69, -84.12, npdes="OHGB00037")
+    match = toxics._match_echo(equilon, [_BUCKEYE_LIMA_SOUTH], place=_LIMA)
+    assert match is not None
+    assert match["npdes_id"] == "OHGB00037"
+
+
+def test_place_name_alone_is_not_operator_agreement() -> None:
+    assert not toxics._name_tokens("BUCKEYE TERMINALS LIMA SOUTH TERMINAL", place=_LIMA) & (
+        toxics._name_tokens("EQUILON ENTERPRISES LLC LIMA SOUTH TERMINAL", place=_LIMA)
+    )
+
+
+def test_committed_screen_attaches_no_other_operators_coverage() -> None:
+    inv = toxics.build_screen(Settings())
+    by_id = {s.rsei_facility_id: s for s in inv.screens}
+    for rsei_id in ("45805BPCHMFORTA", "45804MRTHN2990S", "45804LMTRM1500B"):
+        assert by_id[rsei_id].npdes_id is None, rsei_id
+    # Individual permits are untouched.
+    assert by_id["45802RCDNH1900F"].npdes_id == "OH0002615"
+    assert by_id["45804SHLCM1150S"].npdes_id == "OH0002623"
+    assert by_id["45804SRMYL1155B"].npdes_id == "OH0111198"
