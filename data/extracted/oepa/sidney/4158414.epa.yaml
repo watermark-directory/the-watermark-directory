@@ -34,7 +34,7 @@ action:
   permit_no: DSWPTI-260517                # [verified] internal project DSW-7167; Core ID 649597
   action: application
   action_date: '2026-05-05'               # [verified] the applicant's signature date, Section 13 (p. 17)
-  plans_received_date: '2026-05-22'       # [verified] per the issued PTI's transmittal, not restated here
+  plans_received_date: '2026-05-22'       # [open] in this package; printed on the issued PTI's transmittal (DSWPTI-260517.epa.yaml)
   expiration_date: null
   # [open] — DELIBERATELY NULL. The web form's role block (who is "Applicant" and who "Future
   # Owner") did not print into this export; its "Facility or CDA Name" field reads "City of
