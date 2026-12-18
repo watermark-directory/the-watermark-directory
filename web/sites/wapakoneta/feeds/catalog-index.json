@@ -1,6 +1,6 @@
 {
   "site": "wapakoneta",
-  "catalog_version": "e814cf604c3a9cf8e208fd62bfb8322c5d179ba77e9d0e1dc662caff1a6807ac",
+  "catalog_version": "76f19db3116ae32456f680214050dbc2253ec8f7b30577b27e93cee6d5d333c9",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1057,6 +1057,14 @@
       "site": "wapakoneta",
       "local_id": "rsei-inventory",
       "title": "Auglaize County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:sos",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

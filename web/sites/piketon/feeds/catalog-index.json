@@ -1,6 +1,6 @@
 {
   "site": "piketon",
-  "catalog_version": "576cc61c15c9bf50e9e5845d62007c31b26e5f6ca9562f28259940b94fea01b1",
+  "catalog_version": "f2698e0c2044071574dc67a29613c8c8848379d941923cb60dc9b3aac0787d13",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1049,6 +1049,14 @@
       "site": "piketon",
       "local_id": "rsei-inventory",
       "title": "Pike County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:sos",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

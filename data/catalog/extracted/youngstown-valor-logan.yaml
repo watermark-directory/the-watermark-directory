@@ -1,0 +1,38 @@
+id: youngstown-valor-logan
+title: Youngstown — Valor Energy 1911 Logan Ave (parcel + zoning record; SEC filings)
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    The Mahoning County GIS public map services (PROPERTIES, ADDRESS NUMBER and ZONING DISTRICTS
+    layers at gisapp.mahoningcountyoh.gov), queried 2026-12-17 for the two addresses in Valor Energy
+    Inc.'s filings: 1911 Logan Ave (the project) and 1775 Logan Ave (its electricity service
+    address). Valor's own SEC filings on the Glorious Star, LLC acquisition (8-Ks of 2026-10-22,
+    2026-11-09 and 2026-11-20 with exhibits, and the 10-Q for the quarter ended 2026-09-30), fetched
+    from EDGAR 2026-12-17 under data/documents/youngstown/sec/ with a filename-map, are the source
+    for the addresses and are read in the register's §2.
+license: Public record (county GIS reference data; SEC filings)
+access_tier: public
+site_scope: site:youngstown
+storage:
+- relpath: extracted/youngstown/valor-logan-ave.parcels.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- youngstown
+- mahoning-county
+- data-center
+- parcels
+- zoning
+- sec-filing
+notes: >-
+  Issue #1292. [verified] for what the county's public layers return, not a property card, deed or
+  survey. Establishes: 1911 Logan Ave is not a county situs address; 1775 Logan Ave is the situs of
+  three parcels (two owned by Middlefield Industrial Complex Inc, one by Star Manufacturing LLC);
+  only parcel 628.00's legal text names the former Parker-Hannifin replat; both 1775 Logan address
+  points lie in a Youngstown IG district. Which parcel holds the leased ~30,888 sq ft and who the lessor is stay [open]; no parcel
+  here is asserted as the project site.

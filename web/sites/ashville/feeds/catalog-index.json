@@ -1,6 +1,6 @@
 {
   "site": "ashville",
-  "catalog_version": "04e205bd78de6b1187085cd34e53d5d61f8e3b88634a92fabd7bc60fd22af62e",
+  "catalog_version": "e2ced3e3f562fd8c8a45ff6a63034af52d3f1d045d647e502e1d1b02cb734b85",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "ashville",
       "local_id": "rsei-inventory",
       "title": "Pickaway County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ashville:sos",
+      "kind": "dataset",
+      "site": "ashville",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

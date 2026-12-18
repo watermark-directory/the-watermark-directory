@@ -1,6 +1,6 @@
 {
   "site": "coshocton",
-  "catalog_version": "9addd68fca9f965b01d4a2da19cbc7157f5f6200e7cc735744cb1ff4aa9849e2",
+  "catalog_version": "97329f94aebb9786731312377c1e49646ecea55854731a6763ec6885cb9a905a",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "coshocton",
       "local_id": "rsei-inventory",
       "title": "Coshocton County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:coshocton:sos",
+      "kind": "dataset",
+      "site": "coshocton",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

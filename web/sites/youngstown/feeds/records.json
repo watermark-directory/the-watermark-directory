@@ -1,1 +1,180 @@
-[]
+[
+  {
+    "rel": "sos/youngstown/202212300322.sos.yaml",
+    "group": "permits-sos",
+    "title": "GLORIOUS STAR, LLC",
+    "confidence": "high",
+    "warnings": [
+      "The Acceptance of Appointment block (form page 3 of 6) names the agent as statutory agent for 'GLORIOUS SKY, LLC' and carries 'KE GAO' in the agent-signature box; recorded as filed.",
+      "Form pages 1, 5 and 6 of 6 are not in the file as served; no principal office or member is stated in what is.",
+      "filing_date is the certificate's effective date (form stamped received 2022 MAY -2); the certificate and receipt are dated 2022-05-03."
+    ],
+    "fields": {
+      "entity_name": "GLORIOUS STAR, LLC",
+      "filing_id": "202212300322",
+      "filing_type": "Articles of Organization",
+      "entity_type": "domestic LLC",
+      "jurisdiction": "Ohio",
+      "filing_date": "2022-05-02",
+      "effective_date": "2022-05-02",
+      "registered_agent": "Incorporating Services, Ltd.",
+      "agent_address": "3958-D Brown Park Dr, Hilliard, OH 43026",
+      "organizer": "KE GAO",
+      "organizer_address": null,
+      "principal_address": null,
+      "officers": [],
+      "note": "Articles of Organization (Form 610, 115-LCA), SOS registration 4862053. Purpose \"WHOLE SALE AND BUSINESS MANAGEMENT\". Signed KE GAO via DocuSign, 4/29/2022. Statutory agent Incorporating Services, Ltd.; receipt to Unisearch Inc. at the same Hilliard address. Reviewed 2026-12-17 against the page images; corrected where the model read past the page."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "sos/youngstown/202212300322.sos.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "sos/youngstown/202212300322.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
+    "rel": "sos/youngstown/202520504058.sos.yaml",
+    "group": "permits-sos",
+    "title": "Glorious Star LLC",
+    "confidence": "high",
+    "warnings": [
+      "The attached Form 611 names the company 'Glorios Star LLC', gives effective date 06/25/2025 05:07 AM, and is signed for HASHUNION INC by HAIBIN ZENG; the SOS's typed rendering shows the signer as GLORIOUS SKY LLC / HAIBIN ZENG, effective 7/25/2025 01:00 PM. Both recorded as filed.",
+      "The cover letter's return address (Glorious Star, LLC, 11281 Richmond Ave J109, Houston TX 77082) is the address the amendment gives for Hashunion Inc.; it is not stated to be the LLC's principal office."
+    ],
+    "fields": {
+      "entity_name": "Glorious Star LLC",
+      "filing_id": "202520504058",
+      "filing_type": "Certificate of Amendment (Form 611, 129-LAM)",
+      "entity_type": "domestic LLC",
+      "jurisdiction": "Ohio",
+      "filing_date": "2025-07-24",
+      "effective_date": "2025-07-25",
+      "registered_agent": null,
+      "agent_address": null,
+      "organizer": "HAIBIN ZENG",
+      "organizer_address": null,
+      "principal_address": null,
+      "officers": [],
+      "note": "Amendment to the Articles: the LLC remains member-managed; removes member Glorious Sky, LLC (1052 Mahoning Ave NW, Warren OH 44483); adds member Hashunion Inc. (Texas corporation, 11281 Richmond Ave J109, Houston TX 77082). Purpose restated \"Whole Sale and Business Management\". Filed through Lee, Huang & Associates PC, Houston. Reviewed 2026-12-17 against the page images; corrected where the model read past the page."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "sos/youngstown/202520504058.sos.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "sos/youngstown/202520504058.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
+    "rel": "sos/youngstown/202526701982.sos.yaml",
+    "group": "permits-sos",
+    "title": "GLORIOUS STAR LLC",
+    "confidence": "high",
+    "warnings": [],
+    "fields": {
+      "entity_name": "GLORIOUS STAR LLC",
+      "filing_id": "202526701982",
+      "filing_type": "Subsequent Agent Appointment (Statutory Agent Update)",
+      "entity_type": "domestic LLC",
+      "jurisdiction": "Ohio",
+      "filing_date": "2025-09-24",
+      "effective_date": "2025-09-24",
+      "registered_agent": "REGISTERED AGENTS INC",
+      "agent_address": "6545 Market Ave N Ste 100, Canton, OH 44721",
+      "organizer": "ROBIN JONES",
+      "organizer_address": null,
+      "principal_address": null,
+      "officers": [],
+      "note": "Form 521 Statutory Agent Update, subsequent appointment (171-LSA), registration 4862053. Agent changed from Incorporating Services, Ltd. to Registered Agents Inc, 6545 Market Ave N Ste 100, Canton OH 44721 (receipt: North Canton). Update signed ROBIN JONES; acceptance signed DAVID ROBERTS for the agent. Reviewed 2026-12-17 against the page images; corrected where the model read past the page."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "sos/youngstown/202526701982.sos.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "sos/youngstown/202526701982.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
+    "rel": "sos/youngstown/202529704946.sos.yaml",
+    "group": "permits-sos",
+    "title": "Glorious Star, LLC",
+    "confidence": "high",
+    "warnings": [
+      "1052 Mahoning Ave NW, Warren OH 44483 is the cover letter's return address and the address the amendment gives for member Glorious Sky, LLC; it is not stated to be the LLC's principal office.",
+      "Certificate dated 2025-10-27; effective 2025-10-24."
+    ],
+    "fields": {
+      "entity_name": "Glorious Star, LLC",
+      "filing_id": "202529704946",
+      "filing_type": "Certificate of Amendment (Form 611, 129-LAM)",
+      "entity_type": "domestic LLC",
+      "jurisdiction": "Ohio",
+      "filing_date": "2025-10-24",
+      "effective_date": "2025-10-24",
+      "registered_agent": null,
+      "agent_address": null,
+      "organizer": "Ke Gao",
+      "organizer_address": null,
+      "principal_address": null,
+      "officers": [],
+      "note": "Amendment to the Articles: the LLC remains member-managed; removes member Hashunion Inc. (Texas corporation, 11281 Richmond Ave J109, Houston TX 77082); adds member Glorious Sky, LLC (1052 Mahoning Ave NW, Warren OH 44483). Signed Ke Gao. Expedite Service 3 ($300). Receipt to Lee, Huang & Associates PC, Houston. Reviewed 2026-12-17 against the page images; corrected where the model read past the page."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "sos/youngstown/202529704946.sos.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "sos/youngstown/202529704946.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  }
+]

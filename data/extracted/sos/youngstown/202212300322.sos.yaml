@@ -1,0 +1,55 @@
+doc_id: 202212300322-ea554f40
+source_path: data/documents/sos/youngstown/202212300322.pdf
+kind: sos
+pages_read:
+- 0
+- 1
+- 2
+- 3
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+dpi: 200
+source_text_excerpt: 'DOC ID ----> 202212300322
+
+
+
+  DOC ID ----> 202212300322
+
+
+
+  DOC ID ----> 202212300322
+
+
+
+  DOC ID ----> 202212300322
+
+  '
+filing:
+  confidence: high
+  warnings:
+  - The Acceptance of Appointment block (form page 3 of 6) names the agent as statutory agent for 'GLORIOUS
+    SKY, LLC' and carries 'KE GAO' in the agent-signature box; recorded as filed.
+  - Form pages 1, 5 and 6 of 6 are not in the file as served; no principal office or member is stated
+    in what is.
+  - filing_date is the certificate's effective date (form stamped received 2022 MAY -2); the certificate
+    and receipt are dated 2022-05-03.
+  entity_name: GLORIOUS STAR, LLC
+  filing_id: '202212300322'
+  filing_type: Articles of Organization
+  entity_type: domestic LLC
+  jurisdiction: Ohio
+  filing_date: '2022-05-02'
+  effective_date: '2022-05-02'
+  registered_agent: Incorporating Services, Ltd.
+  agent_address: 3958-D Brown Park Dr, Hilliard, OH 43026
+  organizer: KE GAO
+  organizer_address: null
+  principal_address: null
+  officers: []
+  note: Articles of Organization (Form 610, 115-LCA), SOS registration 4862053. Purpose "WHOLE SALE AND
+    BUSINESS MANAGEMENT". Signed KE GAO via DocuSign, 4/29/2022. Statutory agent Incorporating Services,
+    Ltd.; receipt to Unisearch Inc. at the same Hilliard address. Reviewed 2026-12-17 against the page
+    images; corrected where the model read past the page.

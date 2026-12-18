@@ -1,6 +1,6 @@
 {
   "site": "wilmington",
-  "catalog_version": "8a690c90067368756cbf2db38707c56267e41f05c928ada6a75e0283c011896d",
+  "catalog_version": "9a24c4fa8c43ef57badad72a31cdc000a9d09c11cb81f1812295011da0613d48",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "wilmington",
       "local_id": "rsei-inventory",
       "title": "Clinton County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:sos",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

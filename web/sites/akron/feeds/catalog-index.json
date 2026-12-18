@@ -1,6 +1,6 @@
 {
   "site": "akron",
-  "catalog_version": "4cde12393911c31c0befce413887ecb9961b1ae871b60bb39aa22cfe1d131608",
+  "catalog_version": "84051bb14bbd4b52693c6cc83f6e311ffe7aecbb7f0928a285adfeb5d837046c",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "akron",
       "local_id": "rsei-inventory",
       "title": "Summit County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:sos",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

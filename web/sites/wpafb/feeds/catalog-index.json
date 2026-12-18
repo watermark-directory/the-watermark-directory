@@ -1,6 +1,6 @@
 {
   "site": "wpafb",
-  "catalog_version": "3a8556e384cdd0cb7a1e66b72d6378eb01636cf3cec60b42d9e10ee3a38b4697",
+  "catalog_version": "4fb841f89d6b5c0bd1d85eba0c952d070c7f0dc2aa8117c73d15b88a44727fab",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "wpafb",
       "local_id": "rsei-inventory",
       "title": "Montgomery County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wpafb:sos",
+      "kind": "dataset",
+      "site": "wpafb",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

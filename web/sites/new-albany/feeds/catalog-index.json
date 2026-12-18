@@ -1,6 +1,6 @@
 {
   "site": "new-albany",
-  "catalog_version": "29040a9626876bb8349b16f22ff1ad633969f06cabe12d8c661f7021e2212605",
+  "catalog_version": "66118acd520a2b12c3409ad24f2edc5c0bec1bc958d84590426fc2ca248b34b8",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "new-albany",
       "local_id": "rsei-inventory",
       "title": "Licking County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:sos",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {
