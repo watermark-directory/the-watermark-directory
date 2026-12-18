@@ -43,7 +43,7 @@ screens:
   top_water_chemical: Ammonia (includes anhydrous ammonia and aqueous ammonia from
     water dissociable ammonium salts and other sources; 10 percent of total aqueous
     ammonia is reportable under this listing)
-  npdes_id: null
+  npdes_id: OHGP00032
   receiving_water: Ottawa River
   receiving_water_source: assumption
   receiving_water_citation: within the Ottawa River industrial corridor at Lima (coordinate
@@ -430,7 +430,7 @@ screens:
   latitude: 40.720649
   longitude: -84.122623
   score: 3300620.9
-  cancer_score: 3121398.5
+  cancer_score: 3121398.6
   water_pounds: 1801063.7
   annual_water_pounds: 51459.0
   year_span: 1988-2022
@@ -1572,8 +1572,8 @@ screens:
   rsei_facility_id: 45802RCDNH1900F
   latitude: 40.717499
   longitude: -84.132274
-  score: 1996618.0
-  cancer_score: 1868601.6
+  score: 1996618.1
+  cancer_score: 1868601.8
   water_pounds: 3108266.8
   annual_water_pounds: 103608.9
   year_span: 1993-2022
@@ -2162,13 +2162,13 @@ screens:
   rsei_facility_id: 45804SRMYL1155B
   latitude: 40.708654
   longitude: -84.128767
-  score: 1248108.8
-  cancer_score: 1246903.8
+  score: 1248108.9
+  cancer_score: 1246903.7
   water_pounds: 160.0
   annual_water_pounds: 6.4
   year_span: 1994-2022
   top_water_chemical: Manganese
-  npdes_id: OHGC02549
+  npdes_id: OH0111198
   receiving_water: Ottawa River
   receiving_water_source: assumption
   receiving_water_citation: within the Ottawa River industrial corridor at Lima (coordinate
@@ -2413,13 +2413,13 @@ screens:
   rsei_facility_id: 45804MRTHN2990S
   latitude: 40.69669
   longitude: -84.12393
-  score: 17598.7
+  score: 17598.4
   cancer_score: 16296.6
   water_pounds: 39.9
   annual_water_pounds: 1.6
   year_span: 1998-2022
   top_water_chemical: Naphthalene
-  npdes_id: null
+  npdes_id: OHGB00062
   receiving_water: Ottawa River
   receiving_water_source: assumption
   receiving_water_citation: within the Ottawa River industrial corridor at Lima (coordinate
@@ -2846,7 +2846,7 @@ screens:
   annual_water_pounds: 54.8
   year_span: 1998-2003
   top_water_chemical: Methyl tert-butyl ether
-  npdes_id: null
+  npdes_id: OHGB00037
   receiving_water: Ottawa River
   receiving_water_source: assumption
   receiving_water_citation: within the Ottawa River industrial corridor at Lima (coordinate
@@ -3066,8 +3066,8 @@ screens:
   rsei_facility_id: 45801TRNTY425EO
   latitude: 40.75743
   longitude: -84.10004
-  score: 132213.1
-  cancer_score: 128094.3
+  score: 132212.6
+  cancer_score: 128094.2
   water_pounds: 124.2
   annual_water_pounds: 3.7
   year_span: 1988-2022
@@ -3085,7 +3085,7 @@ screens:
   rsei_facility_id: 45820CRCHMROUTE
   latitude: 40.84843
   longitude: -84.080325
-  score: 9377.0
+  score: 9376.9
   cancer_score: 0.0
   water_pounds: 6.0
   annual_water_pounds: 0.2
@@ -3106,7 +3106,7 @@ screens:
   rsei_facility_id: 45801LMLCT200EC
   latitude: 40.76906
   longitude: -84.10354
-  score: 3811.2
+  score: 3811.3
   cancer_score: 2492.4
   water_pounds: 80.0
   annual_water_pounds: 4.0
@@ -3127,7 +3127,7 @@ screens:
   rsei_facility_id: 45887HDCRT220SE
   latitude: 40.70481
   longitude: -84.35154
-  score: 2951.9
+  score: 2952.0
   cancer_score: 2284.0
   water_pounds: 2775.0
   annual_water_pounds: 231.2
@@ -3147,7 +3147,7 @@ screens:
   rsei_facility_id: 45887HRVRD517NB
   latitude: 40.71254
   longitude: -84.35001
-  score: 325.8
+  score: 325.9
   cancer_score: 0.0
   water_pounds: 38280.0
   annual_water_pounds: 3480.0
