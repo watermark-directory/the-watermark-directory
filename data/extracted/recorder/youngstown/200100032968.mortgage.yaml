@@ -83,7 +83,8 @@ deed:
   - 'grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields
     as a conveyance. The parties are in the role fields below.'
   - The mortgage secures reimbursement obligations under a Reimbursement and Security Agreement of the same date, which
-    is not recorded and not attached. What Parker-Hannifin would be reimbursing is not stated in the recorded pages.
+    is not among the recorded pages and not attached. Steel Forming owes the reimbursement to Parker-Hannifin; what
+    the reimbursement is for is not stated in the recorded pages.
   - The intercreditor agreement lists "Parker-Hannifin Corporation" twice among its parties (once as Mortgagee), as filed.
   instrument_type: Subordinated Open-End Mortgage, Security Agreement and Fixture Filing
   instrument_no: '200100032968'

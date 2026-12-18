@@ -142,10 +142,11 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
     area" reaching onto Lot 14942 (parcel 628.00) is `[inference]`.
   - Neither names Glorious Star, Glorious Sky or a data center. Both were recorded eight years
     before Glorious Sky's 2021 Texas formation.
-  - **The 2001 lease itself is not of record.** On 2026-12-18 the Recorder's index showed no lease
-    or lease-memorandum row under Steel Forming (2001-2013), Parker-Hannifin (2001-2012) or Commercial
-    Metal Forming (all dates), a dated negative. It would have to come from a party or from litigation
-    files.
+  - **The 2001 lease itself was not located in the Recorder's index.** On 2026-12-18, party-name
+    searches under Steel Forming (2001-2013), Parker-Hannifin (2001-2012) and Commercial Metal
+    (all dates) returned no lease or lease-memorandum row, a dated negative limited to those searches.
+    It may be recorded under another party name or indexed differently `[open]`. A party to the lease
+    or litigation files are possible follow-up sources.
 - **The 2001 sale around the lease** (eight instruments, pulled 2026-12-18; read in
   `data/extracted/recorder/youngstown/2001*.yaml`). Each point is `[verified]` as to the instrument
   unless tagged otherwise:
@@ -280,7 +281,8 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
    certificate of formation, which names its organizer and initial managers or members, and the PIRs
    themselves, from SOSDirect, a paid search) (§2b); any
    Glorious Star filing after 2025-10-24; the auditor property cards for parcels 628.00, 293.00 and 629.00 (§2a); the land use contract;
-   the 2001 lease itself, from a party, since it is not of record, and the 2005
+   the 2001 lease itself, which the 2026-12-18 party-name searches did not locate (further index
+   searches, a party to it or litigation files), and the 2005
    Parker-Hannifin and Steel Forming instruments recorded the day after its amendment (deed
    200500005192, easement 200500005193, easement amendment 200500005191) (§2a); and any Mahoning
    County building or City zoning
