@@ -1,6 +1,7 @@
 meta:
   collection: sos/youngstown
-  entity: GLORIOUS STAR, LLC (Ohio domestic LLC, charter/registration no. 4862053)
+  entity: GLORIOUS STAR, LLC (Ohio domestic LLC, charter/registration no. 4862053); also GLORIOUS SKY LLC
+    (Texas LLC, Ohio foreign registration no. 5155302), the member Glorious Star's 2025 amendments name
   note: 'The Ohio Secretary of State business record of Glorious Star, LLC, the entity Valor Energy Inc.
     acquired on 2026-11-17 to hold the "Youngstown Computing Center" at 1911 Logan Ave (see
     data/documents/youngstown/sec/). Retrieved by hand by the requester from businesssearch.ohiosos.gov on
@@ -93,3 +94,21 @@ documents:
   note: 'Reverses the July amendment: removes member Hashunion Inc. and adds member Glorious Sky, LLC
     (1052 Mahoning Ave NW, Warren OH 44483). Signed KE GAO. Filed on the 4-hour expedite ($300); return
     address Glorious Star, LLC at 1052 Mahoning Ave NW, Warren; receipt to Lee, Huang & Associates PC.'
+- filename: 202335403300.pdf
+  canonical: glorious-sky-llc-sos-202335403300.pdf
+  doc_id: '202335403300'
+  title: Registration of a Foreign Limited Liability Company (Form 617, 106-LFA) — Glorious Sky LLC
+  filed: '2023-12-20'
+  date_basis: SOS certificate, "Effective Date 12/20/2023"; the SOS rendering says "Date Electronically Filed 12/20/2023"
+  sha256: b9aa8a3b36fb7f15eba57678be37e4d4b360bd4f36853648236bd084be835faf
+  bytes: 2181466
+  pages: 4
+  content_type: application/pdf
+  fetched_at: '2026-12-18T12:01:22Z'
+  content_verified: text-layer (form) + image (certificate)
+  note: 'Glorious Sky LLC, jurisdiction of formation TX, registered in Ohio as a foreign LLC, registration
+    5155302. Statutory agent C T Corporation System, 4400 Easton Commons Ste 125, Columbus OH 43219
+    (acceptance signed Laura R. Broderick, Assistant Secretary); signed for the LLC by DENNIS B. ANGERS.
+    Expedited ($100); receipt to CT Corporation System. States no member, manager or address of the LLC.
+    The requester reports this is the only SOS filing listed for Glorious Sky. Downloaded 2026-12-18 by the
+    same route.'
