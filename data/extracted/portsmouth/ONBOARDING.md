@@ -1,6 +1,6 @@
 # Onboarding — Portsmouth · Green Twp (portsmouth)
 
-Living record for the Portsmouth · Green Twp watershed point (basin: scioto), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/packages/core/src/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Portsmouth · Green Twp watershed point (basin: little-scioto-tygarts), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/packages/core/src/sites.ts` `status`/`selectable`) until the gate is clear.
 
 ## Dimension coverage
 
@@ -20,7 +20,7 @@ Living record for the Portsmouth · Green Twp watershed point (basin: scioto), s
 | corridor-ddf | ok | reference/hydrology/portsmouth/atlas14-corridor-ddf.yaml |
 | ssurgo-hsg | skipped | parcel geometry missing: reference/portsmouth/parcel-assemblage.geojson |
 | climatology | ok | reference/hydrology/portsmouth/nasa-power-climatology.yaml |
-| basin-screen | ok | 4/123 dischargers screened (1 violations, 2 tight) — the **Scioto** inventory, not this site's reach (HUC8 05090103, direct to the Ohio); does not satisfy gate item 3 |
+| basin-screen | ok | 0/30 dischargers screened — re-run 2026-12-18 on the site's own unit, **Little Scioto–Tygarts** (HUC8 05090103, #2256), replacing the Scioto inventory. 27 no_7q10 + 3 no_receiving_water: no gage is registered for the unit, so its plants are unscreenable, never unaffected; gate item 3 stays open until one is |
 | econ-baseline | ok | reference/economics/portsmouth/baseline.yaml |
 | rsei | ok | reference/rsei/portsmouth/inventory.yaml |
 | consumer-energy | ok | reference/eia/portsmouth/consumer-energy.yaml |

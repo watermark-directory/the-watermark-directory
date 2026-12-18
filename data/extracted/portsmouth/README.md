@@ -1,6 +1,6 @@
 # Portsmouth · Green Twp (portsmouth) — extractions
 
-Per-site extraction tree for the Portsmouth · Green Twp watershed point (basin: scioto), scaffolded empty by `watermark onboard portsmouth` (#326). It holds **reviewed** artifacts, not connector outputs: the data-center activity register (`data-centers.md`), the onboarding review gate (`ONBOARDING.md`, written once by `onboard` and then checked off by hand), and structured extractions from this site's source documents as they land. Nothing here is fabricated; every figure is cited to its source or marked `[open]`.
+Per-site extraction tree for the Portsmouth · Green Twp watershed point (basin: little-scioto-tygarts), scaffolded empty by `watermark onboard portsmouth` (#326). It holds **reviewed** artifacts, not connector outputs: the data-center activity register (`data-centers.md`), the onboarding review gate (`ONBOARDING.md`, written once by `onboard` and then checked off by hand), and structured extractions from this site's source documents as they land. Nothing here is fabricated; every figure is cited to its source or marked `[open]`.
 
 ## Source
 

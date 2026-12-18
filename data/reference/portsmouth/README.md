@@ -1,6 +1,6 @@
 # Portsmouth · Green Twp (portsmouth) — reference data
 
-Per-site onboarding tree for the Portsmouth · Green Twp watershed point (basin: scioto), scaffolded by `watermark onboard portsmouth` (#326). Values come from the portable onboard connectors keyed to this site's `SiteProfile` in `watermark.sites` — nothing here is fabricated; regenerate, don't hand-edit.
+Per-site onboarding tree for the Portsmouth · Green Twp watershed point (basin: little-scioto-tygarts), scaffolded by `watermark onboard portsmouth` (#326). Values come from the portable onboard connectors keyed to this site's `SiteProfile` in `watermark.sites` — nothing here is fabricated; regenerate, don't hand-edit.
 
 ## Source
 

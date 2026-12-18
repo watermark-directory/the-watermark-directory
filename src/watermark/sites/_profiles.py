@@ -4620,14 +4620,14 @@ _BOWLING_GREEN = SiteProfile(
 # record are live; facility (no disclosed load) and places (no committed footprint) stay absent.
 _PORTSMOUTH = SiteProfile(
     slug="portsmouth",
-    # The basin slug is the REGIONAL grouping only, and it is not this footprint's drainage. The
-    # Dazzler filings place the footprint in HUC8 05090103 (Little Scioto-Tygarts, Middle Ohio
-    # subregion 0509) — HUC-12s 050901030106 (Ginat Creek) and 050901030107 (Grays Branch-Ohio
-    # River) [verified] (permits/dazzler-permits/4081890.epa.yaml, 4081896.epa.yaml) — draining
+    # The footprint's own drainage (#2256). The Dazzler filings place it in HUC8 05090103 (Little
+    # Scioto-Tygarts, Middle Ohio subregion 0509) — HUC-12s 050901030106 (Ginat Creek) and
+    # 050901030107 (Grays Branch-Ohio River) [verified] (permits/dazzler-permits/4081890.epa.yaml,
+    # 4081896.epa.yaml; a USGS WBD point query at the footprint agrees, 2026-12-18) — draining
     # straight to the OHIO RIVER mainstem at about -82.84 degW, i.e. UPSTREAM of Portsmouth and the
     # Scioto confluence (-83.0 degW) [inference from the coordinates]. No Scioto water reaches it,
-    # so the Scioto basin screen says nothing about this site; a direct-Ohio basin slug is [open].
-    basin="scioto",
+    # so it screens its own unit's inventory, not the Scioto's.
+    basin="little-scioto-tygarts",
     nwis_sites=[
         "03216600",  # [verified] Ohio River at Greenup Dam near Greenup KY — the at-reach mainstem gage
         # ~5 km NW of the footprint; DA 62,000 mi²; DV since 1968-10, IV since 2015-10 (USGS site

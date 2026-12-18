@@ -1,0 +1,22 @@
+meta:
+  subject: Little Scioto-Tygarts-unit NPDES inventory — per-HUC counts
+  source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
+    + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
+  pull:
+    retrieved: '2026-12-16'
+    replayed: false
+    published:
+      echo_exporter.zip: '2026-12-13'
+      npdes_downloads.zip: '2026-12-13'
+  watershed: Little Scioto-Tygarts — 1 HUC-8 subbasin (05090103), subregion 0509 (Middle
+    Ohio, draining directly to the Ohio River above the Scioto confluence)
+huc_counts:
+- huc8: 05090103
+  name: Little Scioto-Tygarts
+  reported_count: null
+  rows_pulled: 187
+  potw_rows_pulled: 30
+totals:
+  raw: 187
+  deduped: 174
+  potw: 30
