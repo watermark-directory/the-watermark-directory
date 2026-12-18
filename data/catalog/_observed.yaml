@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T17:11:51.182659+00:00'
+reconciled_at: '2026-12-18T18:19:38.550636+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -3457,9 +3457,9 @@ entries:
     site_scope: state:OH
   oepa-ohd000001-gp:
     exists: true
-    sha256: null
+    sha256: ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44
     size_bytes: 677894
-    lfs_materialized: false
+    lfs_materialized: true
     file_count: 3
     missing: []
     asof: null
