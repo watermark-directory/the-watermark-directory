@@ -203,12 +203,14 @@
     ],
     "signals": [],
     "roles": {
-      "grantor": 2
+      "grantor": 2,
+      "grantee": 1
     },
     "parcels": [],
     "addresses": [],
     "sources": [
       "recorder/youngstown/200100031908.deed.yaml",
+      "recorder/youngstown/200500005192.deed.yaml",
       "recorder/youngstown/201300029057.deed.yaml"
     ],
     "lei": null,
@@ -276,13 +278,14 @@
     ],
     "signals": [],
     "roles": {
-      "grantee": 1,
-      "grantor": 1
+      "grantor": 2,
+      "grantee": 1
     },
     "parcels": [],
     "addresses": [],
     "sources": [
       "recorder/youngstown/200100031908.deed.yaml",
+      "recorder/youngstown/200500005192.deed.yaml",
       "recorder/youngstown/201600026642.deed.yaml"
     ],
     "lei": null,
