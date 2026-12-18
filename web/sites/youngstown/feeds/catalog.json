@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "482878031e788fd30489e130207dd5349e4ebc2c668c319f0d33463c67441e90",
-      "size_bytes": 22044,
+      "sha256": "d68937ae43cab50f01ee53885ebd1c444b7563bc826f9247ae5cf80d8e8d2a0d",
+      "size_bytes": 23521,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "482878031e788fd30489e130207dd5349e4ebc2c668c319f0d33463c67441e90",
-      "size_bytes": 22044,
+      "sha256": "d68937ae43cab50f01ee53885ebd1c444b7563bc826f9247ae5cf80d8e8d2a0d",
+      "size_bytes": 23521,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -648,7 +648,7 @@
   },
   {
     "id": "youngstown-recorder-deeds",
-    "title": "Youngstown — Mahoning County Recorder deeds for the 1775 Logan Ave parcels",
+    "title": "Youngstown — Mahoning County Recorder deeds and leases for the 1775 Logan Ave parcels",
     "scope": "extracted",
     "collection": "recorder",
     "status": "needs-review",
@@ -665,6 +665,7 @@
     "last_refreshed": null,
     "tags": [
       "youngstown",
+      "leases",
       "mahoning-county",
       "recorder",
       "deeds",
@@ -678,6 +679,16 @@
         "lfs": false
       },
       {
+        "relpath": "extracted/recorder/youngstown/201300029059.lease.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/recorder/youngstown/201300029060.lease-assignment.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
         "relpath": "extracted/recorder/youngstown/201600026642.deed.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
@@ -685,10 +696,10 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "d65ab4734b6f087cd048041ea08ff2da1ba3232f0bb89a0e5b0c43bee3ad3ce2",
-      "size_bytes": 11681,
+      "sha256": "1ebc7e26c5b0c093803ffd4e86b433819a710dafd17d129ea016f299e96a89b1",
+      "size_bytes": 23802,
       "lfs_materialized": true,
-      "file_count": 2,
+      "file_count": 4,
       "stale": false,
       "asof": null
     },
@@ -737,8 +748,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "4596d72362112682e78c9805fe9a36dd2c800c022331df5e69b382f77b91530a",
-      "size_bytes": 10058,
+      "sha256": "20cd07b3be4d88dd9e18d287509d85b428023f04599f7aaeec89bc5048c609c2",
+      "size_bytes": 10438,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,

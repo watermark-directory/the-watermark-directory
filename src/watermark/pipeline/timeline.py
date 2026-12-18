@@ -19,6 +19,7 @@ from typing import Any
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.models import Deed
 from watermark.pipeline.corpus import (
     Corpus,
     iter_meeting_artifacts,
@@ -90,12 +91,35 @@ def _dedup(events: list[TimelineEvent]) -> list[TimelineEvent]:
     return out
 
 
+# A recorded lease or assignment of lease is read with the `deed:` model but transfers a
+# leasehold, not title, so its parties sit in these named fields and `grantors`/`grantees` stay
+# empty — the entity graph reads those as a conveyance (`conveyed_to`). The timeline names the
+# parties from whichever pair the instrument carries.
+_LEASEHOLD_PARTY_PAIRS: tuple[tuple[str, str], ...] = (
+    ("lessor", "lessee"),
+    ("assignor", "assignee"),
+)
+
+
+def _deed_parties(d: Deed) -> tuple[list[str], list[str]]:
+    """The (from, to) parties of a recorded instrument: grantor/grantee, else a leasehold pair."""
+    if d.grantors or d.grantees:
+        return list(d.grantors), list(d.grantees)
+    extra = d.model_extra or {}
+    for src, dst in _LEASEHOLD_PARTY_PAIRS:
+        a, b = extra.get(src), extra.get(dst)
+        if isinstance(a, str) and isinstance(b, str) and a.strip() and b.strip():
+            return [a.strip()], [b.strip()]
+    return [], []
+
+
 def _deed_events(corpus: Corpus) -> list[TimelineEvent]:
     events: list[TimelineEvent] = []
     for rel, ex in corpus.deeds:
         d = ex.deed
-        parties = tuple(d.grantors) + tuple(d.grantees)
-        arrow = f"{', '.join(d.grantors) or '?'} → {', '.join(d.grantees) or '?'}"
+        senders, receivers = _deed_parties(d)
+        parties = tuple(senders) + tuple(receivers)
+        arrow = f"{', '.join(senders) or '?'} → {', '.join(receivers) or '?'}"
         bits = [f"{len(d.parcel_ids)} parcel(s)"]
         if d.consideration is not None:
             bits.append(f"consideration {d.consideration:,}")

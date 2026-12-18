@@ -89,6 +89,39 @@ def test_build_timeline_orders_and_labels() -> None:
     assert {"deed_recorded", "npdes_public_notice", "npdes_comment_deadline"} <= cats
 
 
+def test_a_recorded_lease_names_its_leasehold_parties_not_question_marks() -> None:
+    """A lease read with the deed model keeps grantor/grantee empty (it conveys no title, and the
+    entity graph reads those as `conveyed_to`), so the timeline names its lessor/lessee or
+    assignor/assignee instead of rendering "? → ?"."""
+
+    def _leasehold(no: str, **parties: str) -> tuple[str, DeedExtraction]:
+        deed = Deed.model_validate(
+            {
+                "instrument_type": "Lease",
+                "instrument_no": no,
+                "recording_date": "2013-10-04",
+                **parties,
+            }
+        )
+        return f"recorder/{no}.lease.yaml", DeedExtraction(
+            doc_id=no, source_path=f"/x/{no}.png", kind="deed", dpi=300, deed=deed
+        )
+
+    corpus = Corpus(
+        deeds=[
+            _leasehold("L1", lessor="Landlord Inc.", lessee="Tenant Corp."),
+            _leasehold("A1", assignor="Old Landlord", assignee="New Landlord"),
+            _leasehold("N1"),
+        ]
+    )
+    by_ref = {e.ref: e for e in build_timeline(corpus, include_curated=False)}
+    assert by_ref["L1"].title == "Lease L1: Landlord Inc. → Tenant Corp."
+    assert by_ref["L1"].parties == ("Landlord Inc.", "Tenant Corp.")
+    assert by_ref["A1"].title == "Lease A1: Old Landlord → New Landlord"
+    # No party fields at all still degrades to the old placeholder rather than inventing one.
+    assert by_ref["N1"].title == "Lease N1: ? → ?"
+
+
 def test_build_timeline_dedups_same_event_across_sources() -> None:
     # Same permit + same public-notice date reported by two different artifacts.
     corpus = Corpus(

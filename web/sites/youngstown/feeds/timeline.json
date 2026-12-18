@@ -22,6 +22,50 @@
     }
   },
   {
+    "date": "2013-10-04",
+    "category": "deed_recorded",
+    "title": "Lease Agreement 201300029059: Middlefield Industrial Complex, Inc. → Parker-Hannifin Corporation",
+    "ref": "201300029059",
+    "parties": [
+      "Middlefield Industrial Complex, Inc.",
+      "Parker-Hannifin Corporation"
+    ],
+    "detail": "0 parcel(s)",
+    "source": "recorder/youngstown/201300029059.lease.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/201300029059.lease.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2013-10-04",
+    "category": "deed_recorded",
+    "title": "Assignment of Lease 201300029060: Parker-Hannifin Corporation → Middlefield Industrial Complex, Inc.",
+    "ref": "201300029060",
+    "parties": [
+      "Parker-Hannifin Corporation",
+      "Middlefield Industrial Complex, Inc."
+    ],
+    "detail": "0 parcel(s)",
+    "source": "recorder/youngstown/201300029060.lease-assignment.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/201300029060.lease-assignment.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
     "date": "2016-12-02",
     "category": "deed_recorded",
     "title": "Limited Warranty Deed 201600026642: Steel Forming, Inc. → Star Manufacturing, LLC",
