@@ -15,6 +15,7 @@ from watermark.sites._gis_schemas import (
     ALLEN_IN_PARCEL_SCHEMA,
     CHAMPAIGN_PARCEL_SCHEMA,
     CLINTON_PARCEL_SCHEMA,
+    ERIE_PARCEL_SCHEMA,
     FINDLAY_ZONING_SCHEMA,
     FORT_WAYNE_ZONING_SCHEMA,
     LIMA_FLOOD_SCHEMA,
@@ -3924,37 +3925,38 @@ _SANDUSKY = SiteProfile(
     nasa_power_lon=-82.7080,
     rsei_fips="39043",  # [verified] Erie County, OH
     econ_fips="39043",
-    eia861_utility_number=13998,  # [reference] Ohio Edison Co (FirstEnergy, PJM ATSI) — FirstEnergy's OPSB 26-0527-EL-BLN Sandusky South Substation serves Aligned NEO PropCo via Ohio Edison retail delivery points
+    eia861_utility_number=13998,  # [verified] Ohio Edison Co (FirstEnergy, PJM ATSI) — the OPSB 26-0527-EL-BLN Letter of Notification (read, #1385) names Ohio Edison as co-applicant extending the retail feeds to Aligned NEO PropCo
     ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) — B2/#1639
     rto_name="PJM Interconnection",
-    parcels_url=(  # [reference] OGRIP Ohio statewide parcels public view, scoped to County='Erie'
-        "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/"
-        "OhioStatewidePacels_full_view/FeatureServer/0"
+    parcels_url=(  # [verified] Erie County GIS auditor-CAMA parcels (#1375; replaces the 2023 OGRIP slice)
+        "https://arcgis.eriecounty.oh.gov/arcgisdev/rest/services/WMAS/Parcels/MapServer/0"
     ),
     zoning_url="TODO",  # [open] pending a Perkins Township / City of Sandusky zoning REST discovery
     floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28)
         "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
     ),
     hydro_utm_epsg=32617,  # [verified] UTM 17N (Sandusky ~82.71 degW; zone 17 spans 84-78 degW)
-    gis_parcel=OHIO_STATEWIDE_PARCEL_SCHEMA.model_copy(
-        update={"reference_dir": "sandusky-gis", "query_scope": "County='Erie'"}
-    ),  # [reference] OGRIP scoped to Erie
+    gis_parcel=ERIE_PARCEL_SCHEMA,  # [verified] owner + CAMA on one county layer (#1375)
     gis_zoning=None,  # [open] pending a Perkins Twp / Sandusky zoning-layer discovery
     gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "sandusky-gis"}),
     design_lat=41.4489,  # [verified] city centroid = NOAA Atlas-14 point
     design_lon=-82.7080,
     corridor_name="Sandusky Bay / Lake Erie shoreline corridor",  # [inference] the direct-to-bay reach
-    dominant_hsg="C",  # [inference] Lake Erie lake-plain clays/silts near the shoreline
+    dominant_hsg="C/D",  # [verified] SSURGO over the committed Aligned parcel (#1375) — dual, recorded verbatim
     hsg_citation=(
-        "Sandusky / Perkins Township sits on the Lake Erie lake plain near Sandusky Bay — poorly-"
-        "drained lacustrine clays/silts (HSG C/D) typical of the shoreline; [inference] pending an "
-        "SSURGO area-weighted confirmation (onboard SSURGO needs a footprint)"
+        "[verified] USDA NRCS SSURGO via Soil Data Access, 8x8 grid sample over "
+        "reference/sandusky/parcel-assemblage.geojson (onboard ssurgo-hsg, 2026-12-18): of 28 "
+        "interior points only 10 carry a rated dominant component — C/D 8, D 2 — so C/D is the "
+        "dominant RATED group. The other 18 return no HSG: a spot check puts them on Udorthents, "
+        "loamy, 0-6% slopes (UdB), the cut-and-fill made land of the former KBI/GM bearing plant, "
+        "which SSURGO does not rate. The rating therefore describes the undisturbed margin, not "
+        "the fill that covers most of the parcel. Replaces the prior [inference] of a flat 'C'."
     ),
     pre_cover="TODO",  # [open] development land-cover scenario — pending an identified site
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},  # [open] pending the NOAA Atlas-14 pull (onboard corridor-DDF step)
-    parcels_relpath="reference/sandusky/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/sandusky/parcel-assemblage.geojson",  # [verified] Aligned NEO PropCo's one parcel, 128.66 ac (#1375)
     footprint_relpath="extracted/sandusky/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/sandusky/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/sandusky/atlas14-corridor-ddf.yaml",
@@ -4013,7 +4015,8 @@ _SANDUSKY = SiteProfile(
         "FirstEnergy / PJM ATSI zone — Ohio Edison Co (#13998) serves the Aligned parcel: ATSI and "
         "Ohio Edison's OPSB 26-0527-EL-BLN (new 345/138 kV Sandusky South Substation, Perkins Twp) "
         "provides 'two 138 kV retail delivery points' for Aligned Data Centers NEO PropCo LLC "
-        "[reference] (FirstEnergy project page; the Letter of Notification itself is not yet read). "
+        "[verified] as the applicants' statement in the Letter of Notification (read, #1385; ~155 MVA "
+        "this phase). "
         "Perkins Twp's 2025-03-25 minutes say Aligned 'worked with Ohio Edison on supply updates'."
     ),
     lmp_usd_mwh=45.84,  # [reference] connector-sourced PJM ATSI-zone day-ahead annual mean (committed ATSI fixture)

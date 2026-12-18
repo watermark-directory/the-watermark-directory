@@ -39,7 +39,7 @@
     "label": "Sandusky · Perkins Twp",
     "scope": "site",
     "links_out": 3,
-    "links_in": 8,
+    "links_in": 10,
     "lines": 14,
     "updated": null
   },
@@ -902,6 +902,17 @@
     "updated": null
   },
   {
+    "id": "record/grid-sandusky-sandusky-south-substation-26-0527",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Sandusky South Substation and 138 kV Transmission Line Connections — OPSB 26-0527-EL-BLN.",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": "2026-12-18"
+  },
+  {
     "id": "record/oepa-sandusky-2pf00001-npdes",
     "node_class": "record",
     "kind": "record",
@@ -911,6 +922,17 @@
     "links_in": 0,
     "lines": 21,
     "updated": "2026-08-26"
+  },
+  {
+    "id": "record/sandusky-bosc-site-footprint",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Aligned Data Centers NEO-01 campus (ALIGNED DATA CENTERS NEO PROPCO LLC): footprint record for the",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-18"
   },
   {
     "id": "record/sandusky-data-centers",

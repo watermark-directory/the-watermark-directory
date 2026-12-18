@@ -3,7 +3,7 @@
     "utility": {
       "value": "Ohio Edison Co",
       "source": "reference",
-      "citation": "FirstEnergy / PJM ATSI zone — Ohio Edison Co (#13998) serves the Aligned parcel: ATSI and Ohio Edison's OPSB 26-0527-EL-BLN (new 345/138 kV Sandusky South Substation, Perkins Twp) provides 'two 138 kV retail delivery points' for Aligned Data Centers NEO PropCo LLC [reference] (FirstEnergy project page; the Letter of Notification itself is not yet read). Perkins Twp's 2025-03-25 minutes say Aligned 'worked with Ohio Edison on supply updates'.",
+      "citation": "FirstEnergy / PJM ATSI zone — Ohio Edison Co (#13998) serves the Aligned parcel: ATSI and Ohio Edison's OPSB 26-0527-EL-BLN (new 345/138 kV Sandusky South Substation, Perkins Twp) provides 'two 138 kV retail delivery points' for Aligned Data Centers NEO PropCo LLC [verified] as the applicants' statement in the Letter of Notification (read, #1385; ~155 MVA this phase). Perkins Twp's 2025-03-25 minutes say Aligned 'worked with Ohio Edison on supply updates'.",
       "confidence": "high"
     },
     "holding_company": {
