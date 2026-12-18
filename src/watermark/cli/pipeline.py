@@ -856,6 +856,11 @@ def export(
         "--no-embeddings",
         help="Skip the ask-embeddings feed (avoids the ~80 MB model download; hybrid retrieval degrades to BM25-only).",
     ),
+    no_mirror: bool = typer.Option(
+        False,
+        "--no-mirror",
+        help="Leave the shared .yidam/ mirror untouched (the bundle is unaffected). For several sites exporting at once.",
+    ),
     committed: bool = typer.Option(
         False,
         "--committed",
@@ -912,7 +917,11 @@ def export(
         return
 
     _export_preflight()
-    result = export_bundle(out_dir=Path(out) if out else None, skip_embeddings=no_embeddings)
+    result = export_bundle(
+        out_dir=Path(out) if out else None,
+        skip_embeddings=no_embeddings,
+        skip_mirror=no_mirror,
+    )
     console.print(
         f"[green]Exported[/] {result.out_dir} — {result.feed_count} feeds, {result.row_total} rows."
     )

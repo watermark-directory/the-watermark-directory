@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 import yaml
@@ -54,3 +55,34 @@ def test_the_fast_loader_builds_what_the_reference_loader_builds(text: str) -> N
 def test_malformed_yaml_still_raises_yamlerror() -> None:
     with pytest.raises(yaml.YAMLError):
         yamlio.safe_load("a: [1, 2\nb: }")
+
+
+def test_no_mirror_reaches_the_export(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The web build exports several sites at once; each must leave the ONE shared .yidam/ alone."""
+    from typer.testing import CliRunner
+
+    import watermark.site
+    from watermark.cli import app, pipeline
+
+    seen: dict[str, object] = {}
+
+    class _Result:
+        out_dir = Path("bundle")
+        feed_count = 0
+        row_total = 0
+        feeds: tuple[()] = ()
+        mirror_nodes = 0
+        mirror_graph_issues = 0
+        exports: tuple[()] = ()
+
+    def fake_export(**kwargs: object) -> _Result:
+        seen.update(kwargs)
+        return _Result()
+
+    monkeypatch.setattr(watermark.site, "export_bundle", fake_export)
+    monkeypatch.setattr(pipeline, "_export_preflight", lambda: None)
+
+    assert CliRunner().invoke(app, ["export", "--no-mirror"]).exit_code == 0
+    assert seen["skip_mirror"] is True
+    assert CliRunner().invoke(app, ["export"]).exit_code == 0
+    assert seen["skip_mirror"] is False

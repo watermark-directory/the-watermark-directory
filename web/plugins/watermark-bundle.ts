@@ -12,6 +12,13 @@
  * (300 ms debounce), then sends a full-reload to connected clients. Opt-in via
  * WATERMARK_EXPORT_IN_DEV=1 for the initial export on startup.
  *
+ * Speed: the per-site exports are independent processes writing disjoint bundle
+ * dirs, so they run CONCURRENTLY (WATERMARK_EXPORT_JOBS, default min(cores, 6);
+ * 1 restores the serial path). Each site's output is buffered and printed whole
+ * when it finishes, so logs never interleave. `buildStart` fires once per Vite
+ * build pass (Astro runs a server pass and a client pass), so the sweep is
+ * memoized per process — it used to run twice per `astro build`.
+ *
  * handleHotUpdate: suppresses HMR for files inside data/site/bundles/ so the
  * plugin's own writes don't trigger an infinite reload loop.
  *
@@ -22,7 +29,8 @@
  *   buildArgs: (_cmd, slug) => ["catalog", "run", `watermark-export-${slug}`]
  */
 
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
+import * as os from "node:os";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin, ViteDevServer, HmrContext } from "vite";
@@ -59,29 +67,82 @@ function repoRoot(pluginDir: string): string {
   return path.resolve(pluginDir, "../..");
 }
 
-function runExport(cmd: string[], args: string[], cwd: string, label: string): boolean {
+/** How many site exports run at once. Each loads the embedding model, so cap below the core count. */
+export function exportJobs(env: NodeJS.ProcessEnv = process.env, cores = os.availableParallelism()): number {
+  const raw = Number.parseInt(env.WATERMARK_EXPORT_JOBS ?? "", 10);
+  if (Number.isFinite(raw) && raw >= 1) return raw;
+  return Math.max(1, Math.min(cores, 6));
+}
+
+/**
+ * Run one export. With `buffer`, stdout/stderr are captured and written in one piece when the
+ * process exits (concurrent runs must not interleave); otherwise they stream straight through.
+ */
+function runExport(
+  cmd: string[],
+  args: string[],
+  cwd: string,
+  label: string,
+  buffer: boolean,
+): Promise<boolean> {
   const [bin, ...binArgs] = cmd;
-  const result = spawnSync(bin, [...binArgs, ...args], {
-    cwd,
-    stdio: "inherit",
-    env: process.env,
+  return new Promise((resolve) => {
+    const child = spawn(bin, [...binArgs, ...args], {
+      cwd,
+      stdio: buffer ? ["ignore", "pipe", "pipe"] : "inherit",
+      env: process.env,
+    });
+    const chunks: Buffer[] = [];
+    child.stdout?.on("data", (c: Buffer) => chunks.push(c));
+    child.stderr?.on("data", (c: Buffer) => chunks.push(c));
+    const flush = () => {
+      if (chunks.length > 0) process.stdout.write(Buffer.concat(chunks));
+    };
+    child.on("error", (err) => {
+      flush();
+      console.error(`[watermark-bundle] ${label} could not be spawned: ${err.message}`);
+      resolve(false);
+    });
+    child.on("close", (status, signal) => {
+      flush();
+      if (status !== 0) {
+        console.error(`[watermark-bundle] ${label} failed (exit ${status ?? signal ?? "signal"})`);
+        resolve(false);
+        return;
+      }
+      resolve(true);
+    });
   });
-  if (result.error) {
-    console.error(`[watermark-bundle] ${label} could not be spawned: ${result.error.message}`);
-    return false;
+}
+
+/** Run `task` over `items`, at most `limit` at a time; every item runs even if one fails. */
+export async function mapLimit<T, R>(
+  items: readonly T[],
+  limit: number,
+  task: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  async function worker(): Promise<void> {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await task(items[i]);
+    }
   }
-  if (result.status !== 0) {
-    console.error(`[watermark-bundle] ${label} failed (exit ${result.status ?? "signal"})`);
-    return false;
-  }
-  return true;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
 }
 
 export function watermarkBundle(opts: WatermarkBundleOptions = {}): Plugin {
   const sites = opts.sites ?? DEFAULT_SITES;
   const cmd = opts.cmd ?? DEFAULT_CMD;
   const cwd = opts.cwd ?? repoRoot(_pluginDir);
-  const buildArgs = opts.buildArgs ?? ((_c: string[], slug: string) => ["--site", slug, "export"]);
+  // `--no-mirror`: every export would otherwise regenerate the checkout's ONE shared `.yidam/`
+  // mirror, so a sweep left it holding whichever site finished last — and concurrent sites race
+  // on it. The bundle the build reads does not depend on it; `watermark export` /
+  // `watermark corpus-mirror` for the site you are working on is what refreshes the mirror.
+  const buildArgs =
+    opts.buildArgs ?? ((_c: string[], slug: string) => ["--site", slug, "export", "--no-mirror"]);
 
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -93,33 +154,79 @@ export function watermarkBundle(opts: WatermarkBundleOptions = {}): Plugin {
     return false;
   }
 
-  function exportAll(): void {
-    for (const slug of sites) {
-      const args = buildArgs(cmd, slug);
-      const ok = runExport(cmd, args, cwd, `--site ${slug} export`);
-      if (!ok) throw new Error(`[watermark-bundle] export failed for site "${slug}"`);
+  async function exportAll(): Promise<void> {
+    const jobs = exportJobs();
+    const started = Date.now();
+    const buffer = jobs > 1 && sites.length > 1;
+    const oks = await mapLimit(sites, jobs, (slug) =>
+      runExport(cmd, buildArgs(cmd, slug), cwd, `--site ${slug} export`, buffer),
+    );
+    const failed = sites.filter((_, i) => !oks[i]);
+    if (failed.length > 0) {
+      throw new Error(
+        `[watermark-bundle] export failed for site(s): ${failed.map((s) => `"${s}"`).join(", ")}`,
+      );
     }
     for (const extra of opts.extraCommands ?? []) {
       const targets = extra.sites === "all" ? sites : extra.sites != null ? extra.sites : [null];
       for (const slug of targets) {
         const prefix = slug != null ? ["--site", slug] : [];
-        const ok = runExport(cmd, [...prefix, ...extra.args], cwd, extra.label ?? extra.args.join(" "));
+        const ok = await runExport(
+          cmd,
+          [...prefix, ...extra.args],
+          cwd,
+          extra.label ?? extra.args.join(" "),
+          false,
+        );
         if (!ok)
           throw new Error(`[watermark-bundle] extra command failed: ${extra.label ?? extra.args.join(" ")}`);
       }
+    }
+    const secs = ((Date.now() - started) / 1000).toFixed(1);
+    console.log(
+      `[watermark-bundle] exported ${sites.length} site(s) in ${secs}s (jobs=${Math.min(jobs, sites.length)})`,
+    );
+  }
+
+  // One sweep per process for the build: Astro calls buildStart for the server pass AND the
+  // client pass, and the data cannot change between them.
+  let buildExport: Promise<void> | null = null;
+  // Dev re-exports never overlap: a change landing mid-export queues exactly one follow-up.
+  let devRunning = false;
+  let devQueued = false;
+
+  async function devExport(server: ViteDevServer | null): Promise<void> {
+    if (devRunning) {
+      devQueued = true;
+      return;
+    }
+    devRunning = true;
+    try {
+      do {
+        devQueued = false;
+        try {
+          await exportAll();
+          server?.ws.send({ type: "full-reload" });
+        } catch (err) {
+          console.error((err as Error).message);
+        }
+      } while (devQueued);
+    } finally {
+      devRunning = false;
     }
   }
 
   return {
     name: "watermark-bundle",
 
-    buildStart() {
+    async buildStart() {
       const isWatch = (this as { meta?: { watchMode?: boolean } }).meta?.watchMode ?? false;
       if (shouldSkip(isWatch)) {
         console.log("[watermark-bundle] skipped (WATERMARK_SKIP_EXPORT or watch mode)");
         return;
       }
-      exportAll();
+      buildExport ??= exportAll();
+      await buildExport;
     },
 
     configureServer(server: ViteDevServer) {
@@ -132,12 +239,7 @@ export function watermarkBundle(opts: WatermarkBundleOptions = {}): Plugin {
         debounceTimer = setTimeout(() => {
           debounceTimer = null;
           console.log("[watermark-bundle] data changed — re-exporting...");
-          try {
-            exportAll();
-            server.ws.send({ type: "full-reload" });
-          } catch {
-            // logged inside exportAll
-          }
+          void devExport(server);
         }, 300);
       }
 
@@ -150,11 +252,7 @@ export function watermarkBundle(opts: WatermarkBundleOptions = {}): Plugin {
 
       if (process.env.WATERMARK_EXPORT_IN_DEV === "1") {
         console.log("[watermark-bundle] dev: running initial export...");
-        try {
-          exportAll();
-        } catch {
-          // logged inside exportAll
-        }
+        void devExport(null);
       }
 
       return () => {
