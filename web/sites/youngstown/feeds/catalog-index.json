@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "2aa39b156bffdb1b6b9a5b740d9cde68342a6559e47df0a880421aefe0dc560e",
+  "catalog_version": "fda1ca83e7be669345bd41d01c937082675c4d00ff66c0cad7df32573d0b74c6",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1036,6 +1036,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:youngstown:sos",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:youngstown:subdivisions-youngstown",
       "kind": "dataset",
       "site": "youngstown",
@@ -1092,6 +1100,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:youngstown:youngstown-valor-logan",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "youngstown-valor-logan",
+      "title": "Youngstown — Valor Energy 1911 Logan Ave (parcel + zoning record; SEC filings)",
+      "feed": "catalog"
+    },
+    {
       "handle": "entity:youngstown:GENERAL DYNAMICS",
       "kind": "entity",
       "site": "youngstown",
@@ -1105,6 +1121,38 @@
       "site": "youngstown",
       "local_id": "GENERAL DYNAMICS LAND SYSTEMS",
       "title": "General Dynamics Land Systems Inc.",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:GLORIOUS STAR",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "GLORIOUS STAR",
+      "title": "GLORIOUS STAR LLC",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:HAIBIN ZENG",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "HAIBIN ZENG",
+      "title": "HAIBIN ZENG",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:INCORPORATING SERVICES",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "INCORPORATING SERVICES",
+      "title": "Incorporating Services, Ltd.",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:KE GAO",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "KE GAO",
+      "title": "KE GAO",
       "feed": "entities"
     },
     {
@@ -1122,6 +1170,54 @@
       "local_id": "MPLX TERMINALS LLC YOUNGSTOWN OH TERMINAL",
       "title": "MPLX TERMINALS LLC - YOUNGSTOWN OH TERMINAL",
       "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:REGISTERED AGENTS",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "REGISTERED AGENTS",
+      "title": "REGISTERED AGENTS INC",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:ROBIN JONES",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "ROBIN JONES",
+      "title": "ROBIN JONES",
+      "feed": "entities"
+    },
+    {
+      "handle": "record:youngstown:sos/youngstown/202212300322.sos.yaml",
+      "kind": "record",
+      "site": "youngstown",
+      "local_id": "sos/youngstown/202212300322.sos.yaml",
+      "title": "GLORIOUS STAR, LLC",
+      "feed": "records"
+    },
+    {
+      "handle": "record:youngstown:sos/youngstown/202520504058.sos.yaml",
+      "kind": "record",
+      "site": "youngstown",
+      "local_id": "sos/youngstown/202520504058.sos.yaml",
+      "title": "Glorious Star LLC",
+      "feed": "records"
+    },
+    {
+      "handle": "record:youngstown:sos/youngstown/202526701982.sos.yaml",
+      "kind": "record",
+      "site": "youngstown",
+      "local_id": "sos/youngstown/202526701982.sos.yaml",
+      "title": "GLORIOUS STAR LLC",
+      "feed": "records"
+    },
+    {
+      "handle": "record:youngstown:sos/youngstown/202529704946.sos.yaml",
+      "kind": "record",
+      "site": "youngstown",
+      "local_id": "sos/youngstown/202529704946.sos.yaml",
+      "title": "Glorious Star, LLC",
+      "feed": "records"
     }
   ]
 }

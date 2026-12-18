@@ -1,12 +1,78 @@
 [
   {
+    "id": "artifact/glorious-star",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "GLORIOUS STAR LLC",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 6,
+    "lines": 16,
+    "updated": null
+  },
+  {
+    "id": "artifact/haibin-zeng",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "HAIBIN ZENG",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "artifact/incorporating-services",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Incorporating Services, Ltd.",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "artifact/ke-gao",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "KE GAO",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 2,
+    "lines": 14,
+    "updated": null
+  },
+  {
+    "id": "artifact/registered-agents",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "REGISTERED AGENTS INC",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "artifact/robin-jones",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "ROBIN JONES",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": null
+  },
+  {
     "id": "artifact/site-youngstown",
     "node_class": "artifact",
     "kind": "site",
     "label": "Youngstown",
     "scope": "site",
     "links_out": 3,
-    "links_in": 4,
+    "links_in": 15,
     "lines": 14,
     "updated": null
   },
@@ -869,6 +935,50 @@
     "updated": null
   },
   {
+    "id": "record/sos-youngstown-202212300322-sos",
+    "node_class": "record",
+    "kind": "record",
+    "label": "202212300322 · sos",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/sos-youngstown-202520504058-sos",
+    "node_class": "record",
+    "kind": "record",
+    "label": "202520504058 · sos",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/sos-youngstown-202526701982-sos",
+    "node_class": "record",
+    "kind": "record",
+    "label": "202526701982 · sos",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/sos-youngstown-202529704946-sos",
+    "node_class": "record",
+    "kind": "record",
+    "label": "202529704946 · sos",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
     "id": "record/youngstown-data-centers",
     "node_class": "record",
     "kind": "record",
@@ -878,5 +988,82 @@
     "links_in": 0,
     "lines": 22,
     "updated": "2026-12-17"
+  },
+  {
+    "id": "record/youngstown-valor-logan-ave-parcels",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Parcel + zoning record — the Valor Energy \"Youngstown Computing Center\" (1911 / 1775 Logan Ave).",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": null
+  },
+  {
+    "id": "relation/glorious-star-organized-by-ke-gao",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS STAR organized_by KE GAO",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "relation/glorious-star-registered-agent-incorporating-services",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS STAR registered_agent INCORPORATING SERVICES",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "relation/glorious-star-registered-agent-registered-agents",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS STAR registered_agent REGISTERED AGENTS",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "relation/glorious-star-signed-by-haibin-zeng",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS STAR signed_by HAIBIN ZENG",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "relation/glorious-star-signed-by-ke-gao",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS STAR signed_by KE GAO",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "relation/glorious-star-signed-by-robin-jones",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS STAR signed_by ROBIN JONES",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
   }
 ]

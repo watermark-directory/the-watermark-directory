@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "74422457780eb4b05bb9a078f00cf00caa97b34e638372db46335e9dd6e346d3",
-      "size_bytes": 9834,
+      "sha256": "d77b9ec510c19161bd53ed9fc1a6943127bc0ac2f60b7aea03c1218c20cee5d4",
+      "size_bytes": 17092,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "74422457780eb4b05bb9a078f00cf00caa97b34e638372db46335e9dd6e346d3",
-      "size_bytes": 9834,
+      "sha256": "d77b9ec510c19161bd53ed9fc1a6943127bc0ac2f60b7aea03c1218c20cee5d4",
+      "size_bytes": 17092,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -575,6 +575,122 @@
       "confidence": "medium",
       "note": "watermark subdivisions download",
       "verified": true
+    }
+  },
+  {
+    "id": "sos",
+    "title": "Ohio Secretary of State business filings (extracted, by site)",
+    "scope": "extracted",
+    "collection": "sos",
+    "status": "needs-review",
+    "producer_kind": "extracted",
+    "command": null,
+    "connector_ref": null,
+    "source": "Ohio Secretary of State business filings shelved per site under data/documents/sos/<site>/ (data/documents/sos/README.md: as-received DOC ID names, a filename-map with sha256 and certificate-read dates), extracted with `watermark extract --kind sos` and reviewed against the page images. The portal refuses scripted clients (#1951), so filings are downloaded in a browser session. First shelf: Youngstown, five filings for Glorious Star, LLC, downloaded 2026-12-17; four are extracted, and the fifth (the statutory agent's own bulk address change) is recorded in the filename-map only.",
+    "external_url": null,
+    "license": "Public record (Ohio Secretary of State business filings)",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "youngstown",
+      "data-center",
+      "sos-filing"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/sos/{site}/202212300322.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/sos/{site}/202520504058.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/sos/{site}/202526701982.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/sos/{site}/202529704946.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "c4163121e7f95ed987007fa6f045861ac8bda67c025b40cc9eb60f6244a4c198",
+      "size_bytes": 7498,
+      "lfs_materialized": true,
+      "file_count": 4,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Ohio Secretary of State business filings shelved per site under data/documents/sos/<site>/ (data/documents/sos/README.md: as-received DOC ID names, a filename-map with sha256 and certificate-read dates), extracted with `watermark extract --kind sos` and reviewed against the page images. The portal refuses scripted clients (#1951), so filings are downloaded in a browser session. First shelf: Youngstown, five filings for Glorious Star, LLC, downloaded 2026-12-17; four are extracted, and the fifth (the statutory agent's own bulk address change) is recorded in the filename-map only.",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "id": "youngstown-valor-logan",
+    "title": "Youngstown — Valor Energy 1911 Logan Ave (parcel + zoning record; SEC filings)",
+    "scope": "extracted",
+    "collection": "youngstown",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "The Mahoning County GIS public map services (PROPERTIES, ADDRESS NUMBER and ZONING DISTRICTS layers at gisapp.mahoningcountyoh.gov), queried 2026-12-17 for the two addresses in Valor Energy Inc.'s filings: 1911 Logan Ave (the project) and 1775 Logan Ave (its electricity service address). Valor's own SEC filings on the Glorious Star, LLC acquisition (8-Ks of 2026-10-22, 2026-11-09 and 2026-11-20 with exhibits, and the 10-Q for the quarter ended 2026-09-30), fetched from EDGAR 2026-12-17 under data/documents/youngstown/sec/ with a filename-map, are the source for the addresses and are read in the register's §2.",
+    "external_url": null,
+    "license": "Public record (county GIS reference data; SEC filings)",
+    "access_tier": "public",
+    "site_scope": "site:youngstown",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "youngstown",
+      "mahoning-county",
+      "data-center",
+      "parcels",
+      "zoning",
+      "sec-filing"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/youngstown/valor-logan-ave.parcels.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "8fa7260662177c8aaa6f24d1f3db11451ca2e1f0692feca2569fa8eba55ca7f7",
+      "size_bytes": 6277,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "The Mahoning County GIS public map services (PROPERTIES, ADDRESS NUMBER and ZONING DISTRICTS layers at gisapp.mahoningcountyoh.gov), queried 2026-12-17 for the two addresses in Valor Energy Inc.'s filings: 1911 Logan Ave (the project) and 1775 Logan Ave (its electricity service address). Valor's own SEC filings on the Glorious Star, LLC acquisition (8-Ks of 2026-10-22, 2026-11-09 and 2026-11-20 with exhibits, and the 10-Q for the quarter ended 2026-09-30), fetched from EDGAR 2026-12-17 under data/documents/youngstown/sec/ with a filename-map, are the source for the addresses and are read in the register's §2.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {

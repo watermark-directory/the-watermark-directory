@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "fc3c9c80efb21bd0fc371e4a8ac26cd23c8ca6cde1cd7f2c89d5561878daf574",
+  "catalog_version": "3d76f3d522c8d02887cec86c6dbf244dcb6505026b67f0785593c218b4305070",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "sandusky",
       "local_id": "rsei-inventory",
       "title": "Erie County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sandusky:sos",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "urbana",
-  "catalog_version": "588936756a5ae6286b8adec386037afaf9e3b43f06955b432e394a402d02a676",
+  "catalog_version": "983d211b83d409cc006ceec77862ce7a52800594541c76e1a457c0f43b2a526e",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1049,6 +1049,14 @@
       "site": "urbana",
       "local_id": "rsei-inventory",
       "title": "Champaign County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:sos",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

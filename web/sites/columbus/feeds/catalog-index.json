@@ -1,6 +1,6 @@
 {
   "site": "columbus",
-  "catalog_version": "66c669cfff2d35e6926e80b39075eda999989058d5cdacf8073230081303279c",
+  "catalog_version": "a19ee1eae63c92798ce5c50a8a87d8d17501dca9dab0ea63012804ff672de4cb",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "columbus",
       "local_id": "rsei-inventory",
       "title": "Franklin County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:sos",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

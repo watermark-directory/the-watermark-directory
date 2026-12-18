@@ -1,6 +1,6 @@
 {
   "site": "sidney",
-  "catalog_version": "28e59306cf0048b811e809dd9ca504ab213493ceabb19ab682589cfe051ee2b7",
+  "catalog_version": "03b0ca0211d921f3c8a72249d412ba71d8e74fc8fa2dab96d2767a2b8f9abd8f",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1089,6 +1089,14 @@
       "site": "sidney",
       "local_id": "sidney-watch-items",
       "title": "Sidney site watch-items (WWTP infrastructure geometry)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:sos",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

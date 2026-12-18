@@ -1,6 +1,6 @@
 {
   "site": "fort-recovery",
-  "catalog_version": "b6b85b33d80df76244222596461d90ad8adad916935fd060b0a2c4da59972583",
+  "catalog_version": "97b2f32c59b59f42db00a0ef0cae19e321a8b54dd4293abc109ed95f420c49c0",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "fort-recovery",
       "local_id": "rsei-inventory",
       "title": "Mercer County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-recovery:sos",
+      "kind": "dataset",
+      "site": "fort-recovery",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

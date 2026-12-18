@@ -1,6 +1,6 @@
 {
   "site": "fremont",
-  "catalog_version": "d1d3b616e19c3f7d5aff325ac34a7b4c76b77b0b22bd35f04e2286cff865e949",
+  "catalog_version": "9e0d6b757ab66aecdca4da6105d5c3e80fbf3d17a208871af7be8d98c86c222a",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "fremont",
       "local_id": "rsei-inventory",
       "title": "Sandusky County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:sos",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

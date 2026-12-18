@@ -1,6 +1,6 @@
 {
   "site": "troy-piqua",
-  "catalog_version": "0eef55ea6d1968383222ba182b47f4eb45def50279eb05a8dd26f65f37a71a09",
+  "catalog_version": "20ad082d47b6027c9f46f1abb38ea234e5a627f7ff334baaa7572dd30b783714",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "troy-piqua",
       "local_id": "rsei-inventory",
       "title": "Miami County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:sos",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

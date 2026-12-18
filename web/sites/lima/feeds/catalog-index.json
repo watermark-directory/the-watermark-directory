@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "b618a689b6266ddf42bcad0195c6f461a276e1882fd5a5648808a33c883386f7",
+  "catalog_version": "79ab235fe2604d2ee993a90782990bd39855814d029ac449b27926759f094a92",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2356,6 +2356,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:sos",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:subdivisions",
       "kind": "dataset",
       "site": "lima",
@@ -2673,6 +2681,14 @@
       "site": "lima",
       "local_id": "wwtp-oh0027952-wapakoneta",
       "title": "Wapakoneta WRF (NPDES OH0027952) Effluent Record — DMR",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:youngstown-valor-logan",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "youngstown-valor-logan",
+      "title": "Youngstown — Valor Energy 1911 Logan Ave (parcel + zoning record; SEC filings)",
       "feed": "catalog"
     },
     {

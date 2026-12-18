@@ -61,12 +61,25 @@ class Entity:
         return min(self.variants, key=lambda v: (len(v), v)) if self.variants else self.key
 
 
+_POST_FORMATION_MARKERS = ("amendment", "restatement", "agent", "change of", "update")
+
+
+def _is_post_formation_filing(filing_type: str | None) -> bool:
+    """True for an SoS filing made after formation (amendment, agent update, ...).
+
+    Its signer is not the LLC's organizer. An unstated type keeps the historical reading
+    (organizer), since the formation and registration filings are what that field was for.
+    """
+    kind = (filing_type or "").lower()
+    return any(marker in kind for marker in _POST_FORMATION_MARKERS)
+
+
 @dataclass(frozen=True)
 class Relationship:
     """A directed edge between two entity keys, traceable to one document."""
 
     src: str
-    # conveyed_to | operates | discharges_to | registered_agent | organized_by |
+    # conveyed_to | operates | discharges_to | registered_agent | organized_by | signed_by |
     # represented_by | affiliated_with | principal_of | trustee_of | owned_by | tenant_of |
     # discussed_at
     rel: str
@@ -274,11 +287,17 @@ def build_entity_graph(
                 )
             )
         if f.organizer:
-            org_key = graph._register(f.organizer, role="organizer", source=rel)
+            # ``organizer`` also carries an amendment's or agent update's signatory. Only a
+            # formation or registration establishes who organized the LLC; any other filing
+            # records a signature, kept as its own edge so it is never read as organization.
+            forms = not _is_post_formation_filing(f.filing_type)
+            org_key = graph._register(
+                f.organizer, role="organizer" if forms else "filing_signer", source=rel
+            )
             graph.relationships.append(
                 Relationship(
                     ent_key,
-                    "organized_by",
+                    "organized_by" if forms else "signed_by",
                     org_key,
                     date=f.filing_date or "",
                     ref=f.filing_id or "",

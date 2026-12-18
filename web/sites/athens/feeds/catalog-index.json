@@ -1,6 +1,6 @@
 {
   "site": "athens",
-  "catalog_version": "5e79ad6017f2403489e3b28d1236479638209d26fd8bdd477bf641e708f5a24b",
+  "catalog_version": "d25681efdf942fa3b91896099015b19bf976a3f6c5d59918401b87216a360b14",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "athens",
       "local_id": "rsei-inventory",
       "title": "Athens County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:athens:sos",
+      "kind": "dataset",
+      "site": "athens",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

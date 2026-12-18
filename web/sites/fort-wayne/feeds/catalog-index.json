@@ -1,6 +1,6 @@
 {
   "site": "fort-wayne",
-  "catalog_version": "6f2e1b0a5afa746c34909e4ee45fcd19cbbc5be1c203ae21e3e0d7eaa3e67d49",
+  "catalog_version": "835cbfa5a3aba5a4f5989fbcaa44569572394aaca66714bae64dd85eaee6d6c0",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -953,6 +953,14 @@
       "site": "fort-wayne",
       "local_id": "rsei-inventory",
       "title": "Allen County, IN RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:sos",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

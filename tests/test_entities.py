@@ -253,6 +253,48 @@ def test_deed_person_reconciles_with_sos_organizer() -> None:
     assert ("BISTROZZI ADDITION", "organized_by", "SCOTT ZIANCE") in rels
 
 
+def test_a_post_formation_signer_is_not_recorded_as_organizer() -> None:
+    # An amendment's or agent update's signatory sits in ``organizer`` too (the field reads
+    # "organizer / authorized representative / signatory"); only the formation filing
+    # establishes who organized the LLC.
+    def filing(rel: str, filing_type: str, signer: str) -> tuple[str, SosExtraction]:
+        return rel, SosExtraction(
+            doc_id=rel,
+            source_path=f"/x/{rel}",
+            kind="sos",
+            dpi=200,
+            filing=BusinessFiling(
+                entity_name="Glorious Star, LLC",
+                filing_type=filing_type,
+                jurisdiction="Ohio",
+                organizer=signer,
+            ),
+        )
+
+    graph = build_entity_graph(
+        Corpus(
+            filings=[
+                filing("sos/a.sos.yaml", "Articles of Organization", "Ke Gao"),
+                filing(
+                    "sos/b.sos.yaml", "Certificate of Amendment (Form 611, 129-LAM)", "Haibin Zeng"
+                ),
+                filing(
+                    "sos/c.sos.yaml",
+                    "Subsequent Agent Appointment (Statutory Agent Update)",
+                    "Robin Jones",
+                ),
+            ]
+        )
+    )
+    rels = {(r.src, r.rel, r.dst) for r in graph.relationships}
+    assert ("GLORIOUS STAR", "organized_by", "KE GAO") in rels
+    assert ("GLORIOUS STAR", "signed_by", "HAIBIN ZENG") in rels
+    assert ("GLORIOUS STAR", "signed_by", "ROBIN JONES") in rels
+    assert not any(rel == "organized_by" and dst != "KE GAO" for _, rel, dst in rels)
+    zeng = graph.get("Haibin Zeng")
+    assert zeng is not None and "organizer" not in zeng.roles
+
+
 def _permit(
     rel: str, *, no: str, facility: str, applicant: str, water: str
 ) -> tuple[str, NpdesExtraction]:

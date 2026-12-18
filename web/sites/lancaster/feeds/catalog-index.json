@@ -1,6 +1,6 @@
 {
   "site": "lancaster",
-  "catalog_version": "cd9925f6a7b8ae0db2cce65ee5ff7ed241f641e146ba59f2adad1634991820a0",
+  "catalog_version": "4aa4a623a02b536d44dd0d5b4b01d663f49dfbf424f7b86e7e1dbac19fe3d148",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "lancaster",
       "local_id": "rsei-inventory",
       "title": "Fairfield County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lancaster:sos",
+      "kind": "dataset",
+      "site": "lancaster",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

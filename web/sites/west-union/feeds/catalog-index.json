@@ -1,6 +1,6 @@
 {
   "site": "west-union",
-  "catalog_version": "8a02c2459d6b11f1f0c1fe111c27343d2879741e371d2e73dc97bb35ec3273aa",
+  "catalog_version": "7ea218688765f835dffaf489637d87bac70de3c7de843eb97b3fb9a6eb8d4770",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1065,6 +1065,14 @@
       "site": "west-union",
       "local_id": "rsei-inventory",
       "title": "Adams County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:sos",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

@@ -1,0 +1,95 @@
+meta:
+  collection: sos/youngstown
+  entity: GLORIOUS STAR, LLC (Ohio domestic LLC, charter/registration no. 4862053)
+  note: 'The Ohio Secretary of State business record of Glorious Star, LLC, the entity Valor Energy Inc.
+    acquired on 2026-11-17 to hold the "Youngstown Computing Center" at 1911 Logan Ave (see
+    data/documents/youngstown/sec/). Retrieved by hand by the requester from businesssearch.ohiosos.gov on
+    2026-12-17, past the portal''s Cloudflare human check, and supplied as downloaded; `fetched_at` is the
+    download''s file time. The portal named each file by its DOC ID, so the as-received name is kept and
+    `canonical` gives the collection''s <entity-slug>-sos-<doc_id> form. Filing dates are read off each
+    document''s own SOS certificate or receipt page, not the filename. Two filings carry no text layer and
+    were read as images (OCR located Glorious Star''s row in the 151-page bulk filing; the row was then
+    checked by eye). This is every filing the requester downloaded; whether the portal lists others for the
+    entity is not recorded here. Added for #1292.'
+  route: businesssearch.ohiosos.gov, a browser session by the requester (scripted clients get HTTP 403; see #1951)
+documents:
+- filename: 202212300322.pdf
+  canonical: glorious-star-llc-sos-202212300322.pdf
+  doc_id: '202212300322'
+  title: Articles of Organization for a Domestic Limited Liability Company (Form 610, 115-LCA)
+  filed: '2022-05-02'
+  date_basis: SOS certificate, "Effective Date 05/02/2022", certified 2022-05-03
+  sha256: 45abca84bba48d2f72c0aa2af7c78dbdfcb03cd97721585d5a936f18485ab4db
+  bytes: 71955
+  pages: 4
+  content_type: application/pdf
+  fetched_at: '2026-12-17T23:05:29Z'
+  content_verified: image
+  note: 'Receipt + certificate, then form pages "2 of 6" through "4 of 6" only: the form''s pages 1, 5 and
+    6 are not in the file as served. Name GLORIOUS STAR, LLC; purpose "WHOLE SALE AND BUSINESS
+    MANAGEMENT"; statutory agent Incorporating Services, Ltd., 3958-D Brown Park Dr, Hilliard OH 43026;
+    filer Unisearch Inc. (same address). Signed KE GAO by DocuSign, 4/29/2022. The agent''s acceptance
+    block reads "Statutory agent for GLORIOUS SKY, LLC" and carries "KE GAO" in the agent-signature box,
+    as filed.'
+- filename: 202328403266.pdf
+  canonical: glorious-star-llc-sos-202328403266.pdf
+  doc_id: '202328403266'
+  title: Statutory agent name/address change across affected filings (Incorporating Services, Ltd.)
+  filed: '2023-10-12'
+  date_basis: SOS processing letter, "Processing Date 10/12/2023"
+  sha256: a6c75bbd99bf1023f24631a7af32ab106a88a62723f5ab5f034bc4c72cfbe809
+  bytes: 4050736
+  pages: 151
+  content_type: application/pdf
+  fetched_at: '2026-12-17T23:05:34Z'
+  content_verified: image
+  note: 'The agent''s own bulk filing, not Glorious Star''s: the SOS changed Incorporating Services, Ltd.''s
+    address to 145 Baker Street, Marion OH 43302 on every listed entity''s record. Glorious Star, LLC
+    (4862053, status A) is listed on PDF pages 43 and 131, the latter with existing agent address 3958-D
+    Brown Park Dr, Hilliard, marked CHANGE. Every other entity in it is unrelated to this register.'
+- filename: 202520504058.pdf
+  canonical: glorious-star-llc-sos-202520504058.pdf
+  doc_id: '202520504058'
+  title: Domestic LLC Certificate of Amendment (Form 611, 129-LAM)
+  filed: '2025-07-25'
+  date_basis: SOS certificate, "Effective Date 07/25/2025"; the SOS rendering says "Date Electronically Filed 7/24/2025"
+  sha256: df8b4a0204530d88d7982576ff6939ed4fbeeddf5b8b1413ad2a89882ec87836
+  bytes: 1831792
+  pages: 7
+  content_type: application/pdf
+  fetched_at: '2026-12-17T23:05:39Z'
+  content_verified: text-layer (SOS rendering) + image (attached form and amendment)
+  note: 'Attachment removes member Glorious Sky, LLC (1052 Mahoning Ave NW, Warren OH 44483) and adds
+    member Hashunion Inc. (Texas corporation, 11281 Richmond Ave J109, Houston TX 77082). The attached form
+    spells the name "Glorios Star LLC", gives an effective date of 06/25/2025 05:07 AM, and is signed for
+    HASHUNION INC by HAIBIN ZENG; the SOS''s typed rendering shows the signer as GLORIOUS SKY LLC / HAIBIN
+    ZENG. Filed through Lee, Huang & Associates PC, Houston.'
+- filename: 202526701982.pdf
+  canonical: glorious-star-llc-sos-202526701982.pdf
+  doc_id: '202526701982'
+  title: Statutory Agent Update — subsequent appointment of agent (Form 521, 171-LSA)
+  filed: '2025-09-24'
+  date_basis: SOS certificate, "Effective Date 09/24/2025"
+  sha256: 41ecfc94e021529a695ea776010b182183f8928fd9067698a0774f9e20c5b648
+  bytes: 2203806
+  pages: 4
+  content_type: application/pdf
+  fetched_at: '2026-12-17T23:05:44Z'
+  content_verified: text-layer
+  note: 'Agent changed from Incorporating Services, Ltd. to Registered Agents Inc, 6545 Market Ave N Ste
+    100, (North) Canton OH 44721. Acceptance signed DAVID ROBERTS; the update signed ROBIN JONES.'
+- filename: 202529704946.pdf
+  canonical: glorious-star-llc-sos-202529704946.pdf
+  doc_id: '202529704946'
+  title: Domestic LLC Certificate of Amendment (Form 611, 129-LAM)
+  filed: '2025-10-24'
+  date_basis: SOS certificate, "Effective Date 10/24/2025", certified 2025-10-27
+  sha256: ad30280cbc9a581f97b67d9366773b14a67c320274b16ecec65c95d2107337b9
+  bytes: 1663462
+  pages: 6
+  content_type: application/pdf
+  fetched_at: '2026-12-17T23:05:50Z'
+  content_verified: text-layer (SOS rendering) + image (attached form and amendment)
+  note: 'Reverses the July amendment: removes member Hashunion Inc. and adds member Glorious Sky, LLC
+    (1052 Mahoning Ave NW, Warren OH 44483). Signed KE GAO. Filed on the 4-hour expedite ($300); return
+    address Glorious Star, LLC at 1052 Mahoning Ave NW, Warren; receipt to Lee, Huang & Associates PC.'

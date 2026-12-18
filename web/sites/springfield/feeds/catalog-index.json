@@ -1,6 +1,6 @@
 {
   "site": "springfield",
-  "catalog_version": "a88698639ebeb51c1f85240c502ba0b16097aba5460ecd08d9b579f6a7a64717",
+  "catalog_version": "e5c476260adf5f9db5e619b12ecb64418634fc8b368977d9a42154a03806545a",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "springfield",
       "local_id": "rsei-inventory",
       "title": "Clark County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:sos",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

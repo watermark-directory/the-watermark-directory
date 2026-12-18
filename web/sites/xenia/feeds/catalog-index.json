@@ -1,6 +1,6 @@
 {
   "site": "xenia",
-  "catalog_version": "0265d96fc3307c7f4fb3cdd3e6d6e763bbd588405310ebb5e0899e81bd52661f",
+  "catalog_version": "6e82a6c6738c3ea887d87484a9bb1704dcbc4d675749587e636efa509b10d4ae",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "xenia",
       "local_id": "rsei-inventory",
       "title": "Greene County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:xenia:sos",
+      "kind": "dataset",
+      "site": "xenia",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

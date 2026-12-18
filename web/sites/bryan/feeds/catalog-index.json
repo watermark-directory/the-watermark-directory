@@ -1,6 +1,6 @@
 {
   "site": "bryan",
-  "catalog_version": "83670bc5bf5e61a80fa22cefff88b2e43fda7ee8bea5297e6771cde6f422f18d",
+  "catalog_version": "b74c24caa8ee876285e0e63b4c2f5895b6e01423d2d964e15b2a55f76d766013",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1049,6 +1049,14 @@
       "site": "bryan",
       "local_id": "rsei-inventory",
       "title": "Williams County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bryan:sos",
+      "kind": "dataset",
+      "site": "bryan",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

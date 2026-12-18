@@ -1,0 +1,40 @@
+id: sos
+title: Ohio Secretary of State business filings (extracted, by site)
+scope: extracted
+status: needs-review
+producer:
+  kind: extracted
+  source: 'Ohio Secretary of State business filings shelved per site under data/documents/sos/<site>/
+    (data/documents/sos/README.md: as-received DOC ID names, a filename-map with sha256 and certificate-read
+    dates), extracted with `watermark extract --kind sos` and reviewed against the page images. The portal
+    refuses scripted clients (#1951), so filings are downloaded in a browser session. First shelf: Youngstown,
+    five filings for Glorious Star, LLC, downloaded 2026-12-17; four are extracted, and the fifth (the
+    statutory agent''s own bulk address change) is recorded in the filename-map only.'
+license: Public record (Ohio Secretary of State business filings)
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: extracted/sos/{site}/202212300322.sos.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/sos/{site}/202520504058.sos.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/sos/{site}/202526701982.sos.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/sos/{site}/202529704946.sos.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- youngstown
+- data-center
+- sos-filing
+notes: 'Youngstown (#1292): [verified] as to each filing. Establishes Glorious Star, LLC''s formation
+  (registration 4862053, effective 2022-05-02, organizer Ke Gao), two 2025 member amendments (Glorious
+  Sky, LLC removed and Hashunion Inc. added 2025-07-25; reversed 2025-10-24) and the 2025-09-24 agent
+  change. No filing names Valor Energy or a Logan Avenue address; how the member of record relates to
+  the 8-K''s seller is [open]. Read in data/extracted/youngstown/data-centers.md §2b.'
