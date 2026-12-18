@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "60f29fadfcc37fcd3d5ce72fe9e14595eaa04273c362d7151d4f84105bf6d719",
+  "catalog_version": "c544a8a531a10f8add8238880e628a2d6867aa0642c463ff4db759cbd2973f44",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2313,6 +2313,14 @@
       "site": "lima",
       "local_id": "sandusky-grid",
       "title": "Sandusky — Grid Posture (OPSB 26-0527-EL-BLN Sandusky South Substation Letter of Notification)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:sandusky-record",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "sandusky-record",
+      "title": "Sandusky · Perkins Twp — the governance record (Res. 2023-184 development agreement, Res. 2023-214 TIF, Res. 2025-37 TIRC continuation)",
       "feed": "catalog"
     },
     {
