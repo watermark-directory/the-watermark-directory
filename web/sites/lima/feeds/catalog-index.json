@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "c544a8a531a10f8add8238880e628a2d6867aa0642c463ff4db759cbd2973f44",
+  "catalog_version": "edbf98f6ff8faed954b994a08d812b15947f6095f24886c328499abb676aa11d",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2825,14 +2825,6 @@
       "site": "lima",
       "local_id": "BISTROZZI ADDITION",
       "title": "Bistrozzi Addition LLC",
-      "feed": "entities"
-    },
-    {
-      "handle": "entity:lima:BOSC",
-      "kind": "entity",
-      "site": "lima",
-      "local_id": "BOSC",
-      "title": "Bosc",
       "feed": "entities"
     },
     {
