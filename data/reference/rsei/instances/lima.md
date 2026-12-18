@@ -35,8 +35,8 @@ for how that tag is assigned.
 
 ## Caveats specific to this instance
 
-- **9 of the 49** Allen County facilities report pounds with a zero Score
-  (`meta.scored_facility_count: 40`): they released only non-modeled media/chemicals in
+- **8 of the 49** Allen County facilities report pounds with a zero Score
+  (`meta.scored_facility_count: 41`): they released only non-modeled media/chemicals in
   the modeled years. That is faithful to the data, not a gap.
 - The county's latest reporting facility carries `last_year: 2022`, the v2.3.12 archive's
   own ceiling — so this instance is not vintage-truncated the way the network-wide

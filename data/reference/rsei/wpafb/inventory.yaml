@@ -30,10 +30,10 @@ facilities:
   fips: '39113'
   naics: '336399'
   water_releases: true
-  score: 96612257.0
-  cancer_score: 96610124.3
-  noncancer_score: 3269.4
-  hazard: 419881303685491.0
+  score: 96612256.9
+  cancer_score: 96610124.4
+  noncancer_score: 3269.3
+  hazard: 419881303685491.1
   pounds: 6842143.1
   pounds_by_media:
     offsite: 6104154.7
@@ -241,9 +241,9 @@ facilities:
   fips: '39113'
   naics: '325520'
   water_releases: false
-  score: 85203864.2
-  cancer_score: 85196022.8
-  noncancer_score: 7841.0
+  score: 85203864.3
+  cancer_score: 85196022.7
+  noncancer_score: 7841.2
   hazard: 6431861722252.0
   pounds: 301597.0
   pounds_by_media:
@@ -434,10 +434,10 @@ facilities:
   fips: '39113'
   naics: '336399'
   water_releases: true
-  score: 38655059.4
-  cancer_score: 38647414.6
+  score: 38655059.5
+  cancer_score: 38647414.5
   noncancer_score: 8355.8
-  hazard: 95678099051750.9
+  hazard: 95678099051750.8
   pounds: 3617376.0
   pounds_by_media:
     offsite: 2677985.0
@@ -616,7 +616,7 @@ facilities:
   water_releases: false
   score: 27545035.8
   cancer_score: 27541617.4
-  noncancer_score: 41738.9
+  noncancer_score: 41738.8
   hazard: 71016789388770.0
   pounds: 6942710.4
   pounds_by_media:
@@ -778,7 +778,7 @@ facilities:
   naics: '332813'
   water_releases: false
   score: 17720453.4
-  cancer_score: 17707820.9
+  cancer_score: 17707821.0
   noncancer_score: 138649.7
   hazard: 926187072057.5
   pounds: 2277347.5
@@ -1060,10 +1060,10 @@ facilities:
   fips: '39113'
   naics: '332813'
   water_releases: true
-  score: 12567852.4
-  cancer_score: 12529941.3
-  noncancer_score: 121595.6
-  hazard: 8608823101018.2
+  score: 12567852.2
+  cancer_score: 12529941.2
+  noncancer_score: 121595.7
+  hazard: 8608823101018.0
   pounds: 2354471.2
   pounds_by_media:
     offsite: 1353141.3
@@ -1379,10 +1379,10 @@ facilities:
   fips: '39113'
   naics: '331513'
   water_releases: false
-  score: 7017584.2
+  score: 7017584.1
   cancer_score: 7013935.0
-  noncancer_score: 46983.7
-  hazard: 3569558820336.9
+  noncancer_score: 46983.8
+  hazard: 3569558820337.0
   pounds: 2725187.0
   pounds_by_media:
     offsite: 2652031.0
@@ -1519,9 +1519,9 @@ facilities:
   fips: '39113'
   naics: '322220'
   water_releases: true
-  score: 5246761.0
+  score: 5246760.9
   cancer_score: 4758302.9
-  noncancer_score: 490547.2
+  noncancer_score: 490547.0
   hazard: 111056908934.7
   pounds: 8508390.5
   pounds_by_media:
@@ -1745,7 +1745,7 @@ facilities:
   fips: '39113'
   naics: '336399'
   water_releases: false
-  score: 3695884.4
+  score: 3695884.5
   cancer_score: 3695553.0
   noncancer_score: 4699.8
   hazard: 1350435847300.7
@@ -1898,8 +1898,8 @@ facilities:
   water_releases: false
   score: 3298913.5
   cancer_score: 3298619.7
-  noncancer_score: 131549.0
-  hazard: 1277531946058.6
+  noncancer_score: 131548.8
+  hazard: 1277531946058.7
   pounds: 3856687.4
   pounds_by_media:
     potw: 2596393.0
@@ -2159,10 +2159,10 @@ facilities:
   fips: '39113'
   naics: '332117'
   water_releases: false
-  score: 2696363.7
-  cancer_score: 2696333.6
-  noncancer_score: 17240.9
-  hazard: 94120093620.0
+  score: 2696364.1
+  cancer_score: 2696333.7
+  noncancer_score: 17240.8
+  hazard: 94120093620.1
   pounds: 118651.1
   pounds_by_media:
     offsite: 105731.0
@@ -2346,9 +2346,9 @@ facilities:
   fips: '39113'
   naics: '336413'
   water_releases: false
-  score: 2392137.7
-  cancer_score: 2391442.5
-  noncancer_score: 25290.6
+  score: 2392137.8
+  cancer_score: 2391442.7
+  noncancer_score: 25290.8
   hazard: 2273880088501.8
   pounds: 311072.0
   pounds_by_media:
@@ -2491,11 +2491,11 @@ facilities:
   fips: '39113'
   naics: '333999'
   water_releases: false
-  score: 2248344.1
-  cancer_score: 2247190.5
+  score: 2248344.0
+  cancer_score: 2247190.4
   noncancer_score: 10679.2
   hazard: 3916483807620.0
-  pounds: 763241.2
+  pounds: 763241.1
   pounds_by_media:
     offsite: 757214.7
     air: 6026.3
@@ -2731,7 +2731,7 @@ facilities:
   water_releases: false
   score: 2043459.2
   cancer_score: 2043455.1
-  noncancer_score: 6692.9
+  noncancer_score: 6693.0
   hazard: 52870032200.0
   pounds: 52800.0
   pounds_by_media:
@@ -2795,9 +2795,9 @@ facilities:
   naics: '336390'
   water_releases: false
   score: 1709201.8
-  cancer_score: 1635850.8
-  noncancer_score: 74792.4
-  hazard: 4156851825631.0
+  cancer_score: 1635850.9
+  noncancer_score: 74792.2
+  hazard: 4156851825631.1
   pounds: 7053566.6
   pounds_by_media:
     air: 4024821.0
@@ -3039,9 +3039,9 @@ facilities:
   naics: '336120'
   water_releases: false
   score: 1451692.3
-  cancer_score: 1447918.4
-  noncancer_score: 6269.0
-  hazard: 8479479979.5
+  cancer_score: 1447918.3
+  noncancer_score: 6268.9
+  hazard: 8479479979.4
   pounds: 15392.1
   pounds_by_media:
     air: 9369.3
@@ -3141,7 +3141,7 @@ facilities:
   fips: '39113'
   naics: '332813'
   water_releases: false
-  score: 1402382.2
+  score: 1402382.1
   cancer_score: 1398197.2
   noncancer_score: 18660.0
   hazard: 3760243500000.0
@@ -3224,11 +3224,11 @@ facilities:
   fips: '39113'
   naics: '331512'
   water_releases: false
-  score: 1202074.3
-  cancer_score: 1197940.8
+  score: 1202074.4
+  cancer_score: 1197940.7
   noncancer_score: 27412.1
   hazard: 266904391341.8
-  pounds: 200869.7
+  pounds: 200869.6
   pounds_by_media:
     offsite: 178927.7
     land: 11385.0
@@ -3372,9 +3372,9 @@ facilities:
   fips: '39113'
   naics: '331511'
   water_releases: false
-  score: 1129429.6
+  score: 1129429.5
   cancer_score: 1115367.7
-  noncancer_score: 35139.6
+  noncancer_score: 35139.5
   hazard: 4927636812.0
   pounds: 416237.0
   pounds_by_media:
@@ -3507,7 +3507,7 @@ facilities:
   naics: '323116'
   water_releases: false
   score: 1088956.9
-  cancer_score: 1088826.6
+  cancer_score: 1088826.7
   noncancer_score: 3681.4
   hazard: 15676028534.2
   pounds: 15126.0
@@ -3567,8 +3567,8 @@ facilities:
   water_releases: false
   score: 696471.9
   cancer_score: 520045.7
-  noncancer_score: 188050.7
-  hazard: 13571318952.1
+  noncancer_score: 188050.6
+  hazard: 13571318952.2
   pounds: 9093667.4
   pounds_by_media:
     air: 4434048.1
@@ -3845,10 +3845,10 @@ facilities:
   fips: '39113'
   naics: '333618'
   water_releases: true
-  score: 597202.3
-  cancer_score: 596472.3
-  noncancer_score: 1864.5
-  hazard: 14653564085.2
+  score: 597202.4
+  cancer_score: 596472.2
+  noncancer_score: 1864.4
+  hazard: 14653564085.3
   pounds: 300489.7
   pounds_by_media:
     air: 166552.3
@@ -4092,8 +4092,8 @@ facilities:
   naics: '326299'
   water_releases: false
   score: 566969.9
-  cancer_score: 566852.7
-  noncancer_score: 68141.6
+  cancer_score: 566852.6
+  noncancer_score: 68141.4
   hazard: 4933084340.0
   pounds: 597629.0
   pounds_by_media:
@@ -4292,7 +4292,7 @@ facilities:
   fips: '39113'
   naics: '331512'
   water_releases: false
-  score: 509080.6
+  score: 509080.5
   cancer_score: 509079.9
   noncancer_score: 16696.6
   hazard: 15651363797.3
@@ -4390,9 +4390,9 @@ facilities:
   fips: '39113'
   naics: '336330'
   water_releases: true
-  score: 435118.4
-  cancer_score: 391172.0
-  noncancer_score: 44541.1
+  score: 435118.7
+  cancer_score: 391171.7
+  noncancer_score: 44541.2
   hazard: 427894174400.5
   pounds: 10865569.3
   pounds_by_media:
@@ -4615,10 +4615,10 @@ facilities:
   fips: '39113'
   naics: '336330'
   water_releases: true
-  score: 419846.4
+  score: 419846.2
   cancer_score: 395541.6
-  noncancer_score: 24984.9
-  hazard: 24306043508091.0
+  noncancer_score: 24984.8
+  hazard: 24306043508091.1
   pounds: 10834358.4
   pounds_by_media:
     offsite: 8629609.2
@@ -4957,9 +4957,9 @@ facilities:
   water_releases: false
   score: 237172.6
   cancer_score: 237171.8
-  noncancer_score: 19861.0
+  noncancer_score: 19861.1
   hazard: 7826945078585.9
-  pounds: 613446.1
+  pounds: 613446.0
   pounds_by_media:
     offsite: 560051.2
     air: 53295.0
@@ -5177,10 +5177,10 @@ facilities:
   fips: '39113'
   naics: '332216'
   water_releases: false
-  score: 189753.5
+  score: 189753.7
   cancer_score: 189472.2
-  noncancer_score: 23017.9
-  hazard: 109367058968.1
+  noncancer_score: 23018.1
+  hazard: 109367058968.0
   pounds: 1927684.0
   pounds_by_media:
     potw: 1719634.0
@@ -5445,7 +5445,7 @@ facilities:
   fips: '39113'
   naics: '332811'
   water_releases: true
-  score: 169519.1
+  score: 169519.2
   cancer_score: 169519.1
   noncancer_score: 2584.4
   hazard: 897700335077.9
@@ -5659,10 +5659,10 @@ facilities:
   fips: '39113'
   naics: '336112'
   water_releases: true
-  score: 139190.2
+  score: 139190.0
   cancer_score: 107145.3
-  noncancer_score: 31142.8
-  hazard: 1452049367426.9
+  noncancer_score: 31142.5
+  hazard: 1452049367426.8
   pounds: 37417974.8
   pounds_by_media:
     offsite: 17491795.6
@@ -5908,11 +5908,11 @@ facilities:
   fips: '39113'
   naics: '336330'
   water_releases: true
-  score: 107008.6
-  cancer_score: 106876.2
-  noncancer_score: 232.7
+  score: 107008.7
+  cancer_score: 106876.1
+  noncancer_score: 232.5
   hazard: 2310190238719.4
-  pounds: 437254.6
+  pounds: 437254.5
   pounds_by_media:
     offsite: 435441.3
     potw: 1147.7
@@ -6054,10 +6054,10 @@ facilities:
   fips: '39113'
   naics: '325211'
   water_releases: false
-  score: 99370.3
-  cancer_score: 98207.9
-  noncancer_score: 741.9
-  hazard: 28411290061.4
+  score: 99370.6
+  cancer_score: 98208.0
+  noncancer_score: 742.1
+  hazard: 28411290061.3
   pounds: 68963445.7
   pounds_by_media:
     offsite: 66185960.0
@@ -6332,9 +6332,9 @@ facilities:
   naics: '332813'
   water_releases: true
   score: 95319.6
-  cancer_score: 95198.8
+  cancer_score: 95198.9
   noncancer_score: 4107.6
-  hazard: 145418553344.5
+  hazard: 145418553344.6
   pounds: 1176926.0
   pounds_by_media:
     offsite: 1157241.0
@@ -6453,10 +6453,10 @@ facilities:
   fips: '39113'
   naics: '562211'
   water_releases: false
-  score: 81453.8
+  score: 81453.7
   cancer_score: 81352.1
-  noncancer_score: 327.9
-  hazard: 284676101693.5
+  noncancer_score: 328.0
+  hazard: 284676101693.4
   pounds: 8385298.9
   pounds_by_media:
     offsite: 7592520.2
@@ -6851,7 +6851,7 @@ facilities:
   naics: '336399'
   water_releases: false
   score: 37623.3
-  cancer_score: 37617.5
+  cancer_score: 37617.6
   noncancer_score: 922.1
   hazard: 134224209387.0
   pounds: 156225.0
@@ -6932,11 +6932,11 @@ facilities:
   fips: '39113'
   naics: '221112'
   water_releases: true
-  score: 32426.5
+  score: 32426.6
   cancer_score: 8.4
-  noncancer_score: 32344.4
+  noncancer_score: 32344.3
   hazard: 6488615075.0
-  pounds: 7480656.1
+  pounds: 7480656.2
   pounds_by_media:
     air: 6602525.9
     land: 783873.0
@@ -7095,9 +7095,9 @@ facilities:
   fips: '39113'
   naics: '331419'
   water_releases: false
-  score: 30929.8
-  cancer_score: 30929.8
-  noncancer_score: 422.8
+  score: 30929.7
+  cancer_score: 30929.7
+  noncancer_score: 422.7
   hazard: 12509970000.0
   pounds: 10889.0
   pounds_by_media:
@@ -7149,8 +7149,8 @@ facilities:
   fips: '39113'
   naics: '333611'
   water_releases: false
-  score: 28480.8
-  cancer_score: 28480.8
+  score: 28480.9
+  cancer_score: 28480.9
   noncancer_score: 3417.7
   hazard: 384150000.0
   pounds: 25610.0
@@ -7197,10 +7197,10 @@ facilities:
   fips: '39113'
   naics: '336390'
   water_releases: false
-  score: 18613.7
+  score: 18613.8
   cancer_score: 18594.0
-  noncancer_score: 2252.9
-  hazard: 5364959951228.6
+  noncancer_score: 2253.0
+  hazard: 5364959951228.5
   pounds: 3729971.0
   pounds_by_media:
     offsite: 3321736.0
@@ -7447,7 +7447,7 @@ facilities:
   naics: '334519'
   water_releases: false
   score: 14966.3
-  cancer_score: 14941.8
+  cancer_score: 14941.7
   noncancer_score: 1639.7
   hazard: 968987891.0
   pounds: 137934.4
@@ -7565,11 +7565,11 @@ facilities:
   fips: '39113'
   naics: '424710'
   water_releases: true
-  score: 12367.6
-  cancer_score: 12355.8
-  noncancer_score: 256.9
-  hazard: 167152138.4
-  pounds: 44325.5
+  score: 12367.5
+  cancer_score: 12355.7
+  noncancer_score: 257.0
+  hazard: 167152138.3
+  pounds: 44325.6
   pounds_by_media:
     offsite: 28661.7
     air: 15440.4
@@ -7702,8 +7702,8 @@ facilities:
   naics: '424710'
   water_releases: true
   score: 9768.2
-  cancer_score: 9721.6
-  noncancer_score: 112.3
+  cancer_score: 9721.7
+  noncancer_score: 112.4
   hazard: 143366140.4
   pounds: 57861.1
   pounds_by_media:
@@ -7880,7 +7880,7 @@ facilities:
   water_releases: false
   score: 9025.0
   cancer_score: 9025.0
-  noncancer_score: 7.5
+  noncancer_score: 7.3
   hazard: 161250000.0
   pounds: 15.0
   pounds_by_media:
@@ -8002,7 +8002,7 @@ facilities:
   cancer_score: 7876.8
   noncancer_score: 849.3
   hazard: 10295443699.9
-  pounds: 876776.3
+  pounds: 876776.4
   pounds_by_media:
     offsite: 557758.5
     air: 318626.6
@@ -8171,9 +8171,9 @@ facilities:
   fips: '39113'
   naics: '325199'
   water_releases: true
-  score: 7268.0
+  score: 7268.1
   cancer_score: 7183.9
-  noncancer_score: 5978.6
+  noncancer_score: 5978.7
   hazard: 328942047.0
   pounds: 2026231.9
   pounds_by_media:
@@ -8437,7 +8437,7 @@ facilities:
   score: 6138.8
   cancer_score: 0.0
   noncancer_score: 6114.1
-  hazard: 89577088.1
+  hazard: 89577088.0
   pounds: 559496.0
   pounds_by_media:
     air: 465541.0
@@ -8563,10 +8563,10 @@ facilities:
   fips: '39113'
   naics: '333514'
   water_releases: false
-  score: 5879.5
+  score: 5879.6
   cancer_score: 5848.1
-  noncancer_score: 96.6
-  hazard: 564677397.4
+  noncancer_score: 96.5
+  hazard: 564677397.5
   pounds: 259167.9
   pounds_by_media:
     air: 210696.7
@@ -8702,10 +8702,10 @@ facilities:
   fips: '39113'
   naics: '322121'
   water_releases: true
-  score: 5814.6
+  score: 5814.5
   cancer_score: 0.0
-  noncancer_score: 5814.6
-  hazard: 154151029.8
+  noncancer_score: 5814.5
+  hazard: 154151029.9
   pounds: 441601.7
   pounds_by_media:
     air: 407613.7
@@ -8998,9 +8998,9 @@ facilities:
   fips: '39113'
   naics: '424710'
   water_releases: false
-  score: 5166.9
+  score: 5167.0
   cancer_score: 5154.9
-  noncancer_score: 34.1
+  noncancer_score: 34.2
   hazard: 30497368.0
   pounds: 8355.0
   pounds_by_media:
@@ -9078,8 +9078,8 @@ facilities:
   water_releases: false
   score: 4660.5
   cancer_score: 0.0
-  noncancer_score: 4660.1
-  hazard: 34265197.1
+  noncancer_score: 4660.0
+  hazard: 34265197.0
   pounds: 335249.0
   pounds_by_media:
     air: 237418.4
@@ -9560,7 +9560,7 @@ facilities:
   score: 2478.3
   cancer_score: 2237.4
   noncancer_score: 334.1
-  hazard: 899241854.6
+  hazard: 899241854.5
   pounds: 227022.0
   pounds_by_media:
     offsite: 163349.0
@@ -9658,11 +9658,11 @@ facilities:
   fips: '39113'
   naics: '336999'
   water_releases: false
-  score: 2375.2
-  cancer_score: 6.6
-  noncancer_score: 2375.1
+  score: 2375.1
+  cancer_score: 6.5
+  noncancer_score: 2375.0
   hazard: 54493828.8
-  pounds: 149003.0
+  pounds: 149002.2
   pounds_by_media:
     air: 127400.0
     offsite: 21300.0
@@ -9875,9 +9875,9 @@ facilities:
   fips: '39113'
   naics: '336399'
   water_releases: false
-  score: 2315.2
+  score: 2315.3
   cancer_score: 0.0
-  noncancer_score: 2315.2
+  noncancer_score: 2315.3
   hazard: 198874690.0
   pounds: 105367.0
   pounds_by_media:
@@ -9969,9 +9969,9 @@ facilities:
   fips: '39113'
   naics: '332811'
   water_releases: false
-  score: 1540.1
+  score: 1541.0
   cancer_score: 1539.9
-  noncancer_score: 145.8
+  noncancer_score: 146.7
   hazard: 14211917.5
   pounds: 39630.8
   pounds_by_media:
@@ -10184,8 +10184,8 @@ facilities:
   fips: '39113'
   naics: '332813'
   water_releases: false
-  score: 1080.4
-  cancer_score: 827.3
+  score: 1080.3
+  cancer_score: 827.4
   noncancer_score: 253.5
   hazard: 12681385150.1
   pounds: 24280.0
@@ -10253,11 +10253,11 @@ facilities:
   fips: '39113'
   naics: '562211'
   water_releases: true
-  score: 1034.2
+  score: 1034.1
   cancer_score: 944.3
   noncancer_score: 158.1
-  hazard: 46812160194.1
-  pounds: 458396940.4
+  hazard: 46812160194.2
+  pounds: 458396940.5
   pounds_by_media:
     offsite: 458312617.4
     air: 78576.8
@@ -10492,9 +10492,9 @@ facilities:
   fips: '39113'
   naics: '331513'
   water_releases: false
-  score: 827.0
+  score: 826.9
   cancer_score: 0.0
-  noncancer_score: 827.0
+  noncancer_score: 826.9
   hazard: 478204451.7
   pounds: 668407.0
   pounds_by_media:
@@ -10550,9 +10550,9 @@ facilities:
   fips: '39113'
   naics: '325510'
   water_releases: false
-  score: 822.5
+  score: 822.4
   cancer_score: 605.6
-  noncancer_score: 219.1
+  noncancer_score: 219.2
   hazard: 62192471.7
   pounds: 1250597.4
   pounds_by_media:
@@ -10743,9 +10743,9 @@ facilities:
   fips: '39113'
   naics: '332813'
   water_releases: false
-  score: 773.9
+  score: 774.0
   cancer_score: 0.0
-  noncancer_score: 773.9
+  noncancer_score: 774.0
   hazard: 3842700.0
   pounds: 2030.0
   pounds_by_media:
@@ -11128,9 +11128,9 @@ facilities:
   naics: '331521'
   water_releases: false
   score: 621.6
-  cancer_score: 1.8
+  cancer_score: 1.9
   noncancer_score: 620.7
-  hazard: 52963950.0
+  hazard: 52963950.1
   pounds: 15695.4
   pounds_by_media:
     offsite: 14299.0
@@ -11330,9 +11330,9 @@ facilities:
   fips: '39113'
   naics: '332813'
   water_releases: false
-  score: 505.9
+  score: 506.0
   cancer_score: 406.3
-  noncancer_score: 116.6
+  noncancer_score: 116.7
   hazard: 748631092.0
   pounds: 1286.0
   pounds_by_media:
@@ -11384,9 +11384,9 @@ facilities:
   fips: '39113'
   naics: '334412'
   water_releases: true
-  score: 489.4
+  score: 489.3
   cancer_score: 0.0
-  noncancer_score: 255.8
+  noncancer_score: 255.7
   hazard: 216815850.0
   pounds: 218119.0
   pounds_by_media:
@@ -11485,11 +11485,11 @@ facilities:
   fips: '39113'
   naics: '332812'
   water_releases: false
-  score: 394.4
+  score: 394.5
   cancer_score: 0.0
   noncancer_score: 279.0
-  hazard: 9463442.0
-  pounds: 76309.8
+  hazard: 9463442.1
+  pounds: 76309.7
   pounds_by_media:
     air: 30978.0
     offsite: 27623.3
@@ -11894,7 +11894,7 @@ facilities:
   cancer_score: 0.0
   noncancer_score: 141.0
   hazard: 48869237.9
-  pounds: 123018.0
+  pounds: 123018.1
   pounds_by_media:
     air: 109961.9
     offsite: 13056.2
@@ -12071,7 +12071,7 @@ facilities:
   naics: '336412'
   water_releases: false
   score: 132.8
-  cancer_score: 132.7
+  cancer_score: 132.8
   noncancer_score: 1.0
   hazard: 358880515441.0
   pounds: 115876.2
@@ -12233,9 +12233,9 @@ facilities:
   fips: '39113'
   naics: '325998'
   water_releases: false
-  score: 108.2
+  score: 108.5
   cancer_score: 0.0
-  noncancer_score: 108.2
+  noncancer_score: 108.5
   hazard: 255330605.6
   pounds: 1038050.0
   pounds_by_media:
@@ -12458,9 +12458,9 @@ facilities:
   fips: '39113'
   naics: '326199'
   water_releases: false
-  score: 66.7
+  score: 66.6
   cancer_score: 0.0
-  noncancer_score: 66.7
+  noncancer_score: 66.6
   hazard: 296608.5
   pounds: 80355.0
   pounds_by_media:
@@ -12724,10 +12724,10 @@ facilities:
   fips: '39113'
   naics: '325412'
   water_releases: true
-  score: 58.3
+  score: 58.2
   cancer_score: 0.0
-  noncancer_score: 58.1
-  hazard: 836849.4
+  noncancer_score: 58.2
+  hazard: 836849.3
   pounds: 1575556.3
   pounds_by_media:
     air: 1119856.6
@@ -12970,9 +12970,9 @@ facilities:
   fips: '39113'
   naics: '332813'
   water_releases: false
-  score: 51.2
+  score: 51.1
   cancer_score: 0.0
-  noncancer_score: 51.2
+  noncancer_score: 51.1
   hazard: 17654800.0
   pounds: 177795.0
   pounds_by_media:
@@ -13079,11 +13079,11 @@ facilities:
   fips: '39113'
   naics: '325998'
   water_releases: false
-  score: 50.4
-  cancer_score: 41.4
+  score: 50.5
+  cancer_score: 41.5
   noncancer_score: 11.6
-  hazard: 349377816.6
-  pounds: 241113.4
+  hazard: 349377816.7
+  pounds: 241113.5
   pounds_by_media:
     offsite: 239099.3
     air: 2014.2
@@ -13175,11 +13175,11 @@ facilities:
   fips: '39113'
   naics: '325199'
   water_releases: false
-  score: 44.0
-  cancer_score: 39.1
+  score: 44.1
+  cancer_score: 39.0
   noncancer_score: 11.3
   hazard: 1331401820.4
-  pounds: 2071237.7
+  pounds: 2071237.8
   pounds_by_media:
     offsite: 2046295.3
     air: 24942.5
@@ -13314,10 +13314,10 @@ facilities:
   fips: '39113'
   naics: '326199'
   water_releases: false
-  score: 42.0
+  score: 42.1
   cancer_score: 0.0
-  noncancer_score: 42.0
-  hazard: 238227.2
+  noncancer_score: 42.1
+  hazard: 238227.1
   pounds: 64244.0
   pounds_by_media:
     air: 62137.0
@@ -13509,8 +13509,8 @@ facilities:
   fips: '39113'
   naics: '336419'
   water_releases: true
-  score: 17.9
-  cancer_score: 17.3
+  score: 18.0
+  cancer_score: 17.4
   noncancer_score: 3.4
   hazard: 4643000.0
   pounds: 38670.0
@@ -13667,7 +13667,7 @@ facilities:
   fips: '39113'
   naics: '336390'
   water_releases: false
-  score: 14.0
+  score: 13.9
   cancer_score: 8.4
   noncancer_score: 5.4
   hazard: 202679163288.0
@@ -13891,7 +13891,7 @@ facilities:
   score: 11.6
   cancer_score: 0.0
   noncancer_score: 11.6
-  hazard: 19067132.7
+  hazard: 19067132.8
   pounds: 46317.1
   pounds_by_media:
     air: 31609.6
@@ -13989,9 +13989,9 @@ facilities:
   fips: '39113'
   naics: '334220'
   water_releases: false
-  score: 11.3
+  score: 11.2
   cancer_score: 0.0
-  noncancer_score: 11.3
+  noncancer_score: 11.2
   hazard: 8714820.0
   pounds: 424.3
   pounds_by_media:
@@ -14033,9 +14033,9 @@ facilities:
   fips: '39113'
   naics: '333293'
   water_releases: false
-  score: 9.7
+  score: 9.6
   cancer_score: 0.0
-  noncancer_score: 9.7
+  noncancer_score: 9.6
   hazard: 75530.0
   pounds: 107900.0
   pounds_by_media:
@@ -14082,11 +14082,11 @@ facilities:
   fips: '39113'
   naics: '334418'
   water_releases: false
-  score: 8.3
+  score: 8.4
   cancer_score: 0.0
-  noncancer_score: 8.3
-  hazard: 770105182.6
-  pounds: 33482.9
+  noncancer_score: 8.4
+  hazard: 770105182.5
+  pounds: 33482.8
   pounds_by_media:
     offsite: 33474.9
     air: 8.0
@@ -14460,7 +14460,7 @@ facilities:
   score: 4.7
   cancer_score: 0.0
   noncancer_score: 0.0
-  hazard: 1739519.7
+  hazard: 1739519.8
   pounds: 9664.0
   pounds_by_media:
     potw: 9664.0
@@ -14657,9 +14657,9 @@ facilities:
   fips: '39113'
   naics: '325520'
   water_releases: false
-  score: 2.1
+  score: 2.2
   cancer_score: 0.0
-  noncancer_score: 2.1
+  noncancer_score: 2.2
   hazard: 122439.8
   pounds: 24245.0
   pounds_by_media:
@@ -14839,10 +14839,10 @@ facilities:
   fips: '39113'
   naics: '327215'
   water_releases: false
-  score: 1.3
+  score: 1.4
   cancer_score: 0.0
-  noncancer_score: 0.5
-  hazard: 32220908965.6
+  noncancer_score: 0.6
+  hazard: 32220908965.5
   pounds: 29164.2
   pounds_by_media:
     air: 16236.0
@@ -14924,9 +14924,9 @@ facilities:
   fips: '39113'
   naics: '337110'
   water_releases: false
-  score: 1.3
+  score: 1.2
   cancer_score: 0.0
-  noncancer_score: 1.3
+  noncancer_score: 1.2
   hazard: 17871.0
   pounds: 25530.0
   pounds_by_media:
@@ -14972,9 +14972,9 @@ facilities:
   fips: '39113'
   naics: '326199'
   water_releases: false
-  score: 0.9
+  score: 1.0
   cancer_score: 0.0
-  noncancer_score: 0.9
+  noncancer_score: 1.0
   hazard: 29123.4
   pounds: 30072.0
   pounds_by_media:
@@ -15008,42 +15008,6 @@ facilities:
     score: 1.0
     pounds: 30072.0
   top_water_chemicals: []
-- facility_id: 45309MCGRG718MA
-  facility_number: '54752'
-  name: MCGREGOR ASSOCIATES INC
-  federal_facility: false
-  latitude: 39.84088
-  longitude: -84.41125
-  street: 718 MARKET ST
-  city: BROOKVILLE
-  state: OH
-  fips: '39113'
-  naics: '334419'
-  water_releases: false
-  score: 0.6
-  cancer_score: 0.0
-  noncancer_score: 0.6
-  hazard: 52614110.0
-  pounds: 2287.6
-  pounds_by_media:
-    offsite: 2287.0
-    air: 0.6
-  first_year: 2001
-  last_year: 2001
-  years:
-  - year: 2001
-    score: 0.6
-    cancer_score: 0.0
-    noncancer_score: 0.6
-    hazard: 52614110.0
-    pounds: 2287.6
-  top_chemicals:
-  - chemical: Lead
-    cas: 7439-92-1
-    toxicity_category: Non-carcinogen
-    score: 0.6
-    pounds: 2287.6
-  top_water_chemicals: []
 - facility_id: 45439BXTRH3040E
   facility_number: '36197'
   name: CONMED CORP DAYTON FACILITY
@@ -15057,9 +15021,9 @@ facilities:
   fips: '39113'
   naics: '334510'
   water_releases: false
-  score: 0.5
+  score: 0.6
   cancer_score: 0.0
-  noncancer_score: 0.5
+  noncancer_score: 0.6
   hazard: 356490.0
   pounds: 46440.0
   pounds_by_media:
@@ -15128,6 +15092,42 @@ facilities:
     toxicity_category: Non-carcinogen
     score: 0.6
     pounds: 46440.0
+  top_water_chemicals: []
+- facility_id: 45309MCGRG718MA
+  facility_number: '54752'
+  name: MCGREGOR ASSOCIATES INC
+  federal_facility: false
+  latitude: 39.84088
+  longitude: -84.41125
+  street: 718 MARKET ST
+  city: BROOKVILLE
+  state: OH
+  fips: '39113'
+  naics: '334419'
+  water_releases: false
+  score: 0.6
+  cancer_score: 0.0
+  noncancer_score: 0.6
+  hazard: 52614110.0
+  pounds: 2287.6
+  pounds_by_media:
+    offsite: 2287.0
+    air: 0.6
+  first_year: 2001
+  last_year: 2001
+  years:
+  - year: 2001
+    score: 0.6
+    cancer_score: 0.0
+    noncancer_score: 0.6
+    hazard: 52614110.0
+    pounds: 2287.6
+  top_chemicals:
+  - chemical: Lead
+    cas: 7439-92-1
+    toxicity_category: Non-carcinogen
+    score: 0.6
+    pounds: 2287.6
   top_water_chemicals: []
 - facility_id: 45309PRKRH80PAR
   facility_number: '24360'
@@ -15311,6 +15311,47 @@ facilities:
     score: 0.4
     pounds: 6004.0
   top_water_chemicals: []
+- facility_id: 45432GWSMT1700S
+  facility_number: '37882'
+  name: G W SMITH & SONS INC
+  federal_facility: false
+  latitude: 39.72946
+  longitude: -84.10924
+  street: 1700 SPAULDING RD
+  city: KETTERING
+  state: OH
+  fips: '39113'
+  naics: '324191'
+  water_releases: false
+  score: 0.3
+  cancer_score: 0.0
+  noncancer_score: 0.3
+  hazard: 4400.0
+  pounds: 500.0
+  pounds_by_media:
+    air: 500.0
+  first_year: 1988
+  last_year: 1989
+  years:
+  - year: 1988
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 2200.0
+    pounds: 250.0
+  - year: 1989
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 2200.0
+    pounds: 250.0
+  top_chemicals:
+  - chemical: Ethylene glycol
+    cas: 107-21-1
+    toxicity_category: Non-carcinogen
+    score: 0.3
+    pounds: 500.0
+  top_water_chemicals: []
 - facility_id: 45427DYTNP154NG
   facility_number: '13106'
   name: FORTERRA PIPE & PRECAST LLC - DAYTON (SD)
@@ -15328,7 +15369,7 @@ facilities:
   cancer_score: 0.0
   noncancer_score: 0.3
   hazard: 1783.9
-  pounds: 0.0
+  pounds: 0.1
   pounds_by_media:
     air: 0.1
   first_year: 2011
@@ -15402,47 +15443,6 @@ facilities:
     toxicity_category: Non-carcinogen
     score: 0.2
     pounds: 13343.0
-  top_water_chemicals: []
-- facility_id: 45432GWSMT1700S
-  facility_number: '37882'
-  name: G W SMITH & SONS INC
-  federal_facility: false
-  latitude: 39.72946
-  longitude: -84.10924
-  street: 1700 SPAULDING RD
-  city: KETTERING
-  state: OH
-  fips: '39113'
-  naics: '324191'
-  water_releases: false
-  score: 0.2
-  cancer_score: 0.0
-  noncancer_score: 0.2
-  hazard: 4400.0
-  pounds: 500.0
-  pounds_by_media:
-    air: 500.0
-  first_year: 1988
-  last_year: 1989
-  years:
-  - year: 1988
-    score: 0.1
-    cancer_score: 0.0
-    noncancer_score: 0.1
-    hazard: 2200.0
-    pounds: 250.0
-  - year: 1989
-    score: 0.1
-    cancer_score: 0.0
-    noncancer_score: 0.1
-    hazard: 2200.0
-    pounds: 250.0
-  top_chemicals:
-  - chemical: Ethylene glycol
-    cas: 107-21-1
-    toxicity_category: Non-carcinogen
-    score: 0.3
-    pounds: 500.0
   top_water_chemicals: []
 - facility_id: 45403DYTNP21NBE
   facility_number: '57022'
@@ -15550,7 +15550,7 @@ facilities:
   cancer_score: 0.0
   noncancer_score: 0.0
   hazard: 31539456940.0
-  pounds: 1298013.0
+  pounds: 1298013.1
   pounds_by_media:
     offsite: 1298013.1
   first_year: 2001
@@ -15708,7 +15708,7 @@ facilities:
   cancer_score: 0.0
   noncancer_score: 0.0
   hazard: 676052982605.0
-  pounds: 219487.6
+  pounds: 219487.8
   pounds_by_media:
     offsite: 219487.8
   first_year: 2007

@@ -4,7 +4,7 @@ meta:
   version: v2312
   county_fips: '39149'
   facility_count: 40
-  scored_facility_count: 31
+  scored_facility_count: 33
   join: elements -> release -> submission -> facility (+ chemical, media)
   caveats:
   - Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements`
@@ -32,7 +32,7 @@ facilities:
   water_releases: false
   score: 14721455.6
   cancer_score: 14721199.3
-  noncancer_score: 256.4
+  noncancer_score: 256.3
   hazard: 774812595777.0
   pounds: 2738297.0
   pounds_by_media:
@@ -278,10 +278,10 @@ facilities:
   fips: '39149'
   naics: '332812'
   water_releases: false
-  score: 440747.9
-  cancer_score: 439593.6
-  noncancer_score: 24830.2
-  hazard: 92866221359.3
+  score: 440748.0
+  cancer_score: 439593.7
+  noncancer_score: 24830.1
+  hazard: 92866221359.4
   pounds: 6561297.8
   pounds_by_media:
     offsite: 6534596.0
@@ -546,11 +546,11 @@ facilities:
   fips: '39149'
   naics: '333241'
   water_releases: false
-  score: 413866.6
-  cancer_score: 413866.6
-  noncancer_score: 713.9
+  score: 413866.5
+  cancer_score: 413866.5
+  noncancer_score: 714.1
   hazard: 8031162836100.0
-  pounds: 1027521.3
+  pounds: 1027521.2
   pounds_by_media:
     offsite: 1025762.0
     air: 1759.2
@@ -672,10 +672,10 @@ facilities:
   naics: '336310'
   water_releases: false
   score: 400317.3
-  cancer_score: 385717.9
-  noncancer_score: 16937.0
-  hazard: 3749785021626.9
-  pounds: 22749617.4
+  cancer_score: 385717.8
+  noncancer_score: 16937.4
+  hazard: 3749785021627.1
+  pounds: 22749617.2
   pounds_by_media:
     offsite: 18119052.9
     air: 2623851.9
@@ -949,11 +949,11 @@ facilities:
   fips: '39149'
   naics: '333415'
   water_releases: false
-  score: 347131.9
-  cancer_score: 342709.7
-  noncancer_score: 38047.0
-  hazard: 1494989654283.1
-  pounds: 4182999.5
+  score: 347132.1
+  cancer_score: 342709.5
+  noncancer_score: 38047.2
+  hazard: 1494989654283.2
+  pounds: 4182999.6
   pounds_by_media:
     offsite: 2953982.6
     air: 1200146.0
@@ -1227,11 +1227,11 @@ facilities:
   fips: '39149'
   naics: '336370'
   water_releases: false
-  score: 270997.2
-  cancer_score: 261926.2
-  noncancer_score: 10109.3
-  hazard: 71268047991910.2
-  pounds: 19998336.6
+  score: 270996.9
+  cancer_score: 261925.9
+  noncancer_score: 10109.1
+  hazard: 71268047991910.1
+  pounds: 19998336.7
   pounds_by_media:
     offsite: 17251657.8
     potw: 1959400.2
@@ -1507,10 +1507,10 @@ facilities:
   fips: '39149'
   naics: '331524'
   water_releases: true
-  score: 109000.5
+  score: 109000.4
   cancer_score: 13078.8
-  noncancer_score: 95909.5
-  hazard: 671388252617.8
+  noncancer_score: 95909.4
+  hazard: 671388252617.9
   pounds: 493310.8
   pounds_by_media:
     offsite: 306730.5
@@ -1772,9 +1772,9 @@ facilities:
   naics: '332322'
   water_releases: false
   score: 32187.0
-  cancer_score: 26493.3
-  noncancer_score: 6584.5
-  hazard: 1511892027399.9
+  cancer_score: 26493.1
+  noncancer_score: 6584.4
+  hazard: 1511892027399.8
   pounds: 9401398.2
   pounds_by_media:
     air: 5085394.5
@@ -2052,10 +2052,10 @@ facilities:
   fips: '39149'
   naics: '311225'
   water_releases: false
-  score: 13734.6
+  score: 13734.8
   cancer_score: 1337.8
   noncancer_score: 12480.3
-  hazard: 496429387880.2
+  hazard: 496429387880.3
   pounds: 8443238.0
   pounds_by_media:
     air: 7631176.0
@@ -2528,7 +2528,7 @@ facilities:
   cancer_score: 1523.0
   noncancer_score: 37.9
   hazard: 525230883990.0
-  pounds: 535457.0
+  pounds: 535457.1
   pounds_by_media:
     offsite: 535350.0
     air: 107.1
@@ -2594,9 +2594,9 @@ facilities:
   fips: '39149'
   naics: '333415'
   water_releases: false
-  score: 404.4
+  score: 404.3
   cancer_score: 6.5
-  noncancer_score: 404.4
+  noncancer_score: 404.3
   hazard: 16146535.0
   pounds: 97456.0
   pounds_by_media:
@@ -2882,9 +2882,9 @@ facilities:
   fips: '39149'
   naics: '335222'
   water_releases: false
-  score: 245.8
+  score: 245.7
   cancer_score: 0.0
-  noncancer_score: 245.8
+  noncancer_score: 245.7
   hazard: 284899549.2
   pounds: 1850314.6
   pounds_by_media:
@@ -3076,9 +3076,9 @@ facilities:
   fips: '39149'
   naics: '331511'
   water_releases: true
-  score: 181.5
+  score: 181.3
   cancer_score: 0.0
-  noncancer_score: 181.5
+  noncancer_score: 181.3
   hazard: 912466206.6
   pounds: 1384703.0
   pounds_by_media:
@@ -3188,9 +3188,9 @@ facilities:
   fips: '39149'
   naics: '331524'
   water_releases: false
-  score: 177.6
+  score: 177.7
   cancer_score: 1.7
-  noncancer_score: 176.7
+  noncancer_score: 176.8
   hazard: 293548012.0
   pounds: 177820.0
   pounds_by_media:
@@ -3397,9 +3397,9 @@ facilities:
   fips: '39149'
   naics: '311119'
   water_releases: false
-  score: 129.5
+  score: 129.4
   cancer_score: 0.0
-  noncancer_score: 129.5
+  noncancer_score: 129.4
   hazard: 7730216.5
   pounds: 64007.0
   pounds_by_media:
@@ -3457,8 +3457,8 @@ facilities:
   fips: '39149'
   naics: '336214'
   water_releases: false
-  score: 123.0
-  cancer_score: 56.1
+  score: 122.9
+  cancer_score: 56.2
   noncancer_score: 75.8
   hazard: 12990999.9
   pounds: 1109284.0
@@ -3620,9 +3620,9 @@ facilities:
   fips: '39149'
   naics: '331524'
   water_releases: false
-  score: 106.9
+  score: 107.0
   cancer_score: 0.0
-  noncancer_score: 106.9
+  noncancer_score: 107.0
   hazard: 317448500.0
   pounds: 235861.0
   pounds_by_media:
@@ -3703,7 +3703,7 @@ facilities:
   fips: '39149'
   naics: '336360'
   water_releases: false
-  score: 94.8
+  score: 94.7
   cancer_score: 86.9
   noncancer_score: 21.7
   hazard: 3487555.1
@@ -3894,11 +3894,11 @@ facilities:
   fips: '39149'
   naics: '325991'
   water_releases: false
-  score: 3.3
+  score: 3.2
   cancer_score: 0.0
-  noncancer_score: 3.3
-  hazard: 121269.8
-  pounds: 32951.1
+  noncancer_score: 3.2
+  hazard: 121269.9
+  pounds: 32951.0
   pounds_by_media:
     air: 28990.0
     offsite: 3961.0
@@ -3996,11 +3996,11 @@ facilities:
   fips: '39149'
   naics: '331524'
   water_releases: false
-  score: 2.5
+  score: 2.4
   cancer_score: 0.0
-  noncancer_score: 2.5
+  noncancer_score: 2.4
   hazard: 32025880.0
-  pounds: 19387.0
+  pounds: 19386.9
   pounds_by_media:
     offsite: 19199.8
     air: 187.2
@@ -4074,9 +4074,9 @@ facilities:
   fips: '39149'
   naics: '333513'
   water_releases: false
-  score: 2.3
+  score: 2.4
   cancer_score: 0.5
-  noncancer_score: 1.8
+  noncancer_score: 1.9
   hazard: 210967.3
   pounds: 10630.0
   pounds_by_media:
@@ -4242,64 +4242,6 @@ facilities:
     score: 1.2
     pounds: 117147.0
   top_water_chemicals: []
-- facility_id: 45336RTTGR17066
-  facility_number: '18947'
-  name: ROETTGER HARDWOOD INC
-  federal_facility: false
-  latitude: 40.441196
-  longitude: -84.264507
-  street: 17066 KETTLERSVILLE RD
-  city: KETTLERSVILLE
-  state: OH
-  fips: '39149'
-  naics: '321918'
-  water_releases: false
-  score: 0.4
-  cancer_score: 0.0
-  noncancer_score: 0.4
-  hazard: 41236.2
-  pounds: 51661.0
-  pounds_by_media:
-    air: 50911.0
-    offsite: 750.0
-  first_year: 1989
-  last_year: 1992
-  years:
-  - year: 1989
-    score: 0.2
-    cancer_score: 0.0
-    noncancer_score: 0.2
-    hazard: 24035.5
-    pounds: 28160.0
-  - year: 1990
-    score: 0.1
-    cancer_score: 0.0
-    noncancer_score: 0.1
-    hazard: 8887.9
-    pounds: 12697.0
-  - year: 1992
-    score: 0.1
-    cancer_score: 0.0
-    noncancer_score: 0.1
-    hazard: 8312.8
-    pounds: 10804.0
-  top_chemicals:
-  - chemical: Methyl ethyl ketone
-    cas: 78-93-3
-    toxicity_category: Non-carcinogen
-    score: 0.2
-    pounds: 33252.0
-  - chemical: Methyl isobutyl ketone
-    cas: 108-10-1
-    toxicity_category: Non-carcinogen
-    score: 0.1
-    pounds: 8647.0
-  - chemical: Toluene
-    cas: 108-88-3
-    toxicity_category: Non-carcinogen
-    score: 0.0
-    pounds: 9762.0
-  top_water_chemicals: []
 - facility_id: 45365SCHND920SO
   facility_number: '56260'
   name: SCHINDLER ELEVATOR CORP
@@ -4314,7 +4256,7 @@ facilities:
   naics: '334418'
   water_releases: false
   score: 0.4
-  cancer_score: 0.1
+  cancer_score: 0.2
   noncancer_score: 0.4
   hazard: 73473465.2
   pounds: 3194.5
@@ -4374,6 +4316,213 @@ facilities:
     score: 0.4
     pounds: 3194.5
   top_water_chemicals: []
+- facility_id: 45336RTTGR17066
+  facility_number: '18947'
+  name: ROETTGER HARDWOOD INC
+  federal_facility: false
+  latitude: 40.441196
+  longitude: -84.264507
+  street: 17066 KETTLERSVILLE RD
+  city: KETTLERSVILLE
+  state: OH
+  fips: '39149'
+  naics: '321918'
+  water_releases: false
+  score: 0.3
+  cancer_score: 0.0
+  noncancer_score: 0.3
+  hazard: 41236.2
+  pounds: 51661.0
+  pounds_by_media:
+    air: 50911.0
+    offsite: 750.0
+  first_year: 1989
+  last_year: 1992
+  years:
+  - year: 1989
+    score: 0.2
+    cancer_score: 0.0
+    noncancer_score: 0.2
+    hazard: 24035.5
+    pounds: 28160.0
+  - year: 1990
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 8887.9
+    pounds: 12697.0
+  - year: 1992
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 8312.8
+    pounds: 10804.0
+  top_chemicals:
+  - chemical: Methyl ethyl ketone
+    cas: 78-93-3
+    toxicity_category: Non-carcinogen
+    score: 0.2
+    pounds: 33252.0
+  - chemical: Methyl isobutyl ketone
+    cas: 108-10-1
+    toxicity_category: Non-carcinogen
+    score: 0.1
+    pounds: 8647.0
+  - chemical: Toluene
+    cas: 108-88-3
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 9762.0
+  top_water_chemicals: []
+- facility_id: 45365HNSNP4625H
+  facility_number: '36737'
+  name: HANSON PIPE & PRECAST SIDNEY
+  parent_name: LEHIGH HANSON
+  federal_facility: false
+  latitude: 40.26723
+  longitude: -84.24438
+  street: 4625 HARDIN-WAPAK RD
+  city: SIDNEY
+  state: OH
+  fips: '39149'
+  naics: '327390'
+  water_releases: false
+  score: 0.2
+  cancer_score: 0.0
+  noncancer_score: 0.2
+  hazard: 21620.0
+  pounds: 0.9
+  pounds_by_media:
+    air: 0.9
+  first_year: 2005
+  last_year: 2011
+  years:
+  - year: 2005
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 4140.0
+    pounds: 0.2
+  - year: 2006
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 3680.0
+    pounds: 0.2
+  - year: 2007
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 3910.0
+    pounds: 0.2
+  - year: 2008
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 2990.0
+    pounds: 0.1
+  - year: 2009
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 2300.0
+    pounds: 0.1
+  - year: 2010
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 2760.0
+    pounds: 0.1
+  - year: 2011
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1840.0
+    pounds: 0.1
+  top_chemicals:
+  - chemical: Lead
+    cas: 7439-92-1
+    toxicity_category: Non-carcinogen
+    score: 0.2
+    pounds: 0.9
+  top_water_chemicals: []
+- facility_id: 45365RSSCS42SKU
+  facility_number: '2153'
+  name: ROSS CASTING & INNOVATION LLC
+  federal_facility: false
+  latitude: 40.282515
+  longitude: -84.207279
+  street: 402 S KUTHER RD
+  city: SIDNEY
+  state: OH
+  fips: '39149'
+  naics: '331524'
+  water_releases: false
+  score: 0.1
+  cancer_score: 0.0
+  noncancer_score: 0.1
+  hazard: 213391106.0
+  pounds: 130266.2
+  pounds_by_media:
+    offsite: 130262.5
+    air: 3.6
+  first_year: 2010
+  last_year: 2016
+  years:
+  - year: 2010
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 33643935.0
+    pounds: 20501.2
+  - year: 2011
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 30763780.0
+    pounds: 18781.2
+  - year: 2012
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 26282710.0
+    pounds: 15795.1
+  - year: 2013
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 33343855.0
+    pounds: 20501.2
+  - year: 2014
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 30499156.0
+    pounds: 18689.9
+  - year: 2015
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 29309785.0
+    pounds: 17885.8
+  - year: 2016
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 29547885.0
+    pounds: 18111.9
+  top_chemicals:
+  - chemical: Copper
+    cas: 7440-50-8
+    toxicity_category: Non-carcinogen
+    score: 0.1
+    pounds: 129429.3
+  - chemical: Lead
+    cas: 7439-92-1
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 836.8
+  top_water_chemicals: []
 - facility_id: 45365VSNMR2309I
   facility_number: '1582'
   name: VISIONMARK A DIV OF RIVERSIDE MFG
@@ -4390,7 +4539,7 @@ facilities:
   cancer_score: 0.0
   noncancer_score: 0.0
   hazard: 4517062972.2
-  pounds: 16729863.0
+  pounds: 16729862.9
   pounds_by_media:
     offsite: 16729862.9
   first_year: 1989
@@ -4605,83 +4754,6 @@ facilities:
     toxicity_category: Non-carcinogen
     score: 0.0
     pounds: 2417035.0
-  top_water_chemicals: []
-- facility_id: 45365RSSCS42SKU
-  facility_number: '2153'
-  name: ROSS CASTING & INNOVATION LLC
-  federal_facility: false
-  latitude: 40.282515
-  longitude: -84.207279
-  street: 402 S KUTHER RD
-  city: SIDNEY
-  state: OH
-  fips: '39149'
-  naics: '331524'
-  water_releases: false
-  score: 0.0
-  cancer_score: 0.0
-  noncancer_score: 0.0
-  hazard: 213391106.0
-  pounds: 130266.3
-  pounds_by_media:
-    offsite: 130262.5
-    air: 3.6
-  first_year: 2010
-  last_year: 2016
-  years:
-  - year: 2010
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 33643935.0
-    pounds: 20501.2
-  - year: 2011
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 30763780.0
-    pounds: 18781.2
-  - year: 2012
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 26282710.0
-    pounds: 15795.1
-  - year: 2013
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 33343855.0
-    pounds: 20501.2
-  - year: 2014
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 30499156.0
-    pounds: 18689.9
-  - year: 2015
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 29309785.0
-    pounds: 17885.8
-  - year: 2016
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 29547885.0
-    pounds: 18111.9
-  top_chemicals:
-  - chemical: Copper
-    cas: 7440-50-8
-    toxicity_category: Non-carcinogen
-    score: 0.1
-    pounds: 129429.3
-  - chemical: Lead
-    cas: 7439-92-1
-    toxicity_category: Non-carcinogen
-    score: 0.0
-    pounds: 836.8
   top_water_chemicals: []
 - facility_id: 45365BMFLD1660C
   facility_number: '49332'
@@ -4961,78 +5033,6 @@ facilities:
     toxicity_category: Non-carcinogen
     score: 0.0
     pounds: 5.0
-  top_water_chemicals: []
-- facility_id: 45365HNSNP4625H
-  facility_number: '36737'
-  name: HANSON PIPE & PRECAST SIDNEY
-  parent_name: LEHIGH HANSON
-  federal_facility: false
-  latitude: 40.26723
-  longitude: -84.24438
-  street: 4625 HARDIN-WAPAK RD
-  city: SIDNEY
-  state: OH
-  fips: '39149'
-  naics: '327390'
-  water_releases: false
-  score: 0.0
-  cancer_score: 0.0
-  noncancer_score: 0.0
-  hazard: 21620.0
-  pounds: 1.0
-  pounds_by_media:
-    air: 0.9
-  first_year: 2005
-  last_year: 2011
-  years:
-  - year: 2005
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 4140.0
-    pounds: 0.2
-  - year: 2006
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 3680.0
-    pounds: 0.2
-  - year: 2007
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 3910.0
-    pounds: 0.2
-  - year: 2008
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 2990.0
-    pounds: 0.1
-  - year: 2009
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 2300.0
-    pounds: 0.1
-  - year: 2010
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 2760.0
-    pounds: 0.1
-  - year: 2011
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1840.0
-    pounds: 0.1
-  top_chemicals:
-  - chemical: Lead
-    cas: 7439-92-1
-    toxicity_category: Non-carcinogen
-    score: 0.2
-    pounds: 0.9
   top_water_chemicals: []
 - facility_id: 4536WVXPRT256CA
   facility_number: '10057'

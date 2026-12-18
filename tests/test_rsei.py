@@ -254,3 +254,37 @@ def test_water_chemical_breakdown_reconciles(tmp_path: Path) -> None:
     assert ineos.top_water_chemicals[0].cas == "7664-41-7"
     assert "Ammonia" in ineos.top_water_chemicals[0].chemical
     assert ineos.top_chemicals[0].cas != "7664-41-7"
+
+
+def test_rollup_totals_unrounded_years_before_rounding() -> None:
+    """A score spread thinly across years must not floor to 0.0 (CodeRabbit on #2253).
+
+    Each year's score (0.04) rounds to 0.0 on its own, but the facility total (0.2) and the
+    per-chemical score (aggregated before rounding) are positive — the totals must agree with
+    the chemical breakdown, not with the sum of the rounded years.
+    """
+    fac = rsei.RseiFacility(facility_id="TRI1", facility_number="1", name="Thin Co", fips="39043")
+    years = range(2018, 2023)
+    score_fy = {("1", yr): [0.04, 0.03, 0.01, 0.04] for yr in years}
+    pounds_fy = {("1", yr): 0.04 for yr in years}
+    rsei._rollup(
+        {"1": fac},
+        pounds_fy,
+        {("1", "water"): 0.2},
+        {("1", "99"): 0.2},
+        {},
+        {},
+        score_fy,
+        {("1", "99"): 0.2},
+        {"99": {"name": "Zinc compounds", "cas": None, "category": None}},
+    )
+    # Per-year entries stay rounded to 0.1 ...
+    assert [y.score for y in fac.years] == [0.0] * 5
+    assert [y.pounds for y in fac.years] == [0.0] * 5
+    # ... but the totals are rounded once, from the unrounded per-year values.
+    assert fac.score == 0.2
+    assert fac.cancer_score == 0.1
+    assert fac.noncancer_score == 0.1
+    assert fac.hazard == 0.2
+    assert fac.pounds == 0.2
+    assert fac.top_chemicals[0].score == 0.2
