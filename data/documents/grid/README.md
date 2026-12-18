@@ -120,3 +120,11 @@ AE1-146. It is *not* a data-center service point and *not* the One Power
 Megawatt Hub's undocumented +300 MW. The tariff book is captured because every
 secondary account of Schedule DCT paraphrases it; only sheets 223-1..223-7 and
 the 105-1 cross reference are read.
+
+### `sandusky/` — ATSI / Ohio Edison Letter of Notification, OPSB 26-0527-EL-BLN (issue #1385)
+
+The Sandusky South Substation LoN (2026-04-27) for Aligned's NEO-01 campus, Perkins Twp, captured from
+FirstEnergy's project page because PUCO DIS gates its document viewer behind reCAPTCHA. Capture
+provenance: [`sandusky/filename-map.yaml`](sandusky/filename-map.yaml). Structured read:
+[`data/extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml`](../../extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml).
+The OPSB Staff Report and Staff data-request responses are not yet pulled.

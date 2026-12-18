@@ -2,16 +2,16 @@
   "site": "sandusky",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-18T22:22:23+00:00",
+  "generated_at": "2026-12-18T22:41:29+00:00",
   "feed_count": 31,
-  "row_total": 482,
+  "row_total": 487,
   "readiness": {
     "tier": "case",
     "domains": {
       "backdrop": "live",
       "facility": "seeded",
       "places": "live",
-      "record": "seeded",
+      "record": "live",
       "inquiry": "live"
     }
   },
@@ -29,7 +29,7 @@
       "media_type": "application/json",
       "schema": "schemas/records.schema.json",
       "kind": "collection",
-      "count": 1
+      "count": 2
     },
     {
       "name": "timeline",
@@ -101,7 +101,7 @@
       "media_type": "application/json",
       "schema": "schemas/documents.schema.json",
       "kind": "collection",
-      "count": 1
+      "count": 2
     },
     {
       "name": "exhibits",
@@ -213,7 +213,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 63
+      "count": 64
     },
     {
       "name": "geo/campus",
@@ -253,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 87
+      "count": 88
     },
     {
       "name": "corpus-nodes",
@@ -261,7 +261,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 87
+      "count": 88
     },
     {
       "name": "ask-embeddings",
