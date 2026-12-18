@@ -236,6 +236,18 @@ WABASH_HUC8S: dict[str, str] = {
     "05120101": "Upper Wabash",
 }
 
+# Little Scioto-Tygarts (subregion 0509, Middle Ohio): the single HUC-8 cataloging unit 05090103,
+# from the same WBD service (2026-12-18: name "Little Scioto-Tygarts", states=KY,OH,WV, 2,610 km²).
+# Like Ohio Brush-Whiteoak it is a corridor unit spanning BOTH banks of the Ohio, not one
+# watershed: the Little Scioto (OH) and Tygarts Creek (KY) are siblings, each reaching the Ohio on
+# its own. The network point, portsmouth (Project Dazzler, Green Twp), was located inside it by a
+# WBD point query at its footprint, and its permits name two of its HUC-12s (050901030106 and
+# 050901030107; dazzler-permits/4081890.epa.yaml). It sits UPSTREAM of the Scioto confluence, so
+# no Scioto water reaches it and the Scioto inventory says nothing about its reach.
+LITTLE_SCIOTO_TYGARTS_HUC8S: dict[str, str] = {
+    "05090103": "Little Scioto-Tygarts",
+}
+
 
 @dataclass(frozen=True)
 class Basin:
@@ -542,6 +554,28 @@ WABASH = Basin(
         "denominator applies here.",
     ),
 )
+LITTLE_SCIOTO_TYGARTS = Basin(
+    slug="little-scioto-tygarts",
+    huc8s=LITTLE_SCIOTO_TYGARTS_HUC8S,
+    watershed=(
+        "Little Scioto-Tygarts — 1 HUC-8 subbasin (05090103), subregion 0509 (Middle Ohio, "
+        "draining directly to the Ohio River above the Scioto confluence)"
+    ),
+    subject="Little Scioto-Tygarts-unit NPDES wastewater dischargers",
+    file_stem="little-scioto-tygarts-wwtp",
+    caveats=(
+        "SCOPE IS WIDER THAN ONE WATERSHED. HUC-8 05090103 is a WBD cataloging unit spanning both "
+        "banks of the Ohio River (states KY, OH, WV) — read each row's county. The Little Scioto "
+        "and Tygarts Creek are SIBLINGS, each reaching the Ohio on its own: a discharger on one is "
+        "neither upstream nor downstream of one on the other.",
+        "This unit reaches the Ohio ABOVE the Scioto confluence, so it is not part of the Scioto "
+        "basin and must never borrow a Scioto denominator.",
+        "NO GAGE IS REGISTERED FOR THIS UNIT. The Ohio River denominator (Greenup Dam, 03216600) is "
+        "scoped to ohio-brush-creek because it is conservative only for frontage BELOW the dam, and "
+        "part of this unit's frontage lies above it. A discharger here reports no_7q10 — "
+        "UNSCREENABLE, NEVER UNAFFECTED — until a gage is registered with its rationale.",
+    ),
+)
 BASINS: dict[str, Basin] = {
     b.slug: b
     for b in (
@@ -557,6 +591,7 @@ BASINS: dict[str, Basin] = {
         MAHONING,
         HOCKING,
         WABASH,
+        LITTLE_SCIOTO_TYGARTS,
     )
 }
 

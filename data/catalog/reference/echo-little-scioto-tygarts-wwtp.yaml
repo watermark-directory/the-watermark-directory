@@ -1,0 +1,46 @@
+id: echo-little-scioto-tygarts-wwtp
+title: Little Scioto-Tygarts-unit NPDES discharger inventory (EPA ECHO bulk downloads)
+scope: reference
+status: reviewed
+producer:
+  kind: connector
+  command: npdes --basin little-scioto-tygarts --bulk
+  connector_ref: watermark.hydrology.connectors.echo_bulk
+  source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip
+    (ICIS_FACILITIES, ICIS_PERMITS)
+  external_url: https://echo.epa.gov/tools/data-downloads
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: basin:little-scioto-tygarts
+storage:
+- relpath: reference/echo/little-scioto-tygarts-wwtp.all-npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: reference/echo/little-scioto-tygarts-wwtp.huc-counts.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: reference/echo/little-scioto-tygarts-wwtp.potw.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2026-12-18'
+provenance: connector
+schema_ref: watermark.hydrology.connectors.echo.Facility
+tags:
+- npdes
+- cwa
+- little-scioto-tygarts
+- ohio-river
+- wastewater
+notes: 'Inventory of selected ICIS permit records (latest version, status EFF/ADC/EXP/NON; not
+  confirmed active surface-water discharges) across HUC-8 05090103 "Little Scioto-Tygarts", deduplicated
+  by FRS Registry ID. Built from EPA''s two national bulk files because the live get_qid read timed
+  out on both attempts 2026-12-18; the bulk membership rule and its measured field agreement are in
+  the file caveats and data/reference/echo/README.md. The unit spans both banks of the Ohio (WBD
+  states=KY,OH,WV) above the Scioto confluence, so most rows hold Kentucky permits. Opened 2026-12-18
+  for the portsmouth point (#2256), located by a USGS WBD point query at the Dazzler footprint. No
+  gage is registered for the unit and the Greenup Dam Ohio River entry stays scoped to ohio-brush-creek,
+  so every row reports no_7q10 or no_receiving_water: UNSCREENABLE, NEVER UNAFFECTED. Headline counts
+  for a given pull are dated in data/reference/echo/README.md rather than restated here.'

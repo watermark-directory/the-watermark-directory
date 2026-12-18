@@ -56,6 +56,11 @@ def test_basin_registry_and_resolve() -> None:
     assert echo.resolve_basin("ohio-brush-creek") is echo.OHIO_BRUSH_CREEK
     assert list(echo.OHIO_BRUSH_CREEK_HUC8S) == ["05090201"]
     assert echo.OHIO_BRUSH_CREEK.file_stem == "ohio-brush-creek-wwtp"
+    # Little Scioto-Tygarts (#2256): the second direct-to-Ohio unit, above the Scioto confluence,
+    # where portsmouth's Dazzler footprint drains. Pinned for the same silent-0/0 reason.
+    assert echo.resolve_basin("little-scioto-tygarts") is echo.LITTLE_SCIOTO_TYGARTS
+    assert list(echo.LITTLE_SCIOTO_TYGARTS_HUC8S) == ["05090103"]
+    assert echo.LITTLE_SCIOTO_TYGARTS.file_stem == "little-scioto-tygarts-wwtp"
     # The Muskingum is all six HUC-8s of subregion 0504, enumerated from the USGS WBD service.
     # Pinned for the same reason as Ohio Brush Creek above — a typo reverts mansfield's and
     # coshocton's screen to 0/0 silently.

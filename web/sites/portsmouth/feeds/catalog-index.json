@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "dff5ac443f859d0addff4a63d630a3df9f8776f64ac5af3468643671fb947c11",
+  "catalog_version": "465810d754e9d1c54559d017fbb7e2e41cc100ba5492145d2ecbc7d49ff23c61",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -684,11 +684,11 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:portsmouth:echo-scioto-wwtp",
+      "handle": "dataset:portsmouth:echo-little-scioto-tygarts-wwtp",
       "kind": "dataset",
       "site": "portsmouth",
-      "local_id": "echo-scioto-wwtp",
-      "title": "Scioto-basin NPDES discharger inventory (EPA ECHO)",
+      "local_id": "echo-little-scioto-tygarts-wwtp",
+      "title": "Little Scioto-Tygarts-unit NPDES discharger inventory (EPA ECHO bulk downloads)",
       "feed": "catalog"
     },
     {

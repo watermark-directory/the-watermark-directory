@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "55471a858e7983cc04d6d2ec5b4cded8f5b3d61a74f8eab8a39929761682bb9b",
+  "catalog_version": "b618a689b6266ddf42bcad0195c6f461a276e1882fd5a5648808a33c883386f7",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1169,6 +1169,14 @@
       "site": "lima",
       "local_id": "echo-little-miami-wwtp",
       "title": "Little Miami-basin NPDES discharger inventory (EPA ECHO)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:echo-little-scioto-tygarts-wwtp",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "echo-little-scioto-tygarts-wwtp",
+      "title": "Little Scioto-Tygarts-unit NPDES discharger inventory (EPA ECHO bulk downloads)",
       "feed": "catalog"
     },
     {

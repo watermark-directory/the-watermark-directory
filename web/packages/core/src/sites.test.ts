@@ -303,9 +303,9 @@ describe("site build phases — the four-phase clock (#308 dictate B)", () => {
       expect(s.codename).toBeNull();
     }
   });
-  it("the full network the selector depicts — 43 sites across 12 basins", () => {
+  it("the full network the selector depicts — 43 sites across 13 basins", () => {
     expect(SITES.length).toBe(43);
-    expect(groupSites("basin").length).toBe(12);
+    expect(groupSites("basin").length).toBe(13);
   });
 });
 
@@ -356,7 +356,7 @@ describe("grouped selector — State / Basin lenses (#307/#308)", () => {
     expect(groups.find((g) => g.label === "Indiana")?.sites.map((s) => s.slug)).toEqual(["fort-wayne"]);
     expect(groups.find((g) => g.label === "Ohio")?.tag).toBe("OH");
   });
-  it("by basin: the twelve basins nested under four regions (design 'Site Selector')", () => {
+  it("by basin: the thirteen basins nested under four regions (design 'Site Selector')", () => {
     const groups = groupSites("basin");
     // Region order (maumee → the two miamis → southeastern → northeast), basins within each.
     expect(groups.map((g) => g.label)).toEqual([
@@ -369,6 +369,7 @@ describe("grouped selector — State / Basin lenses (#307/#308)", () => {
       "Muskingum",
       "Hocking",
       "Ohio Brush Creek",
+      "Little Scioto–Tygarts",
       "Sandusky",
       "Cuyahoga",
       "Mahoning",

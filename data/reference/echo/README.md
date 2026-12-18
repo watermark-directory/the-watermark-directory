@@ -32,7 +32,9 @@ Akron and Shalersville — `04110002`), the **Mahoning** (`--basin mahoning`, Lo
 Youngstown — `05030103`, crossing into Pennsylvania), and the **Hocking** (`--basin hocking`,
 Lancaster and Athens — `05030204`). The **Upper Wabash** (`--basin wabash --bulk`, Fort
 Recovery — `05120101`, mostly in Indiana) is the one basin built from EPA's **bulk downloads**
-rather than the live service; see its section for why and for what that changes.
+rather than the live service; see its section for why and for what that changes. So is
+**Little Scioto–Tygarts** (`--basin little-scioto-tygarts --bulk`, Portsmouth / Project Dazzler
+— `05090103`, both banks of the Ohio above the Scioto confluence; #2256).
 
 **Every basin a registered site sits on now has a committed inventory, and two guards in
 `tests/test_shared_registries.py` keep it that way.** Until they were added, three basins
@@ -713,6 +715,44 @@ applies here.
 **Nothing.** No Wabash gage is registered, so every row reports `no_7q10` or
 `no_receiving_water`: unscreenable, not unaffected.
 
+## Little Scioto–Tygarts unit (`little-scioto-tygarts-wwtp.*`, #2256)
+
+The Portsmouth point (Project Dazzler, Green Twp), regrouped off `scioto` on 2026-12-18. Its
+footprint drains straight to the Ohio **above** the Scioto confluence, so the Scioto inventory
+never described its reach. One HUC-8, a corridor unit spanning both banks of the Ohio (WBD
+`states=KY,OH,WV`, 2,610 km²):
+
+| HUC-8 | subbasin |
+| --- | --- |
+| 05090103 | Little Scioto-Tygarts |
+
+**Built from the bulk downloads.** The live `get_qid` read timed out on both attempts on
+2026-12-18, so `watermark npdes --basin little-scioto-tygarts --bulk` read the cached archives
+from the Wabash build (published 2026-12-13, retrieved 2026-12-16). Everything the Upper Wabash
+section says about bulk membership and field agreement applies here unchanged.
+
+**2026-12-16 build** (files published 2026-12-13): 187 rows → **174 facilities** after FRS
+dedup (124 Kentucky permits, 50 Ohio), **30 POTW** (14 KY, 16 OH; 7 without a design flow).
+Three POTWs carry no `receiving_water`: Portsmouth Lawson Run WWTP (OH0027197), Ironton WWTP
+(OH0025852) and French Landing, LLC (OH0125059). Wheelersburg WWTP SD No 2 (OH0050016, 1.2 MGD)
+names Pine Creek. Raceland's general permit (KYG200027) carries a `design_flow_mgd` of 999.0 and
+receiving water `VARIOUS`, which is a placeholder, not a plant size.
+
+**The screen reads 0 of 30, and that is the honest result.** No gage is registered for this
+unit. The nine POTWs naming the `OHIO RIVER` do not match the Greenup Dam entry, which is
+scoped `basins: [ohio-brush-creek]` because its conservatism holds only for frontage **below**
+the dam (82.8604 W). This unit's frontage runs across the dam: six of those nine sit east of
+it, upstream (Ashland, South Point, Coal Grove, Worthington, and the two Greenup County plants),
+and so does the Portsmouth campus (82.8392 W). Three sit downstream (Sciotoville, New Boston,
+South Shore). The `basins:` scope is per basin, not per facility, so serving Greenup to this
+unit would overstate dilution for the six upstream plants. 27 rows report `no_7q10` and 3
+`no_receiving_water`: unscreenable, never unaffected, until an at-reach gage is registered with
+its rationale.
+
+Files: `little-scioto-tygarts-wwtp.all-npdes.yaml`, `little-scioto-tygarts-wwtp.potw.yaml`,
+`little-scioto-tygarts-wwtp.huc-counts.yaml`. There is no curated receiving-water overlay for
+this unit.
+
 ## Known gaps & caveats (read before using)
 
 1. **No CWNS ID.** The ECHO CWA facility service has *no* CWNS column, so the
@@ -834,6 +874,18 @@ Regenerate: `watermark npdes --basin little-miami`
 | `reference/echo/little-miami-wwtp.all-npdes.yaml` | application/x-yaml | no |
 | `reference/echo/little-miami-wwtp.huc-counts.yaml` | application/x-yaml | no |
 | `reference/echo/little-miami-wwtp.potw.yaml` | application/x-yaml | no |
+
+### `echo-little-scioto-tygarts-wwtp` — Little Scioto-Tygarts-unit NPDES discharger inventory (EPA ECHO bulk downloads)
+
+Source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS) · License: U.S. Government work (public domain) · Access: public · Site scope: basin:little-scioto-tygarts · Refresh: quarterly (ttl 180d), last 2026-12-18
+
+Regenerate: `watermark npdes --basin little-scioto-tygarts --bulk`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/echo/little-scioto-tygarts-wwtp.all-npdes.yaml` | application/x-yaml | no |
+| `reference/echo/little-scioto-tygarts-wwtp.huc-counts.yaml` | application/x-yaml | no |
+| `reference/echo/little-scioto-tygarts-wwtp.potw.yaml` | application/x-yaml | no |
 
 ### `echo-mahoning-wwtp` — Mahoning-basin NPDES discharger inventory (EPA ECHO)
 

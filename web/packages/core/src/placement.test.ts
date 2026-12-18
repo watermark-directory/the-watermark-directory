@@ -56,6 +56,7 @@ describe("the two orderings both derive from the one array (#1863)", () => {
       "Mahoning",
       "Hocking",
       "Ohio Brush Creek",
+      "Little Scioto–Tygarts",
       "Wabash",
     ]);
   });
@@ -72,6 +73,7 @@ describe("the two orderings both derive from the one array (#1863)", () => {
       "Muskingum",
       "Hocking",
       "Ohio Brush Creek",
+      "Little Scioto–Tygarts",
       "Sandusky",
       "Cuyahoga",
       "Mahoning",

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T11:12:13.465621+00:00'
+reconciled_at: '2026-12-18T12:06:22.141938+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -361,8 +361,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 6d38888189e30ac558a9675a5264f6408ebb79340da006b387f8ffc824672235
-    size_bytes: 695332
+    sha256: 20276a0feefcabcaee6181290a71011e09e05dcd63a58e9c9a85fa99469f70a5
+    size_bytes: 695447
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -540,8 +540,8 @@ entries:
         stale: false
       portsmouth:
         exists: true
-        sha256: 0bee33c1aa65dbeadfe1b4805fb1dcfa6e9c35e91021fd33a4657f3fbfa4b237
-        size_bytes: 13961
+        sha256: b9e480cc87ef71a73787124101e38c821bdb787327c1f1eb8f88c8880ce79c7f
+        size_bytes: 14076
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -830,8 +830,8 @@ entries:
     site_scope: site:piketon
   data-centers-portsmouth:
     exists: true
-    sha256: 0bee33c1aa65dbeadfe1b4805fb1dcfa6e9c35e91021fd33a4657f3fbfa4b237
-    size_bytes: 13961
+    sha256: b9e480cc87ef71a73787124101e38c821bdb787327c1f1eb8f88c8880ce79c7f
+    size_bytes: 14076
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1048,6 +1048,16 @@ entries:
     asof: null
     stale: false
     site_scope: basin:little-miami
+  echo-little-scioto-tygarts-wwtp:
+    exists: true
+    sha256: 4f7ae359cab27cd45c51ce70f18bb41a02ebd5859a6ec564e2055f3d0dfa3b4e
+    size_bytes: 122123
+    lfs_materialized: true
+    file_count: 3
+    missing: []
+    asof: null
+    stale: false
+    site_scope: basin:little-scioto-tygarts
   echo-mahoning-wwtp:
     exists: true
     sha256: 15ae5fb07b74a36ac4395f2e9e884598ff9b9ed11347bdff5b5bf12f2420345f

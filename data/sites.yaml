@@ -479,12 +479,13 @@ sites:
   - slug: portsmouth
     place: "Portsmouth · Green Twp"
     basin_label: "Ohio River · Scioto County"
-    # Groups with the Scioto by COUNTY only. The footprint's own drainage is HUC8 05090103
-    # (Little Scioto-Tygarts, Middle Ohio 0509) [verified, dazzler-permits/4081890.epa.yaml]:
-    # direct to the Ohio mainstem UPSTREAM of Portsmouth and the Scioto confluence, so no Scioto
-    # water reaches it. Not `ohio-brush-creek` either — that is a separate direct-to-Ohio drainage
-    # below Portsmouth (#1117). A direct-Ohio basin slug of its own is [open].
-    basin_major: "scioto"
+    # Its OWN basin, not the Scioto's (#2256): the footprint drains to HUC8 05090103 (Little
+    # Scioto-Tygarts, Middle Ohio 0509) [verified, dazzler-permits/4081890.epa.yaml; USGS WBD point
+    # query 2026-12-18], direct to the Ohio mainstem UPSTREAM of Portsmouth and the Scioto
+    # confluence, so no Scioto water reaches it. Not `ohio-brush-creek` either — that is a
+    # separate direct-to-Ohio unit below Portsmouth (#1117). It still nests in the southeast
+    # region with the Scioto (placement.ts), the Portage-in-Maumee precedent.
+    basin_major: "little-scioto-tygarts"
     # [open] the Green Township / Franklin Furnace footprint (Project Dazzler) drains to the Ohio
     # River mainstem above Portsmouth; the receiving water for any discharge is undisclosed —
     # kept null per the field guide (tracking-only) until the record/water domain is active
@@ -495,7 +496,7 @@ sites:
     mono: "PSM"
     status: "tracking"
     selectable: false
-    issue: "484"  # tracked under the Scioto-basin expansion umbrella epic; a dedicated Portsmouth sub-epic (cf. #485/#486/#1063) is follow-up
+    issue: "2256"  # readiness epic; under the Scioto-basin expansion umbrella #484
     map_lat: 38.6067
     map_lon: -82.8392
     map_zoom: 12

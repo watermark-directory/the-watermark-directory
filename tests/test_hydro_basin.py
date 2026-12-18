@@ -223,6 +223,22 @@ def test_west_union_screens_the_ohio_brush_creek_inventory() -> None:
     assert "WEST UNION WWTP" not in {ch.discharger for ch in screen.checks}
 
 
+def test_portsmouth_screens_its_own_unit_and_borrows_no_ohio_river_denominator() -> None:
+    # #2256: portsmouth drains to HUC-8 05090103 above the Scioto confluence, not to the Scioto.
+    # Its unit's frontage runs ACROSS the Greenup Dam gage, so the dam's 7Q10 (scoped to
+    # ohio-brush-creek, whose frontage lies wholly below it) would overstate dilution for the
+    # plants upstream of it. The honest screen is 0 of 30 until an at-reach gage is registered;
+    # pinned so a widened `basins:` scope, or a slug typo reverting to an empty 0/0, fails here.
+    portsmouth = Settings(data_dir=REPO_ROOT / "data", site="portsmouth")
+    screen = basin.check_basin_assimilative(settings=portsmouth)
+    c = screen.coverage
+    assert c.total == 30  # the committed little-scioto-tygarts POTW inventory
+    assert c.screened == len(screen.checks) == 0
+    assert c.no_7q10 == 27
+    assert c.no_receiving_water == 3
+    assert basin._norm("ohio river") not in basin.load_derived_low_flows(settings=portsmouth)
+
+
 def test_ohio_river_denominator_is_scoped_to_its_own_basin(data_settings: Settings) -> None:
     # The Greenup Dam gage is conservative only for the HUC-8 whose river frontage lies below
     # it. "OHIO RIVER" is a receiving water in every Ohio tributary basin's inventory, at
