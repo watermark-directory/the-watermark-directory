@@ -2,20 +2,26 @@
   "site": "sandusky",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-18T21:43:03+00:00",
-  "feed_count": 29,
-  "row_total": 478,
+  "generated_at": "2026-12-18T21:56:20+00:00",
+  "feed_count": 30,
+  "row_total": 479,
   "readiness": {
     "tier": "backdrop",
     "domains": {
       "backdrop": "live",
-      "facility": "absent",
+      "facility": "seeded",
       "places": "absent",
       "record": "seeded",
-      "inquiry": "seeded"
+      "inquiry": "live"
     }
   },
-  "facility": null,
+  "facility": {
+    "status": "confirmed",
+    "count": 1,
+    "primary_name": "Aligned NEO-01 (Perkins Township)",
+    "primary_operator": "Aligned Data Centers (NEO) Propco, LLC",
+    "primary_end_use": null
+  },
   "feeds": [
     {
       "name": "records",
@@ -143,6 +149,14 @@
       "media_type": "application/json",
       "schema": "schemas/energy-burden.schema.json",
       "kind": "object",
+      "count": 1
+    },
+    {
+      "name": "facility",
+      "path": "feeds/facility.json",
+      "media_type": "application/json",
+      "schema": "schemas/facility.schema.json",
+      "kind": "collection",
       "count": 1
     },
     {
