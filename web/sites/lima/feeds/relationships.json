@@ -202,7 +202,7 @@
   {
     "src": "BISTROZZI",
     "rel": "operates",
-    "dst": "BOSC",
+    "dst": "npdes:2DP00130",
     "date": "",
     "ref": "",
     "source": "oepa/lima/edoc-4116201.npdes.yaml",
@@ -210,7 +210,7 @@
     "relation_basis": null
   },
   {
-    "src": "BOSC",
+    "src": "npdes:2DP00130",
     "rel": "discharges_to",
     "dst": "AMERICAN BATH WASTEWATER TREATMENT PLANT",
     "date": "",
