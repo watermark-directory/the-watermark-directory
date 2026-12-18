@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "afa3db5443fda260037a8529f08def67812b93af7fcdff730a96b422161128d7",
+  "catalog_version": "c7fb3a4d4366ac3c180bddd8a3dad8610ba1b8abb3eabdf7191059bc7dd2a4d4",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1044,11 +1044,11 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:sandusky:sandusky-record",
+      "handle": "dataset:sandusky:sandusky-grid",
       "kind": "dataset",
       "site": "sandusky",
-      "local_id": "sandusky-record",
-      "title": "Sandusky · Perkins Twp — the governance record (Res. 2023-184 development agreement, Res. 2023-214 TIF, Res. 2025-37 TIRC continuation)",
+      "local_id": "sandusky-grid",
+      "title": "Sandusky — Grid Posture (OPSB 26-0527-EL-BLN Sandusky South Substation Letter of Notification)",
       "feed": "catalog"
     },
     {
@@ -1156,35 +1156,19 @@
       "feed": "entities"
     },
     {
+      "handle": "record:sandusky:grid/sandusky/sandusky-south-substation-26-0527.project.yaml",
+      "kind": "record",
+      "site": "sandusky",
+      "local_id": "grid/sandusky/sandusky-south-substation-26-0527.project.yaml",
+      "title": "ATSI / Ohio Edison Letter of Notification for the Sandusky South Substation (OPSB 26-0527-EL-BLN), the direct-connection facilities for Aligned Data Centers NEO PropCo LLC, Perkins Twp, Erie County",
+      "feed": "records"
+    },
+    {
       "handle": "record:sandusky:oepa/sandusky/2PF00001.npdes.yaml",
       "kind": "record",
       "site": "sandusky",
       "local_id": "oepa/sandusky/2PF00001.npdes.yaml",
       "title": "City of Sandusky Water Pollution Control wastewater treatment works",
-      "feed": "records"
-    },
-    {
-      "handle": "record:sandusky:sandusky/perkins-township/2023-11-14-aligned-development-agreement.resolution.yaml",
-      "kind": "record",
-      "site": "sandusky",
-      "local_id": "sandusky/perkins-township/2023-11-14-aligned-development-agreement.resolution.yaml",
-      "title": "Perkins Township Trustees Resolution 2023-184 — Development Agreement – Aligned Data Centers, 2023-11-14",
-      "feed": "records"
-    },
-    {
-      "handle": "record:sandusky:sandusky/perkins-township/2023-12-19-aligned-tif.resolution.yaml",
-      "kind": "record",
-      "site": "sandusky",
-      "local_id": "sandusky/perkins-township/2023-12-19-aligned-tif.resolution.yaml",
-      "title": "Perkins Township Trustees Resolution 2023-214 — Approve a Tax Increment Finance Agreement with Aligned Data Centers, 2023-12-19",
-      "feed": "records"
-    },
-    {
-      "handle": "record:sandusky:sandusky/perkins-township/2025-03-25-aligned-tirc-continuation.resolution.yaml",
-      "kind": "record",
-      "site": "sandusky",
-      "local_id": "sandusky/perkins-township/2025-03-25-aligned-tirc-continuation.resolution.yaml",
-      "title": "Perkins Township Trustees Resolution 2025-37 — Accept the Township's Tax Incentive Review Council (TIRC) recommendation to continue the TIF agreement with Aligned Data Center, 2025-03-25",
       "feed": "records"
     }
   ]

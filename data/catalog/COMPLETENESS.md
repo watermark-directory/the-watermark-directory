@@ -4,11 +4,11 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-18T22:38:37.044170+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-18T22:32:19.712914+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **259** catalogued datasets — **224** reviewed.
+- **259** catalogued datasets — **223** reviewed.
 - **250** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
@@ -35,7 +35,7 @@ Snapshot reconciled: **2026-12-18T22:38:37.044170+00:00**. Regenerate with `wate
 | extracted | fort-wayne | 2 | 2 | 0 | 0 |
 | extracted | fremont | 1 | 1 | 0 | 0 |
 | extracted | greenville | 1 | 1 | 0 | 0 |
-| extracted | grid | 6 | 6 | 0 | 0 |
+| extracted | grid | 7 | 7 | 0 | 0 |
 | extracted | hamilton-middletown | 1 | 1 | 0 | 0 |
 | extracted | history | 1 | 1 | 0 | 0 |
 | extracted | idem | 1 | 1 | 0 | 0 |
@@ -58,7 +58,7 @@ Snapshot reconciled: **2026-12-18T22:38:37.044170+00:00**. Regenerate with `wate
 | extracted | portsmouth | 1 | 1 | 0 | 0 |
 | extracted | recorder | 2 | 2 | 0 | 0 |
 | extracted | regulatory | 2 | 2 | 0 | 0 |
-| extracted | sandusky | 2 | 2 | 0 | 0 |
+| extracted | sandusky | 1 | 1 | 0 | 0 |
 | extracted | shalersville | 1 | 1 | 0 | 0 |
 | extracted | shawnee-township | 1 | 1 | 0 | 0 |
 | extracted | sidney | 5 | 5 | 0 | 0 |

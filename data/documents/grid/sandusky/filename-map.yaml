@@ -1,0 +1,58 @@
+# Capture / alias manifest — the Sandusky South Substation Letter of Notification, OPSB 26-0527-EL-BLN,
+# issue #1385 (epic #1283, readiness(sandusky)). First document in the `grid/sandusky/` collection.
+#
+# Raw bytes are never edited. PUCO's DIS refuses automated retrieval (curl: "Request Rejected"), and
+# its document viewer (ViewImage.aspx) is gated by a reCAPTCHA Enterprise token, so the docket's own
+# copies were NOT fetched. The applicant publishes the same filing on its project page, which is the
+# route that opened it (same lesson as grid/van-wert/): a browser User-Agent plus the project page as
+# Referer. The `content_verified` date is read from the file's own cover page, not the URL or headers.
+meta:
+  subject: >-
+    Ohio Power Siting Board Case No. 26-0527-EL-BLN — American Transmission Systems, Incorporated
+    (with Ohio Edison), Sandusky South Substation and 138 kV Transmission Line Connections Project,
+    Letter of Notification under OAC 4906-6-05
+  collection: grid/sandusky/
+  captured_by: issue #1385 (epic #1283, readiness(sandusky))
+  generated_at: '2026-12-18'
+  policy: non-destructive — as-served bytes, as-served filename.
+  identifiers:
+    opsb_case: 26-0527-EL-BLN
+    pjm_supplemental_project: s3660.2
+    atsi_need_number: ATSI-2024-056
+    applicant: American Transmission Systems, Incorporated (ATSI) and Ohio Edison Company
+    customer: Aligned Data Centers NEO PropCo LLC
+    project_page: https://www.firstenergycorp.com/about/transmission_projects/ohio/sandusky-south-substations-and-138-kv-transmission-line-connections.html
+
+documents:
+- filename: Sandusky-South-SS-and-138kV-Loops-LON-26-0527.pdf
+  as_received_name: Sandusky-South-SS-and-138kV-Loops-LON-26-0527.pdf
+  canonical_name: >-
+    Letter of Notification, Sandusky South Substation and 138 kV Transmission Line Connections
+    Project, OPSB Case No. 26-0527-EL-BLN, dated April 27, 2026 (the cover's own spelling is
+    "LETTER OF NOTIFICAION"). 134 PDF pages: 9 narrative pages, exhibits 1-3 (maps/layout),
+    Exhibit 4 (PJM TEAC slides), SHPO/ODNR correspondence, and TRC's wetland delineation.
+  issuer: American Transmission Systems, Incorporated (a FirstEnergy company)
+  source_url: https://www.firstenergycorp.com/content/dam/corporate/transmission/Ohio/Sandusky-South-SS-and-138kV-Loops-LON-26-0527.pdf
+  sha256: 9b4b4bb8015f5e1c12c305595ed88b862222d9a813010738c86509c2c33c9bf9
+  bytes: 27669026
+  content_type: application/pdf
+  pages: 134
+  fetched_at: '2026-12-18'
+  server_last_modified: 'Thu, 30 Apr 2026 01:26:12 GMT'   # header only; NOT the filing date
+  content_verified: '2026-04-27'   # cover page: "April 27, 2026"; DIS lists the filing 04/27/2026
+  evidence: native_text
+  status: downloaded
+  note: >-
+    Applicant-hosted copy. DIS lists the LoN as two parts (Part I 104 pp., Part II 41 pp. = 145 pp.);
+    this file is 134 pp., so it is not proven byte- or page-identical to the docketed filing. Treat
+    it as the applicant's own publication of the LoN, and compare against DIS Parts I/II when those
+    are hand-downloaded.
+
+not_pulled:
+- what: OPSB Staff Report of Investigation, filed 2026-07-17 (9 pp.) and its service notice (1 p.)
+  source: https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=26-0527-EL-BLN
+  why: DIS document viewer is reCAPTCHA-gated; no automated route. Needs a hand download.
+- what: Applicant's responses to Staff data requests (2026-06-22, 19 pp.; 2026-07-06, Parts I-III, 32+56+3 pp.)
+  why: same. These are where a load figure, generation, or schedule question would be answered.
+- what: Proof of Publication (2026-05-07) and Construction Start Notification (2026-08-03)
+  why: same.

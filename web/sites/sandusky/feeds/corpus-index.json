@@ -39,7 +39,7 @@
     "label": "Sandusky · Perkins Twp",
     "scope": "site",
     "links_out": 3,
-    "links_in": 12,
+    "links_in": 10,
     "lines": 14,
     "updated": null
   },
@@ -902,6 +902,17 @@
     "updated": null
   },
   {
+    "id": "record/grid-sandusky-sandusky-south-substation-26-0527",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Sandusky South Substation and 138 kV Transmission Line Connections — OPSB 26-0527-EL-BLN.",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": "2026-12-18"
+  },
+  {
     "id": "record/oepa-sandusky-2pf00001-npdes",
     "node_class": "record",
     "kind": "record",
@@ -932,39 +943,6 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-12-18"
-  },
-  {
-    "id": "record/sandusky-perkins-township-2023-11-14-aligned-dev",
-    "node_class": "record",
-    "kind": "record",
-    "label": "Perkins Township Trustees, 2023-11-14 — Resolution 2023-184, \"Development Agreement – Aligned",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": "2026-12-18"
-  },
-  {
-    "id": "record/sandusky-perkins-township-2023-12-19-aligned-tif",
-    "node_class": "record",
-    "kind": "record",
-    "label": "Perkins Township Trustees, 2023-12-19 — Resolution 2023-214, \"Approve a Tax Increment Finance",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": "2026-12-18"
-  },
-  {
-    "id": "record/sandusky-perkins-township-2025-03-25-aligned-tir",
-    "node_class": "record",
-    "kind": "record",
-    "label": "Perkins Township Trustees, 2025-03-25 — Resolution 2025-37, accepting the Tax Incentive Review",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
     "updated": "2026-12-18"
   },
   {

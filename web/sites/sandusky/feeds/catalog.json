@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "bd92fac7c5078cd7bd346088b89e4fb84d6eab7b3f8d788b10010ca05c8e16e0",
-      "size_bytes": 13877,
+      "sha256": "4055a62ccae5657ab682aff981351ff666aef6f846a4ebd736f4fef19b3596f6",
+      "size_bytes": 13863,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "bd92fac7c5078cd7bd346088b89e4fb84d6eab7b3f8d788b10010ca05c8e16e0",
-      "size_bytes": 13877,
+      "sha256": "4055a62ccae5657ab682aff981351ff666aef6f846a4ebd736f4fef19b3596f6",
+      "size_bytes": 13863,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -633,66 +633,51 @@
     }
   },
   {
-    "id": "sandusky-record",
-    "title": "Sandusky · Perkins Twp — the governance record (Res. 2023-184 development agreement, Res. 2023-214 TIF, Res. 2025-37 TIRC continuation)",
+    "id": "sandusky-grid",
+    "title": "Sandusky — Grid Posture (OPSB 26-0527-EL-BLN Sandusky South Substation Letter of Notification)",
     "scope": "extracted",
-    "collection": "sandusky",
-    "status": "reviewed",
+    "collection": "grid",
+    "status": "needs-review",
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "Five primary documents from two public bodies, each read from its own born-digital text layer. TOWNSHIP: four Perkins Township Board of Trustees minutes fetched from the township's WordPress uploads on 2026-12-18 — 2023-11-14 (Res. 2023-184, the development agreement with Aligned Data Centers (NEO) Propco, LLC at 2509 Hayes Avenue, and Res. 2023-188, the Ice Miller fees), 2023-12-19 (Res. 2023-214, the TIF agreement, with staff's statement of its terms), 2025-03-25 (Res. 2025-37, the TIRC continuation, and the township's written public-forum answers on power, water and zoning), and 2026-05-26 (public forum only; filed, not extracted, because no act of the board concerns the project). Each sha256 matched the pin recorded in data/extracted/sandusky/data-centers.md on 2026-12-17. COUNTY: the Erie County commissioners' journal of 2025-10-01 (a Homestead Exemption information session at which the board took no action on the project), from the county's Commission Meeting Minutes page; filed, not extracted, for the same reason. Bytes are vaulted under data/documents/sandusky/ {perkins-township,commissioners}/ with sha256s in each directory's filename-map.yaml.",
+    "source": "FirstEnergy's applicant-hosted copy of the Letter of Notification filed 2026-04-27 in OPSB Case No. 26-0527-EL-BLN (ATSI and Ohio Edison; 134 PDF pages, sha256 9b4b4bb8...c9bf9), fetched 2026-12-18 from the project page on firstenergycorp.com, and the PUCO DIS case record for the same case read in a browser the same day (docket index only; DIS puts each filing behind a reCAPTCHA).",
     "external_url": null,
-    "license": "Public record (Ohio township trustees' minutes; county commissioners' journal)",
+    "license": "Public record (state siting docket)",
     "access_tier": "public",
     "site_scope": "site:sandusky",
-    "cadence": "quarterly",
+    "cadence": "on-demand",
     "ttl_days": null,
     "last_refreshed": null,
     "tags": [
-      "record",
-      "local-legislation",
-      "development-agreement",
-      "tax-increment-financing",
-      "tax-incentive-review-council",
-      "township-trustees",
-      "county-commissioners",
-      "minutes",
-      "resolution",
+      "grid",
+      "opsb",
+      "transmission",
+      "pjm",
+      "data-center",
+      "aligned",
       "sandusky",
-      "erie-county",
-      "perkins-township",
-      "aligned-data-centers"
+      "erie-county"
     ],
     "storage": [
       {
-        "relpath": "extracted/sandusky/perkins-township/2023-11-14-aligned-development-agreement.resolution.yaml",
-        "media_type": "application/x-yaml",
-        "lfs": false
-      },
-      {
-        "relpath": "extracted/sandusky/perkins-township/2023-12-19-aligned-tif.resolution.yaml",
-        "media_type": "application/x-yaml",
-        "lfs": false
-      },
-      {
-        "relpath": "extracted/sandusky/perkins-township/2025-03-25-aligned-tirc-continuation.resolution.yaml",
+        "relpath": "extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "662dc41a6c80ca7631204fa95f2b130cb5068689d2b8d918f11548e693a17cfc",
-      "size_bytes": 19029,
+      "sha256": "25f2cd28074db7cdcea62bbb572b59014b036f4919cb332039ad4fc817900103",
+      "size_bytes": 7577,
       "lfs_materialized": true,
-      "file_count": 3,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
     "observed_network": null,
     "citation": {
-      "source": "Five primary documents from two public bodies, each read from its own born-digital text layer. TOWNSHIP: four Perkins Township Board of Trustees minutes fetched from the township's WordPress uploads on 2026-12-18 — 2023-11-14 (Res. 2023-184, the development agreement with Aligned Data Centers (NEO) Propco, LLC at 2509 Hayes Avenue, and Res. 2023-188, the Ice Miller fees), 2023-12-19 (Res. 2023-214, the TIF agreement, with staff's statement of its terms), 2025-03-25 (Res. 2025-37, the TIRC continuation, and the township's written public-forum answers on power, water and zoning), and 2026-05-26 (public forum only; filed, not extracted, because no act of the board concerns the project). Each sha256 matched the pin recorded in data/extracted/sandusky/data-centers.md on 2026-12-17. COUNTY: the Erie County commissioners' journal of 2025-10-01 (a Homestead Exemption information session at which the board took no action on the project), from the county's Commission Meeting Minutes page; filed, not extracted, for the same reason. Bytes are vaulted under data/documents/sandusky/ {perkins-township,commissioners}/ with sha256s in each directory's filename-map.yaml.",
+      "source": "FirstEnergy's applicant-hosted copy of the Letter of Notification filed 2026-04-27 in OPSB Case No. 26-0527-EL-BLN (ATSI and Ohio Edison; 134 PDF pages, sha256 9b4b4bb8...c9bf9), fetched 2026-12-18 from the project page on firstenergycorp.com, and the PUCO DIS case record for the same case read in a browser the same day (docket index only; DIS puts each filing behind a reCAPTCHA).",
       "source_kind": "reference",
       "page": null,
       "pages": null,
@@ -1411,8 +1396,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "0f460289626f5fbb5a5d30a427e8f70ea55e4710fbb72a9fa512b5d316ea7136",
-      "size_bytes": 3736,
+      "sha256": "37bbb3991fc859e389454043e92be5289afc4bf06d8153439447c4e4b1a6dea9",
+      "size_bytes": 3752,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
