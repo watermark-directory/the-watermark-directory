@@ -201,6 +201,14 @@ notes: >-
   Right-county guard for a re-pull: at least nine other states have an Adams County and several
   publish similar layers; this org (eFMIGXUWac5mgGdc) is confirmed Ohio's by its EPSG:3735 (Ohio
   South) spatial reference and by the Virginia Military Survey layer it publishes alongside.
+  Sandusky (#1375): the ONE parcel standing in ALIGNED DATA CENTERS NEO PROPCO LLC's name, the
+  Aligned NEO-01 campus at 2509 Hayes Ave, Perkins Twp (the former KBI/GM bearing plant),
+  32-01325.000, 128.6567 ac deeded / 129.647 ac planar, from the Erie County GIS auditor CAMA via
+  the new erie_gis field-map (WMAS/Parcels layer 0 on the county's arcgisdev ArcGIS Server, the
+  only instance serving it on 2026-12-18). It REPLACED the OGRIP statewide substitute, whose Erie
+  slice is owner-redacted and CurrentTo 2023-06-29, before the transfer: Sidney's situation again.
+  The layer's last-sale fields still describe a 2008 conveyance, so the KBI -> Aligned instrument
+  is [open] and a Recorder pull.
   Distinct from the Periplus frozen import
   (reference/periplus/bosc-parcels.geojson, catalogued under the periplus entry), which covers the
   Lima corridor parcels only.

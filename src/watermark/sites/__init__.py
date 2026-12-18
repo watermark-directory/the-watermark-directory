@@ -48,6 +48,9 @@ from watermark.sites._gis_schemas import (
     CLINTON_PARCEL_SCHEMA as CLINTON_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
+    ERIE_PARCEL_SCHEMA as ERIE_PARCEL_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
     FINDLAY_ZONING_SCHEMA as FINDLAY_ZONING_SCHEMA,
 )
 from watermark.sites._gis_schemas import (

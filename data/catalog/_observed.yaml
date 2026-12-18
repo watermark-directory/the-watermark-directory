@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T22:22:10.239820+00:00'
+reconciled_at: '2026-12-18T22:32:19.712914+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -178,10 +178,10 @@ entries:
     site_scope: lima-legacy
   bosc-site-footprint:
     exists: true
-    sha256: e900952f258ca21c74fe774dc2b6e626f21b484c351a72833a91471851ddd23e
-    size_bytes: 132141
+    sha256: 44e813de189d7d2f2e977c974b3867d4fe2d4ea70bfc36e430b9ef0c0168e197
+    size_bytes: 138421
     lfs_materialized: true
-    file_count: 9
+    file_count: 10
     missing: []
     asof: null
     stale: false
@@ -215,6 +215,14 @@ entries:
         exists: true
         sha256: 3210c03222a276ccd9429f824ccea1129632da9bc42505c4ffd57d6d6696e1f3
         size_bytes: 17960
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      sandusky:
+        exists: true
+        sha256: 72fe01c66b984b0fc0ee5be11b9547d372ee2520982024ba33cc4272f01cce1c
+        size_bytes: 6280
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3727,10 +3735,10 @@ entries:
     site_scope: site:ottawa
   parcel-assemblage:
     exists: true
-    sha256: 782aae8b21921fce4403ab5df9971adbc53b14e64c4e0c9658f7161bdfd4dce2
-    size_bytes: 531148
+    sha256: 13d12930512d4396d34848ded3a610d6c23d9b7bdf4c6c69ab193a834819bf55
+    size_bytes: 539888
     lfs_materialized: true
-    file_count: 11
+    file_count: 12
     missing: []
     asof: null
     stale: false
@@ -3772,6 +3780,14 @@ entries:
         exists: true
         sha256: 59eb992d0bca9c46765eb369b175e2978716c409ecb2d6de977309f936883816
         size_bytes: 14657
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      sandusky:
+        exists: true
+        sha256: 50dee6fc6d1c0a7169b5746edec789074523942932f9943f5a66991af2ce174f
+        size_bytes: 8740
         lfs_materialized: true
         file_count: 1
         asof: null
