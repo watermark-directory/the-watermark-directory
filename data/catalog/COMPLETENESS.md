@@ -142,7 +142,7 @@ Snapshot reconciled: **2026-12-18T21:42:34.378369+00:00**. Regenerate with `wate
 | ottawa | 65 | 55 | 10 |
 | piketon | 64 | 52 | 12 |
 | portsmouth | 64 | 52 | 12 |
-| sandusky | 63 | 51 | 12 |
+| sandusky | 63 | 53 | 10 |
 | shalersville | 62 | 50 | 12 |
 | sidney | 70 | 63 | 7 |
 | springfield | 61 | 50 | 11 |
