@@ -26,6 +26,7 @@ import yaml
 
 from watermark.logging import get_logger
 from watermark.site.feeds import DocumentCollectionItem, DocumentItem
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -67,7 +68,7 @@ def load_document_versions(path: Path) -> DocumentVersions:
         log.info("site.docversions.no_store", path=str(path))
         return DocumentVersions(clusters=())
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        raw = safe_load(path.read_text(encoding="utf-8")) or {}
     except yaml.YAMLError as exc:
         log.warning("site.docversions.bad_yaml", path=str(path), error=str(exc).splitlines()[0])
         return DocumentVersions(clusters=())

@@ -37,7 +37,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Literal
 
-import yaml
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 
 from watermark.config import Settings, get_settings
@@ -45,6 +44,7 @@ from watermark.provenance import Confidence as Confidence
 from watermark.provenance import SourceKind as SourceKind
 from watermark.provenance import source_is_verified
 from watermark.sites import SITES
+from watermark.yamlio import safe_load
 
 # Signal strength of a site's nexus under a hypothesis (orthogonal to `tag`: `signal` is
 # how loud the nexus is, `tag` is whether the facts in the cell are documented or inferred).
@@ -294,7 +294,7 @@ def load_assessments(*, settings: Settings | None = None) -> list[HypothesisAsse
         return []
     cells: list[HypothesisAssessment] = []
     for path in sorted(root.rglob("*.yaml")):
-        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        data = safe_load(path.read_text(encoding="utf-8")) or {}
         cells.append(HypothesisAssessment.model_validate(data))
     return cells
 

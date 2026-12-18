@@ -62,6 +62,7 @@ from watermark.documents.office import (
     xlsx_text,
 )
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -298,7 +299,7 @@ def load_manifest(documents_dir: Path, source_root: str | PurePosixPath) -> Side
     path = manifest_path(documents_dir, source_root)
     if not path.is_file():
         return None
-    return SidecarManifest.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return SidecarManifest.model_validate(safe_load(path.read_text(encoding="utf-8")))
 
 
 # --- conversion -----------------------------------------------------------------------------------

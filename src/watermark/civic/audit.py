@@ -27,6 +27,7 @@ from watermark.civic.layout import meetings_dir
 from watermark.civic.models import Subdivision
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -177,7 +178,7 @@ def audit_body(
     )
     if not index_path.exists():
         return None
-    data = yaml.safe_load(index_path.read_text(encoding="utf-8")) or {}
+    data = safe_load(index_path.read_text(encoding="utf-8")) or {}
     actual = sorted(
         {
             str(d.get("date_verified") or d.get("date_listing"))

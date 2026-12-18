@@ -14,12 +14,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import yaml
-
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 from watermark.poi.model import POIFrontmatter, POIProfile
 from watermark.sites import site_scoped_path
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -47,7 +46,7 @@ def split_frontmatter(text: str) -> tuple[str, str]:
 def parse_poi(path: Path) -> POIProfile:
     """Parse and validate one ``<slug>.md`` POI profile."""
     header, body = split_frontmatter(path.read_text(encoding="utf-8"))
-    data = yaml.safe_load(header) or {}
+    data = safe_load(header) or {}
     front = POIFrontmatter.model_validate(data)
     slug = front.slug or path.stem
     return POIProfile(path=path, slug=slug, front=front, body=body)

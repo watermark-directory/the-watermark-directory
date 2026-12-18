@@ -29,6 +29,17 @@ mise run export   # run watermark export → data/site/bundle/
 mise run dev -- … # run the watermark CLI
 ```
 
+`watermark export --check --all` and `--committed --all` sweep every committed bundle
+in parallel — one process per site, `--jobs/-j` to change it (`0` = one per core capped
+at 8, the default; `1` = serial, which is the one to use under a profiler). Results print
+in slug order either way.
+
+**Read YAML through `watermark.yamlio.safe_load`, never `yaml.safe_load`.** It is the
+same safe loader backed by libyaml, about 8× faster, and parsing was 46 s of a 50 s Lima
+export before the switch. Ruff's `TID251` enforces it in `src/`; `tests/test_dev_loop_speed.py`
+guards it, along with the rule that importing `watermark.cli` must not load torch (import
+a heavy dependency inside the function that needs it, or every command pays for it).
+
 ### Frontend (Astro)
 
 ```bash

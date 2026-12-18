@@ -29,13 +29,13 @@ from typing import Any, Literal
 from urllib.parse import parse_qs, unquote, urlparse
 
 import httpx
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.civic._http import BROWSER_HEADERS
 from watermark.config import Settings, get_settings
 from watermark.connectors import serper_search
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -161,7 +161,7 @@ def _echo_reference_ids(basin: str, county: str, settings: Settings) -> list[str
         log.info("oepa.echo.reference_missing", path=str(ref_path))
         return []
     try:
-        data = yaml.safe_load(ref_path.read_text(encoding="utf-8")) or {}
+        data = safe_load(ref_path.read_text(encoding="utf-8")) or {}
     except Exception as exc:
         log.warning("oepa.echo.reference_read_error", path=str(ref_path), error=str(exc))
         return []

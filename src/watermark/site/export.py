@@ -33,10 +33,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
+from watermark.yamlio import safe_load
+
 if TYPE_CHECKING:
     from watermark.site.corpus_mirror import Mirror
 
-import yaml
 from pydantic import BaseModel
 
 from watermark.air.aermod.ambient import ambient_flags
@@ -80,7 +81,7 @@ from watermark.hypotheses import HYPOTHESES, Hypothesis, HypothesisAssessment, l
 from watermark.logging import get_logger
 from watermark.network import build_basin_network
 from watermark.people import load_people
-from watermark.pipeline.corpus import load_corpus
+from watermark.pipeline.corpus import Corpus, load_corpus
 from watermark.pipeline.entities import build_entity_graph
 from watermark.pipeline.timeline import build_timeline
 from watermark.poi import load_pois
@@ -364,7 +365,7 @@ def _load_scenarios(settings: Settings) -> list[ScenarioResult]:
     out: list[ScenarioResult] = []
     for path in sorted(sdir.glob("*.scenario.yaml")):
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = safe_load(path.read_text(encoding="utf-8"))
             out.append(ScenarioResult.model_validate(data))
         except Exception as exc:  # a malformed scenario must not kill the whole export
             log.warning("bundle.scenario.bad", path=str(path), error=str(exc).splitlines()[0])
@@ -381,7 +382,7 @@ def _load_air_scenarios(settings: Settings) -> list[AirScenarioResult]:
     out: list[AirScenarioResult] = []
     for path in sorted(settings.scenarios_dir.glob(f"{settings.site}.air-*.scenario.yaml")):
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = safe_load(path.read_text(encoding="utf-8"))
             out.append(AirScenarioResult.model_validate(data))
         except Exception as exc:  # a malformed scenario must not kill the whole export
             log.warning("bundle.air_scenario.bad", path=str(path), error=str(exc).splitlines()[0])
@@ -681,8 +682,12 @@ def _thermal_screen(settings: Settings) -> ThermalDischargeInventory | None:
     return inv
 
 
-def _collect_feeds(settings: Settings) -> list[_Feed]:
-    """Load the corpus once and assemble every feed."""
+def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
+    """Load the corpus once and assemble every feed.
+
+    Returns the loaded corpus beside the feeds so the mirror projection can reuse it rather
+    than parse the extracted tree a second time.
+    """
     feeds: list[_Feed] = []
 
     # Cross-document layer — load the corpus once, reuse for records/timeline/graph. The active
@@ -1069,7 +1074,7 @@ def _collect_feeds(settings: Settings) -> list[_Feed]:
     if dewatering_geo is not None:
         feeds.append(_geo_feed(dewatering_geo))
 
-    return feeds
+    return feeds, corpus
 
 
 def _collection_rows(feed: _Feed) -> list[dict[str, Any]]:
@@ -1267,7 +1272,7 @@ def export_bundle(
     schemas_dir.mkdir(parents=True, exist_ok=True)
     feeds_dir.mkdir(parents=True, exist_ok=True)
 
-    feeds = _collect_feeds(settings)
+    feeds, corpus = _collect_feeds(settings)
     # The normalized facts feed (#1587) — a projection over the just-assembled provenanced feeds,
     # so it is built before the catalog index (which then indexes `facts` as a dataset too) and
     # after `_collect_feeds`. Skipped (None) for a site with no projectable facts.
@@ -1297,7 +1302,7 @@ def export_bundle(
     # feeds. The mirror is built once here and shared by both projectors: the browsable node map
     # (`corpus-index`) and its searchable retrieval peer (`corpus-nodes`, the "ask this concept"
     # substrate). Always emitted (the mirror is never empty), so the schema set stays stable.
-    corpus_mirror = build_mirror(settings)
+    corpus_mirror = build_mirror(settings, corpus=corpus)
     feeds.append(_corpus_index_feed(corpus_mirror, settings))
     feeds.append(_corpus_nodes_feed(corpus_mirror))
 
