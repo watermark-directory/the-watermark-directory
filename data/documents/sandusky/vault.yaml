@@ -1,0 +1,39 @@
+meta:
+  collection: documents/sandusky
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2026-12-18T21:56:26+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 5
+    bytes: 959774
+    distinct_addresses: 5
+artifacts:
+- rel: documents/sandusky/commissioners/October 123_ADA.pdf
+  sha256: 6187d96ba03dc425657325febe0e2e59474ef427c5f23225176a2139e2804b28
+  bytes: 160321
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/sandusky/perkins-township/11-14-23-Regular-Session-Meeting-1.pdf
+  sha256: c2f2704138d9b90541252d67d722032c108452e38ec992c342b54eb472bffbdb
+  bytes: 163747
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/sandusky/perkins-township/12-19-23-Regular-Session-Meeting.pdf
+  sha256: 3cc7de17ed5c657142acba67b8eb333d999644d17bdc703a1d5c5798beb42dfa
+  bytes: 232890
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/sandusky/perkins-township/March-25-2025-Regular-Session-Minutes.pdf
+  sha256: 787b8008032ce28a27f8f44b0afd1c82c1e016d98c76685f750f72c38743a870
+  bytes: 236598
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/sandusky/perkins-township/Trustees-Meeting-Minutes-May-26-2026.pdf
+  sha256: 43fb94963c300898ff4844b72f38d4ac48547491355adef20896112952f50459
+  bytes: 166218
+  media_type: application/pdf
+  redistributable: true

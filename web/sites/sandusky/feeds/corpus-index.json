@@ -39,7 +39,7 @@
     "label": "Sandusky · Perkins Twp",
     "scope": "site",
     "links_out": 3,
-    "links_in": 10,
+    "links_in": 13,
     "lines": 14,
     "updated": null
   },
@@ -943,6 +943,39 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "record/sandusky-perkins-township-2023-11-14-aligned-dev",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Perkins Township Trustees, 2023-11-14 — Resolution 2023-184, \"Development Agreement – Aligned",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "record/sandusky-perkins-township-2023-12-19-aligned-tif",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Perkins Township Trustees, 2023-12-19 — Resolution 2023-214, \"Approve a Tax Increment Finance",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "record/sandusky-perkins-township-2025-03-25-aligned-tir",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Perkins Township Trustees, 2025-03-25 — Resolution 2025-37, accepting the Tax Incentive Review",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
     "updated": "2026-12-18"
   },
   {

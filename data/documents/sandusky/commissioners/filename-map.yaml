@@ -1,0 +1,32 @@
+meta:
+  subject: >-
+    Erie County (Ohio) Board of Commissioners journal entries that bear on the Aligned Data Centers
+    NEO-01 campus in Perkins Township.
+  site_relation: Erie County is the county of the Sandusky · Perkins Twp site (`sandusky`, #1283).
+  note: >-
+    Per chain-of-custody rules every file keeps its as-received name, the basename of the URL path
+    the county serves it under, including its space and its "123" suffix. The county's own link
+    text for this file reads "October 1, 2025 Commission Meeting Minutes"; the "123" in the name is
+    not a date. The bytes are held in the vault, not in git; see ../vault.yaml.
+  retrieved: '2026-12-18'
+  source: >-
+    Erie County Commissioners, "Commission Meeting Minutes",
+    https://www.eriecounty.oh.gov/CommissionMeetingMinutes1.aspx (HTTP 200, 2026-12-18).
+  content_verified: >-
+    The meeting date is read from the journal's own header ("WEDNESDAY, OCTOBER 1, 2025"), not the
+    filename or the link text. Born-digital (Acrobat PDFMaker for Word), 13 pages, full text layer.
+documents:
+- filename: October 123_ADA.pdf
+  canonical: 2025-10-01-erie-county-commissioners-regular-session.pdf
+  meeting_date: '2025-10-01'
+  source_url: https://www.eriecounty.oh.gov/Downloads/October%20123_ADA.pdf?v=-24
+  sha256: 6187d96ba03dc425657325febe0e2e59474ef427c5f23225176a2139e2804b28
+  bytes: 160321
+  pages: 13
+  fetched_at: '2026-12-18'
+  cites: >-
+    An information session on expanding the Homestead Exemption. The data center appears only in
+    discussion (printed page 3): the Auditor said Perkins Schools "have not yet seen the financial
+    impact of the Data Center", and a Perkins school board member said he voted on "the TIF Data
+    Center". The board took no action concerning the project that day. Res. #25-292, an agreement
+    with the Perkins Township Trustees, concerns EMS for the county jail, not the data center.

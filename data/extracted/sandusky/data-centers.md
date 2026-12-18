@@ -4,9 +4,13 @@ Discover-and-pin register for the Sandusky watershed point (Sandusky Bay → Lak
 of 2026-12-17** (#1283; first opened 2026-11-02). Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
-`[open]` = not found in any public source yet. **Nothing here is in the BOSC corpus yet**; this
-records the public record and the primary instruments to *pull*. Nothing here is fabricated; every
-figure is cited or marked `[open]`.
+`[open]` = not found in any public source yet. The Perkins Township minutes and the county's
+2025-10-01 journal are **in the BOSC corpus** (#1382): filed under `data/documents/sandusky/`. Three
+of the township's acts on the project (Res. 2023-184, 2023-214 and 2025-37) are extracted to
+`data/extracted/sandusky/perkins-township/`; the 2026-05-26 minutes and the county journal record
+statements, not acts, and are filed and cited but not extracted. Everything else here records the
+public record and the primary instruments still to *pull*. Nothing here is fabricated; every figure
+is cited or marked `[open]`.
 
 **The finding has moved from press to local instruments.** On 2026-11-02 no primary instrument had
 been read. As of 2026-12-17 the record holds:
@@ -38,8 +42,12 @@ source found.** It is withdrawn to `[open]` (§3).
 - **Aligned Data Centers (NEO) Propco, LLC** is the party named in the township's development
   agreement, at **2509 Hayes Avenue** `[verified]` (Perkins Twp trustees, 2023-11-14, Res.
   2023-184). The minutes record that "the KBI property has transferred to a new owner." The
-  FirstEnergy's OPSB Letter of Notification names the customer "Aligned Data Centers NEO PropCo LLC" and its parcel 32-01325.000 `[verified]`.
-- The deed and owner of record at the Erie County Auditor are `[open]`.
+  FirstEnergy's OPSB Letter of Notification names the customer "Aligned Data Centers NEO PropCo
+  LLC" and its parcel 32-01325.000 `[verified]`.
+- **Owner of record:** ALIGNED DATA CENTERS NEO PROPCO LLC holds parcel 32-01325.000
+  `[verified]` (Erie County auditor CAMA, tax year 2025; `bosc-site-footprint.yaml`, #1375). The
+  conveyance from KBI is not on that layer, whose last-sale fields still read 2008, so the deed is
+  `[open]`.
 - **Ownership of Aligned:** AIP, MGX and BlackRock's GIP reportedly closed their ~$40B purchase of
   Aligned from Macquarie funds on about **2026-07-20/21** `[reference]` (company press release and
   DCD, seen in search results only). This changes the parent, not the Propco.
@@ -58,9 +66,14 @@ source found.** It is withdrawn to `[open]` (§3).
 
 ## 2 — Local and state incentives
 
-- **Development agreement:** Res. 2023-184, adopted 2-0 on 2023-11-14 `[verified]`. Aligned pays the
-  township's outside counsel (Ice Miller) fees under it `[verified]` (same minutes). The executed
-  agreement is not in hand `[open]`.
+- **Development agreement:** Res. 2023-184, adopted 2-0 on 2023-11-14 `[verified]`. The same
+  night the trustees approved a $12,537 payment to the township's outside counsel, Ice Miller (Res.
+  2023-188) `[verified]`; that it was disbursed is `[open]`. The administrator said Aligned "will
+  be paying for these fees" under the agreement `[verified]` as his statement; whether it has paid
+  is `[open]` (same minutes). The township's
+  2025-03-25 summary says it also provides "annual payments to the Township, Perkins Schools and
+  EHOVE" `[verified]` as the township's statement; amounts are `[open]`. The executed agreement is
+  not in hand `[open]`.
 - **TIF:** Res. 2023-214, "Approve a Tax Increment Finance Agreement with Aligned Data Centers",
   adopted 3-0 on 2023-12-19 `[verified]`. The administrator described it as a **70-30** agreement
   (the prior one was 80-20) with **no bonds** issued `[verified]`. Taxes on the new development are
@@ -74,7 +87,13 @@ source found.** It is withdrawn to `[open]` (§3).
 - **State:** the Ohio Tax Credit Authority approved a **75%, 15-year Data Center Tax Exemption** for
   Aligned Data Centers (NEO) Propco, LLC, with 18 jobs and $1.6M new annual payroll `[verified]`
   (Governor's TCA release, 2023-09-25).
-- The county session of 2025-10-01 cited in #1283 has not been read `[open]`.
+- **Erie County commissioners, 2025-10-01** (read in #1382): an information session on expanding
+  the Homestead Exemption. The board took **no action** on the project. In discussion, Erie County
+  Auditor Rick Jeffrey "clarified that Perkins Schools have not yet seen the financial impact of the
+  Data Center, but it is anticipated in the future", and a Perkins school board member said he voted
+  on "the TIF Data Center" `[verified]` as statements made at the meeting (journal, printed p3).
+- The Erie County Auditor's county TIF listing (tax years 2023 and 2024) does not carry this project
+  `[verified]` as an absence from that list; consistent with a township TIF, not a county one.
 
 ## 3 — Generation and transmission
 
@@ -151,11 +170,22 @@ source found.** It is withdrawn to `[open]` (§3).
 2. Ohio EPA VAP file for 2509 Hayes Ave (the reported interim RAP; submission date `[open]`).
 3. Ohio EPA air permits for the site, or a documented absence (eDocument by facility address).
 4. The executed Perkins Twp development agreement and TIF agreement (Res. 2023-184 / 2023-214).
-5. Erie County Auditor deed for the KBI parcel(s); Erie County water service agreement.
-6. Erie County commissioners, 2025-10-01 session.
+5. Erie County Recorder deed for the KBI parcel(s); Erie County water service agreement.
+6. Ohio SOS filings for Aligned Data Centers (NEO) Propco, LLC — hand pull from
+   businesssearch.ohiosos.gov, shelved under `sos/sandusky/` (#1953).
 
 ## Sources
 
+- **In the corpus (#1382):** the four Perkins minutes below are filed under
+  `data/documents/sandusky/perkins-township/` (sha256 matched the pins on 2026-12-18); Res.
+  2023-184, 2023-214 and 2025-37 are extracted to `data/extracted/sandusky/perkins-township/`.
+- Erie County commissioners, 2025-10-01 (Homestead Exemption session; no action on the project),
+  filed as `data/documents/sandusky/commissioners/October 123_ADA.pdf`:
+  <https://www.eriecounty.oh.gov/Downloads/October%20123_ADA.pdf> `[verified]` (sha256
+  `6187d96ba03dc425657325febe0e2e59474ef427c5f23225176a2139e2804b28`, read 2026-12-18)
+- Erie County Auditor, county TIF listing (2024 pay 2025):
+  <https://auditor.eriecounty.oh.gov/media/Publications/Real%20Estate/Abatements%20and%20TIFs/2024Pay2025/Erie%20County%20Tax%20Incentive%20Financing.pdf>
+  `[verified]` (read 2026-12-18; not filed)
 - Perkins Twp trustees, 2023-11-14 (Res. 2023-184):
   <https://www.perkinstownship.com/wp-content/uploads/2023/12/11-14-23-Regular-Session-Meeting-1.pdf>
   `[verified]` (sha256 `c2f2704138d9b90541252d67d722032c108452e38ec992c342b54eb472bffbdb`, read 2026-12-17)
