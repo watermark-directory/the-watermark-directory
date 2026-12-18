@@ -1,5 +1,150 @@
 [
   {
+    "rel": "recorder/youngstown/201300029057.deed.yaml",
+    "group": "deeds",
+    "title": "Limited Warranty Deed",
+    "confidence": "high",
+    "warnings": [
+      "dpi is inferred: the viewer serves 2560x4200-pixel pages, which is a 8.5x14 in sheet at 300 dpi. The viewer does not state it.",
+      "The execution day is handwritten in the grantor block and the notary block (page 2). Both read as 2, so the date is recorded as ~2013-10-02.",
+      "Consideration is stated only as \"valuable consideration paid\". The conveyance fee ($415.00) and permissive tax ($1,245.00) stamped on page 1 are consistent with the $415,000 sale the Auditor records for 2013-10-04, but the deed itself states no price.",
+      "The deed names lots, not Auditor parcel numbers, so parcel_ids is empty. Lot-to-parcel matches are recorded in `lot_to_auditor_parcel`."
+    ],
+    "fields": {
+      "instrument_type": "Limited Warranty Deed",
+      "instrument_no": "201300029057",
+      "recording_date": "2013-10-04",
+      "grantors": [
+        "Parker-Hannifin Corporation"
+      ],
+      "grantees": [
+        "Middlefield Industrial Complex, Inc."
+      ],
+      "consideration": null,
+      "parcel_ids": [],
+      "county": "Mahoning",
+      "legal_description": "Ten parcels in the City of Youngstown (Exhibit A). Parcel No. 1: City Lot 62366 in the Replat of City Lot No. 14943 in the Replat of Parker Hannifin Plat No. 1 (Plat Vol. 108, p. 22), 1.0219 ac on Hubbard Road. Parcel No. 2: part of Outlot 1309 in Great Lot 42, 0.484 ac on Hubbard Road. Parcels 3-9: City Lots 34662 (Florist Ave, 0.13 ac), 14933 (Tod Lane, 0.07 ac), 27685 (Logan Ave, 0.23 ac), 14931 (Logan Ave, 0.22 ac), 14925 (Logan Ave, 123.25 ft frontage, 0.59 ac), 14932 (Logan Ave, 0.18 ac) and 14934 (Logan Ave, 0.28 ac). Parcel No. 10: City Lot 14942 in Parker Hannifin Plat No. 1 (Plat Vol. 101, p. 7), metes and bounds from the easterly line of Logan Avenue, 9.8079 ac.",
+      "property_addresses": [
+        "38 Hubbard Road, Youngstown, OH (Lot 62366)",
+        "40 Hubbard Road, Youngstown, OH (Lot 42)",
+        "26 Florist Street, Youngstown, OH (Lot 34662)",
+        "15 Tod Lane, Youngstown, OH (Lot 14933)",
+        "Logan, Youngstown, OH (Lot 27685)",
+        "Logan, Youngstown, OH (Lot 14931)",
+        "1775 Logan, Youngstown, OH (Lot 14925)",
+        "Logan, Youngstown, OH (Lot 14932)",
+        "Logan, Youngstown, OH (Lot 14934)",
+        "1775 Logan Avenue, Youngstown, OH (Lot 14942)"
+      ],
+      "grantee_tax_mailing_address": "1052 Mahoning Avenue, Warren, Ohio 44483",
+      "grantor_signer": "John Dedinsky, VP Supply Chain, Parker-Hannifin Corporation",
+      "executed": "~2013-10-02",
+      "prepared_by": "Kenneth Cannata, 6035 Parkland Blvd., Cleveland, Ohio 44124-4141",
+      "recording": "Filed for record 10-04-2013 at 04:12 pm, OR Book 6053, pages 2428-2433, Noralynn Palermo, Recorder; recording fee 80.00",
+      "conveyance_stamp": "Conveyance fee $415.00, receipt 3530, permissive tax $1,245.00, dated 10-04-13; stamped \"ESCROW\" and approved by the Tax Map Dept.",
+      "lot_to_auditor_parcel": [
+        {
+          "lot": "14942",
+          "parcel": "53-011-0-628.00-0",
+          "basis": "The Auditor's legal text for 628.00 reads LOT14942 ... RPLTPARKER-HANNIFINPL1 and gives 9.808 ac. This deed's Parcel No. 10 is Lot 14942 in Parker Hannifin Plat No. 1, 9.8079 ac, addressed 1775 Logan Avenue."
+        },
+        {
+          "lot": "14925",
+          "parcel": "53-011-0-293.00-0",
+          "basis": "The Auditor's legal text for 293.00 reads LOT14925,123X205,LOGAN and gives 0.59 ac. This deed's Parcel No. 7 is Lot 14925, 123.25 ft on Logan Avenue, 205.12 ft on its southerly line, 0.59 ac, addressed 1775 Logan."
+        }
+      ],
+      "note": "Grantor: Parker-Hannifin Corporation, an Ohio corporation of Cuyahoga County. Grantee: Middlefield Industrial Complex, Inc., an Ohio corporation. Subject to current-year taxes and easements and restrictions of record. Recorded the same day as Middlefield's mortgage to Parker Hannifin (201300029058), a lease from Middlefield to Parker Hannifin (201300029059) and an assignment of lease to Middlefield (201300029060), per the Recorder's index. Those three instruments were not pulled. Read by eye from the Recorder's page images: each page's four tiles were stitched in memory and read page by page, with no OCR text layer and no vision-model call. The images are the Recorder's free \"UNOFFICIAL COPY\" prints, not certified copies."
+    },
+    "approximate_paths": [
+      "executed"
+    ],
+    "citation": {
+      "source": "recorder/youngstown/201300029057.deed.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "recorder/youngstown/201300029057/p1_00.png",
+    "source_doc_render_class": "image",
+    "source_doc_published": false
+  },
+  {
+    "rel": "recorder/youngstown/201600026642.deed.yaml",
+    "group": "deeds",
+    "title": "Limited Warranty Deed",
+    "confidence": "high",
+    "warnings": [
+      "dpi is inferred: the viewer serves 2560x4200-pixel pages, which is a 8.5x14 in sheet at 300 dpi. The viewer does not state it.",
+      "The day of the bankruptcy sale order is written \"August 1?, 2016\" with the second digit partly overwritten, and is not read further here.",
+      "The stated consideration is $10.00 and other good and valuable consideration, a nominal recital. The conveyance fee ($623.20) and permissive tax ($1,869.60) on page 1 are consistent with the $623,200 sale the Auditor records for 2016-12-02, but the deed states no price.",
+      "The deed names a lot, not an Auditor parcel number, so parcel_ids is empty. The lot-to-parcel match is recorded in `lot_to_auditor_parcel`."
+    ],
+    "fields": {
+      "instrument_type": "Limited Warranty Deed",
+      "instrument_no": "201600026642",
+      "recording_date": "2016-12-02",
+      "grantors": [
+        "Steel Forming, Inc."
+      ],
+      "grantees": [
+        "Star Manufacturing, LLC"
+      ],
+      "consideration": 10,
+      "parcel_ids": [],
+      "county": "Mahoning",
+      "legal_description": "All of Lot 14943 in the Replat of Parker-Hannifin Plat No. 1, recorded in Plat Volume 108, Page 22 of Mahoning County Records, City of Youngstown (Exhibit A). Prior instrument: Limited Warranty Deed recorded August 24, 2001 in Book 5142, Page 1197.",
+      "grantor_address": "13 West 54th Street, 4th Floor, New York, New York 10019",
+      "grantee_tax_mailing_address": "50 Tice Boulevard, Suite 340, Woodcliff Lakes, New Jersey 07677",
+      "grantor_signer": "Bob Messaros, President/CEO, Steel Forming, Inc.",
+      "executed": "2016-11-21",
+      "authority": "Sale approved by an order of the United States Bankruptcy Court for the District of Delaware dated August 2016, In re: Constellation Enterprises LLC, et al. (including the Grantor), Chapter 11, Case No. 16-11213 (CSS).",
+      "prepared_by": "Akin Gump Strauss Hauer & Feld LLP, 1700 Pacific Avenue, Suite 4100, Dallas, Texas 75201-4624",
+      "recording": "Filed for record 12-02-2016 at 09:55 am, OR Book 6206, pages 1350-1356, Noralynn Palermo, Recorder; recording fee 88.00",
+      "conveyance_stamp": "Conveyance fee $623.20, receipt 4143, permissive tax $1,869.60, dated 12-2-16",
+      "permitted_exceptions": "Exhibit B lists 29: 2016 taxes; the Parker-Hannifin Plat No. 1 plat and replats (Plat Vol. 100 p. 225, Vol. 101 p. 7, Vol. 108 p. 22); restrictions, rights-of-way and easements from 1923 to 1994 (General Fireproofing, New York Central Railroad, Commercial Shearing & Stamping, Ohio Edison, City of Youngstown channel easements); and 2001 and 2005 utility, access, sewer and reciprocal easement agreements between Parker-Hannifin and Steel Forming (ORV 5142 pp. 1200-1250, ORV 5509 pp. 348 and 358).",
+      "lot_to_auditor_parcel": [
+        {
+          "lot": "14943",
+          "parcel": "53-011-0-629.00-0",
+          "basis": "The Auditor's legal text for 629.00 reads LOT14943 ... RPLTOFPARKERHAMIL, owner Star Manufacturing LLC, sold 2016-12-02. This deed conveys all of Lot 14943 in the Replat of Parker-Hannifin Plat No. 1 to Star Manufacturing, LLC, recorded 2016-12-02."
+        }
+      ],
+      "note": "Grantor: Steel Forming, Inc., a Delaware corporation. Grantee: Star Manufacturing, LLC, a Delaware limited liability company. Effective 21 November 2016 and acknowledged that day in Mahoning County. Read by eye from the Recorder's page images: each page's four tiles were stitched in memory and read page by page, with no OCR text layer and no vision-model call. The images are the Recorder's free \"UNOFFICIAL COPY\" prints, not certified copies."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "recorder/youngstown/201600026642.deed.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "recorder/youngstown/201600026642/p1_00.png",
+    "source_doc_render_class": "image",
+    "source_doc_published": false
+  },
+  {
     "rel": "sos/youngstown/202212300322.sos.yaml",
     "group": "permits-sos",
     "title": "GLORIOUS STAR, LLC",
