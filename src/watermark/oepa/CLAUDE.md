@@ -19,7 +19,14 @@ facility name against `PortalDoc.entity`, read `PortalDoc.permit_id`, hand it to
 
 ## Portal mechanics that cost real time to learn
 
-`edocpub.epa.ohio.gov` is ASP.NET WebForms — no auth, no rate limit observed — but **five**
+⚠️ **The portal moved (observed 2026-12-18) to `h14221.hylandcloudgov.com`.** The old host,
+`edocpub.epa.ohio.gov`, now answers every path with a 200 "eDocument Search Has Moved" page —
+a sixth silent failure, since a search against it parses zero rows. `portal.PORTAL_HOST` names
+the live host, and `_live_search` raises `PortalUnavailableError` on any home page without a
+search form rather than reporting an empty result. Committed `source_url`s keep the old host:
+that is where the bytes came from.
+
+The portal is ASP.NET WebForms — no auth, no rate limit observed — but **five**
 of its behaviours fail *silently*, returning a 200 with plausible-looking content. Four are
 search-form mechanics and are listed here; the fifth answers a **document** request with an
 empty 200 and lives under "Two fetch routes" below. That fifth one is the worst of the family:

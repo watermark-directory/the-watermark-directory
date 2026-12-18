@@ -41,12 +41,12 @@
   {
     "id": "AIR-PTI",
     "origin": "lead",
-    "question": "The Ohio EPA air permit-to-install for emergency generators — a verified negative, re-check",
-    "detail": "The highest-value target on this board, because the draft-for-public-comment is the earliest signal that carries generator count and ratings, and because an air PTI is one of only two routes by which this campus's megawatts could reach the public record. Verified negative as of 2026-07-31: Ohio EPA's eDocument portal returns zero AIR PERMIT documents for Shelby County under \"SIDNEY DATA\", \"CMH\" or \"AMAZON\", and EPA FRS shows the site with NPDES as its only program system. `[verified]`. That zero is trustworthy because the same query shape returns 19 Amazon air-permit documents statewide, including the Licking County \"AMAZON DATA SERVICES – CMH050\" draft, public notice and permit — a positive control, so this is a clean dated no and not a broken search. Jurisdiction for the air program here is Ohio EPA NWDO, NOT RAPCA (which covers Clark, Darke, Greene, Miami, Montgomery and Preble); surface water for the same county is SWDO. The `SiteFacility` genset fields stay unset until this lands.",
-    "source": "data/extracted/sidney/regulatory-watch.yaml (instruments, air PTI) · data/extracted/sidney/data-centers.md \"Regulatory record\"",
+    "question": "The air permit's draft is out — 190 emergency generators; the final, and whether its ratings survive, is the open part",
+    "detail": "Answered in part on 2026-12-18. Ohio EPA issued DRAFT Permit-to-Install P0141118 for \"CMH232 Campus\" on 2026-11-09 (eDoc 4330768): 184 emergency generators at 2.75 MW, four at 1.60 MW, one at 400 kW and one at 250 kW, burning ULSD or HVO, as a synthetic minor under PSD and a Title V major source. `[verified]` The public hearing was 2026-12-15 and comments closed 2026-12-18. The 2026-07-31 verified negative was right on its date; the application arrived 2026-08-03. Still open: the FINAL permit, and whether the per-engine ratings survive into it (at Lima the draft's rating was redacted as CBI in the issued permit). The draft states the BACKUP fleet, about 513 MW of nameplate by arithmetic `[inference]`, not the campus load; the MW stays `[open]`. The draft also states the facility NOx cap twice, as 164.0 and 165.0 tons per year. Jurisdiction for the air program here is Ohio EPA NWDO, NOT RAPCA; surface water is SWDO.",
+    "source": "data/extracted/oepa/sidney/4330768.epa.yaml · data/extracted/sidney/regulatory-watch.yaml (pass_2026_12_18)",
     "kind": "question",
     "status": "unanswered",
-    "issue": 1383,
+    "issue": 1998,
     "hypothesis": null,
     "hypothesis_label": null,
     "signal": null

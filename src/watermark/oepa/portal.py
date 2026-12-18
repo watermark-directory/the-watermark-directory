@@ -1,6 +1,6 @@
 """Ohio EPA eDocument portal — county x program document sweep.
 
-The portal at ``edocpub.epa.ohio.gov`` is the only route that serves Ohio's **state**
+The portal at ``h14221.hylandcloudgov.com`` (formerly ``edocpub.epa.ohio.gov``) is the only route that serves Ohio's **state**
 permit numbers (``1PD00011``).  ECHO knows a facility by its *federal* NPDES id
 (``OH0021806``) and by name, but the DAM permit URL
 (:func:`watermark.oepa.fetch.dam_url`) is keyed by the state number — so without this
@@ -54,8 +54,17 @@ from watermark.logging import get_logger
 
 log = get_logger(__name__)
 
-PORTAL_URL = "https://edocpub.epa.ohio.gov/publicportal/edochome.aspx"
-VIEW_DOCUMENT_URL = "https://edocpub.epa.ohio.gov/publicportal/ViewDocument.aspx?docid={docid}"
+# The portal MOVED to a Hyland-hosted cloud address (observed 2026-12-18). The old host,
+# ``edocpub.epa.ohio.gov``, now answers every path -- the home page and ``ViewDocument`` alike --
+# with HTTP 200 and a static "eDocument Search Has Moved" HTML page, so a search against it parses
+# zero rows and a fetch is refused as ``not_a_document``.  Neither is a negative about the record.
+# Docids, form fields and the paging mechanics are unchanged on the new host (control docid
+# 3940058 serves the same 241,518 bytes). Committed ``source_url``s keep the host they were
+# fetched from: that is provenance, not a link to repair.
+PORTAL_HOST = "https://h14221.hylandcloudgov.com"
+LEGACY_PORTAL_HOST = "https://edocpub.epa.ohio.gov"
+PORTAL_URL = f"{PORTAL_HOST}/publicportal/edochome.aspx"
+VIEW_DOCUMENT_URL = PORTAL_HOST + "/publicportal/ViewDocument.aspx?docid={docid}"
 
 # Permits are slow-moving; a week-long cache keeps a repeat sweep off the network.
 _PORTAL_CACHE_TTL_HOURS = 168
@@ -169,6 +178,32 @@ def _hidden_fields(page: str) -> dict[str, str]:
         m = re.search(rf'name="{name}"[^>]*value="([^"]*)"', page)
         if m:
             fields[name] = _html.unescape(m.group(1))
+    return fields
+
+
+class PortalUnavailableError(RuntimeError):
+    """The portal answered, but not with its search form -- so no query was asked.
+
+    Raised instead of returning zero rows, because zero rows is a *finding* (the record holds no
+    such document) and this is not one. Two observed causes: the host moved and the old address
+    serves a static notice (2026-12-18), and an F5 bot-defence or ASP.NET error page.
+    """
+
+
+def _require_search_form(page: str) -> dict[str, str]:
+    """The home page's postback tokens, or :class:`PortalUnavailableError` if it has none."""
+    fields = _hidden_fields(page)
+    if "__VIEWSTATE" not in fields:
+        moved = "has moved" in page.lower()
+        raise PortalUnavailableError(
+            "the eDocument portal home page carries no search form"
+            + (
+                " -- it is a 'portal moved' notice; update PORTAL_HOST"
+                if moved
+                else " (an error, bot-defence or landing page)"
+            )
+            + ". Nothing was searched: this is NOT a zero-row result."
+        )
     return fields
 
 
@@ -330,7 +365,7 @@ def _live_search(
         home = client.get(PORTAL_URL)
         home.raise_for_status()
         form = _search_form(
-            _hidden_fields(home.text),
+            _require_search_form(home.text),
             county=county,
             program=program,
             entity=entity,

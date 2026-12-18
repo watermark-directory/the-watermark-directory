@@ -51,6 +51,12 @@ storage:
 - relpath: extracted/oepa/sidney/DSW401262560W.iwp-application.epa.yaml
   media_type: application/x-yaml
   lfs: false
+# The DRAFT air PTI on P0141118 (eDoc 4330768, 2026-11-09) — the emission-unit inventory 4214600
+# above said only the draft would carry: 190 emergency generators with per-unit ratings. A draft,
+# so its figures are the draft's; it still states no IT load.
+- relpath: extracted/oepa/sidney/4330768.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
 refresh:
   cadence: static
 provenance: document

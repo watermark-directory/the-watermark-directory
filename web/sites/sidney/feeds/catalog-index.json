@@ -1,6 +1,6 @@
 {
   "site": "sidney",
-  "catalog_version": "03b0ca0211d921f3c8a72249d412ba71d8e74fc8fa2dab96d2767a2b8f9abd8f",
+  "catalog_version": "33b45c69f52487a987b8138ac00930ee0550726ad9d9fdba8919b63f6b379c77",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1304,7 +1304,7 @@
       "kind": "lead",
       "site": "sidney",
       "local_id": "AIR-PTI",
-      "title": "The Ohio EPA air permit-to-install for emergency generators — a verified negative, re-check",
+      "title": "The air permit's draft is out — 190 emergency generators; the final, and whether its ratings survive, is the open part",
       "feed": "leads"
     },
     {
@@ -1528,6 +1528,14 @@
       "kind": "record",
       "site": "sidney",
       "local_id": "oepa/sidney/4214600.epa.yaml",
+      "title": "CMH232 Campus",
+      "feed": "records"
+    },
+    {
+      "handle": "record:sidney:oepa/sidney/4330768.epa.yaml",
+      "kind": "record",
+      "site": "sidney",
+      "local_id": "oepa/sidney/4330768.epa.yaml",
       "title": "CMH232 Campus",
       "feed": "records"
     },

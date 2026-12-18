@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-10-28T21:11:39+00:00'
+  generated_at: '2026-12-18T20:00:55+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 296
-    bytes: 1066591151
-    distinct_addresses: 289
+    artifacts: 302
+    bytes: 1190048062
+    distinct_addresses: 294
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -1030,6 +1030,36 @@ artifacts:
 - rel: documents/oepa/sidney/4298321.pdf
   sha256: 8bdddd98493dee3270a2b7e4dcc7e600bd2c6226f42490b17c752ef42d34f99d
   bytes: 45126767
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sidney/4301738.pdf
+  sha256: 078b1f472a06633287dbcd58f4893c04668a3986e57e41d173cedab80d0e2cb4
+  bytes: 1627821
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sidney/4301753.pdf
+  sha256: 3b943b087ec74d16020eafd4e455133bafe467286dd73c81ace5a0c2fb83884f
+  bytes: 1535057
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sidney/4330768.pdf
+  sha256: 0d7a7614b40de1545cd91a8a654153f8da5723d782e6ed667c5f01eed05e1e91
+  bytes: 20170450
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sidney/4355167.pdf
+  sha256: 9fe12fc52db4be7d78d1dc5e35534123bd347b488f87455967c936eb07d90f21
+  bytes: 339997
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sidney/4417947.pdf
+  sha256: 3604311c71d4c22c074be9f92972a29bdc72fcdea02273e157663ac8c65883bb
+  bytes: 1835210
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sidney/4417950.pdf
+  sha256: 7a5c3663e235c256e130554ffe1506fa9603a894783f67aac282b2e0059ebf5c
+  bytes: 97948376
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/springfield/1PE00007.pdf

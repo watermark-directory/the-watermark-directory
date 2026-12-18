@@ -402,6 +402,12 @@
     "oepa/sidney/4298316.pdf",
     "oepa/sidney/4298319.pdf",
     "oepa/sidney/4298321.pdf",
+    "oepa/sidney/4301738.pdf",
+    "oepa/sidney/4301753.pdf",
+    "oepa/sidney/4330768.pdf",
+    "oepa/sidney/4355167.pdf",
+    "oepa/sidney/4417947.pdf",
+    "oepa/sidney/4417950.pdf",
     "oepa/springfield/1PE00007.pdf",
     "oepa/toledo/2PF00000.pdf",
     "oepa/troy-piqua/1PD00008.fs.pdf",
@@ -604,6 +610,6 @@
     "west-union/acrwd/minutes/Minutes-July 26.pdf",
     "west-union/county/development-agreement.pdf"
   ],
-  "documents_with_passages": 480,
-  "passage_count": 9115
+  "documents_with_passages": 486,
+  "passage_count": 9310
 }

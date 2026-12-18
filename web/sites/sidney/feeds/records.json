@@ -2174,6 +2174,59 @@
     "source_doc_published": true
   },
   {
+    "rel": "oepa/sidney/4330768.epa.yaml",
+    "group": "permits-epa",
+    "title": "CMH232 Campus",
+    "confidence": "high",
+    "warnings": [
+      "A DRAFT. Ohio EPA's own cover letter: \"This draft action is not an authorization to begin construction or modification of your emissions unit(s).\" Every term below can change before final issuance, and at Lima the per-engine rating stated on the draft was REDACTED as CBI in the issued permit (GensetRatingBasis.DRAFT_ONLY). Quote these figures as the draft's.",
+      "The text layer is OCR. Figures were read from the rendered pages listed in image_pages_read."
+    ],
+    "fields": {
+      "agency": "Ohio EPA, Division of Air Pollution Control — Northwest District Office",
+      "program": "Permit-to-Install (air), OAC Chapter 3745-31",
+      "permit_no": "P0141118",
+      "action": "draft",
+      "action_date": "2026-11-09",
+      "plans_received_date": "2026-08-03",
+      "expiration_date": null,
+      "applicant": null,
+      "applicant_address": "13820 Sunrise Valley Dr, Herndon, VA 20171",
+      "contact_name": "Laura Markman",
+      "contact_email": null,
+      "contact_firm": null,
+      "project_name": "CMH232 Campus",
+      "site_address": "2852 W Millcreek Rd, Sidney, OH 45365",
+      "affected_resource": "ambient air",
+      "parcel_ids": [],
+      "note": "Draft PTI for 190 stationary emergency diesel generators (emissions units P001-P190) at the CMH232 Campus data center, Sidney. Cover letter signed Robert Hodanbosi, Chief, DAPC; permit signed John Logue, Director. Permit fee $7,125.00 at final issuance. Comments to Andrea Moore, Permitting Section, NWDO, or via ohioepa.commentinput.com."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "oepa/sidney/4330768.epa.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        35,
+        37
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "oepa/sidney/4330768.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": true
+  },
+  {
     "rel": "oepa/sidney/DSW401251911W.epa.yaml",
     "group": "permits-epa",
     "title": "CMH-232",
