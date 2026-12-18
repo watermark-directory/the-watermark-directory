@@ -298,15 +298,25 @@ def test_a_post_formation_signer_is_not_recorded_as_organizer() -> None:
 
 
 def _permit(
-    rel: str, *, no: str, facility: str, applicant: str, water: str
+    rel: str,
+    *,
+    no: str | None,
+    facility: str,
+    applicant: str,
+    water: str,
+    application_no: str | None = None,
 ) -> tuple[str, NpdesExtraction]:
     return rel, NpdesExtraction(
-        doc_id=no,
+        doc_id=no or application_no or rel,
         source_path=f"/x/{rel}",
         kind="npdes",
         dpi=150,
         permit=NpdesPermit(
-            permit_no=no, facility_name=facility, applicant=applicant, receiving_water=water
+            permit_no=no,
+            facility_name=facility,
+            applicant=applicant,
+            receiving_water=water,
+            application_no=application_no,
         ),
     )
 
@@ -777,3 +787,93 @@ def test_no_committed_bundle_carries_a_permitted_facility_under_another_kind() -
         if "facility" in (e.get("roles") or {}) and e["kind"] != "facility"
     ]
     assert not wrong, wrong
+
+
+def _permit_and_application() -> list[tuple[str, NpdesExtraction]]:
+    """An issued permit and a numberless application whose facility name is the same."""
+    return [
+        _permit(
+            "oepa/p.npdes.yaml",
+            no="2DP00130*AP",
+            facility="Bosc",
+            applicant="BISTROZZI LLC",
+            water="Allen POTW",
+            application_no="OHP000437",
+        ),
+        _permit(
+            "oepa/lima/app.npdes.yaml",
+            no=None,
+            facility="Bosc",
+            applicant="BISTROZZI LLC",
+            water="Allen POTW",
+            application_no="285104563",
+        ),
+    ]
+
+
+def test_a_linked_application_folds_into_its_permit_node_in_either_order() -> None:
+    """#2288: a recorded application->permit link, not the name, joins the two filings."""
+    links = {"285104563": "2DP00130"}
+    for order in (1, -1):
+        graph = build_entity_graph(
+            Corpus(permits=_permit_and_application()[::order]), application_links=links
+        )
+        node = graph.entities["npdes:2DP00130"]
+        assert node.sources == {"oepa/p.npdes.yaml", "oepa/lima/app.npdes.yaml"}
+        assert node.kind == "facility"
+        # No second, name-keyed node for the same facility.
+        assert [k for k, e in graph.entities.items() if "Bosc" in e.variants] == ["npdes:2DP00130"]
+        # The application's own operates edge hangs off the permit node.
+        assert {
+            (r.src, r.rel, r.dst, r.source) for r in graph.relationships if r.rel == "operates"
+        } >= {
+            (
+                graph.get("BISTROZZI LLC").key,
+                "operates",
+                "npdes:2DP00130",
+                "oepa/lima/app.npdes.yaml",
+            )  # type: ignore[union-attr]
+        }
+
+
+def test_an_unlinked_application_stays_on_its_own_node_even_with_the_same_name() -> None:
+    """A shared facility name is not evidence of identity: no recorded link, no merge."""
+    graph = build_entity_graph(Corpus(permits=_permit_and_application()), application_links={})
+    assert graph.entities["npdes:2DP00130"].sources == {"oepa/p.npdes.yaml"}
+    assert graph.entities["BOSC"].sources == {"oepa/lima/app.npdes.yaml"}
+    # A link keyed to a DIFFERENT application number does not apply either.
+    other = build_entity_graph(
+        Corpus(permits=_permit_and_application()), application_links={"999": "2DP00130"}
+    )
+    assert "BOSC" in other.entities
+
+
+def test_application_links_overlay_requires_citations_and_a_known_permit(tmp_path: Path) -> None:
+    from watermark.config import Settings
+    from watermark.pipeline.entities._graph import load_application_links
+
+    profiles = tmp_path / "entities" / "profiles"
+    profiles.mkdir(parents=True)
+    (profiles / "npdes-application-links.yaml").write_text(
+        "links:\n"
+        "  - {application_no: '1', permit_no: 2DP00130, citations: [{document: d.pdf}]}\n"
+        "  - {application_no: '2', permit_no: 2DP00130}\n"
+        "  - {application_no: '3', permit_no: 9XX99999, citations: [{document: d.pdf}]}\n",
+        encoding="utf-8",
+    )
+    corpus = Corpus(permits=_permit_and_application())
+    got = load_application_links(corpus, settings=Settings(data_dir=tmp_path))
+    assert got == {"1": "2DP00130"}  # uncited and unknown-permit entries are dropped
+
+
+def test_the_committed_lima_application_link_is_cited_and_applied() -> None:
+    """The one committed link folds Lima's Bosc application into the 2DP00130 node."""
+    graph = build_entity_graph()
+    node = graph.entities["npdes:2DP00130"]
+    assert "oepa/lima/edoc-4116201.npdes.yaml" in node.sources
+    assert "BOSC" not in graph.entities
+    # The Long Term Control Plan notice records no permit and no link: it is not merged.
+    assert not any(
+        "oepa/lima/edoc-3170365.npdes.yaml" in e.sources and k.startswith("npdes:")
+        for k, e in graph.entities.items()
+    )
