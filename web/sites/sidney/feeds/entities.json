@@ -197,6 +197,29 @@
     "federal_obligations": null
   },
   {
+    "key": "BRANDON OYER",
+    "display": "Brandon Oyer",
+    "kind": "individual",
+    "classification": "individual",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Brandon Oyer"
+    ],
+    "signals": [],
+    "roles": {
+      "permit_contact": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/sidney/4158414.epa.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "CHRIS KLEIN",
     "display": "Chris Klein",
     "kind": "individual",

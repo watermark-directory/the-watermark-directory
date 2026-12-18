@@ -1,6 +1,6 @@
 {
   "site": "sidney",
-  "catalog_version": "33b45c69f52487a987b8138ac00930ee0550726ad9d9fdba8919b63f6b379c77",
+  "catalog_version": "f6f7d158c86a82636c74555999526b2a85b6c3a1c4ac8f610889463963ad1f3f",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1180,6 +1180,14 @@
       "feed": "entities"
     },
     {
+      "handle": "entity:sidney:BRANDON OYER",
+      "kind": "entity",
+      "site": "sidney",
+      "local_id": "BRANDON OYER",
+      "title": "Brandon Oyer",
+      "feed": "entities"
+    },
+    {
       "handle": "entity:sidney:CHRIS KLEIN",
       "kind": "entity",
       "site": "sidney",
@@ -1524,6 +1532,14 @@
       "feed": "records"
     },
     {
+      "handle": "record:sidney:oepa/sidney/4158414.epa.yaml",
+      "kind": "record",
+      "site": "sidney",
+      "local_id": "oepa/sidney/4158414.epa.yaml",
+      "title": "Public Sanitary Sewer Relocation - 2388 West Millcreek Rd (DSW-7167)",
+      "feed": "records"
+    },
+    {
       "handle": "record:sidney:oepa/sidney/4214600.epa.yaml",
       "kind": "record",
       "site": "sidney",
@@ -1760,7 +1776,7 @@
       "kind": "timeline",
       "site": "sidney",
       "local_id": "DSWPTI-260517",
-      "title": "Surface Water Permit to Install (long term) DSWPTI-260517 — permit to install issued (SIDNEY DATA CENTER CAMPUS — Public Sanitary Sewer Relocation, 2388 West Millcreek Rd)",
+      "title": "Surface Water Permit to Install — Sanitary Sewers (Form B1) DSWPTI-260517 — application (Public Sanitary Sewer Relocation - 2388 West Millcreek Rd (DSW-7167))",
       "feed": "timeline"
     },
     {

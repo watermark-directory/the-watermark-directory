@@ -2130,6 +2130,67 @@
     "source_doc_published": false
   },
   {
+    "rel": "oepa/sidney/4158414.epa.yaml",
+    "group": "permits-epa",
+    "title": "Public Sanitary Sewer Relocation - 2388 West Millcreek Rd (DSW-7167)",
+    "confidence": "high",
+    "warnings": [
+      "The design-flow sum is printed WRONG on its face: \"0.74+0.401=.475\" (p. 10). 0.74 + 0.401 is 1.141. Transcribed as printed and not corrected; see `design_flows.printed_inconsistency`.",
+      "A web-form print with no text layer. Every figure quoted here was checked on the rendered page; the OCR alone read \"Pubic\" and \"Milcreek\", which are the form's own typos, and nothing was silently fixed."
+    ],
+    "fields": {
+      "agency": "Ohio EPA, Division of Surface Water (Southwest District Office)",
+      "program": "Surface Water Permit to Install — Sanitary Sewers (Form B1)",
+      "permit_no": "DSWPTI-260517",
+      "action": "application",
+      "action_date": "2026-05-05",
+      "plans_received_date": "2026-05-22",
+      "expiration_date": null,
+      "applicant": null,
+      "applicant_address": null,
+      "contact_name": "Brandon Oyer",
+      "contact_email": null,
+      "contact_firm": null,
+      "project_name": "Public Sanitary Sewer Relocation - 2388 West Millcreek Rd (DSW-7167)",
+      "site_address": "2388 W Millcreek Rd, Sidney, OH 45365 (40.265820, -84.198473)",
+      "affected_resource": "public sanitary sewer (relocation of a gravity main, 18 in. and 24 in.)",
+      "parcel_ids": [],
+      "note": "Ohio EPA ePlan application for a Surface Water PTI to relocate the public gravity sanitary main across the campus at 2388 W Millcreek Rd. Fee $10,811.08 (application $100 + plan review $100 + 0.65% of a $1,632,475.00 estimated construction cost), invoiced 2026-05-06, paid by check dated 2026-05-19, recorded paid 2026-05-21. DSW reviewer Kevin Chandler. Installation inspector: Brian Clark, City of Sidney Public Utilities Director. Funding: private; no WPCLF. Plans prepared by Advanced Civil Design, Inc. (signature block blank of a P.E. name in this print)."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "oepa/sidney/4158414.epa.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "oepa/sidney/4158414.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": true
+  },
+  {
     "rel": "oepa/sidney/4214600.epa.yaml",
     "group": "permits-epa",
     "title": "CMH232 Campus",
@@ -2494,7 +2555,7 @@
     "confidence": "high",
     "warnings": [
       "The permit names the Southwest District Office as the responsible DSW district, while air-program jurisdiction for Shelby County is Northwest District Office — the two programs split districts for the same county, which matters when searching for the still-open air PTI.",
-      "Ohio EPA staff on this permit (Brandon Oyer, transmitting; Tony Nosko P.E., PTI Unit) are recorded in `note`, NOT in contact_name: the contact fields feed applicant-representation edges in the entity graph, and a regulator is not the applicant's representative.",
+      "Ohio EPA staff on this permit (Tony Nosko P.E., PTI Unit) are recorded in `note`, NOT in contact_name: the contact fields feed applicant-representation edges in the entity graph, and a regulator is not the applicant's representative. CORRECTED 2026-12-18: Brandon Oyer, read here until then as the Ohio EPA staff member transmitting the permit, is the plan SUBMITTER. \"Plans Received on 5/22/2026 From: Brandon Oyer\" names who sent the plans, and the application package (eDoc 4158414, p. 17) is signed \"Applicant Name: Brandon Oyer\". His affiliation is [open]; see 4158414.epa.yaml.",
       "Applicant address variance, recorded as printed on each document: this PTI prints '1812 Boren Ave, Seattle, WA 98101' for Amazon Data Services, Inc., while the stormwater NOI, the coverage approval and the 401 application all print '410 Terry Ave N, Seattle, WA 98109' for the same company, and the CRA Agreement routes notices to P.O. Box 81226 / P.O. Box 80416. All are the same applicant — do not resolve them as separate entities on the strength of the address."
     ],
     "fields": {
@@ -2514,7 +2575,7 @@
       "site_address": "2388 West Millcreek Rd, Sidney, OH, Shelby County",
       "affected_resource": "public sanitary sewer relocation (internal reference DSW-7167)",
       "parcel_ids": [],
-      "note": "The state-side counterpart of the Developer Sewer Improvements the City's Development Agreement (Res. 27-26 §3.8) requires to reach final completion by 2026-09-30. Condition WW restates that a PTI is not an authorization to discharge and that an NPDES permit must be applied for 180 days before any discharge to waters of the state; condition AB places operation and maintenance of the relocated sewer on the City of Sidney — which the Development Agreement independently provides for at §3.7.2 on dedication and acceptance. Appealable to the Environmental Review Appeals Commission within 30 days under R.C. 3745.04. The 20 MB approved plan set (eDoc 4158406) and the application package (eDoc 4158414) are on the same permit and are deliberately not in the corpus. Ohio EPA staff of record: Brandon Oyer (transmittal) and Tony Nosko, P.E., PTI Unit. The permit names no applicant-side contact."
+      "note": "The state-side counterpart of the Developer Sewer Improvements the City's Development Agreement (Res. 27-26 §3.8) requires to reach final completion by 2026-09-30. Condition WW restates that a PTI is not an authorization to discharge and that an NPDES permit must be applied for 180 days before any discharge to waters of the state; condition AB places operation and maintenance of the relocated sewer on the City of Sidney — which the Development Agreement independently provides for at §3.7.2 on dedication and acceptance. Appealable to the Environmental Review Appeals Commission within 30 days under R.C. 3745.04. The 20 MB approved plan set (eDoc 4158406) and the application package (eDoc 4158414) are on the same permit; both have since been read (4158406.plan.yaml, 4158414.epa.yaml). Ohio EPA staff of record: Tony Nosko, P.E., PTI Unit. Plans were submitted by Brandon Oyer, the application's signer (not Ohio EPA staff, as this note read until 2026-12-18)."
     },
     "approximate_paths": [],
     "citation": {

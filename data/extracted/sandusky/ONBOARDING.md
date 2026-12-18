@@ -18,7 +18,7 @@ Living record for the Sandusky · Perkins Twp watershed point (basin: sandusky),
 | civic-registry | ok | reference/subdivisions/sandusky/subdivisions.yaml |
 | derive-low-flows | ok | reference/hydrology/low-flow-7q10.derived.yaml |
 | corridor-ddf | ok | reference/hydrology/sandusky/atlas14-corridor-ddf.yaml |
-| ssurgo-hsg | skipped | parcel geometry missing: reference/sandusky/parcel-assemblage.geojson |
+| ssurgo-hsg | ok | HSG C/D; matches profile (dual group: drained C / undrained D; record it verbatim and let pre_drainage_condition/post_drainage_condition resolve it) |
 | climatology | ok | reference/hydrology/sandusky/nasa-power-climatology.yaml |
 | basin-screen | ok | 0/31 dischargers screened (0 violations, 0 tight) |
 | econ-baseline | ok | reference/economics/sandusky/baseline.yaml |
@@ -30,7 +30,7 @@ Living record for the Sandusky · Perkins Twp watershed point (basin: sandusky),
 ## Review gate (blocking)
 
 - [ ] Every written reference value is reviewed against a cited source (no fabricated values).
-- [ ] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation.
+- [x] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. (C/D over the committed Aligned parcel, 2026-12-18, #1375; profile updated with the citation)
 - [ ] basin-screen coverage is sane for this site's receiving waters.
 - [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md).
 - [ ] Civic registry: enumerate the county's meeting-holding bodies for 'sandusky' from a committed roster into data/reference/subdivisions/sandusky/subdivisions.yaml; run `watermark --site sandusky subdivisions discover` and fold confirmed platforms in BY HAND (discovery is read-only). An empty registry does not make record live.
