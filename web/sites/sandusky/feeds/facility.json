@@ -28,7 +28,7 @@
     "cooling_model": "unknown",
     "cooling_model_source": "assumption",
     "cooling_model_citation": "cooling method not disclosed in the record",
-    "parcels_relpath": null,
-    "footprint_relpath": null
+    "parcels_relpath": "reference/sandusky/parcel-assemblage.geojson",
+    "footprint_relpath": "extracted/sandusky/bosc-site-footprint.yaml"
   }
 ]
