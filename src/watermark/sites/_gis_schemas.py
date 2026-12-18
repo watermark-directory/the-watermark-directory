@@ -1627,3 +1627,98 @@ ADAMS_PARCEL_SCHEMA = GisParcelSchema(
         ),
     ),
 )
+
+
+# Erie County, OH parcels (Sandusky · Perkins Twp watershed point; #1375). The county GIS
+# (Erie County GIS Advisory Board, `arcgis.eriecounty.oh.gov`) self-hosts an anonymous ArcGIS
+# Server whose `WMAS/Parcels` MapServer layer 0 is the auditor CAMA join: owner AND deeded name,
+# owner/taxpayer mailing, situs, tax district, school district, class + Ohio CAMA land use
+# ("741-COUNTY TAX INCREMENT FINANCING (5709.78)" — a "<code>-<label>" string, so `leading_int`),
+# acreage, appraised land/improvement, last sale, conveyance number and instrument. It replaces the
+# owner-redacted OGRIP statewide view this site used to scope to `County='Erie'`, whose Erie slice
+# is `CurrentTo` 2023-06-29 — BEFORE the 2023 KBI → Aligned transfer, so it could never name the
+# owner of record. ⚠️ The live service is on the `arcgisdev` instance: the `arcgis` / `arcgis1`
+# instances list the same `WMAS` folder empty or "not started" (probed 2026-12-18), and the
+# county's own AGOL item "ErieOH_Parcels" (owner ECGISAB_Admin) points at `arcgisdev`. Field names
+# confirmed from the live layer-0 `?f=json` + the 2509 Hayes Ave record (2026-12-18).
+ERIE_PARCEL_SCHEMA = GisParcelSchema(
+    connector="erie_gis",
+    reference_dir="sandusky-gis",
+    page_size=2000,
+    out_fields=(
+        "Parcel_Number",
+        "Parcel_Number_No_Dash",
+        "FullAddress",
+        "Owner_Contact_Name",
+        "Owner_Contact_Address",
+        "Owner_Contact_City",
+        "Owner_Contact_State",
+        "Owner_Contact_ZipCode",
+        "Deeded_Name",
+        "Land_Use",
+        "Acres",
+        "Total_Appraised_Land",
+        "Total_Appraised_Improvement",
+        "Tax_District",
+        "School_District",
+        "Neighborhood",
+        "SaleDate",
+        "SaleAmount",
+        "Valid_Sale",
+        # Not mapped onto ``Parcel`` — requested so the recorded response carries the deed
+        # locator and the auditor's class/legal text verbatim for citation.
+        "Class",
+        "Legal_Description",
+        "Conveyance_Number",
+        "Instrument",
+        "Deed_Volume",
+        "Deed_Page",
+        "Tax_Year",
+    ),
+    id_field="Parcel_Number_No_Dash",  # dashed auditor form "32-01325.000" -> "3201325000"
+    owner_field="Owner_Contact_Name",
+    owner_2_field="",
+    deeded_owner_field="Deeded_Name",
+    situs_fields=("FullAddress",),  # pre-assembled situs incl. city/state/ZIP
+    owner_addr_fields=(
+        "Owner_Contact_Address",
+        "Owner_Contact_City",
+        "Owner_Contact_State",
+        "Owner_Contact_ZipCode",
+    ),
+    land_use_field="Land_Use",
+    acres_field="Acres",
+    market_land_field="Total_Appraised_Land",
+    market_improvement_field="Total_Appraised_Improvement",
+    market_total_field="",  # no total column; never summed into one here
+    cauv_field="",
+    tax_district_field="Tax_District",
+    school_field="School_District",
+    neighborhood_field="Neighborhood",
+    sale_date_field="SaleDate",  # esriFieldTypeDate (epoch-millis)
+    sale_amount_field="SaleAmount",
+    valid_sale_field="Valid_Sale",
+    id_normalize="dashless",
+    date_decode="epoch_millis",
+    land_use_decode="leading_int",  # "741-COUNTY TAX INCREMENT FINANCING (5709.78)" -> 741
+    deed_id_regex=r"\b\d{2}-\d{5}\.\d{3}\b",  # dashed Erie auditor form, e.g. 32-01325.000
+    meta=GisMeta(
+        subject="Erie County, Ohio parcels (county GIS WMAS/Parcels — auditor CAMA join)",
+        source="Erie County, Ohio GIS (arcgis.eriecounty.oh.gov, arcgisdev instance) — "
+        "WMAS/Parcels MapServer layer 0 (auditor CAMA + geometry)",
+        source_url=(
+            "https://arcgis.eriecounty.oh.gov/arcgisdev/rest/services/WMAS/Parcels/MapServer/0"
+        ),
+        caveats=(
+            "Values are verbatim from the county CAMA join; null means the service had no value.",
+            "Served from the county's `arcgisdev` ArcGIS Server instance: the production "
+            "`arcgis`/`arcgis1` instances listed the WMAS services empty or not started on "
+            "2026-12-18. The county's own AGOL item 'ErieOH_Parcels' points at this instance.",
+            "SaleDate/SaleAmount/Conveyance_Number/Instrument are the CAMA's LAST-SALE fields and need not "
+            "describe the conveyance that put the current owner on the roll — read them against "
+            "Deeded_Name, never as that conveyance.",
+            "Field names confirmed from the live layer-0 metadata + a Perkins Twp sample "
+            "(2026-12-18).",
+        ),
+    ),
+)

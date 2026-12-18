@@ -2,15 +2,15 @@
   "site": "sandusky",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-18T21:56:20+00:00",
-  "feed_count": 30,
-  "row_total": 479,
+  "generated_at": "2026-12-18T22:22:23+00:00",
+  "feed_count": 31,
+  "row_total": 482,
   "readiness": {
-    "tier": "backdrop",
+    "tier": "case",
     "domains": {
       "backdrop": "live",
       "facility": "seeded",
-      "places": "absent",
+      "places": "live",
       "record": "seeded",
       "inquiry": "live"
     }
@@ -216,6 +216,14 @@
       "count": 63
     },
     {
+      "name": "geo/campus",
+      "path": "feeds/geo/campus.geojson",
+      "media_type": "application/geo+json",
+      "schema": "schemas/geo.schema.json",
+      "kind": "geojson",
+      "count": 1
+    },
+    {
       "name": "facts",
       "path": "feeds/facts.json",
       "media_type": "application/json",
@@ -245,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 86
+      "count": 87
     },
     {
       "name": "corpus-nodes",
@@ -253,7 +261,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 86
+      "count": 87
     },
     {
       "name": "ask-embeddings",
