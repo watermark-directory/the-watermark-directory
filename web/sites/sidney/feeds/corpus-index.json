@@ -19,7 +19,7 @@
     "links_out": 1,
     "links_in": 2,
     "lines": 18,
-    "updated": "2026-10-27"
+    "updated": "2026-12-18"
   },
   {
     "id": "artifact/brandon-oyer",
@@ -30,7 +30,7 @@
     "links_out": 1,
     "links_in": 0,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "artifact/chris-klein",
@@ -1361,7 +1361,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "record/oepa-sidney-4214600-epa",
@@ -1438,7 +1438,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 17,
-    "updated": "2026-08-01"
+    "updated": "2026-12-18"
   },
   {
     "id": "record/sidney-bosc-site-footprint",
