@@ -318,15 +318,27 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
 - **Project:** "Project Milo", on a ~169-acre site at the closed Deer Creek Golf Course
   `[reference]`. A tracker attributes it to **Crane Data Centers**; that is unconfirmed `[open]`. The
   mayor said in July 2026 that "the project is dead" `[reference]`.
-- **NDA:** the mayor signed a nondisclosure agreement in 2024 `[reference]`. Baxtel alone names
-  Crane, the City and Lake to River as parties `[reference]`; the counterparty is `[open]` until the
-  NDA is read.
-- **Moratorium:** Council passed a **12-month** data-center moratorium in June 2026 `[reference]`
-  (Tribune Chronicle; Vindicator). The ordinance number is `[open]`.
-- **Ballot:** the citizen-initiative ordinance banning data centers inside city limits **passed**
-  on 2026-11-03: **2,653 approve (76.61%), 810 reject (23.39%)**, 3,463 total `[verified]` (Trumbull
-  County BOE summary report marked "OFFICIAL RESULTS"). The report does not say "certified"; whether
-  these are the certified figures is `[open]`.
+- **NDA:** the mayor signed a nondisclosure agreement in 2024 `[reference]`. At Council on
+  2026-06-01 the mayor said it was signed so that "a business in question" would share what the
+  City's water and electric departments needed (Hubbard runs both utilities), with the law
+  director's approval, after a first contact in December 2024; and that no proposal for Project Milo
+  had been made `[verified]` (minutes, 2026-06-01). The minutes do not name the counterparty. Baxtel
+  alone names Crane, the City and Lake to River as parties `[reference]`; the counterparty is
+  `[open]` until the NDA is read. The City does not post it.
+- **Moratorium:** **Ordinance 12-26** imposes "a 12-month moratorium … on the construction,
+  placement or operation of a data center within the City of Hubbard", as an emergency measure. It
+  was passed and approved on 2026-06-01, with the second and third readings suspended; both votes
+  are recorded "Vote unanimous" `[verified]` (the signed record copy and the 2026-06-01 minutes). The
+  ordinance does not define "data center". That it runs to about 2027-06-01 is `[inference]` from
+  "12-month" and the emergency clause; it states no end date.
+- **Ballot:** on 2026-07-20 the mayor reported that the Board of Elections had certified **612 valid
+  signatures** on the data-center ban petitions, enough to qualify `[verified]` (minutes,
+  2026-07-20). The citizen-initiative ordinance banning data centers inside city limits **passed** on
+  2026-11-03: **2,653 approve (76.61%), 810 reject (23.39%)**, 3,463 total `[verified]` (Trumbull
+  County BOE summary report marked "OFFICIAL RESULTS", generated 2026-11-18). The report does not say
+  "certified"; whether these are the certified figures is `[open]`. The ban's own text, and the
+  ordinance number it carries once in force, were not among the City's posted legislation on
+  2026-12-18 `[open]`.
 - **Basin:** `[open]`. Do not assume Hubbard drains to the Mahoning.
 
 ## Instruments to pull (priority order)
@@ -348,8 +360,9 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
 3. **The WFMJ emails**, by R.C. 149.43 request to the City, if the station does not publish them.
 4. **Ohio Edison's record of the 1775 Logan Ave service** (the interconnection and its capacity),
    which Valor's filings describe but no utility record yet confirms.
-5. **Hubbard:** the June 2026 moratorium ordinance, the 2024 NDA, and the BOE certification of the
-   2026-11-03 result.
+5. **Hubbard:** the 2024 NDA (a records request to the City; it is not posted), the text of the
+   initiative ordinance and its number once in force, and the BOE's certification of the 2026-11-03
+   result. Ordinance 12-26 (the moratorium) and the official results are shelved (§5).
 
 ## Sources
 
@@ -377,7 +390,12 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
   Recorder public index and images; deeds 201300029057 and 201600026642, pulled 2026-12-18; see
   `data/documents/recorder/youngstown/filename-map.yaml`)
 - <https://boe.co.trumbull.oh.gov/pdfs/Election%20Results%2011032026.pdf> `[verified]` (Trumbull
-  County BOE, 2026-11-03 general election, official results; read 2026-12-17)
+  County BOE, 2026-11-03 general election, official results; read 2026-12-17, shelved 2026-12-18 in
+  `data/documents/youngstown/hubbard/`)
+- City of Hubbard Ordinance 12-26 and the Council minutes of 2026-06-01 and 2026-07-20, from
+  <https://cityofhubbard-oh.gov/city-council/>, shelved with hashes in
+  `data/documents/youngstown/hubbard/filename-map.yaml` `[verified]` as to each (downloaded
+  2026-12-18)
 - <https://www.wfmj.com/news/watchdog-report/watchdog-report-email-records-show-youngstown-leaders-have-sought-major-data-center-for-past-year/article_de1c0d7e-977e-43ed-978f-2b3082ff30be.html>
   `[reference]`
 - <https://www.wfmj.com/news/local-news/youngstown/youngstown-council-weighs-moratorium-after-data-center-announcement/article_c977831f-199c-4837-a343-59174a29427e.html>

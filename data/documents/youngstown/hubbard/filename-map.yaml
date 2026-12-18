@@ -1,0 +1,400 @@
+meta:
+  collection: youngstown/hubbard
+  note: 'City of Hubbard (Trumbull County) legislation and Council minutes, and the Trumbull County BOE result,
+    for the Hubbard context entry (§5) of the Youngstown register (#1292). Hubbard is not a registered site; it
+    is carried as context because it borders Youngstown. Pulled 2026-12-18 from the City''s own pages (https://cityofhubbard-oh.gov/city-council/ordinances-resolutions/,
+    /minutes/, /agendas/). Every ordinance, resolution, agenda and minutes posted with an upload date from 2025-11
+    to 2026-12 was downloaded and searched for ''data center'', moratorium, NDA, Milo and ballot (text layer; textutil
+    for .doc/.docx). Most posted ordinances are scans with no text layer: they were identified by their titles in
+    the agendas and minutes, and the seven 2026 ordinances from June on were OCR''d; those not shelved are hashed
+    under `searched_not_shelved`. The NDA itself is not among them: the City does not post it. Kept under the as-received
+    filenames. The two .doc minutes have no text sidecar yet (LibreOffice was not available); `watermark text-sidecars
+    youngstown/hubbard` generates them.'
+  searched_not_shelved:
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/25AGENDAdec1.doc
+    sha256: d3c7bea6c4c447ea256981ab3cde804e51e9f39787bfaa3d81c3286710a34064
+    bytes: 35840
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/25AGENDAdec15.doc
+    sha256: 999e17700dd71d041a4f6cfb5cc75ddd8e4e4ca2ceb05a3d42cd35b90c7588dc
+    bytes: 35328
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/25AGENDAnov17.doc
+    sha256: 2dd8f537dd0516fcdbf2ed69bc20937c1f4955f088154f1d6425fb1f051b2860
+    bytes: 35840
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/25AGENDAnov3.doc
+    sha256: 0f86fcc1b55101f2e883850d4d471fef175235ac773c11ebbf292b22f981d865
+    bytes: 35328
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/25AGENDAoct20.doc
+    sha256: 3871f90006217a75163d22d4c92ee93c32fe495c0ae073666bdaf7cc2082bd16
+    bytes: 35840
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/25AGENDAoct6.doc
+    sha256: 269366816c1f1f642847d40a219af32799e26a506e06f82de2b8a11ec21696e0
+    bytes: 35840
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/December-1-2025-minutes.doc
+    sha256: 12faefc038c906c9b4a04a591005f0fd7f1998bf2d975ae01292bd0c4ed729b2
+    bytes: 106496
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/November-17-2025-minutes.doc
+    sha256: a3dbed4c1fa0e21167359263a110ce881ec95aa98f15b798f994a7ef0a9b1246
+    bytes: 131072
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/November-3-2025-minutes-1.doc
+    sha256: 1a7a15041bd92f9e047554e73fcb51e0235de0be12322b8790fd8d22210428ae
+    bytes: 105472
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/October-20-2025-minutes.doc
+    sha256: ce94f4428ff027b3b7873db74a243607ba6fed25a6e45d6372d8e8d1fe598130
+    bytes: 94208
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/October-6-2025-minutes.doc
+    sha256: 85146648784fe55bb101c95d9c812ca72a600c5d513c2a1cf5629ee1ca995893
+    bytes: 104448
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-12-25-2.pdf
+    sha256: 1ae3237de76cc103a952d4e8123ab070b4228c81ef0006a30569bf1b36215b6d
+    bytes: 752824
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-13-25.pdf
+    sha256: ef736fcbfc75402ac67d98a1f5aa98707deb164817835ffa9a4db2d5afdb3446
+    bytes: 856243
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-14-25.pdf
+    sha256: 1b20c529814c719d1b0e5b1ce97470cd533141b58d596fdcb2e6011d3a547e9a
+    bytes: 756697
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-15-25.pdf
+    sha256: 8ec0f864436c9136e2959196d170e863ce951da716a1e7dd2e15e4221e99b2e8
+    bytes: 1414916
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-16.25.pdf
+    sha256: a3f652dca99772d79bbf34f3e84facad8d0ca017e7ae78190f33e28b1781bba9
+    bytes: 641972
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-17-25.pdf
+    sha256: 4c9f014416ec8d2a681cba122dbdc313cecacf256e4ecd75ad6310d5e6fb5e1d
+    bytes: 2134600
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-18-25.pdf
+    sha256: ed581218a0f48cf43875190731c033a292940d352105e029fd6a2ce1336aad0d
+    bytes: 2108405
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-19-25.pdf
+    sha256: 7b3f5db10321e9d2be451c95963f6ff352e27af4247ee2883937a7c170181b70
+    bytes: 442194
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-20-25.pdf
+    sha256: a9aa6b89a25f523034dfaae41dd5df7ceaaab9e21812c46e673387e86fa2c6fd
+    bytes: 697162
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-21-25.pdf
+    sha256: 3a8919bd09051f2baa983b8c2accffdf8c5d5497f20f64487bf282d878ee4e1a
+    bytes: 9211375
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-22-25.pdf
+    sha256: 9a47a38ba46e4f436ac5a4c13e8fe876d1ba63155f348cb933b74d1a13081969
+    bytes: 11793766
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-23-25.pdf
+    sha256: 7dac61b89afed1da702058c5c6e8d2217b7d246eb7ffc251f5b3c7692ead3ee1
+    bytes: 666195
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-24-25.pdf
+    sha256: 06c28cd4ed0015e7d18c34f8a9d0d16999ed19b2532c53fb77a90601a54a9763
+    bytes: 2146592
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-25-25-2.pdf
+    sha256: 8ca0c8b14d08ebe23566e6bd5faa56fe40bd3518638421017c64abc20a13dc40
+    bytes: 438467
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-26-25.pdf
+    sha256: b2c1bc94668c4af0f2432252a435eb9f591a554aa4c809fc763adbc7e97367e2
+    bytes: 689516
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-27-25.pdf
+    sha256: c6b7f8c7ff028c87b2ae7c664f0a1e231e32370a5d875c7ff2eed1f5e810ab51
+    bytes: 713194
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Ordinance-28-25.pdf
+    sha256: df9ef755ef5f0afb56bf8bc5262e8552f19749293884dcc21ad856b6a1fae2dc
+    bytes: 654439
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Resolution-10-25.pdf
+    sha256: 6fb556e470bd874bc4f5fca5a9ad3f6f5b3078c7e62ddbdfdd6c2464bb216b9f
+    bytes: 808302
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Resolution-11-25.pdf
+    sha256: 6eb9370726a9bf8e4b61df0c0b2cf6bd2e092f7dcb7918b3a00d633ed66b1a2b
+    bytes: 935006
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Resolution-12-25.pdf
+    sha256: 9fedec4332e664b4e7c351db4805f7555ea6dc87ac8b614c5fdf6295e94dbbc1
+    bytes: 1042588
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Resolution-13-25.pdf
+    sha256: f20b124910d2d9a0cf262526545c56ff7478bd9f9aaf8fc6f0c04301ca33be1b
+    bytes: 685337
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Resolution-5-25.pdf
+    sha256: 5023820d12228fce9a742c71b5e7aab9d4ad22ac1b99e184cca8b5fa9bbac1b4
+    bytes: 664900
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Resolution-6-25.pdf
+    sha256: f28c86602f170d692d829976e9a1d0a0c2976a3043b415ee07ecfecd5ef82229
+    bytes: 490290
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Resolution-7-25.pdf
+    sha256: e418feed504e1f6ab3b079fdfa63caaea763a743149ff0c09543dd0b8cd17b96
+    bytes: 963716
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Resolution-8-25.pdf
+    sha256: 301961beb664695ed692af76b4e0a1af58ca48fa6b802cf812731eb1feead308
+    bytes: 652798
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/Resolution-9-25.pdf
+    sha256: 9c05b10bc09b51498c0c9026973299d1c99cbd8ae3b16acb79b27e0300a2321b
+    bytes: 720995
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/September-15-2025-minutes.doc
+    sha256: 2c0e49316a43a9c620303a06e7dd0e37b1e8aaa276dbe8ca6fdacec22ecc0edd
+    bytes: 95744
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/01/26AGENDAjan20.doc
+    sha256: edfaa05c234951c74438f5f95f0eae26dc1d8baf17cfaf6b52459548f351d978
+    bytes: 34304
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/01/26AGENDAjan5.doc
+    sha256: 87357d7e47e1d97608d28291d93f56317f9c3e1ec9e0a58d0b62f3df0af05701
+    bytes: 34304
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/26AGENDAfeb17.doc
+    sha256: 3a9b247306cc415b71aea5b811e08421b95c8df1c3c750bf82a2332396a4e3dd
+    bytes: 34816
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/26AGENDAfeb2.doc
+    sha256: 8d13edf2f31acfd4b2eab8c18db3a64041e28262d8a9b52e46c7e0885143d0c1
+    bytes: 34304
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/26AGENDAmar2.doc
+    sha256: 5cdce823020264afb6deadd4d781e020f2eca1d56b6054de54f496034cd4ecb2
+    bytes: 34816
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/December-15-2025-minutes.doc
+    sha256: 049a5cf71b472246b81f567dabcbf6bdf0bb6536009e3febd1a96cc4b994e70e
+    bytes: 99840
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/February-2-2026-minutes.doc
+    sha256: 5dc080afff5326f877942a57f20fe358978ea4bb1381737244981ccb55e4d2cf
+    bytes: 102400
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/January-20-2026-minutes.doc
+    sha256: 97f4346aecf85c493f6c27881fa2ebc2ff5a4c04f3e2a8720d4c0b4e1c067f79
+    bytes: 96768
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/January-5-2026-minutes.doc
+    sha256: d4e21fc8bc6312fa67c62cc6c4e524b18c73ddaa3d26445655e46d491565feca
+    bytes: 91136
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/Ordinance-1-26.pdf
+    sha256: cd8cde23932d8b5b100c02ca024e4ec66b72915dba790a6db028617071d85ef4
+    bytes: 706006
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/Ordinance-29-25.pdf
+    sha256: 3f1d389317e867e425a5f41af83dbd8ea10148ae6fd572476987402703edbe73
+    bytes: 706079
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/Ordinance-30-25.pdf
+    sha256: 507705d6a355239bfd835dd0032667ce2f1a9f2c8e3c25b0c34765f927fd0938
+    bytes: 708378
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/02/Resolution-1-26.pdf
+    sha256: c17402d72a2fb2710209347a3d507081c9cb43466d63b7383888f617c96c0e27
+    bytes: 647542
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/03/26AGENDAmar16.doc
+    sha256: 99d6aae1c10d34a8e37e63a732b3db3a112a121db86f22e8919fc8256ca85fb7
+    bytes: 33792
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/03/February-17-2026-minutes.doc
+    sha256: 8abadd245a83a1aa5e333e677dad2495da2019736f6a69113f02dc585581b515
+    bytes: 114688
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/03/Ordinance-3-26.pdf
+    sha256: 8718b6692ae00c3dc5685a8e8db7d3be0f504284c87c941a2501303bff4f5ad3
+    bytes: 628681
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/03/Ordinance-4-26.pdf
+    sha256: 62954fee38d9603ccd0625d89342b7927fc9deeafde7b36f20eda7589be99039
+    bytes: 689246
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/26AGENDAapr20.doc
+    sha256: da766b03c27e893a73ab3fec030210db8ea8bfd414144c6bb81da72ff365ed8d
+    bytes: 35328
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/26AGENDAapr6.doc
+    sha256: 3486e9d45e9f0637d41c0ba933c9e9174b32a2ef94150acba0c03e200714529a
+    bytes: 33792
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/26AGENDAmay4.doc
+    sha256: 127af2f8d6a35e8021eee0d0e62485e1165385ede837bb346fbe86f858321d80
+    bytes: 33792
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/April-6-2026-minutes.doc
+    sha256: 2c1b23b13365a179003b963ae9b7660337389c7a4a4e9aa5721a92a02d779e51
+    bytes: 103424
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/March-16-2026-minutes.doc
+    sha256: 228c9b3f6e4ac6eedd4b4146c0ac66c2942cedc10402496ae5b2c24b91f732ec
+    bytes: 143872
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/March-2-2026-minutes.doc
+    sha256: 06a32e72de4f78ce1d92cf42564111e7a5ca2f214598709a0fd1e63b079d1164
+    bytes: 112640
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/Ordinance-2-26.pdf
+    sha256: ca52f6c5d3a49f2e25a2f371a8acbc7ce8ad5919b26d4149a2d8aa88eee22e17
+    bytes: 891886
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/Ordinance-5-26.pdf
+    sha256: e45d1fd22d66c08ea4c54685ec81a55fdb884a6b3ce26bdef155aa55b0ef303d
+    bytes: 722555
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/Ordinance-6-26.pdf
+    sha256: b94c052f9a6d4d74ef65bd98dbef1b402c8f175abd39409c5997032116ffc31e
+    bytes: 770203
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/Resolution-2-26.pdf
+    sha256: 55407f1dbfdb62b2fb83f930aa3c6e715c764bc88023fb259d8e1a842e9ddaab
+    bytes: 716768
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/Resolution-3-26.pdf
+    sha256: 8d19d87dde9a0556cbd5326cdc3073f8c26ea74b101028cced2c3dfb8f986301
+    bytes: 1082914
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/04/Resolution-4-26.pdf
+    sha256: 9db4d76e0517c966cac59b84e1d8f66d4126b5d09418c4e439056296bd19051c
+    bytes: 713906
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/05/26AGENDAjune1.doc
+    sha256: 51d0ef0688f2c91b7ab4b954483842af6da563026b8ff70c136cb1fe06c11640
+    bytes: 36352
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/05/26AGENDAmay18.doc
+    sha256: 472a2da3bdf1755ac1d6b19c76413c53bb7de22c099dc57f1544cb4759b1bf47
+    bytes: 35840
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/05/April-20-2026-minutes.doc
+    sha256: 849e2bfd24cf25c4db8dcdea716e42e0034d92519b8aa1532ed56d850bdbc103
+    bytes: 111104
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/05/May-4-2026-minutes.doc
+    sha256: e13af029706d9c0671ee1974163d15cb1df1b3a02569e42a6a31ed1eedb7b358
+    bytes: 147456
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/05/Ordinance-7-26.pdf
+    sha256: 39b54452e9644959b079306c7958664bb32803793861ebc4808b502903a8442e
+    bytes: 621255
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/06/26AGENDAjune15.doc
+    sha256: cc5f74356816feeb3c43807c6d5bd0e838a56d1007b9e9fadc7bbcf4f75c06ed
+    bytes: 34816
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/06/May-18-2026-minutes-A.doc
+    sha256: fb218267bfdf4e1aed1b72ce6237b2f840eccd51b84387e025e03bc24027c440
+    bytes: 180736
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/06/Ordinance-10-26-1.pdf
+    sha256: 8f7e077d954b4e7afef97fcd03632841ef037a686cc4f2403d3c0149b1b6ca87
+    bytes: 711880
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/06/Ordinance-11-26-1.pdf
+    sha256: b05034da5f9886093b90b1109c9587bc436f08510e664914cbaac407783efe97
+    bytes: 944155
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/06/Ordinance-13-26-1.pdf
+    sha256: a8a45defbd5d11ac96a7f88993a8ed39ffb20fccc249b1142e2206a52676b49c
+    bytes: 649982
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/06/Ordinance-8-26.pdf
+    sha256: 6aadabc3e600d98026eee4330f2227ade6c9a7aed727071bb81d424d710cca7d
+    bytes: 712363
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/06/Ordinance-9-26.pdf
+    sha256: dab75d8a55847b39a9e9bdb6389413da6dff57c663380beba26658e45c2fafa7
+    bytes: 485743
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/06/Resolution-5-26.pdf
+    sha256: c64b3e020bdba908f514c9085b8cf3b2f1b4368daa25807e033baa2125a90af4
+    bytes: 847644
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/07/26AGENDAjuly20.doc
+    sha256: 4954c247f23c4847c5189002faaf9beb0d03bcb8bf44dec57b772e51204e3fcd
+    bytes: 35328
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/07/26AGENDAjuly6.doc
+    sha256: 68c3a0931c6ddfbea6a7101e7a475b5d65e0fabe2432766d27d4c71a3f2256d7
+    bytes: 35328
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/07/June-15-2026-minutes.doc
+    sha256: 5351abd2514ae92b24a532fe8e71a61aaa1afff87fba2b61d6a4d0f464143e98
+    bytes: 134656
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/07/Ordinance-14-26.pdf
+    sha256: 35fb0b7f14037880f555d921d4b76ffb15cc9d4aa7586ff1d4aadf097971f2b0
+    bytes: 774859
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/07/Resolution-6-26.pdf
+    sha256: 81e3564d66e340705166765ef52066815ac227ff3c7e17fa2acbebfc6a0e0797
+    bytes: 812887
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/08/26AGENDAsept7.doc
+    sha256: cd0fb95b218acf868c2bc0019ee2fd0ca0f99cf2d8d86c0c7b8731ec9c8a6268
+    bytes: 33792
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/08/July-6-2026-minutes.doc
+    sha256: 2cba27f7b20de22c8448086fa043b2dfe0d7303c51c627c25cd3a1fecf81c7a3
+    bytes: 139776
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/08/Ordinance-15-26.pdf
+    sha256: 4f9db79ac4668da2799ef63c1dc2d96053cbd1101596bb38f3732f9b7e1ca757
+    bytes: 648964
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/08/Resolution-8-26.pdf
+    sha256: fe4c68c34c51fbc57b0263580adb1ed03f4614d1033b0e8cd6063769d452b902
+    bytes: 931340
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/08/Resolution-9-26.pdf
+    sha256: 39ee2638f1054c0530e555eb25d1bdee9a5e4f5bfa531ba96af407092ebe5120
+    bytes: 706176
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/09/26AGENDAsept21.doc
+    sha256: f551254a03a55c4809d302a29a319248d18c7b5821e49311b1f4de2ac3d88414
+    bytes: 33792
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/09/Resolution-7-26.pdf
+    sha256: 275024a6e01750dbac799b74868a1bb1c5b96133857c8aa502d27c938fbc93a1
+    bytes: 604732
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/09/September-8-2026-minutes.doc
+    sha256: 900af2e3f47e89e559b0a3831d729798a248e260863146fa6e7380ca17b9b9fa
+    bytes: 139264
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/10/26AGENDAoct19.doc
+    sha256: 5f7e8414a093401cce26b9d34819fbf1f805ee6a754156117cdec5c0d05310f2
+    bytes: 33792
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/10/October-5-2026-minutes.doc
+    sha256: 7d2c2aaf758cdfcd232d27c77ba473c0183f181115fc6eb96ed5a7ebdb069c26
+    bytes: 109056
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/10/Ordinance-16-26.pdf
+    sha256: 482b7ada1a1f0cd48373788bcc1f1d471e658fb7791dab7eeb2c8321b9d5bb87
+    bytes: 1443310
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/10/Ordinance-18-26.pdf
+    sha256: 6fbc71d8e29acab0d00760acf9f8f1d54f16928e1f938c7720c52a784c6b5b14
+    bytes: 825081
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/10/September-21-2026-minutes.doc
+    sha256: 4a2d8cd6052a95ad07b932447e75dc0b85e585fc599e67cd33e14167ef17d2e2
+    bytes: 117760
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/11/26AGENDAdec7.doc
+    sha256: 25e216a408d6a4c69c372551ef871b8c00880a223290ab804e3d92e470f5bcb8
+    bytes: 37376
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/11/26AGENDAnov16.doc
+    sha256: ed4ceb489d26dc93512510289f539b8a1f15dbd468d8c9a7f057ad5f672befa7
+    bytes: 37888
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/11/26AGENDAnov2.doc
+    sha256: 7d73b7b3052a000b94e8673838710db53a25de4f29aae65eda578645a40961dc
+    bytes: 35840
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/11/November-2-2026-minutes.doc
+    sha256: e1c4fd1999a3d8aa28f7f75727d830a93f66ed299df8d6880a572f8dccc836b2
+    bytes: 143872
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/11/October-19-2026-minutes.doc
+    sha256: 853b7665cd2b96d599e90e97bdcdcff4978bfd9d8f5f6309d107f23d736daeec
+    bytes: 116736
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/11/Ordinance-17-26.pdf
+    sha256: 3d9152073e49cdd0e711dcfb1aa7dc72914495ae9f721bfa692c85540786eee8
+    bytes: 640025
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/11/Ordinance-26-26.pdf
+    sha256: f0e975a8c1d55f1a43f02ee173e6a2b62fb7b5962699c7306b0b88ac62ed43b0
+    bytes: 666832
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/12/November-16-2026-minutes.doc
+    sha256: 41d222e9431a0226489aa40e28e219f6a120f9b9ec95c51b5d0d271a53e05ac8
+    bytes: 103424
+  - url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/12/November-30-2026-SP-minutes.docx
+    sha256: 13e89678e4d93f1ebdbaf1607c6a1123d31b9c144f3555f377cda444d0a90f5e
+    bytes: 35451
+documents:
+- filename: Ordinance-12-26-1.pdf
+  title: City of Hubbard Ordinance 12-26 — a 12-month moratorium on the construction, placement or operation of
+    a data center (signed record copy)
+  type: ordinance
+  document_date: '2026-06-01'
+  date_basis: the handwritten PASSED and APPROVAL DATE entries on the record copy (June 1, 2026; 6-1-26), read by
+    eye
+  url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/06/Ordinance-12-26-1.pdf
+  sha256: 6700ba424e27fd28781cfc4af7e7c7064327898d081885578d0e98ee81dcff01
+  bytes: 670817
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-18T23:17:57Z'
+  status: downloaded
+  content_verified: ocr+visual
+  note: Scanned upside down; no text layer. Passed as an emergency on first reading, 2026-06-01; signed by the Council
+    president, the clerk and the mayor. The second- and third-reading and publication blocks are blank or partly
+    filled. 'Data center' is not defined in the ordinance.
+- filename: June-1-2026-minutes.doc
+  title: Hubbard City Council minutes — regular session of Monday, June 1, 2026
+  type: council-minutes
+  document_date: '2026-06-01'
+  date_basis: the document's own header
+  url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/06/June-1-2026-minutes.doc
+  sha256: 0695f41dd33b9ce0d2ed7846b8fbabddf409e625916b1032344d129bfd9fa1b8
+  bytes: 123904
+  content_type: application/msword
+  fetched_at: '2026-12-18T23:17:53Z'
+  status: downloaded
+  content_verified: text (textutil)
+  note: 'Records Ordinance 12-26''s second and third readings suspended and its passage, both ''Vote unanimous'',
+    and the mayor''s report on Project Milo: no proposal received; the NDA was signed so ''a business in question''
+    would share what the water and electric departments needed; first contact December 2024. The counterparty is
+    not named. Public comment by private individuals is not quoted in derived work.'
+- filename: July-20-2026-minutes.doc
+  title: Hubbard City Council minutes — regular session of Monday, July 20, 2026
+  type: council-minutes
+  document_date: '2026-07-20'
+  date_basis: the document's own header
+  url: https://cityofhubbard-oh.gov/wp-content/uploads/2026/09/July-20-2026-minutes.doc
+  sha256: c6f3a12e5a3e69a8525b15c095f50636cbacdb3e6019e86a863e30da43ab4eff
+  bytes: 167936
+  content_type: application/msword
+  fetched_at: '2026-12-18T23:18:05Z'
+  status: downloaded
+  content_verified: text (textutil)
+  note: 'The mayor''s report: the Board of Elections returned the data-center ban petitions having certified 612
+    valid signatures, meeting the threshold.'
+- filename: Election Results 11032026.pdf
+  title: Trumbull County Board of Elections — Summary Results Report, General Election November 3, 2026, OFFICIAL
+    RESULTS
+  type: election-results
+  document_date: '2026-11-18'
+  date_basis: the report footer 'Election Summary - 11/18/2026 03:31PM' (server Last-Modified 2026-12-08)
+  url: https://boe.co.trumbull.oh.gov/pdfs/Election%20Results%2011032026.pdf
+  sha256: bdc020cc62515965e682a168b5955c1127867dcb2b6f22162ba656870503334d
+  bytes: 35936
+  pages: 16
+  content_type: application/pdf
+  fetched_at: '2026-12-18T23:19:22Z'
+  status: downloaded
+  content_verified: text-layer
+  note: 'Page 8: ''Hubbard City Proposed Ordinance Data Centers'' — approval 2,653 (76.61%), rejection 810 (23.39%),
+    3,463 total. Marked OFFICIAL RESULTS; the word ''certified'' does not appear. The register cited this URL from
+    2026-12-17 without shelving it.'
