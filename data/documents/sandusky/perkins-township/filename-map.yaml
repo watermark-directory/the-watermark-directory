@@ -1,0 +1,59 @@
+meta:
+  subject: >-
+    Perkins Township (Erie County, Ohio) Board of Trustees minutes that record the township's acts
+    on the Aligned Data Centers NEO-01 campus at 2509 Hayes Avenue.
+  site_relation: >-
+    Perkins Township is the host township of the Sandusky · Perkins Twp site (`sandusky`, #1283).
+    The `sandusky/` collection is the site attribution (#1405).
+  note: >-
+    Per chain-of-custody rules (CLAUDE.md → Data discipline) every file keeps its as-received name:
+    the basename of the URL path the township serves it under. One name carries a "-1" upload
+    suffix ("11-14-23-Regular-Session-Meeting-1.pdf"), kept as received. The bytes are held in the
+    vault, not in git; see ../vault.yaml.
+  retrieved: '2026-12-18'
+  source: >-
+    perkinstownship.com WordPress uploads (HTTP 200, application/pdf, 2026-12-18). Each sha256
+    matched the pin recorded in data/extracted/sandusky/data-centers.md when those minutes were
+    first read on 2026-12-17.
+  content_verified: >-
+    Every meeting date below is read from the minutes' own header, never from the filename or the
+    upload path. All four are born-digital Word exports with a full text layer.
+documents:
+- filename: 11-14-23-Regular-Session-Meeting-1.pdf
+  canonical: 2023-11-14-perkins-trustees-regular-session-minutes.pdf
+  meeting_date: '2023-11-14'
+  source_url: https://www.perkinstownship.com/wp-content/uploads/2023/12/11-14-23-Regular-Session-Meeting-1.pdf
+  sha256: c2f2704138d9b90541252d67d722032c108452e38ec992c342b54eb472bffbdb
+  bytes: 163747
+  pages: 3
+  fetched_at: '2026-12-18'
+  cites: Res. 2023-184 (development agreement), Res. 2023-188 (Ice Miller fees)
+- filename: 12-19-23-Regular-Session-Meeting.pdf
+  canonical: 2023-12-19-perkins-trustees-regular-session-minutes.pdf
+  meeting_date: '2023-12-19'
+  source_url: https://www.perkinstownship.com/wp-content/uploads/2024/02/12-19-23-Regular-Session-Meeting.pdf
+  sha256: 3cc7de17ed5c657142acba67b8eb333d999644d17bdc703a1d5c5798beb42dfa
+  bytes: 232890
+  pages: 7
+  fetched_at: '2026-12-18'
+  cites: Res. 2023-214 (TIF agreement)
+- filename: March-25-2025-Regular-Session-Minutes.pdf
+  canonical: 2025-03-25-perkins-trustees-regular-session-minutes.pdf
+  meeting_date: '2025-03-25'
+  source_url: https://perkinstownship.com/wp-content/uploads/2025/10/March-25-2025-Regular-Session-Minutes.pdf
+  sha256: 787b8008032ce28a27f8f44b0afd1c82c1e016d98c76685f750f72c38743a870
+  bytes: 236598
+  pages: 4
+  fetched_at: '2026-12-18'
+  cites: Res. 2025-37 (TIRC continuation); public-forum answers on power, water, zoning
+- filename: Trustees-Meeting-Minutes-May-26-2026.pdf
+  canonical: 2026-05-26-perkins-trustees-regular-session-minutes.pdf
+  meeting_date: '2026-05-26'
+  source_url: https://perkinstownship.com/wp-content/uploads/2026/06/Trustees-Meeting-Minutes-May-26-2026.pdf
+  sha256: 43fb94963c300898ff4844b72f38d4ac48547491355adef20896112952f50459
+  bytes: 166218
+  pages: 4
+  fetched_at: '2026-12-18'
+  cites: >-
+    Public forum only (printed page 4): a resident's statement about backup generators at Aligned.
+    No act of the board concerns the project, so no resolution record is extracted.

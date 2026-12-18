@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-18T21:42:34.378369+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-18T22:06:02.823517+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **258** catalogued datasets — **223** reviewed.
-- **249** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **259** catalogued datasets — **224** reviewed.
+- **250** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -58,7 +58,7 @@ Snapshot reconciled: **2026-12-18T21:42:34.378369+00:00**. Regenerate with `wate
 | extracted | portsmouth | 1 | 1 | 0 | 0 |
 | extracted | recorder | 2 | 2 | 0 | 0 |
 | extracted | regulatory | 2 | 2 | 0 | 0 |
-| extracted | sandusky | 1 | 1 | 0 | 0 |
+| extracted | sandusky | 2 | 2 | 0 | 0 |
 | extracted | shalersville | 1 | 1 | 0 | 0 |
 | extracted | shawnee-township | 1 | 1 | 0 | 0 |
 | extracted | sidney | 5 | 5 | 0 | 0 |
@@ -142,7 +142,7 @@ Snapshot reconciled: **2026-12-18T21:42:34.378369+00:00**. Regenerate with `wate
 | ottawa | 65 | 55 | 10 |
 | piketon | 64 | 52 | 12 |
 | portsmouth | 64 | 52 | 12 |
-| sandusky | 63 | 51 | 12 |
+| sandusky | 64 | 52 | 12 |
 | shalersville | 62 | 50 | 12 |
 | sidney | 70 | 63 | 7 |
 | springfield | 61 | 50 | 11 |

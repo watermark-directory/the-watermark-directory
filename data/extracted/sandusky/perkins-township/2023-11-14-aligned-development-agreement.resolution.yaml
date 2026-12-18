@@ -1,0 +1,115 @@
+# Perkins Township Trustees, 2023-11-14 — Resolution 2023-184, "Development Agreement – Aligned
+# Data Centers". The township's first recorded act on the NEO-01 campus at 2509 Hayes Avenue.
+# Issue #1382, epic #1283.
+#
+# TAG VOCABULARY (per CLAUDE.md / evidentiary-discipline):
+#   [verified]  — printed in the township's own minutes.
+#   [reference] — a statement MADE at the meeting by a party; the minutes verify it was SAID,
+#                 not that it is so.
+#   [inference] — reasoned from [verified] facts, labelled.
+#   [open]      — not established by any captured source.
+
+as_of: '2026-12-18'
+site: sandusky
+strengthens: [record]
+issue: 'watermark-directory/the-watermark-directory#1382'
+epic: 'watermark-directory/the-watermark-directory#1283'
+
+source:
+  instrument: township-trustees-minutes
+  file: data/documents/sandusky/perkins-township/11-14-23-Regular-Session-Meeting-1.pdf
+  sha256: c2f2704138d9b90541252d67d722032c108452e38ec992c342b54eb472bffbdb
+  url: https://www.perkinstownship.com/wp-content/uploads/2023/12/11-14-23-Regular-Session-Meeting-1.pdf
+  content_verified: text-layer
+  note: >-
+    Born-digital (Microsoft Word export, 3 pages); the text layer is the document, not OCR. The
+    minutes say they were prepared "from digital recording & Administrator's notes" (p3).
+pages_read: [0, 1, 2]          # 0-based; "pN" and printed_page below are the printed "Page N of M"
+
+resolution:
+  instrument: >-
+    Perkins Township Trustees Resolution 2023-184 — Development Agreement – Aligned Data
+    Centers, 2023-11-14
+  resolution_no: '2023-184'                    # [verified] p1
+  body: Board of Trustees, Perkins Township, Erie County, Ohio
+  body_kind: township_trustees
+  subject_matter: development_agreement
+  meeting_date: '2023-11-14'
+  meeting_kind: regular
+  adopted: '2023-11-14'                        # [verified]
+  title_verbatim: Development Agreement – Aligned Data Centers
+  outcome: approved
+
+  vote:
+    motion_verbatim: >-
+      "to approve a Development Agreement related to Aligned Data Centers NEO) Propco, LLC's
+      project at 2509 Hayes Avenue"
+    motion_moved_by: Timothy Coleman
+    motion_seconded_by: James Lang
+    roll_call_recorded: true
+    tally_verbatim: "Roll Call: Mr. Lang, aye; Mr. Coleman, aye. Motion adopted."   # p2
+    present: [James Lang, Timothy Coleman]
+    absent: Jeffrey Ferrell ("Mr. Ferrell was excused", p1)
+    note: >-
+      Adopted 2-0 by the two trustees present. The opening parenthesis of "Aligned Data Centers
+      (NEO) Propco, LLC" is missing in the minutes as printed, and the same paragraph spells
+      "Aligned Date Centers"; both are transcribed as printed.
+
+  beneficiary:
+    name: Aligned Data Centers (NEO) Propco, LLC
+    address: 2509 Hayes Avenue, Perkins Township         # [verified] p1
+    note: >-
+      The party name is as the motion prints it. Its Ohio SOS registration (formation date,
+      jurisdiction, statutory agent) is [open]: not pulled (see #1953).
+
+  disclosures:
+    - id: KBI-TRANSFER
+      tag: '[verified]'
+      statement_verbatim: >-
+        "Administrator Boyle explained the process since the KBI property has transferred to a
+        new owner."
+      speaker: Administrator Boyle
+      note: >-
+        The township's own statement, at the meeting, that the former KBI property had changed
+        hands by 2023-11-14. The deed, grantor, grantee and consideration are [open]; the ~$52M
+        price stays [reference] (press).
+    - id: TOWNSHIP-IS-TIF-PARTY
+      tag: '[reference]'
+      statement_verbatim: >-
+        "Mr. Robinson stressed that while the Township has had TIFs in the past, this is a little
+        different because the Township is the entity entering into the TIF agreement, not the
+        County."
+      speaker: Dave Robinson, Aligned Data Centers
+      note: >-
+        The developer's characterization. It is consistent with the township's own adoption of
+        the TIF on 2023-12-19 (Res. 2023-214) and with the Erie County Auditor's county TIF
+        listing, which does not carry this project.
+    - id: STAKEHOLDER-SUPPORT
+      tag: '[reference]'
+      statement_verbatim: >-
+        "Mr. Boyle noted that they had the support of the local schools and other stakeholders.
+        Mr. Robinson also stressed the tremendous support from Rick Jeffrey, Erie County
+        Auditor."
+      speaker: Administrator Boyle; Dave Robinson
+    - id: COUNSEL-FEES-PAID-BY-DEVELOPER
+      tag: '[verified]'
+      statement_verbatim: >-
+        "Mr. Coleman moved to approve a Then & Now payment to Ice Miller for legal counsel
+        regarding economic development in the amount of $12,537. Mr. Boyle noted that as part of
+        the agreement Aligned Data will be paying for these fees."
+      resolution_no: '2023-188'
+      amount_usd: 12537
+      note: >-
+        Res. 2023-188, adopted 2-0 the same night (p2). The $12,537 payment is the township's own
+        act. That Aligned reimburses it "as part of the agreement" is the administrator's
+        statement; the reimbursement clause itself is in the agreement, which is not in hand.
+
+  open:
+    - The executed development agreement (its parties, term, and payment schedule).
+    - Whether "Aligned Data" reimbursed the $12,537, and when.
+
+  confidence: high
+  warnings:
+    - >-
+      Minutes summarize the meeting; they are not a transcript. Every quoted statement is the
+      clerk's rendering of what was said.

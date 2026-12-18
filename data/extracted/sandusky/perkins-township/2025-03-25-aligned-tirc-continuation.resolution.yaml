@@ -1,0 +1,109 @@
+# Perkins Township Trustees, 2025-03-25 — Resolution 2025-37, accepting the Tax Incentive Review
+# Council's recommendation to continue the Aligned TIF; and the township's written answers in
+# that day's public forum (power, water, zoning, township benefit). Issue #1382, epic #1283.
+#
+# TAG VOCABULARY (per CLAUDE.md / evidentiary-discipline):
+#   [verified]  — printed in the township's own minutes.
+#   [reference] — a statement made at the meeting by a party; verified as SAID only.
+#   [inference] — reasoned from [verified] facts, labelled.
+#   [open]      — not established by any captured source.
+
+as_of: '2026-12-18'
+site: sandusky
+strengthens: [record]
+issue: 'watermark-directory/the-watermark-directory#1382'
+epic: 'watermark-directory/the-watermark-directory#1283'
+
+source:
+  instrument: township-trustees-minutes
+  file: data/documents/sandusky/perkins-township/March-25-2025-Regular-Session-Minutes.pdf
+  sha256: 787b8008032ce28a27f8f44b0afd1c82c1e016d98c76685f750f72c38743a870
+  url: https://perkinstownship.com/wp-content/uploads/2025/10/March-25-2025-Regular-Session-Minutes.pdf
+  content_verified: text-layer
+  note: >-
+    Born-digital (Microsoft Word export, 4 pages). The PDF's creation date is 2025-10-22 and its
+    upload path is 2025/10: the March minutes were posted about seven months after the meeting.
+    The meeting date is read from the document's own header, not the filename.
+pages_read: [1, 3]          # 0-based; "pN" and printed_page below are the printed "Page N of M"
+
+resolution:
+  instrument: >-
+    Perkins Township Trustees Resolution 2025-37 — Accept the Township's Tax Incentive Review
+    Council (TIRC) recommendation to continue the TIF agreement with Aligned Data Center,
+    2025-03-25
+  resolution_no: '2025-37'                     # [verified] p2
+  body: Board of Trustees, Perkins Township, Erie County, Ohio
+  body_kind: township_trustees
+  subject_matter: tax_increment_financing
+  meeting_date: '2025-03-25'
+  meeting_kind: regular
+  adopted: '2025-03-25'                        # [verified]
+  title_verbatim: >-
+    Accept the Township's Tax Incentive Review Council (TIRC) recommendation to continue the TIF
+    agreement between Perkins Township and the Developer, Aligned Data Center, per current
+    agreement.
+  outcome: approved
+
+  vote:
+    motion_moved_by: Timothy Coleman
+    motion_seconded_by: James Lang
+    presiding: Timothy Coleman, Chairman
+    roll_call_recorded: true
+    tally_verbatim: "Roll call: Mr. Ommert, aye; Mr. Lang, aye; Mr. Coleman, aye. Resolution passed."
+    present: [James Ommert, James Lang, Timothy Coleman]
+    note: >-
+      "The discussion between the Trustees was to confirm that we will be continuing with the
+      current agreement." The TIRC's own report and recommendation are not in hand [open].
+
+  disclosures:
+    - id: POWER-SUPPLY
+      tag: '[verified]'
+      statement_verbatim: >-
+        "The data center site benefits from one of the largest supplies of electricity in
+        northern Ohio as a result of the former large auto parts factory on this site. Understood
+        that Aligned worked with Ohio Edison on supply updates prior to construction."
+      printed_page: 4
+      note: >-
+        The township's written answer to a resident (Holly Wenzinger). Verified as the
+        township's statement; it is not a utility record. Names Ohio Edison as the utility.
+    - id: WATER-SUPPLY-ERIE-COUNTY
+      tag: '[verified]'
+      statement_verbatim: >-
+        "Water supply to this development is supplied by Erie County. The Township has no
+        information that indicates that this development somehow negatively impacts water
+        supply, and if it did, the Township believes that the County would probably have denied
+        the approval of water service to the property."
+      printed_page: 4
+      note: >-
+        The township's statement that Erie County supplies water and approved water service. The
+        county's approval and any service agreement or volumes are [open].
+    - id: ZONING-I2
+      tag: '[verified]'
+      statement_verbatim: >-
+        "This property is zoned "I-2" Heavy Industrial District by the Township's Zoning Map and
+        Zoning Resolution."
+      printed_page: 4
+      note: Also cites the zoning resolution's noise standard, Section 21.9(1).
+    - id: DA-PAYMENT-PROVISIONS
+      tag: '[verified]'
+      statement_verbatim: >-
+        "The Township negotiated a Development Agreement with Aligned Data that provides for the
+        property's development. That Agreement also contains provisions that include the Township
+        being re-imbursed for its legal expenses, annual payments to the Township, Perkins
+        Schools and EHOVE, etc."
+      printed_page: 4
+      note: >-
+        The township's own summary of the development agreement (Res. 2023-184). It names
+        ANNUAL payments, where the 2023-12-19 minutes name a one-time $475,000 payment; both
+        may be true of the same agreement. The amounts and schedule of annual payments are
+        [open] until the agreement is read.
+
+  open:
+    - The TIRC's report and recommendation for tax year 2024.
+    - The Erie County water-service approval for the property.
+
+  confidence: high
+  warnings:
+    - >-
+      The public-forum answers are the township's written responses "briefly described" in the
+      minutes; they are not sworn and not adjudicated.

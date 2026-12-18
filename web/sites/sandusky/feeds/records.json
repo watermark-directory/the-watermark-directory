@@ -1,5 +1,318 @@
 [
   {
+    "rel": "sandusky/perkins-township/2023-11-14-aligned-development-agreement.resolution.yaml",
+    "group": "local-legislation",
+    "title": "Perkins Township Trustees Resolution 2023-184 — Development Agreement – Aligned Data Centers, 2023-11-14",
+    "confidence": "high",
+    "warnings": [
+      "Minutes summarize the meeting; they are not a transcript. Every quoted statement is the clerk's rendering of what was said."
+    ],
+    "fields": {
+      "instrument": "Perkins Township Trustees Resolution 2023-184 — Development Agreement – Aligned Data Centers, 2023-11-14",
+      "resolution_no": "2023-184",
+      "body": "Board of Trustees, Perkins Township, Erie County, Ohio",
+      "body_kind": "township_trustees",
+      "subject_matter": "development_agreement",
+      "meeting_date": "2023-11-14",
+      "meeting_kind": "regular",
+      "adopted": "2023-11-14",
+      "title_verbatim": "Development Agreement – Aligned Data Centers",
+      "outcome": "approved",
+      "vote": {
+        "motion_verbatim": "\"to approve a Development Agreement related to Aligned Data Centers NEO) Propco, LLC's project at 2509 Hayes Avenue\"",
+        "motion_moved_by": "Timothy Coleman",
+        "motion_seconded_by": "James Lang",
+        "roll_call_recorded": true,
+        "tally_verbatim": "Roll Call: Mr. Lang, aye; Mr. Coleman, aye. Motion adopted.",
+        "present": [
+          "James Lang",
+          "Timothy Coleman"
+        ],
+        "absent": "Jeffrey Ferrell (\"Mr. Ferrell was excused\", p1)",
+        "note": "Adopted 2-0 by the two trustees present. The opening parenthesis of \"Aligned Data Centers (NEO) Propco, LLC\" is missing in the minutes as printed, and the same paragraph spells \"Aligned Date Centers\"; both are transcribed as printed."
+      },
+      "beneficiary": {
+        "name": "Aligned Data Centers (NEO) Propco, LLC",
+        "address": "2509 Hayes Avenue, Perkins Township",
+        "note": "The party name is as the motion prints it. Its Ohio SOS registration (formation date, jurisdiction, statutory agent) is [open]: not pulled (see #1953)."
+      },
+      "disclosures": [
+        {
+          "id": "KBI-TRANSFER",
+          "tag": "[verified]",
+          "statement_verbatim": "\"Administrator Boyle explained the process since the KBI property has transferred to a new owner.\"",
+          "speaker": "Administrator Boyle",
+          "note": "The township's own statement, at the meeting, that the former KBI property had changed hands by 2023-11-14. The deed, grantor, grantee and consideration are [open]; the ~$52M price stays [reference] (press)."
+        },
+        {
+          "id": "TOWNSHIP-IS-TIF-PARTY",
+          "tag": "[reference]",
+          "statement_verbatim": "\"Mr. Robinson stressed that while the Township has had TIFs in the past, this is a little different because the Township is the entity entering into the TIF agreement, not the County.\"",
+          "speaker": "Dave Robinson, Aligned Data Centers",
+          "note": "The developer's characterization. It is consistent with the township's own adoption of the TIF on 2023-12-19 (Res. 2023-214) and with the Erie County Auditor's county TIF listing, which does not carry this project."
+        },
+        {
+          "id": "STAKEHOLDER-SUPPORT",
+          "tag": "[reference]",
+          "statement_verbatim": "\"Mr. Boyle noted that they had the support of the local schools and other stakeholders. Mr. Robinson also stressed the tremendous support from Rick Jeffrey, Erie County Auditor.\"",
+          "speaker": "Administrator Boyle; Dave Robinson"
+        },
+        {
+          "id": "COUNSEL-FEES-PAID-BY-DEVELOPER",
+          "tag": "[verified]",
+          "statement_verbatim": "\"Mr. Coleman moved to approve a Then & Now payment to Ice Miller for legal counsel regarding economic development in the amount of $12,537. Mr. Boyle noted that as part of the agreement Aligned Data will be paying for these fees.\"",
+          "resolution_no": "2023-188",
+          "amount_usd": 12537,
+          "note": "Res. 2023-188, adopted 2-0 the same night (p2). The $12,537 payment is the township's own act. That Aligned reimburses it \"as part of the agreement\" is the administrator's statement; the reimbursement clause itself is in the agreement, which is not in hand."
+        }
+      ],
+      "open": [
+        "The executed development agreement (its parties, term, and payment schedule).",
+        "Whether \"Aligned Data\" reimbursed the $12,537, and when."
+      ]
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "sandusky/perkins-township/2023-11-14-aligned-development-agreement.resolution.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "sandusky/perkins-township/11-14-23-Regular-Session-Meeting-1.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
+    "rel": "sandusky/perkins-township/2023-12-19-aligned-tif.resolution.yaml",
+    "group": "local-legislation",
+    "title": "Perkins Township Trustees Resolution 2023-214 — Approve a Tax Increment Finance Agreement with Aligned Data Centers, 2023-12-19",
+    "confidence": "high",
+    "warnings": [
+      "Minutes summarize the meeting; they are not a transcript. Terms stated by staff are their description of an agreement this corpus does not hold."
+    ],
+    "fields": {
+      "instrument": "Perkins Township Trustees Resolution 2023-214 — Approve a Tax Increment Finance Agreement with Aligned Data Centers, 2023-12-19",
+      "resolution_no": "2023-214",
+      "body": "Board of Trustees, Perkins Township, Erie County, Ohio",
+      "body_kind": "township_trustees",
+      "subject_matter": "tax_increment_financing",
+      "statute": "[open] — the minutes name no R.C. section. They describe \"new authority that is available to cities and townships, and not counties\"; which section the agreement was made under is for the agreement to say.",
+      "meeting_date": "2023-12-19",
+      "meeting_kind": "regular",
+      "adopted": "2023-12-19",
+      "title_verbatim": "Approve a Tax Increment Finance Agreement with Aligned Data Centers",
+      "outcome": "approved",
+      "vote": {
+        "motion_verbatim": "\"to approve a tax increment finance agreement with Aligned Data Centers, 2509 Hayes Avenue, Perkins Township\"",
+        "motion_moved_by": "Jeffrey Ferrell",
+        "motion_seconded_by": "Timothy Coleman",
+        "presiding": "Jeffrey Ferrell, Chairman",
+        "roll_call_recorded": true,
+        "tally_verbatim": "Roll call: Mr. Lang, aye; Mr. Coleman, aye; Mr. Ferrell, aye. Resolution adopted.",
+        "present": [
+          "James Lang",
+          "Timothy Coleman",
+          "Jeffrey Ferrell"
+        ],
+        "note": "Before the motion the chairman disputed campaign literature claiming he had already granted the agreement; the administrator confirmed it had not been approved before this meeting (p1). That is the township's record that 2023-12-19 is the adoption date."
+      },
+      "appearances": [
+        "David Robinson, Vice Chair of Aligned Data Centers (remote)",
+        "Jennifer Roth, Tucker, Ellis LLP, Aligned's legal counsel (remote)",
+        "Kip Wahlers, Ice Miller, LLP, the Township's legal counsel (remote; also rendered \"Kip Walters\" on p2 — both spellings are the minutes')",
+        "Todd Boggs, Superintendent, Perkins Local Schools",
+        "Mike Spafford, Treasurer, Perkins Local Schools",
+        "Eric Wobser and Nico Samaniego, Greater Sandusky Partnership"
+      ],
+      "terms": [
+        {
+          "id": "TIF-SPLIT",
+          "tag": "[verified]",
+          "statement_verbatim": "\"Mr. Boyle mentioned that the previous agreement was an 80-20 agreement, where this one is a 70-30 agreement which is more favorable to the Township and school districts.\"",
+          "speaker": "Administrator Boyle",
+          "printed_page": 1,
+          "note": "Which side of 70-30 is the exempted share is not stated. \"The previous agreement\" is most likely the earlier proposal for the same Hayes Avenue property that Boyle had just reviewed, which \"would have required annexation to the City of Sandusky\", and which the chairman later calls \"the negotiations with Lewco\" (p2) [inference — the minutes do not name the counterparty of \"the previous agreement\" in the same sentence]."
+        },
+        {
+          "id": "NO-BONDS",
+          "tag": "[verified]",
+          "statement_verbatim": "\"The property owners continue to pay property taxes. There is no risk to the Township since there are no bonds to be issued.\"",
+          "speaker": "Administrator Boyle",
+          "printed_page": 1
+        },
+        {
+          "id": "EXISTING-TAXES-CONTINUE",
+          "tag": "[verified]",
+          "statement_verbatim": "\"Director Byington clarified that the owners will continue to pay the taxes that have been paid in the past. It is the taxes on the new development that will be deferred.\"",
+          "speaker": "Director (later Assistant Administrator) Angela Byington",
+          "printed_page": 1
+        },
+        {
+          "id": "ONE-TIME-PAYMENT",
+          "tag": "[verified]",
+          "statement_verbatim": "\"There is a one-time payment of $475,000 to offset the pilot payments which will not be received until 2025. $300,000 will be to Perkins Local Schools, $150,000 to the Township, and $25,000 to EHOVE.\"",
+          "speaker": "Director Angela Byington",
+          "printed_page": 1,
+          "amounts_usd": {
+            "total": 475000,
+            "perkins_local_schools": 300000,
+            "perkins_township": 150000,
+            "ehove_career_center": 25000
+          },
+          "arithmetic": "300,000 + 150,000 + 25,000 = 475,000 [inference]: the parts sum to the total.",
+          "note": "Supersedes the ~$325k carried from press in #1283. Who pays the $475,000 is not stated in this sentence; the context is the developer's agreement [inference]."
+        }
+      ],
+      "disclosures": [
+        {
+          "id": "BILLION-DOLLAR-CHARACTERIZATION",
+          "tag": "[reference]",
+          "statement_verbatim": "\"Mr. Coleman noted that with the future phases this is potentially a billion-dollar investment in our community. Mr. Robinson added that with the electronics that will go into the buildings, it is a multiple of two times that or more.\"",
+          "printed_page": 2,
+          "note": "A trustee's and the developer's characterization; no instrument states a figure."
+        },
+        {
+          "id": "AUDITOR-CONSULTED",
+          "tag": "[verified]",
+          "statement_verbatim": "\"The Township has had discussions with the Erie County Auditor regarding the tax ramifications and the residents are not negatively affected.\"",
+          "speaker": "Administrator Boyle",
+          "printed_page": 2,
+          "note": "That the discussions occurred is the township's statement; the conclusion is its view."
+        },
+        {
+          "id": "LARGEST-PROJECT",
+          "tag": "[reference]",
+          "statement_verbatim": "\"This project with Aligned is going to be the biggest project in the history of Erie County and does not involve annexation.\"",
+          "speaker": "Chairman Ferrell",
+          "printed_page": 2
+        },
+        {
+          "id": "FIRE-STATION-DEBT",
+          "tag": "[verified]",
+          "statement_verbatim": "\"Mr. Ferrell said even though we may have some debt on this, with the new development of Aligned Data and selling of the two properties, the yearly payments should not be a financial problem.\"",
+          "resolution_no": "2023-227",
+          "printed_page": 6,
+          "note": "Said on Res. 2023-227 (Fund 4913, Capital Projects – Fire Station), adopted 3-0 the same day. The chairman links the township's planned fire-station borrowing to revenue from the Aligned development. That the revenue will arrive as expected is [open]."
+        }
+      ],
+      "open": [
+        "The executed TIF agreement (statutory basis, term, percentage, service-payment schedule).",
+        "Who makes the $475,000 one-time payment, and whether it was paid.",
+        "Which share is exempt under the \"70-30\" split."
+      ]
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "sandusky/perkins-township/2023-12-19-aligned-tif.resolution.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "sandusky/perkins-township/12-19-23-Regular-Session-Meeting.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
+    "rel": "sandusky/perkins-township/2025-03-25-aligned-tirc-continuation.resolution.yaml",
+    "group": "local-legislation",
+    "title": "Perkins Township Trustees Resolution 2025-37 — Accept the Township's Tax Incentive Review Council (TIRC) recommendation to continue the TIF agreement with Aligned Data Center, 2025-03-25",
+    "confidence": "high",
+    "warnings": [
+      "The public-forum answers are the township's written responses \"briefly described\" in the minutes; they are not sworn and not adjudicated."
+    ],
+    "fields": {
+      "instrument": "Perkins Township Trustees Resolution 2025-37 — Accept the Township's Tax Incentive Review Council (TIRC) recommendation to continue the TIF agreement with Aligned Data Center, 2025-03-25",
+      "resolution_no": "2025-37",
+      "body": "Board of Trustees, Perkins Township, Erie County, Ohio",
+      "body_kind": "township_trustees",
+      "subject_matter": "tax_increment_financing",
+      "meeting_date": "2025-03-25",
+      "meeting_kind": "regular",
+      "adopted": "2025-03-25",
+      "title_verbatim": "Accept the Township's Tax Incentive Review Council (TIRC) recommendation to continue the TIF agreement between Perkins Township and the Developer, Aligned Data Center, per current agreement.",
+      "outcome": "approved",
+      "vote": {
+        "motion_moved_by": "Timothy Coleman",
+        "motion_seconded_by": "James Lang",
+        "presiding": "Timothy Coleman, Chairman",
+        "roll_call_recorded": true,
+        "tally_verbatim": "Roll call: Mr. Ommert, aye; Mr. Lang, aye; Mr. Coleman, aye. Resolution passed.",
+        "present": [
+          "James Ommert",
+          "James Lang",
+          "Timothy Coleman"
+        ],
+        "note": "\"The discussion between the Trustees was to confirm that we will be continuing with the current agreement.\" The TIRC's own report and recommendation are not in hand [open]."
+      },
+      "disclosures": [
+        {
+          "id": "POWER-SUPPLY",
+          "tag": "[verified]",
+          "statement_verbatim": "\"The data center site benefits from one of the largest supplies of electricity in northern Ohio as a result of the former large auto parts factory on this site. Understood that Aligned worked with Ohio Edison on supply updates prior to construction.\"",
+          "printed_page": 4,
+          "note": "The township's written answer to a resident (Holly Wenzinger). Verified as the township's statement; it is not a utility record. Names Ohio Edison as the utility."
+        },
+        {
+          "id": "WATER-SUPPLY-ERIE-COUNTY",
+          "tag": "[verified]",
+          "statement_verbatim": "\"Water supply to this development is supplied by Erie County. The Township has no information that indicates that this development somehow negatively impacts water supply, and if it did, the Township believes that the County would probably have denied the approval of water service to the property.\"",
+          "printed_page": 4,
+          "note": "The township's statement that Erie County supplies water and approved water service. The county's approval and any service agreement or volumes are [open]."
+        },
+        {
+          "id": "ZONING-I2",
+          "tag": "[verified]",
+          "statement_verbatim": "\"This property is zoned \"I-2\" Heavy Industrial District by the Township's Zoning Map and Zoning Resolution.\"",
+          "printed_page": 4,
+          "note": "Also cites the zoning resolution's noise standard, Section 21.9(1)."
+        },
+        {
+          "id": "DA-PAYMENT-PROVISIONS",
+          "tag": "[verified]",
+          "statement_verbatim": "\"The Township negotiated a Development Agreement with Aligned Data that provides for the property's development. That Agreement also contains provisions that include the Township being re-imbursed for its legal expenses, annual payments to the Township, Perkins Schools and EHOVE, etc.\"",
+          "printed_page": 4,
+          "note": "The township's own summary of the development agreement (Res. 2023-184). It names ANNUAL payments, where the 2023-12-19 minutes name a one-time $475,000 payment; both may be true of the same agreement. The amounts and schedule of annual payments are [open] until the agreement is read."
+        }
+      ],
+      "open": [
+        "The TIRC's report and recommendation for tax year 2024.",
+        "The Erie County water-service approval for the property."
+      ]
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "sandusky/perkins-township/2025-03-25-aligned-tirc-continuation.resolution.yaml",
+      "source_kind": "document",
+      "page": 2,
+      "pages": [
+        2,
+        4
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "sandusky/perkins-township/March-25-2025-Regular-Session-Minutes.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
     "rel": "oepa/sandusky/2PF00001.npdes.yaml",
     "group": "permits-npdes",
     "title": "City of Sandusky Water Pollution Control wastewater treatment works",

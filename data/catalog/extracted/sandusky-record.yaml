@@ -1,0 +1,63 @@
+id: sandusky-record
+title: Sandusky · Perkins Twp — the governance record (Res. 2023-184 development agreement, Res. 2023-214 TIF, Res. 2025-37 TIRC continuation)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Five primary documents from two public bodies, each read from its own born-digital text
+    layer. TOWNSHIP: four Perkins Township Board of Trustees minutes fetched from the township's
+    WordPress uploads on 2026-12-18 — 2023-11-14 (Res. 2023-184, the development agreement with
+    Aligned Data Centers (NEO) Propco, LLC at 2509 Hayes Avenue, and Res. 2023-188, the Ice Miller
+    fees), 2023-12-19 (Res. 2023-214, the TIF agreement, with staff's statement of its terms),
+    2025-03-25 (Res. 2025-37, the TIRC continuation, and the township's written public-forum
+    answers on power, water and zoning), and 2026-05-26 (public forum only; filed, not extracted,
+    because no act of the board concerns the project). Each sha256 matched the pin recorded in
+    data/extracted/sandusky/data-centers.md on 2026-12-17. COUNTY: the Erie County commissioners'
+    journal of 2025-10-01 (a Homestead Exemption information session at which the board took no
+    action on the project), from the county's Commission Meeting Minutes page; filed, not
+    extracted, for the same reason. Bytes are vaulted under data/documents/sandusky/
+    {perkins-township,commissioners}/ with sha256s in each directory's filename-map.yaml.
+license: Public record (Ohio township trustees' minutes; county commissioners' journal)
+access_tier: public
+site_scope: site:sandusky
+storage:
+- relpath: extracted/sandusky/perkins-township/2023-11-14-aligned-development-agreement.resolution.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/sandusky/perkins-township/2023-12-19-aligned-tif.resolution.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/sandusky/perkins-township/2025-03-25-aligned-tirc-continuation.resolution.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+provenance: document
+tags:
+- record
+- local-legislation
+- development-agreement
+- tax-increment-financing
+- tax-incentive-review-council
+- township-trustees
+- county-commissioners
+- minutes
+- resolution
+- sandusky
+- erie-county
+- perkins-township
+- aligned-data-centers
+notes: >-
+  Issue #1382 (under epic #1283) — the record domain. Three new `local-legislation` records take
+  Sandusky's `records` feed from 1 to 4 and `readiness.record` from seeded to live
+  (RECORD_LIVE_THRESHOLD = 2); the tier moves backdrop to case. WHAT IT ESTABLISHES: the township,
+  not the county, is the TIF party; the TIF was adopted 3-0 on 2023-12-19 and described by staff
+  as 70-30 with no bonds and a one-time $475,000 payment ($300,000 Perkins Local Schools, $150,000
+  township, $25,000 EHOVE), superseding the ~$325k carried from press; the development agreement
+  (2-0, 2023-11-14, one trustee excused) also carries "annual payments" to the township, schools
+  and EHOVE by the township's own 2025-03-25 summary, amounts unread. WHAT IT DOES NOT: the
+  executed agreements, the deed for 2509 Hayes Avenue (Erie County Recorder), and the Ohio SOS
+  filings for the Propco are not in hand. The Erie County Auditor's property search and the Ohio
+  SOS business search both return HTTP 403 to scripted clients, so those are unsearched routes,
+  not absences. NO ENTITY NODES: no `deed:` or `filing:` block is produced by this ingest.

@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "870b134b2854992ef5bfee733812814b05804d5a6eea49dde6c15f69fc7157e9",
+  "catalog_version": "b082265410eb1eb44ec89a57d6dc5bd82f56904412736171556c2381dac848ef",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2305,6 +2305,14 @@
       "site": "lima",
       "local_id": "rsei-inventory",
       "title": "Allen County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:sandusky-record",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "sandusky-record",
+      "title": "Sandusky · Perkins Twp — the governance record (Res. 2023-184 development agreement, Res. 2023-214 TIF, Res. 2025-37 TIRC continuation)",
       "feed": "catalog"
     },
     {
