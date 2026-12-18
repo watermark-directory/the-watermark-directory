@@ -1,6 +1,6 @@
 {
   "site": "urbana",
-  "catalog_version": "983d211b83d409cc006ceec77862ce7a52800594541c76e1a457c0f43b2a526e",
+  "catalog_version": "761d17725c920cca55a47cf65ef52e2173129462d8aa5cd1eae2580d45a19b4c",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1168,7 +1168,7 @@
       "kind": "lead",
       "site": "urbana",
       "local_id": "THOR-CP",
-      "title": "Capture the Champaign County Common Pleas administrative appeal (the second Thor v. Urbana case)",
+      "title": "Capture the Common Pleas administrative appeal (2026 CV 112) — the City won on 2026-12-09; the decision is not in corpus",
       "feed": "leads"
     },
     {
@@ -1193,6 +1193,22 @@
       "site": "urbana",
       "local_id": "URB-CRA-GAP",
       "title": "No abatement exists — and most of the Thor assembly is outside the CRA it is associated with",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:urbana:URB-CRIST",
+      "kind": "lead",
+      "site": "urbana",
+      "local_id": "URB-CRIST",
+      "title": "A third suit, Crist, challenges the April 2025 zoning that let data centers into M-1 — for lack of notice",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:urbana:URB-MOU-LAND",
+      "kind": "lead",
+      "site": "urbana",
+      "local_id": "URB-MOU-LAND",
+      "title": "The withdrawn settlement reportedly covered County land Thor does not own — and the County wants its $30,000",
       "feed": "leads"
     },
     {
