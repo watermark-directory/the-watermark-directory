@@ -1,7 +1,7 @@
 # Urbana / Champaign County, OH — Data-Center Activity Register
 
 Discover-and-pin register for the Urbana watershed point (readiness epic #1263). Status **as of
-2026-09-28; settlement MOU updated 2026-11-02**. Tags are BOSC evidentiary discipline: `[verified]` = cited primary instrument or
+2026-09-28; updated 2026-11-02, 2026-11-17 and 2026-12-18**. Tags are BOSC evidentiary discipline: `[verified]` = cited primary instrument or
 official public record, `[inference]`, `[open]`, `[reference]` = secondary source, contributing
 leads and never findings.
 
@@ -331,3 +331,159 @@ the official canvass (reported for **2026-11-19**, Springfield News-Sun quoting 
   `[reference]` (read, not captured).
 - <https://www.peakofohio.com/local-news/bean-out-as-mayor-data-centers-banned-in-urbana-2026-midterm-election-results/>
   `[reference]`.
+
+## Update 2026-12-18 — the settlement is withdrawn, and the county court rules for the City
+
+A re-sweep on 2026-12-18. Unlike the two November updates, part of this one **is in the corpus**:
+the City's approved minutes for 2026-10-06, 10-20, 11-03, 11-17 and 12-01 were ingested under
+`data/documents/urbana/council/` (see its `filename-map.yaml`). Those rows are `[verified]` as
+records of what Council did and what was said to it. A statement made *to* Council (a resident, a
+committee member, the City's own lawyer) is `[verified]` only as having been said. Nothing above
+is deleted.
+
+### The settlement MOU — withdrawn, never voted
+
+- `[verified]` **Resolution 2740-26** is the instrument, titled in the 10-20 minutes "approving the
+  terms of the Memorandum of Understanding with Thor and authorizing execution of settlement
+  agreement, consent decree, and related documents". This fills the resolution number that the
+  11-02 and 11-17 updates left `[open]`.
+- `[verified]` **The 10-20 tabling vote was 4-3**, and the approved minutes name all seven: yes
+  Truelove, Thackery, Jumper, Scott; no Collier, Bean, Davis. This settles the 11-02 conflict
+  between the Springfield News-Sun's 4-2 and Peak of Ohio's 4-3: the press count that omitted Davis
+  was wrong. The same minutes carry an **Editor's Note**: under Council Rule 3.3 (Cod. Ord.
+  §111.02) tabling needs five of seven votes, so the resolution was "improperly tabled".
+- `[verified]` **11-03:** second reading, no action.
+- `[verified]` **11-17:** "Thor withdrew the settlement offer earlier today, making this Resolution
+  moot." Council removed Res. 2740-26 from the agenda **6-0**, with Thackery absent. Council never
+  voted on the MOU's merits. Do not report it as rejected: it was withdrawn.
+- `[reference]` Thor's statement (Melissa Gliatta, Thor Global COO, Springfield News-Sun
+  2026-11-19): withdrawal "is not walking away from Urbana", and the offer stands with the
+  mayor-elect, Council and the school district. The 11-17 minutes record that Thor approached the
+  City through its federal-case counsel, and that an informal poll of Council found it "too late"
+  `[verified]`. The law director clarified that no vote was taken `[verified]`.
+- ⚠️ **The MOU text never entered the record.** It is in none of the 10-20, 11-17 or 12-01 packets,
+  which carry only the agenda title. The terms in the 11-02 update therefore remain the press's
+  account `[reference]`, and so does the 2M sq ft figure (also reported by Peak of Ohio 11-04,
+  "under city regulations in place on February 13, 2026"). City counsel Dawn Frick told Council on
+  10-20 that the agreement "contemplates a subsequent development agreement", and that its Exhibit C
+  is only a *potential* scope for an environmental study the parties would agree later `[verified]`
+  as said.
+- `[verified]` as said, `[open]` as fact: residents told Council on 11-03 that **two County parcels
+  in the MOU are not Thor's**. On 10-20 a resident cited a prosecutor's-office letter saying Thor
+  "does not have all the land secured". On 12-01 a resident said the County still wants a
+  **$30,000** earnest-money payment on a failed sale to Thor. This bears directly on §1's 94.11-ac
+  County purchase agreement and the unconveyed Urbana Owner LLC contract parcels. The County's
+  instruments are the pull, not these statements.
+
+### Champaign County Common Pleas — judgment for the City
+
+- `[reference]` On **2026-12-09**, Judge **Nick A. Selvaggio** issued a 47-page ruling **affirming**
+  the BZA. It upholds the City's determination that Thor's 2026-02-13 application was incomplete:
+  no preliminary plat, no traffic-impact study, no pre-application meeting, no completed site plan.
+  The court also held the proposed road and parcel divisions required major-subdivision review.
+  Sources: Peak of Ohio 2026-12-09, WDTN, Every Settlement tracker.
+- `[reference]` The reported findings were that Thor filed in part to set a placeholder before the
+  moratorium, and that Thor's witness (Brian Hughes-Cromwick) testified the company knew of the
+  proposed moratorium. The court rejected Thor's claim that City officials stopped communicating.
+  These are the court's findings as *reported*. Read the decision before quoting them.
+- `[reference]` The case number is **2026 CV 112** (Peak of Ohio 2026-12-10, quoting the City's
+  statement). That makes it the first printed number for the companion case (#1360). It stays
+  `[reference]` until a Clerk of Courts record is read.
+- `[reference]` The ruling is reported as a **final appealable order**. It does not decide Thor's
+  vested-rights argument or its federal claims, and it does not bar every future development path.
+  `[inference]` An Ohio appeal would go to the **Second District Court of Appeals**, and App.R. 4(A)
+  gives 30 days from entry of judgment, which would be **about 2027-01-08** if the entry is dated
+  12-09. The entry date is unverified, so watch for a notice of appeal; do not assert the deadline.
+- `[verified]` as the City's own account (law director, 12-01 minutes): Judge Selvaggio found the
+  transcript insufficient and held an **evidentiary hearing to supplement the record on 2026-11-30**.
+  The record was "formally complete" after it. A resident said at the same meeting that the hearing
+  established the site plan was "originally preliminary and not permit ready" `[verified]` as said.
+  On 10-06 a resident told Council that the City and Thor had jointly moved to **stay** the appeal
+  and the judge declined. Citizen **interveners** are parties (Summer Woodburn is quoted as one,
+  WDTN) `[reference]`.
+- ⚠️ **This is a merits ruling. July's was not.** The 2026-07-20 order (§2) was a record-completeness
+  order. This one decides the R.C. 2506 appeal. Do not merge the two.
+
+### Federal case 3:26-cv-00196 — pending, no settlement
+
+- `[verified]` as the City's account: "no movement since the withdrawal of the settlement", with
+  discovery expected to "ramp up soon" (law director, 12-01). `[verified]` as said: the discovery
+  deadline is **2027-02-26** (a resident, 10-20 minutes; a search-result summary of the CourtListener
+  index gives the same date). `[reference]`: a motion to intervene (Doc. 30) with responses from both
+  parties. CourtListener refuses automated fetches (HTTP 403), so the docket itself is still unread.
+- The Common Pleas judgment does not dispose of the federal counts. It **does** bear on Count VIII
+  (the site-plan denial violated Ch. 1110), which turns on the same incompleteness question a state
+  court has now decided for the City. `[inference]` How preclusion runs is for the federal court.
+
+### A third case: *Crist* (April 2025 zoning, notice)
+
+- `[verified]` as the City's account (12-01): a suit by **Crist** challenges the City's **April
+  2025** zoning (`[inference]`: the Ord. 4619-25 to 4625-25 package that admitted data centers to M-1) for lack of
+  notice. A temporary-injunction hearing was unsuccessful, and the case is proceeding in the regular
+  course. The 10-06 minutes record Megan and Andy Crist of 111 Campground Rd., whose family horse
+  farm is "right across the street from the proposed location" `[verified]` as said. That they are
+  the plaintiffs is `[inference]`: the minutes give only the surname. The court, case number and
+  filing date are `[open]`. A resident at the 11-03 meeting refers to an "emergency injunction case"
+  heard that day in Common Pleas `[verified]` as said, which may be this case.
+- The 11-03 minutes also record that "a new lawsuit was served over the weekend" and that a motion to
+  enter executive session on it failed 4-3 (yes Bean, Thackery, Collier) `[verified]`. Whether that
+  suit is *Crist*, or what it is, is `[open]`.
+
+### The mayoralty and the ballot
+
+- `[verified]` Eugene "Gene" Fields is mayor. He was to be sworn in on Thursday 2026-11-19 in the
+  Municipal Courtroom (11-17 minutes), and the 12-01 minutes record his first meeting as mayor. The
+  City site lists "Mayor Gene Fields, 2026-2027". He told Council on 11-17 that he will meet Thor
+  "only … if all counsel is there" `[verified]` as said. This also explains the 11-17 note that the
+  board's ballot listed Fields alone: he was the only successor on the ballot.
+- `[open]` **Official certification.** The 11-17 update's three unofficial rows have not been
+  re-read against the board's certified canvass. That Fields was seated is consistent with
+  certification of the recall, but it is not the canvass. The **charter amendment's** certified
+  result is still unread. Capture the Champaign County BOE's certified abstract.
+
+### Moratorium committee and water
+
+- `[verified]` as said (11-17): moratorium-committee member Carafa told Council that the City water
+  supply is "built to handle 4.8 million gallons per day" against current use of 1.8 MGD, that the
+  aquifer is rated "highly susceptible" by Ohio EPA, and that the WPCF runs "well under
+  half-capacity" except in wet weather. The 1.8 MGD figure agrees with the `[verified]` 1.76 MGD
+  2024 withdrawal (§1, Hydrology screen). The **4.8 MGD supply capacity is new** and is the first
+  denominator for lead `URB-WATER-METER`. It stays `[verified]` only as said until the water
+  system's own capacity figure is read. On the register's own bracket, 0.49–1.64 MGD is 10–34% of
+  that capacity `[inference]`.
+- `[verified]` The committee is delivering its "Urbana Data Center Standards Report" in sections.
+  Decommissioning, air quality & EMF, and benefits were ready on 12-01. The **2026-12-15 packet
+  part 2** carries the subcommittee recommendations (not ingested; see the council README). The
+  packet notes that "since Ord. 4635-26, data centers are not a listed use" and that the charter's
+  coverage turns on **7.5 MW** whether or not a facility is a data center. Both are the committee's
+  reading.
+
+### Unchanged since 2026-11-17
+
+- The Urbana Township Trustees' 2026-10-05 hearing outcome is still not published on
+  urbanatownship.com/public-notices. The page now headlines a **2026-12-21 5:00 p.m.** meeting
+  with no stated subject.
+- No construction-stormwater NOI, air PTI or interconnection instrument for the campus.
+
+### Instruments to pull (added 2026-12-18)
+
+1. **2026 CV 112** — Judge Selvaggio's 2026-12-09 decision and entry, from the Champaign County
+   Clerk of Courts. Watch for a notice of appeal to the Second District (#1360).
+2. **Res. 2740-26 and the MOU with Exhibits A–C** — R.C. 149.43 to the Clerk of Council. The offer
+   was withdrawn, but it remains a record.
+3. ***Crist v. City of Urbana*** — court, number, complaint and the injunction ruling.
+4. **Champaign County BOE certified abstract**, 2026-11-03 (charter amendment and recall).
+5. **County ↔ Thor earnest-money dispute** ($30,000) and the prosecutor's land letter cited on 10-20.
+   These close or revise the 94.11-ac County contract question (§1).
+6. **2026-12-15 council packet, part 2** — the moratorium committee's standards report.
+
+### Sources (added 2026-12-18)
+
+- Corpus: `data/documents/urbana/council/2026-{10-06,10-20,11-03,11-17,12-01}_approved_city_council_meeting_minutes.pdf`.
+- <https://www.peakofohio.com/featured-news/judge-upholds-urbanas-rejection-of-thor-data-center-application/> (2026-12-09)
+- <https://www.peakofohio.com/local-news/city-of-urbana-issues-statement-after-ruling-in-thor-equities-case/> (2026-12-10)
+- <https://www.wdtn.com/news/miami-valley-data-centers/court-upholds-urbana-decision-to-reject-data-center-plan/>
+- <https://www.springfieldnewssun.com/local/urbana-data-center-project-in-limbo-after-developer-withdraws-mou/article_5e9997eb-c68f-5a1a-9dc6-73a20ffc352a.html> (2026-11-19)
+- <https://www.peakofohio.com/local-news/46917/> (2026-11-04)
+- <https://everysettlement.com/data-center-lawsuit-tracker/> (tertiary; a pointer, never a source)
+- <https://urbanaohio.com/mayors--directors.html>

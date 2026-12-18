@@ -286,9 +286,23 @@ ordinance_record:
 companion_case:
   court: "Champaign County Court of Common Pleas"
   posture: "Administrative appeal (R.C. Ch. 2506) of the BZA's affirmance of the 'incomplete' site-plan determination"
-  status: open
-  case_no: null                              # [open] — not in corpus
+  status: open                               # the filing is still not in corpus; see `reported` below
+  case_no: null                              # [open] — not in corpus; "2026 CV 112" is REPORTED, see below
   follow_up: "watermark-directory/the-watermark-directory#1360"
+  reported:                                  # added 2026-12-18 — none of this is a court record in corpus
+    as_of: "2026-12-18"
+    case_no: "2026 CV 112"                   # [reference] — Peak of Ohio 2026-12-10, quoting the City's statement
+    judge: "Nick A. Selvaggio"               # [reference] — Peak of Ohio 2026-12-09; also named in the City's 2026-12-01 minutes
+    record_supplemented: "2026-11-30"        # [verified] as the City's account — law director, approved 2026-12-01 minutes ("yesterday")
+    decision: "2026-12-09"                   # [reference] — Peak of Ohio / WDTN
+    disposition: "BZA affirmed — the City's 'incomplete' determination upheld"   # [reference]
+    final_appealable_order: true             # [reference] — as reported; the entry is unread
+    appeal: null                             # [open] — watch the Second District; App.R. 4(A) is 30 days from entry
+    note: >
+      A MERITS decision on the R.C. 2506 appeal, distinct from the 2026-07-20 record-completeness
+      order. It does not decide Thor's vested-rights argument or the federal counts. Promote
+      `case_no` and flip `status` only when the Clerk of Courts record is read (#1360). See
+      data/extracted/urbana/data-centers.md, "Update 2026-12-18".
   known_from_complaint: >
     Doc #1 ¶¶71–72: Thor appealed the application denial to BOTH the Champaign County Court of
     Common Pleas AND the BZA (¶71), because the City's actions made it unclear who had denied the
@@ -300,4 +314,5 @@ open_targets:
   - "Exhibits 1–9 to Doc #1 (the four Apr-2025 ordinances, Res. 2727-26, the counsel letter, the BZA response, the motion for continuance, Ord. 4635-26) — separate ECF attachments; ingest to take the ordinance record [reference] → [verified]. Follow-up: #1359."
   - "The Champaign County Common Pleas administrative appeal (case number + complaint) — the companion case. Follow-up: #1360."
   - "Later docket entries in 3:26-cv-00196 (answer, any TRO/PI motion + ruling) — the case is live as of 2026-07-10."
+  - "Settlement (Res. 2740-26 / MOU) — WITHDRAWN by Thor 2026-11-17 and removed from Council's agenda 6-0 (approved 11-17 minutes, in corpus). Never voted on the merits; the MOU text is not in any packet. As of 2026-12-01 the City reports 'no movement' in the federal case (added 2026-12-18)."
   - "The City of Urbana minutes/ordinance source for Res. 2727-26 and Ord. 4635-26 — the defendant-side record."

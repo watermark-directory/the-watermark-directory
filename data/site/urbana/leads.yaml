@@ -105,22 +105,64 @@ leads:
     (Golf Vill. N. LLC v. City of Powell, 6th Cir.). Relief includes a Rule 65 injunction directing
     approval. This is the live legal spine of the Urbana story. OPEN — the outcome is pending; the
     nine complaint exhibits (the Apr-2025 ordinances, Res. 2727-26, Ord. 4635-26) and later docket
-    entries are not yet in corpus.
+    entries are not yet in corpus. UPDATE 2026-12-18: the mediated settlement (Res. 2740-26) was
+    WITHDRAWN by Thor on 2026-11-17 and removed from Council's agenda 6-0 without a merits vote
+    (approved minutes, in corpus); the City's law director reported "no movement" since, with
+    discovery expected to ramp up (discovery deadline reported as 2027-02-26).
   source: 'Complaint, Thor Equities et al. v. City of Urbana, No. 3:26-cv-00196-MJN-CHG (S.D. Ohio, 2026-06-19) · data/extracted/urbana/litigation-thor-v-urbana.yaml'
   issue: 1329
 - id: THOR-CP
   kind: question
   status: unanswered
   tag: open
-  title: Capture the Champaign County Common Pleas administrative appeal (the second Thor v. Urbana case)
+  title: 'Capture the Common Pleas administrative appeal (2026 CV 112) — the City won on 2026-12-09; the decision is not in corpus'
   detail: >
     The federal complaint (¶¶71–72) says Thor appealed the BZA's "incomplete" site-plan
     determination to BOTH the BZA and the Champaign County Court of Common Pleas (an R.C. Ch. 2506
     administrative appeal), hand-delivering the BZA appeal on 2026-03-20. Only the federal case is in
-    corpus. OPEN — the Common Pleas filing and its case number are not yet ingested; retrieve from
-    the Champaign County Clerk of Courts and add to litigation-thor-v-urbana.yaml `companion_case`.
+    corpus. UPDATE 2026-12-18: reported as No. 2026 CV 112 before Judge Nick A. Selvaggio, who on
+    2026-12-09 AFFIRMED the BZA in a 47-page decision reported as a final appealable order (Peak of
+    Ohio, WDTN); the City's own minutes record the record-supplementing evidentiary hearing of
+    2026-11-30. OPEN — none of that is a court record in corpus yet: pull the decision and entry from
+    the Champaign County Clerk of Courts, confirm the number, and watch for a notice of appeal to the
+    Second District.
   source: 'Complaint ¶¶71–72 (3:26-cv-00196) · data/extracted/urbana/litigation-thor-v-urbana.yaml companion_case'
   issue: 1360
+- id: URB-CRIST
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'A third suit, Crist, challenges the April 2025 zoning that let data centers into M-1 — for lack of notice'
+  detail: >
+    The City's interim law director told Council on 2026-12-01 (approved minutes, in corpus) that a
+    case styled "Crist" challenges the City's April 2025 zoning (read here, as inference, as the
+    Ord. 4619-25 to 4625-25 package that made data centers a permitted M-1 use), alleging the
+    plaintiffs did not receive notice, that a temporary-injunction hearing was unsuccessful, and that
+    the case is proceeding in the regular course. Residents Megan and Andy Crist, whose family farm is
+    across the street from the site, addressed Council on 2026-10-06; that they are the plaintiffs is
+    inference from the surname alone. If the April-2025 enactments were defectively noticed, that
+    reaches the foundation of Thor's vested-rights theory, which rests on the M-1 use those
+    ordinances created. OPEN — court, case number, filing date, complaint and the injunction ruling;
+    and whether the "new lawsuit … served over the weekend" before 2026-11-03 is this case.
+  source: 'data/documents/urbana/council/2026-12-01_approved_city_council_meeting_minutes.pdf · 2026-10-06 and 2026-11-03 minutes · data/extracted/urbana/data-centers.md (Update 2026-12-18)'
+  issue: 1263
+- id: URB-MOU-LAND
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'The withdrawn settlement reportedly covered County land Thor does not own — and the County wants its $30,000'
+  detail: >
+    Residents told Council, on the record of its approved minutes, that two County parcels in the
+    Res. 2740-26 settlement MOU are not Thor's (2026-11-03), that a letter from the prosecutor's office
+    says Thor "does not have all the land secured for the entire project" (2026-10-20), and that the
+    County still wants a $30,000 earnest-money payment on a failed sale to Thor (2026-12-01). These
+    are statements to Council, not instruments, but they bear on the register's open question of
+    whether the reported September-2024 County purchase agreement (94.11 ac at 2500 and 2200 S.
+    US-68) is the Urbana Owner LLC contract-parcel pair named in the federal complaint, and on
+    whether that contract has failed. OPEN — the County purchase agreement, the prosecutor's letter,
+    any County earnest-money claim or filing, and the MOU exhibits that list the parcels.
+  source: 'data/documents/urbana/council/2026-10-20, 2026-11-03 and 2026-12-01 approved minutes · data/extracted/urbana/land-assembly.yaml · data/extracted/urbana/data-centers.md §1'
+  issue: 1328
 - id: GH-448
   kind: question
   status: review

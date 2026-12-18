@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-09-03T12:25:50+00:00'
+  generated_at: '2026-12-18T19:52:59+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 7
-    bytes: 53440405
-    distinct_addresses: 7
+    artifacts: 12
+    bytes: 58619429
+    distinct_addresses: 12
 artifacts:
 - rel: documents/urbana/council/2024-11-19_regular_meeting_packet.pdf
   sha256: c3a6b0cdedc8801fa6f95276c4c1e32ea0b49f6dbcc00ceaf362a4a34b9f6a7d
@@ -35,6 +35,31 @@ artifacts:
 - rel: documents/urbana/council/2025-11-04_regular_meeting_packet.pdf
   sha256: 14ad9dfb43f152ac64e487644d014cebde1ee5ccf14b10fa8ccb72f91a5136a7
   bytes: 27007238
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/urbana/council/2026-10-06_approved_city_council_meeting_minutes.pdf
+  sha256: 3b0ac4184821e0558ebd686246ee2adb61844c13e9b799c27e6c3c6ec14c3234
+  bytes: 1057688
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/urbana/council/2026-10-20_approved_city_council_meeting_minutes.pdf
+  sha256: 95332e71f0b4cda79c079535ef7263fa16911d4eaf6ac1df21a60cf6a8ec72fd
+  bytes: 1039357
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/urbana/council/2026-11-03_approved_city_council_meeting_minutes.pdf
+  sha256: 85a65c0366a0149611d35e7b343023ae2074ecaa2ce9741ad77c0c6cc33bda6e
+  bytes: 1184815
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/urbana/council/2026-11-17_approved_city_council_meeting_minutes.pdf
+  sha256: 84161d3435364f0bc236d36ddf5ce5c54a9f79607b2ae336a7520c4635825a82
+  bytes: 1000965
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/urbana/council/2026-12-01_approved_city_council_meeting_minutes.pdf
+  sha256: ae480a3217f8e71b802469de2a6b75cff9c8c220530f9de0528bbd6281b23fac
+  bytes: 896199
   media_type: application/pdf
   redistributable: true
 - rel: documents/urbana/council/data_center_timeline_public_notice_2.26.26.docx.pdf
