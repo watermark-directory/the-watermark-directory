@@ -11,8 +11,11 @@ producer:
     address). Valor's own SEC filings on the Glorious Star, LLC acquisition (8-Ks of 2026-10-22,
     2026-11-09 and 2026-11-20 with exhibits, and the 10-Q for the quarter ended 2026-09-30), fetched
     from EDGAR 2026-12-17 under data/documents/youngstown/sec/ with a filename-map, are the source
-    for the addresses and are read in the register's §2.
-license: Public record (county GIS reference data; SEC filings)
+    for the addresses and are read in the register's §2. The record's environmental_records block
+    (2026-12-18) reads the State Fire Marshal BUSTR facility records for the plant's six underground
+    storage tank facilities, kept as served under data/documents/youngstown/bustr/ with a
+    filename-map, and the RCRAInfo site page for handler OHD004168597, read in a browser.
+license: Public record (county GIS reference data; SEC filings; state and federal environmental registries)
 access_tier: public
 site_scope: site:youngstown
 storage:
@@ -29,6 +32,8 @@ tags:
 - parcels
 - zoning
 - sec-filing
+- underground-storage-tanks
+- rcra
 notes: >-
   Issue #1292. [verified] for what the county's public layers return, not a property card, deed or
   survey. Establishes: 1911 Logan Ave is not a county situs address; 1775 Logan Ave is the situs of
@@ -36,4 +41,6 @@ notes: >-
   only parcel 628.00's legal text names the former Parker-Hannifin replat; both 1775 Logan address
   points lie in a Youngstown IG district. The recorded deeds to the three parcels are catalogued
   separately as youngstown-recorder-deeds. Which parcel holds the leased ~30,888 sq ft and who the lessor is stay [open]; no parcel
-  here is asserted as the project site.
+  here is asserted as the project site. The BUSTR tank records are [verified] for the plant's
+  1989-1990 tank removals and releases (five NFA in 1992, one closed 1993); none names Lot 62366 or
+  38 Hubbard Road, so the 2005 easement's "remediation requirements" stay [open].
