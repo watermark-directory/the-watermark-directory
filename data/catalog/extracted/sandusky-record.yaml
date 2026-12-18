@@ -50,8 +50,10 @@ tags:
 - aligned-data-centers
 notes: >-
   Issue #1382 (under epic #1283) — the record domain. Three new `local-legislation` records take
-  Sandusky's `records` feed from 1 to 4 and `readiness.record` from seeded to live
-  (RECORD_LIVE_THRESHOLD = 2); the tier moves backdrop to case. WHAT IT ESTABLISHES: the township,
+  Sandusky's `records` feed from 2 to 5 (the base carries the 2PF00001 NPDES permit and #2285's
+  Sandusky South substation project). When this branch was opened the feed held only the permit
+  and `readiness.record` read seeded; #2285 has since brought it to 2, RECORD_LIVE_THRESHOLD, so
+  on main the domain is already live and these records deepen it rather than activate it. WHAT IT ESTABLISHES: the township,
   not the county, is the TIF party; the TIF was adopted 3-0 on 2023-12-19 and described by staff
   as 70-30 with no bonds and a one-time $475,000 payment ($300,000 Perkins Local Schools, $150,000
   township, $25,000 EHOVE), superseding the ~$325k carried from press; the development agreement
