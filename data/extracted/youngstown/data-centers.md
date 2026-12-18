@@ -138,7 +138,20 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
   says Valor bought 100% of Glorious Star from **Ke Gao**, an individual. The filings state no
   members of Glorious Sky, and no SOS filing after 2025-10-24 was among those downloaded. How the
   member of record relates to the 8-K's seller is `[open]`; that both carry the name Ke Gao is not
-  evidence that they are the same interest. Glorious Sky, LLC's own SOS record is unpulled `[open]`.
+  evidence that they are the same interest.
+- **Glorious Sky LLC's Ohio record is one filing** (the only one the portal lists, downloaded
+  2026-12-18): a **Texas** LLC's registration as a foreign LLC in Ohio, effective **2023-12-20**,
+  Ohio **registration 5155302**; statutory agent C T Corporation System, Columbus; signed for the LLC
+  by Dennis B. Angers `[verified]` (DOC 202335403300). It states **no member, manager or address**.
+  - It does not show that this Texas LLC is the "Glorious Sky, LLC" at 1052 Mahoning Ave NW, Warren,
+    that Glorious Star's amendments name: the two share a name and nothing the record shows. Read as
+    one entity only `[inference]`.
+  - Glorious Star's 2022 Articles named "GLORIOUS SKY, LLC" in the agent's acceptance block about 19
+    months before this registration took effect. Whether a Glorious Sky existed then, in Texas or
+    elsewhere, is `[open]`.
+  - Who owns or manages Glorious Sky is `[open]`. Ohio's registration does not say; the Texas
+    Secretary of State's formation record (its certificate of formation and any public information
+    report) is where its organizer and managers would appear.
 
 ## 3 — Ark Data Centers, 1343 Belmont Avenue (existing colocation)
 
@@ -177,9 +190,9 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
 
 ## Instruments to pull (priority order)
 
-1. **Valor / 1911 Logan Ave:** the Ohio SOS filings for Glorious Sky, LLC, the last member of record
-   Glorious Star's filings name, and any Glorious Star filing after 2025-10-24 (§2b, a browser
-   session past the human check); the auditor property cards and the Recorder's deeds for parcels 628.00,
+1. **Valor / 1911 Logan Ave:** Glorious Sky LLC's **Texas** formation record (certificate of
+   formation, public information reports), since its Ohio registration names no member (§2b); any
+   Glorious Star filing after 2025-10-24; the auditor property cards and the Recorder's deeds for parcels 628.00,
    293.00 and 629.00 (§2a); the land use contract; and any Mahoning County building or City zoning
    permit, by records request. A permit is what would pin a `SiteFacility`; the SEC filings do not.
 2. **Youngstown City Council legislation search** for "data center" and "moratorium", plus the
@@ -204,7 +217,8 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
     (10-Q, quarter ended 2026-09-30)
 - Ohio Secretary of State filings for Glorious Star, LLC (registration 4862053), five documents
   shelved with hashes in `data/documents/sos/youngstown/filename-map.yaml` `[verified]` as to each
-  filing (downloaded 2026-12-17 from <https://businesssearch.ohiosos.gov/>)
+  filing (downloaded 2026-12-17 from <https://businesssearch.ohiosos.gov/>), and Glorious Sky LLC's
+  foreign registration (registration 5155302), shelved alongside (downloaded 2026-12-18)
 - <https://gisapp.mahoningcountyoh.gov/arcgis/rest/services> `[verified]` (Mahoning County GIS public
   parcel, address and zoning layers; queried 2026-12-17; see `valor-logan-ave.parcels.yaml`)
 - <https://boe.co.trumbull.oh.gov/pdfs/Election%20Results%2011032026.pdf> `[verified]` (Trumbull

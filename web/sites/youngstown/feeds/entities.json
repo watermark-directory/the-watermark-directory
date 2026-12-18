@@ -1,5 +1,30 @@
 [
   {
+    "key": "C CORPORATION SYSTEM",
+    "display": "C T Corporation System",
+    "kind": "corporate",
+    "classification": "corporate_domestic",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "C T Corporation System"
+    ],
+    "signals": [],
+    "roles": {
+      "registered_agent": 1
+    },
+    "parcels": [],
+    "addresses": [
+      "4400 Easton Commons, Suite 125, Columbus, OH 43219"
+    ],
+    "sources": [
+      "sos/youngstown/202335403300.sos.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "GENERAL DYNAMICS",
     "display": "GENERAL DYNAMICS CORPORATION",
     "kind": "corporate",
@@ -40,6 +65,31 @@
       "data/reference/gleif/lei-records.yaml"
     ],
     "lei": "875500ULXB4CYQSJVA03",
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "GLORIOUS SKY",
+    "display": "Glorious Sky LLC",
+    "kind": "corporate",
+    "classification": "corporate_out_of_state",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Glorious Sky LLC"
+    ],
+    "signals": [
+      "tx"
+    ],
+    "roles": {
+      "registrant": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "sos/youngstown/202335403300.sos.yaml"
+    ],
+    "lei": null,
     "uei": null,
     "federal_obligations": null
   },
@@ -161,6 +211,29 @@
     "addresses": [],
     "sources": [
       "data/reference/rsei/inventory.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "DENNIS ANGERS",
+    "display": "Dennis B. Angers",
+    "kind": "individual",
+    "classification": "individual",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Dennis B. Angers"
+    ],
+    "signals": [],
+    "roles": {
+      "organizer": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "sos/youngstown/202335403300.sos.yaml"
     ],
     "lei": null,
     "uei": null,

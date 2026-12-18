@@ -17,6 +17,9 @@ storage:
 - relpath: extracted/sos/{site}/202212300322.sos.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: extracted/sos/{site}/202335403300.sos.yaml
+  media_type: application/x-yaml
+  lfs: false
 - relpath: extracted/sos/{site}/202520504058.sos.yaml
   media_type: application/x-yaml
   lfs: false
@@ -37,4 +40,5 @@ notes: 'Youngstown (#1292): [verified] as to each filing. Establishes Glorious S
   (registration 4862053, effective 2022-05-02, organizer Ke Gao), two 2025 member amendments (Glorious
   Sky, LLC removed and Hashunion Inc. added 2025-07-25; reversed 2025-10-24) and the 2025-09-24 agent
   change. No filing names Valor Energy or a Logan Avenue address; how the member of record relates to
-  the 8-K''s seller is [open]. Read in data/extracted/youngstown/data-centers.md §2b.'
+  the 8-K''s seller is [open]. Also Glorious Sky LLC''s 2023 Ohio foreign registration (Texas LLC, registration
+  5155302), which names no member. Read in data/extracted/youngstown/data-centers.md §2b.'
