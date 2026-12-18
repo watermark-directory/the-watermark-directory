@@ -85,7 +85,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "artifact/parker-hannifin",
@@ -96,7 +96,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "artifact/registered-agents",
@@ -140,7 +140,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "artifact/steel-forming",
@@ -151,7 +151,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "concept/7q10",
@@ -1020,7 +1020,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "record/recorder-youngstown-201600026642-deed",
@@ -1031,7 +1031,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "record/sos-youngstown-202212300322-sos",
@@ -1207,7 +1207,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 17,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "relation/steel-forming-conveyed-to-star-manufacturing",
@@ -1218,6 +1218,6 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 17,
-    "updated": null
+    "updated": "2026-12-18"
   }
 ]

@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-11-17T16:23:34+00:00'
+  generated_at: '2026-12-18T14:13:08+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 42
-    bytes: 22611967
-    distinct_addresses: 42
+    artifacts: 46
+    bytes: 24917917
+    distinct_addresses: 46
 artifacts:
 - rel: documents/wapakoneta/auglaize-commissioners/April 2, 2026_0.pdf
   sha256: f67b97945a919d4dafd3e33edc36bb5f85a0c231c5bb4642b26dd154a52f4fc0
@@ -122,6 +122,16 @@ artifacts:
   bytes: 69524
   media_type: application/pdf
   redistributable: true
+- rel: documents/wapakoneta/governance/11-16-2026-Minutes(1).pdf
+  sha256: 56f3428ab6a98e1a3cdbf77c3211b8823af312e0f9b700510e2d860905ffe9eb
+  bytes: 208475
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/11-16-2026-Minutes.pdf
+  sha256: 402a3202dc213bc4905670715440953eb38cd02869e8eb0e28fac88c2fdd5fb8
+  bytes: 118563
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/wapakoneta/governance/11-17-2025-Minutes.pdf
   sha256: fb74be686e8d261e800c80b8ce7ca4d6036e11e9ed66579a157606f35cb78d0b
   bytes: 74816
@@ -135,6 +145,16 @@ artifacts:
 - rel: documents/wapakoneta/governance/11-21-2022-minutes.pdf
   sha256: b3414b3af22c7331053aa4ee6b8b79a1cf5b8c0d34978f650b9a1881fe816fa0
   bytes: 27925
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/12-07-2026-Agenda.pdf
+  sha256: 911c11367d6be3151183f65db606b7e6aa71161ac6b68fd27628e2612dae2eef
+  bytes: 103523
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/12-07-2026-Minutes.pdf
+  sha256: 8163bc02e2695f0578d8057ac7b9af35127d2118fbc7bfa0ec4044cfd1eeff49
+  bytes: 1875389
   media_type: application/pdf
   redistributable: true
 - rel: documents/wapakoneta/governance/12-15-2025-Minutes.pdf

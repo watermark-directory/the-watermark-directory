@@ -1,7 +1,7 @@
 # Wapakoneta / Auglaize Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Wapakoneta watershed point (upper Auglaize River → **Maumee** at
-Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17** (#2184). Tags are BOSC evidentiary discipline:
+Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18** (#2184). Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. This records the public record as of the date above
@@ -724,6 +724,94 @@ Duos Technologies Group's Form 10-Q for the quarter ended 2026-09-30 (accession
 - <https://mercercountyoutlook.net/2026/11/12/public-notice-data-center-developer-colocation-technology-services-cts-at-wapakoneta-city-council-meeting/>
 - <https://constructionreviewonline.com/proposed-500m-project-apollo-data-center-in-wapakoneta-ohio-in-council-consideration/>
 - <https://www.hometownstations.com/video/2026/11/04/developers-outline-plans-proposed-wapakoneta-data-center/>
+
+## Update 2026-12-18 — CTS and Duos on the Council record (11-16 and 12-07/08)
+
+Source: the 2026-11-16 and December Council minutes and agendas, filed under
+`data/documents/wapakoneta/governance/` (as-received names, sha256 and two City mislabels in that
+shelf's `filename-map.yaml`). *That each speaker said these things* is `[verified]` as to the
+minutes, which summarize rather than transcribe. What CTS, Duos, WAEDC or a resident says about the
+project is that speaker's account `[reference]`. **Still no instrument:** no conditional-use
+application, annexation petition or development agreement appears in either meeting, so
+`facilities=()` stands.
+
+**The December meeting's date is in conflict.** The agenda and the City's file name say 2026-12-07;
+the minutes' header and body say Council met "at 7:45pm on December 8, 2026 at Wapakoneta High
+School". Cite it as "the December meeting (minutes dated 2026-12-08)". Which date is right is
+`[open]`.
+
+### 2026-11-16 (minutes p.1, p.3)
+
+- **CTS's first appearance on the record.** "Mr. Ruslan Zinurov of Colocation Technology Services
+  909 Corporate Drive, CA" presented the engagement plan for "Project Apollo": the website "is now
+  available", three webinars on power, water and economic benefits, an open house in December, and
+  an invitation to councilors to "tour an existing Colocation facility". The minutes give no
+  location for that facility `[open]`. First CTS principal named anywhere in the record; the SOS
+  record that would confirm his role is still `[open]`.
+- **Residents.** Three spoke against. One asked for a two-year pause by moratorium, a public vote,
+  "a decommissioning agreement, protections agreement and extensive community benefits", and
+  raised "city leaders serving on WAEDC while also having a vote" (§1.7).
+- **Councilor Greve** asked "why citizens can't vote on the data center proposal and why the city
+  hasn't restricted the possible size of data center facilities". President Doll pointed him to a
+  voter initiative through the Board of Elections. No motion.
+
+### The December meeting (minutes pp.1–4)
+
+- **CTS's offer: $50 million over 10 years, plus $1.6 million a year `[reference]`.** Zinurov
+  "summarized that a community benefit plan of 50 million dollars over the next 10 years is being
+  offered to the City of Wapakoneta, should the project move forward. Full property tax and full
+  kilowatt hour tax will be paid for by the company, and 1.6 million additional dollars per year
+  will be provided for city safety services, water & wastewater support above and beyond the
+  project's actual use, as well as monies to be placed into the city's general fund."
+  - The minutes do not say whether $1.6M a year is part of the $50M or on top of it, whether it
+    scales with load, or what instrument would bind it `[open]`. No signed agreement exists.
+  - A supporting resident cited "80 million dollars of income revenue to Wapakoneta over time";
+    the minutes give no source for it.
+- **Duos says it would operate the facility `[reference]`.** "Mr. Dipan Patel of Duos Tech" gave
+  "Project Apollo's parameters, utility use, specific data center design and financial details",
+  none of which the minutes record. "If Project Apollo moves forward, Duos Tech would be
+  responsible for operating the facility, meeting contractual obligations, ensuring good
+  communication as well as project accountability."
+  - That is a Duos employee's statement to Council, which is more than WDN's 2026-11-17 report.
+    Duos's Q3 2026 10-Q still names no Ohio site (§Update 2026-11-17).
+  - Bloomfield and Burton both say "CTS / Duos" as one party. Their legal relation, and who would
+    own the land and building, are `[open]`.
+  - "Doug Recker" is on the agenda's guest list. The minutes record no remarks by him.
+- **WAEDC's history, as Bloomfield told it `[reference]`.** In 2024 "city leaders expressed no
+  interest in allowing any large-scale data center projects within city limits", and the zoning
+  change followed (§2). "In March 2026, CTS / Duos contacted WAEDC to inquire about a 30-acre site
+  in the city's industrial park." **March 2026 is later than WDN's "about 9 months ago"** (≈ January,
+  §1.2). Both are WAEDC's own account.
+- **The approvals, as CTS's local counsel put them `[reference]`.** Mike Burton of Jauert & Burton
+  LLC, "representing Colocation Technology Services & Duos Technology Group", listed "a written
+  development agreement, conditional use permit, and an annexation of the land in the industrial
+  area", and urged Council to "vote in-favor of the development agreement". No development
+  agreement is before Council in these minutes.
+  - **Annexation is new to the register.** It means the site is, at least in part, outside city
+    limits `[inference]`, so it may not be a platted WCOIC lot at all (§2 found every platted lot
+    zoned M-1). Which land, and whether a rezoning to M-3 is also needed, stay `[open]`.
+- **The City's own steps `[verified]` as to the minutes.**
+  - Law Director: "Mr. Coil from Duncan & Allen has been retained to assist the city with reviewing
+    any development agreement for the data center proposal." The engagement terms are `[open]`.
+  - Councilor Dunlap "wants the public to see all contract language and suggested that any future
+    data center expansion be voted on by the public."
+  - SSD Price, asked by Muhlenkamp: the street levy brings "about two million dollars", the park
+    levy "$508,000 per year"; water and wastewater carry "30 years" of debt service on loans "that
+    can be paid off early"; electric-fund money must go to "electric operations or debt service".
+- **Residents.** Five spoke in support and five against. Opponents raised electricity rates, water
+  supply, enforcement capacity, a ballot or moratorium, and conflicts of interest. A Rockford
+  resident said six wells the City drilled in 2025 dried up household wells near Canning Factory
+  Road `[reference]`; that claim is unexamined here `[open]`.
+- **No motion on the project** at either meeting.
+
+### What this changes in the open list
+
+- Duos's role is now a Duos employee's statement to Council, not only a press report. It remains
+  `[reference]` until an instrument (development agreement, SEC filing) puts it on paper.
+- Annexation is now a stated step, which reopens which land the 30 acres are.
+- To pull: the Project Apollo website and webinar recordings; the community benefit plan as written;
+  the Duncan & Allen engagement; the 2026-11-02 minutes (§1.7's tip); and the date of the December
+  meeting.
 
 ## Appendix — the City's statement, as pasted (2026-10-12)
 
