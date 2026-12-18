@@ -8,9 +8,9 @@ Snapshot reconciled: **2026-12-18T21:42:34.378369+00:00**. Regenerate with `wate
 
 ## Headline
 
-- **258** catalogued datasets — **223** reviewed.
+- **259** catalogued datasets — **223** reviewed.
 - **249** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
-- **0** missing (declared files absent) · **0** unobserved (no snapshot record).
+- **0** missing (declared files absent) · **1** unobserved (no snapshot record).
 
 ## Coverage by collection
 
@@ -35,7 +35,7 @@ Snapshot reconciled: **2026-12-18T21:42:34.378369+00:00**. Regenerate with `wate
 | extracted | fort-wayne | 2 | 2 | 0 | 0 |
 | extracted | fremont | 1 | 1 | 0 | 0 |
 | extracted | greenville | 1 | 1 | 0 | 0 |
-| extracted | grid | 6 | 6 | 0 | 0 |
+| extracted | grid | 7 | 6 | 0 | 1 |
 | extracted | hamilton-middletown | 1 | 1 | 0 | 0 |
 | extracted | history | 1 | 1 | 0 | 0 |
 | extracted | idem | 1 | 1 | 0 | 0 |
@@ -142,7 +142,7 @@ Snapshot reconciled: **2026-12-18T21:42:34.378369+00:00**. Regenerate with `wate
 | ottawa | 65 | 55 | 10 |
 | piketon | 64 | 52 | 12 |
 | portsmouth | 64 | 52 | 12 |
-| sandusky | 63 | 51 | 12 |
+| sandusky | 64 | 52 | 12 |
 | shalersville | 62 | 50 | 12 |
 | sidney | 70 | 63 | 7 |
 | springfield | 61 | 50 | 11 |
@@ -161,4 +161,5 @@ Snapshot reconciled: **2026-12-18T21:42:34.378369+00:00**. Regenerate with `wate
 
 | dataset | scope | state |
 | --- | --- | --- |
+| `sandusky-grid` | extracted | unobserved |
 | `legal-datacenter-ballot-2026-11` | extracted | stale |

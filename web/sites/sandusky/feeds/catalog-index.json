@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "8b2b13b2485f11792220fd00639680cb3e0ebe6e83691590d3568cc95ef0d57d",
+  "catalog_version": "c7fb3a4d4366ac3c180bddd8a3dad8610ba1b8abb3eabdf7191059bc7dd2a4d4",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "sandusky",
       "local_id": "rsei-inventory",
       "title": "Erie County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sandusky:sandusky-grid",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "sandusky-grid",
+      "title": "Sandusky — Grid Posture (OPSB 26-0527-EL-BLN Sandusky South Substation Letter of Notification)",
       "feed": "catalog"
     },
     {
