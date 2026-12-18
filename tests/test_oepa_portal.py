@@ -388,3 +388,26 @@ def test_search_portal_returns_only_the_rows(
     assert [d.docid for d in search_portal(settings=civic_settings, county="CHAMPAIGN")] == [
         d.docid for d in docs
     ]
+
+
+def test_the_sweep_cache_is_keyed_by_portal_host(
+    monkeypatch: pytest.MonkeyPatch, civic_settings: Settings
+) -> None:
+    """A cached sweep from a retired host must not be replayed after the portal moves."""
+    from watermark.oepa.portal import PORTAL_HOST, sweep_portal
+
+    seen: dict[str, Any] = {}
+
+    def fake_cached_get(connector: str, params: dict[str, Any], *a: Any, **k: Any) -> Any:
+        seen.update(params)
+        return {
+            "rows": [],
+            "total_pages": 1,
+            "pages_walked": 1,
+            "rows_served": 0,
+            "truncated": False,
+        }
+
+    monkeypatch.setattr("watermark.oepa.portal.cached_get", fake_cached_get)
+    sweep_portal(county="SHELBY", program="AIR PERMIT", settings=civic_settings)
+    assert seen["host"] == PORTAL_HOST

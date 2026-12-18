@@ -20,8 +20,14 @@ meta:
   site: sidney
   captured_for: issue 1383 (epic 1275, readiness(sidney))
   extracted_at: '2026-07-31'
-  checked_on: '2026-12-18'
-  previous_check: '2026-12-10'      # the 2026-12-18 pass answered ONLY the eDoc rows (the portal had moved). 2026-12-10 was partial (eDoc unreachable); before it 2026-10-27, 2026-09-16, 2026-08-11 (the #1998 re-check), the 2026-07-31 capture and 2026-07-02 (data-centers.md)
+  # ⚠️ checked_on is the date EVERY route was last run, and it stays 2026-12-10 although the eDoc
+  # rows were answered 2026-12-18. `watermark corpus staleness` reads this one date against every
+  # dated trigger, so advancing it on an eDoc-only pass would silently satisfy the two 2026-12-15
+  # ECHO triggers no one has run. Advance it only on a pass that runs ECHO, FERC, PUCO and
+  # Envirofacts too.
+  checked_on: '2026-12-10'
+  edoc_checked_on: '2026-12-18'     # pass_2026_12_18 — the eDoc rows only (the portal had moved)
+  previous_check: '2026-10-27'      # 2026-12-10 itself was partial (eDoc unreachable). Before it 2026-09-16, 2026-08-11 (the #1998 re-check), the 2026-07-31 capture and 2026-07-02 (data-centers.md)
   recheck_2026_08_11: >-
     Five routes re-run and adversarially verified (#1998). ONE FLIPPED: an Ohio EPA air
     PTI/PTIO application was RECEIVED 2026-08-03 — three days after the previous check — and
@@ -915,10 +921,16 @@ pass_2026_12_18:
         waters of the United States. So the permit the fill preceded is the STATE isolated-wetland
         permit (ORC 6111.02-.028), not a federal Section 404 authorization.
     timing:
-      tag: '[inference]'
+      tag: '[verified]'
       statement: >-
-        The fill falls between the 2026-10-26 application and the 2026-11-19 discovery. It is not
-        evident whether the 2026-10-23 "inadvertent discharge" (the NOV above, at the main campus's
+        The fill occurred NO LATER THAN 2026-11-19, the date the applicant says it learned of it.
+        When it began is `[open]`: the 2026-10-26 application date is not a lower bound, and the
+        record gives none. The 2026-07-22 notice to the contractor bounds only what AWS says it
+        told the contractor, not when the work happened.
+    relation_to_nov:
+      tag: '[open]'
+      statement: >-
+        It is not evident whether the 2026-10-23 "inadvertent discharge" (the NOV above, at the main campus's
         northwest corner) and this fill (at the parking lot, about 0.3 mile northwest) are related.
         The NOV letter says nothing about the parking lot.
     still_open:
@@ -2001,7 +2013,7 @@ pass_2026_09_16:
 next_check:
   set_on: '2026-12-18'
   supersedes: the next_check written 2026-12-10
-  last_actually_checked: '2026-12-18'   # eDoc rows only; FERC / PUCO / ECHO / Envirofacts last answered 2026-12-10
+  last_actually_checked: '2026-12-10'   # every route; the eDoc rows alone were re-answered 2026-12-18 (meta.edoc_checked_on)
   cadence: >-
     MONTHLY while the air PTI is pending and while APP262560W could go to public notice, then
     quarterly. ⚠️ The portal MOVED (pass_2026_12_18): run eDoc rows through watermark.oepa.portal,

@@ -467,6 +467,10 @@ def sweep_portal(
         "program": program,
         "entity": entity,
         "permit_id": permit_id,
+        # The host is part of the key so a result cached against a retired host can never be
+        # replayed after a move: neither an empty one cached off its "moved" notice, nor a
+        # populated one whose PortalDoc.url points at the old address (2026-12-18).
+        "host": PORTAL_HOST,
     }
 
     def fetch() -> Any:
