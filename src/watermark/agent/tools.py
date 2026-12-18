@@ -37,6 +37,7 @@ from watermark.github import (
 )
 from watermark.models import Estimate, OPCSummary
 from watermark.pipeline import analyze, ingest
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from watermark.sites import CorpusScope
@@ -912,7 +913,7 @@ async def reconcile_estimate(args: dict[str, Any]) -> dict[str, Any]:
     if path is None:
         return _text(f"Not found: {args['filename']}")
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = safe_load(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
         return _text(f"{path.name} is not valid YAML: {str(exc).splitlines()[0]}")
     if not isinstance(data, dict) or "estimate" not in data:

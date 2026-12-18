@@ -49,6 +49,7 @@ from watermark.hydrology.supply import campus_budget_from_cooling, load_supply
 from watermark.hydrology.units import cfs_to_mgd, mgd_to_cfs
 from watermark.logging import get_logger
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -568,7 +569,7 @@ def load_refill_adequacy(*, settings: Settings | None = None) -> RefillAdequacy 
     path = _reference_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     payload = data.get("refill")
     if not payload:
         return None

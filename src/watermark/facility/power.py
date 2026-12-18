@@ -42,12 +42,12 @@ from __future__ import annotations
 
 from typing import Any, Literal, cast
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
 from watermark.hydrology.model import ProvenancedValue
 from watermark.sites import CoolingModelType, active_profile
+from watermark.yamlio import safe_load
 
 # The air-permit-disclosed facility constants (genset count/rating, IT load, the permit
 # citation) are per-site: they live on ``SiteProfile.facility`` (Lima, from Air PTI
@@ -82,7 +82,7 @@ def _load_pue_band(
     archetype has no specific band.
     """
     path = settings.reference_dir / "compute" / "rack-density.yaml"
-    data = cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")))
+    data = cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")))
     by_model = cast("dict[str, Any]", data.get("pue_band_by_cooling_model") or {})
     band = by_model.get(cooling_model.value) if cooling_model is not None else None
     if band is None:

@@ -42,6 +42,7 @@ from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
 from watermark.sites import SiteProfile, active_profile
 from watermark.states import state_name, state_puc
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -489,7 +490,7 @@ def load_grid_profile(settings: Settings | None = None) -> GridProfile | None:
     path = settings.data_dir / active_profile(settings).grid_relpath
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return None
     return GridProfile.model_validate(data)

@@ -34,11 +34,11 @@ caveat's key phrase to the committed meta prose so the two can't drift.
 
 from __future__ import annotations
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings
 from watermark.hydrology.cooling_reconcile import RECONCILIATION_RELPATH, ReconciliationRecord
+from watermark.yamlio import safe_load
 
 # The renderer-facing distillation of the artifact's meta `discipline` prose — carried on
 # every site's feed as MUST-render caveats. Each line's key phrase is pinned to the
@@ -103,7 +103,7 @@ def load_cooling_reconciliation(settings: Settings) -> CoolingReconciliationFeed
     path = settings.data_dir / RECONCILIATION_RELPATH
     if not path.exists():
         return None
-    doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    doc = safe_load(path.read_text(encoding="utf-8")) or {}
     meta = doc.get("meta") or {}
     rows = [
         r

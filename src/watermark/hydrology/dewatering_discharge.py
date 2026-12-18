@@ -41,6 +41,7 @@ from watermark.hydrology.model import HydroFinding, ProvenancedValue
 from watermark.logging import get_logger
 from watermark.sites import active_profile
 from watermark.sites._model import DischargeReach
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -451,7 +452,7 @@ def read_discharge_report(*, settings: Settings | None = None) -> DewateringDisc
     path = discharge_report_path(settings)
     if path is None or not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     data.pop("meta", None)
     return DewateringDischargeReport.model_validate(data)
 

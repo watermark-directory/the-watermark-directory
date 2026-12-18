@@ -22,11 +22,11 @@ from __future__ import annotations
 
 from typing import Any
 
-import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -116,7 +116,7 @@ def load_industry_priors(settings: Settings | None = None) -> IndustryPriors | N
     if not path.is_file():
         log.info("econ.priors.absent", path=str(path))
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return None
     raw = data.get("priors") or []

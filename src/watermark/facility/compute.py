@@ -52,8 +52,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
 from watermark.config import Settings, get_settings
 from watermark.facility.model import (
     AcceleratorScenario,
@@ -72,6 +70,7 @@ from watermark.hydrology.cooling_models import (
 )
 from watermark.hydrology.model import ProvenancedValue
 from watermark.sites import CoolingModelType, active_profile
+from watermark.yamlio import safe_load
 
 _L_PER_GAL = 3.785411784
 _SQFT_PER_ACRE = 43560.0
@@ -101,7 +100,7 @@ def _ref_dir(settings: Settings) -> Path:
 
 
 def _load_yaml(path: Path) -> dict[str, Any]:
-    return cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")))
+    return cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")))
 
 
 def _it_load_from_consumptive_mgd(consumptive_mgd: float, wue_l_per_kwh: float) -> float:

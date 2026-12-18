@@ -27,6 +27,7 @@ from watermark.facility.power import derive_power_basis
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -342,7 +343,7 @@ def load_consumer_energy(settings: Settings | None = None) -> ConsumerEnergyCost
     path = settings.data_dir / active_profile(settings).consumer_energy_relpath
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return None
     return ConsumerEnergyCosts.model_validate(data)
@@ -388,7 +389,7 @@ def load_demand_pressure(settings: Settings | None = None) -> FacilityDemandPres
     path = settings.data_dir / relpath
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return None
     return FacilityDemandPressure.model_validate(data)

@@ -29,12 +29,12 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -154,7 +154,7 @@ def _load_cra(settings: Settings) -> dict[str, Any]:
     path = settings.extracted_dir.joinpath(*_CRA_REL)
     if not path.is_file():
         raise FileNotFoundError(f"CRA extraction not found: {path}")
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return safe_load(path.read_text(encoding="utf-8")) or {}
 
 
 def _foregone(cra: dict[str, Any]) -> ForegoneTax:
@@ -312,7 +312,7 @@ def _air_cap_breach_headline(settings: Settings) -> tuple[str, str] | None:
     if not path.is_file():
         return None
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        data = safe_load(path.read_text(encoding="utf-8")) or {}
         if not data.get("caps_known"):
             return None
         fleet = int(data["fleet_size"])
@@ -363,7 +363,7 @@ def _permit_doc(settings: Settings) -> tuple[str, dict[str, Any]] | None:
     path = settings.extracted_dir / campus.air_permit_relpath
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return campus.air_permit_relpath, data
 
 
@@ -416,7 +416,7 @@ def _burden_roadwork(settings: Settings) -> BurdenItem | None:
     rda = settings.extracted_dir / "aedg" / "roadwork-development-agreement.rda.yaml"
     if not rda.is_file():
         return None
-    data = yaml.safe_load(rda.read_text(encoding="utf-8")) or {}
+    data = safe_load(rda.read_text(encoding="utf-8")) or {}
     contrib = _num(data["financial_terms"]["company_contribution_usd"])
     return BurdenItem(
         thread="roadwork (PAAC)",
@@ -435,7 +435,7 @@ def _burden_tmdl(settings: Settings) -> BurdenItem | None:
     tmdl = settings.reference_dir / "hydrology" / "maumee-tmdl-budget.yaml"
     if not tmdl.is_file():
         return None
-    data = yaml.safe_load(tmdl.read_text(encoding="utf-8")) or {}
+    data = safe_load(tmdl.read_text(encoding="utf-8")) or {}
     afg = data["future_growth_headroom"]["point_source_group_afg_spring_tp_metric_tons"]
     return BurdenItem(
         thread="wastewater x TMDL",
@@ -454,7 +454,7 @@ def _burden_sanitary(settings: Settings) -> BurdenItem | None:
     san = settings.extracted_dir / "commissioners" / "sanitary-economics.yaml"
     if not san.is_file():
         return None
-    data = yaml.safe_load(san.read_text(encoding="utf-8")) or {}
+    data = safe_load(san.read_text(encoding="utf-8")) or {}
     fig = data["figures"]
     return BurdenItem(
         thread="sanitary capital (BOSC)",

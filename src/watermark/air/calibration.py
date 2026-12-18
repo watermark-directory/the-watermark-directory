@@ -37,7 +37,6 @@ from datetime import UTC, datetime, timedelta, timezone
 from typing import Any, NamedTuple, cast
 from zoneinfo import ZoneInfo
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.air.model import FactorBasis
@@ -45,6 +44,7 @@ from watermark.air.scenario import AirScenario, reliability_dispatch_scenario
 from watermark.config import Settings, get_settings
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -376,7 +376,7 @@ def load_captured_event(
     if not path.is_file():
         log.info("air.calibration.no_event", path=str(path))
         return None
-    doc = cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")))
+    doc = cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")))
 
     event = doc.get("event") or {}
     win = _authorized_window(doc)

@@ -343,6 +343,11 @@ questions where the binary saw 2, and nothing could detect the gap.
 - **CLI options:** a `typer.Option` default trips ruff `B008` when the parameter
   is annotated `Path` (but not for `bool`/`int`/`float`); type the option `str`
   and convert to `Path` in the body.
+- **YAML reads:** `watermark.yamlio.safe_load`, never `yaml.safe_load` (ruff `TID251`) —
+  same safe loader on libyaml, ~8× faster, and parsing dominated every export before it.
+  Writers stay on `yaml.safe_dump`/the custom dumpers: output bytes are committed.
+- **Heavy imports stay inside the function that needs them** (torch, sentence-transformers):
+  a module-level one on the CLI's import path costs every `watermark` command ~5 s.
 
 ## Data discipline (important)
 

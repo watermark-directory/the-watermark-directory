@@ -56,6 +56,7 @@ from watermark.hydrology.model import ProvenancedValue, SourceKind
 from watermark.logging import get_logger
 from watermark.rsei import RseiFacility, RseiWaterChemical, load_inventory
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -466,7 +467,7 @@ def _load_echo(settings: Settings) -> list[dict[str, Any]]:
     path = settings.reference_dir / "echo" / "maumee-wwtp.all-npdes.yaml"
     if not path.is_file():
         return []
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return list(data.get("facilities") or [])
 
 
@@ -475,7 +476,7 @@ def _low_flow_context(settings: Settings) -> dict[str, dict[str, Any]]:
     path = settings.reference_dir / "hydrology" / "low-flow-7q10.yaml"
     if not path.is_file():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     out: dict[str, dict[str, Any]] = {}
     for name, entry in (data.get("streams") or {}).items():
         if isinstance(entry, dict):
@@ -698,5 +699,5 @@ def load_screen(reference_dir: Path) -> ToxicDischargeInventory | None:
     path = reference_dir / "rsei" / "toxic-discharge-screen.yaml"
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     return ToxicDischargeInventory(**data)

@@ -24,6 +24,7 @@ from watermark.economics.model import EconomicBaseline, PopulationSeries, YearTo
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -191,7 +192,7 @@ def load_baseline(settings: Settings | None = None) -> EconomicBaseline | None:
     path = settings.data_dir / active_profile(settings).baseline_relpath
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return None
     return EconomicBaseline.model_validate(data)

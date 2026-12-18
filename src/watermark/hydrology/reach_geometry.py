@@ -22,7 +22,6 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
@@ -31,6 +30,7 @@ from watermark.hydrology.hydrograph_routing import load_reaches
 from watermark.hydrology.network import load_topology
 from watermark.logging import get_logger
 from watermark.sites import active_profile, site_reference_path
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -247,7 +247,7 @@ def load_nav_plan(*, settings: Settings | None = None) -> ReachNavPlan | None:
     path = _nav_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     plan_site = (data.get("meta") or {}).get("site")
     if plan_site is not None and plan_site != settings.site:
         log.warning(

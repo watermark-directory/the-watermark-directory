@@ -48,6 +48,7 @@ from watermark.catalog import (
 from watermark.config import Settings, get_settings
 from watermark.documents.vault import MANIFEST_NAME as VAULT_MANIFEST_NAME
 from watermark.sites import SITES
+from watermark.yamlio import safe_load
 
 # The scopes backfill scaffolds — the committed, reviewable artifact tree (issue #624). The
 # raw LFS-heavy ``documents`` tree and the derived/bundle/people/poi scopes are out of scope.
@@ -209,7 +210,7 @@ def _read_meta_source(path: Path) -> str | None:
     if path.suffix.lower() not in (".yaml", ".yml"):
         return None
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = safe_load(path.read_text(encoding="utf-8"))
     except Exception:  # a malformed/huge member is not worth crashing discovery over
         return None
     if isinstance(data, dict):

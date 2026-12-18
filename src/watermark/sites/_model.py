@@ -12,11 +12,11 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Literal
 
-import yaml
 from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 from watermark.connectors.gis_schema import GisFloodSchema, GisParcelSchema, GisZoningSchema
 from watermark.hsg import DEFAULT_DRAINAGE_BASIS, DrainageCondition
+from watermark.yamlio import safe_load
 
 _YAML_PATH = Path(__file__).parents[3] / "data" / "sites.yaml"
 
@@ -70,7 +70,7 @@ _IDENTITY: dict[str, SiteEntry] | None = None
 def _get_identity() -> dict[str, SiteEntry]:
     global _IDENTITY
     if _IDENTITY is None:
-        raw = yaml.safe_load(_YAML_PATH.read_text(encoding="utf-8"))
+        raw = safe_load(_YAML_PATH.read_text(encoding="utf-8"))
         _IDENTITY = {e["slug"]: SiteEntry(**e) for e in raw.get("sites", [])}
     return _IDENTITY
 

@@ -37,11 +37,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
-import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:  # pragma: no cover - typing only, keeps this module import-cycle free
     from watermark.hydrology.connectors.echo import Basin, Facility
@@ -202,7 +202,7 @@ def load_overlay(basin: Basin, *, settings: Settings | None = None) -> CurationO
     path = overlay_path(basin, settings=settings)
     if not path.is_file():
         return None
-    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    raw = safe_load(path.read_text(encoding="utf-8")) or {}
     overlay = CurationOverlay.model_validate(raw)
     if overlay.meta.basin != basin.slug:
         raise CurationError(

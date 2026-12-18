@@ -32,13 +32,13 @@ from math import sqrt
 from pathlib import Path
 from typing import Any
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
 from watermark.hydrology.connectors import ohio_waterwells as oww
 from watermark.hydrology.model import HydroFinding, ProvenancedValue
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -109,7 +109,7 @@ def load_aquifer_properties(*, settings: Settings | None = None) -> dict[str, di
     path = _properties_path(settings)
     if not path.is_file():
         return _DEFAULT_PROPERTIES
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     materials = data.get("materials") or {}
     return {str(k).upper(): dict(v) for k, v in materials.items()} or _DEFAULT_PROPERTIES
 

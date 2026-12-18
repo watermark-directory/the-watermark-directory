@@ -74,6 +74,7 @@ from watermark.hydrology.solver.routing import (
 from watermark.hydrology.solver.runoff import simulate_runoff
 from watermark.logging import get_logger
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -110,7 +111,7 @@ def load_site_footprint(settings: Settings | None = None) -> SiteFootprint | Non
     path = _footprint_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return SiteFootprint.model_validate(data)
 
 
@@ -1366,5 +1367,5 @@ def load_discharge_screen(settings: Settings | None = None) -> CampusDischargeSc
     path = _discharge_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return CampusDischargeScreen.model_validate(data)

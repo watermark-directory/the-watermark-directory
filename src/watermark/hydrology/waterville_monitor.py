@@ -56,6 +56,7 @@ from watermark.hydrology.models import (
     ProvenancedValue,
 )
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -390,7 +391,7 @@ def load_monitor_read(*, settings: Settings | None = None) -> ContinuousMonitorR
     path = _reference_dir(settings) / _FILENAME
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
 
     def pv(d: dict[str, Any]) -> ProvenancedValue:
         return ProvenancedValue.model_validate(d)
