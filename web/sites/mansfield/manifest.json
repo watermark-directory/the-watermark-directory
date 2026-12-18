@@ -2,9 +2,9 @@
   "site": "mansfield",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-17T23:50:58+00:00",
+  "generated_at": "2026-12-18T11:38:20+00:00",
   "feed_count": 32,
-  "row_total": 520,
+  "row_total": 521,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -207,7 +207,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 61
+      "count": 62
     },
     {
       "name": "geo/campus",

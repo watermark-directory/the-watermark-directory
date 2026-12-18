@@ -21,7 +21,7 @@
   },
   {
     "src": "GLORIOUS STAR",
-    "rel": "organized_by",
+    "rel": "signed_by",
     "dst": "HAIBIN ZENG",
     "date": "2025-07-24",
     "ref": "202520504058",
@@ -41,7 +41,7 @@
   },
   {
     "src": "GLORIOUS STAR",
-    "rel": "organized_by",
+    "rel": "signed_by",
     "dst": "ROBIN JONES",
     "date": "2025-09-24",
     "ref": "202526701982",
@@ -51,7 +51,7 @@
   },
   {
     "src": "GLORIOUS STAR",
-    "rel": "organized_by",
+    "rel": "signed_by",
     "dst": "KE GAO",
     "date": "2025-10-24",
     "ref": "202529704946",

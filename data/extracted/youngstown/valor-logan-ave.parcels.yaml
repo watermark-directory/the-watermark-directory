@@ -10,7 +10,7 @@
 # queried 2026-12-17 for the two addresses Valor's SEC filings give: the project at 1911 Logan
 # Avenue, and its electricity service address, 1775 Logan Avenue (EX-10.1 §2.1). It is [verified]
 # for what the county's public layers return. It is NOT the auditor's property card, deed or
-# transfer history, and it does not establish which parcel holds the leased 30,888 sq ft, who the
+# transfer history, and it does not establish which parcel holds the leased ~30,888 sq ft, who the
 # lessor is, or that any parcel below is the project site. GIS attributes are the county's
 # reference data, not a survey or a recorded instrument.
 meta:
@@ -96,8 +96,11 @@ parcels:
   - note: >-
       [inference] The two Middlefield parcels share a sale date and amount, which reads as one
       multi-parcel conveyance of $415,000, not $830,000. The deed is the instrument that settles it
-      [open]. The legal descriptions place all three on a replat of the former Parker-Hannifin
-      property [verified as to the legal text].
+      [open]. Parcel 628.00's legal description places it on a replat of the former Parker-Hannifin
+      property [verified as to the legal text]. Parcel 629.00's reads as a replat of a city lot "IN
+      RPLT OF PARKER HAMIL", cut off by the field length, so the same replat is [inference]; parcel
+      293.00's ("LOT14925,123X205,LOGAN") names no replat, and its relation to it is [open] until the
+      plat or a deed is read.
 
 zoning:
   tag: '[verified]'

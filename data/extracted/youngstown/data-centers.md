@@ -60,9 +60,10 @@ found.** Youngstown still carries no pinned facility.
   Avenue, Youngstown, Mahoning County**, including lease and site-use rights to about **30,888 sq ft**
   of warehouse space and power-related contractual rights `[verified]` (8-K). The agreement gives
   the project's **electricity service address as 1775 Logan Avenue** `[verified]` (EX-10.1 §2.1).
-  Valor holds a lease, not the land: the agreement describes a **land use contract valid through
-  2030-12-31**, renewable, with rent prepaid to the landlord through 2026-12-31 `[verified]`
-  (EX-10.1, an unsigned form). The landlord is not named `[open]`. The pro forma books
+  The agreement lists the target's interests as "land ownership or lease, use and development
+  rights", and its delivery terms describe a **land use contract valid through 2030-12-31**,
+  renewable, with rent prepaid to the landlord through 2026-12-31 `[verified]` (EX-10.1, an unsigned
+  form). Whether any land is owned is `[open]`, and the landlord is not named `[open]`. The pro forma books
   ~$823K of operating-lease right-of-use assets and ~$3.92M of intangibles "related to 18 MW
   electrical infrastructure and transformer equipment" `[verified]` (EX-99.1).
 - **Power:** an existing **23 kV** utility interconnection with about **18 MVA** (18,000 kVA) of
@@ -94,8 +95,10 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
 
 - **1911 Logan Ave is not a county situs address.** No parcel and no address point carries it
   `[verified]`. What it denotes is `[open]`.
-- **1775 Logan Ave** (the electricity service address) is the situs of three parcels on a replat of
-  the former Parker-Hannifin property `[verified]`:
+- **1775 Logan Ave** (the electricity service address) is the situs of three parcels `[verified]`.
+  Parcel 628.00's legal description places it on a replat of the former Parker-Hannifin property
+  `[verified]`; 629.00's, cut off by the field length, reads as the same replat `[inference]`; 293.00's
+  names no replat `[open]`:
   - 53-011-0-628.00-0, 9.808 ac, and 53-011-0-293.00-0, 0.59 ac: **Middlefield Industrial Complex
     Inc**; last sale 2013-10-04, $415,000 on both, read as one conveyance `[inference]`.
   - 53-011-0-629.00-0, 15.946 ac: **Star Manufacturing LLC**; last sale 2016-12-02, $623,200.
@@ -110,8 +113,9 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
 
 Five filings, downloaded from `businesssearch.ohiosos.gov` on 2026-12-17 in a browser session (a
 script gets HTTP 403; the route note is #1951), shelved with hashes in
-`data/documents/sos/youngstown/filename-map.yaml` and extracted to `data/extracted/sos/youngstown/`.
-Each is `[verified]` as to what it says. Dates are read off each document's SOS certificate.
+`data/documents/sos/youngstown/filename-map.yaml`. Four are extracted to
+`data/extracted/sos/youngstown/`; the 2023 bulk address change (DOC 202328403266) is recorded in the
+filename-map only, with no extract. Each is `[verified]` as to what it says. Dates are read off each document's SOS certificate.
 
 - **Formation:** Glorious Star, LLC is an Ohio domestic LLC, **registration 4862053**, whose Articles
   of Organization took effect **2022-05-02** `[verified]` (DOC 202212300322). Organizer **Ke Gao**,

@@ -178,7 +178,7 @@
     ],
     "signals": [],
     "roles": {
-      "organizer": 1
+      "filing_signer": 1
     },
     "parcels": [],
     "addresses": [],
@@ -202,7 +202,8 @@
     ],
     "signals": [],
     "roles": {
-      "organizer": 2
+      "organizer": 1,
+      "filing_signer": 1
     },
     "parcels": [],
     "addresses": [],
@@ -226,7 +227,7 @@
     ],
     "signals": [],
     "roles": {
-      "organizer": 1
+      "filing_signer": 1
     },
     "parcels": [],
     "addresses": [],

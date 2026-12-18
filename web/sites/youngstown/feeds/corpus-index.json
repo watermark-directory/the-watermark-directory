@@ -1001,43 +1001,10 @@
     "updated": "2026-12-17"
   },
   {
-    "id": "relation/glorious-star-organized-by-haibin-zeng",
-    "node_class": "relation",
-    "kind": "relation",
-    "label": "GLORIOUS STAR organized_by HAIBIN ZENG",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 17,
-    "updated": "2026-12-17"
-  },
-  {
     "id": "relation/glorious-star-organized-by-ke-gao",
     "node_class": "relation",
     "kind": "relation",
     "label": "GLORIOUS STAR organized_by KE GAO",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 17,
-    "updated": "2026-12-17"
-  },
-  {
-    "id": "relation/glorious-star-organized-by-ke-gao-2",
-    "node_class": "relation",
-    "kind": "relation",
-    "label": "GLORIOUS STAR organized_by KE GAO",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 17,
-    "updated": "2026-12-17"
-  },
-  {
-    "id": "relation/glorious-star-organized-by-robin-jones",
-    "node_class": "relation",
-    "kind": "relation",
-    "label": "GLORIOUS STAR organized_by ROBIN JONES",
     "scope": "site",
     "links_out": 2,
     "links_in": 0,
@@ -1060,6 +1027,39 @@
     "node_class": "relation",
     "kind": "relation",
     "label": "GLORIOUS STAR registered_agent REGISTERED AGENTS",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": "2026-12-17"
+  },
+  {
+    "id": "relation/glorious-star-signed-by-haibin-zeng",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS STAR signed_by HAIBIN ZENG",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": "2026-12-17"
+  },
+  {
+    "id": "relation/glorious-star-signed-by-ke-gao",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS STAR signed_by KE GAO",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": "2026-12-17"
+  },
+  {
+    "id": "relation/glorious-star-signed-by-robin-jones",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS STAR signed_by ROBIN JONES",
     "scope": "site",
     "links_out": 2,
     "links_in": 0,
