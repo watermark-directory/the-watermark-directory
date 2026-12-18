@@ -479,17 +479,25 @@ def _match(
     """
     if ds.id in by_id:
         return by_id[ds.id]
-    for rel in ds._relpaths():
+    rels = sorted(ds._relpaths())  # a set: sort so the match never depends on hash order
+    for rel in rels:
         if rel in by_relpath:
             return by_relpath[rel]
-    for rel in ds._relpaths():
+    # A directory bundle of per-site singletons can match a different site-pinned entry for each
+    # member. Prefer a reviewed one, which backfill never rewrites: settling on a needs-review entry
+    # would "refresh" it with every other site's files (and, at 24 members, a stub id too long to be
+    # a filename). Which entry is first used to turn on PYTHONHASHSEED (#2271).
+    candidates: list[CatalogEntry] = []
+    for rel in rels:
         if "{site}" not in rel:
             continue
         pattern = re.compile("^" + re.escape(rel).replace(r"\{site\}", "[^/]+") + "$")
-        for committed_rel, entry in by_relpath.items():
+        for committed_rel in sorted(by_relpath):
             if pattern.match(committed_rel):
-                return entry
-    return None
+                candidates.append(by_relpath[committed_rel])
+    reviewed = [e for e in candidates if e.status == "reviewed"]
+    pool = reviewed or candidates
+    return pool[0] if pool else None
 
 
 def backfill(

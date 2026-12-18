@@ -294,3 +294,61 @@ def test_every_committed_entry_validates() -> None:
     entries = load_entries()
     assert len(entries) >= 60  # the bootstrapped reference + extracted stubs
     assert all(isinstance(e, CatalogEntry) for e in entries)
+
+
+def test_a_per_site_singleton_bundle_prefers_its_reviewed_match(tmp_path: Path) -> None:
+    """A ``{site}`` bundle whose members each match a different entry settles on a reviewed one.
+
+    Each lone per-site file is pinned by its own site's entry. When one of those is still
+    needs-review, the bundle must not adopt it: that would "refresh" a one-site entry with every
+    other site's files. The choice also used to depend on set order (PYTHONHASHSEED), so CI and a
+    laptop disagreed (#2271). The needs-review file sorts first here on purpose.
+    """
+    settings = _settings(tmp_path)
+    _write(settings, "extracted/youngstown/a-parcels.yaml")
+    _write(settings, "extracted/wilmington/b-screen.md", "# screen\n")
+    cat = settings.catalog_dir / "extracted"
+    cat.mkdir(parents=True)
+    pending = textwrap.dedent(
+        """\
+        id: youngstown-a
+        title: Youngstown a
+        scope: extracted
+        status: needs-review
+        producer:
+          kind: manual
+          source: county GIS
+        site_scope: site:youngstown
+        storage:
+        - relpath: extracted/youngstown/a-parcels.yaml
+          media_type: application/x-yaml
+        refresh:
+          cadence: on-demand
+        """
+    )
+    (cat / "youngstown-a.yaml").write_text(pending, encoding="utf-8")
+    (cat / "wilmington.yaml").write_text(
+        textwrap.dedent(
+            """\
+            id: wilmington
+            title: Wilmington
+            scope: extracted
+            status: reviewed
+            producer:
+              kind: manual
+              source: Ohio EPA
+            site_scope: site:wilmington
+            storage:
+            - relpath: extracted/wilmington/b-screen.md
+              media_type: text/markdown
+            refresh:
+              cadence: static
+            """
+        ),
+        encoding="utf-8",
+    )
+    actions = backfill(scopes=("extracted",), apply=True, settings=settings)
+    bundle = [a for a in actions if a.id == "a-parcels-b-screen"]
+    assert [a.action for a in bundle] == ["skip-reviewed"]
+    assert "'wilmington'" in (bundle[0].detail or "")
+    assert (cat / "youngstown-a.yaml").read_text(encoding="utf-8") == pending

@@ -91,22 +91,24 @@ def _dedup(events: list[TimelineEvent]) -> list[TimelineEvent]:
     return out
 
 
-# A recorded lease or assignment of lease is read with the `deed:` model but transfers a
-# leasehold, not title, so its parties sit in these named fields and `grantors`/`grantees` stay
+# A recorded lease, assignment of lease, easement or mortgage is read with the `deed:` model but
+# conveys no title, so its parties sit in these named fields and `grantors`/`grantees` stay
 # empty — the entity graph reads those as a conveyance (`conveyed_to`). The timeline names the
 # parties from whichever pair the instrument carries.
-_LEASEHOLD_PARTY_PAIRS: tuple[tuple[str, str], ...] = (
+_NON_TITLE_PARTY_PAIRS: tuple[tuple[str, str], ...] = (
     ("lessor", "lessee"),
     ("assignor", "assignee"),
+    ("easement_grantor", "easement_grantee"),
+    ("mortgagor", "mortgagee"),
 )
 
 
 def _deed_parties(d: Deed) -> tuple[list[str], list[str]]:
-    """The (from, to) parties of a recorded instrument: grantor/grantee, else a leasehold pair."""
+    """The (from, to) parties of a recorded instrument: grantor/grantee, else a non-title pair."""
     if d.grantors or d.grantees:
         return list(d.grantors), list(d.grantees)
     extra = d.model_extra or {}
-    for src, dst in _LEASEHOLD_PARTY_PAIRS:
+    for src, dst in _NON_TITLE_PARTY_PAIRS:
         a, b = extra.get(src), extra.get(dst)
         if isinstance(a, str) and isinstance(b, str) and a.strip() and b.strip():
             return [a.strip()], [b.strip()]

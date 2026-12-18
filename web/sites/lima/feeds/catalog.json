@@ -2771,8 +2771,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "d68937ae43cab50f01ee53885ebd1c444b7563bc826f9247ae5cf80d8e8d2a0d",
-      "size_bytes": 23521,
+      "sha256": "5718f985ddec6cb0cdeb4b14b14ec35224893b8be193f63077073bd91dacdcc1",
+      "size_bytes": 26803,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -10178,14 +10178,14 @@
   },
   {
     "id": "youngstown-recorder-deeds",
-    "title": "Youngstown — Mahoning County Recorder deeds and leases for the 1775 Logan Ave parcels",
+    "title": "Youngstown — Mahoning County Recorder deeds, leases, easements and mortgages for the 1775 Logan Ave parcels",
     "scope": "extracted",
     "collection": "recorder",
     "status": "needs-review",
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "Mahoning County Recorder, free public index and page images (Fidlar AVA at rep5laredo.fidlar.com/OHMahoning/AvaWeb), pulled 2026-12-18. Each deed is served as PNG page tiles, shelved unaltered with hashes and their served names in data/documents/recorder/youngstown/filename-map.yaml, and read by eye.",
+    "source": "Mahoning County Recorder, free public index and page images (Fidlar AVA at rep5laredo.fidlar.com/OHMahoning/AvaWeb), pulled 2026-12-18. Each deed is served as PNG page tiles, shelved unaltered with hashes and their served names in data/documents/recorder/youngstown/filename-map.yaml, and read from the images (the 2001 set with a local OCR pass as a reading aid, every stated figure checked against the image).",
     "external_url": null,
     "license": "Public record (Ohio R.C. 149.43)",
     "access_tier": "public",
@@ -10196,6 +10196,8 @@
     "tags": [
       "youngstown",
       "leases",
+      "easements",
+      "mortgages",
       "mahoning-county",
       "recorder",
       "deeds",
@@ -10203,6 +10205,46 @@
       "data-center"
     ],
     "storage": [
+      {
+        "relpath": "extracted/recorder/youngstown/200100031908.deed.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/recorder/youngstown/200100031909.easement.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/recorder/youngstown/200100031910.easement.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/recorder/youngstown/200100031911.easement.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/recorder/youngstown/200100031912.easement.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/recorder/youngstown/200100031913.easement.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/recorder/youngstown/200100031914.easement.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/recorder/youngstown/200100032968.mortgage.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
       {
         "relpath": "extracted/recorder/youngstown/201300029057.deed.yaml",
         "media_type": "application/x-yaml",
@@ -10226,16 +10268,16 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "1ebc7e26c5b0c093803ffd4e86b433819a710dafd17d129ea016f299e96a89b1",
-      "size_bytes": 23802,
+      "sha256": "fc194da8a48a1949dac3fa819dec0f012fe441c7fd0d6c8805e52c63ad17c2dd",
+      "size_bytes": 71490,
       "lfs_materialized": true,
-      "file_count": 4,
+      "file_count": 12,
       "stale": false,
       "asof": null
     },
     "observed_network": null,
     "citation": {
-      "source": "Mahoning County Recorder, free public index and page images (Fidlar AVA at rep5laredo.fidlar.com/OHMahoning/AvaWeb), pulled 2026-12-18. Each deed is served as PNG page tiles, shelved unaltered with hashes and their served names in data/documents/recorder/youngstown/filename-map.yaml, and read by eye.",
+      "source": "Mahoning County Recorder, free public index and page images (Fidlar AVA at rep5laredo.fidlar.com/OHMahoning/AvaWeb), pulled 2026-12-18. Each deed is served as PNG page tiles, shelved unaltered with hashes and their served names in data/documents/recorder/youngstown/filename-map.yaml, and read from the images (the 2001 set with a local OCR pass as a reading aid, every stated figure checked against the image).",
       "source_kind": "reference",
       "page": null,
       "pages": null,
@@ -10278,8 +10320,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "20cd07b3be4d88dd9e18d287509d85b428023f04599f7aaeec89bc5048c609c2",
-      "size_bytes": 10438,
+      "sha256": "5317e144a50ef6817a07ac6f2185baea2ebae71b3695a4e86bc9335f7aff548f",
+      "size_bytes": 13216,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -14223,9 +14265,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44",
+      "sha256": null,
       "size_bytes": 677894,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 3,
       "stale": false,
       "asof": null

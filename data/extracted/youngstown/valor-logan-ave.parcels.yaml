@@ -109,9 +109,36 @@ deeds:
   source: >-
     Mahoning County Recorder, free public index and page images (Fidlar AVA), pulled 2026-12-18 and
     shelved with hashes in data/documents/recorder/youngstown/filename-map.yaml; read in
-    data/extracted/recorder/youngstown/<instrument>.deed.yaml. The images are the Recorder's
+    data/extracted/recorder/youngstown/<instrument>.<kind>.yaml. The images are the Recorder's
     "UNOFFICIAL COPY" prints, not certified copies.
   instruments:
+    - instrument_no: '200100031908'
+      type: Limited Warranty Deed
+      recorded: '2001-08-24'
+      official_record: OR 5142, pages 1197-1199
+      grantor: Parker-Hannifin Corporation (Ohio corporation, successor in interest to Commercial Intertech Corp. aka Commercial Shearing, Inc.)
+      grantee: Steel Forming Inc. (California corporation, P.O. Box 599, Youngstown)
+      lots_matched_to_parcels:
+        - {lot: '14943', parcel: 53-011-0-629.00-0, deed_acres: 16.9674}
+      executed: '2001-08-21'
+      same_day_instruments: >-
+        Six easement agreements between the two, recorded the same afternoon and read
+        (200100031909-200100031914): gas, water and fire-protection lines, access to Steel Forming's
+        transformer station, a front-driveway access, reciprocal electricity lines, the Halleck Road
+        extension (all over Parker-Hannifin's retained Lot 14942, 9.8079 acres, except the
+        electricity easement, which crosses both lots), and sewers over Lot 14943 for
+        Parker-Hannifin. Each easement is signed for Parker-Hannifin by Michael J. Hiemstra, Vice
+        President (who also signed the deed), and Thomas L. Meyer, Assistant Secretary, and for Steel
+        Forming Inc. by the same two individuals in the same titles [verified]. That Steel Forming was
+        then a Parker-Hannifin affiliate is [inference] from those signatures; no instrument says so.
+      followed_by: >-
+        Subordinated open-end mortgage 200100032968 (OR 5144, pages 663-673), recorded 2001-08-31 and
+        read: Steel Forming, Inc., now a Delaware corporation (f/k/a SFI Merger Sub Corp., successor by
+        merger to the California company), signed by William Kowal as President & CEO, grants
+        Parker-Hannifin a lien on Lot 14943 for up to $20,000,000 of reimbursement obligations. It ranks
+        behind a $16,000,000 mortgage to Heller Financial, Inc., as agent, under an intercreditor
+        agreement that also names SFI Parent Co. and SF Holdings, Inc. Index rows only: the two Heller
+        mortgages (200100032966, 200100032967) and the merger (200100033874, recorded 2001-09-07).
     - instrument_no: '201300029057'
       type: Limited Warranty Deed
       recorded: '2013-10-04'
@@ -179,9 +206,15 @@ what_stays_open:
     filings name no landlord; Middlefield Industrial Complex Inc and Star Manufacturing LLC are the
     record owners at 1775 Logan, not established counterparties [open].
   - The lease itself (EX-10.1 says a land use contract runs through 2030-12-31) [open].
-  - The transfer history before 2013 and 2016, the unpulled mortgages (Recorder index rows only;
-    see `deeds`), and the 2001 Logan Avenue lease itself, which the 2013 assignment names but does
-    not attach [open].
+  - The unpulled mortgages and the 2005 Parker-Hannifin / Steel Forming instruments (Recorder index
+    rows only; see `deeds`), and the 2001 Logan Avenue lease itself, which the 2013 assignment names
+    but does not attach. Party-name searches of the Recorder's index under Steel Forming,
+    Parker-Hannifin and Commercial Metal on 2026-12-18 returned no lease or lease-memorandum row, a
+    dated negative limited to those searches; it may be indexed under another name. None of the eight
+    2001 instruments that were pulled names it [open].
   - Which parcel the 1775 Logan Avenue premises of that 2001 lease occupy. The assignment describes
-    no lot [open].
+    no lot. The 2013 deed gives Lot 14942's address as 1775 Logan Avenue, and in 2001 Lot 14942 was
+    the land Parker-Hannifin kept while selling Steel Forming Lot 14943, so a lease from
+    Parker-Hannifin to Steel Forming would most plausibly be of space on Lot 14942. That is
+    [inference]; no instrument says it [open].
   - The auditor's property card (building records, square footage) for each parcel [open].

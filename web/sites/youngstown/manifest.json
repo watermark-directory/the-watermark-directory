@@ -2,9 +2,9 @@
   "site": "youngstown",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-18T18:57:51+00:00",
+  "generated_at": "2026-12-18T19:41:52+00:00",
   "feed_count": 29,
-  "row_total": 570,
+  "row_total": 605,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -23,7 +23,7 @@
       "media_type": "application/json",
       "schema": "schemas/records.schema.json",
       "kind": "collection",
-      "count": 9
+      "count": 17
     },
     {
       "name": "timeline",
@@ -31,7 +31,7 @@
       "media_type": "application/json",
       "schema": "schemas/timeline.schema.json",
       "kind": "collection",
-      "count": 4
+      "count": 12
     },
     {
       "name": "entities",
@@ -47,7 +47,7 @@
       "media_type": "application/json",
       "schema": "schemas/relationships.schema.json",
       "kind": "collection",
-      "count": 12
+      "count": 13
     },
     {
       "name": "people",
@@ -231,7 +231,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 113
+      "count": 122
     },
     {
       "name": "corpus-nodes",
@@ -239,7 +239,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 113
+      "count": 122
     },
     {
       "name": "ask-embeddings",

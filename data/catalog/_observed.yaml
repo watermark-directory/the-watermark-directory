@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T18:19:38.550636+00:00'
+reconciled_at: '2026-12-18T19:41:23.739605+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -361,8 +361,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 80ca74363531d7be74af7e91bc29ac8b423fa41d4636a6f1571d68a360b287b1
-    size_bytes: 715779
+    sha256: 343683858e35650896bb7c301d24c8cb3abc7daa82559f9fee84ca6794df4bd6
+    size_bytes: 719061
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -652,8 +652,8 @@ entries:
         stale: false
       youngstown:
         exists: true
-        sha256: d68937ae43cab50f01ee53885ebd1c444b7563bc826f9247ae5cf80d8e8d2a0d
-        size_bytes: 23521
+        sha256: 5718f985ddec6cb0cdeb4b14b14ec35224893b8be193f63077073bd91dacdcc1
+        size_bytes: 26803
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -960,8 +960,8 @@ entries:
     site_scope: site:xenia
   data-centers-youngstown:
     exists: true
-    sha256: d68937ae43cab50f01ee53885ebd1c444b7563bc826f9247ae5cf80d8e8d2a0d
-    size_bytes: 23521
+    sha256: 5718f985ddec6cb0cdeb4b14b14ec35224893b8be193f63077073bd91dacdcc1
+    size_bytes: 26803
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -3457,9 +3457,9 @@ entries:
     site_scope: state:OH
   oepa-ohd000001-gp:
     exists: true
-    sha256: ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44
+    sha256: null
     size_bytes: 677894
-    lfs_materialized: true
+    lfs_materialized: false
     file_count: 3
     missing: []
     asof: null
@@ -4675,18 +4675,18 @@ entries:
     site_scope: site:wapakoneta
   youngstown-recorder-deeds:
     exists: true
-    sha256: 1ebc7e26c5b0c093803ffd4e86b433819a710dafd17d129ea016f299e96a89b1
-    size_bytes: 23802
+    sha256: fc194da8a48a1949dac3fa819dec0f012fe441c7fd0d6c8805e52c63ad17c2dd
+    size_bytes: 71490
     lfs_materialized: true
-    file_count: 4
+    file_count: 12
     missing: []
     asof: null
     stale: false
     site_scope: site:youngstown
   youngstown-valor-logan:
     exists: true
-    sha256: 20cd07b3be4d88dd9e18d287509d85b428023f04599f7aaeec89bc5048c609c2
-    size_bytes: 10438
+    sha256: 5317e144a50ef6817a07ac6f2185baea2ebae71b3695a4e86bc9335f7aff548f
+    size_bytes: 13216
     lfs_materialized: true
     file_count: 1
     missing: []
