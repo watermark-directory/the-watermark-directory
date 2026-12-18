@@ -28,12 +28,12 @@ from __future__ import annotations
 from itertools import pairwise
 from typing import TYPE_CHECKING, Any, cast
 
-import yaml
 from pydantic import BaseModel, ConfigDict, PrivateAttr, model_validator
 
 from watermark.config import get_settings
 from watermark.hydrology.units import f_to_c
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from watermark.config import Settings
@@ -252,7 +252,7 @@ def load_temperature_criteria(*, settings: Settings | None = None) -> Temperatur
     if not path.is_file():
         log.warning("thermal.temperature_criteria_missing", path=str(path))
         return TemperatureCriteriaTable()
-    data = cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    data = cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")) or {})
     return TemperatureCriteriaTable.model_validate(data)
 
 
@@ -342,5 +342,5 @@ def load_thermal_tolerances(*, settings: Settings | None = None) -> ThermalToler
     if not path.is_file():
         log.warning("thermal.ris_tolerances_missing", path=str(path))
         return ThermalToleranceTable()
-    data = cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    data = cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")) or {})
     return ThermalToleranceTable.model_validate(data)

@@ -51,6 +51,7 @@ from watermark.sites import (
     active_profile,
     effective_corpus_scope,
 )
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -316,7 +317,7 @@ def read_artifact_yaml(path: Path, rel: str) -> tuple[Any, str | None]:
     it is counted, named and (under ``strict``) raised on.
     """
     try:
-        return yaml.safe_load(path.read_text(encoding="utf-8")), None
+        return safe_load(path.read_text(encoding="utf-8")), None
     except yaml.YAMLError as exc:
         detail = str(exc).splitlines()[0]
         log.error(

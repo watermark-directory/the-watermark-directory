@@ -25,6 +25,7 @@ from pydantic import (
 )
 
 from watermark.provenance import Confidence, SourceKind
+from watermark.yamlio import safe_load
 
 
 class _ApproxMarker:
@@ -245,7 +246,7 @@ class OPCSummary(BaseModel):
     @classmethod
     def from_yaml(cls, path: str | Path) -> OPCSummary:
         """Load and validate a summary extraction from a YAML file."""
-        data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+        data = safe_load(Path(path).read_text(encoding="utf-8"))
         return cls.model_validate(data)
 
     def construction_total(self) -> int:

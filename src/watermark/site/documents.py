@@ -34,6 +34,7 @@ from watermark.site import exhibits as exhibits_mod
 from watermark.site.feeds import DocumentCollectionItem, DocumentItem, RenderClass
 from watermark.sites import CorpusScopeArg
 from watermark.text_sidecars import in_sidecar_tree
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:  # vault imports this module lazily; a runtime import here would be circular
     from watermark.documents.vault import VaultArtifact
@@ -591,7 +592,7 @@ def load_publish_allowlist(path: Path, *, exhibit_sources: Iterable[str] = ()) -
     withhold = PublishScope()
     if path.is_file():
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            data = safe_load(path.read_text(encoding="utf-8")) or {}
         except yaml.YAMLError as exc:
             log.warning(
                 "site.documents.bad_allowlist", path=str(path), error=str(exc).splitlines()[0]

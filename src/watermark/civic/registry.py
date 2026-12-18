@@ -5,11 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
 from watermark.civic.models import Registry
 from watermark.config import Settings, get_settings
 from watermark.sites import is_reference_site
+from watermark.yamlio import safe_load
 
 
 def registry_path(settings: Settings | None = None) -> Path:
@@ -38,7 +37,7 @@ def load_registry(settings: Settings | None = None) -> Registry:
     """
     settings = settings or get_settings()
     path = registry_path(settings)
-    raw = cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")))
+    raw = cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")))
     reg = Registry.model_validate(raw)
     declared = reg.meta.get("site")
     if declared != settings.site:

@@ -47,6 +47,7 @@ from watermark.hydrology.swmm import engine, inp
 from watermark.hydrology.units import cfs_to_mgd
 from watermark.logging import get_logger
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -606,7 +607,7 @@ def load_tier1(*, settings: Settings | None = None) -> Tier1Result | None:
     path = ref / _FILENAME
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     block = data.get("tier1")
     if not block:
         return None

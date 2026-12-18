@@ -9,7 +9,6 @@ from __future__ import annotations
 import asyncio
 
 import typer
-import yaml
 
 from watermark.cli._base import (
     console,
@@ -19,6 +18,7 @@ from watermark.cli._base import (
 )
 from watermark.facility.candidate import candidates_path, save_candidates
 from watermark.facility.sweep import build_sweep_prompt, distill_candidates
+from watermark.yamlio import safe_load
 
 # ---------------------------------------------------------------------------
 # Catalog entry template (needs-review; human promotes to reviewed after QA)
@@ -218,7 +218,7 @@ def sweep_data_centers(
     catalog_status = "needs-review"
     if catalog_path.exists():
         try:
-            existing = yaml.safe_load(catalog_path.read_text(encoding="utf-8")) or {}
+            existing = safe_load(catalog_path.read_text(encoding="utf-8")) or {}
             if existing.get("status") == "reviewed":
                 catalog_status = "reviewed"
         except Exception:

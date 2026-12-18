@@ -34,13 +34,13 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Any
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 from watermark.provenance import Confidence
 from watermark.sites import CoolingModelType, SiteFacility
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -258,7 +258,7 @@ def air_permit_corroborator(
             finding=f"Air permit for {fac.name} not found at {fac.air_permit_relpath} — unresolved seam.",
         )
 
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     action = data.get("action", {}) if isinstance(data, dict) else {}
     permit_no = action.get("permit_no") or action.get("permit_number") or fac.air_permit_relpath
     towers, limits = _cooling_tower_block(action)

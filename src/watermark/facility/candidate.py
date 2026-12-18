@@ -32,6 +32,7 @@ from pydantic import BaseModel, ConfigDict, model_validator
 from watermark.config import Settings, get_settings
 from watermark.provenance import EvidenceTag, SourceKind, evidence_tag
 from watermark.sites import SITES
+from watermark.yamlio import safe_load
 
 # The sidecar filename that pairs the prose register 1:1 (globs together under the same prefix).
 CANDIDATES_FILENAME = "data-centers.candidates.yaml"
@@ -190,7 +191,7 @@ def load_candidates(path: Path) -> SiteCandidates | None:
     """Load a committed candidate record, or ``None`` if the site has no sidecar yet."""
     if not path.exists():
         return None
-    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    raw = safe_load(path.read_text(encoding="utf-8")) or {}
     return SiteCandidates.model_validate(raw)
 
 

@@ -27,6 +27,7 @@ from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 from watermark.models import OPCSummary
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -161,7 +162,7 @@ def load_corridor_ddf(*, settings: Settings | None = None) -> CorridorDdf | None
     path = _ddf_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     block = data.get("ddf")
     return CorridorDdf.model_validate(block) if block else None
 
@@ -192,7 +193,7 @@ def _detail_drainage_sections(settings: Settings) -> dict[str, list[dict[str, An
     path = settings.extracted_dir.joinpath(*_DETAIL_REL)
     if not path.is_file():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     out: dict[str, list[dict[str, Any]]] = {}
     for block in data.values():
         if not isinstance(block, dict):

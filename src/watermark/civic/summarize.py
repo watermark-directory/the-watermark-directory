@@ -33,6 +33,7 @@ from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 from watermark.pipeline.corpus import iter_meeting_artifacts, relpath_in_scope
 from watermark.sites import CorpusScopeArg, active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -151,7 +152,7 @@ def summarize_corridor_meetings(
     base = meetings_dir(settings.extracted_dir, subdivision.slug, settings)
     index_path = index_path or (base / "meeting-index.yaml")
     docs_dir = docs_dir or meetings_dir(settings.documents_dir, subdivision.slug, settings)
-    data = yaml.safe_load(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
+    data = safe_load(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
     docs = [
         d
         for d in (data or {}).get("documents", [])
@@ -229,7 +230,7 @@ def load_committed_summaries(
         if not relpath_in_scope(path.relative_to(extracted).as_posix(), scope):
             continue
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            data = safe_load(path.read_text(encoding="utf-8")) or {}
         except yaml.YAMLError:
             continue
         if not isinstance(data, dict):

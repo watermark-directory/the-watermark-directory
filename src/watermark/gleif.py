@@ -32,6 +32,7 @@ from pydantic import BaseModel
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -177,7 +178,7 @@ def load_watchlist(entities_dir: Path) -> dict[str, Any] | None:
     path = entities_dir / "profiles" / "lei-watchlist.yaml"
     if not path.is_file():
         return None
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return safe_load(path.read_text(encoding="utf-8")) or {}
 
 
 def resolve_watchlist(settings: Settings | None = None) -> LeiInventory:
@@ -221,7 +222,7 @@ def load_inventory(reference_dir: Path) -> LeiInventory | None:
     path = reference_dir / "gleif" / "lei-records.yaml"
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return LeiInventory.model_validate(data)
 
 

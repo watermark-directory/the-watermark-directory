@@ -50,6 +50,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.catalog import CatalogEntry, load_entries
 from watermark.config import Settings, get_settings
+from watermark.yamlio import safe_load
 
 # A cadence that can never be overdue. Declared, valid, and un-checkable — named as such rather
 # than silently satisfied. `static` is a vendored snapshot; `on-demand` is a standing decision that
@@ -349,7 +350,7 @@ def _sidecar_date(path: Path) -> date | None:
     import yaml
 
     try:
-        loaded = yaml.safe_load(sidecar.read_text()) or {}
+        loaded = safe_load(sidecar.read_text()) or {}
     except yaml.YAMLError:
         return None
     if not isinstance(loaded, dict):
@@ -505,7 +506,7 @@ def watch_subjects(*, settings: Settings, today: date, repo_root: Path) -> list[
         relpath = str(path.relative_to(settings.data_dir))
         reasons: list[str] = []
         try:
-            loaded = yaml.safe_load(path.read_text()) or {}
+            loaded = safe_load(path.read_text()) or {}
         except yaml.YAMLError as exc:
             out.append(
                 _reduce(

@@ -18,11 +18,12 @@ import os
 import re
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any
-
-from sentence_transformers import SentenceTransformer
+from typing import TYPE_CHECKING, Any
 
 from watermark.logging import get_logger
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 log = get_logger(__name__)
 
@@ -34,6 +35,11 @@ def _get_model() -> SentenceTransformer:
     """Load (once per process) the shared embedding model — reused by the ask + passage passes."""
     global _model_cache
     if _model_cache is None:
+        # Imported here, not at module top: `sentence_transformers` drags in torch, sklearn and
+        # scipy (~4.5 s), and this module is on the import path of every `watermark` command via
+        # `watermark.site.export`. Only an export that actually embeds should pay for it.
+        from sentence_transformers import SentenceTransformer
+
         _model_cache = SentenceTransformer(_MODEL)
     return _model_cache
 

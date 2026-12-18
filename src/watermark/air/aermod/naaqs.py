@@ -19,12 +19,12 @@ from __future__ import annotations
 
 from typing import Any, cast
 
-import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.air.aermod.model import AveragePeriod
 from watermark.air.model import Pollutant
 from watermark.config import Settings, get_settings
+from watermark.yamlio import safe_load
 
 # The committed NAAQS reference dataset, relative to ``settings.reference_dir``.
 NAAQS_RELPATH = "air/naaqs/naaqs.yaml"
@@ -88,7 +88,7 @@ def load_naaqs(*, settings: Settings | None = None) -> list[NaaqsStandard]:
     path = settings.reference_dir / NAAQS_RELPATH
     if not path.is_file():
         raise FileNotFoundError(f"NAAQS reference dataset missing: {path}")
-    data = cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")))
+    data = cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")))
     return [NaaqsStandard.model_validate(row) for row in data.get("standards", [])]
 
 

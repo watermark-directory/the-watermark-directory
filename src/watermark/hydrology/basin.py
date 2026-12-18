@@ -35,6 +35,7 @@ from watermark.hydrology.lowflow_frequency import compute_low_flow_frequency
 from watermark.hydrology.model import AssimilativeCheck, ProvenancedValue
 from watermark.hydrology.units import mgd_to_cfs
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -209,7 +210,7 @@ def _load_gage_table(settings: Settings) -> _GageTable:
             f"curated mainstem-gage table missing: {path} "
             "(committed reference input for the basin low-flow screen)"
         )
-    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    raw = safe_load(path.read_text(encoding="utf-8")) or {}
     return _GageTable.model_validate(raw)
 
 
@@ -432,7 +433,7 @@ def write_derived_low_flows(
 
     existing: dict[str, Any] = {}
     if path.is_file():
-        doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        doc = safe_load(path.read_text(encoding="utf-8")) or {}
         existing = doc.get("streams") or {}
 
     merged = {**existing, **streams}
@@ -497,7 +498,7 @@ def load_derived_low_flows(*, settings: Settings | None = None) -> dict[str, Pro
     if not path.is_file():
         return {}
     active_basin = active_profile(settings).basin
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     out: dict[str, ProvenancedValue] = {}
     for name, entry in (data.get("streams") or {}).items():
         if not isinstance(entry, dict) or entry.get("seven_q10_cfs") is None:
@@ -574,7 +575,7 @@ def _load_dischargers(settings: Settings) -> list[dict[str, Any]]:
     path = _inventory_path(settings)
     if not path.is_file():
         return []
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return list(data.get("facilities") or [])
 
 

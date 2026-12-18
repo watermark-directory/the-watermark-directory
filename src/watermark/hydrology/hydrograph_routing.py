@@ -41,6 +41,7 @@ from watermark.hydrology.solver.routing import route_reach
 from watermark.hydrology.solver.runoff import simulate_runoff, unit_duration_hr
 from watermark.logging import get_logger
 from watermark.sites import active_profile, site_reference_path
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -67,7 +68,7 @@ def load_reaches(*, settings: Settings | None = None) -> ReachTable | None:
     path = _reaches_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return ReachTable.model_validate(
         {"catchments": data.get("catchments") or {}, "reaches": data.get("reaches") or {}}
     )

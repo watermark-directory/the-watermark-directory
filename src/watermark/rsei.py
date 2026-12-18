@@ -49,6 +49,7 @@ from pydantic import BaseModel
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
@@ -591,7 +592,7 @@ def load_inventory(settings: Settings) -> RseiInventory | None:
     path = inventory_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return RseiInventory.model_validate(data)
 
 

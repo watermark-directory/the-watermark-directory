@@ -37,6 +37,7 @@ from watermark.hydrology.basin import (
 from watermark.logging import get_logger
 from watermark.rsei import RseiInventory
 from watermark.sites import SITES, DcEndUse, FacilityLifecycle, SiteFacility, get_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -170,7 +171,7 @@ def _load_model(path: Path, model: type[Any]) -> Any | None:
     if not path.is_file():
         return None
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = safe_load(path.read_text(encoding="utf-8"))
         return model.model_validate(data) if isinstance(data, dict) else None
     except Exception as exc:  # a malformed artifact shouldn't sink the whole synthesis
         log.warning("network.artifact.skip", path=str(path), error=str(exc)[:160])
@@ -179,7 +180,7 @@ def _load_model(path: Path, model: type[Any]) -> Any | None:
 
 def _topology(settings: Settings) -> dict[str, Any]:
     path = settings.reference_dir / Path(*_TOPOLOGY)
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
+    data = safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
     return data if isinstance(data, dict) else {}
 
 

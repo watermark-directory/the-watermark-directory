@@ -13,11 +13,10 @@ import re
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from watermark.config import Settings, get_settings
 from watermark.hydrology.model import ProvenancedValue
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 # Ohio EPA regulatory SUMMER season — the fixed calendar window the summer design low flow
 # (30Q10 summer) governs. This is the window that *selects* the design low flow (summer 30Q10
@@ -63,7 +62,7 @@ def load_low_flows(*, settings: Settings | None = None) -> dict[str, Provenanced
     path = _reference_path(settings)
     if not path.is_file():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     out: dict[str, ProvenancedValue] = {}
     for name, entry in (data.get("streams") or {}).items():
         if not isinstance(entry, dict) or entry.get("seven_q10_cfs") is None:
@@ -114,7 +113,7 @@ def load_permit_low_flows(*, settings: Settings | None = None) -> dict[str, Prov
     path = _reference_path(settings)
     if not path.is_file():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     out: dict[str, ProvenancedValue] = {}
     for name, entry in (data.get("streams") or {}).items():
         if not isinstance(entry, dict) or entry.get("seven_q10_cfs") is None:
@@ -160,7 +159,7 @@ def load_acute_low_flows(*, settings: Settings | None = None) -> dict[str, Prove
     path = _reference_path(settings)
     if not path.is_file():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     out: dict[str, ProvenancedValue] = {}
     for name, entry in (data.get("streams") or {}).items():
         if not isinstance(entry, dict):
@@ -191,7 +190,7 @@ def low_flow_context(receiving_water: str, *, settings: Settings | None = None) 
     path = _reference_path(settings)
     if not path.is_file():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     target = _normalize(receiving_water)
     for name, entry in (data.get("streams") or {}).items():
         if _normalize(str(name)) == target and isinstance(entry, dict):
@@ -243,7 +242,7 @@ def seasonal_low_flows(
     path = _reference_path(settings)
     if not path.is_file():
         return None, None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     target = _normalize(receiving_water)
     for name, entry in (data.get("streams") or {}).items():
         if _normalize(str(name)) != target or not isinstance(entry, dict):
