@@ -1,0 +1,3721 @@
+meta:
+  subject: Little Scioto-Tygarts-unit NPDES wastewater dischargers
+  scope: selected ICIS permit records (latest version, status EFF/ADC/EXP/NON) at
+    FRS facilities in the basin; inclusion does not establish an active surface-water
+    discharge
+  source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
+    + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
+  pull:
+    retrieved: '2026-12-16'
+    replayed: false
+    published:
+      echo_exporter.zip: '2026-12-13'
+      npdes_downloads.zip: '2026-12-13'
+  watershed: Little Scioto-Tygarts — 1 HUC-8 subbasin (05090103), subregion 0509 (Middle
+    Ohio, draining directly to the Ohio River above the Scioto confluence)
+  huc8s:
+    05090103: Little Scioto-Tygarts
+  dedup_key: FRS RegistryID
+  count: 174
+  caveats:
+  - The POTW flag rests on ICIS_PERMITS FACILITY_TYPE_INDICATOR; dedup keeps a POTW
+    designation carried by any selected permit at the same FRS facility.
+  - Facilities link to HUCs via the ECHO Exporter's FAC_DERIVED_HUC; a facility that
+    didn't geocode can be missed.
+  - design_flow_mgd is null where ICIS returned no value; it is never estimated.
+  - npdes_ids_secondary lists only other permits that passed the same selection at
+    the same FRS facility; the Exporter's NPDES_IDS association list is not used.
+  - Built from EPA's bulk downloads, not the live ECHO service; reported_count is
+    null because no live QueryRows was retrieved with the rows.
+  - 'Membership: every permit at an FRS facility whose FAC_DERIVED_HUC is in the basin,
+    on its latest ICIS version, with status EFF/ADC/EXP/NON (permit_status on each
+    row). This is not ECHO''s p_act=Y rule, which no ICIS status rule reproduced across
+    25 live HUC-8 counts.'
+  - 'Measured against live pulls (Hocking, Maumee, 2026-12-16): name, FRS id, POTW
+    flag, permit type, HUC-8, county and formal-action count agree; receiving_water
+    (ICIS STATE_WATER_BODY_NAME, upper-cased) agreed on ~72% of Maumee rows, the live
+    field being sourced elsewhere; design_flow_mgd is the latest permit version''s
+    and was null on ~4% of rows that had one live.'
+  - compliance_status is the ECHO Exporter's facility-level CWA_COMPLIANCE_STATUS,
+    a different vocabulary from the live per-permit CWPSNCStatus; a blank CWA_INFORMAL_COUNT
+    or CWA_FORMAL_ACTION_COUNT stays null (the live service reported 0 for some such
+    rows).
+  - 'SCOPE IS WIDER THAN ONE WATERSHED. HUC-8 05090103 is a WBD cataloging unit spanning
+    both banks of the Ohio River (states KY, OH, WV) — read each row''s county. The
+    Little Scioto and Tygarts Creek are SIBLINGS, each reaching the Ohio on its own:
+    a discharger on one is neither upstream nor downstream of one on the other.'
+  - This unit reaches the Ohio ABOVE the Scioto confluence, so it is not part of the
+    Scioto basin and must never borrow a Scioto denominator.
+  - NO GAGE IS REGISTERED FOR THIS UNIT. The Ohio River denominator (Greenup Dam,
+    03216600) is scoped to ohio-brush-creek because it is conservative only for frontage
+    BELOW the dam, and part of this unit's frontage lies above it. A discharger here
+    reports no_7q10 — UNSCREENABLE, NEVER UNAFFECTED — until a gage is registered
+    with its rationale.
+facilities:
+- frs_registry_id: '110023140475'
+  name: AA HWY PARK DEVELOPMENT - BLACKBIRD HOLL
+  npdes_id: KY0106305
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: BLACKBIRD BR / BEECHY CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.630556
+  longitude: -82.969722
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 17
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110002108558'
+  name: AIR PRODUCTS & CHEMICALS INC - ASHLAND
+  npdes_id: KY0000302
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.523
+  design_flow_missing: false
+  receiving_water: HOOD CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030102
+  county: BOYD
+  latitude: 38.495
+  longitude: -82.668889
+  compliance_status: No Violation Identified
+  informal_enf_count: 7
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072347883'
+  name: ALEXA ROBINETTE RESIDENCE
+  npdes_id: KYG404397
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.429515
+  longitude: -83.024861
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110042073332'
+  name: ALTIVIA PETROCHEMICALS LLC
+  npdes_id: OH0007391
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030107
+  county: SCIOTO
+  latitude: 38.59167
+  longitude: -82.81944
+  compliance_status: No Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110046575773'
+  name: AMERICAS STYRENICS LLC - HANGING ROCK
+  npdes_id: OH0099309
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: BIG THIEF CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: LAWRENCE
+  latitude: 38.57
+  longitude: -82.791667
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072163128'
+  name: ANC - WORTHINGTON - ASHLAND
+  npdes_id: KYR10U494
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.72553
+  longitude: -82.9327
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110020067808'
+  name: ANTHONY ADAIR RESIDENCE
+  npdes_id: KYG401716
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.462222
+  longitude: -82.729167
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110056405956'
+  name: 'ASHLAND PLANT #13'
+  npdes_id: KYG110014
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.48643
+  longitude: -82.65464
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009954148'
+  name: ASHLAND REGIONAL AIRPORT
+  npdes_id: KY0054739
+  npdes_ids_secondary:
+  - KYG150002
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: POND RUN CRK / OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.553099
+  longitude: -82.737329
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000732244'
+  name: ASHLAND STP
+  npdes_id: KY0022373
+  npdes_ids_secondary:
+  - KYL022373
+  - KYR10U069
+  - KYR10U620
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 11.0
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030102
+  county: BOYD
+  latitude: 38.474602
+  longitude: -82.623779
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110013404501'
+  name: ASHLAND WATER PLANT
+  npdes_id: KYG640161
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.453502
+  longitude: -82.612569
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110020948796'
+  name: ASHLAND, CITY OF
+  npdes_id: KYG200002
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: VARIOUS
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: BOYD
+  latitude: 38.47871
+  longitude: -82.63712
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071403528'
+  name: AUSTIN SHIPLEY RESIDENCE
+  npdes_id: KYG404013
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.40842
+  longitude: -83.04793
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072256553'
+  name: BAILEY DANIELS RESIDENCE
+  npdes_id: KYG404278
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.226944
+  longitude: -83.249444
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071951885'
+  name: BELLEFONTE RESIDENTIAL NEW BUILD
+  npdes_id: KYR10T442
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: HOOD CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: BOYD
+  latitude: 38.49839
+  longitude: -82.6812
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071912496'
+  name: BELLEFONTE STATION EXPANSION
+  npdes_id: KYR10T238
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: BOYD
+  latitude: 38.46355
+  longitude: -82.64637
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009938256'
+  name: BERRYTOWN WQTC MSD
+  npdes_id: KY0036501
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.075
+  design_flow_missing: false
+  receiving_water: UT / CHENOWETH RUN
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD COUNTY
+  latitude: 38.47881
+  longitude: -82.63469
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110071846715'
+  name: BO SPARKS RESIDENCE
+  npdes_id: KYG405239
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.713519
+  longitude: -82.944488
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006758240'
+  name: BOYD & GREENUP SANITATION DISTRICT 1
+  npdes_id: KYP000040
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: SIN
+  permit_status: ADC
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: GREENUP CO ENVIRONMENTAL COMM
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030102
+  county: GREENUP
+  latitude: 38.51335
+  longitude: -82.69628
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110070569763'
+  name: BOYD CO ROAD DEPT
+  npdes_id: KY0112704
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.47709
+  longitude: -82.724617
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009744660'
+  name: BOYD COUNTY SANITATION DISTRICT 2
+  npdes_id: KYP000035
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: SIN
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: GREENUP CO ENVIRONMENTAL COMM
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.459722
+  longitude: -82.6475
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009744679'
+  name: BOYD COUNTY SANITATION DISTRICT 4
+  npdes_id: KYP000044
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: SIN
+  permit_status: ADC
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: ASHLAND STP
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: BOYD
+  latitude: 38.435905
+  longitude: -82.698378
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110038192069'
+  name: BOYD COUNTY WASTEWATER COLLECTION
+  npdes_id: KYP000049
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: SIN
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: ASHLAND STP
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.4155
+  longitude: -82.59801
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071508453'
+  name: BRADLEY ROBINSON RESIDENCE
+  npdes_id: KYG404145
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.426111
+  longitude: -82.626667
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110004585636'
+  name: BUCKEYE TERMINALS LLC- SCIOTOVILLE
+  npdes_id: OH0050962
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: SCIOTO
+  latitude: 38.758121
+  longitude: -82.89152
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071076514'
+  name: BUFFALO VALLEY RESOURCES LLC [022-9415]
+  npdes_id: KYG840378
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030303
+  county: CARTER
+  latitude: 38.418357
+  longitude: -83.145302
+  compliance_status: No Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110009958457'
+  name: CARL BURGE CLAY CO
+  npdes_id: KYG840150
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: TYGARTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.43574
+  longitude: -83.08859
+  compliance_status: Failure to Report DMR - Not Received
+  informal_enf_count: 10
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110012262069'
+  name: CARTER CAVES STATE PARK CAMPGOUND RENOVATION
+  npdes_id: KYR10T409
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: SMOKY VALLEY LAKE
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.36961
+  longitude: -83.12364
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110045512192'
+  name: CARTER ELEMENTARY SCHOOL
+  npdes_id: KY0110469
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.0032
+  design_flow_missing: false
+  receiving_water: BUFFALO CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901040403
+  county: CARTER
+  latitude: 38.429147
+  longitude: -83.118153
+  compliance_status: No Violation Identified
+  informal_enf_count: 7
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110072149523'
+  name: CATLETT'S CREEK SMRP
+  npdes_id: KYR10U327
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: CATLETTS CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.441455
+  longitude: -82.606931
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071410060'
+  name: CITY OF WORTHINGTON
+  npdes_id: KYG200065
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: JEFFERSON
+  latitude: 38.550731
+  longitude: -82.723788
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110069473901'
+  name: 'CLARKS PUMP N SHOP #56'
+  npdes_id: KY0112097
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.006
+  design_flow_missing: false
+  receiving_water: UT OF TYGARTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.322449
+  longitude: -83.119082
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009937738'
+  name: CLEVELAND-CLIFFS STEEL CORP - COKE PLANT
+  npdes_id: KY0000558
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 6.2
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: BOYD
+  latitude: 38.456692
+  longitude: -82.610003
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110025329801'
+  name: CLEVELAND-CLIFFS STEEL CORP NORTON LANDFILL
+  npdes_id: KY0060399
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.024
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: BOYD
+  latitude: 38.471667
+  longitude: -82.618611
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006205515'
+  name: COAL GROVE WWTP
+  npdes_id: OH0029432
+  npdes_ids_secondary:
+  - OH0104558
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.26
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: LAWRENCE
+  latitude: 38.49419
+  longitude: -82.65082
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072191963'
+  name: COMMUNITY CROSSINGS RETIREMENT VILLAGE
+  npdes_id: KYR10U609
+  npdes_ids_secondary:
+  - KYR10U788
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: HOOD CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030102
+  county: BOYD
+  latitude: 38.49443
+  longitude: -82.67478
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006752503'
+  name: CONTECH ENGINEERED SOLUTIONS
+  npdes_id: KY0000507
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.008
+  design_flow_missing: false
+  receiving_water: HOOD CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.44401
+  longitude: -82.70371
+  compliance_status: No Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110072224860'
+  name: COREY SUAREZ RESIDENCE
+  npdes_id: KYG405814
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.26849
+  longitude: -83.23229
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110070794658'
+  name: CORY & CASSANDRA HICKS RESIDENCE
+  npdes_id: KYG402780
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: ADC
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.719755
+  longitude: -83.018075
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110046330831'
+  name: COUNTS CROSSROADS VOCATIONAL SCHOOL
+  npdes_id: KY0075205
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.0015
+  design_flow_missing: false
+  receiving_water: UT / TYGARTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030305
+  county: CARTER
+  latitude: 38.31891
+  longitude: -83.11781
+  compliance_status: No Violation Identified
+  informal_enf_count: 5
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110064156728'
+  name: CSX TRANSPORTATION - RUSSELL
+  npdes_id: KY0000124
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.283
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP
+  latitude: 38.536111
+  longitude: -82.701667
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006304999'
+  name: DEERING ELEM WWTP
+  npdes_id: OH0120545
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: TRIBUTARY CREEK TO LITTLE ICE CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030103
+  county: LAWRENCE
+  latitude: 38.503982
+  longitude: -82.581796
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071898089'
+  name: DOLLAR GENERAL
+  npdes_id: KYR10S788
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: UHLENS RUN
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.547186
+  longitude: -82.779541
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072322946'
+  name: ERGON - IRONTON LLC
+  npdes_id: OHGH00803
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: null
+  latitude: 38.509603
+  longitude: -82.666303
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071993548'
+  name: ERNEST AMSDEN RESIDENCE
+  npdes_id: KYG405511
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.266037
+  longitude: -83.292925
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110057510126'
+  name: EUGENE RAYBURN LUMBER CO INC
+  npdes_id: KYR003922
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.297147
+  longitude: -83.295654
+  compliance_status: Failure to Report DMR - Not Received
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071438746'
+  name: FEDERAL WAY AREA SEWER REPLACEMENT
+  npdes_id: KYR10R502
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: GCFC- FLATWOODS MS4
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.515409
+  longitude: -82.724603
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006758231'
+  name: FLATWOODS, CITY OF
+  npdes_id: KYP000039
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: SIN
+  permit_status: ADC
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: GREENUP CO ENVIRONMENTAL COMM
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030205
+  county: GREENUP
+  latitude: 38.5152
+  longitude: -82.7236
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072002199'
+  name: FORMER AK STEEL COKE PLANT CONSENT DECREE REMEDIATION
+  npdes_id: KYR10T797
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: CLYFFESIDE BRANCH
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: BOYD
+  latitude: 38.45402
+  longitude: -82.61261
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110046330804'
+  name: FORMER CARTER CITY ELEMENTARY SCHOOL
+  npdes_id: KY0075191
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: 0.0025
+  design_flow_missing: false
+  receiving_water: BUFFALO CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.427134
+  longitude: -83.124147
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006682401'
+  name: FRALEY RESIDENCE
+  npdes_id: KYG400994
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: ROCKHOUSE CRK / HOODS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.466277
+  longitude: -82.721739
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110012300090'
+  name: FRENCH LANDING, LLC
+  npdes_id: OH0125059
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: SCIOTO
+  latitude: 38.585477
+  longitude: -82.833203
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000395144'
+  name: G & J PEPSI-COLA BOTTLERS
+  npdes_id: OH0135267
+  npdes_ids_secondary:
+  - OHP000059
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030107
+  county: SCIOTO
+  latitude: 38.627243
+  longitude: -82.845669
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110064513637'
+  name: GARY CASTLE RESIDENCE
+  npdes_id: KYG402411
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.43644
+  longitude: -82.6229
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071896689'
+  name: GARY L RIFFE RESIDENCE
+  npdes_id: KYG405346
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.404899
+  longitude: -82.644942
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110056163565'
+  name: GEORGE GROVES RESIDENCE
+  npdes_id: KYG402240
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: CATLETTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.40734
+  longitude: -82.6359
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110023148850'
+  name: GRAF BROTHERS FLOORING
+  npdes_id: KYR003240
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.736885
+  longitude: -82.916417
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110045089480'
+  name: GREENUP CO STATE MAINTENANCE GARAGE
+  npdes_id: KYR004691
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.618301
+  longitude: -82.864774
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006644792'
+  name: GREENUP COUNTY ENVIRONMENTAL COMMISSION WASTEWATER TREATMENT PLANT
+  npdes_id: KY0048348
+  npdes_ids_secondary:
+  - KYL048348
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 3.5
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP
+  latitude: 38.540278
+  longitude: -82.7
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071410155'
+  name: GREENUP COUNTY ENVIRONMENTAL COMMISSION WWTP
+  npdes_id: OH0151644
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP COUNTY
+  latitude: 38.539907
+  longitude: -82.700198
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110025206319'
+  name: GREENUP COUNTY HIGH SCHOOL
+  npdes_id: KY0040576
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.028
+  design_flow_missing: false
+  receiving_water: SLASH BR MILE POINT 0.57
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.63105
+  longitude: -82.87117
+  compliance_status: Violation Identified
+  informal_enf_count: 7
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072230118'
+  name: GREENUP COUNTY URGENT CARE/FAMILY CARE MEDICAL OFFICE BUILDING
+  npdes_id: KYR10U794
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: TOWN BRANCH
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.567311
+  longitude: -82.828279
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000759723'
+  name: GREENUP JOINT SEWER AGENCY
+  npdes_id: KY0033553
+  npdes_ids_secondary:
+  - KYL033553
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 1.1
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.55163
+  longitude: -82.7782
+  compliance_status: Violation Identified
+  informal_enf_count: 9
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006758892'
+  name: GREENUP WTP
+  npdes_id: KYG640182
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: LITTLE SANDY RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901040505
+  county: GREENUP
+  latitude: 38.57415
+  longitude: -82.83191
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 7
+  formal_enf_count: 2
+  queried_huc8: 05090103
+- frs_registry_id: '110064268368'
+  name: GREENUP, CITY OF
+  npdes_id: KYG200026
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: VARIOUS
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.57415
+  longitude: -82.83191
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110013873442'
+  name: GREENUP/BOYD COUNTY PORT AUTHORITY
+  npdes_id: KY0110612
+  npdes_ids_secondary:
+  - KYR004787
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP
+  latitude: 38.55321
+  longitude: -82.7637
+  compliance_status: No Violation Identified
+  informal_enf_count: 5
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071541897'
+  name: GREYSBRANCH ELEMENTARY SCHOOL  MULTIPURPOSE ADDITION
+  npdes_id: KYR10R947
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: GRAYS BRANCH
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.6327
+  longitude: -82.8699
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006759793'
+  name: HAMM RESIDENCE
+  npdes_id: KYG401129
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: TWIN FORK BR / CATLETTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.414167
+  longitude: -82.626667
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006372442'
+  name: HANGING ROCK LANDFILL CO INC
+  npdes_id: OH0091090
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: LITTLE STORMS CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: LAWRENCE
+  latitude: 38.566667
+  longitude: -82.7
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110054601775'
+  name: HANGING ROCK POWER COMPANY LLC
+  npdes_id: OH0127931
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: LAWRENCE
+  latitude: 38.5731
+  longitude: -82.7842
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000591262'
+  name: HARBISON WALKER INTERNATIONAL INC
+  npdes_id: KY0000311
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.081
+  design_flow_missing: false
+  receiving_water: TYGARTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.733189
+  longitude: -82.927627
+  compliance_status: No Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110054816703'
+  name: HAVERHILL COKE CO LLC
+  npdes_id: OH0145033
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030107
+  county: SCIOTO
+  latitude: 38.5973
+  longitude: -82.8271
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009958723'
+  name: HEIDELBERG MATERIALS MIDWEST AGGREGATES INC - AA LIMESTONE QUARRY
+  npdes_id: KYG840120
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.465556
+  longitude: -83.125
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000395199'
+  name: HONEYWELL INTERNATIONAL INC
+  npdes_id: OH0007544
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: LAWRENCE
+  latitude: 38.5057
+  longitude: -82.658
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071527858'
+  name: HOUSE SITE
+  npdes_id: KYR10R851
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: CHINNS BRANCH
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.521369
+  longitude: -82.762382
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000539640'
+  name: IRONTON WTP
+  npdes_id: OH0008516
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: LAWRENCE
+  latitude: 38.518642
+  longitude: -82.675722
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110039783115'
+  name: IRONTON WWTP
+  npdes_id: OH0025852
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 1.7
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030104
+  county: LAWRENCE
+  latitude: 38.54287
+  longitude: -82.6908
+  compliance_status: Violation Identified
+  informal_enf_count: 4
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110000853906'
+  name: JOHN CLARK OIL CO INC - IRONTON BULK PLANT
+  npdes_id: OH0124605
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: LAWRENCE
+  latitude: 38.51286
+  longitude: -82.65839
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006217423'
+  name: JOSHUA LANDINGS APTS WWTP
+  npdes_id: OH0104426
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: LONG RUN CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030602
+  county: SCIOTO
+  latitude: 38.85589
+  longitude: -82.85982
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072255087'
+  name: JULIE GILLIAM RESIDENCE
+  npdes_id: KYG404303
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.228333
+  longitude: -83.247222
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072257293'
+  name: KDMC - TANNERY PARKING LOT
+  npdes_id: KYR10V037
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: BOYD
+  latitude: 38.470597
+  longitude: -82.629017
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071643606'
+  name: KDMC EMERGENCY DEPARTMENT EXPANSION PROJECT
+  npdes_id: KYR10R438
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: CITY OF ASHLAND-ASHLAND
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: BOYD
+  latitude: 38.47
+  longitude: -82.635833
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006304962'
+  name: KEYSTONE TERMINALS - OHIO RIVER DOCK
+  npdes_id: OH0059897
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: LAWRENCE
+  latitude: 38.51034
+  longitude: -82.66495
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006682526'
+  name: KIRTLAND RESIDENCE
+  npdes_id: KYG401128
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: TWIN FORK BR / CATLETTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.414167
+  longitude: -82.626667
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072301513'
+  name: 'KY 2 BRIDGE OVER BRUSHY CREEK AT MP 11.2; ITEM NO. 9-40000; CID #26948'
+  npdes_id: KYR10V074
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: BUFFALO CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.394355
+  longitude: -83.17151
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071443826'
+  name: KY 2 PAVEMENT REHAB
+  npdes_id: KYR10R633
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: HENDERSON BRANCH
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.424751
+  longitude: -83.092852
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009939148'
+  name: KY DOP CARTER CAVES STATE PARK
+  npdes_id: KY0024520
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.08
+  design_flow_missing: false
+  receiving_water: CAVE BR
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030305
+  county: CARTER
+  latitude: 38.36961
+  longitude: -83.12364
+  compliance_status: Violation Identified
+  informal_enf_count: 3
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110072348253'
+  name: LAWRENCE COUNTY JUVENILE CENTER
+  npdes_id: OHGS00257
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.018
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030104
+  county: null
+  latitude: 38.585278
+  longitude: -82.635278
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072227658'
+  name: LAWRENCE COUNTY ODOT GARAGE
+  npdes_id: OHGZ00024
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: LAWRENCE COUNTY
+  latitude: 38.50674
+  longitude: -82.65936
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110069228507'
+  name: LEE KERLEY RESIDENCE
+  npdes_id: KYG402466
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: ADC
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.435
+  longitude: -82.622222
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071237912'
+  name: LEON-MOREHEAD 69KV REHAB PROJECT
+  npdes_id: KYR10Q202
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: SINKING CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.29198
+  longitude: -83.17934
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071959377'
+  name: LEON-MOREHEAD STRUCTURE REPLACEMENT PROJECT
+  npdes_id: KYR10T616
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: BIG RUN
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030301
+  county: CARTER
+  latitude: 38.26266
+  longitude: -83.2324
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110013811722'
+  name: LIGHT RESIDENCE
+  npdes_id: KYG401482
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: CATLETTSBURG CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.422361
+  longitude: -82.611528
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110029527910'
+  name: LIGHT RESIDENCE
+  npdes_id: KYG402017
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: CATLETTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.421929
+  longitude: -82.610725
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071944748'
+  name: LITTLE'S SEPTIC SERVICE
+  npdes_id: OH0151736
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030205
+  county: SCIOTO COUNTY
+  latitude: 38.70902
+  longitude: -82.85225
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071401547'
+  name: LONE OAK CONSTRUCTION
+  npdes_id: KYR10R304
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: EAST FORK LITTLE SANDY RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.513153
+  longitude: -82.743564
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000750875'
+  name: MARKWEST ENERGY APPALACHIA LLC
+  npdes_id: KY0111520
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.2154
+  design_flow_missing: false
+  receiving_water: UT TO TYGARTS CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.73286
+  longitude: -82.93017
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009153101'
+  name: MCGINNIS INC
+  npdes_id: OH0060097
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: LAWRENCE
+  latitude: 38.495785
+  longitude: -82.652176
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110069481313'
+  name: MELINDA C QUESENBERRY RESIDENCE
+  npdes_id: KYG402471
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.468182
+  longitude: -82.695551
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072350975'
+  name: MENDED REEDS INC.
+  npdes_id: OHGS00568
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.0008
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030103
+  county: null
+  latitude: 38.53015
+  longitude: -82.55599
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009958448'
+  name: MESSER CLAY CO INC
+  npdes_id: KYG840148
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: RAMEY BR
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.45
+  longitude: -83.083333
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110008586912'
+  name: MID-CONTINENT COAL AND COKE CO-IRONTON BULK TERMINAL
+  npdes_id: OH0076619
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030103
+  county: LAWRENCE
+  latitude: 38.503311
+  longitude: -82.658644
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110045506387'
+  name: MINFORD AREA WWTP
+  npdes_id: OH0140163
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.375
+  design_flow_missing: false
+  receiving_water: LONG RUN
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030602
+  county: SCIOTO
+  latitude: 38.848611
+  longitude: -82.851667
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: 1
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110009153600'
+  name: MINFORD HS WWTP
+  npdes_id: OH0127850
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: LONG RUN
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030602
+  county: SCIOTO
+  latitude: 38.85614
+  longitude: -82.85707
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110055235428'
+  name: MOORE MINERAL MINING INC [045-9405]
+  npdes_id: KYG840383
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030401
+  county: LEWIS
+  latitude: 38.479722
+  longitude: -83.0825
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009958778'
+  name: MOUNTAIN MATERIALS INC
+  npdes_id: KYG840128
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: TYGARTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030305
+  county: CARTER
+  latitude: 38.325
+  longitude: -83.125833
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110067650278'
+  name: MOUNTAIN MATERIALS INC - BRUSHY CREEK STONE
+  npdes_id: KYG840324
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030303
+  county: CARTER
+  latitude: 38.418994
+  longitude: -83.145325
+  compliance_status: Violation Identified
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110043174169'
+  name: MOUNTAIN MATERIALS INC - BRUSHY CREEK STONE II
+  npdes_id: KYG840325
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030303
+  county: CARTER
+  latitude: 38.423333
+  longitude: -83.1425
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009744429'
+  name: MOUNTAIN MATERIALS INC - CARTER STONE QUARRY
+  npdes_id: KYG840019
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030304
+  county: CARTER
+  latitude: 38.4303
+  longitude: -83.12367
+  compliance_status: No Violation Identified
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009744330'
+  name: MOUNTAIN MATERIALS INC - GRASSY STONE
+  npdes_id: KYG840130
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.475278
+  longitude: -83.148333
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009744394'
+  name: MOUNTAIN MATERIALS INC - VALLEY STONE QUARRY
+  npdes_id: KYG840071
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030302
+  county: CARTER
+  latitude: 38.311722
+  longitude: -83.130946
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006276715'
+  name: NEW BOSTON WWTP
+  npdes_id: OH0020613
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: SCIOTO
+  latitude: 38.75251
+  longitude: -82.93522
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072347452'
+  name: 'NEW ROCK HILL EMS STATION #6'
+  npdes_id: OHGS00569
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.0005
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030203
+  county: null
+  latitude: 38.609606
+  longitude: -82.653806
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110038107991'
+  name: NEW STEEL INTL INC - PROJECT KYLE
+  npdes_id: OH0139726
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030107
+  county: SCIOTO
+  latitude: 38.58586
+  longitude: -82.8336
+  compliance_status: Terminated Permit
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000379876'
+  name: NEXPERA - WURTLAND PLANT
+  npdes_id: KY0000493
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 10.8
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP
+  latitude: 38.555556
+  longitude: -82.789167
+  compliance_status: Violation Identified
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110011018013'
+  name: NORFOLK SOUTHERN RAILWAY COMPANY - PORTSMOUTH YARD
+  npdes_id: OH0005266
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: SCIOTO
+  latitude: 38.73588
+  longitude: -82.96956
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006276724'
+  name: NORFOLK SOUTHERN RAILWAY- WHEELERSBURG TERMINAL
+  npdes_id: OH0075868
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: UNT PATTON RUN
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030107
+  county: SCIOTO
+  latitude: 38.694582
+  longitude: -82.87324
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110025342895'
+  name: NORTHEAST COMMUNITY ACTION AGENCY
+  npdes_id: KY0078816
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.006
+  design_flow_missing: false
+  receiving_water: UPPER TYGART BR OF TYGARTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.296348
+  longitude: -83.27697
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110045512209'
+  name: OLIVE HILL MUN WATER WORKS
+  npdes_id: KY0110477
+  npdes_ids_secondary:
+  - KYG640197
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.043
+  design_flow_missing: false
+  receiving_water: OLIVE HILL RESERVOIR
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.29491
+  longitude: -83.18485
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009959642'
+  name: OLIVE HILL STP
+  npdes_id: KY0025925
+  npdes_ids_secondary:
+  - KYG640019
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.35
+  design_flow_missing: false
+  receiving_water: TYGARTS CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.29641
+  longitude: -83.18514
+  compliance_status: No Violation Identified
+  informal_enf_count: 10
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110000379894'
+  name: PCI INC / SUN CHEMICAL
+  npdes_id: KY0094790
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.55163
+  longitude: -82.7782
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110067435886'
+  name: PERMITS INC [810-8010]
+  npdes_id: KYGE40854
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.442925
+  longitude: -82.606478
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110043544386'
+  name: PORTABLE SOLUTIONS GROUP
+  npdes_id: KYR004887
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP
+  latitude: 38.55339
+  longitude: -82.77233
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110015608458'
+  name: PORTER TIRE CENTER INC
+  npdes_id: KYR003574
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030302
+  county: CARTER
+  latitude: 38.286625
+  longitude: -83.235445
+  compliance_status: No Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000552401'
+  name: PORTSMOUTH LAWSON RUN WWTP
+  npdes_id: OH0027197
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 6.5
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: '050600021605'
+  county: SCIOTO
+  latitude: 38.73117
+  longitude: -82.975702
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009611250'
+  name: PORTSMOUTH REGIONAL AIRPORT WWTP
+  npdes_id: OH0104370
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: SHUMWAY HOLLOW
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030605
+  county: SCIOTO
+  latitude: 38.839446
+  longitude: -82.852027
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000541174'
+  name: PORTSMOUTH WATER TREATMENT PLANT
+  npdes_id: OH0008621
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: SCIOTO
+  latitude: 38.754444
+  longitude: -82.916944
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110000379885'
+  name: PREGIS LLC
+  npdes_id: KY0094005
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.05
+  design_flow_missing: false
+  receiving_water: UHLEN BR / OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.55323
+  longitude: -82.78818
+  compliance_status: Terminated Permit
+  informal_enf_count: 10
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110041673141'
+  name: PRESSURE TECH INDUSTRIAL CLEANING SERVICES INC
+  npdes_id: KYR003948
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.55019
+  longitude: -82.73937
+  compliance_status: Terminated Permit
+  informal_enf_count: 6
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110001147474'
+  name: PROGRESS RAIL RACELAND CAR SHP
+  npdes_id: KY0106674
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.03
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.546094
+  longitude: -82.738085
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006276564'
+  name: PURTEE ACRES WWTP
+  npdes_id: OH0050865
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.04
+  design_flow_missing: false
+  receiving_water: UT TO WARDS RUN
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030605
+  county: SCIOTO
+  latitude: 38.769135
+  longitude: -82.783967
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: null
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110071725615'
+  name: RACELAND CHRISTIAN CHURCH EXPANSION
+  npdes_id: KYR10S391
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: POND RUN
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.537672
+  longitude: -82.745492
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006682937'
+  name: RACELAND, CITY OF
+  npdes_id: KYG200027
+  npdes_ids_secondary:
+  - KYP000038
+  ownership: POTW
+  facility_type: POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 999.0
+  design_flow_missing: false
+  receiving_water: VARIOUS
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.54108
+  longitude: -82.72963
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071813967'
+  name: RFB-226-24 CARTER CAVES
+  npdes_id: KYR10S590
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: CAVE BRANCH
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.377489
+  longitude: -83.122688
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110001242655'
+  name: RIVER METALS RECYCLING - ASHLAND
+  npdes_id: KYR003698
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: BOYD
+  latitude: 38.47881
+  longitude: -82.63469
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006235975'
+  name: ROCK HILL LOCAL SCHOOL DISTRICT
+  npdes_id: OH0127761
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: UTT ELLISONVILLE CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030203
+  county: LAWRENCE
+  latitude: 38.61388
+  longitude: -82.66118
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009638151'
+  name: ROCLA CONCRETE TIE INC
+  npdes_id: OH0104248
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: LITTLE SCIOTO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030605
+  county: SCIOTO
+  latitude: 38.76825
+  longitude: -82.87615
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110043763086'
+  name: RUSSELL WTP
+  npdes_id: KY0109479
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: MEADE RUN CRK NEAR THE OH RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP
+  latitude: 38.53622
+  longitude: -82.69652
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110070819125'
+  name: RUSSELL, CITY OF
+  npdes_id: KYG200062
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP
+  latitude: 38.532222
+  longitude: -82.695833
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071093063'
+  name: RUSSELL, CITY OF
+  npdes_id: KYG640193
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.53548
+  longitude: -82.69597
+  compliance_status: No Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110064269410'
+  name: RUTH BROTHERS INC
+  npdes_id: KYG840072
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: TYGARTS CRK / UT
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.315556
+  longitude: -83.135278
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006111199'
+  name: SCIOTO WATER INC - EAST WT FACILITY
+  npdes_id: OH0144614
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030107
+  county: SCIOTO
+  latitude: 38.62909
+  longitude: -82.84552
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110016767471'
+  name: SCIOTOVILLE WWTP
+  npdes_id: OH0027201
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.6
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: SCIOTO
+  latitude: 38.75485
+  longitude: -82.883219
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071436366'
+  name: SHENANDOAH SITE CLEARING
+  npdes_id: KYR10R527
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: RUSSELL MS4
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.50495
+  longitude: -82.70681
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072332594'
+  name: SMRP BEVERLY BLVD
+  npdes_id: KYR10V137
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.441455
+  longitude: -82.606931
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072346936'
+  name: SMRP BRAMBLE DRIVE
+  npdes_id: KYR10V238
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: FRIENDSHIP CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.441455
+  longitude: -82.606931
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072001134'
+  name: SOMC RACELAND
+  npdes_id: KYR10T805
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: POND RUN
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.542375
+  longitude: -82.747082
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110020689628'
+  name: SOUTH POINT BIOMASS GENERATION LLC
+  npdes_id: OH0134813
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: LAWRENCE
+  latitude: 38.424747
+  longitude: -82.575732
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110002452042'
+  name: SOUTH POINT WWTP
+  npdes_id: OH0021814
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: 1.8
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: LAWRENCE
+  latitude: 38.42307
+  longitude: -82.59252
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110008370618'
+  name: SOUTH SHORE OZ LLC 809-9001
+  npdes_id: KY0043206
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: NEWBERRY RUN / OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.741944
+  longitude: -82.918333
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009052050'
+  name: SOUTH SHORE STP
+  npdes_id: KY0026131
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.39
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: GREENUP
+  latitude: 38.726944
+  longitude: -82.964167
+  compliance_status: Violation Identified
+  informal_enf_count: 4
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110009163172'
+  name: SOUTH WEBSTER WWTP
+  npdes_id: OH0041416
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.15
+  design_flow_missing: false
+  receiving_water: SKULL CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030604
+  county: SCIOTO
+  latitude: 38.81667
+  longitude: -82.73701
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: 1
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110070120315'
+  name: STEEL VENTURES INC
+  npdes_id: KY0113417
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.551469
+  longitude: -82.791375
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110069425296'
+  name: STEEL VENTURES INC
+  npdes_id: KYR004169
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.55213
+  longitude: -82.78813
+  compliance_status: Terminated Permit
+  informal_enf_count: 1
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110009822479'
+  name: TANGLEWOOD SUBDIV WWTP
+  npdes_id: OH0041441
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.05
+  design_flow_missing: false
+  receiving_water: LITTLE SCIOTO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030605
+  county: SCIOTO
+  latitude: 38.80443
+  longitude: -82.807193
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110045474820'
+  name: THE MESSER CLAY CO INC
+  npdes_id: KYG840335
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.233056
+  longitude: -83.275833
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110069209608'
+  name: THE MESSER CLAY CO INC
+  npdes_id: KYG840357
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.40036
+  longitude: -83.09653
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110070876955'
+  name: THE MESSER CLAY CO INC [022-9519]
+  npdes_id: KYG840376
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030304
+  county: CARTER
+  latitude: 38.41972
+  longitude: -83.08778
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110064266994'
+  name: THE POINT - LAWRENCE ECONOMIC DEV CORP
+  npdes_id: OH0076392
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: LAWRENCE
+  latitude: 38.43606
+  longitude: -82.59975
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110031109841'
+  name: THE POINT INDUSTRIAL PARK
+  npdes_id: OH0135305
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030101
+  county: LAWRENCE
+  latitude: 38.436056
+  longitude: -82.599754
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110043760490'
+  name: TYGART CREEK ELEMENTARY SCHOOL
+  npdes_id: KY0111171
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.01
+  design_flow_missing: false
+  receiving_water: TYGART CRK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030302
+  county: CARTER
+  latitude: 38.294611
+  longitude: -83.256359
+  compliance_status: No Violation Identified
+  informal_enf_count: 10
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110072256514'
+  name: UK KDMC GREENUP MOB
+  npdes_id: KYR10V004
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: TOWN BRANCH
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.565382
+  longitude: -82.828349
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110071661107'
+  name: US 60 PAVEMENT REHAB MP 24.535 - MP 30.018
+  npdes_id: KYR10S169
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: WILSON CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.2925
+  longitude: -83.287222
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006661013'
+  name: VERNON ELEMENTARY SCHOOL
+  npdes_id: OH0120537
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: PINE CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030204
+  county: SCIOTO
+  latitude: 38.73871
+  longitude: -82.74048
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110002355772'
+  name: VESUVIUS--WURTLAND PLANT
+  npdes_id: KYR003222
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP
+  latitude: 38.55272
+  longitude: -82.76651
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072113778'
+  name: WAITS MISSIONARY BAPTIST CHURCH
+  npdes_id: OH0151758
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.0002
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030605
+  county: SCIOTO COUNTY
+  latitude: 38.763481
+  longitude: -82.84761
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072002840'
+  name: 'WATER SYSTEM IMPROVEMENTS: SHOPES CREEK ROAD AREA'
+  npdes_id: KYR10T773
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: SHOPE CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.435905
+  longitude: -82.698378
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110056348554'
+  name: WELLS GROUP GREENUP
+  npdes_id: KYG110161
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP
+  latitude: 38.552744
+  longitude: -82.76837
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006217619'
+  name: WEST PORTSMOUTH WWTP
+  npdes_id: OH0076309
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.45
+  design_flow_missing: false
+  receiving_water: HYGEN RUN
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: SCIOTO
+  latitude: 38.7498
+  longitude: -83.03415
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: 1
+  formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110000915038'
+  name: WHEELERSBURG WWTP SD NO 2
+  npdes_id: OH0050016
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 1.2
+  design_flow_missing: false
+  receiving_water: PINE CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030205
+  county: SCIOTO
+  latitude: 38.72017
+  longitude: -82.86147
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: 2
+  formal_enf_count: 3
+  queried_huc8: 05090103
+- frs_registry_id: '110012753485'
+  name: WILSON RESIDENCE
+  npdes_id: KYG401401
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.4651
+  longitude: -82.68737
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006654619'
+  name: WORTHINGTON WWTP
+  npdes_id: KY0022926
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.2
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: GREENUP
+  latitude: 38.54747
+  longitude: -82.71777
+  compliance_status: Violation Identified
+  informal_enf_count: 12
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110069212532'
+  name: WURTLAND COLLECTION SYSTEM
+  npdes_id: KYP000090
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: SIN
+  permit_status: ADC
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: GREENUP JOINT SEWER AGENCY
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: GREENUP
+  latitude: 38.54904
+  longitude: -82.7912
+  compliance_status: No Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072350467'
+  name: YOUTH REHABILITATION CENTER
+  npdes_id: OHGS00074
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: 0.0045
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030104
+  county: null
+  latitude: 38.597888
+  longitude: -82.618649
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103

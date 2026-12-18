@@ -98,6 +98,16 @@ export const BASINS: readonly MajorBasin[] = [
     region: "southeast",
     divide: "ohio",
   },
+  // Little Scioto-Tygarts (HUC-8 05090103) also drains straight to the Ohio, ABOVE the Scioto
+  // confluence: Portsmouth's Green Twp footprint (#2256) sits in Scioto County but takes no Scioto
+  // water, so it groups under this unit rather than the county's namesake river.
+  {
+    slug: "little-scioto-tygarts",
+    label: "Little Scioto–Tygarts",
+    abbr: "LST",
+    region: "southeast",
+    divide: "ohio",
+  },
   // The Wabash drains Ohio's far-west edge to the Ohio River via Indiana — outside every Ohio
   // tributary basin. Fort Recovery (#2245) sits ~20 mi north of Greenville on the same
   // Darke/Mercer till plain, so it nests in the Miamis region while grouping under its OWN basin

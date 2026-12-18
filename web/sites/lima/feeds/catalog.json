@@ -2080,8 +2080,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "0bee33c1aa65dbeadfe1b4805fb1dcfa6e9c35e91021fd33a4657f3fbfa4b237",
-      "size_bytes": 13961,
+      "sha256": "b9e480cc87ef71a73787124101e38c821bdb787327c1f1eb8f88c8880ce79c7f",
+      "size_bytes": 14076,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -11247,6 +11247,67 @@
       "pages": null,
       "confidence": "medium",
       "note": "watermark npdes --basin little-miami",
+      "verified": true
+    }
+  },
+  {
+    "id": "echo-little-scioto-tygarts-wwtp",
+    "title": "Little Scioto-Tygarts-unit NPDES discharger inventory (EPA ECHO bulk downloads)",
+    "scope": "reference",
+    "collection": "echo",
+    "status": "reviewed",
+    "producer_kind": "connector",
+    "command": "npdes --basin little-scioto-tygarts --bulk",
+    "connector_ref": "watermark.hydrology.connectors.echo_bulk",
+    "source": "EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)",
+    "external_url": "https://echo.epa.gov/tools/data-downloads",
+    "license": "U.S. Government work (public domain)",
+    "access_tier": "public",
+    "site_scope": "basin:little-scioto-tygarts",
+    "cadence": "quarterly",
+    "ttl_days": 180,
+    "last_refreshed": "2026-12-18",
+    "tags": [
+      "npdes",
+      "cwa",
+      "little-scioto-tygarts",
+      "ohio-river",
+      "wastewater"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/echo/little-scioto-tygarts-wwtp.all-npdes.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/echo/little-scioto-tygarts-wwtp.huc-counts.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/echo/little-scioto-tygarts-wwtp.potw.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "4f7ae359cab27cd45c51ce70f18bb41a02ebd5859a6ec564e2055f3d0dfa3b4e",
+      "size_bytes": 122123,
+      "lfs_materialized": true,
+      "file_count": 3,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark npdes --basin little-scioto-tygarts --bulk",
       "verified": true
     }
   },

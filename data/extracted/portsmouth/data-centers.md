@@ -38,7 +38,8 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
 - **The site is above the Scioto confluence, not below it.** HUC8 05090103 (Little
   Scioto–Tygarts) drains straight to the Ohio mainstem upstream of Portsmouth `[verified]`
   (`4081890.epa.yaml`, `4081896.epa.yaml`). Scioto River gages and the Scioto basin screen say
-  nothing about this reach.
+  nothing about this reach, so the site screens its own unit's inventory
+  (`little-scioto-tygarts`, #2256), which has no registered gage yet.
 
 ## 1 — Tilted Gate LLC / "Project Dazzler" (Green Twp, Scioto Co.)
 
