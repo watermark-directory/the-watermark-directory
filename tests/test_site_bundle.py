@@ -768,18 +768,13 @@ _BACKDROP_ABOVE_FLOOR: dict[str, dict[str, str]] = {
     # (west-union left this table at #2047 — the ACRWD ingest lifted its `record` domain to
     # `live` and the site to Case tier. See test_west_union_exports_at_case_tier below.)
     #
-    # Toledo's instrument is the City of Toledo Bay View Park WWTP's NPDES permit, Ohio EPA
-    # `2PF00000` — `data/documents/oepa/toledo/2PF00000.pdf`, the DAM's own copy. It is one
-    # real cited document, so `record` reads `seeded` and NOT `live`: the site is still a
-    # Backdrop site whose corpus has exactly one instrument in it, which is the distinction
-    # this table exists to keep visible. It was found by resolving the plant's Ohio STATE
-    # permit number off the eDocument portal (`watermark oepa portal --site toledo`) — ECHO
-    # carries only the federal id, which the DAM permit URL cannot be keyed by.
-    "toledo": {"record": "seeded"},
+    # (toledo left this table at #1266 — the City of Oregon's executed Capacity PSA and the
+    # Vantage / City term sheets joined the Bay View NPDES permit and lifted `record` to `live`.
+    # See test_toledo_exports_at_case_tier below.)
 }
 
 
-@pytest.mark.parametrize("slug", ["toledo"])
+@pytest.mark.parametrize("slug", ["canton"])
 def test_backdrop_staged_site_exports_at_backdrop_tier(
     slug: str, site_bundle: Callable[[str], Path]
 ) -> None:
@@ -801,6 +796,39 @@ def test_backdrop_staged_site_exports_at_backdrop_tier(
         )
     # Seeding is not lifting: no above-floor domain may read `live` at Backdrop tier.
     assert "live" not in set(risen.values())
+
+
+def test_toledo_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None:
+    """Toledo left Backdrop at #1266 on instruments from the CITY OF OREGON, not the Toledo point.
+
+    Oregon is a separate municipality in Lucas County, east of the Maumee mouth. Its executed
+    Purchase and Sale Agreement with Capacity, LLC (2024-11-14, three amendments) and the
+    non-binding Vantage / City EDA term sheets are filed under ``toledo/oregon/`` because toledo
+    is the county's registered site: county-adjacent evidence counts toward the county's site,
+    as Middleton Township's does for Bowling Green. With the Bay View NPDES permit that seeded
+    ``record`` alone, that clears ``RECORD_LIVE_THRESHOLD``.
+
+    ``facility`` and ``places`` stay ``absent``: no disclosed permit for the campus, and no
+    committed footprint geometry. A purchase agreement is not a facility.
+    """
+    bundle = site_bundle("toledo")
+    readiness = _manifest(bundle)["readiness"]
+    assert readiness["tier"] == "case", f"toledo should now be a Case site, got {readiness}"
+    domains = readiness["domains"]
+    assert domains["backdrop"] == "live"
+    assert domains["record"] == "live", (
+        f"record should be live off the Oregon ingest, got {domains}"
+    )
+    assert domains["facility"] == "absent", "no campus permit is held; facility must not lift"
+    assert domains["places"] == "absent", "no committed footprint geometry"
+
+    rels = {r["rel"] for r in _rows(bundle, _feeds_by_name(bundle)["records"])}
+    assert rels == {
+        "oepa/toledo/2PF00000.npdes.yaml",
+        "toledo/oregon/2024-11-14-capacity-psa.parties.yaml",
+        # Non-binding; carries a top-level `status:` so it never reads as executed (#2217).
+        "toledo/oregon/2026-08-25-vantage-eda-term-sheets.parties.yaml",
+    }, f"committed toledo records feed drifted, got {sorted(rels)}"
 
 
 def test_west_union_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None:

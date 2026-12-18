@@ -75,7 +75,9 @@ def test_no_committed_extraction_changes_group() -> None:
         ("retention_policy", "agency-policy", 1),
         ("development_agreement", "incentive-package", 2),
         # 8th (#1983): the County's DRAFT development agreement with Amazon Data Services.
-        ("parties", "agreements", 8),
+        # 9th-10th (#1266): the City of Oregon's executed PSA with Capacity, LLC and the
+        # non-binding Vantage / City EDA term sheets (the latter carries a top-level `status:`).
+        ("parties", "agreements", 10),
     ],
 )
 def test_each_new_key_claims_exactly_its_genre(key: str, group: str, expected: int) -> None:

@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "0c4709a4db2b91ae4b809b66ebfa9021785be9d9ffc2cb04d988552d3d20ecee",
+  "catalog_version": "870b134b2854992ef5bfee733812814b05804d5a6eea49dde6c15f69fc7157e9",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2473,6 +2473,14 @@
       "site": "lima",
       "local_id": "toledo-napoleon-spill-waterville-monitor-read",
       "title": "Maumee-at-Waterville (04193500) Monitor Read — Napoleon Spill (narrative)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:toledo-oregon-capacity-vantage",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "toledo-oregon-capacity-vantage",
+      "title": "City of Oregon (Lucas Co.) — Capacity PSA and Vantage EDA term sheets",
       "feed": "catalog"
     },
     {

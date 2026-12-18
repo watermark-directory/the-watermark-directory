@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T20:58:45.081918+00:00'
+reconciled_at: '2026-12-18T21:08:38.910430+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -361,8 +361,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: e8227cc0cad65d2725d86cd901be6c12b69153ef29f036ea72b5c2a0f8023dc1
-    size_bytes: 734582
+    sha256: 5a1881c36b42671965a821710b7f887279fa853ce138bbf0b6b9b0df3fe0da3c
+    size_bytes: 740805
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -580,8 +580,8 @@ entries:
         stale: false
       toledo:
         exists: true
-        sha256: dbd1dc495677751991592469654ae3a914e22d697f0086042f6b59715ea565a2
-        size_bytes: 3271
+        sha256: fdc4d2518b824d8a2ac8e6c5510f997a859b6b5fc2b4aa0007d6e7ae2ec98ede
+        size_bytes: 9494
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -870,8 +870,8 @@ entries:
     site_scope: site:sidney
   data-centers-toledo:
     exists: true
-    sha256: dbd1dc495677751991592469654ae3a914e22d697f0086042f6b59715ea565a2
-    size_bytes: 3271
+    sha256: fdc4d2518b824d8a2ac8e6c5510f997a859b6b5fc2b4aa0007d6e7ae2ec98ede
+    size_bytes: 9494
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -2938,8 +2938,8 @@ entries:
     site_scope: lima-legacy
   legal-datacenter-ballot-2026-11:
     exists: true
-    sha256: cf6e9823ed6aea538ec7ec0340d6004207a1701b41f7e4bf660f3d4ae71bc39c
-    size_bytes: 61401
+    sha256: 4c39136c545b04e75c074afef2860dadf381b77a96106a4434b1a4cc3c6059cd
+    size_bytes: 63227
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -4400,6 +4400,16 @@ entries:
     size_bytes: 5636
     lfs_materialized: true
     file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:toledo
+  toledo-oregon-capacity-vantage:
+    exists: true
+    sha256: 63dbfcd3e4989e5656cb481f51b6b178155efedb152e86657c0b3511702613ee
+    size_bytes: 21965
+    lfs_materialized: true
+    file_count: 2
     missing: []
     asof: null
     stale: false
