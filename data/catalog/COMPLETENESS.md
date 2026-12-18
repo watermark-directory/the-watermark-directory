@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-18T21:23:32.381406+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-18T21:42:34.378369+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **257** catalogued datasets — **222** reviewed.
-- **248** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **258** catalogued datasets — **223** reviewed.
+- **249** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -63,7 +63,7 @@ Snapshot reconciled: **2026-12-18T21:23:32.381406+00:00**. Regenerate with `wate
 | extracted | shawnee-township | 1 | 1 | 0 | 0 |
 | extracted | sidney | 5 | 5 | 0 | 0 |
 | extracted | sos | 1 | 1 | 0 | 0 |
-| extracted | toledo | 2 | 2 | 0 | 0 |
+| extracted | toledo | 3 | 3 | 0 | 0 |
 | extracted | troy-piqua | 2 | 2 | 0 | 0 |
 | extracted | urbana | 2 | 2 | 0 | 0 |
 | extracted | van-wert | 4 | 4 | 0 | 0 |
@@ -146,7 +146,7 @@ Snapshot reconciled: **2026-12-18T21:23:32.381406+00:00**. Regenerate with `wate
 | shalersville | 62 | 50 | 12 |
 | sidney | 70 | 63 | 7 |
 | springfield | 61 | 50 | 11 |
-| toledo | 66 | 54 | 12 |
+| toledo | 67 | 55 | 12 |
 | troy-piqua | 65 | 56 | 9 |
 | urbana | 64 | 55 | 9 |
 | van-wert | 70 | 62 | 8 |

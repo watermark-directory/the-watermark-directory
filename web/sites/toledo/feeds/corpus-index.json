@@ -28,7 +28,7 @@
     "label": "Toledo",
     "scope": "site",
     "links_out": 3,
-    "links_in": 8,
+    "links_in": 10,
     "lines": 14,
     "updated": null
   },
@@ -910,7 +910,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-11-02"
+    "updated": "2026-12-18"
   },
   {
     "id": "record/toledo-napoleon-spill-waterville-monitor-read",
@@ -922,6 +922,28 @@
     "links_in": 0,
     "lines": 22,
     "updated": "2026-07-12"
+  },
+  {
+    "id": "record/toledo-oregon-2024-11-14-capacity-psa-parties",
+    "node_class": "record",
+    "kind": "record",
+    "label": "City of Oregon + Oregon on the Bay Regional Economic Development Foundation → Capacity, LLC.",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "record/toledo-oregon-2026-08-25-vantage-eda-term-sheets",
+    "node_class": "record",
+    "kind": "record",
+    "label": "City of Oregon ↔ Vantage Data Centers Management Company, LLC: Economic Development Agreement",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-18"
   },
   {
     "id": "relation/city-of-toledo-operates-npdes-2pf00000",

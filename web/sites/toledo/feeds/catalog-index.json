@@ -1,6 +1,6 @@
 {
   "site": "toledo",
-  "catalog_version": "4055cee65295c64fc08eb640b1d4d3683799075f4589924ce0552a0ace38c84c",
+  "catalog_version": "c4026a9c4d5524964c0415f4afd4f8a4ad6c0e8e27c8b6bbee6cb19d1b44b87f",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1100,6 +1100,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:toledo:toledo-oregon-capacity-vantage",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "toledo-oregon-capacity-vantage",
+      "title": "City of Oregon (Lucas Co.) — Capacity PSA and Vantage EDA term sheets",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:toledo:usaspending",
       "kind": "dataset",
       "site": "toledo",
@@ -1201,6 +1209,22 @@
       "site": "toledo",
       "local_id": "oepa/toledo/2PF00000.npdes.yaml",
       "title": "City of Toledo Bay View Water Reclamation Facility",
+      "feed": "records"
+    },
+    {
+      "handle": "record:toledo:toledo/oregon/2024-11-14-capacity-psa.parties.yaml",
+      "kind": "record",
+      "site": "toledo",
+      "local_id": "toledo/oregon/2024-11-14-capacity-psa.parties.yaml",
+      "title": "Purchase and Sale Agreement (Cedar Point Industrial Park): the City of Oregon, Ohio and the Oregon on the Bay Regional Economic Development Foundation sell ~168.452 acres (later 176.666) at Wynn and Corduroy roads to Capacity, LLC, a Florida LLC, \"for eventual use as a data center\". Executed 2024-11-14, amended 2025-02-21, 2025-08-11 and 2026-01-29.",
+      "feed": "records"
+    },
+    {
+      "handle": "record:toledo:toledo/oregon/2026-08-25-vantage-eda-term-sheets.parties.yaml",
+      "kind": "record",
+      "site": "toledo",
+      "local_id": "toledo/oregon/2026-08-25-vantage-eda-term-sheets.parties.yaml",
+      "title": "Economic Development Agreement term summary between the City of Oregon, Ohio and Vantage Data Centers Management Company, LLC, for two or three data center buildings at 4701 Corduroy Rd on ~213.799 acres. Vantage's proposal (2026-08-25) and the City's counter-proposal (2026-09-22).",
       "feed": "records"
     }
   ]

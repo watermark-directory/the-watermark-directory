@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "dbd1dc495677751991592469654ae3a914e22d697f0086042f6b59715ea565a2",
-      "size_bytes": 3271,
+      "sha256": "fdc4d2518b824d8a2ac8e6c5510f997a859b6b5fc2b4aa0007d6e7ae2ec98ede",
+      "size_bytes": 9494,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "dbd1dc495677751991592469654ae3a914e22d697f0086042f6b59715ea565a2",
-      "size_bytes": 3271,
+      "sha256": "fdc4d2518b824d8a2ac8e6c5510f997a859b6b5fc2b4aa0007d6e7ae2ec98ede",
+      "size_bytes": 9494,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -341,8 +341,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "cf6e9823ed6aea538ec7ec0340d6004207a1701b41f7e4bf660f3d4ae71bc39c",
-      "size_bytes": 61401,
+      "sha256": "4c39136c545b04e75c074afef2860dadf381b77a96106a4434b1a4cc3c6059cd",
+      "size_bytes": 63227,
       "lfs_materialized": true,
       "file_count": 2,
       "stale": true,
@@ -746,6 +746,64 @@
     "observed_network": null,
     "citation": {
       "source": "USGS NWIS 04193500 instantaneous-value record; travel time via USGS NLDI + Manning normal-depth; dam-failure timeline from the Napoleon / Huston Creek water-watch (#1497)",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "toledo-oregon-capacity-vantage",
+    "title": "City of Oregon (Lucas Co.) — Capacity PSA and Vantage EDA term sheets",
+    "scope": "extracted",
+    "collection": "toledo",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "City of Oregon, Ohio — \"Oregon Industrial Park: Information on Data Centers\" (oregonohio.org), the executed Purchase and Sale Agreement with Capacity, LLC and its three amendments, and the Vantage / City EDA term sheets; read from page images (no text layer)",
+    "external_url": null,
+    "license": "public record (City of Oregon, Ohio)",
+    "access_tier": "public",
+    "site_scope": "site:toledo",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "toledo",
+      "oregon-oh",
+      "county-adjacent",
+      "capacity-llc",
+      "vantage",
+      "purchase-and-sale-agreement",
+      "term-sheet"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/toledo/oregon/2024-11-14-capacity-psa.parties.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/toledo/oregon/2026-08-25-vantage-eda-term-sheets.parties.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "63dbfcd3e4989e5656cb481f51b6b178155efedb152e86657c0b3511702613ee",
+      "size_bytes": 21965,
+      "lfs_materialized": true,
+      "file_count": 2,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "City of Oregon, Ohio — \"Oregon Industrial Park: Information on Data Centers\" (oregonohio.org), the executed Purchase and Sale Agreement with Capacity, LLC and its three amendments, and the Vantage / City EDA term sheets; read from page images (no text layer)",
       "source_kind": "reference",
       "page": null,
       "pages": null,

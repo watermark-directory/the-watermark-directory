@@ -1,0 +1,135 @@
+# City of Oregon ↔ Vantage Data Centers Management Company, LLC: Economic Development Agreement
+# TERM SUMMARY. Vantage's proposal (2026-08-25) and the City's counter (2026-09-22).
+# Parent: #1266. Companion: 2024-11-14-capacity-psa.parties.yaml (§11(H), the EDA contingency).
+#
+# ⚠️ NEITHER IS AN AGREEMENT. Every page of both reads "This term sheet does not constitute a
+# legally binding agreement unless specifically noted." No executed EDA is known. Every term
+# below is [verified] only as what a party PROPOSED. ⚠️ COUNTY-ADJACENT: the City of Oregon, not
+# the Toledo point.
+#
+# Read from page images (no text layer), with a local tesseract pass as a reading aid only; every
+# figure checked against the page image. Page numbers are 1-based PDF pages. Tags per CLAUDE.md.
+
+kind: term_sheet
+source_path: data/documents/toledo/oregon/Vantage-Term-Sheet.pdf
+subject: >-
+  Economic Development Agreement term summary between the City of Oregon, Ohio and Vantage Data
+  Centers Management Company, LLC, for two or three data center buildings at 4701 Corduroy Rd on
+  ~213.799 acres. Vantage's proposal (2026-08-25) and the City's counter-proposal (2026-09-22).
+status: >-
+  PROPOSALS ONLY, NOT BINDING. Vantage's schedule targeted Council approval 2026-10-26 and execution
+  2026-10-27 (proposal p. 2). Whether Council approved an EDA is not shown by any held document.
+  Press reports (2026-11) that Vantage withdrew after Issue 25 passed are [reference].
+
+as_of: '2026-12-18'
+site: toledo
+site_relation: county-adjacent
+strengthens: [record]
+issue: '1266'
+
+provenance:
+  source_path: data/documents/toledo/oregon/Vantage-Term-Sheet.pdf
+  content_verified: page-image
+  evidence: >-
+    Both term sheets are published on the City of Oregon's data-center page
+    (https://oregonohio.org/oregon-industrial-park-information-on-data-centers/), fetched
+    2026-12-18. The proposal is headed "8-25-26" and marked "Vantage ORIG" by hand. The counter has
+    "8-25-26" struck through, "9-22-26" written beside it, and "CITY OF OREGON COUNTER PROPOSAL"
+    handwritten (counter p. 1).
+  counter:
+    source_path: data/documents/toledo/oregon/City-of-Oregon-Counter-Term-Sheet.pdf
+    content_verified: page-image
+
+parties:
+  company: >-
+    "Vantage Data Centers Management Company, LLC and/or its successors and assignees" (proposal
+    p. 1). The City's counter adds: "(if the Company does not hold title to the property, the entity
+    owning the real property must also be a party)" (counter p. 1). [verified] as proposed.
+  city: City of Oregon ("City"). [verified]
+  not_a_party: >-
+    Capacity, LLC, the PSA buyer, is not named in either term sheet. [verified] as an absence.
+    Per PSA §11(H) the Buyer may "substitute such parties in its place". [verified]
+
+terms:
+  - id: TS-PROJECT
+    section: 'Project Description, p. 1 (both)'
+    tag: '[verified]'
+    statement: >-
+      Two or three data center buildings at 4701 Corduroy Rd, "approximately 213.799 acres". Initial
+      building ~236,000-390,000 sq ft with "an initial investment expected to be approximately
+      $1,100,000,000"; subsequent buildings another 975,000-1,666,000 sq ft. About 30 employees with
+      $2,700,000 annual payroll, 5-10 customer employees, and "over 1,500 construction workers on
+      site for each building".
+    note: >-
+      The term sheets state no MW. Vantage's 2026-09-28 presentation (Vantage-Presentation.pdf,
+      slide 10, text layer) gives 57.6 + 115.2 + 144 = 316.8 MW IT across three buildings, and
+      slide 13 "~ 475 MW of electricity consumption at full load". Capacity's 2026-09-09 letter
+      gives "up to a 500 MVA utility load". These are [reference]: a developer's self-description,
+      not a permit or interconnection record.
+  - id: TS-PILOT
+    section: 'p. 1 and §2(b), pp. 2-3'
+    tag: '[verified]'
+    proposal: >-
+      A 15-year, 100% CRA exemption on improvements, then a PILOT equal to the lesser of
+      $10,000,000 or the taxes otherwise due, split equally between the City and the School
+      District, plus three $2,000,000 payments (on final construction permits, on the first
+      certificate of occupancy, and on its first anniversary). A 100%, 30-year non-school TIF.
+    counter: >-
+      PILOT of 93% of the taxes otherwise due, or $14,000,000, whichever is less. Four $5,000,000
+      payments: on execution of the DA, on the earlier of final construction permits or 2027-07-01,
+      and on that date's first and second anniversaries.
+  - id: TS-ZONING-VESTED
+    section: '§1(c), p. 2 (both)'
+    tag: '[verified]'
+    statement_verbatim: >-
+      "The City confirms the zoning verification letter addressed to Upterra Group, LLC dated
+      October 22, 2025 and states that it is still in full force and effect. The City further
+      affirms that: i) data centers are permitted by right under current zoning on the Property: ii)
+      no Conditional Use Permit or Special Use Permit is required to develop the Project; and iii)
+      the Company has a vested right to develop the Project."
+    note: >-
+      [inference] A vested-rights affirmation is the term that would matter most once a charter
+      amendment capped data centers at 25 MW. It was proposed, not agreed. Whether any vested right
+      exists is a legal question the corpus does not answer. [open]
+  - id: TS-WATER
+    section: '§3(a)-(b), p. 3'
+    tag: '[verified]'
+    statement: >-
+      The City to provide "[50,000] GPD" of water and "[50,000] GPD" of wastewater capacity by
+      "[May 31, 2027]" (the brackets are the document's own). The Company extends a "[12”]" water
+      main and pays "its fair share" of new capital projects the Project needs.
+    note: >-
+      Vantage's presentation (slide 11) says domestic use is under 25,000 gpd with closed-loop
+      cooling, and that no cooling water goes to sewer or waterways. Capacity's 2026-02-27 letter
+      says the data center would be a permitted industrial user in the Oregon WWTP pretreatment
+      program. Both are [reference]. The Oregon WWTP's NPDES permit and receiving water are not in
+      the corpus. [open]
+  - id: TS-STATE-INCENTIVES
+    section: '§4(a)(ii), p. 4'
+    tag: '[verified]'
+    statement: >-
+      The City to support the data center sales tax exemption under R.C. 122.175 and a port
+      authority sales tax exemption "through the Toledo-Lucas County Port Authority".
+  - id: TS-NOISE
+    section: '§4(b)(iii), p. 4 (proposal); counter p. 4-5'
+    tag: '[verified]'
+    proposal: >-
+      The Company acknowledges the Advanced Manufacturing district limit of 70 dBA at the property
+      line. (Vantage's 2026-09-28 presentation, slide 14, offers 65 dBA at any boundary abutting a
+      residence.)
+    counter: >-
+      55 dBA at the property line, generator use included, with a civil penalty of $10,000 per
+      occurrence.
+  - id: TS-TIMELINE
+    section: 'pp. 1-2 (proposal)'
+    tag: '[verified]'
+    statement: >-
+      Council review of the term sheet 2026-09-08 and consideration 2026-09-14; negotiation
+      2026-09-16 to 2026-09-27; Economic Development Committee 2026-09-28; school board 2026-10-20;
+      "Approval of development, CRA, and TIF agreements" 2026-10-26; "Execution of agreements"
+      2026-10-27. Eight days before the 2026-11-03 election.
+
+open:
+  - Whether Oregon City Council voted on an EDA, CRA or TIF in October-November 2026.
+  - Vantage's withdrawal. The Mayor's reported statement is [reference] (press, 2026-11). No letter
+    from Vantage is held.

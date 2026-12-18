@@ -729,6 +729,27 @@ returns:
         - 10tv.com; sciotopost.com (the returns)
         - sciotovalleyguardian.com 2026-11-16 (the post-election Council items)
 
+    - community: Oregon
+      measure: City of Oregon Issue 25 — charter amendment limiting data centers to 25 MW
+      canvass: press
+      checked_on: '2026-12-18'
+      instrument_url: >-
+        ⚠️ No board return reached. lucascountyohiovotes.gov answered 403 behind a Cloudflare
+        challenge on 2026-12-18, and boe.ohio.gov has no Lucas results path (404).
+      reported: about 60% (13abc 2026-11-04); 61% (the statewide roundup below)
+      outcome: '[open] — press-reported passage; no board record reached'
+      tag: '[reference]'
+      after: >-
+        Mayor Steven Salander said the city had received notice that Vantage is not pursuing the
+        project because of the result, and that the city is waiting on Capacity LLC, which holds the
+        purchase agreement (WTOL, 2026-11-07). '[reference]' The purchase agreement and its three
+        amendments, and both EDA term sheets, ARE now held as instruments:
+        data/extracted/toledo/oregon/ (captured 2026-12-18 from the City's own site), so the
+        project's terms are '[verified]' even though the vote is not.
+      sources:
+        - 13abc.com 2026-11-04 — "Oregon approves data center restriction charter amendment"
+        - wtol.com 2026-11-07 (Yahoo syndication) — "'Not here, not now'"
+
     - community: (statewide roundup — every other measure)
       canvass: press
       source: >-
