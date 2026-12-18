@@ -1,0 +1,151 @@
+meta:
+  subject: >
+    Canonical filename map for toledo/oregon/: the City of Oregon, Ohio's own published record of
+    the Cedar Point Industrial Park land sale to Capacity, LLC and the Vantage Data Centers
+    economic-development negotiation (Wynn & Corduroy roads, City of Oregon, Lucas County).
+  site_relation: >-
+    ⚠️ COUNTY-ADJACENT, NOT THE TOLEDO POINT. Oregon is a separate municipality in Lucas County,
+    east of the Maumee mouth. It is shelved under toledo/ because toledo is the registered site for
+    Lucas County and its data-center register (data/extracted/toledo/data-centers.md) already
+    carries this project as county-adjacent. The shelf is a filing decision, not a claim that the
+    project is at the Toledo point.
+  note: >-
+    Per chain-of-custody rules (CLAUDE.md → Data discipline) every file keeps its as-received
+    name: the basename of the URL path the City serves it under. Two names carry the City's own
+    typos ("FULLY-EXEXCUTED", "3rd-Amendment-City-OEDF-Executed"), kept as received. The bytes are
+    held in the vault, not in git; see ../vault.yaml for each file's sha256.
+  retrieved: "2026-12-18"
+  retrieved_at: "2026-12-18T19:55:19Z"
+  source: >-
+    City of Oregon, Ohio, "Oregon Industrial Park: Information on Data Centers",
+    https://oregonohio.org/oregon-industrial-park-information-on-data-centers/ (HTTP 200,
+    2026-12-18). Every file below is linked from that page and was fetched from
+    https://oregonohio.org/wp-content/uploads/<yyyy>/<mm>/<filename> (HTTP 200). The page's newest
+    dated entry is 2026-10-25. It says nothing of the 2026-11-03 election or of any Vantage
+    withdrawal.
+  content_verified: >-
+    Every date below is read from the document itself, never from the filename or the posting
+    page. Six of the eleven are image-only scans (no text layer). They were read from renders,
+    with a local tesseract pass used only as a reading aid; every figure, date and name cited from
+    them was checked against the page image.
+  gap: >-
+    NOT HELD: the authorizing ordinances as separate instruments (183-2024, 056-2025, 185-2024,
+    066-2025, 082/083/084-2025, 140-144-2025, 041-2026). The City links them as Google Drive files,
+    which were not captured. 128-2025 and 020-2026 are held because each is bound into its
+    amendment's PDF. Also not held: the Exhibit C option schedule's prices (not legible in the
+    exhibits as published), the zoning verification letter to Upterra Group, LLC of 2025-10-22,
+    any executed Economic Development Agreement (none is known to exist), and the Lucas County
+    Board of Elections' 2026-11-03 return. lucascountyohiovotes.gov answered 403 with a Cloudflare
+    challenge on 2026-12-18, and there is no Lucas path under boe.ohio.gov (404).
+
+documents:
+  - filename: FULLY-EXEXCUTED-PSA_Capacity_Final_w-Exhibits_202411148.pdf
+    canonical: oregon-capacity-psa-cedar-point-industrial-park-2024-11-14.pdf
+    type: executed-purchase-and-sale-agreement
+    date: "2024-11-14"
+    date_note: 'Effective Date "November 14, 2024" (p. 1, handwritten day). City signed 13 NOV 2024 (p. 19), Foundation Nov. 13, 2024 (p. 20), Buyer and guarantors 11/14/2024 (pp. 21-22).'
+    content_verified: page-image   # no text layer
+    pages: 36
+    carries:
+      - "Seller: City of Oregon, Ohio and the Oregon on the Bay Regional Economic Development Foundation. Buyer: CAPACITY, LLC, 'a Florida limited liability company'. Guarantors (§11(J)): UPTERRA GROUP, LLC and HIGHGROUND COMMERCIAL INVESTMENTS, LLC."
+      - "$17,300,000 for approximately 168.452 acres (§2); $100,000 deposit, $2,500 of it non-refundable."
+      - "Contingencies for on-site natural-gas generation: zoning for 'a data center development and corresponding onsite power generation' (§11(B)), a natural gas pipeline (§11(C)), 'emission permitting and state registration for onsite generation for installing natural gas power modules' (§11(D)), and a PPA for 'a new natural gas power plant' with 'behind-the-meter financing' (§11(E))."
+      - "Exhibit A legal descriptions (pp. 23-34); Exhibit B project depiction (pp. 35-36)."
+
+  - filename: First_Amendment_Fully_Executed.pdf
+    canonical: oregon-capacity-psa-first-amendment-2025-02-21.pdf
+    type: executed-amendment
+    date: "2025-02-21"
+    date_note: 'Amendment Date "21st day of February, 2025" (p. 1). Foundation signed March 19, 2025; guarantors 3/20/2025.'
+    content_verified: page-image
+    pages: 5
+    carries:
+      - "Extends the title-commitment period to 180 days for an ALTA survey after the discovery of 'some old recorded and non-recorded easements'. Recites that the PSA is attached to Ordinance 183-2024."
+
+  - filename: Second-Amendment-Fully-Executed.pdf
+    canonical: oregon-capacity-psa-second-amendment-2025-08-11-with-ord-128-2025.pdf
+    type: executed-amendment
+    date: "2025-08-11"
+    date_note: 'Ordinance 128-2025 "Passed as an emergency measure on: August 11, 2025", Yeas 6 Nays 0 Abs. 1 (p. 2). Amendment Date "11th day of August, 2025" (p. 3).'
+    content_verified: page-image
+    pages: 8
+    carries:
+      - "Price to $17,400,000. Zoning contingency to 330 days. Pipeline and emissions contingencies to 2026-03-31 5:00 PM EDT. Deletes §11(E) (the gas-plant PPA contingency) and substitutes a LOAD STUDY CONTINGENCY to 2026-03-31."
+
+  - filename: 3rd-Amendment-City-OEDF-Executed.pdf
+    canonical: oregon-capacity-psa-third-amendment-2026-01-29-with-ord-020-2026.pdf
+    type: executed-amendment
+    date: "2026-01-29"
+    date_note: 'Amendment Date "29th day of January, 2026" (p. 3). Ordinance 020-2026 passed February 09, 2026, Yeas 3 Nays 2 Abs. 1, the emergency clause struck (p. 2). Signed by the Foundation March 24, 2026 and by Buyer and guarantors 3/25/2026 (pp. 7-8).'
+    content_verified: page-image
+    pages: 28
+    carries:
+      - "176.666 acres; price to $18,000,000 (four added Wynnscape Drive parcels); pipeline and emissions contingencies to 2026-09-30; deletes §11(E) (the load study) and substitutes an ELECTRIC INFRASTRUCTURE CONTINGENCY (switchyard and transmission) to 2026-09-30; EDA must include a preliminary site plan; title company changed to First American."
+      - "Bound in after the amendment (pp. 10-28): the Acting Law Director's 2026-02-19 email to Council and 2026-02-12 memorandum, the Ohio Attorney General's 2026-02-18 reply declining to opine, and copies of OAG 98-007 and 99-004, all on whether 3-2-1 passed the ordinance. The memorandum states that the abstaining member 'owns a piece of land that could potentially be purchased for an economic development project discussed in Ordinance No. 20-2026'."
+
+  - filename: Vantage-Term-Sheet.pdf
+    canonical: oregon-vantage-eda-term-summary-proposal-2026-08-25.pdf
+    type: proposed-term-sheet
+    date: "2026-08-25"
+    date_note: 'Headed "8-25-26" and "August 25, 2026" (p. 1), with a handwritten "Vantage ORIG" mark.'
+    content_verified: page-image
+    pages: 6
+    carries:
+      - "⚠️ NOT AN AGREEMENT: 'This term sheet does not constitute a legally binding agreement unless specifically noted' (every page). Vantage Data Centers Management Company, LLC's proposal: 4701 Corduroy Rd, ~213.799 acres, two or three buildings, ~$1.1B initial investment; PILOT the lesser of $10M or the taxes otherwise due; three $2M payments; 50,000 GPD water and wastewater."
+
+  - filename: City-of-Oregon-Counter-Term-Sheet.pdf
+    canonical: oregon-vantage-eda-term-summary-city-counter-2026-09-22.pdf
+    type: proposed-term-sheet
+    date: "2026-09-22"
+    date_note: 'The printed "8-25-26" is struck through and "9-22-26" handwritten beside it, with "CITY OF OREGON COUNTER PROPOSAL" (p. 1).'
+    content_verified: page-image
+    pages: 7
+    carries:
+      - "⚠️ NOT AN AGREEMENT. The City's counter: PILOT 93% of the taxes otherwise due, capped at $14M; four $5M payments; a 55 dBA property-line limit with a $10,000-per-occurrence penalty."
+
+  - filename: Vantage-Presentation.pdf
+    canonical: oregon-vantage-presentation-ed-planning-committee-2026-09-28.pdf
+    type: developer-presentation
+    date: "2026-09-28"
+    date_note: 'The deck carries no date. 2026-09-28 is the City page''s date for the Economic Development & Planning Committee meeting it was presented to. Slide 22 asks Council to consider the EDA "on October 26, 2026".'
+    content_verified: text-layer
+    pages: 23
+    carries:
+      - "A developer's self-description, not a permit. 'OH-G Data Center Campus', 432 Blue Heron Drive, 213.8 acres, 317 MW IT (57.6 + 115.2 + 144 = 316.8 MW across three buildings), ~475 MW consumption at full load, FirstEnergy grid power, closed-loop cooling, domestic water under 25,000 gpd, diesel backup generators 'still to be designed', construction Mar/Apr 2027 to Jun/Jul 2031."
+
+  - filename: Capacity-Letter-re-East-of-Wynn-Road-8.27.2026.pdf
+    canonical: oregon-capacity-letter-east-of-wynn-road-2026-08-27.pdf
+    type: developer-letter
+    date: "2026-08-27"
+    content_verified: text-layer
+    pages: 2
+    carries:
+      - "Will Turner, Managing Director, Capacity LLC (Reston, VA) to the Mayor and Council: Capacity explored a second site east of Wynn Road for a separate user in 2025, approached the City of TOLEDO about City-of-Toledo-owned property there (which 'would require regulatory and legislative approvals to relocate the prospective reservoir'), paused last fall, and ended the effort after 2026-02-23."
+
+  - filename: Power-QA-9.9.2026.pdf
+    canonical: oregon-capacity-power-qa-2026-09-09.pdf
+    type: developer-letter
+    date: "2026-09-09"
+    content_verified: text-layer
+    pages: 11
+    carries:
+      - "Capacity's answers to a citizen's power questions: conceptual load study received 2025-01-24; detailed load study draft 2025-12-22, revised 2026-07-27, 'positive'; infrastructure for 'up to a 500 MVA utility load'; 'Onsite natural gas turbines are no longer being planned'; ~24 acres along Wynnscape Drive for the electric infrastructure; ~214 acres in total."
+
+  - filename: Capacity-QA-Letter-Feb-27-2026.pdf
+    canonical: oregon-capacity-citizen-qa-letter-2026-02-27.pdf
+    type: developer-letter
+    date: "2026-02-27"
+    content_verified: text-layer
+    pages: 8
+    carries:
+      - "Capacity's answers to citizen questions: a 5.34-acre wooded wetland on site (avoidance preferred, 2.5:1 bank credits otherwise); the data center would be a permitted industrial user in the Oregon WWTP pretreatment program; on-site gas is 'a bridging solution'; a $500,000 nature-park donation contingent on Closing."
+
+  - filename: Industry-of-Oregon-Northwest-Area.pdf
+    canonical: oregon-industry-northwest-area-map.pdf
+    type: map
+    date: null
+    date_note: The map is undated, and the City page lists it without a date.
+    content_verified: page-image
+    pages: 1
+    carries:
+      - "The City's map of the proposed data center location among the industrial uses of northwest Oregon."
