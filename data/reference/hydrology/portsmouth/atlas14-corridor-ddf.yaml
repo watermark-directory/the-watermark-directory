@@ -1,0 +1,47 @@
+meta:
+  subject: NOAA Atlas-14 design-storm depths — TODO
+  source: NOAA Atlas-14 PDS, English depths (HDSC point query)
+  point:
+    latitude: 38.606686
+    longitude: -82.839197
+  units: inches (point precipitation depth)
+ddf:
+  latitude: 38.606686
+  longitude: -82.839197
+  durations:
+  - 60-min
+  - 6-hr
+  - 12-hr
+  - 24-hr
+  return_periods:
+  - 2
+  - 10
+  - 25
+  - 50
+  - 100
+  depths_in:
+    60-min:
+      '2': 1.32
+      '10': 1.92
+      '25': 2.26
+      '50': 2.52
+      '100': 2.79
+    6-hr:
+      '2': 1.91
+      '10': 2.74
+      '25': 3.26
+      '50': 3.67
+      '100': 4.1
+    12-hr:
+      '2': 2.23
+      '10': 3.15
+      '25': 3.74
+      '50': 4.22
+      '100': 4.72
+    24-hr:
+      '2': 2.69
+      '10': 3.72
+      '25': 4.37
+      '50': 4.89
+      '100': 5.43
+  source: NOAA Atlas-14 PDS, English depths (HDSC point query)

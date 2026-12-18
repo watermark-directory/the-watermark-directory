@@ -80,3 +80,33 @@ def test_report_weaves_floodplain_proximity(hydro_settings: Settings) -> None:
     # The WWTP-outfall flood-exposure table is woven into section 1.
     assert "Outfall flood exposure" in md
     assert "Nearest floodway" in md
+
+
+def _invoke_floodzone(monkeypatch, settings: Settings, *args: str):  # type: ignore[no-untyped-def]
+    from typer.testing import CliRunner
+
+    import watermark.cli.gis as gis_cli
+
+    monkeypatch.setattr(gis_cli, "get_settings", lambda: settings)
+    return CliRunner().invoke(gis_cli.app, ["floodzone", *args])
+
+
+def test_floodzone_default_footprint_is_the_active_sites_own(monkeypatch, tmp_path) -> None:  # type: ignore[no-untyped-def]
+    """A peer run with no --footprint looks for ITS parcels, never Lima's Bistrozzi file (#2254)."""
+    settings = Settings(data_dir=tmp_path, site="portsmouth", hydro_offline=True)
+    result = _invoke_floodzone(monkeypatch, settings)
+    assert result.exit_code == 1
+    flat = " ".join(result.output.split())
+    assert "portsmouth" in flat and "bosc-parcels" not in flat
+
+
+def test_floodzone_peer_assessment_is_reported_not_stored(monkeypatch, tmp_path) -> None:  # type: ignore[no-untyped-def]
+    """campus-floodzone.yaml is the reference site's finding: a peer run must not overwrite it."""
+    fp = tmp_path / "footprint.geojson"
+    fp.write_text('{"type": "FeatureCollection", "features": []}', encoding="utf-8")
+    monkeypatch.setattr(lima_gis, "footprint_floodzones", lambda *a, **k: [])
+    settings = Settings(data_dir=tmp_path, site="portsmouth", hydro_offline=True)
+    result = _invoke_floodzone(monkeypatch, settings, "--footprint", str(fp))
+    assert result.exit_code == 0, result.output
+    assert "Not written" in result.output
+    assert not (tmp_path / "reference" / "hydrology" / "campus-floodzone.yaml").exists()

@@ -146,6 +146,14 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard piketon` (
 | --- | --- | --- |
 | `reference/subdivisions/piketon/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-portsmouth` — Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:portsmouth · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/portsmouth/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-sandusky` — Erie County Political-Subdivision Meeting-Records Registry (Sandusky)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard sandusky` (2026-12-17). No Erie County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site sandusky subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:sandusky · Refresh: on-demand
