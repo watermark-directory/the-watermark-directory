@@ -235,6 +235,21 @@
         "canonical_document_id": null,
         "version": null,
         "supersedes": []
+      },
+      {
+        "rel": "youngstown/tx-comptroller/FRANCHISE TAX ACCOUNT STATUS.pdf",
+        "name": "FRANCHISE TAX ACCOUNT STATUS.pdf",
+        "size_bytes": 37307,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
       }
     ]
   }
