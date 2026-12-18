@@ -3924,7 +3924,7 @@ _SANDUSKY = SiteProfile(
     nasa_power_lon=-82.7080,
     rsei_fips="39043",  # [verified] Erie County, OH
     econ_fips="39043",
-    eia861_utility_number=13998,  # [reference] Ohio Edison Co (FirstEnergy, PJM ATSI) — FirstEnergy's OPSB 26-0527-EL-BLN Sandusky South Substation serves Aligned NEO PropCo via Ohio Edison retail delivery points
+    eia861_utility_number=13998,  # [verified] Ohio Edison Co (FirstEnergy, PJM ATSI) — the OPSB 26-0527-EL-BLN Letter of Notification (read, #1385) names Ohio Edison as co-applicant extending the retail feeds to Aligned NEO PropCo
     ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) — B2/#1639
     rto_name="PJM Interconnection",
     parcels_url=(  # [reference] OGRIP Ohio statewide parcels public view, scoped to County='Erie'
@@ -3975,7 +3975,8 @@ _SANDUSKY = SiteProfile(
         "FirstEnergy / PJM ATSI zone — Ohio Edison Co (#13998) serves the Aligned parcel: ATSI and "
         "Ohio Edison's OPSB 26-0527-EL-BLN (new 345/138 kV Sandusky South Substation, Perkins Twp) "
         "provides 'two 138 kV retail delivery points' for Aligned Data Centers NEO PropCo LLC "
-        "[reference] (FirstEnergy project page; the Letter of Notification itself is not yet read). "
+        "[verified] as the applicants' statement in the Letter of Notification (read, #1385; ~155 MVA "
+        "this phase). "
         "Perkins Twp's 2025-03-25 minutes say Aligned 'worked with Ohio Edison on supply updates'."
     ),
     lmp_usd_mwh=45.84,  # [reference] connector-sourced PJM ATSI-zone day-ahead annual mean (committed ATSI fixture)

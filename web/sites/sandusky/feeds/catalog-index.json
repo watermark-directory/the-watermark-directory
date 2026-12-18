@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "3d76f3d522c8d02887cec86c6dbf244dcb6505026b67f0785593c218b4305070",
+  "catalog_version": "8b2b13b2485f11792220fd00639680cb3e0ebe6e83691590d3568cc95ef0d57d",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1146,6 +1146,14 @@
       "local_id": "npdes:2PF00001",
       "title": "City of Sandusky Water Pollution Control wastewater treatment works",
       "feed": "entities"
+    },
+    {
+      "handle": "record:sandusky:grid/sandusky/sandusky-south-substation-26-0527.project.yaml",
+      "kind": "record",
+      "site": "sandusky",
+      "local_id": "grid/sandusky/sandusky-south-substation-26-0527.project.yaml",
+      "title": "ATSI / Ohio Edison Letter of Notification for the Sandusky South Substation (OPSB 26-0527-EL-BLN), the direct-connection facilities for Aligned Data Centers NEO PropCo LLC, Perkins Twp, Erie County",
+      "feed": "records"
     },
     {
       "handle": "record:sandusky:oepa/sandusky/2PF00001.npdes.yaml",

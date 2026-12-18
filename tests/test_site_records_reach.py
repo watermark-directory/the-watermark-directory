@@ -114,7 +114,7 @@ def test_meta_kind_allowlist_claims_exactly_its_members() -> None:
         "grid-siting-project": 4,
         "opsb-siting-case": 1,
         "tariff-posture": 2,
-        "transmission-project": 1,
+        "transmission-project": 2,
     }
     for kind, rels in census.items():
         for rel in rels:
@@ -227,7 +227,9 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
     # Notification is deliberately uncommitted — a page cite is never invented — and
     # `grid/piketon/opsb-26-0746-el-bgn.docket.yaml`, a DIS docket INDEX of 103 filings whose bytes
     # sit behind a reCAPTCHA: it has no single source document, so it cannot be joined to one.
-    assert len(unjoined) <= 15, unjoined
+    # `grid/sandusky/sandusky-south-substation-26-0527.project.yaml` joins to nothing for the same
+    # reason: its 134-page Letter of Notification is vaulted, not catalogued as a single downloadable source.
+    assert len(unjoined) <= 16, unjoined
     assert "grid/van-wert/van-wert-haviland-138kv.project.yaml" in unjoined
     assert "grid/piketon/opsb-26-0746-el-bgn.docket.yaml" in unjoined
 
