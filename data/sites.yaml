@@ -580,7 +580,7 @@ sites:
     basin_major: "sandusky"
     receiving_water: null
     state: "OH"
-    county: null
+    county: "Seneca County, OH"
     codename: null
     mono: "TIF"
     status: "tracking"

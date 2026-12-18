@@ -181,6 +181,14 @@ Source: City of Sidney "Rules of the City Council, February 2024" (adopted by or
 | `documents/sidney/reference/shelby-township-officials-2024.pdf` | application/pdf | yes |
 | `documents/sidney/reference/filename-map.yaml` | application/x-yaml | no |
 
+### `subdivisions-tiffin` — Seneca County Political-Subdivision Meeting-Records Registry (Tiffin)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard tiffin` (2026-12-18). No Seneca County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site tiffin subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:tiffin · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/tiffin/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-wapakoneta` — Auglaize County Political-Subdivision Meeting-Records Registry (Wapakoneta)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard wapakoneta` (2026-10-13). No Auglaize County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site wapakoneta subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:wapakoneta · Refresh: on-demand

@@ -1,0 +1,38 @@
+id: subdivisions-tiffin
+title: Seneca County Political-Subdivision Meeting-Records Registry (Tiffin)
+scope: reference
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Hand-curated registry, scaffolded empty by `watermark onboard tiffin` (2026-12-18). No Seneca
+    County roster is committed yet, so no body is enumerated and no discovery sweep has run. When
+    one lands, publishing blocks come from a read-only discovery pass
+    (`watermark --site tiffin subdivisions discover`) folded in by hand — discovery never
+    rewrites this file, so it is not a regenerator.
+license: Public records (local government open data)
+access_tier: public
+# A peer registry, slug-scoped like subdivisions-sandusky / subdivisions-piketon and deliberately
+# not a `{site}`-templated entry: each is grounded in its own county's roster and reviewed body by
+# body. Empty is the honest state until a roster lands, and it does not make `record` live.
+site_scope: site:tiffin
+storage:
+- relpath: reference/subdivisions/tiffin/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- seneca-county
+- tiffin
+- meeting-records
+notes: >-
+  EMPTY SCAFFOLD (#1287). Next step: commit a Seneca County directory of officials under
+  data/documents/tiffin/reference/, enumerate the meeting-holding bodies from it (Tiffin City
+  Council — which read the data-center moratorium, Resolution 2026-42 — the Seneca County
+  commissioners and the townships' trustees at minimum), then run discovery and fold confirmed
+  publishing blocks in by hand.

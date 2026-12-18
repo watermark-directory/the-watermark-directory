@@ -1,0 +1,29 @@
+id: data-centers-tiffin
+title: "Tiffin / Seneca Co., OH — Data-Center Activity Register"
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    data-center-sweep skill, manual web pass at onboarding (2026-12-18) — verify every figure
+    against its cited source before promoting status to reviewed.
+license: Curated from cited public sources
+access_tier: public
+site_scope: site:tiffin
+storage:
+- relpath: extracted/tiffin/data-centers.md
+  media_type: text/markdown
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: reference
+tags:
+- data-center
+- tiffin
+- sweep
+notes: >-
+  2026-12-18 onboarding sweep (#1287). No project found. The one instrument is City of Tiffin
+  Resolution 2026-42 (twelve-month data-center moratorium): its second reading and the
+  administration's "no proposals" statement are [verified] from the 2026-04-06 Council minutes,
+  read by URL and sha256-pinned in the register but not yet filed in the vault; the 2026-04-20
+  adoption is [reference] until the adopted resolution or those minutes are read.

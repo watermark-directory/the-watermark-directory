@@ -5250,6 +5250,79 @@ _FREMONT = SiteProfile(
 )
 
 
+# Tiffin / Seneca County, the mid-Sandusky node (#1287, #497): the county seat on the Sandusky
+# River mainstem, between Bucyrus's headwaters reach and Fremont's mouth-ward one. No data
+# center is proposed here — the register's one instrument is the City's own twelve-month
+# moratorium (Res. 2026-42); see data/extracted/tiffin/data-centers.md.
+# Registration + backdrop onboard (2026-12-18): identity + the verifiable knobs; every other
+# field is an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile
+# gives `tiffin/` its own eponymous corpus scope, so the register never falls into Lima's scope.
+# NB "Tiffin" is also a RIVER in the Maumee basin (Bryan's subbasin, HUC-8 04100006) — unrelated
+# to this city, which drains to the Sandusky.
+_TIFFIN = SiteProfile(
+    slug="tiffin",
+    basin="sandusky",  # [verified] centroid in HUC-8 04100011 Sandusky (USGS WBD point query, 2026-12-18)
+    nwis_sites=[
+        "04197137",  # [verified] Sandusky River at Tiffin OH — live IV discharge (NWIS 00060, 2009-10-01 to present, read 2026-12-18); DA 966 mi², low flow regulated (USGS SIR 2024-5075 table 1)
+    ],
+    nasa_power_lat=41.1164,  # [verified] Census Gazetteer 2025 place centroid (Tiffin city, GEOID 3976778: 41.116422 / -83.179478)
+    nasa_power_lon=-83.1795,  # the watershed point, NOT a facility location
+    rsei_fips="39147",  # [verified] Seneca County, OH
+    econ_fips="39147",
+    eia861_utility_number=14006,  # [verified] Ohio Power Co (AEP Ohio) — the City's utilities page lists AEP as the electric utility; EIA-861 2024 Service_Territory carries #14006 in Seneca Co. (one of seven utilities there, so the county row alone would not pin the city)
+    eia_state="OH",
+    parcels_url="TODO",  # [open] pending the Seneca County parcel REST endpoint
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,  # [verified] UTM 17N (~83.18 degW; zone 17 spans 84-78 degW)
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=41.1164,  # [verified] Census Gazetteer 2025 place centroid = NOAA Atlas-14 point
+    design_lon=-83.1795,
+    corridor_name="Sandusky River (Tiffin) corridor",  # [inference] the at-site mainstem reach (gage 04197137)
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/tiffin/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    footprint_relpath="extracted/tiffin/bosc-site-footprint.yaml",  # [open] pending an identified site
+    climatology_relpath="reference/hydrology/tiffin/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/tiffin/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/tiffin/baseline.yaml",
+    rsei_relpath="reference/rsei/tiffin/inventory.yaml",
+    consumer_energy_relpath="reference/eia/tiffin/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/tiffin/demand-pressure.yaml",
+    grid_relpath="reference/eia/tiffin/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},  # [open] Tiffin WPCC (OH0052949, 4.0 MGD in ECHO) — its receiving water and at-outfall design low flow await the Ohio EPA permit/fact sheet
+    abstraction_gage="04197137",  # [verified] Sandusky River at Tiffin (at-site reach)
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),  # [open] no facility: the City's administration told Council none is proposed in Tiffin or Seneca County (minutes, 2026-04-06)
+    serving_utility_citation=(
+        "City of Tiffin, 'Utilities' (tiffinohio.gov/residents/utilities, read 2026-12-18) lists "
+        "AEP as the electric utility [verified]; Ohio Power Co (EIA #14006) is the AEP operating "
+        "company carried for Seneca County in EIA-861 2024 Service_Territory. NOPEC is listed "
+        "separately as the aggregation supplier, which is generation supply, not the wires."
+    ),
+    lmp_usd_mwh=45.81,  # [reference] connector-sourced AEP-zone day-ahead annual mean (same PJM AEP zone as Lima)
+    lmp_citation=(
+        "PJM AEP-zone day-ahead annual-mean LMP applied to Tiffin (AEP Ohio, PJM AEP zone); "
+        "[reference] connector-sourced (#121)"
+    ),
+    lmp_pnode_id=8445784,  # [verified] PJM AEP zone (same pnode as Lima)
+    lmp_pnode_name="AEP",
+    county_name="Seneca County, OH",  # [verified] FIPS 39147
+)
+
+
 # Ashville / Pickaway County (#2209). Registered for the EdgeConneX / PowerConneX "Ashville
 # Energy Center" and the referendum the Ohio Supreme Court ordered onto the ballot
 # (2026-Ohio-3035); see data/extracted/ashville/data-centers.md.
@@ -5548,6 +5621,7 @@ SITES: dict[str, SiteProfile] = {
     _LANCASTER.slug: _LANCASTER,
     _ATHENS.slug: _ATHENS,
     _FREMONT.slug: _FREMONT,
+    _TIFFIN.slug: _TIFFIN,
     _ASHVILLE.slug: _ASHVILLE,
     _CANTON.slug: _CANTON,
     _SHALERSVILLE.slug: _SHALERSVILLE,
