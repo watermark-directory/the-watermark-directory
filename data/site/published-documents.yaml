@@ -335,6 +335,35 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   # review: { by: goedelsoup, date: 2026-08-16, result: publish, basis: disclosed-public-record }
   # review: { by: goedelsoup, date: 2026-11-03, result: publish, basis: disclosed-public-record }
   - west-union
+  # The whole Wapakoneta collection — 62 files (#2184): 27 City Council minutes (2018-2026, the
+  # 2024 data-center ordinances and the 2026 CTS / Duos "Project Apollo" record), 4 Council agendas,
+  # 9 American Legal codified-ordinance captures, 3 Auglaize County commissioners' minutes, WAEDC's
+  # ten Form 990-EZ returns (IRS TEOS copies) and three e-file XMLs, Duos Technologies' Q3 2026
+  # 10-Q, the 2019 OWEA wastewater deck, and four captured web pages (colotech.co, its JS bundle,
+  # WAEDC's board page, ProPublica). Every file is a public record or a published page.
+  #
+  # C2 sweep, 2026-12-18 (#281): the 20 files with no text layer (7 Council minutes, the 3 County
+  # minutes, the 10 IRS returns) were OCR'd at 300 DPI, and all 62 were searched for SSNs, phones,
+  # emails, dates of birth, account numbers, street addresses, minors and medical terms, with every
+  # address and phone hit read in context. Found: ZERO SSNs, dates of birth, account numbers,
+  # personal emails or medical information. Phones and addresses outside the Council minutes are
+  # all official or business (City Hall, the County, WAEDC's office, its CPA firm, American Legal,
+  # Duos). The 990-EZ officer lists carry names and titles only.
+  #
+  # ⚠️ WHAT THE SWEEP FOUND, and the basis for clearing it anyway. 23 of the 27 COUNCIL MINUTES print
+  # PRIVATE RESIDENTS' HOME ADDRESSES — the clerk records each guest petitioner as "of <street
+  # address>", about 60 in all, up to 12 in one file (6-15-2026, the December 2026 meeting). Only
+  # 09-03-2024, 10-21-2024, 11-04-2019 and 11-04-2024 carry none. Two Eagle Scouts, likely minors,
+  # are named for their park projects (11-16-2026, 9-8-2026), name only. The OCR'd minutes were
+  # searched, not read page by page, so the address count is a floor, not an inventory.
+  # This is the Van Wert posture, not a passed PII sweep: cleared whole as DISCLOSED PUBLIC RECORD by
+  # operator decision. The City publishes these exact PDFs in its own document library, addresses
+  # included, and the minutes are the record the register's CTS / Duos / WAEDC findings rest on. It
+  # is the opposite call from American Township's minutes (held for one printed address), made
+  # knowingly. A future file landing in this collection auto-publishes under this rule; if one
+  # needs carving out, use a withhold rule rather than un-clearing the boundary.
+  # review: { by: goedelsoup, date: 2026-12-18, result: publish, basis: disclosed-public-record }
+  - wapakoneta
 globs:            # fnmatch globs over the data/documents rel, e.g.  - 'permits/*/*.pdf'
   # Findlay's grid instruments — the AEP large-load request, the Rocky Ford 138 kV station
   # LON + public notice, the Ebersole-Fostoria construction notice, and the AEP Ohio tariff
