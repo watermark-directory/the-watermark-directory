@@ -530,6 +530,12 @@ jobs:
   # watermarkBundle Vite plugin to skip its buildStart shell-out; WATERMARK_BUNDLE_DIR
   # points bundle.ts at the committed fixtures (an explicit opt-in — no longer a silent
   # fallback). The parity-gated Pages build (which runs the real export) is pages.yml.
+  #
+  # Two PARALLEL legs, like the backend's: `frontend` is the build and the four guards that read
+  # its `dist/`; `frontend-static` is everything that needs no artifact (lint, types, tests).
+  # Run serially in one job they took ~2 min, and neither half waits on the other — the build
+  # leg alone is the critical path (~70 s). Each leg repeats the ~15 s install, which is the
+  # price of a runner of its own.
   frontend:
     needs: changes
     if: ${{ needs.changes.outputs.frontend == 'true' }}
@@ -561,15 +567,6 @@ jobs:
         working-directory: .
         run: pnpm install --frozen-lockfile
 
-      - name: Lint + format (Biome)
-        run: pnpm run lint
-
-      - name: Type check
-        run: pnpm run check
-
-      - name: Unit tests
-        run: pnpm test
-
       - name: Build
         run: pnpm run build
 
@@ -595,6 +592,43 @@ jobs:
       # out of the union in silence, and only the emitted asset knows.
       - name: Check the publish gate reaches every site
         run: pnpm run check:doc-gate
+
+  # The artifact-free half of the frontend gate; see the note above `frontend`.
+  frontend-static:
+    needs: changes
+    if: ${{ needs.changes.outputs.frontend == 'true' }}
+    runs-on: ubuntu-latest
+    env:
+      WATERMARK_SKIP_EXPORT: "1"
+      WATERMARK_BUNDLE_DIR: sites
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: .
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint + format (Biome)
+        run: pnpm run lint
+
+      - name: Type check
+        run: pnpm run check
+
+      - name: Unit tests
+        run: pnpm test
 
   # Repo-wide Markdown lint (markdownlint-cli2). Node, but separate from the Astro
   # frontend job — it lints hand-authored docs across the repo (data/, docs/, root, …),

@@ -82,10 +82,11 @@ failure branches are exercised against synthetic trees in
 [`src/lib/checkRoutes.test.ts`](src/lib/checkRoutes.test.ts), because a budget nobody has
 watched fail is only a guess that it works.
 
-In CI, the `frontend` job in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
-does the same against the sample bundle (pure Node — no uv/LFS). It's path-filtered:
-a `changes` gate runs it only when `web/` changed, so a backend-only PR skips
-it (and a frontend-only PR skips the Python `check` job). Don't add a trigger-level
+In CI, two parallel jobs in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
+do the same against the sample bundle (pure Node — no uv/LFS): `frontend` builds and runs
+the four `dist/` guards, `frontend-static` runs lint, types and tests. They're path-filtered:
+a `changes` gate runs them only when `web/` changed, so a backend-only PR skips
+them (and a frontend-only PR skips the Python `check` job). Don't add a trigger-level
 `paths:` filter to that workflow — `check` is a required status check, and skipping
 the *workflow* would leave it stuck pending; skipping a *job* via the gate reports
 success instead.
