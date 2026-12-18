@@ -41,7 +41,10 @@ source found.** It is withdrawn to `[open]` (§3).
   agreement, at **2509 Hayes Avenue** `[verified]` (Perkins Twp trustees, 2023-11-14, Res.
   2023-184). The minutes record that "the KBI property has transferred to a new owner." The
   FirstEnergy filing names the customer "Aligned Data Centers NEO PropCo LLC" `[reference]`.
-- The deed and owner of record at the Erie County Auditor are `[open]`.
+- **Owner of record:** ALIGNED DATA CENTERS NEO PROPCO LLC holds parcel 32-01325.000
+  `[verified]` (Erie County auditor CAMA, tax year 2025; `bosc-site-footprint.yaml`, #1375). The
+  conveyance from KBI is not on that layer, whose last-sale fields still read 2008, so the deed is
+  `[open]`.
 - **Ownership of Aligned:** AIP, MGX and BlackRock's GIP reportedly closed their ~$40B purchase of
   Aligned from Macquarie funds on about **2026-07-20/21** `[reference]` (company press release and
   DCD, seen in search results only). This changes the parent, not the Propco.

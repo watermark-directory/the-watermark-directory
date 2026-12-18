@@ -219,14 +219,13 @@ documents:
   content_type: application/pdf
   fetched_at: '2026-08-11T18:03:13+00:00'
   status: downloaded
-  content_verified: not-yet-read
+  content_verified: ocr (tesseract, 300 DPI) + rendered pp. 2, 3, 5, 9, 10, 11, 17 — read 2026-12-18
   note: >-
-    The application package on the same PTI, shelved in #1998 because the route was open and the
-    bytes are the record. UNREAD, and deliberately so: 18 pages with NO TEXT LAYER (pypdf returns
-    17 characters for the whole document), so it is a scan and needs a rendered/OCR read that is a
-    separate job. Nothing in the corpus cites it yet. It is the more likely of the two to carry a
-    design flow — a PTI application states one where a drawing set does not — so it is the next
-    thing to read for the WATER thread, not for the cooling question.
+    The application package on DSWPTI-260517 (DSW-7167): a print of Ohio EPA's ePlan web form plus
+    the agency's intake screen, 18 pp. with NO text layer. Read 2026-12-18 by OCR and on the render.
+    It states a future non-residential design flow of 0.401 MGD for the data-center campus, a
+    $1,632,475 estimated construction cost, and is signed by Brandon Oyer (2026-05-05). Extraction:
+    data/extracted/oepa/sidney/4158414.epa.yaml.
 - filename: 4160653.pdf
   edoc_id: '4160653'
   permit_id: DSWPTI-260517
@@ -250,8 +249,8 @@ documents:
     days before any discharge to waters of the state; condition AB puts operation
     and maintenance of the relocated sewer on the City of Sidney. The 20 MB approved
     plan set (eDoc 4158406) and the 2 MB application package (eDoc 4158414) are on
-    the same permit and were BOTH pulled in #1998 — the plan set is read, the application
-    package is shelved unread (no text layer). See regulatory-watch.yaml.
+    the same permit and were BOTH pulled in #1998. The plan set was read then; the application
+    package (no text layer) was read by OCR on 2026-12-18 (4158414.epa.yaml).
 - filename: 4109706.pdf
   edoc_id: '4109706'
   permit_id: DSW401252256W

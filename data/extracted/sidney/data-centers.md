@@ -651,12 +651,14 @@ structured in [`incentive-instruments.yaml`](incentive-instruments.yaml)). What 
     campus MW and cooling method stay `[open]` and `facility` readiness stays `seeded`. It carries
     no building footprint either. Structured read
     [`../oepa/sidney/4158406.plan.yaml`](../oepa/sidney/4158406.plan.yaml). The companion
-    **application package (eDoc `4158414`, 18 pp.)** was shelved at the same time but is **unread**
-    — it has NO text layer and needs a rendered/OCR read. It is the more likely of the two to state
-    a design FLOW, so it is the next thing to read for the water thread. ⚠️ **Not read on
-    2026-12-10 either.** The eDoc portal returned HTTP 500 on every request, and this machine had
-    no vault credentials to restore the recorded bytes. It is a dated route negative, not a
-    finding about the document.
+    **application package (eDoc `4158414`, 18 pp.)** was **read 2026-12-18** by OCR on 300 DPI
+    renders ([`../oepa/sidney/4158414.epa.yaml`](../oepa/sidney/4158414.epa.yaml)). It states the
+    one design FLOW on the record: a **future non-residential flow of 0.401 MGD** for the "future
+    data center campus" that will connect to the relocated main `[verified]`, against the City's
+    reserved **390,493 gpd** — agreement within 2.7% `[inference]`. Its design-flow sum is printed
+    wrong ("0.74+0.401=.475"). It also shows that **Brandon Oyer** signed the application, so he is
+    the plan submitter, not Ohio EPA staff as the PTI extraction had read him. No cooling design;
+    the MW and cooling method stay `[open]`.
 13. **Unredacted Development Agreement exhibits** — the City published it with sewer and water
     line dimensions blacked out under R.C. 149.433. See "Records posture".
 

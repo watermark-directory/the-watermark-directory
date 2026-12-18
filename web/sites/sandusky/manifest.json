@@ -2,20 +2,26 @@
   "site": "sandusky",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-18T22:07:28+00:00",
-  "feed_count": 29,
-  "row_total": 489,
+  "generated_at": "2026-12-18T22:38:53+00:00",
+  "feed_count": 31,
+  "row_total": 493,
   "readiness": {
     "tier": "case",
     "domains": {
       "backdrop": "live",
-      "facility": "absent",
-      "places": "absent",
+      "facility": "seeded",
+      "places": "live",
       "record": "live",
-      "inquiry": "seeded"
+      "inquiry": "live"
     }
   },
-  "facility": null,
+  "facility": {
+    "status": "confirmed",
+    "count": 1,
+    "primary_name": "Aligned NEO-01 (Perkins Township)",
+    "primary_operator": "Aligned Data Centers (NEO) Propco, LLC",
+    "primary_end_use": null
+  },
   "feeds": [
     {
       "name": "records",
@@ -146,6 +152,14 @@
       "count": 1
     },
     {
+      "name": "facility",
+      "path": "feeds/facility.json",
+      "media_type": "application/json",
+      "schema": "schemas/facility.schema.json",
+      "kind": "collection",
+      "count": 1
+    },
+    {
       "name": "network",
       "path": "feeds/network.json",
       "media_type": "application/json",
@@ -202,6 +216,14 @@
       "count": 64
     },
     {
+      "name": "geo/campus",
+      "path": "feeds/geo/campus.geojson",
+      "media_type": "application/geo+json",
+      "schema": "schemas/geo.schema.json",
+      "kind": "geojson",
+      "count": 1
+    },
+    {
       "name": "facts",
       "path": "feeds/facts.json",
       "media_type": "application/json",
@@ -231,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 89
+      "count": 90
     },
     {
       "name": "corpus-nodes",
@@ -239,7 +261,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 89
+      "count": 90
     },
     {
       "name": "ask-embeddings",

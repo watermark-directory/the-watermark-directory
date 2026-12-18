@@ -39,7 +39,7 @@
     "label": "Sandusky · Perkins Twp",
     "scope": "site",
     "links_out": 3,
-    "links_in": 11,
+    "links_in": 12,
     "lines": 14,
     "updated": null
   },
@@ -913,6 +913,17 @@
     "updated": "2026-08-26"
   },
   {
+    "id": "record/sandusky-bosc-site-footprint",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Aligned Data Centers NEO-01 campus (ALIGNED DATA CENTERS NEO PROPCO LLC): footprint record for the",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": null
+  },
+  {
     "id": "record/sandusky-data-centers",
     "node_class": "record",
     "kind": "record",
@@ -932,7 +943,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "record/sandusky-perkins-township-2023-12-19-aligned-tif",
@@ -943,7 +954,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "record/sandusky-perkins-township-2025-03-25-aligned-tir",
@@ -954,7 +965,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "relation/city-of-sandusky-operates-npdes-2pf00001",

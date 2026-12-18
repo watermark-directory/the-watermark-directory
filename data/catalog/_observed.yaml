@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T22:06:02.823517+00:00'
+reconciled_at: '2026-12-18T22:38:37.044170+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -178,10 +178,10 @@ entries:
     site_scope: lima-legacy
   bosc-site-footprint:
     exists: true
-    sha256: e900952f258ca21c74fe774dc2b6e626f21b484c351a72833a91471851ddd23e
-    size_bytes: 132141
+    sha256: 44e813de189d7d2f2e977c974b3867d4fe2d4ea70bfc36e430b9ef0c0168e197
+    size_bytes: 138421
     lfs_materialized: true
-    file_count: 9
+    file_count: 10
     missing: []
     asof: null
     stale: false
@@ -215,6 +215,14 @@ entries:
         exists: true
         sha256: 3210c03222a276ccd9429f824ccea1129632da9bc42505c4ffd57d6d6696e1f3
         size_bytes: 17960
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      sandusky:
+        exists: true
+        sha256: 72fe01c66b984b0fc0ee5be11b9547d372ee2520982024ba33cc4272f01cce1c
+        size_bytes: 6280
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -361,8 +369,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 9bb8fdb9a0e4e9cdef08b2f2f045e41ec54e3b9aff4f5812452eb6da60dc7113
-    size_bytes: 744118
+    sha256: 7b0c6e40113459b1c52204a2db1491107d83398349205e8c9d9d12186d53d466
+    size_bytes: 744553
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -548,8 +556,8 @@ entries:
         stale: false
       sandusky:
         exists: true
-        sha256: 46221b01addcf39fa8e5aaed540fb5e6d0e0dc1e753f47c7a9435e0c67f586c5
-        size_bytes: 13656
+        sha256: bd92fac7c5078cd7bd346088b89e4fb84d6eab7b3f8d788b10010ca05c8e16e0
+        size_bytes: 13877
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -564,8 +572,8 @@ entries:
         stale: false
       sidney:
         exists: true
-        sha256: bc1320bac81b111f35f00bf171ace3095177d28e1cd75c0b315db18c1a538661
-        size_bytes: 67084
+        sha256: 5d02bfca9fab84874aa19e4266cdbfa925c38f7a0ad100a966b420231f165b88
+        size_bytes: 67298
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -840,8 +848,8 @@ entries:
     site_scope: site:portsmouth
   data-centers-sandusky:
     exists: true
-    sha256: 46221b01addcf39fa8e5aaed540fb5e6d0e0dc1e753f47c7a9435e0c67f586c5
-    size_bytes: 13656
+    sha256: bd92fac7c5078cd7bd346088b89e4fb84d6eab7b3f8d788b10010ca05c8e16e0
+    size_bytes: 13877
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -860,8 +868,8 @@ entries:
     site_scope: site:shalersville
   data-centers-sidney:
     exists: true
-    sha256: bc1320bac81b111f35f00bf171ace3095177d28e1cd75c0b315db18c1a538661
-    size_bytes: 67084
+    sha256: 5d02bfca9fab84874aa19e4266cdbfa925c38f7a0ad100a966b420231f165b88
+    size_bytes: 67298
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -3497,10 +3505,10 @@ entries:
     site_scope: site:sandusky
   oepa-sidney:
     exists: true
-    sha256: 67e079aba56c6f4dfbbc3bc6d85253b69a3c08963bbebcc4edfeeb4e923dc91b
-    size_bytes: 56735
+    sha256: a254e908dc86870dbd82dbcfafdedd930f7dd974cd6e288042330f88b225b93d
+    size_bytes: 67008
     lfs_materialized: true
-    file_count: 12
+    file_count: 13
     missing: []
     asof: null
     stale: false
@@ -3727,10 +3735,10 @@ entries:
     site_scope: site:ottawa
   parcel-assemblage:
     exists: true
-    sha256: 782aae8b21921fce4403ab5df9971adbc53b14e64c4e0c9658f7161bdfd4dce2
-    size_bytes: 531148
+    sha256: 13d12930512d4396d34848ded3a610d6c23d9b7bdf4c6c69ab193a834819bf55
+    size_bytes: 539888
     lfs_materialized: true
-    file_count: 11
+    file_count: 12
     missing: []
     asof: null
     stale: false
@@ -3772,6 +3780,14 @@ entries:
         exists: true
         sha256: 59eb992d0bca9c46765eb369b175e2978716c409ecb2d6de977309f936883816
         size_bytes: 14657
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      sandusky:
+        exists: true
+        sha256: 50dee6fc6d1c0a7169b5746edec789074523942932f9943f5a66991af2ce174f
+        size_bytes: 8740
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4237,8 +4253,8 @@ entries:
     site_scope: site:sidney
   sidney-regulatory-watch:
     exists: true
-    sha256: b487d0add8cdea2a1b1e117592c3dc44c20e1580bbac0471806d9887ccb58060
-    size_bytes: 164235
+    sha256: 22c2445ba265ccc2e3f7cf96d26d4db13c2aa2eecde027599269d3736279b078
+    size_bytes: 164187
     lfs_materialized: true
     file_count: 3
     missing: []

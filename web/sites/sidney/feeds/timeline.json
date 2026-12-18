@@ -67,6 +67,27 @@
     }
   },
   {
+    "date": "2026-05-05",
+    "category": "epa_permit_action",
+    "title": "Surface Water Permit to Install — Sanitary Sewers (Form B1) DSWPTI-260517 — application (Public Sanitary Sewer Relocation - 2388 West Millcreek Rd (DSW-7167))",
+    "ref": "DSWPTI-260517",
+    "parties": [
+      "Brandon Oyer"
+    ],
+    "detail": "affected public sanitary sewer (relocation of a gravity main, 18 in. and 24 in.)",
+    "source": "oepa/sidney/4158414.epa.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "oepa/sidney/4158414.epa.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
     "date": "2026-05-06",
     "category": "epa_permit_action",
     "title": "401 Water Quality Certification / Isolated Wetland Permit DSW401252256W (Ohio EPA ID No. 252256W) — correspondence — mitigation purchase complete (West Millcreek Road/Fair Road Development)",
