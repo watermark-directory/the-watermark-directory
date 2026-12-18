@@ -4,7 +4,7 @@ meta:
   version: v2312
   county_fips: '39011'
   facility_count: 29
-  scored_facility_count: 24
+  scored_facility_count: 25
   join: elements -> release -> submission -> facility (+ chemical, media)
   caveats:
   - Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements`
@@ -30,9 +30,9 @@ facilities:
   naics: '333517'
   water_releases: true
   score: 1582290.9
-  cancer_score: 1547014.7
-  noncancer_score: 52007.5
-  hazard: 2913388644990.6
+  cancer_score: 1547014.5
+  noncancer_score: 52007.2
+  hazard: 2913388644990.5
   pounds: 2287739.0
   pounds_by_media:
     offsite: 2090921.0
@@ -316,9 +316,9 @@ facilities:
   fips: '39011'
   naics: '332813'
   water_releases: false
-  score: 1166709.1
-  cancer_score: 1165505.2
-  noncancer_score: 15141.6
+  score: 1166708.9
+  cancer_score: 1165505.0
+  noncancer_score: 15141.9
   hazard: 2962164266437.3
   pounds: 957066.8
   pounds_by_media:
@@ -598,9 +598,9 @@ facilities:
   fips: '39011'
   naics: '331210'
   water_releases: false
-  score: 1003165.0
+  score: 1003165.1
   cancer_score: 1003043.3
-  noncancer_score: 73190.8
+  noncancer_score: 73190.7
   hazard: 385476168006.0
   pounds: 1008889.0
   pounds_by_media:
@@ -692,7 +692,7 @@ facilities:
   water_releases: false
   score: 102482.3
   cancer_score: 100375.7
-  noncancer_score: 1136.2
+  noncancer_score: 1136.3
   hazard: 81115429654.5
   pounds: 5794578.0
   pounds_by_media:
@@ -912,10 +912,10 @@ facilities:
   fips: '39011'
   naics: '326291'
   water_releases: true
-  score: 17047.7
+  score: 17047.9
   cancer_score: 11404.6
   noncancer_score: 5891.7
-  hazard: 4293104505.1
+  hazard: 4293104504.7
   pounds: 12485995.2
   pounds_by_media:
     air: 9501403.5
@@ -1194,9 +1194,9 @@ facilities:
   fips: '39011'
   naics: '336390'
   water_releases: false
-  score: 8818.5
+  score: 8818.6
   cancer_score: 1556.5
-  noncancer_score: 7326.9
+  noncancer_score: 7327.0
   hazard: 29864872156.2
   pounds: 1554450.5
   pounds_by_media:
@@ -1512,11 +1512,11 @@ facilities:
   fips: '39011'
   naics: '333924'
   water_releases: false
-  score: 7154.7
-  cancer_score: 2822.4
+  score: 7154.6
+  cancer_score: 2822.6
   noncancer_score: 4334.4
   hazard: 146445089927.2
-  pounds: 1887158.7
+  pounds: 1887158.5
   pounds_by_media:
     air: 1657439.0
     offsite: 229719.6
@@ -1781,9 +1781,9 @@ facilities:
   naics: '221112'
   water_releases: false
   score: 3590.8
-  cancer_score: 10.3
+  cancer_score: 10.2
   noncancer_score: 3590.8
-  hazard: 1249661040.5
+  hazard: 1249661040.6
   pounds: 794456.6
   pounds_by_media:
     air: 793098.0
@@ -1883,11 +1883,11 @@ facilities:
   fips: '39011'
   naics: '331511'
   water_releases: true
-  score: 2236.1
-  cancer_score: 1779.3
-  noncancer_score: 524.7
+  score: 2236.0
+  cancer_score: 1779.4
+  noncancer_score: 524.6
   hazard: 390797119.5
-  pounds: 60597.1
+  pounds: 60597.0
   pounds_by_media:
     offsite: 58558.6
     air: 2038.4
@@ -2029,9 +2029,9 @@ facilities:
   naics: '331524'
   water_releases: false
   score: 137.0
-  cancer_score: 41.0
+  cancer_score: 41.1
   noncancer_score: 137.0
-  hazard: 136858054.8
+  hazard: 136858054.9
   pounds: 5951.8
   pounds_by_media:
     offsite: 5824.3
@@ -2509,9 +2509,9 @@ facilities:
   fips: '39011'
   naics: '332322'
   water_releases: false
-  score: 40.2
+  score: 40.1
   cancer_score: 0.0
-  noncancer_score: 40.2
+  noncancer_score: 40.1
   hazard: 144976972.5
   pounds: 158394.0
   pounds_by_media:
@@ -2614,9 +2614,9 @@ facilities:
   fips: '39011'
   naics: '332710'
   water_releases: false
-  score: 25.3
+  score: 25.2
   cancer_score: 0.0
-  noncancer_score: 25.3
+  noncancer_score: 25.2
   hazard: 12010370527.9
   pounds: 2928675.7
   pounds_by_media:
@@ -2902,9 +2902,9 @@ facilities:
   fips: '39011'
   naics: '332812'
   water_releases: false
-  score: 12.4
+  score: 12.5
   cancer_score: 0.0
-  noncancer_score: 12.4
+  noncancer_score: 12.5
   hazard: 4468365.9
   pounds: 17612.0
   pounds_by_media:
@@ -2963,9 +2963,9 @@ facilities:
   fips: '39011'
   naics: '333924'
   water_releases: false
-  score: 10.6
+  score: 10.8
   cancer_score: 0.0
-  noncancer_score: 10.6
+  noncancer_score: 10.8
   hazard: 2491334025.0
   pounds: 1660889.3
   pounds_by_media:
@@ -3127,9 +3127,9 @@ facilities:
   fips: '39011'
   naics: '325991'
   water_releases: false
-  score: 10.0
+  score: 9.8
   cancer_score: 0.0
-  noncancer_score: 10.0
+  noncancer_score: 9.8
   hazard: 81422825.0
   pounds: 16406.0
   pounds_by_media:
@@ -3259,9 +3259,9 @@ facilities:
   fips: '39011'
   naics: '339994'
   water_releases: false
-  score: 2.4
+  score: 2.3
   cancer_score: 0.0
-  noncancer_score: 2.4
+  noncancer_score: 2.3
   hazard: 53100.0
   pounds: 30015.0
   pounds_by_media:
@@ -3314,10 +3314,10 @@ facilities:
   fips: '39011'
   naics: '325211'
   water_releases: false
-  score: 1.8
+  score: 1.7
   cancer_score: 0.0
-  noncancer_score: 1.8
-  hazard: 87794.9
+  noncancer_score: 1.7
+  hazard: 87795.0
   pounds: 23841.0
   pounds_by_media:
     air: 20940.0
@@ -3453,9 +3453,9 @@ facilities:
   fips: '39011'
   naics: '311511'
   water_releases: false
-  score: 1.4
+  score: 1.5
   cancer_score: 0.0
-  noncancer_score: 1.4
+  noncancer_score: 1.5
   hazard: 296383112.0
   pounds: 4386904.0
   pounds_by_media:
@@ -3621,9 +3621,9 @@ facilities:
   fips: '39011'
   naics: '325510'
   water_releases: false
-  score: 0.5
+  score: 0.4
   cancer_score: 0.0
-  noncancer_score: 0.5
+  noncancer_score: 0.4
   hazard: 578431.7
   pounds: 70172.0
   pounds_by_media:
@@ -3679,6 +3679,102 @@ facilities:
     toxicity_category: Non-carcinogen
     score: 0.2
     pounds: 22937.0
+  top_water_chemicals: []
+- facility_id: 45885STMRY1400M
+  facility_number: '52800'
+  name: CARGILL FEED & NUTRITION ST MARYS
+  parent_name: CARGILL INC
+  federal_facility: false
+  latitude: 40.55361
+  longitude: -84.36777
+  street: 1400 MCKINLEY RD
+  city: SAINT MARYS
+  state: OH
+  fips: '39011'
+  naics: '311111'
+  water_releases: false
+  score: 0.3
+  cancer_score: 0.0
+  noncancer_score: 0.3
+  hazard: 19950.0
+  pounds: 57.0
+  pounds_by_media:
+    air: 57.0
+  first_year: 1988
+  last_year: 1998
+  years:
+  - year: 1988
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 2450.0
+    pounds: 7.0
+  - year: 1989
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1750.0
+    pounds: 5.0
+  - year: 1990
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1750.0
+    pounds: 5.0
+  - year: 1991
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1750.0
+    pounds: 5.0
+  - year: 1992
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1750.0
+    pounds: 5.0
+  - year: 1993
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1750.0
+    pounds: 5.0
+  - year: 1994
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1750.0
+    pounds: 5.0
+  - year: 1995
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1750.0
+    pounds: 5.0
+  - year: 1996
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1750.0
+    pounds: 5.0
+  - year: 1997
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1750.0
+    pounds: 5.0
+  - year: 1998
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1750.0
+    pounds: 5.0
+  top_chemicals:
+  - chemical: Phosphoric acid
+    cas: 7664-38-2
+    toxicity_category: Non-carcinogen
+    score: 0.3
+    pounds: 57.0
   top_water_chemicals: []
 - facility_id: 4586WVSNMR1WHIT
   facility_number: '909'
@@ -3909,100 +4005,4 @@ facilities:
     toxicity_category: Non-carcinogen
     score: 0.0
     pounds: 3360.0
-  top_water_chemicals: []
-- facility_id: 45885STMRY1400M
-  facility_number: '52800'
-  name: CARGILL FEED & NUTRITION ST MARYS
-  parent_name: CARGILL INC
-  federal_facility: false
-  latitude: 40.55361
-  longitude: -84.36777
-  street: 1400 MCKINLEY RD
-  city: SAINT MARYS
-  state: OH
-  fips: '39011'
-  naics: '311111'
-  water_releases: false
-  score: 0.0
-  cancer_score: 0.0
-  noncancer_score: 0.0
-  hazard: 19950.0
-  pounds: 57.0
-  pounds_by_media:
-    air: 57.0
-  first_year: 1988
-  last_year: 1998
-  years:
-  - year: 1988
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 2450.0
-    pounds: 7.0
-  - year: 1989
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1750.0
-    pounds: 5.0
-  - year: 1990
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1750.0
-    pounds: 5.0
-  - year: 1991
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1750.0
-    pounds: 5.0
-  - year: 1992
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1750.0
-    pounds: 5.0
-  - year: 1993
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1750.0
-    pounds: 5.0
-  - year: 1994
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1750.0
-    pounds: 5.0
-  - year: 1995
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1750.0
-    pounds: 5.0
-  - year: 1996
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1750.0
-    pounds: 5.0
-  - year: 1997
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1750.0
-    pounds: 5.0
-  - year: 1998
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 1750.0
-    pounds: 5.0
-  top_chemicals:
-  - chemical: Phosphoric acid
-    cas: 7664-38-2
-    toxicity_category: Non-carcinogen
-    score: 0.3
-    pounds: 57.0
   top_water_chemicals: []

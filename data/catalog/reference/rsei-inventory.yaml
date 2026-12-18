@@ -36,4 +36,6 @@ notes: Per-facility RSEI Score/Hazard/pounds for Allen County, OH (FIPS 39003), 
   path). `enclave.yaml` is a SECOND, one-facility reduction for a site with a federal installation (issue
   1664, `watermark enclave`) - scoped to the enclave's OWN reporting county rather than the site's
   `rsei_fips`, which for a straddling base is a different county. It never replaces `inventory.yaml`; the
-  county backdrop stays the readiness floor signal.
+  county backdrop stays the readiness floor signal. A facility's cumulative Score/Cancer/Non-cancer/Hazard/pounds
+  total its UNROUNDED per-year values and round once; only the per-year `years` entries are rounded
+  individually, so a score spread thinly across years no longer floors to 0.0.
