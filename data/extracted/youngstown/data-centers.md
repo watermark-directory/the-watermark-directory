@@ -187,6 +187,23 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
     "periodically ... to satisfy **remediation requirements**" on Lot 62366. It also says Steel
     Forming is not responsible for hazardous substances in the easement area as of that date. What
     is being remediated, and under what program, is `[open]`.
+- **The plant's environmental record** (searched 2026-12-18 for that remediation; detail in
+  `valor-logan-ave.parcels.yaml` `environmental_records`):
+  - **BUSTR** (the State Fire Marshal's tank bureau) registers six underground-storage-tank
+    facilities to COMMERCIAL INTERTECH at 1775 Logan (`data/documents/youngstown/bustr/`) `[verified]`:
+    12 oil, heating-oil and gasoline tanks removed or closed in place in 1989-1990, one release
+    per facility from that work, five closed No Further Action in 1992 and the sixth (heating oil)
+    "file closed 2/25/1993". No case records an environmental covenant.
+  - **RCRAInfo** lists the plant's hazardous-waste handler, OHD004168597 "PARKER HANNIFIN CORP GEAR
+    PUMP DIVISION", **at 1911 Logan Ave**, the address Valor gives the project, mailing 1775 Logan
+    `[verified]` as to the registry (read 2026-12-18). It shows no cleanup, permit or public
+    document; the plant was a large quantity generator through 2000.
+  - None of these names Lot 62366 or 38 Hubbard Road, and the tank cases closed more than a
+    decade before the 2005 easement, so they do not say what its "remediation requirements" were.
+    No hit in EPA FRS (no 38 Hubbard Road facility; no Superfund or brownfield program at the
+    plant), Ohio EPA's VAP No Further Action list, or the Recorder's party index (no environmental
+    covenant). Ohio EPA's eDocument Search failed on every query that day, so Ohio EPA's files are
+    unsearched, not negative.
   - **First amendment 200500005191** (OR 5509/348) makes the 2001 front-driveway easement
     perpetual, because the Hubbard Road access roadway "shall not be constructed".
   - Both easement instruments are signed in counterparts by William Kowal (Steel Forming) and Lee C.
@@ -304,8 +321,9 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
    Glorious Star filing after 2025-10-24; the auditor property cards for parcels 628.00, 293.00 and 629.00 (§2a); the land use contract;
    the 2001 lease itself, which the 2026-12-18 party-name searches did not locate (further index
    searches, a party to it or litigation files) (§2a); the record behind the "remediation
-   requirements" on Lot 62366 (38 Hubbard Road) that the 2005 easement names (Ohio EPA or U.S. EPA
-   files on the Parker-Hannifin Youngstown site) (§2a); and any Mahoning County building or City
+   requirements" on Lot 62366 (38 Hubbard Road) that the 2005 easement names, which the 2026-12-18
+   registry searches did not find (Ohio EPA eDocument Search once it works, or a records request
+   to Ohio EPA's Northeast District and BUSTR) (§2a); and any Mahoning County building or City
    zoning
    permit, by records request. A permit is what would pin a `SiteFacility`; the SEC filings do not.
 2. **Youngstown City Council legislation search** for "data center" and "moratorium", plus the
