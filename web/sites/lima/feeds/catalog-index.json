@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "870b134b2854992ef5bfee733812814b05804d5a6eea49dde6c15f69fc7157e9",
+  "catalog_version": "60f29fadfcc37fcd3d5ce72fe9e14595eaa04273c362d7151d4f84105bf6d719",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2305,6 +2305,14 @@
       "site": "lima",
       "local_id": "rsei-inventory",
       "title": "Allen County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:sandusky-grid",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "sandusky-grid",
+      "title": "Sandusky — Grid Posture (OPSB 26-0527-EL-BLN Sandusky South Substation Letter of Notification)",
       "feed": "catalog"
     },
     {

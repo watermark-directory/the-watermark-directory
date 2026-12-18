@@ -2129,8 +2129,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "e3b9095bbb8e2d2659c62335e99797900a1c4f0866fb9ea7197b5ea99e058654",
-      "size_bytes": 11711,
+      "sha256": "4055a62ccae5657ab682aff981351ff666aef6f846a4ebd736f4fef19b3596f6",
+      "size_bytes": 13863,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -8571,6 +8571,60 @@
       "confidence": "medium",
       "note": null,
       "verified": true
+    }
+  },
+  {
+    "id": "sandusky-grid",
+    "title": "Sandusky — Grid Posture (OPSB 26-0527-EL-BLN Sandusky South Substation Letter of Notification)",
+    "scope": "extracted",
+    "collection": "grid",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "FirstEnergy's applicant-hosted copy of the Letter of Notification filed 2026-04-27 in OPSB Case No. 26-0527-EL-BLN (ATSI and Ohio Edison; 134 PDF pages, sha256 9b4b4bb8...c9bf9), fetched 2026-12-18 from the project page on firstenergycorp.com, and the PUCO DIS case record for the same case read in a browser the same day (docket index only; DIS puts each filing behind a reCAPTCHA).",
+    "external_url": null,
+    "license": "Public record (state siting docket)",
+    "access_tier": "public",
+    "site_scope": "site:sandusky",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "grid",
+      "opsb",
+      "transmission",
+      "pjm",
+      "data-center",
+      "aligned",
+      "sandusky",
+      "erie-county"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "25f2cd28074db7cdcea62bbb572b59014b036f4919cb332039ad4fc817900103",
+      "size_bytes": 7577,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "FirstEnergy's applicant-hosted copy of the Letter of Notification filed 2026-04-27 in OPSB Case No. 26-0527-EL-BLN (ATSI and Ohio Edison; 134 PDF pages, sha256 9b4b4bb8...c9bf9), fetched 2026-12-18 from the project page on firstenergycorp.com, and the PUCO DIS case record for the same case read in a browser the same day (docket index only; DIS puts each filing behind a reCAPTCHA).",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {
