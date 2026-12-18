@@ -996,12 +996,24 @@
         "status": "open",
         "case_no": null,
         "follow_up": "watermark-directory/the-watermark-directory#1360",
+        "reported": {
+          "as_of": "2026-12-18",
+          "case_no": "2026 CV 112",
+          "judge": "Nick A. Selvaggio",
+          "record_supplemented": "2026-11-30",
+          "decision": "2026-12-09",
+          "disposition": "BZA affirmed — the City's 'incomplete' determination upheld",
+          "final_appealable_order": true,
+          "appeal": null,
+          "note": "A MERITS decision on the R.C. 2506 appeal, distinct from the 2026-07-20 record-completeness order. It does not decide Thor's vested-rights argument or the federal counts. Promote `case_no` and flip `status` only when the Clerk of Courts record is read (#1360). See data/extracted/urbana/data-centers.md, \"Update 2026-12-18\".\n"
+        },
         "known_from_complaint": "Doc #1 ¶¶71–72: Thor appealed the application denial to BOTH the Champaign County Court of Common Pleas AND the BZA (¶71), because the City's actions made it unclear who had denied the application; Thor hand-delivered the BZA appeal on 2026-03-20 (¶72). The Common Pleas filing itself, and its case number, are [open] ingest targets.\n"
       },
       "open_targets": [
         "Exhibits 1–9 to Doc #1 (the four Apr-2025 ordinances, Res. 2727-26, the counsel letter, the BZA response, the motion for continuance, Ord. 4635-26) — separate ECF attachments; ingest to take the ordinance record [reference] → [verified]. Follow-up: #1359.",
         "The Champaign County Common Pleas administrative appeal (case number + complaint) — the companion case. Follow-up: #1360.",
         "Later docket entries in 3:26-cv-00196 (answer, any TRO/PI motion + ruling) — the case is live as of 2026-07-10.",
+        "Settlement (Res. 2740-26 / MOU) — WITHDRAWN by Thor 2026-11-17 and removed from Council's agenda 6-0 (approved 11-17 minutes, in corpus). Never voted on the merits; the MOU text is not in any packet. As of 2026-12-01 the City reports 'no movement' in the federal case (added 2026-12-18).",
         "The City of Urbana minutes/ordinance source for Res. 2727-26 and Ord. 4635-26 — the defendant-side record."
       ]
     },

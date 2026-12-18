@@ -2,9 +2,9 @@
   "site": "urbana",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-18T19:30:01+00:00",
+  "generated_at": "2026-12-18T19:53:26+00:00",
   "feed_count": 35,
-  "row_total": 552,
+  "row_total": 560,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -117,7 +117,7 @@
       "media_type": "application/json",
       "schema": "schemas/leads.schema.json",
       "kind": "collection",
-      "count": 7
+      "count": 9
     },
     {
       "name": "rsei",
@@ -261,7 +261,7 @@
       "media_type": "application/json",
       "schema": "schemas/open-questions.schema.json",
       "kind": "collection",
-      "count": 6
+      "count": 8
     },
     {
       "name": "impact-study",
@@ -285,7 +285,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 103
+      "count": 105
     },
     {
       "name": "corpus-nodes",
@@ -293,7 +293,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 103
+      "count": 105
     },
     {
       "name": "ask-embeddings",
