@@ -2771,8 +2771,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "13f342c04bfbec1ca8406f1c507587ad4738901a05b51bf31e37ea98677fba13",
-      "size_bytes": 28655,
+      "sha256": "dd8d3f284879df1d7b121ee732740c24455a894f1c6d2702407ff928127d2094",
+      "size_bytes": 30237,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -10315,9 +10315,9 @@
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "The Mahoning County GIS public map services (PROPERTIES, ADDRESS NUMBER and ZONING DISTRICTS layers at gisapp.mahoningcountyoh.gov), queried 2026-12-17 for the two addresses in Valor Energy Inc.'s filings: 1911 Logan Ave (the project) and 1775 Logan Ave (its electricity service address). Valor's own SEC filings on the Glorious Star, LLC acquisition (8-Ks of 2026-10-22, 2026-11-09 and 2026-11-20 with exhibits, and the 10-Q for the quarter ended 2026-09-30), fetched from EDGAR 2026-12-17 under data/documents/youngstown/sec/ with a filename-map, are the source for the addresses and are read in the register's §2.",
+    "source": "The Mahoning County GIS public map services (PROPERTIES, ADDRESS NUMBER and ZONING DISTRICTS layers at gisapp.mahoningcountyoh.gov), queried 2026-12-17 for the two addresses in Valor Energy Inc.'s filings: 1911 Logan Ave (the project) and 1775 Logan Ave (its electricity service address). Valor's own SEC filings on the Glorious Star, LLC acquisition (8-Ks of 2026-10-22, 2026-11-09 and 2026-11-20 with exhibits, and the 10-Q for the quarter ended 2026-09-30), fetched from EDGAR 2026-12-17 under data/documents/youngstown/sec/ with a filename-map, are the source for the addresses and are read in the register's §2. The record's environmental_records block (2026-12-18) reads the State Fire Marshal BUSTR facility records for the plant's six underground storage tank facilities, kept as served under data/documents/youngstown/bustr/ with a filename-map, and the RCRAInfo site page for handler OHD004168597, read in a browser.",
     "external_url": null,
-    "license": "Public record (county GIS reference data; SEC filings)",
+    "license": "Public record (county GIS reference data; SEC filings; state and federal environmental registries)",
     "access_tier": "public",
     "site_scope": "site:youngstown",
     "cadence": "on-demand",
@@ -10329,7 +10329,9 @@
       "data-center",
       "parcels",
       "zoning",
-      "sec-filing"
+      "sec-filing",
+      "underground-storage-tanks",
+      "rcra"
     ],
     "storage": [
       {
@@ -10340,8 +10342,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "646bf78d2ed65f36c47c5391bfde43502dfd492781bea3b2290f763afba4d8a3",
-      "size_bytes": 14836,
+      "sha256": "6f392cb605d4f1ff999032faf33ad949b35debecef7b01e15edb8ba4727a9307",
+      "size_bytes": 20308,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -10349,7 +10351,7 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "The Mahoning County GIS public map services (PROPERTIES, ADDRESS NUMBER and ZONING DISTRICTS layers at gisapp.mahoningcountyoh.gov), queried 2026-12-17 for the two addresses in Valor Energy Inc.'s filings: 1911 Logan Ave (the project) and 1775 Logan Ave (its electricity service address). Valor's own SEC filings on the Glorious Star, LLC acquisition (8-Ks of 2026-10-22, 2026-11-09 and 2026-11-20 with exhibits, and the 10-Q for the quarter ended 2026-09-30), fetched from EDGAR 2026-12-17 under data/documents/youngstown/sec/ with a filename-map, are the source for the addresses and are read in the register's §2.",
+      "source": "The Mahoning County GIS public map services (PROPERTIES, ADDRESS NUMBER and ZONING DISTRICTS layers at gisapp.mahoningcountyoh.gov), queried 2026-12-17 for the two addresses in Valor Energy Inc.'s filings: 1911 Logan Ave (the project) and 1775 Logan Ave (its electricity service address). Valor's own SEC filings on the Glorious Star, LLC acquisition (8-Ks of 2026-10-22, 2026-11-09 and 2026-11-20 with exhibits, and the 10-Q for the quarter ended 2026-09-30), fetched from EDGAR 2026-12-17 under data/documents/youngstown/sec/ with a filename-map, are the source for the addresses and are read in the register's §2. The record's environmental_records block (2026-12-18) reads the State Fire Marshal BUSTR facility records for the plant's six underground storage tank facilities, kept as served under data/documents/youngstown/bustr/ with a filename-map, and the RCRAInfo site page for handler OHD004168597, read in a browser.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
