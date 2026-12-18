@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-18T14:12:08.267815+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-18T14:52:53.123532+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **256** catalogued datasets — **222** reviewed.
-- **247** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **257** catalogued datasets — **222** reviewed.
+- **248** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -56,7 +56,7 @@ Snapshot reconciled: **2026-12-18T14:12:08.267815+00:00**. Regenerate with `wate
 | extracted | piketon | 1 | 1 | 0 | 0 |
 | extracted | plans | 1 | 1 | 0 | 0 |
 | extracted | portsmouth | 1 | 1 | 0 | 0 |
-| extracted | recorder | 1 | 1 | 0 | 0 |
+| extracted | recorder | 2 | 2 | 0 | 0 |
 | extracted | regulatory | 2 | 2 | 0 | 0 |
 | extracted | sandusky | 1 | 1 | 0 | 0 |
 | extracted | shalersville | 1 | 1 | 0 | 0 |
@@ -155,7 +155,7 @@ Snapshot reconciled: **2026-12-18T14:12:08.267815+00:00**. Regenerate with `wate
 | wilmington | 65 | 57 | 8 |
 | wpafb | 63 | 53 | 10 |
 | xenia | 62 | 50 | 12 |
-| youngstown | 63 | 52 | 11 |
+| youngstown | 64 | 53 | 11 |
 
 ## Integrity gaps
 

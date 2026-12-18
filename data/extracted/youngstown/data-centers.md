@@ -15,9 +15,10 @@ seeking a data center with no named developer, parcel or instrument. As of 2026-
 holds **Valor Energy Inc.**'s SEC filings on its acquisition of a computing center project at **1911
 Logan Avenue** (§2), shelved under `data/documents/youngstown/sec/`; the county GIS parcel and
 zoning record at its electricity service address, 1775 Logan Avenue (§2a,
-`valor-logan-ave.parcels.yaml`); and the target LLC's Ohio Secretary of State filings (§2b,
+`valor-logan-ave.parcels.yaml`), with the recorded deeds to its three parcels
+(`data/documents/recorder/youngstown/`); and the target LLC's Ohio Secretary of State filings (§2b,
 `data/documents/sos/youngstown/`). Those are corporate disclosures, a state business register and
-county reference data, not a local approval. **No City instrument (ordinance, rezoning, permit, CRA/PILOT, moratorium) has been
+county land records, not a local approval. **No City instrument (ordinance, rezoning, permit, CRA/PILOT, moratorium) has been
 found.** Youngstown still carries no pinned facility.
 
 ## Disambiguation guardrail — run first, always
@@ -95,14 +96,34 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
 
 - **1911 Logan Ave is not a county situs address.** No parcel and no address point carries it
   `[verified]`. What it denotes is `[open]`.
-- **1775 Logan Ave** (the electricity service address) is the situs of three parcels `[verified]`.
-  Parcel 628.00's legal description places it on a replat of the former Parker-Hannifin property
-  `[verified]`; 629.00's, cut off by the field length, reads as the same replat `[inference]`; 293.00's
-  names no replat `[open]`:
+- **1775 Logan Ave** (the electricity service address) is the situs of three parcels `[verified]`:
   - 53-011-0-628.00-0, 9.808 ac, and 53-011-0-293.00-0, 0.59 ac: **Middlefield Industrial Complex
-    Inc**; last sale 2013-10-04, $415,000 on both, read as one conveyance `[inference]`.
+    Inc**; last sale 2013-10-04, $415,000 on both.
   - 53-011-0-629.00-0, 15.946 ac: **Star Manufacturing LLC**; last sale 2016-12-02, $623,200.
   - The county's two 1775 Logan address points fall in parcels 629.00 and 628.00 `[verified]`.
+- **The deeds** (Mahoning County Recorder, pulled 2026-12-18; free "UNOFFICIAL COPY" images, shelved
+  with hashes in `data/documents/recorder/youngstown/filename-map.yaml`, read in
+  `data/extracted/recorder/youngstown/`). Each point is `[verified]` as to the deed:
+  - **201300029057**, recorded 2013-10-04 (OR 6053/2428): a limited warranty deed from
+    **Parker-Hannifin Corporation** to **Middlefield Industrial Complex, Inc.** It conveys ten
+    Youngstown parcels in one instrument, among them Lot 14942 (9.8079 ac, "1775 Logan Avenue") and
+    Lot 14925 (0.59 ac, "1775 Logan"). Those lots are the ones the auditor's legal text gives for 628.00
+    and 293.00. So the two Middlefield parcels were one conveyance. The deed states no price; that
+    $415,000 is the price of all ten parcels is `[inference]` from the conveyance fee.
+  - That deed gives Middlefield's tax mailing address as **1052 Mahoning Avenue, Warren**. Glorious
+    Star's 2025-07-25 amendment gives the same street address for Glorious Sky, LLC (§2b). The match is
+    `[verified]` on each record, twelve years apart. Any relationship between Middlefield and Glorious
+    Sky is `[inference]` from the address alone.
+  - **201600026642**, recorded 2016-12-02 (OR 6206/1350): a limited warranty deed from **Steel
+    Forming, Inc.** to **Star Manufacturing, LLC** (a Delaware LLC) of all of Lot 14943 in the Replat
+    of Parker-Hannifin Plat No. 1. That lot is parcel 629.00, so the replat the auditor's truncated
+    text implied is confirmed. The sale was approved in Steel Forming's parent's Chapter 11 case
+    (In re Constellation Enterprises LLC, Bankr. D. Del. No. 16-11213).
+  - Neither deed names a tenant, Glorious Star or a data center. The Recorder's index has no
+    instrument naming Glorious Star, Glorious Sky or Valor Energy as of 2026-12-18 `[verified]` (a
+    dated negative). Same-day 2013 instruments (a mortgage, a lease from Middlefield to Parker
+    Hannifin, an assignment of lease) and Star Manufacturing's mortgages through 2026-03-30 are index
+    rows only, not pulled `[open]`.
 - **Which parcel holds the leased warehouse, and who the lessor is, is `[open]`.** The record owners
   above are not established counterparties to Glorious Star's land use contract.
 - **Zoning:** both address points lie in a Youngstown City **IG** district, labelled "Industrial
@@ -208,8 +229,8 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
 1. **Valor / 1911 Logan Ave:** Glorious Sky, LLC's **Texas SOS** filings (file 0804283341: the
    certificate of formation, which names its organizer and initial managers or members, and the PIRs
    themselves, from SOSDirect, a paid search) (§2b); any
-   Glorious Star filing after 2025-10-24; the auditor property cards and the Recorder's deeds for parcels 628.00,
-   293.00 and 629.00 (§2a); the land use contract; and any Mahoning County building or City zoning
+   Glorious Star filing after 2025-10-24; the auditor property cards for parcels 628.00, 293.00 and 629.00, and the
+   2013 lease and lease assignment recorded with Middlefield's deed (201300029059, 201300029060) (§2a); the land use contract; and any Mahoning County building or City zoning
    permit, by records request. A permit is what would pin a `SiteFacility`; the SEC filings do not.
 2. **Youngstown City Council legislation search** for "data center" and "moratorium", plus the
    2026-12-02 meeting minutes or video. This is the positive control the sweep lacked.
@@ -241,6 +262,9 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
   (captured from <https://comptroller.texas.gov/>)
 - <https://gisapp.mahoningcountyoh.gov/arcgis/rest/services> `[verified]` (Mahoning County GIS public
   parcel, address and zoning layers; queried 2026-12-17; see `valor-logan-ave.parcels.yaml`)
+- <https://rep5laredo.fidlar.com/OHMahoning/AvaWeb/> `[verified]` as to each deed (Mahoning County
+  Recorder public index and images; deeds 201300029057 and 201600026642, pulled 2026-12-18; see
+  `data/documents/recorder/youngstown/filename-map.yaml`)
 - <https://boe.co.trumbull.oh.gov/pdfs/Election%20Results%2011032026.pdf> `[verified]` (Trumbull
   County BOE, 2026-11-03 general election, official results; read 2026-12-17)
 - <https://www.wfmj.com/news/watchdog-report/watchdog-report-email-records-show-youngstown-leaders-have-sought-major-data-center-for-past-year/article_de1c0d7e-977e-43ed-978f-2b3082ff30be.html>
