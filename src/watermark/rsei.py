@@ -521,11 +521,17 @@ def _rollup(
                 )
             )
         fac.years = years
-        fac.score = round(sum(y.score for y in years), 1)
-        fac.cancer_score = round(sum(y.cancer_score for y in years), 1)
-        fac.noncancer_score = round(sum(y.noncancer_score for y in years), 1)
-        fac.hazard = round(sum(y.hazard for y in years), 1)
-        fac.pounds = round(sum(y.pounds for y in years), 1)
+        # Total the UNROUNDED per-year values, then round once. Summing the already-rounded
+        # `years` entries floors a thinly spread score to 0.0 (each year rounds to 0) even when
+        # its per-chemical `top_chemicals` — aggregated before rounding — are positive, and the
+        # GIS layer then mislabels the facility "no modeled Score".
+        fac_years = sorted(years_by_fac.get(fn, set()))
+        raw = [score_fy.get((fn, yr), [0.0, 0.0, 0.0, 0.0]) for yr in fac_years]
+        fac.score = round(sum(r[0] for r in raw), 1)
+        fac.cancer_score = round(sum(r[1] for r in raw), 1)
+        fac.noncancer_score = round(sum(r[2] for r in raw), 1)
+        fac.hazard = round(sum(r[3] for r in raw), 1)
+        fac.pounds = round(sum(pounds_fy.get((fn, yr), 0.0) for yr in fac_years), 1)
         fac.first_year = years[0].year if years else None
         fac.last_year = years[-1].year if years else None
         fac.pounds_by_media = {

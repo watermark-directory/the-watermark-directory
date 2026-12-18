@@ -33,10 +33,10 @@
       "naics": "332618",
       "sic": null,
       "water_releases": true,
-      "score": 8009505.5,
-      "cancer_score": 7992036.8,
-      "noncancer_score": 25910.0,
-      "hazard": 35631504994003.3,
+      "score": 8009505.4,
+      "cancer_score": 7992036.7,
+      "noncancer_score": 25910.4,
+      "hazard": 35631504994003.5,
       "pounds": 9655397.7,
       "pounds_by_media": {
         "offsite": 9402271.0,
@@ -459,11 +459,11 @@
       "naics": "336413",
       "sic": null,
       "water_releases": true,
-      "score": 6867205.7,
+      "score": 6867205.6,
       "cancer_score": 6859616.8,
-      "noncancer_score": 14282.6,
-      "hazard": 48146129889055.0,
-      "pounds": 11033240.9,
+      "noncancer_score": 14282.4,
+      "hazard": 48146129889055.2,
+      "pounds": 11033241.1,
       "pounds_by_media": {
         "offsite": 10123273.8,
         "potw": 681585.4,
@@ -945,9 +945,9 @@
       "naics": "333241",
       "sic": null,
       "water_releases": true,
-      "score": 2595184.1,
+      "score": 2595184.4,
       "cancer_score": 2594108.5,
-      "noncancer_score": 3683.6,
+      "noncancer_score": 3683.9,
       "hazard": 56325164467666.7,
       "pounds": 8504022.0,
       "pounds_by_media": {
@@ -1288,7 +1288,7 @@
       "sic": null,
       "water_releases": false,
       "score": 1776977.8,
-      "cancer_score": 1774530.8,
+      "cancer_score": 1774530.7,
       "noncancer_score": 8273.4,
       "hazard": 1306174644040.0,
       "pounds": 1108643.5,
@@ -1887,10 +1887,10 @@
       "naics": "335312",
       "sic": null,
       "water_releases": false,
-      "score": 664131.7,
-      "cancer_score": 663775.7,
+      "score": 664131.8,
+      "cancer_score": 663775.6,
       "noncancer_score": 836.2,
-      "hazard": 1730909006975.1,
+      "hazard": 1730909006975.2,
       "pounds": 289845.0,
       "pounds_by_media": {
         "offsite": 265222.0,
@@ -2113,10 +2113,10 @@
       "naics": "334411",
       "sic": null,
       "water_releases": false,
-      "score": 86728.8,
+      "score": 86729.0,
       "cancer_score": 11490.8,
-      "noncancer_score": 86728.8,
-      "hazard": 271142907637.8,
+      "noncancer_score": 86729.0,
+      "hazard": 271142907637.9,
       "pounds": 19845842.9,
       "pounds_by_media": {
         "offsite": 17629323.4,
@@ -2350,7 +2350,7 @@
       "score": 22792.0,
       "cancer_score": 0.0,
       "noncancer_score": 7.4,
-      "hazard": 342172115.9,
+      "hazard": 342172116.0,
       "pounds": 119546.9,
       "pounds_by_media": {
         "potw": 119546.9
@@ -2441,10 +2441,10 @@
       "naics": "325211",
       "sic": null,
       "water_releases": false,
-      "score": 5828.4,
-      "cancer_score": 5606.2,
+      "score": 5828.2,
+      "cancer_score": 5606.1,
       "noncancer_score": 244.3,
-      "hazard": 207948856.5,
+      "hazard": 207948856.7,
       "pounds": 1620111.6,
       "pounds_by_media": {
         "offsite": 1166865.0,
@@ -2681,7 +2681,7 @@
       "score": 1976.9,
       "cancer_score": 0.0,
       "noncancer_score": 1976.9,
-      "hazard": 217227212700.3,
+      "hazard": 217227212700.4,
       "pounds": 922231.3,
       "pounds_by_media": {
         "offsite": 907557.0,
@@ -2813,9 +2813,9 @@
       "naics": "332710",
       "sic": null,
       "water_releases": false,
-      "score": 1895.3,
+      "score": 1895.0,
       "cancer_score": 0.0,
-      "noncancer_score": 1895.3,
+      "noncancer_score": 1895.0,
       "hazard": 813180150.0,
       "pounds": 542120.1,
       "pounds_by_media": {
@@ -3100,7 +3100,7 @@
       "naics": "333992",
       "sic": null,
       "water_releases": false,
-      "score": 1887.0,
+      "score": 1887.2,
       "cancer_score": 0.0,
       "noncancer_score": 1279.2,
       "hazard": 1124386666407.1,
@@ -3398,11 +3398,11 @@
       "naics": "322220",
       "sic": null,
       "water_releases": false,
-      "score": 1764.0,
+      "score": 1764.4,
       "cancer_score": 0.0,
-      "noncancer_score": 1764.0,
-      "hazard": 79708791.2,
-      "pounds": 7823012.7,
+      "noncancer_score": 1764.4,
+      "hazard": 79708791.0,
+      "pounds": 7823012.6,
       "pounds_by_media": {
         "air": 3946673.9,
         "offsite": 3876338.8
@@ -3738,9 +3738,9 @@
       "naics": "331511",
       "sic": null,
       "water_releases": false,
-      "score": 1378.6,
+      "score": 1378.3,
       "cancer_score": 0.0,
-      "noncancer_score": 1378.6,
+      "noncancer_score": 1378.3,
       "hazard": 11696190.0,
       "pounds": 6409.0,
       "pounds_by_media": {
@@ -3898,7 +3898,7 @@
       "score": 373.9,
       "cancer_score": 0.0,
       "noncancer_score": 373.9,
-      "hazard": 5564454.9,
+      "hazard": 5564455.0,
       "pounds": 4878788.0,
       "pounds_by_media": {
         "air": 4382009.0,
@@ -4045,11 +4045,11 @@
       "naics": "325510",
       "sic": null,
       "water_releases": false,
-      "score": 322.1,
+      "score": 322.4,
       "cancer_score": 231.8,
-      "noncancer_score": 126.0,
-      "hazard": 180230656.3,
-      "pounds": 4083413.7,
+      "noncancer_score": 125.9,
+      "hazard": 180230656.5,
+      "pounds": 4083413.6,
       "pounds_by_media": {
         "offsite": 3499502.7,
         "air": 581893.8,
@@ -4415,9 +4415,9 @@
       "naics": "333412",
       "sic": null,
       "water_releases": false,
-      "score": 188.4,
+      "score": 188.3,
       "cancer_score": 145.5,
-      "noncancer_score": 66.4,
+      "noncancer_score": 66.3,
       "hazard": 1933548.1,
       "pounds": 163722.0,
       "pounds_by_media": {
@@ -4604,9 +4604,9 @@
       "naics": "332312",
       "sic": null,
       "water_releases": false,
-      "score": 160.3,
+      "score": 160.2,
       "cancer_score": 0.0,
-      "noncancer_score": 160.3,
+      "noncancer_score": 160.2,
       "hazard": 3101735.0,
       "pounds": 88621.0,
       "pounds_by_media": {
@@ -4762,11 +4762,11 @@
       "naics": "336413",
       "sic": null,
       "water_releases": false,
-      "score": 89.3,
-      "cancer_score": 13.3,
+      "score": 89.4,
+      "cancer_score": 13.2,
       "noncancer_score": 47.3,
       "hazard": 992718333.1,
-      "pounds": 670127.5,
+      "pounds": 670127.6,
       "pounds_by_media": {
         "offsite": 624440.9,
         "air": 45513.5,
@@ -5012,8 +5012,8 @@
       "score": 62.6,
       "cancer_score": 21.1,
       "noncancer_score": 42.2,
-      "hazard": 381110536259.9,
-      "pounds": 4779473.5,
+      "hazard": 381110536260.1,
+      "pounds": 4779473.6,
       "pounds_by_media": {
         "offsite": 4779045.8,
         "air": 227.9,
@@ -5311,7 +5311,7 @@
       "cancer_score": 0.0,
       "noncancer_score": 12.5,
       "hazard": 196588.2,
-      "pounds": 56168.0,
+      "pounds": 56168.1,
       "pounds_by_media": {
         "air": 56168.1
       },
@@ -5474,9 +5474,9 @@
       "naics": "326199",
       "sic": null,
       "water_releases": false,
-      "score": 9.8,
+      "score": 10.0,
       "cancer_score": 0.0,
-      "noncancer_score": 9.8,
+      "noncancer_score": 10.0,
       "hazard": 346914.1,
       "pounds": 139277.3,
       "pounds_by_media": {
@@ -5716,7 +5716,7 @@
       "cancer_score": 0.0,
       "noncancer_score": 8.0,
       "hazard": 272762280.0,
-      "pounds": 22730.1,
+      "pounds": 22730.2,
       "pounds_by_media": {
         "offsite": 22711.7,
         "air": 18.5
@@ -5816,9 +5816,9 @@
       "naics": "332618",
       "sic": null,
       "water_releases": false,
-      "score": 7.7,
+      "score": 7.6,
       "cancer_score": 0.0,
-      "noncancer_score": 7.7,
+      "noncancer_score": 7.6,
       "hazard": 307364.8,
       "pounds": 439093.0,
       "pounds_by_media": {
@@ -6091,9 +6091,9 @@
       "naics": "333612",
       "sic": null,
       "water_releases": false,
-      "score": 3.3,
+      "score": 3.4,
       "cancer_score": 0.0,
-      "noncancer_score": 3.3,
+      "noncancer_score": 3.4,
       "hazard": 88198.6,
       "pounds": 125998.0,
       "pounds_by_media": {
@@ -6193,9 +6193,9 @@
       "naics": "332812",
       "sic": null,
       "water_releases": false,
-      "score": 3.2,
+      "score": 3.3,
       "cancer_score": 0.0,
-      "noncancer_score": 3.2,
+      "noncancer_score": 3.3,
       "hazard": 120698.2,
       "pounds": 172426.0,
       "pounds_by_media": {
@@ -6375,9 +6375,9 @@
       "naics": "322221",
       "sic": null,
       "water_releases": false,
-      "score": 2.4,
+      "score": 2.3,
       "cancer_score": 0.0,
-      "noncancer_score": 2.4,
+      "noncancer_score": 2.3,
       "hazard": 117897.5,
       "pounds": 168425.0,
       "pounds_by_media": {
@@ -6513,7 +6513,7 @@
       "score": 0.7,
       "cancer_score": 0.0,
       "noncancer_score": 0.7,
-      "hazard": 3558190.4,
+      "hazard": 3558190.2,
       "pounds": 303564.1,
       "pounds_by_media": {
         "potw": 299435.3,
@@ -6664,6 +6664,71 @@
           "toxicity_category": "Non-carcinogen",
           "score": 0.0,
           "pounds": 394.0
+        }
+      ],
+      "top_water_chemicals": []
+    },
+    {
+      "facility_id": "45373FRNDL1903W",
+      "facility_number": "55066",
+      "name": "FRIENDLY ICE CREAM CORP",
+      "parent_name": "TENNESSEE RESTAURANT CORP",
+      "federal_facility": false,
+      "latitude": 40.05656,
+      "longitude": -84.2422,
+      "street": "1903 W MAIN ST",
+      "city": "TROY",
+      "state": "OH",
+      "fips": "39109",
+      "npdes_permit": null,
+      "naics": "311520",
+      "sic": null,
+      "water_releases": false,
+      "score": 0.3,
+      "cancer_score": 0.0,
+      "noncancer_score": 0.3,
+      "hazard": 7000.0,
+      "pounds": 1500.0,
+      "pounds_by_media": {
+        "air": 500.0,
+        "potw": 500.0,
+        "offsite": 500.0
+      },
+      "first_year": 1988,
+      "last_year": 1990,
+      "years": [
+        {
+          "year": 1988,
+          "score": 0.1,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.1,
+          "hazard": 1750.0,
+          "pounds": 500.0
+        },
+        {
+          "year": 1989,
+          "score": 0.0,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.0,
+          "hazard": 1750.0,
+          "pounds": 250.0
+        },
+        {
+          "year": 1990,
+          "score": 0.1,
+          "cancer_score": 0.0,
+          "noncancer_score": 0.1,
+          "hazard": 3500.0,
+          "pounds": 750.0
+        }
+      ],
+      "top_chemicals": [
+        {
+          "chemical": "Ammonia (includes anhydrous ammonia and aqueous ammonia from water dissociable ammonium salts and other sources; 10 percent of total aqueous ammonia is reportable under this listing)",
+          "cas": "7664-41-7",
+          "toxicity_category": "Non-carcinogen",
+          "score": 0.3,
+          "pounds": 1500.0
         }
       ],
       "top_water_chemicals": []
@@ -6838,71 +6903,6 @@
           "toxicity_category": null,
           "score": 0.0,
           "pounds": 23267.0
-        }
-      ],
-      "top_water_chemicals": []
-    },
-    {
-      "facility_id": "45373FRNDL1903W",
-      "facility_number": "55066",
-      "name": "FRIENDLY ICE CREAM CORP",
-      "parent_name": "TENNESSEE RESTAURANT CORP",
-      "federal_facility": false,
-      "latitude": 40.05656,
-      "longitude": -84.2422,
-      "street": "1903 W MAIN ST",
-      "city": "TROY",
-      "state": "OH",
-      "fips": "39109",
-      "npdes_permit": null,
-      "naics": "311520",
-      "sic": null,
-      "water_releases": false,
-      "score": 0.2,
-      "cancer_score": 0.0,
-      "noncancer_score": 0.2,
-      "hazard": 7000.0,
-      "pounds": 1500.0,
-      "pounds_by_media": {
-        "air": 500.0,
-        "potw": 500.0,
-        "offsite": 500.0
-      },
-      "first_year": 1988,
-      "last_year": 1990,
-      "years": [
-        {
-          "year": 1988,
-          "score": 0.1,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.1,
-          "hazard": 1750.0,
-          "pounds": 500.0
-        },
-        {
-          "year": 1989,
-          "score": 0.0,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.0,
-          "hazard": 1750.0,
-          "pounds": 250.0
-        },
-        {
-          "year": 1990,
-          "score": 0.1,
-          "cancer_score": 0.0,
-          "noncancer_score": 0.1,
-          "hazard": 3500.0,
-          "pounds": 750.0
-        }
-      ],
-      "top_chemicals": [
-        {
-          "chemical": "Ammonia (includes anhydrous ammonia and aqueous ammonia from water dissociable ammonium salts and other sources; 10 percent of total aqueous ammonia is reportable under this listing)",
-          "cas": "7664-41-7",
-          "toxicity_category": "Non-carcinogen",
-          "score": 0.3,
-          "pounds": 1500.0
         }
       ],
       "top_water_chemicals": []

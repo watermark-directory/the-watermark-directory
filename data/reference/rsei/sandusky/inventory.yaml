@@ -4,7 +4,7 @@ meta:
   version: v2312
   county_fips: '39043'
   facility_count: 33
-  scored_facility_count: 29
+  scored_facility_count: 30
   join: elements -> release -> submission -> facility (+ chemical, media)
   caveats:
   - Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements`
@@ -30,10 +30,10 @@ facilities:
   fips: '39043'
   naics: '331529'
   water_releases: true
-  score: 9721677.7
-  cancer_score: 9718412.9
-  noncancer_score: 30527.2
-  hazard: 25086187664280.7
+  score: 9721677.8
+  cancer_score: 9718413.0
+  noncancer_score: 30527.1
+  hazard: 25086187664280.8
   pounds: 5535170.0
   pounds_by_media:
     offsite: 4856635.0
@@ -340,7 +340,7 @@ facilities:
   naics: '331511'
   water_releases: false
   score: 4273180.4
-  cancer_score: 4243541.6
+  cancer_score: 4243541.5
   noncancer_score: 33092.9
   hazard: 52211651409.3
   pounds: 766303.0
@@ -680,11 +680,11 @@ facilities:
   fips: '39043'
   naics: '324122'
   water_releases: false
-  score: 1029473.8
-  cancer_score: 1029468.5
-  noncancer_score: 313174.7
+  score: 1029473.7
+  cancer_score: 1029468.4
+  noncancer_score: 313174.5
   hazard: 26277538003.0
-  pounds: 45407.1
+  pounds: 45407.2
   pounds_by_media:
     air: 40233.2
     offsite: 5174.0
@@ -869,11 +869,11 @@ facilities:
   fips: '39043'
   naics: '325211'
   water_releases: true
-  score: 923636.2
-  cancer_score: 921673.4
-  noncancer_score: 3042.0
-  hazard: 1379806227420.0
-  pounds: 20784134.9
+  score: 923636.1
+  cancer_score: 921673.3
+  noncancer_score: 3041.9
+  hazard: 1379806227419.7
+  pounds: 20784134.8
   pounds_by_media:
     offsite: 19501933.7
     air: 1076123.1
@@ -1262,9 +1262,9 @@ facilities:
   fips: '39043'
   naics: '332991'
   water_releases: true
-  score: 694306.5
-  cancer_score: 693606.6
-  noncancer_score: 1527.3
+  score: 694306.3
+  cancer_score: 693606.4
+  noncancer_score: 1527.2
   hazard: 1247837797041.0
   pounds: 659374.4
   pounds_by_media:
@@ -1514,9 +1514,9 @@ facilities:
   fips: '39043'
   naics: '325510'
   water_releases: false
-  score: 316791.3
+  score: 316791.2
   cancer_score: 247037.5
-  noncancer_score: 69954.9
+  noncancer_score: 69954.8
   hazard: 14052968965.6
   pounds: 428718.8
   pounds_by_media:
@@ -1838,10 +1838,10 @@ facilities:
   naics: '333613'
   water_releases: false
   score: 34102.4
-  cancer_score: 34094.9
-  noncancer_score: 52.9
+  cancer_score: 34095.0
+  noncancer_score: 53.0
   hazard: 9637701945546.9
-  pounds: 2330850.5
+  pounds: 2330850.4
   pounds_by_media:
     offsite: 2330560.0
     air: 290.4
@@ -2085,10 +2085,10 @@ facilities:
   fips: '39043'
   naics: '336360'
   water_releases: false
-  score: 5629.7
+  score: 5629.6
   cancer_score: 2482.0
-  noncancer_score: 3283.1
-  hazard: 5032686612.9
+  noncancer_score: 3283.0
+  hazard: 5032686612.7
   pounds: 3558761.0
   pounds_by_media:
     air: 1978026.0
@@ -2331,11 +2331,11 @@ facilities:
   fips: '39043'
   naics: '325510'
   water_releases: false
-  score: 5349.4
+  score: 5349.5
   cancer_score: 5213.5
   noncancer_score: 142.5
   hazard: 54455378453.9
-  pounds: 5165233.0
+  pounds: 5165233.1
   pounds_by_media:
     offsite: 4203214.0
     air: 962019.1
@@ -2585,9 +2585,9 @@ facilities:
   fips: '39043'
   naics: '326291'
   water_releases: true
-  score: 2590.9
-  cancer_score: 2352.6
-  noncancer_score: 458.6
+  score: 2591.1
+  cancer_score: 2352.5
+  noncancer_score: 458.7
   hazard: 255673815.1
   pounds: 2890426.7
   pounds_by_media:
@@ -2787,9 +2787,9 @@ facilities:
   fips: '39043'
   naics: '336390'
   water_releases: true
-  score: 2261.2
+  score: 2261.0
   cancer_score: 0.0
-  noncancer_score: 2225.3
+  noncancer_score: 2225.2
   hazard: 85826948950.4
   pounds: 1060420.0
   pounds_by_media:
@@ -3204,9 +3204,9 @@ facilities:
   fips: '39043'
   naics: '332710'
   water_releases: true
-  score: 1533.8
+  score: 1533.7
   cancer_score: 349.0
-  noncancer_score: 1418.2
+  noncancer_score: 1418.3
   hazard: 33765011000.0
   pounds: 8182737.0
   pounds_by_media:
@@ -3459,9 +3459,9 @@ facilities:
   fips: '39043'
   naics: '332999'
   water_releases: false
-  score: 1419.4
+  score: 1419.3
   cancer_score: 668.9
-  noncancer_score: 718.0
+  noncancer_score: 717.7
   hazard: 36541250.0
   pounds: 637000.0
   pounds_by_media:
@@ -3541,11 +3541,11 @@ facilities:
   fips: '39043'
   naics: '331529'
   water_releases: false
-  score: 1285.2
-  cancer_score: 444.1
+  score: 1285.1
+  cancer_score: 444.2
   noncancer_score: 859.5
-  hazard: 128701684.7
-  pounds: 106106.8
+  hazard: 128701684.6
+  pounds: 106106.7
   pounds_by_media:
     offsite: 54450.0
     air: 51197.0
@@ -3761,9 +3761,9 @@ facilities:
   fips: '39043'
   naics: '324122'
   water_releases: false
-  score: 1114.7
-  cancer_score: 1088.3
-  noncancer_score: 60.9
+  score: 1114.6
+  cancer_score: 1088.4
+  noncancer_score: 61.0
   hazard: 296779847857.6
   pounds: 90352.9
   pounds_by_media:
@@ -4010,7 +4010,7 @@ facilities:
   cancer_score: 0.0
   noncancer_score: 302.3
   hazard: 450261385.0
-  pounds: 19946.0
+  pounds: 19946.1
   pounds_by_media:
     offsite: 19446.1
     air: 250.0
@@ -4195,10 +4195,10 @@ facilities:
   fips: '39043'
   naics: '325510'
   water_releases: false
-  score: 17.5
-  cancer_score: 11.4
+  score: 17.6
+  cancer_score: 11.7
   noncancer_score: 4.4
-  hazard: 96644546312.6
+  hazard: 96644546312.5
   pounds: 3012134.8
   pounds_by_media:
     offsite: 3002565.4
@@ -4323,11 +4323,11 @@ facilities:
   fips: '39043'
   naics: '326299'
   water_releases: false
-  score: 10.4
+  score: 10.3
   cancer_score: 0.0
-  noncancer_score: 10.4
+  noncancer_score: 10.3
   hazard: 42023000.0
-  pounds: 56372.0
+  pounds: 56371.9
   pounds_by_media:
     offsite: 55610.8
     air: 761.1
@@ -4393,7 +4393,7 @@ facilities:
   cancer_score: 0.0
   noncancer_score: 3.1
   hazard: 5376792.0
-  pounds: 15504.4
+  pounds: 15504.3
   pounds_by_media:
     air: 14408.9
     offsite: 1095.0
@@ -4739,61 +4739,6 @@ facilities:
     score: 0.0
     pounds: 750.0
   top_water_chemicals: []
-- facility_id: 44870NSLWS6100C
-  facility_number: '5973'
-  name: NASA LEWIS RESEARCH CENTER PLUM BROOK STATION
-  parent_name: NATIONAL AERONAUTICS & SPACE ADMINISTRATION
-  federal_facility: true
-  latitude: 41.378565
-  longitude: -82.661126
-  street: 6100 COLUMBUS AVE
-  city: SANDUSKY
-  state: OH
-  fips: '39043'
-  naics: '927110'
-  water_releases: false
-  score: 0.1
-  cancer_score: 0.0
-  noncancer_score: 0.1
-  hazard: 81553.5
-  pounds: 30879.0
-  pounds_by_media:
-    offsite: 21270.0
-    air: 9600.0
-    land: 9.0
-  first_year: 1990
-  last_year: 1992
-  years:
-  - year: 1990
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 68662.0
-    pounds: 12460.0
-  - year: 1991
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 3859.0
-    pounds: 5514.0
-  - year: 1992
-    score: 0.1
-    cancer_score: 0.0
-    noncancer_score: 0.1
-    hazard: 9032.5
-    pounds: 12905.0
-  top_chemicals:
-  - chemical: 1,1,1-Trichloroethane
-    cas: 71-55-6
-    toxicity_category: Non-carcinogen
-    score: 0.1
-    pounds: 23479.0
-  - chemical: Ethylene glycol
-    cas: 107-21-1
-    toxicity_category: Non-carcinogen
-    score: 0.0
-    pounds: 7400.0
-  top_water_chemicals: []
 - facility_id: 4484WJHNSM49LCK
   facility_number: '16719'
   name: JOHNS MANVILLE
@@ -4807,9 +4752,9 @@ facilities:
   fips: '39043'
   naics: '326299'
   water_releases: true
-  score: 0.0
+  score: 0.3
   cancer_score: 0.0
-  noncancer_score: 0.0
+  noncancer_score: 0.3
   hazard: 10286324.7
   pounds: 103336.4
   pounds_by_media:
@@ -4896,6 +4841,61 @@ facilities:
     cas: N982
     water_pounds: 128.1
     reporting_years: 7
+- facility_id: 44870NSLWS6100C
+  facility_number: '5973'
+  name: NASA LEWIS RESEARCH CENTER PLUM BROOK STATION
+  parent_name: NATIONAL AERONAUTICS & SPACE ADMINISTRATION
+  federal_facility: true
+  latitude: 41.378565
+  longitude: -82.661126
+  street: 6100 COLUMBUS AVE
+  city: SANDUSKY
+  state: OH
+  fips: '39043'
+  naics: '927110'
+  water_releases: false
+  score: 0.1
+  cancer_score: 0.0
+  noncancer_score: 0.1
+  hazard: 81553.5
+  pounds: 30879.0
+  pounds_by_media:
+    offsite: 21270.0
+    air: 9600.0
+    land: 9.0
+  first_year: 1990
+  last_year: 1992
+  years:
+  - year: 1990
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 68662.0
+    pounds: 12460.0
+  - year: 1991
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 3859.0
+    pounds: 5514.0
+  - year: 1992
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 9032.5
+    pounds: 12905.0
+  top_chemicals:
+  - chemical: 1,1,1-Trichloroethane
+    cas: 71-55-6
+    toxicity_category: Non-carcinogen
+    score: 0.1
+    pounds: 23479.0
+  - chemical: Ethylene glycol
+    cas: 107-21-1
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 7400.0
+  top_water_chemicals: []
 - facility_id: 44816BRMNG12609
   facility_number: '35361'
   name: BIRMINGHAM METAL PRODUCTS INC

@@ -4,7 +4,7 @@ meta:
   version: v2312
   county_fips: '18003'
   facility_count: 140
-  scored_facility_count: 105
+  scored_facility_count: 106
   join: elements -> release -> submission -> facility (+ chemical, media)
   caveats:
   - Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements`
@@ -33,7 +33,7 @@ facilities:
   score: 10250595.6
   cancer_score: 10231410.6
   noncancer_score: 296669.6
-  hazard: 58202088805204.8
+  hazard: 58202088805205.1
   pounds: 24331786.2
   pounds_by_media:
     offsite: 22838535.2
@@ -313,9 +313,9 @@ facilities:
   water_releases: false
   score: 3983694.7
   cancer_score: 3960058.0
-  noncancer_score: 42406.6
-  hazard: 299360314615789.3
-  pounds: 41126485.5
+  noncancer_score: 42406.4
+  hazard: 299360314615789.4
+  pounds: 41126485.3
   pounds_by_media:
     offsite: 40883823.2
     air: 241091.5
@@ -506,7 +506,7 @@ facilities:
   water_releases: false
   score: 2636260.5
   cancer_score: 2634624.7
-  noncancer_score: 4139.4
+  noncancer_score: 4139.3
   hazard: 6198661113230.0
   pounds: 14240565.0
   pounds_by_media:
@@ -625,8 +625,8 @@ facilities:
   fips: '18003'
   naics: '333514'
   water_releases: false
-  score: 1720564.1
-  cancer_score: 1720278.7
+  score: 1720564.0
+  cancer_score: 1720278.6
   noncancer_score: 4081.3
   hazard: 146308452500.0
   pounds: 20972.0
@@ -742,9 +742,9 @@ facilities:
   fips: '18003'
   naics: '333319'
   water_releases: false
-  score: 1524881.5
-  cancer_score: 1524881.5
-  noncancer_score: 182986.0
+  score: 1524881.7
+  cancer_score: 1524881.7
+  noncancer_score: 182985.9
   hazard: 2122099052000.0
   pounds: 4869419.0
   pounds_by_media:
@@ -1321,9 +1321,9 @@ facilities:
   naics: '336110'
   water_releases: false
   score: 605232.7
-  cancer_score: 581191.8
-  noncancer_score: 25880.1
-  hazard: 251384614557.2
+  cancer_score: 581191.6
+  noncancer_score: 25879.9
+  hazard: 251384614557.3
   pounds: 69065895.7
   pounds_by_media:
     air: 40339652.9
@@ -1601,7 +1601,7 @@ facilities:
   water_releases: false
   score: 522744.5
   cancer_score: 522598.0
-  noncancer_score: 62858.1
+  noncancer_score: 62858.3
   hazard: 3178329343.1
   pounds: 1288245.0
   pounds_by_media:
@@ -1759,7 +1759,7 @@ facilities:
   fips: '18003'
   naics: '332919'
   water_releases: false
-  score: 519570.1
+  score: 519570.2
   cancer_score: 519558.9
   noncancer_score: 1337.4
   hazard: 6052821500.0
@@ -1848,9 +1848,9 @@ facilities:
   fips: '18003'
   naics: '335910'
   water_releases: false
-  score: 502113.8
-  cancer_score: 501899.2
-  noncancer_score: 1873.0
+  score: 502113.5
+  cancer_score: 501899.1
+  noncancer_score: 1872.7
   hazard: 339148493896.1
   pounds: 13924739.3
   pounds_by_media:
@@ -2059,9 +2059,9 @@ facilities:
   fips: '18003'
   naics: '331524'
   water_releases: false
-  score: 158568.0
-  cancer_score: 61225.5
-  noncancer_score: 99910.0
+  score: 158567.8
+  cancer_score: 61225.6
+  noncancer_score: 99909.8
   hazard: 45570589028.0
   pounds: 4793322.6
   pounds_by_media:
@@ -2251,10 +2251,10 @@ facilities:
   fips: '18003'
   naics: '333415'
   water_releases: false
-  score: 155292.9
-  cancer_score: 148661.4
+  score: 155292.8
+  cancer_score: 148661.5
   noncancer_score: 7055.5
-  hazard: 1065031154944.0
+  hazard: 1065031154944.1
   pounds: 32156144.0
   pounds_by_media:
     offsite: 32081260.0
@@ -2479,9 +2479,9 @@ facilities:
   fips: '18003'
   naics: '331524'
   water_releases: false
-  score: 145164.0
-  cancer_score: 91477.6
-  noncancer_score: 57522.9
+  score: 145164.2
+  cancer_score: 91477.5
+  noncancer_score: 57522.8
   hazard: 61670649614.0
   pounds: 5587429.0
   pounds_by_media:
@@ -2767,9 +2767,9 @@ facilities:
   naics: '325510'
   water_releases: false
   score: 89531.0
-  cancer_score: 87526.0
-  noncancer_score: 2344.6
-  hazard: 134269576550.8
+  cancer_score: 87525.9
+  noncancer_score: 2344.5
+  hazard: 134269576550.9
   pounds: 2017552.0
   pounds_by_media:
     offsite: 1696358.0
@@ -2922,7 +2922,7 @@ facilities:
   water_releases: false
   score: 85510.6
   cancer_score: 85510.6
-  noncancer_score: 10261.2
+  noncancer_score: 10261.3
   hazard: 1665480000.0
   pounds: 111032.0
   pounds_by_media:
@@ -2981,10 +2981,10 @@ facilities:
   fips: '18003'
   naics: '325510'
   water_releases: true
-  score: 55595.8
-  cancer_score: 24229.3
-  noncancer_score: 30861.4
-  hazard: 201606288396.7
+  score: 55595.5
+  cancer_score: 24229.4
+  noncancer_score: 30861.3
+  hazard: 201606288396.8
   pounds: 146264661.1
   pounds_by_media:
     offsite: 143163162.5
@@ -3296,9 +3296,9 @@ facilities:
   fips: '18003'
   naics: '326211'
   water_releases: true
-  score: 40757.2
-  cancer_score: 38496.2
-  noncancer_score: 4210.8
+  score: 40757.0
+  cancer_score: 38496.3
+  noncancer_score: 4210.5
   hazard: 667768060081.4
   pounds: 2075857.7
   pounds_by_media:
@@ -3571,10 +3571,10 @@ facilities:
   fips: '18003'
   naics: '311511'
   water_releases: false
-  score: 33460.9
+  score: 33461.0
   cancer_score: 0.0
-  noncancer_score: 33457.5
-  hazard: 669162156.3
+  noncancer_score: 33457.3
+  hazard: 669162156.2
   pounds: 1588936.1
   pounds_by_media:
     potw: 799266.8
@@ -3738,11 +3738,11 @@ facilities:
   fips: '18003'
   naics: '326150'
   water_releases: false
-  score: 31561.9
-  cancer_score: 19072.1
-  noncancer_score: 28237.4
+  score: 31561.7
+  cancer_score: 19071.9
+  noncancer_score: 28237.3
   hazard: 5400589892.0
-  pounds: 1364152.9
+  pounds: 1364152.8
   pounds_by_media:
     air: 1083953.8
     offsite: 280199.0
@@ -4046,9 +4046,9 @@ facilities:
   fips: '18003'
   naics: '332999'
   water_releases: false
-  score: 29083.7
+  score: 29083.5
   cancer_score: 0.0
-  noncancer_score: 29083.7
+  noncancer_score: 29083.5
   hazard: 5051005371187.1
   pounds: 2156614.4
   pounds_by_media:
@@ -4278,11 +4278,11 @@ facilities:
   fips: '18003'
   naics: '331420'
   water_releases: true
-  score: 21488.5
-  cancer_score: 18889.3
-  noncancer_score: 4128.8
-  hazard: 195888402678.8
-  pounds: 134745419.2
+  score: 21488.3
+  cancer_score: 18889.1
+  noncancer_score: 4128.7
+  hazard: 195888402678.6
+  pounds: 134745419.0
   pounds_by_media:
     offsite: 132714182.0
     air: 2028076.4
@@ -4570,7 +4570,7 @@ facilities:
   water_releases: true
   score: 18973.0
   cancer_score: 13514.5
-  noncancer_score: 4940.4
+  noncancer_score: 4940.1
   hazard: 1328602763632.0
   pounds: 45048244.2
   pounds_by_media:
@@ -4867,10 +4867,10 @@ facilities:
   fips: '18003'
   naics: '335929'
   water_releases: true
-  score: 12496.7
+  score: 12496.6
   cancer_score: 9775.6
-  noncancer_score: 2670.9
-  hazard: 84869554121.8
+  noncancer_score: 2671.0
+  hazard: 84869554121.7
   pounds: 58894886.9
   pounds_by_media:
     offsite: 57714478.0
@@ -5152,11 +5152,11 @@ facilities:
   fips: '18003'
   naics: '331314'
   water_releases: true
-  score: 11467.9
-  cancer_score: 4492.5
-  noncancer_score: 6631.4
-  hazard: 1796230494892.5
-  pounds: 33724129.8
+  score: 11467.8
+  cancer_score: 4492.6
+  noncancer_score: 6631.3
+  hazard: 1796230494892.7
+  pounds: 33724129.7
   pounds_by_media:
     offsite: 33354544.1
     air: 369353.0
@@ -5398,9 +5398,9 @@ facilities:
   fips: '18003'
   naics: '323110'
   water_releases: false
-  score: 9254.8
+  score: 9254.9
   cancer_score: 4915.8
-  noncancer_score: 4339.0
+  noncancer_score: 4339.1
   hazard: 102120793.5
   pounds: 1807163.0
   pounds_by_media:
@@ -5515,7 +5515,7 @@ facilities:
   fips: '18003'
   naics: '332321'
   water_releases: false
-  score: 8045.1
+  score: 8045.0
   cancer_score: 26.2
   noncancer_score: 8023.1
   hazard: 6045739634.4
@@ -5597,10 +5597,10 @@ facilities:
   fips: '18003'
   naics: '331420'
   water_releases: true
-  score: 6889.9
-  cancer_score: 4467.0
-  noncancer_score: 2463.9
-  hazard: 1552641425245.1
+  score: 6890.1
+  cancer_score: 4466.9
+  noncancer_score: 2464.0
+  hazard: 1552641425245.3
   pounds: 31502922.6
   pounds_by_media:
     offsite: 31478530.0
@@ -5774,11 +5774,11 @@ facilities:
   fips: '18003'
   naics: '336350'
   water_releases: true
-  score: 5983.8
-  cancer_score: 4438.6
+  score: 5983.6
+  cancer_score: 4438.8
   noncancer_score: 1586.3
-  hazard: 8140226621646.0
-  pounds: 8273529.0
+  hazard: 8140226621646.1
+  pounds: 8273528.9
   pounds_by_media:
     offsite: 7548664.0
     air: 581714.6
@@ -6158,9 +6158,9 @@ facilities:
   water_releases: false
   score: 4513.2
   cancer_score: 1153.4
-  noncancer_score: 3542.1
-  hazard: 1613014466.3
-  pounds: 7184751.4
+  noncancer_score: 3541.9
+  hazard: 1613014466.4
+  pounds: 7184751.5
   pounds_by_media:
     air: 3556661.7
     offsite: 3537889.7
@@ -6410,9 +6410,9 @@ facilities:
   fips: '18003'
   naics: '332812'
   water_releases: false
-  score: 3712.6
+  score: 3712.7
   cancer_score: 0.0
-  noncancer_score: 3704.1
+  noncancer_score: 3704.2
   hazard: 68810941.2
   pounds: 384308.5
   pounds_by_media:
@@ -6561,9 +6561,9 @@ facilities:
   fips: '18003'
   naics: '332813'
   water_releases: false
-  score: 3298.1
+  score: 3298.2
   cancer_score: 0.0
-  noncancer_score: 3298.1
+  noncancer_score: 3298.2
   hazard: 33862520.2
   pounds: 10685.0
   pounds_by_media:
@@ -6790,11 +6790,11 @@ facilities:
   fips: '18003'
   naics: '332813'
   water_releases: true
-  score: 3154.0
-  cancer_score: 18.0
-  noncancer_score: 3153.9
-  hazard: 1018518778.2
-  pounds: 884005.9
+  score: 3154.1
+  cancer_score: 18.2
+  noncancer_score: 3154.0
+  hazard: 1018518778.3
+  pounds: 884006.0
   pounds_by_media:
     offsite: 673002.8
     potw: 206760.5
@@ -7049,9 +7049,9 @@ facilities:
   fips: '18003'
   naics: '326130'
   water_releases: false
-  score: 1986.5
+  score: 1986.6
   cancer_score: 0.0
-  noncancer_score: 1986.5
+  noncancer_score: 1986.6
   hazard: 45283343.1
   pounds: 257078.9
   pounds_by_media:
@@ -7170,7 +7170,7 @@ facilities:
   score: 1882.0
   cancer_score: 0.0
   noncancer_score: 1882.0
-  hazard: 6207487879.2
+  hazard: 6207487879.1
   pounds: 545126.1
   pounds_by_media:
     offsite: 542750.1
@@ -7316,9 +7316,9 @@ facilities:
   fips: '18003'
   naics: '326199'
   water_releases: false
-  score: 1530.1
+  score: 1529.9
   cancer_score: 1474.1
-  noncancer_score: 293.5
+  noncancer_score: 293.3
   hazard: 11216921.0
   pounds: 441406.0
   pounds_by_media:
@@ -7637,8 +7637,8 @@ facilities:
   naics: '325510'
   water_releases: false
   score: 1131.0
-  cancer_score: 894.7
-  noncancer_score: 380.5
+  cancer_score: 894.8
+  noncancer_score: 380.4
   hazard: 21198600.0
   pounds: 422676.0
   pounds_by_media:
@@ -8073,9 +8073,9 @@ facilities:
   fips: '18003'
   naics: '311520'
   water_releases: false
-  score: 538.7
+  score: 538.8
   cancer_score: 0.0
-  noncancer_score: 538.7
+  noncancer_score: 538.8
   hazard: 31433168.0
   pounds: 119828.4
   pounds_by_media:
@@ -8206,9 +8206,9 @@ facilities:
   fips: '18003'
   naics: '311119'
   water_releases: false
-  score: 522.2
+  score: 522.3
   cancer_score: 0.0
-  noncancer_score: 522.2
+  noncancer_score: 522.3
   hazard: 7809000.0
   pounds: 2945.0
   pounds_by_media:
@@ -8377,7 +8377,7 @@ facilities:
   cancer_score: 5.6
   noncancer_score: 462.6
   hazard: 630066030.0
-  pounds: 27397.3
+  pounds: 27397.4
   pounds_by_media:
     offsite: 27206.9
     air: 175.6
@@ -8500,9 +8500,9 @@ facilities:
   fips: '18003'
   naics: '562112'
   water_releases: false
-  score: 337.8
+  score: 337.9
   cancer_score: 337.8
-  noncancer_score: 277.2
+  noncancer_score: 277.3
   hazard: 25332437113.8
   pounds: 3992072.2
   pounds_by_media:
@@ -8743,9 +8743,9 @@ facilities:
   fips: '18003'
   naics: '339991'
   water_releases: false
-  score: 211.1
+  score: 211.0
   cancer_score: 0.0
-  noncancer_score: 211.1
+  noncancer_score: 211.0
   hazard: 102606440082.6
   pounds: 407654.0
   pounds_by_media:
@@ -8861,7 +8861,7 @@ facilities:
   fips: '18003'
   naics: '337127'
   water_releases: false
-  score: 206.5
+  score: 206.4
   cancer_score: 0.0
   noncancer_score: 199.3
   hazard: 9172129.2
@@ -9120,11 +9120,11 @@ facilities:
   fips: '18003'
   naics: '331491'
   water_releases: false
-  score: 197.6
-  cancer_score: 21.2
-  noncancer_score: 175.8
+  score: 197.5
+  cancer_score: 21.6
+  noncancer_score: 176.0
   hazard: 93448109133.0
-  pounds: 1111749.8
+  pounds: 1111750.1
   pounds_by_media:
     offsite: 1095858.1
     air: 15472.0
@@ -9293,11 +9293,11 @@ facilities:
   fips: '18003'
   naics: '333415'
   water_releases: false
-  score: 188.6
+  score: 188.4
   cancer_score: 0.0
-  noncancer_score: 188.6
+  noncancer_score: 188.4
   hazard: 2904441.1
-  pounds: 834653.3
+  pounds: 834653.1
   pounds_by_media:
     air: 811571.1
     offsite: 23082.0
@@ -9518,9 +9518,9 @@ facilities:
   fips: '18003'
   naics: '333415'
   water_releases: false
-  score: 176.4
+  score: 176.3
   cancer_score: 0.0
-  noncancer_score: 174.3
+  noncancer_score: 174.4
   hazard: 134498721.0
   pounds: 89665.8
   pounds_by_media:
@@ -9629,8 +9629,8 @@ facilities:
   naics: '326199'
   water_releases: false
   score: 99.7
-  cancer_score: 39.6
-  noncancer_score: 66.4
+  cancer_score: 39.5
+  noncancer_score: 66.5
   hazard: 1785758.0
   pounds: 538269.0
   pounds_by_media:
@@ -9881,9 +9881,9 @@ facilities:
   fips: '18003'
   naics: '339991'
   water_releases: false
-  score: 93.0
+  score: 93.1
   cancer_score: 0.0
-  noncancer_score: 93.0
+  noncancer_score: 93.1
   hazard: 280301876190.2
   pounds: 607060.1
   pounds_by_media:
@@ -10032,7 +10032,7 @@ facilities:
   naics: '322222'
   water_releases: false
   score: 89.9
-  cancer_score: 22.9
+  cancer_score: 22.8
   noncancer_score: 67.2
   hazard: 25263321.3
   pounds: 395057.0
@@ -10171,10 +10171,10 @@ facilities:
   fips: '18003'
   naics: '337110'
   water_releases: false
-  score: 71.8
+  score: 71.5
   cancer_score: 0.0
-  noncancer_score: 71.8
-  hazard: 7285486.8
+  noncancer_score: 71.5
+  hazard: 7285486.7
   pounds: 583794.6
   pounds_by_media:
     air: 403821.0
@@ -10404,9 +10404,9 @@ facilities:
   fips: '18003'
   naics: '334220'
   water_releases: false
-  score: 66.3
+  score: 66.2
   cancer_score: 26.2
-  noncancer_score: 66.3
+  noncancer_score: 66.2
   hazard: 1489320.0
   pounds: 139191.0
   pounds_by_media:
@@ -10502,7 +10502,7 @@ facilities:
   water_releases: false
   score: 62.4
   cancer_score: 6.3
-  noncancer_score: 57.1
+  noncancer_score: 57.0
   hazard: 3217665.3
   pounds: 85155.0
   pounds_by_media:
@@ -10632,7 +10632,7 @@ facilities:
   fips: '18003'
   naics: '331491'
   water_releases: false
-  score: 60.9
+  score: 60.8
   cancer_score: 1.0
   noncancer_score: 59.8
   hazard: 166805286.0
@@ -10821,9 +10821,9 @@ facilities:
   fips: '18003'
   naics: '339114'
   water_releases: false
-  score: 55.6
+  score: 55.7
   cancer_score: 0.0
-  noncancer_score: 55.6
+  noncancer_score: 55.7
   hazard: 99980080.0
   pounds: 4347.0
   pounds_by_media:
@@ -11075,7 +11075,7 @@ facilities:
   cancer_score: 12.1
   noncancer_score: 45.7
   hazard: 578383356.1
-  pounds: 499782.1
+  pounds: 499782.0
   pounds_by_media:
     air: 346200.6
     offsite: 153548.2
@@ -11254,7 +11254,7 @@ facilities:
   cancer_score: 7.0
   noncancer_score: 41.4
   hazard: 239141770.0
-  pounds: 10401.4
+  pounds: 10401.5
   pounds_by_media:
     offsite: 10360.0
     air: 23.0
@@ -11329,9 +11329,9 @@ facilities:
   fips: '18003'
   naics: '326199'
   water_releases: false
-  score: 39.1
+  score: 39.2
   cancer_score: 0.0
-  noncancer_score: 39.1
+  noncancer_score: 39.2
   hazard: 262920.0
   pounds: 75120.0
   pounds_by_media:
@@ -11621,9 +11621,9 @@ facilities:
   fips: '18003'
   naics: '325991'
   water_releases: true
-  score: 33.3
+  score: 33.4
   cancer_score: 0.0
-  noncancer_score: 33.3
+  noncancer_score: 33.4
   hazard: 9894645.1
   pounds: 2133202.6
   pounds_by_media:
@@ -11784,7 +11784,7 @@ facilities:
   water_releases: false
   score: 26.8
   cancer_score: 13.2
-  noncancer_score: 7.2
+  noncancer_score: 7.1
   hazard: 2047020.2
   pounds: 49935.0
   pounds_by_media:
@@ -11861,9 +11861,9 @@ facilities:
   fips: '18003'
   naics: '326199'
   water_releases: false
-  score: 26.6
+  score: 26.4
   cancer_score: 0.0
-  noncancer_score: 26.6
+  noncancer_score: 26.4
   hazard: 505519.2
   pounds: 236848.3
   pounds_by_media:
@@ -12021,9 +12021,9 @@ facilities:
   fips: '18003'
   naics: '336211'
   water_releases: false
-  score: 23.2
+  score: 23.3
   cancer_score: 0.0
-  noncancer_score: 23.2
+  noncancer_score: 23.3
   hazard: 1605136.5
   pounds: 497652.0
   pounds_by_media:
@@ -12155,9 +12155,9 @@ facilities:
   fips: '18003'
   naics: '324191'
   water_releases: false
-  score: 23.2
+  score: 23.1
   cancer_score: 0.0
-  noncancer_score: 22.6
+  noncancer_score: 22.5
   hazard: 776391.8
   pounds: 202385.5
   pounds_by_media:
@@ -12287,7 +12287,7 @@ facilities:
   naics: '334412'
   water_releases: false
   score: 10.8
-  cancer_score: 2.9
+  cancer_score: 2.8
   noncancer_score: 10.8
   hazard: 49206006.0
   pounds: 26341.8
@@ -12423,11 +12423,11 @@ facilities:
   fips: '18003'
   naics: '331523'
   water_releases: false
-  score: 7.8
+  score: 7.7
   cancer_score: 0.0
-  noncancer_score: 7.8
+  noncancer_score: 7.7
   hazard: 19683538.0
-  pounds: 855.7
+  pounds: 855.8
   pounds_by_media:
     offsite: 854.1
     air: 1.7
@@ -12477,57 +12477,6 @@ facilities:
     score: 7.7
     pounds: 855.8
   top_water_chemicals: []
-- facility_id: 4681WCRTVC755FR
-  facility_number: '13412'
-  name: CREATIVE COATINGS, LLC
-  federal_facility: false
-  latitude: 41.14711
-  longitude: -85.18132
-  street: 7505 FREEDOM WAY
-  city: FORT WAYNE
-  state: IN
-  fips: '18003'
-  naics: '332812'
-  water_releases: false
-  score: 6.5
-  cancer_score: 0.0
-  noncancer_score: 6.5
-  hazard: 129038.0
-  pounds: 525.0
-  pounds_by_media:
-    air: 525.0
-  first_year: 2009
-  last_year: 2010
-  years:
-  - year: 2009
-    score: 3.1
-    cancer_score: 0.0
-    noncancer_score: 3.1
-    hazard: 62500.0
-    pounds: 250.0
-  - year: 2010
-    score: 3.4
-    cancer_score: 0.0
-    noncancer_score: 3.4
-    hazard: 66538.0
-    pounds: 275.0
-  top_chemicals:
-  - chemical: Hydrogen fluoride (Hydrofluoric acid)
-    cas: 7664-39-3
-    toxicity_category: Non-carcinogen
-    score: 6.4
-    pounds: 505.0
-  - chemical: Nitric acid
-    cas: 7697-37-2
-    toxicity_category: Non-carcinogen
-    score: 0.2
-    pounds: 10.0
-  - chemical: Ethylene glycol
-    cas: 107-21-1
-    toxicity_category: Non-carcinogen
-    score: 0.0
-    pounds: 10.0
-  top_water_chemicals: []
 - facility_id: 46804WYNCH7114H
   facility_number: '52941'
   name: WAYNE CHEMICAL INC
@@ -12540,9 +12489,9 @@ facilities:
   fips: '18003'
   naics: '325611'
   water_releases: false
-  score: 6.4
+  score: 6.6
   cancer_score: 0.0
-  noncancer_score: 5.6
+  noncancer_score: 5.8
   hazard: 354155.2
   pounds: 1925.0
   pounds_by_media:
@@ -12641,6 +12590,57 @@ facilities:
     score: 0.0
     pounds: 250.0
   top_water_chemicals: []
+- facility_id: 4681WCRTVC755FR
+  facility_number: '13412'
+  name: CREATIVE COATINGS, LLC
+  federal_facility: false
+  latitude: 41.14711
+  longitude: -85.18132
+  street: 7505 FREEDOM WAY
+  city: FORT WAYNE
+  state: IN
+  fips: '18003'
+  naics: '332812'
+  water_releases: false
+  score: 6.5
+  cancer_score: 0.0
+  noncancer_score: 6.5
+  hazard: 129038.0
+  pounds: 525.0
+  pounds_by_media:
+    air: 525.0
+  first_year: 2009
+  last_year: 2010
+  years:
+  - year: 2009
+    score: 3.1
+    cancer_score: 0.0
+    noncancer_score: 3.1
+    hazard: 62500.0
+    pounds: 250.0
+  - year: 2010
+    score: 3.4
+    cancer_score: 0.0
+    noncancer_score: 3.4
+    hazard: 66538.0
+    pounds: 275.0
+  top_chemicals:
+  - chemical: Hydrogen fluoride (Hydrofluoric acid)
+    cas: 7664-39-3
+    toxicity_category: Non-carcinogen
+    score: 6.4
+    pounds: 505.0
+  - chemical: Nitric acid
+    cas: 7697-37-2
+    toxicity_category: Non-carcinogen
+    score: 0.2
+    pounds: 10.0
+  - chemical: Ethylene glycol
+    cas: 107-21-1
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 10.0
+  top_water_chemicals: []
 - facility_id: 46801TTRSP3700E
   facility_number: '48077'
   name: ITT AEROSPACE COMMUNICATIONS DIV
@@ -12654,9 +12654,9 @@ facilities:
   fips: '18003'
   naics: '334220'
   water_releases: true
-  score: 6.3
+  score: 6.4
   cancer_score: 0.0
-  noncancer_score: 6.3
+  noncancer_score: 6.4
   hazard: 3118685.0
   pounds: 127300.0
   pounds_by_media:
@@ -12845,81 +12845,6 @@ facilities:
     score: 2.9
     pounds: 0.3
   top_water_chemicals: []
-- facility_id: 46774NLNDS15202
-  facility_number: '56272'
-  name: INLAND SPECIALTY CHEMICAL CORP
-  parent_name: INLAND SPECIALTY CHEMICAL CORP
-  federal_facility: false
-  latitude: 41.07926
-  longitude: -84.94471
-  street: 15202 EDGERTON RD BLDG T-209
-  city: NEW HAVEN
-  state: IN
-  fips: '18003'
-  naics: '325110'
-  water_releases: false
-  score: 1.7
-  cancer_score: 1.2
-  noncancer_score: 0.7
-  hazard: 12256330.9
-  pounds: 9202.0
-  pounds_by_media:
-    offsite: 7166.0
-    air: 2036.0
-  first_year: 1988
-  last_year: 1989
-  years:
-  - year: 1988
-    score: 1.0
-    cancer_score: 0.7
-    noncancer_score: 0.4
-    hazard: 10046375.8
-    pounds: 6830.0
-  - year: 1989
-    score: 0.7
-    cancer_score: 0.5
-    noncancer_score: 0.3
-    hazard: 2209955.1
-    pounds: 2372.0
-  top_chemicals:
-  - chemical: Dichloromethane (Methylene chloride)
-    cas: 75-09-2
-    toxicity_category: Carcinogen
-    score: 1.2
-    pounds: 7543.0
-  - chemical: Certain glycol ethers
-    cas: N230
-    toxicity_category: Non-carcinogen
-    score: 0.2
-    pounds: 1140.0
-  - chemical: Nitric acid
-    cas: 7697-37-2
-    toxicity_category: Non-carcinogen
-    score: 0.1
-    pounds: 65.0
-  - chemical: Sulfuric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms
-      of any particle size)
-    cas: 7664-93-9
-    toxicity_category: Non-carcinogen
-    score: 0.1
-    pounds: 77.0
-  - chemical: Hydrochloric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms
-      of any particle size)
-    cas: 7647-01-0
-    toxicity_category: Non-carcinogen
-    score: 0.1
-    pounds: 44.0
-  - chemical: Phosphoric acid
-    cas: 7664-38-2
-    toxicity_category: Non-carcinogen
-    score: 0.0
-    pounds: 14.0
-  - chemical: Methanol
-    cas: 67-56-1
-    toxicity_category: Non-carcinogen
-    score: 0.0
-    pounds: 319.0
-  top_water_chemicals: []
 - facility_id: 46803NSHKW2808A
   facility_number: '48829'
   name: MULTIMATIC
@@ -12932,9 +12857,9 @@ facilities:
   fips: '18003'
   naics: '326299'
   water_releases: true
-  score: 1.6
+  score: 1.7
   cancer_score: 0.0
-  noncancer_score: 1.6
+  noncancer_score: 1.7
   hazard: 33116324.5
   pounds: 331223.7
   pounds_by_media:
@@ -13033,6 +12958,81 @@ facilities:
     cas: N982
     water_pounds: 10.0
     reporting_years: 2
+- facility_id: 46774NLNDS15202
+  facility_number: '56272'
+  name: INLAND SPECIALTY CHEMICAL CORP
+  parent_name: INLAND SPECIALTY CHEMICAL CORP
+  federal_facility: false
+  latitude: 41.07926
+  longitude: -84.94471
+  street: 15202 EDGERTON RD BLDG T-209
+  city: NEW HAVEN
+  state: IN
+  fips: '18003'
+  naics: '325110'
+  water_releases: false
+  score: 1.7
+  cancer_score: 1.2
+  noncancer_score: 0.7
+  hazard: 12256330.9
+  pounds: 9202.0
+  pounds_by_media:
+    offsite: 7166.0
+    air: 2036.0
+  first_year: 1988
+  last_year: 1989
+  years:
+  - year: 1988
+    score: 1.0
+    cancer_score: 0.7
+    noncancer_score: 0.4
+    hazard: 10046375.8
+    pounds: 6830.0
+  - year: 1989
+    score: 0.7
+    cancer_score: 0.5
+    noncancer_score: 0.3
+    hazard: 2209955.1
+    pounds: 2372.0
+  top_chemicals:
+  - chemical: Dichloromethane (Methylene chloride)
+    cas: 75-09-2
+    toxicity_category: Carcinogen
+    score: 1.2
+    pounds: 7543.0
+  - chemical: Certain glycol ethers
+    cas: N230
+    toxicity_category: Non-carcinogen
+    score: 0.2
+    pounds: 1140.0
+  - chemical: Nitric acid
+    cas: 7697-37-2
+    toxicity_category: Non-carcinogen
+    score: 0.1
+    pounds: 65.0
+  - chemical: Sulfuric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms
+      of any particle size)
+    cas: 7664-93-9
+    toxicity_category: Non-carcinogen
+    score: 0.1
+    pounds: 77.0
+  - chemical: Hydrochloric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms
+      of any particle size)
+    cas: 7647-01-0
+    toxicity_category: Non-carcinogen
+    score: 0.1
+    pounds: 44.0
+  - chemical: Phosphoric acid
+    cas: 7664-38-2
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 14.0
+  - chemical: Methanol
+    cas: 67-56-1
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 319.0
+  top_water_chemicals: []
 - facility_id: 46804SHRWN4717C
   facility_number: '52584'
   name: SHERWIN-WILLIAMS CO
@@ -13210,11 +13210,11 @@ facilities:
   fips: '18003'
   naics: '334511'
   water_releases: false
-  score: 0.8
+  score: 0.9
   cancer_score: 0.0
-  noncancer_score: 0.8
+  noncancer_score: 0.9
   hazard: 576751252.9
-  pounds: 25076.0
+  pounds: 25076.1
   pounds_by_media:
     offsite: 25075.4
     air: 0.7
@@ -13312,79 +13312,6 @@ facilities:
     score: 0.9
     pounds: 25076.1
   top_water_chemicals: []
-- facility_id: 46803MTLLR3724M
-  facility_number: '24420'
-  name: BODYCOTE THERMAL PROCESSING - FORT WAYNE
-  parent_name: BODYCOTE THERMAL PROCESSING INC
-  federal_facility: false
-  latitude: 41.074833
-  longitude: -85.091333
-  street: 3724 MAUMEE AV
-  city: FORT WAYNE
-  state: IN
-  fips: '18003'
-  naics: '332811'
-  water_releases: false
-  score: 0.6
-  cancer_score: 0.0
-  noncancer_score: 0.6
-  hazard: 7350.0
-  pounds: 1050.0
-  pounds_by_media:
-    air: 1050.0
-  first_year: 1988
-  last_year: 1994
-  years:
-  - year: 1988
-    score: 0.3
-    cancer_score: 0.0
-    noncancer_score: 0.3
-    hazard: 3500.0
-    pounds: 500.0
-  - year: 1989
-    score: 0.3
-    cancer_score: 0.0
-    noncancer_score: 0.3
-    hazard: 3500.0
-    pounds: 500.0
-  - year: 1990
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 70.0
-    pounds: 10.0
-  - year: 1991
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 70.0
-    pounds: 10.0
-  - year: 1992
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 70.0
-    pounds: 10.0
-  - year: 1993
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 70.0
-    pounds: 10.0
-  - year: 1994
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 70.0
-    pounds: 10.0
-  top_chemicals:
-  - chemical: Ammonia (includes anhydrous ammonia and aqueous ammonia from water dissociable ammonium
-      salts and other sources; 10 percent of total aqueous ammonia is reportable under this listing)
-    cas: 7664-41-7
-    toxicity_category: Non-carcinogen
-    score: 0.6
-    pounds: 1050.0
-  top_water_chemicals: []
 - facility_id: 46809FRTWY9609I
   facility_number: '29833'
   name: FORT WAYNE METALS RESEARCH PRODUCTS LLC  (ARDMORE SITE)
@@ -13397,10 +13324,10 @@ facilities:
   fips: '18003'
   naics: '331222'
   water_releases: false
-  score: 0.6
+  score: 0.7
   cancer_score: 0.5
-  noncancer_score: 0.1
-  hazard: 248921849.7
+  noncancer_score: 0.2
+  hazard: 248921849.6
   pounds: 281.6
   pounds_by_media:
     offsite: 258.0
@@ -13485,6 +13412,79 @@ facilities:
     toxicity_category: Mixed
     score: 0.2
     pounds: 280.5
+  top_water_chemicals: []
+- facility_id: 46803MTLLR3724M
+  facility_number: '24420'
+  name: BODYCOTE THERMAL PROCESSING - FORT WAYNE
+  parent_name: BODYCOTE THERMAL PROCESSING INC
+  federal_facility: false
+  latitude: 41.074833
+  longitude: -85.091333
+  street: 3724 MAUMEE AV
+  city: FORT WAYNE
+  state: IN
+  fips: '18003'
+  naics: '332811'
+  water_releases: false
+  score: 0.6
+  cancer_score: 0.0
+  noncancer_score: 0.6
+  hazard: 7350.0
+  pounds: 1050.0
+  pounds_by_media:
+    air: 1050.0
+  first_year: 1988
+  last_year: 1994
+  years:
+  - year: 1988
+    score: 0.3
+    cancer_score: 0.0
+    noncancer_score: 0.3
+    hazard: 3500.0
+    pounds: 500.0
+  - year: 1989
+    score: 0.3
+    cancer_score: 0.0
+    noncancer_score: 0.3
+    hazard: 3500.0
+    pounds: 500.0
+  - year: 1990
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 70.0
+    pounds: 10.0
+  - year: 1991
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 70.0
+    pounds: 10.0
+  - year: 1992
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 70.0
+    pounds: 10.0
+  - year: 1993
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 70.0
+    pounds: 10.0
+  - year: 1994
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 70.0
+    pounds: 10.0
+  top_chemicals:
+  - chemical: Ammonia (includes anhydrous ammonia and aqueous ammonia from water dissociable ammonium
+      salts and other sources; 10 percent of total aqueous ammonia is reportable under this listing)
+    cas: 7664-41-7
+    toxicity_category: Non-carcinogen
+    score: 0.6
+    pounds: 1050.0
   top_water_chemicals: []
 - facility_id: 46803PLSCM2701S
   facility_number: '38163'
@@ -13789,6 +13789,66 @@ facilities:
     score: 0.0
     pounds: 6427.0
   top_water_chemicals: []
+- facility_id: 4681WWLMRT215WP
+  facility_number: '36369'
+  name: 'WALMART DAIRY #7390'
+  parent_name: WALMART INC
+  federal_facility: false
+  latitude: 40.960246
+  longitude: -85.164424
+  street: 2150 W PLEASANT CENTER RD
+  city: FORT WAYNE
+  state: IN
+  fips: '18003'
+  naics: '311511'
+  water_releases: false
+  score: 0.1
+  cancer_score: 0.0
+  noncancer_score: 0.1
+  hazard: 186733.1
+  pounds: 292126.0
+  pounds_by_media:
+    potw: 292116.0
+    air: 10.0
+  first_year: 2019
+  last_year: 2022
+  years:
+  - year: 2019
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 53521.7
+    pounds: 84955.0
+  - year: 2020
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 46473.9
+    pounds: 73768.0
+  - year: 2021
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 41772.7
+    pounds: 64168.0
+  - year: 2022
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 44964.9
+    pounds: 69235.0
+  top_chemicals:
+  - chemical: Nitric acid
+    cas: 7697-37-2
+    toxicity_category: Non-carcinogen
+    score: 0.1
+    pounds: 10.0
+  - chemical: Nitrate compounds (water dissociable; reportable only when in aqueous solution)
+    cas: N511
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 292116.0
+  top_water_chemicals: []
 - facility_id: 46743HRLNC12707
   facility_number: '27768'
   name: HARLAN CABINETS INC
@@ -14040,13 +14100,13 @@ facilities:
     toxicity_category: Non-carcinogen
     score: 0.0
     pounds: 368840.0
-  - chemical: Ethylene oxide
-    cas: 75-21-8
+  - chemical: Acrylonitrile
+    cas: 107-13-1
     toxicity_category: Carcinogen
     score: 0.0
     pounds: 56597.0
-  - chemical: Acrylonitrile
-    cas: 107-13-1
+  - chemical: Ethylene oxide
+    cas: 75-21-8
     toxicity_category: Carcinogen
     score: 0.0
     pounds: 56597.0
@@ -14130,7 +14190,7 @@ facilities:
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
-  hazard: 43480595474.6
+  hazard: 43480595474.7
   pounds: 552654.0
   pounds_by_media:
     offsite: 552654.0
@@ -14189,66 +14249,6 @@ facilities:
     toxicity_category: Mixed
     score: 0.0
     pounds: 44464.4
-  top_water_chemicals: []
-- facility_id: 4681WWLMRT215WP
-  facility_number: '36369'
-  name: 'WALMART DAIRY #7390'
-  parent_name: WALMART INC
-  federal_facility: false
-  latitude: 40.960246
-  longitude: -85.164424
-  street: 2150 W PLEASANT CENTER RD
-  city: FORT WAYNE
-  state: IN
-  fips: '18003'
-  naics: '311511'
-  water_releases: false
-  score: 0.0
-  cancer_score: 0.0
-  noncancer_score: 0.0
-  hazard: 186733.2
-  pounds: 292126.0
-  pounds_by_media:
-    potw: 292116.0
-    air: 10.0
-  first_year: 2019
-  last_year: 2022
-  years:
-  - year: 2019
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 53521.7
-    pounds: 84955.0
-  - year: 2020
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 46473.9
-    pounds: 73768.0
-  - year: 2021
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 41772.7
-    pounds: 64168.0
-  - year: 2022
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 44964.9
-    pounds: 69235.0
-  top_chemicals:
-  - chemical: Nitric acid
-    cas: 7697-37-2
-    toxicity_category: Non-carcinogen
-    score: 0.1
-    pounds: 10.0
-  - chemical: Nitrate compounds (water dissociable; reportable only when in aqueous solution)
-    cas: N511
-    toxicity_category: Non-carcinogen
-    score: 0.0
-    pounds: 292116.0
   top_water_chemicals: []
 - facility_id: 46818MSTCH6710I
   facility_number: '34925'
@@ -14743,7 +14743,7 @@ facilities:
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
-  hazard: 131.7
+  hazard: 131.9
   pounds: 6280.0
   pounds_by_media:
     potw: 6280.0
@@ -15118,6 +15118,59 @@ facilities:
     score: 0.0
     pounds: 10.0
   top_water_chemicals: []
+- facility_id: 46809FRTWY9307A
+  facility_number: '29837'
+  name: FORT WAYNE METALS RESEARCH PRODUCTS LLC  (AVIONICS SITE)
+  parent_name: FORT WAYNE METALS RESEARCH PRODUCTS LLC
+  federal_facility: false
+  latitude: 40.99897
+  longitude: -85.19505
+  street: 9307 AVIONICS DRIVE
+  city: FORT WAYNE
+  state: IN
+  fips: '18003'
+  naics: '331222'
+  water_releases: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 136860.0
+  pounds: 0.1
+  pounds_by_media:
+    offsite: 0.1
+  first_year: 2020
+  last_year: 2022
+  years:
+  - year: 2020
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 51820.0
+    pounds: 0.0
+  - year: 2021
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 42520.0
+    pounds: 0.0
+  - year: 2022
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 42520.0
+    pounds: 0.0
+  top_chemicals:
+  - chemical: Nickel
+    cas: 7440-02-0
+    toxicity_category: Mixed
+    score: 0.0
+    pounds: 0.1
+  - chemical: Chromium
+    cas: 7440-47-3
+    toxicity_category: Carcinogen
+    score: 0.0
+    pounds: 0.0
+  top_water_chemicals: []
 - facility_id: 46803CRPRD2701D
   facility_number: '27303'
   name: ACRO PRODUCTS INC
@@ -15203,59 +15256,6 @@ facilities:
   pounds_by_media: {}
   years: []
   top_chemicals: []
-  top_water_chemicals: []
-- facility_id: 46809FRTWY9307A
-  facility_number: '29837'
-  name: FORT WAYNE METALS RESEARCH PRODUCTS LLC  (AVIONICS SITE)
-  parent_name: FORT WAYNE METALS RESEARCH PRODUCTS LLC
-  federal_facility: false
-  latitude: 40.99897
-  longitude: -85.19505
-  street: 9307 AVIONICS DRIVE
-  city: FORT WAYNE
-  state: IN
-  fips: '18003'
-  naics: '331222'
-  water_releases: false
-  score: 0.0
-  cancer_score: 0.0
-  noncancer_score: 0.0
-  hazard: 136860.0
-  pounds: 0.0
-  pounds_by_media:
-    offsite: 0.1
-  first_year: 2020
-  last_year: 2022
-  years:
-  - year: 2020
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 51820.0
-    pounds: 0.0
-  - year: 2021
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 42520.0
-    pounds: 0.0
-  - year: 2022
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 42520.0
-    pounds: 0.0
-  top_chemicals:
-  - chemical: Nickel
-    cas: 7440-02-0
-    toxicity_category: Mixed
-    score: 0.0
-    pounds: 0.1
-  - chemical: Chromium
-    cas: 7440-47-3
-    toxicity_category: Carcinogen
-    score: 0.0
-    pounds: 0.0
   top_water_chemicals: []
 - facility_id: 4681WFRTWY691SU
   facility_number: '1671'
@@ -15445,7 +15445,7 @@ facilities:
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
-  hazard: 9.2
+  hazard: 9.3
   pounds: 0.0
   pounds_by_media:
     air: 0.0

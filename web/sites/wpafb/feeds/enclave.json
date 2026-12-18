@@ -122,9 +122,9 @@
       "naics": "928110",
       "sic": null,
       "water_releases": false,
-      "score": 9862.6,
-      "cancer_score": 1045.9,
-      "noncancer_score": 8873.7,
+      "score": 9862.9,
+      "cancer_score": 1046.0,
+      "noncancer_score": 8873.9,
       "hazard": 1151653592.7,
       "pounds": 1837521.2,
       "pounds_by_media": {
