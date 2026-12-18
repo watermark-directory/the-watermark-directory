@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "fda1ca83e7be669345bd41d01c937082675c4d00ff66c0cad7df32573d0b74c6",
+  "catalog_version": "31f0e6cefe4831b99312aba7cad7cfe21aaf716d8773c501b619f835f6308148",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1108,6 +1108,22 @@
       "feed": "catalog"
     },
     {
+      "handle": "entity:youngstown:C CORPORATION SYSTEM",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "C CORPORATION SYSTEM",
+      "title": "C T Corporation System",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:DENNIS ANGERS",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "DENNIS ANGERS",
+      "title": "Dennis B. Angers",
+      "feed": "entities"
+    },
+    {
       "handle": "entity:youngstown:GENERAL DYNAMICS",
       "kind": "entity",
       "site": "youngstown",
@@ -1121,6 +1137,14 @@
       "site": "youngstown",
       "local_id": "GENERAL DYNAMICS LAND SYSTEMS",
       "title": "General Dynamics Land Systems Inc.",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:GLORIOUS SKY",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "GLORIOUS SKY",
+      "title": "Glorious Sky LLC",
       "feed": "entities"
     },
     {
@@ -1193,6 +1217,14 @@
       "site": "youngstown",
       "local_id": "sos/youngstown/202212300322.sos.yaml",
       "title": "GLORIOUS STAR, LLC",
+      "feed": "records"
+    },
+    {
+      "handle": "record:youngstown:sos/youngstown/202335403300.sos.yaml",
+      "kind": "record",
+      "site": "youngstown",
+      "local_id": "sos/youngstown/202335403300.sos.yaml",
+      "title": "Glorious Sky LLC",
       "feed": "records"
     },
     {
