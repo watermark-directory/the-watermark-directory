@@ -61,6 +61,11 @@ class Entity:
         return min(self.variants, key=lambda v: (len(v), v)) if self.variants else self.key
 
 
+_CORPORATE_CLASSIFICATIONS = frozenset({"corporate_domestic", "corporate_out_of_state"})
+# The classifications that describe a facility's OPERATOR. A facility node keeps one of these
+# as its `classification` while its `kind` is `facility` — the two axes #1946 separates.
+_OPERATOR_CLASSIFICATIONS = _CORPORATE_CLASSIFICATIONS | {"government_local", "government_military"}
+
 _POST_FORMATION_MARKERS = ("amendment", "restatement", "agent", "change of", "update")
 
 
@@ -115,10 +120,29 @@ class EntityGraph:
         if not key:
             return key
         kind, klass, signals = classify(raw)
+        if role == "facility":
+            # A permitted discharger is a facility because it holds the permit, not because
+            # it is NAMED like a sewage plant (#1946): "QTS Data Center" and "Bowling Green
+            # Water Pollution Control" match no name hint and used to fall through to
+            # `individual`. The role decides `kind`; the name only refines `classification`,
+            # and only where it says who operates the thing (a municipal plant stays
+            # `government_local`, a corporate one `corporate_*`). A name that says nothing
+            # about an operator — including one that merely contains a water word, "Mill
+            # Creek Estates" — is plainly `facility`.
+            kind = "facility"
+            if klass not in _OPERATOR_CLASSIFICATIONS:
+                klass = "facility"
         ent = self.entities.get(key)
         if ent is None:
             ent = Entity(key=key, kind=kind, classification=klass)
             self.entities[key] = ent
+        elif role == "facility":
+            # Order-independent: the first variant registered no longer fixes the kind
+            # ("City of X Water Pollution Control" before "X WWTP" used to read `government`).
+            # An operator reading, once any variant supplies one, is kept.
+            ent.kind = "facility"
+            if ent.classification not in _OPERATOR_CLASSIFICATIONS:
+                ent.classification = klass
         ent.variants.add(raw)
         ent.roles[role] += 1
         ent.sources.add(source)
@@ -127,7 +151,7 @@ class EntityGraph:
         # one spelling — so resolution is order-independent. Upgrade a corporate
         # entity to out-of-state once any variant carries a foreign hint.
         ent.signals.update(signals)
-        if ent.kind == "corporate":
+        if ent.classification in _CORPORATE_CLASSIFICATIONS:
             ent.classification = "corporate_out_of_state" if ent.signals else "corporate_domestic"
         return key
 

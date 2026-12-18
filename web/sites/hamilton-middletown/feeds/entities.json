@@ -44,6 +44,29 @@
     "federal_obligations": null
   },
   {
+    "key": "npdes:1PE00002",
+    "display": "Hamilton Water Reclamation Facility",
+    "kind": "facility",
+    "classification": "facility",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Hamilton Water Reclamation Facility"
+    ],
+    "signals": [],
+    "roles": {
+      "facility": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/hamilton-middletown/1PE00002.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "npdes:1PE00003",
     "display": "City of Middletown Wastewater Treatment Works",
     "kind": "facility",
@@ -107,29 +130,6 @@
     "addresses": [],
     "sources": [
       "oepa/hamilton-middletown/1PE00003.npdes.yaml"
-    ],
-    "lei": null,
-    "uei": null,
-    "federal_obligations": null
-  },
-  {
-    "key": "npdes:1PE00002",
-    "display": "Hamilton Water Reclamation Facility",
-    "kind": "individual",
-    "classification": "individual",
-    "relation_class": null,
-    "relation_basis": null,
-    "variants": [
-      "Hamilton Water Reclamation Facility"
-    ],
-    "signals": [],
-    "roles": {
-      "facility": 1
-    },
-    "parcels": [],
-    "addresses": [],
-    "sources": [
-      "oepa/hamilton-middletown/1PE00002.npdes.yaml"
     ],
     "lei": null,
     "uei": null,

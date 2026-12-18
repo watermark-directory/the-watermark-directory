@@ -72,6 +72,31 @@
     "federal_obligations": null
   },
   {
+    "key": "npdes:2PD00009",
+    "display": "Bowling Green Water Pollution Control",
+    "kind": "facility",
+    "classification": "facility",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Bowling Green Water Pollution Control",
+      "Bowling Green Water Pollution Control (WPC)"
+    ],
+    "signals": [],
+    "roles": {
+      "facility": 2
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/bowling-green/2PD00009.fs.npdes.yaml",
+      "oepa/bowling-green/2PD00009.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "CITY OF BOWLING GREEN",
     "display": "City of Bowling Green",
     "kind": "government",
@@ -116,31 +141,6 @@
       "oepa/bowling-green/P0139272.completeness.yaml",
       "oepa/bowling-green/P0139272.draft-pti.yaml",
       "oepa/bowling-green/P0139272.pti.yaml"
-    ],
-    "lei": null,
-    "uei": null,
-    "federal_obligations": null
-  },
-  {
-    "key": "npdes:2PD00009",
-    "display": "Bowling Green Water Pollution Control",
-    "kind": "individual",
-    "classification": "individual",
-    "relation_class": null,
-    "relation_basis": null,
-    "variants": [
-      "Bowling Green Water Pollution Control",
-      "Bowling Green Water Pollution Control (WPC)"
-    ],
-    "signals": [],
-    "roles": {
-      "facility": 2
-    },
-    "parcels": [],
-    "addresses": [],
-    "sources": [
-      "oepa/bowling-green/2PD00009.fs.npdes.yaml",
-      "oepa/bowling-green/2PD00009.npdes.yaml"
     ],
     "lei": null,
     "uei": null,
