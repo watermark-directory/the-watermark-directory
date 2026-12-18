@@ -66,10 +66,11 @@ source found.** It is withdrawn to `[open]` (§3).
 
 ## 2 — Local and state incentives
 
-- **Development agreement:** Res. 2023-184, adopted 2-0 on 2023-11-14 `[verified]`. The township paid its
-  outside counsel (Ice Miller) $12,537 the same night (Res. 2023-188) `[verified]`, and the
-  administrator said Aligned "will be paying for these fees" under the agreement `[verified]` as
-  his statement; whether it has paid is `[open]` (same minutes). The township's
+- **Development agreement:** Res. 2023-184, adopted 2-0 on 2023-11-14 `[verified]`. The same
+  night the trustees approved a $12,537 payment to the township's outside counsel, Ice Miller (Res.
+  2023-188) `[verified]`; that it was disbursed is `[open]`. The administrator said Aligned "will
+  be paying for these fees" under the agreement `[verified]` as his statement; whether it has paid
+  is `[open]` (same minutes). The township's
   2025-03-25 summary says it also provides "annual payments to the Township, Perkins Schools and
   EHOVE" `[verified]` as the township's statement; amounts are `[open]`. The executed agreement is
   not in hand `[open]`.

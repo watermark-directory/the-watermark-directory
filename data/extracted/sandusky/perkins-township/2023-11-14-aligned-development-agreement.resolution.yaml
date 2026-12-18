@@ -91,7 +91,7 @@ resolution:
         Mr. Robinson also stressed the tremendous support from Rick Jeffrey, Erie County
         Auditor."
       speaker: Administrator Boyle; Dave Robinson
-    - id: TOWNSHIP-PAID-COUNSEL-FEES
+    - id: TOWNSHIP-APPROVED-COUNSEL-FEES
       tag: '[verified]'
       statement_verbatim: >-
         "Mr. Coleman moved to approve a Then & Now payment to Ice Miller for legal counsel
@@ -99,7 +99,10 @@ resolution:
       resolution_no: '2023-188'
       amount_usd: 12537
       note: >-
-        Res. 2023-188, adopted 2-0 the same night (p2). The payment is the township's own act.
+        Res. 2023-188, adopted 2-0 the same night (p2). The township's own act is the APPROVAL of a
+        "Then & Now" payment (a certification for an obligation incurred before funds were
+        certified). The minutes do not show the payment being made; that it was disbursed is
+        [open].
     - id: COUNSEL-FEES-REIMBURSEMENT-STATED
       tag: '[verified]'
       statement_verbatim: >-
@@ -113,6 +116,7 @@ resolution:
 
   open:
     - The executed development agreement (its parties, term, and payment schedule).
+    - Whether the approved $12,537 was disbursed to Ice Miller, and when.
     - Whether "Aligned Data" reimbursed the $12,537, and when.
 
   confidence: high
