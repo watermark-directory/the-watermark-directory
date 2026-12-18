@@ -2771,8 +2771,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "fe790e9604e2e9cd880352892be260626acd9c5e793506ec56171072b887e805",
-      "size_bytes": 19808,
+      "sha256": "482878031e788fd30489e130207dd5349e4ebc2c668c319f0d33463c67441e90",
+      "size_bytes": 22044,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -10177,6 +10177,63 @@
     }
   },
   {
+    "id": "youngstown-recorder-deeds",
+    "title": "Youngstown — Mahoning County Recorder deeds for the 1775 Logan Ave parcels",
+    "scope": "extracted",
+    "collection": "recorder",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Mahoning County Recorder, free public index and page images (Fidlar AVA at rep5laredo.fidlar.com/OHMahoning/AvaWeb), pulled 2026-12-18. Each deed is served as PNG page tiles, shelved unaltered with hashes and their served names in data/documents/recorder/youngstown/filename-map.yaml, and read by eye.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:youngstown",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "youngstown",
+      "mahoning-county",
+      "recorder",
+      "deeds",
+      "parcels",
+      "data-center"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/recorder/youngstown/201300029057.deed.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/recorder/youngstown/201600026642.deed.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "d65ab4734b6f087cd048041ea08ff2da1ba3232f0bb89a0e5b0c43bee3ad3ce2",
+      "size_bytes": 11681,
+      "lfs_materialized": true,
+      "file_count": 2,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Mahoning County Recorder, free public index and page images (Fidlar AVA at rep5laredo.fidlar.com/OHMahoning/AvaWeb), pulled 2026-12-18. Each deed is served as PNG page tiles, shelved unaltered with hashes and their served names in data/documents/recorder/youngstown/filename-map.yaml, and read by eye.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "youngstown-valor-logan",
     "title": "Youngstown — Valor Energy 1911 Logan Ave (parcel + zoning record; SEC filings)",
     "scope": "extracted",
@@ -10210,8 +10267,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "8fa7260662177c8aaa6f24d1f3db11451ca2e1f0692feca2569fa8eba55ca7f7",
-      "size_bytes": 6277,
+      "sha256": "4596d72362112682e78c9805fe9a36dd2c800c022331df5e69b382f77b91530a",
+      "size_bytes": 10058,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,

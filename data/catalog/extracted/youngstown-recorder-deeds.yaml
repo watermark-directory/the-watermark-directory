@@ -1,0 +1,39 @@
+id: youngstown-recorder-deeds
+title: Youngstown — Mahoning County Recorder deeds for the 1775 Logan Ave parcels
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Mahoning County Recorder, free public index and page images (Fidlar AVA at
+    rep5laredo.fidlar.com/OHMahoning/AvaWeb), pulled 2026-12-18. Each deed is served as PNG page
+    tiles, shelved unaltered with hashes and their served names in
+    data/documents/recorder/youngstown/filename-map.yaml, and read by eye.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:youngstown
+storage:
+- relpath: extracted/recorder/youngstown/201300029057.deed.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/201600026642.deed.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- youngstown
+- mahoning-county
+- recorder
+- deeds
+- parcels
+- data-center
+notes: >-
+  Issue #1292. Two limited warranty deeds: 201300029057 (2013-10-04, Parker-Hannifin Corporation to
+  Middlefield Industrial Complex, Inc., ten parcels including Lots 14942 and 14925, which are
+  auditor parcels 628.00 and 293.00) and 201600026642 (2016-12-02, Steel Forming, Inc. to Star
+  Manufacturing, LLC, Lot 14943, which is parcel 629.00). [verified] as to each deed; the images are
+  the Recorder's "UNOFFICIAL COPY" prints, not certified copies. The filename-map records the
+  2026-12-18 index searches, including the dated negatives for Glorious Star, Glorious Sky and Valor
+  Energy.
