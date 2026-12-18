@@ -5,13 +5,53 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-18T13:49:00+00:00'
+  generated_at: '2026-12-18T21:53:52+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 1
-    bytes: 37307
-    distinct_addresses: 1
+    artifacts: 9
+    bytes: 1201177
+    distinct_addresses: 9
 artifacts:
+- rel: documents/youngstown/council/CITY COUNCIL AGENDA DECEMBER 2 2026 NUMBERED.pdf
+  sha256: 70d2791aca6f74611d66a7169a15afea90030af2a386dcc154232d22ee7d7d3d
+  bytes: 156563
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/youngstown/council/CITY COUNCIL AGENDA NOVEMBER 17 2026 NUMBERED.pdf
+  sha256: d3a9f275e40a64b293f94d755cf268d0daed766be13f0c3b50315b6678c18859
+  bytes: 188154
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/youngstown/council/CITY COUNCIL AGENDA OCTOBER 21 2026 NUMBERED.pdf
+  sha256: 0dcc03db0a7bfcedf16c914401ccfb8a00d0d815779dc89b10b20c0fe5cdb4fc
+  bytes: 146166
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/youngstown/council/CITY COUNCIL AGENDA OCTOBER 7 2026 NUMBERED.pdf
+  sha256: 650d74a725a92ffa5fb68f8b79993338c010fa159c99df82289edd6f5c8b7632
+  bytes: 204363
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/youngstown/council/CITY COUNCIL MINUTES DECEMBER 2, 2026 FINAL.pdf
+  sha256: 2356f3174434306733d0d7480de19e4c0170ea09155e61613993607e33267a86
+  bytes: 133821
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/youngstown/council/CITY COUNCIL MINUTES NOVEMBER 17, 2026 FINAL.pdf
+  sha256: f32d1deb0b54fe7fdae39903ba66433b24c151051c69613963244ca33bbfac79
+  bytes: 128843
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/youngstown/council/CITY COUNCIL MINUTES OCTOBER 21, 2026 FINAL.pdf
+  sha256: 00fbfb47b1a1a37f94c52cad902d367703bf52836bc84391960b2ca5ffd252ea
+  bytes: 67738
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/youngstown/council/CITY COUNCIL MINUTES OCTOBER 7, 2026 FINAL.pdf
+  sha256: baf9255fc78553c2d9af4f88be1cc7037b1a77fd913454a5b9f672ee090dad74
+  bytes: 138222
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/youngstown/tx-comptroller/FRANCHISE TAX ACCOUNT STATUS.pdf
   sha256: 6042c95000f4c23fe5a5039f05f6a46f07f66ce7d8871e332a1110cc972f909d
   bytes: 37307
