@@ -1,0 +1,303 @@
+meta:
+  collection: youngstown/council
+  note: 'Youngstown City Council agendas and minutes, as the City Clerk posts them on youngstownohio.gov (https://youngstownohio.gov/city_council/2026,
+    ''Meeting Agendas & Minutes''). Pulled for #1292 to search Council''s legislative record for data-center legislation
+    (an ordinance, moratorium, rezoning or resolution) after Valor Energy''s 2026-10 announcement of the 1911 Logan
+    Avenue project. Shelved: the four meetings from the announcement window that are posted (October 7, October
+    21, November 17 special, December 2). Every other 2026 agenda and minutes the page lists was downloaded and
+    searched the same day and is recorded under `searched_not_shelved` with its sha256; none mentions a data center.
+    Folder dates in the City''s URLs are posting dates, not meeting dates: each meeting is dated by its own header.
+    Minutes record a speaker''s request to address Council but not what was said; speakers are private individuals
+    and are not named in derived work. Kept under the as-received filenames.'
+  route: https://youngstownohio.gov/city_council/2026 (fetched by script 2026-12-18)
+  searched_not_shelved:
+  - file: CITY COUNCIL AGENDA APRIL 1 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/April%2016%2C%202026/CITY%20COUNCIL%20AGENDA%20APRIL%201%202026%20NUMBERED.pdf
+    sha256: 0e8e8e04cd1f9f30caa300101e39a04c3e46c3c0d82f9437cab49d3b57b4cd15
+    bytes: 198301
+    pages: 3
+    header_date: WEDNESDAY, APRIL 1, 2026
+  - file: CITY COUNCIL AGENDA MARCH 18 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/April%202%2C%202026/CITY%20COUNCIL%20AGENDA%20MARCH%2018%202026%20NUMBERED.pdf
+    sha256: 1399459da12392daf5fd52631923756b63f00209f40b13679df35b084ae964e8
+    bytes: 150605
+    pages: 2
+    header_date: WEDNESDAY, MARCH 18, 2026
+  - file: CITY COUNCIL AGENDA FEBRUARY 4 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/February%2019%2C%202026/CITY%20COUNCIL%20AGENDA%20FEBRUARY%204%202026%20NUMBERED.pdf
+    sha256: 1d11d80a3d20b724c8a390346913a0cb3db76efa0cc8b0161db955f848f7b64c
+    bytes: 110509
+    pages: 2
+    header_date: WEDNESDAY, FEBRUARY 4, 2026
+  - file: CITY COUNCIL AGENDA JANUARY 21 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/February%205%2C%202026/CITY%20COUNCIL%20AGENDA%20JANUARY%2021%202026%20NUMBERED.pdf
+    sha256: 6bbe483415314e87ebe92576cc898ad808489e4651cff2e6da756b5ab894ae3e
+    bytes: 103036
+    pages: 2
+    header_date: WEDNESDAY, JANUARY 21, 2026
+  - file: CITY COUNCIL AGENDA JANUARY 7 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/January%2030%2C%202026/CITY%20COUNCIL%20AGENDA%20JANUARY%207%202026%20NUMBERED.pdf
+    sha256: 6d03e49d6943bd9a16ffbeb083ebc0954c157aef46ae34f75ce0fa9e5dc4c136
+    bytes: 120322
+    pages: 3
+    header_date: WEDNESDAY, JANUARY 7, 2026
+  - file: CITY COUNCIL AGENDA JUNE 3 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/July%206%2C%202026/CITY%20COUNCIL%20AGENDA%20JUNE%203%202026%20NUMBERED.pdf
+    sha256: 44128acbaca8ad9bd215520c09c6b0beebbe906261986cff8545ed607e1b16f2
+    bytes: 152315
+    pages: 2
+    header_date: WEDNESDAY, JUNE 3, 2026
+  - file: Agenda May 20, 2026.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/June%204%2C%202026/Agenda%20May%2020%2C%202026.pdf
+    sha256: 9828caeeef1ae8e2ea52e757bcc899b209783477c7b7e86473664c9ba56b467e
+    bytes: 364174
+    pages: 7
+    header_date: no text layer (scanned); OCR read
+  - file: CITY COUNCIL AGENDA MARCH 4 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/March%2019%2C%202026/CITY%20COUNCIL%20AGENDA%20MARCH%204%202026%20NUMBERED.pdf
+    sha256: aa22b9570712236265c5b41e0c9d7ee29e08a1c955e75cd1d76bd2ed048317a3
+    bytes: 153452
+    pages: 2
+    header_date: WEDNESDAY, MARCH 4, 2026
+  - file: CITY COUNCIL AGENDA FEBRUARY 18 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/March%205%2C%202026/CITY%20COUNCIL%20AGENDA%20FEBRUARY%2018%202026%20NUMBERED.pdf
+    sha256: 4e3d7be5c33e3fd49ba9c34ffbbb2c41383b56450d24390c8826b45ddde316cd
+    bytes: 160912
+    pages: 3
+    header_date: WEDNESDAY, FEBRUARY 18, 2026
+  - file: CITY COUNCIL AGENDA APRIL 15 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/May%2021%2C%202026/CITY%20COUNCIL%20AGENDA%20APRIL%2015%202026%20NUMBERED.pdf
+    sha256: 0c388104b30c42d3b7b7d60d0817363664fa7d5bbb09ed9d8145b3b6b7affc81
+    bytes: 160927
+    pages: 3
+    header_date: WEDNESDAY, APRIL 15, 2026
+  - file: CITY COUNCIL AGENDA AUGUST 17 2026 SPECIAL NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/October%208%2C%202026/CITY%20COUNCIL%20AGENDA%20AUGUST%2017%202026%20SPECIAL%20NUMBERED.pdf
+    sha256: f02c6973350a63164bbbd500eb710a7ef91fc784bd4fe6bc7255122520706aae
+    bytes: 193821
+    pages: 5
+    header_date: WEDNESDAY, AUGUST 17, 2026
+  - file: CITY COUNCIL AGENDA SEPTEMBER 16 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/October%208%2C%202026/CITY%20COUNCIL%20AGENDA%20SEPTEMBER%2016%202026%20NUMBERED.pdf
+    sha256: f8141428efcdee62ae15a979b28b1ea5763bc508bdd0265f519adad0029885ea
+    bytes: 178471
+    pages: 4
+    header_date: WEDNESDAY, SEPTEMBER 16, 2026
+  - file: CITY COUNCIL AGENDA JULY 15 2026 SPECIAL NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/September%2017%2C%202026/CITY%20COUNCIL%20AGENDA%20JULY%2015%202026%20SPECIAL%20NUMBERED.pdf
+    sha256: 99962185c1ebb951c66bf61bbe4b862ad2cdf3515eac636c2c928d95e42f7f42
+    bytes: 180089
+    pages: 5
+    header_date: WEDNESDAY, JULY 15, 2026
+  - file: CITY COUNCIL AGENDA JUNE 17 2026 NUMBERED.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_agendas/September%2017%2C%202026/CITY%20COUNCIL%20AGENDA%20JUNE%2017%202026%20NUMBERED.pdf
+    sha256: 1de444ab01af8d37a7d64316bc145db995962bd027d66c3da86bf986bc71944f
+    bytes: 162054
+    pages: 3
+    header_date: WEDNESDAY, JUNE 17, 2026
+  - file: CITY COUNCIL MINUTES APRIL 1 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/April%2016%2C%202026/CITY%20COUNCIL%20MINUTES%20APRIL%201%202026%20FINAL.pdf
+    sha256: bd1389a50590fe0a29737090b680e7345ae961b24e38e879cc4809de9410848e
+    bytes: 119549
+    pages: 9
+    header_date: WEDNESDAY, APRIL 1, 2026
+  - file: CITY COUNCIL MINUTES MARCH 18 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/April%202%2C%202026/CITY%20COUNCIL%20MINUTES%20MARCH%2018%202026%20FINAL.pdf
+    sha256: 4cc2c85bc3a2a6248bf8fa50870646baf7bc6a7584df83b6ebee1074bce29aa7
+    bytes: 76341
+    pages: 7
+    header_date: WEDNESDAY, MARCH 18, 2026
+  - file: CITY COUNCIL MINUTES JANUARY 21 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/February%2013%2C%202026/CITY%20COUNCIL%20MINUTES%20JANUARY%2021%202026%20FINAL.pdf
+    sha256: 0814176ac899fd0ff4ee4d2082dcc73029b9708c3ee3b02f25fcdf7c93fccc8d
+    bytes: 69509
+    pages: 5
+    header_date: WEDNESDAY, JANUARY 21, 2026
+  - file: CITY COUNCIL MINUTES JANUARY 7 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/February%2013%2C%202026/CITY%20COUNCIL%20MINUTES%20JANUARY%207%202026%20FINAL.pdf
+    sha256: 4049c8a097caceea00ce94cce279c30a72ade9a3885a33fd213e305ed77a23e5
+    bytes: 97492
+    pages: 12
+    header_date: WEDNESDAY, JANUARY 7, 2026
+  - file: CITY COUNCIL MINUTES FEBRUARY 4 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/February%2019%2C%202026/CITY%20COUNCIL%20MINUTES%20FEBRUARY%204%202026%20FINAL.pdf
+    sha256: f5d600e36bd119b44af6d394110df4d271a5c8798ba964867b532e0613eb45e8
+    bytes: 115237
+    pages: 8
+    header_date: WEDNESDAY, FEBRUARY 4, 2026
+  - file: CITY COUNCIL MINUTES JUNE 3, 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/July%206%2C%202026/CITY%20COUNCIL%20MINUTES%20JUNE%203%2C%202026%20FINAL.pdf
+    sha256: b6cc594ddc5ed4c5a1f9cb0ee76cf83d6c3ab550b069ca8b0a6f1b9fba07b9b7
+    bytes: 71492
+    pages: 6
+    header_date: WEDNESDAY, JUNE 3, 2026
+  - file: Minutes May 20, 2026.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/June%204%2C%202026/Minutes%20May%2020%2C%202026.pdf
+    sha256: ae25742702fe8cc91680657edff408e045db9c513ea828b1372ab67cff4e0fb1
+    bytes: 1188144
+    pages: 24
+    header_date: no text layer (scanned); OCR read
+  - file: CITY COUNCIL MINUTES MARCH 4 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/March%2019%2C%202026/CITY%20COUNCIL%20MINUTES%20MARCH%204%202026%20FINAL.pdf
+    sha256: c3f172b18c2e71dfce4b23a2df9af71cd1b1b21581b00dc79947cb595bdf371b
+    bytes: 84761
+    pages: 7
+    header_date: WEDNESDAY, MARCH 4, 2026
+  - file: CITY COUNCIL MINUTES FEBRUARY 18 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/March%205%2C%202026/CITY%20COUNCIL%20MINUTES%20FEBRUARY%2018%202026%20FINAL.pdf
+    sha256: f9d724aababd22957200d67f0ff428ae56977e3396f55816f12f25ff08d1ac1d
+    bytes: 99941
+    pages: 13
+    header_date: WEDNESDAY, FEBRUARY 18, 2026
+  - file: CITY COUNCIL MINUTES APRIL 15 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/May%2021%2C%202026/CITY%20COUNCIL%20MINUTES%20APRIL%2015%202026%20FINAL.pdf
+    sha256: 8dfa03fcef8bcc436daeb3386e1ab4151edccb67716a68989503b865c9c557e4
+    bytes: 87411
+    pages: 9
+    header_date: WEDNESDAY, APRIL 15, 2026
+  - file: CITY COUNCIL MINUTES AUGUST 17, 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/October%208%2C%202026/CITY%20COUNCIL%20MINUTES%20AUGUST%2017%2C%202026%20FINAL.pdf
+    sha256: 3dd4d63137714760c0fa0e58b7ab346eb4ec8cf84c3c559c40ece40622edce97
+    bytes: 140185
+    pages: 22
+    header_date: MONDAY, AUGUST 17, 2026
+  - file: CITY COUNCIL MINUTES SEPTEMBER 16, 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/October%208%2C%202026/CITY%20COUNCIL%20MINUTES%20SEPTEMBER%2016%2C%202026%20FINAL.pdf
+    sha256: a08ff3e03e88d2ad2fdd4129214632c0c11c5ad9087a9c767ded407aabbc5cf0
+    bytes: 125541
+    pages: 18
+    header_date: WEDNESDAY, SEPTEMBER 16, 2026
+  - file: CITY COUNCIL MINUTES JULY 15, 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/September%2017%2C%202026/CITY%20COUNCIL%20MINUTES%20JULY%2015%2C%202026%20FINAL.pdf
+    sha256: 854de77383aa84b031c38eaeb74df400ce7ba8b2db7ab712ca10824c7c4105a2
+    bytes: 127660
+    pages: 19
+    header_date: WEDNESDAY, JULY 15, 2026
+  - file: CITY COUNCIL MINUTES JUNE 17, 2026 FINAL.pdf
+    url: https://youngstownohio.gov/sites/default/files/council_minutes/September%2017%2C%202026/CITY%20COUNCIL%20MINUTES%20JUNE%2017%2C%202026%20FINAL.pdf
+    sha256: 788d5a52862e222142c701ec3c83d408c9139cdc70ed14de52b62db9235ae13a
+    bytes: 96494
+    pages: 12
+    header_date: WEDNESDAY, JUNE 17, 2026
+documents:
+- filename: CITY COUNCIL AGENDA OCTOBER 7 2026 NUMBERED.pdf
+  title: Youngstown City Council agenda — regular meeting of Wednesday, October 7, 2026
+  type: council-agenda
+  meeting_date: '2026-10-07'
+  meeting_kind: regular
+  date_basis: the document's own first-page header (text layer)
+  url: https://youngstownohio.gov/sites/default/files/council_agendas/October%2022%2C%202026/CITY%20COUNCIL%20AGENDA%20OCTOBER%207%202026%20NUMBERED.pdf
+  sha256: 650d74a725a92ffa5fb68f8b79993338c010fa159c99df82289edd6f5c8b7632
+  bytes: 204363
+  pages: 3
+  content_type: application/pdf
+  fetched_at: '2026-12-18T21:51:14Z'
+  status: downloaded
+  content_verified: text-layer
+- filename: CITY COUNCIL MINUTES OCTOBER 7, 2026 FINAL.pdf
+  title: Youngstown City Council minutes — regular meeting of Wednesday, October 7, 2026
+  type: council-minutes
+  meeting_date: '2026-10-07'
+  meeting_kind: regular
+  date_basis: the document's own first-page header (text layer)
+  url: https://youngstownohio.gov/sites/default/files/council_minutes/October%2022%2C%202026/CITY%20COUNCIL%20MINUTES%20OCTOBER%207%2C%202026%20FINAL.pdf
+  sha256: baf9255fc78553c2d9af4f88be1cc7037b1a77fd913454a5b9f672ee090dad74
+  bytes: 138222
+  pages: 14
+  content_type: application/pdf
+  fetched_at: '2026-12-18T21:51:23Z'
+  status: downloaded
+  content_verified: text-layer
+- filename: CITY COUNCIL AGENDA OCTOBER 21 2026 NUMBERED.pdf
+  title: Youngstown City Council agenda — regular meeting of Wednesday, October 21, 2026
+  type: council-agenda
+  meeting_date: '2026-10-21'
+  meeting_kind: regular
+  date_basis: the document's own first-page header (text layer)
+  url: https://youngstownohio.gov/sites/default/files/council_agendas/December%203%2C%202026/CITY%20COUNCIL%20AGENDA%20OCTOBER%2021%202026%20NUMBERED.pdf
+  sha256: 0dcc03db0a7bfcedf16c914401ccfb8a00d0d815779dc89b10b20c0fe5cdb4fc
+  bytes: 146166
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-18T21:51:10Z'
+  status: downloaded
+  content_verified: text-layer
+- filename: CITY COUNCIL MINUTES OCTOBER 21, 2026 FINAL.pdf
+  title: Youngstown City Council minutes — regular meeting of Wednesday, October 21, 2026
+  type: council-minutes
+  meeting_date: '2026-10-21'
+  meeting_kind: regular
+  date_basis: the document's own first-page header (text layer)
+  url: https://youngstownohio.gov/sites/default/files/council_minutes/December%203%2C%202026/CITY%20COUNCIL%20MINUTES%20OCTOBER%2021%2C%202026%20FINAL.pdf
+  sha256: 00fbfb47b1a1a37f94c52cad902d367703bf52836bc84391960b2ca5ffd252ea
+  bytes: 67738
+  pages: 5
+  content_type: application/pdf
+  fetched_at: '2026-12-18T21:51:18Z'
+  status: downloaded
+  content_verified: text-layer
+  note: Four requests to speak before Council are read and filed (communications). The minutes do not record what
+    was said. No data-center item.
+- filename: CITY COUNCIL AGENDA NOVEMBER 17 2026 NUMBERED.pdf
+  title: Youngstown City Council agenda — special meeting of Tuesday, November 17, 2026
+  type: council-agenda
+  meeting_date: '2026-11-17'
+  meeting_kind: special
+  date_basis: the document's own first-page header (text layer)
+  url: https://youngstownohio.gov/sites/default/files/council_agendas/December%2017%2C%202026/CITY%20COUNCIL%20AGENDA%20NOVEMBER%2017%202026%20NUMBERED.pdf
+  sha256: d3a9f275e40a64b293f94d755cf268d0daed766be13f0c3b50315b6678c18859
+  bytes: 188154
+  pages: 5
+  content_type: application/pdf
+  fetched_at: '2026-12-18T21:51:09Z'
+  status: downloaded
+  content_verified: text-layer
+- filename: CITY COUNCIL MINUTES NOVEMBER 17, 2026 FINAL.pdf
+  title: Youngstown City Council minutes — special meeting of Tuesday, November 17, 2026
+  type: council-minutes
+  meeting_date: '2026-11-17'
+  meeting_kind: special
+  date_basis: the document's own first-page header (text layer)
+  url: https://youngstownohio.gov/sites/default/files/council_minutes/December%2017%2C%202026/CITY%20COUNCIL%20MINUTES%20NOVEMBER%2017%2C%202026%20FINAL.pdf
+  sha256: f32d1deb0b54fe7fdae39903ba66433b24c151051c69613963244ca33bbfac79
+  bytes: 128843
+  pages: 19
+  content_type: application/pdf
+  fetched_at: '2026-12-18T21:51:18Z'
+  status: downloaded
+  content_verified: text-layer
+  note: A special session convened at 12:15 pm (the calendar's regular meeting was November 18; no minutes for a
+    November 18 meeting are posted). No data-center item; RES-26-12 supports extending the Mahoning River Water
+    Trail.
+- filename: CITY COUNCIL AGENDA DECEMBER 2 2026 NUMBERED.pdf
+  title: Youngstown City Council agenda — regular meeting of Wednesday, December 2, 2026
+  type: council-agenda
+  meeting_date: '2026-12-02'
+  meeting_kind: regular
+  date_basis: the document's own first-page header (text layer)
+  url: https://youngstownohio.gov/sites/default/files/council_agendas/December%2017%2C%202026/CITY%20COUNCIL%20AGENDA%20DECEMBER%202%202026%20NUMBERED.pdf
+  sha256: 70d2791aca6f74611d66a7169a15afea90030af2a386dcc154232d22ee7d7d3d
+  bytes: 156563
+  pages: 3
+  content_type: application/pdf
+  fetched_at: '2026-12-18T21:51:08Z'
+  status: downloaded
+  content_verified: text-layer
+- filename: CITY COUNCIL MINUTES DECEMBER 2, 2026 FINAL.pdf
+  title: Youngstown City Council minutes — regular meeting of Wednesday, December 2, 2026
+  type: council-minutes
+  meeting_date: '2026-12-02'
+  meeting_kind: regular
+  date_basis: the document's own first-page header (text layer)
+  url: https://youngstownohio.gov/sites/default/files/council_minutes/December%2017%2C%202026/CITY%20COUNCIL%20MINUTES%20DECEMBER%202%2C%202026%20FINAL.pdf
+  sha256: 2356f3174434306733d0d7480de19e4c0170ea09155e61613993607e33267a86
+  bytes: 133821
+  pages: 10
+  content_type: application/pdf
+  fetched_at: '2026-12-18T21:51:18Z'
+  status: downloaded
+  content_verified: text-layer
+  note: Five requests to speak before Council are read and filed (COM-26-188 to COM-26-192); the minutes do not
+    record what was said. Legislation ORD-26-420 to ORD-26-439 and ORD-26-394 (pay raises); none concerns a data
+    center. Council entered executive session at 6:31 pm to discuss 'pending litigation' (roll call 6 yeas, 1 nay,
+    Turner) and resumed at 6:49 pm to adjourn; the litigation is not named.
