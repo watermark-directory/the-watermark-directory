@@ -2,11 +2,7 @@
   "site": "youngstown",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-<<<<<<< HEAD
-  "generated_at": "2026-12-18T20:02:06+00:00",
-=======
-  "generated_at": "2026-12-18T19:53:27+00:00",
->>>>>>> 321f9529c13fa454da41161511cecebfb0d0fc2e
+  "generated_at": "2026-12-18T20:16:04+00:00",
   "feed_count": 29,
   "row_total": 620,
   "readiness": {
