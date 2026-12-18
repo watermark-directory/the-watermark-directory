@@ -139,6 +139,29 @@ deeds:
         behind a $16,000,000 mortgage to Heller Financial, Inc., as agent, under an intercreditor
         agreement that also names SFI Parent Co. and SF Holdings, Inc. Index rows only: the two Heller
         mortgages (200100032966, 200100032967) and the merger (200100033874, recorded 2001-09-07).
+    - instrument_no: '200500005192'
+      type: Quit-Claim Deed
+      recorded: '2005-02-16'
+      official_record: OR 5509, pages 355-357
+      grantor: Steel Forming, Inc. (Delaware corporation, successor by merger to the California company)
+      grantee: Parker-Hannifin Corporation (Ohio corporation)
+      lots_matched_to_parcels:
+        - {lot: '62366', parcel: 53-011-0-629.00-0 (part of, per the deed), deed_acres: 1.0219}
+      executed: '2005-02-10'
+      lot_origin: >-
+        Lot 62366 was replatted out of Lot 14943 (The Replat of City Lot No. 14943, Plat Vol. 108,
+        p. 22); Lot 14943 is restated at 15.9455 acres. The 2013 deed 201300029057 conveys Lot 62366
+        as 38 Hubbard Road.
+      same_day_instruments: >-
+        Read: reciprocal easement agreement 200500005193 (OR 5509/358, dated as of 2005-02-15), a
+        shared driveway off Hubbard Road and a perpetual south front driveway off Logan Avenue over
+        Lots 14942, 14943 and 62366; and first amendment 200500005191 (OR 5509/348), which makes the
+        2001 front-driveway easement perpetual because the Hubbard Road access roadway "shall not be
+        constructed". The reciprocal agreement contemplates Parker-Hannifin ceasing to occupy both of
+        its lots and visiting Lot 62366 only "periodically ... to satisfy remediation requirements",
+        and relieves Steel Forming of hazardous substances in the easement area as of that date
+        [verified]. In both easement instruments Steel Forming's address is 1775 Logan Avenue
+        [verified]. Index rows only: three PR/SUB/MTGE rows of the same day.
     - instrument_no: '201300029057'
       type: Limited Warranty Deed
       recorded: '2013-10-04'
@@ -206,15 +229,16 @@ what_stays_open:
     filings name no landlord; Middlefield Industrial Complex Inc and Star Manufacturing LLC are the
     record owners at 1775 Logan, not established counterparties [open].
   - The lease itself (EX-10.1 says a land use contract runs through 2030-12-31) [open].
-  - The unpulled mortgages and the 2005 Parker-Hannifin / Steel Forming instruments (Recorder index
-    rows only; see `deeds`), and the 2001 Logan Avenue lease itself, which the 2013 assignment names
+  - The unpulled mortgages (Recorder index rows only; see `deeds`), and the 2001 Logan Avenue
+    lease itself, which the 2013 assignment names
     but does not attach. Party-name searches of the Recorder's index under Steel Forming,
     Parker-Hannifin and Commercial Metal on 2026-12-18 returned no lease or lease-memorandum row, a
-    dated negative limited to those searches; it may be indexed under another name. None of the eight
-    2001 instruments that were pulled names it [open].
+    dated negative limited to those searches; it may be indexed under another name. None of the
+    eight 2001 or three 2005 instruments that were pulled names it [open].
   - Which parcel the 1775 Logan Avenue premises of that 2001 lease occupy. The assignment describes
-    no lot. The 2013 deed gives Lot 14942's address as 1775 Logan Avenue, and in 2001 Lot 14942 was
-    the land Parker-Hannifin kept while selling Steel Forming Lot 14943, so a lease from
-    Parker-Hannifin to Steel Forming would most plausibly be of space on Lot 14942. That is
-    [inference]; no instrument says it [open].
+    no lot. The 2013 deed gives Lot 14942's address as 1775 Logan Avenue, but in 2005 Steel Forming
+    gave 1775 Logan Avenue as its own address while it owned Lot 14943, so the address does not
+    settle which lot [open].
+  - What the "remediation requirements" on Lot 62366 (38 Hubbard Road) named in easement
+    200500005193 were, and under which agency or program [open].
   - The auditor's property card (building records, square footage) for each parcel [open].

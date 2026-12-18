@@ -1,0 +1,78 @@
+doc_id: 200500005192-f182a6a7
+source_path: data/documents/recorder/youngstown/200500005192/p1_00.png
+kind: deed
+source_files:
+- data/documents/recorder/youngstown/200500005192/p1_00.png
+- data/documents/recorder/youngstown/200500005192/p1_10.png
+- data/documents/recorder/youngstown/200500005192/p1_01.png
+- data/documents/recorder/youngstown/200500005192/p1_11.png
+- data/documents/recorder/youngstown/200500005192/p2_00.png
+- data/documents/recorder/youngstown/200500005192/p2_10.png
+- data/documents/recorder/youngstown/200500005192/p2_01.png
+- data/documents/recorder/youngstown/200500005192/p2_11.png
+- data/documents/recorder/youngstown/200500005192/p3_00.png
+- data/documents/recorder/youngstown/200500005192/p3_10.png
+- data/documents/recorder/youngstown/200500005192/p3_01.png
+- data/documents/recorder/youngstown/200500005192/p3_11.png
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read:
+- 0
+- 1
+- 2
+dpi: 200
+source_text_excerpt: ''
+read_method: 'Read from the Recorder''s page images: each page''s four tiles were stitched and read page by page, with
+  a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against
+  the page image. No vision-model call. The images are the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'
+deed:
+  confidence: high
+  warnings:
+  - 'dpi is inferred: the viewer serves 1696x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer
+    does not state it.'
+  - Lot 62366 was carved out of Lot 14943 by The Replat of City Lot No. 14943 (Plat Vol. 108, p. 22). The deed calls
+    it "Part of PPN 53-011-0-629.00-0". The 2013 deed 201300029057 conveys Lot 62366 as 38 Hubbard Road.
+  - A handwritten "628" and "2.16.05" in the top-left margin of page 1 look like an auditor's transfer notation. Whether
+    they mean Lot 62366 was carried onto parcel 628.00 is not stated.
+  instrument_type: Quit-Claim Deed
+  instrument_no: '200500005192'
+  recording_date: '2005-02-16'
+  grantors:
+  - Steel Forming, Inc.
+  grantees:
+  - Parker-Hannifin Corporation
+  consideration: 10
+  parcel_ids: []
+  county: Mahoning
+  legal_description: 'City Lot No. 62366 in The Replat of City Lot No. 14943 in The Replat of Parker Hannifin Plat No.
+    1 (Mahoning County Record of Plats Vol. 108, p. 22), beginning at an iron pin on the northerly line of Hubbard Road
+    at the southwesterly corner of Outlot No. 1309, containing 1.0219 acres (Exhibit A). Part of PPN 53-011-0-629.00-0.
+    Prior instrument: OR Book 5142, page 1197.'
+  grantor_as_described: Steel Forming, Inc., a Delaware corporation, successor by merger to Steel Forming, Inc., a California
+    corporation
+  grantee_as_described: Parker-Hannifin Corporation, an Ohio corporation, tax mailing address 6035 Parkland Boulevard,
+    Cleveland, Ohio 44124
+  grantor_signer: William Kowal, President, Steel Forming, Inc.
+  executed: '2005-02-10'
+  acknowledged: 2005-02-10, Cuyahoga County, Anna M. Black, Notary Public
+  prepared_by: Andrea L. Csomos, Esq., Baker & Hostetler LLP, 3200 National City Center, 1900 East 9th Street, Cleveland,
+    Ohio 44114
+  return_to: 'LandAmerica Title Insurance Corporation, 1300 East 9th Street, Suite 1201, Cleveland, OH 44114 (Attn: Linda
+    A. Fawls)'
+  recording: Filed for record 02-16-2005, OR Book 5509, pages 355-357, Ronald V. Gerberry, Recorder; fee 36.00. The Recorder
+    index row gives 2:19:00 PM.
+  lot_to_auditor_parcel:
+  - lot: '62366'
+    parcel: 53-011-0-629.00-0 (part of, as of this deed)
+    basis: 'The deed''s own legal description: "Part of PPN 53-011-0-629.00-0".'
+  note: 'Steel Forming conveys back to Parker-Hannifin, for a nominal $10, the 1.02-acre corner of its 2001 plant lot
+    at Hubbard Road (Lot 62366). The reciprocal easement recorded with it calls this "Parker''s Acquired Property" and
+    contemplates Parker-Hannifin visiting it periodically "to satisfy remediation requirements". One of three instruments
+    between Parker-Hannifin and Steel Forming recorded 2005-02-16 (200500005191, 200500005192, 200500005193), the day
+    after the 2001 Logan Avenue lease''s amendment dated 2005-02-15 that assignment 201300029060 names. None of the three
+    names the lease. Read from the Recorder''s page images: each page''s four tiles were stitched and read page by page,
+    with a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against
+    the page image. No vision-model call. The images are the Recorder''s free "UNOFFICIAL COPY" prints, not certified
+    copies.'

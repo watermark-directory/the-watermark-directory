@@ -173,7 +173,7 @@ def _git_commit_dates(paths: Sequence[str], repo_root: Path) -> dict[str, str]:
     commits newest-first, so a path's *first* appearance is its last-commit date. Returns ``{}`` on
     any git failure (missing binary, not a repository) — the caller degrades freshness to null.
 
-    Three hazards, each met in practice (#2165):
+    Four hazards, each met in practice (#2165):
 
     - **The merge rewrites this date.** A rebase merge rewrites the committer date; a squash merge
       mints a new commit whose author AND committer date are the merge time, so ``%aI`` would not
@@ -184,13 +184,29 @@ def _git_commit_dates(paths: Sequence[str], repo_root: Path) -> dict[str, str]:
       ``fetch-depth: 0`` (the weekly sweep drifted all 37 sites this way).
     - **Export after committing the data.** A source not yet committed has no date, so its row
       exports ``updated: null`` — which the drift gate does catch.
+    - **Rename detection needs the network on a blobless clone.** Git's default rename detection
+      compares blob contents, and the CI ``bundles`` job clones with ``filter: blob:none``, so the
+      walk fetched blobs from the promisor remote mid-export. When GitHub was unreachable the
+      walk failed, every date degraded to null, and the gate reported every site as drifted.
+      ``--no-renames`` needs trees only. It changes no date: a renamed-away path that exists
+      at HEAD was re-added by a newer commit, which the walk meets first.
     """
     if not paths:
         return {}
     wanted = set(paths)
     try:
         proc = subprocess.run(
-            ["git", "-C", str(repo_root), "log", "--format=%cI", "--name-only", "--", "data"],
+            [
+                "git",
+                "-C",
+                str(repo_root),
+                "log",
+                "--no-renames",
+                "--format=%cI",
+                "--name-only",
+                "--",
+                "data",
+            ],
             capture_output=True,
             text=True,
             check=True,

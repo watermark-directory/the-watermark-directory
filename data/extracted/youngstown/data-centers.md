@@ -172,9 +172,30 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
     Parent Co. and SF Holdings, Inc. Read together, the ten days look like Parker-Hannifin selling
     Steel Forming to a new owner, but that is `[inference]`: the recorded pages show the merger
     name change and the new officer, not a sale.
-  - None of the eight names the 2001 lease. The 2013 deed gives Lot 14942's address as 1775 Logan
-    Avenue, and Lot 14942 is the land Parker-Hannifin kept, so the leased premises were most
-    plausibly on Lot 14942. That is `[inference]`.
+  - None of the eight names the 2001 lease.
+- **The 2005 rearrangement** (three instruments recorded 2005-02-16, the day after the lease's
+  2005-02-15 amendment; read in `data/extracted/recorder/youngstown/2005*.yaml`). Each point is
+  `[verified]` as to the instrument unless tagged otherwise:
+  - **Quit-claim deed 200500005192** (OR 5509/355): Steel Forming, Inc. (Delaware), signing through
+    William Kowal, conveys back to Parker-Hannifin for $10 **Lot 62366**, a 1.0219-acre corner on
+    Hubbard Road replatted out of Lot 14943 ("Part of PPN 53-011-0-629.00-0"). The 2013 deed
+    201300029057 conveys Lot 62366 to Middlefield as **38 Hubbard Road**, the premises of the 2013
+    leaseback to Parker-Hannifin. Lot 14943 is restated at 15.9455 acres.
+  - **Reciprocal easement agreement 200500005193** (OR 5509/358), dated as of 2005-02-15: a shared
+    driveway off Hubbard Road and a perpetual 25-foot south front driveway off Logan Avenue. It
+    contemplates Parker-Hannifin ceasing to occupy both of its lots, and using the driveway only
+    "periodically ... to satisfy **remediation requirements**" on Lot 62366. It also says Steel
+    Forming is not responsible for hazardous substances in the easement area as of that date. What
+    is being remediated, and under what program, is `[open]`.
+  - **First amendment 200500005191** (OR 5509/348) makes the 2001 front-driveway easement
+    perpetual, because the Hubbard Road access roadway "shall not be constructed".
+  - Both easement instruments are signed in counterparts by William Kowal (Steel Forming) and Lee C.
+    Banks (Parker-Hannifin, Vice President and President, Hydraulics Group). Prepared by Baker &
+    Hostetler.
+  - In both easement instruments Steel Forming gives its own address as **1775 Logan Avenue**,
+    while it owned Lot 14943. So the address does not by itself place the 2001 leased premises on
+    Lot 14942 (the 2013 deed's address for that lot), as an earlier reading of this register
+    suggested. Which lot the leased premises were on is `[open]`. None of the three names the lease.
 - **Which parcel holds the leased warehouse, and who the lessor is, is `[open]`.** The record owners
   above are not established counterparties to Glorious Star's land use contract.
 - **Zoning:** both address points lie in a Youngstown City **IG** district, labelled "Industrial
@@ -282,10 +303,10 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
    themselves, from SOSDirect, a paid search) (§2b); any
    Glorious Star filing after 2025-10-24; the auditor property cards for parcels 628.00, 293.00 and 629.00 (§2a); the land use contract;
    the 2001 lease itself, which the 2026-12-18 party-name searches did not locate (further index
-   searches, a party to it or litigation files), and the 2005
-   Parker-Hannifin and Steel Forming instruments recorded the day after its amendment (deed
-   200500005192, easement 200500005193, easement amendment 200500005191) (§2a); and any Mahoning
-   County building or City zoning
+   searches, a party to it or litigation files) (§2a); the record behind the "remediation
+   requirements" on Lot 62366 (38 Hubbard Road) that the 2005 easement names (Ohio EPA or U.S. EPA
+   files on the Parker-Hannifin Youngstown site) (§2a); and any Mahoning County building or City
+   zoning
    permit, by records request. A permit is what would pin a `SiteFacility`; the SEC filings do not.
 2. **Youngstown City Council legislation search** for "data center" and "moratorium", plus the
    2026-12-02 meeting minutes or video. This is the positive control the sweep lacked.
