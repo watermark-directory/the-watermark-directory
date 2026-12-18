@@ -58,12 +58,19 @@
           "speaker": "Administrator Boyle; Dave Robinson"
         },
         {
-          "id": "COUNSEL-FEES-PAID-BY-DEVELOPER",
+          "id": "TOWNSHIP-PAID-COUNSEL-FEES",
           "tag": "[verified]",
-          "statement_verbatim": "\"Mr. Coleman moved to approve a Then & Now payment to Ice Miller for legal counsel regarding economic development in the amount of $12,537. Mr. Boyle noted that as part of the agreement Aligned Data will be paying for these fees.\"",
+          "statement_verbatim": "\"Mr. Coleman moved to approve a Then & Now payment to Ice Miller for legal counsel regarding economic development in the amount of $12,537.\"",
           "resolution_no": "2023-188",
           "amount_usd": 12537,
-          "note": "Res. 2023-188, adopted 2-0 the same night (p2). The $12,537 payment is the township's own act. That Aligned reimburses it \"as part of the agreement\" is the administrator's statement; the reimbursement clause itself is in the agreement, which is not in hand."
+          "note": "Res. 2023-188, adopted 2-0 the same night (p2). The payment is the township's own act."
+        },
+        {
+          "id": "COUNSEL-FEES-REIMBURSEMENT-STATED",
+          "tag": "[verified]",
+          "statement_verbatim": "\"Mr. Boyle noted that as part of the agreement Aligned Data will be paying for these fees.\"",
+          "speaker": "Administrator Boyle",
+          "note": "[verified] only as the township administrator's statement of what the agreement provides, made in the future tense. It does not establish that Aligned has paid: the reimbursement clause is in the agreement, which is not in hand, and whether the $12,537 was reimbursed is [open] (below)."
         }
       ],
       "open": [
