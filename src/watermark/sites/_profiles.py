@@ -4652,7 +4652,13 @@ _PORTSMOUTH = SiteProfile(
     hydro_utm_epsg=32617,  # [verified] UTM 17N (Portsmouth area ~82.84 degW; zone 17 spans 84-78 degW)
     lsc_default_ga="136",
     gis_parcel=OHIO_STATEWIDE_PARCEL_SCHEMA.model_copy(
-        update={"reference_dir": "portsmouth-gis", "query_scope": "County='Scioto'"}
+        update={
+            "reference_dir": "portsmouth-gis",
+            "query_scope": "County='Scioto'",
+            # Scioto's LocalParcelIDs are alphanumeric (e.g. '23ROW'); the inherited "dashless"
+            # rule strips letters, so a lookup would query '23' and miss the stored parcel.
+            "id_normalize": "verbatim",
+        }
     ),  # [reference] OGRIP scoped to Scioto
     gis_zoning=None,
     gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "portsmouth-gis"}),
