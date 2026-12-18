@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "516096d0fd53cdcb898cc249969f05eb9e8c4abf5783849a5ab7b955a86dab68",
+  "catalog_version": "fc3c9c80efb21bd0fc371e4a8ac26cd23c8ca6cde1cd7f2c89d5561878daf574",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "sandusky",
       "local_id": "rsei-inventory",
       "title": "Erie County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sandusky:subdivisions-sandusky",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "subdivisions-sandusky",
+      "title": "Erie County Political-Subdivision Meeting-Records Registry (Sandusky)",
       "feed": "catalog"
     },
     {

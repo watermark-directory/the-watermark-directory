@@ -3911,8 +3911,8 @@ _PIKETON = SiteProfile(
 # adjacent direct-Lake-Erie tributaries are 04100012 (Huron-Vermilion). Registered under the
 # network's `sandusky` branch (the Sandusky Bay estuary system), receiving water = Sandusky Bay,
 # NOT the Sandusky River — do not screen against a Sandusky-River 7Q10. Grid = FirstEnergy / PJM
-# ATSI (Ohio Edison #13998; Toledo Edison #18997 is the alternative — parcel-specific confirmation
-# is [open]). No committed Sandusky POTW inventory yet → basin screen degrades to empty.
+# ATSI (Ohio Edison #13998, named by FirstEnergy's OPSB 26-0527-EL-BLN substation filing for the
+# Aligned customer — see data/extracted/sandusky/data-centers.md §3).
 _SANDUSKY = SiteProfile(
     slug="sandusky",
     basin="sandusky",  # [verified as Sandusky-Bay estuary system] direct to Sandusky Bay → Lake Erie; NOT the Sandusky River mainstem (see note above)
@@ -3924,7 +3924,7 @@ _SANDUSKY = SiteProfile(
     nasa_power_lon=-82.7080,
     rsei_fips="39043",  # [verified] Erie County, OH
     econ_fips="39043",
-    eia861_utility_number=13998,  # [inference] Ohio Edison Co (FirstEnergy, PJM ATSI) — City of Sandusky aggregation points to Ohio Edison; Toledo Edison #18997 is the alternative; parcel-specific confirmation [open]
+    eia861_utility_number=13998,  # [reference] Ohio Edison Co (FirstEnergy, PJM ATSI) — FirstEnergy's OPSB 26-0527-EL-BLN Sandusky South Substation serves Aligned NEO PropCo via Ohio Edison retail delivery points
     ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) — B2/#1639
     rto_name="PJM Interconnection",
     parcels_url=(  # [reference] OGRIP Ohio statewide parcels public view, scoped to County='Erie'
@@ -3972,10 +3972,11 @@ _SANDUSKY = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] data-center dimension = Aligned NEO-01 campus; pending a pinned facility
     serving_utility_citation=(
-        "FirstEnergy / PJM ATSI zone — City of Sandusky aggregation materials point to Ohio Edison "
-        "Co (#13998) as the distribution utility; The Toledo Edison Co (#18997) also serves parts of "
-        "Erie County. The utility serving the Aligned parcel specifically is [open] pending the "
-        "interconnection/PUCO filing. [inference]"
+        "FirstEnergy / PJM ATSI zone — Ohio Edison Co (#13998) serves the Aligned parcel: ATSI and "
+        "Ohio Edison's OPSB 26-0527-EL-BLN (new 345/138 kV Sandusky South Substation, Perkins Twp) "
+        "provides 'two 138 kV retail delivery points' for Aligned Data Centers NEO PropCo LLC "
+        "[reference] (FirstEnergy project page; the Letter of Notification itself is not yet read). "
+        "Perkins Twp's 2025-03-25 minutes say Aligned 'worked with Ohio Edison on supply updates'."
     ),
     lmp_usd_mwh=45.84,  # [reference] connector-sourced PJM ATSI-zone day-ahead annual mean (committed ATSI fixture)
     lmp_citation=(

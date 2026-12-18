@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "4670d9e00c4386a93d4d912208d526ca21a889f6ba7dbd1d4bc25300481173f1",
+  "catalog_version": "55471a858e7983cc04d6d2ec5b4cded8f5b3d61a74f8eab8a39929761682bb9b",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -2393,6 +2393,14 @@
       "site": "lima",
       "local_id": "subdivisions-portsmouth",
       "title": "Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-sandusky",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-sandusky",
+      "title": "Erie County Political-Subdivision Meeting-Records Registry (Sandusky)",
       "feed": "catalog"
     },
     {
