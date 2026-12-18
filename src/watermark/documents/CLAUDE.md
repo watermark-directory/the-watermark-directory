@@ -30,4 +30,8 @@ Read-only source-document access. Defers to the root [`CLAUDE.md`](../../../CLAU
   image straight to the vision model, no OCR hint. The document *kind* dispatch is
   unchanged — an image source flows through the same `extract_<kind>` as a PDF; it's
   an alternate *source format*, not a new kind (`_read_doc` branches on `is_image`).
+- `vault.py` / `store.py` — the vault record and its store (epic #2141). `store.py` asks the R2
+  store about every recorded address (`manifest --check --remote`) and pulls into the yidam
+  cache (`watermark documents pull`). It writes **only** to the cache, hashing each object before
+  it becomes reachable, and never writes under `data/documents/**`.
 - New backends should stay permissively licensed (this is a proprietary project).
