@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T19:53:01.000652+00:00'
+reconciled_at: '2026-12-18T20:13:12.674769+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -361,8 +361,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: b44b0ff8d3532104d1f97ca5da90d0e4b7bae67552cd5af2d263711257df3468
-    size_bytes: 730992
+    sha256: c51c6a2eecf14a86a67ab6cc7addb54b88058de374156d9549ddf8820edfc7e8
+    size_bytes: 732844
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -652,8 +652,8 @@ entries:
         stale: false
       youngstown:
         exists: true
-        sha256: 5718f985ddec6cb0cdeb4b14b14ec35224893b8be193f63077073bd91dacdcc1
-        size_bytes: 26803
+        sha256: 13f342c04bfbec1ca8406f1c507587ad4738901a05b51bf31e37ea98677fba13
+        size_bytes: 28655
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -960,8 +960,8 @@ entries:
     site_scope: site:xenia
   data-centers-youngstown:
     exists: true
-    sha256: 5718f985ddec6cb0cdeb4b14b14ec35224893b8be193f63077073bd91dacdcc1
-    size_bytes: 26803
+    sha256: 13f342c04bfbec1ca8406f1c507587ad4738901a05b51bf31e37ea98677fba13
+    size_bytes: 28655
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -4675,18 +4675,18 @@ entries:
     site_scope: site:wapakoneta
   youngstown-recorder-deeds:
     exists: true
-    sha256: fc194da8a48a1949dac3fa819dec0f012fe441c7fd0d6c8805e52c63ad17c2dd
-    size_bytes: 71490
+    sha256: b59dfff2aba540113ec7c42ef5dad0ea59ed875352d49ee1f558b0f886e854d2
+    size_bytes: 91973
     lfs_materialized: true
-    file_count: 12
+    file_count: 15
     missing: []
     asof: null
     stale: false
     site_scope: site:youngstown
   youngstown-valor-logan:
     exists: true
-    sha256: 5317e144a50ef6817a07ac6f2185baea2ebae71b3695a4e86bc9335f7aff548f
-    size_bytes: 13216
+    sha256: 646bf78d2ed65f36c47c5391bfde43502dfd492781bea3b2290f763afba4d8a3
+    size_bytes: 14836
     lfs_materialized: true
     file_count: 1
     missing: []

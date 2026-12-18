@@ -94,8 +94,8 @@
     "label": "Parker-Hannifin Corporation",
     "scope": "site",
     "links_out": 1,
-    "links_in": 2,
-    "lines": 14,
+    "links_in": 3,
+    "lines": 15,
     "updated": "2026-12-18"
   },
   {
@@ -127,7 +127,7 @@
     "label": "Youngstown",
     "scope": "site",
     "links_out": 3,
-    "links_in": 35,
+    "links_in": 38,
     "lines": 14,
     "updated": null
   },
@@ -149,8 +149,8 @@
     "label": "Steel Forming Inc.",
     "scope": "site",
     "links_out": 1,
-    "links_in": 2,
-    "lines": 14,
+    "links_in": 3,
+    "lines": 15,
     "updated": "2026-12-18"
   },
   {
@@ -1100,6 +1100,39 @@
     "updated": "2026-12-18"
   },
   {
+    "id": "record/recorder-youngstown-200500005191-easement-amendm",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200500005191 · easement amendment",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "record/recorder-youngstown-200500005192-deed",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200500005192 · deed",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "record/recorder-youngstown-200500005193-easement",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200500005193 · easement",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": "2026-12-18"
+  },
+  {
     "id": "record/recorder-youngstown-201300029057-deed",
     "node_class": "record",
     "kind": "record",
@@ -1324,6 +1357,17 @@
     "node_class": "relation",
     "kind": "relation",
     "label": "PARKER HANNIFIN conveyed_to STEEL FORMING",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "relation/steel-forming-conveyed-to-parker-hannifin",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "STEEL FORMING conveyed_to PARKER HANNIFIN",
     "scope": "site",
     "links_out": 2,
     "links_in": 0,
