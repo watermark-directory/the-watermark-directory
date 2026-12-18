@@ -57,6 +57,11 @@ storage:
 - relpath: extracted/oepa/sidney/4330768.epa.yaml
   media_type: application/x-yaml
   lfs: false
+# The DSWPTI-260517 APPLICATION package (eDoc 4158414), read by OCR 2026-12-18: the one design
+# flow on the record for the campus's sewer (future 0.401 MGD). Companion to the PTI and plan set above.
+- relpath: extracted/oepa/sidney/4158414.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
 refresh:
   cadence: static
 provenance: document

@@ -941,8 +941,12 @@ pass_2026_12_18:
     tag: '[verified]'
     statement: >-
       RESTORED from the new host. The 2,050,505 bytes match the sha256 recorded in filename-map.yaml
-      and vault.yaml (f0bcd545…), so the chain of custody holds. Still UNREAD: 18 pages, no text
-      layer, so it needs a rendered/OCR read. That read is owed, not done.
+      and vault.yaml (f0bcd545…), so the chain of custody holds. Unread on the pass itself.
+    read_2026_12_18: >-
+      READ later the same day by OCR on 300 DPI renders: data/extracted/oepa/sidney/4158414.epa.yaml.
+      It states a future non-residential design flow of 0.401 MGD for the "future data center
+      campus", against the City's 390,493 gpd sewer reservation, and it is signed by Brandon Oyer,
+      who is therefore the plan submitter and not Ohio EPA staff. No cooling design.
 
   triggers:
   - trigger: 2026-12-17 — THE AIR DRAFT
@@ -2038,12 +2042,6 @@ next_check:
     route: >-
       eDoc County=SHELBY, Entity "CMH-232" (65 docs at 2026-12-18) and Entity "SIDNEY DATA" (9);
       Secondary ID DSW401262560W (35).
-  - date: '2027-01-04'
-    what: >-
-      READ eDoc 4158414, the PTI application package on DSWPTI-260517 (18 pp., no text layer). Its
-      bytes are restored and sha256-verified (pass_2026_12_18). It needs a rendered/OCR read. It
-      is the likelier of the pair to state a design flow.
-    route: data/documents/oepa/sidney/4158414.pdf, or watermark documents hydrate
   - date: '2027-01-04'
     what: >-
       FERC: any filing in ER26-2303, a new DP&L/AES Ohio CSA naming Amazon or Sidney, and whether

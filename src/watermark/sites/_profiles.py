@@ -3970,7 +3970,45 @@ _SANDUSKY = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] data-center dimension = Aligned NEO-01 campus; pending a pinned facility
+    # grid / facility — the Aligned NEO-01 campus (#1376), declared at the depth the register
+    # (data/extracted/sandusky/data-centers.md) supports and no deeper. Identity, operator, land
+    # and the four documented incentive instruments are [verified]; EVERYTHING the facility
+    # readiness grade keys on is [open]: no IT load (the press "~96 MW first building" is
+    # [reference] and not carried), no air permit / genset fleet (none found — and the withdrawn
+    # ~282 MW gas-engine claim is NOT attributed to this site), no disclosed cooling mechanism (the
+    # "air plus closed-loop water-glycol" line is the company's own press statement, [reference]),
+    # no end use (no tenant is named). So `is_instrument_grounded` is False and the domain reads
+    # `seeded`, not `live`. What opens it is recorded in #1376: an Ohio EPA air PTI/PTIO naming
+    # 2509 Hayes Ave, or the OPSB 26-0527-EL-BLN Letter of Notification disclosing the load.
+    facilities=(
+        SiteFacility(
+            name="Aligned NEO-01 (Perkins Township)",
+            status=FacilityLifecycle.CONFIRMED,  # [verified] development agreement 2023-11-14; groundbreaking May 2024 [reference]; energized capacity [open]
+            operator="Aligned Data Centers (NEO) Propco, LLC",
+            operator_citation=(
+                "[verified] the party named in Perkins Twp's development agreement, Res. 2023-184 "
+                "(trustees, 2023-11-14), at 2509 Hayes Avenue; Ohio Tax Credit Authority 75%/15-yr "
+                "Data Center Tax Exemption to the same entity (Governor's release, 2023-09-25). "
+                "FirstEnergy's OPSB 26-0527-EL-BLN names the customer 'Aligned Data Centers NEO "
+                "PropCo LLC' [reference]. The deed owner of record is [open]."
+            ),
+            facility_type="data center campus (Aligned NEO-01; tenant and end use not named)",  # [verified] the incentives are for a data center; type beyond that [open]
+            disclosure_citation=(
+                "[verified] 2509 Hayes Ave, Perkins Twp, Erie Co. OH, zoned I-2 Heavy Industrial and "
+                "served water by Erie County (Perkins Twp trustees, 2025-03-25, written answers). "
+                "Incentive instruments, all [verified] from sha256-pinned minutes and the Governor's "
+                "release: Perkins TIF Res. 2023-214 (2023-12-19; 70/30; no bonds; $475,000 one-time "
+                "payment — $300k Perkins Local Schools, $150k township, $25k EHOVE), TIRC "
+                "continuation Res. 2025-37 (2025-03-25), development agreement Res. 2023-184, and "
+                "the Ohio TCA 75%/15-yr Data Center Tax Exemption (2023-09-25; 18 jobs, $1.6M "
+                "payroll). Floor area, investment, IT load, generation and cooling volume are all "
+                "[open] — the press figures (129 ac, ~$52M purchase, '>$200M', 4 buildings / first "
+                "~96 MW) are [reference] and not carried here. Serving utility Ohio Edison is "
+                "[reference] (OPSB 26-0527-EL-BLN, Letter of Notification not yet read). See "
+                "data/extracted/sandusky/data-centers.md."
+            ),
+        ),
+    ),
     serving_utility_citation=(
         "FirstEnergy / PJM ATSI zone — Ohio Edison Co (#13998) serves the Aligned parcel: ATSI and "
         "Ohio Edison's OPSB 26-0527-EL-BLN (new 345/138 kV Sandusky South Substation, Perkins Twp) "
