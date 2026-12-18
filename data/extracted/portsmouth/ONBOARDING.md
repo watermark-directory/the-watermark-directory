@@ -20,12 +20,12 @@ Living record for the Portsmouth · Green Twp watershed point (basin: scioto), s
 | corridor-ddf | ok | reference/hydrology/portsmouth/atlas14-corridor-ddf.yaml |
 | ssurgo-hsg | skipped | parcel geometry missing: reference/portsmouth/parcel-assemblage.geojson |
 | climatology | ok | reference/hydrology/portsmouth/nasa-power-climatology.yaml |
-| basin-screen | ok | 4/123 dischargers screened (1 violations, 2 tight) |
+| basin-screen | ok | 4/123 dischargers screened (1 violations, 2 tight) — the **Scioto** inventory, not this site's reach (HUC8 05090103, direct to the Ohio); does not satisfy gate item 3 |
 | econ-baseline | ok | reference/economics/portsmouth/baseline.yaml |
 | rsei | ok | reference/rsei/portsmouth/inventory.yaml |
 | consumer-energy | ok | reference/eia/portsmouth/consumer-energy.yaml |
 | demand-pressure | skipped | no disclosed facility, or its IT load is entirely [open] |
-| grid-profile | error | EIA-861 2024: no Short-Form ('861S') row for utility #0 in OH |
+| grid-profile | ok | reference/eia/portsmouth/grid-profile.yaml — re-run 2026-12-17 after pinning AEP Ohio #14006 (the first run errored on utility #0) |
 
 ## Review gate (blocking)
 

@@ -116,17 +116,24 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
 ### Regulatory record (status as of 2026-12-17)
 
 - USACE §404 individual permit (LRH-2025-00939-OHR): public notice issued, comments closed
-  2026-05-14 `[verified]` (`4081910.epa.yaml`). A **revised** notice, LRH-2025-00939-OHR-rev,
-  dated 2026-09-02 with comments to 2026-09-17, adds a temporary Ohio River barge, jetty, ramp and
-  conveyor to the 3.12-ac fill `[reference]` (reported; the notice itself is not yet read).
-  **Decision `[open]`.**
+  2026-05-14 `[verified]` (`4081910.epa.yaml`; that extraction covers the original notice only).
+  A **revised** notice, LRH-2025-00939-OHR-rev, dated 2026-09-02 with comments to 2026-09-17,
+  names Timothy Chadwick of Tilted Gate LLC as applicant and adds a barge spudded at about
+  38.602451, −82.849234 on the right descending bank to offload construction materials
+  (limestone), with a jetty, ramp and conveyor, to the Wetland P fill `[reference]` — from a
+  third-party-hosted copy (Circle of Blue,
+  <https://www.circleofblue.org/wp-content/uploads/2026/09/MOD-Public-Notice_LRH-2025-00939-OHR-rev.pdf>),
+  not yet read in full or matched against the Corps' own publication. **Decision `[open]`.**
 - Ohio EPA applications filed (pre-application 2025-12-05; IWP 2026-02-13; 401 2026-04-14)
-  `[verified]`. Both decisions are reported issued **2026-06-10** `[reference]`:
-  - **Isolated Wetland Permit No. 262431W**, authorizing 23.91 ac of wetland impact with
-    $3,906,680 in mitigation payments (Free Press, quoting the permit). It is a state permit for
-    non-federal wetlands, so its acreage is not comparable to the 3.12 ac in the federal notice.
-  - A conditional §401 certification; ID number `[open]`. Ohio EPA is reported to have said on
-    2026-08-18 that the barge revision needed no further state action.
+  `[verified]`.
+  - **Isolated Wetland Permit No. 262431W**, reported issued 2026-06-10, authorizing 23.91 ac of
+    wetland impact with $3,906,680 in mitigation payments `[reference]` (Free Press, quoting the
+    permit — URL under Sources). It is a state permit for non-federal wetlands, so its acreage is
+    not comparable to the 3.12 ac in the federal notice.
+  - **§401 certification: decision `[open]`.** A same-day conditional certification, and an
+    Ohio EPA statement that the barge revision needed no further state action, were seen only in
+    an aggregator summary whose source could not be identified; neither is used until Ohio EPA
+    eDocs is read.
   - The public hearing is dated 2026-05-06 at Green Local Schools by the Free Press and around
     2026-05-07 elsewhere `[reference]`; the hearing notice is `[open]`.
 - **Air PTI:** a draft permit-to-install covering **197 emergency diesel generators** and **32
@@ -171,7 +178,9 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
 - <https://www.yahoo.com/news/us/articles/public-meeting-set-tilted-gate-184700270.html> —
   Portsmouth Daily Times on the air PTI and abatement terms `[reference]`.
 - <https://freepress.org/article/ohio-epa-approved-google-s-wetland-destruction-permit-over-community-never-stopped-saying>
-  — IWP 262431W and the 401, as quoted `[reference]`.
+  — IWP 262431W, as quoted `[reference]`.
+- <https://www.circleofblue.org/wp-content/uploads/2026/09/MOD-Public-Notice_LRH-2025-00939-OHR-rev.pdf>
+  — the revised USACE notice, third-party-hosted copy `[reference]`.
 - <https://sciotovalleyguardian.com/2026/12/13/green-township-fire-warns-of-night-construction-traffic-at-google-data-center-site/>
   — night construction, Holder Construction `[reference]`.
 - <https://www.herald-dispatch.com/news/ohio_news/franklin-furnace-residents-raise-google-data-center-concerns-at-scioto-commission-meeting/article_42436ee4-3502-41c2-a699-fcab7e26d67e.html>
