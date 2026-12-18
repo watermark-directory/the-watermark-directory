@@ -1,6 +1,6 @@
 {
   "site": "van-wert",
-  "catalog_version": "5d665aa448ffc22e5be31fc5bcc6ee2d69c0b5b80d38322ef377cf8b07637287",
+  "catalog_version": "d0a2b5f1f70b7fe49144c35bb39b6b80a0f38f1d2845f382cdcd90755dc3b6a5",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1057,6 +1057,14 @@
       "site": "van-wert",
       "local_id": "rsei-inventory",
       "title": "Van Wert County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:van-wert:sos",
+      "kind": "dataset",
+      "site": "van-wert",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

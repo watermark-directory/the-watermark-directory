@@ -1,6 +1,6 @@
 {
   "site": "mansfield",
-  "catalog_version": "f4222f3d7e2c6b945cdd186008577d5bb6e528b0a1aa39f166341c1496d9d0df",
+  "catalog_version": "dae91851d569405a66683a08943bbfb50617d904cba83723d757be13e3d2ff21",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "mansfield",
       "local_id": "rsei-inventory",
       "title": "Richland County RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:sos",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

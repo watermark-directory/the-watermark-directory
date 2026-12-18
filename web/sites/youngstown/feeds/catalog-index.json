@@ -1040,7 +1040,7 @@
       "kind": "dataset",
       "site": "youngstown",
       "local_id": "sos",
-      "title": "Ohio Secretary of State business filings (extracted, by site) — today Youngstown's Glorious Star, LLC",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

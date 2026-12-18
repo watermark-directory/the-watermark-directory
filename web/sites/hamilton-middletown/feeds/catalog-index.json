@@ -1,6 +1,6 @@
 {
   "site": "hamilton-middletown",
-  "catalog_version": "e2304c7ba3d1d57ff43724cd6baa08f0b49f62358d9da9edaa06d9b1ccdd9ab5",
+  "catalog_version": "d0e5e9e3c5adb3b65eb2a2e7a0ff6369c5b95bcc361ac9ffb6fb1e4d396e6046",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "hamilton-middletown",
       "local_id": "rsei-inventory",
       "title": "Butler County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:hamilton-middletown:sos",
+      "kind": "dataset",
+      "site": "hamilton-middletown",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

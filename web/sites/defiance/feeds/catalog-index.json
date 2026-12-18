@@ -1,6 +1,6 @@
 {
   "site": "defiance",
-  "catalog_version": "cc52c36813d719448e6886e3c52e8e58828fc4a69878e754b9d6d151d61ae27c",
+  "catalog_version": "99e85ed7b5b95d3dae563b05ed1a7fe747283ebdcb45a2def4526ab631bca4cd",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1057,6 +1057,14 @@
       "site": "defiance",
       "local_id": "rsei-inventory",
       "title": "Defiance County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:sos",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

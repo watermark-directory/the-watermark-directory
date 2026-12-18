@@ -2,9 +2,9 @@
   "site": "athens",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-17T18:28:44+00:00",
+  "generated_at": "2026-12-18T00:04:04+00:00",
   "feed_count": 24,
-  "row_total": 334,
+  "row_total": 335,
   "readiness": {
     "tier": "stub",
     "domains": {
@@ -159,7 +159,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 60
+      "count": 61
     },
     {
       "name": "facts",

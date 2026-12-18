@@ -639,6 +639,70 @@
     }
   },
   {
+    "id": "sos",
+    "title": "Ohio Secretary of State business filings (extracted, by site)",
+    "scope": "extracted",
+    "collection": "sos",
+    "status": "needs-review",
+    "producer_kind": "extracted",
+    "command": null,
+    "connector_ref": null,
+    "source": "Ohio Secretary of State business filings shelved per site under data/documents/sos/<site>/ (data/documents/sos/README.md: as-received DOC ID names, a filename-map with sha256 and certificate-read dates), extracted with `watermark extract --kind sos` and reviewed against the page images. The portal refuses scripted clients (#1951), so filings are downloaded in a browser session. First shelf: Youngstown, five filings for Glorious Star, LLC, downloaded 2026-12-17; four are extracted, and the fifth (the statutory agent's own bulk address change) is recorded in the filename-map only.",
+    "external_url": null,
+    "license": "Public record (Ohio Secretary of State business filings)",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "youngstown",
+      "data-center",
+      "sos-filing"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/sos/{site}/202212300322.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/sos/{site}/202520504058.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/sos/{site}/202526701982.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/sos/{site}/202529704946.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": false,
+      "sha256": null,
+      "size_bytes": 0,
+      "lfs_materialized": true,
+      "file_count": 0,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Ohio Secretary of State business filings shelved per site under data/documents/sos/<site>/ (data/documents/sos/README.md: as-received DOC ID names, a filename-map with sha256 and certificate-read dates), extracted with `watermark extract --kind sos` and reviewed against the page images. The portal refuses scripted clients (#1951), so filings are downloaded in a browser session. First shelf: Youngstown, five filings for Glorious Star, LLC, downloaded 2026-12-17; four are extracted, and the fifth (the statutory agent's own bulk address change) is recorded in the filename-map only.",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
     "id": "wwtp-oh0027049-troy-piqua",
     "title": "Piqua WWTP (NPDES OH0027049) Effluent Record — DMR",
     "scope": "extracted",

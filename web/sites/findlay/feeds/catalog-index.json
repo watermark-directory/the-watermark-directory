@@ -1,6 +1,6 @@
 {
   "site": "findlay",
-  "catalog_version": "e2fdf7307edd4370b2bde01cb53c9f26306d0e51c6a04fe1c7c766531460ca33",
+  "catalog_version": "1f02151e01b85b3767459035cfa12f6d8cacbb686cfd89f3fbe4f40c741af8a0",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1129,6 +1129,14 @@
       "site": "findlay",
       "local_id": "rsei-inventory",
       "title": "Hancock County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:sos",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

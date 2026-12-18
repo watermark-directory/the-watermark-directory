@@ -1,6 +1,6 @@
 {
   "site": "ottawa",
-  "catalog_version": "8e54283ed20fe6b9dee1ec44b2f68ec3691fda119ea5b138cefa5d934f04fd0d",
+  "catalog_version": "1f19ddf51ce67350179c178265e077866b142c93ebf79049ae842d410aeec631",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1065,6 +1065,14 @@
       "site": "ottawa",
       "local_id": "rsei-inventory",
       "title": "Putnam County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:sos",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

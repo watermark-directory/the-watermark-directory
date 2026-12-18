@@ -1,6 +1,6 @@
 {
   "site": "shalersville",
-  "catalog_version": "54952f5afad9b63ffadb81f328bf2d2574b1e992dd24c9204c16f26971e6d4af",
+  "catalog_version": "7b1aeaa0ac7c28e80ced34e09d5ddc70c6bb2629f40831e9762763c155e1163a",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "shalersville",
       "local_id": "rsei-inventory",
       "title": "Portage County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:sos",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

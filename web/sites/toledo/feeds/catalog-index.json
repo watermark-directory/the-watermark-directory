@@ -1,6 +1,6 @@
 {
   "site": "toledo",
-  "catalog_version": "2beb44848681dde73d0c928a87019856f293e16ed33da548d279abaa13aa26ba",
+  "catalog_version": "4055cee65295c64fc08eb640b1d4d3683799075f4589924ce0552a0ace38c84c",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1065,6 +1065,14 @@
       "site": "toledo",
       "local_id": "rsei-inventory",
       "title": "Lucas County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:sos",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

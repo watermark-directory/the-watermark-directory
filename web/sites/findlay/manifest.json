@@ -2,9 +2,9 @@
   "site": "findlay",
   "bundle_version": "1.0.0",
   "contract_version": "2.10.0",
-  "generated_at": "2026-12-17T20:18:19+00:00",
+  "generated_at": "2026-12-18T00:04:52+00:00",
   "feed_count": 36,
-  "row_total": 1769,
+  "row_total": 1770,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -229,7 +229,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 73
+      "count": 74
     },
     {
       "name": "geo/campus",

@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "ac009762a69dddc30e25585f6d16f498a110e857a8799d6e731003e47ebdf689",
+  "catalog_version": "14e121c8aebd1c7f557eb201b75e9b63602fccd9e69d45e11f756ae543048e89",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1049,6 +1049,14 @@
       "site": "portsmouth",
       "local_id": "rsei-inventory",
       "title": "Scioto County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:sos",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

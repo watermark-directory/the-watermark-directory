@@ -1,6 +1,6 @@
 {
   "site": "greenville",
-  "catalog_version": "8a40c5bf03f43fb02ff4772e2f07b4b67df9caa0364fed386e6a1428213ae974",
+  "catalog_version": "bfc6059fa4e14d55bdbd04a75e7fa74c7b094a2a0244b352dcbc8cc14ca1b41e",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "greenville",
       "local_id": "rsei-inventory",
       "title": "Darke County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:greenville:sos",
+      "kind": "dataset",
+      "site": "greenville",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {

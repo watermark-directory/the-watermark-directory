@@ -1,6 +1,6 @@
 {
   "site": "cleveland",
-  "catalog_version": "36bda3c9501ec138ac12b2141d12fcc178253d0560c7e3e303d2fb6f90192a68",
+  "catalog_version": "1c7e33d3a115eef467ed99be6de5163ddb1607f3d206c93d4a4b2379421fff36",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "cleveland",
       "local_id": "rsei-inventory",
       "title": "Cuyahoga County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:cleveland:sos",
+      "kind": "dataset",
+      "site": "cleveland",
+      "local_id": "sos",
+      "title": "Ohio Secretary of State business filings (extracted, by site)",
       "feed": "catalog"
     },
     {
