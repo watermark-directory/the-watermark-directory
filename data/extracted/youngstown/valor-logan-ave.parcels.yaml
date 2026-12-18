@@ -127,10 +127,12 @@ deeds:
         1309 (40 Hubbard Rd), and Lots 34662 (26 Florist St), 14933 (15 Tod Lane), 27685, 14931,
         14932 and 14934 (Logan Ave).
       same_day_instruments: >-
-        Per the Recorder's index, also recorded 2013-10-04: a mortgage from Middlefield to Parker
-        Hannifin (201300029058), a lease from Middlefield to Parker Hannifin (201300029059) and an
-        assignment of lease from Parker Hannifin and Steel Forming Inc to Middlefield (201300029060).
-        Not pulled.
+        Also recorded 2013-10-04. Pulled and read: the assignment of lease 201300029060, by which
+        Parker-Hannifin assigned to Middlefield its 2001 lease of 1775 Logan Avenue to Commercial
+        Metal Forming, successor in interest to Steel Forming Inc. (month-to-month since a 2012-02-27
+        letter); and the lease 201300029059, a 48-month rent-free leaseback to Parker-Hannifin of
+        20,125 sq ft at 38 Hubbard Road. Index row only: a mortgage from Middlefield to Parker
+        Hannifin (201300029058).
     - instrument_no: '201600026642'
       type: Limited Warranty Deed
       recorded: '2016-12-02'
@@ -177,6 +179,9 @@ what_stays_open:
     filings name no landlord; Middlefield Industrial Complex Inc and Star Manufacturing LLC are the
     record owners at 1775 Logan, not established counterparties [open].
   - The lease itself (EX-10.1 says a land use contract runs through 2030-12-31) [open].
-  - The transfer history before 2013 and 2016, and the unpulled same-day lease, lease assignment and
-    mortgages (Recorder index rows only; see `deeds`) [open].
+  - The transfer history before 2013 and 2016, the unpulled mortgages (Recorder index rows only;
+    see `deeds`), and the 2001 Logan Avenue lease itself, which the 2013 assignment names but does
+    not attach [open].
+  - Which parcel the 1775 Logan Avenue premises of that 2001 lease occupy. The assignment describes
+    no lot [open].
   - The auditor's property card (building records, square footage) for each parcel [open].

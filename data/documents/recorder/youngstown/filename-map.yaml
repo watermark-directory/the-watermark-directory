@@ -10,7 +10,9 @@ meta:
     screen. Those tile bytes are what was received, and they are kept unaltered. Because the served names
     were ephemeral and extensionless, each tile is shelved as <instrument_no>/p<page>_<grid_pos>.png and
     its served name is recorded in `served_as`. A stitched page or PDF would be a derived artifact, so none
-    is committed. Every image carries the Recorder''s "UNOFFICIAL COPY" watermark: these are the free public
+    is committed. The lease and lease assignment recorded with the 2013 deed were pulled the same day. Midway
+    through the lease the viewer began answering 401 Unauthorized; a fresh search reopened it with no challenge,
+    and its last page was captured then. Every image carries the Recorder''s "UNOFFICIAL COPY" watermark: these are the free public
     images, not certified copies. Dates come from each deed''s own recording stamp, not from the index.
     Added for #1292.'
   route: rep5laredo.fidlar.com/OHMahoning/AvaWeb (Fidlar AVA, the Mahoning County Recorder's free public search). The image
@@ -21,7 +23,7 @@ meta:
     result: 4 instruments, all recorded 10/4/2013. DEED 201300029057 (shelved here); MORTGAGE 201300029058 (Middlefield
       to Parker Hannifin, B:6053 P:2434, 7 pages); LEASE 201300029059 (Middlefield to Parker Hannifin, B:6053 P:2441,
       12 pages); ASGN LEASE 201300029060 (Parker Hannifin and Steel Forming Inc to Middlefield, B:6053 P:2453, 4 pages).
-      Only the deed is shelved; the other three are index rows only.
+      The deed, the lease and the assignment are shelved here; the mortgage is an index row only.
   - query: party name STAR MANUFACTURING
     run: '2026-12-18'
     result: DEED 201600026642 (shelved here), mortgages 201600026643 (PNC) and 201600026644 (Cortland), releases
@@ -431,4 +433,485 @@ documents:
       sha256: 4a300b7d1609a9c10dd70ecc8e64eb65af9d1d859aafb03f500acb1404fa00b0
       bytes: 2945
       fetched_at: '2026-12-18T14:46:39Z'
+
+  - instrument_no: '201300029059'
+    title: Lease Agreement, Middlefield Industrial Complex, Inc. (landlord) to Parker-Hannifin Corporation (tenant),
+      38 Hubbard Road
+    recorded: '2013-10-04'
+    date_basis: 'Recorder stamp, page 1: "Filed for Record in MAHONING COUNTY, OHIO ... 10-04-2013 At 04:12 pm. LEASE
+      ... OR Book 6053 Page 2441 - 2452"'
+    official_record: OR 6053, pages 2441-2452
+    pages: 12
+    fidlar_lr_doc_id: 1242840
+    index_row: LEASE · recorded 10/4/2013 4:12:00 PM · MIDDLEFIELD INDUSTRIAL COMPLEX INC → PARKER HANNIFIN CORP ·
+      B:6053 P:2441 · 12 pages · notes "NO PROPERTY SHOWN"
+    content_type: image/png
+    content_verified: image
+    image_geometry: each page served as a 2x2 grid of 1280x2100 1-bit PNG tiles (full page 2560x4200); grid_pos is
+      <x><y>
+    tiles:
+    - filename: 201300029059/p1_00.png
+      page: 1
+      grid_pos: '00'
+      served_as: viewimages/bba6ff38-4e9f-4cd0-8d83-ccc6cb40ef79
+      sha256: a4b4cda9ed1defce202f2f73568a28624d753c7410a886f39656d6832aaf7ccf
+      bytes: 25752
+      fetched_at: '2026-12-18T15:37:06Z'
+    - filename: 201300029059/p1_10.png
+      page: 1
+      grid_pos: '10'
+      served_as: viewimages/fbe5b0dc-e22f-497f-8d30-c28c002e55d9
+      sha256: 95600b35a86331822c33b9650870b4dd6e74608255b906966b3b14e900331776
+      bytes: 35231
+      fetched_at: '2026-12-18T15:37:06Z'
+    - filename: 201300029059/p1_01.png
+      page: 1
+      grid_pos: '01'
+      served_as: viewimages/7aea8419-05cc-46bb-8e4f-ba3b631e8573
+      sha256: e65fc7f5f001126e315df75fedcabdb4ba4b486bfe34b8116e6c20eb4856860b
+      bytes: 6255
+      fetched_at: '2026-12-18T15:37:06Z'
+    - filename: 201300029059/p1_11.png
+      page: 1
+      grid_pos: '11'
+      served_as: viewimages/d321c51c-2a3f-4fa1-adee-2f3be232c610
+      sha256: 3924639146fa40b261bb488e1bd59d01c2a571bfbf21bce75d928679c6a1e293
+      bytes: 12706
+      fetched_at: '2026-12-18T15:37:07Z'
+    - filename: 201300029059/p2_00.png
+      page: 2
+      grid_pos: '00'
+      served_as: viewimages/34cb54a6-ccd4-4508-926d-7adb267ae835
+      sha256: 2c4593a51a253ba2e4479835d5ca51375b04cedac972b12654c4b7c15000faf2
+      bytes: 43000
+      fetched_at: '2026-12-18T15:37:19Z'
+    - filename: 201300029059/p2_10.png
+      page: 2
+      grid_pos: '10'
+      served_as: viewimages/f6994ece-cf53-48d1-b4f1-25470bb89d6f
+      sha256: 16972d85f30c608ff41655018759b2cda2270df471573ecefde4111a5d908dfa
+      bytes: 43491
+      fetched_at: '2026-12-18T15:37:19Z'
+    - filename: 201300029059/p2_01.png
+      page: 2
+      grid_pos: '01'
+      served_as: viewimages/019d451d-4c6c-4e0b-8e56-167e07ce9da9
+      sha256: 5fc1aa15ad9f607646189d53387db7fd26a90fbb44095407e8a7397cc2d8fb00
+      bytes: 25321
+      fetched_at: '2026-12-18T15:37:19Z'
+    - filename: 201300029059/p2_11.png
+      page: 2
+      grid_pos: '11'
+      served_as: viewimages/8b0eadf4-62d5-4921-bc6d-9822f9fbc9b3
+      sha256: b26d9a3ee8708093ce2a650535f633ad1a2ccf7de82669e903a32252b918d478
+      bytes: 25466
+      fetched_at: '2026-12-18T15:37:20Z'
+    - filename: 201300029059/p3_00.png
+      page: 3
+      grid_pos: '00'
+      served_as: viewimages/fd1e8d4d-b696-4303-9c72-6c18a181c6f1
+      sha256: 7d4e7bf9de94c6e9475950601de1aa583f91f7ea03fe888998c9d3cbc766e5ed
+      bytes: 43704
+      fetched_at: '2026-12-18T15:37:30Z'
+    - filename: 201300029059/p3_10.png
+      page: 3
+      grid_pos: '10'
+      served_as: viewimages/86856ad2-939f-4341-82bb-43b588f2cfe6
+      sha256: 877b174f22ac86a2c2bba898491dba10095f14be9e67a17ec8b329e80052cbc9
+      bytes: 42569
+      fetched_at: '2026-12-18T15:37:30Z'
+    - filename: 201300029059/p3_01.png
+      page: 3
+      grid_pos: '01'
+      served_as: viewimages/ba30d982-436a-4a1c-8f71-058ff3774f9e
+      sha256: 4b2a77f519947904ea4cfd342590ec0619bdee78c7d5f5e4ae8f1b3c8335b4d2
+      bytes: 23577
+      fetched_at: '2026-12-18T15:37:30Z'
+    - filename: 201300029059/p3_11.png
+      page: 3
+      grid_pos: '11'
+      served_as: viewimages/39212353-3003-4970-b44a-72c57ef40040
+      sha256: 99e341de09e858496a50747d864750babb00db89dea72bb8a4dcf7afca0492ce
+      bytes: 23695
+      fetched_at: '2026-12-18T15:37:30Z'
+    - filename: 201300029059/p4_00.png
+      page: 4
+      grid_pos: '00'
+      served_as: viewimages/c134e1ec-9028-4b8d-b7f6-b848f49b0414
+      sha256: 1797b03d3cdb33d522cc1f93d87e995c0df82143b217da5b3c03bc7851e9a8d0
+      bytes: 48820
+      fetched_at: '2026-12-18T15:37:40Z'
+    - filename: 201300029059/p4_10.png
+      page: 4
+      grid_pos: '10'
+      served_as: viewimages/90f8810f-8b19-4b2e-b550-3fbeb53b7a8b
+      sha256: 41df9bb9dba16cfd02869ce0ef533acfc8dd9744c886054b16c9aabbfa447890
+      bytes: 48770
+      fetched_at: '2026-12-18T15:37:41Z'
+    - filename: 201300029059/p4_01.png
+      page: 4
+      grid_pos: '01'
+      served_as: viewimages/88a385cf-92cc-44a1-910c-4e8994218dbc
+      sha256: caf81c36a5c45fe20015e7d75f05761233566a2d84dedeefcf53ce7ce16b36fb
+      bytes: 25662
+      fetched_at: '2026-12-18T15:37:41Z'
+    - filename: 201300029059/p4_11.png
+      page: 4
+      grid_pos: '11'
+      served_as: viewimages/bbb6232d-a35b-409c-a358-2519fd43eb5d
+      sha256: 2eb57acb782b821d5d2b1db8668d27ad07c4536896023b0b9a737d762f4f5e01
+      bytes: 26132
+      fetched_at: '2026-12-18T15:37:41Z'
+    - filename: 201300029059/p5_00.png
+      page: 5
+      grid_pos: '00'
+      served_as: viewimages/bc8bedb0-8ecf-485e-b2a1-6b8c7092a5b4
+      sha256: 37764ac36d675d62a02f6cff7620af68aa612e800ec824497ba7179e53e5a8bb
+      bytes: 49291
+      fetched_at: '2026-12-18T15:37:51Z'
+    - filename: 201300029059/p5_10.png
+      page: 5
+      grid_pos: '10'
+      served_as: viewimages/72af090e-4afa-4cec-bde0-ad60648f8278
+      sha256: 1864b225eb472e16f1847c973066a4b28ef1fbb7a5014a3e37d1f2444e0b1330
+      bytes: 49646
+      fetched_at: '2026-12-18T15:37:52Z'
+    - filename: 201300029059/p5_01.png
+      page: 5
+      grid_pos: '01'
+      served_as: viewimages/2c6a4e2d-02a4-46e3-8478-728df2ecdec6
+      sha256: a792004ea897b2532dd7fb51601b8bdb32a6a3b6c3f3f5eb3501813366ce5026
+      bytes: 26061
+      fetched_at: '2026-12-18T15:37:52Z'
+    - filename: 201300029059/p5_11.png
+      page: 5
+      grid_pos: '11'
+      served_as: viewimages/87c0de53-67ff-411a-a5ea-d84fd50e7640
+      sha256: ef00774f8e7c010e997af8e5c06c24921170b221fce6871f8a8c6d5f32b4777e
+      bytes: 26646
+      fetched_at: '2026-12-18T15:37:52Z'
+    - filename: 201300029059/p6_00.png
+      page: 6
+      grid_pos: '00'
+      served_as: viewimages/09421ef6-3662-4171-9dfd-ba2339dc3edc
+      sha256: f66b87abc4e4aaf7a603f17327b69a36c5e4af5bfaf9198e86fd793ac025a4ca
+      bytes: 45764
+      fetched_at: '2026-12-18T15:38:02Z'
+    - filename: 201300029059/p6_10.png
+      page: 6
+      grid_pos: '10'
+      served_as: viewimages/6dc76b7e-1a87-4fbc-830d-8e98f5610b65
+      sha256: 46c7ae3738b2279746b538bfa1282bbee15d02a833b5a7c3b65fb63374e0f775
+      bytes: 44769
+      fetched_at: '2026-12-18T15:38:02Z'
+    - filename: 201300029059/p6_01.png
+      page: 6
+      grid_pos: '01'
+      served_as: viewimages/61fd16b6-e016-473e-8643-e3854ea23ffa
+      sha256: 8c349e2326ee3a8fb38903169c0b126965f7f1d52dc4413d454f7855afb05a6d
+      bytes: 25734
+      fetched_at: '2026-12-18T15:38:02Z'
+    - filename: 201300029059/p6_11.png
+      page: 6
+      grid_pos: '11'
+      served_as: viewimages/ef591d85-8b68-4c6c-a368-65bdeffd1fbd
+      sha256: 12f4215a69d12fa9048651e42d750642a2c0d1ad024f6f789d5eb5c212c404f5
+      bytes: 26904
+      fetched_at: '2026-12-18T15:38:03Z'
+    - filename: 201300029059/p7_00.png
+      page: 7
+      grid_pos: '00'
+      served_as: viewimages/11d0a5ce-225e-4ed2-a450-fb66ca4d6ab0
+      sha256: a202d626814a38d48a60f76fad2d8e76539d11cbf31bd4e870194f45d0110959
+      bytes: 51075
+      fetched_at: '2026-12-18T15:38:13Z'
+    - filename: 201300029059/p7_10.png
+      page: 7
+      grid_pos: '10'
+      served_as: viewimages/a86b6b39-34a6-43cc-896e-53fb7b9c888e
+      sha256: f0e48a40d0805b7cd2a8757ad3bc5b00ff8adc2ce2c4d5c67b9f8ab67e724527
+      bytes: 51875
+      fetched_at: '2026-12-18T15:38:13Z'
+    - filename: 201300029059/p7_01.png
+      page: 7
+      grid_pos: '01'
+      served_as: viewimages/8937edc7-ab2f-494c-a990-96bfac6599e0
+      sha256: a52dbbabb6628b8a1cb909902dae84c206ab805541e3cd4038a1cb68dd7c4341
+      bytes: 25604
+      fetched_at: '2026-12-18T15:38:13Z'
+    - filename: 201300029059/p7_11.png
+      page: 7
+      grid_pos: '11'
+      served_as: viewimages/648d6021-a575-482e-b87d-474fed272982
+      sha256: 04feebfca8329ded43101c1ea8897339e7ff7f29a5d5575e0670f9af9265a4b8
+      bytes: 23929
+      fetched_at: '2026-12-18T15:38:13Z'
+    - filename: 201300029059/p8_00.png
+      page: 8
+      grid_pos: '00'
+      served_as: viewimages/fd4575b9-8fe0-4184-811a-1d0e02f68b9c
+      sha256: f4541d6c11d741bd61ad771b8ad8561106dae02115f9a21ba29a25e104e6428b
+      bytes: 30110
+      fetched_at: '2026-12-18T15:38:23Z'
+    - filename: 201300029059/p8_10.png
+      page: 8
+      grid_pos: '10'
+      served_as: viewimages/fa2a7b73-20fe-4210-bd66-4cd2de09f37f
+      sha256: d6e41b85e05e8bd6c6d1a2452774c9bb683fbfde229b5a15a7d5788314f329d5
+      bytes: 34548
+      fetched_at: '2026-12-18T15:38:24Z'
+    - filename: 201300029059/p8_01.png
+      page: 8
+      grid_pos: '01'
+      served_as: viewimages/703a48ea-4cf8-4687-8749-64f2150597d0
+      sha256: f94794b627bf9abd98c98d9c08b22aa0ccb9ed843953fd596e2ee4331cc3fbb0
+      bytes: 22713
+      fetched_at: '2026-12-18T15:38:24Z'
+    - filename: 201300029059/p8_11.png
+      page: 8
+      grid_pos: '11'
+      served_as: viewimages/b93f3659-52ce-4ab4-8b97-3ea952f04c20
+      sha256: bdf5ce12d739ce9ea1e85d9ad31d426f8557bcae455591a9e92ce7b3c17751e7
+      bytes: 22049
+      fetched_at: '2026-12-18T15:38:24Z'
+    - filename: 201300029059/p9_00.png
+      page: 9
+      grid_pos: '00'
+      served_as: viewimages/6bb5bfa6-d9cb-4550-939d-decc6df15d89
+      sha256: 66771c487d9a3681562b19fe67cab2d06da22068eba61dbb483dbc5d3954e263
+      bytes: 37256
+      fetched_at: '2026-12-18T15:38:34Z'
+    - filename: 201300029059/p9_10.png
+      page: 9
+      grid_pos: '10'
+      served_as: viewimages/943bd25a-659b-40d6-8eb5-8b3be0089ed9
+      sha256: e6712829f293050f1be824532eee14d9f05467d26cfc28cf4848aa3b28d808c1
+      bytes: 37892
+      fetched_at: '2026-12-18T15:38:35Z'
+    - filename: 201300029059/p9_01.png
+      page: 9
+      grid_pos: '01'
+      served_as: viewimages/2cb689a5-e388-416c-a703-5088e17f5951
+      sha256: 447c064fd7577a7916a3a53119c20a89a963f952cf4b8893eb848c9999aa1529
+      bytes: 2163
+      fetched_at: '2026-12-18T15:38:35Z'
+    - filename: 201300029059/p9_11.png
+      page: 9
+      grid_pos: '11'
+      served_as: viewimages/d86851bb-f9e4-4032-b419-d06870aede2b
+      sha256: ea2e32d726b74bba7e6c5505c47cbae3a931f56044c6d954bde94ba149117f6b
+      bytes: 2353
+      fetched_at: '2026-12-18T15:38:35Z'
+    - filename: 201300029059/p10_00.png
+      page: 10
+      grid_pos: '00'
+      served_as: viewimages/f24656ad-d32c-4316-acac-fd13c5634682
+      sha256: ee1d0c69f3f72748f57ba7d7c56078f7c1d47ee5376a0ac8375ab36a870b0796
+      bytes: 16105
+      fetched_at: '2026-12-18T15:38:45Z'
+    - filename: 201300029059/p10_10.png
+      page: 10
+      grid_pos: '10'
+      served_as: viewimages/c94a5565-3b0e-4e4e-9517-0d0a31797cc4
+      sha256: b0bed8f2113617479651f6a3a94a66a7d545652e64f3a248482739b1599c830a
+      bytes: 27405
+      fetched_at: '2026-12-18T15:38:45Z'
+    - filename: 201300029059/p10_01.png
+      page: 10
+      grid_pos: '01'
+      served_as: viewimages/9f87d8ff-7d84-47a2-a15e-874b0b29d37c
+      sha256: eca92d6bf790282fea09a6c6f92eda3bf00bd16eeac4804514ce74776d03602c
+      bytes: 17779
+      fetched_at: '2026-12-18T15:38:46Z'
+    - filename: 201300029059/p10_11.png
+      page: 10
+      grid_pos: '11'
+      served_as: viewimages/6612d2a9-c991-446b-a186-3cb91aba558f
+      sha256: da2602fea0dc530debb360d4a03356b4ba2d304715dc620e7f423cec008ff4ff
+      bytes: 15877
+      fetched_at: '2026-12-18T15:38:46Z'
+    - filename: 201300029059/p11_00.png
+      page: 11
+      grid_pos: '00'
+      served_as: viewimages/83f304c6-bc74-4121-8231-3700405a7800
+      sha256: 2cc58740f3deb99c9422a3183b8a3d4d731c648440c3a914b901d5ff82aada3c
+      bytes: 8594
+      fetched_at: '2026-12-18T15:38:56Z'
+    - filename: 201300029059/p11_10.png
+      page: 11
+      grid_pos: '10'
+      served_as: viewimages/dbe68abe-ff68-43ed-980c-e4b1b3e4ad25
+      sha256: 0874c673f5d12c39439348cfebd52b300e95fb75aab75ff66012992e0674bc8c
+      bytes: 6306
+      fetched_at: '2026-12-18T15:38:56Z'
+    - filename: 201300029059/p11_01.png
+      page: 11
+      grid_pos: '01'
+      served_as: viewimages/3dcb7cf6-b2e4-4fb1-b42c-f5359775c600
+      sha256: 4a2bb1bab1f62825d997f77fad1ae3239128373b22f26f23b0058a59c25b2085
+      bytes: 2281
+      fetched_at: '2026-12-18T15:38:57Z'
+    - filename: 201300029059/p11_11.png
+      page: 11
+      grid_pos: '11'
+      served_as: viewimages/7d680e7c-5ad9-4d6d-adea-9af1f8194c35
+      sha256: af5779e568bda4de009281bd607809538e5a6afe7b09ad3f6951a5b6e190f8bb
+      bytes: 2267
+      fetched_at: '2026-12-18T15:38:57Z'
+    - filename: 201300029059/p12_00.png
+      page: 12
+      grid_pos: '00'
+      served_as: viewimages/96c0ddf4-534a-4678-90a4-f999ab0e8dbb
+      sha256: 5f620ce56c83dce02e080f2e9434465e7dee33592f859df657b2194abffb9eab
+      bytes: 25515
+      fetched_at: '2026-12-18T15:40:10Z'
+    - filename: 201300029059/p12_10.png
+      page: 12
+      grid_pos: '10'
+      served_as: viewimages/263d9b44-b350-427d-8a9f-d168e2711276
+      sha256: 2599b2a2bb9fc38177ef2c540daba080960696f07774ea5be2761d0aafc249e9
+      bytes: 24078
+      fetched_at: '2026-12-18T15:40:10Z'
+    - filename: 201300029059/p12_01.png
+      page: 12
+      grid_pos: '01'
+      served_as: viewimages/9cc3d407-19d6-4de4-890a-bf8a78107231
+      sha256: 61daa54a3ec95aac7c723c3ed8a7c8f260782b8a1cf77f4affe904cc4be2ca7d
+      bytes: 1908
+      fetched_at: '2026-12-18T15:40:10Z'
+    - filename: 201300029059/p12_11.png
+      page: 12
+      grid_pos: '11'
+      served_as: viewimages/196e5694-70e4-4a1c-9cca-a9dd8fc9f998
+      sha256: 1a91b74c8b32e8a6ff74ce88ac3d35d4ce0d484f4785dfce1c18040fb40eab9d
+      bytes: 2220
+      fetched_at: '2026-12-18T15:40:10Z'
+  - instrument_no: '201300029060'
+    title: Assignment of Lease, Parker-Hannifin Corporation to Middlefield Industrial Complex, Inc. (the 2001 lease
+      of 1775 Logan Avenue)
+    recorded: '2013-10-04'
+    date_basis: 'Recorder stamp, page 1: "Filed for Record in MAHONING COUNTY, OHIO ... 10-04-2013 At 04:12 pm. ASGT
+      LEASE ... OR Book 6053 Page 2453 - 2456"'
+    official_record: OR 6053, pages 2453-2456
+    pages: 4
+    fidlar_lr_doc_id: 1242841
+    index_row: ASGN LEASE · recorded 10/4/2013 4:12:00 PM · PARKER HANNIFIN CORP, STEEL FORMING INC → MIDDLEFIELD
+      INDUSTRIAL COMPLEX INC · B:6053 P:2453 · 4 pages · notes "OR.6053 P.2441"
+    content_type: image/png
+    content_verified: image
+    image_geometry: each page served as a 2x2 grid of 1280x2100 1-bit PNG tiles (full page 2560x4200); grid_pos is
+      <x><y>
+    tiles:
+    - filename: 201300029060/p1_00.png
+      page: 1
+      grid_pos: '00'
+      served_as: viewimages/901c1c76-d7fe-4584-bf5a-2f93068481a7
+      sha256: 46c087531cd248f9b2f38bcbcc617370f156fef99189a9c0b53a28001b018af2
+      bytes: 44401
+      fetched_at: '2026-12-18T15:40:42Z'
+    - filename: 201300029060/p1_10.png
+      page: 1
+      grid_pos: '10'
+      served_as: viewimages/a64c5486-f486-4e38-8b1b-6c165779db54
+      sha256: e2de6340e54978835aa04662ba545c0582e77fc921922104ee255a84edd32e2a
+      bytes: 46244
+      fetched_at: '2026-12-18T15:40:43Z'
+    - filename: 201300029060/p1_01.png
+      page: 1
+      grid_pos: '01'
+      served_as: viewimages/4346f56c-126e-4506-8991-96856acff96a
+      sha256: 57b41faa0221c884f618445705a10b711d97c4840caed1d8d37c6415dd8f3c65
+      bytes: 15228
+      fetched_at: '2026-12-18T15:40:43Z'
+    - filename: 201300029060/p1_11.png
+      page: 1
+      grid_pos: '11'
+      served_as: viewimages/e69d8419-842e-4820-9740-ec7f7170fae0
+      sha256: 7a294fdf05e38fdce9a7a4bf4e6aa2ac7e12ecba650feb118040476ec9a754cf
+      bytes: 25181
+      fetched_at: '2026-12-18T15:40:43Z'
+    - filename: 201300029060/p2_00.png
+      page: 2
+      grid_pos: '00'
+      served_as: viewimages/3f5e9242-3b11-4975-90af-deba455def0b
+      sha256: da0d878a8f9a3aa616d77a4ed710fc0bce587a1ade9f2ea5c8606971e21792ee
+      bytes: 27595
+      fetched_at: '2026-12-18T15:40:57Z'
+    - filename: 201300029060/p2_10.png
+      page: 2
+      grid_pos: '10'
+      served_as: viewimages/a8a9872f-d396-43b0-8694-8211d1ef9f3f
+      sha256: 1384498f480ed5d18e1981da0153c8c964b679e590522a3364f41f6aa47c7a27
+      bytes: 31150
+      fetched_at: '2026-12-18T15:40:57Z'
+    - filename: 201300029060/p2_01.png
+      page: 2
+      grid_pos: '01'
+      served_as: viewimages/5f8c6910-ee6f-429f-a172-f3831dcff242
+      sha256: b438573290de34efcaa990785f74f8162e11104352cb3fee0e7da6917d161f55
+      bytes: 8178
+      fetched_at: '2026-12-18T15:40:57Z'
+    - filename: 201300029060/p2_11.png
+      page: 2
+      grid_pos: '11'
+      served_as: viewimages/cf7c269d-f863-4d60-aa80-dc774f2013e8
+      sha256: 0796efa1525fa4a225fe8cdcf4fab66ccce8d639a47acd229b3233e9b8739902
+      bytes: 16038
+      fetched_at: '2026-12-18T15:40:57Z'
+    - filename: 201300029060/p3_00.png
+      page: 3
+      grid_pos: '00'
+      served_as: viewimages/2e45d956-0c66-4277-b966-b03c24f92b54
+      sha256: 500bb13c2f5c42374cdf52d8c3ad9cf5be18f25f0635308615f255b75795a2d0
+      bytes: 20712
+      fetched_at: '2026-12-18T15:41:08Z'
+    - filename: 201300029060/p3_10.png
+      page: 3
+      grid_pos: '10'
+      served_as: viewimages/da466c3b-ad87-4a45-bf4e-cd9484eaa0d3
+      sha256: 7293c5d419f356f69370363645c45cb2432e17902a194af4691e340a74aae2a7
+      bytes: 20347
+      fetched_at: '2026-12-18T15:41:08Z'
+    - filename: 201300029060/p3_01.png
+      page: 3
+      grid_pos: '01'
+      served_as: viewimages/d618c54d-3a92-4a71-bcac-ea8377155e1d
+      sha256: 750f1f380d722415f42fdc7149e22e9c7fe41f743df46e2d5ffdaecd3315e782
+      bytes: 2220
+      fetched_at: '2026-12-18T15:41:08Z'
+    - filename: 201300029060/p3_11.png
+      page: 3
+      grid_pos: '11'
+      served_as: viewimages/f145c151-558a-4374-a16d-ade676a2452b
+      sha256: cd164a32123579da7a7857d1a6d4b5be209546c5682bc0ae686868d76484e8fd
+      bytes: 2220
+      fetched_at: '2026-12-18T15:41:08Z'
+    - filename: 201300029060/p4_00.png
+      page: 4
+      grid_pos: '00'
+      served_as: viewimages/a774fc53-266f-4d12-9efc-0e5dcd78e862
+      sha256: b9877fc7cb7be68eb0ccae2105083141929a57228ac276ba873941ec9ffc79fd
+      bytes: 24326
+      fetched_at: '2026-12-18T15:41:19Z'
+    - filename: 201300029060/p4_10.png
+      page: 4
+      grid_pos: '10'
+      served_as: viewimages/c5982e43-fd53-41b0-bae7-7c5e3dfc7ecd
+      sha256: 3e1974c01f8249be30fa790ffd492b96557deb5516d5e490c3c1cf52ce8286df
+      bytes: 19576
+      fetched_at: '2026-12-18T15:41:19Z'
+    - filename: 201300029060/p4_01.png
+      page: 4
+      grid_pos: '01'
+      served_as: viewimages/7b28d428-fe8d-43d1-be99-ad304cc4c67f
+      sha256: c58d50cfd095eca5c9cdad6f1c151d3da05eaebaf9607b21ebcaabd1023bb309
+      bytes: 1972
+      fetched_at: '2026-12-18T15:41:19Z'
+    - filename: 201300029060/p4_11.png
+      page: 4
+      grid_pos: '11'
+      served_as: viewimages/9392835f-fb74-4fc1-8499-576f4da22bbc
+      sha256: bec7ac676b1bce1110cb9eb7c01e27e1b817b7541a8bc47c19b1e1d4035e7f49
+      bytes: 2220
+      fetched_at: '2026-12-18T15:41:20Z'
 

@@ -127,7 +127,7 @@
     "label": "Youngstown",
     "scope": "site",
     "links_out": 3,
-    "links_in": 25,
+    "links_in": 27,
     "lines": 14,
     "updated": null
   },
@@ -1016,6 +1016,28 @@
     "node_class": "record",
     "kind": "record",
     "label": "201300029057 · deed",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "record/recorder-youngstown-201300029059-lease",
+    "node_class": "record",
+    "kind": "record",
+    "label": "201300029059 · lease",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "record/recorder-youngstown-201300029060-lease-assignmen",
+    "node_class": "record",
+    "kind": "record",
+    "label": "201300029060 · lease assignment",
     "scope": "site",
     "links_out": 2,
     "links_in": 0,

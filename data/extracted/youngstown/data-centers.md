@@ -121,9 +121,27 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
     (In re Constellation Enterprises LLC, Bankr. D. Del. No. 16-11213).
   - Neither deed names a tenant, Glorious Star or a data center. The Recorder's index has no
     instrument naming Glorious Star, Glorious Sky or Valor Energy as of 2026-12-18 `[verified]` (a
-    dated negative). Same-day 2013 instruments (a mortgage, a lease from Middlefield to Parker
-    Hannifin, an assignment of lease) and Star Manufacturing's mortgages through 2026-03-30 are index
-    rows only, not pulled `[open]`.
+    dated negative). Middlefield's same-day mortgage to Parker-Hannifin (201300029058) and Star
+    Manufacturing's mortgages through 2026-03-30 are index rows only, not pulled `[open]`.
+- **The two leases recorded with the 2013 deed** (pulled 2026-12-18; same shelf, read in
+  `data/extracted/recorder/youngstown/*.lease*.yaml`). Each point is `[verified]` as to the
+  instrument:
+  - **Assignment of lease 201300029060** (OR 6053/2453): Parker-Hannifin assigns to Middlefield its
+    **2001 lease of 1775 Logan Avenue** (dated 2001-08-31, amended 2005-02-15) to **Commercial Metal
+    Forming, "successor in interest to Steel Forming Inc."**. Parker-Hannifin's letter of 2012-02-27
+    had made that tenancy **month-to-month**, and the tenant disputed the letter's "Buyout Price".
+    Middlefield took on a 2005 rent-abatement agreement whose effect the two sides disputed, including
+    any buyout owed if it ended the tenancy before 2015-02-16. So in 2013 Commercial Metal Forming was
+    the tenant of record at 1775 Logan, and Middlefield became its landlord. The assignment
+    describes no lot or parcel.
+  - **Lease 201300029059** (OR 6053/2441): a leaseback in which Middlefield rents Parker-Hannifin
+    **20,125 sq ft at 38 Hubbard Road**, rent-free for 48 months, with two one-year renewals at
+    $2.00/sq ft. Middlefield's notice address is 1052 Mahoning Avenue, Warren (1053 in its notices
+    clause, as filed); it was signed for Middlefield by its President, William E. Marsteller. The
+    exhibit sketch carries four figures of the deed's Lot 14942 description, so the leased "easement
+    area" reaching onto Lot 14942 (parcel 628.00) is `[inference]`.
+  - Neither names Glorious Star, Glorious Sky or a data center. Both were recorded eight years
+    before Glorious Sky's 2021 Texas formation.
 - **Which parcel holds the leased warehouse, and who the lessor is, is `[open]`.** The record owners
   above are not established counterparties to Glorious Star's land use contract.
 - **Zoning:** both address points lie in a Youngstown City **IG** district, labelled "Industrial
@@ -229,8 +247,7 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
 1. **Valor / 1911 Logan Ave:** Glorious Sky, LLC's **Texas SOS** filings (file 0804283341: the
    certificate of formation, which names its organizer and initial managers or members, and the PIRs
    themselves, from SOSDirect, a paid search) (§2b); any
-   Glorious Star filing after 2025-10-24; the auditor property cards for parcels 628.00, 293.00 and 629.00, and the
-   2013 lease and lease assignment recorded with Middlefield's deed (201300029059, 201300029060) (§2a); the land use contract; and any Mahoning County building or City zoning
+   Glorious Star filing after 2025-10-24; the auditor property cards for parcels 628.00, 293.00 and 629.00 (§2a); the land use contract; and any Mahoning County building or City zoning
    permit, by records request. A permit is what would pin a `SiteFacility`; the SEC filings do not.
 2. **Youngstown City Council legislation search** for "data center" and "moratorium", plus the
    2026-12-02 meeting minutes or video. This is the positive control the sweep lacked.

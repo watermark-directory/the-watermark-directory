@@ -1,0 +1,140 @@
+doc_id: 201300029059-474ed01e
+source_path: data/documents/recorder/youngstown/201300029059/p1_00.png
+kind: deed
+source_files:
+- data/documents/recorder/youngstown/201300029059/p1_00.png
+- data/documents/recorder/youngstown/201300029059/p1_10.png
+- data/documents/recorder/youngstown/201300029059/p1_01.png
+- data/documents/recorder/youngstown/201300029059/p1_11.png
+- data/documents/recorder/youngstown/201300029059/p2_00.png
+- data/documents/recorder/youngstown/201300029059/p2_10.png
+- data/documents/recorder/youngstown/201300029059/p2_01.png
+- data/documents/recorder/youngstown/201300029059/p2_11.png
+- data/documents/recorder/youngstown/201300029059/p3_00.png
+- data/documents/recorder/youngstown/201300029059/p3_10.png
+- data/documents/recorder/youngstown/201300029059/p3_01.png
+- data/documents/recorder/youngstown/201300029059/p3_11.png
+- data/documents/recorder/youngstown/201300029059/p4_00.png
+- data/documents/recorder/youngstown/201300029059/p4_10.png
+- data/documents/recorder/youngstown/201300029059/p4_01.png
+- data/documents/recorder/youngstown/201300029059/p4_11.png
+- data/documents/recorder/youngstown/201300029059/p5_00.png
+- data/documents/recorder/youngstown/201300029059/p5_10.png
+- data/documents/recorder/youngstown/201300029059/p5_01.png
+- data/documents/recorder/youngstown/201300029059/p5_11.png
+- data/documents/recorder/youngstown/201300029059/p6_00.png
+- data/documents/recorder/youngstown/201300029059/p6_10.png
+- data/documents/recorder/youngstown/201300029059/p6_01.png
+- data/documents/recorder/youngstown/201300029059/p6_11.png
+- data/documents/recorder/youngstown/201300029059/p7_00.png
+- data/documents/recorder/youngstown/201300029059/p7_10.png
+- data/documents/recorder/youngstown/201300029059/p7_01.png
+- data/documents/recorder/youngstown/201300029059/p7_11.png
+- data/documents/recorder/youngstown/201300029059/p8_00.png
+- data/documents/recorder/youngstown/201300029059/p8_10.png
+- data/documents/recorder/youngstown/201300029059/p8_01.png
+- data/documents/recorder/youngstown/201300029059/p8_11.png
+- data/documents/recorder/youngstown/201300029059/p9_00.png
+- data/documents/recorder/youngstown/201300029059/p9_10.png
+- data/documents/recorder/youngstown/201300029059/p9_01.png
+- data/documents/recorder/youngstown/201300029059/p9_11.png
+- data/documents/recorder/youngstown/201300029059/p10_00.png
+- data/documents/recorder/youngstown/201300029059/p10_10.png
+- data/documents/recorder/youngstown/201300029059/p10_01.png
+- data/documents/recorder/youngstown/201300029059/p10_11.png
+- data/documents/recorder/youngstown/201300029059/p11_00.png
+- data/documents/recorder/youngstown/201300029059/p11_10.png
+- data/documents/recorder/youngstown/201300029059/p11_01.png
+- data/documents/recorder/youngstown/201300029059/p11_11.png
+- data/documents/recorder/youngstown/201300029059/p12_00.png
+- data/documents/recorder/youngstown/201300029059/p12_10.png
+- data/documents/recorder/youngstown/201300029059/p12_01.png
+- data/documents/recorder/youngstown/201300029059/p12_11.png
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+dpi: 300
+source_text_excerpt: ''
+read_method: 'Read by eye from the Recorder''s page images: each page''s four tiles were stitched in memory and
+  read page by page, with no OCR text layer and no vision-model call. The images are the Recorder''s free "UNOFFICIAL
+  COPY" prints, not certified copies.'
+deed:
+  confidence: high
+  warnings:
+  - 'dpi is inferred: the viewer serves 2560x4200-pixel pages, which is a 8.5x14 in sheet at 300 dpi. The viewer
+    does not state it.'
+  - 'grantors/grantees are deliberately empty: this instrument transfers a leasehold, not title, and the entity
+    graph reads those fields as a conveyance. The parties are in the lessor/lessee or assignor/assignee fields.'
+  - The execution day is handwritten ("October 3, 2013", page 1). The typed Mahoning County acknowledgment on page
+    10 gives "3rd day of October, 2013".
+  - The landlord's address is 1052 Mahoning Avenue in the basic terms (page 1) and 1053 Mahoning Avenue in the notices
+    clause (page 8), as filed.
+  - The lease's own pages are numbered 1 to 11. The twelfth recorded page (OR 6053/2452) is an unnumbered site sketch
+    headed "EXHIBIT A".
+  instrument_type: Lease Agreement
+  instrument_no: '201300029059'
+  recording_date: '2013-10-04'
+  grantors: []
+  grantees: []
+  consideration: null
+  parcel_ids: []
+  county: Mahoning
+  lessor: Middlefield Industrial Complex, Inc.
+  lessee: Parker-Hannifin Corporation
+  parties_as_described: Both parties are described in the instrument as Ohio corporations.
+  lessor_address_as_filed: 1052 Mahoning Avenue, Warren, OH 44483 (basic terms); 1053 Mahoning Avenue, Warren, OH
+    44483 (notices)
+  lessor_attention: Bill Marsteller/Ted Bloom
+  lessor_signer: William E. Marsteller, President, Middlefield Industrial Complex, Inc.
+  lessee_signer: John Dedinsky, VP Supply Chain, Parker-Hannifin Corporation
+  dated: ~2013-10-03
+  legal_description: 'Leased premises: 20,125 square feet in the building at 38 Hubbard Road, Youngstown, Ohio,
+    per Exhibit A. Exhibit A (page 12) is a site sketch headed "38 HUBBARD ROAD INCLUDING EASEMENT AREA, TOTAL SQUARE
+    FOOT EQUALS 20,125 (INCLUDES SECOND FLOOR)", showing a 14,245 sq ft block building on Hubbard Road, asphalt
+    parking and gravel areas, Outlot 1309 and a brick warehouse building.'
+  terms:
+    commencement: the closing date of the transaction in the Purchase Agreement between Landlord and Tenant dated
+      August 29, 2013
+    initial_term: 48 months from the Commencement Date
+    renewal: two options of one additional year each
+    base_rent: $0.00 per square foot; annual Base Rent for a Renewal Lease Term $2.00 per square foot
+    security_deposit: none
+    permitted_use: general office, manufacturing, storage, and any other lawful purpose
+    tenant_termination: on at least 30 days' written notice, at any time
+    tenant_pays: utilities, real estate taxes and assessments, insurance (self-insurance allowed while net worth
+      exceeds $1 billion)
+    prior_leases: supersedes all prior leases between the parties for the Leased Premises (section 25.4, so numbered)
+  exhibit_sketch_figures: The sketch's boundary labels include N1°22'00"(W) 153.03, 109.20, S2°17'00"E 460.33, N89°23'30"W
+    153.61, S89°23'30"E 342.70 and N89°35'00"W 240.00. The first four are the figures of the description of Lot
+    14942 (153.03 ft is its tie from Hubbard Road to the point of beginning; 109.20, 460.33 and 153.61 ft are boundary
+    calls) (auditor parcel 53-011-0-628.00-0) in deed 201300029057. Whether the leased 'easement area' therefore
+    lies on Lot 14942 is an inference from the figures, not something the lease states.
+  note: 'A leaseback recorded the same day as the deed by which Middlefield bought ten parcels from Parker-Hannifin
+    (201300029057): Parker-Hannifin rents back space at 38 Hubbard Road rent-free for four years. Recorded 10-04-2013
+    at 04:12 pm, OR Book 6053, pages 2441-2452, Noralynn Palermo, Recorder; recording fee 128.00; stamped "ESCROW".
+    Acknowledged in Mahoning County. Read by eye from the Recorder''s page images: each page''s four tiles were
+    stitched in memory and read page by page, with no OCR text layer and no vision-model call. The images are the
+    Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'

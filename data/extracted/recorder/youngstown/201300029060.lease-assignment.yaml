@@ -1,0 +1,82 @@
+doc_id: 201300029060-1e70ef26
+source_path: data/documents/recorder/youngstown/201300029060/p1_00.png
+kind: deed
+source_files:
+- data/documents/recorder/youngstown/201300029060/p1_00.png
+- data/documents/recorder/youngstown/201300029060/p1_10.png
+- data/documents/recorder/youngstown/201300029060/p1_01.png
+- data/documents/recorder/youngstown/201300029060/p1_11.png
+- data/documents/recorder/youngstown/201300029060/p2_00.png
+- data/documents/recorder/youngstown/201300029060/p2_10.png
+- data/documents/recorder/youngstown/201300029060/p2_01.png
+- data/documents/recorder/youngstown/201300029060/p2_11.png
+- data/documents/recorder/youngstown/201300029060/p3_00.png
+- data/documents/recorder/youngstown/201300029060/p3_10.png
+- data/documents/recorder/youngstown/201300029060/p3_01.png
+- data/documents/recorder/youngstown/201300029060/p3_11.png
+- data/documents/recorder/youngstown/201300029060/p4_00.png
+- data/documents/recorder/youngstown/201300029060/p4_10.png
+- data/documents/recorder/youngstown/201300029060/p4_01.png
+- data/documents/recorder/youngstown/201300029060/p4_11.png
+pages_read:
+- 0
+- 1
+- 2
+- 3
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+dpi: 300
+source_text_excerpt: ''
+read_method: 'Read by eye from the Recorder''s page images: each page''s four tiles were stitched in memory and
+  read page by page, with no OCR text layer and no vision-model call. The images are the Recorder''s free "UNOFFICIAL
+  COPY" prints, not certified copies.'
+deed:
+  confidence: high
+  warnings:
+  - 'dpi is inferred: the viewer serves 2560x4200-pixel pages, which is a 8.5x14 in sheet at 300 dpi. The viewer
+    does not state it.'
+  - 'grantors/grantees are deliberately empty: this instrument transfers a leasehold, not title, and the entity
+    graph reads those fields as a conveyance. The parties are in the lessor/lessee or assignor/assignee fields.'
+  - The day is handwritten ("October 3, 2013", page 1). The typed acknowledgment on page 4 gives the 3rd.
+  - The Recorder's index lists the assignor as "PARKER HANNIFIN CORP" and "STEEL FORMING INC". In the instrument
+    Parker-Hannifin is the only assignor, and Steel Forming Inc. appears in Schedule A as the predecessor of the
+    tenant, Commercial Metal Forming.
+  instrument_type: Assignment of Lease
+  instrument_no: '201300029060'
+  recording_date: '2013-10-04'
+  grantors: []
+  grantees: []
+  consideration: null
+  parcel_ids: []
+  county: Mahoning
+  assignor: Parker-Hannifin Corporation
+  assignee: Middlefield Industrial Complex, Inc.
+  parties_as_described: Both parties are described in the instrument as Ohio corporations.
+  assignor_signer: John Dedinsky, VP Supply Chain, Parker-Hannifin Corporation
+  assignee_signer: William E. Marsteller, President, Middlefield Industrial Complex, Inc.
+  dated: ~2013-10-03
+  assigned_lease:
+    lease: Lease Agreement dated August 31, 2001, as amended February 15, 2005
+    landlord: Parker-Hannifin Corporation
+    tenant: Commercial Metal Forming, successor in interest to Steel Forming Inc.
+    premises: 1775 Logan Avenue, Youngstown, Ohio
+    related:
+    - Letter from Tenant to Landlord dated December 28, 2005 extending the term
+    - Letter from Landlord to Tenant dated February 27, 2012 converting the tenancy to month-to-month for failure
+      to exercise the extension option; the tenant disputes the letter's statement of the "Buyout Price"
+  abatement_agreement: An Office Lease Rent Abatement Agreement dated February 15, 2005 between Parker-Hannifin
+    and the tenant, whose continuing effect the two dispute. The tenant refused consent to its assignment. Middlefield
+    agrees with Parker-Hannifin to honor the tenant's rights under it and take on the landlord's obligations, including
+    any Buyout Amount owed if Middlefield terminates the lease or the tenant's occupancy before February 16, 2015.
+  legal_description: Assigns all of Parker-Hannifin's interest in the lease, and related documents in Schedule A,
+    for a portion of the Property it sold to Middlefield under the Purchase Agreement dated August 29, 2013 ("certain
+    real property located in Youngstown, Ohio"). The leased premises are 1775 Logan Avenue. No lot or parcel is
+    described.
+  note: 'Recorded 10-04-2013 at 04:12 pm, OR Book 6053, pages 2453-2456, Noralynn Palermo, Recorder; recording fee
+    68.00; stamped "ESCROW". The Recorder''s index notes "OR.6053 P.2441". Acknowledged in Mahoning County. Read
+    by eye from the Recorder''s page images: each page''s four tiles were stitched in memory and read page by page,
+    with no OCR text layer and no vision-model call. The images are the Recorder''s free "UNOFFICIAL COPY" prints,
+    not certified copies.'
