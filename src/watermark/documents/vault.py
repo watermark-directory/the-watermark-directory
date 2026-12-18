@@ -54,6 +54,7 @@ See `docs/artifact-vault.md` for the decisions behind all of the above.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import os
 import shutil
@@ -69,6 +70,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from watermark.config import Settings
@@ -374,10 +376,26 @@ def manifest_path(data_dir: Path, collection: str) -> Path:
 
 
 def load_manifest(data_dir: Path, collection: str) -> VaultManifest | None:
+    """The committed manifest for ``collection``, or ``None`` when it has none.
+
+    Memoized per process on the file's identity ``(path, mtime_ns, size)``: one export walks the
+    whole record several times over (190 loads of ~20 manifests on a Lima export), and a manifest
+    rewritten in between is a different key, so an edit is never served stale. Callers get a
+    shared instance and must treat it as read-only — every one of them does; :func:`write_manifests`
+    compares it and writes a fresh model, never this one.
+    """
     path = manifest_path(data_dir, collection)
-    if not path.is_file():
+    try:
+        stat = path.stat()
+    except OSError:
         return None
-    return VaultManifest.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return _load_manifest_cached(path, stat.st_mtime_ns, stat.st_size)
+
+
+@functools.lru_cache(maxsize=256)
+def _load_manifest_cached(path: Path, mtime_ns: int, size: int) -> VaultManifest:
+    # ``mtime_ns`` / ``size`` are the cache key, not inputs: they make a rewritten file a miss.
+    return VaultManifest.model_validate(safe_load(path.read_text(encoding="utf-8")))
 
 
 def _artifact(

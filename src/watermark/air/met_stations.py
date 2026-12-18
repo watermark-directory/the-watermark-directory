@@ -42,6 +42,7 @@ from watermark.air.connectors.stations import (
 from watermark.air.domain import AirDomainCenter, air_domain_center
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -320,4 +321,4 @@ def load_met_station_record(settings: Settings | None = None) -> MetStationRecor
     path = record_path(settings.site, settings)
     if not path.is_file():
         return None
-    return MetStationRecord.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return MetStationRecord.model_validate(safe_load(path.read_text(encoding="utf-8")))

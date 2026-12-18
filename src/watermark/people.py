@@ -21,11 +21,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.logging import get_logger
 from watermark.pipeline.entities import normalize_name
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -98,7 +98,7 @@ def split_frontmatter(text: str) -> tuple[str, str]:
 def parse_profile(path: Path) -> PersonProfile:
     """Parse and validate one ``<slug>.md`` profile."""
     header, body = split_frontmatter(path.read_text(encoding="utf-8"))
-    data = yaml.safe_load(header) or {}
+    data = safe_load(header) or {}
     front = PersonFrontmatter.model_validate(data)
     slug = front.slug or path.stem
     return PersonProfile(path=path, slug=slug, front=front, body=body)

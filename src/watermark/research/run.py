@@ -39,6 +39,7 @@ from watermark.research.models import (
     RunProvenance,
 )
 from watermark.tasks import PipelineTask
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -642,7 +643,7 @@ def load_manifest(run_dir: Path) -> ResearchRunManifest:
     ``findings.md`` when present. Used by ``watermark research publish`` so the workflow can
     turn a run into a PR + issues without re-running the agent.
     """
-    data = yaml.safe_load((run_dir / "manifest.yaml").read_text(encoding="utf-8")) or {}
+    data = safe_load((run_dir / "manifest.yaml").read_text(encoding="utf-8")) or {}
     meta = data.get("meta", {})
     prov = meta.get("provenance", {})
     provenance = RunProvenance(
@@ -661,7 +662,7 @@ def load_manifest(run_dir: Path) -> ResearchRunManifest:
     adir = run_dir / "assessments"
     assessments = (
         [
-            HypothesisAssessment.model_validate(yaml.safe_load(p.read_text(encoding="utf-8")))
+            HypothesisAssessment.model_validate(safe_load(p.read_text(encoding="utf-8")))
             for p in sorted(adir.glob("*.yaml"))
         ]
         if adir.is_dir()

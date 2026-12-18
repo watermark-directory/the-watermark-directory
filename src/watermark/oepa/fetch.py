@@ -51,7 +51,6 @@ from typing import Any, Literal
 from urllib.parse import urlparse
 
 import httpx
-import yaml
 from pydantic import BaseModel, ConfigDict
 from ruamel.yaml import YAML
 from ruamel.yaml.comments import CommentedMap, CommentedSeq
@@ -59,6 +58,7 @@ from ruamel.yaml.comments import CommentedMap, CommentedSeq
 from watermark.civic._http import _browser_request
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -234,7 +234,7 @@ def shelf_portal_naming(dest_dir: Path) -> PortalNaming:
     map_path = dest_dir / "filename-map.yaml"
     if not map_path.exists():
         return "edoc"
-    doc = yaml.safe_load(map_path.read_text(encoding="utf-8")) or {}
+    doc = safe_load(map_path.read_text(encoding="utf-8")) or {}
     meta = doc.get("meta") if isinstance(doc, dict) else None
     declared = meta.get(_NAMING_KEY) if isinstance(meta, dict) else None
     if declared is not None:
@@ -524,7 +524,7 @@ def update_filename_map(records: list[FetchedPermit], map_path: Path) -> None:
 
     meta["generated_at"] = datetime.now(UTC).date().isoformat()
     text = _dump(y, doc)
-    written = yaml.safe_load(text)
+    written = safe_load(text)
     if list(written) != keys_before or len(written["documents"]) != expected:
         msg = (
             f"refusing to write {map_path}: the merged map would carry keys {list(written)} "

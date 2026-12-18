@@ -16,10 +16,9 @@ from __future__ import annotations
 
 from typing import Any
 
-import yaml
-
 from watermark.config import Settings, get_settings
 from watermark.hydrology.model import ProvenancedValue, SanitaryBasis, SanitaryPlant
+from watermark.yamlio import safe_load
 
 
 def _reference_path(settings: Settings) -> Any:
@@ -71,7 +70,7 @@ def load_sanitary_basis(*, settings: Settings | None = None) -> SanitaryBasis | 
     path = _reference_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     plants = [
         _plant_from_entry(str(name), entry)
         for name, entry in (data.get("plants") or {}).items()

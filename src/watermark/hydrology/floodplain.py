@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from watermark.hydrology.connectors.lima_gis import FloodZone
@@ -60,7 +61,7 @@ def load_campus_floodzone(*, settings: Settings | None = None) -> CampusFloodzon
     path = _reference_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return CampusFloodzone.model_validate(data)
 
 
@@ -105,7 +106,7 @@ def load_wwtp_floodzones(*, settings: Settings | None = None) -> WwtpFloodzones 
     path = settings.data_dir / "reference" / "hydrology" / "wwtp-floodzone.yaml"
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     plants = [
         WwtpFloodzone(
             name=p["name"],

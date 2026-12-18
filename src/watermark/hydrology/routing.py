@@ -18,11 +18,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Literal
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
 from watermark.sites import is_reference_site
+from watermark.yamlio import safe_load
 
 RouteStatus = Literal["confirmed", "theorized"]
 Confidence = Literal["high", "medium", "low"]
@@ -135,7 +135,7 @@ def load_routing(*, settings: Settings | None = None) -> RoutingTable | None:
     path = _routing_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return RoutingTable(
         wwtp_receiving={
             str(k): Route.model_validate(v) for k, v in (data.get("wwtp_receiving") or {}).items()

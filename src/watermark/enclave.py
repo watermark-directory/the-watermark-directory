@@ -51,6 +51,7 @@ from watermark.logging import get_logger
 from watermark.models import OptApproxInt
 from watermark.rsei import RseiFacility, build_inventory, write_inventory
 from watermark.sites import FederalInstallation, SiteProfile, active_profile
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from watermark.rsei import RseiInventory
@@ -285,7 +286,7 @@ def read_record_facts(inst: FederalInstallation, *, settings: Settings) -> Encla
             f"federal-installation record not found: {path} (FederalInstallation.record_relpath="
             f"{inst.record_relpath!r}) — the enclave's water/toxics facts are projected from it"
         )
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return EnclaveRecordFacts.model_validate(data)
 
 
@@ -300,7 +301,7 @@ def load_enclave(settings: Settings | None = None) -> EnclaveProfile | None:
     path = enclave_path(settings)
     if not path.is_file():
         return None
-    return EnclaveProfile.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    return EnclaveProfile.model_validate(safe_load(path.read_text(encoding="utf-8")) or {})
 
 
 def load_enclave_rsei(settings: Settings | None = None) -> RseiInventory | None:
@@ -314,7 +315,7 @@ def load_enclave_rsei(settings: Settings | None = None) -> RseiInventory | None:
     path = settings.data_dir / relpath
     if not path.is_file():
         return None
-    return _Inv.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    return _Inv.model_validate(safe_load(path.read_text(encoding="utf-8")) or {})
 
 
 # --- Build ------------------------------------------------------------------------------

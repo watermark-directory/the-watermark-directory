@@ -34,6 +34,7 @@ from watermark.catalog import CatalogEntry, SiteScope, load_entries
 from watermark.catalog.resolve import member_exists, site_members
 from watermark.config import Settings, get_settings
 from watermark.sites import SITES
+from watermark.yamlio import safe_load
 
 # The committed observed snapshot, at the catalog root (``load_entries`` skips root-level files).
 OBSERVED_RELNAME = "_observed.yaml"
@@ -92,7 +93,7 @@ def _read_asof(path: Path) -> str | None:
     if path.suffix.lower() not in (".yaml", ".yml"):
         return None
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = safe_load(path.read_text(encoding="utf-8"))
     except Exception:  # a malformed/huge member is not worth crashing reconcile over
         return None
     if isinstance(data, dict):
@@ -377,4 +378,4 @@ def load_observed(*, settings: Settings | None = None) -> ObservedSnapshot | Non
     path = observed_path(settings=settings)
     if not path.exists():
         return None
-    return ObservedSnapshot.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    return ObservedSnapshot.model_validate(safe_load(path.read_text(encoding="utf-8")) or {})

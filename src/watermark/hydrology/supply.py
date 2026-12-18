@@ -25,8 +25,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import yaml
-
 from watermark.config import Settings, get_settings
 from watermark.hydrology.cooling import derive_cooling_basis
 from watermark.hydrology.model import (
@@ -39,6 +37,7 @@ from watermark.hydrology.model import (
     WaterSupplySystem,
 )
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -55,7 +54,7 @@ def load_supply(*, settings: Settings | None = None) -> WaterSupplySystem | None
     path = _supply_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     meta = data.get("meta") or {}
     treatment = data.get("treatment") or {}
     return WaterSupplySystem(

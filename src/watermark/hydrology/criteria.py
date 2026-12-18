@@ -24,11 +24,11 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any, cast
 
-import yaml
 from pydantic import BaseModel, ConfigDict, PrivateAttr
 
 from watermark.config import get_settings
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from watermark.config import Settings
@@ -154,7 +154,7 @@ def load_criteria(*, settings: Settings | None = None) -> CriteriaTable:
     if not path.is_file():
         log.warning("wqs.criteria_missing", path=str(path))
         return CriteriaTable()
-    data = cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    data = cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")) or {})
     return CriteriaTable.model_validate(data)
 
 

@@ -26,8 +26,6 @@ from __future__ import annotations
 from collections.abc import Sequence
 from pathlib import Path
 
-import yaml
-
 from watermark.config import Settings, get_settings
 from watermark.hydrology import basin
 from watermark.hydrology.assimilative import dilution_flag
@@ -43,6 +41,7 @@ from watermark.hydrology.model import (
 )
 from watermark.logging import get_logger
 from watermark.sites import active_profile, site_reference_path
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -64,7 +63,7 @@ def load_topology(*, settings: Settings | None = None) -> list[NetworkNode]:
     path = _topology_path(settings)
     if not path.is_file():
         return []
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return [NetworkNode.model_validate(n) for n in (data.get("nodes") or [])]
 
 
@@ -78,7 +77,7 @@ def load_theories(*, settings: Settings | None = None) -> list[NetworkTheory]:
     path = _theories_path(settings)
     if not path.is_file():
         return []
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return [NetworkTheory.model_validate(t) for t in (data.get("theories") or [])]
 
 

@@ -90,11 +90,20 @@ select = [
     "C4",            # comprehensions
     "SIM",           # simplify
     "RUF",           # ruff-specific
+    "TID251",        # banned-api — see [tool.ruff.lint.flake8-tidy-imports.banned-api]
 ]
 ignore = ["E501"]  # line length handled by formatter
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101"]
+"tests/*" = ["S101", "TID251"]
+"src/watermark/yamlio.py" = ["TID251"]   # the one sanctioned caller
+"scripts/*" = ["TID251"]                 # standalone scripts: no `watermark` import
+
+# YAML reads go through `watermark.yamlio.safe_load`, which selects libyaml's C loader — about
+# 8x faster than `yaml.safe_load`'s pure-Python one, and YAML parsing was 92% of an export.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"yaml.safe_load".msg = "Use watermark.yamlio.safe_load (libyaml-backed, ~8x faster)."
+"yaml.load".msg = "Use watermark.yamlio.safe_load (libyaml-backed, ~8x faster)."
 
 [tool.mypy]
 python_version = "3.11"

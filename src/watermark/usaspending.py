@@ -35,6 +35,7 @@ from pydantic import BaseModel
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 from watermark.sites import site_scoped_path
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -322,7 +323,7 @@ def resolve_watchlist(settings: Settings | None = None) -> UsaSpendingInventory:
     path = _watchlist_path(settings)
     if not path.is_file():
         return _empty_inventory(settings.site)
-    spec = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    spec = safe_load(path.read_text(encoding="utf-8")) or {}
     breakdown = settings.usaspending_breakdown
     records: list[RecipientAward] = []
     leads: list[AwardLead] = []
@@ -415,5 +416,5 @@ def load_inventory(reference_dir: Path, site: str = _REFERENCE_SITE) -> UsaSpend
     path = awards_dir(reference_dir, site) / "awards.yaml"
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     return UsaSpendingInventory(**data)

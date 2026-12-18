@@ -28,10 +28,10 @@ import re
 from pathlib import Path, PurePosixPath
 from typing import Annotated, Literal
 
-import yaml
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 from watermark.config import Settings, get_settings
+from watermark.yamlio import safe_load
 
 # The first-level ``data/`` collection an entry catalogs — the catalog dir mirrors the tree.
 Scope = Literal[
@@ -216,7 +216,7 @@ def load_entries(*, settings: Settings | None = None) -> list[CatalogEntry]:
     for path in sorted(root.rglob("*.yaml")):
         if path.parent == root:  # root-level files (e.g. _observed.yaml) are not entries
             continue
-        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        data = safe_load(path.read_text(encoding="utf-8")) or {}
         entry = CatalogEntry.model_validate(data)
         scope_dir = path.parent.name
         if entry.scope != scope_dir:

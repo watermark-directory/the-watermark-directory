@@ -22,7 +22,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.air.model import (
@@ -40,6 +39,7 @@ from watermark.config import Settings, get_settings
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
 from watermark.sites import GensetRatingBasis, active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -134,7 +134,7 @@ def _load_ap42(settings: Settings) -> dict[str, Any]:
     path = settings.reference_dir / _AP42_RELPATH
     if not path.is_file():
         raise FileNotFoundError(f"AP-42 §3.4 reference dataset missing: {path}")
-    return cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")))
+    return cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")))
 
 
 def _engine_mw_from_profile(settings: Settings) -> ProvenancedValue | None:
@@ -299,7 +299,7 @@ def permit_factors(
     Tier-2 PM standard. Partial by construction: a permit does not isolate every pollutant,
     so only the grounded ones are populated. Rates are ``document`` provenance.
     """
-    data = cast("dict[str, Any]", yaml.safe_load(permit_path.read_text(encoding="utf-8")))
+    data = cast("dict[str, Any]", safe_load(permit_path.read_text(encoding="utf-8")))
     air = data["action"]  # the air-permit structured fields hang off the recorded action
     caps = air["facility_wide_limits"]
     rates = caps["per_engine_rates_lb_per_hr"]
@@ -461,7 +461,7 @@ def nsr_caps(permit_path: Path) -> dict[str, ProvenancedValue]:
     for Lima's P0138965, NOx 235.62 / CO 96.06 tpy (rolling 12-month, P001-P115 combined).
     ``document`` provenance (read from the issued permit).
     """
-    data = cast("dict[str, Any]", yaml.safe_load(permit_path.read_text(encoding="utf-8")))
+    data = cast("dict[str, Any]", safe_load(permit_path.read_text(encoding="utf-8")))
     caps = data["action"]["facility_wide_limits"]
     rel = permit_path.name
     cite = f"OEPA Air PTI facility-wide synthetic-minor cap (data/extracted/permits/{rel})"
@@ -492,7 +492,7 @@ class EngineHourConditions(BaseModel):
 
 def engine_hour_conditions(permit_path: Path) -> EngineHourConditions:
     """The per-engine hour conditions from a permit extraction's ``engine_hour_conditions``."""
-    data = cast("dict[str, Any]", yaml.safe_load(permit_path.read_text(encoding="utf-8")))
+    data = cast("dict[str, Any]", safe_load(permit_path.read_text(encoding="utf-8")))
     raw = (data.get("action") or {}).get("engine_hour_conditions") or {}
     cite = f"OEPA Air PTI (data/extracted/permits/{permit_path.name}): {raw.get('source', '')}"
 

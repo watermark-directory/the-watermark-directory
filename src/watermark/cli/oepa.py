@@ -17,6 +17,7 @@ from rich.table import Table
 
 from watermark.cli._base import console, get_settings, oepa_app, wrote
 from watermark.sites import SITES
+from watermark.yamlio import safe_load
 
 
 @oepa_app.command(name="discover")
@@ -204,7 +205,7 @@ def fetch(
         mp = Path(manifest)
         if not mp.exists():
             raise typer.BadParameter(f"manifest not found: {mp}", param_hint="manifest")
-        data = yaml.safe_load(mp.read_text(encoding="utf-8")) or {}
+        data = safe_load(mp.read_text(encoding="utf-8")) or {}
         site_slug: str = slug or str(data.get("meta", {}).get("site", settings.site))
         for r in data.get("results", []):
             if all_statuses or r.get("status") == "new":

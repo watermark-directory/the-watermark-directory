@@ -19,13 +19,13 @@ from functools import lru_cache
 from typing import Any
 
 import numpy as np
-import yaml
 from numpy.typing import NDArray
 
 from watermark.config import Settings, get_settings
 from watermark.hsg import HSG_LETTERS as _HSG
 from watermark.hsg import is_dual_hsg, normalize_hsg
 from watermark.hydrology.solver.parameters import initial_abstraction_ratio
+from watermark.yamlio import safe_load
 
 
 @lru_cache(maxsize=4)
@@ -35,7 +35,7 @@ def _load_table(data_dir: str) -> dict[str, Any]:
     path = Path(data_dir) / "reference" / "hydrology" / "cn-lookup.yaml"
     if not path.is_file():
         return {}
-    data: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data: dict[str, Any] = safe_load(path.read_text(encoding="utf-8")) or {}
     return data
 
 

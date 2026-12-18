@@ -1,7 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import functools
+import os
+from collections.abc import Callable, Iterator, Sequence
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from typing import TypeVar
 
 import typer
 from rich.table import Table
@@ -18,6 +23,8 @@ from watermark.cli._base import (
     offline_settings,
 )
 from watermark.pipeline import analyze, ingest
+
+_T = TypeVar("_T")
 
 
 @app.command()
@@ -869,6 +876,12 @@ def export(
         "--with-passages",
         help="With --committed: keep the passages/passage-embeddings feeds even if the site does not commit them yet.",
     ),
+    jobs: int = typer.Option(
+        0,
+        "--jobs",
+        "-j",
+        help="With --all: sites to process in parallel (0 = one per core, capped at 8; 1 = serial).",
+    ),
 ) -> None:
     """Export the corpus as the typed JSON content bundle (regenerable).
 
@@ -894,6 +907,7 @@ def export(
             all_sites=all_sites,
             with_passages=with_passages,
             out=out,
+            jobs=jobs,
         )
         return
 
@@ -931,6 +945,7 @@ def _committed_bundle_command(
     all_sites: bool,
     with_passages: bool,
     out: str | None,
+    jobs: int = 0,
 ) -> None:
     """The ``--check`` / ``--committed`` half of ``watermark export`` (#2025).
 
@@ -964,12 +979,18 @@ def _committed_bundle_command(
 
     slugs = sorted(SITES) if all_sites else [str(settings.site)]
 
+    # Sites are independent — each export builds its own `Settings` and writes only its own temp
+    # dir / `web/sites/<slug>/` — so a sweep fans out across processes. Results come back in
+    # `slugs` order (`_sweep` preserves it), so the report reads the same at any `--jobs`.
+    workers = _sweep_workers(jobs, len(slugs))
+
     if committed:
         _export_preflight()
-        for slug in slugs:
-            report = refresh_committed_bundle(
-                slug, settings=settings, keep_retrieval=True if with_passages else None
-            )
+        keep = True if with_passages else None
+        refresh = functools.partial(
+            refresh_committed_bundle, settings=settings, keep_retrieval=keep
+        )
+        for report in _sweep(refresh, slugs, workers):
             retrieval = " [dim]+passages[/]" if report.retrieval_kept else ""
             console.print(
                 f"[green]Refreshed[/] {report.slug:<22} {report.feed_count:>3} feeds, "
@@ -978,8 +999,8 @@ def _committed_bundle_command(
         return
 
     drifted: list[str] = []
-    for slug in slugs:
-        findings = check_committed_bundle(slug, settings=settings)
+    check_one = functools.partial(check_committed_bundle, settings=settings)
+    for slug, findings in zip(slugs, _sweep(check_one, slugs, workers), strict=True):
         if not findings:
             console.print(f"[green]current[/]  {slug}")
             continue
@@ -994,6 +1015,28 @@ def _committed_bundle_command(
         )
         raise typer.Exit(1)
     console.print(f"\n[green]{len(slugs)} committed bundle(s) current.[/]")
+
+
+def _sweep_workers(jobs: int, n_sites: int) -> int:
+    """How many processes a sweep over ``n_sites`` uses: ``--jobs``, or one per core capped at 8."""
+    if jobs < 0:
+        console.print("[red]--jobs must be 0 (auto) or a positive count[/].")
+        raise typer.Exit(1)
+    wanted = jobs or min(os.cpu_count() or 1, 8)
+    return max(1, min(wanted, n_sites))
+
+
+def _sweep(fn: Callable[[str], _T], slugs: Sequence[str], workers: int) -> Iterator[_T]:
+    """``fn(slug)`` for each slug, in ``slugs`` order — across ``workers`` processes when > 1.
+
+    One worker stays in-process: no pool to spawn for a single site, and a debugger or profiler
+    sees the export directly (`--jobs 1`).
+    """
+    if workers <= 1:
+        yield from map(fn, slugs)
+        return
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        yield from pool.map(fn, slugs)
 
 
 def _export_preflight() -> None:

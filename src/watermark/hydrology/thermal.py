@@ -92,6 +92,7 @@ from watermark.hydrology.thermal_criteria import (
 )
 from watermark.logging import get_logger
 from watermark.sites import CoolingModelType, SiteFacility, active_profile
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -551,7 +552,7 @@ def _corridor_permits(settings: Settings) -> list[CorridorPermit]:
     path = settings.reference_dir / "echo" / f"{basin.file_stem}.all-npdes.yaml"
     if not path.is_file():
         return []
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     lat_min, lat_max, lon_min, lon_max = prof.toxic_corridor_bbox
     permits: list[CorridorPermit] = []
     for row in data.get("facilities") or []:
@@ -1864,5 +1865,5 @@ def load_screen(reference_dir: Path) -> ThermalDischargeInventory | None:
     path = reference_dir / "hydrology" / "thermal-discharge-screen.yaml"
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     return ThermalDischargeInventory(**data)

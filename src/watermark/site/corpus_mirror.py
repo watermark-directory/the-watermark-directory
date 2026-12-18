@@ -57,7 +57,7 @@ from watermark.config import Settings, get_settings
 from watermark.hypotheses import HYPOTHESES, Hypothesis, HypothesisAssessment, load_assessments
 from watermark.logging import get_logger
 from watermark.people import load_people
-from watermark.pipeline.corpus import load_corpus
+from watermark.pipeline.corpus import Corpus, load_corpus
 from watermark.pipeline.entities import build_entity_graph
 from watermark.site import concepts as concepts_mod
 from watermark.site import corpus_catalog, corpus_records, yidam_cli
@@ -1140,16 +1140,22 @@ class MirrorFeeds:
     records: list[corpus_records.CorpusRecord] = field(default_factory=list)
 
 
-def load_mirror_feeds(settings: Settings | None = None) -> MirrorFeeds:
+def load_mirror_feeds(
+    settings: Settings | None = None, *, corpus: Corpus | None = None
+) -> MirrorFeeds:
     """Load the committed corpus for the active site into the feeds the mirror projects from.
 
     Offline by construction: the entity graph is built with no live enrichments (all
     ``enrich_*`` default off), so this is a pure read of the committed corpus.
+
+    ``corpus`` is the already-loaded ``load_corpus(settings)`` when the caller has one —
+    ``export_bundle`` does, and re-reading ~800 artifacts to rebuild the same object was the
+    largest duplicate parse in an export. It must be for the same ``settings``.
     """
     settings = settings or get_settings()
     profile = active_profile(settings)
 
-    corpus = load_corpus(settings)
+    corpus = corpus if corpus is not None else load_corpus(settings)
     egraph = build_entity_graph(corpus, settings=settings)
 
     # The [open] claims: the open-tagged hypothesis cells committed for *this* site.
@@ -1183,14 +1189,15 @@ def load_mirror_feeds(settings: Settings | None = None) -> MirrorFeeds:
     )
 
 
-def build_mirror(settings: Settings | None = None) -> Mirror:
+def build_mirror(settings: Settings | None = None, *, corpus: Corpus | None = None) -> Mirror:
     """Load the committed corpus for the active site and project it into a :class:`Mirror`.
 
     Offline by construction: the entity graph is built with no live enrichments (all
-    ``enrich_*`` default off), so the mirror is a pure read of the committed corpus.
+    ``enrich_*`` default off), so the mirror is a pure read of the committed corpus. ``corpus``
+    is passed through to :func:`load_mirror_feeds` (an already-loaded corpus, to skip the re-read).
     """
     settings = settings or get_settings()
-    feeds = load_mirror_feeds(settings)
+    feeds = load_mirror_feeds(settings, corpus=corpus)
 
     mirror = project_mirror(
         site=feeds.site,

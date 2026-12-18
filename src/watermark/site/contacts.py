@@ -15,10 +15,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from watermark.logging import get_logger
 from watermark.site.feeds import ContactItem
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -28,7 +27,7 @@ def export_contacts(store_path: Path) -> list[ContactItem]:
     if not store_path.exists():
         log.info("site.contacts.no_store", path=str(store_path))
         return []
-    raw = yaml.safe_load(store_path.read_text(encoding="utf-8")) or {}
+    raw = safe_load(store_path.read_text(encoding="utf-8")) or {}
     entries: list[dict[str, Any]] = raw.get("contacts") or []
     items = [ContactItem.model_validate(entry) for entry in entries]
     log.info("site.contacts.built", total=len(items), path=str(store_path))
