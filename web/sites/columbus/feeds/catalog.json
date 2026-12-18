@@ -617,6 +617,11 @@
         "lfs": false
       },
       {
+        "relpath": "extracted/sos/{site}/202335403300.sos.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
         "relpath": "extracted/sos/{site}/202520504058.sos.yaml",
         "media_type": "application/x-yaml",
         "lfs": false

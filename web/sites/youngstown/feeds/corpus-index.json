@@ -1,5 +1,38 @@
 [
   {
+    "id": "artifact/c-corporation-system",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "C T Corporation System",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "artifact/dennis-angers",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Dennis B. Angers",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "artifact/glorious-sky",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Glorious Sky LLC",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 2,
+    "lines": 13,
+    "updated": null
+  },
+  {
     "id": "artifact/glorious-star",
     "node_class": "artifact",
     "kind": "entity",
@@ -72,7 +105,7 @@
     "label": "Youngstown",
     "scope": "site",
     "links_out": 3,
-    "links_in": 15,
+    "links_in": 19,
     "lines": 14,
     "updated": null
   },
@@ -946,6 +979,17 @@
     "updated": "2026-12-18"
   },
   {
+    "id": "record/sos-youngstown-202335403300-sos",
+    "node_class": "record",
+    "kind": "record",
+    "label": "202335403300 · sos",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
     "id": "record/sos-youngstown-202520504058-sos",
     "node_class": "record",
     "kind": "record",
@@ -999,6 +1043,28 @@
     "links_in": 0,
     "lines": 23,
     "updated": "2026-12-18"
+  },
+  {
+    "id": "relation/glorious-sky-organized-by-dennis-angers",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS SKY organized_by DENNIS ANGERS",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "relation/glorious-sky-registered-agent-c-corporation-system",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "GLORIOUS SKY registered_agent C CORPORATION SYSTEM",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
   },
   {
     "id": "relation/glorious-star-organized-by-ke-gao",

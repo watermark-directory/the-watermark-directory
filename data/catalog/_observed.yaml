@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T12:30:42.422678+00:00'
+reconciled_at: '2026-12-18T13:13:13.594529+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -361,8 +361,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 2b6f2aa42d69d6f6f5953d8e21deb97b959604b501e98fb2cc66e6b88b609699
-    size_bytes: 702590
+    sha256: db8372e2a6af6413f59fb5035ec0d9a4b199fd3abf05f3c799a6abd25948a47f
+    size_bytes: 703762
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -652,8 +652,8 @@ entries:
         stale: false
       youngstown:
         exists: true
-        sha256: d77b9ec510c19161bd53ed9fc1a6943127bc0ac2f60b7aea03c1218c20cee5d4
-        size_bytes: 17092
+        sha256: fa9c37bffeb48a90d4645568aa0fa87ca32b42728a4f15fea15f9416b3ada8c1
+        size_bytes: 18264
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -960,8 +960,8 @@ entries:
     site_scope: site:xenia
   data-centers-youngstown:
     exists: true
-    sha256: d77b9ec510c19161bd53ed9fc1a6943127bc0ac2f60b7aea03c1218c20cee5d4
-    size_bytes: 17092
+    sha256: fa9c37bffeb48a90d4645568aa0fa87ca32b42728a4f15fea15f9416b3ada8c1
+    size_bytes: 18264
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -4237,10 +4237,10 @@ entries:
     site_scope: site:sidney
   sos:
     exists: true
-    sha256: c4163121e7f95ed987007fa6f045861ac8bda67c025b40cc9eb60f6244a4c198
-    size_bytes: 7498
+    sha256: 6cc98125335ec4a7cc411949a2d493cb79e72077f2cab57126edab38baa089de
+    size_bytes: 9208
     lfs_materialized: true
-    file_count: 4
+    file_count: 5
     missing: []
     asof: null
     stale: false
@@ -4248,10 +4248,10 @@ entries:
     sites:
       youngstown:
         exists: true
-        sha256: c4163121e7f95ed987007fa6f045861ac8bda67c025b40cc9eb60f6244a4c198
-        size_bytes: 7498
+        sha256: 6cc98125335ec4a7cc411949a2d493cb79e72077f2cab57126edab38baa089de
+        size_bytes: 9208
         lfs_materialized: true
-        file_count: 4
+        file_count: 5
         asof: null
         stale: false
   subdivisions:
