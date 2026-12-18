@@ -1,5 +1,458 @@
 [
   {
+    "rel": "recorder/youngstown/200100031908.deed.yaml",
+    "group": "deeds",
+    "title": "Limited Warranty Deed",
+    "confidence": "high",
+    "warnings": [
+      "dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer does not state it.",
+      "The deed names a lot, not an Auditor parcel number, so parcel_ids is empty. Lot 14943 is Auditor parcel 53-011-0-629.00-0, per the 2016 deed 201600026642 that conveyed all of it on to Star Manufacturing, LLC.",
+      "The execution day is handwritten (\"21st day of August, 2001\", page 1); the Cuyahoga County acknowledgment on page 3 gives the 21st as well."
+    ],
+    "fields": {
+      "instrument_type": "Limited Warranty Deed",
+      "instrument_no": "200100031908",
+      "recording_date": "2001-08-24",
+      "grantors": [
+        "Parker-Hannifin Corporation"
+      ],
+      "grantees": [
+        "Steel Forming Inc."
+      ],
+      "consideration": 10,
+      "parcel_ids": [],
+      "county": "Mahoning",
+      "legal_description": "City Lot No. 14943 in The Parker Hannifin Plat No. 1 (Mahoning County Record of Plats Vol. 101, p. 7), beginning on the northerly line of Hubbard Road, 16.9674 acres (Exhibit A, page 2). Reserves to the grantor a perpetual 8-foot easement along the property's westerly line to maintain fencing and an existing retaining wall. Grantor's prior title: Deed Book O.R. 5119, pages 2638-2645.",
+      "grantor_as_described": "Parker-Hannifin Corporation, an Ohio corporation, successor in interest to Commercial Intertech Corp. aka Commercial Shearing, Inc., 6035 Parkland Boulevard, Cleveland, Ohio 44124-4141",
+      "grantee_as_described": "Steel Forming Inc., a California corporation, P.O. Box 599, Youngstown, OH 44501",
+      "grantor_signer": "Michael J. Hiemstra, Vice President, Parker-Hannifin Corporation",
+      "executed": "2001-08-21",
+      "prepared_by": "Parker-Hannifin Corporation, 6035 Parkland Blvd., Cleveland, OH 44124",
+      "recording": "Filed for record 08-24-2001 at 03:12 pm, OR Book 5142, pages 1197-1199, Ronald V. Gerberry, Recorder; recording fee 18.00.",
+      "lot_to_auditor_parcel": [
+        {
+          "lot": "14943",
+          "parcel": "53-011-0-629.00-0",
+          "basis": "Deed 201600026642 conveys all of Lot 14943 to Star Manufacturing, LLC and cites this deed (Book 5142, Page 1197) as the prior instrument; the Auditor's parcel 629.00 reads LOT14943, owner Star Manufacturing LLC."
+        }
+      ],
+      "note": "Parker-Hannifin sells Lot 14943, the 16.97-acre plant parcel on Hubbard Road and Logan Avenue, to Steel Forming Inc. for a nominal $10 recital, keeping the adjoining Lot 14942. Six easement agreements between the two (200100031909-200100031914) were recorded with it. The deed names no street address and no lease. Read from the Recorder's page images: each page's four tiles were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against the page image. No vision-model call. The images are the Recorder's free \"UNOFFICIAL COPY\" prints, not certified copies."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031908.deed.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "recorder/youngstown/200100031908/p1_00.png",
+    "source_doc_render_class": "image",
+    "source_doc_published": false
+  },
+  {
+    "rel": "recorder/youngstown/200100031909.easement.yaml",
+    "group": "deeds",
+    "title": "Easement Agreement for Utilities (Gas, Water, Fire Protection)",
+    "confidence": "high",
+    "warnings": [
+      "dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer does not state it.",
+      "grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields as a conveyance. The parties are in the role fields below.",
+      "The same two individuals signed for both parties (see `signers`). The instrument does not say how they held office in both companies; that Steel Forming Inc. was then a Parker-Hannifin affiliate is an inference from the signatures, not a statement of the record."
+    ],
+    "fields": {
+      "instrument_type": "Easement Agreement for Utilities (Gas, Water, Fire Protection)",
+      "instrument_no": "200100031909",
+      "recording_date": "2001-08-24",
+      "grantors": [],
+      "grantees": [],
+      "consideration": 10,
+      "parcel_ids": [],
+      "county": "Mahoning",
+      "easement_grantor": "Parker-Hannifin Corporation",
+      "easement_grantee": "Steel Forming Inc.",
+      "parties_as_described": "Parker-Hannifin Corporation, an Ohio corporation; Steel Forming Inc., a California corporation.",
+      "dated": "2001-08-21",
+      "legal_description": "Easement area (Exhibit C): a fifteen-foot-wide strip of 2,222.00 square feet, on Lot 14942. Exhibit A, Grantee's Property: City Lot No. 14943 in The Parker Hannifin Plat No. 1 (Plat Vol. 101, p. 7), 16.9674 acres, the land conveyed by deed 200100031908. Exhibit B, Grantor's Property: City Lot No. 14942 in The Parker Hannifin Plat No. 1, beginning on the easterly line of Logan Avenue 153.03 ft north of Hubbard Road, 9.8079 acres.",
+      "purpose": "Perpetual, non-exclusive easement for Steel Forming's existing natural gas, water and fire-protection water lines running under Parker-Hannifin's land, with the right to add lines on Parker-Hannifin's written consent.",
+      "term": "Perpetual, runs with the land; Steel Forming may release it by a recorded release.",
+      "signers": "Signed for Parker-Hannifin Corporation by Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary, and for Steel Forming Inc. by the same Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary. Both acknowledgments were taken on August 21, 2001 in Cuyahoga County by James M. Donchess, Notary Public.",
+      "recording": "Recorded 08-24-2001 at 3:12 pm (Recorder index row), OR Book 5142, pages 1200-1208.",
+      "note": "One of six easement agreements recorded with deed 200100031908, the same afternoon. Prepared by Steel Forming Inc., P.O. Box 599, Youngstown, OH 44501. No lease is named or attached. Read from the Recorder's page images: each page's four tiles were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against the page image. No vision-model call. The images are the Recorder's free \"UNOFFICIAL COPY\" prints, not certified copies."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031909.easement.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "recorder/youngstown/200100031909/p1_00.png",
+    "source_doc_render_class": "image",
+    "source_doc_published": false
+  },
+  {
+    "rel": "recorder/youngstown/200100031910.easement.yaml",
+    "group": "deeds",
+    "title": "Easement Agreement for Access (Transformer Station)",
+    "confidence": "high",
+    "warnings": [
+      "dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer does not state it.",
+      "grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields as a conveyance. The parties are in the role fields below.",
+      "The same two individuals signed for both parties (see `signers`). The instrument does not say how they held office in both companies; that Steel Forming Inc. was then a Parker-Hannifin affiliate is an inference from the signatures, not a statement of the record."
+    ],
+    "fields": {
+      "instrument_type": "Easement Agreement for Access (Transformer Station)",
+      "instrument_no": "200100031910",
+      "recording_date": "2001-08-24",
+      "grantors": [],
+      "grantees": [],
+      "consideration": 10,
+      "parcel_ids": [],
+      "county": "Mahoning",
+      "easement_grantor": "Parker-Hannifin Corporation",
+      "easement_grantee": "Steel Forming Inc.",
+      "parties_as_described": "Parker-Hannifin Corporation, an Ohio corporation; Steel Forming Inc., a California corporation.",
+      "dated": "2001-08-21",
+      "legal_description": "Easement area (Exhibit C): 4,357.09 square feet, on Lot 14942, running from Logan Avenue to the southerly fence line of the existing transformer substation. Exhibit A, Grantee's Property: City Lot No. 14943 in The Parker Hannifin Plat No. 1 (Plat Vol. 101, p. 7), 16.9674 acres, the land conveyed by deed 200100031908. Exhibit B, Grantor's Property: City Lot No. 14942 in The Parker Hannifin Plat No. 1, beginning on the easterly line of Logan Avenue 153.03 ft north of Hubbard Road, 9.8079 acres.",
+      "purpose": "Non-exclusive vehicular and pedestrian access over Parker-Hannifin's land to Steel Forming's transformer station on its own property. Parker-Hannifin maintains the surface, including snow removal, and the two share maintenance costs 50/50.",
+      "term": "Until Steel Forming no longer maintains the transformer station at the westerly border of its property.",
+      "signers": "Signed for Parker-Hannifin Corporation by Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary, and for Steel Forming Inc. by the same Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary. Both acknowledgments were taken on August 21, 2001 in Cuyahoga County by James M. Donchess, Notary Public.",
+      "recording": "Recorded 08-24-2001 at 3:12 pm (Recorder index row), OR Book 5142, pages 1209-1218.",
+      "note": "One of six easement agreements recorded with deed 200100031908, the same afternoon. It records that in 2001 Steel Forming kept a transformer station at the westerly border of Lot 14943, reached across Lot 14942 from Logan Avenue. No lease is named or attached. Read from the Recorder's page images: each page's four tiles were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against the page image. No vision-model call. The images are the Recorder's free \"UNOFFICIAL COPY\" prints, not certified copies."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031910.easement.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "recorder/youngstown/200100031910/p1_00.png",
+    "source_doc_render_class": "image",
+    "source_doc_published": false
+  },
+  {
+    "rel": "recorder/youngstown/200100031911.easement.yaml",
+    "group": "deeds",
+    "title": "Easement Agreement for Access (Front Driveway)",
+    "confidence": "high",
+    "warnings": [
+      "dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer does not state it.",
+      "grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields as a conveyance. The parties are in the role fields below.",
+      "The same two individuals signed for both parties (see `signers`). The instrument does not say how they held office in both companies; that Steel Forming Inc. was then a Parker-Hannifin affiliate is an inference from the signatures, not a statement of the record.",
+      "This easement and the gas, water and fire-protection easement (200100031909) both state an area of 2,222.00 square feet for a fifteen-foot-wide strip, as filed."
+    ],
+    "fields": {
+      "instrument_type": "Easement Agreement for Access (Front Driveway)",
+      "instrument_no": "200100031911",
+      "recording_date": "2001-08-24",
+      "grantors": [],
+      "grantees": [],
+      "consideration": 10,
+      "parcel_ids": [],
+      "county": "Mahoning",
+      "easement_grantor": "Parker-Hannifin Corporation",
+      "easement_grantee": "Steel Forming Inc.",
+      "parties_as_described": "Parker-Hannifin Corporation, an Ohio corporation; Steel Forming Inc., a California corporation.",
+      "dated": "2001-08-21",
+      "legal_description": "Easement area (Exhibit C): a fifteen-foot-wide strip of 2,222.00 square feet, on Lot 14942. Exhibit A, Grantee's Property: City Lot No. 14943 in The Parker Hannifin Plat No. 1 (Plat Vol. 101, p. 7), 16.9674 acres, the land conveyed by deed 200100031908. Exhibit B, Grantor's Property: City Lot No. 14942 in The Parker Hannifin Plat No. 1, beginning on the easterly line of Logan Avenue 153.03 ft north of Hubbard Road, 9.8079 acres.",
+      "purpose": "Non-exclusive vehicular and pedestrian access over Parker-Hannifin's land to Steel Forming's property until an alternate access roadway is built.",
+      "term": "Until an access roadway to Steel Forming's property from Hubbard Road has been built and approved for its use; also ends if Steel Forming does not use it for six continuous months.",
+      "signers": "Signed for Parker-Hannifin Corporation by Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary, and for Steel Forming Inc. by the same Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary. Both acknowledgments were taken on August 21, 2001 in Cuyahoga County by James M. Donchess, Notary Public.",
+      "recording": "Recorded 08-24-2001 at 3:12 pm (Recorder index row), OR Book 5142, pages 1219-1228.",
+      "note": "One of six easement agreements recorded with deed 200100031908, the same afternoon. No lease is named or attached. Read from the Recorder's page images: each page's four tiles were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against the page image. No vision-model call. The images are the Recorder's free \"UNOFFICIAL COPY\" prints, not certified copies."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031911.easement.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "recorder/youngstown/200100031911/p1_00.png",
+    "source_doc_render_class": "image",
+    "source_doc_published": false
+  },
+  {
+    "rel": "recorder/youngstown/200100031912.easement.yaml",
+    "group": "deeds",
+    "title": "Easement Agreement for Utilities (Electricity Lines)",
+    "confidence": "high",
+    "warnings": [
+      "dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer does not state it.",
+      "grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields as a conveyance. The parties are in the role fields below.",
+      "The same two individuals signed for both parties (see `signers`). The instrument does not say how they held office in both companies; that Steel Forming Inc. was then a Parker-Hannifin affiliate is an inference from the signatures, not a statement of the record."
+    ],
+    "fields": {
+      "instrument_type": "Easement Agreement for Utilities (Electricity Lines)",
+      "instrument_no": "200100031912",
+      "recording_date": "2001-08-24",
+      "grantors": [],
+      "grantees": [],
+      "consideration": 10,
+      "parcel_ids": [],
+      "county": "Mahoning",
+      "easement_grantor": "Parker-Hannifin Corporation and Steel Forming Inc.",
+      "easement_grantee": "each other (reciprocal)",
+      "parties_as_described": "Parker-Hannifin Corporation, an Ohio corporation; Steel Forming Inc., a California corporation.",
+      "dated": "2001-08-21",
+      "legal_description": "Easement area (Exhibit C): a fifty-foot-wide strip of 89,466.80 square feet, on Lots 14942 and 14943. Exhibit A: Lot 14943 (16.9674 acres, \"SFI's Property\"). Exhibit B: Lot 14942 (9.8079 acres, \"Parker's Property\").",
+      "purpose": "Reciprocal, perpetual, non-exclusive easements for the electric supply lines, poles, cables and equipment that each party's property carries for the other, up to each line's \"Distribution Point\" (where it begins to serve only the granting party's property).",
+      "term": "Perpetual, runs with the land.",
+      "signers": "Signed for Parker-Hannifin Corporation by Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary, and for Steel Forming Inc. by the same Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary. Both acknowledgments were taken on August 21, 2001 in Cuyahoga County by James M. Donchess, Notary Public.",
+      "recording": "Recorded 08-24-2001 at 3:12 pm (Recorder index row), OR Book 5142, pages 1229-1238.",
+      "note": "One of six easement agreements recorded with deed 200100031908, the same afternoon. In 2001 the two lots shared electric supply lines; this is the instrument that governs them. No lease is named or attached. Read from the Recorder's page images: each page's four tiles were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against the page image. No vision-model call. The images are the Recorder's free \"UNOFFICIAL COPY\" prints, not certified copies."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031912.easement.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "recorder/youngstown/200100031912/p1_00.png",
+    "source_doc_render_class": "image",
+    "source_doc_published": false
+  },
+  {
+    "rel": "recorder/youngstown/200100031913.easement.yaml",
+    "group": "deeds",
+    "title": "Easement Agreement for Access and Roadway (Halleck Road Extension)",
+    "confidence": "high",
+    "warnings": [
+      "dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer does not state it.",
+      "grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields as a conveyance. The parties are in the role fields below.",
+      "The same two individuals signed for both parties (see `signers`). The instrument does not say how they held office in both companies; that Steel Forming Inc. was then a Parker-Hannifin affiliate is an inference from the signatures, not a statement of the record."
+    ],
+    "fields": {
+      "instrument_type": "Easement Agreement for Access and Roadway (Halleck Road Extension)",
+      "instrument_no": "200100031913",
+      "recording_date": "2001-08-24",
+      "grantors": [],
+      "grantees": [],
+      "consideration": 10,
+      "parcel_ids": [],
+      "county": "Mahoning",
+      "easement_grantor": "Parker-Hannifin Corporation",
+      "easement_grantee": "Steel Forming Inc.",
+      "parties_as_described": "Parker-Hannifin Corporation, an Ohio corporation; Steel Forming Inc., a California corporation.",
+      "dated": "2001-08-21",
+      "legal_description": "Easement area (Exhibit C): a twenty-four-foot-wide strip of 19,260.31 square feet, on Lot 14942. Exhibit A, Grantee's Property: City Lot No. 14943 in The Parker Hannifin Plat No. 1 (Plat Vol. 101, p. 7), 16.9674 acres, the land conveyed by deed 200100031908. Exhibit B, Grantor's Property: City Lot No. 14942 in The Parker Hannifin Plat No. 1, beginning on the easterly line of Logan Avenue 153.03 ft north of Hubbard Road, 9.8079 acres.",
+      "purpose": "Perpetual, non-exclusive easement for vehicular and pedestrian access and circulation over the roadway on Parker-Hannifin's land known as the Halleck Road extension, and for its maintenance and construction.",
+      "term": "Perpetual, runs with the land; ends if Steel Forming does not use it for six continuous months.",
+      "signers": "Signed for Parker-Hannifin Corporation by Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary, and for Steel Forming Inc. by the same Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary. Both acknowledgments were taken on August 21, 2001 in Cuyahoga County by James M. Donchess, Notary Public.",
+      "recording": "Recorded 08-24-2001 at 3:12 pm (Recorder index row), OR Book 5142, pages 1239-1249.",
+      "note": "One of six easement agreements recorded with deed 200100031908, the same afternoon. No lease is named or attached. Read from the Recorder's page images: each page's four tiles were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against the page image. No vision-model call. The images are the Recorder's free \"UNOFFICIAL COPY\" prints, not certified copies."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031913.easement.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "recorder/youngstown/200100031913/p1_00.png",
+    "source_doc_render_class": "image",
+    "source_doc_published": false
+  },
+  {
+    "rel": "recorder/youngstown/200100031914.easement.yaml",
+    "group": "deeds",
+    "title": "Easement Agreement for Sewers",
+    "confidence": "high",
+    "warnings": [
+      "dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer does not state it.",
+      "grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields as a conveyance. The parties are in the role fields below.",
+      "The same two individuals signed for both parties (see `signers`). The instrument does not say how they held office in both companies; that Steel Forming Inc. was then a Parker-Hannifin affiliate is an inference from the signatures, not a statement of the record."
+    ],
+    "fields": {
+      "instrument_type": "Easement Agreement for Sewers",
+      "instrument_no": "200100031914",
+      "recording_date": "2001-08-24",
+      "grantors": [],
+      "grantees": [],
+      "consideration": 10,
+      "parcel_ids": [],
+      "county": "Mahoning",
+      "easement_grantor": "Steel Forming Inc.",
+      "easement_grantee": "Parker-Hannifin Corporation",
+      "parties_as_described": "Parker-Hannifin Corporation, an Ohio corporation; Steel Forming Inc., a California corporation.",
+      "dated": "2001-08-21",
+      "legal_description": "Easement area (Exhibit C): five twenty-foot-wide strips of 6,695.71, 25,922.71, 10,579.70, 10,158.24 and 9,210.62 square feet (Exhibit C items D, E, F, H and I), on Lot 14943. Exhibit A, Grantor's Property: City Lot No. 14943 (16.9674 acres). Exhibit B, Grantee's Property: City Lot No. 14942 (9.8079 acres). Both in The Parker Hannifin Plat No. 1.",
+      "purpose": "Perpetual, non-exclusive easement for Parker-Hannifin's existing sanitary and storm sewer lines running under Steel Forming's land.",
+      "term": "Perpetual, runs with the land; ends if Parker-Hannifin does not use it for six continuous months.",
+      "signers": "Signed for Parker-Hannifin Corporation by Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary, and for Steel Forming Inc. by the same Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant Secretary. Both acknowledgments were taken on August 21, 2001 in Cuyahoga County by James M. Donchess, Notary Public.",
+      "recording": "Recorded 08-24-2001 at 3:12 pm (Recorder index row), OR Book 5142, pages 1250-1263.",
+      "note": "One of six easement agreements recorded with deed 200100031908, the same afternoon. The only one of the six in which Steel Forming is the grantor. Prepared by Parker-Hannifin Corporation. No lease is named or attached. Read from the Recorder's page images: each page's four tiles were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against the page image. No vision-model call. The images are the Recorder's free \"UNOFFICIAL COPY\" prints, not certified copies."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031914.easement.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "recorder/youngstown/200100031914/p1_00.png",
+    "source_doc_render_class": "image",
+    "source_doc_published": false
+  },
+  {
+    "rel": "recorder/youngstown/200100032968.mortgage.yaml",
+    "group": "deeds",
+    "title": "Subordinated Open-End Mortgage, Security Agreement and Fixture Filing",
+    "confidence": "high",
+    "warnings": [
+      "dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer does not state it.",
+      "grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields as a conveyance. The parties are in the role fields below.",
+      "The mortgage secures reimbursement obligations under a Reimbursement and Security Agreement of the same date, which is not recorded and not attached. What Parker-Hannifin would be reimbursing is not stated in the recorded pages.",
+      "The intercreditor agreement lists \"Parker-Hannifin Corporation\" twice among its parties (once as Mortgagee), as filed."
+    ],
+    "fields": {
+      "instrument_type": "Subordinated Open-End Mortgage, Security Agreement and Fixture Filing",
+      "instrument_no": "200100032968",
+      "recording_date": "2001-08-31",
+      "grantors": [],
+      "grantees": [],
+      "consideration": 10,
+      "parcel_ids": [],
+      "county": "Mahoning",
+      "mortgagor": "Steel Forming, Inc.",
+      "mortgagee": "Parker-Hannifin Corporation",
+      "mortgagor_as_described": "Steel Forming, Inc. (f/k/a SFI Merger Sub Corp.), a Delaware corporation, successor by merger to Steel Forming, Inc., a California corporation; P.O. Box 599, Youngstown, Ohio 44501, Attention: William Kowal",
+      "mortgagee_as_described": "Parker-Hannifin Corporation, an Ohio corporation, 6035 Parkland Boulevard, Cleveland, Ohio 44124, Attention: General Counsel",
+      "dated": "2001-08-31",
+      "maximum_amount": "$20,000,000, exclusive of interest",
+      "secures": "Steel Forming's reimbursement obligations to Parker-Hannifin under a Reimbursement and Security Agreement dated the same day, not to exceed $20,000,000 at any time (the \"Primary Indebtedness\").",
+      "subordination": "Subordinated in all respects to a $16,000,000 Open-End Mortgage dated August 31, 2001 by the mortgagor in favor of Heller Financial, Inc., as agent (the \"Senior Mortgage\"), under an Intercreditor and Subordination Agreement of the same date among the Senior Agent, Parker-Hannifin Corporation, the mortgagor, SFI Parent Co. and SF Holdings, Inc. (Section 7.10).",
+      "legal_description": "City Lot No. 14943 in The Parker Hannifin Plat No. 1 (Exhibit A, page 2), the land conveyed by deed 200100031908, with fixtures, leases and rents assigned as further security.",
+      "mortgagor_signer": "William Kowal, President & CEO, Steel Forming, Inc.",
+      "acknowledged": "2001-08-31, Cuyahoga County, Elaine Chotlas, Notary Public",
+      "prepared_by": "Diane S. Leung, Thompson Hine LLP, 127 Public Square, Cleveland, Ohio 44114",
+      "recording": "Filed for record 08-31-2001 at 01:17 pm, OR Book 5144, pages 663-673, Ronald V. Gerberry, Recorder; recording fee 50.00.",
+      "note": "Ten days after the deed, the plant owner is a new Delaware company that took Steel Forming, Inc. (California) by merger (the merger itself is index row 200100033874, recorded 2001-09-07, not pulled), signed by a different officer, William Kowal. It grants Parker-Hannifin a second-position lien on Lot 14943 behind a $16M Heller Financial senior loan. Mortgages 200100032966 and 200100032967 to Heller Financial were recorded the same day (index rows only). This is the instrument dated the same day as the 2001 Logan Avenue lease; it does not name that lease. Read from the Recorder's page images: each page's four tiles were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against the page image. No vision-model call. The images are the Recorder's free \"UNOFFICIAL COPY\" prints, not certified copies."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "recorder/youngstown/200100032968.mortgage.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "recorder/youngstown/200100032968/p1_00.png",
+    "source_doc_render_class": "image",
+    "source_doc_published": false
+  },
+  {
     "rel": "recorder/youngstown/201300029057.deed.yaml",
     "group": "deeds",
     "title": "Limited Warranty Deed",

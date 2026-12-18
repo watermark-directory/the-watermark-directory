@@ -142,6 +142,38 @@ Read 2026-12-17 from the Mahoning County GIS public map services; the record, wi
     area" reaching onto Lot 14942 (parcel 628.00) is `[inference]`.
   - Neither names Glorious Star, Glorious Sky or a data center. Both were recorded eight years
     before Glorious Sky's 2021 Texas formation.
+  - **The 2001 lease itself is not of record.** On 2026-12-18 the Recorder's index showed no lease
+    or lease-memorandum row under Steel Forming (2001-2013), Parker-Hannifin (2001-2012) or Commercial
+    Metal Forming (all dates), a dated negative. It would have to come from a party or from litigation
+    files.
+- **The 2001 sale around the lease** (eight instruments, pulled 2026-12-18; read in
+  `data/extracted/recorder/youngstown/2001*.yaml`). Each point is `[verified]` as to the instrument
+  unless tagged otherwise:
+  - **Deed 200100031908** (OR 5142/1197, recorded 2001-08-24): Parker-Hannifin, "successor in
+    interest to Commercial Intertech Corp. aka Commercial Shearing, Inc.", conveys **Lot 14943**
+    (16.9674 acres; today parcel 629.00, Star Manufacturing's) to Steel Forming Inc., a California
+    corporation, for a nominal $10. Parker-Hannifin keeps the adjoining **Lot 14942** (9.8079 acres;
+    today parcel 628.00, Middlefield's).
+  - **Six easement agreements** (200100031909-200100031914, recorded the same afternoon) tie the two
+    lots together: gas, water and fire-protection lines; access to Steel Forming's **transformer
+    station** at the westerly border of Lot 14943; a front driveway; **reciprocal electricity
+    lines** in a 50-foot strip across both lots; the Halleck Road extension; and sewers. They record
+    that in 2001 the plant's electric supply ran across both lots, which bears on the 1775 Logan Ave
+    service Valor's filings describe, though no instrument names a utility or a capacity.
+  - Each easement is signed for Parker-Hannifin by Michael J. Hiemstra (Vice President) and Thomas L.
+    Meyer (Assistant Secretary), and **for Steel Forming Inc. by the same two individuals**. That
+    Steel Forming was then a Parker-Hannifin affiliate is `[inference]` from those signatures.
+  - **Mortgage 200100032968** (OR 5144/663, recorded 2001-08-31, the lease's own date): Steel
+    Forming, Inc., now a **Delaware** company (f/k/a SFI Merger Sub Corp., successor by merger to the
+    California company) signing through William Kowal as President & CEO, grants Parker-Hannifin a
+    second lien on Lot 14943 for up to **$20,000,000** of reimbursement obligations, behind a
+    **$16,000,000** Heller Financial senior mortgage. The intercreditor agreement also names SFI
+    Parent Co. and SF Holdings, Inc. Read together, the ten days look like Parker-Hannifin selling
+    Steel Forming to a new owner, but that is `[inference]`: the recorded pages show the merger
+    name change and the new officer, not a sale.
+  - None of the eight names the 2001 lease. The 2013 deed gives Lot 14942's address as 1775 Logan
+    Avenue, and Lot 14942 is the land Parker-Hannifin kept, so the leased premises were most
+    plausibly on Lot 14942. That is `[inference]`.
 - **Which parcel holds the leased warehouse, and who the lessor is, is `[open]`.** The record owners
   above are not established counterparties to Glorious Star's land use contract.
 - **Zoning:** both address points lie in a Youngstown City **IG** district, labelled "Industrial
@@ -247,7 +279,11 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
 1. **Valor / 1911 Logan Ave:** Glorious Sky, LLC's **Texas SOS** filings (file 0804283341: the
    certificate of formation, which names its organizer and initial managers or members, and the PIRs
    themselves, from SOSDirect, a paid search) (§2b); any
-   Glorious Star filing after 2025-10-24; the auditor property cards for parcels 628.00, 293.00 and 629.00 (§2a); the land use contract; and any Mahoning County building or City zoning
+   Glorious Star filing after 2025-10-24; the auditor property cards for parcels 628.00, 293.00 and 629.00 (§2a); the land use contract;
+   the 2001 lease itself, from a party, since it is not of record, and the 2005
+   Parker-Hannifin and Steel Forming instruments recorded the day after its amendment (deed
+   200500005192, easement 200500005193, easement amendment 200500005191) (§2a); and any Mahoning
+   County building or City zoning
    permit, by records request. A permit is what would pin a `SiteFacility`; the SEC filings do not.
 2. **Youngstown City Council legislation search** for "data center" and "moratorium", plus the
    2026-12-02 meeting minutes or video. This is the positive control the sweep lacked.

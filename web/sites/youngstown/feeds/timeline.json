@@ -1,5 +1,181 @@
 [
   {
+    "date": "2001-08-24",
+    "category": "deed_recorded",
+    "title": "Limited Warranty Deed 200100031908: Parker-Hannifin Corporation → Steel Forming Inc.",
+    "ref": "200100031908",
+    "parties": [
+      "Parker-Hannifin Corporation",
+      "Steel Forming Inc."
+    ],
+    "detail": "0 parcel(s); consideration 10",
+    "source": "recorder/youngstown/200100031908.deed.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031908.deed.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2001-08-24",
+    "category": "deed_recorded",
+    "title": "Easement Agreement for Utilities (Gas, Water, Fire Protection) 200100031909: Parker-Hannifin Corporation → Steel Forming Inc.",
+    "ref": "200100031909",
+    "parties": [
+      "Parker-Hannifin Corporation",
+      "Steel Forming Inc."
+    ],
+    "detail": "0 parcel(s); consideration 10",
+    "source": "recorder/youngstown/200100031909.easement.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031909.easement.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2001-08-24",
+    "category": "deed_recorded",
+    "title": "Easement Agreement for Access (Transformer Station) 200100031910: Parker-Hannifin Corporation → Steel Forming Inc.",
+    "ref": "200100031910",
+    "parties": [
+      "Parker-Hannifin Corporation",
+      "Steel Forming Inc."
+    ],
+    "detail": "0 parcel(s); consideration 10",
+    "source": "recorder/youngstown/200100031910.easement.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031910.easement.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2001-08-24",
+    "category": "deed_recorded",
+    "title": "Easement Agreement for Access (Front Driveway) 200100031911: Parker-Hannifin Corporation → Steel Forming Inc.",
+    "ref": "200100031911",
+    "parties": [
+      "Parker-Hannifin Corporation",
+      "Steel Forming Inc."
+    ],
+    "detail": "0 parcel(s); consideration 10",
+    "source": "recorder/youngstown/200100031911.easement.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031911.easement.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2001-08-24",
+    "category": "deed_recorded",
+    "title": "Easement Agreement for Utilities (Electricity Lines) 200100031912: Parker-Hannifin Corporation and Steel Forming Inc. → each other (reciprocal)",
+    "ref": "200100031912",
+    "parties": [
+      "Parker-Hannifin Corporation and Steel Forming Inc.",
+      "each other (reciprocal)"
+    ],
+    "detail": "0 parcel(s); consideration 10",
+    "source": "recorder/youngstown/200100031912.easement.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031912.easement.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2001-08-24",
+    "category": "deed_recorded",
+    "title": "Easement Agreement for Access and Roadway (Halleck Road Extension) 200100031913: Parker-Hannifin Corporation → Steel Forming Inc.",
+    "ref": "200100031913",
+    "parties": [
+      "Parker-Hannifin Corporation",
+      "Steel Forming Inc."
+    ],
+    "detail": "0 parcel(s); consideration 10",
+    "source": "recorder/youngstown/200100031913.easement.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031913.easement.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2001-08-24",
+    "category": "deed_recorded",
+    "title": "Easement Agreement for Sewers 200100031914: Steel Forming Inc. → Parker-Hannifin Corporation",
+    "ref": "200100031914",
+    "parties": [
+      "Steel Forming Inc.",
+      "Parker-Hannifin Corporation"
+    ],
+    "detail": "0 parcel(s); consideration 10",
+    "source": "recorder/youngstown/200100031914.easement.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200100031914.easement.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2001-08-31",
+    "category": "deed_recorded",
+    "title": "Subordinated Open-End Mortgage, Security Agreement and Fixture Filing 200100032968: Steel Forming, Inc. → Parker-Hannifin Corporation",
+    "ref": "200100032968",
+    "parties": [
+      "Steel Forming, Inc.",
+      "Parker-Hannifin Corporation"
+    ],
+    "detail": "0 parcel(s); consideration 10",
+    "source": "recorder/youngstown/200100032968.mortgage.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200100032968.mortgage.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
     "date": "2013-10-04",
     "category": "deed_recorded",
     "title": "Limited Warranty Deed 201300029057: Parker-Hannifin Corporation → Middlefield Industrial Complex, Inc.",

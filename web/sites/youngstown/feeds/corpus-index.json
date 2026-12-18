@@ -94,8 +94,8 @@
     "label": "Parker-Hannifin Corporation",
     "scope": "site",
     "links_out": 1,
-    "links_in": 1,
-    "lines": 13,
+    "links_in": 2,
+    "lines": 14,
     "updated": "2026-12-18"
   },
   {
@@ -127,7 +127,7 @@
     "label": "Youngstown",
     "scope": "site",
     "links_out": 3,
-    "links_in": 27,
+    "links_in": 35,
     "lines": 14,
     "updated": null
   },
@@ -146,11 +146,11 @@
     "id": "artifact/steel-forming",
     "node_class": "artifact",
     "kind": "entity",
-    "label": "Steel Forming, Inc.",
+    "label": "Steel Forming Inc.",
     "scope": "site",
     "links_out": 1,
-    "links_in": 1,
-    "lines": 13,
+    "links_in": 2,
+    "lines": 14,
     "updated": "2026-12-18"
   },
   {
@@ -1012,6 +1012,94 @@
     "updated": null
   },
   {
+    "id": "record/recorder-youngstown-200100031908-deed",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200100031908 · deed",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/recorder-youngstown-200100031909-easement",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200100031909 · easement",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/recorder-youngstown-200100031910-easement",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200100031910 · easement",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/recorder-youngstown-200100031911-easement",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200100031911 · easement",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/recorder-youngstown-200100031912-easement",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200100031912 · easement",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/recorder-youngstown-200100031913-easement",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200100031913 · easement",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/recorder-youngstown-200100031914-easement",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200100031914 · easement",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/recorder-youngstown-200100032968-mortgage",
+    "node_class": "record",
+    "kind": "record",
+    "label": "200100032968 · mortgage",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
     "id": "record/recorder-youngstown-201300029057-deed",
     "node_class": "record",
     "kind": "record",
@@ -1230,6 +1318,17 @@
     "links_in": 0,
     "lines": 17,
     "updated": "2026-12-18"
+  },
+  {
+    "id": "relation/parker-hannifin-conveyed-to-steel-forming",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "PARKER HANNIFIN conveyed_to STEEL FORMING",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
   },
   {
     "id": "relation/steel-forming-conveyed-to-star-manufacturing",

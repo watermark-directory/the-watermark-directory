@@ -1,0 +1,103 @@
+doc_id: 200100031909-80bd256e
+source_path: data/documents/recorder/youngstown/200100031909/p1_00.png
+kind: deed
+source_files:
+- data/documents/recorder/youngstown/200100031909/p1_00.png
+- data/documents/recorder/youngstown/200100031909/p1_10.png
+- data/documents/recorder/youngstown/200100031909/p1_01.png
+- data/documents/recorder/youngstown/200100031909/p1_11.png
+- data/documents/recorder/youngstown/200100031909/p2_00.png
+- data/documents/recorder/youngstown/200100031909/p2_10.png
+- data/documents/recorder/youngstown/200100031909/p2_01.png
+- data/documents/recorder/youngstown/200100031909/p2_11.png
+- data/documents/recorder/youngstown/200100031909/p3_00.png
+- data/documents/recorder/youngstown/200100031909/p3_10.png
+- data/documents/recorder/youngstown/200100031909/p3_01.png
+- data/documents/recorder/youngstown/200100031909/p3_11.png
+- data/documents/recorder/youngstown/200100031909/p4_00.png
+- data/documents/recorder/youngstown/200100031909/p4_10.png
+- data/documents/recorder/youngstown/200100031909/p4_01.png
+- data/documents/recorder/youngstown/200100031909/p4_11.png
+- data/documents/recorder/youngstown/200100031909/p5_00.png
+- data/documents/recorder/youngstown/200100031909/p5_10.png
+- data/documents/recorder/youngstown/200100031909/p5_01.png
+- data/documents/recorder/youngstown/200100031909/p5_11.png
+- data/documents/recorder/youngstown/200100031909/p6_00.png
+- data/documents/recorder/youngstown/200100031909/p6_10.png
+- data/documents/recorder/youngstown/200100031909/p6_01.png
+- data/documents/recorder/youngstown/200100031909/p6_11.png
+- data/documents/recorder/youngstown/200100031909/p7_00.png
+- data/documents/recorder/youngstown/200100031909/p7_10.png
+- data/documents/recorder/youngstown/200100031909/p7_01.png
+- data/documents/recorder/youngstown/200100031909/p7_11.png
+- data/documents/recorder/youngstown/200100031909/p8_00.png
+- data/documents/recorder/youngstown/200100031909/p8_10.png
+- data/documents/recorder/youngstown/200100031909/p8_01.png
+- data/documents/recorder/youngstown/200100031909/p8_11.png
+- data/documents/recorder/youngstown/200100031909/p9_00.png
+- data/documents/recorder/youngstown/200100031909/p9_10.png
+- data/documents/recorder/youngstown/200100031909/p9_01.png
+- data/documents/recorder/youngstown/200100031909/p9_11.png
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+dpi: 200
+source_text_excerpt: ''
+read_method: 'Read from the Recorder''s page images: each page''s four tiles were stitched and read page by page, with
+  a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against
+  the page image. No vision-model call. The images are the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'
+deed:
+  confidence: high
+  warnings:
+  - 'dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer
+    does not state it.'
+  - 'grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields
+    as a conveyance. The parties are in the role fields below.'
+  - The same two individuals signed for both parties (see `signers`). The instrument does not say how they held office
+    in both companies; that Steel Forming Inc. was then a Parker-Hannifin affiliate is an inference from the signatures,
+    not a statement of the record.
+  instrument_type: Easement Agreement for Utilities (Gas, Water, Fire Protection)
+  instrument_no: '200100031909'
+  recording_date: '2001-08-24'
+  grantors: []
+  grantees: []
+  consideration: 10
+  parcel_ids: []
+  county: Mahoning
+  easement_grantor: Parker-Hannifin Corporation
+  easement_grantee: Steel Forming Inc.
+  parties_as_described: Parker-Hannifin Corporation, an Ohio corporation; Steel Forming Inc., a California corporation.
+  dated: '2001-08-21'
+  legal_description: 'Easement area (Exhibit C): a fifteen-foot-wide strip of 2,222.00 square feet, on Lot 14942. Exhibit
+    A, Grantee''s Property: City Lot No. 14943 in The Parker Hannifin Plat No. 1 (Plat Vol. 101, p. 7), 16.9674 acres,
+    the land conveyed by deed 200100031908. Exhibit B, Grantor''s Property: City Lot No. 14942 in The Parker Hannifin
+    Plat No. 1, beginning on the easterly line of Logan Avenue 153.03 ft north of Hubbard Road, 9.8079 acres.'
+  purpose: Perpetual, non-exclusive easement for Steel Forming's existing natural gas, water and fire-protection water
+    lines running under Parker-Hannifin's land, with the right to add lines on Parker-Hannifin's written consent.
+  term: Perpetual, runs with the land; Steel Forming may release it by a recorded release.
+  signers: Signed for Parker-Hannifin Corporation by Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant
+    Secretary, and for Steel Forming Inc. by the same Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant
+    Secretary. Both acknowledgments were taken on August 21, 2001 in Cuyahoga County by James M. Donchess, Notary Public.
+  recording: Recorded 08-24-2001 at 3:12 pm (Recorder index row), OR Book 5142, pages 1200-1208.
+  note: 'One of six easement agreements recorded with deed 200100031908, the same afternoon. Prepared by Steel Forming
+    Inc., P.O. Box 599, Youngstown, OH 44501. No lease is named or attached. Read from the Recorder''s page images: each
+    page''s four tiles were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid.
+    Every figure, date and name stated here was checked against the page image. No vision-model call. The images are
+    the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'

@@ -89,10 +89,10 @@ def test_build_timeline_orders_and_labels() -> None:
     assert {"deed_recorded", "npdes_public_notice", "npdes_comment_deadline"} <= cats
 
 
-def test_a_recorded_lease_names_its_leasehold_parties_not_question_marks() -> None:
-    """A lease read with the deed model keeps grantor/grantee empty (it conveys no title, and the
-    entity graph reads those as `conveyed_to`), so the timeline names its lessor/lessee or
-    assignor/assignee instead of rendering "? → ?"."""
+def test_a_non_title_instrument_names_its_parties_not_question_marks() -> None:
+    """A lease, easement or mortgage read with the deed model keeps grantor/grantee empty (it
+    conveys no title, and the entity graph reads those as `conveyed_to`), so the timeline names its
+    role-pair parties instead of rendering "? → ?"."""
 
     def _leasehold(no: str, **parties: str) -> tuple[str, DeedExtraction]:
         deed = Deed.model_validate(
@@ -111,6 +111,8 @@ def test_a_recorded_lease_names_its_leasehold_parties_not_question_marks() -> No
         deeds=[
             _leasehold("L1", lessor="Landlord Inc.", lessee="Tenant Corp."),
             _leasehold("A1", assignor="Old Landlord", assignee="New Landlord"),
+            _leasehold("E1", easement_grantor="Servient Co.", easement_grantee="Dominant Co."),
+            _leasehold("M1", mortgagor="Borrower Inc.", mortgagee="Lender Corp."),
             _leasehold("N1"),
         ]
     )
@@ -118,6 +120,8 @@ def test_a_recorded_lease_names_its_leasehold_parties_not_question_marks() -> No
     assert by_ref["L1"].title == "Lease L1: Landlord Inc. → Tenant Corp."
     assert by_ref["L1"].parties == ("Landlord Inc.", "Tenant Corp.")
     assert by_ref["A1"].title == "Lease A1: Old Landlord → New Landlord"
+    assert by_ref["E1"].title == "Lease E1: Servient Co. → Dominant Co."
+    assert by_ref["M1"].parties == ("Borrower Inc.", "Lender Corp.")
     # No party fields at all still degrades to the old placeholder rather than inventing one.
     assert by_ref["N1"].title == "Lease N1: ? → ?"
 

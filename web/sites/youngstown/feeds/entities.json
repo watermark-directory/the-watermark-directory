@@ -203,11 +203,12 @@
     ],
     "signals": [],
     "roles": {
-      "grantor": 1
+      "grantor": 2
     },
     "parcels": [],
     "addresses": [],
     "sources": [
+      "recorder/youngstown/200100031908.deed.yaml",
       "recorder/youngstown/201300029057.deed.yaml"
     ],
     "lei": null,
@@ -264,21 +265,24 @@
   },
   {
     "key": "STEEL FORMING",
-    "display": "Steel Forming, Inc.",
+    "display": "Steel Forming Inc.",
     "kind": "corporate",
     "classification": "corporate_domestic",
     "relation_class": null,
     "relation_basis": null,
     "variants": [
+      "Steel Forming Inc.",
       "Steel Forming, Inc."
     ],
     "signals": [],
     "roles": {
+      "grantee": 1,
       "grantor": 1
     },
     "parcels": [],
     "addresses": [],
     "sources": [
+      "recorder/youngstown/200100031908.deed.yaml",
       "recorder/youngstown/201600026642.deed.yaml"
     ],
     "lei": null,
