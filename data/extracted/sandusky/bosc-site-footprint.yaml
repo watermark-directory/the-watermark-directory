@@ -1,0 +1,92 @@
+# Aligned Data Centers NEO-01 campus (ALIGNED DATA CENTERS NEO PROPCO LLC): footprint record for the
+# Sandusky · Perkins Twp (Sandusky Bay / Lake Erie) watershed point. Like Urbana's and Van Wert's
+# (and unlike Lima's document-transcribed stormwater-permit footprint), the boundary here is the
+# RECORDED OWNERSHIP parcel: the one Erie County parcel standing in Aligned NEO PropCo's name,
+# committed as data/reference/sandusky/parcel-assemblage.geojson. parcel_acres is the GIS-measured
+# planar area. Building, impervious and developed area stay [open] until a site-plan or
+# stormwater-permit extraction lands.
+# Source tags: reference = committed GIS reference dataset; connector = a live public-data read;
+# document = transcribed from a corpus instrument; assumption = a stated modeling input.
+site: >-
+  2509 Hayes Avenue, Perkins Township, Erie County, OH 44870: the former KBI/GM bearing plant,
+  parcel 32-01325.000. #1375 (places), sub-issue of #1283.
+operator: >-
+  Aligned Data Centers. Owner of record, deeded name and taxpayer on the parcel are all
+  ALIGNED DATA CENTERS NEO PROPCO LLC, mailing 2800 Summit Ave, Plano TX 75074-7444 ([verified],
+  Erie County auditor CAMA, tax year 2025). The same entity is the party to the township's
+  development agreement (Perkins Twp trustees 2023-11-14, Res. 2023-184) and the customer named
+  in FirstEnergy's OPSB 26-0527-EL-BLN filing (see data/extracted/sandusky/data-centers.md).
+boundary_basis: >-
+  Recorded ownership parcel: Erie County GIS WMAS/Parcels layer 0 (the auditor CAMA join, read
+  2026-12-18) through the erie_gis connector. Owner, deeded-name and mailing-address scans each
+  return exactly this one parcel countywide, so the holding is a single parcel, not an assemblage
+  of several. This is not a surveyed earth-disturbance boundary and not a site plan. The
+  conveyance that put Aligned on the roll is not on this layer: the CAMA last-sale fields still
+  read 2008-08-13 / $25,500,000 / conveyance 914, so the KBI -> Aligned instrument is [open].
+
+parcel_acres:
+  value: 129.647
+  unit: acre
+  source: reference
+  citation: >-
+    parcel-assemblage.geojson: UTM-17N (EPSG:32617) planar area of parcel 32-01325.000
+    (watermark.hydrology.geo.parcels_total_acres). The county CAMA deeded acreage is 128.6567 ac,
+    0.99 ac (0.77%) lower. The two are not reconciled and neither is adjusted to the other: cite
+    the deeded 128.6567 ac for the record and this planar figure for area/runoff modeling. Both
+    reproduce the reported "129 acres" (data-centers.md), which this geometry now grounds.
+    [verified] as the auditor's committed geometry.
+  confidence: high
+
+building_footprint_acres:
+  value: null
+  source: assumption
+  citation: >-
+    [open] The corpus holds no site plan or floor area for the campus. The register carries a
+    first building of 96 MW and a campus above 200 MW as [reference], which are loads, not areas.
+  confidence: null
+
+impervious_acres:
+  value: null
+  source: assumption
+  citation: >-
+    [open] No impervious tabulation on record. Requires the Ohio EPA construction stormwater
+    (NPDES OHC000005 / Rule-5) coverage or the campus site plan. Unlike a greenfield site, the
+    pre-development parcel is a former industrial plant, so the "pre" cover is itself largely
+    disturbed and partly impervious. That is why the profile's pre_cover stays TODO, not cropland.
+  confidence: null
+
+developed_acres:
+  value: null
+  source: assumption
+  citation: >-
+    [open] Pending the SWPPP / construction stormwater permit. The CAMA improvement value on the
+    2025 roll is $283,770 against $24,253,130 appraised land, so no campus building is on the tax
+    record yet ([verified] as the roll's figures; reading them as "not yet built" is [inference]).
+  confidence: null
+
+dominant_hsg:
+  value: C/D
+  source: connector
+  citation: >-
+    [verified] USDA NRCS SSURGO via Soil Data Access (SDA), 8x8 grid sample over
+    parcel-assemblage.geojson (watermark.hydrology.connectors.ssurgo.dominant_hsg, grid_n=8,
+    2026-12-18). Of 28 interior points only 10 carry a rated dominant component: C/D 8 (80%), D 2
+    (20%). The other 18 return no HSG. A spot check of five of them puts them on Udorthents, loamy,
+    0 to 6 percent slopes (UdB), the cut-and-fill made land of the former plant, which SSURGO does
+    not rate. So C/D describes the undisturbed margin (a rated point sits on Fulton silty clay
+    loam, 0 to 2 percent slopes, FuA), not the fill that covers roughly two thirds of the parcel.
+    Recorded verbatim as a dual group so pre_drainage_condition and post_drainage_condition can
+    resolve it per scenario. Replaces the profile's prior [inference] of a flat "C".
+  confidence: medium
+
+receiving_water: >-
+  [open] The profile registers the site under the Sandusky Bay estuary system (receiving water
+  Sandusky Bay -> Lake Erie, local creeks Pipe/Mills in HUC 04100011). Which creek or storm sewer
+  takes this parcel's runoff is not yet traced against the committed boundary. That is the next
+  spatial join (county drainage / NHD), and it is not asserted here.
+
+notes:
+  - 'Holding = 1 parcel / 1 owner (ALIGNED DATA CENTERS NEO PROPCO LLC) / 128.6567 ac CAMA deeded (129.647 ac planar): 32-01325.000, 2509 Hayes, tax district 32-PERKINS TOWNSHIP - PERKINS LSD, school district PERKINS LSD. All [verified] from the Erie County GIS auditor-CAMA join (WMAS/Parcels layer 0, read 2026-12-18).'
+  - 'TIF: the auditor classes the parcel "Abatement" with land use 741 "COUNTY TAX INCREMENT FINANCING (5709.78)" ([verified] as the roll''s classification). ORC 5709.78 is the county-TIF section, so this places the parcel inside a county TIF. The TIF instrument itself (Erie County Commissioners resolution, its term and its school-compensation terms) is not in the corpus and is [open].'
+  - 'The CAMA neighborhood is coded "43224-ALLIED DATA CENTER" (sic: Allied, not Aligned), a neighborhood holding this one parcel. Recorded verbatim; it is the auditor''s label, not a second entity.'
+  - 'This record commits the boundary, measured acreage and SSURGO-validated HSG, so the onboard ssurgo-hsg step no longer skips (it had skipped for want of committed parcel geometry). Building, impervious and developed area and the receiving water stay [open].'
