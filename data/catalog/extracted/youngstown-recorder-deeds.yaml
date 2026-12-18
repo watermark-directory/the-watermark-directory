@@ -1,5 +1,5 @@
 id: youngstown-recorder-deeds
-title: Youngstown — Mahoning County Recorder deeds for the 1775 Logan Ave parcels
+title: Youngstown — Mahoning County Recorder deeds and leases for the 1775 Logan Ave parcels
 scope: extracted
 status: needs-review
 producer:
@@ -16,6 +16,12 @@ storage:
 - relpath: extracted/recorder/youngstown/201300029057.deed.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: extracted/recorder/youngstown/201300029059.lease.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/201300029060.lease-assignment.yaml
+  media_type: application/x-yaml
+  lfs: false
 - relpath: extracted/recorder/youngstown/201600026642.deed.yaml
   media_type: application/x-yaml
   lfs: false
@@ -24,6 +30,7 @@ refresh:
 provenance: document
 tags:
 - youngstown
+- leases
 - mahoning-county
 - recorder
 - deeds
@@ -33,7 +40,9 @@ notes: >-
   Issue #1292. Two limited warranty deeds: 201300029057 (2013-10-04, Parker-Hannifin Corporation to
   Middlefield Industrial Complex, Inc., ten parcels including Lots 14942 and 14925, which are
   auditor parcels 628.00 and 293.00) and 201600026642 (2016-12-02, Steel Forming, Inc. to Star
-  Manufacturing, LLC, Lot 14943, which is parcel 629.00). [verified] as to each deed; the images are
+  Manufacturing, LLC, Lot 14943, which is parcel 629.00); and the lease (201300029059, a leaseback
+  of 38 Hubbard Road to Parker-Hannifin) and assignment of lease (201300029060, Parker-Hannifin's
+  2001 lease of 1775 Logan Avenue to Commercial Metal Forming) recorded with the 2013 deed. [verified] as to each deed; the images are
   the Recorder's "UNOFFICIAL COPY" prints, not certified copies. The filename-map records the
   2026-12-18 index searches, including the dated negatives for Glorious Star, Glorious Sky and Valor
   Energy.
