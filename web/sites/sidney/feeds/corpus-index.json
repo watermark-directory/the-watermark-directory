@@ -22,6 +22,17 @@
     "updated": "2026-10-27"
   },
   {
+    "id": "artifact/brandon-oyer",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Brandon Oyer",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
     "id": "artifact/chris-klein",
     "node_class": "artifact",
     "kind": "entity",
@@ -149,7 +160,7 @@
     "label": "Sidney",
     "scope": "site",
     "links_out": 3,
-    "links_in": 76,
+    "links_in": 78,
     "lines": 14,
     "updated": null
   },
@@ -1342,6 +1353,17 @@
     "updated": "2026-08-11"
   },
   {
+    "id": "record/oepa-sidney-4158414-epa",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Ohio EPA DSW — the Permit-to-Install APPLICATION PACKAGE behind DSWPTI-260517 (DSW-7167), the",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": null
+  },
+  {
     "id": "record/oepa-sidney-4214600-epa",
     "node_class": "record",
     "kind": "record",
@@ -1415,7 +1437,7 @@
     "scope": "site",
     "links_out": 2,
     "links_in": 0,
-    "lines": 13,
+    "lines": 17,
     "updated": "2026-08-01"
   },
   {

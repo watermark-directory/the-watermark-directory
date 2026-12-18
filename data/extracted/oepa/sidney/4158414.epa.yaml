@@ -1,0 +1,172 @@
+# Ohio EPA DSW — the Permit-to-Install APPLICATION PACKAGE behind DSWPTI-260517 (DSW-7167), the
+# public sanitary sewer relocation at the AWS "Sidney Data Center Campus". eDocument 4158414.
+# Issue #1998, epic #1275.
+#
+# The application the issued PTI (DSWPTI-260517.epa.yaml, eDoc 4160653) and the approved plan set
+# (4158406.plan.yaml) rest on. It was shelved unread in #1998 because it has NO TEXT LAYER (18 pp.,
+# pypdf returns 17 characters): it is a print-to-PDF of Ohio EPA's ePlan web form plus the agency's
+# own intake screen. Read 2026-12-18 by OCR (tesseract) on 300 DPI renders, with every figure
+# below checked on the rendered page cited.
+#
+# WHAT IT ADDS: the one DESIGN FLOW on the public record for this campus's wastewater, stated by
+# the applicant's engineer — and a correction to who "Brandon Oyer" is.
+#
+# TAG VOCABULARY: [verified] printed in this package · [inference] reasoned and labelled ·
+# [open] not established by this document.
+
+doc_id: edoc-4158414-dswpti-260517-application-package
+source_path: data/documents/oepa/sidney/4158414.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+image_pages_read: [2, 3, 5, 9, 10, 11, 17]
+dpi: 300
+# OCR was run on every page; the pages in image_pages_read were also read off the render by eye,
+# because they carry the figures and the names quoted below. Pages are 0-based.
+source_text_excerpt: >-
+  Project ID DSW-7167 — Project Name Public Sanitary Sewer Relocation - 2388 West Millcreek Rd —
+  Facility Name SIDNEY DATA CENTER CAMPUS — County SHELBY — Program SURFACE WATER PERMIT TO
+  INSTALL — Secondary ID DSWPTI-260517 — "Private Sanitary Sewer for a future data center campus
+  will connect to the public sanitary main being relocated."
+
+action:
+  agency: Ohio EPA, Division of Surface Water (Southwest District Office)
+  program: Surface Water Permit to Install — Sanitary Sewers (Form B1)
+  permit_no: DSWPTI-260517                # [verified] internal project DSW-7167; Core ID 649597
+  action: application
+  action_date: '2026-05-05'               # [verified] the applicant's signature date, Section 13 (p. 17)
+  plans_received_date: '2026-05-22'       # [verified] per the issued PTI's transmittal, not restated here
+  expiration_date: null
+  # [open] — DELIBERATELY NULL. The web form's role block (who is "Applicant" and who "Future
+  # Owner") did not print into this export; its "Facility or CDA Name" field reads "City of
+  # Sidney" (p. 2) while Ohio EPA's intake screen reads "SIDNEY DATA CENTER CAMPUS" (p. 0). The
+  # issued PTI names Amazon Data Services, Inc. That is where the applicant identity lives.
+  applicant: null
+  applicant_address: null
+  contact_name: Brandon Oyer              # [verified] "Applicant Name", Section 13 (p. 17) — see `oyer_correction`
+  contact_email: null                     # the submitter email on p. 2 belongs to the engineering firm, not to the signer
+  # Deliberately null: contact_name + contact_firm draws an affiliated_with edge in the entity graph,
+  # and Oyer's affiliation is [open]. The plans were prepared by Advanced Civil Design, Inc. (p. 17;
+  # submitter domain advancedcivildesign.com, p. 2), which is recorded in `note`.
+  contact_firm: null
+  project_name: Public Sanitary Sewer Relocation - 2388 West Millcreek Rd (DSW-7167)
+  site_address: 2388 W Millcreek Rd, Sidney, OH 45365 (40.265820, -84.198473)
+  affected_resource: public sanitary sewer (relocation of a gravity main, 18 in. and 24 in.)
+  parcel_ids: []
+  confidence: high
+  warnings:
+    - >-
+      The design-flow sum is printed WRONG on its face: "0.74+0.401=.475" (p. 10). 0.74 + 0.401 is
+      1.141. Transcribed as printed and not corrected; see `design_flows.printed_inconsistency`.
+    - >-
+      A web-form print with no text layer. Every figure quoted here was checked on the rendered
+      page; the OCR alone read "Pubic" and "Milcreek", which are the form's own typos, and nothing
+      was silently fixed.
+  note: >-
+    Ohio EPA ePlan application for a Surface Water PTI to relocate the public gravity sanitary main
+    across the campus at 2388 W Millcreek Rd. Fee $10,811.08 (application $100 + plan review $100 +
+    0.65% of a $1,632,475.00 estimated construction cost), invoiced 2026-05-06, paid by check dated
+    2026-05-19, recorded paid 2026-05-21. DSW reviewer Kevin Chandler. Installation inspector:
+    Brian Clark, City of Sidney Public Utilities Director. Funding: private; no WPCLF. Plans prepared by Advanced Civil Design,
+    Inc. (signature block blank of a P.E. name in this print).
+
+# ── The figure this package was read for ─────────────────────────────────────────────────────
+design_flows:
+  tag: '[verified]'
+  page: 10
+  start_up:      {average_daily_mgd: 0.74, peak_hourly_mgd: 2.22}
+  design_as_printed:
+    average_daily: '0.74+0.401=.475'
+    peak_hourly: '2.22+1.210=3.43'
+  future_extension_mgd: 0.401             # "Design MGD — Future .401", basis "Non-Residential Flows"
+  hydraulic_capacity_mgd: 7.19
+  basis: Non-Residential Flows (commercial, industrial, etc.) — the only box checked
+  what_connects: >-
+    [verified] Form B1 §1.b (p. 8): "Private Sanitary Sewer for a future data center campus will
+    connect to the public sanitary main being relocated." It is the only future extension the
+    application names.
+  printed_inconsistency:
+    tag: '[verified]'
+    statement: >-
+      The design average daily flow is written "0.74+0.401=.475". The peak line beside it adds
+      correctly (2.22 + 1.210 = 3.43), and p. 11 uses 0.401 as the increment (4.52 + .401 = 4.921).
+      So the 0.401 increment is stated consistently three times and only the average-flow total is
+      wrong. Whether ".475" is a typo for 1.141, or the 0.74 start-up was meant as 0.074, is
+      [open]; the peak line (2.22 = 3 x 0.74) supports 0.74.
+
+receiving_plant:
+  tag: '[verified]'
+  page: 11
+  facility: City of Sidney Wastewater Treatment Plant (NPDES 1PD00009 / OH0027421)
+  present_adf_mgd: 4.52                   # "based on (month/year) ADF 12/25"
+  proposed_adf_mgd: 4.921                 # "4.52 + .401 = 4.921"
+  design_adf_mgd: 7.00                    # design year 2025
+  adequate_capacity: 'Yes'
+  intent_to_expand: 'No'
+  npdes_permits_named: [1PD00009, '1GC10596*AG']   # p. 5
+
+# ── Read against the City's executed service agreement ───────────────────────────────────────
+against_the_reservation:
+  tag: '[inference]'
+  statement: >-
+    The applicant's engineer sized the campus's future sewer flow at 0.401 MGD (401,000 gpd). The
+    City's executed water/wastewater service agreement (Res. 26-26, incentive-instruments.yaml)
+    reserves 390,493 gpd of sewer discharge for the campus. The two agree within 2.7%, which reads
+    as one design basis seen from two sides — the City's reservation and the engineer's design
+    flow. It is NOT a measurement: both are allowances made before the campus discharges a gallon.
+    Neither states what part of the flow is cooling blowdown, so the cooling model stays [open].
+  values:
+    design_future_gpd: 401000
+    reserved_sewer_gpd: 390493
+    reserved_source: data/extracted/sidney/incentive-instruments.yaml (Res. 26-26, sewer_discharge.max_gpd)
+
+# ── The correction this document forces ──────────────────────────────────────────────────────
+oyer_correction:
+  tag: '[verified]'
+  statement: >-
+    Section 13 ("The foregoing data is a true statement of facts…", p. 17) is signed "Applicant
+    Name: Brandon Oyer", dated 05/05/2026. So the issued PTI's "Plans Received on 5/22/2026 From:
+    Brandon Oyer" names the plan SUBMITTER, not an Ohio EPA staff member, and
+    DSWPTI-260517.epa.yaml's earlier reading of him as Ohio EPA staff was wrong.
+  open:
+    tag: '[open]'
+    statement: >-
+      Whose employee Brandon Oyer is. The package names no affiliation for him. The plans were
+      prepared by Advanced Civil Design, Inc. and submitted from an advancedcivildesign.com
+      address, but the signer is not shown to be that firm's.
+
+schedule:
+  tag: '[verified]'
+  page: 5
+  begin_construction: '2026-06-11'
+  end_construction: '2026-10-11'
+  operations_begin: '2026-10-11'
+
+pipe:
+  tag: '[verified]'
+  page: 9
+  runs:
+    - {size_in: 24, material: PVC, spec: ASTM F679, joint: ASTM D-3212, min_slope_pct: 0.08, length_ft: 4593, max_manhole_spacing_ft: 371.36}
+    - {size_in: 18, material: PVC, spec: ASTM F679, joint: ASTM D-3212, min_slope_pct: 0.50, length_ft: 65, max_manhole_spacing_ft: 65}
+  pump_stations: none
+  ownership: publicly owned
+
+other_answers:
+  tag: '[verified]'
+  items:
+    - 'Construction-stormwater NOI submitted and coverage granted 2025-12-05 (p. 3)'
+    - 'Wetlands disturbed: yes; 401/404 application submitted 2025-11-24; delineation performed (p. 3)'
+    - 'Antidegradation rule applies: no — "no direct surface water discharge" (p. 4)'
+    - 'Class V UIC permit: no; part of a combined air and water PTI: no; conforms to the 208/201 plan: yes (p. 4)'
+    - 'No stream crossings and no sewers parallel to streams (p. 13)'
+    - 'No overflows or bypasses upstream or downstream of the connection (p. 12)'
+    - 'No public waterworks within 200 ft or private wells within 50 ft (p. 15)'
+    - 'Trade secrets claimed: no (p. 7)'
+
+what_this_does_not_establish:
+  - what: The campus's IT load, in megawatts
+    status: '[open]'
+  - what: The cooling design or the cooling share of the 0.401 MGD
+    status: '[open]'
+    note: A sanitary sewer application states a flow, not its composition.
+
+confidence: high
