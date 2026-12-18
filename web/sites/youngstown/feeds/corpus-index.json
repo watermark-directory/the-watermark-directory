@@ -8,7 +8,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "artifact/dennis-angers",
@@ -19,7 +19,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "artifact/glorious-sky",
@@ -30,7 +30,7 @@
     "links_out": 1,
     "links_in": 2,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "artifact/glorious-star",
@@ -987,7 +987,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "record/sos-youngstown-202520504058-sos",
@@ -1053,7 +1053,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 17,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "relation/glorious-sky-registered-agent-c-corporation-system",
@@ -1064,7 +1064,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 17,
-    "updated": null
+    "updated": "2026-12-18"
   },
   {
     "id": "relation/glorious-star-organized-by-ke-gao",
