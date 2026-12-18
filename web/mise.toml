@@ -40,15 +40,35 @@ env = { WATERMARK_SKIP_EXPORT = "1", WATERMARK_BUNDLE_DIR = "sites" }
 # site publishes another site's record under its own URL, it reads `dist/`, and the bug it exists
 # for (Sidney, Troy-Piqua and Lima all serving Lima's 164 timeline events) shipped undetected for
 # weeks. A gate you cannot tell apart from a skipped gate is not a gate.
+#
+# The steps are INDEPENDENT until the build's artifact exists, so they run concurrently in two
+# waves: lint / markdown / types / tests alongside the build (the critical path), then the four
+# `dist/` guards together. Each step's output is captured and printed whole, in the fixed order
+# below, so a parallel run reads exactly like the serial one did. The #2026 contract is unchanged:
+# every step runs, nothing is fail-fast, failures are aggregated.
 run = '''
 set -u
 failures=""
 built=1
+logs=$(mktemp -d)
+trap 'rm -rf "$logs"' EXIT
 
-step() {
-  label="$1"; shift
+# start <key> <cmd...> — run a step in the background, capturing its output.
+start() {
+  key="$1"; shift
+  "$@" >"$logs/$key.log" 2>&1 &
+  eval "pid_$key=$!"
+}
+
+# finish <key> <label> — wait for a started step, print its output, record a failure.
+finish() {
+  key="$1"; label="$2"
+  eval "pid=\$pid_$key"
+  rc=0
+  wait "$pid" || rc=$?
   printf '\n\033[1m── %s\033[0m\n' "$label"
-  if "$@"; then
+  cat "$logs/$key.log"
+  if [ "$rc" -eq 0 ]; then
     return 0
   fi
   failures="${failures}  - ${label}
@@ -56,19 +76,30 @@ step() {
   return 1
 }
 
-step "lint (Biome)"            pnpm run lint            || true
-step "markdown (web/)"         pnpm exec markdownlint-cli2 || true
-step "types (astro + tsc)"     pnpm run check           || true
-step "tests (vitest)"          pnpm test                || true
-step "build (astro, offline)"  pnpm run build           || built=0
+start lint     pnpm run lint
+start markdown pnpm exec markdownlint-cli2
+start types    pnpm run check
+start tests    pnpm test
+start build    pnpm run build
 
-# The three post-build guards read `dist/`. If the build failed there is no artifact to check, so
-# they are REPORTED as unrun rather than either cascading three misleading failures or vanishing.
+finish lint     "lint (Biome)"            || true
+finish markdown "markdown (web/)"         || true
+finish types    "types (astro + tsc)"     || true
+finish tests    "tests (vitest)"          || true
+finish build    "build (astro, offline)"  || built=0
+
+# The four post-build guards read `dist/`. If the build failed there is no artifact to check, so
+# they are REPORTED as unrun rather than either cascading four misleading failures or vanishing.
 if [ "$built" = "1" ]; then
-  step "links"                 pnpm run check:links     || true
-  step "routes (#1887)"        pnpm run check:routes    || true
-  step "site-scope (#2005)"    pnpm run check:site-scope || true
-  step "doc-gate (#2149)"      pnpm run check:doc-gate  || true
+  start links     pnpm run check:links
+  start routes    pnpm run check:routes
+  start sitescope pnpm run check:site-scope
+  start docgate   pnpm run check:doc-gate
+
+  finish links     "links"                || true
+  finish routes    "routes (#1887)"       || true
+  finish sitescope "site-scope (#2005)"   || true
+  finish docgate   "doc-gate (#2149)"     || true
 else
   printf '\n\033[33mskipped (no build artifact):\033[0m links, routes, site-scope, doc-gate\n'
   failures="${failures}  - build failed, so links / routes / site-scope / doc-gate did not run

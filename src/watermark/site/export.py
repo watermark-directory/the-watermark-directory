@@ -1251,6 +1251,7 @@ def export_bundle(
     *,
     generated_at: str | None = None,
     skip_embeddings: bool = False,
+    skip_mirror: bool = False,
 ) -> BundleResult:
     """Write the full content bundle and return a summary.
 
@@ -1260,6 +1261,11 @@ def export_bundle(
     ``skip_embeddings`` suppresses the optional ``ask-embeddings`` feed — useful when
     you need a fast bundle without the ~80 MB model download (``watermark export
     --no-embeddings``).
+
+    ``skip_mirror`` leaves the repo's shared ``.yidam/`` mirror alone (``--no-mirror``). The
+    mirror is ONE directory for the whole checkout, so several sites exporting at once — the
+    web build's sweep — would race on it; the per-site bundle, its corpus feeds and its graph
+    exports are projected in memory and are unaffected.
     """
     settings = settings or get_settings()
     # Per-site bundle (#724/#727): the generated feeds + manifest live under a slug-scoped
@@ -1467,7 +1473,7 @@ def export_bundle(
     mirror_nodes = 0
     mirror_graph_issues = 0
     mirror_checked = False
-    if out_dir is None:
+    if out_dir is None and not skip_mirror:
         try:
             from watermark.site.corpus_mirror import regenerate_mirror
 

@@ -43,7 +43,7 @@ a heavy dependency inside the function that needs it, or every command pays for 
 ### Frontend (Astro)
 
 ```bash
-mise run //web:check      # gate: Biome + Markdown + astro check + vitest + build + links
+mise run //web:check      # gate: Biome + Markdown + astro check + vitest + build + links (~25 s; steps run concurrently)
 mise run //web:dev        # astro dev server  → http://localhost:4321
 mise run //web:test       # vitest only
 mise run //web:lint       # biome ci

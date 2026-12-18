@@ -153,12 +153,17 @@ whatever a previous local `watermark export` had left on the machine. That direc
 CI and present on a working checkout, so the fall-through read as green there and red here.
 
 There is no fallback fixture: a plain `pnpm run build` with no override runs the Python export.
+That sweep covers every selectable site (nine today), run concurrently and once per build —
+`WATERMARK_EXPORT_JOBS` sets how many at a time (default `min(cores, 6)`; `1` is serial). Each
+export passes `--no-mirror`, so a build never rewrites the checkout's shared `.yidam/` mirror;
+`watermark export` for the site you are working on is what refreshes it.
 For the offline, zero-Python build, opt in to the committed [`sites/`](sites/README.md) fixtures —
 which is exactly what `mise run //web:check` does:
 
 ```sh
 WATERMARK_SKIP_EXPORT=1 WATERMARK_BUNDLE_DIR=sites pnpm run build   # committed fixtures, offline
 watermark export                                                    # → data/site/bundles/<slug>/
+WATERMARK_EXPORT_JOBS=1 pnpm run build                              # plain build, exports serially
 WATERMARK_BUNDLE_DIR=/path/to/bundles pnpm run build                # or point anywhere
 ```
 
