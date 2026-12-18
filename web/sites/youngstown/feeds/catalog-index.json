@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "58c91a026a4ba3d1482511c8e597741b8feeda55b1639df777c9ac5d04deea8d",
+  "catalog_version": "17e18c80d89d1b6b606a3efb02d747fcc08b9b8c91fa23d7a02ed2df7dbd600d",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1104,7 +1104,7 @@
       "kind": "dataset",
       "site": "youngstown",
       "local_id": "youngstown-recorder-deeds",
-      "title": "Youngstown — Mahoning County Recorder deeds for the 1775 Logan Ave parcels",
+      "title": "Youngstown — Mahoning County Recorder deeds and leases for the 1775 Logan Ave parcels",
       "feed": "catalog"
     },
     {
@@ -1260,6 +1260,22 @@
       "feed": "records"
     },
     {
+      "handle": "record:youngstown:recorder/youngstown/201300029059.lease.yaml",
+      "kind": "record",
+      "site": "youngstown",
+      "local_id": "recorder/youngstown/201300029059.lease.yaml",
+      "title": "Lease Agreement",
+      "feed": "records"
+    },
+    {
+      "handle": "record:youngstown:recorder/youngstown/201300029060.lease-assignment.yaml",
+      "kind": "record",
+      "site": "youngstown",
+      "local_id": "recorder/youngstown/201300029060.lease-assignment.yaml",
+      "title": "Assignment of Lease",
+      "feed": "records"
+    },
+    {
       "handle": "record:youngstown:recorder/youngstown/201600026642.deed.yaml",
       "kind": "record",
       "site": "youngstown",
@@ -1313,6 +1329,22 @@
       "site": "youngstown",
       "local_id": "201300029057",
       "title": "Limited Warranty Deed 201300029057: Parker-Hannifin Corporation → Middlefield Industrial Complex, Inc.",
+      "feed": "timeline"
+    },
+    {
+      "handle": "timeline:youngstown:201300029059",
+      "kind": "timeline",
+      "site": "youngstown",
+      "local_id": "201300029059",
+      "title": "Lease Agreement 201300029059: Middlefield Industrial Complex, Inc. → Parker-Hannifin Corporation",
+      "feed": "timeline"
+    },
+    {
+      "handle": "timeline:youngstown:201300029060",
+      "kind": "timeline",
+      "site": "youngstown",
+      "local_id": "201300029060",
+      "title": "Assignment of Lease 201300029060: Parker-Hannifin Corporation → Middlefield Industrial Complex, Inc.",
       "feed": "timeline"
     },
     {
