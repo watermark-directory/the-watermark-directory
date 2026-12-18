@@ -10,6 +10,16 @@
     "relation_basis": null
   },
   {
+    "src": "STEEL FORMING",
+    "rel": "conveyed_to",
+    "dst": "PARKER HANNIFIN",
+    "date": "2005-02-16",
+    "ref": "200500005192",
+    "source": "recorder/youngstown/200500005192.deed.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
     "src": "PARKER HANNIFIN",
     "rel": "conveyed_to",
     "dst": "MIDDLEFIELD INDUSTRIAL COMPLEX",

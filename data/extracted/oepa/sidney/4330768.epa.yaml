@@ -1,0 +1,147 @@
+# Ohio EPA DAPC — DRAFT air Permit-to-Install P0141118, "CMH232 Campus", Shelby County.
+# eDocument 4330768, Date of Action 2026-11-09. Issue #1998, epic #1275.
+#
+# THIS IS THE DOCUMENT THE STANDING WATCH WAS WAITING FOR. 4214600.epa.yaml (the 2026-08-04
+# administrative-completeness letter) said the draft, not the acknowledgment, would carry the
+# emission-unit inventory. It does: 190 emergency generators with per-unit ratings. It reached the
+# record on 2026-11-09 and the watch did not see it until 2026-12-18, because the 2026-11-24 pass
+# lapsed and the 2026-12-10 pass found the portal down (see regulatory-watch.yaml pass_2026_12_18).
+#
+# TAG VOCABULARY: [verified] printed in this draft (OCR text layer, figures confirmed on the
+# rendered page cited) · [inference] reasoned and labelled · [open] not established here.
+
+doc_id: edoc-4330768-air-pti-p0141118-draft-for-public-comment
+source_path: data/documents/oepa/sidney/4330768.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4, 5, 6, 7, 34, 36]
+image_pages_read: [1, 2, 3, 34, 36]
+dpi: 150
+# The text layer is OCR (the cover letter reads "Auttiorization section ot the encloseci ciratt
+# permit"), so per the repo rule no figure below rests on it alone: every number quoted was read
+# off the rendered page named beside it. Pages are 0-based here; the permit's printed page numbers
+# are one higher ("Page 35 of 84" is index 34).
+source_text_excerpt: >-
+  Draft Air Pollution Permit-to-Install Initial Installation — CMH232 Campus, 2852 W Millcreek Rd,
+  Sidney, OH 45365 — ID#: P0141118 — Date of Action: 11/09/2026 — Permit Desc: Initial Permit to
+  Install for one hundred and eighty-four 2.75-MW emergency generators, four 1.60-MW emergency
+  generators, one 400-kW emergency generator and one 250-kW emergency generator fueled by ULSD or
+  HVO for use at a data center.
+
+action:
+  agency: Ohio EPA, Division of Air Pollution Control — Northwest District Office
+  program: Permit-to-Install (air), OAC Chapter 3745-31
+  permit_no: P0141118                     # [verified] application A0082227; facility 0375015024
+  action: draft                           # a DRAFT for public comment — not an issued permit
+  action_date: '2026-11-09'               # [verified] Date of Action, public notice (index 1)
+  plans_received_date: '2026-08-03'       # [verified] per 4214600.epa.yaml, not restated here
+  expiration_date: null
+  # ⚠️ [open] — still DELIBERATELY NULL, for the reason 4214600.epa.yaml gives. The draft is
+  # addressed to Laura Markman over the facility line "CMH232 Campus" at an Amazon office in
+  # Herndon, VA, and the permit is granted "to: CMH232 Campus". No legal person is named. That
+  # Amazon Data Services, Inc. is the applicant remains an inference.
+  applicant: null
+  applicant_address: 13820 Sunrise Valley Dr, Herndon, VA 20171
+  contact_name: Laura Markman
+  contact_email: null
+  contact_firm: null
+  project_name: CMH232 Campus
+  # [verified] as printed on the draft (the public notice, index 1, and the Authorization, index 7). NOT the 2388 W.
+  # Millcreek Road every City instrument and the stormwater NOI use, and not the parcel of record
+  # (26-03-201-002 / 1151 S Vandemark Rd, #1379). A third address for one campus; recorded, not
+  # reconciled.
+  site_address: 2852 W Millcreek Rd, Sidney, OH 45365
+  affected_resource: ambient air
+  parcel_ids: []
+  confidence: high
+  warnings:
+    - >-
+      A DRAFT. Ohio EPA's own cover letter: "This draft action is not an authorization to begin
+      construction or modification of your emissions unit(s)." Every term below can change before
+      final issuance, and at Lima the per-engine rating stated on the draft was REDACTED as CBI in
+      the issued permit (GensetRatingBasis.DRAFT_ONLY). Quote these figures as the draft's.
+    - >-
+      The text layer is OCR. Figures were read from the rendered pages listed in image_pages_read.
+  note: >-
+    Draft PTI for 190 stationary emergency diesel generators (emissions units P001-P190) at the
+    CMH232 Campus data center, Sidney. Cover letter signed Robert Hodanbosi, Chief, DAPC; permit
+    signed John Logue, Director. Permit fee $7,125.00 at final issuance. Comments to Andrea Moore,
+    Permitting Section, NWDO, or via ohioepa.commentinput.com.
+
+# ── The public process, recorded first because its window is measured in weeks ───────────────
+public_process:
+  tag: '[verified]'
+  page: 1                                  # 0-based; the PUBLIC NOTICE page
+  hearing: '2026-12-15 18:00, Shelby County Fairgrounds Clopay Beige Bldg., 701 South Highland Avenue, Sidney'
+  comment_period_closes: '2026-12-18 23:59'
+  comment_routes:
+    - at the hearing
+    - mail to DAPC, Northwest District Office, 347 N. Dunbridge Road, Bowling Green, OH 43402
+    - online, SMART Comments, https://ohioepa.commentinput.com (search P0141118)
+  note: >-
+    The draft was dated 2026-11-09 and the comment period closes 2026-12-18. The corpus first read
+    it on 2026-12-18, the closing day. The hearing had already been held.
+
+# ── The fleet: the inventory 4214600 could not give ──────────────────────────────────────────
+fleet:
+  tag: '[verified]'
+  pages: [1, 2]
+  generator_count: 190
+  groups:
+    - {group: 1, count: 132, rating_mw: 2.75, make: MTU, units: 'P001-P112, P165-P184', controls: SCR + oxidation catalyst}
+    - {group: 2, count: 52,  rating_mw: 2.75, make: Cat, units: 'P113-P164',            controls: SCR + oxidation catalyst}
+    - {group: 3, count: 1,   rating_mw: 0.40, make: Cat, units: 'P185',                 company_id: CAB_G1}
+    - {group: 4, count: 1,   rating_mw: 0.25, make: Cat, units: 'P186',                 company_id: ACB_G1}
+    - {group: 5, count: 4,   rating_mw: 1.60, make: Cat, units: 'P187-P190'}
+  fuel: ultra-low sulfur diesel (ULSD) or renewable diesel such as hydrotreated vegetable oil (HVO)
+  # [inference] arithmetic on the printed counts and ratings, not a figure the draft states:
+  # 184 x 2.75 + 4 x 1.60 + 0.40 + 0.25 = 506.0 + 6.4 + 0.65 = 513.05 MW of emergency-generator
+  # nameplate. It is the BACKUP fleet, not the IT load: a backup fleet is sized with redundancy, and
+  # the draft says nothing about how many units carry the load at once.
+  nameplate_total_mw_derived: 513.05
+  nameplate_total_tag: '[inference]'
+
+# ── The emission limits ──────────────────────────────────────────────────────────────────────
+emissions:
+  attainment: '[verified] Shelby County is in attainment for all NAAQS pollutants (index 2).'
+  modeling: >-
+    [verified] AERMOD modeling of NOx, CO, PM2.5 and NH3 submitted, "reviewed and deemed
+    acceptable" (index 2). The modeling itself is not in this document.
+  unrestricted_pte_tpy:                    # [verified] Table 1, index 2 — 100% load, 500 h/yr/unit, uncontrolled
+    {NOx: 2482.2, CO: 721.2, VOC: 284.7, PM10_PM25: 41.0, SO2: 1.8, HAPs: 1.9}
+  allowable_tpy:                           # [verified] Table 2, index 3 (write-up, "informational purposes only")
+    {NOx: 164.0, CO: 137.7, VOC: 85.8, PM10_PM25: 14.6}
+  status: >-
+    [verified] Synthetic minor to avoid PSD for NOx, CO and VOC, by facility-wide fuel-use limits
+    (term B.4) and SCR + oxidation catalysts on P001-P184. A major source for Title V. Toxic review
+    and modeling: yes. NSPS and MACT/GACT: yes (40 CFR 63 Subpart ZZZZ, area-source requirements
+    implemented by U.S. EPA Region 5, not Ohio EPA).
+  nox_limit_discrepancy:
+    tag: '[verified]'
+    statement: >-
+      The draft states TWO facility-wide NOx limits. Term B.3's table (printed p. 35, index 34)
+      and the B.4 fuel-use formula both say 164.0 tons per rolling 12-month period, as does the
+      write-up's Table 2. Term B.7's compliance-method restatement (printed p. 37, index 36) says
+      "shall not exceed 165.0 tons". Both read off the rendered pages. CO (137.7) and VOC (85.8)
+      agree in every place.
+    reading: >-
+      [inference] Probably a transcription slip in B.7, since three statements agree on 164.0. It
+      is still a defect in an enforceable instrument, and it is the kind of thing a public comment
+      exists to catch. Whether the final corrects it is [open].
+
+# ── What this document still does NOT establish ──────────────────────────────────────────────
+what_this_does_not_establish:
+  - what: The campus's IT load, in megawatts
+    status: '[open]'
+    note: >-
+      The draft discloses the backup fleet, not the load. Under the SiteFacility model a permit
+      disclosure of the fleet is the "air-permit-grounded" mode (Lima, Fort Wayne), from which the
+      IT load is DERIVED as an [inference]. Whether to ground Sidney's facility on a DRAFT is a
+      separate decision, not made here; the profile is unchanged by this extraction.
+  - what: The legal applicant
+    status: '[open]'
+    note: See action.applicant.
+  - what: A cooling design
+    status: '[open]'
+    note: An air permit for emergency generators would not carry one, and this one does not.
+
+confidence: high

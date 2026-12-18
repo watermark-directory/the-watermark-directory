@@ -11,9 +11,11 @@ feed always emits and every node carries a kind + degree.
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 from typing import Any
 
+import pytest
 import yaml
 
 from watermark.config import Settings
@@ -177,6 +179,57 @@ def test_a_vaulted_source_resolves_from_the_record_not_the_disk(tmp_path: Path) 
     assert _resolve_ref(rel, settings, tmp_path, frozenset({rel})) == rel
     # Corpus-relative refs resolve through the record too.
     assert _resolve_ref("bowling-green/minutes.pdf", settings, tmp_path, frozenset({rel})) == rel
+
+
+def _git(repo: Path, *args: str, date: str = "2026-01-01T00:00:00+00:00") -> None:
+    env = {
+        "GIT_AUTHOR_NAME": "t",
+        "GIT_AUTHOR_EMAIL": "t@example.invalid",
+        "GIT_COMMITTER_NAME": "t",
+        "GIT_COMMITTER_EMAIL": "t@example.invalid",
+        "GIT_AUTHOR_DATE": date,
+        "GIT_COMMITTER_DATE": date,
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin",
+    }
+    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, env=env)
+
+
+def test_the_date_walk_never_asks_for_rename_detection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A rename is dated like any other commit, and the walk runs without blob contents.
+
+    Rename detection compares blobs; on CI's blobless clone that is a fetch from GitHub in the
+    middle of an export, and an outage turned every date null (every site "drifted").
+    """
+    from watermark.site import corpus_index
+
+    repo = tmp_path / "repo"
+    (repo / "data").mkdir(parents=True)
+    _git(repo, "init", "-q")
+    (repo / "data" / "old.yaml").write_text("a: 1\n" * 20, encoding="utf-8")
+    (repo / "data" / "kept.yaml").write_text("b: 2\n", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "one")
+    _git(repo, "mv", "data/old.yaml", "data/new.yaml")
+    _git(repo, "commit", "-q", "-m", "rename", date="2026-02-02T00:00:00+00:00")
+
+    dates = corpus_index._git_commit_dates(["data/new.yaml", "data/kept.yaml"], repo)
+    assert dates["data/new.yaml"].startswith("2026-02-02")
+    assert dates["data/kept.yaml"].startswith("2026-01-01")
+
+    seen: list[list[str]] = []
+    real = subprocess.run
+
+    def spy(cmd: list[str], **kwargs: Any) -> Any:
+        seen.append(cmd)
+        return real(cmd, **kwargs)
+
+    monkeypatch.setattr(corpus_index.subprocess, "run", spy)
+    corpus_index._git_commit_dates(["data/kept.yaml"], repo)
+    assert "--no-renames" in seen[0]
 
 
 def test_rows_sorted_by_id() -> None:

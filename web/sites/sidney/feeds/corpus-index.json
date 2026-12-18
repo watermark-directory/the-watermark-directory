@@ -84,7 +84,7 @@
     "scope": "site",
     "links_out": 1,
     "links_in": 0,
-    "lines": 13,
+    "lines": 14,
     "updated": "2026-08-11"
   },
   {
@@ -149,7 +149,7 @@
     "label": "Sidney",
     "scope": "site",
     "links_out": 3,
-    "links_in": 75,
+    "links_in": 76,
     "lines": 14,
     "updated": null
   },
@@ -1037,7 +1037,7 @@
     "id": "question/lead-air-pti",
     "node_class": "question",
     "kind": "lead",
-    "label": "The Ohio EPA air permit-to-install for emergency generators — a verified negative, re-check",
+    "label": "The air permit's draft is out — 190 emergency generators; the final, and whether its ratings survive, is the open part",
     "scope": "site",
     "links_out": 3,
     "links_in": 0,
@@ -1351,6 +1351,17 @@
     "links_in": 0,
     "lines": 21,
     "updated": "2026-08-11"
+  },
+  {
+    "id": "record/oepa-sidney-4330768-epa",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Ohio EPA DAPC — DRAFT air Permit-to-Install P0141118, \"CMH232 Campus\", Shelby County.",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": null
   },
   {
     "id": "record/oepa-sidney-dsw401251911w-epa",

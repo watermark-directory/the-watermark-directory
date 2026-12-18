@@ -20,8 +20,14 @@ meta:
   site: sidney
   captured_for: issue 1383 (epic 1275, readiness(sidney))
   extracted_at: '2026-07-31'
+  # ⚠️ checked_on is the date EVERY route was last run, and it stays 2026-12-10 although the eDoc
+  # rows were answered 2026-12-18. `watermark corpus staleness` reads this one date against every
+  # dated trigger, so advancing it on an eDoc-only pass would silently satisfy the two 2026-12-15
+  # ECHO triggers no one has run. Advance it only on a pass that runs ECHO, FERC, PUCO and
+  # Envirofacts too.
   checked_on: '2026-12-10'
-  previous_check: '2026-10-27'      # the 2026-12-10 pass itself was partial (eDoc down that day). Before it 2026-09-16, before it 2026-08-11 (the #1998 re-check), the 2026-07-31 capture and 2026-07-02 (data-centers.md)
+  edoc_checked_on: '2026-12-18'     # pass_2026_12_18 — the eDoc rows only (the portal had moved)
+  previous_check: '2026-10-27'      # 2026-12-10 itself was partial (eDoc unreachable). Before it 2026-09-16, 2026-08-11 (the #1998 re-check), the 2026-07-31 capture and 2026-07-02 (data-centers.md)
   recheck_2026_08_11: >-
     Five routes re-run and adversarially verified (#1998). ONE FLIPPED: an Ohio EPA air
     PTI/PTIO application was RECEIVED 2026-08-03 — three days after the previous check — and
@@ -713,6 +719,245 @@ newly_surfaced:
       - data/documents/grid/sidney/4184081.pdf
 
 # ── What the next check should do ─────────────────────────────────────────────
+# ── The 2026-12-18 pass: the portal MOVED, and the air draft is out ───────────
+# The eDoc re-run the 2026-12-10 pass left owed (triggers set to 2026-12-17), run one day late.
+# The portal was not down. It had moved. Every eDoc row is answered here for the first time since
+# 2026-10-27.
+pass_2026_12_18:
+  ran_on: '2026-12-18'
+  previous_pass: '2026-12-10'   # partial: its eDoc rows were last answered 2026-10-27
+  issue: 'watermark-directory/the-watermark-directory#1998'
+  scope: >-
+    The eDoc rows only: the five standing queries, the air-draft and DSW401262560W public-notice
+    triggers, a Secondary-ID check on 1PD00009, and eDoc 4158414. FERC, PUCO, ECHO and Envirofacts
+    were answered on 2026-12-10 and are not re-run; their next triggers stand in next_check.
+  headline: >-
+    THE AIR DRAFT IS OUT, AND HAS BEEN SINCE 2026-11-09. Draft PTI P0141118 (eDoc 4330768) permits
+    190 emergency generators: 184 x 2.75 MW, 4 x 1.60 MW, one 400 kW and one 250 kW. The hearing
+    was held 2026-12-15 and the comment period closes 2026-12-18 at 11:59 p.m., the day this pass
+    read it. Two more instruments reached the record. A construction-stormwater NOV (2026-10-29)
+    cites a sediment discharge from dewatering, resolved in the same letter. A resubmitted 401/IWP
+    application (2026-12-09) is checked "After-The-Fact": the contractor filled Wetland A, 0.33
+    acre, in the construction parking lot before Ohio EPA issued the permit. The campus MW stays
+    `[open]`; the draft states the backup fleet, not the load.
+
+  route_hazard_new:
+    tag: '[verified]'
+    statement: >-
+      ⚠️ The eDocument portal MOVED to https://h14221.hylandcloudgov.com/publicportal/. On
+      2026-12-18 the old host, edocpub.epa.ohio.gov, answered the home page and control docid
+      3940058 alike with HTTP 200 and a 10,017-byte static page titled "Ohio EPA eDocument Search -
+      Portal Moved". On the new host the home page carries the same search form (field
+      ddlValue_-1_1_104_1 present) and control docid 3940058 serves the same 241,518-byte PDF it
+      served on 2026-10-27. Docids are unchanged.
+    portal_status_this_pass: UP at the new host; control docid 3940058 served (241,518 B, application/pdf)
+    reading_of_2026_12_10: >-
+      [inference] The HTTP 500 "Server Error in '/PublicPortal' Application" recorded on 2026-12-10
+      was probably the migration in progress, not an outage of the record. It does not change what
+      2026-12-10 could see: nothing. It does mean the "DOWN" there was not a negative.
+    code_fix: >-
+      watermark.oepa.portal now names the new host (PORTAL_HOST), and _live_search raises
+      PortalUnavailableError on any home page without a search form, so a moved or error page can
+      no longer be read as a zero-row result. Committed source_urls keep the host they were fetched
+      from.
+    method: >-
+      Every query below was run through watermark.oepa.portal._live_search against the new host,
+      bypassing the 168 h cache.
+
+  queries_rerun:
+  - query: eDoc — County = SHELBY, Program = AIR PERMIT, Entity "CMH"
+    count_at_last_check: 1   # 2026-10-27; unanswered 2026-12-10
+    count_now: 2
+    delta: +1
+    tag: '[verified]'
+    finding: >-
+      THE TRIGGER FIRED. New: docid 4330768, 2026-11-09, CMH232 CAMPUS, Permit - Long Term,
+      facility 0375015024, "DRAFT FOR PUBLIC COMMENT - P0141118". Still present: 4214600
+      (2026-08-04, CORRESPONDENCE - P0141118).
+  - query: eDoc — Secondary ID "0375015024", statewide, all programs
+    count_at_last_check: 1
+    count_now: 2
+    delta: +1
+    tag: '[verified]'
+    finding: The same two rows, 4330768 and 4214600. The name-independent key agrees with the name key.
+  - query: eDoc — County = SHELBY, Program = AIR PERMIT, no entity, newest first
+    count_at_last_check: 956
+    count_now: 959
+    delta: +3
+    tag: '[verified]'
+    finding: >-
+      Two pages, not truncated. The newest rows are 4362452 (2026-11-19, ADVANCED COMPOSITES INC,
+      CORRESPONDENCE - P0141679) and 4330768 (this campus's draft). No other draft row is dated
+      after 2026-10-27 in the county.
+  - query: eDoc — County = SHELBY, Entity "SIDNEY DATA", all programs
+    count_at_last_check: 7
+    count_now: 9
+    delta: +2
+    tag: '[verified]'
+    finding: >-
+      New: 4301738 (NOV) and 4301753 (ROV or RTC), both 2026-10-29, both on 1GC10596. They are two
+      renderings of one NOV / Resolution of Violation letter. See instruments_new below.
+  - query: eDoc — County = SHELBY, Entity "CMH-232", all programs
+    count_at_last_check: 62
+    count_now: 65
+    delta: +3
+    tag: '[verified]'
+    finding: >-
+      New, all on DSW401262560W: 4355167 (2026-11-16, an incompleteness letter), and 4417947 and
+      4417950 (2026-12-09, both APP262560W, the resubmission). None is a public notice.
+  - query: eDoc — Secondary ID "DSW401262560W", statewide
+    count_now: 35
+    tag: '[verified]'
+    finding: The same three new rows as the CMH-232 query. No public-notice row.
+  - query: eDoc — Secondary ID "1PD00009", statewide (the Sidney WWTP)
+    count_now: 185
+    tag: '[verified]'
+    finding: >-
+      Newest rows 2026-06-08 (annual sewage sludge reports). No renewal application, NOV or
+      enforcement document after that date. Recorded as a baseline for the 2027-07-04 renewal
+      trigger.
+
+  instruments_new:
+  - edoc: '4330768'
+    what: DRAFT air Permit-to-Install P0141118, CMH232 Campus, Date of Action 2026-11-09
+    extraction: data/extracted/oepa/sidney/4330768.epa.yaml
+    tag: '[verified]'
+    facts:
+      - fact: >-
+          190 emergency generators (P001-P190): 132 MTU and 52 Cat at 2.75 MW, four Cat at 1.6 MW,
+          one Cat 400 kW, one Cat 250 kW; ULSD or HVO
+        page: 2 (0-based), rendered
+      - fact: Public hearing 2026-12-15 6:00 p.m., Shelby County Fairgrounds; comments close 2026-12-18 11:59 p.m.
+        page: 1 (0-based), rendered
+      - fact: >-
+          Synthetic minor to avoid PSD for NOx, CO and VOC (fuel-use limits plus SCR and oxidation
+          catalysts on P001-P184). A Title V major source.
+        page: 2
+      - fact: >-
+          The facility NOx cap is stated as 164.0 tons per rolling 12 months in term B.3 and B.4
+          and as 165.0 in term B.7 (printed pp. 35 and 37)
+        page: 34 and 36 (0-based), rendered
+      - fact: Site address as printed, 2852 W Millcreek Rd. Every City instrument says 2388 W. Millcreek Road.
+        page: 1 (0-based)
+    derived:
+      tag: '[inference]'
+      statement: >-
+        184 x 2.75 + 4 x 1.60 + 0.40 + 0.25 = 513.05 MW of emergency-generator nameplate. That is
+        the backup fleet, sized with redundancy. It is not the campus load, and it is not a figure
+        the draft states.
+    answers: The 2026-11-24 / 2026-12-17 air-draft trigger. Late, on the closing day of the comment period.
+  - edoc: '4301738'
+    also: '4301753'
+    what: Ohio EPA DSW Notice of Violation / Resolution of Violation on construction-stormwater coverage 1GC10596*AG, 2026-10-29
+    tag: '[verified]'
+    facts:
+      - fact: >-
+          Inspection 2026-10-27 by Daniel Hoit and Rob Zimmer (DSW), prompted by an "Inadvertent
+          discharge to stream" notification Ohio EPA received 2026-10-23
+      - fact: >-
+          Violation: pipe crews dewatering a sanitary doghouse through a settlement bag let
+          sediment-laden water run over unstabilized soil into a drainage ditch leading to an
+          unnamed tributary of Mill Creek. ORC 6111.07(A) and CGP OHC000006 Part II.C.
+      - fact: >-
+          Resolved in the same letter: BMPs reinforced, "no evidence of impact to the wetland",
+          "little to no sediment" in the ditch. The letter does not preclude penalties under ORC
+          6111.
+      - fact: >-
+          Addressed to Robert Truedinger, AWS, 1812 Boren Avenue, Seattle. Inspection attended by
+          AWS, Revolutionary Safety Services, "Gillbane", Igel and Davey Resources Group.
+    as_printed:
+      tag: '[verified]'
+      statement: >-
+        The letter's Re: line reads "Bentleys Backyard Storage", a different project. The body is
+        this campus's throughout. Recorded as printed; read it as a template carry-over, not as a
+        second site.
+    portal_note: >-
+      Two docids, two byte streams (1,627,821 and 1,535,057 bytes), one letter. The portal types
+      4301738 "NOV" and 4301753 "ROV or RTC". Both are kept.
+  - edoc: '4355167'
+    what: Ohio EPA DSW, Level Two Isolated Wetland application INCOMPLETE, DSW401262560W, 2026-11-16
+    tag: '[verified]'
+    facts:
+      - fact: Application received 2026-10-27. Incomplete under ORC 6111.026(B); review stops until cured.
+      - fact: >-
+          Deficient: a post-development stormwater plan with water-quality measures (question 6),
+          and an on-site alternatives analysis with distinct alternatives and a cost estimate for
+          each
+      - fact: >-
+          Technical comment, not a deficiency: the Wetland B ORAM is labelled "Wetland C"
+  - edoc: '4417947'
+    also: '4417950'
+    what: Resubmitted Section 401 / IWP application, CMH-232 (Application ID 540722745), 2026-12-09
+    tag: '[verified]'
+    facts:
+      - fact: >-
+          Section 2.E: "Is any portion of the activity complete now?" YES; "Is this an
+          'After-The-Fact' permit application?" YES
+        page: 0 (0-based), rendered
+      - fact: >-
+          Narrative, in the applicant's words: Wetland A, in the proposed parking lot, "was filled
+          by the construction contractor (Contractor) prior to issuance of the required Ohio EPA
+          Isolated Wetland Permit authorization". AWS says it told the contractor on 2026-07-22
+          that a Level 2 IWP was needed, learned of the fill on 2026-11-19 and stopped work. The
+          contractor is not named.
+        page: 0-1
+      - fact: >-
+          Wetland A ORAM, rater Chris Klein (Smart Services) — 0.33 acre, PEM, Category 1, score
+          18.0. Wetlands B and C were avoided.
+        page: 4 (0-based)
+      - fact: Signed electronically by Shannon Moore, Regional Environmental Manager, 2026-12-09.
+      - fact: >-
+          Unchanged from APP262560W: 251.9 acres in two sites (236.7 campus, 15.2 construction
+          parking lot), and "Wetland Acres Impacted 0.98".
+      - fact: >-
+          CHANGED from APP262560W: the construction start date. The 2026-10-26 filing said
+          03/01/2027 (DSW401262560W.epa.yaml); this one says 10/01/2026. The end date, 03/01/2030,
+          is the same. The earlier start agrees with the narrative's admission that work began.
+        page: 0 (0-based), rendered
+    jurisdiction:
+      tag: '[verified]'
+      statement: >-
+        The USACE approved JD on file (eDoc 4298315, 2026-09-15) found Wetlands A, B and C are NOT
+        waters of the United States. So the permit the fill preceded is the STATE isolated-wetland
+        permit (ORC 6111.02-.028), not a federal Section 404 authorization.
+    timing:
+      tag: '[verified]'
+      statement: >-
+        The fill occurred NO LATER THAN 2026-11-19, the date the applicant says it learned of it.
+        When it began is `[open]`: the 2026-10-26 application date is not a lower bound, and the
+        record gives none. The 2026-07-22 notice to the contractor bounds only what AWS says it
+        told the contractor, not when the work happened.
+    relation_to_nov:
+      tag: '[open]'
+      statement: >-
+        It is not evident whether the 2026-10-23 "inadvertent discharge" (the NOV above, at the main campus's
+        northwest corner) and this fill (at the parking lot, about 0.3 mile northwest) are related.
+        The NOV letter says nothing about the parking lot.
+    still_open:
+      tag: '[open]'
+      statement: Whether Ohio EPA responds to the after-the-fact disclosure with an NOV, an order or a penalty.
+
+  edoc_4158414:
+    tag: '[verified]'
+    statement: >-
+      RESTORED from the new host. The 2,050,505 bytes match the sha256 recorded in filename-map.yaml
+      and vault.yaml (f0bcd545…), so the chain of custody holds. Still UNREAD: 18 pages, no text
+      layer, so it needs a rendered/OCR read. That read is owed, not done.
+
+  triggers:
+  - trigger: 2026-12-17 — THE AIR DRAFT
+    checked_on: '2026-12-18'
+    answer: YES — published 2026-11-09 (eDoc 4330768); comment period closes 2026-12-18
+    tag: '[verified]'
+  - trigger: 2026-12-17 — public notice on DSW401262560W
+    checked_on: '2026-12-18'
+    answer: NO public notice. The application was found incomplete on 2026-11-16 and resubmitted 2026-12-09.
+    tag: '[verified negative]'
+  - trigger: 2026-12-17 — read eDoc 4158414
+    checked_on: '2026-12-18'
+    answer: Bytes restored and verified. Not yet read.
+    tag: '[open]'
+
 # ── The 2026-12-10 pass: the eDoc portal is DOWN, and PUCO opened ─────────────
 # Sixteen days past the 2026-11-24 routine pass and both of its triggers, and nine past the
 # 2026-12-01 air expectation. Flagged as overdue under #1998. Every eDoc trigger stays UNANSWERED.
@@ -1766,36 +2011,39 @@ pass_2026_09_16:
     added_to: next_check.dated_triggers
 
 next_check:
-  set_on: '2026-12-10'
-  supersedes: the next_check written 2026-10-27
-  last_actually_checked: '2026-12-10'   # PARTIAL — eDoc portal DOWN; eDoc rows last answered 2026-10-27
+  set_on: '2026-12-18'
+  supersedes: the next_check written 2026-12-10
+  last_actually_checked: '2026-12-10'   # every route; the eDoc rows alone were re-answered 2026-12-18 (meta.edoc_checked_on)
   cadence: >-
     MONTHLY while the air PTI is pending and while APP262560W could go to public notice, then
-    quarterly. ⚠️ The eDoc rows were last answered 2026-10-27. On 2026-12-10 the portal failed
-    (pass_2026_12_10); when the outage began is unknown. Re-try them AS SOON AS control docid 3940058 serves a PDF again, not at the
-    next routine date. Next routine pass: 2027-01-04.
+    quarterly. ⚠️ The portal MOVED (pass_2026_12_18): run eDoc rows through watermark.oepa.portal,
+    which names the new host, and test control docid 3940058 there first. Next routine pass:
+    2027-01-04.
   dated_triggers:
-  - date: '2026-12-17'   # one week out — or sooner, the moment control docid 3940058 serves again
+  - date: '2027-01-04'
     what: >-
-      THE AIR DRAFT, still. Last answered 2026-10-27 ("not published"). It could not be asked on
-      2026-12-10. It is still the one document that would state generator count and ratings. If it
-      is out, record the comment-period dates FIRST, because the window is measured in weeks.
+      THE FINAL AIR PTI on P0141118, or a response-to-comments document. The draft (eDoc 4330768)
+      closed comment 2026-12-18. Three things to read in the final: whether the per-engine ratings
+      SURVIVE (at Lima the draft's rating was redacted as CBI in the issued permit); which NOx cap
+      it states, 164.0 or 165.0; and whether the generator count changed. The final is the
+      instrument a SiteFacility grounding would cite.
     route: >-
-      Test control docid 3940058 first. Then run eDoc County=SHELBY + AIR PERMIT + Entity "CMH"
-      (1 doc at 2026-10-27), Secondary ID 0375015024 statewide (1), and the county sweep newest
-      first (956). Use watermark.oepa.portal `_live_search`, not the 168 h cache and not bare curl.
-    what_it_looks_like: A row described "DRAFT FOR PUBLIC COMMENT", as docid 110550 is for OMEGA JV2 Jackson Center.
-  - date: '2026-12-17'   # one week out — or sooner, the moment control docid 3940058 serves again
+      eDoc via watermark.oepa.portal: County=SHELBY + AIR PERMIT + Entity "CMH" (2 docs at
+      2026-12-18), and Secondary ID 0375015024 statewide (2).
+  - date: '2027-01-04'
     what: >-
-      PUBLIC NOTICE on DSW401262560W (APP262560W, filed 2026-10-26). Unanswered on 2026-12-10.
-    route: eDoc County=SHELBY, Entity "CMH-232" (62 docs as of 2026-10-27); and Secondary ID DSW401262560W
-  - date: '2026-12-17'   # one week out — or sooner, the moment control docid 3940058 serves again
+      DSW401262560W after the AFTER-THE-FACT resubmission (2026-12-09): a completeness
+      determination, a public notice, and any Ohio EPA enforcement response to the unpermitted
+      fill of Wetland A. Also any penalty action on the 2026-10-29 stormwater NOV (1GC10596).
+    route: >-
+      eDoc County=SHELBY, Entity "CMH-232" (65 docs at 2026-12-18) and Entity "SIDNEY DATA" (9);
+      Secondary ID DSW401262560W (35).
+  - date: '2027-01-04'
     what: >-
-      READ eDoc 4158414, the PTI application package on DSWPTI-260517 (18 pp., no text layer). It
-      is the likelier of the pair to state a design flow. Restore its bytes from the vault (`yidam
-      vault pull` + `watermark documents hydrate`) or re-fetch them, and check the sha256 against
-      filename-map.yaml before reading.
-    route: ViewDocument.aspx?docid=4158414, or the artifact vault
+      READ eDoc 4158414, the PTI application package on DSWPTI-260517 (18 pp., no text layer). Its
+      bytes are restored and sha256-verified (pass_2026_12_18). It needs a rendered/OCR read. It
+      is the likelier of the pair to state a design flow.
+    route: data/documents/oepa/sidney/4158414.pdf, or watermark documents hydrate
   - date: '2027-01-04'
     what: >-
       FERC: any filing in ER26-2303, a new DP&L/AES Ohio CSA naming Amazon or Sidney, and whether
@@ -1836,11 +2084,11 @@ next_check:
       reported".
     route: eDoc Secondary ID 1PD00009; ECHO
   queries:
-    - eDoc, County=SHELBY, Program=AIR PERMIT, Entity "CMH" — THE DRAFT IS THE TRIGGER (1 doc as of 2026-10-27, unchanged since 2026-08-11)
-    - eDoc, Secondary ID "0375015024", statewide — name-independent (1 doc as of 2026-10-27)
-    - eDoc, County=SHELBY, Program=AIR PERMIT, no entity, newest-first (956 docs as of 2026-10-27, was 952; newest row 2026-10-01)
-    - eDoc, County=SHELBY, Entity "SIDNEY DATA" — DSW instruments (7 docs as of 2026-10-27, unchanged)
-    - eDoc, County=SHELBY, Entity "CMH-232" — 401/wetland instruments (62 docs as of 2026-10-27, was 30; +32 = DSW401262560W filed 2026-10-26)
+    - eDoc, County=SHELBY, Program=AIR PERMIT, Entity "CMH" — THE FINAL IS NOW THE TRIGGER (2 docs as of 2026-12-18; the draft, 4330768, landed 2026-11-09)
+    - eDoc, Secondary ID "0375015024", statewide — name-independent (2 docs as of 2026-12-18)
+    - eDoc, County=SHELBY, Program=AIR PERMIT, no entity, newest-first (959 docs as of 2026-12-18, was 956; newest row 2026-11-19)
+    - eDoc, County=SHELBY, Entity "SIDNEY DATA" — DSW instruments (9 docs as of 2026-12-18, was 7; +2 = the 2026-10-29 NOV/ROV)
+    - eDoc, County=SHELBY, Entity "CMH-232" — 401/wetland instruments (65 docs as of 2026-12-18, was 62; +3 = the 2026-11-16 incompleteness letter and the 2026-12-09 after-the-fact resubmission)
     - Envirofacts ICIS_PERMIT, PERMIT_NAME/CONTAINING/Amazon Data Services — check the newest created_date first (46 nationwide / 16 Ohio as of 2026-10-27; newest created 2026-10-02, control FIRED)
     - ECHO dfr_rest_services.get_dfr, OH0027421 — Category-I SNC on permit-schedule violation C40 (extract 2026-10-23)
     - FERC eLibrary AdvancedSearch (JSON POST, recorded in pass_2026_10_27) — ER26-2303 accessions 20260424-3101, 20260424-5179, 20260424-5180, 20260430-5161, 20260515-5240, 20260623-3083 (6, unchanged); cite accessions, never hit counts

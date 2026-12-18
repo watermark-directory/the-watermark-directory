@@ -176,6 +176,72 @@
     }
   },
   {
+    "date": "2005-02-16",
+    "category": "deed_recorded",
+    "title": "First Amendment to Easement Agreement for Access (Front Driveway) 200500005191: Parker-Hannifin Corporation → Steel Forming, Inc.",
+    "ref": "200500005191",
+    "parties": [
+      "Parker-Hannifin Corporation",
+      "Steel Forming, Inc."
+    ],
+    "detail": "0 parcel(s)",
+    "source": "recorder/youngstown/200500005191.easement-amendment.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200500005191.easement-amendment.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2005-02-16",
+    "category": "deed_recorded",
+    "title": "Quit-Claim Deed 200500005192: Steel Forming, Inc. → Parker-Hannifin Corporation",
+    "ref": "200500005192",
+    "parties": [
+      "Steel Forming, Inc.",
+      "Parker-Hannifin Corporation"
+    ],
+    "detail": "0 parcel(s); consideration 10",
+    "source": "recorder/youngstown/200500005192.deed.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200500005192.deed.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2005-02-16",
+    "category": "deed_recorded",
+    "title": "Reciprocal Easement Agreement 200500005193: Parker-Hannifin Corporation and Steel Forming Inc. → each other (reciprocal)",
+    "ref": "200500005193",
+    "parties": [
+      "Parker-Hannifin Corporation and Steel Forming Inc.",
+      "each other (reciprocal)"
+    ],
+    "detail": "0 parcel(s)",
+    "source": "recorder/youngstown/200500005193.easement.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/200500005193.easement.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
     "date": "2013-10-04",
     "category": "deed_recorded",
     "title": "Limited Warranty Deed 201300029057: Parker-Hannifin Corporation → Middlefield Industrial Complex, Inc.",
