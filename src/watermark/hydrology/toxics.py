@@ -43,6 +43,7 @@ construction, surfaced honestly (no ``Inf`` concentration).
 
 from __future__ import annotations
 
+import re
 from typing import TYPE_CHECKING, Any
 
 import yaml
@@ -179,19 +180,82 @@ def _in_corridor(
     return lat_min <= lat <= lat_max and lon_min <= lon <= lon_max
 
 
-def _match_echo(fac: RseiFacility, echo: list[dict[str, Any]]) -> dict[str, Any] | None:
-    """Closest ECHO facility within the spatial tolerance, else None."""
+_INDIVIDUAL_PERMIT = "NPDES Individual Permit"
+
+# Words that say nothing about WHO holds a permit: corporate form, facility kind, compass
+# point, state. Two names agree only on a token outside this set (and outside the site's own
+# place name, which every facility in the county shares).
+_GENERIC_NAME_TOKENS = frozenset(
+    {
+        "AND", "THE", "OF", "LLC", "INC", "CO", "CORP", "CORPORATION", "COMPANY", "LP", "LTD",
+        "ENTERPRISES", "HOLDINGS", "USA", "US", "OH", "OHIO", "TERMINAL", "TERMINALS",
+        "STATION", "PLANT", "PLT", "FACILITY", "DIV", "DIVISION", "PIPE", "LINE", "PIPELINE",
+        "NORTH", "SOUTH", "EAST", "WEST", "CITY", "WWTP",
+    }
+)  # fmt: skip
+
+
+def _name_tokens(name: str | None, *, place: frozenset[str] = frozenset()) -> set[str]:
+    """The distinctive (operator-identifying) tokens of a facility name."""
+    tokens = re.findall(r"[A-Z0-9]+", (name or "").upper())
+    return {t for t in tokens if len(t) > 2 and t not in _GENERIC_NAME_TOKENS and t not in place}
+
+
+def _is_individual(row: dict[str, Any]) -> bool:
+    return str(row.get("permit_type") or "").strip() == _INDIVIDUAL_PERMIT
+
+
+def _coverage_is_this_facility(
+    fac: RseiFacility, row: dict[str, Any], *, place: frozenset[str]
+) -> bool:
+    """Whether a general-permit coverage is independently tied to this TRI facility.
+
+    Proximity is not enough: a coverage is its own ECHO row under its own FRS ID, and a
+    refinery's pipeline station or a neighbour's stormwater coverage routinely sits within the
+    spatial tolerance of a different operator's plant (#2244). It is attached only when TRI's
+    own reported NPDES number names it, or the two records name the same operator.
+    """
+    npdes = str(row.get("npdes_id") or "").strip()
+    if fac.npdes_permit and npdes and fac.npdes_permit.strip().upper() == npdes.upper():
+        return True
+    ours = _name_tokens(fac.name, place=place) | _name_tokens(fac.parent_name, place=place)
+    return bool(ours & _name_tokens(row.get("name"), place=place))
+
+
+def _match_echo(
+    fac: RseiFacility, echo: list[dict[str, Any]], *, place: frozenset[str] = frozenset()
+) -> dict[str, Any] | None:
+    """The ECHO permit this RSEI facility discharges under, else None.
+
+    Spatial join within ``_MATCH_DEG``, made permit-aware: the nearest **individual**
+    permit wins; failing one, the nearest general-permit **coverage** is admitted only if
+    :func:`_coverage_is_this_facility` ties it to the facility. Since late 2026 ECHO lists
+    coverages as rows of their own, and a purely spatial join handed TRI facilities their
+    neighbours' coverages (INEOS -> PCS Nitrogen's ``OHGP00032``). The individual-permit
+    preference mirrors ``echo._primary_rank`` and the thermal corridor cohort (#2243).
+
+    A coverage ECHO cites to a receiving water is **not** admitted on that citation alone: the
+    citation says where that permit's outfall goes, not whose it is, and attaching it would
+    hand this facility another operator's water on ECHO's apparent authority. Without a match,
+    the facility falls to the corridor inference, which is labelled as one.
+    """
     if fac.latitude is None or fac.longitude is None:
         return None
     best: dict[str, Any] | None = None
-    best_d = _MATCH_DEG
+    best_key: tuple[int, float] | None = None
     for e in echo:
         elat, elon = e.get("latitude"), e.get("longitude")
         if elat is None or elon is None:
             continue
         d = ((elat - fac.latitude) ** 2 + (elon - fac.longitude) ** 2) ** 0.5
-        if d <= best_d:
-            best, best_d = e, d
+        if d > _MATCH_DEG:
+            continue
+        individual = _is_individual(e)
+        if not individual and not _coverage_is_this_facility(fac, e, place=place):
+            continue
+        key = (0 if individual else 1, d)
+        if best_key is None or key < best_key:
+            best, best_key = e, key
     return best
 
 
@@ -199,7 +263,8 @@ def _resolve_receiving_water(
     fac: RseiFacility, echo: list[dict[str, Any]], *, settings: Settings
 ) -> tuple[str | None, SourceKind | None, str | None, str | None]:
     """Resolve (receiving_water, source, citation, npdes_id) on the provenance ladder."""
-    match = _match_echo(fac, echo)
+    prof = active_profile(settings)
+    match = _match_echo(fac, echo, place=frozenset(_name_tokens(prof.place)))
     npdes = match.get("npdes_id") if match else None
 
     # 1. ECHO carries a cited receiving water -> connector-grounded.
@@ -212,7 +277,6 @@ def _resolve_receiving_water(
         )
 
     # 2. The site's industrial receiving-water corridor -> coordinate-cluster inference.
-    prof = active_profile(settings)
     bbox = prof.toxic_corridor_bbox
     if _in_corridor(fac.latitude, fac.longitude, bbox):
         return (
