@@ -2080,8 +2080,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "8d7a76961abfbe7e0c588da6a7908c97d1cee852a8da2aaf4743c213b46a7651",
-      "size_bytes": 7010,
+      "sha256": "0bee33c1aa65dbeadfe1b4805fb1dcfa6e9c35e91021fd33a4657f3fbfa4b237",
+      "size_bytes": 13961,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -11715,7 +11715,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 29,
       "sites_total": 38
     },
     "citation": {
@@ -11825,7 +11825,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 29,
       "sites_total": 38
     },
     "citation": {
@@ -11945,7 +11945,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 29,
       "sites_total": 38
     },
     "citation": {
@@ -12836,7 +12836,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 29,
       "sites_total": 38
     },
     "citation": {
@@ -12956,7 +12956,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 29,
       "sites_total": 38
     },
     "citation": {
@@ -14728,7 +14728,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 28,
+      "sites_present": 29,
       "sites_total": 38
     },
     "citation": {
@@ -15088,6 +15088,57 @@
     "observed_network": null,
     "citation": {
       "source": "Hand-curated registry, scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site piketon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "subdivisions-portsmouth",
+    "title": "Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:portsmouth",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "scioto-county",
+      "portsmouth",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/portsmouth/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "5ff0d580d0edb381a46fc5d4a0ab1adcc3bfa093fd28e4c302960f5018c43721",
+      "size_bytes": 1256,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
