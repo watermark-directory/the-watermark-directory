@@ -43,7 +43,7 @@ screens:
   top_water_chemical: Ammonia (includes anhydrous ammonia and aqueous ammonia from
     water dissociable ammonium salts and other sources; 10 percent of total aqueous
     ammonia is reportable under this listing)
-  npdes_id: OHGP00032
+  npdes_id: null
   receiving_water: Ottawa River
   receiving_water_source: assumption
   receiving_water_citation: within the Ottawa River industrial corridor at Lima (coordinate
@@ -2419,7 +2419,7 @@ screens:
   annual_water_pounds: 1.6
   year_span: 1998-2022
   top_water_chemical: Naphthalene
-  npdes_id: OHGB00062
+  npdes_id: null
   receiving_water: Ottawa River
   receiving_water_source: assumption
   receiving_water_citation: within the Ottawa River industrial corridor at Lima (coordinate
@@ -2846,7 +2846,7 @@ screens:
   annual_water_pounds: 54.8
   year_span: 1998-2003
   top_water_chemical: Methyl tert-butyl ether
-  npdes_id: OHGB00037
+  npdes_id: null
   receiving_water: Ottawa River
   receiving_water_source: assumption
   receiving_water_citation: within the Ottawa River industrial corridor at Lima (coordinate
