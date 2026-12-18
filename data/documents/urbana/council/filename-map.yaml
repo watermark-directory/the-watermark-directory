@@ -125,3 +125,93 @@ documents:
       PLACEMENT inference about which meeting it accompanied, not a content-verified date. Written
       in the project's own voice ("we pay for the electricity we use", "our fair share of grid
       costs") — a developer document that the City published, so its claims are the developer's.
+
+  # ── Added 2026-12-18: the settlement-MOU record and the post-election meetings ───────────────
+  # Retrieved 2026-12-18 from the same upload base, linked from /city-council-minutes.html. All
+  # five are scanned (no text layer) and were read by 200 DPI render + tesseract OCR. Each is
+  # stamped "APPROVED" by the City, so it is the minutes as adopted, not a draft.
+
+  - filename: 2026-10-06_approved_city_council_meeting_minutes.pdf
+    canonical: urbana-council-minutes-2026-10-06-approved.pdf
+    type: council-minutes-approved
+    date: "2026-10-06"
+    content_verified: ocr        # body: "REGULAR SESSION MEETING / TUESDAY, OCTOBER 6, 2026"
+    retrieved: "2026-12-18"
+    pages: 7
+    sha256: "3b0ac4184821e0558ebd686246ee2adb61844c13e9b799c27e6c3c6ec14c3234"
+    carries:
+      - "Data Center Moratorium Committee co-chairs ask Council to table any settlement vote until their written framework is delivered"
+      - "Public comment on the Thor settlement proposal, the first meeting at which it was before Council (the minutes record no vote on it)"
+      - "A resident's account that the City and Thor jointly moved to stay the Common Pleas appeal and the judge declined (a statement in the minutes, not a court record)"
+
+  - filename: 2026-10-20_approved_city_council_meeting_minutes.pdf
+    canonical: urbana-council-minutes-2026-10-20-approved.pdf
+    type: council-minutes-approved
+    date: "2026-10-20"
+    content_verified: ocr        # body: "REGULAR SESSION MEETING / TUESDAY, OCTOBER 20, 2026"
+    retrieved: "2026-12-18"
+    pages: 7
+    sha256: "95332e71f0b4cda79c079535ef7263fa16911d4eaf6ac1df21a60cf6a8ec72fd"
+    carries:
+      - "Resolution 2740-26 — 'approving the terms of the Memorandum of Understanding with Thor and authorizing execution of settlement agreement, consent decree, and related documents' (one reading required)"
+      - "City outside counsel Dawn Frick: the agreement contemplates a subsequent development agreement; Exhibit C is a potential scope for an environmental study to be agreed later"
+      - "ROLL CALL to table Res. 2740-26: yes Truelove, Thackery, Jumper, Scott; no Collier, Bean, Davis (4-3)"
+      - "EDITOR'S NOTE: under Council Rule 3.3 (Urbana Cod. Ord. §111.02) tabling needs two-thirds (five of seven), so the resolution was 'improperly tabled'"
+    notes: >
+      The Editor's Note is part of the APPROVED minutes, added after the meeting: the record itself
+      says the 4-3 tabling did not take. This resolves the register's 4-2 (Springfield News-Sun)
+      vs 4-3 (Peak of Ohio) conflict in favour of 4-3, and names the third "no" (Davis). The MOU
+      text and its exhibits are NOT in these minutes and NOT in the 10-20 or 11-17 packets, which
+      carry only the agenda title.
+
+  - filename: 2026-11-03_approved_city_council_meeting_minutes.pdf
+    canonical: urbana-council-minutes-2026-11-03-approved.pdf
+    type: council-minutes-approved
+    date: "2026-11-03"
+    content_verified: ocr        # body: "REGULAR SESSION MEETING / TUESDAY, NOVEMBER 3, 2026"
+    retrieved: "2026-12-18"
+    pages: 9
+    sha256: "85a65c0366a0149611d35e7b343023ae2074ecaa2ce9741ad77c0c6cc33bda6e"
+    carries:
+      - "Res. 2740-26 given its SECOND reading; no motion or other action taken"
+      - "Motion to enter executive session on a newly served lawsuit fails 4-3 (yes Bean, Thackery, Collier; no Jumper, Scott, Davis, Truelove)"
+      - "Residents' statements that a Common Pleas emergency-injunction hearing was held that day and that two County parcels in the MOU are not Thor's (statements, not records)"
+
+  - filename: 2026-11-17_approved_city_council_meeting_minutes.pdf
+    canonical: urbana-council-minutes-2026-11-17-approved.pdf
+    type: council-minutes-approved
+    date: "2026-11-17"
+    content_verified: ocr        # internal evidence — see notes; the body's own header is WRONG
+    retrieved: "2026-12-18"
+    pages: 7
+    sha256: "84161d3435364f0bc236d36ddf5ce5c54a9f79607b2ae336a7520c4635825a82"
+    carries:
+      - "Res. 2740-26 (third reading): 'President Paul informed Council that Thor withdrew the settlement offer earlier today, making this Resolution moot'"
+      - "ROLL CALL to remove Res. 2740-26 from the agenda: yes Davis, Truelove, Collier, Bean, Jumper, Scott (6-0; Thackery absent)"
+      - "Council President: Thor's approach through the City's federal-case counsel was put to an informal poll, 'too late'; Law Director: no vote was taken on meeting Thor"
+      - "Mayor-elect Fields to be sworn in 'on Thursday' in the Municipal Courtroom"
+      - "Moratorium committee: City water supply 'built to handle 4.8 million gallons per day', current use 1.8 MGD (a committee member's statement)"
+    notes: >
+      MIS-HEADED BODY: both the public-hearing and the regular-session headers in this document
+      read "TUESDAY, NOVEMBER 3, 2026". The content is not the Nov-3 meeting: it approves "the
+      minutes of November 3, 2026", gives Res. 2433-26 and 2740-26 their THIRD readings (they had
+      their second on Nov 3), names the next meeting as December 1, and the 2026-12-01 minutes
+      approve "the minutes of November 17, 2026". The date is therefore 2026-11-17 on internal
+      evidence, matching the as-received filename. The City's header error is preserved, not
+      corrected. The opening roll call records Mr. Thackery absent.
+
+  - filename: 2026-12-01_approved_city_council_meeting_minutes.pdf
+    canonical: urbana-council-minutes-2026-12-01-approved.pdf
+    type: council-minutes-approved
+    date: "2026-12-01"
+    content_verified: ocr        # body: "REGULAR SESSION MEETING / TUESDAY, DECEMBER 1, 2026"
+    retrieved: "2026-12-18"
+    pages: 6
+    sha256: "ae480a3217f8e71b802469de2a6b75cff9c8c220530f9de0528bbd6281b23fac"
+    carries:
+      - "Mayor Fields's first Council meeting; he thanks attendees at his swearing-in"
+      - "Interim Law Director Watson's status of pending litigation: Federal Thor ('no movement since the withdrawal of the settlement'; discovery expected to ramp up); Common Pleas administrative appeal (Judge Selvaggio found the transcript insufficient, an evidentiary hearing to supplement the record was held 'yesterday', decision expected before year-end); Crist (challenges the April 2025 zoning for lack of notice; temporary injunction denied)"
+      - "Executive session on litigation, entered 4-2"
+    notes: >
+      The litigation status is the City's own law director reporting on cases the City is party
+      to — a party's account in its own approved minutes, not a court record.

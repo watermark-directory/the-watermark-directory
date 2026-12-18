@@ -39,7 +39,7 @@
     "label": "Urbana",
     "scope": "site",
     "links_out": 3,
-    "links_in": 25,
+    "links_in": 27,
     "lines": 14,
     "updated": null
   },
@@ -916,11 +916,11 @@
     "id": "question/lead-thor-cp",
     "node_class": "question",
     "kind": "lead",
-    "label": "Capture the Champaign County Common Pleas administrative appeal (the second Thor v. Urbana case)",
+    "label": "Capture the Common Pleas administrative appeal (2026 CV 112) — the City won on 2026-12-09; the decision is not in corpus",
     "scope": "site",
     "links_out": 2,
     "links_in": 0,
-    "lines": 23,
+    "lines": 25,
     "updated": null
   },
   {
@@ -954,6 +954,28 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 25,
+    "updated": null
+  },
+  {
+    "id": "question/lead-urb-crist",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "A third suit, Crist, challenges the April 2025 zoning that let data centers into M-1 — for lack of notice",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 26,
+    "updated": null
+  },
+  {
+    "id": "question/lead-urb-mou-land",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The withdrawn settlement reportedly covered County land Thor does not own — and the County wants its $30,000",
+    "scope": "site",
+    "links_out": 3,
+    "links_in": 0,
+    "lines": 28,
     "updated": null
   },
   {
