@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T23:01:49.203473+00:00'
+reconciled_at: '2026-12-18T22:47:18.848506+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -369,8 +369,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 240caa9145679e702ad73ccde1c3470a829d3fa1a1beb9f6a4a71cb1c4752c3b
-    size_bytes: 747082
+    sha256: fa3fd33de49057cb67efc2e7cc31748630a67dfd9900ceed4759cae27614ff8a
+    size_bytes: 746032
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -556,8 +556,8 @@ entries:
         stale: false
       sandusky:
         exists: true
-        sha256: f644a5130f73689027a1e607a913ae7d9c90f109c0de2db4669cea5b9526adde
-        size_bytes: 16406
+        sha256: 4055a62ccae5657ab682aff981351ff666aef6f846a4ebd736f4fef19b3596f6
+        size_bytes: 13863
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -660,8 +660,8 @@ entries:
         stale: false
       youngstown:
         exists: true
-        sha256: dd8d3f284879df1d7b121ee732740c24455a894f1c6d2702407ff928127d2094
-        size_bytes: 30237
+        sha256: 4228d3be26f1fcc8fa323e86906e5fa73b46212d3b5575c7a5efb1c09912b87e
+        size_bytes: 31730
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -848,8 +848,8 @@ entries:
     site_scope: site:portsmouth
   data-centers-sandusky:
     exists: true
-    sha256: f644a5130f73689027a1e607a913ae7d9c90f109c0de2db4669cea5b9526adde
-    size_bytes: 16406
+    sha256: 4055a62ccae5657ab682aff981351ff666aef6f846a4ebd736f4fef19b3596f6
+    size_bytes: 13863
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -968,8 +968,8 @@ entries:
     site_scope: site:xenia
   data-centers-youngstown:
     exists: true
-    sha256: dd8d3f284879df1d7b121ee732740c24455a894f1c6d2702407ff928127d2094
-    size_bytes: 30237
+    sha256: 4228d3be26f1fcc8fa323e86906e5fa73b46212d3b5575c7a5efb1c09912b87e
+    size_bytes: 31730
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -4207,16 +4207,6 @@ entries:
     size_bytes: 7577
     lfs_materialized: true
     file_count: 1
-    missing: []
-    asof: null
-    stale: false
-    site_scope: site:sandusky
-  sandusky-record:
-    exists: true
-    sha256: b3718d6317fc84a1c1f0ee3b75b26a8b0a20d5578d7d4112b1240bd8a9fbe297
-    size_bytes: 19306
-    lfs_materialized: true
-    file_count: 3
     missing: []
     asof: null
     stale: false

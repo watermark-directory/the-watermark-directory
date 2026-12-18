@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "dd8d3f284879df1d7b121ee732740c24455a894f1c6d2702407ff928127d2094",
-      "size_bytes": 30237,
+      "sha256": "4228d3be26f1fcc8fa323e86906e5fa73b46212d3b5575c7a5efb1c09912b87e",
+      "size_bytes": 31730,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -207,7 +207,8 @@
     "tags": [
       "data-center",
       "youngstown",
-      "sweep"
+      "sweep",
+      "city-council"
     ],
     "storage": [
       {
@@ -218,8 +219,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "dd8d3f284879df1d7b121ee732740c24455a894f1c6d2702407ff928127d2094",
-      "size_bytes": 30237,
+      "sha256": "4228d3be26f1fcc8fa323e86906e5fa73b46212d3b5575c7a5efb1c09912b87e",
+      "size_bytes": 31730,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
