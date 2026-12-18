@@ -117,15 +117,19 @@ source found.** It is withdrawn to `[open]` (§3).
   (OHD000001) on about 2026-07-21 and now reviews data-center discharges case by case
   `[reference]` (ABC6). Any NOI coverage under it is therefore moot. The "NEO01 SITE STORM SEWER"
   permit carried in #1283 has no public record found `[open]`.
-- **Brownfield (VAP):** a public notice says Aligned Data Centers NEO PropCo LLC submitted a
-  Proposed Interim Remedial Action Plan for the 129-acre site to Ohio EPA's Northwest District
-  (DERR/VAP) on 2026-03-23 `[reference]` (aggregator notice, now 410; seen in search results only).
+- **Brownfield (VAP):** a public-notice listing on Notice Registry
+  (<https://www.noticeregistry.com/ohio/notice/public-hearing-sandusky-271684>) read, in search
+  results, that Aligned Data Centers NEO PropCo LLC submitted a Proposed Interim Remedial Action
+  Plan for the 129-acre site to Ohio EPA's Northwest District (DERR/VAP), with notice dates
+  2026-03-28 and 2026-04-04 `[reference]`. The page now returns HTTP 410, no copy was kept, and the
+  newspaper of record for the notice is unidentified, so **the submission and its date (2026-03-23,
+  as the snippet gave it) are `[open]`** until the notice or the Ohio EPA file is read.
 
 ## Instruments to pull (priority order)
 
 1. OPSB 26-0527-EL-BLN Letter of Notification (load, in-service date, maps) — hand download from
    PUCO DIS.
-2. Ohio EPA VAP file for 2509 Hayes Ave (the 2026-03-23 interim RAP).
+2. Ohio EPA VAP file for 2509 Hayes Ave (the reported interim RAP; submission date `[open]`).
 3. Ohio EPA air permits for the site, or a documented absence (eDocument by facility address).
 4. The executed Perkins Twp development agreement and TIF agreement (Res. 2023-184 / 2023-214).
 5. Erie County Auditor deed for the KBI parcel(s); Erie County water service agreement.
@@ -150,6 +154,8 @@ source found.** It is withdrawn to `[open]` (§3).
 - FirstEnergy, Sandusky South Substation (OPSB 26-0527-EL-BLN):
   <https://www.firstenergycorp.com/about/transmission_projects/ohio/sandusky-south-substations-and-138-kv-transmission-line-connections.html>
   `[reference]`
+- Notice Registry, VAP interim RAP notice (HTTP 410 since; search-result text only, no copy kept):
+  <https://www.noticeregistry.com/ohio/notice/public-hearing-sandusky-271684> `[reference]`
 - Power Engineering on the Wärtsilä order: <https://www.power-eng.com/?p=132064> `[reference]`
 - ABC6 on OHD000001:
   <https://abc6onyourside.com/news/local/ohio-epa-drops-plan-statewide-data-center-wastewater-permit-shifts-national-pollutant-discharge-elimination-system-environmental-protection-agency-case-by-case>
