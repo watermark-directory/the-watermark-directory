@@ -532,7 +532,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 9,
+      "sites_present": 10,
       "sites_total": 38
     },
     "citation": {
@@ -14877,7 +14877,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 11,
+      "sites_present": 12,
       "sites_total": 38
     },
     "citation": {
