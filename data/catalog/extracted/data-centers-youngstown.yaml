@@ -21,10 +21,14 @@ tags:
 - data-center
 - youngstown
 - sweep
+- city-council
 notes: >-
   2026-11-02 network sweep. Register opened for a registered tracking site; nothing here is in the
   corpus yet. Press is [reference]; [verified] only for instruments read in the sweep — see the
   register's Sources and "Instruments to pull". 2026-12-17 refresh: Valor Energy's Form 8-K closing
   on 1911 Logan Ave (Glorious Star, LLC; 23 kV / ~18 MVA) and the Trumbull BOE official Hubbard
   ban result read and [verified]; the Wharton Equity / LightHouse pursuit and the Council
-  moratorium talk stay [reference].
+  moratorium talk stay [reference]. 2026-12-18: Youngstown City Council's posted 2026 agendas and
+  minutes (36, through 2026-12-02) searched; none carries data-center legislation, a dated negative
+  [verified] as to what the City posts. The four post-announcement meetings are shelved under
+  data/documents/youngstown/council/ with a filename-map that hashes the rest.

@@ -19,7 +19,8 @@ zoning record at its electricity service address, 1775 Logan Avenue (§2a,
 (`data/documents/recorder/youngstown/`); and the target LLC's Ohio Secretary of State filings (§2b,
 `data/documents/sos/youngstown/`). Those are corporate disclosures, a state business register and
 county land records, not a local approval. **No City instrument (ordinance, rezoning, permit, CRA/PILOT, moratorium) has been
-found.** Youngstown still carries no pinned facility.
+found**; Council's posted 2026 agendas and minutes, through 2026-12-02, carry no data-center
+legislation (§4). Youngstown still carries no pinned facility.
 
 ## Disambiguation guardrail — run first, always
 
@@ -292,10 +293,25 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
 - A community town hall on data centers was **scheduled** for 2026-12-03 at the McGuffey Centre
   `[reference]` (WKBN, a pre-event announcement). That it took place, and what was said, is `[open]`:
   no post-event report was located.
-- Public comment urging a pause at Council's 2026-12-02 meeting surfaced only in a search summary of
-  a page that could not be read `[open]`. The meeting minutes or video are the instrument to pull.
-- **No moratorium ordinance has been introduced or passed** that we found `[open]`. This is not a
-  verified negative; the City's legislative portal was not searched directly.
+- **Council's own record has no data-center legislation through 2026-12-02** `[verified]`, as a
+  dated negative scoped to what the City posts. On 2026-12-18 all 36 agendas and minutes the City
+  Clerk posts for 2026 (<https://youngstownohio.gov/city_council/2026>; 18 meetings, 2026-01-07 to
+  2026-12-02) were searched for "data center", "moratorium", Valor, Glorious
+  Star, Logan Avenue, zoning and computing (text layer; the two scanned 2026-05-20 files by OCR). None
+  carries a data-center ordinance, moratorium, rezoning or resolution. The four post-announcement
+  meetings are shelved in `data/documents/youngstown/council/`; the rest are hashed in its
+  filename-map. This does not cover the 2026-12-16 meeting or the 2026-12-22 special meeting, which
+  had nothing posted.
+- **2026-10-21:** four requests to speak `[verified]`; the minutes do not record content. A
+  WYTV/WKBN story that a pastor asked Council to consider a moratorium surfaced only in a search
+  summary (both pages refused automated readers on 2026-12-18), so which meeting it was is `[open]`.
+- **2026-11-17:** a special session (12:15 pm) took up no data-center item `[verified]`. The 2026
+  calendar lists a regular meeting on 2026-11-18, for which nothing is posted; whether it was held
+  is `[open]`.
+- **2026-12-02:** the minutes record five requests to speak, read and filed, but not what was said.
+  Council then went into executive session on "pending litigation" (6-1, Turner voting no), which the
+  minutes do not name `[verified]`. That the speakers urged a pause rests only on a search summary
+  of a page that could not be read `[open]`; the meeting video is the instrument for it.
 
 ## 5 — Context: Hubbard, Trumbull County ("Project Milo")
 
@@ -326,8 +342,9 @@ filename-map only, with no extract. Each is `[verified]` as to what it says. Dat
    to Ohio EPA's Northeast District and BUSTR) (§2a); and any Mahoning County building or City
    zoning
    permit, by records request. A permit is what would pin a `SiteFacility`; the SEC filings do not.
-2. **Youngstown City Council legislation search** for "data center" and "moratorium", plus the
-   2026-12-02 meeting minutes or video. This is the positive control the sweep lacked.
+2. **Youngstown City Council after 2026-12-02:** the 2026-12-16 and 2026-12-22 agendas and minutes
+   once posted, any 2026-11-18 record, and the 2026-12-02 meeting video for what the five speakers
+   said. The posted 2026 record (§4) carries no data-center legislation.
 3. **The WFMJ emails**, by R.C. 149.43 request to the City, if the station does not publish them.
 4. **Ohio Edison's record of the 1775 Logan Ave service** (the interconnection and its capacity),
    which Valor's filings describe but no utility record yet confirms.
