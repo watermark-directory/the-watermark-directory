@@ -289,25 +289,81 @@ companion_case:
   status: open                               # the filing is still not in corpus; see `reported` below
   case_no: null                              # [open] — not in corpus; "2026 CV 112" is REPORTED, see below
   follow_up: "watermark-directory/the-watermark-directory#1360"
-  reported:                                  # added 2026-12-18 — none of this is a court record in corpus
+  reported:                                  # added 2026-12-18 — press accounts, now largely superseded by `docket`
     as_of: "2026-12-18"
-    case_no: "2026 CV 112"                   # [reference] — Peak of Ohio 2026-12-10, quoting the City's statement
-    judge: "Nick A. Selvaggio"               # [reference] — Peak of Ohio 2026-12-09; also named in the City's 2026-12-01 minutes
-    record_supplemented: "2026-11-30"        # [verified] as the City's account — law director, approved 2026-12-01 minutes ("yesterday")
-    decision: "2026-12-09"                   # [reference] — Peak of Ohio / WDTN
-    disposition: "BZA affirmed — the City's 'incomplete' determination upheld"   # [reference]
-    final_appealable_order: true             # [reference] — as reported; the entry is unread
-    appeal: null                             # [open] — watch the Second District; App.R. 4(A) is 30 days from entry
-    note: >
-      A MERITS decision on the R.C. 2506 appeal, distinct from the 2026-07-20 record-completeness
-      order. It does not decide Thor's vested-rights argument or the federal counts. Promote
-      `case_no` and flip `status` only when the Clerk of Courts record is read (#1360). See
-      data/extracted/urbana/data-centers.md, "Update 2026-12-18".
-  known_from_complaint: >
-    Doc #1 ¶¶71–72: Thor appealed the application denial to BOTH the Champaign County Court of
-    Common Pleas AND the BZA (¶71), because the City's actions made it unclear who had denied the
-    application; Thor hand-delivered the BZA appeal on 2026-03-20 (¶72). The Common Pleas filing
-    itself, and its case number, are [open] ingest targets.
+    case_no: "2026 CV 112"                   # [reference] — Peak of Ohio 2026-12-10; the clerk's form is "2026 CV 00112" (see docket)
+    decision: "2026-12-09"                   # [reference] — Peak of Ohio / WDTN; confirmed by the docket below
+    disposition: "BZA affirmed — the City's 'incomplete' determination upheld"   # [reference] for the reasoning (47 pp., unread)
+  docket:
+    # The Champaign County Clerk of Courts' own docket, READ (not captured) from its public CourtView
+    # portal on 2026-12-18 (eservices.champaignclerk.com → Case Search → "2026 CV 00112"). An official
+    # public record, so the facts below are what the court's register says; but no byte of it is in
+    # corpus, and the portal went 502 while the 12/09 entry image was being requested, so the
+    # DECISION ITSELF IS STILL UNREAD. Precedent: the 2026-11-03 BOE report is held the same way in
+    # data-centers.md ("read, not captured").
+    read: "2026-12-18"
+    source: "https://eservices.champaignclerk.com/eservices/ (public case search; session-bound URLs, no stable permalink)"
+    case_no: "2026 CV 00112"                 # exact clerk form — the portal requires the zero padding
+    caption: "THOR EQUITIES LLC vs. CITY OF URBANA, OHIO"
+    case_type: "CIVIL — ADMINISTRATIVE APPEAL"
+    filed: "2026-05-06"                      # complaint filed 03:20 PM
+    judge: "Selvaggio, Nick A."
+    status: "Closed"
+    disposition_date: "2026-12-09"
+    appellants:                              # all represented by Vorys (Miller, Ingram, Alexander, Voight, Belmarez; Anderson filed the complaint and later substituted out, 2026-09-03)
+      - "Thor Equities LLC (25 West 39th Street, New York)"
+      - "Urbana Owner I LLC (3040 Riverside Drive, Suite 122, Columbus)"
+      - "Highland55 Investments LLC (3040 Riverside Drive, Suite 122, Columbus)"
+    appellees:
+      - "City of Urbana, Ohio — counsel Matthew T. Watson (Bricker Graydon LLP, Dayton)"
+      - "Building and Zoning Appeals Board, City of Urbana — counsel Brodi J. Conover, Carly M. Sherman (Lebanon, OH)"
+    intervenors:                             # docketed as THIRD PARTY DEFENDANT / role APPELLEE; counsel Suder, Bamberger, Burleigh (1502 Vine St, Cincinnati)
+      - "Crist, Andrew"
+      - "Crist, Megan"
+      - "Flanly, Connie"
+      - "Patton Property LLC"
+      - "Woodburn, Summer"
+      - "Woodburn, Robert"
+      - "Woodburn Farms Inc."
+    entries:                                 # the substantive entries; clerical cost/copy lines omitted
+      - {date: "2026-05-06", text: "Complaint filed; praecipe for transcript"}
+      - {date: "2026-05-12", text: "City and BZA served by certified mail"}
+      - {date: "2026-06-15", text: "Notice of filing of transcript + seven notices of attachments (BZA counsel)"}
+      - {date: "2026-06-22", text: "JE setting deadline for filing hearing transcript"}
+      - {date: "2026-06-24", text: "Notice of filing R.C. 2506.02 transcript"}
+      - {date: "2026-06-29", text: "Notice of filing w/ USB attached; JE — notice of filing of administrative record"}
+      - {date: "2026-06-30", text: "Appellants' motion to supplement the record and modify the briefing schedule"}
+      - {date: "2026-07-08", text: "JE setting hearing on that motion; JE suspending briefing schedule pending it"}
+      - {date: "2026-07-20", text: "JE GRANTING appellants' motion to supplement the record and modify the briefing schedule"}
+      - {date: "2026-07-31", text: "Appellants' notice of filing the complete transcript; notice of BZA meeting; Appellants' Exhibits 1, 2, 3(1)-(3), 4; notice of appellees' exhibits"}
+      - {date: "2026-08-12", text: "Motion to intervene (Burleigh)"}
+      - {date: "2026-08-26", text: "Appellants' memorandum in opposition to intervention"}
+      - {date: "2026-09-02", text: "MERIT BRIEF OF APPELLANTS (oral argument requested); reply in support of intervention"}
+      - {date: "2026-09-03", text: "JE GRANTING motion to intervene; notice of substitution of counsel"}
+      - {date: "2026-10-01", text: "JOINT motion to stay briefing schedule — and JE DENYING it the same day"}
+      - {date: "2026-10-02", text: "Appellees' merit brief; motion for leave + BRIEF OF AMICUS CURIAE OF THE CHAMPAIGN COUNTY PROSECUTING ATTORNEY; intervenors' merit brief"}
+      - {date: "2026-10-19", text: "Reply of appellants"}
+      - {date: "2026-10-22", text: "Appellees' notice of supplemental authority"}
+      - {date: "2026-11-04", text: "Appellants' motion for leave to respond to the supplemental authority"}
+      - {date: "2026-11-05", text: "JE DENYING appellants' motion for leave AND DENYING ORAL ARGUMENT"}
+      - {date: "2026-11-16", text: "JE ORDERING EVIDENTIARY HEARING pursuant to R.C. 2506.03(B)"}
+      - {date: "2026-11-17", text: "JE clarifying the contents of the administrative record filed by the City on 2026-06-15"}
+      - {date: "2026-11-30", text: "City's notice in response; JE to correct deficiencies in the transcript filed by Thor on 2026-07-31, and ORDER prohibiting references to 'incomplete transcript' and 'complete transcript'"}
+      - {date: "2026-12-09", text: "JE OF R.C. 2506.03(B) EVIDENTIARY HEARING AND JE AFFIRMING THE DECISION OF THE BUILDING AND ZONING APPEALS BOARD; NOTICE OF FINAL APPEALABLE ORDER ISSUED"}
+      - {date: "2026-12-11", text: "Steno fees (last entry)"}
+    no_appeal_as_of: "2026-12-11"            # no notice of appeal on the docket through its last entry; App.R. 4(A) runs 30 days from 2026-12-09 → 2027-01-08
+    reconciles: >
+      CONFIRMED from the court's own register: the number, the judge, the 12-09 affirmance and the
+      final-appealable-order notice that the press reported; the joint stay motion denied (a
+      resident's account in the 10-06 minutes); the record-supplementing evidentiary hearing (the
+      law director's account in the 12-01 minutes — the docket orders it 11-16 and the JE of it is
+      dated 12-09). CORRECTS: the companion case was FILED 2026-05-06 — Thor's BZA appeal was
+      hand-delivered 2026-03-20 (Doc #1 ¶72), the court appeal came seven weeks later. ADDS: the
+      seven named intervenors (including Megan and Andrew Crist — so the Crists are parties HERE;
+      whether they are also the plaintiffs in the separate "Crist" zoning-notice suit stays
+      [inference]); the County Prosecuting Attorney's AMICUS brief of 2026-10-02 (very likely the
+      "letter from the prosecutor's office" a resident cited on 10-20 — [inference]); oral argument
+      denied 11-05. STILL UNREAD: the 12-09 decision (47 pp. reported), every brief, the amicus.
 
 # ---------------------------------------------------------------------------------------------
 open_targets:

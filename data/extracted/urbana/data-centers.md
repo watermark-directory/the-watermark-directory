@@ -403,6 +403,19 @@ is deleted.
   WDTN) `[reference]`.
 - ⚠️ **This is a merits ruling. July's was not.** The 2026-07-20 order (§2) was a record-completeness
   order. This one decides the R.C. 2506 appeal. Do not merge the two.
+- **The clerk's docket was read on 2026-12-18.** It was read from the Clerk of Courts' public
+  CourtView portal and not captured, so the court's register is now the source rather than the press.
+  It confirms **2026 CV 00112**, Judge Selvaggio, the JE affirming the BZA and the notice of final
+  appealable order, both dated **2026-12-09**, and the status **Closed**. **No notice of appeal**
+  appears through the last entry (12-11). It corrects the filing date to **2026-05-06**. The 2026-03-20
+  hand delivery was the BZA appeal, not this one. It adds what the press did not report: seven
+  intervenors (the Crists, the Woodburns and Woodburn Farms Inc., Connie Flanly, and Patton Property
+  LLC), joined 09-03; a joint City/Thor motion to stay, denied the day it was filed (10-01); an
+  **amicus brief by the Champaign County Prosecuting Attorney** (10-02); oral argument denied (11-05);
+  and the R.C. 2506.03(B) evidentiary hearing, ordered on 11-16. The full register is in
+  `litigation-thor-v-urbana.yaml` → `companion_case.docket`. **The decision itself is still unread.**
+  The portal returned HTTP 502 while serving the entry image, so the reported 47-page reasoning stays
+  `[reference]`.
 
 ### Federal case 3:26-cv-00196 — pending, no settlement
 
@@ -467,8 +480,9 @@ is deleted.
 
 ### Instruments to pull (added 2026-12-18)
 
-1. **2026 CV 112** — Judge Selvaggio's 2026-12-09 decision and entry, from the Champaign County
-   Clerk of Courts. Watch for a notice of appeal to the Second District (#1360).
+1. **2026 CV 00112** — the 2026-12-09 decision and entry (the docket is read; the image is not
+   captured), the merit briefs and the County Prosecuting Attorney's amicus. Watch for a notice of
+   appeal to the Second District by about 2027-01-08 (#1360).
 2. **Res. 2740-26 and the MOU with Exhibits A–C** — R.C. 149.43 to the Clerk of Council. The offer
    was withdrawn, but it remains a record.
 3. ***Crist v. City of Urbana*** — court, number, complaint and the injunction ruling.
