@@ -262,6 +262,21 @@ class R2Store:
             etag=resp.headers.get("etag", "").strip('"'),
         )
 
+    def download(self, key: str, sink: Callable[[bytes], None]) -> bool:
+        """Stream the object at *key* into *sink*, chunk by chunk; ``False`` if it is absent.
+
+        Streamed rather than returned whole: the largest corpus object is 137 MB, and the vault
+        pull (`watermark.documents.store`) hashes while it writes so it never holds a copy.
+        """
+        headers = self._auth_headers("GET", key, _EMPTY_SHA256, {})
+        with self._client.stream("GET", self._url(key), headers=headers) as resp:
+            if resp.status_code == 404:
+                return False
+            resp.raise_for_status()
+            for chunk in resp.iter_bytes(1 << 20):
+                sink(chunk)
+        return True
+
     def put(self, key: str, body: bytes, *, content_type: str, metadata: dict[str, str]) -> None:
         extra = {"content-type": content_type}
         # S3 user metadata: x-amz-meta-* headers; underscores → hyphens for proxy safety.

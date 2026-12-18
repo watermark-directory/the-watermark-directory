@@ -153,7 +153,12 @@ questions where the binary saw 2, and nothing could detect the gap.
   addresses. The load-bearing equivalence is that **a Git-LFS oid IS the sha256 of the content**,
   so `data/*/*/vault.yaml` (`watermark documents manifest`) is derivable without materializing
   3.5 GiB — which is what lets the record be written and checked on an `lfs: false` checkout.
-  `watermark documents hydrate` restores bytes into the working tree.
+  `watermark documents pull` fills the local cache from the store and `watermark documents hydrate`
+  restores bytes into the working tree. `pull` reads `vault.yaml`, not yidam's catalog:
+  `yidam vault pull` is a silent no-op until `watermark corpus-mirror` has projected `.yidam/catalog/`
+  (#2267). ⚠️ **A committed record does not prove the bytes were pushed.** #2267 found 14 recorded
+  addresses the store lacked. After recording a new document, run
+  `watermark documents manifest --check --remote`, which HEADs every address (not gated in CI).
   ⚠️ **BOSC declines `yidam vault materialize`, and this is the one upstream capability it
   refuses.** That command writes `.yidam/vault/<entry-slug>/<slug>-<hash8>.<ext-from-media_type>`,
   which is right for its question — give a person a real file to open — and wrong here, where the

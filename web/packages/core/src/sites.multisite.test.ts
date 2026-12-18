@@ -24,10 +24,10 @@ const WITH_DEFIANCE: NetworkSite[] = SITES.map((s) =>
 );
 
 describe("multi-site chrome parity (#746)", () => {
-  const real = selectablePathsFrom(SITES); // Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green
+  const real = selectablePathsFrom(SITES); // Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta
   const withDef = selectablePathsFrom(WITH_DEFIANCE); // ...+ Defiance
 
-  it("today's build has exactly eight selectable sites (Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green)", () => {
+  it("today's build has exactly nine selectable sites (Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta)", () => {
     expect(real.map((p) => p.props.slug).sort()).toEqual([
       "bowling-green", // promoted #1433
       "findlay", // promoted #1265
@@ -37,6 +37,7 @@ describe("multi-site chrome parity (#746)", () => {
       "troy-piqua",
       "urbana",
       "van-wert", // promoted #1267
+      "wapakoneta", // promoted #2184
     ]);
   });
 
@@ -51,6 +52,7 @@ describe("multi-site chrome parity (#746)", () => {
       "troy-piqua",
       "urbana",
       "van-wert",
+      "wapakoneta",
     ]);
     const def = withDef.find((p) => p.props.slug === "defiance");
     expect(def?.params.site).toBe(siteBase("defiance").replace("/network/", ""));

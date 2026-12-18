@@ -474,14 +474,28 @@ The dev loop (#2146). Restores vaulted bytes into the working tree under their *
 names, reading the manifests for what belongs where:
 
 ```sh
-yidam vault pull                                   # fill the local cache from the store
+watermark documents pull                            # fill the local cache from the store
 watermark documents hydrate                         # link every recorded artifact into place
 watermark documents hydrate --collection documents/aedg
 watermark documents hydrate --check                 # report; write nothing
 watermark documents hydrate --paths-from list.txt   # the selective set (one data/-relative path per line)
 ```
 
-Credentials for the pull are the vault's, and the existing R2 token works unchanged:
+`watermark documents pull` (#2267) reads the R2 token as `WATERMARK_DOCUMENTS_OBJECT_STORE_*`
+and the store's location from `.yidam/config.toml`, and accepts the same `--collection` /
+`--paths-from` / `--check` narrowing as `hydrate`. Every object it fetches is hashed while it
+streams and placed in the cache only if it matches its address, so a wrong store object is
+reported `corrupt` and never becomes reachable.
+
+### ⚠️ `yidam vault pull` is a no-op on a fresh checkout
+
+yidam learns what the corpus names from `.yidam/catalog/`, which `watermark corpus-mirror`
+**projects** and git ignores. On a checkout that never ran the projection, the directory does not
+exist, so `yidam vault list` reports *routed 0 artifacts*, `pull` answers *Nothing to pull*, and
+`status --remote` answers *The corpus names no artifacts*. All three are true of an empty catalog,
+and all three read as success. That is why BOSC has its own pull: it reads the committed
+`vault.yaml`, which cannot be missing. `yidam vault pull` still works after `watermark corpus-mirror`
+if you prefer it. Its credentials come from the same token under yidam's names:
 
 ```sh
 export YIDAM_VAULT_DEFAULT_ACCESS_KEY_ID="$WATERMARK_DOCUMENTS_OBJECT_STORE_ACCESS_KEY_ID"
@@ -495,7 +509,7 @@ Six outcomes, and the interesting ones are not the successes:
 | `linked` / `copied` | placed from the cache — **hardlinked**, so 3.6 GB is on the disk once, not twice; copied only across devices |
 | `present` | already correct in place; untouched |
 | `pointer` | an unresolved Git-LFS stub — see the warning below |
-| `absent-from-cache` | not on **this machine**; `yidam vault pull` fetches it. Not an error about the record |
+| `absent-from-cache` | not on **this machine**; `watermark documents pull` fetches it. Not an error about the record |
 | `conflict` | something disagrees with the record. **Nothing is written**, and the command exits non-zero |
 
 **`conflict` never overwrites.** Hydration must not be able to become the thing that altered a
@@ -544,6 +558,37 @@ The cache location is read through `watermark.config.get_settings()` and honours
 `YIDAM_VAULT_CACHE` / `XDG_CACHE_HOME` rather than a `WATERMARK_`-prefixed peer, so a machine that
 configured it for the binary does not configure it twice — a second value would be a second answer
 to *where are the bytes*.
+
+## Does the store hold what the record names? `manifest --check --remote`
+
+The record and the store are written by two separate acts: `watermark documents manifest` commits the
+address, and `yidam vault push` sends the bytes. Nothing tied the two together, and #2267 found
+**14** recorded addresses the store did not hold. Nine were found by a passage rebuild that could
+not open them, and five more by the first full check of the store. A record naming bytes no store
+holds is the state the vault exists to rule out: chain of custody rested on one contributor's
+disk, and a `watermark passages` rebuild on any other machine silently dropped 48 passages.
+
+```sh
+watermark documents manifest --check --remote
+```
+
+This sends one HEAD per **distinct** address the record routes to the store (3,456 at the time of
+writing, about 35 s), and reports three things:
+
+| finding | meaning |
+|---|---|
+| `absent-from-store` | recorded, and the store does not hold it. Every rel naming the address is listed |
+| `size-mismatch` | the store's object under that key is the wrong length, so it cannot be the recorded bytes |
+| `store-error` | the question could not be answered. Reported as a finding, never as a pass |
+
+`redistributable: false` artifacts are counted as `local-only` and never asked about, because
+`corpus_catalog` routes them to `vault: none` on purpose.
+
+**Run it after pushing a newly recorded document and before merging the PR.** The fix for a
+finding is a push by whoever holds the bytes, never an edit to the record: verify the sha256, then
+run `yidam vault put <file>` and `yidam vault push --artifact <sha256>`. Push by `--artifact`, since
+a bare `push` HEADs every cached artifact (see above). CI does not run this check, because it would
+need R2 credentials in Actions, the same open decision as hydrating there.
 
 ## One capability this repository declines
 
