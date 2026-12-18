@@ -1,0 +1,28 @@
+meta:
+  collection: youngstown/tx-comptroller
+  note: 'Texas Comptroller of Public Accounts records for entities in the Valor Energy / Glorious Star,
+    LLC acquisition (#1292). The Comptroller''s franchise-tax account status page reports a taxable
+    entity''s standing, its Texas SOS registration, its registered agent and the officers or managers
+    named in its most recent Public Information Report (PIR). The page is a live view, so each capture is
+    dated by the "This record as of" line on its face, not by the download. Captured by the requester in a
+    browser (print to PDF) and supplied as downloaded; the as-received filename is kept. A PIR lists
+    what the entity reported: it establishes what was filed, not who holds equity. Added for #1292.'
+  route: comptroller.texas.gov taxable entity search (franchise tax account status), a browser session by the requester
+documents:
+- filename: FRANCHISE TAX ACCOUNT STATUS.pdf
+  canonical: glorious-sky-llc-tx-franchise-tax-status-2026-12-18.pdf
+  title: Franchise Tax Account Status — GLORIOUS SKY, LLC
+  entity: GLORIOUS SKY, LLC (Texas taxpayer no. 32081578588; Texas SOS file no. 0804283341)
+  record_as_of: '2026-12-18T08:44:36'
+  date_basis: the page's own line "This record as of December 18, 2026 at 08:44:36" (Texas local time is not stated)
+  sha256: 6042c95000f4c23fe5a5039f05f6a46f07f66ce7d8871e332a1110cc972f909d
+  bytes: 37307
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-18T13:48:12Z'
+  content_verified: text-layer
+  note: 'Right to transact business in Texas ACTIVE; state of formation TX; SOS registration ACTIVE,
+    effective 10/22/2021; registered agent Mosaic Paradigm Law Group PC, Houston. Mailing address 1911
+    LOGAN AVE, YOUNGSTOWN, OH 44505. The Public Information Report for 2023 lists KE GAO as PRESIDENT and
+    as DIRECTOR, at a Houston address, "Source: SOS". Captured by the browser''s print to PDF, so the
+    bytes are the requester''s rendering of the page, not a file the Comptroller served.'
