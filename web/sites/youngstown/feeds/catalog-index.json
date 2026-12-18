@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "31f0e6cefe4831b99312aba7cad7cfe21aaf716d8773c501b619f835f6308148",
+  "catalog_version": "58c91a026a4ba3d1482511c8e597741b8feeda55b1639df777c9ac5d04deea8d",
   "contract_version": "2.10.0",
   "atoms": [
     {
@@ -1100,6 +1100,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:youngstown:youngstown-recorder-deeds",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "youngstown-recorder-deeds",
+      "title": "Youngstown — Mahoning County Recorder deeds for the 1775 Logan Ave parcels",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:youngstown:youngstown-valor-logan",
       "kind": "dataset",
       "site": "youngstown",
@@ -1188,11 +1196,27 @@
       "feed": "entities"
     },
     {
+      "handle": "entity:youngstown:MIDDLEFIELD INDUSTRIAL COMPLEX",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "MIDDLEFIELD INDUSTRIAL COMPLEX",
+      "title": "Middlefield Industrial Complex, Inc.",
+      "feed": "entities"
+    },
+    {
       "handle": "entity:youngstown:MPLX TERMINALS LLC YOUNGSTOWN OH TERMINAL",
       "kind": "entity",
       "site": "youngstown",
       "local_id": "MPLX TERMINALS LLC YOUNGSTOWN OH TERMINAL",
       "title": "MPLX TERMINALS LLC - YOUNGSTOWN OH TERMINAL",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:PARKER HANNIFIN",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "PARKER HANNIFIN",
+      "title": "Parker-Hannifin Corporation",
       "feed": "entities"
     },
     {
@@ -1210,6 +1234,38 @@
       "local_id": "ROBIN JONES",
       "title": "ROBIN JONES",
       "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:STAR MANUFACTURING",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "STAR MANUFACTURING",
+      "title": "Star Manufacturing, LLC",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:youngstown:STEEL FORMING",
+      "kind": "entity",
+      "site": "youngstown",
+      "local_id": "STEEL FORMING",
+      "title": "Steel Forming, Inc.",
+      "feed": "entities"
+    },
+    {
+      "handle": "record:youngstown:recorder/youngstown/201300029057.deed.yaml",
+      "kind": "record",
+      "site": "youngstown",
+      "local_id": "recorder/youngstown/201300029057.deed.yaml",
+      "title": "Limited Warranty Deed",
+      "feed": "records"
+    },
+    {
+      "handle": "record:youngstown:recorder/youngstown/201600026642.deed.yaml",
+      "kind": "record",
+      "site": "youngstown",
+      "local_id": "recorder/youngstown/201600026642.deed.yaml",
+      "title": "Limited Warranty Deed",
+      "feed": "records"
     },
     {
       "handle": "record:youngstown:sos/youngstown/202212300322.sos.yaml",
@@ -1250,6 +1306,22 @@
       "local_id": "sos/youngstown/202529704946.sos.yaml",
       "title": "Glorious Star, LLC",
       "feed": "records"
+    },
+    {
+      "handle": "timeline:youngstown:201300029057",
+      "kind": "timeline",
+      "site": "youngstown",
+      "local_id": "201300029057",
+      "title": "Limited Warranty Deed 201300029057: Parker-Hannifin Corporation → Middlefield Industrial Complex, Inc.",
+      "feed": "timeline"
+    },
+    {
+      "handle": "timeline:youngstown:201600026642",
+      "kind": "timeline",
+      "site": "youngstown",
+      "local_id": "201600026642",
+      "title": "Limited Warranty Deed 201600026642: Steel Forming, Inc. → Star Manufacturing, LLC",
+      "feed": "timeline"
     }
   ]
 }

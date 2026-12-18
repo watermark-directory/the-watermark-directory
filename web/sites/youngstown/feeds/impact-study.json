@@ -43,13 +43,24 @@
     "model": {
       "id": "assembly",
       "facilityKey": null,
-      "status": "partial",
-      "statusReasons": [
-        "the record carries no conveyance instrument — the land history has not been produced for this site"
+      "status": "data",
+      "statusReasons": [],
+      "stats": [
+        {
+          "label": "Conveyance instruments",
+          "value": "2",
+          "unit": null,
+          "evidence": "verified",
+          "basis": "grounded",
+          "sub": "recorded deeds and assembly instruments on this site's record",
+          "source": null,
+          "warn": null
+        }
       ],
-      "stats": [],
       "gaps": [],
-      "caveats": []
+      "caveats": [
+        "A conveyance chain on the record is what was produced, not what exists — an assembly can run through options, nominees, and unrecorded agreements that no recorder's index will show."
+      ]
     }
   },
   {

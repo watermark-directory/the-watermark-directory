@@ -77,6 +77,28 @@
     "updated": "2026-12-18"
   },
   {
+    "id": "artifact/middlefield-industrial-complex",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Middlefield Industrial Complex, Inc.",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "artifact/parker-hannifin",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Parker-Hannifin Corporation",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": null
+  },
+  {
     "id": "artifact/registered-agents",
     "node_class": "artifact",
     "kind": "entity",
@@ -105,8 +127,30 @@
     "label": "Youngstown",
     "scope": "site",
     "links_out": 3,
-    "links_in": 19,
+    "links_in": 25,
     "lines": 14,
+    "updated": null
+  },
+  {
+    "id": "artifact/star-manufacturing",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Star Manufacturing, LLC",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "artifact/steel-forming",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Steel Forming, Inc.",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
     "updated": null
   },
   {
@@ -968,6 +1012,28 @@
     "updated": null
   },
   {
+    "id": "record/recorder-youngstown-201300029057-deed",
+    "node_class": "record",
+    "kind": "record",
+    "label": "201300029057 · deed",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "record/recorder-youngstown-201600026642-deed",
+    "node_class": "record",
+    "kind": "record",
+    "label": "201600026642 · deed",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": null
+  },
+  {
     "id": "record/sos-youngstown-202212300322-sos",
     "node_class": "record",
     "kind": "record",
@@ -1131,5 +1197,27 @@
     "links_in": 0,
     "lines": 17,
     "updated": "2026-12-18"
+  },
+  {
+    "id": "relation/parker-hannifin-conveyed-to-middlefield-industrial-complex",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "PARKER HANNIFIN conveyed_to MIDDLEFIELD INDUSTRIAL COMPLEX",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "relation/steel-forming-conveyed-to-star-manufacturing",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "STEEL FORMING conveyed_to STAR MANUFACTURING",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
   }
 ]

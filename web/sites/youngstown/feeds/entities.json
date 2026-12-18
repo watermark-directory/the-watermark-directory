@@ -169,6 +169,52 @@
     "federal_obligations": null
   },
   {
+    "key": "MIDDLEFIELD INDUSTRIAL COMPLEX",
+    "display": "Middlefield Industrial Complex, Inc.",
+    "kind": "corporate",
+    "classification": "corporate_domestic",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Middlefield Industrial Complex, Inc."
+    ],
+    "signals": [],
+    "roles": {
+      "grantee": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "recorder/youngstown/201300029057.deed.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "PARKER HANNIFIN",
+    "display": "Parker-Hannifin Corporation",
+    "kind": "corporate",
+    "classification": "corporate_domestic",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Parker-Hannifin Corporation"
+    ],
+    "signals": [],
+    "roles": {
+      "grantor": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "recorder/youngstown/201300029057.deed.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "REGISTERED AGENTS",
     "display": "REGISTERED AGENTS INC",
     "kind": "corporate",
@@ -188,6 +234,52 @@
     ],
     "sources": [
       "sos/youngstown/202526701982.sos.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "STAR MANUFACTURING",
+    "display": "Star Manufacturing, LLC",
+    "kind": "corporate",
+    "classification": "corporate_domestic",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Star Manufacturing, LLC"
+    ],
+    "signals": [],
+    "roles": {
+      "grantee": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "recorder/youngstown/201600026642.deed.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "STEEL FORMING",
+    "display": "Steel Forming, Inc.",
+    "kind": "corporate",
+    "classification": "corporate_domestic",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Steel Forming, Inc."
+    ],
+    "signals": [],
+    "roles": {
+      "grantor": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "recorder/youngstown/201600026642.deed.yaml"
     ],
     "lei": null,
     "uei": null,

@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "date": "2013-10-04",
+    "category": "deed_recorded",
+    "title": "Limited Warranty Deed 201300029057: Parker-Hannifin Corporation → Middlefield Industrial Complex, Inc.",
+    "ref": "201300029057",
+    "parties": [
+      "Parker-Hannifin Corporation",
+      "Middlefield Industrial Complex, Inc."
+    ],
+    "detail": "0 parcel(s)",
+    "source": "recorder/youngstown/201300029057.deed.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/201300029057.deed.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2016-12-02",
+    "category": "deed_recorded",
+    "title": "Limited Warranty Deed 201600026642: Steel Forming, Inc. → Star Manufacturing, LLC",
+    "ref": "201600026642",
+    "parties": [
+      "Steel Forming, Inc.",
+      "Star Manufacturing, LLC"
+    ],
+    "detail": "0 parcel(s); consideration 10",
+    "source": "recorder/youngstown/201600026642.deed.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "recorder/youngstown/201600026642.deed.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  }
+]
