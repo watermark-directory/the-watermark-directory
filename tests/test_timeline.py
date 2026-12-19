@@ -17,6 +17,7 @@ from watermark.models import (
     InspectionExtraction,
     NpdesExtraction,
     NpdesPermit,
+    NpdesTranscription,
     OrderExtraction,
     OrderManualRead,
     ProgressReportExtraction,
@@ -455,6 +456,77 @@ def test_every_committed_lima_compliance_event_carries_its_envelopes_locator() -
         assert list(e.source_pages) == raw["pages_read"], e.source
     # The pageless case is real, not hypothetical: at least one committed order declares none.
     assert any(not e.source_pages for e in events if e.category == "enforcement_order")
+
+
+def test_a_deed_and_a_permit_event_name_the_document_and_pages_read() -> None:
+    """The envelope's locator rides every genre's row, and both dates off one permit share it."""
+    rel_d, deed = _deed("recorder/1.deed.yaml", no="1", date="2025-08-13", grantor="A", grantee="B")
+    deed.source_path = "data/documents/recorder/1.pdf"
+    deed.pages_read = [0, 1, 2]
+    rel_p, permit = _permit("oepa/p.npdes.yaml", no="2PX", pn="2025-01-02", end="2025-02-03")
+    permit.source_path = "data/documents/oepa/p.pdf"
+    permit.pages_read = [4]
+    events = build_timeline(
+        Corpus(deeds=[(rel_d, deed)], permits=[(rel_p, permit)]), include_curated=False
+    )
+    by_cat = {e.category: e for e in events}
+    assert by_cat["deed_recorded"].source_doc == "data/documents/recorder/1.pdf"
+    assert by_cat["deed_recorded"].source_pages == (0, 1, 2)
+    for cat in ("npdes_public_notice", "npdes_comment_deadline"):
+        assert by_cat[cat].source_doc == "data/documents/oepa/p.pdf"
+        assert by_cat[cat].source_pages == (4,)
+
+
+def test_a_transcribed_permit_names_its_instrument_and_never_a_page() -> None:
+    """A hand transcription was never rendered: its envelope declares no pages, so none appear.
+
+    And when it names its instrument only under `sources`, the event carries no document either
+    — picking one of several sources as "the" document is a choice the artifact did not make.
+    """
+    permit = NpdesPermit(permit_no="2GX", facility_name="W", public_notice_date="2025-03-04")
+    named = NpdesTranscription(
+        source_path="data/documents/oepa/t.pdf",
+        sources=[{"path": "data/documents/oepa/t.pdf"}],
+        permit=permit,
+    )
+    unnamed = NpdesTranscription(
+        sources=[{"path": "data/documents/oepa/u.pdf"}],
+        permit=permit.model_copy(update={"permit_no": "2GY"}),
+    )
+    events = build_timeline(
+        Corpus(permits=[("oepa/t.npdes.yaml", named), ("oepa/u.npdes.yaml", unnamed)]),
+        include_curated=False,
+    )
+    by_ref = {e.ref: e for e in events}
+    assert (by_ref["2GX"].source_doc, by_ref["2GX"].source_pages) == (
+        "data/documents/oepa/t.pdf",
+        (),
+    )
+    assert (by_ref["2GY"].source_doc, by_ref["2GY"].source_pages) == ("", ())
+
+
+def test_every_committed_lima_deed_permit_action_and_plan_event_carries_its_locator() -> None:
+    """Against the real corpus, read back from the committed YAML (as for the compliance genres).
+
+    A hand-transcribed permit declares no `pages_read`, so an absent key must come through as no
+    pages rather than be defaulted into one.
+    """
+    settings = Settings(data_dir=REPO_ROOT / "data", site="lima")
+    cats = {
+        "deed_recorded",
+        "npdes_public_notice",
+        "npdes_comment_deadline",
+        "epa_permit_action",
+        "site_plan",
+    }
+    events = [e for e in build_timeline(settings=settings) if e.category in cats]
+    assert {e.category for e in events} == cats
+    for e in events:
+        raw = safe_load((settings.extracted_dir / e.source).read_text(encoding="utf-8"))
+        assert e.source_doc == (raw.get("source_path") or ""), e.source
+        assert list(e.source_pages) == (raw.get("pages_read") or []), e.source
+    # The pageless render is real too: one committed EPA action is a native file with no pages.
+    assert any(not e.source_pages for e in events if e.category == "epa_permit_action")
 
 
 def test_undated_order_contributes_nothing() -> None:

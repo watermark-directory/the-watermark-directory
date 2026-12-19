@@ -19,7 +19,7 @@ from typing import Any, Protocol
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
-from watermark.models import Deed
+from watermark.models import Deed, NpdesExtraction, NpdesTranscription
 from watermark.pipeline.corpus import (
     Corpus,
     iter_meeting_artifacts,
@@ -125,6 +125,7 @@ def _deed_events(corpus: Corpus) -> list[TimelineEvent]:
     events: list[TimelineEvent] = []
     for rel, ex in corpus.deeds:
         d = ex.deed
+        source_doc, source_pages = _read_from(ex)
         senders, receivers = _deed_parties(d)
         parties = tuple(senders) + tuple(receivers)
         arrow = f"{', '.join(senders) or '?'} → {', '.join(receivers) or '?'}"
@@ -137,6 +138,8 @@ def _deed_events(corpus: Corpus) -> list[TimelineEvent]:
                 category="deed_recorded",
                 title=f"{d.instrument_type or 'Deed'} {d.instrument_no or ''}: {arrow}".strip(),
                 source=rel,
+                source_doc=source_doc,
+                source_pages=source_pages,
                 ref=d.instrument_no or "",
                 parties=parties,
                 detail="; ".join(bits),
@@ -149,6 +152,7 @@ def _npdes_events(corpus: Corpus) -> list[TimelineEvent]:
     events: list[TimelineEvent] = []
     for rel, ex in corpus.permits:
         p = ex.permit
+        source_doc, source_pages = _permit_read_from(ex)
         parties = tuple(x for x in (p.applicant, p.facility_name) if x)
         label = f"NPDES {p.permit_no or '?'} ({p.facility_name or '?'})"
         if p.public_notice_date:
@@ -158,6 +162,8 @@ def _npdes_events(corpus: Corpus) -> list[TimelineEvent]:
                     category="npdes_public_notice",
                     title=f"{label} — public notice",
                     source=rel,
+                    source_doc=source_doc,
+                    source_pages=source_pages,
                     ref=p.permit_no or "",
                     parties=parties,
                     detail=f"action {p.permit_action or '?'}; receiving {p.receiving_water or '?'}",
@@ -170,6 +176,8 @@ def _npdes_events(corpus: Corpus) -> list[TimelineEvent]:
                     category="npdes_comment_deadline",
                     title=f"{label} — comment period ends",
                     source=rel,
+                    source_doc=source_doc,
+                    source_pages=source_pages,
                     ref=p.permit_no or "",
                     parties=parties,
                 )
@@ -183,6 +191,7 @@ def _epa_events(corpus: Corpus) -> list[TimelineEvent]:
         a = ex.action
         if not a.action_date:
             continue
+        source_doc, source_pages = _read_from(ex)
         parties = tuple(x for x in (a.applicant, a.contact_name, a.contact_firm) if x)
         label = f"{a.program or 'EPA action'} {a.permit_no or ''}".strip()
         events.append(
@@ -191,6 +200,8 @@ def _epa_events(corpus: Corpus) -> list[TimelineEvent]:
                 category="epa_permit_action",
                 title=f"{label} — {a.action or 'correspondence'} ({a.project_name or '?'})",
                 source=rel,
+                source_doc=source_doc,
+                source_pages=source_pages,
                 ref=a.permit_no or "",
                 parties=parties,
                 detail=f"affected {a.affected_resource}" if a.affected_resource else "",
@@ -205,6 +216,7 @@ def _plan_events(corpus: Corpus) -> list[TimelineEvent]:
         p = ex.plan
         if not p.date:
             continue
+        source_doc, source_pages = _read_from(ex)
         parties = tuple(fm.name for fm in p.prepared_by)
         label = (
             f"{p.discipline or 'Site plan'} ({p.phase})"
@@ -217,6 +229,8 @@ def _plan_events(corpus: Corpus) -> list[TimelineEvent]:
                 category="site_plan",
                 title=f"{label} — {p.project_name or '?'}",
                 source=rel,
+                source_doc=source_doc,
+                source_pages=source_pages,
                 ref=p.sheet_id or "",
                 parties=parties,
             )
@@ -303,6 +317,21 @@ def _read_from(ex: _Envelope) -> tuple[str, tuple[int, ...]]:
     the envelope records which pages the READ consulted, not which one a given date sits on.
     """
     return ex.source_path, tuple(ex.pages_read)
+
+
+def _permit_read_from(
+    ex: NpdesExtraction | NpdesTranscription,
+) -> tuple[str, tuple[int, ...]]:
+    """The same, for the one genre filed under two envelopes.
+
+    A rendered permit declares its pages. A hand transcription (`NpdesTranscription`) was never
+    rendered and its envelope declares **no** `pages_read` — and may name its instrument only in
+    `sources`, leaving `source_path` unset. Both absences are carried as absences: the event
+    names the primary instrument when the file names one, and never a page.
+    """
+    if isinstance(ex, NpdesTranscription):
+        return ex.source_path or "", ()
+    return _read_from(ex)
 
 
 def _order_events(corpus: Corpus) -> list[TimelineEvent]:
