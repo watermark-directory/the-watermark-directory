@@ -117,3 +117,133 @@ documents:
     was not taken by script. The returns themselves were fetched by hand on 2026-11-03 and are held
     under data/documents/wapakoneta/irs/, which supersedes this capture as the source for every
     board list. The filename is this repo's.
+- filename: projectapollo.co-home.html
+  title: projectapollo.co — home page HTML (single-page-app shell)
+  type: web-capture
+  publisher: >-
+    Colocation Technology Services and Duos Technologies Group, as the page names them ("Proposed
+    development by Colocation Technology Services and Duos Technologies Group"); the contact address
+    is projectapollo@colotech.co
+  source_url: https://projectapollo.co/
+  sha256: ffe9283cf4dbbfc9148024e6fe29793e7c03757296019294ec995202763ff909
+  bytes: 1368
+  content_type: text/html
+  fetched_at: '2026-12-19T18:19:58Z'
+  status: downloaded
+  content_verified: html-text
+  evidence: html_capture
+  note: >-
+    The "Project Apollo" website CTS told Council about on 2026-11-16 ("the website is now
+    available"). Like colotech.co it is a React app built on Replit: the HTML is an empty shell
+    (`<div id="root">`, title "Project Apollo — Wapakoneta Data Center") and every word is in the
+    script bundle below. The server's Last-Modified (2026-12-04T21:37:46Z) is the same on every asset,
+    so it dates the last deploy, not when any item was first posted. The page was also rendered in a
+    browser on 2026-12-19 and its text read in full. The filename is this repo's.
+- filename: index-B0WJ6v-j.js
+  title: projectapollo.co — the site's compiled script bundle (all page text)
+  type: web-capture
+  publisher: Colocation Technology Services / Duos Technologies Group (self-identified)
+  source_url: https://projectapollo.co/assets/index-B0WJ6v-j.js
+  sha256: d4e9e948bffa5e3971d53991af0cc47e0451d2f3aa7523ba6b2e945c15b5ec87
+  bytes: 300872
+  content_type: text/javascript
+  fetched_at: '2026-12-19T18:20:00Z'
+  status: downloaded
+  content_verified: script-text
+  evidence: html_capture
+  rights: A developer's own project site. Held to read and cite, not to redistribute.
+  note: >-
+    The as-received asset name (a build hash). It carries the page text, the open-house time
+    (`dateTime "2026-12-08T15:00:00-05:00"`, "December 8, 2026 · 3–7 PM", Wapakoneta High School) and
+    the three webinar recordings as YouTube ids: kprUcNnpNC0 (Webinar 1, "Introducing Project
+    Apollo", uploaded 2026-11-24, 33 min), XkEcMw6uhn4 (Webinar 2, "Water, Sound, Electricity and
+    Cooling", 2026-12-01, 65 min) and 2KJ7WlmPKIM (Webinar 3, "Community Benefits", 2026-12-04, 39
+    min), all on a channel named "Project Apollo". The recordings are not captured. Its form
+    endpoints (/api/apollo/submissions, /api/apollo/talent) were not called. Everything read from it
+    is the developer's account, [reference] throughout.
+- filename: project-apollo-community-qa.pdf
+  title: Project Apollo — Community Questions & Answers (11 pp.)
+  type: web-capture
+  publisher: >-
+    Colocation Technology Services (the developer; "Questions: projectapollo@colotech.co", p. 11)
+  source_url: https://projectapollo.co/project-apollo-community-qa.pdf
+  sha256: c9d34aadac052dcc60450f4b0e0d7e1b19ec4a887ed755d74b0d5a11330c49b7
+  bytes: 138707
+  content_type: application/pdf
+  fetched_at: '2026-12-19T18:20:24Z'
+  status: downloaded
+  content_verified: text-layer
+  rights: The developer's own publication. Held to read and cite, not to redistribute.
+  note: >-
+    Undated; every page is footed "Current planning estimates; subject to final design and
+    applicable approvals." Its questions are the ones the website lists, and its wording ("The
+    City's question references 200 MW", Electricity q.5) suggests they were put by the City
+    [inference]. Every answer is the developer's own account [reference]. Read in full from the
+    rendered pages.
+- filename: telephone-service-company.pdf
+  title: Telephone Service Company to Wapakoneta City Council — letter of support (2026-09-03)
+  type: web-capture
+  publisher: Telephone Service Company (Lonnie D. Pedersen, COO), as posted by the developer on projectapollo.co
+  source_url: https://projectapollo.co/letters/telephone-service-company.pdf
+  sha256: 3ba19c2fd23ddb173953fc5bfbfa28882f70dcd1d254ac4e918f98c25b4a73fb
+  bytes: 235317
+  content_type: application/pdf
+  fetched_at: '2026-12-19T18:20:22Z'
+  status: downloaded
+  content_verified: text-layer
+  rights: A letter to Council, held here as the developer posted it. Not cleared to redistribute.
+  note: >-
+    One page, dated on its face September 3, 2026; the PDF's creation date agrees
+    (D:20260903105413-04'00'). The as-received name is kept. The copy Council received, if any, is
+    not in hand; this is the developer's posting of it.
+- filename: wapakoneta-city-schools.pdf
+  title: Wapakoneta City Schools — letter (Aaron Rex, Superintendent, 2026-12-04)
+  type: web-capture
+  publisher: Wapakoneta City Schools, as posted by the developer on projectapollo.co
+  source_url: https://projectapollo.co/letters/wapakoneta-city-schools.pdf
+  sha256: 9fa4ed8062bfa321fcb221d64436acccb208c9d65f3a267c32a276ace551c250
+  bytes: 50787
+  content_type: application/pdf
+  fetched_at: '2026-12-19T18:20:22Z'
+  status: downloaded
+  content_verified: image
+  rights: Held here as the developer posted it. Not cleared to redistribute.
+  note: >-
+    A one-page scan (Konica Minolta bizhub, created 2026-12-04T13:03:39-05:00), dated December 4,
+    2026, with no text layer; read from the rendered page. It has no addressee and names no project,
+    developer or data center: it speaks of businesses that invest "without seeking tax abatements".
+    The site files it under "Voices of Support" for the project; the letter itself does not say so.
+- filename: waedc.pdf
+  title: WAEDC to Wapakoneta City Council — letter of support (undated)
+  type: web-capture
+  publisher: Wapakoneta Area Economic Development Council, Inc. (Alan Davis, President), as posted by the developer
+  source_url: https://projectapollo.co/letters/waedc.pdf
+  sha256: 33b028fa63d899c1425e9db3be341f56c07e5f90b780f5229cee5918c86e07f6
+  bytes: 761034
+  content_type: application/pdf
+  fetched_at: '2026-12-19T18:20:23Z'
+  status: downloaded
+  content_verified: image
+  rights: Held here as the developer posted it. Not cleared to redistribute.
+  note: >-
+    Two scanned pages, signed, with no date on their face; the PDF's creation date is
+    D:20260904124407-05'00'. No text layer; read from the rendered pages. It lists eleven board
+    members, among them "Michael Burton, Jauert & Burton LLP", "Lonnie Pedersen, TSC" and "Aaron
+    Rex, Wapakoneta City Schools", and none of the City officials §1.7 of the register finds on
+    WAEDC's returns.
+- filename: dayton-development-coalition.pdf
+  title: Dayton Development Coalition to Wapakoneta City Council — letter of support (2026-09-08)
+  type: web-capture
+  publisher: Dayton Development Coalition (Julie Sullivan, EVP Regional Development), as posted by the developer
+  source_url: https://projectapollo.co/letters/dayton-development-coalition.pdf
+  sha256: 21e4a6c9f78c1e6749e4c49561f3a131c145e1880b1cd3789b2925dc6b0b8c91
+  bytes: 93548
+  content_type: application/pdf
+  fetched_at: '2026-12-19T18:20:24Z'
+  status: downloaded
+  content_verified: text-layer
+  rights: Held here as the developer posted it. Not cleared to redistribute.
+  note: >-
+    Two pages, dated on their face September 8, 2026. The PDF's creation date is later,
+    D:20260925083323-07'00', with author metadata "Shannon Joyce Neal"; which of the two dates the
+    letter was sent is [open]. Its support is conditional ("cautious but optimistic").
