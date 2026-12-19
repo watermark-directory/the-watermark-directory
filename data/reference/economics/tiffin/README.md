@@ -1,0 +1,16 @@
+# Tiffin (tiffin) — economics baseline outputs
+
+Per-site onboarding tree for the Tiffin watershed point (basin: sandusky), scaffolded by `watermark onboard tiffin` (#326). Values come from the portable onboard connectors keyed to this site's `SiteProfile` in `watermark.sites` — nothing here is fabricated; regenerate, don't hand-edit.
+
+## Source
+
+`watermark onboard tiffin` over the Tiffin `SiteProfile` — US Census · BLS QCEW (county economic baseline).
+
+## Known gaps & caveats
+
+- Onboarding seed — **review every value against a cited source before promotion** (`web/packages/core/src/sites.ts` `status`/`selectable`, parity-gated).
+- County/City parcel & zoning GIS is jurisdiction-specific and is **not** populated by the portable reach connectors — it needs a per-jurisdiction connector (see `docs/onboarding.md`).
+
+## Regenerate
+
+`watermark onboard tiffin`  (or the per-connector commands, with the site selected: `watermark --site tiffin derive-low-flows`, `watermark --site tiffin nasa-power --write`, etc.)

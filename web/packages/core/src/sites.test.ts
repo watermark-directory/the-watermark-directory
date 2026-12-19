@@ -470,9 +470,10 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
   });
 
   it("reports nulls — not zeros — for a registered site with no committed bundle", () => {
-    // Tiffin is registered (tracked upstream of the Sandusky point) but carries no profile, so it
-    // has never been exported. (Lordstown held this role until the 2026-11-02 sweep gave it one.)
-    expect(siteRollup("tiffin")).toEqual({ documents: null, records: null, tier: null });
+    // Bucyrus is registered (tracked at the Sandusky headwaters) but carries no profile, so it has
+    // never been exported. (Lordstown held this role until the 2026-11-02 sweep gave it a bundle,
+    // then Tiffin until its 2026-12-18 backdrop onboard, #1287.)
+    expect(siteRollup("bucyrus")).toEqual({ documents: null, records: null, tier: null });
   });
 
   it("sums the network over built sites only, holding the unbuilt out of every tier", () => {

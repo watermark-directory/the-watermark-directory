@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-18T23:09:31.684220+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-18T23:28:07.379612+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **260** catalogued datasets — **224** reviewed.
-- **251** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **262** catalogued datasets — **224** reviewed.
+- **253** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -63,6 +63,7 @@ Snapshot reconciled: **2026-12-18T23:09:31.684220+00:00**. Regenerate with `wate
 | extracted | shawnee-township | 1 | 1 | 0 | 0 |
 | extracted | sidney | 5 | 5 | 0 | 0 |
 | extracted | sos | 1 | 1 | 0 | 0 |
+| extracted | tiffin | 1 | 1 | 0 | 0 |
 | extracted | toledo | 3 | 3 | 0 | 0 |
 | extracted | troy-piqua | 2 | 2 | 0 | 0 |
 | extracted | urbana | 2 | 2 | 0 | 0 |
@@ -104,7 +105,7 @@ Snapshot reconciled: **2026-12-18T23:09:31.684220+00:00**. Regenerate with `wate
 | reference | reference | 3 | 3 | 0 | 0 |
 | reference | rsei | 2 | 2 | 0 | 0 |
 | reference | sidney | 2 | 2 | 0 | 0 |
-| reference | subdivisions | 11 | 11 | 0 | 0 |
+| reference | subdivisions | 12 | 12 | 0 | 0 |
 | reference | thermal | 2 | 2 | 0 | 0 |
 | reference | troy-piqua | 1 | 1 | 0 | 0 |
 | reference | troy-piqua-gis | 1 | 1 | 0 | 0 |
@@ -146,6 +147,7 @@ Snapshot reconciled: **2026-12-18T23:09:31.684220+00:00**. Regenerate with `wate
 | shalersville | 62 | 50 | 12 |
 | sidney | 70 | 63 | 7 |
 | springfield | 61 | 50 | 11 |
+| tiffin | 62 | 50 | 12 |
 | toledo | 67 | 55 | 12 |
 | troy-piqua | 65 | 56 | 9 |
 | urbana | 64 | 55 | 9 |
