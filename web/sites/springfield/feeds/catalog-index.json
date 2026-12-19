@@ -1,7 +1,7 @@
 {
   "site": "springfield",
   "catalog_version": "e5c476260adf5f9db5e619b12ecb64418634fc8b368977d9a42154a03806545a",
-  "contract_version": "2.10.0",
+  "contract_version": "2.11.0",
   "atoms": [
     {
       "handle": "concept:springfield:7q10",

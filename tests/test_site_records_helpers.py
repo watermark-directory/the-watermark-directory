@@ -6,10 +6,10 @@ from watermark.site.records import (
     _approx_paths,
     _cited_pages,
     _classify,
-    _normalize_source_rel,
     _Record,
     _record_title,
     _source_ref,
+    normalize_source_rel,
 )
 
 
@@ -71,7 +71,7 @@ def test_source_ref_resolves_either_provenance_shape() -> None:
     assert _source_ref({"source_path": "data/documents/a.pdf"}) == "data/documents/a.pdf"
     block = {"source": {"instrument": "federal-complaint", "file": "data/documents/b.pdf"}}
     assert _source_ref(block) == "data/documents/b.pdf"
-    assert _normalize_source_rel(_source_ref(block)) == "b.pdf"
+    assert normalize_source_rel(_source_ref(block)) == "b.pdf"
     assert _source_ref({"source": "a bare string, not a block"}) is None
     assert _source_ref({}) is None
 

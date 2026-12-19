@@ -11,11 +11,23 @@
     "detail": "13 obligation(s); civil penalty 5,000; status unresolved in corpus — the published bytes are a 1993 snapshot. The court expressly RETAINED jurisdiction to enforce (Art. XII) and the instrument contains no termination provision at all (unlike the 1996 Allen County CWA decree, which conditions termination on 12 consecutive compliant months). Nothing in the corpus shows whether the 1995 milestones were met or whether jurisdiction was ever released.",
     "source": "regulatory/west-union/west-union-consent-order-1993.order.yaml",
     "also_sources": [],
+    "source_doc_rel": "regulatory/west-union/Village-of-West-Union-Consent-Order-1993.pdf",
     "citation": {
       "source": "regulatory/west-union/west-union-consent-order-1993.order.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true

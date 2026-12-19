@@ -18,6 +18,7 @@ from watermark.models import (
     NpdesExtraction,
     NpdesPermit,
     OrderExtraction,
+    OrderManualRead,
     ProgressReportExtraction,
 )
 from watermark.pipeline.corpus import Corpus
@@ -354,6 +355,105 @@ def test_order_events_ignore_a_disputed_case_no_when_deduping() -> None:
         if e.category == "enforcement_order"
     ]
     assert event.also_sources == ("oepa/lima/edoc-463755.order.yaml",)
+
+
+def test_an_order_event_names_the_document_and_pages_its_envelope_declares() -> None:
+    """The row's citation must be able to locate the record, not only its extraction (#2293).
+
+    Carried verbatim off the envelope: the declared `source_path`, and `pages_read` as written
+    (0-based — the feed tier lifts it). A two-page read stays two pages; it is never collapsed
+    to one, and never widened to a range.
+    """
+    rel = "oepa/lima/edoc-4192703.order.yaml"
+    corpus = Corpus(
+        orders=[
+            (
+                rel,
+                OrderExtraction(
+                    doc_id="edoc-4192703-cf6d1893",
+                    source_path="data/documents/oepa/lima/edoc-4192703.pdf",
+                    kind="order",
+                    pages_read=[0, 3],
+                    dpi=150,
+                    order=EnforcementOrder(instrument="NOV", issued_date="2026-07-16"),
+                ),
+            )
+        ]
+    )
+    (event,) = build_timeline(corpus, include_curated=False)
+    assert event.source == rel  # the reviewed artifact is still the citable source
+    assert event.source_doc == "data/documents/oepa/lima/edoc-4192703.pdf"
+    assert event.source_pages == (0, 3)
+
+
+def test_a_pageless_manual_read_names_its_document_and_no_page() -> None:
+    """A native Word letter has no pages: `pages_read: []` is the truth and stays empty."""
+    corpus = Corpus(
+        orders=[
+            (
+                "oepa/lima/letter.order.yaml",
+                OrderManualRead(
+                    doc_id="letter",
+                    source_path="data/documents/oepa/lima/letter.doc",
+                    kind="order",
+                    pages_read=[],
+                    method="text extracted from the native Word letter (textutil)",
+                    order=EnforcementOrder(instrument="correspondence", issued_date="2011-12-09"),
+                ),
+            )
+        ]
+    )
+    (event,) = build_timeline(corpus, include_curated=False)
+    assert event.source_doc == "data/documents/oepa/lima/letter.doc"
+    assert event.source_pages == ()
+
+
+def test_a_collapsed_twin_keeps_the_primary_artifacts_own_locator() -> None:
+    """`source`, `source_doc` and `source_pages` describe ONE artifact — the surviving primary.
+
+    Folding the second capture's pages in would cite pages of a file the row does not name.
+    """
+
+    def capture(docid: str, pages: list[int]) -> tuple[str, OrderExtraction]:
+        return f"oepa/lima/{docid}.order.yaml", OrderExtraction(
+            doc_id=docid,
+            source_path=f"data/documents/oepa/lima/{docid}.pdf",
+            kind="order",
+            pages_read=pages,
+            dpi=150,
+            order=EnforcementOrder(
+                permit_no="2PE00000", instrument="correspondence", issued_date="2016-07-11"
+            ),
+        )
+
+    corpus = Corpus(orders=[capture("edoc-1914761", [0]), capture("edoc-463755", [0, 1])])
+    (event,) = build_timeline(corpus, include_curated=False)
+    assert event.source == "oepa/lima/edoc-1914761.order.yaml"
+    assert event.source_doc == "data/documents/oepa/lima/edoc-1914761.pdf"
+    assert event.source_pages == (0,)
+    assert event.also_sources == ("oepa/lima/edoc-463755.order.yaml",)
+
+
+def test_every_committed_lima_compliance_event_carries_its_envelopes_locator() -> None:
+    """Against the real corpus: each row's locator IS what its primary artifact declares.
+
+    Read back from the committed YAML rather than from the models, so a builder that dropped or
+    rewrote the locator cannot agree with itself. Covers both order envelopes (render receipt and
+    declared manual read) and the two sibling genres that share the pattern.
+    """
+    settings = Settings(data_dir=REPO_ROOT / "data", site="lima")
+    events = [
+        e
+        for e in build_timeline(settings=settings)
+        if e.category in {"enforcement_order", "agency_inspection", "compliance_progress_report"}
+    ]
+    assert len(events) > 40
+    for e in events:
+        raw = yaml.safe_load((settings.extracted_dir / e.source).read_text(encoding="utf-8"))
+        assert e.source_doc == raw["source_path"], e.source
+        assert list(e.source_pages) == raw["pages_read"], e.source
+    # The pageless case is real, not hypothetical: at least one committed order declares none.
+    assert any(not e.source_pages for e in events if e.category == "enforcement_order")
 
 
 def test_undated_order_contributes_nothing() -> None:

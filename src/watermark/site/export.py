@@ -826,7 +826,11 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
                 settings.extracted_dir, doc_index=doc_index, scope=corpus_scope
             ),
         ),
-        ("timeline", TimelineEntry, lambda: graph_mod.export_timeline(events)),
+        (
+            "timeline",
+            TimelineEntry,
+            lambda: graph_mod.export_timeline(events, doc_index=doc_index),
+        ),
         ("entities", EntityNode, lambda: graph_mod.export_entities(egraph)),
         ("relationships", RelationshipEdge, lambda: graph_mod.export_relationships(egraph)),
         ("people", PersonItem, lambda: people_mod.export_people(people, egraph=egraph)),

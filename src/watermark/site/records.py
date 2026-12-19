@@ -465,8 +465,16 @@ def _cited_pages(data: dict[str, Any]) -> tuple[int | None, list[int] | None]:
     extraction, or an envelope that never recorded one — yields ``(None, None)``: a page cite is
     never invented.
     """
-    raw = data.get("pages_read")
-    if not isinstance(raw, list):
+    return page_locator(data.get("pages_read"))
+
+
+def page_locator(raw: object) -> tuple[int | None, list[int] | None]:
+    """``(page, pages)`` from a raw 0-based ``pages_read`` — the one lift every feed shares.
+
+    Public because the timeline feed cites the same artifacts the records feed does, and two
+    conversions would be two chances for one extraction to be cited at two different pages.
+    """
+    if not isinstance(raw, list | tuple):
         return None, None
     # `bool` is an `int` subclass; a stray `true` in a YAML list must not become page 2.
     zero_based = sorted(
@@ -554,7 +562,7 @@ def _source_ref(data: dict[str, Any]) -> Any:
     return None
 
 
-def _normalize_source_rel(source_path: Any) -> str | None:
+def normalize_source_rel(source_path: Any) -> str | None:
     """Normalize an extraction ``source_path`` to a ``data/documents``-relative rel.
 
     The committed envelopes carry several shapes: repo-relative (``data/documents/...``
@@ -608,7 +616,7 @@ def export_records(
         page, pages = _cited_pages(rec.data)
 
         # Join to the real source document, but only when it's actually catalogued.
-        src_rel = _normalize_source_rel(_source_ref(rec.data))
+        src_rel = normalize_source_rel(_source_ref(rec.data))
         joined = doc_index.get(src_rel) if (doc_index is not None and src_rel) else None
         source_doc_rel = src_rel if joined is not None else None
         source_doc_render_class = joined[0] if joined is not None else None

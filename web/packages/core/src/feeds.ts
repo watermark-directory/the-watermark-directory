@@ -91,6 +91,10 @@ export interface TimelineEntry {
   detail?: string | null;
   source: string;
   also_sources: string[];
+  /** The catalogued source document the primary extraction was read from (a `data/documents`
+   * rel) — the same join as `RecordItem.source_doc_rel`. `citation.page`/`pages` locate the
+   * read within it. Null where the event's genre carries no envelope or the file is uncatalogued. */
+  source_doc_rel?: string | null;
   citation?: Citation | null;
 }
 

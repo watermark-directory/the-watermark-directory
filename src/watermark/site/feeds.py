@@ -789,7 +789,16 @@ from watermark.sites import (
 #   LQ, which the model enforces both ways. Additive for feed READERS of the new key, but a
 #   pre-2.10 economics-baseline.schema.json rejects the null employment — MINOR, schema refresh
 #   required.
-CONTRACT_VERSION = "2.10.0"
+# 2.11.0: a `timeline` row can locate the record it rests on. Every row's citation named only
+#   the extraction YAML, with `page`/`pages` null, while reading `verified: true` (found in
+#   review of #2293). For the wastewater-compliance genres (enforcement orders, agency
+#   inspections, progress reports) the row gains `source_doc_rel` — the catalogued source
+#   document, the `RecordItem.source_doc_rel` join — and its citation carries the 1-based
+#   `page`/`pages` the extraction's envelope declares. A pageless source (a native Word letter,
+#   `pages_read: []`) and every other category keep null locators: none is invented. Additive
+#   for feed READERS; a pre-2.11 timeline.schema.json rejects the new key — MINOR, schema
+#   refresh required.
+CONTRACT_VERSION = "2.11.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1082,6 +1091,12 @@ class TimelineEntry(BaseModel):
     detail: str = ""
     source: str  # primary extraction path, relative to data/extracted
     also_sources: list[str] = Field(default_factory=list)
+    # The document the primary extraction was read from — a `data/documents`-relative path,
+    # joined on the same terms as `RecordItem.source_doc_rel` (set only when the envelope's
+    # `source_path` resolves to a catalogued file). `citation.source` stays the reviewed
+    # extraction and `citation.page`/`pages` locate the read within THIS document. None for a
+    # category whose builder carries no envelope, or a source the catalog does not hold.
+    source_doc_rel: str | None = None
     citation: Citation
 
 

@@ -11,6 +11,7 @@
     "detail": "action renewal; receiving Town Creek",
     "source": "oepa/van-wert/2PD00006.fs.npdes.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/van-wert/2PD00006.fs.npdes.yaml",
       "source_kind": "document",
@@ -33,6 +34,7 @@
     "detail": "",
     "source": "oepa/van-wert/2PD00006.fs.npdes.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/van-wert/2PD00006.fs.npdes.yaml",
       "source_kind": "document",
@@ -57,6 +59,7 @@
     "also_sources": [
       "oepa/van-wert/2PD00006.f8aaad0a.npdes.yaml"
     ],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/van-wert/2PD00006.36a58063.npdes.yaml",
       "source_kind": "document",
@@ -81,6 +84,7 @@
     "also_sources": [
       "oepa/van-wert/2PD00006.f8aaad0a.npdes.yaml"
     ],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/van-wert/2PD00006.36a58063.npdes.yaml",
       "source_kind": "document",

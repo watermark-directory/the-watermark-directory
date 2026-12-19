@@ -22,7 +22,7 @@ from watermark.site.documents import (
     export_documents,
     load_publish_allowlist,
 )
-from watermark.site.records import _normalize_source_rel, export_records
+from watermark.site.records import export_records, normalize_source_rel
 
 
 def _entries(documents_dir: Path) -> dict[str, tuple[str, str, bool]]:
@@ -136,24 +136,24 @@ def test_document_stat_missing_file_is_absent(tmp_path: Path) -> None:
     assert (size, available, is_pointer) == (0, False, False)
 
 
-def test_normalize_source_rel_shapes() -> None:
+def testnormalize_source_rel_shapes() -> None:
     # Absolute machine path with the legacy shawnee-smart-systems prefix.
     abs_path = (
         "/Users/cparent/Code/shawnee-smart-systems/bosc/data/documents/"
         "recorder/bistrozzi-deeds/202508130008300.pdf"
     )
-    assert _normalize_source_rel(abs_path) == "recorder/bistrozzi-deeds/202508130008300.pdf"
+    assert normalize_source_rel(abs_path) == "recorder/bistrozzi-deeds/202508130008300.pdf"
     # Repo-relative, both with and without the data/ prefix.
-    assert _normalize_source_rel("data/documents/aedg/PRR-01-bundle.ocr.pdf") == (
+    assert normalize_source_rel("data/documents/aedg/PRR-01-bundle.ocr.pdf") == (
         "aedg/PRR-01-bundle.ocr.pdf"
     )
-    assert _normalize_source_rel("documents/plans/bistrozzi-plans/LMA1A.odg") == (
+    assert normalize_source_rel("documents/plans/bistrozzi-plans/LMA1A.odg") == (
         "plans/bistrozzi-plans/LMA1A.odg"
     )
     # A directory reference and a non-corpus path resolve to nothing.
-    assert _normalize_source_rel("data/documents/aedg/data-center-updates/") is None
-    assert _normalize_source_rel("/tmp/somewhere/else.pdf") is None
-    assert _normalize_source_rel(None) is None
+    assert normalize_source_rel("data/documents/aedg/data-center-updates/") is None
+    assert normalize_source_rel("/tmp/somewhere/else.pdf") is None
+    assert normalize_source_rel(None) is None
 
 
 def test_export_records_joins_to_the_real_source_document(tmp_path: Path) -> None:
