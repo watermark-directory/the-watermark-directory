@@ -25,8 +25,17 @@ export interface AskCitation {
    * `AskUnit.doc_rel`. The only field that reliably names a document; `source` does not. */
   doc_rel?: string | null;
   page?: number | null;
+  /** Every page read, when more than one; `page` is the first. */
+  pages?: number[] | null;
   source_kind?: string | null;
   verified?: boolean;
+}
+
+/** The page locator a citation shows: the whole span for a multi-page read, else the one page,
+ * else nothing. A page-less source gets no locator rather than an invented one. */
+export function pageLabel(c: AskCitation): string | null {
+  if (c.pages && c.pages.length > 1) return `pp.${c.pages.join(", ")}`;
+  return c.page != null ? `p.${c.page}` : null;
 }
 
 /** Pre-answer status: how many records the answer is grounded in (#331). */
@@ -123,7 +132,7 @@ export function renderAnswer(answer: string, citations: AskCitation[], base = "/
     }
     const href = escapeHtml(citationHref(c, base));
     const title = escapeHtml(
-      `${c.title}${c.source ? ` — ${c.source}` : ""}${c.page != null ? ` p.${c.page}` : ""}`,
+      [c.title, c.source ? `— ${c.source}` : null, pageLabel(c)].filter(Boolean).join(" "),
     );
     return `<sup class="ask-cite"><a href="${href}" title="${title}">[${marker}]</a></sup>`;
   });
@@ -136,7 +145,7 @@ export function renderSources(citations: AskCitation[], base = "/"): string {
     .map((c) => {
       const kind = badgeKind(c);
       const href = escapeHtml(citationHref(c, base));
-      const loc = [c.source, c.page != null ? `p.${c.page}` : null].filter(Boolean).join(" ");
+      const loc = [c.source, pageLabel(c)].filter(Boolean).join(" ");
       return (
         `<li class="ask-source">` +
         `<span class="ask-source-marker">[${c.marker}]</span>` +

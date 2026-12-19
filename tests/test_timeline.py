@@ -24,6 +24,7 @@ from watermark.models import (
 from watermark.pipeline.corpus import Corpus
 from watermark.pipeline.timeline import _date_key, _zoning_events, build_timeline
 from watermark.sites import CorpusScope, effective_corpus_scope, get_profile
+from watermark.yamlio import safe_load
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -449,7 +450,7 @@ def test_every_committed_lima_compliance_event_carries_its_envelopes_locator() -
     ]
     assert len(events) > 40
     for e in events:
-        raw = yaml.safe_load((settings.extracted_dir / e.source).read_text(encoding="utf-8"))
+        raw = safe_load((settings.extracted_dir / e.source).read_text(encoding="utf-8"))
         assert e.source_doc == raw["source_path"], e.source
         assert list(e.source_pages) == raw["pages_read"], e.source
     # The pageless case is real, not hypothetical: at least one committed order declares none.

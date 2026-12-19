@@ -102,6 +102,15 @@ describe("renderAnswer", () => {
     expect(html).toContain("[4]</sup>");
   });
 
+  it("shows the whole span for a multi-page read, and no locator for a page-less one", () => {
+    const base = { marker: 1, id: "timeline:x", feed: "timeline", title: "An order", url: "/x/" };
+    const span = [{ ...base, source: "oepa/order.yaml", page: 4, pages: [4, 5] }];
+    expect(renderAnswer("x [1]", span, "/")).toContain("oepa/order.yaml pp.4, 5");
+    expect(renderSources(span, "/")).toContain("oepa/order.yaml pp.4, 5");
+    const pageless = [{ ...base, source: "oepa/order.yaml", page: null, pages: null }];
+    expect(renderSources(pageless, "/")).toContain(">oepa/order.yaml</code>");
+  });
+
   it("escapes HTML in the answer body", () => {
     expect(renderAnswer("<script>alert(1)</script>", [], "/")).not.toContain("<script>");
   });
