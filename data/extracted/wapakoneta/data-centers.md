@@ -843,8 +843,8 @@ Cooling" (`XkEcMw6uhn4`, 2026-12-01, 65 min); Webinar 3, "Community Benefits" (`
 
 ### Water: the account has changed since the City's post
 
-- **The 5,000–10,000 gal/day figure is no longer evaporative cooling water.** The City relayed it
-  as what the facility would require, with cooling water "periodically removed" (§1.1). Asked
+- **The 5,000–10,000 gal/day figure excludes routine evaporative cooling.** The City relayed it as
+  what the facility would require, with cooling water "periodically removed" (§1.1). Asked
   whether it includes "cooling, restrooms, maintenance, refilling, and extreme heat", the Q&A
   answers "Yes, for day-to-day operation" and calls it "a planning ceiling with a significant
   buffer": "restrooms and break-room use, cleaning and maintenance" (Water q.2). The cooling share
@@ -931,11 +931,14 @@ Cooling" (`XkEcMw6uhn4`, 2026-12-01, 65 min); Webinar 3, "Community Benefits" (`
 - **The approvals it names:** a Conditional Use Permit before the Planning Commission; a
   Development Agreement; an Electric Service Agreement with minimum-charge provisions; water and
   sewer agreements; the Ohio EPA air permit; SPCC; and stormwater.
-- **The studies it promises before the Planning Commission hearing:**
-  - an independent acoustic study, with baseline measurements and low-frequency sound;
-  - independent EMF measurements before and after energization;
-  - a "detailed estimate" of tax and utility revenue;
-  - traffic, stormwater and environmental studies.
+- **The studies it promises, and when:**
+  - Before the Planning Commission hearing: an independent acoustic study, with baseline
+    measurements and low-frequency sound (Noise and Lighting q.1, q.6), and a "detailed estimate" of
+    tax and utility revenue (Community Impact q.3).
+  - Filed with the application: traffic, stormwater and environmental studies, alongside the
+    acoustic study (Public Information q.7).
+  - Before construction and again after energization: independent EMF measurements at the property
+    line and nearest residences (Environmental q.7).
 
   It also offers "a numeric property-line sound limit as a Conditional Use Permit condition". All of
   this is a promise `[reference]`. None of it exists yet.
@@ -951,8 +954,8 @@ Cooling" (`XkEcMw6uhn4`, 2026-12-01, 65 min); Webinar 3, "Community Benefits" (`
   partnerships" (Community Impact q.6).
   - The home page gives one figure: the kWh tax "could provide more than $1 million annually to the
     City" at 50 MW.
-  - No incentive of any kind is requested, and the developer would accept a Development Agreement
-    clause saying so (Community Impact q.4).
+  - No local incentive is requested, and the developer would accept a Development Agreement clause
+    stating that "no local incentive has been or will be requested" (Community Impact q.4).
 - **Jobs: "20–30"**, "about 25 staff plus occasional deliveries" (Community Impact q.1;
   Infrastructure q.6).
 - **The operator is not settled in the developer's own document.**
