@@ -89,6 +89,7 @@ interface TimelineEntry {
   parties?: string[];
   detail?: string;
   source?: string;
+  source_doc_rel?: string | null;
   citation?: Citation | null;
 }
 
@@ -108,6 +109,9 @@ interface GetTimelineParams {
 function timelineCitation(e: TimelineEntry): McpCitation {
   const c = e.citation;
   return buildCitation({
+    // The addressable document the row was read from, where the bundle names one — the id
+    // `get_document` and `search_passages.document_ids` take. Omitted, never guessed, otherwise.
+    document_id: e.source_doc_rel ?? undefined,
     source: c?.source ?? e.source,
     source_kind: c?.source_kind ?? "document",
     page: c?.page,

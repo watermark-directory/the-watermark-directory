@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
@@ -59,6 +59,12 @@ class TimelineEvent:
     parties: tuple[str, ...] = ()
     detail: str = ""
     also_sources: tuple[str, ...] = ()  # other artifacts reporting the same event
+    # What the PRIMARY artifact declares it was read from, verbatim off its envelope (#2083
+    # review): the `source_path` and the 0-based `pages_read`. Empty where a builder has no
+    # envelope to read them from, and `()` pages is also the true value for a pageless source
+    # (a native Word letter) — a locator is carried, never derived. See :func:`_read_from`.
+    source_doc: str = ""
+    source_pages: tuple[int, ...] = ()
 
     @property
     def sort_key(self) -> tuple[tuple[int, int, int], str]:
@@ -278,6 +284,27 @@ def _obligation_count(requirements: list[str | None]) -> str:
     return f"{len(requirements)} obligation(s)"
 
 
+class _Envelope(Protocol):
+    """What both receipts — a render (`DocExtraction`) and a declared manual read — carry."""
+
+    source_path: str
+    pages_read: list[int]
+
+
+def _read_from(ex: _Envelope) -> tuple[str, tuple[int, ...]]:
+    """The document and pages an artifact's own envelope says it was read from.
+
+    An event used to carry only the extraction's path, so the published citation was marked
+    verified while naming neither the record nor a page — a citation that cannot locate what it
+    rests on. Both are already on the envelope; this carries them forward **as declared** and
+    decides nothing: the pages stay 0-based and unsorted-as-written here (the feed tier lifts
+    them to a 1-based locator, exactly as it does for the records feed), an empty `pages_read`
+    stays empty, and a multi-page read stays a list. No page is ever inferred from the event —
+    the envelope records which pages the READ consulted, not which one a given date sits on.
+    """
+    return ex.source_path, tuple(ex.pages_read)
+
+
 def _order_events(corpus: Corpus) -> list[TimelineEvent]:
     """Dated enforcement instruments — consent decrees, DFFOs, NOVs, closure letters (#1746).
 
@@ -302,6 +329,7 @@ def _order_events(corpus: Corpus) -> list[TimelineEvent]:
             continue
         parties = tuple(x for x in (o.respondent, o.agency) if x)
         instrument = _clip(o.instrument) or "enforcement instrument"
+        source_doc, source_pages = _read_from(ex)
         title = f"{o.agency or 'Agency'} {instrument} — {_clip(o.respondent) or '?'}"
         if o.case_no:
             title = f"{title} ({_clip(o.case_no, 40)})"
@@ -327,6 +355,8 @@ def _order_events(corpus: Corpus) -> list[TimelineEvent]:
                 ref=(f"order-{o.permit_no or '?'}-{o.issued_date}-{_flat(o.instrument).lower()}"),
                 parties=parties,
                 detail="; ".join(bits),
+                source_doc=source_doc,
+                source_pages=source_pages,
             )
         )
     return events
@@ -360,6 +390,7 @@ def _inspection_events(corpus: Corpus) -> list[TimelineEvent]:
         i = ex.inspection
         if not i.inspection_date:
             continue
+        insp_doc, insp_pages = _read_from(ex)
         kind = i.type_code or _clip(i.inspection_type) or "inspection"
         kind_ref = i.type_code or _flat(i.inspection_type).lower() or "inspection"
         # Institutions, not the named inspectors: `parties` feeds the entity-facing surfaces, and
@@ -390,6 +421,8 @@ def _inspection_events(corpus: Corpus) -> list[TimelineEvent]:
                 ),
                 parties=parties,
                 detail="; ".join(bits),
+                source_doc=insp_doc,
+                source_pages=insp_pages,
             )
         )
     return events
@@ -412,6 +445,7 @@ def _progress_report_events(corpus: Corpus) -> list[TimelineEvent]:
         parties = tuple(x for x in (pr.respondent, pr.agency) if x)
         instrument = _clip(pr.instrument) or "enforcement instrument"
         paragraph = f" \u00b6{pr.paragraph}" if pr.paragraph else ""
+        report_doc, report_pages = _read_from(ex)
         bits = []
         if pr.period_start or pr.period_end:
             bits.append(f"period {pr.period_start or '?'} \u2192 {pr.period_end or '?'}")
@@ -435,6 +469,8 @@ def _progress_report_events(corpus: Corpus) -> list[TimelineEvent]:
                 ),
                 parties=parties,
                 detail="; ".join(bits),
+                source_doc=report_doc,
+                source_pages=report_pages,
             )
         )
     return events

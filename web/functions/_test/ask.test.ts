@@ -115,6 +115,12 @@ describe("candidateCitations", () => {
     expect(cands[1]).toMatchObject({ marker: 2, id: "timeline:nda", page: null });
   });
 
+  it("carries a multi-page read's span through, not only its first page", () => {
+    const hit = { ...HITS[1], unit: { ...HITS[1].unit, page: 4, pages: [4, 5] } };
+    expect(candidateCitations([hit])[0]).toMatchObject({ page: 4, pages: [4, 5] });
+    expect(candidateCitations(HITS)[1].pages).toBeNull();
+  });
+
   it("agrees with extractCitations on the markers an answer actually uses", () => {
     const cands = candidateCitations(HITS);
     const used = extractCitations("Cost is on the summary [1].", HITS);

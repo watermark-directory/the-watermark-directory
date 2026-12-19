@@ -11,6 +11,7 @@
     "detail": "action renewal; receiving Great Miami River at River Mile 128.68",
     "source": "oepa/sidney/1PD00009.npdes.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/sidney/1PD00009.npdes.yaml",
       "source_kind": "document",
@@ -34,6 +35,7 @@
     "detail": "affected 0.24 ac of one forested Category 2 isolated wetland and 0.18 ac of two non-forested wetlands; HUC-12 050800010703 (Brush Creek-Great Miami River) and 050800010604 (Mill Creek-Loramie Creek); USACE Huntington District",
     "source": "oepa/sidney/DSW401251911W.epa.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/sidney/DSW401251911W.epa.yaml",
       "source_kind": "document",
@@ -56,6 +58,7 @@
     "detail": "",
     "source": "oepa/sidney/4158406.plan.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/sidney/4158406.plan.yaml",
       "source_kind": "document",
@@ -77,6 +80,7 @@
     "detail": "affected public sanitary sewer (relocation of a gravity main, 18 in. and 24 in.)",
     "source": "oepa/sidney/4158414.epa.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/sidney/4158414.epa.yaml",
       "source_kind": "document",
@@ -100,6 +104,7 @@
     "detail": "affected isolated wetlands within the West Millcreek Road/Fair Road right-of-way improvements",
     "source": "oepa/sidney/DSW401252256W.epa.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/sidney/DSW401252256W.epa.yaml",
       "source_kind": "document",
@@ -121,6 +126,7 @@
     "detail": "affected public sanitary sewer relocation (internal reference DSW-7167)",
     "source": "oepa/sidney/DSWPTI-260517.epa.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/sidney/DSWPTI-260517.epa.yaml",
       "source_kind": "document",
@@ -142,6 +148,7 @@
     "detail": "",
     "source": "oepa/sidney/4214600.epa.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/sidney/4214600.epa.yaml",
       "source_kind": "document",
@@ -167,6 +174,7 @@
     "also_sources": [
       "oepa/sidney/DSW401262560W.iwp-application.epa.yaml"
     ],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/sidney/DSW401262560W.epa.yaml",
       "source_kind": "document",
@@ -188,6 +196,7 @@
     "detail": "affected ambient air",
     "source": "oepa/sidney/4330768.epa.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/sidney/4330768.epa.yaml",
       "source_kind": "document",

@@ -282,6 +282,12 @@ async def timeline(_args: dict[str, Any]) -> dict[str, Any]:
         date = e.date or "(undated)"
         corrob = f" (+{len(e.also_sources)} corroborating)" if e.also_sources else ""
         lines.append(f"{date}  [{e.category}]  {e.title}  <{e.source}>{corrob}")
+        if e.source_doc:
+            # The document the artifact declares it was read from, and the pages — 1-based, as
+            # the published citation gives them. A pageless source names no page.
+            span = [p + 1 for p in sorted(set(e.source_pages))]
+            where = f", p. {', '.join(map(str, span))}" if span else ""
+            lines.append(f"            read from {e.source_doc}{where}")
         if e.detail:
             lines.append(f"            {e.detail}")
     return _scoped("\n".join(lines))

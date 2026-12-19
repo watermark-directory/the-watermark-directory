@@ -1,7 +1,7 @@
 {
   "site": "fort-recovery",
   "catalog_version": "97b2f32c59b59f42db00a0ef0cae19e321a8b54dd4293abc109ed95f420c49c0",
-  "contract_version": "2.10.0",
+  "contract_version": "2.11.0",
   "atoms": [
     {
       "handle": "concept:fort-recovery:7q10",

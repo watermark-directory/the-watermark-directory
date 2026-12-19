@@ -11,6 +11,7 @@
     "detail": "action renewal; receiving Poe Ditch",
     "source": "oepa/bowling-green/2PD00009.fs.npdes.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/bowling-green/2PD00009.fs.npdes.yaml",
       "source_kind": "document",
@@ -33,6 +34,7 @@
     "detail": "",
     "source": "oepa/bowling-green/2PD00009.fs.npdes.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/bowling-green/2PD00009.fs.npdes.yaml",
       "source_kind": "document",
@@ -55,6 +57,7 @@
     "detail": "affected air",
     "source": "oepa/bowling-green/P0139272.completeness.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/bowling-green/P0139272.completeness.yaml",
       "source_kind": "document",
@@ -77,6 +80,7 @@
     "detail": "affected air",
     "source": "oepa/bowling-green/P0139272.draft-pti.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/bowling-green/P0139272.draft-pti.yaml",
       "source_kind": "document",
@@ -99,6 +103,7 @@
     "detail": "affected air",
     "source": "oepa/bowling-green/P0139272.pti.yaml",
     "also_sources": [],
+    "source_doc_rel": null,
     "citation": {
       "source": "oepa/bowling-green/P0139272.pti.yaml",
       "source_kind": "document",

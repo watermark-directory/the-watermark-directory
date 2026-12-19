@@ -308,7 +308,7 @@ export function buildAskIndex(): AskUnit[] {
         text: blob(e.category, e.detail, e.source, ...e.parties, ...e.also_sources),
         // The timeline carries an explicit source string even when citation is null.
         ...(e.citation ? cite(e.citation) : { source: e.source, source_kind: "document" }),
-        doc_rel: docRelOf(e.citation?.source ?? e.source),
+        doc_rel: e.source_doc_rel ?? docRelOf(e.citation?.source ?? e.source),
         document_type: e.category,
         // `ref` is documented as the "logical id (instrument / permit no) for cross-doc dedup" —
         // it is this facet, already normalized by the extraction.

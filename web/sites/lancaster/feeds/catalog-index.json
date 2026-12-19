@@ -1,7 +1,7 @@
 {
   "site": "lancaster",
   "catalog_version": "4aa4a623a02b536d44dd0d5b4b01d663f49dfbf424f7b86e7e1dbac19fe3d148",
-  "contract_version": "2.10.0",
+  "contract_version": "2.11.0",
   "atoms": [
     {
       "handle": "concept:lancaster:7q10",

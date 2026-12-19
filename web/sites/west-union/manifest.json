@@ -1,8 +1,8 @@
 {
   "site": "west-union",
   "bundle_version": "1.0.0",
-  "contract_version": "2.10.0",
-  "generated_at": "2026-12-19T01:01:34+00:00",
+  "contract_version": "2.11.0",
+  "generated_at": "2026-12-19T11:00:30+00:00",
   "feed_count": 33,
   "row_total": 577,
   "readiness": {

@@ -1,8 +1,8 @@
 {
   "site": "springfield",
   "bundle_version": "1.0.0",
-  "contract_version": "2.10.0",
-  "generated_at": "2026-12-19T00:35:39+00:00",
+  "contract_version": "2.11.0",
+  "generated_at": "2026-12-19T11:00:28+00:00",
   "feed_count": 34,
   "row_total": 501,
   "readiness": {

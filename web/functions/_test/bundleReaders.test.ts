@@ -41,7 +41,15 @@ const TIMELINE = [
     },
   },
   // A row whose `source` string is its only provenance — the timeline's standing asymmetry.
-  { date: "2018-01-01", category: "permit", title: "A permit", parties: ["p"], source: "legal/nda.yaml" },
+  // It also names the document it was read from and no page (a pageless native Word source).
+  {
+    date: "2018-01-01",
+    category: "permit",
+    title: "A permit",
+    parties: ["p"],
+    source: "legal/nda.yaml",
+    source_doc_rel: "legal/nda.doc",
+  },
   { date: "2019-03-01", category: "land", title: "B land deal" },
 ];
 
@@ -719,6 +727,22 @@ describe("structured citations on bundle readers (#1584)", () => {
       evidence: "verified",
       label: "oepa/2PE00000.npdes.yaml pp. 4-5 [verified]",
     });
+  });
+
+  it("get_timeline names the source document a row was read from, and invents no page for it", async () => {
+    const { results } = await run(handleGetTimeline, {});
+    const a = results.find((r) => r.title === "A permit");
+    expect(a?.citation).toEqual({
+      document_id: "legal/nda.doc",
+      source: "legal/nda.yaml",
+      source_kind: "document",
+      verified: true,
+      evidence: "verified",
+      label: "legal/nda.yaml [verified]",
+    });
+    // A row the bundle names no document for carries no `document_id` — omitted, not guessed.
+    const permit = results.find((r) => r.title === "C permit");
+    expect(permit?.citation).not.toHaveProperty("document_id");
   });
 
   it("get_timeline falls back to a row's bare `source` rather than emitting it uncited", async () => {
