@@ -9,7 +9,7 @@ Hand-curated, not connector-generated. **Grounded** fields (`name`/`type`/`gover
 ## Known gaps & caveats
 
 - **Scaffolded empty** — enumerate the county's bodies before promotion. An empty registry is honest, never a finding of "publishes nothing."
-- `publishing.platform: unknown` = *not yet looked*, never *publishes nothing*; a null `records_url` is never evidence of withholding.
+- `publishing.platform: unknown` means no platform is fingerprinted — not yet looked, or looked at and blocked / an unrecognized CMS — never *publishes nothing*. Whether a body has been looked at is the presence of `publishing.discovered` (`Registry.undiscovered()`). A null `records_url` is never evidence of withholding.
 - An empty/seeded registry does **not** flip the `record` readiness domain live (#1220) — it rises only when meetings are actually ingested and summarized.
 
 ## Populate

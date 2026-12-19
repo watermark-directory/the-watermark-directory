@@ -13,4 +13,4 @@ Per-site onboarding tree for the Lordstown · Warren watershed point (basin: mah
 
 ## Regenerate
 
-`watermark onboard lordstown`  (or the per-connector commands, with the site selected: `watermark --site lordstown derive-low-flows`, `watermark --site lordstown nasa-power --write`, etc.)
+`watermark onboard lordstown` only scaffolds this folder; it reads the parcel geometry here and writes none. Site geometry and parcels/zoning come from a per-jurisdiction GIS connector (see `docs/onboarding.md`). The hydrology commands write to `reference/hydrology/`, not here.

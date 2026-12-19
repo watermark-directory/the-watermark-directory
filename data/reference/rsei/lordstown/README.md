@@ -13,4 +13,4 @@ Per-site onboarding tree for the Lordstown · Warren watershed point (basin: mah
 
 ## Regenerate
 
-`watermark onboard lordstown`  (or the per-connector commands, with the site selected: `watermark --site lordstown derive-low-flows`, `watermark --site lordstown nasa-power --write`, etc.)
+`watermark onboard lordstown` refreshes every connector output; directly: `watermark --site lordstown rsei`.

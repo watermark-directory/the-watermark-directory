@@ -13,4 +13,4 @@ Per-site onboarding tree for the Lordstown · Warren watershed point (basin: mah
 
 ## Regenerate
 
-`watermark onboard lordstown`  (or the per-connector commands, with the site selected: `watermark --site lordstown derive-low-flows`, `watermark --site lordstown nasa-power --write`, etc.)
+`watermark onboard lordstown` refreshes every connector output. Per connector, with the site selected: `watermark --site lordstown nasa-power --write` (climatology); `watermark --site lordstown derive-low-flows` writes the SHARED basin 7Q10 table (`reference/hydrology/low-flow-7q10.derived.yaml`), not this folder.
