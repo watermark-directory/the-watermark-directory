@@ -66,6 +66,72 @@
     }
   },
   {
+    "date": "2005-05-31",
+    "category": "enforcement_order",
+    "title": "Ohio EPA DFFO — Allen County Board of Commissioners, 301 North Main Street,… (entered Director's Journal May 31, 2005…)",
+    "ref": "order-2PK00002 (Shawnee; *GD expired 2004-03-31, renewal applied 2003-09-26) / 2PH00007*HD (American Bath, eff. 2004-12-01)-2005-05-31-dffo",
+    "parties": [
+      "Allen County Board of Commissioners, 301 North Main Street, Lima, Ohio",
+      "Ohio EPA"
+    ],
+    "detail": "11 obligation(s); civil penalty 49,226; status modified (Order No. 1 modified by the 2014 Modified DFFO; see supersedes chain)",
+    "source": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2005.order.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2005.order.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2010-12-09",
+    "category": "enforcement_order",
+    "title": "Ohio EPA (notification TO the agency under the 2005-05-31 DFFO; addressed to Thomas Poffenbarger, P.E., DSW Northwest District Office) closure notice — Allen County Sanitary Engineering Department",
+    "ref": "order-2PH00007-2010-12-09-closure notice",
+    "parties": [
+      "Allen County Sanitary Engineering Department",
+      "Ohio EPA (notification TO the agency under the 2005-05-31 DFFO; addressed to Thomas Poffenbarger, P.E., DSW Northwest District Office)"
+    ],
+    "detail": "1 obligation(s); status closed (the SSO this letter notifies)",
+    "source": "legal/prr-mandamus/prr-production-2026-07-24/sso-closure-amer-bath-2010.order.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "legal/prr-mandamus/prr-production-2026-07-24/sso-closure-amer-bath-2010.order.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2011-12-09",
+    "category": "enforcement_order",
+    "title": "Ohio EPA (addressee — Justin Williams, DSW Northwest District Office) extension request letter (SECAP plan update, per DFFO Secti… — Allen County Sanitary Engineering Department (Stephen M. Ka…",
+    "ref": "order-?-2011-12-09-extension request letter (secap plan update, per dffo section v(1)(e)(iii))",
+    "parties": [
+      "Allen County Sanitary Engineering Department (Stephen M. Kayatin, P.E., Sanitary Engineer) on behalf of the Board of Commissioners",
+      "Ohio EPA (addressee — Justin Williams, DSW Northwest District Office)"
+    ],
+    "detail": "4 obligation(s); supersedes requests modification of the 2005-05-31 DFFO SECAP schedule…; status granted in substance by the 2014 Modified DFFO (journalized 2014-01-06)",
+    "source": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2011-extension-request.order.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2011-extension-request.order.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
     "date": "2013-01-29",
     "category": "epa_permit_action",
     "title": "Surface Water Permit (NPDES) 2PE00000*MD — correspondence (City of Lima WWTP)",
@@ -79,6 +145,28 @@
     "also_sources": [],
     "citation": {
       "source": "oepa/lima/edoc-3187290.epa.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2014-01-06",
+    "category": "enforcement_order",
+    "title": "Ohio EPA modified DFFO — Allen County Board of Commissioners, 301 North Main Street,… (entered Director's Journal 2014-01-06 (…)",
+    "ref": "order-2PK00002*ID (Shawnee, eff. 2011-04-01) / 2PH00007*KD (American Bath, eff. 2013-05-01)-2014-01-06-modified dffo",
+    "parties": [
+      "Allen County Board of Commissioners, 301 North Main Street, Lima, Ohio",
+      "Ohio EPA"
+    ],
+    "detail": "8 obligation(s); supersedes Order No. 1 (the Shawnee compliance schedule) of the 2005-0…; status active (the operative journalized instrument) — the county's 2022-10-26 amendment request and OEPA's 2023-02-02 response (agreeing to a 2028-12-31 Phase 2 completion) are pending correspondence on a draft revision that has not journalized",
+    "source": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2014-modified.order.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2014-modified.order.yaml",
       "source_kind": "document",
       "page": null,
       "pages": null,
@@ -988,6 +1076,28 @@
     }
   },
   {
+    "date": "2019-03-07",
+    "category": "enforcement_order",
+    "title": "Ohio EPA (notification TO the agency under the 2005-05-31 DFFO; addressed to Peggy Christie, Environmental Engineer, DSW Northwest District Office) closure notice — Allen County Sanitary Engineering Department",
+    "ref": "order-2PK00002*JD-2019-03-07-closure notice",
+    "parties": [
+      "Allen County Sanitary Engineering Department",
+      "Ohio EPA (notification TO the agency under the 2005-05-31 DFFO; addressed to Peggy Christie, Environmental Engineer, DSW Northwest District Office)"
+    ],
+    "detail": "1 obligation(s); status closed (the SSO this letter notifies)",
+    "source": "legal/prr-mandamus/prr-production-2026-07-24/sso-closure-cam-court-2019.order.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "legal/prr-mandamus/prr-production-2026-07-24/sso-closure-cam-court-2019.order.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
     "date": "2019-04-04",
     "category": "agency_inspection",
     "title": "NPDES inspection (CEI) — Lima WWTP",
@@ -1253,6 +1363,28 @@
     ],
     "citation": {
       "source": "oepa/lima/edoc-1851184.order.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2023-02-02",
+    "category": "enforcement_order",
+    "title": "Ohio EPA (Thomas Poffenbarger, P.E., Water Quality Engineer/Unit Supervisor, DSW Northwest District Office) extension response letter (correspondence on a draft revise… — Allen County Sanitary Engineer (Brad T. Niemeyer, P.E., 323…",
+    "ref": "order-2PK00002-2023-02-02-extension response letter (correspondence on a draft revised dffo)",
+    "parties": [
+      "Allen County Sanitary Engineer (Brad T. Niemeyer, P.E., 3230 North Cole Street, Lima) — \"Re: Shawnee II WWTP / DFFO / Correspondence / NPDES / 2PK00002 / Allen County\"",
+      "Ohio EPA (Thomas Poffenbarger, P.E., Water Quality Engineer/Unit Supervisor, DSW Northwest District Office)"
+    ],
+    "detail": "3 obligation(s); supersedes responds to the county's 2022-10-26 letter proposing amendm…; status correspondence on a not-yet-journalized revision (as of the letter)",
+    "source": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2023-extension-letter.order.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "legal/prr-mandamus/prr-production-2026-07-24/dffo-2023-extension-letter.order.yaml",
       "source_kind": "document",
       "page": null,
       "pages": null,
