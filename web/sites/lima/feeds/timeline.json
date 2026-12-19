@@ -179,12 +179,16 @@
     "detail": "affected Wastewater Treatment Plant (WWTP) — Fecal Coliform Monitoring (Station 581) and Schedule of Compliance (wet weather improvements)",
     "source": "oepa/lima/edoc-3187290.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-3187290.pdf",
     "citation": {
       "source": "oepa/lima/edoc-3187290.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -234,12 +238,16 @@
     "detail": "affected Publicly Owned Treatment Works (POTW) Pretreatment Program / Sewer Use Ordinance",
     "source": "oepa/lima/edoc-3862689.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-3862689.pdf",
     "citation": {
       "source": "oepa/lima/edoc-3862689.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -297,12 +305,16 @@
     "detail": "affected Publicly Owned Treatment Works (POTW) Pretreatment Program",
     "source": "oepa/lima/edoc-2956099.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-2956099.pdf",
     "citation": {
       "source": "oepa/lima/edoc-2956099.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -565,12 +577,17 @@
     "detail": "action new; receiving Ottawa River (General High Quality Water); also referenced: Auglaize River",
     "source": "oepa/lima/edoc-3170365.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-3170365.pdf",
     "citation": {
       "source": "oepa/lima/edoc-3170365.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -588,12 +605,17 @@
     "detail": "",
     "source": "oepa/lima/edoc-3170365.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-3170365.pdf",
     "citation": {
       "source": "oepa/lima/edoc-3170365.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -1373,12 +1395,19 @@
     "detail": "action renewal; receiving Ottawa River",
     "source": "oepa/lima/edoc-2710555.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-2710555.pdf",
     "citation": {
       "source": "oepa/lima/edoc-2710555.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -1396,12 +1425,19 @@
     "detail": "",
     "source": "oepa/lima/edoc-2710555.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-2710555.pdf",
     "citation": {
       "source": "oepa/lima/edoc-2710555.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -1925,12 +1961,19 @@
     "detail": "action renewal; receiving Ottawa River",
     "source": "oepa/lima/edoc-2363111.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-2363111.pdf",
     "citation": {
       "source": "oepa/lima/edoc-2363111.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -1948,12 +1991,19 @@
     "detail": "action modification; receiving Ottawa River",
     "source": "oepa/oepa-2PK00002-shawnee-ii-fact-sheet-2023.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/oepa-2PK00002-shawnee-ii-fact-sheet-2023.pdf",
     "citation": {
       "source": "oepa/oepa-2PK00002-shawnee-ii-fact-sheet-2023.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -1971,12 +2021,19 @@
     "detail": "",
     "source": "oepa/lima/edoc-2363111.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-2363111.pdf",
     "citation": {
       "source": "oepa/lima/edoc-2363111.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -1994,12 +2051,19 @@
     "detail": "",
     "source": "oepa/oepa-2PK00002-shawnee-ii-fact-sheet-2023.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/oepa-2PK00002-shawnee-ii-fact-sheet-2023.pdf",
     "citation": {
       "source": "oepa/oepa-2PK00002-shawnee-ii-fact-sheet-2023.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -2089,11 +2153,11 @@
     "detail": "affected CSO stations (2PE00000034, 2PE00000007, 2PE00000002)",
     "source": "oepa/lima/edoc-2479808.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-2479808.pdf",
     "citation": {
       "source": "oepa/lima/edoc-2479808.epa.yaml",
       "source_kind": "document",
-      "page": null,
+      "page": 1,
       "pages": null,
       "confidence": "medium",
       "note": null,
@@ -2112,12 +2176,19 @@
     "detail": "action modification; receiving Ottawa River at River Mile 37.6",
     "source": "oepa/lima/edoc-2479810.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-2479810.pdf",
     "citation": {
       "source": "oepa/lima/edoc-2479810.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -2134,12 +2205,16 @@
     "detail": "affected Ottawa River → Auglaize River → Maumee River → Lake Erie Western Basin",
     "source": "maumee-tmdl/maumee-tp-wla-lima-loop.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "maumee-tmdl/Appendix-4-Individual-NPDES-Wasteload-Allocations-Final.pdf",
     "citation": {
       "source": "maumee-tmdl/maumee-tp-wla-lima-loop.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        8,
+        10
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -2181,12 +2256,19 @@
     "also_sources": [
       "oepa/oepa-2PH00007-american-bath-fact-sheet.npdes.yaml"
     ],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/oepa-2PH00007-american-bath-draft-pn-2024-03.pdf",
     "citation": {
       "source": "oepa/oepa-2PH00007-american-bath-draft-pn-2024-03.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -2246,12 +2328,19 @@
     "also_sources": [
       "oepa/oepa-2PH00007-american-bath-fact-sheet.npdes.yaml"
     ],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/oepa-2PH00007-american-bath-draft-pn-2024-03.pdf",
     "citation": {
       "source": "oepa/oepa-2PH00007-american-bath-draft-pn-2024-03.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -2767,12 +2856,15 @@
     "detail": "affected Wastewater treatment facility (Lima WWTP)",
     "source": "oepa/lima/edoc-3215065.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-3215065.pdf",
     "citation": {
       "source": "oepa/lima/edoc-3215065.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -2812,12 +2904,15 @@
     "detail": "affected Wastewater Treatment Plant (WWTP)",
     "source": "oepa/lima/edoc-3223944.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-3223944.pdf",
     "citation": {
       "source": "oepa/lima/edoc-3223944.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -3119,12 +3214,19 @@
     "also_sources": [
       "oepa/oepa-2PH00006-american-ii-fact-sheet.npdes.yaml"
     ],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/oepa-2PH00006-american-ii-draft-pn-2025-04.pdf",
     "citation": {
       "source": "oepa/oepa-2PH00006-american-ii-draft-pn-2025-04.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -3314,12 +3416,19 @@
     "also_sources": [
       "oepa/oepa-2PH00006-american-ii-fact-sheet.npdes.yaml"
     ],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/oepa-2PH00006-american-ii-draft-pn-2025-04.pdf",
     "citation": {
       "source": "oepa/oepa-2PH00006-american-ii-draft-pn-2025-04.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -3533,12 +3642,16 @@
     "detail": "affected Wetlands (0.33 acres); Fill impacts to waters of the state — Pike Run and Sugar Creek watersheds, Allen County, Ohio",
     "source": "permits/3702676.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3702676.pdf",
     "citation": {
       "source": "permits/3702676.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -3646,12 +3759,16 @@
     "detail": "affected Isolated wetlands",
     "source": "permits/3727059.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3727059.pdf",
     "citation": {
       "source": "permits/3727059.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -3670,12 +3787,16 @@
     "detail": "affected Wetlands (0.33 acres); Fill impacts to waters of the state — Pike Run and Sugar Creek watersheds, Allen County, Ohio",
     "source": "permits/3727544.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3727544.pdf",
     "citation": {
       "source": "permits/3727544.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -3694,11 +3815,11 @@
     "detail": "affected Forested wetland credits (0.7 acres) — Pearson Metropark Wetlands Mitigation Bank",
     "source": "permits/3789048.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3789048.pdf",
     "citation": {
       "source": "permits/3789048.epa.yaml",
       "source_kind": "document",
-      "page": null,
+      "page": 1,
       "pages": null,
       "confidence": "medium",
       "note": null,
@@ -3870,12 +3991,16 @@
     "detail": "affected Isolated wetlands (0.29 acres forested and 0.04 acres non-forested Category 1 wetlands)",
     "source": "permits/3788677.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3788677.pdf",
     "citation": {
       "source": "permits/3788677.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -3894,12 +4019,21 @@
     "detail": "7 parcel(s)",
     "source": "recorder/202508130008300.deed.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "recorder/bistrozzi-deeds/202508130008300.pdf",
     "citation": {
       "source": "recorder/202508130008300.deed.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -3917,12 +4051,18 @@
     "detail": "2 parcel(s)",
     "source": "recorder/202508130008312.deed.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "recorder/bistrozzi-deeds/202508130008312.pdf",
     "citation": {
       "source": "recorder/202508130008312.deed.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -3940,12 +4080,17 @@
     "detail": "1 parcel(s)",
     "source": "recorder/202508130008316.deed.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "recorder/bistrozzi-deeds/202508130008316.pdf",
     "citation": {
       "source": "recorder/202508130008316.deed.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4008,12 +4153,15 @@
     "detail": "affected isolated wetland",
     "source": "permits/3796349.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3796349.pdf",
     "citation": {
       "source": "permits/3796349.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4182,12 +4330,15 @@
     "detail": "affected Air pollution source(s)",
     "source": "permits/3866942.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3866942.pdf",
     "citation": {
       "source": "permits/3866942.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4206,12 +4357,15 @@
     "detail": "affected air permit application (DAPC) — emission-unit equipment specifications",
     "source": "permits/3859883.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3859883.pdf",
     "citation": {
       "source": "permits/3859883.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4252,11 +4406,11 @@
     "detail": "",
     "source": "plans/LMA1A-95-SPS-2025-10-28.plan.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "plans/bistrozzi-plans/LMA1A-95-SPS-2025-10-28.odg",
     "citation": {
       "source": "plans/LMA1A-95-SPS-2025-10-28.plan.yaml",
       "source_kind": "document",
-      "page": null,
+      "page": 1,
       "pages": null,
       "confidence": "medium",
       "note": null,
@@ -4276,12 +4430,15 @@
     "detail": "affected construction stormwater; receiving water Pike Run",
     "source": "permits/lma1a-npdes-cgp-coverage.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3898357.pdf",
     "citation": {
       "source": "permits/lma1a-npdes-cgp-coverage.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4299,12 +4456,19 @@
     "detail": "1 parcel(s)",
     "source": "recorder/202511180011830-amazon-deed.deed.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "recorder/port-authority/202511180011830-amazon-deed.pdf",
     "citation": {
       "source": "recorder/202511180011830-amazon-deed.deed.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4407,7 +4571,7 @@
     "detail": "affected Allen County American-Bath POTW (NPDES 2PH00007) → Pike Run → Ottawa River",
     "source": "oepa/lima/2dp00130-conveyance-and-authorization.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-4116228.pdf",
     "citation": {
       "source": "oepa/lima/2dp00130-conveyance-and-authorization.yaml",
       "source_kind": "document",
@@ -4433,12 +4597,16 @@
     "also_sources": [
       "permits/3987144.epa.yaml"
     ],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3987141.pdf",
     "citation": {
       "source": "permits/3987141.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4561,12 +4729,15 @@
     "detail": "affected isolated wetland",
     "source": "permits/3949585.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3949585.pdf",
     "citation": {
       "source": "permits/3949585.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4609,12 +4780,16 @@
     "detail": "affected isolated wetland (Wetland A)",
     "source": "permits/3966517.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3966517.pdf",
     "citation": {
       "source": "permits/3966517.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4673,12 +4848,15 @@
     "detail": "affected Isolated wetland (Category 2 forested wetland)",
     "source": "permits/3969235.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3969235.pdf",
     "citation": {
       "source": "permits/3969235.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4741,12 +4919,16 @@
     "detail": "affected Isolated wetlands — 1.86 acres of forested Modified Category 2 isolated wetland (Wetland A), plus 0.33 acre of Category 1 isolated wetland previously authorized; Sugar Creek and Pike Run watersheds, Allen County, Ohio",
     "source": "permits/3974496.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3974496.pdf",
     "citation": {
       "source": "permits/3974496.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4765,12 +4947,16 @@
     "detail": "affected isolated wetland (category 2 forested wetland)",
     "source": "permits/3977737.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/3977737.pdf",
     "citation": {
       "source": "permits/3977737.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4809,12 +4995,15 @@
     "detail": "affected isolated wetland (category 2 forested wetland)",
     "source": "permits/4009043.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/4009043.pdf",
     "citation": {
       "source": "permits/4009043.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4899,12 +5088,16 @@
     "also_sources": [
       "permits/4007485.epa.yaml"
     ],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/4006230.pdf",
     "citation": {
       "source": "permits/4006230.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -4985,11 +5178,11 @@
     "detail": "affected five delineated on-site wetlands (A-E) and the on-site surface-water features of Table 2; Wetland A is the one the Level 2 permit was filed over",
     "source": "permits/bosc-401-certifications.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/4011312.pdf",
     "citation": {
       "source": "permits/bosc-401-certifications.epa.yaml",
       "source_kind": "document",
-      "page": null,
+      "page": 1,
       "pages": null,
       "confidence": "medium",
       "note": null,
@@ -5177,12 +5370,16 @@
     "detail": "1 parcel(s); consideration 1",
     "source": "recorder/202603040002064.deed.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "recorder/bistrozzi-deeds/202603040002064.pdf",
     "citation": {
       "source": "recorder/202603040002064.deed.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5221,12 +5418,16 @@
     "detail": "affected Private sanitary sewer",
     "source": "permits/4074551.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/4074551.pdf",
     "citation": {
       "source": "permits/4074551.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5266,12 +5467,19 @@
     "detail": "action renewal; receiving Ottawa River",
     "source": "oepa/oepa-2PK00002-shawnee-ii-draft-pn-2026-03.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/oepa-2PK00002-shawnee-ii-draft-pn-2026-03.pdf",
     "citation": {
       "source": "oepa/oepa-2PK00002-shawnee-ii-draft-pn-2026-03.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5372,12 +5580,16 @@
     "detail": "affected private sanitary sewer",
     "source": "permits/4074527.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/4074527.PDF",
     "citation": {
       "source": "permits/4074527.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5396,12 +5608,16 @@
     "detail": "affected Private sanitary sewer, storm sewer, temporary lift station, future booster pump station",
     "source": "permits/4074529.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/4074529.pdf",
     "citation": {
       "source": "permits/4074529.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5464,12 +5680,17 @@
     "detail": "1 parcel(s)",
     "source": "recorder/202604210003890.deed.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "recorder/bistrozzi-deeds/202604210003890.pdf",
     "citation": {
       "source": "recorder/202604210003890.deed.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5509,12 +5730,19 @@
     "detail": "",
     "source": "oepa/oepa-2PK00002-shawnee-ii-draft-pn-2026-03.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/oepa-2PK00002-shawnee-ii-draft-pn-2026-03.pdf",
     "citation": {
       "source": "oepa/oepa-2PK00002-shawnee-ii-draft-pn-2026-03.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5725,12 +5953,48 @@
     "detail": "affected 115 emergency CI diesel-fired gensets (P001-P115; 114 data-hall gensets + 1 HUBGEN) and 36 cooling towers (P120-P155) for a data center",
     "source": "permits/4132514.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/4132514.pdf",
     "citation": {
       "source": "permits/4132514.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60,
+        64,
+        65,
+        66
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5748,12 +6012,19 @@
     "detail": "action new; receiving American – Bath Wastewater Treatment Plant (POTW)",
     "source": "oepa/2DP00130.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/2DP00130.pdf",
     "citation": {
       "source": "oepa/2DP00130.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5893,12 +6164,19 @@
     "detail": "",
     "source": "oepa/2DP00130.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/2DP00130.pdf",
     "citation": {
       "source": "oepa/2DP00130.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5916,12 +6194,15 @@
     "detail": "affected Wastewater Treatment Plant (WWTP) — Class IV facility, operator of record exemption under OAC Rule 3745-7-04(C)(3)(c)",
     "source": "oepa/lima/edoc-4215450.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/lima/edoc-4215450.pdf",
     "citation": {
       "source": "oepa/lima/edoc-4215450.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5940,12 +6221,30 @@
     "detail": "",
     "source": "permits/4230061.plan.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/4230061.pdf",
     "citation": {
       "source": "permits/4230061.plan.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5964,12 +6263,26 @@
     "detail": "",
     "source": "permits/4230062.plan.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/4230062.pdf",
     "citation": {
       "source": "permits/4230062.plan.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -5987,12 +6300,16 @@
     "detail": "affected Private Sanitary Sewer",
     "source": "permits/4230060.epa.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "permits/bistrozzi-permits/4230060.pdf",
     "citation": {
       "source": "permits/4230060.epa.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true

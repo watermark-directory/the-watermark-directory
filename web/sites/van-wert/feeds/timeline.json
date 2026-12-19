@@ -11,12 +11,19 @@
     "detail": "action renewal; receiving Town Creek",
     "source": "oepa/van-wert/2PD00006.fs.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/van-wert/2PD00006.fs.pdf",
     "citation": {
       "source": "oepa/van-wert/2PD00006.fs.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -34,12 +41,19 @@
     "detail": "",
     "source": "oepa/van-wert/2PD00006.fs.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/van-wert/2PD00006.fs.pdf",
     "citation": {
       "source": "oepa/van-wert/2PD00006.fs.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -59,12 +73,19 @@
     "also_sources": [
       "oepa/van-wert/2PD00006.f8aaad0a.npdes.yaml"
     ],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/van-wert/2PD00006.36a58063.pdf",
     "citation": {
       "source": "oepa/van-wert/2PD00006.36a58063.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -84,12 +105,19 @@
     "also_sources": [
       "oepa/van-wert/2PD00006.f8aaad0a.npdes.yaml"
     ],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/van-wert/2PD00006.36a58063.pdf",
     "citation": {
       "source": "oepa/van-wert/2PD00006.36a58063.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true

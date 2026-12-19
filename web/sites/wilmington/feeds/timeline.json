@@ -11,12 +11,19 @@
     "detail": "action modification; receiving Lytle Creek",
     "source": "oepa/wilmington/1PD00013.fs.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/wilmington/1PD00013.fs.pdf",
     "citation": {
       "source": "oepa/wilmington/1PD00013.fs.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -34,12 +41,19 @@
     "detail": "",
     "source": "oepa/wilmington/1PD00013.fs.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/wilmington/1PD00013.fs.pdf",
     "citation": {
       "source": "oepa/wilmington/1PD00013.fs.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true

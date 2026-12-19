@@ -53,12 +53,19 @@
     "detail": "action renewal; receiving Blanchard River",
     "source": "oepa/findlay/2PD00008.fs.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/findlay/2PD00008.fs.pdf",
     "citation": {
       "source": "oepa/findlay/2PD00008.fs.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -76,12 +83,19 @@
     "detail": "",
     "source": "oepa/findlay/2PD00008.fs.npdes.yaml",
     "also_sources": [],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/findlay/2PD00008.fs.pdf",
     "citation": {
       "source": "oepa/findlay/2PD00008.fs.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -123,12 +137,19 @@
     "also_sources": [
       "oepa/findlay/2PD00008.npdes.yaml"
     ],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/findlay/2PD00008.1abaf306.pdf",
     "citation": {
       "source": "oepa/findlay/2PD00008.1abaf306.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
@@ -170,12 +191,19 @@
     "also_sources": [
       "oepa/findlay/2PD00008.npdes.yaml"
     ],
-    "source_doc_rel": null,
+    "source_doc_rel": "oepa/findlay/2PD00008.1abaf306.pdf",
     "citation": {
       "source": "oepa/findlay/2PD00008.1abaf306.npdes.yaml",
       "source_kind": "document",
-      "page": null,
-      "pages": null,
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "confidence": "medium",
       "note": null,
       "verified": true
