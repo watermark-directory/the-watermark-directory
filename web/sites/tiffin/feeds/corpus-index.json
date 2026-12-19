@@ -6,7 +6,7 @@
     "label": "Tiffin",
     "scope": "site",
     "links_out": 3,
-    "links_in": 4,
+    "links_in": 5,
     "lines": 14,
     "updated": null
   },
@@ -869,6 +869,17 @@
     "updated": null
   },
   {
+    "id": "record/tiffin-council-2026-04-20-res-2026-42-data-cente",
+    "node_class": "record",
+    "kind": "record",
+    "label": "City of Tiffin Resolution 2026-42 — the twelve-month data-center moratorium, adopted 2026-04-20",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-19"
+  },
+  {
     "id": "record/tiffin-data-centers",
     "node_class": "record",
     "kind": "record",
@@ -877,6 +888,6 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-12-18"
+    "updated": "2026-12-19"
   }
 ]

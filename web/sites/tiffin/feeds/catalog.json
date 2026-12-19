@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "28a5770ee7b6d358ca753d91a81be61a15664d6e1e763355eb8bf9429ded483c",
-      "size_bytes": 8223,
+      "sha256": "5c16167cbb6b06dbf9671733f306e37fb99a3ac2dbc03674d5512304d1445650",
+      "size_bytes": 10244,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "28a5770ee7b6d358ca753d91a81be61a15664d6e1e763355eb8bf9429ded483c",
-      "size_bytes": 8223,
+      "sha256": "5c16167cbb6b06dbf9671733f306e37fb99a3ac2dbc03674d5512304d1445650",
+      "size_bytes": 10244,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -644,6 +644,58 @@
       "confidence": "medium",
       "note": null,
       "verified": true
+    }
+  },
+  {
+    "id": "tiffin-council-instruments",
+    "title": "Tiffin — City Council Primary-Instrument Set (Resolution 2026-42, the data-center moratorium)",
+    "scope": "extracted",
+    "collection": "tiffin",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Three City of Tiffin documents pulled 2026-12-19 and committed at data/documents/tiffin/council/ with a filename map: Resolution 2026-42 as adopted and signed (image-only scan, from the City's public \"Approved Legislation\" Google Drive folder linked from its past-meetings page), and the 2026-04-06 and 2026-05-04 regular Council minutes (native text layer, from tiffinohio.gov). The resolution was read from 200-DPI page renders, including four handwritten dates; the minutes from their text layers. Dates were content-verified from each document's own text, not from the filename or the upload path.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:tiffin",
+    "cadence": "static",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "tiffin",
+      "seneca-county-oh",
+      "city-council",
+      "local-legislation",
+      "moratorium",
+      "data-center"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/tiffin/council/2026-04-20-res-2026-42-data-center-moratorium.resolution.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "863a1273d099f84e4ccce90d17e0da6be37218d89e0218db59d74bc30a1ca7d6",
+      "size_bytes": 15874,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Three City of Tiffin documents pulled 2026-12-19 and committed at data/documents/tiffin/council/ with a filename map: Resolution 2026-42 as adopted and signed (image-only scan, from the City's public \"Approved Legislation\" Google Drive folder linked from its past-meetings page), and the 2026-04-06 and 2026-05-04 regular Council minutes (native text layer, from tiffinohio.gov). The resolution was read from 200-DPI page renders, including four handwritten dates; the minutes from their text layers. Dates were content-verified from each document's own text, not from the filename or the upload path.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {

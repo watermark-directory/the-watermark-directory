@@ -1,0 +1,29 @@
+meta:
+  collection: documents/tiffin
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2026-12-19T18:28:31+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 3
+    bytes: 613693
+    distinct_addresses: 3
+artifacts:
+- rel: documents/tiffin/council/2026.04.06 City Council Meeting Minutes.pdf
+  sha256: 92a7d2a63f7019de5af7130c8b252ac78b2b6021c78a44ff96dc0e48856ded52
+  bytes: 407550
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/tiffin/council/2026.05.04 - City Council Meeting Minutes.pdf
+  sha256: 7d4b868f134db4806bcbb62a4913b9958e7710f7ed70305f34a6c6f14fbe23f8
+  bytes: 102270
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/tiffin/council/Res. 2026-42.pdf
+  sha256: ea74746505e5fc91c5e72d8f60415b9ef133cd554d779ef3a1022531be7f59c8
+  bytes: 103873
+  media_type: application/pdf
+  redistributable: true

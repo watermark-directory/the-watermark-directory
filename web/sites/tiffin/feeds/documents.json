@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "slug": "tiffin",
+    "title": "Tiffin",
+    "description": "",
+    "entries": [
+      {
+        "rel": "tiffin/council/2026.04.06 City Council Meeting Minutes.pdf",
+        "name": "2026.04.06 City Council Meeting Minutes.pdf",
+        "size_bytes": 407550,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "tiffin/council/2026.05.04 - City Council Meeting Minutes.pdf",
+        "name": "2026.05.04 - City Council Meeting Minutes.pdf",
+        "size_bytes": 102270,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "tiffin/council/Res. 2026-42.pdf",
+        "name": "Res. 2026-42.pdf",
+        "size_bytes": 103873,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      }
+    ]
+  }
+]

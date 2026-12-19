@@ -23,7 +23,8 @@ tags:
 - sweep
 notes: >-
   2026-12-18 onboarding sweep (#1287). No project found. The one instrument is City of Tiffin
-  Resolution 2026-42 (twelve-month data-center moratorium): its second reading and the
-  administration's "no proposals" statement are [verified] from the 2026-04-06 Council minutes,
-  read by URL and sha256-pinned in the register but not yet filed in the vault; the 2026-04-20
-  adoption is [reference] until the adopted resolution or those minutes are read.
+  Resolution 2026-42 (twelve-month data-center moratorium), adopted and effective 2026-04-20. As of
+  2026-12-19 the signed resolution and the 2026-04-06 and 2026-05-04 Council minutes are held in
+  the vault (data/documents/tiffin/council/), so the introduction, second reading, the
+  administration's "no proposals" statement and the adoption are [verified]; the 6-0 tally stays
+  [reference] (the 2026-04-20 minutes are unposted) and the 2027-04-20 expiry is [inference].
