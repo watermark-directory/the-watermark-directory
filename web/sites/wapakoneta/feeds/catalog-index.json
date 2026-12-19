@@ -1,6 +1,6 @@
 {
   "site": "wapakoneta",
-  "catalog_version": "76f19db3116ae32456f680214050dbc2253ec8f7b30577b27e93cee6d5d333c9",
+  "catalog_version": "1adeca83b5b5b155996d496e9c80eda9b4f9881aea8c4e98cb9ddde81ef4ca2a",
   "contract_version": "2.11.0",
   "atoms": [
     {
@@ -1208,7 +1208,7 @@
       "kind": "lead",
       "site": "wapakoneta",
       "local_id": "BLOWDOWN-DESTINATION",
-      "title": "Where does the hauled cooling water go?",
+      "title": "Where does the hauled cooling fluid go?",
       "feed": "leads"
     },
     {
@@ -1217,6 +1217,14 @@
       "site": "wapakoneta",
       "local_id": "CTS-200MW-CEILING",
       "title": "The City's post describes 50 MW; the press reports a path to 70 acres and 200 MW",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wapakoneta:CTS-COUNSEL-ON-WAEDC",
+      "kind": "lead",
+      "site": "wapakoneta",
+      "local_id": "CTS-COUNSEL-ON-WAEDC",
+      "title": "CTS's local counsel sits on the board of the intermediary that wrote in support",
       "feed": "leads"
     },
     {

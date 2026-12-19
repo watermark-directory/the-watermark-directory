@@ -2,9 +2,9 @@
   "site": "wapakoneta",
   "bundle_version": "1.0.0",
   "contract_version": "2.11.0",
-  "generated_at": "2026-12-19T11:00:30+00:00",
+  "generated_at": "2026-12-19T21:06:06+00:00",
   "feed_count": 31,
-  "row_total": 573,
+  "row_total": 577,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -111,7 +111,7 @@
       "media_type": "application/json",
       "schema": "schemas/leads.schema.json",
       "kind": "collection",
-      "count": 6
+      "count": 7
     },
     {
       "name": "rsei",
@@ -223,7 +223,7 @@
       "media_type": "application/json",
       "schema": "schemas/open-questions.schema.json",
       "kind": "collection",
-      "count": 5
+      "count": 6
     },
     {
       "name": "impact-study",
@@ -247,7 +247,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 111
+      "count": 112
     },
     {
       "name": "corpus-nodes",
@@ -255,7 +255,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 111
+      "count": 112
     },
     {
       "name": "ask-embeddings",

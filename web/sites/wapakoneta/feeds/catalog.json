@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "aa6dfdfdbeb0347ec7b5b394e72c7c0a91cea350c5f6b7ad6b0fa72b3e39ba5d",
-      "size_bytes": 69629,
+      "sha256": "7fb0cfc94b54cab1505c826b9c03fdb664051c5e9d2dff51a7e54bce70262aae",
+      "size_bytes": 84821,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -221,8 +221,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "aa6dfdfdbeb0347ec7b5b394e72c7c0a91cea350c5f6b7ad6b0fa72b3e39ba5d",
-      "size_bytes": 69629,
+      "sha256": "7fb0cfc94b54cab1505c826b9c03fdb664051c5e9d2dff51a7e54bce70262aae",
+      "size_bytes": 84821,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
