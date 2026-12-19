@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-19T22:11:15.473042+00:00'
+reconciled_at: '2026-12-19T21:48:27.880272+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -369,8 +369,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 5ab4d8a4123b20c0565e90257b34926fe3c35f44fb6b850f99120d56fbbe33f0
-    size_bytes: 790800
+    sha256: 49a7ac6734a0b01d82ebbb4c13a9add3d9140a7f5711439af7df89ee4110a715
+    size_bytes: 776227
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -588,8 +588,8 @@ entries:
         stale: false
       tiffin:
         exists: true
-        sha256: 5c16167cbb6b06dbf9671733f306e37fb99a3ac2dbc03674d5512304d1445650
-        size_bytes: 10244
+        sha256: 7e76da83eb239daa38eca14a9d58941cc8d6534d9270c16d14f5bcecd9b60d74
+        size_bytes: 10738
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -628,8 +628,8 @@ entries:
         stale: false
       wapakoneta:
         exists: true
-        sha256: bb690d0590c4cac3633dfd8142a15acee94e4e21d73d66f733973be9978cc4d9
-        size_bytes: 99888
+        sha256: 7fb0cfc94b54cab1505c826b9c03fdb664051c5e9d2dff51a7e54bce70262aae
+        size_bytes: 84821
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -886,8 +886,8 @@ entries:
     site_scope: site:sidney
   data-centers-tiffin:
     exists: true
-    sha256: 5c16167cbb6b06dbf9671733f306e37fb99a3ac2dbc03674d5512304d1445650
-    size_bytes: 10244
+    sha256: 7e76da83eb239daa38eca14a9d58941cc8d6534d9270c16d14f5bcecd9b60d74
+    size_bytes: 10738
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -936,8 +936,8 @@ entries:
     site_scope: site:van-wert
   data-centers-wapakoneta:
     exists: true
-    sha256: bb690d0590c4cac3633dfd8142a15acee94e4e21d73d66f733973be9978cc4d9
-    size_bytes: 99888
+    sha256: 7fb0cfc94b54cab1505c826b9c03fdb664051c5e9d2dff51a7e54bce70262aae
+    size_bytes: 84821
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -4508,8 +4508,8 @@ entries:
     site_scope: basin-shared
   tiffin-council-instruments:
     exists: true
-    sha256: 863a1273d099f84e4ccce90d17e0da6be37218d89e0218db59d74bc30a1ca7d6
-    size_bytes: 15874
+    sha256: 7d5eab292e0842f190ca9e15646576f26eeb14100473030f725fc3cbad363f66
+    size_bytes: 16346
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -4661,16 +4661,6 @@ entries:
     size_bytes: 37440
     lfs_materialized: true
     file_count: 4
-    missing: []
-    asof: null
-    stale: false
-    site_scope: site:wapakoneta
-  wapakoneta-project-apollo-webinars:
-    exists: true
-    sha256: 4b23e27ae419fc16fc875658971e8c934efa07be86222f18cabbfff1ac5c77e5
-    size_bytes: 130675
-    lfs_materialized: true
-    file_count: 3
     missing: []
     asof: null
     stale: false
