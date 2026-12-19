@@ -843,11 +843,15 @@ Cooling" (`XkEcMw6uhn4`, 2026-12-01, 65 min); Webinar 3, "Community Benefits" (`
 
 ### Water: the account has changed since the City's post
 
-- **The 5,000–10,000 gal/day figure is no longer cooling water.** The City relayed it as what the
-  facility would require, with cooling water "periodically removed" (§1.1). The Q&A now calls it
-  "a planning ceiling with a significant buffer" for day-to-day use: "restrooms and break-room use,
-  cleaning and maintenance" (Water q.2). Its own table gives "Expected ~5,000 gal/day" (Infrastructure
-  q.6), and the home page says "comparable to 5–10 homes".
+- **The 5,000–10,000 gal/day figure is no longer evaporative cooling water.** The City relayed it
+  as what the facility would require, with cooling water "periodically removed" (§1.1). Asked
+  whether it includes "cooling, restrooms, maintenance, refilling, and extreme heat", the Q&A
+  answers "Yes, for day-to-day operation" and calls it "a planning ceiling with a significant
+  buffer": "restrooms and break-room use, cleaning and maintenance" (Water q.2). The cooling share
+  inside it is the loop's top-ups, "only to replace the small amount lost during maintenance" (Water
+  q.1). There is no routine evaporative draw. The 75,000-gal initial fill is the one stated
+  exception and sits outside the ceiling (Water q.2–q.3). Its own table gives "Expected ~5,000
+  gal/day" (Infrastructure q.6), and the home page says "comparable to 5–10 homes".
   - `[inference]` At 5,000 gal/day, 5–10 homes means 500–1,000 gal per home per day. The site gives
     no per-home figure, so its three ways of stating the same use cannot be reconciled from its own
     numbers.
