@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-18T14:13:08+00:00'
+  generated_at: '2026-12-19T18:22:24+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 46
-    bytes: 24917917
-    distinct_addresses: 46
+    artifacts: 51
+    bytes: 26197310
+    distinct_addresses: 51
 artifacts:
 - rel: documents/wapakoneta/auglaize-commissioners/April 2, 2026_0.pdf
   sha256: f67b97945a919d4dafd3e33edc36bb5f85a0c231c5bb4642b26dd154a52f4fc0
@@ -235,6 +235,31 @@ artifacts:
 - rel: documents/wapakoneta/reference/OWEA_2019-Wapakoneta.pdf
   sha256: d162f51387e3c4910417e05f7316d9a314df8b1de3b4a221045bead65dd7f09d
   bytes: 2887120
+  media_type: application/pdf
+  redistributable: false
+- rel: documents/wapakoneta/reference/dayton-development-coalition.pdf
+  sha256: 21e4a6c9f78c1e6749e4c49561f3a131c145e1880b1cd3789b2925dc6b0b8c91
+  bytes: 93548
+  media_type: application/pdf
+  redistributable: false
+- rel: documents/wapakoneta/reference/project-apollo-community-qa.pdf
+  sha256: c9d34aadac052dcc60450f4b0e0d7e1b19ec4a887ed755d74b0d5a11330c49b7
+  bytes: 138707
+  media_type: application/pdf
+  redistributable: false
+- rel: documents/wapakoneta/reference/telephone-service-company.pdf
+  sha256: 3ba19c2fd23ddb173953fc5bfbfa28882f70dcd1d254ac4e918f98c25b4a73fb
+  bytes: 235317
+  media_type: application/pdf
+  redistributable: false
+- rel: documents/wapakoneta/reference/waedc.pdf
+  sha256: 33b028fa63d899c1425e9db3be341f56c07e5f90b780f5229cee5918c86e07f6
+  bytes: 761034
+  media_type: application/pdf
+  redistributable: false
+- rel: documents/wapakoneta/reference/wapakoneta-city-schools.pdf
+  sha256: 9fa4ed8062bfa321fcb221d64436acccb208c9d65f3a267c32a276ace551c250
+  bytes: 50787
   media_type: application/pdf
   redistributable: false
 - rel: documents/wapakoneta/sec/0001079973-26-001535.pdf
