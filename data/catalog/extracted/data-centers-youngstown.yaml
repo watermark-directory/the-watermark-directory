@@ -22,6 +22,8 @@ tags:
 - youngstown
 - sweep
 - city-council
+- hubbard
+- moratorium
 notes: >-
   2026-11-02 network sweep. Register opened for a registered tracking site; nothing here is in the
   corpus yet. Press is [reference]; [verified] only for instruments read in the sweep — see the
@@ -31,4 +33,7 @@ notes: >-
   moratorium talk stay [reference]. 2026-12-18: Youngstown City Council's posted 2026 agendas and
   minutes (36, through 2026-12-02) searched; none carries data-center legislation, a dated negative
   [verified] as to what the City posts. The four post-announcement meetings are shelved under
-  data/documents/youngstown/council/ with a filename-map that hashes the rest.
+  data/documents/youngstown/council/ with a filename-map that hashes the rest. 2026-12-18: Hubbard context
+  (§5) — the City's Ordinance 12-26 (12-month data-center moratorium, passed 2026-06-01), the
+  2026-06-01 and 2026-07-20 minutes (the mayor's NDA account; 612 valid petition signatures) and the
+  Trumbull BOE official results shelved under data/documents/youngstown/hubbard/ [verified].
