@@ -1,7 +1,7 @@
 # Wapakoneta / Auglaize Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Wapakoneta watershed point (upper Auglaize River → **Maumee** at
-Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18** (#2184). Tags are BOSC evidentiary discipline:
+Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18; the developer's own site, projectapollo.co, added 2026-12-19** (#2184). Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. This records the public record as of the date above
@@ -812,6 +812,222 @@ School". Cite it as "the December meeting (minutes dated 2026-12-08)". Which dat
 - To pull: the Project Apollo website and webinar recordings; the community benefit plan as written;
   the Duncan & Allen engagement; the 2026-11-02 minutes (§1.7's tip); and the date of the December
   meeting.
+
+## Update 2026-12-19 — the developer's own site, projectapollo.co
+
+Source: the "Project Apollo" website that Zinurov told Council about on 2026-11-16, captured
+2026-12-19 with its 11-page *Community Questions & Answers* and the four letters it posts. All of
+it is shelved under `data/documents/wapakoneta/reference/`; the hashes, fetch times and PDF dates
+are in that shelf's `filename-map.yaml`. The site names "Colocation Technology Services and Duos
+Technologies Group" as proposers and gives `projectapollo@colotech.co` as its contact. **Everything
+it says about the project is the developer's account `[reference]`**, written to persuade.
+Every page of the Q&A is footed "Current planning estimates; subject to final design and applicable
+approvals."
+
+**Still no instrument.** The documents list gives "Conceptual site plan — Posted with the permit
+application — **Pending**", and the Q&A speaks of "the Conditional Use Permit we will request". So
+as of 2026-12-19 the developer itself says no application is filed `[reference]`, and
+`facilities=()` stands.
+
+The three webinars are on YouTube (channel "Project Apollo"): Webinar 1, "Introducing Project
+Apollo" (`kprUcNnpNC0`, uploaded 2026-11-24, 33 min); Webinar 2, "Water, Sound, Electricity and
+Cooling" (`XkEcMw6uhn4`, 2026-12-01, 65 min); Webinar 3, "Community Benefits" (`2KJ7WlmPKIM`,
+2026-12-04, 39 min). **They are not transcribed here.** The open house was
+"December 8, 2026 · 3–7 PM", Wapakoneta High School.
+
+- `[inference]` **This bears on the December meeting's date.** The open house was at the high
+  school until 7 pm on 12-08. The minutes put Council "at 7:45pm on December 8, 2026 at Wapakoneta
+  High School", so they place both on the same evening at the same venue. That supports the
+  minutes' date over the agenda's 2026-12-07. It does not settle it: the site schedules the open
+  house, not the Council meeting.
+
+### Water: the account has changed since the City's post
+
+- **The 5,000–10,000 gal/day figure excludes routine evaporative cooling.** The City relayed it as
+  what the facility would require, with cooling water "periodically removed" (§1.1). Asked
+  whether it includes "cooling, restrooms, maintenance, refilling, and extreme heat", the Q&A
+  answers "Yes, for day-to-day operation" and calls it "a planning ceiling with a significant
+  buffer": "restrooms and break-room use, cleaning and maintenance" (Water q.2). The cooling share
+  inside it is the loop's top-ups, "only to replace the small amount lost during maintenance" (Water
+  q.1). There is no routine evaporative draw. The 75,000-gal initial fill is the one stated
+  exception and sits outside the ceiling (Water q.2–q.3). Its own table gives "Expected ~5,000
+  gal/day" (Infrastructure q.6), and the home page says "comparable to 5–10 homes".
+  - `[inference]` At 5,000 gal/day, 5–10 homes means 500–1,000 gal per home per day. The site gives
+    no per-home figure, so its three ways of stating the same use cannot be reconciled from its own
+    numbers.
+- **The cooling design is now stated:** a sealed loop of "water and propylene-glycol mixture",
+  "outdoor dry coolers", "no routine evaporative heat rejection", "no cooling towers", and
+  "factory-sealed refrigerant" in the chillers (Water q.1; Environmental q.1). If that holds, the
+  loop consumes no water day to day. That is a design claim, not a measured one.
+- **Initial fill: "approximately 75,000 gallons"** from the municipal system, over several days at
+  start-up (Water q.3). This is a figure new to the register.
+- **What "hauled off-site" now means (lead `BLOWDOWN-DESTINATION`).** Not a periodic blowdown
+  stream. The loop is replaced only "when testing calls for it, typically several years apart". The
+  fluid is "pumped into tanker trucks by a licensed industrial waste contractor, documented on a
+  manifest, and taken to a licensed facility for recycling or disposal" (Environmental q.2).
+  - The question narrows from a recurring water stream to an occasional glycol change-out. The
+    receiving facility is still unnamed `[open]`.
+- **Groundwater.** "Municipal water only." The developer "will accept a permit condition
+  prohibiting on-site water wells" (Water q.5). It says the project "will not withdraw groundwater"
+  (Water q.6).
+  - `[inference]` That is true only of on-site wells. The City's own supply **is** groundwater, the
+    Teays Valley aquifer (§1.4), so every gallon the project buys is pumped from it.
+- §1.4's "net consumption" stays `[open]`. The developer's figures now say the consumptive share of
+  cooling is nil. Nothing outside its own materials supports that yet.
+
+### Power
+
+- **The service arrangement, as the developer puts it.** A "separate Delivery Service Customer"
+  that "buys its own power under its own contract", served "from AEP's 138 kV transmission system
+  at the site through its own dedicated, separately metered delivery point" (Electricity q.1–2).
+  The diagram labels that connection "Metered and billed by the City". The home page says the power
+  comes "from the wholesale PJM energy market"; the City's post said it would be bought through AMP
+  (§1.1). Both may be true of one contract. Which it is is `[open]` until the Electric Service
+  Agreement exists.
+- **It also says it would pay for work on the City's system**, even though it would not connect
+  to it.
+  - The Q&A: the project pays for "any work on the City's system that its load requires".
+  - The home page: it "would fund required improvements to the City's electric infrastructure" and
+    "invest significant capital in improvements to the City's electric grid".
+  - The diagram: the project "does not connect through the City's existing substation or
+    distribution lines".
+  - `[open]` What City-system work a load off the City's system would require is not said.
+- **AEP feasibility.** "AEP's feasibility study found that the transmission system can serve the
+  proposed 50 MW load, subject to final service and interconnection agreements." The study is still
+  not in hand.
+- **Backup generation.** "Standby diesel generators" on ultra-low-sulfur diesel in double-walled
+  tanks, tested "30 minutes or less a month" per unit, that "require an Ohio EPA air permit before
+  installation" (Electricity q.3). The number of units and their rating are `[open]`.
+  - **An Ohio EPA air permit-to-install for the gensets would be the first state instrument this
+    project files.** Watch for it in eDocs.
+- **On-site generation.** None is proposed. The Q&A says, though: "We have had preliminary,
+  non-binding discussions about whether locally produced power from City's wastewater could
+  supplement grid supply" (Electricity q.4).
+  - `[inference]` The only wastewater-to-energy arrangement on the City's record is Regensyn's
+    cooperation agreement at the WRF (§2a, Ord. 2026-20). The Q&A does not name Regensyn, so the
+    link rests on subject matter alone.
+  - The developer also says it proposes no nuclear generation and "will accept a permit condition
+    to that effect."
+- **200 MW.** "The City's question references 200 MW. That figure describes what the site could
+  eventually accommodate; it is not what the Project is applying for" (Electricity q.5). Elsewhere:
+  "the most the site could theoretically reach".
+  - `[inference]` The 200 MW figure first appears in this register as WAEDC's briefing to Council
+    (§1.2), not as the City's. The Q&A attributes it to the City's question and not to its own
+    materials.
+
+### Land and approvals
+
+- **Annexation, in the developer's own words.** The kWh tax is retained by the City "under current
+  Ohio law, following annexation and municipal electric service" (Community Impact q.3). That agrees
+  with Burton's list at the December meeting. Which land is outside city limits stays `[open]`.
+- **One parcel, described.**
+  - "This parcel has been marketed for industrial use for more than a decade" (Community Impact q.7).
+  - On it: "a private access drive from Short Road", a substation and a stormwater detention basin.
+  - Off it: "a short transmission connection to the adjacent AEP transmission line" (Infrastructure
+    q.1).
+  - `[inference]` So the parcel fronts Short Road and adjoins an AEP line. §2 records AEP Ohio
+    Transmission's 4.27 ac at 570 Short Road. That narrows the search without identifying the
+    parcel, so no geometry is committed and `places` stays locked.
+- **The approvals it names:** a Conditional Use Permit before the Planning Commission; a
+  Development Agreement; an Electric Service Agreement with minimum-charge provisions; water and
+  sewer agreements; the Ohio EPA air permit; SPCC; and stormwater.
+- **The studies it promises, and when:**
+  - Before the Planning Commission hearing: an independent acoustic study, with baseline
+    measurements and low-frequency sound (Noise and Lighting q.1, q.6), and a "detailed estimate" of
+    tax and utility revenue (Community Impact q.3).
+  - Filed with the application: traffic, stormwater and environmental studies, alongside the
+    acoustic study (Public Information q.7).
+  - Before construction and again after energization: independent EMF measurements at the property
+    line and nearest residences (Environmental q.7).
+
+  It also offers "a numeric property-line sound limit as a Conditional Use Permit condition". All of
+  this is a promise `[reference]`. None of it exists yet.
+- An "Ohio Department of Natural Resources review of the industrial center found no records of
+  endangered or threatened species at the site or within one mile" (Environmental q.6). That review
+  is not in hand `[open]`.
+
+### Money, jobs, and who operates it
+
+- **The December offer is not on the site.** Neither the site nor the Q&A mentions the
+  $50 million / 10-year community benefit plan or the $1.6 million a year Zinurov offered Council.
+  The Q&A says only that the developer is "open to discussing appropriate community investments or
+  partnerships" (Community Impact q.6).
+  - The home page gives one figure: the kWh tax "could provide more than $1 million annually to the
+    City" at 50 MW.
+  - No local incentive is requested, and the developer would accept a Development Agreement clause
+    stating that "no local incentive has been or will be requested" (Community Impact q.4).
+- **Jobs: "20–30"**, "about 25 staff plus occasional deliveries" (Community Impact q.1;
+  Infrastructure q.6).
+- **The operator is not settled in the developer's own document.**
+  - "CTS is the developer. The facility may ultimately be operated by CTS or by an end-user tenant"
+    (Public Information q.5).
+  - "The engineering firm, general contractor, and operator will be identified to the City as the
+    project advances" (Public Information q.1).
+  - At the December meeting, Duos's Patel told Council that Duos "would be responsible for operating
+    the facility".
+  - So the operator is `[open]`, and the developer's written account is weaker than its spoken one.
+- **The site's contact address is `@colotech.co`.** That ties the site to the colotech.co
+  footprint (lead `CTS-IDENTITY`) by its own address. It is still a name, not the SOS record
+  `[inference]`.
+
+### The four "Voices of Support"
+
+- **Telephone Service Company** (Lonnie D. Pedersen, COO), to Council, dated **2026-09-03**: "TSC has
+  had discussions with the developer and sees this project as appropriately sized"; "this is not a
+  Hyperscale data center, but a small business".
+- **WAEDC** (Alan Davis, President), to Council, undated; the PDF was created **2026-09-04**.
+  Support for "continued evaluation and advancement of a reasonably sized and appropriately entitled
+  data center".
+- **Dayton Development Coalition** (Julie Sullivan), to Council, dated **2026-09-08** (the PDF was
+  created 2026-09-25): "cautious but optimistic support".
+- **Wapakoneta City Schools** (Aaron Rex), dated **2026-12-04**. It has no addressee and names no
+  project, developer or data center; it praises businesses that invest "without seeking tax
+  abatements". The site files it as support for the project. The letter itself does not say so.
+
+What the letters show:
+
+- `[inference]` **Three of the four were written in early September 2026.** That is a month before
+  the earliest press account in this register (WDN, 2026-10-08) and before Bloomfield's 2026-10-05
+  briefing to Council (§1.2a). Those three are addressed to Council.
+  - They are dated 09-03, 09-04 (by file metadata) and 09-08. Council's executive session on
+    "confidential information regarding economic development", which invited Bloomfield, was on
+    **2026-09-08** (§1.2a).
+  - The timing fits a session about CTS. It does not show one: the session's subject is unminuted.
+  - Whether Council received the letters then, and whether they are in its record, is `[open]`.
+- **CTS's local counsel is a WAEDC director.**
+  - Michael Burton (Jauert & Burton) spoke at the December meeting as counsel "representing
+    Colocation Technology Services & Duos Technology Group" (§Update 2026-12-18).
+  - "MIKE BURTON" is a director on WAEDC's e-filed returns for the years ending 2023-09-30,
+    2024-09-30 and 2025-09-30 `[verified]` as to the returns
+    (`irs/202430269349200203_public.xml`, `irs/202423209349200142_public.xml`,
+    `irs/202513049349200236_public.xml`).
+  - WAEDC's letter lists "Michael Burton, Jauert & Burton LLP" among its directors, and its board
+    page lists him too (`reference/whywapakoneta.com-waedc-board.html`, 2026-11-03) `[reference]`.
+  - So the developer's counsel sits on the board of the intermediary that wrote in support of his
+    client's project. That is a fact about seats. When Burton's engagement by CTS began, and whether
+    WAEDC's board acted on its letter with him present or recused, are `[open]`. This register says
+    nothing about whether anyone acted improperly.
+- **The other signers are WAEDC directors too.** Pedersen is a director on all three returns, and
+  Rex is listed in WAEDC's letter. So two of the three local letters come from WAEDC's own board,
+  and the third is WAEDC's.
+- **The letter's list leaves out the City officials.** It names eleven directors: Burton, Farley,
+  Thornbury, Rex, Young, Jarvis, Davis, Pedersen, Walters, Bice and Place. It names neither Mayor
+  Lee nor Council President Doll, who are directors on the FY2025 return (§1.7). Whether they left
+  the board, recused from the letter, or were left off it is `[open]`.
+
+### What this changes in the open list
+
+- `BLOWDOWN-DESTINATION` narrows to an occasional glycol change-out. The receiving facility is
+  still `[open]`.
+- §1.1's "informational meetings" are held: three webinars and the 12-08 open house. Transcribing
+  the webinars is the next pull; Webinar 2 (water, sound, electricity, cooling) comes first.
+- **To pull:**
+  - the webinar transcripts;
+  - Council's September 2026 minutes, for receipt of the letters;
+  - the start of Burton's engagement;
+  - the Ohio EPA air PTI for the gensets, once one is filed;
+  - the ODNR species review;
+  - the City's 2026 posting of the CUP application, when one exists.
 
 ## Appendix — the City's statement, as pasted (2026-10-12)
 

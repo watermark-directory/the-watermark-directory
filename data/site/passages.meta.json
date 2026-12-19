@@ -573,6 +573,11 @@
     "wapakoneta/irs/341556135_202409_990EO_2025032723266748.pdf",
     "wapakoneta/irs/341556135_202509_990EO_2026032424029331.pdf",
     "wapakoneta/reference/OWEA_2019-Wapakoneta.pdf",
+    "wapakoneta/reference/dayton-development-coalition.pdf",
+    "wapakoneta/reference/project-apollo-community-qa.pdf",
+    "wapakoneta/reference/telephone-service-company.pdf",
+    "wapakoneta/reference/waedc.pdf",
+    "wapakoneta/reference/wapakoneta-city-schools.pdf",
     "wapakoneta/sec/0001079973-26-001535.pdf",
     "west-union/acrwd/finance/2024 Financial Statements.pdf",
     "west-union/acrwd/finance/2025 Financial Statements.pdf",
@@ -610,6 +615,6 @@
     "west-union/acrwd/minutes/Minutes-July 26.pdf",
     "west-union/county/development-agreement.pdf"
   ],
-  "documents_with_passages": 486,
-  "passage_count": 9310
+  "documents_with_passages": 489,
+  "passage_count": 9324
 }

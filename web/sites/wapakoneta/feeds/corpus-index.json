@@ -39,7 +39,7 @@
     "label": "Wapakoneta",
     "scope": "site",
     "links_out": 3,
-    "links_in": 33,
+    "links_in": 34,
     "lines": 14,
     "updated": null
   },
@@ -916,11 +916,11 @@
     "id": "question/lead-blowdown-destination",
     "node_class": "question",
     "kind": "lead",
-    "label": "Where does the hauled cooling water go?",
+    "label": "Where does the hauled cooling fluid go?",
     "scope": "site",
     "links_out": 2,
     "links_in": 0,
-    "lines": 22,
+    "lines": 25,
     "updated": null
   },
   {
@@ -931,7 +931,18 @@
     "scope": "site",
     "links_out": 2,
     "links_in": 0,
-    "lines": 24,
+    "lines": 26,
+    "updated": null
+  },
+  {
+    "id": "question/lead-cts-counsel-on-waedc",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "CTS's local counsel sits on the board of the intermediary that wrote in support",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 26,
     "updated": null
   },
   {
@@ -1119,7 +1130,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-12-18"
+    "updated": "2026-12-19"
   },
   {
     "id": "record/wapakoneta-governance-council-2024-data-center-o",
