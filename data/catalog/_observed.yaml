@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T23:47:28.275188+00:00'
+reconciled_at: '2026-12-19T00:15:45.519377+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -369,10 +369,10 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 04f689c596b44312a0db3fa1c636393f385ddcabac81f640a2fc8728d48b99cb
-    size_bytes: 750297
+    sha256: 65a62b8800bfc17905ff61f24fc29b34c240ccb72c277525438760698829fa6b
+    size_bytes: 758222
     lfs_materialized: true
-    file_count: 36
+    file_count: 37
     missing: []
     asof: null
     stale: false
@@ -582,6 +582,14 @@ entries:
         exists: true
         sha256: 67b97b9319fac1a6205f1a4deb3ccd030a34400272e021e85152dc1ac63293db
         size_bytes: 17312
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      tiffin:
+        exists: true
+        sha256: e02e67d2f9c434dbd4bb44705689b397e379da64703c14d966b02b3111f52762
+        size_bytes: 7925
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -876,6 +884,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:sidney
+  data-centers-tiffin:
+    exists: true
+    sha256: e02e67d2f9c434dbd4bb44705689b397e379da64703c14d966b02b3111f52762
+    size_bytes: 7925
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:tiffin
   data-centers-toledo:
     exists: true
     sha256: fdc4d2518b824d8a2ac8e6c5510f997a859b6b5fc2b4aa0007d6e7ae2ec98ede
@@ -1158,10 +1176,10 @@ entries:
     site_scope: basin:wabash
   economics-baseline:
     exists: true
-    sha256: b96c7a4760362c4135b48c7f5ee20cd99455337e0e0775a192b45b36b4ea3cca
-    size_bytes: 959618
+    sha256: 93e1a57bfd33c7f6f8e21d437f823ccbe083f69b4a34b91676517e9085f4ea2f
+    size_bytes: 992479
     lfs_materialized: true
-    file_count: 30
+    file_count: 31
     missing: []
     asof: null
     stale: false
@@ -1327,6 +1345,14 @@ entries:
         file_count: 1
         asof: null
         stale: false
+      tiffin:
+        exists: true
+        sha256: c9ed12fba443df82bb2dd58dbfadd1ad54207a2db555e607863e0ea7681a5e9e
+        size_bytes: 32861
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
       toledo:
         exists: true
         sha256: b262ff4233419fa2404cd2acabae05b2c1996697aece99e1ea122dcb92ab7ab9
@@ -1419,10 +1445,10 @@ entries:
     site_scope: basin-shared
   eia-consumer-energy:
     exists: true
-    sha256: 41178c1fc5010300ac49fc3559a98485a89301a1930ade20b8aa42b2214c912e
-    size_bytes: 90744
+    sha256: 0158a4dde9d3cbdaad740a9c897f04c51bc67a7c3cf9173dff4e1a32340fc324
+    size_bytes: 96125
     lfs_materialized: true
-    file_count: 30
+    file_count: 31
     missing: []
     asof: null
     stale: false
@@ -1584,6 +1610,14 @@ entries:
         exists: true
         sha256: 27e447a04909a5c9c4652a1432cc273efb858ebddc130173d1a490de9fb0a081
         size_bytes: 1232
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      tiffin:
+        exists: true
+        sha256: 2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3
+        size_bytes: 5381
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1761,10 +1795,10 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: 9fd3bab131ae1552b9dc2aa9e3fba2b6a725b84bfda90d709c831e84b2177bb0
-    size_bytes: 136718
+    sha256: 81abd19b0fb073fc02a40101a301c61ed3f00c4add17114edda9f0bce41d5f29
+    size_bytes: 140367
     lfs_materialized: true
-    file_count: 30
+    file_count: 31
     missing: []
     asof: null
     stale: false
@@ -1926,6 +1960,14 @@ entries:
         exists: true
         sha256: 366ede5e36ef7319c494dbdf81b56ec489cfab9d5fd0a9b4e7ef30b5d076311d
         size_bytes: 5907
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      tiffin:
+        exists: true
+        sha256: 0b9153dff166f5a82c54f15982e0204c949eae379fa359d31da253e2b75c52fe
+        size_bytes: 3649
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2260,10 +2302,10 @@ entries:
     site_scope: basin:maumee
   hydrology-atlas14-corridor-ddf:
     exists: true
-    sha256: 8749d111d4eb0a4227e41277bf9d875cfca69c0c470c3fa1af03339099b79d5d
-    size_bytes: 25840
+    sha256: 1cab59325f1fa67d639503c575a494253c18bd620797a27b44431398c9cd1a8e
+    size_bytes: 26699
     lfs_materialized: true
-    file_count: 30
+    file_count: 31
     missing: []
     asof: null
     stale: false
@@ -2429,6 +2471,14 @@ entries:
         file_count: 1
         asof: null
         stale: false
+      tiffin:
+        exists: true
+        sha256: 053a289637a76a495896ec1b86936561394963cdfb75ecf85d4f55363b6efe26
+        size_bytes: 859
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
       toledo:
         exists: true
         sha256: d82c8e8db44987d1c7f97281465988637ae26d80a3a3a5113723dd425455ec67
@@ -2521,10 +2571,10 @@ entries:
     site_scope: lima-legacy
   hydrology-nasa-power-climatology:
     exists: true
-    sha256: 54963959f9559bcc263ccfdaf28ba0905452ecd5fbaa2fbf8252b1a628bbd31a
-    size_bytes: 79452
+    sha256: abdb0802abc5a7d3bb2a7379473bac2e72da0828fd00b907c41cf09c4a663f93
+    size_bytes: 82091
     lfs_materialized: true
-    file_count: 30
+    file_count: 31
     missing: []
     asof: null
     stale: false
@@ -2686,6 +2736,14 @@ entries:
         exists: true
         sha256: bbf0b25f9dfd56c5435ed15471793812c9d341021c1ce030d021c60d098f51d1
         size_bytes: 2645
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      tiffin:
+        exists: true
+        sha256: ad2be2f4c89acbc60961d22d33bdcbd1143ebbf7693d17dd64b4bd6ca6288525
+        size_bytes: 2639
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3952,10 +4010,10 @@ entries:
     site_scope: basin-shared
   rsei-inventory:
     exists: true
-    sha256: e2287b64fa3a4fbe617ef53b477d2940cdd930d853d80b6307981c41ee237c94
-    size_bytes: 4371791
+    sha256: dcbecdb840495cd4b55a8f89ddb8016dcc018f12377b135d37c325de6e493b1b
+    size_bytes: 4445450
     lfs_materialized: true
-    file_count: 31
+    file_count: 32
     missing: []
     asof: null
     stale: false
@@ -4117,6 +4175,14 @@ entries:
         exists: true
         sha256: ee451bfb56f9b783cb53cb8745736a33c8250353771dfc4c0e08c5d29550348e
         size_bytes: 99248
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      tiffin:
+        exists: true
+        sha256: d5e250227d44f3b797bddc8c01e7e04fd064f5704ee1721c0b8d1b7d97a48655
+        size_bytes: 73659
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4390,6 +4456,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:sidney
+  subdivisions-tiffin:
+    exists: true
+    sha256: 5c5e58ea3ae65225c205937133e1c5ead69b73d0c7f8e0e4b17f9c823e92537b
+    size_bytes: 1189
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:tiffin
   subdivisions-wapakoneta:
     exists: true
     sha256: f3aa63f43d8c0bd583375af416a53235aba278072f56488edfe189ceefc1f939

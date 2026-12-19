@@ -1,0 +1,3364 @@
+meta:
+  subject: RSEI toxic-release inventory — Seneca County, OH
+  source: EPA RSEI Public Data Set v2.3.12 (EPA gaftp Public Release Data)
+  version: v2312
+  county_fips: '39147'
+  facility_count: 32
+  scored_facility_count: 23
+  join: elements -> release -> submission -> facility (+ chemical, media)
+  caveats:
+  - Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements`
+    rows. Nothing is estimated by BOSC.
+  - Score is EPA's modeled, population-weighted Risk-Screening Score (unitless, comparative only — NOT
+    a risk or a concentration). Hazard = pounds x toxicity weight (no exposure/population term).
+  - A facility with reported pounds but a zero Score released only non-modeled media/chemicals in the
+    modeled years — faithful to the data, not a gap.
+  - RSEI tracks TRI reporters; small/unpermitted sources and non-TRI chemicals are out of scope by construction.
+county_fips: '39147'
+county_name: Seneca County, OH
+facilities:
+- facility_id: 44830NTNLL200NO
+  facility_number: '21000'
+  name: NATIONAL ELECTRICAL CARBON PRODUCTS DBA MORGAN ADV MATERIALS
+  parent_name: MORGANITE INDUSTRIES INC
+  federal_facility: false
+  latitude: 41.15786
+  longitude: -83.40359
+  street: 200 N TOWN ST
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '335991'
+  water_releases: false
+  score: 1804089.1
+  cancer_score: 1800645.9
+  noncancer_score: 1188392.4
+  hazard: 72428119588.4
+  pounds: 1197431.3
+  pounds_by_media:
+    offsite: 722474.0
+    air: 473104.7
+    potw: 1852.6
+  first_year: 1988
+  last_year: 2022
+  years:
+  - year: 1988
+    score: 115401.5
+    cancer_score: 112165.0
+    noncancer_score: 16696.3
+    hazard: 1273398000.1
+    pounds: 97291.0
+  - year: 1989
+    score: 129949.1
+    cancer_score: 129909.1
+    noncancer_score: 15627.9
+    hazard: 1478146851.0
+    pounds: 112812.0
+  - year: 1990
+    score: 12657.2
+    cancer_score: 12651.4
+    noncancer_score: 1523.5
+    hazard: 140707330.8
+    pounds: 15097.0
+  - year: 1991
+    score: 10353.4
+    cancer_score: 10338.4
+    noncancer_score: 1241.1
+    hazard: 221703000.0
+    pounds: 16816.0
+  - year: 1992
+    score: 14.8
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 2628963.6
+    pounds: 2951.0
+  - year: 1993
+    score: 49.9
+    cancer_score: 0.0
+    noncancer_score: 24.2
+    hazard: 4353000.0
+    pounds: 2902.0
+  - year: 1994
+    score: 36.8
+    cancer_score: 0.0
+    noncancer_score: 23.9
+    hazard: 1950000.0
+    pounds: 1300.0
+  - year: 1995
+    score: 134571.7
+    cancer_score: 134569.3
+    noncancer_score: 110416.6
+    hazard: 4031317500.0
+    pounds: 18550.0
+  - year: 1996
+    score: 184954.5
+    cancer_score: 184951.0
+    noncancer_score: 151602.4
+    hazard: 4881892500.3
+    pounds: 15205.0
+  - year: 1997
+    score: 156983.9
+    cancer_score: 156982.4
+    noncancer_score: 128651.8
+    hazard: 3684736500.2
+    pounds: 11195.0
+  - year: 1998
+    score: 125946.5
+    cancer_score: 125944.8
+    noncancer_score: 103183.8
+    hazard: 3337261500.2
+    pounds: 8760.0
+  - year: 1999
+    score: 103372.9
+    cancer_score: 103371.3
+    noncancer_score: 84661.2
+    hazard: 2794486500.2
+    pounds: 7438.0
+  - year: 2000
+    score: 114689.3
+    cancer_score: 114688.0
+    noncancer_score: 91555.8
+    hazard: 2901782000.2
+    pounds: 10913.0
+  - year: 2001
+    score: 86818.7
+    cancer_score: 86816.3
+    noncancer_score: 69271.7
+    hazard: 2266513500.2
+    pounds: 8767.0
+  - year: 2002
+    score: 49527.3
+    cancer_score: 49526.2
+    noncancer_score: 39446.2
+    hazard: 1430404940.2
+    pounds: 10195.3
+  - year: 2003
+    score: 50621.8
+    cancer_score: 50620.7
+    noncancer_score: 40324.4
+    hazard: 1526162900.2
+    pounds: 8651.3
+  - year: 2004
+    score: 55886.0
+    cancer_score: 55882.9
+    noncancer_score: 41718.8
+    hazard: 1682305035.1
+    pounds: 21457.1
+  - year: 2005
+    score: 64336.0
+    cancer_score: 64334.7
+    noncancer_score: 48379.4
+    hazard: 1908920400.2
+    pounds: 27133.0
+  - year: 2006
+    score: 64051.8
+    cancer_score: 64049.7
+    noncancer_score: 48329.7
+    hazard: 1753078260.2
+    pounds: 23420.8
+  - year: 2007
+    score: 69002.9
+    cancer_score: 69001.0
+    noncancer_score: 52056.2
+    hazard: 1676464150.2
+    pounds: 18833.1
+  - year: 2008
+    score: 82780.1
+    cancer_score: 82775.9
+    noncancer_score: 64160.9
+    hazard: 3082547092.2
+    pounds: 36358.2
+  - year: 2009
+    score: 39688.2
+    cancer_score: 39686.5
+    noncancer_score: 29628.5
+    hazard: 3005238000.2
+    pounds: 39075.8
+  - year: 2010
+    score: 10196.2
+    cancer_score: 10193.4
+    noncancer_score: 5270.9
+    hazard: 3425554526.2
+    pounds: 29275.1
+  - year: 2011
+    score: 8099.7
+    cancer_score: 8096.9
+    noncancer_score: 3618.4
+    hazard: 2795343080.2
+    pounds: 28020.4
+  - year: 2012
+    score: 6012.0
+    cancer_score: 6010.0
+    noncancer_score: 3342.9
+    hazard: 2847310590.2
+    pounds: 38750.4
+  - year: 2013
+    score: 8520.9
+    cancer_score: 8520.5
+    noncancer_score: 3424.9
+    hazard: 2298805890.2
+    pounds: 20681.3
+  - year: 2014
+    score: 5779.7
+    cancer_score: 5778.8
+    noncancer_score: 3009.6
+    hazard: 1783517300.4
+    pounds: 32881.3
+  - year: 2015
+    score: 13617.9
+    cancer_score: 13617.0
+    noncancer_score: 3801.3
+    hazard: 3045432300.4
+    pounds: 44751.3
+  - year: 2016
+    score: 13189.0
+    cancer_score: 13188.1
+    noncancer_score: 3754.3
+    hazard: 3087182300.4
+    pounds: 51801.3
+  - year: 2017
+    score: 13686.0
+    cancer_score: 13685.1
+    noncancer_score: 3793.2
+    hazard: 3465880300.4
+    pounds: 85215.3
+  - year: 2018
+    score: 16661.1
+    cancer_score: 16660.9
+    noncancer_score: 4106.7
+    hazard: 4262980800.2
+    pounds: 72617.3
+  - year: 2019
+    score: 15019.2
+    cancer_score: 15018.8
+    noncancer_score: 3911.1
+    hazard: 609716460.2
+    pounds: 59271.0
+  - year: 2020
+    score: 16234.3
+    cancer_score: 16233.5
+    noncancer_score: 4036.2
+    hazard: 443527824.2
+    pounds: 64633.0
+  - year: 2021
+    score: 15737.8
+    cancer_score: 15737.3
+    noncancer_score: 3857.2
+    hazard: 727288560.0
+    pounds: 72707.0
+  - year: 2022
+    score: 9641.2
+    cancer_score: 9640.7
+    noncancer_score: 3940.9
+    hazard: 549581730.2
+    pounds: 81705.0
+  top_chemicals:
+  - chemical: Polycyclic aromatic compounds
+    cas: N590
+    toxicity_category: Carcinogen
+    score: 1391925.5
+    pounds: 157169.0
+  - chemical: Trichloroethylene
+    cas: 79-01-6
+    toxicity_category: Carcinogen
+    score: 393564.3
+    pounds: 765548.0
+  - chemical: Benzo[g,h,i]perylene
+    cas: 191-24-2
+    toxicity_category: Carcinogen
+    score: 15154.3
+    pounds: 26423.1
+  - chemical: Sulfuric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms
+      of any particle size)
+    cas: 7664-93-9
+    toxicity_category: Non-carcinogen
+    score: 3198.4
+    pounds: 10302.0
+  - chemical: Copper
+    cas: 7440-50-8
+    toxicity_category: Non-carcinogen
+    score: 219.5
+    pounds: 112093.4
+  - chemical: Phenol
+    cas: 108-95-2
+    toxicity_category: Non-carcinogen
+    score: 14.2
+    pounds: 114014.0
+  - chemical: Lead
+    cas: 7439-92-1
+    toxicity_category: Non-carcinogen
+    score: 11.2
+    pounds: 1534.8
+  - chemical: Anthracene
+    cas: 120-12-7
+    toxicity_category: Non-carcinogen
+    score: 1.7
+    pounds: 10347.0
+  top_water_chemicals: []
+- facility_id: 44815HLMNC1967W
+  facility_number: '34752'
+  name: CARMEUSE LIME INC MAPLE GROVE OPERATIONS
+  parent_name: CARMEUSE N.A.
+  federal_facility: false
+  latitude: 41.2246
+  longitude: -83.2084
+  street: 1967 W COUNTY RD 42
+  city: BETTSVILLE
+  state: OH
+  fips: '39147'
+  naics: '327410'
+  water_releases: false
+  score: 548660.1
+  cancer_score: 490692.0
+  noncancer_score: 25339.5
+  hazard: 83655260971.6
+  pounds: 4667867.4
+  pounds_by_media:
+    air: 3725816.8
+    land: 942050.5
+  first_year: 2000
+  last_year: 2022
+  years:
+  - year: 2000
+    score: 0.3
+    cancer_score: 0.0
+    noncancer_score: 0.3
+    hazard: 72400.0
+    pounds: 6.5
+  - year: 2001
+    score: 89133.5
+    cancer_score: 81577.6
+    noncancer_score: 3525.4
+    hazard: 11725857782.0
+    pounds: 154631.7
+  - year: 2002
+    score: 8902.6
+    cancer_score: 0.0
+    noncancer_score: 804.1
+    hazard: 1362623000.0
+    pounds: 668007.8
+  - year: 2003
+    score: 90442.6
+    cancer_score: 82880.6
+    noncancer_score: 3595.7
+    hazard: 11946750894.0
+    pounds: 184265.1
+  - year: 2004
+    score: 135.9
+    cancer_score: 0.0
+    noncancer_score: 135.9
+    hazard: 31537300.0
+    pounds: 91414.7
+  - year: 2005
+    score: 100794.0
+    cancer_score: 92401.5
+    noncancer_score: 3999.2
+    hazard: 13419323100.0
+    pounds: 193522.9
+  - year: 2006
+    score: 131.3
+    cancer_score: 5.7
+    noncancer_score: 123.1
+    hazard: 194934587.4
+    pounds: 101668.5
+  - year: 2007
+    score: 119.5
+    cancer_score: 5.2
+    noncancer_score: 112.0
+    hazard: 159522720.2
+    pounds: 90868.8
+  - year: 2008
+    score: 126.2
+    cancer_score: 5.5
+    noncancer_score: 118.4
+    hazard: 210929449.7
+    pounds: 100799.4
+  - year: 2009
+    score: 106.5
+    cancer_score: 4.6
+    noncancer_score: 99.9
+    hazard: 121062324.2
+    pounds: 79265.4
+  - year: 2010
+    score: 128.1
+    cancer_score: 5.6
+    noncancer_score: 120.2
+    hazard: 197846854.8
+    pounds: 101162.6
+  - year: 2011
+    score: 154.6
+    cancer_score: 5.6
+    noncancer_score: 118.9
+    hazard: 2207951347.0
+    pounds: 279594.3
+  - year: 2012
+    score: 150.3
+    cancer_score: 5.4
+    noncancer_score: 115.6
+    hazard: 1561141082.0
+    pounds: 219094.6
+  - year: 2013
+    score: 128.5
+    cancer_score: 4.6
+    noncancer_score: 98.9
+    hazard: 848748687.0
+    pounds: 143637.0
+  - year: 2014
+    score: 135.1
+    cancer_score: 4.8
+    noncancer_score: 103.9
+    hazard: 815107404.0
+    pounds: 144256.9
+  - year: 2015
+    score: 124.9
+    cancer_score: 4.5
+    noncancer_score: 96.1
+    hazard: 308617435.0
+    pounds: 93301.2
+  - year: 2016
+    score: 126.0
+    cancer_score: 4.5
+    noncancer_score: 96.9
+    hazard: 408004424.0
+    pounds: 103193.7
+  - year: 2017
+    score: 842.3
+    cancer_score: 5.3
+    noncancer_score: 808.0
+    hazard: 1153199728.0
+    pounds: 700827.9
+  - year: 2018
+    score: 927.1
+    cancer_score: 5.8
+    noncancer_score: 889.3
+    hazard: 1282196713.0
+    pounds: 774980.5
+  - year: 2019
+    score: 157.9
+    cancer_score: 8.9
+    noncancer_score: 117.2
+    hazard: 173491200.0
+    pounds: 95977.2
+  - year: 2020
+    score: 145.9
+    cancer_score: 5.2
+    noncancer_score: 112.2
+    hazard: 172332788.2
+    pounds: 93380.7
+  - year: 2021
+    score: 0.7
+    cancer_score: 0.0
+    noncancer_score: 0.3
+    hazard: 14857751.0
+    pounds: 3510.0
+  - year: 2022
+    score: 255746.3
+    cancer_score: 233751.0
+    noncancer_score: 10148.0
+    hazard: 35339152000.0
+    pounds: 250500.0
+  top_chemicals:
+  - chemical: Nickel compounds
+    cas: N495
+    toxicity_category: Mixed
+    score: 326233.8
+    pounds: 249226.3
+  - chemical: Nickel
+    cas: 7440-02-0
+    toxicity_category: Mixed
+    score: 164458.0
+    pounds: 37695.0
+  - chemical: Vanadium compounds
+    cas: N770
+    toxicity_category: Non-carcinogen
+    score: 30214.3
+    pounds: 964360.2
+  - chemical: Vanadium (except when contained in an alloy)
+    cas: 7440-62-2
+    toxicity_category: Non-carcinogen
+    score: 22992.0
+    pounds: 255209.0
+  - chemical: Hydrochloric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms
+      of any particle size)
+    cas: 7647-01-0
+    toxicity_category: Non-carcinogen
+    score: 4212.1
+    pounds: 3136333.0
+  - chemical: Lead compounds
+    cas: N420
+    toxicity_category: Non-carcinogen
+    score: 492.0
+    pounds: 13583.7
+  - chemical: Aluminum (fume or dust)
+    cas: 7429-90-5
+    toxicity_category: Non-carcinogen
+    score: 50.5
+    pounds: 11171.0
+  - chemical: Mercury compounds
+    cas: N458
+    toxicity_category: Non-carcinogen
+    score: 5.5
+    pounds: 100.0
+  top_water_chemicals: []
+- facility_id: 44883WBSTR325HA
+  facility_number: '2555'
+  name: WEBSTER INDUSTRIES
+  federal_facility: false
+  latitude: 41.1236
+  longitude: -83.18841
+  street: 325 HALL ST
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '333922'
+  water_releases: false
+  score: 181394.3
+  cancer_score: 181195.9
+  noncancer_score: 463.5
+  hazard: 269001474451.0
+  pounds: 547550.8
+  pounds_by_media:
+    offsite: 543731.0
+    air: 3769.8
+    land: 50.0
+  first_year: 1991
+  last_year: 2022
+  years:
+  - year: 1991
+    score: 12517.5
+    cancer_score: 12517.5
+    noncancer_score: 10.2
+    hazard: 7428375000.0
+    pounds: 3460.0
+  - year: 1992
+    score: 12450.0
+    cancer_score: 12450.0
+    noncancer_score: 10.1
+    hazard: 7428375000.0
+    pounds: 3460.0
+  - year: 1993
+    score: 12382.5
+    cancer_score: 12382.5
+    noncancer_score: 10.1
+    hazard: 7428375000.0
+    pounds: 3460.0
+  - year: 1994
+    score: 12315.1
+    cancer_score: 12315.1
+    noncancer_score: 10.0
+    hazard: 7428375000.0
+    pounds: 3460.0
+  - year: 1995
+    score: 12247.6
+    cancer_score: 12247.6
+    noncancer_score: 10.0
+    hazard: 7428375000.0
+    pounds: 3460.0
+  - year: 1996
+    score: 12180.2
+    cancer_score: 12180.2
+    noncancer_score: 9.9
+    hazard: 7428375000.0
+    pounds: 3460.0
+  - year: 1997
+    score: 12112.7
+    cancer_score: 12112.7
+    noncancer_score: 9.9
+    hazard: 7428375000.0
+    pounds: 3460.0
+  - year: 1998
+    score: 12045.3
+    cancer_score: 12045.3
+    noncancer_score: 9.8
+    hazard: 7428375000.0
+    pounds: 3460.0
+  - year: 1999
+    score: 11977.8
+    cancer_score: 11977.8
+    noncancer_score: 9.7
+    hazard: 7428375000.0
+    pounds: 3460.0
+  - year: 2000
+    score: 11910.3
+    cancer_score: 11910.3
+    noncancer_score: 9.7
+    hazard: 7428375000.0
+    pounds: 3460.0
+  - year: 2001
+    score: 11870.1
+    cancer_score: 11870.1
+    noncancer_score: 9.7
+    hazard: 11298250000.0
+    pounds: 5255.0
+  - year: 2002
+    score: 11829.7
+    cancer_score: 11829.7
+    noncancer_score: 9.6
+    hazard: 11298250000.0
+    pounds: 5255.0
+  - year: 2003
+    score: 11789.3
+    cancer_score: 11789.3
+    noncancer_score: 9.6
+    hazard: 11728250000.0
+    pounds: 5455.0
+  - year: 2004
+    score: 2359.1
+    cancer_score: 2359.1
+    noncancer_score: 1.9
+    hazard: 11281050000.0
+    pounds: 5247.0
+  - year: 2005
+    score: 2349.3
+    cancer_score: 2349.3
+    noncancer_score: 1.9
+    hazard: 10034050000.0
+    pounds: 4667.0
+  - year: 2006
+    score: 3229.8
+    cancer_score: 3209.3
+    noncancer_score: 58.9
+    hazard: 13518978410.0
+    pounds: 46105.7
+  - year: 2007
+    score: 3006.0
+    cancer_score: 2983.8
+    noncancer_score: 51.5
+    hazard: 10716588800.0
+    pounds: 36431.6
+  - year: 2008
+    score: 1533.7
+    cancer_score: 1520.0
+    noncancer_score: 28.9
+    hazard: 9499154490.0
+    pounds: 31794.5
+  - year: 2009
+    score: 1595.1
+    cancer_score: 1581.1
+    noncancer_score: 32.0
+    hazard: 9436599482.0
+    pounds: 31773.0
+  - year: 2010
+    score: 799.9
+    cancer_score: 788.6
+    noncancer_score: 19.7
+    hazard: 14461423600.0
+    pounds: 48970.9
+  - year: 2011
+    score: 492.2
+    cancer_score: 485.1
+    noncancer_score: 12.0
+    hazard: 15946605436.0
+    pounds: 50638.8
+  - year: 2012
+    score: 994.7
+    cancer_score: 989.2
+    noncancer_score: 12.0
+    hazard: 13146576140.0
+    pounds: 44320.8
+  - year: 2013
+    score: 1017.6
+    cancer_score: 1009.7
+    noncancer_score: 14.9
+    hazard: 15652324530.0
+    pounds: 52538.8
+  - year: 2014
+    score: 744.0
+    cancer_score: 735.8
+    noncancer_score: 8.8
+    hazard: 15221580740.0
+    pounds: 55753.8
+  - year: 2015
+    score: 779.2
+    cancer_score: 772.1
+    noncancer_score: 7.7
+    hazard: 21429766705.0
+    pounds: 88644.3
+  - year: 2016
+    score: 778.8
+    cancer_score: 771.8
+    noncancer_score: 7.7
+    hazard: 16842705.0
+    pounds: 24.3
+  - year: 2017
+    score: 685.3
+    cancer_score: 678.5
+    noncancer_score: 7.4
+    hazard: 5316775.0
+    pounds: 13.5
+  - year: 2019
+    score: 817.5
+    cancer_score: 810.1
+    noncancer_score: 8.1
+    hazard: 6338695.0
+    pounds: 14.8
+  - year: 2020
+    score: 845.5
+    cancer_score: 826.6
+    noncancer_score: 19.6
+    hazard: 6469947.8
+    pounds: 15.0
+  - year: 2021
+    score: 866.5
+    cancer_score: 846.1
+    noncancer_score: 21.1
+    hazard: 6632376.4
+    pounds: 16.0
+  - year: 2022
+    score: 872.1
+    cancer_score: 851.6
+    noncancer_score: 21.1
+    hazard: 6675618.8
+    pounds: 16.1
+  top_chemicals:
+  - chemical: Chromium
+    cas: 7440-47-3
+    toxicity_category: Carcinogen
+    score: 178337.1
+    pounds: 116583.4
+  - chemical: Nickel
+    cas: 7440-02-0
+    toxicity_category: Mixed
+    score: 2858.8
+    pounds: 14448.5
+  - chemical: Manganese
+    cas: 7439-96-5
+    toxicity_category: Non-carcinogen
+    score: 196.4
+    pounds: 414872.2
+  - chemical: Lead
+    cas: 7439-92-1
+    toxicity_category: Non-carcinogen
+    score: 2.0
+    pounds: 1646.7
+  top_water_chemicals: []
+- facility_id: 44807MPPNR302LE
+  facility_number: '33395'
+  name: MAPA PIONEER CORP
+  federal_facility: false
+  latitude: 41.06638
+  longitude: -82.88119
+  street: 302 LEMMON ST
+  city: ATTICA
+  state: OH
+  fips: '39147'
+  naics: '326299'
+  water_releases: false
+  score: 128330.8
+  cancer_score: 127440.3
+  noncancer_score: 997.2
+  hazard: 940310060855.3
+  pounds: 2509500.0
+  pounds_by_media:
+    air: 2374071.0
+    offsite: 131679.0
+    land: 3750.0
+  first_year: 1988
+  last_year: 1995
+  years:
+  - year: 1988
+    score: 42607.1
+    cancer_score: 42468.1
+    noncancer_score: 173.6
+    hazard: 215263326010.0
+    pounds: 386983.0
+  - year: 1989
+    score: 42831.7
+    cancer_score: 42700.8
+    noncancer_score: 168.6
+    hazard: 259426427225.0
+    pounds: 364252.0
+  - year: 1990
+    score: 42229.6
+    cancer_score: 42103.6
+    noncancer_score: 160.3
+    hazard: 421360413000.2
+    pounds: 371075.0
+  - year: 1991
+    score: 298.8
+    cancer_score: 167.8
+    noncancer_score: 131.2
+    hazard: 19369822820.0
+    pounds: 366219.0
+  - year: 1992
+    score: 97.7
+    cancer_score: 0.0
+    noncancer_score: 97.7
+    hazard: 24864160500.0
+    pounds: 284225.0
+  - year: 1993
+    score: 118.1
+    cancer_score: 0.0
+    noncancer_score: 118.1
+    hazard: 11423940.0
+    pounds: 324829.0
+  - year: 1994
+    score: 97.0
+    cancer_score: 0.0
+    noncancer_score: 97.0
+    hazard: 9565895.0
+    pounds: 271807.0
+  - year: 1995
+    score: 50.7
+    cancer_score: 0.0
+    noncancer_score: 50.7
+    hazard: 4921465.0
+    pounds: 140110.0
+  top_chemicals:
+  - chemical: Chromium compounds (except for chromite ore mined in the Transvaal Region of South Africa
+      and the unreacted ore component of the chromite ore processing residue (COPR).  COPR is the solid
+      waste remaining after aqueous extraction of oxidized chromite ore that has been combined with soda
+      ash and kiln roasted at approximately 2,000 F.)
+    cas: N090
+    toxicity_category: Carcinogen
+    score: 127019.7
+    pounds: 64310.0
+  - chemical: Xylene (mixed isomers)
+    cas: 1330-20-7
+    toxicity_category: Non-carcinogen
+    score: 888.4
+    pounds: 2428958.0
+  - chemical: Formaldehyde
+    cas: 50-00-0
+    toxicity_category: Mixed
+    score: 420.6
+    pounds: 250.0
+  - chemical: Phosphoric acid
+    cas: 7664-38-2
+    toxicity_category: Non-carcinogen
+    score: 0.8
+    pounds: 197.0
+  - chemical: Nitric acid
+    cas: 7697-37-2
+    toxicity_category: Non-carcinogen
+    score: 0.8
+    pounds: 250.0
+  - chemical: Hydrochloric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms
+      of any particle size)
+    cas: 7647-01-0
+    toxicity_category: Non-carcinogen
+    score: 0.5
+    pounds: 250.0
+  - chemical: Zinc compounds
+    cas: N982
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 15285.0
+  top_water_chemicals: []
+- facility_id: 44830LLDSG1600N
+  facility_number: '28934'
+  name: FRAM GROUP OPERATIONS LLC
+  parent_name: FRAM GROUP OPERATIONS LLC
+  federal_facility: false
+  latitude: 41.175861
+  longitude: -83.418511
+  street: 1600 N UNION
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '336320'
+  water_releases: false
+  score: 53541.1
+  cancer_score: 53394.8
+  noncancer_score: 601.1
+  hazard: 522271174658.1
+  pounds: 1486589.2
+  pounds_by_media:
+    offsite: 1018057.5
+    air: 378039.9
+    potw: 90491.9
+  first_year: 1988
+  last_year: 2017
+  years:
+  - year: 1988
+    score: 1133.2
+    cancer_score: 1129.3
+    noncancer_score: 49.5
+    hazard: 27591028841.9
+    pounds: 750031.0
+  - year: 1989
+    score: 1217.9
+    cancer_score: 1213.7
+    noncancer_score: 53.4
+    hazard: 19585764456.4
+    pounds: 72497.0
+  - year: 1990
+    score: 2623.5
+    cancer_score: 2621.9
+    noncancer_score: 30.2
+    hazard: 19196346675.3
+    pounds: 75114.0
+  - year: 1991
+    score: 2914.8
+    cancer_score: 2914.0
+    noncancer_score: 29.8
+    hazard: 9810487928.0
+    pounds: 60834.0
+  - year: 1992
+    score: 4055.0
+    cancer_score: 4051.4
+    noncancer_score: 44.1
+    hazard: 12157292351.1
+    pounds: 61389.0
+  - year: 1993
+    score: 3722.4
+    cancer_score: 3718.8
+    noncancer_score: 47.1
+    hazard: 12010961223.0
+    pounds: 21461.0
+  - year: 1994
+    score: 6171.2
+    cancer_score: 6169.0
+    noncancer_score: 49.6
+    hazard: 13521350935.0
+    pounds: 21434.0
+  - year: 1995
+    score: 495.5
+    cancer_score: 495.4
+    noncancer_score: 20.9
+    hazard: 13721911809.0
+    pounds: 14826.0
+  - year: 1996
+    score: 726.8
+    cancer_score: 726.6
+    noncancer_score: 30.6
+    hazard: 13556052331.2
+    pounds: 16067.0
+  - year: 1997
+    score: 3011.4
+    cancer_score: 3011.2
+    noncancer_score: 30.4
+    hazard: 11990565319.0
+    pounds: 10697.0
+  - year: 1998
+    score: 2876.6
+    cancer_score: 2874.0
+    noncancer_score: 34.4
+    hazard: 11634048440.0
+    pounds: 17262.0
+  - year: 1999
+    score: 2712.6
+    cancer_score: 2712.5
+    noncancer_score: 25.8
+    hazard: 32066302637.0
+    pounds: 22168.0
+  - year: 2000
+    score: 1588.3
+    cancer_score: 1585.6
+    noncancer_score: 24.7
+    hazard: 32126006078.8
+    pounds: 25391.0
+  - year: 2001
+    score: 1069.5
+    cancer_score: 1066.4
+    noncancer_score: 7.7
+    hazard: 30404453520.2
+    pounds: 24951.0
+  - year: 2002
+    score: 1706.1
+    cancer_score: 1697.2
+    noncancer_score: 13.4
+    hazard: 30741419365.4
+    pounds: 35571.1
+  - year: 2003
+    score: 3209.3
+    cancer_score: 3199.7
+    noncancer_score: 19.9
+    hazard: 13499701087.7
+    pounds: 27812.4
+  - year: 2004
+    score: 2003.4
+    cancer_score: 1992.2
+    noncancer_score: 13.6
+    hazard: 31428029042.1
+    pounds: 29482.3
+  - year: 2005
+    score: 3077.8
+    cancer_score: 3064.9
+    noncancer_score: 18.4
+    hazard: 19494066513.4
+    pounds: 22635.6
+  - year: 2006
+    score: 3305.3
+    cancer_score: 3283.5
+    noncancer_score: 17.6
+    hazard: 51425498245.1
+    pounds: 49299.3
+  - year: 2007
+    score: 2892.5
+    cancer_score: 2870.1
+    noncancer_score: 17.8
+    hazard: 76721978709.5
+    pounds: 49789.1
+  - year: 2008
+    score: 522.3
+    cancer_score: 517.2
+    noncancer_score: 3.4
+    hazard: 16826837381.9
+    pounds: 37259.7
+  - year: 2009
+    score: 858.0
+    cancer_score: 839.6
+    noncancer_score: 6.7
+    hazard: 10513737227.5
+    pounds: 23228.0
+  - year: 2010
+    score: 17.5
+    cancer_score: 14.4
+    noncancer_score: 0.7
+    hazard: 12189699462.7
+    pounds: 8401.9
+  - year: 2011
+    score: 530.2
+    cancer_score: 529.1
+    noncancer_score: 3.4
+    hazard: 18576459.3
+    pounds: 2601.0
+  - year: 2012
+    score: 368.7
+    cancer_score: 367.0
+    noncancer_score: 3.3
+    hazard: 12943232.9
+    pounds: 2851.0
+  - year: 2013
+    score: 351.6
+    cancer_score: 350.6
+    noncancer_score: 2.5
+    hazard: 12405388.3
+    pounds: 2184.8
+  - year: 2014
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 17996.3
+    pounds: 862.0
+  - year: 2017
+    score: 379.2
+    cancer_score: 379.2
+    noncancer_score: 1.6
+    hazard: 13692000.0
+    pounds: 489.0
+  top_chemicals:
+  - chemical: Benzene
+    cas: 71-43-2
+    toxicity_category: Carcinogen
+    score: 45078.8
+    pounds: 54414.9
+  - chemical: Nickel
+    cas: 7440-02-0
+    toxicity_category: Mixed
+    score: 8149.0
+    pounds: 189514.7
+  - chemical: Chromium
+    cas: 7440-47-3
+    toxicity_category: Carcinogen
+    score: 159.4
+    pounds: 23626.3
+  - chemical: Copper
+    cas: 7440-50-8
+    toxicity_category: Non-carcinogen
+    score: 80.5
+    pounds: 151336.4
+  - chemical: Xylene (mixed isomers)
+    cas: 1330-20-7
+    toxicity_category: Non-carcinogen
+    score: 42.5
+    pounds: 43098.3
+  - chemical: Ethylbenzene
+    cas: 100-41-4
+    toxicity_category: Carcinogen
+    score: 11.3
+    pounds: 465.8
+  - chemical: Barium compounds (except for barium sulfate (CAS No. 7727-43-7))
+    cas: N040
+    toxicity_category: Non-carcinogen
+    score: 11.2
+    pounds: 30094.0
+  - chemical: 1,1,1-Trichloroethane
+    cas: 71-55-6
+    toxicity_category: Non-carcinogen
+    score: 6.0
+    pounds: 238468.0
+  top_water_chemicals: []
+- facility_id: 4483WPTBRF2111S
+  facility_number: '58627'
+  name: POET BIOREFINING-FOSTORIA
+  parent_name: POET HOLDING CO LLC
+  federal_facility: false
+  latitude: 41.17562
+  longitude: -83.3806
+  street: 2111 SAND US KY ST
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '325193'
+  water_releases: false
+  score: 25144.1
+  cancer_score: 16041.4
+  noncancer_score: 9325.6
+  hazard: 4739933659.3
+  pounds: 722849.0
+  pounds_by_media:
+    air: 722849.0
+  first_year: 2009
+  last_year: 2022
+  years:
+  - year: 2009
+    score: 11455.3
+    cancer_score: 11439.5
+    noncancer_score: 105.4
+    hazard: 2128443154.0
+    pounds: 484469.0
+  - year: 2010
+    score: 1840.5
+    cancer_score: 1350.7
+    noncancer_score: 503.4
+    hazard: 347777235.0
+    pounds: 113900.0
+  - year: 2011
+    score: 767.3
+    cancer_score: 78.5
+    noncancer_score: 692.7
+    hazard: 150108345.0
+    pounds: 3371.0
+  - year: 2012
+    score: 1191.2
+    cancer_score: 162.1
+    noncancer_score: 1037.1
+    hazard: 233432100.0
+    pounds: 8282.0
+  - year: 2013
+    score: 1187.6
+    cancer_score: 161.8
+    noncancer_score: 1033.9
+    hazard: 233252665.0
+    pounds: 8394.0
+  - year: 2014
+    score: 1187.2
+    cancer_score: 165.4
+    noncancer_score: 1029.9
+    hazard: 233667590.0
+    pounds: 8635.0
+  - year: 2015
+    score: 1181.4
+    cancer_score: 164.7
+    noncancer_score: 1024.9
+    hazard: 233063860.0
+    pounds: 8518.0
+  - year: 2016
+    score: 1245.9
+    cancer_score: 151.7
+    noncancer_score: 1101.7
+    hazard: 232740150.0
+    pounds: 8866.0
+  - year: 2017
+    score: 1159.4
+    cancer_score: 367.9
+    noncancer_score: 802.1
+    hazard: 215244027.3
+    pounds: 12863.0
+  - year: 2018
+    score: 1064.1
+    cancer_score: 349.8
+    noncancer_score: 724.7
+    hazard: 193406259.3
+    pounds: 13181.0
+  - year: 2019
+    score: 1125.6
+    cancer_score: 430.0
+    noncancer_score: 707.4
+    hazard: 204941533.5
+    pounds: 13191.0
+  - year: 2020
+    score: 909.0
+    cancer_score: 390.0
+    noncancer_score: 529.7
+    hazard: 177430207.9
+    pounds: 11382.0
+  - year: 2021
+    score: 381.0
+    cancer_score: 380.9
+    noncancer_score: 10.5
+    hazard: 69213232.2
+    pounds: 9541.0
+  - year: 2022
+    score: 448.6
+    cancer_score: 448.4
+    noncancer_score: 22.3
+    hazard: 87213300.0
+    pounds: 18256.0
+  top_chemicals:
+  - chemical: Formaldehyde
+    cas: 50-00-0
+    toxicity_category: Mixed
+    score: 13698.7
+    pounds: 55239.0
+  - chemical: Acrolein
+    cas: 107-02-8
+    toxicity_category: Non-carcinogen
+    score: 9082.7
+    pounds: 9690.0
+  - chemical: Acetaldehyde
+    cas: 75-07-0
+    toxicity_category: Carcinogen
+    score: 2342.7
+    pounds: 57108.0
+  - chemical: Ammonia (includes anhydrous ammonia and aqueous ammonia from water dissociable ammonium
+      salts and other sources; 10 percent of total aqueous ammonia is reportable under this listing)
+    cas: 7664-41-7
+    toxicity_category: Non-carcinogen
+    score: 12.6
+    pounds: 318927.0
+  - chemical: n-Hexane (Hexane)
+    cas: 110-54-3
+    toxicity_category: Non-carcinogen
+    score: 7.5
+    pounds: 269863.0
+  - chemical: Formic acid
+    cas: 64-18-6
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 5000.0
+  - chemical: Methanol
+    cas: 67-56-1
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 6759.0
+  - chemical: Xylene (mixed isomers)
+    cas: 1330-20-7
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 22.0
+  top_water_chemicals: []
+- facility_id: 44883STRLN525WA
+  facility_number: '33225'
+  name: STERLING ABRASIVE PRODUCTS CO
+  parent_name: ABRASIVE INDUSTRIES INC
+  federal_facility: false
+  latitude: 41.12966
+  longitude: -83.18691
+  street: 525 WALL ST
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '327910'
+  water_releases: false
+  score: 8284.7
+  cancer_score: 8284.5
+  noncancer_score: 9.5
+  hazard: 532956300.0
+  pounds: 233902.0
+  pounds_by_media:
+    air: 146152.0
+    offsite: 87750.0
+  first_year: 1988
+  last_year: 1993
+  years:
+  - year: 1988
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 96500.0
+  - year: 1990
+    score: 2341.4
+    cancer_score: 2341.2
+    noncancer_score: 2.8
+    hazard: 156793500.0
+    pounds: 40950.0
+  - year: 1991
+    score: 2409.8
+    cancer_score: 2409.8
+    noncancer_score: 2.7
+    hazard: 154311300.0
+    pounds: 39567.0
+  - year: 1992
+    score: 1708.8
+    cancer_score: 1708.8
+    noncancer_score: 1.9
+    hazard: 106727400.0
+    pounds: 27366.0
+  - year: 1993
+    score: 1824.6
+    cancer_score: 1824.6
+    noncancer_score: 2.1
+    hazard: 115124100.0
+    pounds: 29519.0
+  top_chemicals:
+  - chemical: 1,4-Dichlorobenzene (p-Dichlorobenzene)
+    cas: 106-46-7
+    toxicity_category: Carcinogen
+    score: 8284.5
+    pounds: 136652.0
+  - chemical: Phenol
+    cas: 108-95-2
+    toxicity_category: Non-carcinogen
+    score: 0.2
+    pounds: 750.0
+  - chemical: Aluminum oxide (fibrous forms) (Alumina)
+    cas: 1344-28-1
+    score: 0.0
+    pounds: 96500.0
+  top_water_chemicals: []
+- facility_id: 44883BPXPL197WA
+  facility_number: '38187'
+  name: BP PRODUCTS NORTH AMERICA INC TIFFIN TERMINAL
+  parent_name: BP AMERICA INC
+  federal_facility: false
+  latitude: 41.12087
+  longitude: -83.18746
+  street: 197 WALL ST
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '424710'
+  water_releases: true
+  score: 2815.7
+  cancer_score: 2793.3
+  noncancer_score: 39.3
+  hazard: 104319143.9
+  pounds: 50745.0
+  pounds_by_media:
+    offsite: 32530.0
+    air: 12907.0
+    land: 3960.0
+    potw: 1151.0
+    water: 197.0
+  first_year: 1998
+  last_year: 2007
+  years:
+  - year: 1998
+    score: 397.2
+    cancer_score: 395.3
+    noncancer_score: 3.6
+    hazard: 23001110.9
+    pounds: 9188.0
+  - year: 1999
+    score: 276.0
+    cancer_score: 274.4
+    noncancer_score: 2.7
+    hazard: 2432266.7
+    pounds: 1395.0
+  - year: 2000
+    score: 235.1
+    cancer_score: 226.2
+    noncancer_score: 9.9
+    hazard: 2710087.2
+    pounds: 2714.0
+  - year: 2001
+    score: 705.5
+    cancer_score: 703.0
+    noncancer_score: 5.5
+    hazard: 32209820.8
+    pounds: 13304.0
+  - year: 2002
+    score: 213.8
+    cancer_score: 212.5
+    noncancer_score: 2.1
+    hazard: 1843918.3
+    pounds: 1126.0
+  - year: 2003
+    score: 187.4
+    cancer_score: 186.3
+    noncancer_score: 1.9
+    hazard: 4687483.5
+    pounds: 2022.1
+  - year: 2004
+    score: 199.9
+    cancer_score: 198.8
+    noncancer_score: 3.2
+    hazard: 6554799.0
+    pounds: 3025.2
+  - year: 2005
+    score: 179.8
+    cancer_score: 178.2
+    noncancer_score: 3.6
+    hazard: 11987183.4
+    pounds: 10796.3
+  - year: 2006
+    score: 201.0
+    cancer_score: 199.8
+    noncancer_score: 3.2
+    hazard: 12370777.0
+    pounds: 4598.3
+  - year: 2007
+    score: 220.1
+    cancer_score: 218.8
+    noncancer_score: 3.5
+    hazard: 6521697.1
+    pounds: 2576.1
+  top_chemicals:
+  - chemical: Benzene
+    cas: 71-43-2
+    toxicity_category: Carcinogen
+    score: 2689.6
+    pounds: 2129.0
+  - chemical: Ethylbenzene
+    cas: 100-41-4
+    toxicity_category: Carcinogen
+    score: 52.6
+    pounds: 2235.0
+  - chemical: Naphthalene
+    cas: 91-20-3
+    toxicity_category: Mixed
+    score: 51.0
+    pounds: 438.0
+  - chemical: Xylene (mixed isomers)
+    cas: 1330-20-7
+    toxicity_category: Non-carcinogen
+    score: 14.8
+    pounds: 14740.0
+  - chemical: n-Hexane (Hexane)
+    cas: 110-54-3
+    toxicity_category: Non-carcinogen
+    score: 3.9
+    pounds: 14627.0
+  - chemical: 1,2,4-Trimethylbenzene
+    cas: 95-63-6
+    toxicity_category: Non-carcinogen
+    score: 3.2
+    pounds: 3252.0
+  - chemical: Toluene
+    cas: 108-88-3
+    toxicity_category: Non-carcinogen
+    score: 0.4
+    pounds: 12735.0
+  - chemical: Methanol
+    cas: 67-56-1
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 588.0
+  top_water_chemicals:
+  - chemical: Xylene (mixed isomers)
+    cas: 1330-20-7
+    water_pounds: 93.0
+    reporting_years: 2
+  - chemical: Toluene
+    cas: 108-88-3
+    water_pounds: 83.0
+    reporting_years: 2
+  - chemical: Benzene
+    cas: 71-43-2
+    water_pounds: 14.0
+    reporting_years: 2
+  - chemical: Ethylbenzene
+    cas: 100-41-4
+    water_pounds: 7.0
+    reporting_years: 2
+- facility_id: 44830TLSCR901SP
+  facility_number: '24957'
+  name: THYSSENKRUPP CRANKSHAFT CO LLC
+  federal_facility: false
+  latitude: 41.1482
+  longitude: -83.40172
+  street: 901 RT 23 S
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '332111'
+  water_releases: true
+  score: 2807.9
+  cancer_score: 2791.7
+  noncancer_score: 65.3
+  hazard: 941179845006.9
+  pounds: 1790238.0
+  pounds_by_media:
+    offsite: 1790093.0
+    potw: 50.0
+    water: 49.0
+    air: 46.0
+  first_year: 1991
+  last_year: 2008
+  years:
+  - year: 1991
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1263600000.0
+    pounds: 105300.0
+  - year: 1992
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 1018800000.0
+    pounds: 84900.0
+  - year: 1993
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 758400000.0
+    pounds: 63200.0
+  - year: 1994
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 734400000.0
+    pounds: 61200.0
+  - year: 1995
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 736800000.0
+    pounds: 61400.0
+  - year: 1996
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 657564000.0
+    pounds: 54797.0
+  - year: 1997
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 657564000.0
+    pounds: 54797.0
+  - year: 1998
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 647928000.0
+    pounds: 53994.0
+  - year: 2001
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 285372000.0
+    pounds: 23781.0
+  - year: 2002
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 333060000.0
+    pounds: 27755.0
+  - year: 2003
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 280512000.0
+    pounds: 23376.0
+  - year: 2004
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 678960000.0
+    pounds: 56580.0
+  - year: 2005
+    score: 0.4
+    cancer_score: 0.0
+    noncancer_score: 0.4
+    hazard: 973956063.9
+    pounds: 81172.0
+  - year: 2006
+    score: 941.1
+    cancer_score: 935.8
+    noncancer_score: 21.8
+    hazard: 610480110981.0
+    pounds: 679745.0
+  - year: 2007
+    score: 935.8
+    cancer_score: 930.6
+    noncancer_score: 21.6
+    hazard: 165281430981.0
+    pounds: 184070.0
+  - year: 2008
+    score: 930.6
+    cancer_score: 925.4
+    noncancer_score: 21.5
+    hazard: 156391386981.0
+    pounds: 174171.0
+  top_chemicals:
+  - chemical: Chromium
+    cas: 7440-47-3
+    toxicity_category: Carcinogen
+    score: 1651.5
+    pounds: 375062.0
+  - chemical: Nickel
+    cas: 7440-02-0
+    toxicity_category: Mixed
+    score: 1141.3
+    pounds: 479776.0
+  - chemical: Manganese
+    cas: 7439-96-5
+    toxicity_category: Non-carcinogen
+    score: 15.1
+    pounds: 935400.0
+  top_water_chemicals:
+  - chemical: Manganese
+    cas: 7439-96-5
+    water_pounds: 19.0
+    reporting_years: 4
+  - chemical: Nickel
+    cas: 7440-02-0
+    water_pounds: 15.0
+    reporting_years: 3
+  - chemical: Chromium
+    cas: 7440-47-3
+    water_pounds: 15.0
+    reporting_years: 3
+- facility_id: 44830RPPRB1602N
+  facility_number: '21917'
+  name: ROPPE CORP
+  parent_name: ROPPE HOLDING CO
+  federal_facility: false
+  latitude: 41.17583
+  longitude: -83.41849
+  street: 1602 N UNION ST
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '326299'
+  water_releases: false
+  score: 583.6
+  cancer_score: 0.0
+  noncancer_score: 583.6
+  hazard: 27516813.6
+  pounds: 1191998.0
+  pounds_by_media:
+    air: 1155948.0
+    offsite: 35300.0
+    potw: 750.0
+  first_year: 1988
+  last_year: 2013
+  years:
+  - year: 1988
+    score: 3.5
+    cancer_score: 0.0
+    noncancer_score: 3.5
+    hazard: 124070.0
+    pounds: 140850.0
+  - year: 1989
+    score: 3.6
+    cancer_score: 0.0
+    noncancer_score: 3.6
+    hazard: 131840.0
+    pounds: 158650.0
+  - year: 1990
+    score: 3.6
+    cancer_score: 0.0
+    noncancer_score: 3.6
+    hazard: 130580.0
+    pounds: 156150.0
+  - year: 1991
+    score: 1.0
+    cancer_score: 0.0
+    noncancer_score: 1.0
+    hazard: 64025.0
+    pounds: 98770.0
+  - year: 1992
+    score: 1.2
+    cancer_score: 0.0
+    noncancer_score: 1.2
+    hazard: 71302.9
+    pounds: 116800.0
+  - year: 1993
+    score: 1.1
+    cancer_score: 0.0
+    noncancer_score: 1.1
+    hazard: 69004.1
+    pounds: 113651.0
+  - year: 1994
+    score: 1.0
+    cancer_score: 0.0
+    noncancer_score: 1.0
+    hazard: 68207.5
+    pounds: 61975.0
+  - year: 1995
+    score: 66.8
+    cancer_score: 0.0
+    noncancer_score: 66.8
+    hazard: 3281217.0
+    pounds: 82255.0
+  - year: 1996
+    score: 75.2
+    cancer_score: 0.0
+    noncancer_score: 75.2
+    hazard: 3584370.0
+    pounds: 80600.0
+  - year: 1997
+    score: 63.9
+    cancer_score: 0.0
+    noncancer_score: 63.9
+    hazard: 3047216.4
+    pounds: 66267.0
+  - year: 1998
+    score: 49.6
+    cancer_score: 0.0
+    noncancer_score: 49.6
+    hazard: 2373620.7
+    pounds: 34328.0
+  - year: 1999
+    score: 43.0
+    cancer_score: 0.0
+    noncancer_score: 43.0
+    hazard: 1914480.0
+    pounds: 10636.0
+  - year: 2000
+    score: 35.5
+    cancer_score: 0.0
+    noncancer_score: 35.5
+    hazard: 1555380.0
+    pounds: 8641.0
+  - year: 2001
+    score: 20.9
+    cancer_score: 0.0
+    noncancer_score: 20.9
+    hazard: 928440.0
+    pounds: 5158.0
+  - year: 2002
+    score: 8.2
+    cancer_score: 0.0
+    noncancer_score: 8.2
+    hazard: 367920.0
+    pounds: 2044.0
+  - year: 2003
+    score: 14.5
+    cancer_score: 0.0
+    noncancer_score: 14.5
+    hazard: 654120.0
+    pounds: 3634.0
+  - year: 2004
+    score: 15.1
+    cancer_score: 0.0
+    noncancer_score: 15.1
+    hazard: 689940.0
+    pounds: 3833.0
+  - year: 2005
+    score: 22.9
+    cancer_score: 0.0
+    noncancer_score: 22.9
+    hazard: 1111320.0
+    pounds: 6174.0
+  - year: 2006
+    score: 16.6
+    cancer_score: 0.0
+    noncancer_score: 16.6
+    hazard: 761580.0
+    pounds: 4981.0
+  - year: 2007
+    score: 19.8
+    cancer_score: 0.0
+    noncancer_score: 19.8
+    hazard: 932220.0
+    pounds: 5179.0
+  - year: 2008
+    score: 18.5
+    cancer_score: 0.0
+    noncancer_score: 18.5
+    hazard: 877320.0
+    pounds: 4874.0
+  - year: 2009
+    score: 17.6
+    cancer_score: 0.0
+    noncancer_score: 17.6
+    hazard: 838620.0
+    pounds: 4659.0
+  - year: 2010
+    score: 17.5
+    cancer_score: 0.0
+    noncancer_score: 17.5
+    hazard: 844200.0
+    pounds: 4690.0
+  - year: 2011
+    score: 20.9
+    cancer_score: 0.0
+    noncancer_score: 20.9
+    hazard: 1026180.0
+    pounds: 5701.0
+  - year: 2012
+    score: 21.1
+    cancer_score: 0.0
+    noncancer_score: 21.1
+    hazard: 1041840.0
+    pounds: 5788.0
+  - year: 2013
+    score: 21.0
+    cancer_score: 0.0
+    noncancer_score: 21.0
+    hazard: 1027800.0
+    pounds: 5710.0
+  top_chemicals:
+  - chemical: Certain glycol ethers
+    cas: N230
+    toxicity_category: Non-carcinogen
+    score: 565.5
+    pounds: 148044.0
+  - chemical: Toluene
+    cas: 108-88-3
+    toxicity_category: Non-carcinogen
+    score: 8.5
+    pounds: 501221.0
+  - chemical: Zinc compounds
+    cas: N982
+    toxicity_category: Non-carcinogen
+    score: 6.6
+    pounds: 4500.0
+  - chemical: Methyl ethyl ketone
+    cas: 78-93-3
+    toxicity_category: Non-carcinogen
+    score: 2.9
+    pounds: 171822.0
+  - chemical: Acetone
+    cas: 67-64-1
+    score: 0.0
+    pounds: 366411.0
+  top_water_chemicals: []
+- facility_id: 44883XCLWR108EL
+  facility_number: '41820'
+  name: ESSEX GROUP INC
+  parent_name: SUPERIOR TELECOM INC
+  federal_facility: false
+  latitude: 41.12105
+  longitude: -83.16625
+  street: 108 ELM AVE
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '331422'
+  water_releases: true
+  score: 478.5
+  cancer_score: 11.8
+  noncancer_score: 431.4
+  hazard: 31158499000.0
+  pounds: 18768186.0
+  pounds_by_media:
+    offsite: 18767150.0
+    air: 750.0
+    water: 286.0
+  first_year: 1988
+  last_year: 1999
+  years:
+  - year: 1988
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 252000.0
+    pounds: 168.0
+  - year: 1989
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 252000.0
+    pounds: 168.0
+  - year: 1990
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 925000.0
+    pounds: 510.0
+  - year: 1991
+    score: 170.8
+    cancer_score: 2.0
+    noncancer_score: 170.7
+    hazard: 3865424000.0
+    pounds: 2260040.0
+  - year: 1992
+    score: 166.6
+    cancer_score: 0.0
+    noncancer_score: 166.4
+    hazard: 3546996000.0
+    pounds: 2192396.0
+  - year: 1993
+    score: 4.6
+    cancer_score: 0.0
+    noncancer_score: 3.9
+    hazard: 3279255000.0
+    pounds: 2039755.0
+  - year: 1994
+    score: 10.9
+    cancer_score: 1.0
+    noncancer_score: 10.5
+    hazard: 3438859500.0
+    pounds: 1944892.0
+  - year: 1995
+    score: 10.4
+    cancer_score: 1.0
+    noncancer_score: 10.0
+    hazard: 2753342000.0
+    pounds: 1625639.0
+  - year: 1996
+    score: 7.9
+    cancer_score: 1.0
+    noncancer_score: 7.5
+    hazard: 3098827000.0
+    pounds: 1950029.0
+  - year: 1997
+    score: 76.1
+    cancer_score: 4.9
+    noncancer_score: 33.1
+    hazard: 3611958500.0
+    pounds: 2237869.0
+  - year: 1998
+    score: 15.7
+    cancer_score: 1.0
+    noncancer_score: 14.6
+    hazard: 3781204000.0
+    pounds: 2258360.0
+  - year: 1999
+    score: 15.6
+    cancer_score: 1.0
+    noncancer_score: 14.5
+    hazard: 3781204000.0
+    pounds: 2258360.0
+  top_chemicals:
+  - chemical: Lead compounds
+    cas: N420
+    toxicity_category: Non-carcinogen
+    score: 297.4
+    pounds: 104273.0
+  - chemical: Antimony compounds
+    cas: N010
+    toxicity_category: Non-carcinogen
+    score: 132.5
+    pounds: 72801.0
+  - chemical: Copper
+    cas: 7440-50-8
+    toxicity_category: Non-carcinogen
+    score: 48.7
+    pounds: 18591112.0
+  top_water_chemicals:
+  - chemical: Copper
+    cas: 7440-50-8
+    water_pounds: 274.0
+    reporting_years: 9
+  - chemical: Lead compounds
+    cas: N420
+    water_pounds: 12.0
+    reporting_years: 7
+- facility_id: 44830CNTRY602FI
+  facility_number: '53082'
+  name: COUNTRYMARK INC FERTILIZER PLANT
+  parent_name: COUNTRYMARK CO-OP INC
+  federal_facility: false
+  latitude: 41.15044
+  longitude: -83.43088
+  street: 602 FINDLEY RD
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '325314'
+  water_releases: false
+  score: 463.0
+  cancer_score: 0.0
+  noncancer_score: 463.0
+  hazard: 12025000.0
+  pounds: 1250.0
+  pounds_by_media:
+    air: 1000.0
+    offsite: 250.0
+  first_year: 1989
+  last_year: 1990
+  years:
+  - year: 1989
+    score: 200.2
+    cancer_score: 0.0
+    noncancer_score: 200.2
+    hazard: 3025000.0
+    pounds: 500.0
+  - year: 1990
+    score: 262.7
+    cancer_score: 0.0
+    noncancer_score: 262.7
+    hazard: 9000000.0
+    pounds: 750.0
+  top_chemicals:
+  - chemical: Manganese compounds
+    cas: N450
+    toxicity_category: Non-carcinogen
+    score: 461.3
+    pounds: 1000.0
+  - chemical: Zinc compounds
+    cas: N982
+    toxicity_category: Non-carcinogen
+    score: 1.7
+    pounds: 250.0
+  top_water_chemicals: []
+- facility_id: 44883NWDPR447WA
+  facility_number: '42835'
+  name: NEO-WOOD PRODUCTS CO
+  federal_facility: false
+  latitude: 41.12725
+  longitude: -83.18687
+  street: 447 WALL ST
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '337122'
+  water_releases: false
+  score: 384.8
+  cancer_score: 0.0
+  noncancer_score: 159.7
+  hazard: 2572808.9
+  pounds: 343420.0
+  pounds_by_media:
+    air: 342120.0
+    offsite: 1300.0
+  first_year: 1988
+  last_year: 1992
+  years:
+  - year: 1988
+    score: 235.2
+    cancer_score: 0.0
+    noncancer_score: 10.2
+    hazard: 1552461.7
+    pounds: 111082.0
+  - year: 1989
+    score: 134.4
+    cancer_score: 0.0
+    noncancer_score: 134.4
+    hazard: 900745.3
+    pounds: 84321.0
+  - year: 1990
+    score: 7.6
+    cancer_score: 0.0
+    noncancer_score: 7.6
+    hazard: 51193.8
+    pounds: 73134.0
+  - year: 1991
+    score: 5.5
+    cancer_score: 0.0
+    noncancer_score: 5.5
+    hazard: 54289.1
+    pounds: 54713.0
+  - year: 1992
+    score: 2.1
+    cancer_score: 0.0
+    noncancer_score: 2.1
+    hazard: 14119.0
+    pounds: 20170.0
+  top_chemicals:
+  - chemical: n-Dioctyl phthalate
+    cas: 117-84-0
+    toxicity_category: Non-carcinogen
+    score: 225.0
+    pounds: 14851.0
+  - chemical: Isopropyl alcohol (Isopropanol) (only persons who manufacture by the strong acid process
+      are subject, no supplier notification)
+    cas: 67-63-0
+    toxicity_category: Non-carcinogen
+    score: 72.3
+    pounds: 26859.0
+  - chemical: Xylene (mixed isomers)
+    cas: 1330-20-7
+    toxicity_category: Non-carcinogen
+    score: 57.2
+    pounds: 10993.0
+  - chemical: Toluene
+    cas: 108-88-3
+    toxicity_category: Non-carcinogen
+    score: 21.9
+    pounds: 211615.0
+  - chemical: Methyl ethyl ketone
+    cas: 78-93-3
+    toxicity_category: Non-carcinogen
+    score: 8.3
+    pounds: 79102.0
+  top_water_chemicals: []
+- facility_id: 44883TFFNM450WA
+  facility_number: '41191'
+  name: TIFFIN METAL PRODUCTS
+  parent_name: STEELE SOLUTIONS INC
+  federal_facility: false
+  latitude: 41.127295
+  longitude: -83.186867
+  street: 450 WALL ST
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '332439'
+  water_releases: false
+  score: 274.3
+  cancer_score: 0.0
+  noncancer_score: 274.3
+  hazard: 507695667805.0
+  pounds: 767456.9
+  pounds_by_media:
+    offsite: 525273.9
+    air: 242183.0
+  first_year: 1988
+  last_year: 2022
+  years:
+  - year: 1988
+    score: 44.7
+    cancer_score: 0.0
+    noncancer_score: 44.7
+    hazard: 1770790.0
+    pounds: 50594.0
+  - year: 1989
+    score: 53.2
+    cancer_score: 0.0
+    noncancer_score: 53.2
+    hazard: 1635970.0
+    pounds: 46742.0
+  - year: 1990
+    score: 54.1
+    cancer_score: 0.0
+    noncancer_score: 54.1
+    hazard: 1671215.0
+    pounds: 47749.0
+  - year: 1991
+    score: 122.3
+    cancer_score: 0.0
+    noncancer_score: 122.3
+    hazard: 3828930.0
+    pounds: 109398.0
+  - year: 2017
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 111240900.0
+    pounds: 35935.0
+  - year: 2018
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 127681573200.0
+    pounds: 185685.0
+  - year: 2019
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 39112456000.0
+    pounds: 29684.0
+  - year: 2020
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 152463384000.0
+    pounds: 112437.0
+  - year: 2021
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 87908452000.0
+    pounds: 65037.0
+  - year: 2022
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 100409654800.0
+    pounds: 84195.9
+  top_chemicals:
+  - chemical: Xylene (mixed isomers)
+    cas: 1330-20-7
+    toxicity_category: Non-carcinogen
+    score: 274.3
+    pounds: 254483.0
+  - chemical: Chromium
+    cas: 7440-47-3
+    toxicity_category: Carcinogen
+    score: 0.0
+    pounds: 237385.0
+  - chemical: Nickel
+    cas: 7440-02-0
+    toxicity_category: Mixed
+    score: 0.0
+    pounds: 105504.0
+  - chemical: Manganese
+    cas: 7439-96-5
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 104943.9
+  - chemical: Zinc (fume or dust)
+    cas: 7440-66-6
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 65141.0
+  top_water_chemicals: []
+- facility_id: 44883TFFNN458SE
+  facility_number: '60903'
+  name: AMERIWOOD INDUSTRIES OEM DIV
+  parent_name: AMERIWOOD INDUSTRIES INTERNATIONAL CORP
+  federal_facility: false
+  latitude: 41.12866
+  longitude: -83.19084
+  street: 458 2ND AVE
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '337129'
+  water_releases: false
+  score: 126.1
+  cancer_score: 125.7
+  noncancer_score: 20.6
+  hazard: 15306936.2
+  pounds: 446127.0
+  pounds_by_media:
+    air: 440477.0
+    offsite: 5650.0
+  first_year: 1988
+  last_year: 1993
+  years:
+  - year: 1988
+    score: 43.7
+    cancer_score: 43.7
+    noncancer_score: 7.1
+    hazard: 2934727.6
+    pounds: 119302.0
+  - year: 1989
+    score: 42.1
+    cancer_score: 42.1
+    noncancer_score: 6.8
+    hazard: 2836836.0
+    pounds: 105117.0
+  - year: 1990
+    score: 35.6
+    cancer_score: 35.4
+    noncancer_score: 5.9
+    hazard: 2407622.6
+    pounds: 116658.0
+  - year: 1991
+    score: 4.6
+    cancer_score: 4.6
+    noncancer_score: 0.7
+    hazard: 7109600.0
+    pounds: 34000.0
+  - year: 1992
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 18150.0
+    pounds: 46000.0
+  - year: 1993
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 25050.0
+  top_chemicals:
+  - chemical: Dichloromethane (Methylene chloride)
+    cas: 75-09-2
+    toxicity_category: Carcinogen
+    score: 125.7
+    pounds: 238666.0
+  - chemical: Toluene
+    cas: 108-88-3
+    toxicity_category: Non-carcinogen
+    score: 0.4
+    pounds: 36068.0
+  - chemical: Methanol
+    cas: 67-56-1
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 16042.0
+  - chemical: Acetone
+    cas: 67-64-1
+    score: 0.0
+    pounds: 155351.0
+  top_water_chemicals: []
+- facility_id: 44883NTNLM161GR
+  facility_number: '36720'
+  name: NATIONAL MACHINERY LLC
+  federal_facility: false
+  latitude: 41.11422
+  longitude: -83.16276
+  street: 161 GREENFIELD ST
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '333513'
+  water_releases: false
+  score: 65.6
+  cancer_score: 0.0
+  noncancer_score: 65.6
+  hazard: 190305855.8
+  pounds: 178063.0
+  pounds_by_media:
+    offsite: 177540.0
+    air: 523.0
+  first_year: 1988
+  last_year: 2002
+  years:
+  - year: 1988
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 84415.8
+    pounds: 120594.0
+  - year: 1989
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 34440.0
+    pounds: 49200.0
+  - year: 2002
+    score: 65.6
+    cancer_score: 0.0
+    noncancer_score: 65.6
+    hazard: 190187000.0
+    pounds: 8269.0
+  top_chemicals:
+  - chemical: Lead
+    cas: 7439-92-1
+    toxicity_category: Non-carcinogen
+    score: 65.6
+    pounds: 8269.0
+  - chemical: 1,1,1-Trichloroethane
+    cas: 71-55-6
+    toxicity_category: Non-carcinogen
+    score: 0.1
+    pounds: 169794.0
+  top_water_chemicals: []
+- facility_id: 44861CHRCH2501E
+  facility_number: '6230'
+  name: CHURCH & DWIGHT CO INC
+  parent_name: CHURCH & DWIGHT CO INC
+  federal_facility: false
+  latitude: 41.249975
+  longitude: -83.111582
+  street: 2501 E COUNTY RD 34
+  city: OLD FORT
+  state: OH
+  fips: '39147'
+  naics: '325181'
+  water_releases: true
+  score: 48.8
+  cancer_score: 0.0
+  noncancer_score: 48.8
+  hazard: 3500000.2
+  pounds: 1010.0
+  pounds_by_media:
+    air: 1000.0
+    water: 10.0
+  first_year: 1989
+  last_year: 1992
+  years:
+  - year: 1989
+    score: 12.2
+    cancer_score: 0.0
+    noncancer_score: 12.2
+    hazard: 875000.0
+    pounds: 250.0
+  - year: 1990
+    score: 12.2
+    cancer_score: 0.0
+    noncancer_score: 12.2
+    hazard: 875000.2
+    pounds: 260.0
+  - year: 1991
+    score: 12.2
+    cancer_score: 0.0
+    noncancer_score: 12.2
+    hazard: 875000.0
+    pounds: 250.0
+  - year: 1992
+    score: 12.2
+    cancer_score: 0.0
+    noncancer_score: 12.2
+    hazard: 875000.0
+    pounds: 250.0
+  top_chemicals:
+  - chemical: Sulfuric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms
+      of any particle size)
+    cas: 7664-93-9
+    toxicity_category: Non-carcinogen
+    score: 48.8
+    pounds: 1010.0
+  top_water_chemicals:
+  - chemical: Sulfuric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms
+      of any particle size)
+    cas: 7664-93-9
+    water_pounds: 10.0
+    reporting_years: 1
+- facility_id: 44830LPHCT1100N
+  facility_number: '20843'
+  name: ALPHA COATINGS INC. 1100 NORTH DIV
+  federal_facility: false
+  latitude: 41.17235
+  longitude: -83.41399
+  street: 1100 N MAIN ST
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '339999'
+  water_releases: false
+  score: 48.2
+  cancer_score: 0.0
+  noncancer_score: 48.2
+  hazard: 3293393.9
+  pounds: 945176.4
+  pounds_by_media:
+    air: 867306.6
+    offsite: 77869.8
+  first_year: 1992
+  last_year: 2007
+  years:
+  - year: 1992
+    score: 0.4
+    cancer_score: 0.0
+    noncancer_score: 0.4
+    hazard: 21714.0
+    pounds: 31020.0
+  - year: 1993
+    score: 6.7
+    cancer_score: 0.0
+    noncancer_score: 6.7
+    hazard: 438809.0
+    pounds: 125110.0
+  - year: 1994
+    score: 0.8
+    cancer_score: 0.0
+    noncancer_score: 0.8
+    hazard: 48757.8
+    pounds: 69654.0
+  - year: 1995
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 33404.0
+    pounds: 47720.0
+  - year: 1996
+    score: 0.4
+    cancer_score: 0.0
+    noncancer_score: 0.4
+    hazard: 27494.4
+    pounds: 37942.0
+  - year: 1997
+    score: 6.4
+    cancer_score: 0.0
+    noncancer_score: 6.4
+    hazard: 451032.4
+    pounds: 55200.0
+  - year: 1998
+    score: 8.7
+    cancer_score: 0.0
+    noncancer_score: 8.7
+    hazard: 605429.4
+    pounds: 95139.0
+  - year: 1999
+    score: 7.8
+    cancer_score: 0.0
+    noncancer_score: 7.8
+    hazard: 509785.6
+    pounds: 106120.0
+  - year: 2000
+    score: 7.3
+    cancer_score: 0.0
+    noncancer_score: 7.3
+    hazard: 473027.0
+    pounds: 77504.0
+  - year: 2001
+    score: 0.7
+    cancer_score: 0.0
+    noncancer_score: 0.7
+    hazard: 49382.7
+    pounds: 59315.0
+  - year: 2002
+    score: 0.8
+    cancer_score: 0.0
+    noncancer_score: 0.8
+    hazard: 59950.3
+    pounds: 65536.0
+  - year: 2003
+    score: 6.4
+    cancer_score: 0.0
+    noncancer_score: 6.4
+    hazard: 425598.5
+    pounds: 46632.0
+  - year: 2004
+    score: 0.4
+    cancer_score: 0.0
+    noncancer_score: 0.4
+    hazard: 40743.7
+    pounds: 37225.0
+  - year: 2005
+    score: 0.4
+    cancer_score: 0.0
+    noncancer_score: 0.4
+    hazard: 47570.9
+    pounds: 38702.0
+  - year: 2006
+    score: 0.3
+    cancer_score: 0.0
+    noncancer_score: 0.3
+    hazard: 32983.2
+    pounds: 32116.4
+  - year: 2007
+    score: 0.2
+    cancer_score: 0.0
+    noncancer_score: 0.2
+    hazard: 27711.0
+    pounds: 20241.0
+  top_chemicals:
+  - chemical: Xylene (mixed isomers)
+    cas: 1330-20-7
+    toxicity_category: Non-carcinogen
+    score: 38.9
+    pounds: 70374.0
+  - chemical: Toluene
+    cas: 108-88-3
+    toxicity_category: Non-carcinogen
+    score: 5.9
+    pounds: 584726.4
+  - chemical: Methyl ethyl ketone
+    cas: 78-93-3
+    toxicity_category: Non-carcinogen
+    score: 2.3
+    pounds: 205512.0
+  - chemical: Methyl isobutyl ketone
+    cas: 108-10-1
+    toxicity_category: Non-carcinogen
+    score: 0.9
+    pounds: 47159.0
+  - chemical: 1,1,1-Trichloroethane
+    cas: 71-55-6
+    toxicity_category: Non-carcinogen
+    score: 0.3
+    pounds: 25791.0
+  - chemical: N-Methyl-2-pyrrolidone
+    cas: 872-50-4
+    score: 0.0
+    pounds: 11614.0
+  top_water_chemicals: []
+- facility_id: 44883SVSSX981TY
+  facility_number: '1015'
+  name: TIFFIN INSULATORS CO LLC
+  federal_facility: false
+  latitude: 41.13854
+  longitude: -83.18929
+  street: 981 TYBER RD
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '327110'
+  water_releases: false
+  score: 35.7
+  cancer_score: 0.0
+  noncancer_score: 35.7
+  hazard: 71110000.0
+  pounds: 17945.0
+  pounds_by_media:
+    offsite: 17850.0
+    air: 95.0
+  first_year: 2007
+  last_year: 2017
+  years:
+  - year: 2007
+    score: 1.9
+    cancer_score: 0.0
+    noncancer_score: 1.9
+    hazard: 9240000.0
+    pounds: 755.0
+  - year: 2008
+    score: 1.9
+    cancer_score: 0.0
+    noncancer_score: 1.9
+    hazard: 19365000.0
+    pounds: 7505.0
+  - year: 2009
+    score: 1.9
+    cancer_score: 0.0
+    noncancer_score: 1.9
+    hazard: 19365000.0
+    pounds: 7505.0
+  - year: 2010
+    score: 3.7
+    cancer_score: 0.0
+    noncancer_score: 3.7
+    hazard: 11255000.0
+    pounds: 1310.0
+  - year: 2011
+    score: 3.7
+    cancer_score: 0.0
+    noncancer_score: 3.7
+    hazard: 10505000.0
+    pounds: 810.0
+  - year: 2012
+    score: 3.7
+    cancer_score: 0.0
+    noncancer_score: 3.7
+    hazard: 230000.0
+    pounds: 10.0
+  - year: 2013
+    score: 3.8
+    cancer_score: 0.0
+    noncancer_score: 3.8
+    hazard: 230000.0
+    pounds: 10.0
+  - year: 2014
+    score: 3.8
+    cancer_score: 0.0
+    noncancer_score: 3.8
+    hazard: 230000.0
+    pounds: 10.0
+  - year: 2015
+    score: 3.8
+    cancer_score: 0.0
+    noncancer_score: 3.8
+    hazard: 230000.0
+    pounds: 10.0
+  - year: 2016
+    score: 3.8
+    cancer_score: 0.0
+    noncancer_score: 3.8
+    hazard: 230000.0
+    pounds: 10.0
+  - year: 2017
+    score: 3.8
+    cancer_score: 0.0
+    noncancer_score: 3.8
+    hazard: 230000.0
+    pounds: 10.0
+  top_chemicals:
+  - chemical: Lead
+    cas: 7439-92-1
+    toxicity_category: Non-carcinogen
+    score: 35.7
+    pounds: 1445.0
+  - chemical: Copper
+    cas: 7440-50-8
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 15250.0
+  - chemical: Antimony
+    cas: 7440-36-0
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 1250.0
+  top_water_chemicals: []
+- facility_id: 44830NWDPR1120S
+  facility_number: '43131'
+  name: NEO-WOOD PRODUCTS CO
+  federal_facility: false
+  latitude: 41.16729
+  longitude: -83.39746
+  street: 1120 SANDUSKY ST
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '337122'
+  water_releases: false
+  score: 30.4
+  cancer_score: 0.0
+  noncancer_score: 30.4
+  hazard: 272165.7
+  pounds: 45329.0
+  pounds_by_media:
+    air: 45329.0
+  first_year: 1989
+  last_year: 1990
+  years:
+  - year: 1989
+    score: 29.5
+    cancer_score: 0.0
+    noncancer_score: 29.5
+    hazard: 264023.3
+    pounds: 33697.0
+  - year: 1990
+    score: 0.9
+    cancer_score: 0.0
+    noncancer_score: 0.9
+    hazard: 8142.4
+    pounds: 11632.0
+  top_chemicals:
+  - chemical: Isopropyl alcohol (Isopropanol) (only persons who manufacture by the strong acid process
+      are subject, no supplier notification)
+    cas: 67-63-0
+    toxicity_category: Non-carcinogen
+    score: 28.0
+    pounds: 13898.0
+  - chemical: Toluene
+    cas: 108-88-3
+    toxicity_category: Non-carcinogen
+    score: 2.4
+    pounds: 31431.0
+  top_water_chemicals: []
+- facility_id: 44830NTRMT1150S
+  facility_number: '58377'
+  name: INTERMETRO INDUSTRIES
+  parent_name: EMERSON ELECTRIC CO
+  federal_facility: false
+  latitude: 41.14496
+  longitude: -83.40852
+  street: 1150 STATE ST
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '326199'
+  water_releases: false
+  score: 14.8
+  cancer_score: 0.0
+  noncancer_score: 14.8
+  hazard: 796368.5
+  pounds: 272708.3
+  pounds_by_media:
+    air: 153801.0
+    offsite: 118907.3
+  first_year: 1992
+  last_year: 2013
+  years:
+  - year: 1992
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 30020.0
+    pounds: 7513.0
+  - year: 1993
+    score: 0.9
+    cancer_score: 0.0
+    noncancer_score: 0.9
+    hazard: 30677.5
+    pounds: 8765.0
+  - year: 1994
+    score: 1.0
+    cancer_score: 0.0
+    noncancer_score: 1.0
+    hazard: 33845.0
+    pounds: 9670.0
+  - year: 1995
+    score: 1.2
+    cancer_score: 0.0
+    noncancer_score: 1.2
+    hazard: 86546.0
+    pounds: 23656.0
+  - year: 1996
+    score: 1.1
+    cancer_score: 0.0
+    noncancer_score: 1.1
+    hazard: 74443.0
+    pounds: 20198.0
+  - year: 1997
+    score: 0.9
+    cancer_score: 0.0
+    noncancer_score: 0.9
+    hazard: 61419.5
+    pounds: 16477.0
+  - year: 1998
+    score: 0.8
+    cancer_score: 0.0
+    noncancer_score: 0.8
+    hazard: 40192.0
+    pounds: 21412.0
+  - year: 1999
+    score: 0.8
+    cancer_score: 0.0
+    noncancer_score: 0.8
+    hazard: 42425.0
+    pounds: 24250.0
+  - year: 2000
+    score: 0.6
+    cancer_score: 0.0
+    noncancer_score: 0.6
+    hazard: 34375.0
+    pounds: 11350.0
+  - year: 2001
+    score: 0.6
+    cancer_score: 0.0
+    noncancer_score: 0.6
+    hazard: 33675.0
+    pounds: 11150.0
+  - year: 2002
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 32275.0
+    pounds: 10750.0
+  - year: 2003
+    score: 1.1
+    cancer_score: 0.0
+    noncancer_score: 1.1
+    hazard: 53975.0
+    pounds: 23590.0
+  - year: 2004
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 29825.0
+    pounds: 10350.0
+  - year: 2005
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 29475.0
+    pounds: 9550.0
+  - year: 2006
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 30875.0
+    pounds: 14115.0
+  - year: 2007
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 28375.0
+    pounds: 8900.0
+  - year: 2008
+    score: 0.6
+    cancer_score: 0.0
+    noncancer_score: 0.6
+    hazard: 36975.5
+    pounds: 10968.0
+  - year: 2009
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 18147.5
+    pounds: 7105.0
+  - year: 2010
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 18879.0
+    pounds: 7801.0
+  - year: 2011
+    score: 0.5
+    cancer_score: 0.0
+    noncancer_score: 0.5
+    hazard: 18875.5
+    pounds: 5597.0
+  - year: 2012
+    score: 0.6
+    cancer_score: 0.0
+    noncancer_score: 0.6
+    hazard: 22179.5
+    pounds: 6739.0
+  - year: 2013
+    score: 0.3
+    cancer_score: 0.0
+    noncancer_score: 0.3
+    hazard: 8893.5
+    pounds: 2802.3
+  top_chemicals:
+  - chemical: Styrene
+    cas: 100-42-5
+    toxicity_category: Non-carcinogen
+    score: 14.8
+    pounds: 272708.3
+  top_water_chemicals: []
+- facility_id: 44883MRCNS3244T
+  facility_number: '25934'
+  name: AMERICAN STANDARD INC
+  parent_name: AMERICAN STANDARD COS INC
+  federal_facility: false
+  latitude: 41.13034
+  longitude: -83.18697
+  street: 324 4TH AVE
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '327111'
+  water_releases: false
+  score: 1.9
+  cancer_score: 0.0
+  noncancer_score: 1.9
+  hazard: 22590.4
+  pounds: 32272.0
+  pounds_by_media:
+    air: 32272.0
+  first_year: 1989
+  last_year: 1990
+  years:
+  - year: 1989
+    score: 1.2
+    cancer_score: 0.0
+    noncancer_score: 1.2
+    hazard: 14051.1
+    pounds: 20073.0
+  - year: 1990
+    score: 0.7
+    cancer_score: 0.0
+    noncancer_score: 0.7
+    hazard: 8539.3
+    pounds: 12199.0
+  top_chemicals:
+  - chemical: 1,1,1-Trichloroethane
+    cas: 71-55-6
+    toxicity_category: Non-carcinogen
+    score: 1.9
+    pounds: 32272.0
+  top_water_chemicals: []
+- facility_id: 44830RCNDS405EZ
+  facility_number: '50015'
+  name: BOC GASES
+  parent_name: THE BOC GROUP  INC
+  federal_facility: false
+  latitude: 41.135833
+  longitude: -83.404722
+  street: 405 E ZELLER RD
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '325120'
+  water_releases: false
+  score: 0.9
+  cancer_score: 0.0
+  noncancer_score: 0.9
+  hazard: 26460.0
+  pounds: 3780.0
+  pounds_by_media:
+    air: 3780.0
+  first_year: 1988
+  last_year: 2002
+  years:
+  - year: 1988
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 1989
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 1990
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 1991
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 1992
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 1993
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 1994
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 1995
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 1996
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1960.0
+    pounds: 280.0
+  - year: 1997
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 1998
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 1999
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 2000
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 2001
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  - year: 2002
+    score: 0.1
+    cancer_score: 0.0
+    noncancer_score: 0.1
+    hazard: 1750.0
+    pounds: 250.0
+  top_chemicals:
+  - chemical: Ammonia (includes anhydrous ammonia and aqueous ammonia from water dissociable ammonium
+      salts and other sources; 10 percent of total aqueous ammonia is reportable under this listing)
+    cas: 7664-41-7
+    toxicity_category: Non-carcinogen
+    score: 0.9
+    pounds: 3780.0
+  top_water_chemicals: []
+- facility_id: 44883HRVRD745SC
+  facility_number: '18733'
+  name: HARVARD INDUSTRIES INC HAYES-ALBION CORP
+  parent_name: HARVARD INDUSTRIES INC
+  federal_facility: false
+  latitude: 41.1132
+  longitude: -83.15013
+  street: 745 S COUNTY RD 13
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '331511'
+  water_releases: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 0.0
+  pounds: 965633.0
+  pounds_by_media:
+    offsite: 887532.0
+    air: 78101.0
+  first_year: 1989
+  last_year: 1996
+  years:
+  - year: 1989
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 31780.0
+  - year: 1990
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 177600.0
+  - year: 1991
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 150485.0
+  - year: 1992
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 105000.0
+  - year: 1993
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 88755.0
+  - year: 1994
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 128993.0
+  - year: 1995
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 134555.0
+  - year: 1996
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 148465.0
+  top_chemicals:
+  - chemical: Aluminum oxide (fibrous forms) (Alumina)
+    cas: 1344-28-1
+    score: 0.0
+    pounds: 965633.0
+  top_water_chemicals: []
+- facility_id: 4488WJCBSN1988C
+  facility_number: '37516'
+  name: AGRATI TIFFIN LLC
+  federal_facility: false
+  latitude: 41.098378
+  longitude: -83.205766
+  street: '1988 COUNTY ROAD #593'
+  city: TIFFIN
+  state: OH
+  fips: '39147'
+  naics: '332722'
+  water_releases: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 10275502500.0
+  pounds: 47514.0
+  pounds_by_media:
+    offsite: 47514.0
+  first_year: 2013
+  last_year: 2019
+  years:
+  - year: 2013
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 10059502500.0
+    pounds: 29514.0
+  - year: 2019
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 216000000.0
+    pounds: 18000.0
+  top_chemicals:
+  - chemical: Manganese compounds
+    cas: N450
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 21194.0
+  - chemical: Manganese
+    cas: 7439-96-5
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 18000.0
+  - chemical: Chromium compounds (except for chromite ore mined in the Transvaal Region of South Africa
+      and the unreacted ore component of the chromite ore processing residue (COPR).  COPR is the solid
+      waste remaining after aqueous extraction of oxidized chromite ore that has been combined with soda
+      ash and kiln roasted at approximately 2,000 F.)
+    cas: N090
+    toxicity_category: Carcinogen
+    score: 0.0
+    pounds: 3702.0
+  - chemical: Nickel compounds
+    cas: N495
+    toxicity_category: Mixed
+    score: 0.0
+    pounds: 3695.0
+  - chemical: Copper compounds (this category does not include copper phthalocyanine compounds that are
+      substituted with only hydrogen, and/or chlorine, and/or bromine.)
+    cas: N100
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 923.0
+  top_water_chemicals: []
+- facility_id: 44830NDLXN930SA
+  facility_number: '14169'
+  name: INDALEX INC
+  parent_name: HONEYWELL INTERNATIONAL INC
+  federal_facility: false
+  latitude: 41.16809
+  longitude: -83.39583
+  street: 930 SANDUSKY ST
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '331316'
+  water_releases: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 1839770.0
+  pounds: 15080.0
+  pounds_by_media:
+    potw: 15000.0
+    offsite: 80.0
+  first_year: 1988
+  last_year: 2004
+  years:
+  - year: 1988
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 15000.0
+  - year: 2001
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 782000.0
+    pounds: 34.0
+  - year: 2002
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 184000.0
+    pounds: 8.0
+  - year: 2003
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 184000.0
+    pounds: 8.0
+  - year: 2004
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 689770.0
+    pounds: 30.0
+  top_chemicals:
+  - chemical: Sodium hydroxide (solution)
+    cas: 1310-73-2
+    score: 0.0
+    pounds: 15000.0
+  - chemical: Lead
+    cas: 7439-92-1
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 80.0
+  top_water_chemicals: []
+- facility_id: 44830RFLTXCOURT
+  facility_number: '22939'
+  name: AIRFOIL TEXTRON INC
+  parent_name: TEXTRON INC
+  federal_facility: false
+  latitude: 41.152507
+  longitude: -83.4193
+  street: CT PL
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '336412'
+  water_releases: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 0.0
+  pounds: 8000.0
+  pounds_by_media:
+    offsite: 8000.0
+  first_year: 1988
+  last_year: 1988
+  years:
+  - year: 1988
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 8000.0
+  top_chemicals:
+  - chemical: Aluminum oxide (fibrous forms) (Alumina)
+    cas: 1344-28-1
+    score: 0.0
+    pounds: 8000.0
+  top_water_chemicals: []
+- facility_id: 4483WNXSXX931SS
+  facility_number: '15975'
+  name: NOX US
+  federal_facility: false
+  latitude: 41.14656
+  longitude: -83.40172
+  street: 931 S SPRINGVILLE AVE
+  city: FOSTORIA
+  state: OH
+  fips: '39147'
+  naics: '326199'
+  water_releases: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 1023316.0
+  pounds: 200.6
+  pounds_by_media:
+    offsite: 200.6
+  first_year: 2016
+  last_year: 2017
+  years:
+  - year: 2016
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 357539.0
+    pounds: 70.2
+  - year: 2017
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 665777.0
+    pounds: 130.4
+  top_chemicals:
+  - chemical: Barium compounds (except for barium sulfate (CAS No. 7727-43-7))
+    cas: N040
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 145.4
+  - chemical: Zinc compounds
+    cas: N982
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 55.2
+  top_water_chemicals: []
+- facility_id: 44811HRNSC15581
+  facility_number: '26827'
+  name: HORN'S CROP SERVICE CENTER INC
+  federal_facility: false
+  latitude: 41.189821
+  longitude: -82.868718
+  street: 15581 CR 46
+  city: BELLEVUE
+  state: OH
+  fips: '39147'
+  naics: '325314'
+  water_releases: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 0.0
+  pounds: 0.0
+  pounds_by_media: {}
+  years: []
+  top_chemicals: []
+  top_water_chemicals: []
+- facility_id: 44811HRNSCRAILR
+  facility_number: '26828'
+  name: HORN'S CROP SERVICE CENTER INC
+  federal_facility: false
+  latitude: 41.05393
+  longitude: -83.01034
+  street: RAILROAD & PROSPECT ST
+  city: BLOOMVILLE
+  state: OH
+  fips: '39147'
+  naics: '325314'
+  water_releases: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 0.0
+  pounds: 0.0
+  pounds_by_media: {}
+  years: []
+  top_chemicals: []
+  top_water_chemicals: []
+- facility_id: 44836HRNSC423SK
+  facility_number: '26830'
+  name: HORN'S CROP SERVICE CENTER INC
+  federal_facility: false
+  latitude: 41.255664
+  longitude: -83.051499
+  street: 423 SOUTH KAUSAS ST  BOX 188
+  city: GREEN SPRINGS
+  state: OH
+  fips: '39147'
+  naics: '325314'
+  water_releases: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 0.0
+  pounds: 0.0
+  pounds_by_media: {}
+  years: []
+  top_chemicals: []
+  top_water_chemicals: []
+- facility_id: 44815VSVSS1967W
+  facility_number: '4894'
+  name: VESUVIUS USA MAPLE GROVE PLANT
+  parent_name: VESUVIUS CRUCIBLE CO
+  federal_facility: false
+  latitude: 41.2246
+  longitude: -83.2084
+  street: 1967 W COUNTY RD 42
+  city: BETTSVILLE
+  state: OH
+  fips: '39147'
+  naics: '327125'
+  water_releases: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 0.0
+  pounds: 0.0
+  pounds_by_media: {}
+  years: []
+  top_chemicals: []
+  top_water_chemicals: []

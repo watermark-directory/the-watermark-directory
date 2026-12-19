@@ -533,7 +533,7 @@
     },
     "observed_network": {
       "sites_present": 10,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "Hand-authored per-site footprint record — the boundary drawn from that site's committed parcel GIS (reference/<site>/parcel-assemblage.geojson), planar acreage measured from the same geometry, hydrologic soil group from a SSURGO read over it, and every quantity tagged with its own source kind",
@@ -1169,8 +1169,8 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 36,
-      "sites_total": 38
+      "sites_present": 37,
+      "sites_total": 39
     },
     "citation": {
       "source": "BOSC site-onboarding discovery — verified public-record register of per-site data-center activity (Columbus/New Albany/Springfield)",
@@ -2243,6 +2243,55 @@
     "observed_network": null,
     "citation": {
       "source": "Sidney City Council resolutions (69-25, 80-25, 81-25, 82-25, 26-26, 27-26); sidneyoh.com/526 FAQ; Data Center Dynamics (Oct 2025); Obedio (Apr 2026); ECHO Great Miami all-NPDES (committed 2026-07-02); RSEI v234 Shelby County inventory",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "data-centers-tiffin",
+    "title": "Tiffin / Seneca Co., OH — Data-Center Activity Register",
+    "scope": "extracted",
+    "collection": "tiffin",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "data-center-sweep skill, manual web pass at onboarding (2026-12-18) — verify every figure against its cited source before promoting status to reviewed.",
+    "external_url": null,
+    "license": "Curated from cited public sources",
+    "access_tier": "public",
+    "site_scope": "site:tiffin",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "data-center",
+      "tiffin",
+      "sweep"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/tiffin/data-centers.md",
+        "media_type": "text/markdown",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "e02e67d2f9c434dbd4bb44705689b397e379da64703c14d966b02b3111f52762",
+      "size_bytes": 7925,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "data-center-sweep skill, manual web pass at onboarding (2026-12-18) — verify every figure against its cited source before promoting status to reviewed.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
@@ -5661,7 +5710,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "Per-site governing bodies (e.g. City of Lima council) — published meeting documents, scraped per watershed-point site",
@@ -9082,7 +9131,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "Ohio Secretary of State business filings shelved per site under data/documents/sos/<site>/ (data/documents/sos/README.md: as-received DOC ID names, a filename-map with sha256 and certificate-read dates), extracted with `watermark extract --kind sos` and reviewed against the page images. The portal refuses scripted clients (#1951), so filings are downloaded in a browser session. First shelf: Youngstown, five filings for Glorious Star, LLC, downloaded 2026-12-17; four are extracted, and the fifth (the statutory agent's own bulk address change) is recorded in the filename-map only.",
@@ -10598,7 +10647,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "Ohio Revised Code (5715.01 assessment ratio; 122.175 DCTE scope; 3735.671(A)(2) school-compensation floor) + Ohio Department of Taxation county sales-and-use rate + a stated commercial-millage assumption; the withheld-knob bands are cross-referenced to reference/datacenter-industry/priors.yaml",
@@ -10703,7 +10752,7 @@
     },
     "observed_network": {
       "sites_present": 2,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "NOAA NCEI ISD station history (isd-history.csv) and IGRA v2 station list, ranked by distance from the facility anchor; surface stations checked against the met year's ISD hourly recovery floor, upper-air stations against that year's IGRA soundings.",
@@ -12221,8 +12270,8 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 30,
-      "sites_total": 38
+      "sites_present": 31,
+      "sites_total": 39
     },
     "citation": {
       "source": "BLS QCEW annual averages (keyless) + US Census ACS 5-year (B01003_001E population, B19013_001E median household income)",
@@ -12331,8 +12380,8 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 30,
-      "sites_total": 38
+      "sites_present": 31,
+      "sites_total": 39
     },
     "citation": {
       "source": "U.S. EIA — API v2 seriesid route (state residential electricity/gas price, total retail sales)",
@@ -12391,7 +12440,7 @@
     },
     "observed_network": {
       "sites_present": 10,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "Derived — facility draw (air permit, #87) sized against EIA state retail sales + residential price (#91)",
@@ -12451,8 +12500,8 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 30,
-      "sites_total": 38
+      "sites_present": 31,
+      "sites_total": 39
     },
     "citation": {
       "source": "U.S. EIA — Form EIA-861 (serving-utility retail sales) + Form EIA-930 (balancing-authority hourly demand)",
@@ -12507,7 +12556,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "DoD MIRTA (Military Installations, Ranges, and Training Areas) site-boundary register, published via Esri US Federal Data; boundaries encompass federally owned or otherwise managed lands as defined in the Base Structure Report",
@@ -12562,7 +12611,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "DoD MIRTA (site boundary) × EPA SDWIS (public water systems) × EPA ECHO CWA (NPDES discharges) × EPA RSEI/TRI (toxic releases), joined to the enclave's committed grounding record (its CERCLA §120 Federal Facility Agreement) — a multi-source assembly",
@@ -13342,8 +13391,8 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 30,
-      "sites_total": 38
+      "sites_present": 31,
+      "sites_total": 39
     },
     "citation": {
       "source": "NOAA NWS HDSC Atlas-14 — precipitation-frequency point query (Partial-Duration Series, English depths)",
@@ -13462,8 +13511,8 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 30,
-      "sites_total": 38
+      "sites_present": 31,
+      "sites_total": 39
     },
     "citation": {
       "source": "NASA POWER (Prediction Of Worldwide Energy Resources) — climatology point REST API (satellite-derived monthly/annual normals)",
@@ -13590,7 +13639,7 @@
     },
     "observed_network": {
       "sites_present": 3,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "USGS NLDI navigation over the NHDPlus flowline network (per-site nav plans — Lima's mainstem gage 04187100 + WWTP snaps; Fort Wayne's three cited fork/mainstem gages; Sidney's mainstem + Loramie gages plus two campus-drainage snaps)",
@@ -13651,7 +13700,7 @@
     },
     "observed_network": {
       "sites_present": 6,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "Hand-authored per-site routing table — each WWTP→stream route and its permitted average design flow transcribed from that plant's own Ohio EPA NPDES permit or fact sheet in the corpus and cited per route; Lima's BOSC forcemain graph additionally from the Periplus watch-items forcemain features",
@@ -15004,7 +15053,7 @@
     },
     "observed_network": {
       "sites_present": 12,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "Per-site county parcel GIS via the gis_parcel field-map, pulled as f=geojson reprojected to WGS84 (Fort Wayne = Allen County, IN iMap, parcel layer 10)",
@@ -15234,8 +15283,8 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 30,
-      "sites_total": 38
+      "sites_present": 31,
+      "sites_total": 39
     },
     "citation": {
       "source": "EPA RSEI Public Data Set v2.3.12 (EPA gaftp Public Release Data), version v2312",
@@ -15821,6 +15870,57 @@
     }
   },
   {
+    "id": "subdivisions-tiffin",
+    "title": "Seneca County Political-Subdivision Meeting-Records Registry (Tiffin)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard tiffin` (2026-12-18). No Seneca County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site tiffin subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:tiffin",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "seneca-county",
+      "tiffin",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/tiffin/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "5c5e58ea3ae65225c205937133e1c5ead69b73d0c7f8e0e4b17f9c823e92537b",
+      "size_bytes": 1189,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard tiffin` (2026-12-18). No Seneca County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site tiffin subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "subdivisions-wapakoneta",
     "title": "Auglaize County Political-Subdivision Meeting-Records Registry (Wapakoneta)",
     "scope": "reference",
@@ -16179,7 +16279,7 @@
     },
     "observed_network": {
       "sites_present": 1,
-      "sites_total": 38
+      "sites_total": 39
     },
     "citation": {
       "source": "USASpending.gov API (api.usaspending.gov), U.S. Treasury",
