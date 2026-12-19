@@ -62,9 +62,12 @@ Administrator told Council on the record that no proposal exists.
   (EPA ECHO, `data/reference/echo/sandusky-wwtp.potw.yaml`). ECHO carries no receiving water for
   it; the permit and fact sheet are unread `[open]`.
 - **Gage: USGS 04197137 Sandusky River at Tiffin** `[verified]` — drainage area 966 mi², regulated,
-  discharge record from 2009-10-01. It has no committed 7Q10
-  (`data/reference/hydrology/mainstem-gages.yaml` holds it as a cross-check gage), so no dilution
-  ratio is stated for the plant.
+  discharge record from 2009-10-01. USGS publishes a **7Q10 of 22.5 ft³/s** there `[reference]`
+  (SIR 2024-5075 appendix 1, table 1.1, water years 2010–2020 — eleven years, on a regulated
+  gage; `data/reference/usgs/low-flow/sir20245075_app1_table1.1.csv`).
+  `data/reference/hydrology/mainstem-gages.yaml` carries it as a cross-check gage, not a
+  screening denominator, and no dilution ratio is stated for the plant: its receiving water is
+  not yet read from the permit `[open]`.
 
 ## Pending confirmation
 
