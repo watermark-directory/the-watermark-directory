@@ -2810,7 +2810,9 @@
       "data-center",
       "youngstown",
       "sweep",
-      "city-council"
+      "city-council",
+      "hubbard",
+      "moratorium"
     ],
     "storage": [
       {
@@ -2821,8 +2823,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "4228d3be26f1fcc8fa323e86906e5fa73b46212d3b5575c7a5efb1c09912b87e",
-      "size_bytes": 31730,
+      "sha256": "ed7c7c67b0f6f4e8c374fa7458bc7b5b461458a6d3093f105b86470af7211343",
+      "size_bytes": 33392,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,

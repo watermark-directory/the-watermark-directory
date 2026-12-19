@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-18T21:53:52+00:00'
+  generated_at: '2026-12-18T23:20:28+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 9
-    bytes: 1201177
-    distinct_addresses: 9
+    artifacts: 13
+    bytes: 2199770
+    distinct_addresses: 13
 artifacts:
 - rel: documents/youngstown/council/CITY COUNCIL AGENDA DECEMBER 2 2026 NUMBERED.pdf
   sha256: 70d2791aca6f74611d66a7169a15afea90030af2a386dcc154232d22ee7d7d3d
@@ -50,6 +50,26 @@ artifacts:
 - rel: documents/youngstown/council/CITY COUNCIL MINUTES OCTOBER 7, 2026 FINAL.pdf
   sha256: baf9255fc78553c2d9af4f88be1cc7037b1a77fd913454a5b9f672ee090dad74
   bytes: 138222
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/youngstown/hubbard/Election Results 11032026.pdf
+  sha256: bdc020cc62515965e682a168b5955c1127867dcb2b6f22162ba656870503334d
+  bytes: 35936
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/youngstown/hubbard/July-20-2026-minutes.doc
+  sha256: c6f3a12e5a3e69a8525b15c095f50636cbacdb3e6019e86a863e30da43ab4eff
+  bytes: 167936
+  media_type: application/msword
+  redistributable: true
+- rel: documents/youngstown/hubbard/June-1-2026-minutes.doc
+  sha256: 0695f41dd33b9ce0d2ed7846b8fbabddf409e625916b1032344d129bfd9fa1b8
+  bytes: 123904
+  media_type: application/msword
+  redistributable: true
+- rel: documents/youngstown/hubbard/Ordinance-12-26-1.pdf
+  sha256: 6700ba424e27fd28781cfc4af7e7c7064327898d081885578d0e98ee81dcff01
+  bytes: 670817
   media_type: application/pdf
   redistributable: true
 - rel: documents/youngstown/tx-comptroller/FRANCHISE TAX ACCOUNT STATUS.pdf
