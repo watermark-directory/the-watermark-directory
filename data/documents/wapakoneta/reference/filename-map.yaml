@@ -4,9 +4,11 @@ meta:
     Secondary sources for the Wapakoneta watershed point that are not public records — material
     a third party authored and published, held here because it is the only captured source for
     facts the record does not yet carry. Every claim drawn from this shelf is [reference], never
-    [verified]. ⚠️ NOT cleared for the public site (`wapakoneta` is in no cleared boundary of
-    data/site/published-documents.yaml) and recorded `redistributable: false` in vault.yaml: the
-    first documents in this corpus that are not public records. Added for #2184.
+    [verified]. The `wapakoneta` collection was cleared for the public site on 2026-12-18
+    (data/site/published-documents.yaml, basis disclosed-public-record), so these documents are
+    listed there; the PDFs stay `redistributable: false` in vault.yaml, so their bytes are not
+    pushed to the shared store. The first documents in this corpus that are not public records.
+    Added for #2184.
 documents:
 - filename: OWEA_2019-Wapakoneta.pdf
   canonical: owea-2019-wapakoneta-wastewater-treatment-challenges-new-industry.pdf
@@ -158,7 +160,8 @@ documents:
     the three webinar recordings as YouTube ids: kprUcNnpNC0 (Webinar 1, "Introducing Project
     Apollo", uploaded 2026-11-24, 33 min), XkEcMw6uhn4 (Webinar 2, "Water, Sound, Electricity and
     Cooling", 2026-12-01, 65 min) and 2KJ7WlmPKIM (Webinar 3, "Community Benefits", 2026-12-04, 39
-    min), all on a channel named "Project Apollo". The recordings are not captured. Its form
+    min), all on a channel named "Project Apollo". The recordings are not captured; their YouTube
+    captions are, as the three .vtt entries at the end of this list (2026-12-19). Its form
     endpoints (/api/apollo/submissions, /api/apollo/talent) were not called. Everything read from it
     is the developer's account, [reference] throughout.
 - filename: project-apollo-community-qa.pdf
@@ -247,3 +250,66 @@ documents:
     Two pages, dated on their face September 8, 2026. The PDF's creation date is later,
     D:20260925083323-07'00', with author metadata "Shannon Joyce Neal"; which of the two dates the
     letter was sent is [open]. Its support is conditional ("cautious but optimistic").
+- filename: project-apollo-webinar-1.kprUcNnpNC0.en-orig.vtt
+  title: 'Project Apollo webinar 1: YouTube automatic captions ("Webinar 1: Introducing Project Apollo")'
+  type: web-capture
+  publisher: YouTube channel "Project Apollo" (UCdXyUQH5p5kgeEmeurBGrHw), linked from projectapollo.co
+  source_url: https://www.youtube.com/watch?v=kprUcNnpNC0
+  sha256: bb91198f36423a3bb8ee6c4aa07b6410d59eb2da4095e7b6c658444069983228
+  bytes: 277284
+  content_type: text/vtt
+  fetched_at: '2026-12-19T21:48:46Z'
+  status: downloaded
+  content_verified: machine-captions
+  uploaded: '2026-11-24'
+  duration: '33:23'
+  rights: A developer's own public recording. Captions held to read and cite, not to redistribute.
+  note: >-
+    YouTube's automatic English captions (track en-orig), fetched with yt-dlp; the video itself is
+    not captured. The filename is this repo's. Moderator Alyssa Miller (iMiller Public Relations) with Greg Pattin and Ruslan Zinurov (CTS) and Doug Recker (Duos Technologies Group). It announces the next two sessions for Monday 11-30 and Thursday 12-03, and the open house for 12-08. Machine captions drop and mishear words (the
+    town comes out "Wappaca Neda" and "Wappingers"); quote a figure only after checking it against
+    the recording. A readable transcript derived from this file is
+    extracted/wapakoneta/webinars/project-apollo-webinar-1.transcript.md. Everything said is the
+    developer's account, [reference] throughout.
+- filename: project-apollo-webinar-2.XkEcMw6uhn4.en-orig.vtt
+  title: 'Project Apollo webinar 2: YouTube automatic captions ("Project Apollo - Webinar 2")'
+  type: web-capture
+  publisher: YouTube channel "Project Apollo" (UCdXyUQH5p5kgeEmeurBGrHw), linked from projectapollo.co
+  source_url: https://www.youtube.com/watch?v=XkEcMw6uhn4
+  sha256: 5e5a67e341aabae2f9c689f780c432a16b735b14bb3f04aac271664df291aef3
+  bytes: 569530
+  content_type: text/vtt
+  fetched_at: '2026-12-19T21:48:49Z'
+  status: downloaded
+  content_verified: machine-captions
+  uploaded: '2026-12-01'
+  duration: '1:05:17'
+  rights: A developer's own public recording. Captions held to read and cite, not to redistribute.
+  note: >-
+    YouTube's automatic English captions (track en-orig), fetched with yt-dlp; the video itself is
+    not captured. The filename is this repo's. Water, sound, electricity and cooling. Moderator Miller with Pattin and Zinurov (CTS), Bill Radford (Duos), two Kimley-Horn engineers (Jake, noise; Patrick Lynn, civil) and an air-permitting consultant whose name and firm the captions garble. Machine captions drop and mishear words (the
+    town comes out "Wappaca Neda" and "Wappingers"); quote a figure only after checking it against
+    the recording. A readable transcript derived from this file is
+    extracted/wapakoneta/webinars/project-apollo-webinar-2.transcript.md. Everything said is the
+    developer's account, [reference] throughout.
+- filename: project-apollo-webinar-3.2KJ7WlmPKIM.en-orig.vtt
+  title: 'Project Apollo webinar 3: YouTube automatic captions ("Project Apollo - Webinar 3")'
+  type: web-capture
+  publisher: YouTube channel "Project Apollo" (UCdXyUQH5p5kgeEmeurBGrHw), linked from projectapollo.co
+  source_url: https://www.youtube.com/watch?v=2KJ7WlmPKIM
+  sha256: f411b9b31af5ac2aa834a52697e59bce177fb262324b6a159f829eaaf0810a5d
+  bytes: 319570
+  content_type: text/vtt
+  fetched_at: '2026-12-19T21:48:50Z'
+  status: downloaded
+  content_verified: machine-captions
+  uploaded: '2026-12-04'
+  duration: '39:24'
+  rights: A developer's own public recording. Captions held to read and cite, not to redistribute.
+  note: >-
+    YouTube's automatic English captions (track en-orig), fetched with yt-dlp; the video itself is
+    not captured. The filename is this repo's. Community benefits. Moderator Miller with Pattin and Zinurov (CTS), Recker (Duos) and Josh Bloomfield (WAEDC). It carries the developer's revenue estimates and its proposed community-benefit payments. Machine captions drop and mishear words (the
+    town comes out "Wappaca Neda" and "Wappingers"); quote a figure only after checking it against
+    the recording. A readable transcript derived from this file is
+    extracted/wapakoneta/webinars/project-apollo-webinar-3.transcript.md. Everything said is the
+    developer's account, [reference] throughout.
