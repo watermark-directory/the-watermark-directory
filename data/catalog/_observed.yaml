@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-19T18:53:36.329659+00:00'
+reconciled_at: '2026-12-19T20:47:38.467843+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -369,8 +369,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: e28d9f678eeac3f279c40517647631f22d2eb2785ac8c20815a03aaef7ae0627
-    size_bytes: 766344
+    sha256: 004c1cf603f6fcc08fcf518242659780041bb5595884f6a14f0864f14fa42769
+    size_bytes: 768365
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -588,8 +588,8 @@ entries:
         stale: false
       tiffin:
         exists: true
-        sha256: 28a5770ee7b6d358ca753d91a81be61a15664d6e1e763355eb8bf9429ded483c
-        size_bytes: 8223
+        sha256: 5c16167cbb6b06dbf9671733f306e37fb99a3ac2dbc03674d5512304d1445650
+        size_bytes: 10244
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -886,8 +886,8 @@ entries:
     site_scope: site:sidney
   data-centers-tiffin:
     exists: true
-    sha256: 28a5770ee7b6d358ca753d91a81be61a15664d6e1e763355eb8bf9429ded483c
-    size_bytes: 8223
+    sha256: 5c16167cbb6b06dbf9671733f306e37fb99a3ac2dbc03674d5512304d1445650
+    size_bytes: 10244
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -4564,6 +4564,16 @@ entries:
     asof: null
     stale: false
     site_scope: basin-shared
+  tiffin-council-instruments:
+    exists: true
+    sha256: 863a1273d099f84e4ccce90d17e0da6be37218d89e0218db59d74bc30a1ca7d6
+    size_bytes: 15874
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:tiffin
   toledo-napoleon-spill-waterville-monitor-read:
     exists: true
     sha256: 9c2ca8ba591fd3633009b49276d60389b62d6b8e06c0d70cb8f36783edc07997

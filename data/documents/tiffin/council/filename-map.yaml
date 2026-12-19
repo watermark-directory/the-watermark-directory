@@ -1,0 +1,114 @@
+meta:
+  subject: >
+    Canonical filename map for tiffin/council/ — the City of Tiffin's legislative record of its
+    data-center moratorium (#1287): Resolution 2026-42 as adopted and authenticated, the
+    2026-04-06 Council minutes recording its second reading and the administration's statement
+    that no data-center proposal exists, and the 2026-05-04 minutes, the first regular meeting
+    after adoption.
+  note: >
+    Per chain-of-custody rules (CLAUDE.md → Data discipline), source files keep their as-received
+    names: the City's own upload names for the minutes, including their inconsistent separators
+    (`2026.04.06 City Council …` vs `2026.05.04 - City Council …`), and the Drive file name
+    `Res. 2026-42.pdf`, with its period and space. `content_verified` records HOW each date below
+    was established from the document's own bytes (the native text layer, or a page render), never
+    from the filename or the upload path.
+  custody_caveat: >
+    The two minutes files are the posted, UNSIGNED copies: each ends in a blank "Approved this ___
+    day of ___, 2026" with empty Presiding Officer and Clerk lines. Their approval is not evidenced
+    by these files. The resolution is the opposite: a scanned copy carrying wet-ink signatures of
+    the President of Council, the Clerk of Council and the Mayor, a handwritten adoption date and a
+    handwritten effective date. It is the City's authenticated copy, not a certified one.
+  retrieved: "2026-12-19"
+  source_index_pages:
+    - "https://www.tiffinohio.gov/departments/city-council/past-meetings"
+    - "https://drive.google.com/drive/folders/1HDub9hOGb2RwiHP4oAcKcMDOl_mu-9XI"   # "Approved Legislation", linked from the past-meetings page
+  source_note: >
+    Minutes are plain files under `https://www.tiffinohio.gov/sites/default/files/docs/`, linked
+    from the past-meetings page. Adopted legislation is NOT on the City's site: the past-meetings
+    page links a public Google Drive folder, "Approved Legislation", organised by year and then
+    into `Ordinances` and `Resolutions`. The folder listing renders only in a browser (its file
+    list is built by script); a single file downloads from
+    `https://drive.usercontent.google.com/download?id=<file id>&export=download` with no sign-in.
+    On 2026-12-19 the 2026 `Resolutions` folder held Res. 2026-1 through 2026-58, with no files
+    for 2026-36 or 2026-56. The 2026-04-20 Council minutes were still not on the past-meetings
+    page; the 2026-04-20 meeting is the one gap in the April–May run.
+
+documents:
+  - filename: "2026.04.06 City Council Meeting Minutes.pdf"
+    canonical: tiffin-council-minutes-2026-04-06-regular.pdf
+    type: council-minutes-posted-unsigned
+    date: "2026-04-06"
+    content_verified: text-layer   # p.0: "APRIL 6, 2026 – REGULAR MEETING"
+    journal_pages: "4440-4442"     # printed page numbers of the Council's minutes journal
+    pages: 3
+    bytes: 407550
+    sha256: "92a7d2a63f7019de5af7130c8b252ac78b2b6021c78a44ff96dc0e48856ded52"
+    source_url: "https://www.tiffinohio.gov/sites/default/files/docs/2026.04.06%20City%20Council%20Meeting%20Minutes.pdf"
+    source_last_modified: "2026-04-21T12:22:54Z"
+    pdf_created: "2026-04-20T07:53:12-04:00"   # Microsoft Print To PDF; title "Microsoft Word - 2026-04-06 City Council Meeting Mins."
+    text_layer: true
+    hash_note: >
+      Byte-identical to the copy read by URL at onboarding (2026-12-18): the sha256 above is the
+      one `data/extracted/tiffin/data-centers.md` recorded before this file was held.
+    carries:
+      - "p.1 — Law Director Fowler reports attending a BGSU presentation on data centers; City Administrator Dutro confirms there are no data centers planned for Tiffin and no marketing for one, and that Council could lift the one-year moratorium early"
+      - "p.1 — Oral communication: George Marsh, Tiffin, asks about the moratorium and 'the one he had heard was planned for Tiffin'; Dutro: no proposals in Tiffin or Seneca County, no company known to be marketing Tiffin, and the administration will study zoning during the moratorium"
+      - "p.1 — Resolution 2026-42, introduced by Kyle Daugherty, read for the second time; title as read"
+      - "p.0 — roll call: all seven councilmembers present"
+      - "p.0 — Recreation & Public Property Committee, 2026-03-23: sale of ~7 acres in Eagle Rock Industrial Park to 'Botics' at $20,000/acre (Ord. 2026-27, first reading p.2). Not a data-center item; recorded so a later pass does not re-chase it"
+    notes: >
+      The minutes call the moratorium "this ordinance" in the Law Director's report while titling
+      it a resolution two paragraphs later. The adopted instrument does the same (see below). It
+      is a resolution by its own caption.
+
+  - filename: "2026.05.04 - City Council Meeting Minutes.pdf"
+    canonical: tiffin-council-minutes-2026-05-04-regular.pdf
+    type: council-minutes-posted-unsigned
+    date: "2026-05-04"
+    content_verified: text-layer   # p.0: "MAY 4, 2026 – REGULAR MEETING"
+    journal_pages: "4451-4453"
+    pages: 3
+    bytes: 102270
+    sha256: "7d4b868f134db4806bcbb62a4913b9958e7710f7ed70305f34a6c6f14fbe23f8"
+    source_url: "https://www.tiffinohio.gov/sites/default/files/docs/2026.05.04%20-%20City%20Council%20Meeting%20Minutes.pdf"
+    source_last_modified: "2026-06-03T20:30:54Z"
+    pdf_created: "2026-05-18T08:24:09"          # PDFium
+    text_layer: true                             # extracts without line breaks; read in full
+    carries:
+      - "NO data-center item: no committee report, oral communication, resolution or ordinance touching data centers or the moratorium"
+      - "p.0 — 'MINUTES: The May 4, 2026 Regular and Committee of the Whole Meeting minutes were approved as written.' The minutes of a meeting cannot approve themselves; the set this meeting would approve is 2026-04-20's. Recorded as printed, not corrected"
+      - "p.1 — Finance: +$6,000,000 to the EQ Basin Fund and +$350,000 to the Combined Sewer Separation Fund for the WPCLF-financed High Rate Treatment Facility (bid $27,698,000; budget raised to $30,000,000). Sewer-plant context for the WPCC (OH0052949), not a data-center item"
+    notes: >
+      Pulled as the first regular meeting after the 2026-04-20 adoption, to find the approval of
+      that night's minutes. It does not name them. The journal pagination does bound them: the
+      2026-04-06 minutes end on journal page 4442 and these begin on 4451, so eight journal pages
+      (4443-4450) were written between the two. That those pages are the 2026-04-20 Regular and
+      Committee of the Whole minutes is an [inference]; the pages themselves are unread.
+
+  - filename: "Res. 2026-42.pdf"
+    canonical: tiffin-res-2026-42-data-center-moratorium-adopted.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-42"
+    date: "2026-04-20"
+    content_verified: page-render   # image-only scan, 0 extractable characters; read at 200 DPI
+    pages: 4                         # pp.0-2 are "Page 1 of 3" .. "Page 3 of 3"; p.3 is a blank scanned sheet
+    bytes: 103873
+    sha256: "ea74746505e5fc91c5e72d8f60415b9ef133cd554d779ef3a1022531be7f59c8"
+    source_url: "https://drive.usercontent.google.com/download?id=1tCIF2VsQncldmkc-KkQKyF1bzjGBiigy&export=download"
+    source_drive_path: "Approved Legislation / 2026 / Resolutions / Res. 2026-42.pdf"
+    source_drive_file_id: "1tCIF2VsQncldmkc-KkQKyF1bzjGBiigy"
+    source_last_modified: "2026-04-21"   # Drive listing, "Apr 21"; day only
+    pdf_created: "2026-04-20T22:05:06-05:00"   # Xerox VersaLink C625 Color MFP (the scanner's own clock)
+    text_layer: false
+    carries:
+      - "p.0 — 'Introduced by: Kyle Daugherty', 'Date: 3-16-2026' (handwritten)"
+      - "pp.0-1 Sec. 1 — the moratorium, and its definition of a data center, with a 5,000 square-foot figure and accessory uses (utilities, external mechanical equipment, water towers, security facilities)"
+      - "p.1 Sec. 2 — twelve months from the effective date, extendable by majority vote, liftable early"
+      - "p.1 Sec. 3 — tolls every time period for acting on a data-center application; no deemed approval"
+      - "pp.1-2 Sec. 7 — emergency under Tiffin Charter §4.07(A); immediate effect"
+      - "p.2 — Authentication: 'received the necessary affirmative votes required for adoption on Apr. 20, 2026' (date handwritten); signed by Bridget Boyle, President of Council, and Ann E. Forrest, Clerk of Council; approved by Mayor Lee W. Wilkinson, dated 4/20/2026; 'Effective date: 4-20-2026' (handwritten); file stamp '2026-42.res'"
+    notes: >
+      No vote tally appears anywhere in the instrument: the authentication certifies only "the
+      necessary affirmative votes". The 6-0 count reported in the press is not read from any held
+      document. Like the 2026-04-06 minutes, the resolution calls itself an "ordinance" in Sec. 5,
+      Sec. 6 and the authentication line; its caption, title and Sec. 2, 4 and 7 say Resolution.
