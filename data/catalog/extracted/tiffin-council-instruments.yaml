@@ -1,0 +1,38 @@
+id: tiffin-council-instruments
+title: Tiffin — City Council Primary-Instrument Set (Resolution 2026-42, the data-center moratorium)
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Three City of Tiffin documents pulled 2026-12-19 and committed at data/documents/tiffin/council/
+    with a filename map: Resolution 2026-42 as adopted and signed (image-only scan, from the City's
+    public "Approved Legislation" Google Drive folder linked from its past-meetings page), and the
+    2026-04-06 and 2026-05-04 regular Council minutes (native text layer, from tiffinohio.gov). The
+    resolution was read from 200-DPI page renders, including four handwritten dates; the minutes
+    from their text layers. Dates were content-verified from each document's own text, not from
+    the filename or the upload path.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:tiffin
+storage:
+- relpath: extracted/tiffin/council/2026-04-20-res-2026-42-data-center-moratorium.resolution.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- tiffin
+- seneca-county-oh
+- city-council
+- local-legislation
+- moratorium
+- data-center
+notes: >-
+  Adoption and the effective date (2026-04-20) are [verified] from the signed resolution. The vote
+  tally is not: the instrument certifies only "the necessary affirmative votes" and the 2026-04-20
+  minutes are unposted, so the press 6-0 stays [reference]. The expiry (on or about 2027-04-20) is
+  [inference] from Sec. 2, and later 2026 resolutions were not opened, so whether it was extended
+  or lifted is [open]. The 2026-05-04 minutes print that the "May 4, 2026" minutes were approved;
+  the City's error, kept as printed.

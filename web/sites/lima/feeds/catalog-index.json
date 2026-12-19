@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "bb8158eca125471a4493a1e99967604dcd470546fac1f36e3dadb54c1d524974",
+  "catalog_version": "98bb365080ef7f7b122fee201054adc9d2fe55a6585a4642c73a52b9e347d704",
   "contract_version": "2.11.0",
   "atoms": [
     {
@@ -2497,6 +2497,14 @@
       "site": "lima",
       "local_id": "thermal-ris-tolerances",
       "title": "Great Lakes RIS thermal tolerances (EPA-833-F-23-007 Table 3-5)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:tiffin-council-instruments",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "tiffin-council-instruments",
+      "title": "Tiffin — City Council Primary-Instrument Set (Resolution 2026-42, the data-center moratorium)",
       "feed": "catalog"
     },
     {
