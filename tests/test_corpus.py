@@ -21,6 +21,7 @@ from watermark.models import (
     OPCMeta,
     OPCSummary,
     OrderExtraction,
+    OrderManualRead,
     PretreatmentExtraction,
     SosExtraction,
     SubEstimate,
@@ -563,15 +564,15 @@ def test_classify_does_not_claim_a_generic_record_or_order_scalar() -> None:
     assert _classify({**_RENDER, "kind": "x", "order": ["first", "second"]}) == DECLINED
 
 
-def test_a_declared_manual_read_is_declined_and_anything_else_fails_loudly() -> None:
-    """The third committed convention: a human read of page images, declaring its own method.
+def test_a_declared_manual_read_routes_to_its_own_envelope_and_anything_else_fails_loudly() -> None:
+    """The third committed convention: a human read of a source, declaring its own method.
 
     Nine artifacts carry `doc_id`+`source_path`+`kind`+`pages_read`+`method` and NO `dpi` — six
     Allen County DFFO/SSO-closure instruments, West Union's 1993 consent order, two awards.
     Neither `DocExtraction` (needs `dpi`) nor `TranscribedExtraction` (refuses `doc_id`/
-    `pages_read`) fits them, so they stay DECLINED *deliberately*. A payload that is neither a
-    render nor one of these is MALFORMED and still routes to its model, so `Corpus.rejected`
-    names it (#1994) — that is the guarantee the decline must not weaken.
+    `pages_read`) fits them, so until #2083 they were DECLINED. An `order:` now routes to
+    `OrderManualRead`. A payload that is neither a render nor one of these is MALFORMED and
+    still routes to its render model, so `Corpus.rejected` names it (#1994).
     """
     manual = {
         "doc_id": "dffo-2005-journalized",
@@ -581,7 +582,8 @@ def test_a_declared_manual_read_is_declined_and_anything_else_fails_loudly() -> 
         "method": "manual transcription from the scanned journalized instrument",
         "order": {"instrument": "DFFO"},
     }
-    assert _classify(manual) == DECLINED
+    assert _classify(manual) == "order_manual"
+    assert OrderManualRead.model_validate(manual).order.instrument == "DFFO"
     # No declared method, no render receipt: malformed, and it must reach OrderExtraction.
     assert _classify({k: v for k, v in manual.items() if k != "method"}) == "order"
     # Nor is `method` alone enough. A payload that declares how it was read and then names
@@ -592,7 +594,52 @@ def test_a_declared_manual_read_is_declined_and_anything_else_fails_loudly() -> 
         OrderExtraction.model_validate(no_pages)
     # But an EMPTY `pages_read` is a declaration, and a true one: three of the nine are
     # `textutil` reads of native .doc/.docx letters, which have no pages to read.
-    assert _classify({**manual, "pages_read": []}) == DECLINED
+    assert _classify({**manual, "pages_read": []}) == "order_manual"
+    assert OrderManualRead.model_validate({**manual, "pages_read": []}).pages_read == []
+    # A genre with no manual-read model still DECLINES: routing a hand-read inspection to the
+    # render model would reject a reviewed artifact for a `dpi` it is right not to carry.
+    inspection = {k: v for k, v in manual.items() if k != "order"} | {"inspection": {}}
+    assert _classify(inspection) == DECLINED
+
+
+def test_a_render_cannot_be_relabelled_as_a_manual_read() -> None:
+    """The mirror of `TranscribedExtraction._carries_no_render_receipt` (#2083).
+
+    Without the refusal, a failed render extraction becomes a valid hand read by adding one
+    line of prose. The loader never offers such a payload (`_is_manual_read` tests for no
+    `dpi`), so this guards the model itself.
+    """
+    manual = {
+        "doc_id": "x",
+        "source_path": "data/documents/legal/x.pdf",
+        "kind": "order",
+        "pages_read": [0],
+        "method": "visual read",
+        "order": {"instrument": "DFFO"},
+    }
+    OrderManualRead.model_validate(manual)
+    with pytest.raises(ValidationError, match="asserts a vision render \\(dpi\\)"):
+        OrderManualRead.model_validate({**manual, "dpi": 300})
+    with pytest.raises(ValidationError, match="image_pages_read"):
+        OrderManualRead.model_validate({**manual, "image_pages_read": [0]})
+    # And with a `dpi` the classifier sends it to the render model, never here.
+    assert _classify({**manual, "dpi": 300}) == "order"
+    # The account of the read is the envelope's whole claim, so each part of it is required.
+    with pytest.raises(ValidationError, match="pages_read"):
+        OrderManualRead.model_validate({k: v for k, v in manual.items() if k != "pages_read"})
+    with pytest.raises(ValidationError, match="how the source was read"):
+        OrderManualRead.model_validate({**manual, "method": "  "})
+    with pytest.raises(ValidationError, match="data/documents/"):
+        OrderManualRead.model_validate({**manual, "source_path": "notes/x.pdf"})
+    # The anchor is a directory, not a prefix: a path that starts under it and climbs out
+    # names a source the corpus does not hold. Nor is the bare root a document.
+    for escaped in (
+        "data/documents/../reference/x.yaml",
+        "data/documents/legal/../../reference/x.yaml",
+        "data/documents/",
+    ):
+        with pytest.raises(ValidationError, match="data/documents/"):
+            OrderManualRead.model_validate({**manual, "source_path": escaped})
 
 
 def test_classify_leaves_the_resolution_genre_unclaimed() -> None:
@@ -618,7 +665,21 @@ def test_the_committed_compliance_genres_all_load() -> None:
     # 32 -> 33: `oepa/wapakoneta/edoc-992359.order.yaml`, Wapakoneta's 2019-02-06 TFR DFFO on
     # 2PD00019 (#2184) — the order the DSW enforcement listing mis-links to docid 1080081.
     # 33 -> 34: `oepa/wapakoneta/edoc-3301212.order.yaml`, its 2024-11-20 modification (#2184).
-    assert len(corpus.orders) == 34
+    # 34 -> 41 (#2083): the seven `order:` manual reads, which had no envelope and were
+    # DECLINED — six Allen County instruments from the 2026-07-24 PRR production and West
+    # Union's 1993 consent order. Named, because a count of 41 is satisfied by any 41.
+    assert len(corpus.orders) == 41
+    manual_reads = {rel for rel, ex in corpus.orders if isinstance(ex, OrderManualRead)}
+    prr = "legal/prr-mandamus/prr-production-2026-07-24"
+    assert manual_reads == {
+        f"{prr}/dffo-2005.order.yaml",
+        f"{prr}/dffo-2011-extension-request.order.yaml",
+        f"{prr}/dffo-2014-modified.order.yaml",
+        f"{prr}/dffo-2023-extension-letter.order.yaml",
+        f"{prr}/sso-closure-amer-bath-2010.order.yaml",
+        f"{prr}/sso-closure-cam-court-2019.order.yaml",
+        "regulatory/west-union/west-union-consent-order-1993.order.yaml",
+    }
     # 30 -> 31: `oepa/wapakoneta/edoc-3793658.inspection.yaml`, Ohio EPA's 2025-07-29 CEI of the
     # Wapakoneta WRF (#2184).
     assert len(corpus.inspections) == 31

@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "date": "1993-06-29",
+    "category": "enforcement_order",
+    "title": "Ohio Attorney General (Environmental Enforcement Section), for the State of Ohio Consent Order (Adams County C.P. 89-CIV-228) — The Village of West Union, Ohio (89-CIV-228)",
+    "ref": "order-0PC00019*CD-1993-06-29-consent order (adams county c.p. 89-civ-228)",
+    "parties": [
+      "The Village of West Union, Ohio",
+      "Ohio Attorney General (Environmental Enforcement Section), for the State of Ohio"
+    ],
+    "detail": "13 obligation(s); civil penalty 5,000; status unresolved in corpus — the published bytes are a 1993 snapshot. The court expressly RETAINED jurisdiction to enforce (Art. XII) and the instrument contains no termination provision at all (unlike the 1996 Allen County CWA decree, which conditions termination on 12 consecutive compliant months). Nothing in the corpus shows whether the 1995 milestones were met or whether jurisdiction was ever released.",
+    "source": "regulatory/west-union/west-union-consent-order-1993.order.yaml",
+    "also_sources": [],
+    "citation": {
+      "source": "regulatory/west-union/west-union-consent-order-1993.order.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  }
+]

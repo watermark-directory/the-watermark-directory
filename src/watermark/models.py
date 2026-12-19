@@ -10,7 +10,7 @@ not silently dropped at validation.
 
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Annotated, Any, ClassVar, Literal
 
 import yaml
@@ -1292,6 +1292,78 @@ class TranscribedExtraction(BaseModel):
         return self
 
 
+class ManualReadExtraction(BaseModel):
+    """Provenance envelope for a DECLARED MANUAL READ — the third peer (#2083).
+
+    :class:`DocExtraction` describes a page rendered at one DPI and sent to the vision model;
+    :class:`TranscribedExtraction` describes a hand transcription that names its sources and
+    carries no receipt at all. This is the read between them: a person read one identified
+    document and says, in ``method``, how — "visual read of the scanned journalized instrument",
+    "page images rendered at 600 DPI (pypdfium2), all 10 pages", "text extracted from the native
+    Word letter (textutil)". It names the document (``doc_id``, ``source_path``) and the pages it
+    consulted, and it names **no ``dpi``**, because no single render receipt describes the read.
+
+    ``TranscribedExtraction`` refuses ``doc_id``/``pages_read`` on the grounds that a partial
+    render receipt is either a dead extractor's output or a false one. That holds for a payload
+    that declares nothing else. What separates this envelope is ``method``: the read is not a
+    receipt with a hole in it, it is an account of itself, and that account is required.
+
+    ``pages_read`` is required as a DECLARATION, not as a non-empty list. A native ``.doc`` or
+    ``.docx`` letter has no pages, so ``[]`` is the true value for a ``textutil`` read; an
+    emptiness test would reject reviewed instruments for telling the truth. What the key may not
+    be is absent.
+
+    And it refuses a render receipt outright — the mirror of
+    ``TranscribedExtraction._carries_no_render_receipt``. A payload carrying ``dpi`` or
+    ``image_pages_read`` claims the vision path ran; if it did, it is a ``DocExtraction`` and
+    must validate as one. Without this refusal a failed render extraction could be relabelled
+    a hand read by adding one line of prose.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    doc_id: str
+    source_path: str
+    kind: str
+    pages_read: list[int]  # 0-based; REQUIRED, and `[]` is a true value for a pageless source
+    method: str  # the read's own account of itself, in prose
+
+    @model_validator(mode="after")
+    def _declares_how_it_was_read(self) -> ManualReadExtraction:
+        if not self.method.strip():
+            raise ValueError(
+                "a manual read must say how the source was read (`method`); an empty account "
+                "is a render receipt with the dpi removed — see ManualReadExtraction"
+            )
+        # Tested on path COMPONENTS, not the prefix: `data/documents/../reference/x.yaml`
+        # starts with the anchor and names a file outside it. No filesystem is consulted —
+        # the source need not be hydrated for its record to validate.
+        tail = PurePosixPath(self.source_path[len(_DOC_ANCHOR) :]).parts
+        if (
+            not self.source_path.startswith(_DOC_ANCHOR)
+            or not tail
+            or any(part in ("..", ".") for part in self.source_path.split("/"))
+        ):
+            raise ValueError(
+                "a manual read must name the committed source it read, a file below "
+                "data/documents/ with no `..` component (`source_path`) — see "
+                "ManualReadExtraction"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _carries_no_render_receipt(self) -> ManualReadExtraction:
+        extra = self.__pydantic_extra__ or {}
+        asserted = sorted(k for k in ("dpi", "image_pages_read") if k in extra)
+        if asserted:
+            raise ValueError(
+                f"asserts a vision render ({', '.join(asserted)}) but was classified as a manual "
+                "read. If a page really was rasterized and sent to the model, carry the full "
+                "DocExtraction envelope; a render must not be relabelled as a hand read."
+            )
+        return self
+
+
 class NpdesTranscription(TranscribedExtraction):
     permit: NpdesPermit
 
@@ -1501,6 +1573,12 @@ class EpaExtraction(DocExtraction):
 
 
 class OrderExtraction(DocExtraction):
+    order: EnforcementOrder
+
+
+class OrderManualRead(ManualReadExtraction):
+    """An enforcement instrument read by a person — the peer of :class:`OrderExtraction`."""
+
     order: EnforcementOrder
 
 

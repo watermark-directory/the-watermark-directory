@@ -37,6 +37,7 @@ from watermark.models import (
     NpdesTranscription,
     OPCSummary,
     OrderExtraction,
+    OrderManualRead,
     PageExtraction,
     PermitExtensionExtraction,
     PlanExtraction,
@@ -216,7 +217,10 @@ class Corpus:
     # an order IMPOSES, an inspection OBSERVES, and a progress report REPORTS AGAINST an order —
     # each model's docstring says why it must not share a bucket with the other two, and a reader
     # weighs them differently. `engineering` is the drawing-set genre (`record:`).
-    orders: list[tuple[str, OrderExtraction]] = field(default_factory=list)
+    # An order is read two ways — rendered (`OrderExtraction`) or by a person declaring the
+    # method (`OrderManualRead`, #2083). One bucket: the envelope says how the instrument was
+    # read, not what it is, and a chronology asks the second question.
+    orders: list[tuple[str, OrderExtraction | OrderManualRead]] = field(default_factory=list)
     inspections: list[tuple[str, InspectionExtraction]] = field(default_factory=list)
     progress_reports: list[tuple[str, ProgressReportExtraction]] = field(default_factory=list)
     engineering: list[tuple[str, EngineeringExtraction]] = field(default_factory=list)
@@ -382,15 +386,16 @@ def _is_manual_read(data: dict[str, Any]) -> bool:
     declares a ``method`` and then names nothing it read asserts none of this convention, and
     silently declining it is the drop this predicate exists to prevent.
 
-    **Neither envelope in `watermark.models` fits them, and this function does not invent one.**
+    **Their envelope is :class:`~watermark.models.ManualReadExtraction` (#2083).**
     :class:`~watermark.models.DocExtraction` requires ``dpi``; :class:`~watermark.models.
-    TranscribedExtraction` refuses ``doc_id``/``pages_read`` outright, on the stated grounds that
-    a partial render receipt is either a dead extractor's output or a false one. These are a third
-    thing that doctrine did not anticipate — an honest, declared, human read — so they stay
-    DECLINED and this predicate is what makes that decline *deliberate* rather than silent:
-    anything keying a genre payload that is neither a render nor one of these still routes to its
-    model and fails loudly, which is the #1994 guarantee. Modelling them is a genre decision
-    (a ``ManualReadExtraction`` envelope), not a loader one.
+    TranscribedExtraction` refuses ``doc_id``/``pages_read`` outright. Until #2083 no model fit
+    and every one of these was DECLINED. A manual read now routes to its genre's manual-read
+    model where one exists (:data:`_MANUAL_READ_KINDS` — today ``order:`` only) and is validated
+    there. A genre with no such model still declines, deliberately: a manual read of an
+    inspection is not an order, and routing it to a render model would reject a reviewed
+    artifact for a ``dpi`` it is right not to carry. Anything keying a genre payload that is
+    neither a render nor one of these still routes to its render model and fails loudly, which
+    is the #1994 guarantee.
     """
     return (
         "dpi" not in data
@@ -401,12 +406,19 @@ def _is_manual_read(data: dict[str, Any]) -> bool:
     )
 
 
+# The genres a declared manual read is MODELLED for, by render kind -> manual-read kind (#2083).
+# A positive list, like every arm of `_classify`: a genre joins it when a `ManualReadExtraction`
+# subclass for its payload is written, never by default.
+_MANUAL_READ_KINDS = {"order": "order_manual"}
+
+
 def _classify(data: Any) -> str:
     """Identify an extraction by its top-level keys (shape, not filename).
 
     Returns ``deed`` / ``npdes`` / ``npdes_transcribed`` / ``npdes_dmr`` / ``general_permit`` /
     ``sos`` / ``epa`` / ``wetland`` / ``plan`` / ``order`` / ``inspection`` /
-    ``progress_report`` / ``engineering`` / ``opc_page`` / ``opc_detail_legacy`` /
+    ``progress_report`` / ``engineering`` / ``order_manual`` / ``opc_page`` /
+    ``opc_detail_legacy`` /
     ``opc_summary``, or :data:`DECLINED`.
 
     **Every arm is a positive shape test, and that is the point.** This used to end
@@ -518,13 +530,13 @@ def _classify(data: Any) -> str:
         if isinstance(data.get(block), dict):
             # Same three-way discipline as the permit arm above. The render envelope is checked
             # FIRST because it is the only one satisfied by construction for extractor output;
-            # a declared manual read of page images has no envelope that fits and is DECLINED
-            # deliberately (see :func:`_is_manual_read`); anything else is MALFORMED, not a
-            # fourth genre, and routes to its model to fail loudly where `Corpus.rejected` names
+            # a declared manual read routes to its genre's manual-read model where one exists
+            # and is DECLINED where none does (see :func:`_is_manual_read`, #2083); anything
+            # else is MALFORMED, not a fourth genre, and routes to its model to fail loudly where `Corpus.rejected` names
             # it (#1994).
             if _has_render_envelope(data) or not _is_manual_read(data):
                 return kind
-            return DECLINED
+            return _MANUAL_READ_KINDS.get(kind, DECLINED)
     if "estimate" in data:
         return "opc_page"
     if "estimate_template" in data:
@@ -691,6 +703,8 @@ def load_corpus(
                 corpus.plans.append((rel, PlanExtraction.model_validate(data)))
             elif kind == "order":
                 corpus.orders.append((rel, OrderExtraction.model_validate(data)))
+            elif kind == "order_manual":
+                corpus.orders.append((rel, OrderManualRead.model_validate(data)))
             elif kind == "inspection":
                 corpus.inspections.append((rel, InspectionExtraction.model_validate(data)))
             elif kind == "progress_report":

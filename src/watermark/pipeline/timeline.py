@@ -260,6 +260,24 @@ def _flagged_caveat(warnings: list[str]) -> str:
     return next((_clip(w, 140) for w in warnings if _WARNING_FLAG in w), "")
 
 
+def _obligation_count(requirements: list[str | None]) -> str:
+    """How many obligations an instrument carries — and whether anyone IMPOSED them.
+
+    The enforcement category deliberately admits correspondence, so an "order" here may be a
+    respondent's own request: the county's 2011 extension letter lists four milestones, each
+    transcribed as ``Proposed: …``, and none of them was ordered by anybody on that date. A
+    bare "4 obligation(s)" on that row publishes a proposal as a duty. The count therefore
+    carries the artifact's OWN label forward. It reads only the leading word the transcriber
+    wrote and infers nothing: an obligation not so labelled is counted as imposed, as before.
+    """
+    proposed = sum(1 for r in requirements if _flat(r).lower().startswith("proposed"))
+    if proposed == len(requirements):
+        return f"{proposed} proposed obligation(s), none imposed by this instrument"
+    if proposed:
+        return f"{len(requirements)} obligation(s), {proposed} of them proposed"
+    return f"{len(requirements)} obligation(s)"
+
+
 def _order_events(corpus: Corpus) -> list[TimelineEvent]:
     """Dated enforcement instruments — consent decrees, DFFOs, NOVs, closure letters (#1746).
 
@@ -289,7 +307,7 @@ def _order_events(corpus: Corpus) -> list[TimelineEvent]:
             title = f"{title} ({_clip(o.case_no, 40)})"
         bits = []
         if o.obligations:
-            bits.append(f"{len(o.obligations)} obligation(s)")
+            bits.append(_obligation_count([ob.requirement for ob in o.obligations]))
         if o.penalty_usd is not None:
             bits.append(f"civil penalty {o.penalty_usd:,}")
         if o.supersedes:
