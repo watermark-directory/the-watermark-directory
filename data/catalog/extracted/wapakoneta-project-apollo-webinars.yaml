@@ -12,7 +12,11 @@ producer:
     timestamped paragraphs of about 30 seconds; nothing corrected or added. Machine captions: check
     a figure or a quotation against the recording before citing it. The developer's account,
     [reference] throughout.
-license: A developer's own public recordings; captions held to read and cite, not to redistribute.
+license: >-
+  The developer's own public recordings, posted on YouTube and linked from its site. The derived
+  transcripts are published for reading and citation under the wapakoneta collection's public-site
+  clearance (data/site/published-documents.yaml, 2026-12-18). No licence to the recordings
+  themselves is claimed or granted.
 access_tier: public
 site_scope: site:wapakoneta
 storage:
