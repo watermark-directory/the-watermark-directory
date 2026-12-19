@@ -18,7 +18,7 @@ meta:
     by these files. The resolution is the opposite: a scanned copy carrying wet-ink signatures of
     the President of Council, the Clerk of Council and the Mayor, a handwritten adoption date and a
     handwritten effective date. It is the City's authenticated copy, not a certified one.
-  retrieved: "2026-12-19"
+  retrieved: "2026-12-19"   # all files; Res. 2026-43..58 in a second pull the same day
   source_index_pages:
     - "https://www.tiffinohio.gov/departments/city-council/past-meetings"
     - "https://drive.google.com/drive/folders/1HDub9hOGb2RwiHP4oAcKcMDOl_mu-9XI"   # "Approved Legislation", linked from the past-meetings page
@@ -31,7 +31,19 @@ meta:
     `https://drive.usercontent.google.com/download?id=<file id>&export=download` with no sign-in.
     On 2026-12-19 the 2026 `Resolutions` folder held Res. 2026-1 through 2026-58, with no files
     for 2026-36 or 2026-56. The 2026-04-20 Council minutes were still not on the past-meetings
-    page; the 2026-04-20 meeting is the one gap in the April–May run.
+    page; the 2026-04-20 meeting is the one gap in the April–May run. A second check the same
+    day found the page's links running to 2026-11-16 with 2026-04-20 still absent, and eight
+    guessed file names in the City's naming styles (`2026.04.20 City Council Meeting Minutes.pdf`,
+    `2026-04-20 City Council Meeting Mins..pdf`, the Committee of the Whole variants, …) all
+    returned HTTP 404 under `/sites/default/files/docs/`.
+  later_resolutions: >
+    Res. 2026-43 through 2026-58 (fifteen files; the folder has no 2026-56) were pulled and read
+    in full on 2026-12-19, the last adopted 2026-12-07. NONE extends, amends, lifts or replaces
+    Res. 2026-42, and none mentions data centers. They are appointments, a federal-funds policy,
+    the 2027 tax levy and three sewer-loan authorizations. Held because the negative is the
+    finding: through 2026-12-07, the City's posted resolutions leave the moratorium as adopted.
+    What this does NOT cover: the 2026 Ordinances folder (unread), the missing Res. 2026-56,
+    anything adopted after 2026-12-07 or not yet uploaded, and an unposted 2026-04-20 meeting.
 
 documents:
   - filename: "2026.04.06 City Council Meeting Minutes.pdf"
@@ -112,3 +124,271 @@ documents:
       necessary affirmative votes". The 6-0 count reported in the press is not read from any held
       document. Like the 2026-04-06 minutes, the resolution calls itself an "ordinance" in Sec. 5,
       Sec. 6 and the authentication line; its caption, title and Sec. 2, 4 and 7 say Resolution.
+
+  # ── Res. 2026-43 .. 2026-58 (no 2026-56 in the folder), pulled 2026-12-19 to look for any action ──
+  # ── extending, lifting, amending or replacing Res. 2026-42. None does (see meta.later_resolutions). ──
+  # All are image-only scans with zero extractable characters, read from page renders; every one
+  # carries the same authentication block as 2026-42 (President of Council or President Pro-Tempore,
+  # Clerk, Mayor, handwritten dates). Drive file ids download from
+  # https://drive.usercontent.google.com/download?id=<id>&export=download.
+
+  - filename: "Res. 2026-43.pdf"
+    canonical: tiffin-res-2026-43-ada-advisory-appointment.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-43"
+    date: "2026-03-16"
+    content_verified: page-render
+    pages: 1
+    bytes: 40183
+    sha256: "d6c37517f56b6980ab2ed6bb7613fd822bc07bc7d0b62f1f793cb553f9029e81"
+    source_drive_file_id: "1nHAxj8yAWF8ije3gJLm6rjxjJ4Ihkfkw"
+    source_last_modified: "2026-03-18"
+    pdf_created: "2026-03-17T21:24:45-05:00"   # Xerox VersaLink C625
+    text_layer: false
+    carries:
+      - "Appointment of Roger Murray, ADA Advisory Committee, to 2028-12-31. Introduced by Ashlee Decker 3-16-2026; adopted, approved and effective 2026-03-16"
+      - "Clerk's line: 'Ann E. Forrest' struck through and signed 'Zachary E. Fowler, Acting'"
+    notes: >
+      Adopted 2026-03-16, a month BEFORE Res. 2026-42 (adopted 2026-04-20). Tiffin numbers a
+      resolution at introduction, not at adoption: 2026-42 was introduced the same night and took
+      the earlier number. So the numbering is not a chronology of adoption, and a later number can
+      predate an earlier one.
+
+  - filename: "Res. 2026-44.pdf"
+    canonical: tiffin-res-2026-44-fair-housing-appointment.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-44"
+    date: "2026-04-20"
+    content_verified: page-render
+    pages: 1
+    bytes: 41894
+    sha256: "d7815f9d21a704565961967e7dc4f20230183c3d3f94752e3dd30731499c7ea8"
+    source_drive_file_id: "1zSgEF8A4KnOo5iokoxZ45bLpU8kWmf0W"
+    source_last_modified: "2026-04-21"
+    pdf_created: "2026-04-20T22:05:29-05:00"   # Xerox VersaLink C625, 23 s after Res. 2026-42
+    text_layer: false
+    carries:
+      - "Appointment of Douglas Stoll, Fair Housing Board, unexpired term to 2026-12-31. Introduced by Ashlee Decker 4-20-2026; adopted, approved and effective 2026-04-20"
+
+  - filename: "Res. 2026-45.pdf"
+    canonical: tiffin-res-2026-45-arts-commission-appointment.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-45"
+    date: "2026-04-20"
+    content_verified: page-render
+    pages: 1
+    bytes: 40898
+    sha256: "fd7b547079da1edfa2b5ca9bd241061044bb1412af3d40783c917d7cdb074a46"
+    source_drive_file_id: "1K3ph2zyAJmEtV9hlEiK9eswikMvC6Qpl"
+    source_last_modified: "2026-04-21"
+    pdf_created: "2026-04-20T22:05:52-05:00"
+    text_layer: false
+    carries:
+      - "Appointment of Gemma Steen, Tiffin Municipal Arts Commission, unexpired term to 2028-12-31. Introduced by Ashlee Decker 4-20-2026; adopted, approved and effective 2026-04-20"
+
+  - filename: "Res. 2026-46.pdf"
+    canonical: tiffin-res-2026-46-arts-commission-appointment.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-46"
+    date: "2026-04-20"
+    content_verified: page-render
+    pages: 1
+    bytes: 41842
+    sha256: "e2e94374e499b6599d6889d9b34c06b40f22397cd7e8ad9887826360460e2d8b"
+    source_drive_file_id: "1soNgipLSI7roHljiXwIPMNVKzMARPkxp"
+    source_last_modified: "2026-04-21"
+    pdf_created: "2026-04-20T22:06:18-05:00"
+    text_layer: false
+    carries:
+      - "Appointment of Rob Malone, Tiffin Municipal Arts Commission, unexpired term to 2027-12-31. Introduced by Ashlee Decker 4-20-2026; adopted, approved and effective 2026-04-20"
+
+  - filename: "Res. 2026-47.pdf"
+    canonical: tiffin-res-2026-47-federal-funds-policies.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-47"
+    date: "2026-08-17"
+    content_verified: page-render
+    pages: 12                                  # p.0 resolution; pp.1-11 Exhibit A, "Page 1 of 10" .. "Page 10 of 10" after a contents page
+    bytes: 295636
+    sha256: "c5ba9e9fb915451094ba2c3eb216c67dc29f966f31e625e0a100e8777c9230e8"
+    source_drive_file_id: "1QFlDhyTdvW5mH0mi_K0VePxnQh8TWKXw"
+    source_last_modified: "2026-08-18"
+    pdf_created: "2026-08-17T21:06:52-05:00"
+    text_layer: false
+    carries:
+      - "Adopts the City's Use of Federal Funds Policies (2 CFR 200: payment and cost allowability, procurement, conflict of interest, record retention, internal controls) as Exhibit A, at the Ohio Department of Development's requirement; emergency under Charter §4.07(A)"
+      - "Introduced by John Hays 4-20-2026; adopted, approved and effective 2026-08-17. Signed for the President of Council by John Hays, President Pro-Tempore"
+    notes: >
+      Exhibit A was read at contact-sheet resolution for its subject only, not line by line. It is a
+      grant-compliance policy and names no project.
+
+  - filename: "Res. 2026-48.pdf"
+    canonical: tiffin-res-2026-48-park-board-appointment.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-48"
+    date: "2026-09-21"
+    content_verified: page-render
+    pages: 1
+    bytes: 41172
+    sha256: "612db835babd2a2568ac75227269aa39e0476647b4d9fededba54fdae0c44929"
+    source_drive_file_id: "1e3mtakRNHAxHgQ7rgOl3zdt443p4bamZ"
+    source_last_modified: "2026-09-22"
+    pdf_created: "2026-09-21T20:35:31-05:00"
+    text_layer: false
+    carries:
+      - "Appointment of Stephen P. Miller, Park and Recreation Board (Fourth Ward), unexpired term to 2026-12-31. Adopted, approved and effective 2026-09-21"
+
+  - filename: "Res. 2026-49.pdf"
+    canonical: tiffin-res-2026-49-opwc-sr101-sewer-lining.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-49"
+    date: "2026-09-21"
+    content_verified: page-render
+    pages: 1
+    bytes: 41795
+    sha256: "40fc49d6ff3dcc31b85e0ec4a216ff82784e2c537dfc477d8a45fba23cfae1de"
+    source_drive_file_id: "1vUugjWOSeRPJWMHfpq3P2_rLynbPU_Oo"
+    source_last_modified: "2026-09-22"
+    pdf_created: "2026-09-21T20:36:02-05:00"
+    text_layer: false
+    carries:
+      - "Authorizes an OPWC Infrastructure Loan Program application for the SR 101 Borer Influent Sewer Lining Project, due to the Seneca County Engineer by 2026-10-01; emergency under Charter §4.07(A). Adopted, approved and effective 2026-09-21. Sewer context for the WPCC, not a data-center item"
+
+  - filename: "Res. 2026-50.pdf"
+    canonical: tiffin-res-2026-50-tax-levies-2027-certified.pdf
+    type: resolution-adopted-certified-copy
+    resolution: "2026-50"
+    date: "2026-10-19"
+    content_verified: page-render
+    pages: 4                                   # p.0 resolution; p.1 Certificate of Copy; pp.2-3 Schedules A and B
+    bytes: 89460
+    sha256: "4f15fc5d8ad5907a94e521542c1d4edb15b92b7847d2614ecb8d26d862ded8f9"
+    source_drive_file_id: "142fX0SpVCWmidOapmEtXnHFokmsMz-Ty"
+    source_last_modified: "2026-10-20"
+    pdf_created: "2026-10-19T20:21:16-05:00"
+    text_layer: false
+    carries:
+      - "Accepts the Seneca County Budget Commission's amounts and rates for fiscal 2027 and levies them (Schedule A total $1,528,929 inside the ten-mill limitation: General Fund $1,303,841, Fireman's Fund $112,544, Police Pension $112,544); emergency for the 2026-10-29 statutory deadline. Adopted, approved and effective 2026-10-19"
+      - "p.1 — Certificate of Copy by Ann E. Forrest, Clerk of Council, dated 2026-10-19: the one CERTIFIED instrument in this collection"
+
+  - filename: "Res. 2026-51.pdf"
+    canonical: tiffin-res-2026-51-wpclf-cso-9-13-15-construction.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-51"
+    date: "2026-12-07"
+    content_verified: page-render
+    pages: 1
+    bytes: 78364
+    sha256: "bc88f9552a135cc0cf949afe75c8c50f170e404bd157ef77ab897095db9216cd"
+    source_drive_file_id: "1GBmaa35hukeAL9Aqt30t2xr1XW7yaZeP"
+    source_last_modified: "2026-12-08"
+    pdf_created: "2026-12-07T20:20:08-05:00"   # Xerox AltaLink C8255 (a different scanner from 2026-43..50)
+    text_layer: false
+    carries:
+      - "Authorizes a WPCLF construction loan with Ohio EPA and OWDA for the CSO 9-13 and 15 Northern Storm Sewer Project, repaid from Sewer Fund 552. Introduced by John Hays 11-2-2026; adopted 2026-12-07; NOT an emergency: 'Effective date: 1-6-2027'"
+    notes: >
+      The title says "construction" and Sec. 1 says "for the planning of wastewater facilities";
+      kept as printed. Sewer context for the WPCC, not a data-center item.
+
+  - filename: "Res. 2026-52.pdf"
+    canonical: tiffin-res-2026-52-wpclf-cso-inflow-reduction-planning.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-52"
+    date: "2026-12-07"
+    content_verified: page-render
+    pages: 1
+    bytes: 81223
+    sha256: "2588c6d911dd9afe8f737eb835d76aeea3b1dc0ea3ddc29c0ac57ac071de5627"
+    source_drive_file_id: "16XqBKpkhSnHi7VYrKnGyrFBJakNoGyLn"
+    source_last_modified: "2026-12-08"
+    pdf_created: "2026-12-07T20:19:21-05:00"
+    text_layer: false
+    carries:
+      - "Authorizes a WPCLF planning loan for the CSO Basins 14, 25, 26, 27 and 28 Inflow Reduction Project, repaid from Sewer Fund 552. Introduced by John Hays 11-2-2026; adopted 2026-12-07; effective 2027-01-06. Sewer context, not a data-center item"
+
+  - filename: "Res. 2026-53.pdf"
+    canonical: tiffin-res-2026-53-all-patriots-memorial-appointment.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-53"
+    date: "2026-12-07"
+    content_verified: page-render
+    pages: 1
+    bytes: 72001
+    sha256: "9a0920c5472677e11fa82d00e70e97e4f0c2c7faba977dc38e180225f65073c2"
+    source_drive_file_id: "1TiYFnvP-6wYb5oA-7qf-ia1bVPOvMd_m"
+    source_last_modified: "2026-12-08"
+    pdf_created: "2026-12-07T20:20:38-05:00"
+    text_layer: false
+    carries:
+      - "Appointment of Chris Hafley, All Patriots Memorial Commission, one-year initial term 2027. Adopted and effective 2026-12-07"
+
+  - filename: "Res. 2026-54.pdf"
+    canonical: tiffin-res-2026-54-all-patriots-memorial-appointment.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-54"
+    date: "2026-12-07"
+    content_verified: page-render
+    pages: 1
+    bytes: 70526
+    sha256: "566af96b9efbb72905cbdaf3430b53fccf52886c76bf7edb4823e481e4afbb91"
+    source_drive_file_id: "1TmngHvweb_IOeE00nztkphC2c6_g_Avs"
+    source_last_modified: "2026-12-08"
+    pdf_created: "2026-12-07T20:20:59-05:00"
+    text_layer: false
+    carries:
+      - "Appointment of Scott McDole, All Patriots Memorial Commission, two-year initial term 2027-2028. Adopted and effective 2026-12-07"
+
+  - filename: "Res. 2026-55.pdf"
+    canonical: tiffin-res-2026-55-all-patriots-memorial-appointment.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-55"
+    date: "2026-12-07"
+    content_verified: page-render
+    pages: 1
+    bytes: 71082
+    sha256: "302e40d450ac700460303649868f2745c2a6c736df8b3c75a4324294a1ff7802"
+    source_drive_file_id: "1xkiiQLYxbj9Uo-vc_R6d2mRYKLdwFNo3"
+    source_last_modified: "2026-12-08"
+    pdf_created: "2026-12-07T20:21:18-05:00"
+    text_layer: false
+    carries:
+      - "Appointment of Bryan Bryant, All Patriots Memorial Commission, three-year initial term 2027-2029. Adopted and effective 2026-12-07"
+
+  - filename: "Res. 2026-57.pdf"
+    canonical: tiffin-res-2026-57-all-patriots-memorial-appointment.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-57"
+    date: "2026-12-07"
+    content_verified: page-render
+    pages: 1
+    bytes: 69500
+    sha256: "6135d9b320d527990557aa852420f5e6aecaf5ea80d507837eb28052b01ede54"
+    source_drive_file_id: "1vtRRnkuQO-bvZJVP1XGwi9DBNxs5dLs_"
+    source_last_modified: "2026-12-08"
+    pdf_created: "2026-12-07T20:22:16-05:00"
+    text_layer: false
+    carries:
+      - "Appointment of Mike Longanbach, All Patriots Memorial Commission, five-year initial term 2027-2031. Adopted and effective 2026-12-07"
+    notes: >
+      The four commission appointments (2026-53, -54, -55, -57) give initial terms of one, two,
+      three and five years; the four-year seat would be the missing Res. 2026-56 [inference], which
+      is not in the folder.
+
+  - filename: "Res. 2026-58.pdf"
+    canonical: tiffin-res-2026-58-port-authority-reappointment.pdf
+    type: resolution-adopted-authenticated
+    resolution: "2026-58"
+    date: "2026-12-07"
+    content_verified: page-render
+    pages: 1
+    bytes: 66401
+    sha256: "180a04c3add1c6e1568ed82b057726a91f140e9aa691d66b389840860730eb98"
+    source_drive_file_id: "1nDvwkUG3CCx-XOhN-SyBxCIjNK1-n5Rb"
+    source_last_modified: "2026-12-08"
+    pdf_created: "2026-12-07T20:22:41-05:00"
+    text_layer: false
+    carries:
+      - "Reappointment of David Koehl to the Sandusky County-Seneca County-City of Tiffin Port Authority, 2027-03-02 to 2031-03-01. Adopted and effective 2026-12-07"
+    notes: >
+      The Port Authority is a development-finance body a data-center project could use; this
+      instrument is a routine reappointment and says nothing about any project.
