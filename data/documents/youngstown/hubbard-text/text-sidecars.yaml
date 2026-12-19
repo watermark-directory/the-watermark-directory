@@ -1,0 +1,33 @@
+meta:
+  source_dir: youngstown/hubbard
+  sidecar_dir: youngstown/hubbard-text
+  policy: 'derived, not evidence: every .txt here is a machine transcription of the source file named
+    in `source`, produced by the converter in meta.converter_version and regenerable with `watermark text-sidecars
+    <source-dir>`. Never hand-edit one — the next run reverts it; a correction belongs in a reviewed artifact
+    under data/extracted/. The source bytes are untouched and remain the citable record.'
+  converter_version: LibreOffice 26.8.3.1 082986e0cae7a351ff1aec9515dba3c453aec5c0
+  generated_at: '2026-12-19T00:34:39Z'
+  generated_by: watermark text-sidecars
+  counts:
+    sources: 2
+    sidecars: 2
+    no_text: 0
+    failed: 0
+    lfs_pointers: 0
+files:
+- source: youngstown/hubbard/July-20-2026-minutes.doc
+  sidecar: youngstown/hubbard-text/July-20-2026-minutes.doc.txt
+  source_sha256: c6f3a12e5a3e69a8525b15c095f50636cbacdb3e6019e86a863e30da43ab4eff
+  source_bytes: 167936
+  chars: 58179
+  converter: libreoffice-writer
+  sidecar_sha256: 588b2a75545e7a9bf483d9f511710e5e2076c556e6a39cfd58775814f811d92c
+  note: null
+- source: youngstown/hubbard/June-1-2026-minutes.doc
+  sidecar: youngstown/hubbard-text/June-1-2026-minutes.doc.txt
+  source_sha256: 0695f41dd33b9ce0d2ed7846b8fbabddf409e625916b1032344d129bfd9fa1b8
+  source_bytes: 123904
+  chars: 33196
+  converter: libreoffice-writer
+  sidecar_sha256: ac058ad114af832765dad26bd5e507dfe7b311aeb6539f65bf21762d653a2ad6
+  note: null

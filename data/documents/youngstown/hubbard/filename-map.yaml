@@ -8,8 +8,8 @@ meta:
     for .doc/.docx). Most posted ordinances are scans with no text layer: they were identified by their titles in
     the agendas and minutes, and the seven 2026 ordinances from June on were OCR''d; those not shelved are hashed
     under `searched_not_shelved`. The NDA itself is not among them: the City does not post it. Kept under the as-received
-    filenames. The two .doc minutes have no text sidecar yet (LibreOffice was not available); `watermark text-sidecars
-    youngstown/hubbard` generates them.'
+    filenames. The two .doc minutes have committed text sidecars in `youngstown/hubbard-text/` (`watermark text-sidecars
+    youngstown/hubbard`); a sidecar is a reading aid, the .doc is the record.'
   searched_not_shelved:
   - url: https://cityofhubbard-oh.gov/wp-content/uploads/2025/12/25AGENDAdec1.doc
     sha256: d3c7bea6c4c447ea256981ab3cde804e51e9f39787bfaa3d81c3286710a34064
