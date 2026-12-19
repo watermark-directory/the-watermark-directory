@@ -1,0 +1,35 @@
+id: wapakoneta-project-apollo-webinars
+title: Project Apollo webinars 1–3 (2026-11-24, 12-01, 12-04) — transcripts from YouTube's automatic captions
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    YouTube's automatic English captions (track en-orig) for the three webinars the developer's
+    site projectapollo.co links, fetched 2026-12-19 with yt-dlp and shelved as received under
+    documents/wapakoneta/reference/project-apollo-webinar-{1,2,3}.<id>.en-orig.vtt (hashes in that
+    shelf's filename-map.yaml). De-duplicated from the rolling caption track and grouped into
+    timestamped paragraphs of about 30 seconds; nothing corrected or added. Machine captions: check
+    a figure or a quotation against the recording before citing it. The developer's account,
+    [reference] throughout.
+license: A developer's own public recordings; captions held to read and cite, not to redistribute.
+access_tier: public
+site_scope: site:wapakoneta
+storage:
+- relpath: extracted/wapakoneta/webinars/project-apollo-webinar-1.transcript.md
+  media_type: text/markdown
+  lfs: false
+- relpath: extracted/wapakoneta/webinars/project-apollo-webinar-2.transcript.md
+  media_type: text/markdown
+  lfs: false
+- relpath: extracted/wapakoneta/webinars/project-apollo-webinar-3.transcript.md
+  media_type: text/markdown
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- data-center
+- project-apollo
+- transcript
+- wapakoneta
