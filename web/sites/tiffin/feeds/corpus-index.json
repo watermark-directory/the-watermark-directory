@@ -877,7 +877,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": null
+    "updated": "2026-12-19"
   },
   {
     "id": "record/tiffin-data-centers",
@@ -888,6 +888,6 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-12-18"
+    "updated": "2026-12-19"
   }
 ]
