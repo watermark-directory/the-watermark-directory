@@ -631,6 +631,15 @@ def test_a_render_cannot_be_relabelled_as_a_manual_read() -> None:
         OrderManualRead.model_validate({**manual, "method": "  "})
     with pytest.raises(ValidationError, match="data/documents/"):
         OrderManualRead.model_validate({**manual, "source_path": "notes/x.pdf"})
+    # The anchor is a directory, not a prefix: a path that starts under it and climbs out
+    # names a source the corpus does not hold. Nor is the bare root a document.
+    for escaped in (
+        "data/documents/../reference/x.yaml",
+        "data/documents/legal/../../reference/x.yaml",
+        "data/documents/",
+    ):
+        with pytest.raises(ValidationError, match="data/documents/"):
+            OrderManualRead.model_validate({**manual, "source_path": escaped})
 
 
 def test_classify_leaves_the_resolution_genre_unclaimed() -> None:

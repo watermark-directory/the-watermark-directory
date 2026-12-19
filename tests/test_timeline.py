@@ -391,6 +391,20 @@ def test_progress_report_dates_on_the_filing_and_joins_on_the_docket() -> None:
     assert "period 2017-01-01 \u2192 2017-06-30" in event.detail
 
 
+def test_a_request_letters_proposed_milestones_are_not_published_as_obligations() -> None:
+    """A respondent's request is not an order, and its milestones were imposed by nobody.
+
+    The county's 2011-12-09 extension letter reached the timeline with #2083. Its extraction
+    labels all four milestones ``Proposed:``; the row must say so rather than "4 obligation(s)".
+    An instrument that labels none is counted exactly as before.
+    """
+    events = build_timeline(settings=Settings(data_dir=REPO_ROOT / "data", site="lima"))
+    orders = {e.date: e for e in events if e.category == "enforcement_order"}
+    request = orders["2011-12-09"].detail
+    assert request.startswith("4 proposed obligation(s), none imposed by this instrument")
+    assert orders["2005-05-31"].detail.startswith("11 obligation(s);")
+
+
 def test_the_committed_lima_enforcement_arc_reaches_the_timeline() -> None:
     """The four spot-checks of the 1994 -> 2043 arc, against the real committed corpus."""
     events = build_timeline(settings=Settings(data_dir=REPO_ROOT / "data", site="lima"))

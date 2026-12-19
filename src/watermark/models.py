@@ -10,7 +10,7 @@ not silently dropped at validation.
 
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Annotated, Any, ClassVar, Literal
 
 import yaml
@@ -1335,10 +1335,19 @@ class ManualReadExtraction(BaseModel):
                 "a manual read must say how the source was read (`method`); an empty account "
                 "is a render receipt with the dpi removed — see ManualReadExtraction"
             )
-        if not self.source_path.startswith(_DOC_ANCHOR):
+        # Tested on path COMPONENTS, not the prefix: `data/documents/../reference/x.yaml`
+        # starts with the anchor and names a file outside it. No filesystem is consulted —
+        # the source need not be hydrated for its record to validate.
+        tail = PurePosixPath(self.source_path[len(_DOC_ANCHOR) :]).parts
+        if (
+            not self.source_path.startswith(_DOC_ANCHOR)
+            or not tail
+            or any(part in ("..", ".") for part in self.source_path.split("/"))
+        ):
             raise ValueError(
-                "a manual read must name the committed source it read, under data/documents/ "
-                "(`source_path`) — see ManualReadExtraction"
+                "a manual read must name the committed source it read, a file below "
+                "data/documents/ with no `..` component (`source_path`) — see "
+                "ManualReadExtraction"
             )
         return self
 
