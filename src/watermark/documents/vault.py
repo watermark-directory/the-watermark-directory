@@ -441,6 +441,20 @@ class UnaddressableError(RuntimeError):
     """
 
 
+def witness_rels(data_dir: Path, repo_root: Path) -> list[str]:
+    """Every rel any of the three witnesses names: Git-LFS, the filesystem, the committed record.
+
+    The inventory :func:`build` records when no ``rels`` are given, and the one a narrowed run
+    (``manifest --collection``) must filter rather than re-derive. That narrowing once read
+    Git-LFS alone, so after #2147 it refused every newly ingested collection as having "no
+    tracked file" while the full run recorded it fine — two enumerations of one inventory drift.
+    """
+    recorded = {a.rel for _, a in _iter_committed(data_dir)}
+    return sorted(
+        set(tracked_rels(repo_root, data_dir.name)) | set(present_rels(data_dir)) | recorded
+    )
+
+
 def build(
     data_dir: Path, repo_root: Path, *, rels: Iterable[str] | None = None
 ) -> list[VaultManifest]:
@@ -463,14 +477,7 @@ def build(
     # `--check` would report it `unrecorded` forever. The whole point of the migration is that
     # ingest stops hitting a wall; a recorder that cannot record would have replaced one wall
     # with another.
-    if rels is not None:
-        wanted = sorted(rels)
-    else:
-        wanted = sorted(
-            set(tracked_rels(repo_root, data_dir.name))
-            | set(present_rels(data_dir))
-            | set(recorded)
-        )
+    wanted = sorted(rels) if rels is not None else witness_rels(data_dir, repo_root)
 
     by_collection: dict[str, list[VaultArtifact]] = {}
     unaddressable: list[str] = []
