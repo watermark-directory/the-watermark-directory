@@ -56,8 +56,7 @@ def documents_manifest_cmd(
         UnaddressableError,
         build,
         byte_coverage,
-        collection_of,
-        tracked_rels,
+        witness_rels,
         write,
     )
     from watermark.documents.vault import (
@@ -68,12 +67,16 @@ def documents_manifest_cmd(
     data_dir = settings.data_dir
     repo_root = data_dir.parent
 
+    # A narrowed run FILTERS the full run's inventory; it never re-derives one. It used to read
+    # Git-LFS alone, and after #2147 untracked the corpus that answered nothing for a newly
+    # ingested collection — `--collection documents/<new>` refused the very files the full run
+    # recorded (found filing `data/documents/tiffin/council/`).
+    wanted = collection.strip("/")
     rels: list[str] | None = None
-    if collection:
-        wanted = collection.strip("/")
-        rels = [r for r in tracked_rels(repo_root, data_dir.name) if collection_of(r) == wanted]
+    if wanted:
+        rels = [r for r in witness_rels(data_dir, repo_root) if _in_collection(r, wanted)]
         if not rels:
-            console.print(f"[red]No Git-LFS-tracked file under[/] {wanted}")
+            console.print(f"[red]No vaultable file present or recorded under[/] {wanted}")
             raise typer.Exit(2)
 
     if remote and not check:
@@ -85,7 +88,14 @@ def documents_manifest_cmd(
         # is exactly what the local rules cannot see (#2267), and it is not "drift" that
         # regenerating the manifest would fix — so its remedy line differs.
         store_failed = remote and not _check_store(settings, data_dir, repo_root, rels)
-        findings = check_manifests(data_dir, repo_root, rels=rels)
+        # The full check, then filtered: handing `check` the narrowed list would make it the
+        # stated inventory, so every OTHER collection's record would read `orphaned` and this
+        # collection's unhydrated records `missing` — neither of which the full run reports.
+        findings = [
+            f
+            for f in check_manifests(data_dir, repo_root)
+            if not wanted or _in_collection(f.rel, wanted)
+        ]
         recorded, present = byte_coverage(data_dir)
         # Two tiers, reported separately (#2159): the record rules ran over every artifact; the
         # byte rules ran over only what is on this disk. One green line for both read as "the
@@ -128,6 +138,16 @@ def documents_manifest_cmd(
         f"[green]{len(written)} manifest(s) rewritten[/], {unchanged} already current · "
         f"{artifacts} artifact(s) · {distinct} distinct address(es) · {total / 1_048_576:.0f} MiB"
     )
+
+
+def _in_collection(rel: str, wanted: str) -> bool:
+    """Whether *rel* (an artifact or a ``<collection>/vault.yaml``) belongs to *wanted*."""
+    from watermark.documents.vault import collection_of
+
+    try:
+        return collection_of(rel) == wanted
+    except ValueError:  # a rel with no collection belongs to none — the full run reports it
+        return False
 
 
 def _quiet_http() -> None:
