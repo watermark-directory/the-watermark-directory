@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-18T23:28:07.379612+00:00'
+reconciled_at: '2026-12-19T00:21:06.224220+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -369,8 +369,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 6aa9e20a485500fad3462da2e9d9becff5f61a5184e48bfac4326b9543cfa3c2
-    size_bytes: 756560
+    sha256: 42e0616b85519e6ab3da3a4748ddcb67a7c37a8c864c253d40e0112d7c6f1b2e
+    size_bytes: 756858
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -588,8 +588,8 @@ entries:
         stale: false
       tiffin:
         exists: true
-        sha256: e02e67d2f9c434dbd4bb44705689b397e379da64703c14d966b02b3111f52762
-        size_bytes: 7925
+        sha256: 28a5770ee7b6d358ca753d91a81be61a15664d6e1e763355eb8bf9429ded483c
+        size_bytes: 8223
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -886,8 +886,8 @@ entries:
     site_scope: site:sidney
   data-centers-tiffin:
     exists: true
-    sha256: e02e67d2f9c434dbd4bb44705689b397e379da64703c14d966b02b3111f52762
-    size_bytes: 7925
+    sha256: 28a5770ee7b6d358ca753d91a81be61a15664d6e1e763355eb8bf9429ded483c
+    size_bytes: 8223
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -2561,8 +2561,8 @@ entries:
         stale: false
   hydrology-low-flow-7q10:
     exists: true
-    sha256: ec4085bad9ae05ea29c79b27f0de2031d8460c9d4dd401a2e000e3ec04a495bb
-    size_bytes: 112830
+    sha256: 5691ab5de6d00ee178065b0e152728657eb55ed1b36dbac521343beceb3f63f4
+    size_bytes: 115060
     lfs_materialized: true
     file_count: 3
     missing: []

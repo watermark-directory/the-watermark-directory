@@ -484,10 +484,26 @@ mainstems:
         note: 3.4x the Bucyrus drainage area.
       - gage: "04197137"
         gage_name: Sandusky River at Tiffin, OH
+        seven_q10_cfs: 22.5
         drainage_area_sq_mi: 966
+        period: water years 2010 to 2020
         regulation: regulated
-        citation: USGS SIR 2024-5075 table 1, row "04197137 Sandusky River at Tiffin, OH" (Continuous).
-        note: The Tiffin network point's own reach; 11x the Bucyrus drainage area.
+        citation: >-
+          USGS SIR 2024-5075 appendix 1, table 1.1, station "04197137 Sandusky River at Tiffin OH"
+          — "Statistics based on water years: 2010-2020", annual (April-March) period, 7-day
+          averaging row, 10-year recurrence column: 22.5 ft3/s (1-day 19.3, 30-day 27.7, 90-day
+          39.0; harmonic mean 148 ft3/s; minimum daily 18.1 ft3/s) — for the statistic; the same
+          report's table 1, row "04197137 Sandusky River at Tiffin, OH" (Continuous), for the
+          drainage area and regulation status. Bytes:
+          data/reference/usgs/low-flow/sir20245075_app1_table1.1.csv.
+        note: >-
+          The Tiffin network point's own reach; 11x the Bucyrus drainage area. The published
+          statistic rests on ELEVEN water years, the shortest window of the three downstream
+          gages, and on a gage the same report classes as regulated. It is higher than the 13
+          ft3/s Straub publishes at the larger Fremont gage downstream; the two cover different
+          periods (2010-2020 here, through water year 1997 there) and are not reconciled. Context
+          only: no discharger is screened on it, and the Tiffin WPCC (OH0052949) carries no
+          receiving water in the committed inventory.
       - gage: "04198000"
         gage_name: Sandusky River near Fremont, OH
         seven_q10_cfs: 13.0
