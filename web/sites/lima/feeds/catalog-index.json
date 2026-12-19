@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "bb8158eca125471a4493a1e99967604dcd470546fac1f36e3dadb54c1d524974",
+  "catalog_version": "55d8c27babf6906eef10cda520bc33eefe8905b216edf99003b2b90a80e80e86",
   "contract_version": "2.11.0",
   "atoms": [
     {
@@ -2417,6 +2417,14 @@
       "site": "lima",
       "local_id": "subdivisions-findlay",
       "title": "Hancock County Political-Subdivision Meeting-Records Registry (Findlay)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-lordstown",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-lordstown",
+      "title": "Trumbull County Political-Subdivision Meeting-Records Registry (Lordstown)",
       "feed": "catalog"
     },
     {

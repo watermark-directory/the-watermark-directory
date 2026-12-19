@@ -8,5 +8,15 @@
     "source": "data/reference/gleif/lei-records.yaml",
     "relation_class": null,
     "relation_basis": null
+  },
+  {
+    "src": "BRAINARD RIVET PRODS CAMCAR DIV",
+    "rel": "owned_by",
+    "dst": "TEXTRON",
+    "date": "",
+    "ref": "RSEI parent / GLEIF 3PPKBHUG1HD6BO7RNR87",
+    "source": "data/reference/rsei/inventory.yaml",
+    "relation_class": null,
+    "relation_basis": null
   }
 ]

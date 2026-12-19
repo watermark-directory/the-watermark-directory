@@ -42,5 +42,49 @@
     "lei": "875500ULXB4CYQSJVA03",
     "uei": null,
     "federal_obligations": null
+  },
+  {
+    "key": "TEXTRON",
+    "display": "TEXTRON INC.",
+    "kind": "corporate",
+    "classification": "corporate_parent",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "TEXTRON INC."
+    ],
+    "signals": [],
+    "roles": {},
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "data/reference/gleif/lei-records.yaml"
+    ],
+    "lei": "3PPKBHUG1HD6BO7RNR87",
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "BRAINARD RIVET PRODS CAMCAR DIV",
+    "display": "BRAINARD RIVET PRODS CAMCAR DIV",
+    "kind": "facility",
+    "classification": "industrial_facility",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "BRAINARD RIVET PRODS CAMCAR DIV"
+    ],
+    "signals": [],
+    "roles": {
+      "rsei_facility": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "data/reference/rsei/inventory.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
   }
 ]

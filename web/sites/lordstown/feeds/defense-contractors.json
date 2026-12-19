@@ -220,12 +220,14 @@
         "BELL HELICOPTER",
         "BELL TEXTRON"
       ],
-      "matched_entities": [],
+      "matched_entities": [
+        "TEXTRON"
+      ],
       "awards": [],
       "total_obligations": null,
       "nexus": null,
-      "tag": "open",
-      "tag_basis": "the seed patterns were searched against this site's entity graph and matched nothing — an unanswered question, not a clearance"
+      "tag": "inference",
+      "tag_basis": "owner / party name-pattern match against this site's entity graph — a lead to verify, not a classification and not an accusation"
     },
     {
       "name": "Oshkosh Defense",

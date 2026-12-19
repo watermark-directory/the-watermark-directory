@@ -1924,8 +1924,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "388ef76e77b2025976e8357be0c1609ffe583cf1bdf9fe0d79dbf4b41e58bbee",
-      "size_bytes": 7179,
+      "sha256": "a59276bc1b4d134bda99699cf77bdddf902bcbba02d842a235c671cd6b6bba5f",
+      "size_bytes": 15003,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -12270,7 +12270,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 31,
+      "sites_present": 32,
       "sites_total": 39
     },
     "citation": {
@@ -12380,7 +12380,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 31,
+      "sites_present": 32,
       "sites_total": 39
     },
     "citation": {
@@ -12500,7 +12500,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 31,
+      "sites_present": 32,
       "sites_total": 39
     },
     "citation": {
@@ -13391,7 +13391,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 31,
+      "sites_present": 32,
       "sites_total": 39
     },
     "citation": {
@@ -13511,7 +13511,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 31,
+      "sites_present": 32,
       "sites_total": 39
     },
     "citation": {
@@ -15283,7 +15283,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 31,
+      "sites_present": 32,
       "sites_total": 39
     },
     "citation": {
@@ -15592,6 +15592,57 @@
     "observed_network": null,
     "citation": {
       "source": "Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay/reference/) for every grounded fact, plus a read-only live-web discovery sweep of all 32 bodies (`watermark --site findlay subdivisions discover`, 2026-08-01) whose publishing blocks were folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "subdivisions-lordstown",
+    "title": "Trumbull County Political-Subdivision Meeting-Records Registry (Lordstown)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard lordstown` (2026-12-19). No Trumbull County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site lordstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:lordstown",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "trumbull-county",
+      "lordstown",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/lordstown/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "72f2c8c507fdc5e6d6891fdd5e69116958c603c54a03755e2e4c762e0cde5dbf",
+      "size_bytes": 1240,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard lordstown` (2026-12-19). No Trumbull County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site lordstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
