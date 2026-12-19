@@ -60,8 +60,10 @@ minutes are held in the corpus (`data/documents/tiffin/council/`); the structure
   Sec. 3 tolls all deadlines, so no application can be deemed approved by delay. It has no water
   limb and reaches nothing outside the city limits.
 - **Expiry on or about 2027-04-20** `[inference]`, twelve months from the `[verified]` effective
-  date (Sec. 2). Council may extend it by majority vote or lift it early. No later resolution was
-  opened; whether either has happened is `[open]`.
+  date (Sec. 2). Council may extend it by majority vote or lift it early. No resolution through
+  Res. 2026-58 (adopted 2026-12-07) does either `[verified]`; all fifteen later resolutions are
+  held and none mentions data centers. Whether an ordinance does is `[open]`: the 2026 ordinances
+  are unread.
 
 ## Site context for a future filing
 
@@ -100,13 +102,15 @@ minutes are held in the corpus (`data/documents/tiffin/council/`); the structure
 
 ## Instruments to pull (priority order)
 
-1. The 2026-04-20 Council minutes, for the vote. They are not posted, so they are a re-check of the
-   past-meetings page or a records request to the Clerk of Council. Journal pages 4443–4450 sit
-   between the 2026-04-06 and 2026-05-04 minutes.
-2. Res. 2026-43 through 2026-58 and the 2026 ordinances in the City's "Approved Legislation" Drive
-   folder, for any action extending, lifting or replacing the moratorium with zoning text. Due
-   before 2027-04-20.
-3. Any 2027 Council action extending, lifting or replacing the moratorium.
+1. The 2026-04-20 Council minutes, for the vote. Still not posted on 2026-12-19 (the page links
+   meetings through 2026-11-16; eight likely file names return 404), so this is now a records
+   request to the Clerk of Council. Journal pages 4443–4450 sit between the 2026-04-06 and
+   2026-05-04 minutes.
+2. The 2026 ordinances in the City's "Approved Legislation" Drive folder, for an extension, lift or
+   zoning replacement made by ordinance. Due before 2027-04-20. The resolutions are done: Res.
+   2026-43 through 2026-58 are held and none touches the moratorium.
+3. Res. 2026-56, absent from the Drive folder, and any 2027 Council action extending, lifting or
+   replacing the moratorium.
 4. Ohio EPA permit and fact sheet for OH0052949 (receiving water, design flow, limits).
 5. Seneca County commissioners' journal and the townships' trustees' minutes for a moratorium or
    an abatement; Seneca County Auditor parcel service for a later parcel pass.
@@ -116,6 +120,7 @@ minutes are held in the corpus (`data/documents/tiffin/council/`); the structure
 - City of Tiffin Resolution 2026-42, as adopted and signed: `data/documents/tiffin/council/Res. 2026-42.pdf` (City "Approved Legislation" Drive folder) `[verified]`
 - Tiffin City Council minutes, 2026-04-06: `data/documents/tiffin/council/2026.04.06 City Council Meeting Minutes.pdf` (<https://www.tiffinohio.gov/sites/default/files/docs/2026.04.06%20City%20Council%20Meeting%20Minutes.pdf>) `[verified]`
 - Tiffin City Council minutes, 2026-05-04: `data/documents/tiffin/council/2026.05.04 - City Council Meeting Minutes.pdf` `[verified]`
+- City of Tiffin Res. 2026-43 through 2026-58 (no 56), as adopted: `data/documents/tiffin/council/Res. 2026-4*.pdf`, `Res. 2026-5*.pdf` (custody in `filename-map.yaml`) `[verified]`
 - City of Tiffin, past meetings (read 2026-12-18): <https://www.tiffinohio.gov/departments/city-council/past-meetings> `[verified]`
 - City of Tiffin, utilities (read 2026-12-18): <https://www.tiffinohio.gov/residents/utilities> `[verified]`
 - EIA-861 (2024), Service Territory file — Seneca County, OH rows `[verified]`
