@@ -1,0 +1,113 @@
+meta:
+  collection: lordstown/village
+  note: Village of Lordstown (Trumbull County) ordinances on data centers, for the Lordstown register (#1291). 57-2025,
+    1-2026, 29-2026, 16-2026 and the June 15 hearing agenda are the instruments 2026-Ohio-4073 cites, fetched from
+    the lordstown.com URLs it gives; 57-2026 was found in the 2026-12-19 search of the Village's posted legislation,
+    whose other results are hashed in ../council/filename-map.yaml. Ordinances 30-2026 through 58-2026 are the posted
+    range; none after 29-2026 extends or replaces the data-center moratorium. Ordinances 2-2026 through 28-2026
+    (except 16 and 29) are not linked from the page. Kept under the as-received filenames.
+documents:
+- filename: 57-2025.pdf
+  title: Village of Lordstown Ordinance No. 57-2025 — to prohibit the establishment and operation of data centers
+    within the corporate limits, declaring an emergency
+  type: ordinance
+  document_date: '2025-11-03'
+  date_basis: the typed "Passed in Council this 3 day of November, 2025" line; first reading 2025-10-06, second
+    2025-10-20 (typed notes on page 2)
+  url: https://www.lordstown.com/wp-content/uploads/57-2025.pdf
+  sha256: b0f8857279f0977233fc69c93ea6d0904013dc1a987f832ed5395c9a41c60236
+  bytes: 82624
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: visual
+  note: scan, no text layer; read by eye. Ban (§2), $1,000/day fine (§3b), exceptions (§4), and §8 exempting any
+    facility existing or under construction as of the effective date. Repealed before it took effect (2026-Ohio-4073
+    ¶16); the repealing instrument is not among the posted files.
+- filename: 1-2026.pdf
+  title: Village of Lordstown Ordinance No. 1-2026 — a temporary moratorium, not to exceed 180 days, on new permits
+    and on receiving and processing permit applications for data centers, declaring an emergency
+  type: ordinance
+  document_date: '2026-01-05'
+  date_basis: the "Passed in Council this 5 day of January, 2026" line, read by eye
+  url: https://www.lordstown.com/wp-content/uploads/1-2026.pdf
+  sha256: f2a6cd84739860313417452c135205329a42836c965109ad7526231cf9e91c6a
+  bytes: 138151
+  pages: 3
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: visual
+  note: scan, no text layer; read by eye. §3 suspends and tolls site-plan and permit time periods; §7 runs 180 days
+    from the effective date; §9 emergency. Matches the opinion's July 4, 2026 expiry and its ¶35 date (January 5,
+    2026).
+- filename: 29-2026-1.pdf
+  title: Village of Lordstown Ordinance No. 29-2026 — extending the data-center moratorium for a period not to exceed
+    180 days, declaring an emergency
+  type: ordinance
+  document_date: '2026-06-15'
+  date_basis: the "Passed in Council this 15 day of June, 2026" line, read by eye
+  url: https://www.lordstown.com/wp-content/uploads/29-2026-1.pdf
+  sha256: 343bad2d354cb2eb1c5a04edc6a29b70b7ef1eb95063bdd1aba2bd51c6790884
+  bytes: 147320
+  pages: 3
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: visual
+  note: scan, no text layer; read by eye. Recites the January 5, 2026 moratorium, a moratorium committee and a zoning
+    consultant. The new 180 days run from "the passage of this Ordinance" (recital) / "the effective date of this
+    Ordinance" (§7), NOT from the first moratorium's July 4 expiry. Signed by the mayor and the clerk.
+- filename: 16-2026.pdf
+  title: Village of Lordstown Ordinance No. 16-2026 — authorizing a consulting agreement with Brian M. Frantz, AICP,
+    for zoning-code amendments, declaring an emergency; with his 2026-04-12 proposal letter as Exhibit A
+  type: ordinance
+  document_date: '2026'
+  date_basis: the year on the passage line; the day and month are illegible in the posted scan, so the exact date
+    is [open]
+  url: https://www.lordstown.com/wp-content/uploads/16-2026.pdf
+  sha256: 9c1005bad0e605960e51fd59c859c70513b3358aa500ba2d0d063574bfb90b09
+  bytes: 100088
+  pages: 3
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: ocr
+  note: scan, no text layer; OCR plus a visual check. Not to exceed $7,625 plus $260 reimbursables. Exhibit A (dated
+    April 12, 2026, "Zoning Code Amendment — Data Center Project") proposes a new conditional-use chapter and data-center
+    regulations. Cited by 2026-Ohio-4073 ¶¶24, 26.
+- filename: June-15-2026-Public-Hearing.pdf
+  title: Lordstown Village Council — agenda for the June 15, 2026 public hearing on the data-center moratorium extension,
+    with the draft ordinance
+  type: hearing-agenda
+  document_date: '2026-06-15'
+  date_basis: the agenda header (published notice dated May 8, 2026)
+  url: https://www.lordstown.com/wp-content/uploads/June-15-2026-Public-Hearing.pdf
+  sha256: ed4709189c80220a1d0394716a1da119b47802bd00a4a7bce61dedb175ceb087
+  bytes: 152289
+  pages: 4
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: ocr
+  note: scan, no text layer; OCR. The attached draft is the extension ordinance with the number and passage date
+    blank. Cited by 2026-Ohio-4073 ¶26.
+- filename: 57-2026.pdf
+  title: Village of Lordstown Ordinance No. 57-2026 — authorizing a Master Agreement for Funding of Legal, Engineering
+    and Construction Costs with Crescent Dune LLC (the Hallock-Young Connector Waterline Project), declaring an
+    emergency; with BPA Resolution 2026-25 and the agreement as Exhibit A
+  type: ordinance
+  document_date: '2026-10-05'
+  date_basis: the "Passed in Council this 5 day of October, 2026" line; BPA resolution passed September 30, 2026
+  url: https://www.lordstown.com/wp-content/uploads/57-2026.pdf
+  sha256: b885bc278a865f265801b7317064a8931db2a4c0abafea97c56ba422803f9cb3
+  bytes: 668388
+  pages: 15
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: ocr
+  note: 'scan, no text layer; OCR. Agreement §k: no approval of any data-center use at 2300 Hallock Young Road;
+    Crescent Dune acknowledges the property and its tenants are subject to Ords. 1-2026 and 29-2026 "as those moratoriums
+    may be extended from time to time".'

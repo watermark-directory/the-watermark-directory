@@ -138,6 +138,14 @@ Source: Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay
 | --- | --- | --- |
 | `reference/subdivisions/findlay/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-lordstown` — Trumbull County Political-Subdivision Meeting-Records Registry (Lordstown)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard lordstown` (2026-12-19). No Trumbull County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site lordstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:lordstown · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/lordstown/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-piketon` — Pike County Political-Subdivision Meeting-Records Registry (Piketon)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site piketon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:piketon · Refresh: on-demand

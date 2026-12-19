@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "388ef76e77b2025976e8357be0c1609ffe583cf1bdf9fe0d79dbf4b41e58bbee",
-      "size_bytes": 7179,
+      "sha256": "a59276bc1b4d134bda99699cf77bdddf902bcbba02d842a235c671cd6b6bba5f",
+      "size_bytes": 15003,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "388ef76e77b2025976e8357be0c1609ffe583cf1bdf9fe0d79dbf4b41e58bbee",
-      "size_bytes": 7179,
+      "sha256": "a59276bc1b4d134bda99699cf77bdddf902bcbba02d842a235c671cd6b6bba5f",
+      "size_bytes": 15003,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -1066,11 +1066,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "e676e6b8304ccdcfd9dd25d98bcafaa074a325ed1cccbec6b066efcb18bf38db",
+      "size_bytes": 33291,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1173,11 +1173,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3",
+      "size_bytes": 5381,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1287,11 +1287,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "2a25e384bee461e6207e1e2fccfa58438e4cc36926edc25a6a997ded50f985c7",
+      "size_bytes": 3677,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1869,11 +1869,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "b2f17941647037ba6379937e21ec5e4de4904480cd12a1c7fbb24abf90f91d42",
+      "size_bytes": 830,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1925,11 +1925,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "5254bb5fde60eb9a7c622918d50173a9e35fab97ea2fd8029c7b3e8bfc89c42d",
+      "size_bytes": 2653,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3083,11 +3083,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "948f7068fc4eff66ff8a42f7d5c96dbe22a4a456c1f92d3de6e605da10c4a96c",
+      "size_bytes": 213300,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3100,6 +3100,57 @@
       "confidence": "medium",
       "note": "watermark rsei",
       "verified": true
+    }
+  },
+  {
+    "id": "subdivisions-lordstown",
+    "title": "Trumbull County Political-Subdivision Meeting-Records Registry (Lordstown)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard lordstown` (2026-12-19). No Trumbull County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site lordstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:lordstown",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "trumbull-county",
+      "lordstown",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/lordstown/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "72f2c8c507fdc5e6d6891fdd5e69116958c603c54a03755e2e4c762e0cde5dbf",
+      "size_bytes": 1240,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard lordstown` (2026-12-19). No Trumbull County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site lordstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {
