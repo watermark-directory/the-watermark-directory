@@ -701,7 +701,9 @@ Duos Technologies Group's Form 10-Q for the quarter ended 2026-09-30 (accession
   - `[inference]` **"SC" may stand for South Carolina.** colotech.co's project map names only South
     Carolina (guardrail above), and a Lee County, SC exists. If so, Atlas would sit in a state the CTS
     website claims. That fits the two being one company, and it rests on initials and a map, nothing
-    more.
+    more. The requester's South Carolina search (2026-12-20) found no "CTS SC Holdings" there, which
+    weakens the reading: the LLC may be formed elsewhere and not yet registered in South Carolina
+    (§Update 2026-12-20 (public checks)).
   - `[open]` **The filing does not show whether "CTS Infrastructure LLC" is the "Colocation Technology
     Services" before Wapakoneta Council.** Settling it needs the SOS records (Ohio, and South Carolina
     for the seller) or the counterparty's own filing. **Never merge the two on the initials.**
@@ -1432,6 +1434,19 @@ were read by OCR at 300 DPI. Residents' addresses in them are not repeated here.
     LLCs form, is the remaining candidate; its free search gives names only `[open]`.
   - Duos's agreement with "CTS Infrastructure LLC" to buy "CTS SC Holdings LLC" (§Note 14 above)
     would name each party's state of formation, if Duos ever files it as an exhibit `[open]`.
+- **SEC EDGAR, 2026-12-20: the agreement is not filed.**
+  - EDGAR full-text search over 2025-01-01 to 2026-12-20 finds "CTS SC Holdings" and "CTS
+    Infrastructure" in one filing only, the Q3 10-Q (0001079973-26-001535) already read, and
+    "Colocation Technology Services" in none `[verified]` as to the search.
+  - That 10-Q's exhibits are the four officer certifications (31.1, 31.2, 32.1, 32.2); the agreement
+    is not attached `[verified]`.
+  - Duos's filings after the 10-Q are the 8-Ks of 11-17 and 11-18 (shelved) and of 11-24
+    (0001079973-26-001557). The 11-24 one furnishes a press release on ringing the Nasdaq opening
+    bell and an updated 2026 outlook; it does not mention CTS, the acquisition, Ohio or Apollo
+    `[verified]`. No 8-K reports the agreement under Item 1.01.
+  - `[inference]` Duos did not treat the $10.0 million agreement as a material definitive agreement
+    to report on its own, so it may surface only at closing or as an exhibit to a later annual
+    report.
 
 ### The Council record, October and November `[verified]` as to the minutes
 
