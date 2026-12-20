@@ -1338,8 +1338,8 @@ this site.
 ### What this changes in the open list
 
 - **The $50 million.** Still `[open]`. No benefit plan or development agreement has been published.
-  The Lima News reports a written agreement as "the next step", in words it attributes to the wrong
-  person (above), and Council has not asked for one.
+  The Lima News reports a written agreement as "the next step". Who said it is uncertain (above),
+  and Council has not asked for one.
 - **The operator.** Leans to Duos on Duos's own filed model. It stays `[reference]` for this site.
 - **The county sales-tax passage** (W3 00:24:02). Read from the audio; see §Update 2026-12-20
   (audio) below.
