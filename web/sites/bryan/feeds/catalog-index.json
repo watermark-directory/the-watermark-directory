@@ -1,6 +1,6 @@
 {
   "site": "bryan",
-  "catalog_version": "b74c24caa8ee876285e0e63b4c2f5895b6e01423d2d964e15b2a55f76d766013",
+  "catalog_version": "36b881fe25c0b4c0594c1b6b56916bcecad42b680222df593d5972a22feabfa5",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "bryan",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bryan:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "bryan",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

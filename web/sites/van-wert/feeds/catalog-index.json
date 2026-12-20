@@ -1,6 +1,6 @@
 {
   "site": "van-wert",
-  "catalog_version": "d0a2b5f1f70b7fe49144c35bb39b6b80a0f38f1d2845f382cdcd90755dc3b6a5",
+  "catalog_version": "51622e4e3880ba6d6109e3985a277e370188a02ec972f6eddb68b41ea66d0dbd",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -873,6 +873,14 @@
       "site": "van-wert",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:van-wert:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "van-wert",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

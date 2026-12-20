@@ -2,9 +2,9 @@
   "site": "akron",
   "bundle_version": "1.0.0",
   "contract_version": "2.13.0",
-  "generated_at": "2026-12-20T16:33:57+00:00",
+  "generated_at": "2026-12-20T17:01:30+00:00",
   "feed_count": 24,
-  "row_total": 335,
+  "row_total": 336,
   "readiness": {
     "tier": "stub",
     "domains": {
@@ -159,7 +159,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 61
+      "count": 62
     },
     {
       "name": "facts",

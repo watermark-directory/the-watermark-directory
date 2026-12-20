@@ -1,6 +1,6 @@
 {
   "site": "fort-wayne",
-  "catalog_version": "835cbfa5a3aba5a4f5989fbcaa44569572394aaca66714bae64dd85eaee6d6c0",
+  "catalog_version": "0a9b88658d9dbd23bbefba08ea6159bc959fa85d37cbb06b2baa133964c17093",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -881,6 +881,14 @@
       "site": "fort-wayne",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

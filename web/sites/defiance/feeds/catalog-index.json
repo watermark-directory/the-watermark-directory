@@ -1,6 +1,6 @@
 {
   "site": "defiance",
-  "catalog_version": "99e85ed7b5b95d3dae563b05ed1a7fe747283ebdcb45a2def4526ab631bca4cd",
+  "catalog_version": "a644e59e916b3077c39a9159d6edcfe5a7fd7b9c75b9e47c17e44a46cd3d2cf7",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -881,6 +881,14 @@
       "site": "defiance",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

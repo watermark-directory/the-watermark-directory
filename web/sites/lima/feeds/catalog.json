@@ -13564,8 +13564,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "5691ab5de6d00ee178065b0e152728657eb55ed1b36dbac521343beceb3f63f4",
-      "size_bytes": 115060,
+      "sha256": "e3ea0d04aff61a06669057daf0d2d08e3a16261b0546d15020010c4bfbab6bb7",
+      "size_bytes": 118635,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -13826,6 +13826,59 @@
       "pages": null,
       "confidence": "medium",
       "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "hydrology-site-gauge-low-flows",
+    "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+    "scope": "reference",
+    "collection": "hydrology",
+    "status": "reviewed",
+    "producer_kind": "derived",
+    "command": "derive-low-flows",
+    "connector_ref": "watermark.hydrology.connectors.nwis",
+    "source": "USGS NWIS daily discharge at the gauges a site registers (SiteProfile.nwis_sites), fit by log-Pearson III over the derivation's fixed 1980-2024 window",
+    "external_url": "https://waterservices.usgs.gov/",
+    "license": "U.S. Government work (USGS-derived)",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "7q10",
+      "low-flow",
+      "usgs-nwis",
+      "site-profile"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/hydrology/{site}/low-flow-7q10.site-gages.derived.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": false,
+      "sha256": null,
+      "size_bytes": 0,
+      "lfs_materialized": true,
+      "file_count": 0,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": {
+      "sites_present": 3,
+      "sites_total": 39
+    },
+    "citation": {
+      "source": "USGS NWIS daily discharge at the gauges a site registers (SiteProfile.nwis_sites), fit by log-Pearson III over the derivation's fixed 1980-2024 window",
+      "source_kind": "derived",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark derive-low-flows",
       "verified": false
     }
   },

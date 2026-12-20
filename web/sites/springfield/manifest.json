@@ -2,9 +2,9 @@
   "site": "springfield",
   "bundle_version": "1.0.0",
   "contract_version": "2.13.0",
-  "generated_at": "2026-12-20T16:34:04+00:00",
+  "generated_at": "2026-12-20T17:01:38+00:00",
   "feed_count": 34,
-  "row_total": 501,
+  "row_total": 502,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -237,7 +237,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 61
+      "count": 62
     },
     {
       "name": "facts",

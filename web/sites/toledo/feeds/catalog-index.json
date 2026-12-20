@@ -1,6 +1,6 @@
 {
   "site": "toledo",
-  "catalog_version": "c4026a9c4d5524964c0415f4afd4f8a4ad6c0e8e27c8b6bbee6cb19d1b44b87f",
+  "catalog_version": "aeed68858612257225f4c8de85207cd230a9727cde484f4740ab2976bf9bc815",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -873,6 +873,14 @@
       "site": "toledo",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

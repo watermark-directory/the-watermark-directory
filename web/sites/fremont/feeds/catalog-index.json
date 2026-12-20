@@ -1,6 +1,6 @@
 {
   "site": "fremont",
-  "catalog_version": "9e0d6b757ab66aecdca4da6105d5c3e80fbf3d17a208871af7be8d98c86c222a",
+  "catalog_version": "27268c86b5e3017b176befd279f13ca6790f33970bf2a8a083e6d47ce662a630",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "fremont",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

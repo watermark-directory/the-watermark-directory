@@ -1,6 +1,6 @@
 {
   "site": "cleveland",
-  "catalog_version": "1c7e33d3a115eef467ed99be6de5163ddb1607f3d206c93d4a4b2379421fff36",
+  "catalog_version": "dc447195b0198a44df1aef4f44ea8cc5eb18721037937e38ffcc5d412b22ac6a",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "cleveland",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:cleveland:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "cleveland",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

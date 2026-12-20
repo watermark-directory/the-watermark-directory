@@ -1,6 +1,6 @@
 {
   "site": "wilmington",
-  "catalog_version": "9a24c4fa8c43ef57badad72a31cdc000a9d09c11cb81f1812295011da0613d48",
+  "catalog_version": "51ddfab81eee38c0eb752d81ec3f294bb7c22a9581b9fc12a4ed034ac1dec5f7",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "wilmington",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

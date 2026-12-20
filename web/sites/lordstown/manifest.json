@@ -2,9 +2,9 @@
   "site": "lordstown",
   "bundle_version": "1.0.0",
   "contract_version": "2.13.0",
-  "generated_at": "2026-12-20T16:34:01+00:00",
+  "generated_at": "2026-12-20T17:01:35+00:00",
   "feed_count": 29,
-  "row_total": 465,
+  "row_total": 466,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -199,7 +199,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 62
+      "count": 63
     },
     {
       "name": "facts",

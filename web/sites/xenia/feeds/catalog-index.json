@@ -1,6 +1,6 @@
 {
   "site": "xenia",
-  "catalog_version": "6e82a6c6738c3ea887d87484a9bb1704dcbc4d675749587e636efa509b10d4ae",
+  "catalog_version": "51ef27fc8006499c0191a39a015509d174c7200a761fd312042896dd62c10b0d",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "xenia",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:xenia:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "xenia",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {
