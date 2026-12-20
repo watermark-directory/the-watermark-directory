@@ -56,7 +56,7 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: Where is Crusoe? A state-award operator with no parcel on any Clark County record
+  title: Where is Crusoe? No parcel instrument in this corpus
   detail: Crusoe is reported to hold a state data-center award for a Springfield project [reference], but no instrument
     in this corpus places it. On 2026-12-20 Ohio EPA's public-notice index for Clark County (all programs, 1,015
     notices) returned no Crusoe, Vultr or Constant Company notice — only CMH01 Holdings LP's three air notices.
@@ -70,7 +70,7 @@ leads:
   kind: signal
   status: unanswered
   tag: open
-  title: The CMH01 air permit lapses on 2027-01-09 unless construction of the 48 generators has begun
+  title: The CMH01 air permit lapses on 2027-01-09 unless construction of the 48 generators has begun or been contracted
   detail: Final FEPTIO P0137676 (issued 2025-07-09) authorizes 48 new 2,000 kW emergency diesel units B004-B051.
     Under its own terms a PTIO not acted on lapses 18 months after issue. Whether construction of the permitted
     units has begun or been contracted is not on the record; reported construction of the campus is not the same

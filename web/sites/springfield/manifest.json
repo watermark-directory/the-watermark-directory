@@ -2,9 +2,9 @@
   "site": "springfield",
   "bundle_version": "1.0.0",
   "contract_version": "2.13.0",
-  "generated_at": "2026-12-20T22:27:44+00:00",
+  "generated_at": "2026-12-20T22:21:15+00:00",
   "feed_count": 35,
-  "row_total": 587,
+  "row_total": 529,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -29,7 +29,7 @@
       "media_type": "application/json",
       "schema": "schemas/records.schema.json",
       "kind": "collection",
-      "count": 8
+      "count": 2
     },
     {
       "name": "timeline",
@@ -101,7 +101,7 @@
       "media_type": "application/json",
       "schema": "schemas/documents.schema.json",
       "kind": "collection",
-      "count": 3
+      "count": 1
     },
     {
       "name": "exhibits",
@@ -117,7 +117,7 @@
       "media_type": "application/json",
       "schema": "schemas/leads.schema.json",
       "kind": "collection",
-      "count": 10
+      "count": 1
     },
     {
       "name": "rsei",
@@ -237,7 +237,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 65
+      "count": 63
     },
     {
       "name": "geo/campus",
@@ -261,7 +261,7 @@
       "media_type": "application/json",
       "schema": "schemas/open-questions.schema.json",
       "kind": "collection",
-      "count": 10
+      "count": 1
     },
     {
       "name": "impact-study",
@@ -285,7 +285,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 107
+      "count": 92
     },
     {
       "name": "corpus-nodes",
@@ -293,7 +293,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 107
+      "count": 92
     },
     {
       "name": "ask-embeddings",

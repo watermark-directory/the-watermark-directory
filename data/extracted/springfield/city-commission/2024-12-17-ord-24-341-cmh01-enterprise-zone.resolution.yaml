@@ -97,7 +97,7 @@ resolution:
       January 1, 2028. The two schedules disagree; neither is a commitment.
 
   investment:
-    agreement_total_usd: 1306250000      # [verified] p. 4 §2.b "approximately $1,306,250,000"
+    agreement_total_usd: '~1306250000'   # [verified] p. 4 §2.b "approximately $1,306,250,000"
     phase_i_2024_2025_usd: 620750000     # [verified] p. 4
     phase_ii_2028_usd: 685500000         # [verified] p. 4
     agreement_minimum_usd: 16100000      # [verified] p. 5 §2.g, incl. a minimum $11,700,000 for improvements/additions/new construction

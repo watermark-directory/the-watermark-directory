@@ -61,7 +61,7 @@
     "label": "Springfield",
     "scope": "site",
     "links_out": 3,
-    "links_in": 28,
+    "links_in": 13,
     "lines": 14,
     "updated": null
   },
@@ -924,39 +924,6 @@
     "updated": null
   },
   {
-    "id": "question/lead-adjoining-land",
-    "node_class": "question",
-    "kind": "lead",
-    "label": "What land did the LexisNexis-campus owner buy next door, and will it be annexed into the City?",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 25,
-    "updated": null
-  },
-  {
-    "id": "question/lead-constant-tca-award",
-    "node_class": "question",
-    "kind": "lead",
-    "label": "The Constant Company's $901M Springfield sales-tax exemption — is it the CMH01 campus?",
-    "scope": "site",
-    "links_out": 1,
-    "links_in": 0,
-    "lines": 21,
-    "updated": null
-  },
-  {
-    "id": "question/lead-crusoe-where",
-    "node_class": "question",
-    "kind": "lead",
-    "label": "Where is Crusoe? A state-award operator with no parcel on any Clark County record",
-    "scope": "site",
-    "links_out": 3,
-    "links_in": 0,
-    "lines": 26,
-    "updated": null
-  },
-  {
     "id": "question/lead-gh-523",
     "node_class": "question",
     "kind": "lead",
@@ -964,85 +931,8 @@
     "scope": "site",
     "links_out": 1,
     "links_in": 0,
-    "lines": 31,
-    "updated": null
-  },
-  {
-    "id": "question/lead-moratorium-lapse-2027-01",
-    "node_class": "question",
-    "kind": "lead",
-    "label": "Springfield's data-center moratorium (Ord. 26-189) runs out around 2027-01-28 — renew, replace, or lapse?",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": "2026-12-20"
-  },
-  {
-    "id": "question/lead-nda-request",
-    "node_class": "question",
-    "kind": "lead",
-    "label": "Do the City or County hold a non-disclosure agreement with 5C, CMH01, The Constant Company or Crusoe?",
-    "scope": "site",
-    "links_out": 1,
-    "links_in": 0,
-    "lines": 19,
-    "updated": null
-  },
-  {
-    "id": "question/lead-phase-2-substation",
-    "node_class": "question",
-    "kind": "lead",
-    "label": "Watch for the Phase 2 OPSB filing — the eleven-breaker 138 kV station that takes the campus to 200 MVA",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": "2026-12-20"
-  },
-  {
-    "id": "question/lead-ptio-lapse-2027-01-09",
-    "node_class": "question",
-    "kind": "lead",
-    "label": "The CMH01 air permit lapses on 2027-01-09 unless construction of the 48 generators has begun",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
     "lines": 22,
-    "updated": "2026-12-20"
-  },
-  {
-    "id": "question/lead-vultr-region-sensor",
-    "node_class": "question",
-    "kind": "lead",
-    "label": "A free go-live sensor: when does Vultr list an Ohio region?",
-    "scope": "site",
-    "links_out": 1,
-    "links_in": 0,
-    "lines": 17,
     "updated": null
-  },
-  {
-    "id": "question/lead-water-300k",
-    "node_class": "question",
-    "kind": "lead",
-    "label": "300,000 gallons a day of City water — under what agreement, and for which tenant?",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": null
-  },
-  {
-    "id": "record/grid-springfield-24-0809-el-bnr-benjamin-substat",
-    "node_class": "record",
-    "kind": "record",
-    "label": "Structured record — the ATSI 138 kV tap to the customer-owned Benjamin Substation (OPSB Case No.",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": "2026-12-20"
   },
   {
     "id": "record/oepa-springfield-1pe00007-npdes",
@@ -1071,61 +961,6 @@
     "node_class": "record",
     "kind": "record",
     "label": "5C Data Centers / Vultr \"CMH01\" campus land holding (CMH01 HOLDINGS LP): footprint record for",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": "2026-12-20"
-  },
-  {
-    "id": "record/springfield-city-commission-2024-12-17-ord-24-34",
-    "node_class": "record",
-    "kind": "record",
-    "label": "City of Springfield Ordinance 24-341 — the 15-year, 100% Enterprise Zone abatement for CMH01 Holdings, passed 2024-12-17",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": "2026-12-20"
-  },
-  {
-    "id": "record/springfield-city-commission-2026-07-14-ord-26-18",
-    "node_class": "record",
-    "kind": "record",
-    "label": "City of Springfield Ordinance 26-189 — six-month moratorium on High-Density Computing Facilities over 25 MW, passed 2026-07-14",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": "2026-12-20"
-  },
-  {
-    "id": "record/springfield-clark-county-2026-07-08-res-2026-054",
-    "node_class": "record",
-    "kind": "record",
-    "label": "Clark County Resolution 2026-0546 — zoning text amendment ZA-2026-01, the county data-center regime (I-2 conditional use, Section 749), adopted 2026-07-08",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": "2026-12-20"
-  },
-  {
-    "id": "record/springfield-clark-county-2026-08-12-res-2026-064",
-    "node_class": "record",
-    "kind": "record",
-    "label": "Clark County Resolution 2026-0645 — Z-2026-03 and Z-2026-07, City of Springfield airport/JEDD land A-1 to I-1 (~214.6 ac), approved 2026-08-12",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 23,
-    "updated": "2026-12-20"
-  },
-  {
-    "id": "record/springfield-clark-county-2026-09-09-res-2026-070",
-    "node_class": "record",
-    "kind": "record",
-    "label": "Clark County Resolution 2026-0705 — Z-2026-04, -05, -06, City of Springfield airport/JEDD land A-1 to I-1 (80.93 ac), approved 2026-09-09 over the RZC's negativ",
     "scope": "site",
     "links_out": 2,
     "links_in": 0,
