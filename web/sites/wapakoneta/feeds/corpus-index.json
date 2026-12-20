@@ -39,7 +39,7 @@
     "label": "Wapakoneta",
     "scope": "site",
     "links_out": 3,
-    "links_in": 37,
+    "links_in": 38,
     "lines": 14,
     "updated": null
   },
@@ -1214,6 +1214,17 @@
     "node_class": "record",
     "kind": "record",
     "label": "Project Apollo webinar 2 — \"Project Apollo - Webinar 2\" (2026-12-01)",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 15,
+    "updated": "2026-12-20"
+  },
+  {
+    "id": "record/wapakoneta-webinars-project-apollo-webinar-3-aud",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Project Apollo Webinar 3, 00:19:30–00:26:00 — a machine reading of the audio",
     "scope": "site",
     "links_out": 2,
     "links_in": 0,
