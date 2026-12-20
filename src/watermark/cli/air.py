@@ -42,6 +42,19 @@ def _no_facility(site: str) -> None:
     raise typer.Exit(0)
 
 
+def _no_permit(site: str) -> None:
+    """Exit cleanly for a campus whose air permit is not wired (``air_permit_relpath is None``).
+
+    The permit-basis emission factors refuse such a site (``emissions._permit_path`` raises
+    rather than resolve another site's permit), so a command that needs them stops here with the
+    same "nothing to model" exit the export path takes, instead of an uncaught traceback. A
+    disclosed fleet is not enough: Sandusky's PTI states 182 x 3000 ekW but caps emissions by a
+    fuel-use formula the per-engine lb/hr reader cannot yet read (#1377).
+    """
+    console.print(f"[yellow]No wired air permit for '{site}' — nothing to model.[/]")
+    raise typer.Exit(0)
+
+
 def _g(value: float | None) -> str:
     """A rate for display — ``?`` when the deck's rate didn't parse (AQ-24), never a crash."""
     return f"{value:g}" if value is not None else "?"
@@ -301,8 +314,11 @@ def scenarios_cmd(
     from watermark.sites import active_profile
 
     settings = get_settings()
-    if active_profile(settings).campus is None:
+    campus = active_profile(settings).campus
+    if campus is None:
         _no_facility(settings.site)
+    elif campus.air_permit_relpath is None:
+        _no_permit(settings.site)
 
     results = []
     base = evaluate(baseline_scenario(settings=settings), settings=settings)
@@ -445,12 +461,16 @@ def dispersion_cmd(
     from watermark.sites import active_profile
 
     settings = get_settings()
-    if active_profile(settings).campus is None:
+    campus = active_profile(settings).campus
+    if campus is None:
         _no_facility(settings.site)
     if pollutant not in POLLUTANTS:
         raise typer.BadParameter(f"unknown pollutant {pollutant!r}; known: {list(POLLUTANTS)}")
     if no2_conversion not in ("ARM2", "full"):
         raise typer.BadParameter(f"--no2-conversion must be ARM2 or full, not {no2_conversion!r}")
+    # After the option checks, so a bad flag is still an error on an unwired site (#2328 review).
+    if campus is not None and campus.air_permit_relpath is None:
+        _no_permit(settings.site)
 
     # The periods come from the NAAQS table itself (AQ-24); a pollutant with none (VOC) has
     # nothing to screen against, so it is refused rather than reported as "no exceedance".

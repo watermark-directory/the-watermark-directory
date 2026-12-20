@@ -4003,6 +4003,14 @@ _SANDUSKY = SiteProfile(
     ],
     nasa_power_lat=41.4489,  # [verified] City of Sandusky centroid (the Aligned parcel is in Perkins Twp just south, ~41.42/-82.71)
     nasa_power_lon=-82.7080,
+    # [derived] AERMET stations — owed since the facility carries a genset fleet (final PTI
+    # P0137086, #1377). Nearest to the facility anchor with a full 2023 record, per
+    # data/reference/air/sandusky/met-stations.yaml: Lorain County Regional (KLPR, 46.2 km — a
+    # nearer station, ISD A07086-00468 at 15.5 km, was passed over for 2023 recovery of 93.1%,
+    # below AERMET's per-quarter floor) + the White Lake, MI radiosonde (154.0 km). Representativeness is
+    # [open], and on a Lake Erie shoreline site the lake breeze makes it a real question.
+    air_surface_station="725214-04849",
+    air_upperair_station="USM00072632",
     rsei_fips="39043",  # [verified] Erie County, OH
     econ_fips="39043",
     eia861_utility_number=13998,  # [verified] Ohio Edison Co (FirstEnergy, PJM ATSI) — the OPSB 26-0527-EL-BLN Letter of Notification (read, #1385) names Ohio Edison as co-applicant extending the retail feeds to Aligned NEO PropCo
@@ -4052,16 +4060,22 @@ _SANDUSKY = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
-    # grid / facility — the Aligned NEO-01 campus (#1376), declared at the depth the register
-    # (data/extracted/sandusky/data-centers.md) supports and no deeper. Identity, operator, land
-    # and the four documented incentive instruments are [verified]; EVERYTHING the facility
-    # readiness grade keys on is [open]: no IT load (the press "~96 MW first building" is
-    # [reference] and not carried), no air permit / genset fleet (none found — and the withdrawn
-    # ~282 MW gas-engine claim is NOT attributed to this site), no disclosed cooling mechanism (the
-    # "air plus closed-loop water-glycol" line is the company's own press statement, [reference]),
-    # no end use (no tenant is named). So `is_instrument_grounded` is False and the domain reads
-    # `seeded`, not `live`. What opens it is recorded in #1376: an Ohio EPA air PTI/PTIO naming
-    # 2509 Hayes Ave, or the OPSB 26-0527-EL-BLN Letter of Notification disclosing the load.
+    # grid / facility — the Aligned NEO-01 campus (#1376), declared at the depth the record
+    # supports and no deeper. Identity, operator, land and the four documented incentive
+    # instruments are [verified] (data/extracted/sandusky/data-centers.md). The power basis is the
+    # FINAL Ohio EPA air PTI P0137086 (#1377, issued 2024-12-27; data/extracted/oepa/sandusky/
+    # P0137086.pti.yaml): 186 emergency ULSD generators, of which the 182 hall units (Groups 1-4)
+    # are each rated 3000 ekW IN THE ISSUED PERMIT — the network's first `disclosed` rating, no CBI
+    # redaction (contrast Lima's draft-only ~2,750 ekW). The four house units carry heat input
+    # only (14.14 mmBtu/hr) and are not counted. That wired permit makes `is_instrument_grounded`
+    # True, so the facility domain reads `live`. The permit is DIESEL BACKUP: it neither confirms
+    # nor rules out the withdrawn ~282 MW gas-engine claim, which stays unattributed. Still [open]:
+    # the cooling mechanism (the "air plus closed-loop water-glycol" line is the company's own
+    # press statement, [reference]), the end use (no tenant is named), and the redundancy
+    # configuration behind the IT load. `air_permit_relpath` is deliberately NOT wired: the air
+    # dispatch model (`watermark.air.emissions`) reads per-engine lb/hr rates in Lima's extraction
+    # shape, and this permit caps emissions through a fuel-use formula with lb/gal factors instead,
+    # so wiring it would need that reader taught the second shape first.
     facilities=(
         SiteFacility(
             name="Aligned NEO-01 (Perkins Township)",
@@ -4075,6 +4089,27 @@ _SANDUSKY = SiteProfile(
                 "PropCo LLC' [reference]. The deed owner of record is [open]."
             ),
             facility_type="data center campus (Aligned NEO-01; tenant and end use not named)",  # [verified] the incentives are for a data center; type beyond that [open]
+            # [verified] final PTI P0137086, Section C: Groups 1-4 = 14 + 28 + 63 + 77 generators,
+            # each "3000 ekW", diesel-fired (printed pp. 33, 41, 49, 58). House units P183-P186 excluded.
+            genset_count=182,
+            genset_mw=3.0,
+            genset_rating_basis=GensetRatingBasis.DISCLOSED,
+            # No genset_total_mw: no backup TOTAL is stated anywhere on the record; 546 MW is this
+            # profile's own arithmetic (182 x 3.0) and must be labelled derived wherever it renders.
+            it_load_mw=480.0,  # [inference] N+1 convention IT ~= 0.88 x backup (546 MW) — the Fort Wayne ratio
+            it_load_low_mw=437.0,  # [inference] 0.80 x 546 (Lima's 250/313 low ratio)
+            it_load_high_mw=524.0,  # [inference] 0.96 x 546 (Lima's 300/313 high ratio)
+            air_permit_citation=(
+                "Ohio EPA Air PTI P0137086 (Facility 0322022037), FINAL, issued 2024-12-27, committed "
+                "data/extracted/oepa/sandusky/P0137086.pti.yaml: 186 emergency ULSD generators — "
+                "182 hall units x 3000 ekW (Groups 1-4, rating stated in the issued permit) + 4 "
+                "house units at 14.14 mmBtu/hr; facility-wide synthetic-minor caps NOx 215.0 / CO "
+                "207.9 tpy (rolling 12 mo, fuel-use formula). Permitted build-out across four "
+                "buildings (NEO01 = 42 units; NEO02-NEO04 = 140, per Ohio EPA's write-up in the "
+                "draft); a PTI authorizes installation, not what is built. IT load is DERIVED "
+                "[inference] at the network's N+1 ratios; a 2N fleet would roughly halve it, and "
+                "the redundancy configuration is not on the record."
+            ),
             disclosure_citation=(
                 "[verified] 2509 Hayes Ave, Perkins Twp, Erie Co. OH, zoned I-2 Heavy Industrial and "
                 "served water by Erie County (Perkins Twp trustees, 2025-03-25, written answers). "

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T20:14:21.364233+00:00'
+reconciled_at: '2026-12-20T20:24:59.217919+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -61,10 +61,10 @@ entries:
     site_scope: basin-shared
   air-met-stations:
     exists: true
-    sha256: b757c18fe4a2db3e77aa33a4ea71dcce25dae31861b80f9c8a5961689eee5df3
-    size_bytes: 4519
+    sha256: eec277d2772006f4922cc61df28fb1e10a6c46821385e28d1a69481ca13cfc04
+    size_bytes: 6061
     lfs_materialized: true
-    file_count: 3
+    file_count: 4
     missing: []
     asof: null
     stale: false
@@ -82,6 +82,14 @@ entries:
         exists: true
         sha256: 8815e144a081374d59d50ab86b37fc411d63aa85106b33367103e4cdb28dc915
         size_bytes: 1420
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      sandusky:
+        exists: true
+        sha256: 23a4387272ff83282f21b16b4226bc8f0c45c5bded74897722872264a180dfe8
+        size_bytes: 1542
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -385,8 +393,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 0e717223de954a2396c120eebd61151a08fbe690fa5d6bcde876967a66794ad0
-    size_bytes: 818837
+    sha256: 5886ab05347a9c3d625baf4926dda4f2271c22316e3c050e0eb7e95c2e620192
+    size_bytes: 821722
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -572,8 +580,8 @@ entries:
         stale: false
       sandusky:
         exists: true
-        sha256: 498455b0d827379a0c07aa1a99e38c07f4f8c38140ec52ca6553f8c129b2f1d2
-        size_bytes: 16466
+        sha256: 091f95cb3045b8b1fffd88aa7f889f0c6889b420b6221c4a162091219b484da2
+        size_bytes: 19351
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -872,8 +880,8 @@ entries:
     site_scope: site:portsmouth
   data-centers-sandusky:
     exists: true
-    sha256: 498455b0d827379a0c07aa1a99e38c07f4f8c38140ec52ca6553f8c129b2f1d2
-    size_bytes: 16466
+    sha256: 091f95cb3045b8b1fffd88aa7f889f0c6889b420b6221c4a162091219b484da2
+    size_bytes: 19351
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1736,10 +1744,10 @@ entries:
         stale: false
   eia-demand-pressure:
     exists: true
-    sha256: 01115f9ffa611bc4cf70bbb31a63a2eb69c0631fbb8aed7bc31a1609b0d4c582
-    size_bytes: 31131
+    sha256: ff2d81d073f926a4525202ec252278ef750f45eb07207de96cf21c0d804c1fd7
+    size_bytes: 34238
     lfs_materialized: true
-    file_count: 10
+    file_count: 11
     missing: []
     asof: null
     stale: false
@@ -1773,6 +1781,14 @@ entries:
         exists: true
         sha256: fc945979ece35e1e2a4154eaa392a6933bdd4e4b2118a8684193c4c55bad4188
         size_bytes: 3113
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      sandusky:
+        exists: true
+        sha256: 9af6db3a3c4203a5e197f9f1f0aac3c98ea9fe80b0e44ba62a9cafeb01fe9e29
+        size_bytes: 3107
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1827,8 +1843,8 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: 3da1c9657f6e9d2b0aaa3fb6d9d7291ce02dfbca45c6662b958e41e94f94308b
-    size_bytes: 144033
+    sha256: efe354a23a75068d7094c5377bc9cc6ca9608be7ef1943c9cc4ddfd5ecfeec7b
+    size_bytes: 146310
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -1974,8 +1990,8 @@ entries:
         stale: false
       sandusky:
         exists: true
-        sha256: 37bbb3991fc859e389454043e92be5289afc4bf06d8153439447c4e4b1a6dea9
-        size_bytes: 3752
+        sha256: 7e4eef399450d2a8d206ce981e5520f5cf8fd697f63c5270ca7a2c41b3861e96
+        size_bytes: 6029
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4374,6 +4390,16 @@ entries:
         file_count: 1
         asof: null
         stale: false
+  sandusky-aligned-air:
+    exists: true
+    sha256: 5a1891f6366ceb715953b0eb77fac96417cfcdedc4c7a98ef6915009e6c4cc64
+    size_bytes: 15728
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:sandusky
   sandusky-grid:
     exists: true
     sha256: 25f2cd28074db7cdcea62bbb572b59014b036f4919cb332039ad4fc817900103

@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "498455b0d827379a0c07aa1a99e38c07f4f8c38140ec52ca6553f8c129b2f1d2",
-      "size_bytes": 16466,
+      "sha256": "091f95cb3045b8b1fffd88aa7f889f0c6889b420b6221c4a162091219b484da2",
+      "size_bytes": 19351,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "498455b0d827379a0c07aa1a99e38c07f4f8c38140ec52ca6553f8c129b2f1d2",
-      "size_bytes": 16466,
+      "sha256": "091f95cb3045b8b1fffd88aa7f889f0c6889b420b6221c4a162091219b484da2",
+      "size_bytes": 19351,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -633,6 +633,60 @@
     }
   },
   {
+    "id": "sandusky-aligned-air",
+    "title": "Sandusky — Aligned NEO01 emergency generators, Ohio EPA air PTI P0137086 (Extraction)",
+    "scope": "extracted",
+    "collection": "oepa",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "The Ohio EPA DAPC permit-to-install chain for facility 0322022037 / permit P0137086 — the application completeness letter (2024-10-10), the draft permit noticed for comment (2024-11-19, with Ohio EPA's Permit Strategy Write-Up bound in) and the FINAL permit (2024-12-27, with Response to Comments) — retrieved 2026-12-20 from Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com, searched by Package/Permit Number) after the permit number was confirmed in Ohio EPA's own public-notice index (data/documents/oepa/sandusky/air/filename-map.yaml). The permit PDFs are scans with an OCR layer that misreads \"NEO01\" as \"NE001\"; every figure in the extraction was read off the rendered page image. No vision extraction pass was run.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:sandusky",
+    "cadence": "static",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "oepa",
+      "air-permit",
+      "permits",
+      "emergency-generators",
+      "data-center",
+      "synthetic-minor",
+      "sandusky",
+      "erie-county"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/oepa/sandusky/P0137086.pti.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "5a1891f6366ceb715953b0eb77fac96417cfcdedc4c7a98ef6915009e6c4cc64",
+      "size_bytes": 15728,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "The Ohio EPA DAPC permit-to-install chain for facility 0322022037 / permit P0137086 — the application completeness letter (2024-10-10), the draft permit noticed for comment (2024-11-19, with Ohio EPA's Permit Strategy Write-Up bound in) and the FINAL permit (2024-12-27, with Response to Comments) — retrieved 2026-12-20 from Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com, searched by Package/Permit Number) after the permit number was confirmed in Ohio EPA's own public-notice index (data/documents/oepa/sandusky/air/filename-map.yaml). The permit PDFs are scans with an OCR layer that misreads \"NEO01\" as \"NE001\"; every figure in the extraction was read off the rendered page image. No vision extraction pass was run.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "sandusky-grid",
     "title": "Sandusky — Grid Posture (OPSB 26-0527-EL-BLN Sandusky South Substation Letter of Notification)",
     "scope": "extracted",
@@ -965,11 +1019,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "23a4387272ff83282f21b16b4226bc8f0c45c5bded74897722872264a180dfe8",
+      "size_bytes": 1542,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1406,11 +1460,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "9af6db3a3c4203a5e197f9f1f0aac3c98ea9fe80b0e44ba62a9cafeb01fe9e29",
+      "size_bytes": 3107,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1465,8 +1519,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "37bbb3991fc859e389454043e92be5289afc4bf06d8153439447c4e4b1a6dea9",
-      "size_bytes": 3752,
+      "sha256": "7e4eef399450d2a8d206ce981e5520f5cf8fd697f63c5270ca7a2c41b3861e96",
+      "size_bytes": 6029,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,

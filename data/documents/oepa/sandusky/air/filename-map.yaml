@@ -1,0 +1,130 @@
+# Capture / alias manifest — the Aligned NEO01 air-permit chain, Ohio EPA DAPC, issue #1377.
+#
+# Three documents covering the whole permit-to-install chain for "Aligned NEO01 Sandusky",
+# Facility ID 0322022037, permit P0137086: the completeness letter, the draft PTI, and the
+# final PTI. All three come from Ohio EPA's eDocument public portal, which serves documents by
+# numeric document ID with no filename in the response (no Content-Disposition header), so the
+# docid IS the as-served identity and the file is named for it; the canonical name is recorded
+# beside it (the oepa/bowling-green/air/ precedent, #1437).
+#
+# Raw bytes are never edited. The `content_verified` date is read from each file's OWN page
+# (the date line of the cover letter), never from the URL, the portal index or the fetch time.
+#
+# evidence: native_text = born-digital PDF text layer (pdftotext -layout) confirms identity +
+#           date; ocr_image = scanned pages with an OmniPage OCR layer, identity + date read off
+#           the rendered page image because the OCR layer misreads "NEO01" as "NE001".
+meta:
+  subject: >-
+    The Ohio EPA air permit-to-install chain for the Aligned NEO01 data center, 2509 Hayes Ave,
+    Perkins Township, Erie County — application through final issuance (issue #1377, under the
+    Sandusky readiness epic #1283)
+  collection: oepa/sandusky/air/
+  captured_by: issue #1377 (readiness(sandusky) — the on-site generation instrument)
+  generated_at: '2026-12-20'
+  policy: >-
+    non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so
+    `edoc-<docid>.pdf` preserves the server's own document identity.
+
+  scope_warning: >-
+    THIS SUBDIRECTORY IS A DIFFERENT FACILITY FROM ITS PARENT. `oepa/sandusky/` holds the CITY's
+    wastewater instrument (NPDES 2PF00001, Sandusky Water Pollution Control — see the
+    filename-map one level up). `oepa/sandusky/air/` holds a PRIVATE data center's air
+    instrument (Aligned NEO01, 2509 Hayes Ave, Perkins Township), which shares nothing with the
+    city plant but the county and the agency.
+
+  premise_correction: >-
+    ISSUE #1377 WAS FILED AROUND A PRESS REPORT OF ~282 MW OF ON-SITE GAS ENGINES. THE
+    INSTRUMENT THAT EXISTS IS SOMETHING ELSE: a PTI for 186 EMERGENCY DIESEL (ULSD) generators,
+    issued 2024-12-27 — almost two years before #1283's research refresh, and before the
+    register (data/extracted/sandusky/data-centers.md, 2026-12-18) recorded "no Ohio EPA air
+    permit ... has been found". The earlier search ran against the retired edocpub.epa.ohio.gov
+    host, which sat behind a CAPTCHA; Ohio EPA's eDocument portal now lives at
+    h14221.hylandcloudgov.com and answered a plain Package/Permit Number search. The permit
+    number itself first surfaced on a third-party tracker (megawattindex.com, "Record P0137086",
+    linking only Ohio EPA's notices search) and was then confirmed in Ohio EPA's own public-
+    notice record (notices.epa.ohio.gov/notices-view/207900 draft, /208830 final) before any
+    byte was fetched.
+
+  identifiers:
+    facility_id: '0322022037'        # Ohio EPA premise/facility ID
+    permit_number: P0137086
+    application_numbers: [A0077067]
+    district_office: Ohio EPA DAPC, Northwest District Office, 347 N. Dunbridge Rd., Bowling Green
+    portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx  # Package/Permit Number = P0137086
+    public_notices:
+      draft: https://notices.epa.ohio.gov/notices-view/207900   # action 2024-11-19, Weekly Review 2024-11-25
+      final: https://notices.epa.ohio.gov/notices-view/208830   # action 2024-12-27, Weekly Review 2025-01-06
+
+  portal_index_entity_names: >-
+    The eDocument portal indexes the two permits under entity "ALIGNED NEO01 SANDUSKY" and the
+    completeness letter under "2509 HAYES LLC". THAT LLC NAME IS A PORTAL INDEX VALUE ONLY — it
+    is printed nowhere in the letter, which is addressed to "Eric Benson / Aligned NEO01
+    Sandusky / 2800 Summit Ave. / Plano, Texas 75074". It is a lead for #1382's grantee-LLC
+    question, not an answer: it is not a title record and does not name the parcel's deed owner
+    (#1382 stays [open]).
+
+documents:
+  - filename: edoc-3252475.pdf
+    canonical: P0137086-application-completeness-letter-2024-10-10.pdf
+    title: >-
+      Ohio EPA NWDO letter to Eric Benson, Aligned NEO01 Sandusky — PTI/PTIO application
+      "preliminarily and administratively complete", Facility ID 0322022037, P0137086
+      "received on 10/09/2024"
+    issuer: Ohio EPA DAPC, Northwest District Office (Carol Norman)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3252475
+    sha256: 41e42c8e51a33463f5237ad02bd6109a6e80629caa8424f07d602e5a67c7379b
+    bytes: 166134
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-20T18:49:19Z'
+    content_verified: '2024-10-10'   # letter date line, p. 1: "October 10, 2024"
+    evidence: native_text
+    status: downloaded
+    note: >-
+      Dates the application: received 2024-10-09. A boilerplate completeness determination; it
+      states no equipment, rating or emissions figure.
+
+  - filename: edoc-3298300.pdf
+    canonical: P0137086-draft-permit-to-install-2024-11-19.pdf
+    title: >-
+      DRAFT Air Pollution Permit-to-Install — Aligned NEO01 Sandusky, Facility ID 0322022037,
+      Permit P0137086, Initial Installation, with Ohio EPA's Permit Strategy Write-Up and the
+      public notice
+    issuer: Ohio EPA (Anne M. Vogel, Director; Robert Hodanbosi, DAPC)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3298300
+    sha256: 81c9c2cdfd7ed0427b6eaeeb3509486bd78f40bf37b6fa766fb501c729d78bad
+    bytes: 26861892
+    content_type: application/pdf
+    pages: 82
+    fetched_at: '2026-12-20T18:49:19Z'
+    content_verified: '2024-11-19'   # cover-letter date line + "Issue Date: 11/19/2024", read off the page image
+    evidence: ocr_image
+    status: downloaded
+    note: >-
+      Kept for the one thing the final does not carry: Ohio EPA's Permit Strategy Write-Up
+      (PDF pp. 3-4), which splits the fleet by BUILDING (Groups 1-2 = "NEO01", Groups 3-4 =
+      "NEO02-NEO04"), states the unrestricted PTE (NOx 1,771 tpy at 500 h/engine/yr), and records
+      the 182 x 4,968 gal + 4 x 2,000 gal fuel tanks as permit-exempt. Comment period closed
+      2024-12-21. Scanned pages, hence the size.
+
+  - filename: edoc-3351564.pdf
+    canonical: P0137086-final-permit-to-install-2024-12-27.pdf
+    title: >-
+      FINAL Air Pollution Permit-to-Install — Aligned NEO01 Sandusky, Facility ID 0322022037,
+      Permit P0137086, Initial Installation, with Response to Comments
+    issuer: Ohio EPA (Anne M. Vogel, Director; Robert Hodanbosi, DAPC)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3351564
+    sha256: 2474a26544b8ad6d99fd6b70799307850037047f974d8bd88ad8de7dbdeecd02
+    bytes: 17368524
+    content_type: application/pdf
+    pages: 81
+    fetched_at: '2026-12-20T18:49:19Z'
+    content_verified: '2024-12-27'   # cover-letter date line; "Issued: 12/27/2024" on the title page; Journal date on printed p. 1
+    evidence: ocr_image
+    status: downloaded
+    note: >-
+      The operative instrument. 186 emergency generators, P001-P186, in five groups; facility-
+      wide synthetic-minor caps NOx 215.0 / CO 207.9 tons per rolling 12 months, enforced by a
+      fuel-use formula. Printed pages run 1-74 after a 7-page front matter (cover letter,
+      Response to Comments, title page): printed page N = PDF page N+7. Read in
+      data/extracted/oepa/sandusky/P0137086.pti.yaml.
