@@ -2,9 +2,9 @@
   "site": "sidney",
   "bundle_version": "1.0.0",
   "contract_version": "2.13.0",
-  "generated_at": "2026-12-20T16:34:04+00:00",
+  "generated_at": "2026-12-20T17:13:40+00:00",
   "feed_count": 38,
-  "row_total": 1539,
+  "row_total": 1540,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -245,7 +245,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 70
+      "count": 71
     },
     {
       "name": "geo/campus",

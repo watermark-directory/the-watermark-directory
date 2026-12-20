@@ -1,6 +1,6 @@
 {
   "site": "urbana",
-  "catalog_version": "761d17725c920cca55a47cf65ef52e2173129462d8aa5cd1eae2580d45a19b4c",
+  "catalog_version": "8b6cf833e3904ff72108989c51fd5deb8c182115fb43b689d42d951c32436546",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "urbana",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

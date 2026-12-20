@@ -1,6 +1,6 @@
 {
   "site": "shalersville",
-  "catalog_version": "7b1aeaa0ac7c28e80ced34e09d5ddc70c6bb2629f40831e9762763c155e1163a",
+  "catalog_version": "0c8bcf93663e3839601b02c37a9e6952bf992d76e1d8fd83a13277f2cbd738a3",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "shalersville",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "akron",
-  "catalog_version": "84051bb14bbd4b52693c6cc83f6e311ffe7aecbb7f0928a285adfeb5d837046c",
+  "catalog_version": "91c6c96b265edb74fcf4dfee49dbb6e91299d9d5dd1c1ddce8b86a60532c476b",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "akron",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

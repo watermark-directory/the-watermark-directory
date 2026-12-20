@@ -1,6 +1,6 @@
 {
   "site": "athens",
-  "catalog_version": "d25681efdf942fa3b91896099015b19bf976a3f6c5d59918401b87216a360b14",
+  "catalog_version": "4eb8bf08d1b6e0d20761eeb883dcb153dd4cb7041ebc8552ec46a9ff47961a00",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "athens",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:athens:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "athens",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

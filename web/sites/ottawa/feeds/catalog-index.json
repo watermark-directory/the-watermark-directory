@@ -1,6 +1,6 @@
 {
   "site": "ottawa",
-  "catalog_version": "1f19ddf51ce67350179c178265e077866b142c93ebf79049ae842d410aeec631",
+  "catalog_version": "38e61904df8eca9ec90ae90910593defa6475a8f8f524b80d4fbf0fae8436455",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -873,6 +873,14 @@
       "site": "ottawa",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

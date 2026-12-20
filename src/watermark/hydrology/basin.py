@@ -479,6 +479,163 @@ def write_derived_low_flows(
     return path
 
 
+_SITE_GAGES_FILE = "low-flow-7q10.site-gages.derived.yaml"
+
+
+def site_gage_low_flows_path(settings: Settings) -> Path:
+    """The active site's own at-gauge 7Q10 file: ``reference/hydrology/<slug>/…`` for every site."""
+    from watermark.sites import active_profile
+
+    return settings.reference_dir / "hydrology" / active_profile(settings).slug / _SITE_GAGES_FILE
+
+
+def derive_site_low_flows(
+    *, settings: Settings | None = None, min_years: int = _MIN_YEARS
+) -> dict[str, Any]:
+    """Derive an LP3 7Q10 at each of the ACTIVE SITE's own registered gauges (#458/#464/#469).
+
+    :func:`derive_basin_low_flows` is driven by the curated mainstem table, whose job is to put a
+    denominator under an ECHO receiving-water name; a gauge nobody has aliased to a name is not in
+    it. This is the other axis: the gauges a registered site declares (``SiteProfile.nwis_sites``)
+    drive the derivation, so a newly registered site has an at-gauge 7Q10 for each without a
+    curation step, and without a per-basin code path.
+
+    The result is deliberately **not** a screening denominator. It carries no receiving-water
+    aliases and is never read by the basin screen: a gauge value says what the river carries at
+    the gauge, and binding it to a discharger is a reviewed decision made in
+    ``mainstem-gages.yaml`` (name-keyed) or ``low-flow-7q10.yaml`` (permit-keyed, cited).
+
+    Same floor as the basin derivation, but a gauge that fails it is **recorded** under
+    ``omitted`` with its reason rather than dropped: for a site, "this gauge has 3 years of
+    record" is the finding. A missing offline fixture still raises (an infra gap is not a data
+    absence).
+    """
+    from watermark.sites import active_profile
+
+    settings = settings or get_settings()
+    profile = active_profile(settings)
+    curated = {spec.gage: name for name, spec in load_mainstem_gages(settings=settings).items()}
+    gages: dict[str, dict[str, Any]] = {}
+    omitted: dict[str, dict[str, Any]] = {}
+    for site_no in profile.nwis_sites:
+        try:
+            lff = compute_low_flow_frequency(
+                site_no=site_no, receiving_water=None, settings=settings
+            )
+        except HydroOfflineError:
+            raise
+        except Exception as exc:
+            omitted[site_no] = {
+                "reason": f"no usable NWIS daily discharge record: {exc}".splitlines()[0]
+            }
+            continue
+        stat = lff.stat("7Q10")
+        q7 = stat.lp3_cfs.value if stat is not None else math.nan
+        period = f"{lff.period_start}..{lff.period_end}"
+        if lff.complete_years < min_years:
+            omitted[site_no] = {
+                "gage_name": lff.site_name,
+                "period": period,
+                "complete_years": lff.complete_years,
+                "reason": (
+                    f"{lff.complete_years} complete climatic years in the window, under the "
+                    f"{min_years}-year floor for a defensible LP3 7Q10 — no value is stated"
+                ),
+            }
+            continue
+        if math.isnan(q7) or q7 <= 0.0:
+            omitted[site_no] = {
+                "gage_name": lff.site_name,
+                "period": period,
+                "complete_years": lff.complete_years,
+                "reason": "LP3 7Q10 is zero or undefined at this gauge — no value is stated",
+            }
+            continue
+        entry: dict[str, Any] = {
+            "seven_q10_cfs": round(q7, 2),
+            "source": "derived",
+            "gage_name": lff.site_name,
+            "period": period,
+            "complete_years": lff.complete_years,
+            "citation": (
+                f"LP3 7Q10 from USGS {site_no} ({lff.site_name}), {lff.complete_years} climatic "
+                f"years {lff.period_start[:4]}-{lff.period_end[:4]} (value AT THE GAUGE; not a "
+                f"cited regulatory 7Q10 and not bound to any outfall)"
+            ),
+            "confidence": "medium",
+        }
+        if site_no in curated:
+            # The same gauge also serves the basin screen under this receiving-water key; both
+            # files are fit by the same function over the same window, so the figures agree.
+            entry["basin_screen_key"] = curated[site_no]
+        gages[site_no] = entry
+    log.info(
+        "basin.lowflow.site_derived",
+        site=profile.slug,
+        gages=sorted(gages),
+        omitted=sorted(omitted),
+    )
+    return {"site": profile.slug, "basin": profile.basin, "gages": gages, "omitted": omitted}
+
+
+def write_site_low_flows(result: dict[str, Any], *, settings: Settings | None = None) -> Path:
+    """Write :func:`derive_site_low_flows`'s result to the active site's own file (overwrite)."""
+    settings = settings or get_settings()
+    path = site_gage_low_flows_path(settings)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    slug = result["site"]
+    doc = {
+        "meta": {
+            "subject": f"DERIVED 7Q10 at each USGS gauge registered on the {slug} site profile",
+            "source": (
+                "USGS NWIS daily discharge -> log-Pearson III "
+                "(watermark.hydrology.lowflow_frequency); gauges from SiteProfile.nwis_sites"
+            ),
+            "discipline": (
+                "DERIVED at-gauge statistics (source=derived), NOT cited regulatory 7Q10s and NOT "
+                "screening denominators: this file carries no receiving-water aliases and the "
+                "basin screen never reads it. A value here says what the river carries at the "
+                "gauge. The regulator's design low flow at a specific outfall is permit-scoped "
+                "and lives, cited, in ../low-flow-7q10.yaml. Never hand-edit; regenerate with "
+                f"`watermark --site {slug} derive-low-flows --site-gauges`."
+            ),
+            "gaps": (
+                "A gauge under `omitted` has no stated value, for the reason given there. The fit "
+                "window is the derivation's fixed 1980-2024 window, not the gauge's full period "
+                "of record; station skew only (no regional skew weighting); a gauge below a "
+                "reservoir or a large outfall measures managed flow."
+            ),
+            "site": slug,
+            "basin": result["basin"],
+        },
+        "gages": result["gages"],
+        "omitted": result["omitted"],
+    }
+    path.write_text(
+        yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8"
+    )
+    return path
+
+
+def load_site_low_flows(*, settings: Settings | None = None) -> dict[str, ProvenancedValue]:
+    """``{gauge number -> derived at-gauge 7Q10}`` for the active site, ``{}`` if none committed."""
+    settings = settings or get_settings()
+    path = site_gage_low_flows_path(settings)
+    if not path.is_file():
+        return {}
+    doc = safe_load(path.read_text(encoding="utf-8")) or {}
+    return {
+        str(gage): ProvenancedValue(
+            value=float(entry["seven_q10_cfs"]),
+            unit="cfs",
+            source="derived",
+            citation=entry.get("citation"),
+            confidence=str(entry.get("confidence", "medium")),
+        )
+        for gage, entry in (doc.get("gages") or {}).items()
+    }
+
+
 def load_derived_low_flows(*, settings: Settings | None = None) -> dict[str, ProvenancedValue]:
     """Return ``{normalized alias -> derived 7Q10 ProvenancedValue}`` (or ``{}`` if absent).
 

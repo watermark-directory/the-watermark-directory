@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T17:16:44.035684+00:00'
+reconciled_at: '2026-12-20T17:11:59.918719+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -2601,8 +2601,8 @@ entries:
         stale: false
   hydrology-low-flow-7q10:
     exists: true
-    sha256: 5691ab5de6d00ee178065b0e152728657eb55ed1b36dbac521343beceb3f63f4
-    size_bytes: 115060
+    sha256: 061583c1ff3ee09b5ca8499e913d67d8caf0bfe44fde10afd3919071f48178dd
+    size_bytes: 119016
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -2980,6 +2980,41 @@ entries:
         file_count: 1
         asof: null
         stale: false
+  hydrology-site-gauge-low-flows:
+    exists: true
+    sha256: 5cc4e91356ce09037603446c438f15897d5e520c79a65b36c5f46e29bee13271
+    size_bytes: 6308
+    lfs_materialized: true
+    file_count: 3
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      hamilton-middletown:
+        exists: true
+        sha256: 9808fee751bbe56ee11916625cd742d03b1533821f2b250a62a83bb5a12a55c7
+        size_bytes: 1904
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      wpafb:
+        exists: true
+        sha256: c02a6a147497865775b1cfe7583db0f1c512aa1c48f99545958f35356fc027b1
+        size_bytes: 2277
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      xenia:
+        exists: true
+        sha256: 5d0c861a5da6b5a83964e4778721096e9df776304946d477208e57a583cdb333
+        size_bytes: 2127
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
   hydrology-swmm:
     exists: true
     sha256: 4f0618baeadeac3ba35188d50008dc683240f09a532808485c7a99c28d088796
@@ -3292,10 +3327,10 @@ entries:
     site_scope: lima-legacy
   lima:
     exists: true
-    sha256: 0a04a03f8d33297a41adb03296b0fb0bd9b001568dc9bec8372f8219b0e8ff3a
-    size_bytes: 22832
+    sha256: 34fd95a7446e55343da159443e2b71093b588786c5fbe1e7f04f6764f7f7247e
+    size_bytes: 13935
     lfs_materialized: true
-    file_count: 2
+    file_count: 1
     missing: []
     asof: null
     stale: false
@@ -3531,10 +3566,10 @@ entries:
     site_scope: site:lima
   oepa-lima-enforcement:
     exists: true
-    sha256: 3bb7553ddcbc5b4984afe5f8eca697ae8942f3149ffb30871c011290523a59ed
-    size_bytes: 471327
+    sha256: e0c5bbcd457d5c4aad4931fdb37a9829b57cd5f6c8d9d5af9637dc532cab099e
+    size_bytes: 457845
     lfs_materialized: true
-    file_count: 91
+    file_count: 90
     missing: []
     asof: null
     stale: false
@@ -3958,10 +3993,10 @@ entries:
     site_scope: basin-shared
   permits:
     exists: true
-    sha256: b2c58cedc8a41b349abff4b6de33f6a65d757fee6b23319ff37e9a9aa02356c2
-    size_bytes: 145165
+    sha256: 5ee9c6d9c62be09eadd200179a92277d4bc4d0d648ecd34954cfd6a99490a222
+    size_bytes: 139522
     lfs_materialized: true
-    file_count: 35
+    file_count: 34
     missing: []
     asof: null
     stale: false
