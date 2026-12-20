@@ -42,7 +42,9 @@ enters this register.
   *Note 2026-12-20:* the permit is pinned, and it authorizes **48** new units, not 16 — see
   "Update 2026-12-20".
 - **Investment/jobs:** up to **$1.3B** total (Constant Company capital $901,311,378 per JobsOhio);
-  ~120 FT jobs, >$14M payroll; footprint 67,000 → 214,000 ft². Utility: **Ohio Edison** (FirstEnergy). `[verified]`
+  ~120 FT jobs, >$14M payroll; footprint 67,000 → 214,000 ft². `[verified]` Utility: **Ohio Edison**
+  (FirstEnergy) `[inference]`, from Ohio Edison being named in the OPSB 24-0809-EL-BNR notice's cost
+  allocation; the PUCO territory map is `[open]` (see "The transmission edge" below).
 - **Instruments:** City **Enterprise Zone** abatement (15-yr/100%, 2028–2042, ~$95M to 5C); State
   **Ohio Tax Credit Authority** Data-Center sales-tax exemption (10-yr/50%, est. >$32M, The Constant
   Company, approved Oct 2025). `[verified]`
@@ -302,34 +304,44 @@ the applicant's own; the DIS docket copy was unreachable.
 
 **City Ord. 24-341** was signed and passed 5–0 on 2024-12-17. It grants a 15-year, 100%
 real-property abatement under R.C. 5709.62. The agreement prices the project at **$1,306,250,000**:
-Phase I (2024–25) is $620.75M and Phase II (2028) is $685.5M. Jobs rise from 8 to 100 by 2028,
-with a $12,688,000 payroll.
+Phase I (2024–25) is $620.75M and Phase II (2028) is $685.5M (agreement p. 4, §2.b). Jobs rise
+from 8 to 100 by 2028, with a $12,688,000 payroll (p. 5, §3.a–b). Source: the signed scan
+`data/documents/springfield/city-commission/2024-12-17/Ordinance No.pdf` (0-based PDF pages; passage
+and signatures p. 2), read in
+`data/extracted/springfield/city-commission/2024-12-17-ord-24-341-cmh01-enterprise-zone.resolution.yaml`.
 
 The company's signed application (Exhibit A) says:
 
-- 5CDC bought the **former LexisNexis data center**.
-- The project means "bringing over 200MW to the site in partnership with FirstEnergy".
+- 5CDC bought the **former LexisNexis data center** (p. 14, item 8).
+- The project means "bringing over 200MW to the site in partnership with FirstEnergy" (p. 14,
+  item 8).
 - Up to $1.32B is going "into onsite substation, rehabbing the existing legacy facility and
-  building new ~150K sqft. structure".
+  building new ~150K sqft. structure" (p. 16, item 15.b).
 
-The posted agreement is the unexecuted form. The ordinance says "Inc." and the agreement says
-"LP" (`[open]`). The minutes' "$3.3 billion" is a speaker's figure, not the instrument's.
+The posted agreement is the unexecuted form (p. 10). The ordinance says "Inc." (pp. 0, 2) and the
+agreement says "LP" (p. 3) (`[open]`). The approved 2024-12-17 minutes' "$3.3 billion" is a
+speaker's figure, not the instrument's.
 
 ### The city moratorium — Ord. 26-189 `[verified]`
 
 The **number is no longer `[open]`.** It is read off the signed ordinance's own page: **Ord.
-26-189**, passed 5–0 on 2026-07-14.
+26-189** (p. 0, handwritten), passed 5–0 on 2026-07-14 (passage and signatures p. 2; the vote in
+the approved minutes p. 1). Source: `data/documents/springfield/city-commission/2026-07-14/Ordinance
+No.pdf`, read in `data/extracted/springfield/city-commission/2026-07-14-ord-26-189-hdcf-moratorium.resolution.yaml`.
 
 - **Scope:** a six-month moratorium on processing anything for a "newly proposed" High-Density
   Computing Facility, meaning more than 25 MW aggregate demand, substations and backup generation
-  included.
+  included (definition p. 0; the pause, Section 2, p. 1).
 - **Dates:** it takes effect ~2026-07-28 and lapses ~2027-01-28 unless extended `[inference]`.
 - **Extension:** none was found in the City minutes through 2026-12-15.
 
 ### The county regime — Res. 2026-0546 (ZA-2026-01) `[verified]`
 
-Adopted 3–0 on 2026-07-08. Data centers become a conditional use in **I-2 only**, a district that
-**no county-administered township has**. The regime as staff presented it:
+Adopted 3–0 on 2026-07-08 (journal p. 6). Data centers become a conditional use in **I-2 only**, a
+district that **no county-administered township has** (pp. 0–1). Source: the Board's journal
+`data/documents/springfield/clark-county/M_07082026-1270.pdf` (Journal 109 pp. 73–80 = PDF pp.
+0–7), read in `data/extracted/springfield/clark-county/2026-07-08-res-2026-0546-za-2026-01-data-centers.resolution.yaml`. The
+regime as staff presented it (p. 1):
 
 - **Setbacks:** 500 ft from property lines, 300 ft from roads, 1,500 ft from homes.
 - **Operations:** closed-loop cooling, no wells, backup-only generators.
@@ -338,27 +350,32 @@ Adopted 3–0 on 2026-07-08. Data centers become a conditional use in **I-2 only
 The adopted Section 749 text is not posted (`[open]`). The regime does not reach the City or land
 annexed into it.
 
-At the same hearing, Cmsr. Rittenhouse said the LexisNexis property's owner "recently purchased an
+At the same hearing (p. 2), Cmsr. Rittenhouse said the LexisNexis property's owner "recently purchased an
 additional significant amount of land adjoining the property" and may annex it into the city.
 That is a lead, not an instrument. The 24-341 agreement's "current and planned acquisition of
-approximately 40 acres" is the nearest instrument.
+approximately 40 acres" (p. 4, §2.f) is the nearest instrument.
 
 ### The five airport/JEDD rezonings — Res. 2026-0645 and 2026-0705 `[verified]`
 
 All five City-of-Springfield cases, Z-2026-03 through -07 (~295.5 ac, A-1 → I-1), were approved
 3–0:
 
-- **2026-08-12:** Z-03 and Z-07, as the Rural Zoning Commission recommended.
-- **2026-09-09:** Z-04, Z-05 and Z-06, **overriding** the RZC's 1–2 recommendations against.
+- **2026-08-12:** Z-03 and Z-07, as the Rural Zoning Commission recommended (journal
+  `M_08122026-1308.pdf` p. 4; `data/extracted/springfield/clark-county/2026-08-12-res-2026-0645-z-2026-03-07-airport-rezonings.resolution.yaml`).
+- **2026-09-09:** Z-04, Z-05 and Z-06, **overriding** the RZC's 1–2 recommendations against
+  (journal `M_09092026-1321.pdf` p. 5, recommendations pp. 0–1; RZC minutes `M_08062026-1301.pdf`
+  pp. 2–3; `data/extracted/springfield/clark-county/2026-09-09-res-2026-0705-z-2026-04-05-06-airport-rezonings.resolution.yaml`).
 
 I-1 does not permit a data center under ZA-2026-01. The City said it "has no interest in" data
-centers there, and no deed or zoning condition was attached. Part of the land sits outside the
+centers there (2026-09-09 journal p. 2), and the motion attached no data-center exclusion or other use condition (p. 5). Part of the land sits outside the
 JEDD's non-annexation clause.
 
 ### Water — the City's own statement `[verified]`
 
-The approved minutes of 2025-11-18 record Service Director Moore's statement on the data center's
-water:
+The approved minutes of 2025-11-18 record Mr. Moore's statement on the data center's water
+(`data/documents/springfield/city-commission/2025-11-18/Meetings792Approved
+Minutes_20251202172439093.pdf`, PDF p. 3, read off the page image — the file's text layer repeats
+the whole document on every page, so it cannot place a passage):
 
 - It "is expected to use approximately 300,000 gallons of water per day".
 - It runs closed-loop cooling, and its wastewater is "limited to restrooms and sinks".
