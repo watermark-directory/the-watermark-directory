@@ -15,8 +15,9 @@ The Cole St. convergence is **retired as a drawn-pathway coincidence**: nothing 
 authorized connects the campus to it, and the street name was the only link.
 
 It is not a `[verified]` negative, because two records that would make it one are missing (§5).
-It also does **not** cover the separate 2.5 MGD "FM-2" pathway the hydrology model routes to the
-City, which no primary record draws (§4).
+It also does **not** cover the separate "FM-2" pathway to the City. The County procured that pipe,
+but no primary record draws or authorizes it, and the hydrology model now holds it out of the
+balance as `planned` (§4).
 
 The arithmetic is reproducible: `watermark.hydrology.tiein.screen_tie_in()` reads the committed
 extractions below and returns every figure in this document. `tests/test_hydro_tiein.py` pins
@@ -108,19 +109,29 @@ says it does. Three records point the other way:
 
 ### The hydrology model's FM-2 is a different, undrawn pathway
 
-`data/reference/hydrology/network.yaml` (`bosc-fm2-return`) and `routing.yaml` route a **2.5 MGD
-industrial discharge** from the campus by a 16" force main "FM-2" to the City's 78" sewer at
-Woodward Ave & Grand Ave, and on to the Lima WWTP. Both mark that route `confirmed`. Its only
-cited source is the Periplus frozen import `data/reference/periplus/watch-items.geojson`
-(`bosc-fm2`, `watch-lima-fm2-terminus`), and **that source marks both features
-`status: planned`**.
+When this finding was written, `data/reference/hydrology/network.yaml` (`bosc-fm2-return`) and
+`routing.yaml` routed a **2.5 MGD industrial discharge** from the campus by a 16" force main "FM-2"
+to the City's 78" sewer at Woodward Ave & Grand Ave, and on to the Lima WWTP. Both marked that
+route `confirmed`. Its only cited source was the Periplus frozen import
+`data/reference/periplus/watch-items.geojson` (`bosc-fm2`, `watch-lima-fm2-terminus`), and **that
+source marks both features `status: planned`**.
 
-No primary record in the corpus draws, permits or authorizes an FM-2. The approved plan set draws
-no line labelled FM-2. The one non-domestic discharge authorization on record goes to American-Bath,
-not the City. If an FM-2 to the City exists, it would reopen a City-system question, and nothing
-here rules it out. But it rests on a research-dossier feature, not a document. **This finding
-does not change the model.** Re-grading the edge from `confirmed` is a reviewed model change with
-ripple effects on the loop balance, and it is recorded as a follow-up, not made here.
+One primary record does describe the pipe. The County's RFQ for a construction manager at risk on
+the BOSC Pump Station & Forcemain (Res #137-26, 2026-02-26; `bosc-prr-production-2026-06-12`
+pp. 87-95) procures a 16-inch, ~17,900 LF forcemain from the BOSC pump station to the City's 78-inch
+gravity sewer at Woodward & Grand `[verified]`. That is a procurement, not a connection. No approved
+plan draws an FM-2, and the approved plan set here draws no line labelled FM-2. No permit or
+authorization covers discharge through it: the one non-domestic discharge authorization on record
+goes to American-Bath, not the City. And the 2.5 MGD is the pump station's firm capacity at full
+build-out, shared with the 10-inch main to American Bath. It is not a flow through FM-2. If an FM-2
+to the City is built and used, it would reopen a City-system question, and nothing here rules that
+out.
+
+**The model has since been re-graded** (#2090 follow-up). `routing.yaml` now grades FM-2 `planned`:
+procured on a primary record, but not drawn on an approved plan, not authorized, and carrying no
+documented flow. Like the theorized FM-3, it is held out of the balance. The 2.5 MGD what-if
+survives as the off-by-default theory `fm2-city-forcemain` (`theories.yaml`), which adds the pump
+station's whole capacity as an upper bound.
 
 ## 5. What stays open
 
@@ -136,7 +147,7 @@ ripple effects on the loop balance, and it is recorded as a follow-up, not made 
   drawn, and its force main and receiving point are not on the record. The temporary station
   carries "Phase Day 1" flows only. A later permit could connect elsewhere. This finding is about
   the pathway that is drawn and approved, not every pathway the campus could ever have.
-- **FM-2** `[open]`. See §4.
+- **FM-2** `[open]`. Procured, not drawn or authorized; held out of the model. See §4.
 
 ## 6. Re-run triggers
 

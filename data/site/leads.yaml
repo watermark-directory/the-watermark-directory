@@ -139,9 +139,12 @@ leads:
     cap. What the record does NOT say is WHY
     the design fell - whether load was re-estimated, or a cooling stream was moved off this line
     onto another pathway. That is [open], and the reduction is not by itself evidence of either.
-    Note also that the corpus separately routes a ~2.5 MGD FM-2 industrial stream to the CITY OF
-    LIMA WWTP (network.yaml, bosc-fm2-return); that is a different pipe to a different plant, and
-    nothing here reconciles the two figures with each other.
+    Note also the County's separate BOSC pump station and forcemain (CMAR RFQ, Res #137-26): a
+    2.5 MGD firm-capacity station with a 10" main to American Bath and a 16" "FM-2" to the City of
+    Lima 78" sewer [verified: procurement]. FM-2 is PLANNED, not confirmed - no approved plan draws
+    it and nothing authorizes discharge through it - so the routed balance no longer carries it
+    (theory fm2-city-forcemain). Nothing here reconciles the 0.10 MGD design flow with the 2.5 MGD
+    station capacity.
   source: data/extracted/permits/4230060.epa.yaml · data/extracted/permits/4230068.sanitary.yaml ·
     data/documents/permits/bistrozzi-permits/filename-map.yaml
   note: >-
@@ -173,7 +176,7 @@ leads:
     data/extracted/oepa/oepa-2PH00007-american-bath-fact-sheet.npdes.yaml
   note: >-
     Distinct from LIMA-WWTP-SHARE, which concerns the City of Lima WWTP (2PE00000, 18.5 MGD) and the
-    FM-2 stream - a different plant and a different pipe. Do not merge the two headroom questions.
+    planned FM-2 - a different plant and a different pipe. Do not merge the two headroom questions.
     OWED RECORD - American/Bath's own DMR record would test the 0.953 figure against reported flow;
     a self-reported plant loading on an applicant's form is not the plant's own submission.
   issue: 2088
@@ -303,15 +306,28 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: The campus's allocated share into the City of Lima WWTP is unquantified
-  detail: The City of Lima WWTP's own NPDES permit + design flow are now in the corpus (Ohio EPA
-    2PE00000 / OH0026069, 18.5 MGD average / 70 MGD peak design; pulled from the public record without
-    a records request, and counted in the routed water balance — the Ottawa leaving Lima now computes
-    98% treated effluent). What the permit does NOT quantify is the campus's allocated share of that
-    capacity — the ~2.5 MGD FM-2 industrial stream routed to the plant via Lima's 78" sewer. The
-    headroom / allocation / IU-pretreatment record is City-held (Water Pollution Control) and needs
-    the first City of Lima R.C. 149.43 request — the un-requested municipal custodian.
-  source: data/extracted/oepa/2PE00000.npdes.yaml · data/extracted/oepa/lima-wwtp-OH0026069.dmr.yaml
+  title: Whether any campus flow reaches the City of Lima WWTP — and how much — is unrecorded
+  detail: >-
+    The City of Lima WWTP's own NPDES permit + design flow are in the corpus (Ohio EPA 2PE00000 /
+    OH0026069, 18.5 MGD average / 70 MGD peak design; pulled from the public record without a
+    records request, and counted in the routed water balance — the Ottawa leaving Lima computes 97%
+    treated effluent with no campus discharge counted). The route to it is a procurement, not a
+    connection: the County's CMAR RFQ (Res #137-26, 2026-02-26) describes a 16" "FM-2", ~17,900 LF,
+    from the BOSC pump station to the City's 78" sewer at Woodward & Grand [verified: procurement],
+    but no approved plan draws it, no City acceptance or discharge authorization is on record, and
+    the 2.5 MGD once modelled down it is the pump station's TOTAL firm capacity, not an FM-2 flow.
+    The model now grades FM-2 PLANNED and holds it out of the balance (the 2.5 MGD what-if is
+    theory fm2-city-forcemain, which re-adds it as an upper bound). The news-reported redesign (Res
+    #582-26; Lima News 2026-07-30) sends up to 500,000 gpd to the American plants with "excess" to
+    the City [reference]. So the open question is no longer only the campus's share of the plant's
+    capacity but whether the campus is a City customer at all. The headroom / allocation /
+    IU-pretreatment record is City-held (Water Pollution Control) and the August 2026 City
+    production returned no campus-related record — a negative about that production, not about the
+    world.
+  source: data/extracted/oepa/2PE00000.npdes.yaml · data/extracted/oepa/lima-wwtp-OH0026069.dmr.yaml ·
+    data/extracted/legal/prr-mandamus/bosc-prr-production-2026-06-12.response-index.yaml ·
+    data/extracted/legal/prr-mandamus/bosc-prr-production-2026-08-lima.response-index.yaml ·
+    data/extracted/lima/cole-st-drainage-tie-in.md
   note: obtained the permit + DMRs as a public record; the campus-share capacity analysis is PRR-only
   issue: 1536
 - id: THERMAL-NO-LIMIT
@@ -813,8 +829,10 @@ leads:
     utility corroborates the applicant's answer. No record puts the County main into the City
     system. Two things still stand between this and a [verified] negative: the route of the
     Bluelick main past structure 47, and any Cole St. basin boundary in the corpus. Both are
-    [open]. The negative covers the DRAWN pathway only. The separately-modelled 2.5 MGD FM-2 to
-    the City (network.yaml) rests on a Periplus feature its own source marks "planned", and no
-    primary record draws it. That is recorded, not resolved. This lead's own subject, the
+    [open]. The negative covers the DRAWN pathway only. The 2.5 MGD FM-2 to the City that the
+    model used to route as confirmed rested on a Periplus feature its own source marks "planned";
+    the County's CMAR RFQ procures that pipe, but no approved plan draws it and nothing authorizes
+    discharge through it. The #2090 follow-up re-graded it PLANNED and took it out of the balance
+    (theory fm2-city-forcemain keeps the what-if). This lead's own subject, the
     25-year vs 5-year design-storm discrepancy, is unaffected. See
     data/extracted/lima/cole-st-drainage-tie-in.md.

@@ -382,7 +382,7 @@ def test_cooling_basis_does_not_leak_lima_fm2_for_other_site(
     assert "CMAR" not in (fw_high.citation or "")
     assert "FM2" not in (fw_high.citation or "") and "FM-2" not in (fw_high.citation or "")
     assert "no disclosed blowdown" in (fw_high.citation or "")
-    # Lima still traces its cross-check to the disclosed FM-2 discharge (per its facility).
+    # Lima still traces its cross-check to the County CMAR RFQ's pump-station capacity.
     lima = derive_cooling_basis(settings=lima_settings)
     assert "CMAR" in (lima.consumptive_high.citation or "")
     assert lima.it_load.value == pytest.approx(275.0)

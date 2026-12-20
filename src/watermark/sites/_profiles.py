@@ -209,7 +209,9 @@ _LIMA = SiteProfile(
             "Ohio EPA fact sheet 2PH00006: peak hydraulic capacity 3.6 MGD",
         ),
     ],
-    campus_dry_weather_mgd=2.5,  # documented FM-2 industrial discharge (fallback dry base)
+    # BOSC pump-station firm capacity (County CMAR RFQ, Res #137-26) — a procured ceiling on the
+    # campus's total wastewater, not an FM-2 flow (FM-2 is `planned`, #2090 follow-up)
+    campus_dry_weather_mgd=2.5,
     # grid / facility (the disclosed Lima campus; serving-utility provenance = the corpus)
     facilities=(
         SiteFacility(
@@ -254,10 +256,12 @@ _LIMA = SiteProfile(
                 "size CBI-redacted in the final permit under an Ohio EPA trade-secret grant "
                 "(OAC 3745-49-03, 2025-10-08; data/extracted/permits/3859883.epa.yaml)."
             ),
-            blowdown_mgd=2.5,  # documented FM-2 industrial discharge, as a blowdown upper bound
+            blowdown_mgd=2.5,  # BOSC pump-station firm capacity, as a blowdown upper bound
+            blowdown_is_ceiling=True,  # a capacity ceiling, not a disclosed discharge
             blowdown_citation=(
-                "bosc-fm2 2.5 MGD industrial discharge (CMAR RFQ §A.6), taken as cooling "
-                "blowdown upper bound"
+                "BOSC pump station 2.5 MGD firm capacity at full build-out (County CMAR RFQ "
+                "§A.6, Res #137-26) — a procured ceiling on the campus's total wastewater, "
+                "taken as cooling blowdown upper bound"
             ),
             # Cooling archetype (#1054): makes the platform's historical implicit assumption
             # EXPLICIT — [inference] the air permit lists 36 cooling towers (consistent with an

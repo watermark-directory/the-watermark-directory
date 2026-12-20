@@ -40,8 +40,9 @@ const effluentMultiple = dc.naturalCfs > 0 ? Math.round(effluentCfs / dc.natural
   <Fragment slot="lead">
       <p class="section-lead">
         At the drought flow Ohio writes discharge permits at, the Ottawa leaving Lima is
-        <strong>{dc.effluentPct}% treated effluent</strong> — {effluentCfs} cfs of WWTP +
-        campus discharge against {dc.naturalCfs} cfs of natural low flow. Drag the river
+        <strong>{dc.effluentPct}% treated effluent</strong> — {effluentCfs} cfs of {dc.campusFm2Cfs > 0
+          ? "WWTP + campus discharge"
+          : "WWTP discharge (no campus discharge counted: none is on record)"} against {dc.naturalCfs} cfs of natural low flow. Drag the river
         lower and the dilution collapses to nothing at the <strong>1Q10 = 0</strong> dry
         floor. The campus joins this reach twice; three large RSEI dischargers already sit
         on it. The screen below is <em>modeled</em>, not measured — it shows who and how
@@ -58,7 +59,14 @@ const effluentMultiple = dc.naturalCfs > 0 ? Math.round(effluentCfs / dc.natural
       marker={dc.naturalCfs}
       rows={[
         { label: "Natural low flow · 7Q10", value: dc.naturalCfs, evidence: "verified", evidenceNote: "NPDES fact sheets" },
-        { label: "Treated effluent · WWTP + campus", value: effluentCfs, evidence: "verified", evidenceNote: "NPDES fact sheets" },
+        {
+          label: dc.campusFm2Cfs > 0 ? "Treated effluent · WWTP + campus" : "Treated effluent · WWTP (campus excluded)",
+          value: effluentCfs,
+          evidence: "verified",
+          evidenceNote: dc.campusFm2Cfs > 0
+            ? "NPDES fact sheets"
+            : "NPDES fact sheets; no documented campus discharge, so none is counted",
+        },
       ]}
       note={`The red mark is the river's entire natural low flow. Treated effluent runs about ${effluentMultiple}× larger — ${dc.effluentPct}% of the design-low-flow Ottawa is effluent.`}
     />
@@ -69,8 +77,9 @@ const effluentMultiple = dc.naturalCfs > 0 ? Math.round(effluentCfs / dc.natural
       <article class="prose">
         <h2>The discharge story (the river is already effluent)</h2>
         <p>
-          {effluentCfs} cfs treated effluent (county WWTPs {dc.wwtpCfs} + campus FM-2
-          {dc.campusFm2Cfs}) vs {dc.naturalCfs} cfs natural low flow → <strong>{dc.effluentPct}%</strong>
+          {effluentCfs} cfs treated effluent (county WWTPs {dc.wwtpCfs}{dc.campusFm2Cfs > 0
+            ? ` + campus ${dc.campusFm2Cfs}`
+            : "; no campus discharge counted"}) vs {dc.naturalCfs} cfs natural low flow → <strong>{dc.effluentPct}%</strong>
           effluent at the annual 7Q10; the share climbs to 100% as the river dries to the
           1Q10. Enable JavaScript to drag the season and stack the RSEI screen.
         </p>

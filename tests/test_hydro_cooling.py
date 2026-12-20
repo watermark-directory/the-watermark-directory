@@ -146,8 +146,9 @@ def test_lima_committed_buildout_figures_are_regression_locked(hydro_settings: S
     assert committed.receiving_summer_30q10 is not None
     assert committed.receiving_summer_30q10.value == pytest.approx(1.6)
     assert committed.receiving_1q10 is not None and committed.receiving_1q10.value == 0.0
-    assert committed.campus_routed_discharge is not None
-    assert committed.campus_routed_discharge.value == pytest.approx(3.87, abs=0.01)
+    # No confirmed route carries a documented campus flow: FM-2 is PLANNED (#2090 follow-up), so
+    # the feed field is null rather than the 3.87 cfs it carried while FM-2 was "confirmed".
+    assert committed.campus_routed_discharge is None
 
 
 # ---------------------------------------------------------------------------------------
@@ -412,7 +413,8 @@ def test_ws16_blowdown_upper_bound_capped_at_wue_ceiling(hydro_settings: Setting
     cite = b.consumptive_high.citation or ""
     assert "capped" in cite and "2.2 L/kWh" in cite
     assert "10 MGD" in cite and "5.3 L/kWh" in cite
-    assert "not all cooling" in cite
+    assert "cooling alone cannot reach" in cite
+    assert "bundles" not in cite  # a ceiling establishes no discharge composition
 
 
 def test_ws16_no_cap_when_blowdown_implies_a_reachable_wue() -> None:

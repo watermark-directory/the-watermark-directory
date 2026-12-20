@@ -9,9 +9,10 @@ its own consumptive/withdrawal math. The historical two-method evaporative brack
   generators at 2,750 ekW = ~313 MW backup; at hyperscale N+1 ratios that implies a
   ~250-300 MW IT load. Evaporative consumptive water = IT energy x a water-use
   effectiveness (WUE). This is the central estimate.
-* **Bottom-up (blowdown x cycles).** The documented 2.5 MGD FM-2 industrial
-  discharge (CMAR RFQ §A.6), if taken as cooling-tower blowdown at typical cycles of
-  concentration, implies the evaporation upper bound (makeup = blowdown x CoC).
+* **Bottom-up (blowdown x cycles).** The BOSC pump station's documented 2.5 MGD firm
+  capacity (County CMAR RFQ §A.6) — a ceiling on the campus's total wastewater — if taken
+  as cooling-tower blowdown at typical cycles of concentration, implies the evaporation
+  upper bound (makeup = blowdown x CoC).
 
 — is now the ``evaporative_tower`` archetype (Lima's, made explicit), regression-locked
 so the reference build's committed figures do not move.

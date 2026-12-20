@@ -331,7 +331,7 @@ def water_budget_findings(budget: WaterBudget, supply: WaterSupplySystem) -> lis
             ok=True,
             detail=(
                 f"{budget.campus_consumptive.value:g} MGD evaporated is a permanent loss to the "
-                "basin — its returns (FM-2/FM-1) go downstream to the Ottawa via the WWTPs, not "
+                "basin — its returns (FM-1; FM-2 is only planned) go downstream to the Ottawa via the WWTPs, not "
                 "back to the upground reservoirs, so the full makeup draws down storage."
             ),
         ),

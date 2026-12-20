@@ -91,7 +91,10 @@ _EXPECTED = {
         "watch",
         "coercion",
         {
-            "wwtp": "Allen County Sanitary District (FM-1: American Bath / American II; FM-2: City of Lima)"
+            "wwtp": (
+                "Allen County Sanitary District (FM-1: American Bath / American II; "
+                "FM-2 to the City of Lima: planned, not authorized)"
+            )
         },
     ),
     ("surveillance", "fort-wayne"): (

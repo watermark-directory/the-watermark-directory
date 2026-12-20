@@ -7,10 +7,13 @@ flows are modeled (see the YAML header):
   assimilative-screen denominator). This replaces the dict that used to be
   hardcoded in :mod:`watermark.hydrology.balance`.
 * ``bosc_routing`` — where the BOSC campus sends its own wastewater, by forcemain.
-  Every route carries a ``status`` of ``confirmed`` (document/plan-cited) or
-  ``theorized`` (an unconfirmed lead). **Only confirmed routes feed the balance**;
-  the theorized "FM-3 to Shawnee II" lead is surfaced as a caveat and held out, so
-  "Shawnee II has no known routing" is structural rather than assumed.
+  Every route carries a ``status``: ``confirmed`` (drawn or authorized on a primary
+  record), ``planned`` (a primary record procures or designs the pipe, but nothing draws
+  it on an approved plan, authorizes discharge through it, or states the flow it carries)
+  or ``theorized`` (no primary record — a lead). **Only confirmed routes feed the
+  balance**; planned and theorized routes are surfaced as caveats and held out. Lima's
+  FM-2 to the City sewer is ``planned`` (procured by the County's CMAR RFQ, never
+  authorized — #2090 follow-up); the "FM-3 to Shawnee II" lead is ``theorized``.
 """
 
 from __future__ import annotations
@@ -24,7 +27,7 @@ from watermark.config import Settings, get_settings
 from watermark.sites import is_reference_site
 from watermark.yamlio import safe_load
 
-RouteStatus = Literal["confirmed", "theorized"]
+RouteStatus = Literal["confirmed", "planned", "theorized"]
 Confidence = Literal["high", "medium", "low"]
 
 
@@ -86,16 +89,27 @@ class RoutingTable(BaseModel):
             return None, None
         return route.design_flow_mgd, route.citation
 
+    def route(self, via: str) -> BoscRoute | None:
+        """The campus route for one forcemain id, or ``None`` if it is not in the table."""
+        return next((r for r in self.bosc_routing if r.via == via), None)
+
     def forcemain_design_flow(self, via: str) -> tuple[float | None, str | None]:
-        """The industrial discharge (MGD) documented for a campus forcemain and its citation,
-        or ``(None, None)`` if none is curated."""
-        for route in self.bosc_routing:
-            if route.via == via and route.design_flow_mgd is not None:
-                return route.design_flow_mgd, route.citation
-        return None, None
+        """The industrial discharge (MGD) documented for a *confirmed* campus forcemain and its
+        citation, or ``(None, None)``.
+
+        A planned or theorized route never yields a flow, even if one were curated on it: a
+        magnitude on a route the record does not establish would let the balance count water
+        through a pipe nothing authorizes (the FM-2 re-grade, #2090 follow-up)."""
+        route = self.route(via)
+        if route is None or route.status != "confirmed" or route.design_flow_mgd is None:
+            return None, None
+        return route.design_flow_mgd, route.citation
 
     def confirmed_bosc_routes(self) -> list[BoscRoute]:
         return [r for r in self.bosc_routing if r.status == "confirmed"]
+
+    def planned_bosc_routes(self) -> list[BoscRoute]:
+        return [r for r in self.bosc_routing if r.status == "planned"]
 
     def theorized_bosc_routes(self) -> list[BoscRoute]:
         return [r for r in self.bosc_routing if r.status == "theorized"]
@@ -103,9 +117,9 @@ class RoutingTable(BaseModel):
     def campus_receivers(self) -> dict[str, str]:
         """Map each *confirmed* campus-receiver node id to the forcemain that reaches it.
 
-        e.g. ``{"watch-lima-fm2-terminus": "bosc-fm2",
-        "watch-american-bath-wwtp": "bosc-fm1", "watch-american-ii-wwtp": "bosc-fm1"}``.
-        Plants absent from this map (Shawnee II — FM-3 theorized) receive no campus flow.
+        e.g. ``{"watch-american-bath-wwtp": "bosc-fm1", "watch-american-ii-wwtp": "bosc-fm1"}``.
+        Receivers reached only by a planned or theorized route (Lima's FM-2 terminus, Shawnee
+        II's FM-3) are absent: the record does not establish that they receive campus flow.
         """
         out: dict[str, str] = {}
         for route in self.confirmed_bosc_routes():
