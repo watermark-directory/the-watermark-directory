@@ -2,9 +2,9 @@
   "site": "lima",
   "bundle_version": "1.0.0",
   "contract_version": "2.13.0",
-  "generated_at": "2026-12-20T17:26:58+00:00",
+  "generated_at": "2026-12-20T17:35:39+00:00",
   "feed_count": 57,
-  "row_total": 5107,
+  "row_total": 5113,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -453,7 +453,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 528
+      "count": 531
     },
     {
       "name": "corpus-nodes",
@@ -461,7 +461,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 528
+      "count": 531
     },
     {
       "name": "ask-embeddings",
