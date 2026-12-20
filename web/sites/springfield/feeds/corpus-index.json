@@ -19,7 +19,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "artifact/mad-river",
@@ -52,7 +52,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "artifact/site-springfield",
@@ -954,7 +954,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "record/springfield-bosc-site-footprint",
@@ -976,7 +976,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-11-02"
+    "updated": "2026-12-20"
   },
   {
     "id": "relation/city-of-springfield-operates-npdes-1pe00007",
@@ -998,7 +998,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 15,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "relation/npdes-1pe00007-discharges-to-mad-river",
