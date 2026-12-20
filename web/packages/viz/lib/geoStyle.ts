@@ -119,6 +119,55 @@ export interface MapViewState {
  */
 export const CORRIDOR_MAX_ZOOM = 12.5;
 
+/**
+ * The view a site map opens at when it has no ground of its own — no registry viewport, no
+ * feature, no imagery footprint: the continental US, so an unplaceable site opens on no other
+ * site's ground. (The old defaults were Lima's, hard-coded, for everyone.) Shared by every site
+ * map so there is one answer to "where is nowhere in particular".
+ */
+export const UNPLACED_VIEW_STATE: MapViewState = {
+  longitude: -98.6,
+  latitude: 39.8,
+  zoom: 3.5,
+  pitch: 0,
+  bearing: 0,
+};
+
+/** The imagery slider's opening zoom: a close-up of the campus, tighter than the corridor's. */
+export const IMAGERY_ZOOM = 13.2;
+
+/**
+ * Where a site's dated-imagery views centre: the imagery AOI's own bbox when the feed carries one,
+ * else the site's registry viewport (`map_lat`/`map_lon`, the town). Never another site's
+ * coordinates — `null` when the site has neither, and the caller draws nothing site-located
+ * (the page omits its static tile strip; the island opens on {@link UNPLACED_VIEW_STATE}).
+ *
+ * The page's no-JS tile strip and the island both read this, so the two views of one site can
+ * never centre on two different places.
+ */
+export function imageryCenter(
+  bbox: readonly number[] | undefined,
+  view: { lat: number; lon: number } | null,
+): [number, number] | null {
+  if (bbox?.length === 4) return [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2];
+  return view ? [view.lon, view.lat] : null;
+}
+
+/**
+ * The imagery slider's opening viewport, from {@link imageryCenter}: {@link IMAGERY_ZOOM} over an
+ * AOI, or `min(map_zoom, IMAGERY_ZOOM)` over a registry point (a town-wide registry zoom stays
+ * town-wide). `null` when there is nowhere of this site's to open on.
+ */
+export function imageryViewState(
+  bbox: readonly number[] | undefined,
+  view: { lat: number; lon: number; zoom: number } | null,
+): MapViewState | null {
+  const center = imageryCenter(bbox, view);
+  if (!center) return null;
+  const zoom = bbox?.length === 4 || !view ? IMAGERY_ZOOM : Math.min(view.zoom, IMAGERY_ZOOM);
+  return { longitude: center[0], latitude: center[1], zoom, pitch: 0, bearing: 0 };
+}
+
 /** `[minLon, minLat, maxLon, maxLat]` over every coordinate of the features, or null if none. */
 export function featureBounds(features: GeoFeature[]): [number, number, number, number] | null {
   let b: [number, number, number, number] | null = null;
