@@ -4061,9 +4061,10 @@ _SANDUSKY = SiteProfile(
     # receiving facility and its NPDES permit "2PF00001*QD", at a design flow of 0.0079 MGD for the
     # NEO01 building. That plant discharges to Sandusky Bay (2PF00001*SD, committed). The 3.8 MGD
     # carried here before had no source; the permit's own basis is 15.7 MGD average design flow.
-    # Water SUPPLY (Erie County) and any process/cooling draw stay [open]; no instrument discharges
-    # them. The key is not a watch-item id: Sandusky commits no watch-items.geojson yet, so this is
-    # the fallback receiving water only. No 7Q10 screening: the bay is an embayment, not a reach.
+    # Water SUPPLY (Erie County) and any process/cooling draw stay [open]; the 2026-12-20 portal
+    # search found no permit discharging them. The key is not a watch-item id: Sandusky commits
+    # no watch-items.geojson yet, so this is the fallback receiving water only. No 7Q10
+    # screening: the bay is an embayment, not a reach.
     plant_receiving={
         "sandusky-wpc": (
             "Sandusky Bay (Lake Erie), outfall 2PF00001001",
