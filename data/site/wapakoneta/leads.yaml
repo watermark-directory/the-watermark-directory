@@ -18,9 +18,12 @@ leads:
     (spelling from machine captions) and Ruslan Zinurov, and Duos Technologies Group as "the
     project's capital partner and operator." The requester searched the Ohio SOS by hand on
     2026-12-20 and found no entity registered under Duos Technologies, Duos Edge AI, Colocation
-    Technology Services or CTS Infrastructure, so the Ohio record does not exist yet. The next
-    instrument is CTS's home-state filing (South Carolina is the only state its site names).
-  source: City of Wapakoneta Facebook statement (undated); Wapakoneta Daily News 2026-10-08; colotech.co capture 2026-10-18; Project Apollo webinars 1–3 (YouTube captions, captured 2026-12-19); requester's Ohio SOS search 2026-12-20 · data/extracted/wapakoneta/data-centers.md §Update 2026-12-20 (public checks)
+    Technology Services or CTS Infrastructure, so the Ohio record does not exist yet. A search of
+    South Carolina's register (the only state CTS's site names), also by hand on 2026-12-20, found
+    nothing for Colocation Technology, CTS Infrastructure or CTS SC Holdings. The next instrument
+    is CTS's state of formation: California, if the 11-16 minutes' "909 Corporate Drive, CA" means
+    it, or Delaware.
+  source: City of Wapakoneta Facebook statement (undated); Wapakoneta Daily News 2026-10-08; colotech.co capture 2026-10-18; Project Apollo webinars 1–3 (YouTube captions, captured 2026-12-19); requester's Ohio and South Carolina SOS searches 2026-12-20; Wapakoneta Council minutes 2026-11-16 · data/extracted/wapakoneta/data-centers.md §Update 2026-12-20 (public checks)
   issue: 2184
 - id: CTS-200MW-CEILING
   kind: signal
