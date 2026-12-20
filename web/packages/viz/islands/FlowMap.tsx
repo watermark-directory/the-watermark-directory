@@ -7,7 +7,7 @@
  * The particles ride the `reach-network` geometry; density + speed encode each reach's routed
  * storm-peak magnitude (`routed-hydrograph`), and reaches whose receiving water fails its
  * low-flow assimilative screen (`hydrology-scenarios`) draw oxblood and thin — the join is the
- * server-computed `/feeds/flow.json` (`buildFlowReaches`). Motion is restrained per the design
+ * server-computed per-site `/network/<id>/feeds/flow.json` (`buildFlowReaches`). Motion is restrained per the design
  * doctrine; the storm-peak magnitude is a modeled screening read, so the page carries the
  * `[inference]` provenance banner and this island only draws the flow.
  */

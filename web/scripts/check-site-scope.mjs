@@ -117,16 +117,82 @@ for (const site of readdirSync(NETWORK)) {
 const isEmptyState = (region) => region.includes('class="stub-note"');
 
 /**
- * The per-site MCP assets — `/network/<id>/ask-index.json` and `/network/<id>/feeds/<feed>.json`.
+ * The site whose record the network-root `/feeds/**` routes serve: Lima, under its URL id.
  *
- * They carry no `<article>`, so the region comparison above never sees them, and they are the
- * exact surface where this bug class surfaced for agents: the MCP readers used to fetch only the
- * root assets, which are Lima's, so `get_timeline {site:"sidney"}` answered with Lima's events.
- * Two checks, both on what was emitted: every ask-index unit is stamped with its own site (the
- * index stamps `site` on every unit, so a Lima unit under Sidney's URL is self-identifying), and a
- * non-empty peer feed is never byte-identical to the root copy, which is Lima's.
+ * Root feeds are Lima's by construction — an endpoint's `GET` runs outside any `runWithSite` scope,
+ * so an unscoped read resolves Lima's bundle — which makes them correct for Lima's own pages and a
+ * leak from anyone else's. Named here because the script cannot import the TS registry; the guard
+ * below refuses to run if the directory is missing, so a renamed id cannot quietly exempt nobody.
+ */
+const REFERENCE_SITE_ID = "american-sugar-creek-allen-co";
+
+/**
+ * Root feeds a peer site's page may fetch because they carry NO site's data — the network-global
+ * ones. Empty today: every root feed a per-site page referenced in the build was Lima's record. An
+ * entry is a claim that the endpoint reads no per-site bundle; check its `GET` before adding one.
+ */
+const NETWORK_GLOBAL_FEEDS = new Set();
+
+/** Every JSON / GeoJSON file below `dir`, as a path relative to it, recursing into `geo/` etc. */
+function* feedFiles(dir, base = dir) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) yield* feedFiles(p, base);
+    else if (/\.(?:geo)?json$/.test(name)) yield relative(base, p);
+  }
+}
+
+/**
+ * A feed carrying nothing: `null`, `[]`, `{}`, or a FeatureCollection with no features (its `meta`
+ * may still hold a shared ladder, e.g. the Wayback releases, which is no site's record). Two sites
+ * with nothing to show legitimately emit the same bytes — the feed-level `stub-note`.
+ */
+function isEmptyFeed(body) {
+  let v;
+  try {
+    v = JSON.parse(body);
+  } catch {
+    return false;
+  }
+  if (v === null) return true;
+  if (Array.isArray(v)) return v.length === 0;
+  if (typeof v === "object")
+    return Array.isArray(v.features) ? v.features.length === 0 : Object.keys(v).length === 0;
+  return false;
+}
+
+/**
+ * The per-site JSON assets — `/network/<id>/ask-index.json` and every `/network/<id>/feeds/**` file
+ * (the MCP feeds, `geo/corridor-map.geojson`, `geo/imagery.geojson`, `flow.json`, …).
+ *
+ * They carry no `<article>`, so the region comparison above never sees them, and they are where this
+ * bug class keeps surfacing: the MCP readers once fetched only the root assets, so
+ * `get_timeline {site:"sidney"}` answered with Lima's events; the corridor map and imagery slider
+ * (#2319) and the flow map fetched root feeds, so a peer's map drew Lima's features under its own
+ * heading. The page HTML was right every time, which is exactly why the HTML comparison missed them.
+ *
+ * Four checks, all on what was emitted:
+ *
+ * 1. Every ask-index unit is stamped with its own site (a Lima unit under Sidney's URL is
+ *    self-identifying).
+ * 2. No two sites emit a byte-identical, non-empty feed at the same path — the region rule, applied
+ *    to feeds. Pairwise, not just against the root: a leak need not come from Lima, and since #2319
+ *    the geo feeds have no root copy left to compare against.
+ * 3. No peer's feed is byte-identical to the root copy, which is Lima's.
+ * 4. No per-site PAGE references another scope's feed — another site's `/network/<x>/feeds/…`, or a
+ *    root `/feeds/…` from any site but Lima. This is the one that catches the fetch itself: before
+ *    #2319 there was no per-site corridor-map file to compare at all, only a peer page whose island
+ *    was handed the root URL.
  */
 const jsonLeaks = [];
+if (!existsSync(join(NETWORK, REFERENCE_SITE_ID))) {
+  console.error(
+    `check-site-scope: no ${join(NETWORK, REFERENCE_SITE_ID)} — Lima's URL id changed; update ` +
+      "REFERENCE_SITE_ID, or the root-feed exemption below exempts nobody and fails everyone.",
+  );
+  process.exit(1);
+}
+const feedHashes = new Map(); // feed path -> hash -> [site, …]
 for (const site of readdirSync(NETWORK)) {
   const siteDir = join(NETWORK, site);
   if (!statSync(siteDir).isDirectory()) continue;
@@ -140,21 +206,69 @@ for (const site of readdirSync(NETWORK)) {
   }
   const feedsDir = join(siteDir, "feeds");
   if (!existsSync(feedsDir)) continue;
-  for (const name of readdirSync(feedsDir)) {
-    const root = join(DIST, "feeds", name);
-    if (!existsSync(root)) continue;
-    const body = readFileSync(join(feedsDir, name), "utf-8");
-    if (body !== "[]" && body === readFileSync(root, "utf-8")) {
-      jsonLeaks.push(`/network/${site}/feeds/${name} — byte-identical to the root (Lima's) /feeds/${name}`);
+  for (const rel of feedFiles(feedsDir)) {
+    const body = readFileSync(join(feedsDir, rel), "utf-8");
+    if (isEmptyFeed(body)) continue;
+    const hash = createHash("md5").update(body).digest("hex");
+    if (!feedHashes.has(rel)) feedHashes.set(rel, new Map());
+    const bySite = feedHashes.get(rel);
+    if (!bySite.has(hash)) bySite.set(hash, []);
+    bySite.get(hash).push(site);
+    const root = join(DIST, "feeds", rel);
+    if (
+      site !== REFERENCE_SITE_ID &&
+      existsSync(root) &&
+      statSync(root).isFile() &&
+      body === readFileSync(root, "utf-8")
+    ) {
+      jsonLeaks.push(`/network/${site}/feeds/${rel} — byte-identical to the root (Lima's) /feeds/${rel}`);
     }
   }
 }
+for (const [rel, bySite] of feedHashes) {
+  for (const sites of bySite.values()) {
+    if (sites.length < 2) continue;
+    jsonLeaks.push(
+      `/network/<site>/feeds/${rel} — byte-identical, non-empty, across ${sites.sort().join(", ")}`,
+    );
+  }
+}
+
+// 4. What each per-site page FETCHES. The island props and `fetch` URLs are in the emitted HTML
+// (Astro serialises a `client:only` island's props into the page), so the URL is checkable here.
+const FEED_REF = /(?:\/network\/([a-z0-9-]+))?\/feeds\/([A-Za-z0-9_./-]+\.(?:geo)?json)/g;
+for (const site of readdirSync(NETWORK)) {
+  const siteDir = join(NETWORK, site);
+  if (!statSync(siteDir).isDirectory()) continue;
+  for (const file of pages(siteDir)) {
+    const html = readFileSync(file, "utf-8");
+    const route = relative(siteDir, file).replace(/(^|\/)index\.html$/, "") || "(root)";
+    const seen = new Set();
+    for (const [, owner, feed] of html.matchAll(FEED_REF)) {
+      const ref = owner ? `/network/${owner}/feeds/${feed}` : `/feeds/${feed}`;
+      if (seen.has(ref) || owner === site) continue;
+      seen.add(ref);
+      if (owner) {
+        jsonLeaks.push(`/network/${site}/${route} references ${ref} — another site's feed`);
+      } else if (site !== REFERENCE_SITE_ID && !NETWORK_GLOBAL_FEEDS.has(feed)) {
+        jsonLeaks.push(
+          `/network/${site}/${route} references ${ref} — the network-root copy, which is Lima's`,
+        );
+      }
+    }
+  }
+}
+
 if (jsonLeaks.length > 0) {
-  console.error(`check-site-scope: ${jsonLeaks.length} per-site MCP asset(s) carry another site's record:\n`);
+  console.error(
+    `check-site-scope: ${jsonLeaks.length} per-site JSON asset(s) or fetch(es) carry another site's record:\n`,
+  );
   for (const l of jsonLeaks.sort()) console.error(`  ${l}`);
   console.error(
     "\nPass the route's slug explicitly to every bundle read (`loadFeed(name, slug)`, " +
-      "`runWithSite(slug, …)`) — an unscoped read resolves Lima's bundle.",
+      "`runWithSite(slug, …)`) — an unscoped read resolves Lima's bundle. A page's island must fetch " +
+      'its own `siteHref(slug, "/feeds/…")`, served by a `/network/[site]/feeds/…` endpoint that reads ' +
+      "the slug from its props.",
   );
   process.exit(1);
 }
