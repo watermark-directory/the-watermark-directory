@@ -1,7 +1,7 @@
 {
   "site": "shalersville",
   "catalog_version": "7b1aeaa0ac7c28e80ced34e09d5ddc70c6bb2629f40831e9762763c155e1163a",
-  "contract_version": "2.11.0",
+  "contract_version": "2.12.0",
   "atoms": [
     {
       "handle": "concept:shalersville:7q10",

@@ -228,6 +228,17 @@ notes: >-
   would otherwise inherit the reference site's river, zone criterion and permittees as its own. A
   site-matched screen with no facility rows is dropped rather than shipped as a `count == 1` shell
   (the issue-1364 present-but-empty rule the sibling object feeds carry).
+  The `water-budget` object feed (issue 1363, contract 2.12.0) is the reservoir-drawdown budget —
+  the operating water constraint for a site supplied from off-stream storage, where the 7Q10
+  multiple in `hydrology-scenarios` is only the worst-case bound. It assembles the committed
+  `water-supply.yaml` and `refill-adequacy.yaml` (both part of the `hydrology` entry already
+  declared above) with the campus makeup derived from the cooling basis, so the export stays
+  offline, makes no NWIS call and adds no new committed reference upstream. It carries storage by
+  source river, the campus share of production, the zero-refill reserve before and after, the
+  annual refill burden, and the refill-adequacy screen over the gauge record. Reservoir capacities
+  are reference (the utility's published figures); every budget figure is an inference modelled on
+  them. Site-gated on the supply artifact's own `meta.site`, and skipped while the cooling method
+  is undisclosed and the makeup is only a bracket.
   The `enclave` object feed and the `geo/enclave` layer (issue 1664, epic 1659 ME-E, contract 1.42.0)
   publish a FEDERAL INSTALLATION's own land / water / wastewater / power / toxics — the dimensions the
   county-scoped instruments the rest of the bundle rests on structurally cannot see. Both lift committed

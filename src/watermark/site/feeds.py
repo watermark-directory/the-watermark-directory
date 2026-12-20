@@ -798,7 +798,19 @@ from watermark.sites import (
 #   `pages_read: []`) and every other category keep null locators: none is invented. Additive
 #   for feed READERS; a pre-2.11 timeline.schema.json rejects the new key — MINOR, schema
 #   refresh required.
-CONTRACT_VERSION = "2.11.0"
+# 2.12.0: adds the `water-budget` object feed (#1363) — the reservoir-drawdown budget
+#   (`watermark.hydrology.models.SupplyBudgetProfile`). The volume axis has so far reached the
+#   site only as `hydrology-scenarios`' "N x the Ottawa 7Q10" figure, which is the worst-case
+#   bound: the supply is off-stream upground storage, so the governing frame is the draw on
+#   that storage. The feed carries the supply system (`[reference]` — reservoirs, capacities,
+#   source rivers, plant capacity), the storage split by source river, the `WaterBudget`
+#   (`[inference]` — campus makeup and its share of gross demand, consumptive vs returned,
+#   drought-reserve days baseline -> buildout, the annual refill burden) and, when its storage
+#   total agrees with the supply system's, the sequent-peak `RefillAdequacy`. Gated on the
+#   supply file's own `meta.site`, and withheld for a site whose cooling basis is bracketed —
+#   so a peer never inherits another city's reservoirs. MINOR — one additive feed, fully
+#   back-compatible (a pre-2.12 bundle simply has no budget to render).
+CONTRACT_VERSION = "2.12.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

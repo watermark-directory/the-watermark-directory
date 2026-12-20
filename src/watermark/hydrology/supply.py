@@ -32,7 +32,10 @@ from watermark.hydrology.model import (
     HydroFinding,
     ProvenancedValue,
     PumpStation,
+    RefillAdequacy,
     Reservoir,
+    RiverStorage,
+    SupplyBudgetProfile,
     WaterBudget,
     WaterSupplySystem,
 )
@@ -58,6 +61,7 @@ def load_supply(*, settings: Settings | None = None) -> WaterSupplySystem | None
     meta = data.get("meta") or {}
     treatment = data.get("treatment") or {}
     return WaterSupplySystem(
+        site=meta.get("site"),
         reservoirs=[Reservoir.model_validate(r) for r in (data.get("reservoirs") or [])],
         pump_stations=[PumpStation.model_validate(p) for p in (data.get("pump_stations") or [])],
         plant_capacity=ProvenancedValue.model_validate(treatment["plant_capacity"]),
@@ -143,6 +147,7 @@ def campus_budget_from_cooling(
     *,
     basis: CoolingBasis | None = None,
     scenario_name: str = "buildout",
+    settings: Settings | None = None,
 ) -> WaterBudget:
     """Build the water budget from the sourced cooling basis (the default campus draw).
 
@@ -152,7 +157,10 @@ def campus_budget_from_cooling(
     physical WUE ceiling when the disclosed discharge implies an unreachable cooling WUE
     (WS-16, #1616), so it no longer overstates cooling consumptive by ~3x.
     """
-    basis = basis or derive_cooling_basis()
+    # ``settings`` carries the SITE whose cooling basis is derived: an export is routinely handed
+    # a site other than the process-global one, and the default would price this system's
+    # storage against whichever campus the process happened to start on.
+    basis = basis or derive_cooling_basis(settings)
     # Honesty guard (CLAUDE.md): a bracketed (undisclosed-method) basis has no single
     # makeup/consumptive headline, so a scalar water budget cannot be derived from it —
     # refuse rather than silently publishing the evaporative envelope.
@@ -183,6 +191,62 @@ def campus_budget_from_cooling(
         f"is ~{high_pv.value:g} MGD consumptive (~{ratio:.1f}x higher). {high_pv.citation}"
     )
     return budget
+
+
+# The two storage totals are computed independently (this module sums the supply file; the
+# refill artifact snapshots the total it ran against), so they agree to rounding or the refill
+# analysis was run against a different system.
+_STORAGE_AGREEMENT_MG = 1.0
+
+
+def build_supply_budget_profile(
+    supply: WaterSupplySystem,
+    budget: WaterBudget,
+    *,
+    site: str,
+    refill: RefillAdequacy | None = None,
+) -> SupplyBudgetProfile:
+    """Assemble the published drawdown budget (#1363) from its three already-modeled parts.
+
+    Nothing is computed here that the parts do not already state — the per-river split is
+    :meth:`WaterSupplySystem.storage_by_river` with the reservoirs and pump stations that
+    produce it attached, so a reader can see which reservoirs a river's figure sums.
+
+    ``refill`` is dropped (not adjusted) when its storage capacity disagrees with the supply
+    system's: a drought requirement expressed as a share of some other storage total would
+    read as this system's headroom and is not.
+    """
+    total = supply.total_storage_mg
+    stations = {p.river: p for p in supply.pump_stations}
+    rivers: list[RiverStorage] = []
+    for river, capacity in supply.storage_by_river().items():
+        station = stations.get(river)
+        rivers.append(
+            RiverStorage(
+                river=river,
+                capacity_mg=capacity,
+                share_pct=round(100.0 * capacity / total, 1) if total > 0 else 0.0,
+                reservoirs=[r.id for r in supply.reservoirs if r.source_river == river],
+                pump_stations=station.count if station else None,
+                gage=station.gage if station else None,
+            )
+        )
+    rivers.sort(key=lambda r: (-r.capacity_mg, r.river))
+    if refill is not None and abs(refill.storage_capacity_mg - total) > _STORAGE_AGREEMENT_MG:
+        log.warning(
+            "hydro.supply_budget.refill_storage_mismatch",
+            supply_mg=total,
+            refill_mg=refill.storage_capacity_mg,
+        )
+        refill = None
+    return SupplyBudgetProfile(
+        site=site,
+        supply=supply,
+        total_storage_mg=total,
+        storage_by_river=rivers,
+        budget=budget,
+        refill=refill,
+    )
 
 
 def water_budget_findings(budget: WaterBudget, supply: WaterSupplySystem) -> list[HydroFinding]:

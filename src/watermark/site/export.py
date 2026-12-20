@@ -83,6 +83,7 @@ from watermark.network import build_basin_network
 from watermark.people import load_people
 from watermark.pipeline.corpus import Corpus, load_corpus
 from watermark.pipeline.entities import build_entity_graph
+from watermark.pipeline.hydrology import load_supply_budget
 from watermark.pipeline.timeline import build_timeline
 from watermark.poi import load_pois
 from watermark.rsei import load_inventory as load_rsei_inventory
@@ -1023,6 +1024,12 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
         # modelled campus heat load AND the corridor's own permitted dischargers, each read against
         # the reach's Ohio numeric temperature criterion at the cited design low flows.
         ("thermal", None, lambda: _thermal_screen(settings)),
+        # The reservoir-drawdown budget (#1363) — the campus draw read against the supply system's
+        # off-stream storage: storage by source river, makeup + its share of gross demand,
+        # drought-reserve days baseline -> buildout, the annual refill burden. This is the frame
+        # the volume axis is actually governed by (the 7Q10 multiple in `hydrology-scenarios` is
+        # the worst-case bound). Gated on the supply file's own `meta.site`; skipped for a peer.
+        ("water-budget", None, lambda: load_supply_budget(settings=settings)),
         # The claim-vs-record cooling-cycling reconciliation (#1805, epic #1803 P2) — the site's
         # OWN candidate row(s) of the committed cross-site account (epic #1676: A3 harness + A4
         # corroborators + B1-B3 provenance slots), with the harness's discipline riding as
