@@ -1236,3 +1236,112 @@ describe("handleSearchCorpus with no site — the whole network", () => {
     ).rejects.toMatchObject({ message: expect.stringContaining('"sidney"') });
   });
 });
+
+describe("handleSearchCorpus with no site — identical units across sites", () => {
+  // Every site's index carries its own copy of the network glossary. With no site, the same
+  // definition came back once per site at one score and took 8 of the top 10 places on a broad
+  // live query. A byte-identical unit is one network unit.
+  const COUNTY: Record<string, string> = {
+    lima: "Allen County, OH",
+    sidney: "Shelby County, OH",
+    findlay: "Hancock County, OH",
+  };
+  const glossary = (site: string, county: string): AskUnit => ({
+    id: "concepts:wwtp",
+    feed: "concepts",
+    title: "Wastewater treatment plant",
+    url: "/wiki/concepts/wwtp/",
+    text: "wastewater treatment plant glossary definition",
+    source_kind: "derived",
+    site,
+    county,
+  });
+  const permit = (site: string): AskUnit => ({
+    id: `records:oepa/${site}/wwtp.npdes.yaml`,
+    feed: "records",
+    title: `${site} WWTP NPDES permit`,
+    url: `/network/${site}/site/records/permits-npdes/`,
+    text: "wastewater treatment plant NPDES permit",
+    source_kind: "document",
+    verified: true,
+    site,
+    county: COUNTY[site],
+  });
+  const SITES = ["lima", "sidney", "findlay"];
+  const routes: FetchRoute[] = [
+    sitesRoute(SITES),
+    ...SITES.map(
+      (site): FetchRoute => ({
+        test: (url) =>
+          url.pathname === (site === "lima" ? "/ask-index.json" : `/network/${site}/ask-index.json`),
+        respond: () => jsonResponse(200, [glossary(site, COUNTY[site]), permit(site)]),
+      }),
+    ),
+  ];
+
+  async function search(args: Record<string, unknown>): Promise<Envelope> {
+    vi.stubGlobal("fetch", routingFetch(routes));
+    const content = await handleSearchCorpus(args, REQ);
+    return JSON.parse(content[0].text) as Envelope;
+  }
+
+  it("returns a shared glossary unit once, attributed to no single site", async () => {
+    const { results } = await search({ query: "wastewater treatment plant", max_results: 20 });
+    const glossaryHits = results.filter((r) => r.id === "concepts:wwtp");
+    expect(glossaryHits).toHaveLength(1);
+    expect(glossaryHits[0].site).toBeNull();
+    // Each site's own permit is untouched: its url carries its site root.
+    expect(
+      results
+        .filter((r) => r.collection === "records")
+        .map((r) => r.site)
+        .sort(),
+    ).toEqual(["findlay", "lima", "sidney"]);
+  });
+
+  it("folds on ids_only too", async () => {
+    const { results } = await search({ query: "wastewater", response_mode: "ids_only", max_results: 20 });
+    expect(results.filter((r) => r.id === "concepts:wwtp")).toEqual([
+      expect.objectContaining({ id: "concepts:wwtp", site: null }),
+    ]);
+  });
+
+  it("keeps every site's copy under deduplicate:none", async () => {
+    const { results } = await search({ query: "wastewater", deduplicate: "none", max_results: 20 });
+    expect(
+      results
+        .filter((r) => r.id === "concepts:wwtp")
+        .map((r) => r.site)
+        .sort(),
+    ).toEqual(["findlay", "lima", "sidney"]);
+  });
+
+  it("applies a per-site facet before folding, so the county's own copy still matches", async () => {
+    const { results } = await search({ query: "wastewater", filters: { county: "Shelby" }, max_results: 20 });
+    expect(results.map((r) => `${r.site} ${r.id}`).sort()).toEqual([
+      "sidney concepts:wwtp",
+      "sidney records:oepa/sidney/wwtp.npdes.yaml",
+    ]);
+  });
+
+  it("does not fold same-id units whose content differs", async () => {
+    const differing: FetchRoute[] = [
+      sitesRoute(["lima", "sidney"]),
+      {
+        test: (url) => url.pathname === "/ask-index.json",
+        respond: () => jsonResponse(200, [glossary("lima", COUNTY.lima)]),
+      },
+      {
+        test: (url) => url.pathname === "/network/sidney/ask-index.json",
+        respond: () =>
+          jsonResponse(200, [
+            { ...glossary("sidney", COUNTY.sidney), text: "wastewater plant — Sidney's own gloss" },
+          ]),
+      },
+    ];
+    vi.stubGlobal("fetch", routingFetch(differing));
+    const content = await handleSearchCorpus({ query: "wastewater", max_results: 20 }, REQ);
+    const { results } = JSON.parse(content[0].text) as Envelope;
+    expect(results.map((r) => r.site).sort()).toEqual(["lima", "sidney"]);
+  });
+});

@@ -415,6 +415,40 @@ async function loadCorpus(requestUrl: string, site: string | null, env: HybridRe
   return { units, embeddings, originals: null };
 }
 
+/**
+ * Fold units that several sites publish byte-for-byte into one, for a network-wide search.
+ *
+ * Every site's index carries its own copy of the shared glossary, so before this a broad query
+ * with no `site` returned the same `concepts:wwtp` definition once per site, with the same
+ * score, and those copies took 8 of the top 10 places. A unit is shared when its id, feed, title,
+ * text, url and source all match. Site-scoped units never match, because their url carries the
+ * site root. The first copy is kept, so ranking still sees one vector for it. It is reported with
+ * no `site`: it belongs to the network, and naming whichever site happened to be listed first
+ * would attribute a shared definition to one site's record.
+ *
+ * Returns the surviving units and the keys of the survivors that stood for more than one site.
+ */
+function collapseSharedUnits(
+  units: AskUnit[],
+  originals: Map<string, AskUnit>,
+): { units: AskUnit[]; shared: Set<string> } {
+  const firstBySig = new Map<string, string>();
+  const shared = new Set<string>();
+  const kept: AskUnit[] = [];
+  for (const u of units) {
+    const o = originals.get(u.id) ?? u;
+    const sig = JSON.stringify([o.id, o.feed, o.title, o.text, o.url, o.source ?? null]);
+    const first = firstBySig.get(sig);
+    if (first === undefined) {
+      firstBySig.set(sig, u.id);
+      kept.push(u);
+    } else {
+      shared.add(first);
+    }
+  }
+  return { units: kept, shared };
+}
+
 const EMPTY: Governed<SearchHit> = { results: [], token_estimate: 0, truncated: false, next_cursor: null };
 
 export async function handleSearchCorpus(
@@ -452,7 +486,15 @@ export async function handleSearchCorpus(
   // however it was asked for. A named site loads its own index (and the vectors beside it); no
   // site searches every published site's index as one pool.
   const corpus = await loadCorpus(requestUrl, filters.site ?? null, env);
-  const units = applyCorpusFilters(corpus.units, filters);
+  const deduplicate = parseDeduplicate(p.deduplicate);
+  // Facets are applied before the cross-site fold, so a facet a copy carries per site (its
+  // county) still selects it; `deduplicate:"none"` keeps every site's copy, as it keeps every
+  // version.
+  const filtered = applyCorpusFilters(corpus.units, filters);
+  const { units, shared } =
+    corpus.originals && deduplicate !== "none"
+      ? collapseSharedUnits(filtered, corpus.originals)
+      : { units: filtered, shared: new Set<string>() };
 
   // Rank the whole (filtered) matched pool at a page-independent depth, then slice the
   // cursor window. Ranking the full pool — not just `offset + maxResults` deep — keeps the
@@ -467,7 +509,6 @@ export async function handleSearchCorpus(
   // superseded version only when it carries a query-relevant term the canonical lacks. Runs over the
   // full ranked pool (before the cursor slice) so the canonical is chosen across every page and
   // pagination stays stable. Default-on; `deduplicate:"none"` reproduces the raw pool.
-  const deduplicate = parseDeduplicate(p.deduplicate);
   const versionPolicy = parseVersionPolicy(p.version_policy);
   // Only load the version map when dedup will actually run — `none`/`all` are no-ops, so skip the
   // fetch entirely. Otherwise fail open: an unloadable map degrades dedup to a no-op, never a hard
@@ -488,7 +529,10 @@ export async function handleSearchCorpus(
   // A network-wide pool ranked on site-qualified keys; hand back each site's own unit (its id).
   const originals = corpus.originals;
   const ranked = originals
-    ? deduped.map((h) => ({ ...h, unit: originals.get(h.unit.id) ?? h.unit }))
+    ? deduped.map((h) => {
+        const unit = originals.get(h.unit.id) ?? h.unit;
+        return { ...h, unit: shared.has(h.unit.id) ? { ...unit, site: undefined } : unit };
+      })
     : deduped;
   const window = renderHits(
     ranked.slice(offset, offset + knobs.maxResults + 1),

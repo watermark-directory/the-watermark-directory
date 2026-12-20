@@ -103,7 +103,7 @@ const DEDUP_PROPS = {
     type: "string",
     enum: ["none", "canonical"],
     description:
-      "Collapse duplicate/version clusters (default canonical): a filing's versions fold to the canonical (authoritative) member. `none` returns every version separately (the raw ranked pool).",
+      "Collapse duplicate/version clusters (default canonical): a filing's versions fold to the canonical (authoritative) member, and with no `site` a unit several sites publish identically (a shared glossary concept) folds to one hit with `site: null`. `none` returns every version and every site's copy separately (the raw ranked pool).",
     default: "canonical",
   },
   version_policy: {
