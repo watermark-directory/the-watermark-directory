@@ -63,6 +63,17 @@ const askIndexRoute: FetchRoute = {
   respond: () => jsonResponse(200, UNITS),
 };
 
+// A peer's own index lives under its site root; the root `/ask-index.json` is Lima's. Fort Wayne's
+// shard serves its own unit so a site-scoped call is answered from where production answers it.
+const peerIndexRoute: FetchRoute = {
+  test: (url) => url.pathname === "/network/fort-wayne/ask-index.json",
+  respond: () =>
+    jsonResponse(
+      200,
+      UNITS.filter((u) => u.site === "fort-wayne"),
+    ),
+};
+
 interface Envelope {
   results: Record<string, unknown>[];
   token_estimate: number;
@@ -84,7 +95,7 @@ async function call(args: Record<string, unknown>): Promise<Record<string, unkno
 beforeEach(() => {
   _resetAskIndexCache();
   _resetAskEmbeddingsCache();
-  vi.stubGlobal("fetch", routingFetch([askIndexRoute]));
+  vi.stubGlobal("fetch", routingFetch([askIndexRoute, peerIndexRoute]));
 });
 
 afterEach(() => {
@@ -965,5 +976,72 @@ describe("handleSearchCorpus enrichment filters (#1691)", () => {
         filters: { site: "lima", verified: true, entity: "BISTROZZI LLC", document_type: "deeds" },
       }),
     ).toEqual(["records:deed"]);
+  });
+});
+
+describe("handleSearchCorpus site resolution", () => {
+  // The root ask-index is Lima's alone. Before per-site indexes, `site:"sidney"` filtered Lima's
+  // units by a slug none of them carry and returned nothing, so a peer's record was unsearchable.
+  const SIDNEY: AskUnit[] = [
+    {
+      id: "records:oepa/sidney/edoc-1.epa.yaml",
+      feed: "records",
+      title: "Sidney WWTP permit renewal",
+      url: "/network/sidney/site/records/permits-npdes/",
+      text: "City of Sidney wastewater treatment plant NPDES renewal roundabout",
+      source_kind: "document",
+      verified: true,
+      site: "sidney",
+    },
+  ];
+
+  it("searches a named peer's own index, not Lima's", async () => {
+    const fetchStub = routingFetch([
+      askIndexRoute,
+      {
+        test: (url) => url.pathname === "/network/sidney/ask-index.json",
+        respond: () => jsonResponse(200, SIDNEY),
+      },
+    ]);
+    vi.stubGlobal("fetch", fetchStub);
+    const results = await call({ query: "roundabout", site: "sidney" });
+    expect(results.map((r) => r.id)).toEqual(["records:oepa/sidney/edoc-1.epa.yaml"]);
+    expect(fetchStub.calls.map((c) => new URL(c.url).pathname)).not.toContain("/ask-index.json");
+  });
+
+  it("honours filters.site the same way as the top-level shorthand", async () => {
+    const results = await call({ query: "roundabout", filters: { site: "fort-wayne" } });
+    expect(results.map((r) => r.site)).toEqual(["fort-wayne"]);
+  });
+
+  it("reads the root index for lima and for a blank site", async () => {
+    for (const args of [{ site: "lima" }, {}]) {
+      const results = await call({ query: "roundabout", ...args });
+      expect(results.some((r) => r.site === "lima")).toBe(true);
+    }
+  });
+
+  it("rejects a site with no published index instead of answering from another site", async () => {
+    vi.stubGlobal(
+      "fetch",
+      routingFetch([
+        askIndexRoute,
+        {
+          test: (url) => url.pathname.endsWith("/ask-index.json"),
+          respond: () => new Response("", { status: 404 }),
+        },
+      ]),
+    );
+    await expect(call({ query: "roundabout", site: "atlantis" })).rejects.toMatchObject({
+      code: -32602,
+      message: expect.stringContaining('"atlantis"'),
+    });
+  });
+
+  it("rejects a malformed site before it reaches a URL", async () => {
+    const fetchStub = routingFetch([askIndexRoute]);
+    vi.stubGlobal("fetch", fetchStub);
+    await expect(call({ query: "roundabout", site: "../feeds" })).rejects.toMatchObject({ code: -32602 });
+    expect(fetchStub.calls).toHaveLength(0);
   });
 });

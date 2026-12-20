@@ -172,7 +172,8 @@ const SEARCH_FILTERS_PROP = {
     properties: {
       site: {
         type: "string",
-        description: "Site slug (e.g. lima, fort-wayne). Mirrors the top-level `site`.",
+        description:
+          "Site slug (e.g. lima, sidney). Mirrors the top-level `site`, and likewise selects which site's index is searched (blank = lima).",
       },
       feed: {
         type: "string",
@@ -589,7 +590,7 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
         site: {
           type: "string",
           description:
-            "Site slug (e.g. lima, fort-wayne). Leave blank to search all sites. Legacy shorthand for `filters.site`.",
+            "Site slug (e.g. lima, sidney). Searches that site's own index; leave blank for lima, the reference site — a blank site does NOT span the network. Legacy shorthand for `filters.site`.",
         },
         collection: {
           type: "string",
@@ -655,7 +656,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
         since: { type: "string", description: "ISO-8601 date lower bound (inclusive)" },
         until: { type: "string", description: "ISO-8601 date upper bound (inclusive)" },
         category: { type: "string", description: "Event category filter" },
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         ...GOVERNANCE_PROPS,
       },
     },
@@ -673,7 +678,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
           type: "string",
           description: "Entity type filter (e.g. company, person, parcel)",
         },
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         ...GOVERNANCE_PROPS,
       },
     },
@@ -705,7 +714,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
           type: "string",
           description: "Collection filter (e.g. oepa, recorder, aedg, commissioners)",
         },
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         ...GOVERNANCE_PROPS,
       },
     },
@@ -744,7 +757,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
           description:
             "Also return `source_text`: the record's flattened, searchable extraction text (a serialization of its `fields`), NOT raw source-document body/page text. Default false.",
         },
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         intent: GOVERNANCE_PROPS.intent,
         max_tokens: GOVERNANCE_PROPS.max_tokens,
       },
@@ -788,7 +805,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
           description:
             "Attach each fact's evidence block (source, source_kind, page, citation, confidence, asof, verified) plus the uniform structured `citation` object. Default false — compact tuples only. `page` is null where the source value carries none.",
         },
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         ...GOVERNANCE_PROPS,
       },
     },
@@ -824,7 +845,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
         },
         fact_category: FACT_CATEGORY_PROP,
         feed: FACT_FEED_PROP,
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         ...GOVERNANCE_PROPS,
       },
     },
