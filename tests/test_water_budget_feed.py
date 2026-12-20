@@ -18,7 +18,13 @@ import pytest
 
 from watermark.config import Settings
 from watermark.hydrology import supply as supply_stage
-from watermark.hydrology.model import PumpStation, RefillAdequacy, Reservoir, WaterSupplySystem
+from watermark.hydrology.model import (
+    PumpStation,
+    RefillAdequacy,
+    Reservoir,
+    WaterBudget,
+    WaterSupplySystem,
+)
 from watermark.pipeline.hydrology import load_supply_budget
 from watermark.site.feeds import CONTRACT_VERSION
 
@@ -143,18 +149,80 @@ def test_profile_orders_rivers_by_storage_and_attaches_their_stations() -> None:
     assert north.pump_stations is None and north.gage is None
 
 
-def test_profile_drops_a_refill_analysis_run_against_other_storage() -> None:
-    """A drought requirement stated as a share of some OTHER storage total would read as this
-    system's headroom. It is dropped whole, never rescaled."""
+def _matched_refill(supply: WaterSupplySystem, budget: WaterBudget) -> RefillAdequacy:
+    """The committed analysis re-labelled as if it had been run for ``supply`` and ``budget``."""
+    real = load_supply_budget(settings=Settings(site="lima"))
+    assert real is not None and real.refill is not None
+    base, central = real.refill.scenarios[:2]
+    return real.refill.model_copy(
+        update={
+            "storage_capacity_mg": supply.total_storage_mg,
+            "scenarios": [
+                base.model_copy(update={"demand_mgd": budget.municipal_production.value}),
+                central.model_copy(update={"demand_mgd": budget.gross_production_mgd}),
+            ],
+        }
+    )
+
+
+def _synthetic() -> tuple[WaterSupplySystem, WaterBudget]:
     supply = _system()
     budget = supply_stage.compute_water_budget(
         supply, campus_makeup_mgd=1.0, campus_consumptive_mgd=0.8, municipal_production_mgd=10.0
     )
-    real = load_supply_budget(settings=Settings(site="lima"))
-    assert real is not None and real.refill is not None
-    stale: RefillAdequacy = real.refill  # sized for Lima's 14.4 BG, not this 1,000 MG system
-    profile = supply_stage.build_supply_budget_profile(supply, budget, site="x", refill=stale)
-    assert profile.refill is None
-    matched = stale.model_copy(update={"storage_capacity_mg": supply.total_storage_mg})
+    return supply, budget
+
+
+def test_profile_drops_a_refill_analysis_run_against_other_storage() -> None:
+    """A drought requirement stated as a share of some OTHER storage total would read as this
+    system's headroom. It is dropped whole, never rescaled."""
+    supply, budget = _synthetic()
+    matched = _matched_refill(supply, budget)
     kept = supply_stage.build_supply_budget_profile(supply, budget, site="x", refill=matched)
     assert kept.refill is not None
+    stale = matched.model_copy(update={"storage_capacity_mg": 14413.0})
+    profile = supply_stage.build_supply_budget_profile(supply, budget, site="x", refill=stale)
+    assert profile.refill is None
+
+
+def test_profile_drops_a_refill_analysis_run_on_another_sites_gauges() -> None:
+    """The artifact is one shared path: a peer's `watermark refill --write` runs that peer's
+    rivers against the same storage file, so the storage total still agrees. Only the gauges
+    say whose rivers were tested."""
+    supply, budget = _synthetic()
+    matched = _matched_refill(supply, budget)
+    own = [r.site_no for r in matched.rivers]
+    kept = supply_stage.build_supply_budget_profile(
+        supply, budget, site="x", refill=matched, refill_gages=own
+    )
+    assert kept.refill is not None
+    peer = supply_stage.build_supply_budget_profile(
+        supply, budget, site="x", refill=matched, refill_gages=[own[0], "09999999"]
+    )
+    assert peer.refill is None
+
+
+def test_profile_drops_a_refill_analysis_run_for_other_demands() -> None:
+    """The page presents the screen as the budget's own draws run against the gauge record. A
+    cooling-basis edit moves the budget; until the analysis is re-run it tested another draw."""
+    supply, budget = _synthetic()
+    matched = _matched_refill(supply, budget)
+    moved = supply_stage.compute_water_budget(
+        supply, campus_makeup_mgd=2.5, campus_consumptive_mgd=2.0, municipal_production_mgd=10.0
+    )
+    profile = supply_stage.build_supply_budget_profile(supply, moved, site="x", refill=matched)
+    assert profile.refill is None
+
+
+def test_the_committed_refill_analysis_is_this_budgets_own() -> None:
+    """The regeneration ratchet: if the committed budget and the committed analysis drift apart
+    the screen silently leaves the page — so that drift fails here, naming the remedy."""
+    profile = load_supply_budget(settings=Settings(site="lima"))
+    assert profile is not None
+    assert profile.refill is not None, (
+        "the committed refill-adequacy analysis no longer matches the supply budget "
+        "(storage, supply gauges or demands) — re-run `watermark refill --write`"
+    )
+    ran = [s.demand_mgd for s in profile.refill.scenarios]
+    assert profile.budget.municipal_production.value in ran
+    assert any(d == pytest.approx(profile.budget.gross_production_mgd, abs=0.011) for d in ran)
