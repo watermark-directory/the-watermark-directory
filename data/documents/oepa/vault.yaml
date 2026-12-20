@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-20T21:00:41+00:00'
+  generated_at: '2026-12-20T22:42:28+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 307
-    bytes: 1241095773
-    distinct_addresses: 299
+    artifacts: 317
+    bytes: 1252126446
+    distinct_addresses: 309
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -1535,6 +1535,56 @@ artifacts:
 - rel: documents/oepa/wilmington/1PX00010.pdf
   sha256: 5340f61216ce89d5bbcac6d3ddff9f57b98e46dfbc41caa95f80a91f110a6866
   bytes: 350164
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wilmington/stormwater/edoc-4076856.pdf
+  sha256: 50d5ad284b0894189334f237a57c55821ce458334938f59bf542aa68c55ffcb5
+  bytes: 10009
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wilmington/stormwater/edoc-4076858.pdf
+  sha256: 4948d84b915616dcf168a99fa2991531329bbe92e3f3fb961b3117d1ba92da17
+  bytes: 10009
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wilmington/stormwater/edoc-4076859.pdf
+  sha256: 1c8371a90746b14347a0fb2b57bcc89529b1f45b0425bb0b70b244ab3776e4be
+  bytes: 1156054
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wilmington/stormwater/edoc-4076873.pdf
+  sha256: 4e7290d9005e8dce327362201c752c604b841b74413472e87489f3190827d9ca
+  bytes: 139152
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wilmington/stormwater/edoc-4271453.pdf
+  sha256: 9094544471a2236b888d618eed78aa3964f248aca8973b7661a042a301f148f7
+  bytes: 138774
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wilmington/stormwater/edoc-4293669.pdf
+  sha256: 162578dd1a0cfeac9735937b5236bd26565191a9ba8d3efd3083e0ca4e635e4c
+  bytes: 10920
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wilmington/stormwater/edoc-4293670.pdf
+  sha256: 4e8bac5249d15043ddbff611aff7877f0bddd2e00d8b1001621e23a66200d944
+  bytes: 4123153
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wilmington/stormwater/edoc-4293671.pdf
+  sha256: 198f07396a8946a02bb76b1bb46fb06a1b9e4bce91c28f6ce92a3b99b2ec091f
+  bytes: 154293
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wilmington/stormwater/edoc-4293672.pdf
+  sha256: d4ef6366d4aa71ebd054be61d0464020d575c2b50bd793adf4a6ae955a571993
+  bytes: 5149082
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wilmington/stormwater/edoc-4293673.pdf
+  sha256: 26b98d84d479d1cf407ca1fb47817200e8ea8eba74c82665261197cb9123e72f
+  bytes: 139227
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/wpafb/edoc-2090290.pdf

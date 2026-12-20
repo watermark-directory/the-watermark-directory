@@ -58,5 +58,59 @@
       "note": null,
       "verified": true
     }
+  },
+  {
+    "date": "2026-04-09",
+    "category": "epa_permit_action",
+    "title": "NPDES Construction Site Stormwater General Permit (OHC000006) coverage 1GC10581*AG — approved (Wilmington Data Center)",
+    "ref": "1GC10581*AG",
+    "parties": [
+      "Amazon Data Services, Inc.",
+      "Robert Truedinger (Director, Environmental)",
+      "Amazon Data Services, Inc."
+    ],
+    "detail": "affected construction stormwater; receiving stream Lytle Creek",
+    "source": "oepa/wilmington/1GC10581.cgp.epa.yaml",
+    "also_sources": [],
+    "source_doc_rel": "oepa/wilmington/stormwater/edoc-4076873.pdf",
+    "citation": {
+      "source": "oepa/wilmington/1GC10581.cgp.epa.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2026-10-20",
+    "category": "epa_permit_action",
+    "title": "NPDES Construction Site Stormwater General Permit (OHC000006) coverage 1GC11129*AG — approved (Wilmington Data Center-CMH165- Offsite Water and Sanitary Extensions)",
+    "ref": "1GC11129*AG",
+    "parties": [
+      "Amazon Data Services, Inc.",
+      "Robb Truedinger (Director, Environmental); NOI signed by Shannon Moore (Regional Environmental Manager)",
+      "Amazon Data Services, Inc."
+    ],
+    "detail": "affected construction stormwater; receiving stream Lytle Creek / City of Wilmington MS4",
+    "source": "oepa/wilmington/1GC11129.cgp.epa.yaml",
+    "also_sources": [],
+    "source_doc_rel": "oepa/wilmington/stormwater/edoc-4293673.pdf",
+    "citation": {
+      "source": "oepa/wilmington/1GC11129.cgp.epa.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
   }
 ]

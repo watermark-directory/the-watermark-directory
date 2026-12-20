@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-20T22:20:49.925614+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-20T22:48:21.761726+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **268** catalogued datasets — **228** reviewed.
-- **259** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **270** catalogued datasets — **230** reviewed.
+- **261** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -41,7 +41,7 @@ Snapshot reconciled: **2026-12-20T22:20:49.925614+00:00**. Regenerate with `wate
 | extracted | idem | 1 | 1 | 0 | 0 |
 | extracted | lacrpc | 2 | 2 | 0 | 0 |
 | extracted | lancaster | 1 | 1 | 0 | 0 |
-| extracted | legal | 25 | 24 | 1 | 0 |
+| extracted | legal | 26 | 25 | 1 | 0 |
 | extracted | lima | 3 | 3 | 0 | 0 |
 | extracted | limaohio | 1 | 1 | 0 | 0 |
 | extracted | lordstown | 1 | 1 | 0 | 0 |
@@ -49,7 +49,7 @@ Snapshot reconciled: **2026-12-20T22:20:49.925614+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 1 | 0 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 34 | 34 | 0 | 0 |
+| extracted | oepa | 35 | 35 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 1 | 0 | 0 |
@@ -154,7 +154,7 @@ Snapshot reconciled: **2026-12-20T22:20:49.925614+00:00**. Regenerate with `wate
 | van-wert | 71 | 62 | 9 |
 | wapakoneta | 71 | 58 | 13 |
 | west-union | 67 | 55 | 12 |
-| wilmington | 66 | 57 | 9 |
+| wilmington | 68 | 59 | 9 |
 | wpafb | 64 | 54 | 10 |
 | xenia | 63 | 51 | 12 |
 | youngstown | 65 | 53 | 12 |

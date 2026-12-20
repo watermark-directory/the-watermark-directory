@@ -1,5 +1,16 @@
 [
   {
+    "id": "artifact/amazon-data-services",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Amazon Data Services, Inc.",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 3,
+    "lines": 14,
+    "updated": "2026-12-20"
+  },
+  {
     "id": "artifact/city-of-wilmington",
     "node_class": "artifact",
     "kind": "entity",
@@ -53,6 +64,17 @@
     "links_in": 1,
     "lines": 13,
     "updated": "2026-08-01"
+  },
+  {
+    "id": "artifact/noi-signed-by-shannon-moore-regional-environment",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "NOI signed by Shannon Moore (Regional Environmental Manager)",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": "2026-12-20"
   },
   {
     "id": "artifact/npdes-1ii00129",
@@ -143,13 +165,35 @@
     "updated": "2026-08-01"
   },
   {
+    "id": "artifact/robb-truedinger-director",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Robb Truedinger (Director, Environmental)",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": "2026-12-20"
+  },
+  {
+    "id": "artifact/robert-truedinger-director",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Robert Truedinger (Director, Environmental)",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": "2026-12-20"
+  },
+  {
     "id": "artifact/site-wilmington",
     "node_class": "artifact",
     "kind": "site",
     "label": "Wilmington",
     "scope": "site",
     "links_out": 3,
-    "links_in": 35,
+    "links_in": 42,
     "lines": 14,
     "updated": null
   },
@@ -1089,6 +1133,39 @@
     "updated": "2026-08-06"
   },
   {
+    "id": "record/legal-wilmington-sharp-v-wilmington",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Sharp et al. v. City of Wilmington, Ohio et al. — structured litigation record",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 20,
+    "updated": "2026-12-20"
+  },
+  {
+    "id": "record/oepa-wilmington-1gc10581-cgp-epa",
+    "node_class": "record",
+    "kind": "record",
+    "label": "1GC10581 · cgp · epa",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 13,
+    "updated": "2026-12-20"
+  },
+  {
+    "id": "record/oepa-wilmington-1gc11129-cgp-epa",
+    "node_class": "record",
+    "kind": "record",
+    "label": "1GC11129 · cgp · epa",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 17,
+    "updated": "2026-12-20"
+  },
+  {
     "id": "record/oepa-wilmington-1ii00129-npdes",
     "node_class": "record",
     "kind": "record",
@@ -1196,7 +1273,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-11-17"
+    "updated": "2026-12-20"
   },
   {
     "id": "record/wilmington-low-flow-screen",
@@ -1218,7 +1295,40 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-10-27"
+    "updated": "2026-12-20"
+  },
+  {
+    "id": "relation/amazon-data-services-represented-by-noi-signed-by-shannon-moore-regional-environment",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "AMAZON DATA SERVICES represented_by NOI SIGNED BY SHANNON MOORE REGIONAL ENVIRONMENTAL MANAGER",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 16,
+    "updated": "2026-12-20"
+  },
+  {
+    "id": "relation/amazon-data-services-represented-by-robb-truedinger-director",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "AMAZON DATA SERVICES represented_by ROBB TRUEDINGER DIRECTOR",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 15,
+    "updated": "2026-12-20"
+  },
+  {
+    "id": "relation/amazon-data-services-represented-by-robert-truedinger-director",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "AMAZON DATA SERVICES represented_by ROBERT TRUEDINGER DIRECTOR",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 15,
+    "updated": "2026-12-20"
   },
   {
     "id": "relation/city-of-wilmington-operates-npdes-1ii00129",

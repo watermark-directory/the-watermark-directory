@@ -1,5 +1,33 @@
 [
   {
+    "key": "AMAZON DATA SERVICES",
+    "display": "Amazon Data Services, Inc.",
+    "kind": "corporate",
+    "classification": "corporate_domestic",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Amazon Data Services, Inc."
+    ],
+    "signals": [],
+    "roles": {
+      "epa_applicant": 2,
+      "firm": 2
+    },
+    "parcels": [],
+    "addresses": [
+      "1812 Boren Ave, Seattle, WA 98101",
+      "410 Terry Ave. N, Seattle, WA 98109"
+    ],
+    "sources": [
+      "oepa/wilmington/1GC10581.cgp.epa.yaml",
+      "oepa/wilmington/1GC11129.cgp.epa.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "GENERAL DYNAMICS",
     "display": "GENERAL DYNAMICS CORPORATION",
     "kind": "corporate",
@@ -364,6 +392,75 @@
     "addresses": [],
     "sources": [
       "oepa/wilmington/1PX00010.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "NOI SIGNED BY SHANNON MOORE REGIONAL ENVIRONMENTAL MANAGER",
+    "display": "NOI signed by Shannon Moore (Regional Environmental Manager)",
+    "kind": "individual",
+    "classification": "individual",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "NOI signed by Shannon Moore (Regional Environmental Manager)"
+    ],
+    "signals": [],
+    "roles": {
+      "permit_contact": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/wilmington/1GC11129.cgp.epa.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "ROBB TRUEDINGER DIRECTOR",
+    "display": "Robb Truedinger (Director, Environmental)",
+    "kind": "individual",
+    "classification": "individual",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Robb Truedinger (Director, Environmental)"
+    ],
+    "signals": [],
+    "roles": {
+      "permit_contact": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/wilmington/1GC11129.cgp.epa.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "ROBERT TRUEDINGER DIRECTOR",
+    "display": "Robert Truedinger (Director, Environmental)",
+    "kind": "individual",
+    "classification": "individual",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Robert Truedinger (Director, Environmental)"
+    ],
+    "signals": [],
+    "roles": {
+      "permit_contact": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/wilmington/1GC10581.cgp.epa.yaml"
     ],
     "lei": null,
     "uei": null,

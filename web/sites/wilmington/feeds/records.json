@@ -1,5 +1,186 @@
 [
   {
+    "rel": "legal/wilmington/sharp-v-wilmington.yaml",
+    "group": "litigation",
+    "title": "Jessica Sharp, et al. v. City of Wilmington, Ohio, et al.",
+    "confidence": null,
+    "warnings": [],
+    "fields": {
+      "source": {
+        "instrument": "federal-order",
+        "file": "data/documents/legal/wilmington/USCOURTS-ohsd-1_26-cv-00448-0.pdf",
+        "sha256": "203541a45137786edc894026c7a35f575de445271a80f90f7a7b17f835a5ca06",
+        "retrieved_from": "https://www.govinfo.gov/content/pkg/USCOURTS-ohsd-1_26-cv-00448/pdf/USCOURTS-ohsd-1_26-cv-00448-0.pdf",
+        "retrieved": "2026-12-20",
+        "content_verified": "text-layer"
+      },
+      "case": {
+        "caption": "Jessica Sharp, et al. v. City of Wilmington, Ohio, et al.",
+        "court": "U.S. District Court, Southern District of Ohio, Western Division",
+        "case_office": "Cincinnati",
+        "case_no": "1:26-cv-00448-JPH",
+        "judge": "Jeffery P. Hopkins",
+        "nature_of_suit": "440 Other Civil Rights",
+        "removed_from": "Clinton County Common Pleas"
+      },
+      "plaintiffs": [
+        {
+          "name": "Jessica Sharp",
+          "role": "lead plaintiff"
+        }
+      ],
+      "defendants": [
+        {
+          "name": "City of Wilmington, Ohio, et al.",
+          "role": "the 'Wilmington Defendants'"
+        }
+      ],
+      "intervenors": [
+        {
+          "name": "Amazon Data Services, Inc.",
+          "role": "intervenor-defendant (as of right, Fed. R. Civ. P. 24(a)(2))"
+        }
+      ],
+      "docket_entries_read": [
+        {
+          "doc": 22,
+          "filed": "2026-06-09",
+          "type": "order",
+          "holding": "[verified] Amazon Data Services, Inc.'s Motion to Intervene (Doc. 13) is GRANTED. The Court finds Amazon \"entitled to intervene as of right under Fed. R. Civ. P. 24(a)(2)\", citing Wineries of the Old Mission Peninsula Ass'n v. Twp. of Peninsula, 41 F.4th 767 (6th Cir. 2022). Amazon had argued both Rule 24(a)(2) and permissive intervention under 24(b)(1)(B).",
+          "positions": "[verified] Plaintiffs opposed intervention (Doc. 20); the Wilmington Defendants supported it (Doc. 19); Amazon replied (Doc. 21), attaching its proposed responsive pleading (Doc. 21-1).",
+          "orders": "[verified] Amazon to file its Rule 24(c) responsive pleading and any response to Plaintiffs' Motion for a TRO and Preliminary Injunction (Doc. 5) by 2026-06-11; \"No extensions will be permitted.\" Plaintiffs' reply by 2026-06-15. Hearing on Doc. 5 remains set for 2026-06-16, 10:00 a.m., Courtroom 7, Room 117.",
+          "docket_numbers_named": [
+            5,
+            11,
+            13,
+            19,
+            20,
+            21,
+            "21-1"
+          ]
+        }
+      ],
+      "answers_in_register": [
+        {
+          "register": "data/extracted/wilmington/data-centers.md §1.2",
+          "was": "[reported — wnewsj 2026-05-29] Amazon Data Services Inc. moved to intervene 2026-05-22; granted defendant-intervenor Jun 2026.",
+          "now": "[verified] The grant is Doc. 22, filed 2026-06-09, intervention as of right. The motion's own filing date (2026-05-22) is still [reference]: Doc. 22 cites the motion as Doc. 13 without dating it."
+        }
+      ],
+      "open": [
+        "[open] The ~2026-07-14 order on Plaintiffs' TRO / preliminary-injunction motion (Doc. 5) — the order the press reports as requiring the City to redo three ordinances for defective 30-day mailed notice. Not in govinfo's package (one granule, Doc. 22, as of 2026-12-20); CourtListener refused automated access (HTTP 403). PACER pull.",
+        "[open] The complaint and amended complaint (Clinton County Common Pleas, 2026-03-25 / 2026-04-21) and the notice of removal.",
+        "[open] Any ruling after 2026-07-14, and the case's current status."
+      ]
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "legal/wilmington/sharp-v-wilmington.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "legal/wilmington/USCOURTS-ohsd-1_26-cv-00448-0.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
+    "rel": "oepa/wilmington/1GC10581.cgp.epa.yaml",
+    "group": "permits-epa",
+    "title": "Wilmington Data Center",
+    "confidence": "high",
+    "warnings": [
+      "THIS IS A CONSTRUCTION COVERAGE, NOT AN OPERATING PERMIT. Coverage under OHC000006 authorizes stormwater discharges from earth disturbance. It says nothing about the campus's IT load, its cooling system, its generators or its operating wastewater, and it must not be read as grounding any of them. It does not lift the facility readiness domain (watermark.sites ItLoadGrounding: only a permit- or disclosure-grounded load, or a document-disclosed cooling mechanism, does).",
+      "\"PTI: YET_TO_APPLY\" is the NOI form's answer to \"Are These Permits Required? PTI\". On this Division of Surface Water form the PTI asked about is a surface-water permit-to-install (e.g. for sewers or treatment works). Do NOT read it as the status of an AIR permit-to-install; the form does not say which PTI the applicant meant, and air permitting is a different division.",
+      "The declared start (2026-05-14) and completion (2029-12-30) are planning dates on the form, not evidence of when earth disturbance began or will end.",
+      "The NOI point (39.41800412, -83.84138039) is the applicant's reported site point. It is not a parcel centroid; the parcel geometry is data/reference/wilmington/parcel-assemblage.geojson.",
+      "George J. Igel & Co., Inc. is also a co-permittee on Lima's campus coverage 2GC08468 (data/extracted/permits/lma1a-npdes-cgp-coverage.epa.yaml). That is the same general contractor appearing on two Ohio data-center sites. It is NOT an evidentiary link between the Lima land-assembly graph and Wilmington (data/extracted/wilmington/data-centers.md, \"Discipline guardrail\"). The contacts differ (Christopher Batdorff at Lima, Drew Capehart here)."
+    ],
+    "fields": {
+      "agency": "Ohio EPA (Division of Surface Water)",
+      "program": "NPDES Construction Site Stormwater General Permit (OHC000006) coverage",
+      "permit_no": "1GC10581*AG",
+      "action": "approved",
+      "permit_action": "new",
+      "action_date": "2026-04-09",
+      "plans_received_date": "2026-03-18",
+      "expiration_date": "2028-04-22",
+      "applicant": "Amazon Data Services, Inc.",
+      "applicant_address": "410 Terry Ave. N, Seattle, WA 98109",
+      "contact_name": "Robert Truedinger (Director, Environmental)",
+      "contact_firm": "Amazon Data Services, Inc.",
+      "project_name": "Wilmington Data Center",
+      "site_address": "1488 U.S. Route 68, Wilmington, Clinton County, OH 45177 (NOI point 39.41800412, -83.84138039)",
+      "affected_resource": "construction stormwater; receiving stream Lytle Creek",
+      "note": "Initial NPDES construction-stormwater coverage for the Amazon Data Services campus on the former Cosler Farm, approved effective 2026-04-09 under OHC000006. Applicant Amazon Data Services, Inc. (the same legal person the auditor records as owner of parcel 285-13-02-01-0000-00 and the court admitted as intervenor-defendant in Sharp, Doc. 22). Signed John Logue, Director."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "oepa/wilmington/1GC10581.cgp.epa.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "oepa/wilmington/stormwater/edoc-4076873.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": true
+  },
+  {
+    "rel": "oepa/wilmington/1GC11129.cgp.epa.yaml",
+    "group": "permits-epa",
+    "title": "Wilmington Data Center-CMH165- Offsite Water and Sanitary Extensions",
+    "confidence": "high",
+    "warnings": [
+      "A CONSTRUCTION COVERAGE FOR LINEAR UTILITY WORK. The listed facility address (1488 S US 68) is the data center's; the NOI itself says the disturbance is \"in linear corridors along W Truesdell St and through farm fields ... towards Lytle Creek and the Wilmington Wastewater Treatment facility.\" It discloses pipe sizes, not flows: no water demand, no sewer flow and no cooling figure. Do not derive one from a diameter.",
+      "The site plan is \"60% DESIGN - NOT FOR CONSTRUCTION\". Alignments on it are not as-built.",
+      "\"PTI: YET_TO_APPLY\" on this Division of Surface Water form refers to a surface-water permit-to-install (the force mains are sewers). It is not an air-permit status.",
+      "Two declared start dates: the electronic submission (2026-10-15) says 2026-11-06 -> 2027-05-11; the DocuSign-signed form (2026-10-09) says 2026-11-09 -> 2027-05-14. Both are planning dates. The approved coverage is the electronic Application ID 288776399."
+    ],
+    "fields": {
+      "agency": "Ohio EPA (Division of Surface Water)",
+      "program": "NPDES Construction Site Stormwater General Permit (OHC000006) coverage",
+      "permit_no": "1GC11129*AG",
+      "action": "approved",
+      "permit_action": "new",
+      "action_date": "2026-10-20",
+      "plans_received_date": "2026-10-15",
+      "expiration_date": "2028-04-22",
+      "applicant": "Amazon Data Services, Inc.",
+      "applicant_address": "1812 Boren Ave, Seattle, WA 98101",
+      "contact_name": "Robb Truedinger (Director, Environmental); NOI signed by Shannon Moore (Regional Environmental Manager)",
+      "contact_firm": "Amazon Data Services, Inc.",
+      "project_name": "Wilmington Data Center-CMH165- Offsite Water and Sanitary Extensions",
+      "site_address": "1488 S US 68, Wilmington, Union Township, Clinton County, OH 45177 (NOI point 39.42815546, -83.85759281)",
+      "affected_resource": "construction stormwater; receiving stream Lytle Creek / City of Wilmington MS4",
+      "note": "Coverage for the offsite utility work that connects the Amazon campus to the City's water and sewer systems: a 12-inch PVC water main replacing the City's existing 8-inch main, and two parallel force mains (10-inch and 6-inch), which the City will own and operate. Designed by Johnson, Mirmiran & Thompson, Inc. (Cockeysville MD) on a City of Wilmington title block. Signed John Logue, Director."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "oepa/wilmington/1GC11129.cgp.epa.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "oepa/wilmington/stormwater/edoc-4293673.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": true
+  },
+  {
     "rel": "oepa/wilmington/1II00129.npdes.yaml",
     "group": "permits-npdes",
     "title": "Wilmington Sanitary Landfill",

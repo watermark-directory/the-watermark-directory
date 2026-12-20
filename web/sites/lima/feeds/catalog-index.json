@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "cac6f2f22697f218c961a2fde821a56ea2e48f77f4d183f666468372ed94622f",
+  "catalog_version": "cd27c957333e4a24bbe3180c6ebf3a9f00cced6f4cad421960eed1888b67b30a",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -2700,11 +2700,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:wilmington-amazon-construction-stormwater",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "wilmington-amazon-construction-stormwater",
+      "title": "Wilmington — Amazon Data Services construction-stormwater coverages 1GC10581 + 1GC11129, Ohio EPA OHC000006 (Extraction)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:wilmington-power-instruments",
       "kind": "dataset",
       "site": "lima",
       "local_id": "wilmington-power-instruments",
       "title": "Wilmington — the AES Ohio 345 kV build-out, PJM M-3 Need Dayton-2025-002 + OPSB 25-0871-EL-BLN (Extractions)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:wilmington-sharp-litigation",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "wilmington-sharp-litigation",
+      "title": "Wilmington — Sharp et al. v. City of Wilmington, S.D. Ohio 1:26-cv-00448 (Extraction)",
       "feed": "catalog"
     },
     {

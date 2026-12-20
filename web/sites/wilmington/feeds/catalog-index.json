@@ -1,6 +1,6 @@
 {
   "site": "wilmington",
-  "catalog_version": "51ddfab81eee38c0eb752d81ec3f294bb7c22a9581b9fc12a4ed034ac1dec5f7",
+  "catalog_version": "9cef5dec7ee74834ae91bfe210d55ba34dab38fe4f355c16d9bfc65418025477",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -1100,11 +1100,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:wilmington:wilmington-amazon-construction-stormwater",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "wilmington-amazon-construction-stormwater",
+      "title": "Wilmington — Amazon Data Services construction-stormwater coverages 1GC10581 + 1GC11129, Ohio EPA OHC000006 (Extraction)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:wilmington:wilmington-power-instruments",
       "kind": "dataset",
       "site": "wilmington",
       "local_id": "wilmington-power-instruments",
       "title": "Wilmington — the AES Ohio 345 kV build-out, PJM M-3 Need Dayton-2025-002 + OPSB 25-0871-EL-BLN (Extractions)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:wilmington-sharp-litigation",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "wilmington-sharp-litigation",
+      "title": "Wilmington — Sharp et al. v. City of Wilmington, S.D. Ohio 1:26-cv-00448 (Extraction)",
       "feed": "catalog"
     },
     {
@@ -1130,6 +1146,14 @@
       "local_id": "wqs-temperature",
       "title": "Ohio Water Quality Standards — numeric temperature criteria (OAC 3745-1)",
       "feed": "catalog"
+    },
+    {
+      "handle": "entity:wilmington:AMAZON DATA SERVICES",
+      "kind": "entity",
+      "site": "wilmington",
+      "local_id": "AMAZON DATA SERVICES",
+      "title": "Amazon Data Services, Inc.",
+      "feed": "entities"
     },
     {
       "handle": "entity:wilmington:CITY OF WILMINGTON",
@@ -1196,11 +1220,35 @@
       "feed": "entities"
     },
     {
+      "handle": "entity:wilmington:NOI SIGNED BY SHANNON MOORE REGIONAL ENVIRONMENTAL MANAGER",
+      "kind": "entity",
+      "site": "wilmington",
+      "local_id": "NOI SIGNED BY SHANNON MOORE REGIONAL ENVIRONMENTAL MANAGER",
+      "title": "NOI signed by Shannon Moore (Regional Environmental Manager)",
+      "feed": "entities"
+    },
+    {
       "handle": "entity:wilmington:RLR INVESTMENTS",
       "kind": "entity",
       "site": "wilmington",
       "local_id": "RLR INVESTMENTS",
       "title": "RLR Investments, LLC dba Pine Hills Mobile Home Park",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:wilmington:ROBB TRUEDINGER DIRECTOR",
+      "kind": "entity",
+      "site": "wilmington",
+      "local_id": "ROBB TRUEDINGER DIRECTOR",
+      "title": "Robb Truedinger (Director, Environmental)",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:wilmington:ROBERT TRUEDINGER DIRECTOR",
+      "kind": "entity",
+      "site": "wilmington",
+      "local_id": "ROBERT TRUEDINGER DIRECTOR",
+      "title": "Robert Truedinger (Director, Environmental)",
       "feed": "entities"
     },
     {
@@ -1324,6 +1372,30 @@
       "feed": "records"
     },
     {
+      "handle": "record:wilmington:legal/wilmington/sharp-v-wilmington.yaml",
+      "kind": "record",
+      "site": "wilmington",
+      "local_id": "legal/wilmington/sharp-v-wilmington.yaml",
+      "title": "Jessica Sharp, et al. v. City of Wilmington, Ohio, et al.",
+      "feed": "records"
+    },
+    {
+      "handle": "record:wilmington:oepa/wilmington/1GC10581.cgp.epa.yaml",
+      "kind": "record",
+      "site": "wilmington",
+      "local_id": "oepa/wilmington/1GC10581.cgp.epa.yaml",
+      "title": "Wilmington Data Center",
+      "feed": "records"
+    },
+    {
+      "handle": "record:wilmington:oepa/wilmington/1GC11129.cgp.epa.yaml",
+      "kind": "record",
+      "site": "wilmington",
+      "local_id": "oepa/wilmington/1GC11129.cgp.epa.yaml",
+      "title": "Wilmington Data Center-CMH165- Offsite Water and Sanitary Extensions",
+      "feed": "records"
+    },
+    {
       "handle": "record:wilmington:oepa/wilmington/1II00129.npdes.yaml",
       "kind": "record",
       "site": "wilmington",
@@ -1386,6 +1458,22 @@
       "local_id": "oepa/wilmington/1PX00010.npdes.yaml",
       "title": "Wilmington RV Resort",
       "feed": "records"
+    },
+    {
+      "handle": "timeline:wilmington:1GC10581*AG",
+      "kind": "timeline",
+      "site": "wilmington",
+      "local_id": "1GC10581*AG",
+      "title": "NPDES Construction Site Stormwater General Permit (OHC000006) coverage 1GC10581*AG — approved (Wilmington Data Center)",
+      "feed": "timeline"
+    },
+    {
+      "handle": "timeline:wilmington:1GC11129*AG",
+      "kind": "timeline",
+      "site": "wilmington",
+      "local_id": "1GC11129*AG",
+      "title": "NPDES Construction Site Stormwater General Permit (OHC000006) coverage 1GC11129*AG — approved (Wilmington Data Center-CMH165- Offsite Water and Sanitary Extensions)",
+      "feed": "timeline"
     },
     {
       "handle": "timeline:wilmington:1PD00013*QD",
