@@ -7,6 +7,10 @@
 # [open] until a site-plan or stormwater-permit extraction lands.
 # Source tags: reference = committed GIS reference dataset; connector = a live public-data read;
 # document = transcribed from a corpus instrument; assumption = a stated modeling input.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: >-
   601 Benjamin Drive, PrimeOhio Corporate Park, City of Springfield, Clark County, OH 45502 (the
   former LexisNexis data center, parcel 3300700004000071), plus six contiguous agricultural

@@ -7,6 +7,10 @@
 # full site-plan / stormwater-permit extraction.
 # Source tags: reference = committed GIS reference dataset; connector = a live public-data read;
 # document = transcribed from a corpus instrument; assumption = a stated modeling input.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: >-
   North of Farrington Road, east of Washington Road, in the Piqua I-75 Business & Industrial Park,
   Piqua, Miami County, OH 45356 — the "Project Klondike" data-center campus. #1482 (facility) / #1483
