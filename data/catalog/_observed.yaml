@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T22:06:46.711540+00:00'
+reconciled_at: '2026-12-20T22:43:49.857980+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -61,10 +61,10 @@ entries:
     site_scope: basin-shared
   air-met-stations:
     exists: true
-    sha256: eec277d2772006f4922cc61df28fb1e10a6c46821385e28d1a69481ca13cfc04
-    size_bytes: 6061
+    sha256: 62b8f2ea76e2aa961b5ca3c7322ba9c89e5a3873c4ccafb33eeb327815d8d0ce
+    size_bytes: 7614
     lfs_materialized: true
-    file_count: 4
+    file_count: 5
     missing: []
     asof: null
     stale: false
@@ -98,6 +98,14 @@ entries:
         exists: true
         sha256: 2b1544f800206c9f92e46f35075ad3ba4a4076d8cfb03c028b76d9445c2f143a
         size_bytes: 1649
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      springfield:
+        exists: true
+        sha256: 5911ca3f3274e4647232b7dc2fa5de52b4d0258130db9c107b8051cd1c6a1eec
+        size_bytes: 1553
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -393,8 +401,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 787a1c3b5a55fc32f743a99c66fc23cab1bd7e5390f68d21e8907d2e9510b2e0
-    size_bytes: 837694
+    sha256: 52970efd3d807f576e0101b306761509000fedcedcb1a20611b0b01f20438efa
+    size_bytes: 840464
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -604,8 +612,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: 67b97b9319fac1a6205f1a4deb3ccd030a34400272e021e85152dc1ac63293db
-        size_bytes: 17312
+        sha256: 03dbf4198500149c0ca2bad9c6978be01d12a170b4e62020fea19db1e87ab746
+        size_bytes: 20082
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1477,8 +1485,8 @@ entries:
     site_scope: basin-shared
   eia-consumer-energy:
     exists: true
-    sha256: f27769774422ea6768523617ad94f1dec18d212bfcb4459a5afa02c8b2650f26
-    size_bytes: 105655
+    sha256: 5de49ea8e311fecf2e27ddeaaea910d9816272296d61fac4dff5d544902013d0
+    size_bytes: 109804
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -1648,8 +1656,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: 27e447a04909a5c9c4652a1432cc273efb858ebddc130173d1a490de9fb0a081
-        size_bytes: 1232
+        sha256: 2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3
+        size_bytes: 5381
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1744,8 +1752,8 @@ entries:
         stale: false
   eia-demand-pressure:
     exists: true
-    sha256: ff2d81d073f926a4525202ec252278ef750f45eb07207de96cf21c0d804c1fd7
-    size_bytes: 34238
+    sha256: b4840e1d9c0be1fc69f1a74b9ab8977405a419cd5e1977e933a41900f91951cc
+    size_bytes: 34232
     lfs_materialized: true
     file_count: 11
     missing: []
@@ -1803,8 +1811,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: ff94e0b0f452390997655b6c7c7515109442fe094a08e8c1d2fabdcd3e1dd1ad
-        size_bytes: 3114
+        sha256: c03e0a40730d37e095409eaa2838509d48ed5491c545ed02c4069b3555a661f1
+        size_bytes: 3108
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1843,8 +1851,8 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: efe354a23a75068d7094c5377bc9cc6ca9608be7ef1943c9cc4ddfd5ecfeec7b
-    size_bytes: 146310
+    sha256: ae92e3f678fa8381251f69a4a1cd05dceefe7f7be972a762c64180f71f932ec2
+    size_bytes: 146304
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -2014,8 +2022,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: 366ede5e36ef7319c494dbdf81b56ec489cfab9d5fd0a9b4e7ef30b5d076311d
-        size_bytes: 5907
+        sha256: 9b2700a7fe00f609f4f21a3858358c2ef7ea30a9ad53f935a3663b84530554e2
+        size_bytes: 5901
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4499,6 +4507,16 @@ entries:
         file_count: 5
         asof: null
         stale: false
+  springfield-cmh01-air:
+    exists: true
+    sha256: b73f1c9026ab1809405ba5503c7ac6e7f2525b0fa5b6cbc53dc5a255670b4860
+    size_bytes: 16554
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:springfield
   subdivisions:
     exists: true
     sha256: 397cefb9dd09a4fa7beb8e54ef15879cb7df6ac2d1bfeb7a23ecc0da3fd4a89c
