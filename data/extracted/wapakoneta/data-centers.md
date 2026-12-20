@@ -1,7 +1,7 @@
 # Wapakoneta / Auglaize Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Wapakoneta watershed point (upper Auglaize River → **Maumee** at
-Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18; the developer's own site, projectapollo.co, and its three webinars added 2026-12-19; Duos's November 8-K exhibits and the December press added 2026-12-20** (#2184). Tags are BOSC evidentiary discipline:
+Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18; the developer's own site, projectapollo.co, and its three webinars added 2026-12-19; Duos's November 8-K exhibits, the December press, and the sales-tax passage read from the audio added 2026-12-20** (#2184). Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. This records the public record as of the date above
@@ -1114,9 +1114,13 @@ agreement" (W3 00:19:34).
   - **The webinar does not settle it.** Right after the $50 million, the moderator says "that's in
     addition to the community benefits that we just talked about" (W3 00:20:07), and no one
     corrects her. Pattin's bottom line is captioned as "the city share of property tax", which read
-    literally is a property-tax figure, not a total (W3 00:22:21). So whether the payments sit
-    inside the $50 million or on top of it, the minutes' "part of or on top" question, stays
-    `[open]` until the plan as written or the audio settles it.
+    literally is a property-tax figure, not a total (W3 00:22:21). A Whisper reading of the audio
+    (`webinars/project-apollo-webinar-3.audio-0019-0026.whisper.md`, §Update 2026-12-20) hears both the same way, "in addition to the community benefits" and
+    "the city's share of property tax", so neither is a caption error. It also hears the list that
+    leads to the bottom line: the kWh tax, utility revenue, the water and sewer minimums, and the
+    payments. That is a total presented under a property-tax label `[inference]`. So whether the
+    payments sit inside the $50 million or on top of it, the minutes' "part of or on top" question,
+    stays `[open]` until the plan as written settles it.
   - If they are inside it, the money that exists only because of the plan is at most about $16.5
     million over 10 years. It is less by whatever the water and sewer minimums would have collected
     for actual use anyway. The developer expects that use to cost "under $30,000 a year", so the
@@ -1135,8 +1139,9 @@ agreement" (W3 00:19:34).
   given; the county auditor sets it.
 - **The state sales-tax exemption.** "We have not applied for the state data center sales tax
   exemption", and Ohio "paused any new applications for that exemption on June 1st" (W3 00:18:29).
-  The figure that follows, "about $17 million" in sales tax on IT equipment "at the
-  county's 1.5% rate" (W3 00:24:02), is too garbled to use without the audio `[open]`.
+  The county figure that follows is read from the audio in §Update 2026-12-20: "about 17 million
+  dollars" at "the county's 1.5 percent rate" on the IT equipment, "assuming that the state's
+  exemption doesn't apply" (W3 00:24:02, `webinars/project-apollo-webinar-3.audio-0019-0026.whisper.md`).
 - **No incentives.** "No property tax abatement", including a CRA abatement; no TIF, grants, fee
   waivers or City-funded roads, water lines or power. "We intend to put these commitments in the
   development agreement" (W3 00:14:02–00:14:36).
@@ -1252,7 +1257,6 @@ agreement" (W3 00:19:34).
   - Duos's next 10-K or 8-K, for the capital commitment (the November 8-Ks are read in §Update
     2026-12-20);
   - the City's 2024 financial report, for the kWh-tax and revenue baselines;
-  - the county sales-tax passage (W3 00:24:02), from the audio;
   - the AEP feasibility study;
   - the electric service agreement, when it exists.
 
@@ -1329,7 +1333,8 @@ this site.
 - **The $50 million.** Still `[open]`. No benefit plan or development agreement has been published.
   CTS's counsel calls a written agreement "the next step", and Council has not asked for one.
 - **The operator.** Leans to Duos on Duos's own filed model. It stays `[reference]` for this site.
-- **The county sales-tax passage** (W3 00:24:02). Still needs the audio.
+- **The county sales-tax passage** (W3 00:24:02). Read from the audio; see §Update 2026-12-20
+  (audio) below.
 - **To pull:**
   - the development agreement, when Council requests it, and its three readings;
   - the City's confirmation of the December meeting date;
@@ -1343,6 +1348,34 @@ this site.
 - <https://www.limaohio.com/news/2026/12/08/wapak-residents-split-on-data-center/>
 - <https://www.limaohio.com/top-stories/2026/12/09/wapak-data-center-developers-field-resident-concerns/>
 - <https://www.hometownstations.com/2026/12/08/data-center-developers-discuss-project-apollo-with-wapakoneta-residents/>
+
+## Update 2026-12-20 (audio) — the county sales tax, read from the recording
+
+The captions for Webinar 3 garble the county sales-tax passage. The audio of 00:19:30–00:26:00 was
+read by a local Whisper model and is filed as `webinars/project-apollo-webinar-3.audio-0019-0026.whisper.md`, with the audio's hash and the model settings. It
+is still a machine reading, not checked by a person. Where it and the captions agree on a figure,
+the figure is twice-read by machine, not verified. The speaker's account is `[reference]`.
+
+- **What is said.** "during construction there is no sales tax on materials and equipment bought
+  for the project and on the and its it equipment as we talked about at the county's 1.5 percent
+  rate we estimate about 17 million dollars on all of the it equipment server equipment etc
+  assuming that the state's exemption doesn't apply" (00:23:57–00:24:26). Then "a one-time permit
+  tap and connection fees". The captions carry the same two figures, "1.5%" and "$17 million".
+- `[inference]` **The $17 million is what the exemption would forgo, not a promised payment.** The
+  sentence opens by saying there is no sales tax on the project's purchases, and the $17 million is
+  conditioned on the exemption not applying. The developer has not applied, and Ohio paused new
+  applications on June 1st (W3 00:18:29). So the $17 million is due only if the project buys its
+  IT equipment without the exemption. Which way that falls is `[open]`.
+- `[inference]` **It implies about $1.1 billion of IT equipment.** $17 million at 1.5% is about
+  $1.13 billion. That is close to the "over $1 billion" capital figure (W3 00:04:34), and far above
+  the $325 million that Duos's $6.5 million per MW build cost gives for 50 MW (§Update 2026-12-20).
+  The two readings fit if the billion is mostly the tenant's computers, which Duos's model leaves to
+  the customer. Whether the developer or its tenant would pay that tax is not said `[open]`.
+- **It is not in the $50 million.** The $50 million comes before it, in the City's and schools'
+  account (00:20:04). The county figure is a separate, conditional estimate `[inference]`.
+- **What the audio confirms elsewhere.** The moderator's "in addition to the community benefits"
+  (00:20:12) and "the city's share of property tax" in the bottom line (00:22:23) are spoken that
+  way. They are not caption errors (§The money, above). The $50 million question stays `[open]`.
 
 ## Appendix — the City's statement, as pasted (2026-10-12)
 
