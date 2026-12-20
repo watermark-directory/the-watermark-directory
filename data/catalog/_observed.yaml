@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T21:14:38.930287+00:00'
+reconciled_at: '2026-12-20T21:32:46.368925+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -401,8 +401,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 5233253fc7b64c6002389f5207bf4e83549dec508e34eaa569d0a4b84266513d
-    size_bytes: 824382
+    sha256: 4db00dbe70dbc560c50c0a962203c423e2bf8ff02a5f876848a992bdcd821c36
+    size_bytes: 829696
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -612,8 +612,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: 5bba07518c063945457bda7130e4bbaeebb360fed5d74f0b6deca621c3e3e2f7
-        size_bytes: 19972
+        sha256: 917b2ac7510b475ea96302d1963a47c0c4bee7cc146b89c7aba6cf7952b60583
+        size_bytes: 25286
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1851,8 +1851,8 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: df489c178eeb46f6d56cb9192afca2ce374737cca4c1aebce61a46448d56f5f3
-    size_bytes: 146303
+    sha256: 53c1ede1e3abc6244810083f878cb796698df9d4018a9785d3e80f383594a106
+    size_bytes: 146702
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -2022,8 +2022,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: cfa7a41f25598d8dc53697c0898deaa99fb8df476f6be8ccbfc65edb8e180055
-        size_bytes: 5900
+        sha256: 44ab8bc0447fe30337c99ba50df54ae796e52380e9186a215cef6384a0be61d6
+        size_bytes: 6299
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4513,6 +4513,26 @@ entries:
     size_bytes: 16012
     lfs_materialized: true
     file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:springfield
+  springfield-grid:
+    exists: true
+    sha256: 6ea7b91745d22cadb9ee585065ea048a2b4bc1e700f2059d7348a810bfda4127
+    size_bytes: 7947
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:springfield
+  springfield-record:
+    exists: true
+    sha256: b46dc3d640c5276f4704d62f8f5fdfcd965a74a9cad82d8e12359970ca66db92
+    size_bytes: 33218
+    lfs_materialized: true
+    file_count: 5
     missing: []
     asof: null
     stale: false

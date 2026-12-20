@@ -2018,7 +2018,13 @@ _SPRINGFIELD = SiteProfile(
         0.0,
         0.0,
     ),  # [open] pending an identified corridor on the Mad River
-    plant_receiving={},  # [open] pending the Springfield-area WWTP NPDES fact sheet(s)
+    # The instrument is in hand (#1415): NPDES 1PE00007*VD, City of Springfield WWTP, 965 Dayton
+    # Ave, discharges to the Mad River at RM 25.35 plus CSOs mostly to Buck Creek
+    # (data/extracted/oepa/springfield/1PE00007.npdes.yaml) [verified]. It is NOT keyed in here
+    # yet because the key must be a watch-item id from data/reference/springfield/watch-items.geojson
+    # (the routed balance joins on it, as Findlay's does), and that layer is not committed for
+    # Springfield. Keying it to an invented id would be a lookup that matches nothing. [open]
+    plant_receiving={},
     abstraction_gage="03269500",  # [verified] Mad River near Springfield OH
     supply_gage_primary="03269500",  # [verified] Mad River near Springfield
     supply_gage_secondary="03268100",  # [verified] Buck Creek bl CJ Brown Reservoir (the second supply water)
@@ -2129,7 +2135,12 @@ _SPRINGFIELD = SiteProfile(
             ),
         ),
     ),
-    serving_utility_citation="EIA-861 2024 Service_Territory: Clark County, OH is served by Dayton Power & Light (#4922), Duke Energy Ohio (#3542) and Ohio Edison — no AEP; the Springfield city LSE is DP&L #4922. [verified]",
+    # The COUNTY backdrop stays DP&L #4922 (issue #1416's own discipline: keep the feed on the
+    # county-verified default until the territory instrument is pulled), but the CAMPUS is not on
+    # it: ATSI's OPSB construction notice 24-0809-EL-BNR (2024-09-30) taps an ATSI 138 kV line for
+    # two "retail delivery points" to 5C's own Benjamin Substation, ~200 MVA in two phases, costs
+    # allocated among "ATSI, Ohio Edison and the Customer" (PDF pp. 2-6) — PJM zone ATSI, not DAY.
+    serving_utility_citation="EIA-861 2024 Service_Territory: Clark County, OH is served by Dayton Power & Light (#4922), Duke Energy Ohio (#3542) and Ohio Edison — no AEP; the county backdrop LSE is DP&L #4922. [verified] CAVEAT — the 5C CMH01 campus at 601 Benjamin Dr is served off ATSI's East Springfield-North Titus 138 kV line through the customer-owned Benjamin Substation (OPSB 24-0809-EL-BNR, ~200 MVA, PJM need ATSI-2024-044), so its load lands in PJM ATSI; the retail utility is Ohio Edison [inference — named in the notice's cost allocation; the PUCO territory map is open].",
     lmp_usd_mwh=46.42,  # connector-sourced DAY-zone 2025 day-ahead annual mean [verified]
     lmp_citation=(
         "PJM Data Miner 2 da_hrl_lmps, DAY zone (pnode 34508503), 2025 day-ahead annual mean "

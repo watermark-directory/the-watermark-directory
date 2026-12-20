@@ -1,0 +1,84 @@
+# Clark County Resolution 2026-0705 — Z-2026-04, -05, -06, City of Springfield airport/JEDD land A-1 to I-1 (80.93 ac), approved 2026-09-09 over the RZC's negative recommendation
+#
+# ⚠️ The first line above is read VERBATIM as this record's label in the yidam corpus mirror.
+#
+# WHAT THIS IS: the BOCC decision on the three of the five airport/JEDD cases the Rural Zoning
+# Commission did not recommend (no second on 2026-07-09; defeated 1-2 on 2026-08-06). The first
+# two are 2026-08-12-res-2026-0645-z-2026-03-07-airport-rezonings.resolution.yaml.
+# NOT the 5C campus.
+#
+# TAG VOCABULARY: [verified] / [inference] / [reference] / [open] as in ENRICHMENT.md.
+
+as_of: '2026-12-20'
+site: springfield
+strengthens: [record]
+
+source:
+  instrument: county-commission-journal
+  file: data/documents/springfield/clark-county/M_09092026-1321.pdf
+  sha256: '24a59d82d16daf29b1fd65bc13d82f740704b487afe7918457aaf3985a8e9eaa'
+  content_verified: native_text
+  companion_file: data/documents/springfield/clark-county/M_08062026-1301.pdf
+  companion_sha256: '1074f0efed21b35540b7cdee4c0fb62a9350a2a97dbb83d9b012bc1bb7b32b58'
+pages_read: [0, 1, 2, 4, 5]
+
+resolution:
+  instrument: >-
+    Clark County Board of Commissioners Resolution 2026-0705 — rezoning cases Z-2026-04 (6.14 ac),
+    Z-2026-05 (71.19 ac) and Z-2026-06 (3.6 ac), filed by the City of Springfield, Green Township,
+    from A-1 Agricultural to I-1 Light Industrial
+  resolution_no: '2026-0705'
+  cases: [Z-2026-04, Z-2026-05, Z-2026-06]
+  body: Board of County Commissioners, Clark County, Ohio
+  body_kind: county_commissioners
+  subject_matter: rezoning
+  adopted: '2026-09-09'          # [verified] p. 5
+  outcome: approved
+  vote: >-
+    [verified] p. 5 — one motion by Cmsr. Patterson covering all three cases, with a letter to the
+    County Engineer on Peacock Road truck traffic and Blee Road flooding; seconded by Cmsr.
+    Kaffenbarger; 3-0 (Kaffenbarger, Patterson, Rittenhouse, each "Yes").
+  overrides_rzc: >-
+    [verified] pp. 0-1 — the RZC recommended against each case on 2026-08-06; the Planning
+    Commission recommended approval on 2026-07-01; staff recommended approval with the Engineer's
+    conditions. RZC minutes 2026-08-06, pp. 2-3: each recommendation to approve failed 1-2 (Yes:
+    Leis; No: Gracy, Stridsberg). RZC minutes 2026-07-09, pp. 11-12: Z-04 and Z-05 died for lack of
+    a second; no motion on Z-06.
+  parcels:
+    - {case: Z-2026-04, acres: 6.14, parcel_id: '1001200035000028', location: 'Springfield-Jamestown Rd, corner of Wesley and State Route 72'}   # [verified] pp. 0-1
+    - {case: Z-2026-05, acres: 71.19, location: '5232 Peacock Road; most frontage on Blee Road'}                                                 # [verified] pp. 0-1
+    - {case: Z-2026-06, acres: 3.6, parcel_id: '1001200035000027', location: 'along Route 72, immediately south of Z-2026-04'}                   # [verified] pp. 0-1
+  five_case_total_acres: >-
+    [inference] 295.54 = 94.61 + ~120 + 6.14 + 71.19 + 3.6 (Z-03 and Z-07 in Res. 2026-0645); "~"
+    carried from Z-07's "approximately 120".
+
+  data_center_statements:     # [verified] p. 2 — attributed, as the journal records them
+    rittenhouse: >-
+      asked Mr. Franzen whether he would object to parameters on the zoning "to exclude data
+      centers to hold this to supporting the aeronautical industries".
+    franzen: >-
+      "would not object to prohibiting data centers in the area" but cautioned against defining
+      permitted development narrowly; the focus is "aerospace, aerospace suppliers, and
+      defense-related businesses"; the city "has no interest in developing solar farms, data
+      centers, or similar uses on the property".
+    patterson: >-
+      "data centers would not be allowed under this zoning due to the action the commissioners
+      previously approved for data centers to be under I-2 zoning".
+    dietz: '"there is already a prohibition in place because the zoning is from A-1 to I-1, not I-2."'
+  no_deed_restriction: >-
+    [verified by absence] The motion as recorded (p. 5) attaches no data-center exclusion or other
+    use condition to the rezoning; the protection is the zoning code's I-1/I-2 split, which a later
+    I-2 rezoning or an annexation could remove. [inference]
+
+  jedd: >-
+    [verified] p. 2 — asked whether all three are in the JEDD, Mr. Franzen said "two parcels
+    around the barn on the corner of 72 and Wesley Road are not", that the city has amended the
+    JEDD to bring acquired property in, and that "if the city ever acquires the farm that would
+    make the property contiguous, then the city would at that time add the properties to the
+    JEDD". So part of this land sits OUTSIDE the JEDD's non-annexation clause today. [open] which
+    farm, and whether any acquisition or JEDD amendment has followed.
+
+  confidence: high
+  warnings:
+    - journal_is_summary — every page carries an AI-assistance disclaimer
+    - posted_copy_unsigned

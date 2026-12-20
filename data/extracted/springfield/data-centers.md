@@ -261,7 +261,10 @@ found the application (2025-02-07), the draft (2025-06-03) and the final. Read i
   of the permitted units has begun or been contracted. Reported construction of the campus is not
   the same fact.
 - **The permit holder is CMH01 Holdings LP.** "5C Data Centers" appears only in Ohio EPA's notice
-  of the application. The corporate tie between the two is `[open]` (#1954).
+  of the application. The corporate tie between the two is `[open]` (#1954). (Update, same
+  day: ATSI's OPSB construction notice names the parcel's owner as "the Customer's holding entity
+  CMH01 HOLDINGS LP", the Customer being 5C Data Center USA, Inc. `[verified]`. The SOS filing
+  chain behind that is still #1954.)
 
 ### Crusoe — dated negative `[verified]`
 
@@ -269,3 +272,97 @@ On 2026-12-20 the Ohio EPA public-notice index was searched for Clark County acr
 (1,015 notices). No notice names Crusoe, Vultr or The Constant Company, and no data center appears
 other than CMH01 Holdings LP. This is a negative for the index, not proof that no Crusoe filing
 exists under another entity name.
+
+## Update 2026-12-20 — governance and grid instruments
+
+Seven instruments were shelved, read and extracted (#1413, #1416, #1417). Each figure below is
+read off the instrument and cited to a page in its extraction.
+
+### The transmission edge — OPSB 24-0809-EL-BNR `[verified]`
+
+ATSI's construction notice, dated 2024-09-30, covers a ~115 ft 138 kV tap from the East
+Springfield–North Titus line. The tap serves **5C Data Center USA, Inc.'s own Benjamin Substation**
+through **two new 138 kV retail delivery points**, and the load addition is **~200 MVA**:
+
+- **Phase 1:** up to 100 MVA. Cost is $2.61M in the notice and $2.47M on the PJM slide, with a
+  forecast in-service date of 2025-03-01.
+- **Phase 2:** an eleven-breaker 138 kV switching station plus 3 × 30 MVAR of capacitors. Cost is
+  $23.6M, with a forecast in-service date of 2028-11-01. Phase 2 needs a future OPSB filing.
+
+The PJM need number is ATSI-2024-044. The campus load therefore lands in **PJM ATSI**, while the
+county backdrop is DP&L / DAY. The retail utility is Ohio Edison `[inference]`: Ohio Edison is
+named in the notice's cost allocation, and the PUCO territory map is `[open]`. The demand-pressure
+feed stays on the county default, with this caveat in the profile (#1416). Read in
+`data/extracted/grid/springfield/24-0809-el-bnr-benjamin-substation-tap.project.yaml`. The copy is
+the applicant's own; the DIS docket copy was unreachable.
+
+### The incentive — City Ord. 24-341 `[verified]`
+
+**City Ord. 24-341** was signed and passed 5–0 on 2024-12-17. It grants a 15-year, 100%
+real-property abatement under R.C. 5709.62. The agreement prices the project at **$1,306,250,000**:
+Phase I (2024–25) is $620.75M and Phase II (2028) is $685.5M. Jobs rise from 8 to 100 by 2028,
+with a $12,688,000 payroll.
+
+The company's signed application (Exhibit A) says:
+
+- 5CDC bought the **former LexisNexis data center**.
+- The project means "bringing over 200MW to the site in partnership with FirstEnergy".
+- Up to $1.32B is going "into onsite substation, rehabbing the existing legacy facility and
+  building new ~150K sqft. structure".
+
+The posted agreement is the unexecuted form. The ordinance says "Inc." and the agreement says
+"LP" (`[open]`). The minutes' "$3.3 billion" is a speaker's figure, not the instrument's.
+
+### The city moratorium — Ord. 26-189 `[verified]`
+
+The **number is no longer `[open]`.** It is read off the signed ordinance's own page: **Ord.
+26-189**, passed 5–0 on 2026-07-14.
+
+- **Scope:** a six-month moratorium on processing anything for a "newly proposed" High-Density
+  Computing Facility, meaning more than 25 MW aggregate demand, substations and backup generation
+  included.
+- **Dates:** it takes effect ~2026-07-28 and lapses ~2027-01-28 unless extended `[inference]`.
+- **Extension:** none was found in the City minutes through 2026-12-15.
+
+### The county regime — Res. 2026-0546 (ZA-2026-01) `[verified]`
+
+Adopted 3–0 on 2026-07-08. Data centers become a conditional use in **I-2 only**, a district that
+**no county-administered township has**. The regime as staff presented it:
+
+- **Setbacks:** 500 ft from property lines, 300 ft from roads, 1,500 ft from homes.
+- **Operations:** closed-loop cooling, no wells, backup-only generators.
+- **Decommissioning:** a decommissioning plan with financial assurance.
+
+The adopted Section 749 text is not posted (`[open]`). The regime does not reach the City or land
+annexed into it.
+
+At the same hearing, Cmsr. Rittenhouse said the LexisNexis property's owner "recently purchased an
+additional significant amount of land adjoining the property" and may annex it into the city.
+That is a lead, not an instrument. The 24-341 agreement's "current and planned acquisition of
+approximately 40 acres" is the nearest instrument.
+
+### The five airport/JEDD rezonings — Res. 2026-0645 and 2026-0705 `[verified]`
+
+All five City-of-Springfield cases, Z-2026-03 through -07 (~295.5 ac, A-1 → I-1), were approved
+3–0:
+
+- **2026-08-12:** Z-03 and Z-07, as the Rural Zoning Commission recommended.
+- **2026-09-09:** Z-04, Z-05 and Z-06, **overriding** the RZC's 1–2 recommendations against.
+
+I-1 does not permit a data center under ZA-2026-01. The City said it "has no interest in" data
+centers there, and no deed or zoning condition was attached. Part of the land sits outside the
+JEDD's non-annexation clause.
+
+### Water — the City's own statement `[verified]`
+
+The approved minutes of 2025-11-18 record Service Director Moore's statement on the data center's
+water:
+
+- It "is expected to use approximately 300,000 gallons of water per day".
+- It runs closed-loop cooling, and its wastewater is "limited to restrooms and sinks".
+- It would rank "the fourth-largest water user on the system".
+- The City pumps about 9 MGD against an 18 MGD capacity.
+
+The same minutes record Mr. Franzen saying a "newly announced data center will be located within
+this expanded facility". Which tenant that is, is `[open]`. This is a City official's statement in
+an approved record, not a water-service agreement (#1415).

@@ -1,0 +1,85 @@
+# Clark County Resolution 2026-0645 — Z-2026-03 and Z-2026-07, City of Springfield airport/JEDD land A-1 to I-1 (~214.6 ac), approved 2026-08-12
+#
+# ⚠️ The first line above is read VERBATIM as this record's label in the yidam corpus mirror.
+#
+# WHAT THIS IS: the first two of five City-of-Springfield rezoning cases (Z-2026-03 … Z-2026-07,
+# ~295.5 acres in all) around Springfield-Beckley Airport in Green Township, heard together at the
+# Rural Zoning Commission on 2026-07-09 and decided by the BOCC in two batches. This file is the
+# BOCC decision on the two the RZC recommended; the other three are
+# 2026-09-09-res-2026-0705-z-2026-04-05-06-airport-rezonings.resolution.yaml.
+# NOT the 5C campus. Read with the county's ZA-2026-01: I-1 does not permit a data center.
+#
+# TAG VOCABULARY: [verified] / [inference] / [reference] / [open] as in ENRICHMENT.md.
+
+as_of: '2026-12-20'
+site: springfield
+strengthens: [record]
+
+source:
+  instrument: county-commission-journal
+  file: data/documents/springfield/clark-county/M_08122026-1308.pdf
+  sha256: '7592170ccb0e7170ede28e4c6bd084a344ee80618fa05923936caeb674e296f5'
+  content_verified: native_text
+  companion_file: data/documents/springfield/clark-county/M_07092026-1268.pdf
+  companion_sha256: '7217ab512e961ac0e318db303f4cb933bc4d9a283c65ed5fca55a8ba12d354cc'
+pages_read: [0, 1, 2, 3, 4]
+
+resolution:
+  instrument: >-
+    Clark County Board of Commissioners Resolution 2026-0645 — rezoning cases Z-2026-03 (94.61 ac)
+    and Z-2026-07 (~120 ac), filed by the City of Springfield, Green Township, from A-1
+    Agricultural to I-1 Light Industrial
+  resolution_no: '2026-0645'
+  cases: [Z-2026-03, Z-2026-07]
+  body: Board of County Commissioners, Clark County, Ohio
+  body_kind: county_commissioners
+  subject_matter: rezoning
+  adopted: '2026-08-12'          # [verified] Journal 109 p. 174 ff.; votes on PDF p. 4
+  outcome: approved
+  vote: >-
+    [verified] p. 4 — each case moved by Cmsr. Patterson and carried 3-0 (Kaffenbarger, Patterson,
+    Rittenhouse, each "Yes").
+  applicant_and_owner: City of Springfield   # [verified] p. 0; Tom Franzen "(property owner)" p. 1
+  purpose_as_filed: >-
+    [verified] p. 0 — "for the purpose of ensuring zoning consistency for parcels" around the
+    Springfield-Beckley Airport and/or within the Joint Economic Development District (JEDD).
+  parcels:
+    - case: Z-2026-03
+      acres: 94.61                          # [verified] p. 0
+      parcel_id: '1001200035000037'         # [verified] p. 0
+      location: along West Blee Road; south of West Valley, along Springfield-Jamestown Road   # [verified] p. 0
+    - case: Z-2026-07
+      acres: ~120                           # [verified] p. 0 "approximately 120 acres"
+      parcel_id: '1001100005000013'         # [verified] p. 0
+      location: 1201-1699 W Blee Road (RZC minutes p. 12); West Jackson Road the closest road (journal p. 0)
+  recommendations:
+    staff: approve, with the County Engineer's (and for Z-03, ODOT's) conditions   # [verified] p. 1
+    planning_commission: approve, 2026-07-01                                       # [verified] p. 1
+    rural_zoning_commission: >-
+      [verified] RZC minutes 2026-07-09, p. 11-12 — each recommended for approval 2-1 (Yes:
+      Stridsberg, Gracy; No: Leis).
+
+  record_statements:
+    franzen_on_electra: >-
+      [verified] p. 1 — Assistant City Manager Tom Franzen: the rezoning "did not start because of
+      Electra"; "Although the recent sale of roughly 90 acres may make the new acreage appear
+      directly tied to Electra", it is a broader site-readiness effort. [open] which 90 acres,
+      sold by whom to whom — not in this record.
+    jedd: >-
+      [verified] p. 1 — the JEDD "includes a non-annexation clause", collects a 1% income tax, and
+      "has been amended over time to add property".
+    annexation: >-
+      [verified] p. 3 — Cmsr. Rittenhouse: the parcels "could not be annexed without a continuous
+      connection to city property, and the nearest city property is approximately four miles away".
+
+  data_center_posture: >-
+    [inference] Under ZA-2026-01 (Res. 2026-0546, effective ~2026-08-07) a data center on
+    county-zoned land requires I-2; these parcels went to I-1. The record's own statements to that
+    effect are in the 2026-09-09 journal (Res. 2026-0705). The non-annexation clause and the
+    four-mile gap are what keep the parcels under county zoning — a JEDD amendment or a
+    contiguous annexation would change that. [open]
+
+  confidence: high
+  warnings:
+    - journal_is_summary — every page carries an AI-assistance disclaimer
+    - posted_copy_unsigned

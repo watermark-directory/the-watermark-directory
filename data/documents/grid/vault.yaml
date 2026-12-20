@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-18T21:53:40+00:00'
+  generated_at: '2026-12-20T21:28:34+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 25
-    bytes: 79252764
-    distinct_addresses: 25
+    artifacts: 26
+    bytes: 93591796
+    distinct_addresses: 26
 artifacts:
 - rel: documents/grid/aep-lyka-2026/Lyka_MapPoster2.pdf
   sha256: bc4de8082ebdcbed674045cce2b10f73de98fc95e6e783c644b1b6372e7e715f
@@ -91,6 +91,11 @@ artifacts:
 - rel: documents/grid/sidney/4184081.pdf
   sha256: 7bb20cb1fcdd88b71e96c27c87851746be29858ebfd870876e12403f624ebf95
   bytes: 10261
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/springfield/e-springfield-n-titus-cn.pdf
+  sha256: 7748ac5de313916e3067d868cb94e7e379ce11372a420695e620eb7ef78efea4
+  bytes: 14339032
   media_type: application/pdf
   redistributable: true
 - rel: documents/grid/van-wert/VanWert-Haviland-Adjustment-PublicNotice.pdf

@@ -1,6 +1,6 @@
 {
   "site": "springfield",
-  "catalog_version": "0995ac2d59a8a974d818d82ee372c30c341eab3c1e45beabb6505d6070fc50a6",
+  "catalog_version": "78ed535842527b36d2a1d37ef08af5334a02e5887ee77063abc0d8e551df3882",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -1060,6 +1060,22 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:springfield:springfield-grid",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "springfield-grid",
+      "title": "Springfield — the ATSI 138 kV tap to 5C's Benjamin Substation, OPSB 24-0809-EL-BNR (Extraction)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:springfield-record",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "springfield-record",
+      "title": "Springfield — the governance record (Ord. 24-341 Enterprise Zone, Ord. 26-189 moratorium, the county I-2 data-center regime, the five airport/JEDD rezonings)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:springfield:thermal",
       "kind": "dataset",
       "site": "springfield",
@@ -1164,12 +1180,92 @@
       "feed": "entities"
     },
     {
+      "handle": "lead:springfield:ADJOINING-LAND",
+      "kind": "lead",
+      "site": "springfield",
+      "local_id": "ADJOINING-LAND",
+      "title": "What land did the LexisNexis-campus owner buy next door, and will it be annexed into the City?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:springfield:CONSTANT-TCA-AWARD",
+      "kind": "lead",
+      "site": "springfield",
+      "local_id": "CONSTANT-TCA-AWARD",
+      "title": "The Constant Company's $901M Springfield sales-tax exemption — is it the CMH01 campus?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:springfield:CRUSOE-WHERE",
+      "kind": "lead",
+      "site": "springfield",
+      "local_id": "CRUSOE-WHERE",
+      "title": "Where is Crusoe? A state-award operator with no parcel on any Clark County record",
+      "feed": "leads"
+    },
+    {
       "handle": "lead:springfield:GH-523",
       "kind": "lead",
       "site": "springfield",
       "local_id": "GH-523",
       "title": "Records request: Clark County rezoning Z-2026-05 (5232 Peacock Rd / Springfield-Beckley airport JEDD) — name the end use",
       "feed": "leads"
+    },
+    {
+      "handle": "lead:springfield:MORATORIUM-LAPSE-2027-01",
+      "kind": "lead",
+      "site": "springfield",
+      "local_id": "MORATORIUM-LAPSE-2027-01",
+      "title": "Springfield's data-center moratorium (Ord. 26-189) runs out around 2027-01-28 — renew, replace, or lapse?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:springfield:NDA-REQUEST",
+      "kind": "lead",
+      "site": "springfield",
+      "local_id": "NDA-REQUEST",
+      "title": "Do the City or County hold a non-disclosure agreement with 5C, CMH01, The Constant Company or Crusoe?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:springfield:PHASE-2-SUBSTATION",
+      "kind": "lead",
+      "site": "springfield",
+      "local_id": "PHASE-2-SUBSTATION",
+      "title": "Watch for the Phase 2 OPSB filing — the eleven-breaker 138 kV station that takes the campus to 200 MVA",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:springfield:PTIO-LAPSE-2027-01-09",
+      "kind": "lead",
+      "site": "springfield",
+      "local_id": "PTIO-LAPSE-2027-01-09",
+      "title": "The CMH01 air permit lapses on 2027-01-09 unless construction of the 48 generators has begun",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:springfield:VULTR-REGION-SENSOR",
+      "kind": "lead",
+      "site": "springfield",
+      "local_id": "VULTR-REGION-SENSOR",
+      "title": "A free go-live sensor: when does Vultr list an Ohio region?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:springfield:WATER-300K",
+      "kind": "lead",
+      "site": "springfield",
+      "local_id": "WATER-300K",
+      "title": "300,000 gallons a day of City water — under what agreement, and for which tenant?",
+      "feed": "leads"
+    },
+    {
+      "handle": "record:springfield:grid/springfield/24-0809-el-bnr-benjamin-substation-tap.project.yaml",
+      "kind": "record",
+      "site": "springfield",
+      "local_id": "grid/springfield/24-0809-el-bnr-benjamin-substation-tap.project.yaml",
+      "title": "The East Springfield-North Titus 138 kV tap to Benjamin Substation — ATSI's construction notice for two new 138 kV retail delivery points to 5C Data Center USA, Inc., a ~200 MVA load addition in two phases (Phase 1 up to 100 MVA; Phase 2 an eleven-breaker 138 kV switching station)",
+      "feed": "records"
     },
     {
       "handle": "record:springfield:oepa/springfield/1PE00007.npdes.yaml",
@@ -1185,6 +1281,46 @@
       "site": "springfield",
       "local_id": "oepa/springfield/P0137676.ptio.yaml",
       "title": "CMH01 Holdings LP data center (601 Benjamin Dr)",
+      "feed": "records"
+    },
+    {
+      "handle": "record:springfield:springfield/city-commission/2024-12-17-ord-24-341-cmh01-enterprise-zone.resolution.yaml",
+      "kind": "record",
+      "site": "springfield",
+      "local_id": "springfield/city-commission/2024-12-17-ord-24-341-cmh01-enterprise-zone.resolution.yaml",
+      "title": "City of Springfield Ordinance No. 24-341 — authorizing the City Manager to enter into an Enterprise Zone Agreement with CMH01 Holdings Inc. (5C Data Centers, 601 Benjamin Dr): 100% real-property exemption for 15 years",
+      "feed": "records"
+    },
+    {
+      "handle": "record:springfield:springfield/city-commission/2026-07-14-ord-26-189-hdcf-moratorium.resolution.yaml",
+      "kind": "record",
+      "site": "springfield",
+      "local_id": "springfield/city-commission/2026-07-14-ord-26-189-hdcf-moratorium.resolution.yaml",
+      "title": "City of Springfield Ordinance No. 26-189 — a six-month moratorium on the establishment, development, processing, review and approval of High-Density Computing Facilities (aggregate power demand over 25 MW) within the City",
+      "feed": "records"
+    },
+    {
+      "handle": "record:springfield:springfield/clark-county/2026-07-08-res-2026-0546-za-2026-01-data-centers.resolution.yaml",
+      "kind": "record",
+      "site": "springfield",
+      "local_id": "springfield/clark-county/2026-07-08-res-2026-0546-za-2026-01-data-centers.resolution.yaml",
+      "title": "Clark County Board of Commissioners Resolution 2026-0546 — adopting Zoning Text Amendment ZA-2026-01: data centers a conditional use in the Heavy Industrial (I-2) district only, under a new Section 749 \"Data Centers\"",
+      "feed": "records"
+    },
+    {
+      "handle": "record:springfield:springfield/clark-county/2026-08-12-res-2026-0645-z-2026-03-07-airport-rezonings.resolution.yaml",
+      "kind": "record",
+      "site": "springfield",
+      "local_id": "springfield/clark-county/2026-08-12-res-2026-0645-z-2026-03-07-airport-rezonings.resolution.yaml",
+      "title": "Clark County Board of Commissioners Resolution 2026-0645 — rezoning cases Z-2026-03 (94.61 ac) and Z-2026-07 (~120 ac), filed by the City of Springfield, Green Township, from A-1 Agricultural to I-1 Light Industrial",
+      "feed": "records"
+    },
+    {
+      "handle": "record:springfield:springfield/clark-county/2026-09-09-res-2026-0705-z-2026-04-05-06-airport-rezonings.resolution.yaml",
+      "kind": "record",
+      "site": "springfield",
+      "local_id": "springfield/clark-county/2026-09-09-res-2026-0705-z-2026-04-05-06-airport-rezonings.resolution.yaml",
+      "title": "Clark County Board of Commissioners Resolution 2026-0705 — rezoning cases Z-2026-04 (6.14 ac), Z-2026-05 (71.19 ac) and Z-2026-06 (3.6 ac), filed by the City of Springfield, Green Township, from A-1 Agricultural to I-1 Light Industrial",
       "feed": "records"
     },
     {

@@ -112,7 +112,7 @@ def test_meta_kind_allowlist_claims_exactly_its_members() -> None:
     assert {k: len(v) for k, v in sorted(census.items())} == {
         "grid-interconnection-need": 1,
         "grid-siting-project": 4,
-        "opsb-siting-case": 1,
+        "opsb-siting-case": 2,  # + Springfield 24-0809-EL-BNR (#1416)
         "tariff-posture": 2,
         "transmission-project": 2,
     }
