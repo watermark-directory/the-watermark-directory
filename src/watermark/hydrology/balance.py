@@ -4,7 +4,9 @@ The spine is the four county/Lima WWTP discharges — each plant's permitted des
 read from the structured, document-cited ``design_flow_mgd`` in ``routing.yaml`` (the
 ``watch-items.geojson`` summary prose is only a logged fallback; WS-22, issue 1622) —
 routed to its cited receiving water. The forcing function — the BOSC data-center campus —
-contributes its documented FM-2 discharge plus a *derived* consumptive cooling loss (the
+contributes a routed discharge only through a *confirmed* forcemain carrying a documented
+flow (Lima has none since FM-2 was re-graded ``planned``, #2090 follow-up) plus a *derived*
+consumptive cooling loss (the
 sourced power-based central from ``watermark.hydrology.cooling``). The abstraction end is
 grounded with *live* NWIS river flow when available.
 
@@ -128,16 +130,23 @@ def _receiving_for(
 
 
 def _surface_bosc_routing(routing: RoutingTable | None, warnings: list[str]) -> None:
-    """Record where BOSC's wastewater goes — and flag theorized routes as excluded.
+    """Record where BOSC's wastewater goes — and flag every unconfirmed route as excluded.
 
-    Encodes the standing requirement: BOSC output is routed to Lima (FM-2) and the
-    American plants (FM-1) only; Shawnee II's FM-3 is theorized and held out of the
-    balance, so its lack of a known route is explicit rather than silently assumed.
+    Encodes the standing requirement: only a confirmed route (drawn or authorized on a
+    primary record) feeds the balance. Lima's FM-1 to the American plants is confirmed;
+    its FM-2 to the City sewer is ``planned`` (procured, never authorized) and Shawnee II's
+    FM-3 is ``theorized`` — both held out, each named, so their absence is explicit.
     """
     if routing is None:
         return
     for route in routing.confirmed_bosc_routes():
         log.info("hydro.bosc_routing.confirmed", via=route.via, to=route.to)
+    for route in routing.planned_bosc_routes():
+        warnings.append(
+            f"BOSC routing via {route.via} to {', '.join(route.to)} is PLANNED — procured on a "
+            "primary record but not drawn on an approved plan, not authorized for discharge, and "
+            "carrying no documented flow — excluded from the balance."
+        )
     for route in routing.theorized_bosc_routes():
         warnings.append(
             f"BOSC routing via {route.via} to {', '.join(route.to)} is THEORIZED "
@@ -222,23 +231,22 @@ CAMPUS_COOLING_DERIVED_WARNING_PREFIX = (
 def _campus_node(
     path: Path, warnings: list[str], routing: RoutingTable | None, *, settings: Settings
 ) -> WaterBalanceNode | None:
-    """The BOSC data-center campus: documented FM-2 discharge + a derived cooling loss.
+    """The BOSC data-center campus: a confirmed routed discharge (if any) + a derived cooling loss.
 
     Gated on a committed campus-discharge feature (``bosc-fm2``) in the site's
     watch-items: a site that has not committed a data-center forcemain discharge carries
     no campus forcing node (``None``) rather than fabricating one from the facility alone
     (#829) — the balance stays the municipal WWTP loop + assimilative screen.
 
-    **The FM-2 figure plays two roles, and they are NOT independent (#1634).** The same
-    documented ~2.5 MGD industrial discharge (CMAR RFQ §A.6) is (a) this node's
-    ``return_flow`` — the campus's routed discharge to Lima — and (b) the basis for the
-    cooling bracket's bottom-up upper bound (``SiteFacility.blowdown_mgd`` read by
-    :func:`watermark.hydrology.cooling_models._derive_evaporative_tower`, which takes it as
-    tower blowdown and back-solves evaporation as blowdown x (CoC-1)). So the bottom-up
-    method corroborates the top-down power x WUE estimate **only** with respect to the power
-    basis: both it and the return flow inherit any error in the one document, and neither is
-    a check on the other. ``tests/test_hydro_balance.py`` locks the two to one figure so a
-    silent divergence between the copies surfaces instead of reading as agreement.
+    **The campus ``return_flow`` is a routed discharge, so it needs a confirmed route.** Until
+    the #2090 follow-up it was 2.5 MGD "FM-2 to Lima", sourced to a research-dossier feature
+    the dossier itself marks ``planned``. The County's CMAR RFQ procures that 16" main but no
+    approved plan draws it, no authorization covers discharge through it, and 2.5 MGD is the
+    pump station's total firm capacity, not an FM-2 flow. With FM-2 ``planned`` in
+    ``routing.yaml``, :meth:`RoutingTable.forcemain_design_flow` yields nothing and the node
+    carries **no** return flow — the FM-2 what-if is the ``fm2-city-forcemain`` theory. The
+    2.5 MGD ceiling still bounds the cooling bracket (``SiteFacility.blowdown_mgd``, re-cited
+    to the RFQ), a role that never depended on where the water goes (#1634).
     """
     fm2_feat = next(
         (f for f in _features(path) if (f.get("properties") or {}).get("id") == "bosc-fm2"),
@@ -251,32 +259,40 @@ def _campus_node(
         if is_reference_site(settings.site):
             warnings.append("BOSC campus: FM-2 discharge not found in watch-items.")
         return None
-    structured_fm2, structured_fm2_cite = (
-        routing.forcemain_design_flow("bosc-fm2") if routing is not None else (None, None)
-    )
-    fm2_mgd, _expanding, fm2_approx = _design_mgd(
-        structured_fm2,
-        str((fm2_feat.get("properties") or {}).get("summary", "")),
-        subject="bosc-fm2",
-    )
 
     return_flow = None
-    if fm2_mgd is not None:
-        marker = "~" if fm2_approx else ""
-        return_flow = ProvenancedValue.from_document(
-            mgd_to_cfs(fm2_mgd),
-            "cfs",
-            citation=_design_flow_citation(
-                f"bosc-fm2 ({marker}{fm2_mgd} MGD industrial discharge to Lima)",
-                structured_fm2_cite,
-            ),
+    fm2_route = routing.route("bosc-fm2") if routing is not None else None
+    if fm2_route is not None and fm2_route.status != "confirmed":
+        # A curated route the record does not establish: no flow, and say why (#2090 follow-up).
+        warnings.append(
+            f"BOSC campus: no routed discharge — FM-2 is {fm2_route.status.upper()}, not "
+            "confirmed, so its flow is held out of the balance (theory fm2-city-forcemain)."
         )
     else:
-        warnings.append("BOSC campus: FM-2 discharge not found in watch-items.")
+        structured_fm2, structured_fm2_cite = (
+            routing.forcemain_design_flow("bosc-fm2") if routing is not None else (None, None)
+        )
+        fm2_mgd, _expanding, fm2_approx = _design_mgd(
+            structured_fm2,
+            str((fm2_feat.get("properties") or {}).get("summary", "")),
+            subject="bosc-fm2",
+        )
+        if fm2_mgd is not None:
+            marker = "~" if fm2_approx else ""
+            return_flow = ProvenancedValue.from_document(
+                mgd_to_cfs(fm2_mgd),
+                "cfs",
+                citation=_design_flow_citation(
+                    f"bosc-fm2 ({marker}{fm2_mgd} MGD industrial discharge to Lima)",
+                    structured_fm2_cite,
+                ),
+            )
+        else:
+            warnings.append("BOSC campus: FM-2 discharge not found in watch-items.")
 
     # Cooling consumptive loss isn't metered, but the design basis is now sourced:
     # derive_cooling_basis() brackets the evaporative consumptive draw from the disclosed
-    # air-permit power figure (x WUE) and the documented FM-2 blowdown. Carry the
+    # air-permit power figure (x WUE) and the pump-station capacity ceiling. Carry the
     # central (power x WUE) estimate as the campus's projected consumptive (net basin)
     # loss — `derived`, not a 0 placeholder. The scenario layer (`watermark scenario`)
     # re-derives baseline-vs-buildout and can override via `--cooling-demand`.

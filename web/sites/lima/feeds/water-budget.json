@@ -174,7 +174,7 @@
     "annual_refill_burden_mg": 1430.8,
     "plant_headroom_mgd": 11.08,
     "warnings": [
-      "central power x WUE basis (consumptive 3.136 MGD); the cooling upper bound is ~4.18 MGD consumptive (~1.3x higher). cooling upper bound capped at the WUE ceiling: 300 MW (high IT) x 2.2 L/kWh = 4.18 MGD. The disclosed 2.5 MGD blowdown x (CoC-1) = 10 MGD implies ~5.3 L/kWh cooling WUE, above the ~2.2 L/kWh ceiling, so the 2.5 MGD discharge is not all cooling blowdown (it bundles process/sanitary flow) and cooling alone can't reach it. evaporative-hyperscale WUE ceiling ~2.2 L/kWh (top of the ~1.8-2.2 L/kWh real-world evaporative range; Google fleet avg ~1.1) — a blowdown-implied cooling WUE above this indicates the disclosed discharge is not all cooling-tower blowdown; bosc-fm2 2.5 MGD industrial discharge (CMAR RFQ §A.6), taken as cooling blowdown upper bound"
+      "central power x WUE basis (consumptive 3.136 MGD); the cooling upper bound is ~4.18 MGD consumptive (~1.3x higher). cooling upper bound capped at the WUE ceiling: 300 MW (high IT) x 2.2 L/kWh = 4.18 MGD. The disclosed 2.5 MGD blowdown x (CoC-1) = 10 MGD implies ~5.3 L/kWh cooling WUE, above the ~2.2 L/kWh ceiling, so the 2.5 MGD discharge is not all cooling blowdown (it bundles process/sanitary flow) and cooling alone can't reach it. evaporative-hyperscale WUE ceiling ~2.2 L/kWh (top of the ~1.8-2.2 L/kWh real-world evaporative range; Google fleet avg ~1.1) — a blowdown-implied cooling WUE above this indicates the disclosed discharge is not all cooling-tower blowdown; BOSC pump station 2.5 MGD firm capacity at full build-out (County CMAR RFQ §A.6, Res #137-26) — a procured ceiling on the campus's total wastewater, taken as cooling blowdown upper bound"
     ]
   },
   "refill": {

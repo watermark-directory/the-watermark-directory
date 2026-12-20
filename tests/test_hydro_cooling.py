@@ -146,8 +146,9 @@ def test_lima_committed_buildout_figures_are_regression_locked(hydro_settings: S
     assert committed.receiving_summer_30q10 is not None
     assert committed.receiving_summer_30q10.value == pytest.approx(1.6)
     assert committed.receiving_1q10 is not None and committed.receiving_1q10.value == 0.0
-    assert committed.campus_routed_discharge is not None
-    assert committed.campus_routed_discharge.value == pytest.approx(3.87, abs=0.01)
+    # No confirmed route carries a documented campus flow: FM-2 is PLANNED (#2090 follow-up), so
+    # the feed field is null rather than the 3.87 cfs it carried while FM-2 was "confirmed".
+    assert committed.campus_routed_discharge is None
 
 
 # ---------------------------------------------------------------------------------------

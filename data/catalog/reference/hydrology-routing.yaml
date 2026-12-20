@@ -42,8 +42,10 @@ notes: >-
   reads here so it never falls back to a regex over the watch-items summary (WS-22, #1622); the
   `receiving_water` NAME is also the key `assimilative.check_assimilative` looks the cited design low
   flow up by, so it must be spelled as the parenthesized key, not the natural reading. `bosc_routing`
-  (Lima only) is where the BOSC campus sends its own wastewater by forcemain: FM-1/FM-2 confirmed,
-  the FM-3 Shawnee II lead carried as status:theorized so it is never silently treated as a route.
+  (Lima only) is where the BOSC campus sends its own wastewater by forcemain: FM-1 confirmed, FM-2
+  to the City sewer status:planned (procured by the County's CMAR RFQ but never drawn on an
+  approved plan or authorized — held out of the balance since the #2090 follow-up), and the FM-3
+  Shawnee II lead carried as status:theorized so it is never silently treated as a route.
   Committed for Lima plus bowling-green, findlay, sidney, van-wert and wilmington; a site with no
   table is absent from the map and the balance resolves its receiving water from the SiteProfile.
   Wilmington's was the first peer table (#886), written for exactly that reason — to supply the

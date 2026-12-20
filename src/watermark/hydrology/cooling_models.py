@@ -443,12 +443,12 @@ def _derive_evaporative_tower(
     ``derive_cooling_basis`` math moved into its archetype (#1055) — Lima's committed
     figures are regression-locked against it.
 
-    **The two methods are independent of each other, not of the water balance (#1634).**
-    The blowdown the bottom-up bound rests on is the SAME documented discharge the balance
-    carries as the campus ``return_flow`` (Lima: the ~2.5 MGD FM-2 industrial discharge —
-    see :func:`watermark.hydrology.balance._campus_node`). It cross-checks the power basis,
-    but an error in that one document moves the upper bound and the routed return flow
-    together — never read the pair as two independent observations of the campus.
+    **The bottom-up bound rests on one document (#1634).** Lima's blowdown is the BOSC pump
+    station's 2.5 MGD firm capacity (County CMAR RFQ) — a procured ceiling on the campus's
+    total wastewater, not a metered discharge. Until the #2090 follow-up the balance also
+    carried that figure as a routed "FM-2 to Lima" ``return_flow``; FM-2 is now ``planned``
+    and the balance routes none, but any future routed return sourced to the same RFQ would
+    again move together with this bound — never read such a pair as two observations.
     """
     it_load_mw, it_load_low, it_load_high, it_load_cite = _require_it_load(facility, params)
     wue_l_per_kwh, wue_cite = _resolve_wue(facility, params)

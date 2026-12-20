@@ -69,8 +69,9 @@ const effluentMultiple = dc.naturalCfs > 0 ? Math.round(effluentCfs / dc.natural
       <article class="prose">
         <h2>The discharge story (the river is already effluent)</h2>
         <p>
-          {effluentCfs} cfs treated effluent (county WWTPs {dc.wwtpCfs} + campus FM-2
-          {dc.campusFm2Cfs}) vs {dc.naturalCfs} cfs natural low flow → <strong>{dc.effluentPct}%</strong>
+          {effluentCfs} cfs treated effluent (county WWTPs {dc.wwtpCfs}{dc.campusFm2Cfs > 0
+            ? ` + campus ${dc.campusFm2Cfs}`
+            : "; no campus discharge counted"}) vs {dc.naturalCfs} cfs natural low flow → <strong>{dc.effluentPct}%</strong>
           effluent at the annual 7Q10; the share climbs to 100% as the river dries to the
           1Q10. Enable JavaScript to drag the season and stack the RSEI screen.
         </p>

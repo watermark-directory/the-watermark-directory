@@ -206,7 +206,7 @@ def _build_surcharge(
     """Judge the campus wet-weather contribution against each *receiving* plant's headroom.
 
     Only plants that actually receive campus flow (``routing_id`` in ``receivers``, the
-    confirmed FM-1/FM-2 destinations from ``routing.yaml``) are judged — so Shawnee II,
+    confirmed destinations from ``routing.yaml`` — Lima: FM-1) are judged — so Shawnee II,
     which has no campus routing, is no longer compared. The comparison is the campus
     contribution vs *wet-weather headroom* (peak hydraulic capacity - permitted average).
     Without a cited basis, fall back to the documented FM-1 receiver only.
@@ -252,12 +252,15 @@ def _surcharge_note(
     *,
     forcemain_labels: dict[str, str],
     receiver_names: dict[str, str],
+    planned: dict[str, str] | None = None,
 ) -> str:
     """Auditable record of where the campus flow goes and who is / isn't judged.
 
     Keeps the omission honest: Shawnee II is excluded because it receives no campus
     flow, and the receivers we can't quantify (no cited peak hydraulic capacity) are
-    named rather than silently dropped.
+    named rather than silently dropped. ``planned`` maps a receiver reached only by a
+    ``planned`` route (procured, never authorized — Lima's FM-2 to the City) to its forcemain,
+    so the note says why that plant is not judged instead of letting it vanish.
     """
     if basis is None or not receivers:
         return ""
@@ -286,6 +289,16 @@ def _surcharge_note(
         # Generic reason only — the site-specific "why" (e.g. Lima's Shawnee II FM-3 is
         # theorized) is surfaced by the routing layer's warnings, not baked in here (#1159).
         parts.append(f"Excluded — no campus routing: {', '.join(excluded)}.")
+    held = sorted(
+        f"{_forcemain_label(via, forcemain_labels) or via} → {receiver_names.get(n, n)}"
+        for n, via in (planned or {}).items()
+        if n not in receivers
+    )
+    if held:
+        parts.append(
+            "Not judged — route planned (procured), not confirmed or authorized: "
+            f"{', '.join(held)}."
+        )
     return " ".join(parts)
 
 
@@ -465,10 +478,11 @@ def run_tier1(
     )
 
     # --- Sanitary wet-weather surcharge ---
-    # The campus dry-weather base is the documented FM-2 industrial discharge (cited via
+    # The campus dry-weather base is the BOSC pump station's documented firm capacity (cited via
     # the sanitary basis); RDII over the sewershed remains an assumption (no calibrated R).
     # The surcharge is judged only against plants that actually receive campus flow per
-    # the routing table (FM-1 -> American Bath + American II; FM-2 -> Lima), not Shawnee II.
+    # the routing table's CONFIRMED routes (FM-1 -> American Bath + American II) — not Lima's
+    # planned FM-2, not Shawnee II's theorized FM-3.
     from watermark.hydrology.routing import load_routing
     from watermark.hydrology.sanitary import load_sanitary_basis
 
@@ -476,6 +490,11 @@ def run_tier1(
     basis = load_sanitary_basis(settings=settings)
     routing = load_routing(settings=settings)
     receivers = routing.campus_receivers() if routing is not None else {}
+    planned_receivers = (
+        {n: r.via for r in routing.planned_bosc_routes() for n in r.to}
+        if routing is not None
+        else {}
+    )
     campus_base = (
         basis.campus_industrial.value if basis is not None else prof.campus_dry_weather_mgd
     )
@@ -523,6 +542,7 @@ def run_tier1(
         receivers,
         forcemain_labels=prof.forcemain_labels,
         receiver_names=prof.sanitary_receiver_names,
+        planned=planned_receivers,
     )
 
     # The 95% SPS drainage design (loaded above for the campus geometry) grounds the result.

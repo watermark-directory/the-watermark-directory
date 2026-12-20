@@ -173,8 +173,8 @@ class ScenarioResult(BaseModel):
     receiving_1q10: ProvenancedValue | None = None  # absolute driest-day 1Q10 (cfs, often 0)
     receiving_live: ProvenancedValue | None = None  # live receiving-water streamflow, for context
     receiving_water_name: str | None = None  # which receiving water the 7Q10 is for (#900)
-    # The campus's own routed industrial discharge (cfs) — the demand node's return flow (Lima's
-    # FM-2). Surfaced top-level (#1633) so the dilution model's effluent share is feed-sourced, not
+    # The campus's own routed industrial discharge (cfs) — the demand node's return flow, which
+    # needs a CONFIRMED route (Lima: None since FM-2 was re-graded `planned`, #2090 follow-up). Surfaced top-level (#1633) so the dilution model's effluent share is feed-sourced, not
     # a hardcoded constant; None for a scenario whose balance has no discharging demand node.
     campus_routed_discharge: ProvenancedValue | None = None
     balance: WaterBalance

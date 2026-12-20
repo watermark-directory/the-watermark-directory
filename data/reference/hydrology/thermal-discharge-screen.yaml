@@ -593,8 +593,9 @@ screens:
       value: 2.5
       unit: MGD
       source: document
-      citation: bosc-fm2 2.5 MGD industrial discharge (CMAR RFQ §A.6), taken as cooling
-        blowdown upper bound
+      citation: 'BOSC pump station 2.5 MGD firm capacity at full build-out (County
+        CMAR RFQ §A.6, Res #137-26) — a procured ceiling on the campus''s total wastewater,
+        taken as cooling blowdown upper bound'
       confidence: high
       asof: null
       low: null

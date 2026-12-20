@@ -18,7 +18,7 @@ The Lima system is one closed loop on two rivers:
 | American Bath WWTP | wwtp | 2.32 cfs `[verified: document]` | Pike Run |
 | American II WWTP | wwtp | 1.86 cfs `[verified: document]` | Dug Run |
 | Lima WWTP | wwtp | 28.62 cfs `[verified: document]` | Ottawa River |
-| BOSC data-center campus | demand | 3.87 cfs `[verified: document]` | — |
+| BOSC data-center campus | demand | — | — |
 
 **Low-flow assimilative screen** — each discharge against its receiving stream's cited design low flows, the design flow matched to the criterion type (chronic aquatic-life at the **7Q10**, acute at the **1Q10**):
 
@@ -33,7 +33,7 @@ shares the reach with other permitted dischargers, the effluent-credited ratio s
 the more honest system picture: it is diluted by standing effluent, not clean water.
 
 
-**A second campus pathway — stormwater to Pike Run.** Distinct from the FM-2 *process* discharge above (routed to Lima's WWTP), the campus's **stormwater** leaves the site via a constructed **BOSC Storm Outfall** channel that discharges to **Pike Run** — the loop's most flow-starved tributary (7Q10 **0.03 cfs**, already shown undiluted by the American Bath WWTP). Per the roundabout/outfall **SWP3** (Ohio EPA eDoc 4091286; operator George J. Igel & Company, Inc., engineer WSP USA Inc.; prepared 2026-04-16) `[verified: document]`, the site drains east-to-west by subsurface tile and the outfall channel terminates at Pike Run. That SWP3 documents *construction* disturbance (5.71 ac), not a continuous low-flow discharge, so the pathway is recorded as a receiving-water fact, not added to the routed mass balance below.
+**A second campus pathway — stormwater to Pike Run.** Distinct from the campus's *process* wastewater (sent to the sanitary sewer), the campus's **stormwater** leaves the site via a constructed **BOSC Storm Outfall** channel that discharges to **Pike Run** — the loop's most flow-starved tributary (7Q10 **0.03 cfs**, already shown undiluted by the American Bath WWTP). Per the roundabout/outfall **SWP3** (Ohio EPA eDoc 4091286; operator George J. Igel & Company, Inc., engineer WSP USA Inc.; prepared 2026-04-16) `[verified: document]`, the site drains east-to-west by subsurface tile and the outfall channel terminates at Pike Run. That SWP3 documents *construction* disturbance (5.71 ac), not a continuous low-flow discharge, so the pathway is recorded as a receiving-water fact, not added to the routed mass balance below.
 
 
 **The cited 7Q10 is independently reproducible.** The denominator above is a single number read off a fact sheet. Computing it ourselves from the raw record — the USGS daily-mean discharge at the **same gage the fact sheet names** (NWIS 04187100, Ottawa River at Lima OH, 1988-09-30..2024-12-31, 24 complete climatic years) — lands on it. Annual n-day minima by climatic year, fit with log-Pearson III and bracketed by the non-parametric Weibull plotting position `[inference: derived]`:
@@ -47,12 +47,15 @@ the more honest system picture: it is diluted by standing effluent, not clean wa
 
 The computed **7Q10 is 0.2387 cfs** against the cited **0.2 cfs** — agreement to within rounding, from an independent method on a longer record than the fact sheet used. The 1-day record is dry in **21%** of complete years, so the computed 1Q10 is **0 cfs** — the mainstem literally stops, matching the cited 1Q10. So the assimilative screen's denominator is not an Ohio EPA artifact to be argued with; it is what the river actually carries at design low flow, reproducible by anyone with the public gage record. These computed figures are `[inference: derived]` and corroborate — they do not replace — the cited regulatory statistic.
 
+
 **The design flow is matched to the criterion type.** Acute aquatic-life criteria are evaluated at the 1Q10, chronic at the 7Q10, and human-health (carcinogen) criteria at the **harmonic-mean flow** — the whole-record statistic that weights the low tail the way a lifetime exposure does. Computed from the same daily record (N/Σ(1/Q) over 9671 non-zero days, 63 zero-flow days excluded), the harmonic mean is **4.8232 cfs** and lands on the cited **4.8 cfs** `[inference: derived]`. So each criterion in the toxic screen is read against its own design flow, not a single 7Q10 pressed into every service.
 
 
 ### The whole loop at design low flow: a routed mass balance
 
-The screen above reads each plant against its *own* tributary in isolation. Routing the cited headwater 7Q10s, the document-cited WWTP/campus discharges, and the cooling draw through the cited confluence graph (`data/reference/hydrology/network.yaml`) shows the system picture the per-stream rows miss. At design low flow the loop's streams carry, in total, only **1.01 cfs** of *natural* low flow (Ottawa 0.2 `[verified: document]` + Dug Run 0.78 `[verified: document]` + Pike Run 0.03 `[verified: document]`). The three small county WWTP discharges alone add **8.82 cfs** of treated effluent — **8.7x** the streams' entire natural low flow, with no data center in the picture. The river at design low flow is effluent, not stream. The City of Lima WWTP — the major municipal plant — then adds its own **28.62 cfs** design discharge (18.5 MGD, OEPA NPDES 2PE00000 / OH0026069, outfall to the Ottawa at RM 37.6), and the campus adds its documented **3.87 cfs** FM-2 industrial discharge (piped to that same plant via Lima's 78" sewer), together taking the Ottawa leaving Lima to **98% treated effluent** — now counting the municipal plant's own design flow that the corpus previously lacked (#1536; the FM-2 is the campus's increment on top of the plant's permitted baseline, not a double count).
+The screen above reads each plant against its *own* tributary in isolation. Routing the cited headwater 7Q10s, the document-cited WWTP discharges, and the cooling draw through the cited confluence graph (`data/reference/hydrology/network.yaml`) shows the system picture the per-stream rows miss. At design low flow the loop's streams carry, in total, only **1.01 cfs** of *natural* low flow (Ottawa 0.2 `[verified: document]` + Dug Run 0.78 `[verified: document]` + Pike Run 0.03 `[verified: document]`). The three small county WWTP discharges alone add **8.82 cfs** of treated effluent — **8.7x** the streams' entire natural low flow, with no data center in the picture. The river at design low flow is effluent, not stream. The City of Lima WWTP — the major municipal plant — then adds its own **28.62 cfs** design discharge (18.5 MGD, OEPA NPDES 2PE00000 / OH0026069, outfall to the Ottawa at RM 37.6), taking the Ottawa leaving Lima to **97% treated effluent** with no campus discharge counted (#1536).
+
+**No campus discharge is routed.** The 16-inch "FM-2" to the City's 78-inch sewer is *procured* — the County's CMAR RFQ (Res #137-26) describes it `[verified]` — but no approved plan draws it, no record authorizes discharge through it, and the 2.5 MGD once routed down it is the BOSC pump station's total firm capacity, not an FM-2 flow. The one discharge authorization on record sends the campus's non-domestic wastewater to the County's American-Bath plant, which is already counted at its permitted design flow. Whether any campus flow reaches the City is `[open]`; the 2.5 MGD what-if is the off-by-default `fm2-city-forcemain` theory.
 
 
 | reach | natural (cfs) | effluent (cfs) | routed (cfs) | deficit (cfs) |
@@ -64,17 +67,16 @@ The screen above reads each plant against its *own* tributary in isolation. Rout
 | American Bath WWTP outfall | 0.00 | 2.32 | 2.32 | — |
 | Shawnee II WWTP outfall | 0.00 | 4.64 | 4.64 | — |
 | City of Lima WWTP outfall (municipal effluent) | 0.00 | 28.62 | 28.62 | — |
-| BOSC FM-2 industrial discharge (via Lima sewer + Lima WWTP) | 0.00 | 3.87 | 3.87 | — |
 | Lima supply abstraction reach (cooling draw — unbuffered bound) | 0.00 | 0.00 | 0.00 | 4.65 |
 | Dug Run -> Ottawa River | 0.78 | 1.86 | 2.64 | — |
 | Pike Run -> Ottawa River | 0.03 | 2.32 | 2.35 | — |
-| Ottawa River at Lima (assimilative reach / USGS 04187100) | 0.81 | 41.31 | 42.12 | — |
-| Ottawa River -> Auglaize confluence -> Maumee | 1.98 | 41.31 | 43.29 | — |
+| Ottawa River at Lima (assimilative reach / USGS 04187100) | 0.81 | 37.44 | 38.25 | — |
+| Ottawa River -> Auglaize confluence -> Maumee | 1.98 | 37.44 | 39.42 | — |
 
-**Unbuffered bound.** *If* the cooling load of **4.85 cfs** were pumped straight from the Ottawa at 7Q10 (**4.8x** the loop's entire natural low flow) it consumes the Ottawa mainstem's entire design low flow — it runs **dry** at the intake, leaving a **3.84 cfs** shortfall the river cannot supply. But that is **not** how Lima's supply works — the city draws treated water from ~15 billion gallons of off-stream reservoir storage (see the next section), so this is a worst-case bound, not the operating reality. The routed balance still conserves mass (base + gains - applied loss reconciles to the 43.29 cfs outlet) `[inference: derived]`. The order-invariant system totals are the robust result; the per-reach values depend on the cited-but-approximate confluence order and are screening-grade.
+**Unbuffered bound.** *If* the cooling load of **4.85 cfs** were pumped straight from the Ottawa at 7Q10 (**4.8x** the loop's entire natural low flow) it consumes the Ottawa mainstem's entire design low flow — it runs **dry** at the intake, leaving a **3.84 cfs** shortfall the river cannot supply. But that is **not** how Lima's supply works — the city draws treated water from ~15 billion gallons of off-stream reservoir storage (see the next section), so this is a worst-case bound, not the operating reality. The routed balance still conserves mass (base + gains - applied loss reconciles to the 39.42 cfs outlet) `[inference: derived]`. The order-invariant system totals are the robust result; the per-reach values depend on the cited-but-approximate confluence order and are screening-grade.
 
 
-**Downstream: the Auglaize confluence.** The outlet is the Ottawa's actual receiving water, not a bare label. The Auglaize's own 1.17 cfs 7Q10 `[inference: derived]` — a drainage-area-ratio *transfer*, not the raw USGS 04186500 (Fort Jennings) gage value, which sits below the confluence and already carries the Ottawa's own historical contribution (full method in `low-flow-7q10.derived.yaml`) — joins here, diluting the **42.12 cfs** routed Ottawa flow (mostly treated effluent) arriving from Lima. ❌ At **0.03:1** dilution the confluence screens **violation** by the same band as the per-plant checks above — the Auglaize's own flow is dwarfed by what the loop sends it. The final flow leaving toward the Maumee is **43.29 cfs**, **95%** treated effluent — down from **98%** at the Lima gage, so the Auglaize genuinely dilutes the loop's discharge without resolving the underlying effluent-dominance. Even this transfer is a coarse screening estimate — it nets out the Ottawa's own drainage area at Lima, not at its actual mouth a few miles further downstream — so it likely still slightly *over*-states the Auglaize's own contribution.
+**Downstream: the Auglaize confluence.** The outlet is the Ottawa's actual receiving water, not a bare label. The Auglaize's own 1.17 cfs 7Q10 `[inference: derived]` — a drainage-area-ratio *transfer*, not the raw USGS 04186500 (Fort Jennings) gage value, which sits below the confluence and already carries the Ottawa's own historical contribution (full method in `low-flow-7q10.derived.yaml`) — joins here, diluting the **38.25 cfs** routed Ottawa flow (mostly treated effluent) arriving from Lima. ❌ At **0.03:1** dilution the confluence screens **violation** by the same band as the per-plant checks above — the Auglaize's own flow is dwarfed by what the loop sends it. The final flow leaving toward the Maumee is **39.42 cfs**, **95%** treated effluent — down from **97%** at the Lima gage, so the Auglaize genuinely dilutes the loop's discharge without resolving the underlying effluent-dominance. Even this transfer is a coarse screening estimate — it nets out the Ottawa's own drainage area at Lima, not at its actual mouth a few miles further downstream — so it likely still slightly *over*-states the Auglaize's own contribution.
 
 
 ### The supply side: off-stream storage, not a 7Q10 intake
@@ -90,7 +92,7 @@ The screen above reads the campus draw as if it depleted the Ottawa at design lo
 | Bresler Reservoir | 1970 | 4,920 MG | Auglaize River |
 | Williams Reservoir | 2012 | 5,200 MG | Auglaize River |
 
-The data center draws **treated** municipal water like any large customer, so its **3.92 MGD** makeup is an added draw on this shared storage — **20.7%** of the **18.92 MGD** the plant would then produce (against ~15 MGD today, 30 MGD rated) `[inference: derived]`. At that draw the zero-refill **drought reserve falls from 960.9 to 761.8 days (-199.1)**. Its evaporative **3.136 MGD** consumptive is a permanent loss to the basin — the returns (FM-2/FM-1) go *downstream* to the Ottawa via the WWTPs, never back to the reservoirs, so the full makeup draws storage down. This is a far harder number to rebut than the 7Q10 multiple: the campus alone is a fifth of the city's water production, drawn from a finite reserve that must be refilled by high-flow pumping from two rivers whose yield is lowest in exactly the season the draw is highest. Quantifying that refill against the Auglaize (USGS 04185750) and Ottawa (04187100) flow records is the next increment.
+The data center draws **treated** municipal water like any large customer, so its **3.92 MGD** makeup is an added draw on this shared storage — **20.7%** of the **18.92 MGD** the plant would then produce (against ~15 MGD today, 30 MGD rated) `[inference: derived]`. At that draw the zero-refill **drought reserve falls from 960.9 to 761.8 days (-199.1)**. Its evaporative **3.136 MGD** consumptive is a permanent loss to the basin — the returns (FM-1; FM-2 is only planned) go *downstream* to the Ottawa via the WWTPs, never back to the reservoirs, so the full makeup draws storage down. This is a far harder number to rebut than the 7Q10 multiple: the campus alone is a fifth of the city's water production, drawn from a finite reserve that must be refilled by high-flow pumping from two rivers whose yield is lowest in exactly the season the draw is highest. Quantifying that refill against the Auglaize (USGS 04185750) and Ottawa (04187100) flow records is the next increment.
 
 
 ### Can the rivers refill the reservoirs — even in drought?
@@ -103,17 +105,17 @@ The **sequent-peak storage requirement** — the active storage the worst gauged
 
 | demand scenario | storage the worst drought needs | of the 14.4 BG | worst drawdown |
 |---|--:|--:|---|
-| baseline city (15 MGD) | 4,515 MG | 31.3% | ~325 d from 1999-06-23 |
-| +campus (central) (18.92 MGD) | 5,927 MG | 41.1% | ~338 d from 1999-06-22 |
-| +campus (high bound) (27.5 MGD) | 9,034 MG | 62.7% | ~354 d from 1999-06-21 |
+| baseline city (15 MGD) | 4,828 MG | 33.5% | ~329 d from 1999-06-23 |
+| +campus (central) (18.92 MGD) | 6,242 MG | 43.3% | ~340 d from 1999-06-22 |
+| +campus (high bound) (19.79 MGD) | 6,556 MG | 45.5% | ~342 d from 1999-06-22 |
 
-The worst gauged drought (the 1999 event, a ~338-day drawdown) is survived with large margin — but the campus raises the storage it calls on from **31.3% to 41.1%** of capacity (**+1,412 MG**, and ~13 more days of drawdown). At the high cooling bound (27.5 MGD) it rises to **62.7%**. `[inference: derived]` So refill is adequate and the system survives the historical record — but the campus measurably erodes the buffer, and **a drought longer or deeper than 1988—2024 is the residual exposure** this screen cannot bound.
-
-
-The estimate remains *optimistic* (the 0.614 drainage-area transfer scaling the downstream Auglaize River gage to the intake is itself a coarse over-estimate; no pump-rate cap), so the real margin is still somewhat tighter than shown. A first-order reservoir-evaporation sink is folded in — FAO-56 ET0 over the 1603-acre reservoir surface, ~**5.095 MGD** mean (peaking at 8.8479 MGD in JUL) `[derived]`, which tightens the drought bound above.
+The worst gauged drought (the 1999 event, a ~340-day drawdown) is survived with large margin — but the campus raises the storage it calls on from **33.5% to 43.3%** of capacity (**+1,413 MG**, and ~11 more days of drawdown). At the high cooling bound (19.79 MGD) it rises to **45.5%**. `[inference: derived]` So refill is adequate and the system survives the historical record — but the campus measurably erodes the buffer, and **a drought longer or deeper than 1988—2024 is the residual exposure** this screen cannot bound.
 
 
-**Industrial toxic dischargers on the same reaches.** The municipal screen above covers the three WWTPs; the *industrial* side is larger. Of the 13 EPA-RSEI facilities that release toxics to water in the county, **3** sit on a near-undiluted reach. Placing each on its receiving stream (ECHO-cited where available, else inferred from the Ottawa River industrial corridor) and reading it against the same cited 7Q10:
+The estimate remains *optimistic* (the 0.614 drainage-area transfer scaling the downstream Auglaize River gage to the intake is itself a coarse over-estimate; no pump-rate cap), so the real margin is still somewhat tighter than shown. A first-order reservoir-evaporation sink is folded in — FAO-56 ET0 x a 1.15 open-water coefficient over the 1603-acre reservoir surface, ~**5.859 MGD** mean (peaking at 10.1751 MGD in JUL) `[derived]`, which tightens the drought bound above.
+
+
+**Industrial toxic dischargers on the same reaches.** The municipal screen above covers the three WWTPs; the *industrial* side is larger. Of the 13 EPA-RSEI facilities that release toxics to water in the county, **5** sit on a near-undiluted reach. Placing each on its receiving stream (ECHO-cited where available, else inferred from the Ottawa River industrial corridor) and reading it against the same cited 7Q10:
 
 
 | facility | RSEI Score | to water (lb) | receiving | 7Q10 | screen mg/L |
@@ -121,7 +123,9 @@ The estimate remains *optimistic* (the 0.614 drainage-area transfer scaling the 
 | ❌ INEOS NITRILES USA LLC | 39,726,351 | 706,520 | Ottawa River * | 0.2 cfs | ~51.301 |
 | ❌ LIMA REFINING CO | 3,300,621 | 1,801,064 | OTTAWA RIVER `[verified: ECHO]` | 0.2 cfs | ~130.776 |
 | ❌ PCS NITROGEN OHIO L.P. | 1,996,618 | 3,108,267 | Ottawa River * | 0.2 cfs | ~263.307 |
-| ⚠️ U S ARMY JOINT SYSTEMS MANUFACTURING CENTER | 1,248,109 | 160 | Ottawa River * | 0.2 cfs | ~0.016 |
+| ❌ U S ARMY JOINT SYSTEMS MANUFACTURING CENTER | 1,248,109 | 160 | Ottawa River * | 0.2 cfs | ~0.016 |
+| ❌ MPLX TERMINALS LLC - LIMA OH TERMINAL | 17,598 | 40 | Ottawa River * | 0.2 cfs | ~0.004 |
+| ⚠️ TELEDYNE OHIO STEEL | 52,485 | 5 | Ottawa River * | 0.2 cfs | ~0.004 |
 | ⚠️ EQUILON ENTERPRISES LLC LIMA SOUTH TERMINAL | 7,964 | 329 | Ottawa River * | 0.2 cfs | ~0.139 |
 
 `*` = receiving water inferred from the corridor coordinate cluster, **not** independently cited. The screen mg/L is a coarse `[inference: derived]` value (annual reported water pounds, fully mixed at the 7Q10) — an order-of-magnitude screen, not a measured concentration.
@@ -181,12 +185,12 @@ A 25-yr 24-hr design storm (4.25 in `[inference: assumption]`) over the 340-ac f
 
 | case | curve number | peak (cfs) | volume (ac-ft) |
 |---|---|---|---|
-| pre-development (cropland) | 85 | 373 | 77 |
-| post-development (impervious) | 87 | 431 | 81 |
+| pre-development (cropland) | 85 | 500 | 76 |
+| post-development (impervious) | 87 | 610 | 81 |
 
-- 25-yr 24-hr storm (4.25 in): peak 373 -> 431 cfs (+58, CN 85 -> 87, Tc 1 -> 0.78 hr)
+- 25-yr 24-hr storm (4.25 in): peak 500 -> 610 cfs (+110, CN 85 -> 87, Tc 1 -> 0.78 hr)
 
-- runoff volume 77 -> 81 ac-ft (+4 ac-ft to detain for pre-development control)
+- runoff volume 76 -> 81 ac-ft (+5 ac-ft to detain for pre-development control)
 
 
 **The footprint sits just outside the FEMA floodplain — but only just.**
@@ -232,11 +236,11 @@ This is a design-basis / scope-completeness reading, not a sizing of the roundab
 
 The cooling demand is **sourced**, derived from disclosed campus data by two methods:
 
-- top-down: IT load 275.00 MW `[inference: derived]` x WUE 1.80 L/kWh `[inference: assumption]` → **3.14 MGD** consumptive
-- bottom-up: FM-2 blowdown x 5 cycles, capped at the physical evaporative-WUE ceiling (FM-2 is not purely cooling blowdown, so the raw blowdown figure is unreachable for cooling alone) → **3.84 MGD** consumptive (upper bound)
+- top-down: IT load 275.00 MW `[inference: derived]` x WUE 1.80 L/kWh `[inference: assumption]` → **2.85 MGD** consumptive
+- bottom-up: pump-station capacity as blowdown x 5 cycles, capped at the physical evaporative-WUE ceiling (the campus's wastewater ceiling is not purely cooling blowdown, so the raw figure is unreachable for cooling alone) → **4.18 MGD** consumptive (upper bound)
 
 
-They bracket the consumptive demand at **3.14-3.84 MGD**. The conclusion is robust to the range.
+They bracket the consumptive demand at **2.85-4.18 MGD**. The conclusion is robust to the range.
 
 
 | scenario | cooling intake | consumptive fraction | net basin loss |
@@ -250,7 +254,7 @@ does not have — even the low estimate is tens of times the 7Q10.
 
 ### The seasonal pinch: the draw lands when the river is lowest
 
-The annual-7Q10 multiple understates the constraint. The growing season (**MAY-OCT**, where reference ET exceeds precipitation — §3) is exactly when the Ottawa sits at its summer design low flow, with no rainfall buffer. Reading the same consumptive draw against the *cited seasonal* floor:
+The annual-7Q10 multiple understates the constraint. In the regulatory summer season (**MAY-OCT**, the permit's fixed design-flow window) the Ottawa sits at its cited summer design low flow (30Q10), and across the growing season (**MAY-OCT**, where reference ET exceeds precipitation — §3) that floor arrives with no rainfall buffer. Reading the same consumptive draw against the *cited seasonal* floor (🔴 = growing season, ET0 > precip):
 
 
 | month | ET0 - precip (mm/d) | Ottawa low flow | draw ÷ low flow |
@@ -268,7 +272,7 @@ The annual-7Q10 multiple understates the constraint. The growing season (**MAY-O
 | NOV | -0.70 | 0.2 cfs (7Q10 annual) | 24.3x |
 | DEC | -1.26 | 0.2 cfs (7Q10 annual) | 24.3x |
 
-In the **MAY-OCT** window the draw is **3x** the cited summer 30Q10 (1.6 cfs) — vs 24.3x the annual 7Q10. And the summer 30Q10 is the *generous* floor: the Ottawa's absolute design low flow is **1Q10 = 0 cfs** `[verified: document]`, so in the driest growing-season weeks there is no flow to draw against at all. The cooling draw peaks against supply precisely when the atmosphere is also taking the most.
+In the **MAY-OCT** summer window the draw is **3x** the cited summer 30Q10 (1.6 cfs) — vs 24.3x the annual 7Q10. And the summer 30Q10 is the *generous* floor: the Ottawa's absolute design low flow is **1Q10 = 0 cfs** `[verified: document]`, so in the driest weeks there is no flow to draw against at all. The cooling draw peaks against supply precisely when the atmosphere is also taking the most.
 
 
 
@@ -293,14 +297,14 @@ Built out — the whole parcel at the blanket 90% impervious assumption, the Tie
 The campus's storm-driven sanitary peak does not stay on site — it rides the forcemains to the treatment plants. It is judged only against the plants that actually receive it:
 
 
-> Campus sanitary routing: FM-1 → American Bath WWTP + American II WWTP; FM-2 → City of Lima WWTP. Receives campus flow but peak hydraulic capacity not cited (campus share not quantified): American Bath WWTP, City of Lima WWTP. Excluded — no campus routing: Shawnee II.
+> Campus sanitary routing: FM-1 → American Bath WWTP + American II WWTP. Receives campus flow but peak hydraulic capacity not cited (campus share not quantified): American Bath WWTP. Excluded — no campus routing: Shawnee II. Not judged — route planned (procured), not confirmed or authorized: FM-2 → City of Lima WWTP.
 
 
 | plant (forcemain) | wet-weather peak | documented headroom | result |
 |---|--:|--:|---|
 | American II (FM-1) | 18.6 MGD | 2.4 MGD (peak 3.6 - avg 1.2) | ❌ exceeds (-16.2) |
 
-That **18.6 MGD** is the campus's *total* wet-weather sanitary peak; it splits across FM-1 (the small American Bath / American II plants) and FM-2 (the City of Lima sewer). The corpus does not quantify the split, so it is not apportioned — but the total alone is several times even American II's whole wet-weather headroom (2.4 MGD), so the small FM-1 plants cannot absorb their share. The RDII rate is an uncalibrated screening assumption — but the direction is robust, and it lands on the regulatory fact below.
+That **18.6 MGD** is the campus's *total* wet-weather sanitary peak. The confirmed route is FM-1 to the small American Bath / American II plants; a 16-inch FM-2 to the City of Lima sewer is procured but not authorized, and no primary record quantifies a split between them, so none is apportioned — but the total alone is several times even American II's whole wet-weather headroom (2.4 MGD), so the small FM-1 plants cannot absorb their share. The RDII rate is an uncalibrated screening assumption — but the direction is robust, and it lands on the regulatory fact below.
 
 
 **The surcharge lands on a system with no headroom to give.** Permitted
@@ -310,8 +314,9 @@ to eliminate all SSO bypassing by 2015**, with **$11.8M**
 of storm-water I/I remediation and a 21-inch trunk replaced by 48-inch purely to
 equalize wet-weather I/I. So each plant's nominal wet-weather headroom (peak minus
 permitted average) is already documented as effectively spent before the campus
-adds load. The campus's documented dry-weather contribution is the 2.5
-MGD FM-2 industrial discharge; the storm RDII multiplier on top remains an assumption.
+adds load. The campus's documented dry-weather ceiling is the BOSC pump station's
+2.5 MGD firm capacity (County CMAR RFQ) — a procured ceiling, not a
+metered flow; the storm RDII multiplier on top remains an assumption.
 
 
 **Detention is the absent control, not a modeled redesign.** The campus

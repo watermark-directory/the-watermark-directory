@@ -11,8 +11,9 @@
 # that the sheet notes put under the Allen County Sanitary Engineering Department — not the City.
 # It does NOT draw where that County main goes next. See `open_after_this_pull`.
 #
-# ⚠️ DO NOT CONFLATE with "FM-2" in data/reference/hydrology/network.yaml (the campus 2.5 MGD
-# industrial discharge modelled to the Lima WWTP). Nothing in this set is labelled FM-2, and this
+# ⚠️ DO NOT CONFLATE with "FM-2" (data/reference/hydrology/routing.yaml `bosc-fm2` — the County's
+# procured 16" forcemain to the City's 78" sewer, graded `planned` and held out of the balance since
+# the #2090 follow-up). Nothing in this set is labelled FM-2, and this
 # PTI covers sanitary sewer at 0.10 MGD design ADF. Whether an industrial / process line exists is
 # a separate question this set does not answer either way.
 #

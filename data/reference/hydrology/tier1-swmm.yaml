@@ -68,9 +68,10 @@ tier1:
       high: null
     exceeds: true
     margin_mgd: -16.16
-  surcharge_note: 'Campus sanitary routing: FM-1 → American Bath WWTP + American II WWTP; FM-2 → City
-    of Lima WWTP. Receives campus flow but peak hydraulic capacity not cited (campus share not quantified):
-    American Bath WWTP, City of Lima WWTP. Excluded — no campus routing: Shawnee II.'
+  surcharge_note: 'Campus sanitary routing: FM-1 → American Bath WWTP + American II WWTP. Receives campus
+    flow but peak hydraulic capacity not cited (campus share not quantified): American Bath WWTP. Excluded
+    — no campus routing: Shawnee II. Not judged — route planned (procured), not confirmed or authorized:
+    FM-2 → City of Lima WWTP.'
   decks:
   - name: pre
     filename: swmm/tier1-pre.inp
