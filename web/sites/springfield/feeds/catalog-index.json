@@ -1,6 +1,6 @@
 {
   "site": "springfield",
-  "catalog_version": "c5d20a3792761b6b1d0bac47f402a11e49f6e2009924f0ca395089fadcbc5498",
+  "catalog_version": "0995ac2d59a8a974d818d82ee372c30c341eab3c1e45beabb6505d6070fc50a6",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -1052,6 +1052,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:springfield:springfield-cmh01-air",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "springfield-cmh01-air",
+      "title": "Springfield — CMH01 Holdings LP emergency generators, Ohio EPA air FEPTIO P0137676 (Extraction)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:springfield:thermal",
       "kind": "dataset",
       "site": "springfield",
@@ -1108,6 +1116,14 @@
       "feed": "entities"
     },
     {
+      "handle": "entity:springfield:CMH01 HOLDINGS",
+      "kind": "entity",
+      "site": "springfield",
+      "local_id": "CMH01 HOLDINGS",
+      "title": "CMH01 Holdings LP",
+      "feed": "entities"
+    },
+    {
       "handle": "entity:springfield:GENERAL DYNAMICS",
       "kind": "entity",
       "site": "springfield",
@@ -1129,6 +1145,14 @@
       "site": "springfield",
       "local_id": "MAD RIVER",
       "title": "Mad River",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:springfield:ROB RUDOLPH",
+      "kind": "entity",
+      "site": "springfield",
+      "local_id": "ROB RUDOLPH",
+      "title": "Rob Rudolph",
       "feed": "entities"
     },
     {
@@ -1154,6 +1178,22 @@
       "local_id": "oepa/springfield/1PE00007.npdes.yaml",
       "title": "Springfield Wastewater Treatment Plant",
       "feed": "records"
+    },
+    {
+      "handle": "record:springfield:oepa/springfield/P0137676.ptio.yaml",
+      "kind": "record",
+      "site": "springfield",
+      "local_id": "oepa/springfield/P0137676.ptio.yaml",
+      "title": "CMH01 Holdings LP data center (601 Benjamin Dr)",
+      "feed": "records"
+    },
+    {
+      "handle": "timeline:springfield:P0137676",
+      "kind": "timeline",
+      "site": "springfield",
+      "local_id": "P0137676",
+      "title": "Air Permit-to-Install and Operate (Division of Air Pollution Control), OAC Chapter 3745-31 — federally enforceable PTIO (FEPTIO) P0137676 — final permit issued (CMH01 Holdings LP data center (601 Benjamin Dr))",
+      "feed": "timeline"
     }
   ]
 }

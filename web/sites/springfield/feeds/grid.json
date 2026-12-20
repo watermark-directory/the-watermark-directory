@@ -83,10 +83,10 @@
   },
   "load_share": {
     "campus_load_mw": {
-      "value": 132.5,
+      "value": 119.2,
       "unit": "MW",
       "source": "derived",
-      "citation": "PowerBasis.facility_draw central (#87): 100 MW IT (central) x PUE 1.325 — total facility draw; band = 50-150 MW IT x PUE 1.15-1.5 (efficient .. cooling-dominated)",
+      "citation": "PowerBasis.facility_draw central (#87): 90 MW IT (central) x PUE 1.325 — total facility draw; band = 82-98 MW IT x PUE 1.15-1.5 (efficient .. cooling-dominated)",
       "confidence": "medium",
       "asof": null,
       "low": null,
@@ -103,10 +103,10 @@
       "high": null
     },
     "annual_consumption_gwh": {
-      "value": 1044.6,
+      "value": 939.8,
       "unit": "GWh/yr",
       "source": "derived",
-      "citation": "132.5 MW x 8760 h x 0.9 load factor",
+      "citation": "119.2 MW x 8760 h x 0.9 load factor",
       "confidence": "medium",
       "asof": null,
       "low": null,
@@ -133,7 +133,7 @@
       "high": null
     },
     "state_retail_gwh": {
-      "value": 161934.0,
+      "value": 161909.4,
       "unit": "GWh/yr",
       "source": "connector",
       "citation": "EIA ELEC.SALES.OH-ALL.A (2025); shared with #91",
@@ -143,30 +143,30 @@
       "high": null
     },
     "share_of_utility_pct": {
-      "value": 7.56,
+      "value": 6.8,
       "unit": "percent",
       "source": "derived",
-      "citation": "campus 1045 GWh / Dayton Power & Light Co 13,818 GWh (EIA-861 2024 per-utility)",
+      "citation": "campus 940 GWh / Dayton Power & Light Co 13,818 GWh (EIA-861 2024 per-utility)",
       "confidence": "medium",
       "asof": null,
       "low": null,
       "high": null
     },
     "share_of_ba_pct": {
-      "value": 0.128,
+      "value": 0.115,
       "unit": "percent",
       "source": "derived",
-      "citation": "campus 1045 GWh / PJM 815,056 GWh (EIA-930 2024 annual demand)",
+      "citation": "campus 940 GWh / PJM 815,056 GWh (EIA-930 2024 annual demand)",
       "confidence": "medium",
       "asof": null,
       "low": null,
       "high": null
     },
     "share_of_state_pct": {
-      "value": 0.65,
+      "value": 0.58,
       "unit": "percent",
       "source": "derived",
-      "citation": "campus 1045 GWh / Ohio 161934 GWh (EIA 2025 retail)",
+      "citation": "campus 940 GWh / Ohio 161909 GWh (EIA 2025 retail)",
       "confidence": "medium",
       "asof": null,
       "low": null,

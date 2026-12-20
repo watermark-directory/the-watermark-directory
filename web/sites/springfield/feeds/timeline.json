@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "date": "2025-07-09",
+    "category": "epa_permit_action",
+    "title": "Air Permit-to-Install and Operate (Division of Air Pollution Control), OAC Chapter 3745-31 — federally enforceable PTIO (FEPTIO) P0137676 — final permit issued (CMH01 Holdings LP data center (601 Benjamin Dr))",
+    "ref": "P0137676",
+    "parties": [
+      "CMH01 Holdings LP",
+      "Rob Rudolph"
+    ],
+    "detail": "affected air",
+    "source": "oepa/springfield/P0137676.ptio.yaml",
+    "also_sources": [],
+    "source_doc_rel": "oepa/springfield/air/edoc-3715072.pdf",
+    "citation": {
+      "source": "oepa/springfield/P0137676.ptio.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  }
+]

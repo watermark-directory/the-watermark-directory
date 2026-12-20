@@ -1962,6 +1962,14 @@ _SPRINGFIELD = SiteProfile(
     ],
     nasa_power_lat=39.9242,  # [verified] Springfield, OH city centroid (39deg55'27"N 83deg48'32"W)
     nasa_power_lon=-83.8089,
+    # [derived] AERMET stations — owed since the facility carries a genset fleet (final FEPTIO
+    # P0137676, #1414). Nearest to the facility anchor with a full 2023 record, per
+    # data/reference/air/springfield/met-stations.yaml: Wright-Patterson AFB (KFFO, 28.7 km — a
+    # nearer station, 724295-63888 at 12.4 km, was passed over for 2023 recovery of 79.9%, below
+    # AERMET's per-quarter floor) + the Wilmington, OH radiosonde (55.1 km). Representativeness is
+    # [open].
+    air_surface_station="745700-13840",
+    air_upperair_station="USM00072426",
     rsei_fips="39023",  # [verified] Clark County, OH
     econ_fips="39023",
     eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — EIA-861 2024 Service_Territory, Clark Co [verified]
@@ -2017,11 +2025,16 @@ _SPRINGFIELD = SiteProfile(
     passby_primary_cfs=0.0,  # [open] pending the in-stream passby minimum
     passby_secondary_cfs=0.0,  # [open]
     # 5C Data Centers USA / Vultr "CMH01" at PrimeOhio Corporate Park — the facility domain (#1412).
-    # FAQ-grounded (as Urbana #1327 is site-plan-grounded / Sidney #1378 investment-grounded): the
-    # City of Springfield 5C FAQ + JobsOhio DISCLOSE a max load, a footprint and an investment, but
-    # no air permit is pinned yet — that's #1414, which upgrades the grounding mode and fills the
-    # genset/air fields. The IT load is therefore a DISCLOSURE-anchored bracket, not a permit figure:
-    # it_load_citation grounds it and the disclosed interconnection/air-permit MW stays [open].
+    # PERMIT-GROUNDED since #1414: Ohio EPA FINAL FEPTIO P0137676 (Facility 0812105048), issued
+    # 2025-07-09 to CMH01 Holdings LP at 601 Benjamin Dr and administered by RAPCA, authorizes 48
+    # emergency diesel generators B004-B051, each "2,000 kW Baudouin generator", beside three
+    # existing 2 MW Kohler units (B001-B003) kept under Permit-by-Rule — 51 x 2.0 MW = 102 MW of
+    # disclosed backup. The wired permit makes `is_instrument_grounded` True, so the facility domain
+    # reads `live`. The IT load is DERIVED [inference] from that backup at the network's N+1 ratios
+    # (the Sandusky/Fort Wayne convention); the redundancy configuration is not on the record. The
+    # City FAQ's 150 MW max load and the ~900 MW buildout are NOT supported by this fleet and stay
+    # [open]. `air_permit_relpath` is deliberately NOT wired: the air dispatch model reads Lima's
+    # per-engine lb/hr shape, and this permit caps NOx by a fuel-use formula (Sandusky's reason).
     facilities=(
         SiteFacility(
             name='5C Data Centers "CMH01"',
@@ -2029,7 +2042,9 @@ _SPRINGFIELD = SiteProfile(
             operator="5C Data Centers USA, Inc. (anchor tenant Vultr)",
             operator_citation=(
                 "[verified] City of Springfield 5C FAQ (springfieldohio.gov/5c-data-center-faqs) — 5C "
-                "Data Centers USA, Inc., anchor tenant Vultr, 601 Benjamin Drive, PrimeOhio Corporate Park."
+                "Data Centers USA, Inc., anchor tenant Vultr, 601 Benjamin Drive, PrimeOhio Corporate Park. "
+                "The air permit's holder is CMH01 Holdings LP (P0137676); Ohio EPA's application notice "
+                "209816 reads '5C Data Centers is applying'. CMH01's corporate tie to 5C is [open] (#1954)."
             ),
             end_use=DcEndUse.COLOCATION,
             end_use_citation=(
@@ -2037,28 +2052,33 @@ _SPRINGFIELD = SiteProfile(
                 "powers the hall; its anchor TENANT Vultr owns and runs the compute (a named tenant, "
                 "not an owner-operated hyperscale campus). City of Springfield 5C FAQ."
             ),
-            it_load_mw=100.0,  # central = midpoint of the disclosed 50->150 MW corridor; NOT the 900 MW buildout
-            it_load_low_mw=50.0,  # [verified] disclosed first tranche — 50 MW / 24,000-GPU AMD MI355X supercluster (2025-12)
-            it_load_high_mw=150.0,  # [verified] disclosed "up to 150 MW max load" ceiling (City of Springfield 5C FAQ)
-            it_load_source=ItLoadGrounding.REFERENCE,
-            it_load_citation=(
-                "[verified/inference] DISCLOSURE-anchored bracket — NOT an air-permit figure (the "
-                "disclosed interconnection/air-permit MW stays [open] until the Ohio EPA Air PTI lands, "
-                "#1414). Anchored on two disclosed hard figures: the City of Springfield 5C FAQ "
-                "'up to 150 MW max load' (springfieldohio.gov/5c-data-center-faqs) as the HIGH, and the "
-                "announced first tranche — a 50 MW / 24,000-GPU AMD MI355X supercluster (2025-12) — as "
-                "the LOW; the 100 MW central is the midpoint of that disclosed 50-150 MW corridor. The "
-                "register (data/extracted/springfield/data-centers.md, hydrology hook) treats the 150 MW "
-                "max as the IT-load screening input. The ~900 MW ultimate buildout (datacentermap "
-                "facility 'CMH01') and the 75/200 MW interim-phase figures are [open] — unconfirmed by "
-                "any primary instrument and DELIBERATELY EXCLUDED from this band; the air permit settles "
-                "the stack. Crusoe (75 MW, parcel undisclosed) is a SEPARATE register and is not blended "
-                "in. Replace with the disclosed load when the Ohio EPA Air PTI or a PJM interconnection "
-                "filing names 5C's MW."
+            # [verified] final FEPTIO P0137676: B004-B051 "2,000 kW Baudouin generator" (Section C.1,
+            # printed pp. 17-18, image) + B001-B003 "three existing 2 MW Kohler engines to remain
+            # authorized under PBR" (Response to Comments, PDF p. 3, image).
+            genset_count=51,
+            genset_mw=2.0,
+            genset_rating_basis=GensetRatingBasis.DISCLOSED,
+            # No genset_total_mw: no backup TOTAL is stated anywhere on the record; 102 MW is this
+            # profile's own arithmetic (51 x 2.0) and must be labelled derived wherever it renders.
+            it_load_mw=90.0,  # [inference] N+1 convention IT ~= 0.88 x backup (102 MW) — the Fort Wayne ratio
+            it_load_low_mw=82.0,  # [inference] 0.80 x 102 (Lima's 250/313 low ratio)
+            it_load_high_mw=98.0,  # [inference] 0.96 x 102 (Lima's 300/313 high ratio)
+            air_permit_citation=(
+                "Ohio EPA FINAL Air Permit-to-Install and Operate (FEPTIO) P0137676 (Facility "
+                "0812105048, application A0078823), issued and effective 2025-07-09, expiring "
+                "2030-07-09, to CMH01 Holdings LP, 601 Benjamin Dr; processed by RAPCA. Committed "
+                "data/extracted/oepa/springfield/P0137676.ptio.yaml: 48 emergency ULSD generators "
+                "B004-B051 at 2,000 kW each (the Response to Comments calls the engines '2.64 MW' — "
+                "unreconciled; the equipment table's kW rating is carried) + 3 existing 2 MW Kohler "
+                "units under Permit-by-Rule; synthetic minor to avoid Title V and NOx RACT — NOx 99.1 "
+                "tpy, 4,320 operating hours and 854,064 gal ULSD per rolling 12 months for B004-B051. "
+                "IT load is DERIVED [inference] at the network's N+1 ratios over 102 MW of backup; a 2N "
+                "fleet would roughly halve it, and the redundancy configuration is not on the record. "
+                "The City FAQ's 'up to 150 MW max load' (the prior HIGH) and a 50 MW first tranche "
+                "[reference] bracket this band; ~900 MW stays [open]. A PTIO authorizes installation, "
+                "not what is built, and lapses 2027-01-09 unless construction has begun or been "
+                "contracted ([open])."
             ),
-            # No air permit pinned yet (#1414) and no genset figures ingested → genset_count / genset_mw /
-            # air_permit_citation stay None: the register's "3 existing + 16 planned diesel gensets" is a
-            # FAQ CLAIM, not an extracted permit — #1414 fills these and flips the grounding to a PTI.
             facility_type=(
                 'data-center campus (5C Data Centers USA, Inc. / anchor tenant Vultr, "CMH01") — '
                 "601 Benjamin Drive, PrimeOhio Corporate Park; under construction"

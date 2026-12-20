@@ -1,0 +1,281 @@
+# Reviewed transcription of the FINAL Ohio EPA air Permit-to-Install and Operate for the 5C
+# Data Centers "CMH01" campus, 601 Benjamin Dr, Springfield, Clark County (issues #1414 / #1413).
+#
+# The PDF is a SCAN with an OmniPage OCR layer. The OCR layer was used to locate terms; every
+# figure below was read off the rendered page image. Page citations are the permit's own printed
+# page numbers ("Page N of 26") unless marked PDF p.; printed page N is PDF page N+5 (five pages
+# of front matter: cover letter pp. 1-2, Response to Comments p. 3, title page p. 4, contents
+# p. 5). The companion DRAFT (edoc-3670657) is born digital, so its text layer is trustworthy.
+doc_id: P0137676-79e2745d
+source_path: data/documents/oepa/springfield/air/edoc-3715072.pdf
+kind: epa
+# 0-based PDF pages consulted: cover letter (0-1), Response to Comments (2), title (3),
+# authorization + emissions-unit roster (5-11), facility-wide terms (19-20), emissions-unit
+# group terms (21-28).
+pages_read: [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+image_pages_read: [0, 2, 5, 21, 23, 24, 27]
+dpi: 110
+source_text_excerpt: >-
+  "RE: FINAL AIR POLLUTION PERMIT-TO-INSTALL AND OPERATE / Facility ID: 0812105048 / Permit
+  Number: P0137676 / Permit Type: Initial Installation / County: Clark ... Application Number(s):
+  A0078823 ... Permit Description: Initial installation FEPTIO for 48 diesel fuel-fired emergency
+  generators. ... Permit Fee $19,200.00 / Issue Date: 07/09/2025 / Effective Date: 07/09/2025 /
+  Expiration Date: 07/09/2030 ... CMH01 Holdings LP, 601 Benjamin Dr, Springfield, OH 45502 ...
+  Regional Air Pollution Control Agency, 117 South Main St., Dayton, OH 45422-1280 ... Entered
+  into the Journal of the Director on: Date: 07/09/2025 ... John Logue, Director"
+
+action:
+  confidence: high
+  warnings:
+    - >-
+      THE PERMIT STATES TWO DIFFERENT RATINGS FOR THE SAME ENGINES. The Response to Comments
+      (PDF p. 3) describes "48 new 2.64 MW Baudouin engines"; the operative equipment table
+      (Section C.1, printed pp. 17-18) lists each unit as a "2,000 kW Baudouin generator". Both
+      are read off the page images. The document does not reconcile them. A plausible reading is
+      that 2.64 MW is the engine's mechanical output and 2,000 kW the generator's electrical
+      output [inference], but nothing on the record says so. This file and the site profile carry
+      the equipment table's 2,000 kW, because that is the description the permit attaches to
+      each emissions unit.
+    - >-
+      THE COPY ENDS AT PRINTED PAGE 24 OF 26. Every page is footed "Page N of 26", and the PDF
+      (29 pages) runs through "Page 24 of 26", which ends with "g) Miscellaneous Requirements (1)
+      None." Printed pages 25-26 are not in this copy, and the second portal copy (docid 3715074)
+      has identical text, so it does not supply them either. What they held is [open]; the
+      emissions-unit terms read here (a) through (g) are complete through Section C.1.g.
+    - >-
+      THIS IS NOT THE FAQ FLEET. The City of Springfield 5C FAQ, carried in the register as
+      "3 existing + 16 planned diesel backup generators", is not what was permitted. This
+      instrument authorizes 48 NEW emergency generators (B004-B051) beside the three existing
+      Kohler units (B001-B003), which stay under Permit-by-Rule and are not permitted by it.
+    - >-
+      THE APPLICANT ON THE INSTRUMENT IS CMH01 HOLDINGS LP. "5C Data Centers" appears in Ohio EPA's
+      public-notice text for the application ("5C Data Centers is applying for a federally
+      enforceable Permit-to-Install and Operate"), not in the permit. The permit holder, the
+      addressee and the facility name are all "CMH01 Holdings LP". The profile's operator
+      (5C Data Centers USA, Inc.) rests on the City FAQ; how CMH01 Holdings LP relates to 5C
+      is a corporate question this permit does not answer (#1954).
+    - >-
+      DRAFT WRITE-UP ARITHMETIC DOES NOT MATCH THE FUEL CAP. The draft's Permit Strategy
+      Write-Up (born-digital text, PDF p. 3) states "The fuel usage restriction of 17,796 gallons
+      for each engine per 12-month period"; 48 x 17,796 = 854,208 gallons, but the operative
+      combined cap in both draft and final is 854,064 gallons (= 48 x 17,793). The 144-gallon
+      difference is in the non-operative write-up; the permit term is 854,064.
+
+  agency: Ohio EPA (processed and administered by the Regional Air Pollution Control Agency, RAPCA)
+  program: Air Permit-to-Install and Operate (Division of Air Pollution Control), OAC Chapter 3745-31 — federally enforceable PTIO (FEPTIO)
+  permit_no: P0137676
+  facility_id: '0812105048'
+  application_nos: [A0078823]
+  action: final permit issued
+  action_date: '2025-07-09'
+  effective_date: '2025-07-09'
+  expiration_date: '2030-07-09'
+  plans_received_date: '2025-02-07'   # "permit application #A0078823, submitted 2/7/2025" (printed p. 21, d)(1)e.); Ohio EPA notice 209816, action 2025-02-07
+  permit_type: Initial Installation
+  permit_fee_usd: 19200.00
+  signed_by: John Logue, Director, Ohio EPA — entered into the Journal of the Director 07/09/2025
+  applicant: CMH01 Holdings LP
+  applicant_address: 601 Benjamin Dr, Springfield, OH 45502
+  contact_name: Rob Rudolph
+  project_name: CMH01 Holdings LP data center (601 Benjamin Dr)
+  site_address: 601 Benjamin Dr, Springfield, OH 45502 (Clark County)
+  local_air_agency: Regional Air Pollution Control Agency, 117 South Main St., Dayton, OH 45422-1280 (937) 225-4435
+  affected_resource: air
+  parcel_ids: []
+  permit_description: '"Initial installation FEPTIO for 48 diesel fuel-fired emergency generators."'
+  facility_description: >-
+    "New Data center facility, including 48 new 2.64 MW Baudouin engines to be permitted under a
+    FEPTO and three existing 2 MW Kohler engines to remain authorized under PBR." (Response to
+    Comments, PDF p. 3)
+  note: >-
+    The operative air instrument for the CMH01 campus, superseding the draft issued 2025-06-03
+    (public notice in the Ohio EPA Weekly Review 2025-06-05; comment period ended 2025-07-05;
+    no hearing; "No comments were received"). Appealable to the Environmental Review Appeals
+    Commission within 30 days of notice under R.C. 3745.04. Whether an appeal was taken is not
+    established here.
+
+# --- The permit cover's own regulatory checklist ------------------------------
+regulatory_applicability:
+  tag: '[verified]'
+  note: >-
+    Read off the yes/no checklist printed on the final permit's cover letter (PDF p. 1, image).
+    The draft's checklist (edoc-3670657, PDF p. 1, born-digital text) is identical.
+  toxic_review: false
+  synthetic_minor_to_avoid_major_nsr: false
+  cems: false
+  mact_gact: true
+  nsps: true
+  neshaps: false
+  netting: false
+  modeling_submitted: true
+  synthetic_minor_to_avoid_title_v: true
+  feptio: true
+  synthetic_minor_to_avoid_major_ghg: false
+  checklist_vs_text: >-
+    The checklist marks NESHAPS "No", while the facility-wide terms (printed p. 15) state that
+    B004-B051 are subject to the area-source requirements of 40 CFR 63 Subpart ZZZZ, which U.S.
+    EPA Region 5 implements because Ohio EPA does not accept that delegation. Recorded as the
+    document states both; the checklist row is MACT/GACT "Yes", which is where Subpart ZZZZ sits.
+
+major_source_status:
+  tag: '[verified]'
+  source: >-
+    Ohio EPA's Permit Strategy Write-Up, bound into the DRAFT (edoc-3670657, PDF pp. 2-3,
+    born-digital text) — not carried in the final — and the final's cover checklist.
+  title_v: >-
+    SYNTHETIC MINOR. "CMH01 is accepting federal limits for NOx emissions to avoid being a major
+    source for NOx RACT and Title V major status. The facility is accepting a 99.1 TPY NOx
+    emissions limit based on a rolling 12-month basis in order to avoid exceeding Title V
+    threshold."
+  attainment: '"CMH01 is located in Clark County, which is in attainment for all criteria pollutants."'
+  synthetic_minor_determination: true
+  netting_determination: false
+
+# --- The fleet ----------------------------------------------------------------
+emission_units:
+  tag: '[verified]'
+  source: >-
+    Final permit, Section C.1 group header and equipment-description table (printed pp. 17-18,
+    image); the existing units from the Response to Comments (PDF p. 3, image) and the draft's
+    write-up (edoc-3670657, PDF p. 3).
+  permitted_by_this_instrument:
+    units: B004-B051
+    count: 48
+    company_equipment_id_first: P1GEN01   # B004's "Company Equipment ID" (printed p. 2)
+    description: '"Emergency Diesel Generator N - 2,000 kW Baudouin generator" (one row per unit)'
+    rating_kw: 2000
+    manufacturer: Baudouin
+    fuel: ultra-low sulfur diesel (ULSD) only — 15 ppm sulfur max; cetane index >= 40 or aromatics <= 35 vol% (b)(2)f.)
+    service: emergency (stationary, compression-ignition)
+  existing_not_permitted_here:
+    units: B001-B003
+    count: 3
+    description: >-
+      "three existing 2 MW Kohler engines to remain authorized under PBR" (final, Response to
+      Comments); "currently operating three (3) diesel fuel-fired emergency generators
+      (B001-B003) under Permit-by-Rule provisions" (draft write-up).
+    rating_mw: 2.0
+    authorization: Permit-by-Rule (no permit number on this record)
+  engine_family: >-
+    U.S. EPA engine family RMRBL109.EMS — the source of the NOx factor (4.71 g/kW-hr, converted
+    to 155.47 lb/1,000 gal) "as provided by the permittee in the permit application #A0078823"
+    (printed pp. 21, 23).
+
+fleet_arithmetic:
+  tag: '[inference]'
+  statement: >-
+    Arithmetic on the transcribed figures, stated by no source. The 48 permitted units at
+    2,000 kW each are 96 MW of emergency backup; with the three existing 2 MW Kohler units the
+    site's disclosed backup is 102 MW. The redundancy configuration (N, N+1, 2N) is not on this
+    record, so the IT load is not.
+  permitted_backup_mw: 96
+  existing_pbr_backup_mw: 6
+  site_backup_mw: 102
+  cross_check: >-
+    The register's disclosed figures — a 50 MW first tranche (Vultr / AMD MI355X, [reference]),
+    77 MW (construction manager's page, [reference]) and "up to 150 MW max load" (City FAQ) —
+    sit around this fleet: 102 MW of backup supports roughly 82-98 MW of IT at the network's
+    N+1 ratios, which covers the first tranche and falls short of 150 MW. Nothing here supports
+    the ~900 MW buildout figure. Load beyond what this fleet backs would need more permitted
+    generation or unbacked load; neither is on the record.
+
+# --- Limits -------------------------------------------------------------------
+limits:
+  tag: '[verified]'
+  source: >-
+    Final permit, Section C.1 b)(1) table (printed p. 19, image), c) Operational Restrictions
+    (printed p. 20, image), e)(3) and f)(1)a. (printed pp. 22-23).
+  nox_tpy: 99.1
+  nox_averaging: rolling 12-month period (b)(1)d., "Federally Enforceable Limitation to Avoid Title V")
+  nox_ract_avoidance: b)(1)c. — "Federally Enforceable Limitation to Avoid NOx RACT", see c)(1)
+  operating_hours: >-
+    "The operating hours for emissions units B004 - B051 (stationary internal combustion engines)
+    shall not exceed 4,320 hours, based upon a rolling, 12-month summation of the operating
+    hours." (c)(1)) The sentence does not say whether 4,320 is per unit or combined; the
+    recordkeeping in d)(1)a.-b. tracks both "each emissions unit and the combined total".
+  operating_hours_limit: 4320
+  ulsd_gallons_combined: 854064
+  ulsd_averaging: >-
+    "The combined total ULSD usage for emissions units B004 - B051 shall not exceed 854,064
+    gallons, based upon a rolling, 12-month summation." (c)(2))
+  nox_compliance_method: >-
+    tons NOx = 155.47 lb/1,000 gal x rolling 12-month fuel usage (gallons) / 2,000 lb/ton, for
+    the 48 Baudouin engines, plus "Max potential tons NOx from 3 existing Kohler diesel engines =
+    32.71 tons NOx" (f)(1)a., printed p. 23, image).
+  per_engine_standards: >-
+    40 CFR 60 Subpart IIII, certified to Tier 2 of 40 CFR 1039 Appendix I (engines >= 560 kW):
+    0.20 g PM/kW-hr; 6.4 g NOx+NMHC/kW-hr; 3.5 g CO/kW-hr; opacity 20% acceleration / 15%
+    lugging / 50% peaks (b)(1)h., printed p. 19).
+  state_rule_limits: >-
+    Visible PE <= 20% opacity (6-min average, OAC 3745-17-07(A)(1)); PE <= 0.062 lb/MMBtu
+    (OAC 3745-17-11(B)(5)(b)); SO2 <= 0.5 lb/MMBtu (OAC 3745-18-06(G)).
+  bat: >-
+    BAT for NOx and CO = compliance with Subpart IIII; BAT does not apply to SO2, VOC, PM2.5 or
+    PM10 (PTE < 10 tpy each under the federally enforceable restrictions) (b)(1)a.-b.).
+  ohio_rule_110_exemption: >-
+    Exempt from OAC 3745-110-03(F) NOx requirements because each unit operates "less than 500
+    hours each during any consecutive 12-month period" (b)(2)a., printed p. 20).
+  neshap: >-
+    40 CFR 63 Subpart ZZZZ area-source requirements apply to B004-B051; implemented and enforced
+    by U.S. EPA Region 5 (facility-wide terms, printed p. 15).
+
+draft_write_up:
+  tag: '[verified]'
+  source: Draft, Permit Strategy Write-Up items 2-7 (edoc-3670657, PDF pp. 2-3, born-digital text)
+  total_permit_allowable_tpy:
+    nox: 99.1
+  per_engine_fuel_restriction_gal: 17796   # see the arithmetic warning above
+  source_description: >-
+    "CMH01 Holdings, LP (CMH01) is a data center located at 601 Benjamin Drive, Springfield, OH
+    45502. ... CMH01 is expanding the data center and proposing to install 48 new diesel fuel-fired
+    emergency generators (B004-B051)."
+
+response_to_comments:
+  tag: '[verified]'
+  source: Final permit, Response to Comments (PDF p. 3, image)
+  draft_notice: Ohio EPA Weekly Review 2025-06-05; comment period ended 2025-07-05; no hearing
+  comments_received: none — "No comments were received."
+
+reporting:
+  tag: '[verified]'
+  source: Authorization (printed p. 1) and e) Reporting Requirements (printed pp. 21-23)
+  per: annual Permit Evaluation Report, Jan 1 - Dec 31, due Feb 15
+  quarterly_deviation_reports: required — hours, fuel and NOx limits (e)(3))
+
+companion_sources:
+  - path: data/documents/oepa/springfield/air/edoc-3670657.pdf
+    what: >-
+      DRAFT PTIO, 2025-06-03 — source of the Permit Strategy Write-Up (major_source_status,
+      draft_write_up, the B001-B003 identification) and the public-notice text
+    pages_read: [0, 1, 2]
+
+open_items:
+  - item: Installation deadline
+    tag: '[open]'
+    note: >-
+      "This PTIO expires 18 months after the issue date ... if you have not (1) started
+      constructing the new or modified emission sources identified in this permit, or (2)
+      entered into a binding contract to undertake such construction" (Part A, printed p. 11),
+      extendable once by 12 months. Eighteen months from 2025-07-09 is 2027-01-09. Whether
+      construction of B004-B051 has started or been contracted is not on this record; the
+      campus is reported under construction, which is not the same fact.
+  - item: Printed pages 25-26
+    tag: '[open]'
+    note: Absent from both portal copies of the final (see warnings).
+  - item: Engine rating
+    tag: '[open]'
+    note: 2.64 MW (Response to Comments) vs 2,000 kW (equipment table) — not reconciled by the document.
+  - item: Redundancy configuration and IT load
+    tag: '[open]'
+    note: >-
+      The permit states backup units, not IT load or the N / N+1 / 2N arrangement; any IT figure
+      derived from 102 MW is an [inference].
+  - item: Crusoe air permit
+    tag: '[open]'
+    note: >-
+      Ohio EPA's public-notice index, searched 2026-12-20 by County = Clark across ALL programs
+      (1,015 notices; 334 of them Air Pollution Programs), matched "Crusoe", "Vultr", "Constant
+      Company", "data cent", "5C ", "CMH01" or "Benjamin" in entity name, address or notice text
+      only on the three CMH01 Holdings LP notices for this permit (application 2025-02-07, draft
+      2025-06-03, final 2025-07-09). A dated negative for any Crusoe Ohio EPA notice in Clark
+      County, not proof that none is pending under another entity name.

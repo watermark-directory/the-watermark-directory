@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-20T18:54:32+00:00'
+  generated_at: '2026-12-20T21:00:41+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 305
-    bytes: 1234444612
-    distinct_addresses: 297
+    artifacts: 307
+    bytes: 1241095773
+    distinct_addresses: 299
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -1080,6 +1080,16 @@ artifacts:
 - rel: documents/oepa/springfield/1PE00007.pdf
   sha256: 6f25f93b1cdfd561abc5761a3fb768ca2871ec84c27bfe0634e27494adba2a46
   bytes: 1977942
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/springfield/air/edoc-3670657.pdf
+  sha256: 53b434ff81e0c889ed968993f6a981fc0284ec64d6e5644e758358f3ef70b218
+  bytes: 568642
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/springfield/air/edoc-3715072.pdf
+  sha256: 79e2745dd94f60dbfdb5f08be29ea34803a3c06213658062515d9d05cf5eb4c9
+  bytes: 6082519
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/toledo/2PF00000.pdf
