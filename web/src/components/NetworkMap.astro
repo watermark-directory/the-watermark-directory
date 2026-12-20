@@ -403,7 +403,7 @@ const openCount = markers.filter((m) => m.open).length;
     align-items: center;
     gap: 0.28rem;
     font-family: var(--bosc-mono);
-    font-size: 0.64rem;
+    font-size: var(--fs-nano-rel);
     padding: 2px 6px;
     border: 1px solid var(--bosc-rule);
     color: var(--bosc-muted);
@@ -444,7 +444,7 @@ const openCount = markers.filter((m) => m.open).length;
   }
   .nmap-reset {
     font-family: var(--bosc-mono);
-    font-size: 0.64rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     padding: 3px 9px;
@@ -484,7 +484,7 @@ const openCount = markers.filter((m) => m.open).length;
   /* Ground, not content — set well back so it orients without competing with a marker. */
   .nmap-state-label {
     font-family: var(--bosc-mono);
-    font-size: 10px;
+    font-size: var(--fs-nano);
     letter-spacing: 0.22em;
     fill: var(--bosc-faint);
     opacity: 0.55;
@@ -528,7 +528,7 @@ const openCount = markers.filter((m) => m.open).length;
   /* Same reasoning as the marker size above: a narrower viewBox needs proportionally larger type
      to survive being scaled down into a hero column. */
   .is-compact .nmap-badge {
-    font-size: 10px;
+    font-size: var(--fs-nano);
   }
   .is-compact .nmap-state-label {
     font-size: var(--fs-nano);
@@ -600,7 +600,7 @@ const openCount = markers.filter((m) => m.open).length;
     color: var(--bosc-faint);
   }
   .nmap-off-note {
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.45;
     color: var(--bosc-faint);
     margin: 0.3rem 0 0.5rem;
@@ -614,7 +614,7 @@ const openCount = markers.filter((m) => m.open).length;
     gap: 0.15rem 0.7rem;
   }
   .nmap-off-list a {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     text-decoration: none;
   }
@@ -636,7 +636,7 @@ const openCount = markers.filter((m) => m.open).length;
     align-items: center;
     gap: 0.4rem;
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
   }
   .nmap-key-sw {

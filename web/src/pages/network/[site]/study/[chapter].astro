@@ -163,7 +163,7 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
     margin: 0;
   }
   .studych-dek {
-    font-size: 1rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     color: #3a4036;
     max-width: 640px;
@@ -179,7 +179,7 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
     padding-top: 1rem;
   }
   .studych-nav-link {
-    font-size: 0.88rem;
+    font-size: var(--fs-sm-rel);
     font-weight: 700;
     color: var(--bosc-ink);
     text-decoration: none;
@@ -194,7 +194,7 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
   }
   .studych-nav-toc {
     font-family: var(--bosc-mono);
-    font-size: 0.74rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     text-decoration: none;
     flex: 0 0 auto;
@@ -205,7 +205,7 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
   /* The per-site note's frame lives in `StudyNoteFrame.astro` — one owner, shared with the
      cover's abstract. */
   .studych-walklink {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     margin-top: 1.4rem;
   }
   .studych-walklink a {

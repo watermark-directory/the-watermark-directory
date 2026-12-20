@@ -39,6 +39,7 @@ import type {
   RecordItem,
 } from "@watermark/core/feeds";
 import { fetchWithTimeout } from "../http";
+import { siteAssetUrl, siteParam, unknownSite } from "../mcpSite";
 import { type McpCitation, buildCitation } from "../mcpCitation";
 import {
   type BudgetKnobs,
@@ -53,12 +54,15 @@ import {
 
 type McpContent = { type: "text"; text: string };
 
-function feedUrl(name: string, requestUrl: string): string {
-  return new URL(`/feeds/${name}.json`, requestUrl).toString();
-}
-
-async function fetchFeed<T>(name: string, requestUrl: string): Promise<T> {
-  const res = await fetchWithTimeout(feedUrl(name, requestUrl));
+/**
+ * Fetch one bundle feed for `site` — the root `/feeds/<name>.json` for Lima (or no site), else the
+ * site's own `/network/<id>/feeds/<name>.json`. A site with no published copy is a tool-level
+ * `INVALID_PARAMS`, never a silent fall-back to Lima's rows: answering a Sidney question with
+ * Lima's chronology is the failure this resolution exists to end.
+ */
+async function fetchFeed<T>(name: string, requestUrl: string, site: string | null = null): Promise<T> {
+  const res = await fetchWithTimeout(siteAssetUrl(`feeds/${name}.json`, requestUrl, site));
+  if (res.status === 404 && site !== null) throw unknownSite(site);
   if (!res.ok) throw new Error(`feed ${name} returned ${res.status}`);
   return res.json() as Promise<T>;
 }
@@ -129,7 +133,11 @@ export async function handleGetTimeline(params: unknown, requestUrl: string): Pr
   const category = typeof p.category === "string" && p.category ? p.category : null;
   const { knobs, offset } = governanceOf(p as Record<string, unknown>);
 
-  let entries = await fetchFeed<TimelineEntry[]>("timeline", requestUrl);
+  let entries = await fetchFeed<TimelineEntry[]>(
+    "timeline",
+    requestUrl,
+    siteParam(p as Record<string, unknown>),
+  );
 
   if (since) entries = entries.filter((e) => e.date >= since);
   if (until) entries = entries.filter((e) => e.date <= until);
@@ -167,7 +175,11 @@ export async function handleGetEntities(params: unknown, requestUrl: string): Pr
   const typeFilter = typeof p.type === "string" && p.type ? p.type : null;
   const { knobs, offset } = governanceOf(p as Record<string, unknown>);
 
-  let entities = await fetchFeed<EntityNode[]>("entities", requestUrl);
+  let entities = await fetchFeed<EntityNode[]>(
+    "entities",
+    requestUrl,
+    siteParam(p as Record<string, unknown>),
+  );
 
   if (typeFilter) {
     entities = entities.filter((e) => e.kind === typeFilter);
@@ -304,7 +316,11 @@ export async function handleGetDocuments(params: unknown, requestUrl: string): P
   const collectionFilter = typeof p.collection === "string" && p.collection ? p.collection : null;
   const { knobs, offset } = governanceOf(p as Record<string, unknown>);
 
-  let collections = await fetchFeed<DocumentCollectionItem[]>("documents", requestUrl);
+  let collections = await fetchFeed<DocumentCollectionItem[]>(
+    "documents",
+    requestUrl,
+    siteParam(p as Record<string, unknown>),
+  );
 
   if (collectionFilter) {
     collections = collections.filter((c) => c.slug === collectionFilter);
@@ -467,8 +483,8 @@ export async function handleGetDocument(params: unknown, requestUrl: string): Pr
   const knobs = resolveKnobs({ intent: p.intent, max_tokens: p.max_tokens });
 
   const [records, collections] = await Promise.all([
-    fetchFeed<RecordItem[]>("records", requestUrl),
-    fetchFeed<DocumentCollectionItem[]>("documents", requestUrl),
+    fetchFeed<RecordItem[]>("records", requestUrl, siteParam(p as Record<string, unknown>)),
+    fetchFeed<DocumentCollectionItem[]>("documents", requestUrl, siteParam(p as Record<string, unknown>)),
   ]);
 
   const findDocEntry = (rel: string): { entry: DocumentEntry; slug: string } | null => {
@@ -740,7 +756,7 @@ export async function handleGetFacts(params: unknown, requestUrl: string): Promi
   if (gate.error) return gate.error;
   const gateFeeds = gate.feeds;
 
-  let facts = await fetchFeed<FactItem[]>("facts", requestUrl);
+  let facts = await fetchFeed<FactItem[]>("facts", requestUrl, siteParam(p as Record<string, unknown>));
 
   if (gateFeeds) facts = facts.filter((f) => gateFeeds.has(f.feed.toLowerCase()));
   if (subject) facts = facts.filter((f) => factMatchesSubject(f, subject));
@@ -816,7 +832,7 @@ export async function handleAggregateFacts(params: unknown, requestUrl: string):
   if (gate.error) return gate.error;
   const gateFeeds = gate.feeds;
 
-  let facts = await fetchFeed<FactItem[]>("facts", requestUrl);
+  let facts = await fetchFeed<FactItem[]>("facts", requestUrl, siteParam(p as Record<string, unknown>));
   if (gateFeeds) facts = facts.filter((f) => gateFeeds.has(f.feed.toLowerCase()));
   if (subject) facts = facts.filter((f) => factMatchesSubject(f, subject));
   if (status) facts = facts.filter((f) => f.status.toLowerCase() === status);

@@ -249,7 +249,7 @@ const facilityName = facility?.name ?? "the proposed facility";
             {
               label: `Consumptive draw · ${worst.scenario.name}`,
               value: drawV.value as number,
-              fill: "#9a6a14",
+              fill: "#855a0e",
               evidence: grounded(drawV) ? "verified" : "inference",
               evidenceNote: drawV.citation ?? drawV.source ?? undefined,
             },
@@ -328,7 +328,7 @@ const facilityName = facility?.name ?? "the proposed facility";
 
 <style>
   .wsup-lead {
-    font-size: 1.02rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     max-width: 660px;
     margin: 0 0 1.1rem;
@@ -346,14 +346,14 @@ const facilityName = facility?.name ?? "the proposed facility";
   }
   .wsup-cooling-label {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.6px;
     text-transform: uppercase;
     color: var(--bosc-muted);
   }
   .wsup-cooling-note {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
   }
   .wsrec {
@@ -364,7 +364,7 @@ const facilityName = facility?.name ?? "the proposed facility";
   }
   .wsrec-kicker {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -388,7 +388,7 @@ const facilityName = facility?.name ?? "the proposed facility";
      the evidence palette only ever encodes evidence. */
   .wsrec-outcome {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -402,8 +402,8 @@ const facilityName = facility?.name ?? "the proposed facility";
   }
   .wsrec-outcome.is-discrepancy,
   .wsrec-outcome.is-reservation_conflict {
-    color: #9a6a14;
-    border-color: #9a6a14;
+    color: #855a0e;
+    border-color: #855a0e;
   }
   /* route_blind is not a finding about the facility, it is a finding about the instruments —
      so it stays in the neutral register rather than borrowing the amber "something is wrong
@@ -414,11 +414,11 @@ const facilityName = facility?.name ?? "the proposed facility";
     border-style: dashed;
   }
   .wsrec-kept {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
   }
   .wsrec-finding {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.55;
     max-width: 660px;
     margin: 0.5rem 0 0;
@@ -428,7 +428,7 @@ const facilityName = facility?.name ?? "the proposed facility";
   .wsrec-route,
   .wsrec-refused {
     display: block;
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.5;
     max-width: 660px;
     margin: 0.6rem 0 0;
@@ -440,7 +440,7 @@ const facilityName = facility?.name ?? "the proposed facility";
   .wsrec-refused-label {
     display: block;
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -457,7 +457,7 @@ const facilityName = facility?.name ?? "the proposed facility";
   }
   .wsrec-lead-head {
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     margin: 0 0 0.3rem;
   }
   .wsrec-lead-list {
@@ -465,19 +465,19 @@ const facilityName = facility?.name ?? "the proposed facility";
     padding-left: 1.1rem;
   }
   .wsrec-lead-list li {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.5;
     margin-bottom: 2px;
   }
   .wsrec-lead-holder {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     margin: 0.35rem 0 0;
   }
   .wsrec-corr {
     display: block;
     margin: 0.9rem 0 0;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
   }
   .wsrec-corr-label {
     display: block;
@@ -499,7 +499,7 @@ const facilityName = facility?.name ?? "the proposed facility";
     max-width: 660px;
   }
   .wsrec-cite {
-    font-size: 0.76rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.5;
     color: var(--bosc-faint);
     max-width: 660px;
@@ -512,14 +512,14 @@ const facilityName = facility?.name ?? "the proposed facility";
     padding-top: 0.7rem;
   }
   .wsrec-caveats li {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.5;
     color: var(--bosc-muted);
     margin-bottom: 0.3rem;
   }
   .wsrec-src {
     font-family: var(--bosc-mono);
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
     margin: 0.6rem 0 0;
   }
@@ -546,13 +546,13 @@ const facilityName = facility?.name ?? "the proposed facility";
     margin-top: 1.4rem;
   }
   .wsup-scenario h2 {
-    font-size: 1.1rem;
+    font-size: var(--fs-lg-rel);
     font-weight: 800;
     letter-spacing: -0.2px;
     margin: 0;
   }
   .wsup-scenario-dek {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
     margin: 0.3rem 0 0;
   }
@@ -567,7 +567,7 @@ const facilityName = facility?.name ?? "the proposed facility";
     padding-left: 1.1rem;
   }
   .wsup-caveats li {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin-bottom: 0.4rem;

@@ -172,7 +172,8 @@ const SEARCH_FILTERS_PROP = {
     properties: {
       site: {
         type: "string",
-        description: "Site slug (e.g. lima, fort-wayne). Mirrors the top-level `site`.",
+        description:
+          "Site slug (e.g. lima, sidney). Mirrors the top-level `site`: searches that site's own index. Leave blank to search all sites.",
       },
       feed: {
         type: "string",
@@ -342,9 +343,11 @@ const CITATION: JsonSchema = {
 const SEARCH_CORPUS_HIT: JsonSchema = {
   type: "object",
   description:
-    "A ranked evidence card. The field set depends on response_mode: ids_only = {id, score}; compact/snippets add the card fields (title/site/collection/snippet/tier/…); full replaces the card with the whole record (feed/text/url/source/page/…). `id` and `score` are present in every mode.",
+    "A ranked evidence card. The field set depends on response_mode: ids_only = {id, site, score}; compact/snippets add the card fields (title/site/collection/snippet/tier/…); full replaces the card with the whole record (feed/text/url/source/page/…). `id`, `site` and `score` are present in every mode.",
   properties: {
-    id: str("Item id — pass to get_document to fetch its projected fields + citation."),
+    id: str(
+      "Item id, unique within its site — pass it to get_document with the hit's `site` to fetch its projected fields + citation.",
+    ),
     score: num("Hybrid (BM25 + vector RRF) relevance score."),
     // compact / snippets card
     title: str("Item title."),
@@ -581,7 +584,7 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
   {
     name: "search_corpus",
     description:
-      "Hybrid search across the whole corpus — the discovery entrypoint. Ranking fuses semantic (vector) similarity with BM25 keyword scoring via reciprocal-rank-fusion, degrading to keyword-only when query embeddings are unavailable. Use to FIND relevant items across every feed (records, documents, timeline, entities, …); narrow with a `filters` bag over indexed fields (site, feed, source_kind, verified, date_from/date_to, confidence, county, agency, permit_number, document_type, entity, project/campus — all AND-combined) so unrelated feeds don't crowd the results. Prefer a facet over a keyword when you have one: `filters.permit_number:\"2PH00006\"` finds every action filed under that permit including its modifications, where the same string in `query` merely ranks. This is NOT the way to pull one known document — use get_document for that. Returns ranked evidence cards (id, title, site, collection, date, source_kind, score, snippet, estimated_tokens, verified, tier, tier_reason, citation) — NO full record text by default; pass a hit's id to get_document to fetch its projected fields. Every card carries a structured `citation` (document_id, source, page/pages, source_url, evidence, and a paste-ready `label`), so you can CITE A HIT WITHOUT FETCHING IT — a follow-up get_document is for the record's fields, not for its provenance. Absent citation fields mean the source carries no such value; none of it is inferred, and a card's snippet is a window over the record's flattened fields, so it is never offered as a verbatim quote (use search_passages for that). Each hit is tiered by evidence role so you don't treat every match as equal: `tier` is `direct` (top-relevance-band primary evidence — records/documents/timeline/meetings that answer the query), `corroborating` (relevant supporting material — a secondary entity/person/place view, or primary evidence below the top band), or `background` (definitional/derived context — glossary concepts, or a weak-relevance match); `tier_reason` says why. The tier is an evidence-grounded heuristic (evidence class + score band), never score alone — a glossary hit is never `direct`. A filing's versions (e.g. a permit's final + draft + fact sheet) collapse to the canonical member by default — pass deduplicate:\"none\" to see every version, or version_policy to tune which superseded versions survive. Size knobs: response_mode (ids_only|compact|snippets|full — ids_only omits the tier; full reproduces the whole record, ~18–24k tokens/hit, opt-in), limit/max_results, snippet_tokens, max_tokens, cursor.",
+      "Hybrid search across the whole corpus — the discovery entrypoint. Ranking fuses semantic (vector) similarity with BM25 keyword scoring via reciprocal-rank-fusion, degrading to keyword-only when query embeddings are unavailable. Use to FIND relevant items across every feed (records, documents, timeline, entities, …); narrow with a `filters` bag over indexed fields (site, feed, source_kind, verified, date_from/date_to, confidence, county, agency, permit_number, document_type, entity, project/campus — all AND-combined) so unrelated feeds don't crowd the results. Prefer a facet over a keyword when you have one: `filters.permit_number:\"2PH00006\"` finds every action filed under that permit including its modifications, where the same string in `query` merely ranks. This is NOT the way to pull one known document — use get_document for that. Returns ranked evidence cards (id, title, site, collection, date, source_kind, score, snippet, estimated_tokens, verified, tier, tier_reason, citation) — NO full record text by default; pass a hit's id to get_document (with the hit's `site` — ids are unique only within a site) to fetch its projected fields. Every card carries a structured `citation` (document_id, source, page/pages, source_url, evidence, and a paste-ready `label`), so you can CITE A HIT WITHOUT FETCHING IT — a follow-up get_document is for the record's fields, not for its provenance. Absent citation fields mean the source carries no such value; none of it is inferred, and a card's snippet is a window over the record's flattened fields, so it is never offered as a verbatim quote (use search_passages for that). Each hit is tiered by evidence role so you don't treat every match as equal: `tier` is `direct` (top-relevance-band primary evidence — records/documents/timeline/meetings that answer the query), `corroborating` (relevant supporting material — a secondary entity/person/place view, or primary evidence below the top band), or `background` (definitional/derived context — glossary concepts, or a weak-relevance match); `tier_reason` says why. The tier is an evidence-grounded heuristic (evidence class + score band), never score alone — a glossary hit is never `direct`. A filing's versions (e.g. a permit's final + draft + fact sheet) collapse to the canonical member by default — pass deduplicate:\"none\" to see every version, or version_policy to tune which superseded versions survive. Size knobs: response_mode (ids_only|compact|snippets|full — ids_only omits the tier; full reproduces the whole record, ~18–24k tokens/hit, opt-in), limit/max_results, snippet_tokens, max_tokens, cursor.",
     inputSchema: {
       type: "object",
       properties: {
@@ -589,7 +592,7 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
         site: {
           type: "string",
           description:
-            "Site slug (e.g. lima, fort-wayne). Leave blank to search all sites. Legacy shorthand for `filters.site`.",
+            "Site slug (e.g. lima, sidney). Searches that site's own index. Leave blank to search all sites — every published site's index, ranked as one pool; each hit's `site` says whose record it is. Legacy shorthand for `filters.site`.",
         },
         collection: {
           type: "string",
@@ -602,7 +605,7 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
           type: "string",
           enum: ["ids_only", "compact", "snippets", "full"],
           description:
-            "Result shape (default compact). compact = evidence cards, no full text; ids_only = id + score only; snippets = compact plus a query-focused excerpt; full = the whole record text (opt-in, expensive — ~18–24k tokens per record).",
+            "Result shape (default compact). compact = evidence cards, no full text; ids_only = id + site + score only; snippets = compact plus a query-focused excerpt; full = the whole record text (opt-in, expensive — ~18–24k tokens per record).",
           default: "compact",
         },
         snippet_tokens: {
@@ -655,7 +658,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
         since: { type: "string", description: "ISO-8601 date lower bound (inclusive)" },
         until: { type: "string", description: "ISO-8601 date upper bound (inclusive)" },
         category: { type: "string", description: "Event category filter" },
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         ...GOVERNANCE_PROPS,
       },
     },
@@ -673,7 +680,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
           type: "string",
           description: "Entity type filter (e.g. company, person, parcel)",
         },
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         ...GOVERNANCE_PROPS,
       },
     },
@@ -705,7 +716,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
           type: "string",
           description: "Collection filter (e.g. oepa, recorder, aedg, commissioners)",
         },
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         ...GOVERNANCE_PROPS,
       },
     },
@@ -744,7 +759,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
           description:
             "Also return `source_text`: the record's flattened, searchable extraction text (a serialization of its `fields`), NOT raw source-document body/page text. Default false.",
         },
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         intent: GOVERNANCE_PROPS.intent,
         max_tokens: GOVERNANCE_PROPS.max_tokens,
       },
@@ -788,7 +807,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
           description:
             "Attach each fact's evidence block (source, source_kind, page, citation, confidence, asof, verified) plus the uniform structured `citation` object. Default false — compact tuples only. `page` is null where the source value carries none.",
         },
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         ...GOVERNANCE_PROPS,
       },
     },
@@ -824,7 +847,11 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
         },
         fact_category: FACT_CATEGORY_PROP,
         feed: FACT_FEED_PROP,
-        site: { type: "string", description: "Site slug (default: active site)" },
+        site: {
+          type: "string",
+          description:
+            "Site slug (e.g. lima, sidney). Default: lima, the reference site. Each site's own record — never another site's.",
+        },
         ...GOVERNANCE_PROPS,
       },
     },

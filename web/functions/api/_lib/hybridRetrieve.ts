@@ -12,7 +12,11 @@
 // error embedding the query — falls back to BM25-only ranking, never a failure.
 
 import { loadAskEmbeddings } from "./askEmbeddingsLoad";
-import { type Hit, type PreparedIndex, rrf, search, vectorSearch } from "./retrieval";
+import { type EmbeddingEntry, type Hit, type PreparedIndex, rrf, search, vectorSearch } from "./retrieval";
+
+/** Where the corpus vectors come from: an asset URL, or a loader for vectors assembled by the
+ * caller (search_corpus's network-wide search merges one set per site shard). */
+export type EmbeddingsSource = string | (() => Promise<EmbeddingEntry[] | null>);
 
 // Workers AI text-embedding model — the same one that produced the committed
 // ask-embeddings index at build time, so query and corpus vectors share a space.
@@ -39,7 +43,7 @@ export interface HybridRetrievalEnv {
  *
  * `requestUrl` locates the same-origin `/ask-embeddings.json` asset (overridable via
  * `env.ASK_EMBEDDINGS_URL`, or the explicit `embeddingsUrl` arg — search_passages points it at
- * `/feeds/passage-embeddings.json`). Vector similarity is scored over `prepared.units`, so any
+ * `/feeds/passage-embeddings.json`, or a loader function). Vector similarity is scored over `prepared.units`, so any
  * site/collection filtering the caller applied before `prepare` carries through both paths.
  */
 export async function hybridSearch(
@@ -48,12 +52,15 @@ export async function hybridSearch(
   k: number,
   env: HybridRetrievalEnv,
   requestUrl: string,
-  embeddingsUrl?: string,
+  embeddingsUrl?: EmbeddingsSource,
 ): Promise<Hit[]> {
   const bm25Hits = search(prepared, query, k);
   if (!env.AI) return bm25Hits;
   try {
-    const embeddings = await loadAskEmbeddings(requestUrl, embeddingsUrl ?? env.ASK_EMBEDDINGS_URL);
+    const embeddings =
+      typeof embeddingsUrl === "function"
+        ? await embeddingsUrl()
+        : await loadAskEmbeddings(requestUrl, embeddingsUrl ?? env.ASK_EMBEDDINGS_URL);
     if (!embeddings) return bm25Hits; // no committed embeddings feed → keyword-only
     const aiRes = await env.AI.run(EMBED_MODEL, { text: [query] });
     const qv = aiRes.data[0];
