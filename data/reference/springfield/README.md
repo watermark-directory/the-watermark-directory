@@ -29,9 +29,10 @@ Per-site onboarding tree for the Springfield watershed point (basin: great-miami
   recorded responses are under `tests/fixtures/hydrology/clark_gis/`.
 
   **Membership is a scan, not a guess.** Countywide, owner name and taxpayer name containing
-  `CMH`, last-sale buyer containing `CMH0`, and taxpayer street `601 BENJAMIN…` each return
-  exactly these seven parcels. No parcel stands in the name of 5C Data Centers, 5C Group, The
-  Constant Company, Vultr or Crusoe.
+  `CMH`, and taxpayer street `601 BENJAMIN…`, each return exactly these seven parcels. A
+  last-sale-buyer scan for `CMH0` returns only the campus parcel: the six agricultural parcels
+  carry no last-sale record, so it corroborates the campus conveyance, not the holding. No parcel
+  stands in the name of 5C Data Centers, 5C Group, The Constant Company, Vultr or Crusoe.
 
   **It is one contiguous block, and it is larger than the disclosed campus.** The six
   agricultural parcels (115.65 ac CAMA, all CAUV-enrolled, county zoning `A` Agricultural) union
@@ -68,10 +69,27 @@ during #1411 discovery: `FS/Zoning` (county township zoning, `TOWNSHIP`/`ZONING`
 
 ## Regenerate
 
-- `parcel-assemblage.geojson`: `watermark --site springfield parcels --owner "CMH01 HOLDINGS"
-  --geojson <path>` writes the connector's geometry and five base properties (the layer returns
-  601 Benjamin Dr twice, identical geometry, de-duplicated by PIN). The CAMA properties and the
-  site `bosc:provenance` are then copied verbatim from the same recorded response
-  (`tests/fixtures/hydrology/clark_gis/eae299b0dad44e6b.json`); `planar_acres` comes from
-  `watermark.hydrology.geo.parcels_total_acres`. Same shape as Sandusky's and Urbana's files.
+- `parcel-assemblage.geojson` is built in three layers. Write the first to a scratch path, never
+  to the committed one: it is the input to a reviewed file, not a replacement for it.
+  - **Connector (regenerable).** `watermark --site springfield parcels --owner "CMH01 HOLDINGS"
+    --geojson <scratch>.geojson` writes the geometry and the five base properties (`parcel_id`,
+    `owner`, `situs_address`, `owner_mailing_address`, `transfer_date`). The layer returns 601
+    Benjamin Dr twice with identical geometry; the connector drops the exact repeat, so the
+    output is seven features.
+  - **Derived (mechanical, from the recorded response).** The CAMA properties are copied
+    verbatim per PIN from `tests/fixtures/hydrology/clark_gis/eae299b0dad44e6b.json`
+    (`payload.features[].properties`): `taxpayer_name`, `cama_acres_reported` (`PPAcres`),
+    `class` (`PPClassCode`), `land_use` (`PPClassNumber`), `has_cauv` (`PPHasCAUV` as a
+    boolean), `tax_district` (`TAXID`), `neighborhood` (`Nbhd`), `map_number`, the three
+    appraised values, `legal_description` (`Legal1` + `Legal23`), and the `last_sale_*` /
+    `valid_sale` fields. `acres` is `PPAcres`, except null on the City parcel, whose 0 means "not
+    carried". `planar_acres` and `total_planar_acres` come from
+    `watermark.hydrology.geo.parcels_total_acres` (UTM 17N); `total_cama_acres_farm` sums `acres`
+    over the six township parcels; `count`, `distinct_parcels` and `parcel_ids` are counted.
+  - **Authored (reviewed prose, not regenerable).** `parcel_role` on each feature, and the
+    `bosc:provenance` `subject` and `caveats`. These record findings (contiguity, the scans, the
+    LP-vs-Inc. question, the zoning read) and are edited by hand when a finding changes, never
+    produced by a pull.
+
+  Same shape as Sandusky's and Urbana's files.
 - Reach connectors: `watermark onboard springfield`  (or the per-connector commands, with the site selected: `watermark --site springfield derive-low-flows`, `watermark --site springfield nasa-power --write`, etc.)

@@ -22,8 +22,9 @@ operator: >-
 boundary_basis: >-
   Recorded ownership holding: Clark County AGOL parcel_joined layer 0 (the auditor CAMA join,
   dataLastEditDate 2026-12-19, read 2026-12-20) through the clark_gis connector. Owner-name,
-  taxpayer-name, last-sale-buyer and taxpayer-street ('601 BENJAMIN%') scans each return exactly
-  these seven parcels countywide. They form one contiguous block: the six agricultural parcels
+  taxpayer-name and taxpayer-street ('601 BENJAMIN%') scans each return exactly these seven
+  parcels countywide; a last-sale-buyer scan returns only the campus parcel, because the six
+  agricultural parcels carry no last-sale record. They form one contiguous block: the six agricultural parcels
   union to a single polygon that touches the 601 Benjamin Dr parcel. This is not a surveyed
   earth-disturbance boundary and not a site plan, and the disclosures describe a building at 601
   Benjamin Dr only. What the six agricultural parcels are for is [open].

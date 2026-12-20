@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from watermark.config import Settings, get_settings
-from watermark.hydrology.connectors.allen_gis import normalize_parcel_id
+from watermark.hydrology.connectors.allen_gis import normalize_site_parcel_id
 from watermark.poi.model import POICandidate
 from watermark.poi.store import load_pois
 
@@ -77,12 +77,12 @@ def covered_parcels(*, settings: Settings | None = None) -> set[str]:
     covered: set[str] = set()
     for poi in load_pois(settings=settings):
         for pid in poi.front.parcels:
-            covered.add(normalize_parcel_id(pid))
+            covered.add(normalize_site_parcel_id(pid, settings=settings))
         for sf in poi.front.surface_forms:
             if sf.type == "parcel-id":
-                covered.add(normalize_parcel_id(sf.value))
+                covered.add(normalize_site_parcel_id(sf.value, settings=settings))
             if sf.resolved_parcel:
-                covered.add(normalize_parcel_id(sf.resolved_parcel))
+                covered.add(normalize_site_parcel_id(sf.resolved_parcel, settings=settings))
     return covered
 
 
@@ -199,7 +199,12 @@ def discover_candidates(
             except OSError:
                 continue
             for m in _PARCEL_RE.finditer(text):
-                add("parcel-id", m.group(0), normalize_parcel_id(m.group(0)), path)
+                add(
+                    "parcel-id",
+                    m.group(0),
+                    normalize_site_parcel_id(m.group(0), settings=settings),
+                    path,
+                )
             for m in _ADDRESS_RE.finditer(text):
                 value = re.sub(r"\s+", " ", m.group(0)).strip(" .")
                 add("address", value, value.upper(), path)

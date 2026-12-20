@@ -263,6 +263,19 @@ def normalize_parcel_id(raw: str, *, rule: str = "dashless") -> str:
     return re.sub(r"\D", "", raw)
 
 
+def normalize_site_parcel_id(raw: str, *, settings: Settings | None = None) -> str:
+    """A parcel id under the ACTIVE site's ``id_normalize`` rule (dashless when none is wired).
+
+    The POI resolve/discover/curate path keys parcels by this, so a site that stores its ids
+    verbatim (Clark's letter-suffixed PINs, Champaign's ``K48-…``) keeps its identity instead of
+    being stripped to digits before the lookup and the merge decision (#1411). Lima's rule is
+    ``dashless``, so its keys are unchanged.
+    """
+    settings = settings or get_settings()
+    schema = active_profile(settings).gis_parcel
+    return normalize_parcel_id(raw, rule=schema.id_normalize if schema else "dashless")
+
+
 def _scope_where(where: str, schema: GisParcelSchema) -> str:
     """AND the schema's jurisdiction scope into a ``where`` clause (a no-op when unset).
 
@@ -375,6 +388,7 @@ def query_parcels_geojson(where: str, *, settings: Settings | None = None) -> di
     schema = _parcel_schema(settings)
     fields = ",".join(schema.out_fields)
     features: list[dict[str, Any]] = []
+    seen: set[tuple[str | None, str]] = set()
     offset = 0
     while True:
         page = _query(
@@ -393,7 +407,14 @@ def query_parcels_geojson(where: str, *, settings: Settings | None = None) -> di
         page_features = page.get("features") or []
         for ft in page_features:
             parcel = Parcel.from_attrs(ft.get("properties", {}), schema)
-            features.append(_geojson_feature(parcel, ft.get("geometry")))
+            feature = _geojson_feature(parcel, ft.get("geometry"))
+            # Some layers return a parcel twice with identical geometry (Clark repeats
+            # 3300700004000071, #1411); an exact repeat would double-count planar area. A split
+            # parcel's distinct polygons (Champaign's multipart Highland55) are kept.
+            key = (parcel.parcel_no, json.dumps(feature["geometry"], sort_keys=True))
+            if key not in seen:
+                seen.add(key)
+                features.append(feature)
         if not page.get("exceededTransferLimit") or not page_features:
             return {"type": "FeatureCollection", "features": features}
         offset += len(page_features)

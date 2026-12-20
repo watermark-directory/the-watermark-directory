@@ -57,9 +57,10 @@ def test_owner_scan_returns_seven_distinct_parcels(hydro_settings: Settings) -> 
     fs = hydro_settings.model_copy(update={"site": "springfield"})
     fc = allen_gis.parcels_geojson_by_owner("CMH01 HOLDINGS", settings=fs)
     ids = [f["properties"]["parcel_id"] for f in fc["features"]]
-    # The layer returns the campus parcel twice; the committed file de-duplicates it.
-    assert ids.count(CAMPUS) == 2
-    assert set(ids) == FARM | {CAMPUS}
+    # The layer returns the campus parcel twice with identical geometry; the connector drops the
+    # exact repeat, so a regenerated file cannot double-count its planar area.
+    assert ids.count(CAMPUS) == 1
+    assert sorted(ids) == sorted(FARM | {CAMPUS})
 
 
 def test_committed_holding_is_contiguous_and_keeps_the_gaps_open() -> None:
@@ -77,6 +78,62 @@ def test_committed_holding_is_contiguous_and_keeps_the_gaps_open() -> None:
     caveats = " ".join(prov["caveats"])
     assert "contiguous" in caveats and "use is [open]" in caveats
     assert "NO last-sale record" in caveats and "CMH01 Holdings Inc." in caveats
+    # Only the campus carries a last-sale buyer, so a buyer scan cannot vouch for the holding.
+    assert {k for k, p in feats.items() if p["last_sale_buyer"]} == {CAMPUS}
+    assert "returns only the campus" in caveats
+
+
+def test_committed_geometry_is_one_contiguous_block_of_154_planar_acres() -> None:
+    """Contiguity and area are measured from the committed polygons, not read off the caveats."""
+    from pyproj import Transformer
+    from shapely.geometry import shape
+    from shapely.ops import transform, unary_union
+
+    fc = json.loads(ASSEMBLAGE.read_text(encoding="utf-8"))
+    to_utm = Transformer.from_crs(4326, 32617, always_xy=True).transform
+    polys = {
+        f["properties"]["parcel_id"]: transform(to_utm, shape(f["geometry"]))
+        for f in fc["features"]
+    }
+    sqm_per_acre = 4046.8564224
+    farm = unary_union([polys[k] for k in FARM])
+    assert farm.geom_type == "Polygon"  # the six agricultural parcels are one piece
+    assert polys[CAMPUS].distance(farm) == pytest.approx(0.0, abs=0.5)  # and it touches the campus
+    assert unary_union(list(polys.values())).geom_type == "Polygon"
+    planar = sum(p.area for p in polys.values()) / sqm_per_acre
+    assert planar == pytest.approx(fc["bosc:provenance"]["total_planar_acres"], abs=0.01)
+    for pid, poly in polys.items():
+        feat = next(f for f in fc["features"] if f["properties"]["parcel_id"] == pid)
+        assert poly.area / sqm_per_acre == pytest.approx(
+            feat["properties"]["planar_acres"], abs=0.01
+        )
+
+
+def test_clark_pin_pattern_keeps_a_letter_suffix() -> None:
+    import re
+
+    rx = re.compile(CLARK_PARCEL_SCHEMA.deed_id_regex)
+    assert rx.findall("parcel 3300700004000071.") == ["3300700004000071"]
+    assert rx.findall("PIN 3050700016207034T on the roll") == ["3050700016207034T"]
+
+
+def test_poi_parcel_ids_keep_the_active_sites_identity(
+    hydro_settings_for: Callable[[str], Settings],
+) -> None:
+    """A verbatim-id site's PIN is not stripped to digits before the POI lookup/merge (#1411)."""
+    from watermark.poi.resolve import resolve_value
+
+    spr = hydro_settings_for("springfield")
+    assert (
+        allen_gis.normalize_site_parcel_id("3050700016207034T", settings=spr) == "3050700016207034T"
+    )
+    # Lima's rule is dashless, so its keys are what they were before the site-aware normalizer.
+    lima = hydro_settings_for("lima")
+    assert (
+        allen_gis.normalize_site_parcel_id("36-0100-03-002.000", settings=lima) == "36010003002000"
+    )
+    r = resolve_value("parcel-id", CAMPUS, settings=spr)
+    assert r.parcel_no == CAMPUS and r.confidence == "high"
 
 
 def test_places_domain_reads_the_committed_geometry(
@@ -99,3 +156,17 @@ def test_springfield_hsg_is_ssurgo_with_the_undrained_tie_stated(
     assert "SSURGO" in s.hsg_citation and "tie" in s.hsg_citation
     survey = ssurgo.dominant_hsg(ASSEMBLAGE, grid_n=8, settings=hydro_settings_for("springfield"))
     assert survey.dominant_hsg == "B" and survey.n_points == 31
+    counts = {d.hsg: d.points for d in survey.distribution}
+    assert counts == {"B": 14, "B/D": 8, "C/D": 6, "C": 3}
+    fractions = {d.hsg: d.fraction for d in survey.distribution}
+    assert fractions == pytest.approx(
+        {"B": 0.452, "B/D": 0.258, "C/D": 0.194, "C": 0.097}, abs=0.001
+    )
+    # The cited qualification, recomputed: drained B + B/D = 22 (71%); undrained B 14 vs D 14.
+    drained_b = counts["B"] + counts["B/D"]
+    assert drained_b == 22 and round(100 * drained_b / survey.n_points) == 71
+    undrained_b = counts["B"]
+    undrained_d = counts["B/D"] + counts["C/D"]
+    assert undrained_b == undrained_d == 14
+    for cited in ("45%", "26%", "19%", "10%", "71%", "B 14 / D 14"):
+        assert cited in s.hsg_citation
