@@ -578,7 +578,7 @@ with no instrument behind them.
 ### Still `[open]` under #1471 after this pull
 
 The ordinance stack (O-25-73, the TIF, the paused CRA, the PILOT, the annexation, O-26-04 … O-26-07,
-O-26-33 and its outcome, the 2026-09-03 emergency re-enactment); the *Sharp* 2026-07-14 order and
+O-26-33 and its outcome, the 2026-09-03 emergency re-enactment); the *Sharp* ~2026-07-14 order and
 docket; *Brooks*; the BOE official canvass; ECHO OH0028134 compliance history; the Clinton County
 commissioners' minutes check; the Recorder deed (grantor). The SOS pulls are #1956's.
 
