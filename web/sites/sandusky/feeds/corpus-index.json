@@ -61,7 +61,7 @@
     "label": "Sandusky · Perkins Twp",
     "scope": "site",
     "links_out": 3,
-    "links_in": 16,
+    "links_in": 25,
     "lines": 14,
     "updated": null
   },
@@ -921,6 +921,105 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 11,
+    "updated": null
+  },
+  {
+    "id": "question/lead-buildings-2-4",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Only NEO01 is documented building by building; NEO02–NEO04 are permitted but undescribed",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": null
+  },
+  {
+    "id": "question/lead-energized",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Is any capacity energized yet, and when is the new substation in service?",
+    "scope": "site",
+    "links_out": 3,
+    "links_in": 0,
+    "lines": 23,
+    "updated": null
+  },
+  {
+    "id": "question/lead-gas-plant",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Is there any on-site gas generation, or was the ~282 MW figure never this site's?",
+    "scope": "site",
+    "links_out": 3,
+    "links_in": 0,
+    "lines": 25,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ownership-close",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Did the AIP / MGX / GIP purchase of Aligned close, and does it change the Propco?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 20,
+    "updated": null
+  },
+  {
+    "id": "question/lead-tenant",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Who is the campus being built for?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": null
+  },
+  {
+    "id": "question/lead-tif-agreement",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "What do the executed development and TIF agreements actually say?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": null
+  },
+  {
+    "id": "question/lead-title-deed",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "When did the KBI parcel convey to Aligned, and for how much?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 21,
+    "updated": null
+  },
+  {
+    "id": "question/lead-vap-remedy",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "What does the brownfield cleanup plan leave in the ground, and what are the PCB findings?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": null
+  },
+  {
+    "id": "question/lead-water-draw",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "How much water will the campus draw from Erie County, and for what?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
     "updated": null
   },
   {
