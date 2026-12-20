@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import typer
+from rich.markup import escape
 from rich.table import Table
 
 from watermark.cli._base import (
@@ -413,10 +414,13 @@ def grid_cmd(
         )
         console.print(table)
     console.print(
-        f"\n[dim]Serving utility ({su.utility.value}) is corpus-grounded; RTO={su.rto.value} is "
-        "authoritative. The load denominators are EIA connector-sourced: state retail (shared "
-        "#91), per-utility retail (EIA-861), and RTO annual demand (EIA-930). "
-        "Source: corpus + EIA + the 2026-06-10 call.[/]"
+        # The utility's standing is the assembled fact's own source + citation, never a fixed
+        # attribution: a peer's identification can be a service-territory record at the
+        # watershed point, not a document naming the campus's service arrangement.
+        f"\n[dim]Serving utility ({su.utility.value}) — {su.utility.source}: "
+        f"{escape(su.utility.citation)} RTO={su.rto.value} is authoritative. The load "
+        "denominators are EIA connector-sourced: state retail (shared #91), per-utility retail "
+        "(EIA-861), and RTO annual demand (EIA-930).[/]"
     )
     if write:
         path = write_grid_profile(gp, settings=settings)

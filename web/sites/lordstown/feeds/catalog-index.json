@@ -1,6 +1,6 @@
 {
   "site": "lordstown",
-  "catalog_version": "b636a22503d377092ea4aaf0a1b764217bb2036526137f1db07a390116d898f4",
+  "catalog_version": "a4510ca88e17075e9b37d48bea2ed8324d81ac32c4d9f7f2ca5b7a41d9fcdc03",
   "contract_version": "2.11.0",
   "atoms": [
     {
@@ -1044,6 +1044,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lordstown:subdivisions-lordstown",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "subdivisions-lordstown",
+      "title": "Trumbull County Political-Subdivision Meeting-Records Registry (Lordstown)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lordstown:thermal",
       "kind": "dataset",
       "site": "lordstown",
@@ -1092,6 +1100,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "entity:lordstown:BRAINARD RIVET PRODS CAMCAR DIV",
+      "kind": "entity",
+      "site": "lordstown",
+      "local_id": "BRAINARD RIVET PRODS CAMCAR DIV",
+      "title": "BRAINARD RIVET PRODS CAMCAR DIV",
+      "feed": "entities"
+    },
+    {
       "handle": "entity:lordstown:GENERAL DYNAMICS",
       "kind": "entity",
       "site": "lordstown",
@@ -1105,6 +1121,14 @@
       "site": "lordstown",
       "local_id": "GENERAL DYNAMICS LAND SYSTEMS",
       "title": "General Dynamics Land Systems Inc.",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:lordstown:TEXTRON",
+      "kind": "entity",
+      "site": "lordstown",
+      "local_id": "TEXTRON",
+      "title": "TEXTRON INC.",
       "feed": "entities"
     }
   ]

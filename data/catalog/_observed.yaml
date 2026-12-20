@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T12:59:41.267728+00:00'
+reconciled_at: '2026-12-20T14:17:18.392898+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -369,8 +369,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: b549cf9b190131f1440ad210f5b7e87d23c6c2041f219652ea0530edcf6bbaf5
-    size_bytes: 806517
+    sha256: f48deb103e9d34f5f18e48737ae98b4ea9a53491c23a1937cdfa028736b43ae7
+    size_bytes: 814341
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -516,8 +516,8 @@ entries:
         stale: false
       lordstown:
         exists: true
-        sha256: 388ef76e77b2025976e8357be0c1609ffe583cf1bdf9fe0d79dbf4b41e58bbee
-        size_bytes: 7179
+        sha256: a59276bc1b4d134bda99699cf77bdddf902bcbba02d842a235c671cd6b6bba5f
+        size_bytes: 15003
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -816,8 +816,8 @@ entries:
     site_scope: site:lima
   data-centers-lordstown:
     exists: true
-    sha256: 388ef76e77b2025976e8357be0c1609ffe583cf1bdf9fe0d79dbf4b41e58bbee
-    size_bytes: 7179
+    sha256: a59276bc1b4d134bda99699cf77bdddf902bcbba02d842a235c671cd6b6bba5f
+    size_bytes: 15003
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1176,10 +1176,10 @@ entries:
     site_scope: basin:wabash
   economics-baseline:
     exists: true
-    sha256: 93e1a57bfd33c7f6f8e21d437f823ccbe083f69b4a34b91676517e9085f4ea2f
-    size_bytes: 992479
+    sha256: 2d671cd66aeba41a2d74686b9b06c637f6fd61e01623a220e4abf2f138f867c4
+    size_bytes: 1025770
     lfs_materialized: true
-    file_count: 31
+    file_count: 32
     missing: []
     asof: null
     stale: false
@@ -1269,6 +1269,14 @@ entries:
         exists: true
         sha256: aede24af6a21331967392cfda006dba9ecb01e4768b7fc3794a954b70195b01f
         size_bytes: 31743
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      lordstown:
+        exists: true
+        sha256: e676e6b8304ccdcfd9dd25d98bcafaa074a325ed1cccbec6b066efcb18bf38db
+        size_bytes: 33291
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1445,10 +1453,10 @@ entries:
     site_scope: basin-shared
   eia-consumer-energy:
     exists: true
-    sha256: 0158a4dde9d3cbdaad740a9c897f04c51bc67a7c3cf9173dff4e1a32340fc324
-    size_bytes: 96125
+    sha256: 01a4175fe7d58347895759746bf5a8d87248cad83428e05e0108d50a0806271e
+    size_bytes: 101506
     lfs_materialized: true
-    file_count: 31
+    file_count: 32
     missing: []
     asof: null
     stale: false
@@ -1538,6 +1546,14 @@ entries:
         exists: true
         sha256: 612a173bd5f294beaba3e29fd5a38318848d8f2660442600f1c0de2b17c6b213
         size_bytes: 5296
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      lordstown:
+        exists: true
+        sha256: 2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3
+        size_bytes: 5381
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1795,10 +1811,10 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: 81abd19b0fb073fc02a40101a301c61ed3f00c4add17114edda9f0bce41d5f29
-    size_bytes: 140367
+    sha256: 5c4870fd664aadb45743d45162ec31523ec257880bdd0613acb51004892f9634
+    size_bytes: 144044
     lfs_materialized: true
-    file_count: 31
+    file_count: 32
     missing: []
     asof: null
     stale: false
@@ -1888,6 +1904,14 @@ entries:
         exists: true
         sha256: 2ab050a83a478b54b134b39dc2c804a6dc338d7de9cc4cc82d4a42ea1b1e619b
         size_bytes: 6288
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      lordstown:
+        exists: true
+        sha256: 2a25e384bee461e6207e1e2fccfa58438e4cc36926edc25a6a997ded50f985c7
+        size_bytes: 3677
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2302,10 +2326,10 @@ entries:
     site_scope: basin:maumee
   hydrology-atlas14-corridor-ddf:
     exists: true
-    sha256: 1cab59325f1fa67d639503c575a494253c18bd620797a27b44431398c9cd1a8e
-    size_bytes: 26699
+    sha256: faa4529d62188f16c149f1bd8318d236e015c6d3d4a64d88e1d7c28c0ec2a0d2
+    size_bytes: 27529
     lfs_materialized: true
-    file_count: 31
+    file_count: 32
     missing: []
     asof: null
     stale: false
@@ -2395,6 +2419,14 @@ entries:
         exists: true
         sha256: 9cc44a148540d672068876a59398e4175a2be20a1a410a49c5e2f0dcdf1a4fb1
         size_bytes: 852
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      lordstown:
+        exists: true
+        sha256: b2f17941647037ba6379937e21ec5e4de4904480cd12a1c7fbb24abf90f91d42
+        size_bytes: 830
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2571,10 +2603,10 @@ entries:
     site_scope: lima-legacy
   hydrology-nasa-power-climatology:
     exists: true
-    sha256: abdb0802abc5a7d3bb2a7379473bac2e72da0828fd00b907c41cf09c4a663f93
-    size_bytes: 82091
+    sha256: 7be7fab78455fc16823ae9d1e52164c3994ae58d9a6c8cee9d3f519096e7976f
+    size_bytes: 84744
     lfs_materialized: true
-    file_count: 31
+    file_count: 32
     missing: []
     asof: null
     stale: false
@@ -2664,6 +2696,14 @@ entries:
         exists: true
         sha256: b2d39601272ca643250ffbf7f1902ff3e2056b65d73b7913650f1ff3ee2f00dd
         size_bytes: 2638
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      lordstown:
+        exists: true
+        sha256: 5254bb5fde60eb9a7c622918d50173a9e35fab97ea2fd8029c7b3e8bfc89c42d
+        size_bytes: 2653
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4010,10 +4050,10 @@ entries:
     site_scope: basin-shared
   rsei-inventory:
     exists: true
-    sha256: dcbecdb840495cd4b55a8f89ddb8016dcc018f12377b135d37c325de6e493b1b
-    size_bytes: 4445450
+    sha256: 0a5939324ac5ad79770fd4559ad4b899a62fa5c4d9ba349c834b78c75975d66e
+    size_bytes: 4658750
     lfs_materialized: true
-    file_count: 32
+    file_count: 33
     missing: []
     asof: null
     stale: false
@@ -4103,6 +4143,14 @@ entries:
         exists: true
         sha256: d9fef59ae1316ed27606434179bf4afabd7085abead50b0264ea10649fdf67b1
         size_bytes: 163318
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      lordstown:
+        exists: true
+        sha256: 948f7068fc4eff66ff8a42f7d5c96dbe22a4a456c1f92d3de6e605da10c4a96c
+        size_bytes: 213300
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4406,6 +4454,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:findlay
+  subdivisions-lordstown:
+    exists: true
+    sha256: 72f2c8c507fdc5e6d6891fdd5e69116958c603c54a03755e2e4c762e0cde5dbf
+    size_bytes: 1240
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:lordstown
   subdivisions-piketon:
     exists: true
     sha256: 99836f9d5c481d1dd8241b84770be7d14d31e8caa48dedea1e663dd721ce1f73
