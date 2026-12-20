@@ -61,7 +61,7 @@ export const TIER_PILL: Record<SiteTier, Swatch> = {
   reference: { label: "Reference", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
   case: { label: "Case", color: "#1f6f4a", bg: "#e4ece4", dot: "#3f8a63" },
   backdrop: { label: "Backdrop", color: "#566159", bg: "#e8e4d8", dot: "#8c9389" },
-  stub: { label: "Stub", color: "#8c9389", bg: "#faf8f1", dot: "#cdc8b8" },
+  stub: { label: "Stub", color: "#5f685f", bg: "#faf8f1", dot: "#cdc8b8" },
 };
 
 /** The readiness tiers deepest-first — the one place that order is written down, so the home

@@ -530,7 +530,7 @@ const EV_INK: Record<string, string> = {
   }
   .basin-hero-l {
     flex: 1 1 480px;
-    min-width: 300px;
+    min-width: min(300px, 100%);
   }
   .basin-eyebrow {
     font-family: var(--font-mono);
@@ -574,8 +574,9 @@ const EV_INK: Record<string, string> = {
   .basin-tiles {
     flex: 0 0 auto;
     width: 420px;
+    max-width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1px;
     background: var(--line-hair);
     border: 1px solid var(--rule-ink);
@@ -807,16 +808,19 @@ const EV_INK: Record<string, string> = {
   /* Aggregates */
   .basin-agg-grid {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     gap: 22px;
     align-items: stretch;
   }
+  /* minmax(0, …) — a bare `1fr` floors at min-content, so a wide chart or table
+     pushed the panel (and the page) past a phone viewport. */
   @media (max-width: 900px) {
     .basin-agg-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   .basin-panel {
+    min-width: 0;
     background: var(--bone-sunk);
     border: 1px solid var(--line-hair);
     padding: 18px 20px;
@@ -974,6 +978,17 @@ const EV_INK: Record<string, string> = {
     .basin-row-phase,
     .basin-th span:nth-child(5) {
       display: none;
+    }
+    /* The six-column reach table keeps every column (its header cells must not be
+       hidden out from under their figures) and scrolls inside its panel instead. */
+    .basin-hydro-table {
+      overflow-x: auto;
+    }
+    .basin-hydro-table .basin-tr {
+      min-width: 520px;
+    }
+    .basin-hydro-table .basin-th span:nth-child(n) {
+      display: inline;
     }
   }
 

@@ -71,7 +71,7 @@ export const SIGNAL_META: Record<Signal, Swatch> = {
   anchor: { label: "Anchor case", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
   strong: { label: "Strong signal", color: "#1f6f4a", bg: "#e4ece4", dot: "#3f8a63" },
   moderate: { label: "Moderate", color: "#566159", bg: "#e8e4d8", dot: "#8c9389" },
-  watch: { label: "Under investigation", color: "#8c9389", bg: "#faf8f1", dot: "#cdc8b8" },
+  watch: { label: "Under investigation", color: "#5f685f", bg: "#faf8f1", dot: "#cdc8b8" },
 };
 
 /**
