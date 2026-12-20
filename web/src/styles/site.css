@@ -997,6 +997,9 @@ a { color: var(--bosc-link); }
    letter, so 66ch sets about 80 characters. Global classes join this list; a page-scoped block
    sets `max-width: var(--measure)` in its own style block (a scoped rule outranks this one). */
 :root { --measure: 66ch; }
+/* The --fs-* tokens are px. Where a block was sized in rem, these keep the token as the floor and
+   still grow with the reader's browser font size (13px = 0.8125rem, 10px = 0.625rem at 16px). */
+:root { --fs-meta-rel: max(var(--fs-meta), 0.8125rem); --fs-nano-rel: max(var(--fs-nano), 0.625rem); }
 .prose > :is(p, ul, ol, dl, blockquote),
 .content > :is(p, ul, ol),
 .section-lead,
@@ -1256,15 +1259,18 @@ a { color: var(--bosc-link); }
 /* Long leads: first lines only until opened. The checkbox sits first in .lead-body so `~` reaches
    the detail and the foot; `.lead:target` opens a lead that was deep-linked. */
 .lead-more-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
-.lead-more-toggle:not(:checked) ~ .lead-detail,
-.lead-more-toggle:not(:checked) ~ .lead-foot .lead-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
-.lead-more-toggle:not(:checked) ~ .lead-foot .lead-note { -webkit-line-clamp: 2; line-clamp: 2; }
+.lead:not(:target) .lead-more-toggle:not(:checked) ~ .lead-detail,
+.lead:not(:target) .lead-more-toggle:not(:checked) ~ .lead-foot .lead-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.lead:not(:target) .lead-more-toggle:not(:checked) ~ .lead-foot .lead-note { -webkit-line-clamp: 2; line-clamp: 2; }
 .lead:target .lead-detail, .lead:target .lead-note { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
 .lead-more { font-size: var(--fs-meta); font-weight: 600; color: var(--bosc-forest); text-decoration: underline; cursor: pointer; padding: var(--sp-1) 0; }
 .lead-more-toggle:focus-visible ~ .lead-foot .lead-more { outline: 2px solid var(--bosc-forest); outline-offset: 2px; }
 .lead-more-toggle:checked ~ .lead-foot .lead-more-open,
-.lead-more-toggle:not(:checked) ~ .lead-foot .lead-more-close,
-.lead:target .lead-more { display: none; }
+.lead-more-toggle:not(:checked) ~ .lead-foot .lead-more-close { display: none; }
+/* A deep-linked lead is forced open, so its toggle does nothing: take both halves out, the
+   checkbox included, or it stays in the tab order with no visible focus. */
+.lead:target .lead-more,
+.lead:target .lead-more-toggle { display: none; }
 .lead-gh { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-micro); font-weight: 600; color: var(--bosc-muted); background: var(--bosc-surface); border: 1px solid var(--bosc-rule); padding: var(--sp-1) var(--sp-2); text-decoration: none; font-family: var(--bosc-mono); transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 .lead-gh:hover { border-color: var(--bosc-forest); color: var(--bosc-forest); }
 .lead-action { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: var(--sp-2); padding: var(--sp-4) var(--sp-4) var(--sp-4) 0; }
