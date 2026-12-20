@@ -39,7 +39,7 @@
     "label": "Springfield",
     "scope": "site",
     "links_out": 3,
-    "links_in": 9,
+    "links_in": 10,
     "lines": 14,
     "updated": null
   },
@@ -922,6 +922,17 @@
     "links_in": 0,
     "lines": 22,
     "updated": "2026-08-26"
+  },
+  {
+    "id": "record/springfield-bosc-site-footprint",
+    "node_class": "record",
+    "kind": "record",
+    "label": "5C Data Centers / Vultr \"CMH01\" campus land holding (CMH01 HOLDINGS LP): footprint record for",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-20"
   },
   {
     "id": "record/springfield-data-centers",

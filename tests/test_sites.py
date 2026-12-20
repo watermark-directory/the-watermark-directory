@@ -597,9 +597,10 @@ def test_gis_connectors_refuse_a_schemaless_site() -> None:
 
     from watermark.hydrology.connectors import allen_gis
 
-    assert SITES["springfield"].gis_parcel is None  # an Ohio site with no parcel schema wired yet
+    # An Ohio site with no parcel schema wired yet (Springfield was, until #1411 wired Clark County).
+    assert SITES["xenia"].gis_parcel is None
     with pytest.raises(allen_gis.AllenGisError, match="no parcel GIS schema"):
-        allen_gis.fetch_parcel("12-34", settings=Settings(site="springfield"))
+        allen_gis.fetch_parcel("12-34", settings=Settings(site="xenia"))
 
 
 def test_toxic_corridors_defined_for_defiance_and_bryan() -> None:

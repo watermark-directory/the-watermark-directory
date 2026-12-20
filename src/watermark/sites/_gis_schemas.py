@@ -1722,3 +1722,98 @@ ERIE_PARCEL_SCHEMA = GisParcelSchema(
         ),
     ),
 )
+
+
+# Clark County, OH parcels (Springfield watershed point; #1411). The county's ArcGIS Online org
+# (orgId VYdZ1CPI3COqRVej, the org behind the "Clark County Ohio GeoHub") hosts the auditor CAMA
+# join as `parcel_joined` FeatureServer layer 0 — the same vendor shape as Champaign's CCEO
+# `parcel_joined` and Van Wert's `parcel_joinedVWOH`, with Van Wert's semantics on the class code:
+# the numeric Ohio CAMA use code is **PPClassNumber** (111 ag / 399 ind / 511 res); `PPClassCode`
+# is the coarse class LETTER. The PIN is a 16-digit id stored verbatim (a few carry a trailing
+# letter, e.g. "…034T", which a dashless normalize would strip into another parcel's id). The
+# layer was re-published 2026-12-19 (dataLastEditDate), unlike the self-hosted
+# `ago.clarkcountyohio.gov/ccoarcgis` MapServers that list the same parcels under older item
+# dates. Field names confirmed from the live layer-0 `?f=json` + the 601 Benjamin Dr record
+# (2026-12-20); WKID 3735 as served (NAD83 Ohio South ftUS) — the right-state guard against the
+# same-named Clark County, IN / NV / WA layers that surface first in an AGOL search.
+CLARK_PARCEL_SCHEMA = GisParcelSchema(
+    connector="clark_gis",
+    reference_dir="springfield-gis",
+    page_size=2000,  # the layer's maxRecordCount
+    out_fields=(
+        "PIN",
+        "PPOwner",
+        "TaxPayerName",
+        "TaxPayerStreet",
+        "TaxPayerCityStateZip",
+        "PPAddress",
+        "PPClassNumber",
+        "PPAcres",
+        "PPLandValue",
+        "PPImprValue",
+        "PPTotalValue",
+        "TAXID",
+        "Nbhd",
+        "PPSaleDate",
+        "PPAmount",
+        "ValidSale",
+        # Not mapped onto ``Parcel`` — requested so the recorded response carries the auditor's
+        # class, CAUV flag, last-sale parties and legal text verbatim for citation.
+        "PPClassCode",
+        "PPHasCAUV",
+        "Seller",
+        "Buyer",
+        "Legal1",
+        "Legal23",
+        "MapNumber",
+    ),
+    id_field="PIN",  # 16 digits, e.g. "3300700004000071"
+    owner_field="PPOwner",
+    owner_2_field="",
+    deeded_owner_field="",  # TaxPayerName is the billing name, not a deeded-name slot
+    situs_fields=("PPAddress",),  # pre-assembled situs incl. city/state/ZIP
+    owner_addr_fields=("TaxPayerStreet", "TaxPayerCityStateZip"),  # PPOwnerAddress1-3 are null
+    land_use_field="PPClassNumber",
+    acres_field="PPAcres",
+    market_land_field="PPLandValue",
+    market_improvement_field="PPImprValue",
+    market_total_field="PPTotalValue",
+    cauv_field="",  # PPHasCAUV is a 0/1 flag, not a value — unmapped, like Clinton/Van Wert
+    tax_district_field="TAXID",  # the auditor taxing district, e.g. "300" twp / "330" city
+    school_field="",
+    neighborhood_field="Nbhd",
+    sale_date_field="PPSaleDate",  # esriFieldTypeDate (epoch-millis)
+    sale_amount_field="PPAmount",
+    valid_sale_field="ValidSale",  # a "True"/"False" string, stored verbatim
+    id_normalize="verbatim",
+    date_decode="epoch_millis",
+    land_use_decode="int",
+    deed_id_regex=r"\b\d{16}[A-Z]?\b",  # 3300700004000071, or a suffixed 3050700016207034T
+    meta=GisMeta(
+        subject="Clark County, Ohio parcels (county AGOL parcel_joined — auditor CAMA join)",
+        source="Clark County, Ohio ArcGIS Online org (VYdZ1CPI3COqRVej, Clark County Ohio "
+        "GeoHub) — parcel_joined FeatureServer layer 0 (auditor CAMA + geometry)",
+        source_url=(
+            "https://services3.arcgis.com/VYdZ1CPI3COqRVej/arcgis/rest/services/"
+            "parcel_joined/FeatureServer/0"
+        ),
+        caveats=(
+            "Values are verbatim from the county CAMA join; null means the service had no value.",
+            "PPAcres reads 0 for parcels inside the City of Springfield (601 Benjamin Dr, and city "
+            "lots generally): it is 'not carried', not zero acres. Measure planar acreage from the "
+            "geometry and report it as a separate figure; never sum a 0 into an acreage.",
+            "PPSaleDate / PPAmount / Seller / Buyer are the CAMA's LAST-SALE fields; they are null "
+            "on many parcels and need not describe the conveyance that put the current owner on "
+            "the roll. Read them against PPOwner, never as that conveyance.",
+            "Owner mailing is the TAXPAYER address (TaxPayerStreet / TaxPayerCityStateZip); the "
+            "PPOwnerAddress1-3 fields are null on the rows sampled.",
+            "PPHasCAUV is a 0/1 flag, not a CAUV value — cauv_value is always null here.",
+            "The layer returns some parcels twice (same OBJECTID, e.g. 3300700004000071, once with "
+            "CityName null) — de-duplicate by PIN before counting.",
+            "Right-county guard: Clark County OHIO (FIPS 39023), situs cities Springfield / Enon / "
+            "New Carlisle / South Charleston OH, WKID 3735. Not Clark County IN / NV / WA.",
+            "Field names + samples confirmed from the live layer-0 metadata + queries "
+            "(2026-12-20); dataLastEditDate 2026-12-19.",
+        ),
+    ),
+)

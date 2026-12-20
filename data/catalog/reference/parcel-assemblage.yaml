@@ -209,6 +209,13 @@ notes: >-
   slice is owner-redacted and CurrentTo 2023-06-29, before the transfer: Sidney's situation again.
   The layer's last-sale fields still describe a 2008 conveyance, so the KBI -> Aligned instrument
   is [open] and a Recorder pull.
+  Springfield (#1411): every parcel standing in CMH01 HOLDINGS LP's name, the 5C / Vultr
+  "CMH01" campus at 601 Benjamin Dr (former LexisNexis data center, City of Springfield) plus six
+  contiguous CAUV agricultural parcels on S Charleston Pike / Titus Ln (Springfield Twp, county
+  zoning A): 7 parcels, 153.975 ac planar (115.65 ac CAMA on the six; the City parcel's CAMA
+  acreage reads 0, not carried). From the Clark County auditor CAMA via the new clark_gis
+  field-map (county AGOL org VYdZ1CPI3COqRVej, parcel_joined layer 0). The six agricultural
+  parcels carry no last-sale record, so their conveyance is [open], as is what they are for.
   Distinct from the Periplus frozen import
   (reference/periplus/bosc-parcels.geojson, catalogued under the periplus entry), which covers the
   Lima corridor parcels only.

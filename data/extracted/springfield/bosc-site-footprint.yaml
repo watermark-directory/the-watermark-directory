@@ -1,0 +1,101 @@
+# 5C Data Centers / Vultr "CMH01" campus land holding (CMH01 HOLDINGS LP): footprint record for
+# the Springfield (Mad River · Great Miami) watershed point. Like Urbana's, Sandusky's and Van
+# Wert's (and unlike Lima's document-transcribed stormwater-permit footprint), the boundary here
+# is the RECORDED OWNERSHIP holding: every Clark County parcel standing in the name of
+# CMH01 HOLDINGS LP, committed as data/reference/springfield/parcel-assemblage.geojson.
+# parcel_acres is the GIS-measured planar area. Building, impervious and developed area stay
+# [open] until a site-plan or stormwater-permit extraction lands.
+# Source tags: reference = committed GIS reference dataset; connector = a live public-data read;
+# document = transcribed from a corpus instrument; assumption = a stated modeling input.
+site: >-
+  601 Benjamin Drive, PrimeOhio Corporate Park, City of Springfield, Clark County, OH 45502 (the
+  former LexisNexis data center, parcel 3300700004000071), plus six contiguous agricultural
+  parcels on S Charleston Pike / Titus Ln in Springfield Township under the same owner of record.
+  #1411 (places), sub-issue of #1270.
+operator: >-
+  5C Data Centers USA, Inc. (anchor tenant Vultr) per the City of Springfield 5C FAQ ([verified],
+  see watermark.sites _SPRINGFIELD). Owner of record and taxpayer on all seven parcels is
+  CMH01 HOLDINGS LP, mailing 601 Benjamin Dr, Springfield OH 45502 ([verified], Clark County
+  auditor CAMA, read 2026-12-20). The profile's disclosure citation names the Enterprise-Zone
+  counterparty "CMH01 Holdings Inc."; the roll says "LP". Whether these are one entity, and how
+  either relates to 5C Data Centers USA, Inc., is [open] pending the Ohio SOS pull (#1954).
+boundary_basis: >-
+  Recorded ownership holding: Clark County AGOL parcel_joined layer 0 (the auditor CAMA join,
+  dataLastEditDate 2026-12-19, read 2026-12-20) through the clark_gis connector. Owner-name,
+  taxpayer-name and taxpayer-street ('601 BENJAMIN%') scans each return exactly these seven
+  parcels countywide; a last-sale-buyer scan returns only the campus parcel, because the six
+  agricultural parcels carry no last-sale record. They form one contiguous block: the six agricultural parcels
+  union to a single polygon that touches the 601 Benjamin Dr parcel. This is not a surveyed
+  earth-disturbance boundary and not a site plan, and the disclosures describe a building at 601
+  Benjamin Dr only. What the six agricultural parcels are for is [open].
+
+parcel_acres:
+  value: 153.975
+  unit: acre
+  source: reference
+  citation: >-
+    parcel-assemblage.geojson: UTM-17N (EPSG:32617) planar area of the seven CMH01 HOLDINGS LP
+    parcels (watermark.hydrology.geo.parcels_total_acres): 601 Benjamin Dr 39.278 ac planar plus
+    the six agricultural parcels 114.697 ac planar. The CAMA acreage covers only the six township
+    parcels (14.04 + 18.58 + 24.1 + 43.72 + 2.5 + 12.71 = 115.65 ac); it reads 0 for the City
+    parcel, which means "not carried", so the campus parcel has a planar figure only. Cite the
+    115.65 ac for the record of the agricultural parcels and the planar total for area/runoff
+    modeling; neither is adjusted to the other. [verified] as the auditor's committed geometry.
+  confidence: high
+
+building_footprint_acres:
+  value: null
+  source: assumption
+  citation: >-
+    [open] The corpus holds no site plan. The disclosed 67,000 -> 214,000 sq ft (City FAQ /
+    JobsOhio, [verified] in the profile) is gross floor area, not a building footprint, and it is
+    not converted to one here.
+  confidence: null
+
+impervious_acres:
+  value: null
+  source: assumption
+  citation: >-
+    [open] No impervious tabulation on record. Requires the Ohio EPA construction stormwater
+    (NPDES OHC000005 / Rule-5) coverage or the campus site plan. The 601 Benjamin Dr parcel is an
+    existing data center (CAMA improvement value $2,280,740, class I / use 399), so its "pre" cover
+    is partly impervious already; the six agricultural parcels are CAUV cropland with no
+    improvement value on the roll.
+  confidence: null
+
+developed_acres:
+  value: null
+  source: assumption
+  citation: >-
+    [open] Pending the SWPPP / construction stormwater permit. Whether any development reaches the
+    six agricultural parcels is itself [open]: they are county-zoned "A" (Agricultural District,
+    Clark County Zoning layer, read 2026-12-20) and nothing in the corpus proposes their use.
+  confidence: null
+
+dominant_hsg:
+  value: B
+  source: connector
+  citation: >-
+    [verified] USDA NRCS SSURGO via Soil Data Access (SDA), 8x8 grid sample over
+    parcel-assemblage.geojson (watermark.hydrology.connectors.ssurgo.dominant_hsg, grid_n=8,
+    2026-12-20). 35 interior points, 31 with a rated dominant component: B 14 (45%), B/D 8 (26%),
+    C/D 6 (19%), C 3 (10%); 4 return no HSG. B is the plurality group and holds on a drained basis
+    (B + B/D = 22 points, 71%). Undrained, the dual groups split B 14 / D 14 / C 3, a tie, so the
+    B describes drained conditions and is not a majority of the raw sample. This confirms the
+    profile's prior [inference] of HSG B (Mad River buried-valley outwash) for this holding,
+    with that qualification; the sample is over the ownership block, most of which is the
+    agricultural parcels, not the campus parcel alone.
+  confidence: medium
+
+receiving_water: >-
+  [open] The profile registers the site on the Mad River (Great Miami basin). Which ditch, creek
+  or storm sewer takes this holding's runoff is not yet traced against the committed boundary,
+  and it is not asserted here. The City of Springfield WWTP (NPDES 1PE00007*VD,
+  data/extracted/oepa/springfield/1PE00007.npdes.yaml) is the sanitary plant; whether the campus
+  discharges to it is the water sub-issue's question (#1415).
+
+notes:
+  - 'Holding = 7 parcels / 1 owner of record (CMH01 HOLDINGS LP) / 153.975 ac planar. Campus: 3300700004000071, 601 BENJAMIN DR, tax district 330, class I, use 399, appraised $3,363,500. Agricultural: 3000700010102008, 3000700010200001, 3000700010300002, 3000700010400001, 3000700010400002, 3000700010400013 (tax district 300, Springfield Township), all CAUV-enrolled. All [verified] from the Clark County auditor-CAMA join (parcel_joined layer 0, read 2026-12-20).'
+  - '601 Benjamin Dr last sale on the roll: 2024-06-06, $3,400,000, REED ELSEVIER INC -> CMH01 HOLDINGS LP, valid. The six agricultural parcels carry no last-sale record at all, so how and when they came into CMH01 HOLDINGS LP''s name is [open]: a Clark County Recorder pull (#1413).'
+  - 'The county zoning "A" on the agricultural parcels bears on the governance watch (#1417). The county text amendment ZA-2026-01, as reported (data-centers.md, [reference]), confines data centers to I-2 in the unincorporated townships with Springfield Township EXCLUDED, and its adopted text is [open]. So what county zoning would permit on these six Springfield Township parcels is a question for the adopted text; this record does not answer it.'
+  - 'This record commits the boundary, measured acreage and SSURGO-validated HSG, so the onboard ssurgo-hsg step no longer skips (it had skipped for want of committed parcel geometry). Building, impervious and developed area and the receiving water stay [open].'
