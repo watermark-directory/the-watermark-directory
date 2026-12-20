@@ -253,8 +253,9 @@ found the application (2025-02-07), the draft (2025-06-03) and the final. Read i
 - **The permit disagrees with itself on the rating.** Its Response to Comments says "2.64 MW
   Baudouin engines". The equipment table says 2,000 kW. The 2,000 kW figure is carried, and the
   conflict is `[open]`.
-- **What it supports `[inference]`:** 51 × 2.0 MW is 102 MW of backup. At the network's N+1
-  ratios that backs about 82–98 MW of IT. That covers the 50 MW Vultr first tranche
+- **What it supports `[inference]`:** the 48 permitted units at 2.0 MW are 96 MW of backup
+  (102 MW with the three Permit-by-Rule Kohler units, which the fleet figures leave out). At the
+  network's N+1 ratios 96 MW backs about 77–92 MW of IT. That covers the 50 MW Vultr first tranche
   `[reference]`. It is short of the FAQ's 150 MW maximum, and far short of the ~900 MW figure,
   which no instrument supports. The redundancy configuration is not on the record.
 - **Watch `[open]`:** a PTIO lapses 18 months after issue, on **2027-01-09**, unless construction

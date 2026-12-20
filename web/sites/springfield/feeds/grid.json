@@ -83,10 +83,10 @@
   },
   "load_share": {
     "campus_load_mw": {
-      "value": 119.2,
+      "value": 111.3,
       "unit": "MW",
       "source": "derived",
-      "citation": "PowerBasis.facility_draw central (#87): 90 MW IT (central) x PUE 1.325 — total facility draw; band = 82-98 MW IT x PUE 1.15-1.5 (efficient .. cooling-dominated)",
+      "citation": "PowerBasis.facility_draw central (#87): 84 MW IT (central) x PUE 1.325 — total facility draw; band = 77-92 MW IT x PUE 1.15-1.5 (efficient .. cooling-dominated)",
       "confidence": "medium",
       "asof": null,
       "low": null,
@@ -103,10 +103,10 @@
       "high": null
     },
     "annual_consumption_gwh": {
-      "value": 939.8,
+      "value": 877.5,
       "unit": "GWh/yr",
       "source": "derived",
-      "citation": "119.2 MW x 8760 h x 0.9 load factor",
+      "citation": "111.3 MW x 8760 h x 0.9 load factor",
       "confidence": "medium",
       "asof": null,
       "low": null,
@@ -143,30 +143,30 @@
       "high": null
     },
     "share_of_utility_pct": {
-      "value": 6.8,
+      "value": 6.35,
       "unit": "percent",
       "source": "derived",
-      "citation": "campus 940 GWh / Dayton Power & Light Co 13,818 GWh (EIA-861 2024 per-utility)",
+      "citation": "campus 877 GWh / Dayton Power & Light Co 13,818 GWh (EIA-861 2024 per-utility)",
       "confidence": "medium",
       "asof": null,
       "low": null,
       "high": null
     },
     "share_of_ba_pct": {
-      "value": 0.115,
+      "value": 0.108,
       "unit": "percent",
       "source": "derived",
-      "citation": "campus 940 GWh / PJM 815,056 GWh (EIA-930 2024 annual demand)",
+      "citation": "campus 877 GWh / PJM 815,056 GWh (EIA-930 2024 annual demand)",
       "confidence": "medium",
       "asof": null,
       "low": null,
       "high": null
     },
     "share_of_state_pct": {
-      "value": 0.58,
+      "value": 0.54,
       "unit": "percent",
       "source": "derived",
-      "citation": "campus 940 GWh / Ohio 161909 GWh (EIA 2025 retail)",
+      "citation": "campus 877 GWh / Ohio 161909 GWh (EIA 2025 retail)",
       "confidence": "medium",
       "asof": null,
       "low": null,
