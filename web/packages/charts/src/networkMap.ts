@@ -38,10 +38,23 @@
  * ## What it refuses to do
  *
  * A site with no coordinates comes back in {@link NetworkMapModel.unplaced}, named. It is never
- * dropped and never guessed onto the map. 12 of the 38 registry entries carry `map_lat: null`
- * (all `tracking`, pending #2037), and a map that silently showed the other 26 under the caption
- * "the network" would claim a completeness it does not have — the same discipline as `/network`'s
- * "a dash is unmeasured, 0 is a measured none".
+ * dropped and never guessed onto the map. #2037 backfilled every registry entry's `map_lat`, so the
+ * list is empty today — but it is a return value, not a historical note: the next site registered
+ * without a coordinate lands there by name, because a map that silently showed fewer sites under
+ * the caption "the network" would claim a completeness it does not have — the same discipline as
+ * `/network`'s "a dash is unmeasured, 0 is a measured none".
+ *
+ * ## Density (clusters and hit targets)
+ *
+ * At the homepage's compact scale the network crowds around Dayton, Columbus and the Miami
+ * valley. Two build-time answers, both opt-in or self-limiting so `/network` keeps its own look:
+ *
+ * - `clusterRadius` folds nearby **non-open** sites into one numbered square
+ *   ({@link NetworkMapCluster}). An open site is never folded — it is the one a reader can enter,
+ *   and its badge is the map's at-rest label. Members keep their true `x, y`, so the zoomed view
+ *   (the client enhancer) draws them where they really are.
+ * - Every marker's `hitHalf` is capped at half its nearest neighbour's Chebyshev distance, so two
+ *   click targets can never overlap — a tap opens the site under the finger, not its neighbour.
  */
 import type { DivideKey } from "@watermark/core/placement";
 
@@ -116,6 +129,36 @@ export interface NetworkMapMarker extends MappableSite {
    * depends on where sites actually are, which changes whenever one is registered.
    */
   badgePlacement: "above" | "below" | "none";
+  /**
+   * Half-width of this marker's square click target, in viewBox units: 13, or half the Chebyshev
+   * distance to the nearest other marker or cluster centre when that is less, so no two targets
+   * overlap at rest or zoomed. (Chebyshev, not Euclidean, because the targets are squares.)
+   */
+  hitHalf: number;
+  /** The cluster this marker is folded into at rest, if any. */
+  clusterId?: string;
+}
+
+/**
+ * Nearby non-open sites drawn as one numbered square at rest (see the module note on density).
+ * The square is a link to `/network` without JS; the enhancer zooms into `bbox` instead.
+ */
+export interface NetworkMapCluster {
+  id: string;
+  /** Centroid of the members, in viewBox units. */
+  x: number;
+  y: number;
+  /** Member slugs, in the stable `y, x` order the clustering walked them. */
+  members: readonly string[];
+  count: number;
+  /** The most advanced build phase among the members — the cluster's fill. */
+  phase: MapPhase;
+  /** Extent of the members' true positions: `[x0, y0, x1, y1]`. */
+  bbox: readonly [number, number, number, number];
+  /** Half-width of the drawn square, grown a little with the count. */
+  half: number;
+  /** Click-target half-width, capped against the other at-rest marks like a marker's. */
+  hitHalf: number;
 }
 
 /** A projected polyline, carried as both points and a ready `d` attribute. */
@@ -148,6 +191,12 @@ export interface NetworkMapModel {
    * labels — see `NetworkMap.astro`.
    */
   divide: MapPath;
+  /** Lake Erie, closed along the frame's top edge — its far shore is off-frame. */
+  lake: MapPath;
+  /** The major rivers, simplified, each named. Context only: no site is placed against them. */
+  rivers: readonly (MapPath & { name: string })[];
+  /** Clusters, when `clusterRadius` was asked for; empty otherwise. */
+  clusters: readonly NetworkMapCluster[];
   /**
    * Faint state labels, so the frame reads as geography rather than a floating shape. Indiana
    * only — see the note at its construction below.
@@ -220,13 +269,17 @@ const badgeBox = (m: { x: number; badge: string }, baselineY: number): Box => {
  * overlap. Order is by `y` then `x`: stable, independent of registry order, and it resolves a
  * vertical cluster top-down the way a reader scans it.
  */
-function placeBadges(markers: NetworkMapMarker[]): void {
-  const occupied: Box[] = markers.map((m) => ({
-    x0: m.x - MARKER_HALF,
-    x1: m.x + MARKER_HALF,
-    y0: m.y - MARKER_HALF,
-    y1: m.y + MARKER_HALF,
-  }));
+function placeBadges(markers: NetworkMapMarker[], clusters: readonly NetworkMapCluster[] = []): void {
+  const occupied: Box[] = [
+    ...markers.map((m) => ({
+      x0: m.x - MARKER_HALF,
+      x1: m.x + MARKER_HALF,
+      y0: m.y - MARKER_HALF,
+      y1: m.y + MARKER_HALF,
+    })),
+    // A cluster's numbered square is drawn at its centroid, where no single member sits.
+    ...clusters.map((c) => ({ x0: c.x - c.half, x1: c.x + c.half, y0: c.y - c.half, y1: c.y + c.half })),
+  ];
 
   for (const m of [...markers].sort((a, b) => a.y - b.y || a.x - b.x)) {
     // Only `open` markers are labelled at rest; the rest reveal a badge on hover, transiently,
@@ -342,6 +395,167 @@ const DIVIDE: readonly (readonly [number, number])[] = [
 ];
 
 /**
+ * Lake Erie, as a closed polygon: the Ohio shore (the same vertices as {@link OHIO}'s, so the two
+ * meet exactly), the Pennsylvania line north to the frame's top edge, back west along it, and down
+ * the Michigan shore into Maumee Bay. The far (Ontario) shore is off-frame, so the polygon closes
+ * on the frame — "the lake continues", which is true.
+ */
+const LAKE_ERIE: readonly (readonly [number, number])[] = [
+  ...OHIO.slice(3, 18), // Maumee Bay → Conneaut, the shared shore
+  [42.03, -80.4], // the frame's top edge, east
+  [42.03, -83.18], // the frame's top edge, west, near the Detroit River mouth
+  [41.9, -83.3], // Monroe, MI
+  [41.73, -83.45], // back into Maumee Bay
+];
+
+/**
+ * The major rivers — the network's sites are, after all, watershed points. ~6–8 vertices each,
+ * traced town to town; captioned as simplified wherever they render, like the border.
+ *
+ * `drains` is the side of the continental divide the river belongs to, and the test holds every
+ * vertex the divide spans to that side. That is why the Great Miami starts at Sidney and the
+ * Scioto at Prospect rather than at their true headwaters: the divide here is traced to the
+ * county, and a headwater drawn across it would show a river flowing over a ridge.
+ */
+export const RIVERS: readonly {
+  name: string;
+  drains: DivideKey;
+  vertices: readonly (readonly [number, number])[];
+}[] = [
+  {
+    name: "Maumee",
+    drains: "erie",
+    vertices: [
+      [41.08, -85.14], // Fort Wayne — the St. Joseph / St. Marys confluence
+      [41.285, -84.36], // Defiance
+      [41.39, -84.13], // Napoleon
+      [41.41, -83.87], // Grand Rapids
+      [41.5, -83.72], // Waterville
+      [41.56, -83.65], // Maumee / Perrysburg
+      [41.69, -83.47], // the mouth at Toledo
+    ],
+  },
+  {
+    name: "Sandusky",
+    drains: "erie",
+    vertices: [
+      [40.81, -82.98], // Bucyrus
+      [40.83, -83.28], // Upper Sandusky
+      [41.11, -83.18], // Tiffin
+      [41.35, -83.12], // Fremont
+      [41.45, -82.98], // into Sandusky Bay
+    ],
+  },
+  {
+    name: "Great Miami",
+    drains: "ohio",
+    vertices: [
+      [40.28, -84.16], // Sidney
+      [40.15, -84.24], // Piqua
+      [40.04, -84.2], // Troy
+      [39.76, -84.19], // Dayton
+      [39.51, -84.4], // Middletown
+      [39.4, -84.56], // Hamilton
+      [39.11, -84.81], // the Ohio River, west of Cincinnati
+    ],
+  },
+  {
+    name: "Scioto",
+    drains: "ohio",
+    vertices: [
+      [40.45, -83.19], // Prospect
+      [40.1, -83.11], // Dublin
+      [39.96, -83.01], // Columbus
+      [39.6, -82.95], // Circleville
+      [39.33, -82.98], // Chillicothe
+      [39.07, -83.01], // Piketon
+      [38.73, -83.0], // the Ohio River at Portsmouth
+    ],
+  },
+  {
+    name: "Muskingum",
+    drains: "ohio",
+    vertices: [
+      [40.8, -81.52], // Massillon — the Tuscarawas
+      [40.65, -81.45], // Bolivar
+      [40.49, -81.45], // New Philadelphia
+      [40.27, -81.6], // Newcomerstown
+      [40.27, -81.86], // Coshocton — the Muskingum proper begins
+      [39.94, -82.01], // Zanesville
+      [39.65, -81.85], // McConnelsville
+      [39.42, -81.45], // the Ohio River at Marietta
+    ],
+  },
+];
+
+/** Build-phase depth, most advanced first — a cluster takes its most advanced member's fill. */
+const PHASE_RANK: Record<MapPhase, number> = { live: 0, building: 1, queued: 2, tracking: 3 };
+
+/** Default and ceiling for a click target's half-width, in viewBox units. */
+export const HIT_HALF_MAX = 13;
+
+/** Round DOWN to 2 dp — a target rounded up by 0.005 could touch its neighbour. */
+const floor2 = (n: number): number => Math.floor(n * 100) / 100;
+
+const cheb = (a: { x: number; y: number }, b: { x: number; y: number }): number =>
+  Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+
+/**
+ * Greedy agglomeration over the non-open markers, in stable `y, x` order. Each unassigned marker
+ * seeds a group of every unassigned non-open marker within `radius` (Euclidean) of it; a group of
+ * one stays a plain marker. Deterministic, and independent of registry order.
+ */
+function clusterMarkers(markers: NetworkMapMarker[], radius: number): NetworkMapCluster[] {
+  const pool = markers.filter((m) => !m.open).sort((a, b) => a.y - b.y || a.x - b.x);
+  const taken = new Set<string>();
+  const clusters: NetworkMapCluster[] = [];
+  for (const seed of pool) {
+    if (taken.has(seed.slug)) continue;
+    const group = pool.filter((m) => !taken.has(m.slug) && Math.hypot(m.x - seed.x, m.y - seed.y) <= radius);
+    if (group.length < 2) continue;
+    const id = `c${clusters.length + 1}`;
+    for (const m of group) {
+      taken.add(m.slug);
+      m.clusterId = id;
+    }
+    const xs = group.map((m) => m.x);
+    const ys = group.map((m) => m.y);
+    clusters.push({
+      id,
+      x: round(xs.reduce((a, b) => a + b, 0) / group.length),
+      y: round(ys.reduce((a, b) => a + b, 0) / group.length),
+      members: group.map((m) => m.slug),
+      count: group.length,
+      phase: group.map((m) => m.status).sort((a, b) => PHASE_RANK[a] - PHASE_RANK[b])[0],
+      bbox: [round(Math.min(...xs)), round(Math.min(...ys)), round(Math.max(...xs)), round(Math.max(...ys))],
+      half: Math.min(10, 5.5 + group.length * 0.6),
+      hitHalf: HIT_HALF_MAX,
+    });
+  }
+  return clusters;
+}
+
+/**
+ * Cap every click target at half the Chebyshev distance to its nearest neighbour, so no two
+ * squares overlap. A marker is measured against every other marker (its zoomed neighbours) and
+ * every cluster centre (its at-rest ones); a cluster against the at-rest marks only.
+ */
+function sizeHits(markers: NetworkMapMarker[], clusters: NetworkMapCluster[]): void {
+  for (const m of markers) {
+    let nearest = Number.POSITIVE_INFINITY;
+    for (const o of markers) if (o !== m) nearest = Math.min(nearest, cheb(m, o));
+    for (const c of clusters) if (c.id !== m.clusterId) nearest = Math.min(nearest, cheb(m, c));
+    m.hitHalf = floor2(Math.min(HIT_HALF_MAX, nearest / 2));
+  }
+  const atRest = [...markers.filter((m) => !m.clusterId), ...clusters];
+  for (const c of clusters) {
+    let nearest = Number.POSITIVE_INFINITY;
+    for (const o of atRest) if (o !== c) nearest = Math.min(nearest, cheb(c, o));
+    c.hitHalf = floor2(Math.min(HIT_HALF_MAX, nearest / 2));
+  }
+}
+
+/**
  * The projector for a frame: `(lat, lon) → {x, y}` in SVG units, plus the height that frame
  * implies at the given width. Exported so a caller can place its own annotation in map space
  * rather than guessing pixels.
@@ -387,7 +601,7 @@ function toPath(
  */
 export function buildNetworkMap(
   sites: readonly MappableSite[],
-  opts: { width?: number; bounds?: MapBounds; pad?: number } = {},
+  opts: { width?: number; bounds?: MapBounds; pad?: number; clusterRadius?: number } = {},
 ): NetworkMapModel {
   const width = opts.width ?? 640;
   const bounds = opts.bounds ?? MAP_BOUNDS;
@@ -402,10 +616,12 @@ export function buildNetworkMap(
       continue;
     }
     const { x, y } = project(s.point.lat, s.point.lon);
-    markers.push({ ...s, point: s.point, x, y, badgePlacement: "above" });
+    markers.push({ ...s, point: s.point, x, y, badgePlacement: "above", hitHalf: HIT_HALF_MAX });
   }
 
-  placeBadges(markers);
+  const clusters = opts.clusterRadius ? clusterMarkers(markers, opts.clusterRadius) : [];
+  placeBadges(markers, clusters);
+  sizeHits(markers, clusters);
 
   const divide = toPath(DIVIDE, project, false);
 
@@ -429,6 +645,9 @@ export function buildNetworkMap(
     outline: toPath(OHIO, project, true),
     frame: toPath(INDIANA_EDGE, project, false),
     divide,
+    lake: toPath(LAKE_ERIE, project, true),
+    rivers: RIVERS.map((r) => ({ name: r.name, ...toPath(r.vertices, project, false) })),
+    clusters,
     stateLabels,
     bounds,
     scale,

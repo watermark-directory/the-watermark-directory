@@ -41,6 +41,23 @@
  * siting claim the record does not make. The caption says what the coordinate is; the accessible
  * name names the place, not a facility. This is load-bearing, not decoration.
  *
+ * ## Density, and the one script it buys (#2044 follow-up)
+ *
+ * The compact instance folds nearby non-open sites into numbered squares (`model.clusters`, built
+ * in `@watermark/charts`). Each square is a link to `/network` and names every member in its
+ * accessible name, so with no script nothing is lost. Members are still rendered — as ordinary
+ * markers tagged `data-cluster`, hidden by CSS — and `scripts/network-map.ts`, a few KB of plain
+ * DOM loaded only where this component mounts, zooms the viewBox into a square and reveals them.
+ * The same script adds the hover/focus/tap site card. It is progressive: the SVG is the map.
+ *
+ * Glyphs sit in a `.nmap-glyph` group the script counter-scales while zoomed (via `--nmap-k`),
+ * so a square stays a square-sized square; the transparent hit rect sits OUTSIDE that group and
+ * grows with the zoom, which is what makes a tight cluster tappable once opened. Hit sizes come
+ * from the model (`hitHalf`), capped so no two targets overlap.
+ *
+ * `tracking` markers — a registered candidate with nothing built, and over half the network —
+ * draw smaller and hairline, so the ink goes to sites with something on the record.
+ *
  * ## The off-map list is not optional
  *
  * `buildNetworkMap` returns the sites it could not place, named. This renders them. A map that
@@ -109,7 +126,8 @@ const filterCss = facets
   )
   .join("\n");
 
-const { markers, unplaced } = model;
+const { markers, unplaced, clusters } = model;
+const placeOf = new Map(markers.map((m) => [m.slug, m.place]));
 const uid = "nmap";
 
 // Build phase → marker fill. A neutral ramp in PHASE_ORDER's depth order; see the note above on
@@ -139,6 +157,9 @@ const PHASE_LABEL: Record<string, string> = {
  */
 const M = compact ? 5 : 4.5;
 const RING = M + 3;
+/** Tracking recedes: ~60% of a built site's square. */
+const M_TRACK = Math.round(M * 0.6 * 10) / 10;
+const half = (status: string): number => (status === "tracking" ? M_TRACK : M);
 
 /** The accessible name: the place, its basin, its phase, and whether it opens. Never "facility". */
 const nameOf = (m: (typeof markers)[number]): string =>
@@ -195,6 +216,16 @@ const openCount = markers.filter((m) => m.open).length;
           off-map list carries the rest, so a screen reader loses nothing by skipping it. */}
       <g aria-hidden="true">
         <path class="nmap-state" d={model.outline.d}></path>
+        {/* Water, under everything but the land: neutral, never a finding colour. */}
+        {/* Water is hatched, not tinted: fine horizontal hairlines, the documentary map's way of
+            saying "water" without spending a colour the evidence palette or forest owns. */}
+        <defs>
+          <pattern id={`${idPrefix}-water`} patternUnits="userSpaceOnUse" width="6" height="2.6">
+            <line class="nmap-hatch" x1="0" y1="1.3" x2="6" y2="1.3" />
+          </pattern>
+        </defs>
+        <path class="nmap-lake" d={model.lake.d} fill={`url(#${idPrefix}-water)`}></path>
+        {model.rivers.map((r) => <path class="nmap-river" d={r.d} data-river={r.name}></path>)}
         <path class="nmap-edge" d={model.frame.d}></path>
         {
           model.stateLabels.map((s) => (
@@ -210,43 +241,92 @@ const openCount = markers.filter((m) => m.open).length;
         markers.map((m) => (
           <a
             href={withBase(m.href)}
-            class:list={["nmap-marker", { "is-open": m.open }]}
+            class:list={["nmap-marker", { "is-open": m.open, "is-tracking": m.status === "tracking" }]}
             aria-label={nameOf(m)}
+            data-slug={m.slug}
+            data-card-title={m.place}
+            data-basin-label={m.basin}
+            data-phase-label={PHASE_LABEL[m.status] ?? m.status}
+            data-open={m.open ? "" : undefined}
+            data-cluster={m.clusterId}
             data-basin={m.basinMajor}
             data-divide={m.divide}
             data-phase={m.status}
           >
             <title>{nameOf(m)}</title>
-            {/* The one forest signal: a site a reader can actually enter today. A ring, not a
-                fill — a shape a reader can still tell apart when colour is unavailable. */}
-            {m.open && (
-              <rect class="nmap-ring" x={m.x - RING} y={m.y - RING} width={RING * 2} height={RING * 2} />
-            )}
+            <g class="nmap-glyph" style={`transform-origin:${m.x}px ${m.y}px`}>
+              {/* The one forest signal: a site a reader can actually enter today. A ring, not a
+                  fill — a shape a reader can still tell apart when colour is unavailable. */}
+              {m.open && (
+                <rect class="nmap-ring" x={m.x - RING} y={m.y - RING} width={RING * 2} height={RING * 2} />
+              )}
+              <rect
+                class="nmap-dot"
+                x={m.x - half(m.status)}
+                y={m.y - half(m.status)}
+                width={half(m.status) * 2}
+                height={half(m.status) * 2}
+                style={`fill:${PHASE_FILL[m.status] ?? "var(--bosc-faint)"}`}
+              />
+              {/* `none` means no clear space was found; the codename is withheld rather than drawn
+                  through a neighbour. The site keeps its tooltip and accessible name either way. */}
+              {m.badgePlacement !== "none" && (
+                <text
+                  class="nmap-badge"
+                  x={m.x}
+                  y={m.badgePlacement === "below" ? m.y + 18 : m.y - 11}
+                  text-anchor="middle"
+                >
+                  {m.badge}
+                </text>
+              )}
+            </g>
+            {/* Hit target, outside the glyph group so it grows when a cluster is opened. Sized by
+                the model so no two overlap; transparent, and last so it takes the pointer. */}
             <rect
-              class="nmap-dot"
-              x={m.x - M}
-              y={m.y - M}
-              width={M * 2}
-              height={M * 2}
-              style={`fill:${PHASE_FILL[m.status] ?? "var(--bosc-faint)"}`}
+              class="nmap-hit"
+              x={m.x - m.hitHalf}
+              y={m.y - m.hitHalf}
+              width={m.hitHalf * 2}
+              height={m.hitHalf * 2}
             />
-            {/* Hit target: 26 markers at 9px are a hard click and a harder tap. Transparent, and
-                after the visible shapes so it takes the pointer. */}
-            <rect class="nmap-hit" x={m.x - 13} y={m.y - 13} width="26" height="26" />
-            {/* `none` means no clear space was found; the codename is withheld rather than drawn
-                through a neighbour. The site keeps its tooltip and accessible name either way. */}
-            {m.badgePlacement !== "none" && (
-              <text
-                class="nmap-badge"
-                x={m.x}
-                y={m.badgePlacement === "below" ? m.y + 18 : m.y - 11}
-                text-anchor="middle"
-              >
-                {m.badge}
-              </text>
-            )}
           </a>
         ))
+      }
+      {
+        clusters.map((c) => {
+          const names = c.members.map((slug) => placeOf.get(slug) ?? slug);
+          const label = `${c.count} nearby sites: ${names.join(", ")}`;
+          return (
+            <a
+              href={withBase("/network")}
+              class="nmap-cluster"
+              aria-label={`${label} — open the full network`}
+              data-cluster={c.id}
+              data-bbox={c.bbox.join(" ")}
+              data-card-title={`${c.count} sites`}
+              data-basin-label={names.join(" · ")}
+              data-phase-label="click to zoom in"
+            >
+              <title>{label}</title>
+              <g class="nmap-glyph" style={`transform-origin:${c.x}px ${c.y}px`}>
+                {/* A second square offset behind the first: a stack, read as "more than one". */}
+                <rect class="nmap-cluster-back" x={c.x - c.half + 2} y={c.y - c.half + 2} width={c.half * 2} height={c.half * 2} />
+                <rect class="nmap-cluster-sq" x={c.x - c.half} y={c.y - c.half} width={c.half * 2} height={c.half * 2} />
+                <text class="nmap-cluster-n" x={c.x} y={c.y} text-anchor="middle" dominant-baseline="central">
+                  {c.count}
+                </text>
+              </g>
+              <rect
+                class="nmap-hit"
+                x={c.x - Math.max(c.hitHalf, c.half)}
+                y={c.y - Math.max(c.hitHalf, c.half)}
+                width={Math.max(c.hitHalf, c.half) * 2}
+                height={Math.max(c.hitHalf, c.half) * 2}
+              />
+            </a>
+          );
+        })
       }
     </svg>
   </div>
@@ -256,9 +336,17 @@ const openCount = markers.filter((m) => m.open).length;
   <figcaption class="nmap-cap">
     <p class="nmap-cap-line">
       <b>{markers.length} of {markers.length + unplaced.length} sites placed</b>, {openCount} open to
-      read. Marker positions are each site's real coordinates; the state outline and the continental
-      divide are simplified, not to scale.
+      read. Marker positions are each site's real coordinates; the state outline, the lake, the rivers
+      and the continental divide are simplified, not to scale.
     </p>
+    {
+      clusters.length > 0 && (
+        <p class="nmap-cap-line">
+          A numbered square groups {clusters.reduce((n, c) => n + c.count, 0)} sites that sit too close
+          to tell apart at this size — open one to see them where they are.
+        </p>
+      )
+    }
     {/* The constraint that keeps the map from over-claiming. Not a footnote — the whole difference
         between a locator and a siting claim. */}
     <p class="nmap-cap-line nmap-cap-line--warn">
@@ -292,7 +380,7 @@ const openCount = markers.filter((m) => m.open).length;
     {
       (["live", "building", "queued", "tracking"] as const).map((k) => (
         <span class="nmap-key-item">
-          <span class="nmap-key-sw" style={`background:${PHASE_FILL[k]}`} data-hollow={k === "tracking"} />
+          <span class="nmap-key-sw" style={`background:${PHASE_FILL[k]}`} data-hollow={k === "tracking"} data-small={k === "tracking"} />
           {PHASE_LABEL[k]}
         </span>
       ))
@@ -301,6 +389,17 @@ const openCount = markers.filter((m) => m.open).length;
       <span class="nmap-key-sw nmap-key-sw--ring" />
       open to read
     </span>
+    {
+      clusters.length > 0 && (
+        <span class="nmap-key-item">
+          <svg class="nmap-key-stack" viewBox="0 0 12 12" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="9" height="9" class="nmap-cluster-back" />
+            <rect x="0.5" y="0.5" width="9" height="9" class="nmap-cluster-sq" />
+          </svg>
+          nearby sites, grouped
+        </span>
+      )
+    }
     {/* The drainage divide, explained here rather than labelled on the map. Two on-map labels
         were tried and cut: every anchor that cleared both the line and the markers was overrun
         the moment #2037 backfilled twelve more sites, and one ended up struck through Akron's
@@ -315,6 +414,10 @@ const openCount = markers.filter((m) => m.open).length;
     </span>
   </div>
 </figure>
+
+<script>
+  import "~/scripts/network-map.ts";
+</script>
 
 <style>
   .nmap {
@@ -469,6 +572,29 @@ const openCount = markers.filter((m) => m.open).length;
     stroke: var(--bosc-ink);
     stroke-width: 1.2;
   }
+  /* Water: one neutral tint, hairline-edged — geography, not a finding, and never forest. */
+  /* No stroke: the state outline already draws the shore, and the lake's other edges are the
+     frame, where a line would read as a coast that isn't there. */
+  .nmap-lake {
+    stroke: none;
+  }
+  .nmap-hatch {
+    stroke: var(--bosc-muted);
+    stroke-width: 0.5;
+    opacity: 0.55;
+  }
+  .nmap-river {
+    fill: none;
+    stroke: var(--bosc-rule);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .nmap-state,
+  .nmap-divide {
+    vector-effect: non-scaling-stroke;
+  }
   .nmap-edge {
     fill: none;
     stroke: var(--bosc-rule);
@@ -500,6 +626,113 @@ const openCount = markers.filter((m) => m.open).length;
   }
   .nmap-hit {
     fill: transparent;
+  }
+  /* Tracking recedes: a smaller, hairline square — present and counted, not shouting. */
+  .nmap-marker.is-tracking .nmap-dot {
+    stroke: var(--bosc-muted);
+    stroke-width: 0.75;
+  }
+  /* Counter-scaled by the enhancer while a cluster is open, so glyphs keep their size. */
+  .nmap-glyph {
+    transform-box: view-box;
+    transform: scale(var(--nmap-k, 1));
+  }
+  /* A cluster's members are hidden at rest; the enhancer opens one cluster at a time. */
+  .nmap-marker[data-cluster]:not(.is-expanded),
+  .nmap-cluster.is-expanded {
+    display: none;
+  }
+  .nmap-cluster {
+    cursor: zoom-in;
+  }
+  .nmap-cluster-back {
+    fill: var(--bosc-bg);
+    stroke: var(--bosc-rule);
+    stroke-width: 1;
+  }
+  .nmap-cluster-sq {
+    fill: var(--bosc-bg);
+    stroke: var(--bosc-ink);
+    stroke-width: 1;
+  }
+  .nmap-cluster-n {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-nano);
+    font-weight: 600;
+    fill: var(--bosc-ink);
+    pointer-events: none;
+  }
+  .nmap-cluster:hover .nmap-cluster-sq,
+  .nmap-cluster:focus-visible .nmap-cluster-sq {
+    stroke-width: 2;
+  }
+  .nmap-cluster:focus-visible {
+    outline: none;
+  }
+  .nmap-cluster:focus-visible .nmap-cluster-sq {
+    stroke: var(--bosc-forest);
+  }
+
+  /* --- enhancer chrome: the site card and the zoom-out button --------------------------------
+     Created by the script, so they carry no Astro scope attribute: hence `:global()`, anchored
+     under the scoped `.nmap-canvas` so the rules still cannot leak off this component. */
+  .nmap-canvas {
+    position: relative;
+  }
+  .nmap-canvas :global(.nmap-card) {
+    position: absolute;
+    z-index: 2;
+    min-width: 9rem;
+    max-width: 15rem;
+    padding: 0.45rem 0.6rem;
+    background: var(--bosc-bg);
+    border: 1px solid var(--bosc-ink);
+    pointer-events: none;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .nmap-canvas :global(.nmap-card[hidden]) {
+    display: none;
+  }
+  .nmap-canvas :global(.nmap-card-place) {
+    font-size: var(--fs-meta-rel);
+    font-weight: 600;
+    color: var(--bosc-ink);
+    line-height: 1.25;
+  }
+  .nmap-canvas :global(.nmap-card-meta) {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    color: var(--bosc-muted);
+    line-height: 1.35;
+  }
+  .nmap-canvas :global(.nmap-card-go) {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    color: var(--bosc-forest);
+    font-weight: 600;
+  }
+  .nmap-canvas :global(.nmap-zoomout) {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 2;
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-nano-rel);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid var(--bosc-ink);
+    background: var(--bosc-bg);
+    color: var(--bosc-ink);
+    cursor: pointer;
+  }
+  .nmap-canvas :global(.nmap-zoomout[hidden]) {
+    display: none;
+  }
+  .nmap-canvas :global(.nmap-zoomout:hover) {
+    background: var(--bosc-ink);
+    color: var(--bosc-bg);
   }
   /* The one forest signal. */
   .nmap-ring {
@@ -647,6 +880,18 @@ const openCount = markers.filter((m) => m.open).length;
   }
   .nmap-key-sw[data-hollow="true"] {
     background: var(--bosc-bg);
+  }
+  .nmap-key-sw[data-small="true"] {
+    width: 6px;
+    height: 6px;
+    flex-basis: 6px;
+    border-color: var(--bosc-muted);
+    margin: 0 1.5px;
+  }
+  .nmap-key-stack {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
   }
   .nmap-key-line {
     width: 22px;

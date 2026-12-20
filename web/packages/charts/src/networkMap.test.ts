@@ -11,9 +11,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildNetworkMap,
   divideLatAt,
+  HIT_HALF_MAX,
   MAP_BOUNDS,
   type MappableSite,
   projector,
+  RIVERS,
   STANDARD_PARALLEL,
 } from "./networkMap";
 
@@ -232,5 +234,121 @@ describe("badge placement (#2044)", () => {
     // And every site is still on the map with its link intact.
     expect(m.markers).toHaveLength(5);
     expect(m.markers.every((k) => k.href)).toBe(true);
+  });
+});
+
+describe("water (lake + rivers)", () => {
+  const m = buildNetworkMap([], { width: 420 });
+
+  it("projects every lake and river vertex inside the viewBox", () => {
+    for (const path of [m.lake, ...m.rivers]) {
+      expect(path.points.length).toBeGreaterThan(2);
+      for (const p of path.points) {
+        expect(p.x).toBeGreaterThanOrEqual(0);
+        expect(p.x).toBeLessThanOrEqual(m.width);
+        expect(p.y).toBeGreaterThanOrEqual(0);
+        expect(p.y).toBeLessThanOrEqual(m.height);
+      }
+    }
+    expect(m.lake.d.endsWith(" Z")).toBe(true);
+    expect(m.rivers.map((r) => r.name)).toEqual(RIVERS.map((r) => r.name));
+  });
+
+  // The same accountability as the divide's: a river drawn across the line as drawn would show
+  // water flowing over a ridge. Vertices outside the divide's span (Fort Wayne) have no answer.
+  it("keeps every river on its own side of the divide", () => {
+    const wrong: string[] = [];
+    for (const r of RIVERS) {
+      for (const [lat, lon] of r.vertices) {
+        const d = divideLatAt(lon);
+        if (d === null) continue;
+        if ((r.drains === "erie") !== lat > d)
+          wrong.push(`${r.name} at ${lat},${lon} (divide ${d.toFixed(3)})`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+});
+
+describe("density: clusters and hit targets", () => {
+  // A Miami-valley-shaped knot of real coordinates, plus one open site in the middle of it.
+  const knot: MappableSite[] = [
+    { ...site("urbana", { lat: 40.108, lon: -83.752 }), status: "tracking" },
+    { ...site("springfield", { lat: 39.924, lon: -83.808 }), status: "queued" },
+    { ...site("xenia", { lat: 39.685, lon: -83.93 }), status: "tracking" },
+    { ...site("wpafb", { lat: 39.826, lon: -84.048 }), status: "building" },
+    { ...site("troy", { lat: 40.039, lon: -84.203 }), open: true, status: "live" },
+    { ...site("sidney", { lat: 40.284, lon: -84.156 }), status: "tracking" },
+    { ...site("athens", { lat: 39.329, lon: -82.101 }), status: "tracking" },
+  ];
+  const R = 26;
+  const m = buildNetworkMap(knot, { width: 420, clusterRadius: R });
+  const bySlug = new Map(m.markers.map((k) => [k.slug, k]));
+
+  it("clusters something in a real knot", () => {
+    expect(m.clusters.length).toBeGreaterThan(0);
+  });
+
+  it("never folds an open site into a cluster", () => {
+    for (const k of m.markers.filter((x) => x.open)) expect(k.clusterId).toBeUndefined();
+    for (const c of m.clusters) for (const slug of c.members) expect(bySlug.get(slug)!.open).toBe(false);
+  });
+
+  it("accounts for every marker exactly once: clustered or drawn on its own", () => {
+    const clustered = m.clusters.reduce((n, c) => n + c.count, 0);
+    const alone = m.markers.filter((k) => !k.clusterId).length;
+    expect(clustered + alone).toBe(m.markers.length);
+    for (const c of m.clusters) {
+      expect(c.count).toBe(c.members.length);
+      expect(c.count).toBeGreaterThanOrEqual(2);
+      for (const slug of c.members) expect(bySlug.get(slug)!.clusterId).toBe(c.id);
+    }
+  });
+
+  it("keeps every member within the radius of its cluster's seed", () => {
+    for (const c of m.clusters) {
+      const [seed, ...rest] = c.members.map((s) => bySlug.get(s)!);
+      for (const k of rest) expect(Math.hypot(k.x - seed.x, k.y - seed.y)).toBeLessThanOrEqual(R);
+    }
+  });
+
+  it("gives a cluster its most advanced member's phase", () => {
+    const rank = { live: 0, building: 1, queued: 2, tracking: 3 } as const;
+    for (const c of m.clusters) {
+      const best = Math.min(...c.members.map((s) => rank[bySlug.get(s)!.status]));
+      expect(rank[c.phase]).toBe(best);
+    }
+  });
+
+  const overlaps = (boxes: { id: string; x: number; y: number; h: number }[]): string[] => {
+    const out: string[] = [];
+    for (let i = 0; i < boxes.length; i++)
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i];
+        const b = boxes[j];
+        if (Math.abs(a.x - b.x) < a.h + b.h - 1e-6 && Math.abs(a.y - b.y) < a.h + b.h - 1e-6)
+          out.push(`${a.id}×${b.id}`);
+      }
+    return out;
+  };
+
+  it("never overlaps two click targets — every marker, as the zoomed view draws them", () => {
+    expect(overlaps(m.markers.map((k) => ({ id: k.slug, x: k.x, y: k.y, h: k.hitHalf })))).toEqual([]);
+  });
+
+  it("never overlaps two click targets at rest — loose markers and cluster squares", () => {
+    const rest = [
+      ...m.markers.filter((k) => !k.clusterId).map((k) => ({ id: k.slug, x: k.x, y: k.y, h: k.hitHalf })),
+      ...m.clusters.map((c) => ({ id: c.id, x: c.x, y: c.y, h: c.hitHalf })),
+    ];
+    expect(overlaps(rest)).toEqual([]);
+  });
+
+  it("leaves a lone marker its full target, and clusters nothing unless asked", () => {
+    const plain = buildNetworkMap(knot, { width: 420 });
+    expect(plain.clusters).toEqual([]);
+    expect(plain.markers.every((k) => k.clusterId === undefined)).toBe(true);
+    const alone = buildNetworkMap([site("alone", { lat: 40, lon: -83 })], { width: 420 });
+    expect(alone.markers[0].hitHalf).toBe(HIT_HALF_MAX);
   });
 });
