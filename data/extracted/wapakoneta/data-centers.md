@@ -1,7 +1,7 @@
 # Wapakoneta / Auglaize Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Wapakoneta watershed point (upper Auglaize River → **Maumee** at
-Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18; the developer's own site, projectapollo.co, added 2026-12-19** (#2184). Tags are BOSC evidentiary discipline:
+Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18; the developer's own site, projectapollo.co, and its three webinars added 2026-12-19** (#2184). Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. This records the public record as of the date above
@@ -832,7 +832,8 @@ as of 2026-12-19 the developer itself says no application is filed `[reference]`
 The three webinars are on YouTube (channel "Project Apollo"): Webinar 1, "Introducing Project
 Apollo" (`kprUcNnpNC0`, uploaded 2026-11-24, 33 min); Webinar 2, "Water, Sound, Electricity and
 Cooling" (`XkEcMw6uhn4`, 2026-12-01, 65 min); Webinar 3, "Community Benefits" (`2KJ7WlmPKIM`,
-2026-12-04, 39 min). **They are not transcribed here.** The open house was
+2026-12-04, 39 min). They are transcribed from YouTube's automatic captions under `webinars/` and read in
+§Update 2026-12-19 (webinars) below. The open house was
 "December 8, 2026 · 3–7 PM", Wapakoneta High School.
 
 - `[inference]` **This bears on the December meeting's date.** The open house was at the high
@@ -948,10 +949,11 @@ Cooling" (`XkEcMw6uhn4`, 2026-12-01, 65 min); Webinar 3, "Community Benefits" (`
 
 ### Money, jobs, and who operates it
 
-- **The December offer is not on the site.** Neither the site nor the Q&A mentions the
+- **The December offer is not in the site's text.** Neither its pages nor the Q&A mentions the
   $50 million / 10-year community benefit plan or the $1.6 million a year Zinurov offered Council.
   The Q&A says only that the developer is "open to discussing appropriate community investments or
-  partnerships" (Community Impact q.6).
+  partnerships" (Community Impact q.6). Webinar 3, which the site links, does state it: see
+  §Update 2026-12-19 (webinars).
   - The home page gives one figure: the kWh tax "could provide more than $1 million annually to the
     City" at 50 MW.
   - No local incentive is requested, and the developer would accept a Development Agreement clause
@@ -965,6 +967,8 @@ Cooling" (`XkEcMw6uhn4`, 2026-12-01, 65 min); Webinar 3, "Community Benefits" (`
     project advances" (Public Information q.1).
   - At the December meeting, Duos's Patel told Council that Duos "would be responsible for operating
     the facility".
+  - In the webinars, Duos is "the project's capital partner and operator" (§Update 2026-12-19
+    (webinars)).
   - So the operator is `[open]`, and the developer's written account is weaker than its spoken one.
 - **The site's contact address is `@colotech.co`.** That ties the site to the colotech.co
   footprint (lead `CTS-IDENTITY`) by its own address. It is still a name, not the SOS record
@@ -1019,15 +1023,237 @@ What the letters show:
 
 - `BLOWDOWN-DESTINATION` narrows to an occasional glycol change-out. The receiving facility is
   still `[open]`.
-- §1.1's "informational meetings" are held: three webinars and the 12-08 open house. Transcribing
-  the webinars is the next pull; Webinar 2 (water, sound, electricity, cooling) comes first.
+- §1.1's "informational meetings" are held: three webinars and the 12-08 open house. The webinars
+  are transcribed (§Update 2026-12-19 (webinars)).
 - **To pull:**
-  - the webinar transcripts;
   - Council's September 2026 minutes, for receipt of the letters;
   - the start of Burton's engagement;
   - the Ohio EPA air PTI for the gensets, once one is filed;
   - the ODNR species review;
   - the City's 2026 posting of the CUP application, when one exists.
+
+## Update 2026-12-19 (webinars) — what the developer said in its three webinars
+
+Source: the three recordings the developer's site links (channel "Project Apollo"), read from
+YouTube's automatic captions. The caption files are shelved under
+`data/documents/wapakoneta/reference/` (`project-apollo-webinar-{1,2,3}.<id>.en-orig.vtt`), and the
+readable transcripts are under `webinars/`. A citation such as "W3 00:14:36" names the webinar and
+the transcript paragraph that holds the words.
+
+**Everything below is the developer's spoken account `[reference]`, read from machine captions.**
+The captions drop and mishear words, so a figure is given only where the captions state it whole,
+and a figure they cut off is marked `[open]`. No quotation has been checked against the audio.
+Names follow the moderator's introductions. "Greg Pattin" is the captions' commonest spelling
+(also "Patin", "Patene", "Patena"); no document in hand spells it.
+
+### Who spoke
+
+- **CTS:** co-founders Greg Pattin and Ruslan Zinurov. Pattin, by the moderator's introduction,
+  has "25 years in the data center industry", "co-founded Edge Micro" and "led business
+  development at T5 Data Centers" (W3 00:02:15). He names "QTS, T5 and Schneider Electric" as
+  past employers (W2 00:06:40).
+- **Duos Technologies Group:** CEO Doug Recker and Bill Radford, introduced as senior vice president
+  of infrastructure (W2 00:04:28).
+- **Kimley-Horn, "the project's civil engineering firm"** (W2 00:05:02), with a noise specialist
+  ("Jake") and Patrick Lynn, the site's project manager. This is the first engineering firm named
+  for the project. The Q&A says the engineering firm "will be identified to the City as the project
+  advances" (Public Information q.1).
+- An air-permitting consultant introduced as "Mike". The captions garble his surname and firm.
+- **WAEDC's Josh Bloomfield** in Webinar 3, introduced as "here for them and not for the city or
+  council" (W3 00:02:50).
+- The moderator, Alyssa Miller, introduces herself as founder of iMiller Public Relations (W1
+  00:01:45).
+
+### Who pays and who operates: the spoken account is firmer than the written one
+
+- "Duos Technologies Group, the project's capital partner and operator" (W3 00:03:27). The project
+  will be "developed by us, CTS, and operated long term by Duos" (Pattin, W2 00:03:57).
+- Asked "who is the money behind the project", Zinurov answered: "the capital behind the project is
+  Duos Technologies Group … the capital is coming from them" (W2 00:46:23–00:48:05).
+- The written Q&A says the facility "may ultimately be operated by CTS or by an end-user tenant"
+  (Public Information q.5). So the developer's own publications disagree about the operator, and
+  the operator stays `[open]` until an instrument names it.
+  - `[inference]` A capital commitment of this size by Duos is the kind of fact its SEC filings
+    would carry once it is material. Its Q3 2026 10-Q names no Ohio site (§Update 2026-11-17), so
+    the next 10-K or 8-K is the place to look.
+- Total capital: "we expect the total capital expenditures to be over $1 billion" (W3 00:04:34).
+- "This is certainly our highest priority as a project in the country" (Pattin, W3 00:37:45).
+- Tenants: "Customers are typically signed after approvals and are often confidential", but "the
+  city will always know who the long-term operator is" (W1 00:16:47–00:17:22).
+
+### The money: what the $50 million is made of
+
+Pattin read the figures in Webinar 3 as "estimates which have been shared with city leaders". He
+called the fixed payments "proposed terms, not approved terms", binding "only in the development
+agreement" (W3 00:19:34).
+
+- **Proposed payments, about $1.65 million a year for 10 years** (W3 00:14:36–00:15:41):
+  - "a public safety payment of a half a million dollars a year … for police and fire equipment";
+  - "a community improvement payment of $700,000 a year to the city's general fund for streets,
+    sidewalks and parks";
+  - minimum water and wastewater billing of "at least $225,000 each for water and sewer under the
+    proposed minimums, totaling $450,000" (W3 00:21:15). Expected actual charges are "under
+    $30,000 a year" (W3 00:15:08).
+  - "$16 $17 million in all", "on top of all the property income and kilowatt hour tax we owe".
+- **The City's estimated receipts** (W3 00:20:40–00:22:21):
+  - kWh tax "about $1.1 million a year, an 82% increase over what the city collected in 2024". It
+    "stays local only after annexation and municipal electric service".
+  - "about $2.1 million a year in electric delivery margin".
+  - Water and sewer at the $450,000 minimum.
+  - The two payments, $1.2 million.
+  - In total "about $4.9 million a year" (W3 00:20:07). The bottom line is captioned "the city
+    share of property tax is approximately $5 million a year, a 16% increase over the city's 2024
+    revenue excluding purchased power and about 49 million … dollars over 10 years" (W3 00:22:21).
+  - "The city and its schools … receive more than $50 million over 10 years" (W3 00:20:07).
+- `[inference]` **The parts add up to the City figure.** $1.1M + $2.1M + $0.45M + $1.2M = $4.85M a
+  year, close to the "about $4.9 million". Ten years of that is about $49 million, and the schools'
+  share of property tax would take it past $50 million. On that reading, the "$50 million over 10
+  years" Zinurov offered Council (§Update 2026-12-18) is the developer's estimate of everything the
+  City and schools would collect, ordinary taxes and utility charges included, with the $1.6–1.65
+  million a year inside it.
+  - **The webinar does not settle it.** Right after the $50 million, the moderator says "that's in
+    addition to the community benefits that we just talked about" (W3 00:20:07), and no one
+    corrects her. Pattin's bottom line is captioned as "the city share of property tax", which read
+    literally is a property-tax figure, not a total (W3 00:22:21). So whether the payments sit
+    inside the $50 million or on top of it, the minutes' "part of or on top" question, stays
+    `[open]` until the plan as written or the audio settles it.
+  - If they are inside it, the money that exists only because of the plan is at most about $16.5
+    million over 10 years. It is less by whatever the water and sewer minimums would have collected
+    for actual use anyway. The developer expects that use to cost "under $30,000 a year", so the
+    deduction is up to about $0.3 million over 10 years, on the developer's own expectation.
+- **Checks the figures invite `[open]`.**
+  - The City's 2024 kWh tax: an 82% increase to $1.1 million implies about $1.34 million collected
+    in 2024 `[inference]`.
+  - The City's 2024 revenue net of purchased power: 16% of it is about $5 million, which implies
+    about $31 million `[inference]`.
+  - Both can be checked against the City's 2024 financial report.
+  - The "$2.1 million … delivery margin" is earned on a customer that, by the same account, uses
+    none of the City's lines or substations (next section). What that margin pays for is the same
+    `[open]` question as §Update 2026-12-19's City-system work.
+- **What is not taxed.** "In Ohio only land and buildings are taxed"; the servers, storage and
+  network equipment are not on the property-tax bill (W3 00:22:55). No school-district figure is
+  given; the county auditor sets it.
+- **The state sales-tax exemption.** "We have not applied for the state data center sales tax
+  exemption", and Ohio "paused any new applications for that exemption on June 1st" (W3 00:18:29).
+  The figure that follows, "about $17 million" in sales tax on IT equipment "at the
+  county's 1.5% rate" (W3 00:24:02), is too garbled to use without the audio `[open]`.
+- **No incentives.** "No property tax abatement", including a CRA abatement; no TIF, grants, fee
+  waivers or City-funded roads, water lines or power. "We intend to put these commitments in the
+  development agreement" (W3 00:14:02–00:14:36).
+
+### Power
+
+- The site is "adjacent to an existing AEP substation". AEP's feasibility study is said to confirm
+  the transmission system "can handle the 50 megawatts", and "we do need to build a new substation"
+  (W2 00:06:40–00:07:15). In Webinar 1, the study "identified no improvements required to … the transmission
+  system" (W1 00:31:43). The study is still not in hand `[open]`.
+- "We're connecting to AEP's 138 kV transmission system. We will be separately metered so we don't
+  use any of the city's electric lines or the city's substation", and "we buy our own electricity
+  on the wholesale market … as a delivery service customer" (W3 00:16:49–00:17:56). The electric
+  service agreement would carry "minimum charge provisions".
+- **Backup generation.** Diesel generators that "carry the entire load of the facility" in an outage
+  (W2 00:09:27). They are tested "15 minutes every other week", half the fleet at a time, on
+  weekday mornings and not at full load (W2 00:30:33–00:31:37). That squares with the Q&A's "30
+  minutes or less a month" per unit. Ohio EPA's air permit is needed before they run, "that permit
+  actually sets the emission limits" and the run hours (W2 00:32:43).
+- **No on-site generation.** "We're not planning to develop any on-site or behind the meter
+  generation to support the data center operations." Zinurov adds that "another … potential project in the area" has approached them
+  about converting "the city's wastewater into electricity", in "very preliminary discussions" (W2
+  00:34:20–00:34:52). This is the Q&A's Electricity q.4 in his own words, and it still names no
+  one (`[inference]`, §2a).
+- **Curtailment.** If the utility needs load reduced in hot weather, "we'll have it in our
+  contract" (W2 01:00:38).
+
+### Water and cooling
+
+- The loop fluid is "mostly water, 70 or 80%", with propylene glycol and a corrosion inhibitor
+  (W2 00:16:37). "There's no PFAS involved with it at all" (W2 00:59:33).
+- **How often it is changed.** "the water stays in for … 10 years" (W2 00:13:50). When drained "once
+  every 10 years or … as conditions warrant", it is "collected … in a vac truck or a tanker truck and
+  it goes out under a waste manifest to an approved … disposal facility" (W2 00:17:46–00:18:18). The Q&A says
+  "typically several years apart". Either way it is a rare event, and the receiving facility is
+  still unnamed (lead `BLOWDOWN-DESTINATION`).
+- **Free cooling.** In cold weather the equipment uses outside air, "probably as much as six months"
+  of the year (W2 00:13:18).
+- **The daily figure.** The moderator's summary is "a 5,000 gallon ceiling" for restrooms and break
+  rooms (W2 00:19:57). The Q&A's own ceiling is 5,000–10,000 gal/day, so the summary is the lower
+  end of it.
+
+### Noise, light, and the neighbours
+
+- **The proposed limit is 70 dBA at the property line, generators included.** "What we are going to
+  include in our initial application is a noise limit of 70 dBA at the project property line" (W2
+  00:23:59). "That includes the generators … that is including when the generators are running"
+  (W2 01:02:16).
+  - "The city … does not have … a noise limit associated with industrial zoning", so the 70 dBA is
+    the developer's own proposal (Zinurov, W2 00:52:26).
+  - `[inference]` The Q&A's preliminary estimate is "about 60 decibels at the property line" (Noise
+    and Lighting q.1). The proposed limit therefore leaves 10 dB of headroom over the developer's
+    own estimate. The Q&A's promised "numeric property-line sound limit" is 70 dBA, not 60.
+- **The neighbours, as the engineers describe them.** "A paper mill site to the south" and "a major
+  interstate to the east" (W2 00:26:40); residents "to the north" (W2 00:51:54); and a greenhouse
+  "right next door" whose lights a resident said turn the sky red (W2 00:52:58).
+- **Lighting.** Security lighting only. Fixtures are capped at 20 ft without a variance, held to
+  1 foot-candle across the site and at the property line, and shielded along the line (W2
+  00:41:27–00:42:00).
+- **EMF.** "No new transmission lines are being built", and EMF measurements will be taken before
+  construction and after energization (W2 00:44:11).
+
+### Land and approvals
+
+- **"Three approvals are required. Annexation with the city, M3 industrial zoning, and a conditional
+  use permit"**, plus a development agreement (Pattin, W1 00:17:57).
+  - That settles one `[open]` item from §Update 2026-12-18 in the developer's own words: a
+    rezoning to M-3 is needed. Ord. 2024-48 admits a data center only as an M-3 conditional use
+    (§2, lead `ORD-2024-48-TEXT`), so the 30 acres are not M-3 today.
+  - The Q&A names only the CUP and Burton named annexation, a CUP and a development agreement; this
+    is the first full list.
+- **The land.** "The land is privately owned" (W1 00:14:01), and was "a beautiful 30 acre site …
+  listed for sale" (Bloomfield, W3 00:06:17). The project is two single-story buildings of 36,000 sq
+  ft each, 25 MW each (W1 00:07:22; W2 00:03:21).
+- **Bloomfield on the 2024 zoning change.** The City "did update their industrial zoning to define
+  data warehousing and make that a conditional use … for this exact process to play out" (W3
+  00:10:44). That matches §2's reading of Ord. 2024-46 and 2024-48.
+- **Expansion.** "Any future phases would need its own application and the same approval process"
+  (W1 00:14:34). Recker: "You're not going to see me come back and ask for 100 acre[s] … that's not
+  my model" (W1 00:25:35). Neither is a binding limit (lead `CTS-200MW-CEILING`).
+
+### CTS is a WAEDC investor
+
+- **"We recently joined the local economic development council as an investor"** (Pattin, W3
+  00:32:45) `[reference]`.
+  - So by the developer's account CTS funds WAEDC, as well as its counsel sitting on WAEDC's board
+    (§Update 2026-12-19, lead `CTS-COUNSEL-ON-WAEDC`).
+  - WAEDC is the intermediary that briefed Council on the project and wrote to Council in support.
+  - When CTS joined, at what level, and whether before WAEDC's September letter, are `[open]`.
+    WAEDC's FY2026 return (year ending 2026-09-30) would list contributions only in aggregate, so
+    this may not surface there.
+  - This register says nothing about whether anyone acted improperly.
+
+### Jobs
+
+- "20 to 30 full-time jobs" (Bloomfield, W3 00:11:51). Recker: "anywhere from 30 to 50 jobs just
+  depending on how the facility grows" (W3 00:36:37).
+- An average salary of "around $80,000 per year" (Zinurov, W3 00:33:51).
+- About 12 months of construction, with bids favouring local and regional contractors and a
+  contractor information session "early next year" (W3 00:26:12–00:26:46).
+- Talks with Apollo Career Center on "a joint training program" (W3 00:30:03).
+
+### What this changes in the open list
+
+- **The $50 million is probably a 10-year total, not a separate fund.** The developer's arithmetic
+  puts the proposed payments inside it; the moderator's gloss puts them on top (`[inference]` and
+  `[open]` above). The plan as written, or the audio, would settle it.
+- **M-3 rezoning is a stated step**, so the open list needs Council's or the Planning Commission's
+  rezoning file when it exists.
+- **The operator** is "Duos" in every spoken account and in none of the written ones.
+- **CTS is a WAEDC investor by its own account.**
+- **To pull:**
+  - Duos's next 10-K or 8-K, for the capital commitment;
+  - the City's 2024 financial report, for the kWh-tax and revenue baselines;
+  - the county sales-tax passage (W3 00:24:02), from the audio;
+  - the AEP feasibility study;
+  - the electric service agreement, when it exists.
 
 ## Appendix — the City's statement, as pasted (2026-10-12)
 
