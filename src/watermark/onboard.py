@@ -577,8 +577,9 @@ def _exec_civic_scaffold(settings: Settings, prof: SiteProfile) -> OnboardStep:
     a prompt to discover them. Resolves the path through ``civic.registry_path`` (not a hardcoded
     slug), so a peer slug-scopes and the reference build keeps its flat legacy layout. Never
     clobbers a curated registry: an existing registry (or README) is left untouched. Scaffolding
-    an empty registry does NOT flip the ``record`` readiness domain live (#1220) — it rises
-    only when meetings are actually ingested and summarized.
+    an empty registry does NOT flip the ``record`` readiness domain live (#1220) — it goes live
+    on the site's extracted corpus (``RECORD_LIVE_THRESHOLD`` extracted ``records`` items, of any
+    kind), which neither a civic registry nor meeting summaries count toward.
     """
     from watermark.civic.registry import registry_path
 
