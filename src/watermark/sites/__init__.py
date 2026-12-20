@@ -45,6 +45,9 @@ from watermark.sites._gis_schemas import (
     ALLEN_IN_PARCEL_SCHEMA as ALLEN_IN_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
+    CLARK_PARCEL_SCHEMA as CLARK_PARCEL_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
     CLINTON_PARCEL_SCHEMA as CLINTON_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (

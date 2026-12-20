@@ -2,15 +2,15 @@
   "site": "springfield",
   "bundle_version": "1.0.0",
   "contract_version": "2.13.0",
-  "generated_at": "2026-12-20T17:13:40+00:00",
-  "feed_count": 34,
-  "row_total": 502,
+  "generated_at": "2026-12-20T18:45:26+00:00",
+  "feed_count": 35,
+  "row_total": 511,
   "readiness": {
-    "tier": "backdrop",
+    "tier": "case",
     "domains": {
       "backdrop": "live",
       "facility": "seeded",
-      "places": "absent",
+      "places": "live",
       "record": "seeded",
       "inquiry": "live"
     }
@@ -240,6 +240,14 @@
       "count": 62
     },
     {
+      "name": "geo/campus",
+      "path": "feeds/geo/campus.geojson",
+      "media_type": "application/geo+json",
+      "schema": "schemas/geo.schema.json",
+      "kind": "geojson",
+      "count": 7
+    },
+    {
       "name": "facts",
       "path": "feeds/facts.json",
       "media_type": "application/json",
@@ -277,7 +285,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 87
+      "count": 88
     },
     {
       "name": "corpus-nodes",
@@ -285,7 +293,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 87
+      "count": 88
     },
     {
       "name": "ask-embeddings",

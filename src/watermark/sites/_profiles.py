@@ -14,6 +14,7 @@ from watermark.sites._gis_schemas import (
     ADAMS_PARCEL_SCHEMA,
     ALLEN_IN_PARCEL_SCHEMA,
     CHAMPAIGN_PARCEL_SCHEMA,
+    CLARK_PARCEL_SCHEMA,
     CLINTON_PARCEL_SCHEMA,
     ERIE_PARCEL_SCHEMA,
     FINDLAY_ZONING_SCHEMA,
@@ -1958,32 +1959,38 @@ _SPRINGFIELD = SiteProfile(
     rsei_fips="39023",  # [verified] Clark County, OH
     econ_fips="39023",
     eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — EIA-861 2024 Service_Territory, Clark Co [verified]
-    parcels_url="TODO",  # [open] pending the Clark County, OH GIS REST endpoint discovery
-    zoning_url="TODO",  # [open] pending the City of Springfield, OH GIS REST endpoint discovery
+    parcels_url=(  # [verified] Clark County AGOL auditor-CAMA parcels (#1411)
+        "https://services3.arcgis.com/VYdZ1CPI3COqRVej/arcgis/rest/services/parcel_joined/FeatureServer/0"
+    ),
+    # [open] zoning not wired: the City publishes WMAS/City_Zoning and the county FS/Zoning on
+    # ago.clarkcountyohio.gov/ccoarcgis (both MapServers, found #1411) — a GisZoningSchema each.
+    zoning_url="TODO",
     floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28)
         "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
     ),
     hydro_utm_epsg=32617,  # [verified] UTM 17N (Springfield ~83.81 degW; zone 17 spans 84-78 degW)
-    gis_parcel=None,  # [open] pending Clark County, OH parcel-layer discovery
-    gis_zoning=None,  # [open] pending City of Springfield zoning-layer discovery
+    gis_parcel=CLARK_PARCEL_SCHEMA,  # [verified] owner + CAMA on one county layer (#1411)
+    gis_zoning=None,  # [open] layers found (#1411), no GisZoningSchema yet
     gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "springfield-gis"}),
     design_lat=39.9242,  # [verified] city centroid = NOAA Atlas-14 point
     design_lon=-83.8089,
     corridor_name="Mad River buried-valley corridor",  # [inference] the Mad River valley reach at Springfield
-    dominant_hsg="B",  # [inference] Mad River buried-valley outwash sand & gravel (well-drained valley fill)
+    dominant_hsg="B",  # [verified] SSURGO over the committed CMH01 holding (#1411) — plurality, drained basis
     hsg_citation=(
-        "Clark County / Springfield sits on the Mad River buried-valley aquifer - glacial "
-        "outwash sand & gravel, a US-EPA designated sole-source aquifer tapped directly by the "
-        "Springfield municipal well field - so the valley fill is well-drained HSG B, the "
-        "INVERSE of the Maumee lake-plain Black Swamp clays (HSG D); [inference] pending an "
-        "SSURGO area-weighted confirmation (onboard SSURGO needs a footprint)"
+        "USDA NRCS SSURGO via Soil Data Access, 8x8 grid over the committed CMH01 HOLDINGS LP "
+        "holding (data/reference/springfield/parcel-assemblage.geojson, 2026-12-20): of 35 "
+        "points, 31 rated - B 14 (45%), B/D 8 (26%), C/D 6 (19%), C 3 (10%). B is the plurality "
+        "and holds on a drained basis (B + B/D = 71%); undrained the duals split B 14 / D 14, a "
+        "tie, so B is a drained-condition reading, not a raw majority. [verified] - confirms the "
+        "prior [inference] of Mad River buried-valley outwash (HSG B), the inverse of the Maumee "
+        "lake-plain clays (HSG D). See data/extracted/springfield/bosc-site-footprint.yaml"
     ),
     pre_cover="TODO",  # [open] development land-cover scenario — pending an identified site
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},  # [open] pending the NOAA Atlas-14 pull (onboard corridor-DDF step)
-    parcels_relpath="reference/springfield/parcel-assemblage.geojson",  # [open] commit the site's own geometry
-    footprint_relpath="extracted/springfield/bosc-site-footprint.yaml",  # [open] pending an identified site
+    parcels_relpath="reference/springfield/parcel-assemblage.geojson",  # [verified] CMH01 HOLDINGS LP holding (#1411)
+    footprint_relpath="extracted/springfield/bosc-site-footprint.yaml",  # [verified] recorded ownership holding (#1411)
     climatology_relpath="reference/hydrology/springfield/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/springfield/atlas14-corridor-ddf.yaml",
     baseline_relpath="reference/economics/springfield/baseline.yaml",

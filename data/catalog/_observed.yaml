@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T17:49:51.951868+00:00'
+reconciled_at: '2026-12-20T18:44:37.249638+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -186,10 +186,10 @@ entries:
     site_scope: lima-legacy
   bosc-site-footprint:
     exists: true
-    sha256: 44e813de189d7d2f2e977c974b3867d4fe2d4ea70bfc36e430b9ef0c0168e197
-    size_bytes: 138421
+    sha256: bd67ddcfde185888c81fffe912ad91598956623c462db513f428d1bb017709a2
+    size_bytes: 145574
     lfs_materialized: true
-    file_count: 10
+    file_count: 11
     missing: []
     asof: null
     stale: false
@@ -239,6 +239,14 @@ entries:
         exists: true
         sha256: b528dfd4792031de0bc08d08696d853fb627040b6ae6e279f234c0676b760df5
         size_bytes: 12604
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      springfield:
+        exists: true
+        sha256: d6e1d10e00f4b0ac7efd4463c39ba9f0b1137d6fbcf6304a3fd96459055bd5f1
+        size_bytes: 7153
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3606,9 +3614,9 @@ entries:
     site_scope: state:OH
   oepa-ohd000001-gp:
     exists: true
-    sha256: null
+    sha256: ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44
     size_bytes: 677894
-    lfs_materialized: false
+    lfs_materialized: true
     file_count: 3
     missing: []
     asof: null
@@ -3876,10 +3884,10 @@ entries:
     site_scope: site:ottawa
   parcel-assemblage:
     exists: true
-    sha256: 13d12930512d4396d34848ded3a610d6c23d9b7bdf4c6c69ab193a834819bf55
-    size_bytes: 539888
+    sha256: 106b2bbe8ff3ca7c1a9c64ad1a84b42b0d541bfa8fff363253a56c64a5a42e69
+    size_bytes: 592786
     lfs_materialized: true
-    file_count: 12
+    file_count: 13
     missing: []
     asof: null
     stale: false
@@ -3937,6 +3945,14 @@ entries:
         exists: true
         sha256: b0828c68a2a8d447894ba725d4a5703bbdae4947088d0b0b136a130cba220a9f
         size_bytes: 12047
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      springfield:
+        exists: true
+        sha256: 4344542970cc4a3be800ea1eb8493ace9c51e616a5de16c4f170191b3c2e7d1c
+        size_bytes: 52898
         lfs_materialized: true
         file_count: 1
         asof: null
