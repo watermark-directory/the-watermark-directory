@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { _resetAskEmbeddingsCache } from "@watermark/functions/api/_lib/askEmbeddingsLoad";
 import { _resetAskIndexCache } from "@watermark/functions/api/_lib/askIndexLoad";
 import { _resetDocVersionsCache } from "@watermark/functions/api/_lib/docVersionsLoad";
+import { _resetMcpSitesCache } from "@watermark/functions/api/_lib/mcpSite";
 import { handleSearchCorpus } from "@watermark/functions/api/_lib/mcpTools/searchCorpus";
 import type { AskUnit, EmbeddingEntry } from "@watermark/functions/api/_lib/retrieval";
 import { type FetchRoute, jsonResponse, routingFetch } from "./_routeHarness";
@@ -74,6 +75,14 @@ const peerIndexRoute: FetchRoute = {
     ),
 };
 
+/** The build's `/mcp-sites.json` — the sites a blank-site search fans out over. */
+function sitesRoute(sites: string[]): FetchRoute {
+  return { test: (url) => url.pathname === "/mcp-sites.json", respond: () => jsonResponse(200, { sites }) };
+}
+// Most cases exercise ranking, not the fan-out, so their blank-site search spans the root shard
+// alone (whose fixture units already carry two sites' stamps).
+const limaOnly = sitesRoute(["lima"]);
+
 interface Envelope {
   results: Record<string, unknown>[];
   token_estimate: number;
@@ -95,7 +104,8 @@ async function call(args: Record<string, unknown>): Promise<Record<string, unkno
 beforeEach(() => {
   _resetAskIndexCache();
   _resetAskEmbeddingsCache();
-  vi.stubGlobal("fetch", routingFetch([askIndexRoute, peerIndexRoute]));
+  _resetMcpSitesCache();
+  vi.stubGlobal("fetch", routingFetch([askIndexRoute, peerIndexRoute, limaOnly]));
 });
 
 afterEach(() => {
@@ -184,14 +194,14 @@ describe("handleSearchCorpus response_mode", () => {
     expect((small[0].snippet as string).length).toBeLessThan((large[0].snippet as string).length);
   });
 
-  it("ids_only mode returns just id + score", async () => {
+  it("ids_only mode returns just id + site + score", async () => {
     const results = (await call({ query: "roundabout", response_mode: "ids_only" })) as Record<
       string,
       unknown
     >[];
     expect(results.length).toBeGreaterThan(0);
     for (const r of results) {
-      expect(Object.keys(r).sort()).toEqual(["id", "score"]);
+      expect(Object.keys(r).sort()).toEqual(["id", "score", "site"]);
       expect(typeof r.id).toBe("string");
       expect(typeof r.score).toBe("number");
     }
@@ -510,7 +520,7 @@ describe("handleSearchCorpus hybrid retrieval (#1586)", () => {
     env: { AI?: FakeAI; ASK_EMBEDDINGS_URL?: string },
     routes: FetchRoute[],
   ): Promise<string[]> {
-    vi.stubGlobal("fetch", routingFetch(routes));
+    vi.stubGlobal("fetch", routingFetch([...routes, limaOnly]));
     const content = await handleSearchCorpus(args, REQ, env);
     const parsed = JSON.parse(content[0].text) as Envelope;
     return parsed.results.map((r) => r.id as string);
@@ -652,7 +662,7 @@ describe("handleSearchCorpus duplicate-cluster dedup (#1590)", () => {
   async function ids(args: Record<string, unknown>): Promise<string[]> {
     _resetAskIndexCache();
     _resetDocVersionsCache();
-    vi.stubGlobal("fetch", routingFetch(routes));
+    vi.stubGlobal("fetch", routingFetch([...routes, limaOnly]));
     const content = await handleSearchCorpus({ response_mode: "ids_only", ...args }, REQ);
     return (JSON.parse(content[0].text) as Envelope).results.map((r) => r.id as string);
   }
@@ -733,7 +743,7 @@ describe("handleSearchCorpus evidence tiering (#1591)", () => {
 
   async function tieredResults(args: Record<string, unknown>): Promise<TieredHit[]> {
     _resetAskIndexCache();
-    vi.stubGlobal("fetch", routingFetch(routes));
+    vi.stubGlobal("fetch", routingFetch([...routes, limaOnly]));
     const content = await handleSearchCorpus({ query: "generator power", ...args }, REQ);
     return (JSON.parse(content[0].text) as { results: TieredHit[] }).results;
   }
@@ -766,10 +776,10 @@ describe("handleSearchCorpus evidence tiering (#1591)", () => {
     expect(rec).toHaveProperty("text"); // still the full-record shape
   });
 
-  it("omits the tier from ids_only hits (stays a bare id + score)", async () => {
+  it("omits the tier from ids_only hits (stays a bare id + site + score)", async () => {
     const results = await tieredResults({ response_mode: "ids_only" });
     for (const r of results) {
-      expect(Object.keys(r).sort()).toEqual(["id", "score"]);
+      expect(Object.keys(r).sort()).toEqual(["id", "score", "site"]);
     }
   });
 });
@@ -835,7 +845,7 @@ describe("handleSearchCorpus structured filters (#1582)", () => {
 
   async function ids(args: Record<string, unknown>): Promise<string[]> {
     _resetAskIndexCache();
-    vi.stubGlobal("fetch", routingFetch(routes));
+    vi.stubGlobal("fetch", routingFetch([...routes, limaOnly]));
     const content = await handleSearchCorpus({ query: "corridor", response_mode: "ids_only", ...args }, REQ);
     return (JSON.parse(content[0].text) as Envelope).results.map((r) => r.id as string).sort();
   }
@@ -939,7 +949,7 @@ describe("handleSearchCorpus enrichment filters (#1691)", () => {
 
   async function ids(args: Record<string, unknown>): Promise<string[]> {
     _resetAskIndexCache();
-    vi.stubGlobal("fetch", routingFetch(routes));
+    vi.stubGlobal("fetch", routingFetch([...routes, limaOnly]));
     const content = await handleSearchCorpus({ query: "corridor", response_mode: "ids_only", ...args }, REQ);
     return (JSON.parse(content[0].text) as Envelope).results.map((r) => r.id as string).sort();
   }
@@ -1014,11 +1024,12 @@ describe("handleSearchCorpus site resolution", () => {
     expect(results.map((r) => r.site)).toEqual(["fort-wayne"]);
   });
 
-  it("reads the root index for lima and for a blank site", async () => {
-    for (const args of [{ site: "lima" }, {}]) {
-      const results = await call({ query: "roundabout", ...args });
-      expect(results.some((r) => r.site === "lima")).toBe(true);
-    }
+  it("reads the root index for lima, without consulting the network manifest", async () => {
+    const fetchStub = routingFetch([askIndexRoute]);
+    vi.stubGlobal("fetch", fetchStub);
+    const results = await call({ query: "roundabout", site: "lima" });
+    expect(results.some((r) => r.site === "lima")).toBe(true);
+    expect(fetchStub.calls.map((c) => new URL(c.url).pathname)).toEqual(["/ask-index.json"]);
   });
 
   it("rejects a site with no published index instead of answering from another site", async () => {
@@ -1043,5 +1054,185 @@ describe("handleSearchCorpus site resolution", () => {
     vi.stubGlobal("fetch", fetchStub);
     await expect(call({ query: "roundabout", site: "../feeds" })).rejects.toMatchObject({ code: -32602 });
     expect(fetchStub.calls).toHaveLength(0);
+  });
+});
+
+describe("handleSearchCorpus with no site — the whole network", () => {
+  // Each site's glossary emits the same `concepts:*` ids, so the shards collide by id; the kernel
+  // (vectorSearch, rrf) joins on id, so a naive concatenation would merge two sites' units.
+  const LIMA: AskUnit[] = [
+    {
+      id: "records:aedg/roundabouts.summary.opc.yaml",
+      feed: "records",
+      title: "Roundabouts OPC — summary",
+      url: "/network/lima/site/records/opc/",
+      text: "roundabout intersection earthwork subtotal opinion of probable cost",
+      source_kind: "document",
+      verified: true,
+      site: "lima",
+    },
+    {
+      id: "concepts:roundabout",
+      feed: "concepts",
+      title: "Roundabout",
+      url: "/network/lima/concepts/roundabout",
+      text: "glossary roundabout lima definition",
+      site: "lima",
+    },
+  ];
+  const SIDNEY: AskUnit[] = [
+    {
+      id: "records:oepa/sidney/edoc-1.epa.yaml",
+      feed: "records",
+      title: "Sidney WWTP permit renewal",
+      url: "/network/sidney/site/records/permits-npdes/",
+      text: "City of Sidney wastewater treatment plant NPDES renewal roundabout",
+      source_kind: "document",
+      verified: true,
+      site: "sidney",
+    },
+    {
+      id: "concepts:roundabout",
+      feed: "concepts",
+      title: "Roundabout",
+      url: "/network/sidney/concepts/roundabout",
+      text: "glossary roundabout sidney definition",
+      site: "sidney",
+    },
+  ];
+  const shard = (path: string, body: unknown): FetchRoute => ({
+    test: (url) => url.pathname === path,
+    respond: () => jsonResponse(200, body),
+  });
+  const network = [
+    sitesRoute(["lima", "sidney"]),
+    shard("/ask-index.json", LIMA),
+    shard("/network/sidney/ask-index.json", SIDNEY),
+  ];
+
+  async function search(
+    args: Record<string, unknown>,
+    routes: FetchRoute[],
+    env: Parameters<typeof handleSearchCorpus>[2] = {},
+  ): Promise<Envelope> {
+    vi.stubGlobal("fetch", routingFetch(routes));
+    const content = await handleSearchCorpus(args, REQ, env);
+    return JSON.parse(content[0].text) as Envelope;
+  }
+
+  it("returns hits from every published site, each under its own site and its own id", async () => {
+    const { results } = await search({ query: "roundabout", max_results: 20 }, network);
+    const got = results.map((r) => `${r.site} ${r.id}`).sort();
+    expect(got).toEqual([
+      "lima concepts:roundabout",
+      "lima records:aedg/roundabouts.summary.opc.yaml",
+      "sidney concepts:roundabout",
+      "sidney records:oepa/sidney/edoc-1.epa.yaml",
+    ]);
+    // The colliding glossary units stay two hits, one per site.
+    const concepts = results.filter((r) => r.id === "concepts:roundabout");
+    expect(concepts).toHaveLength(2);
+    expect(new Set(concepts.map((r) => r.site))).toEqual(new Set(["lima", "sidney"]));
+  });
+
+  it("names the site on ids_only hits, since an id alone no longer addresses a unit", async () => {
+    const { results } = await search(
+      { query: "roundabout", response_mode: "ids_only", max_results: 20 },
+      network,
+    );
+    expect(
+      results
+        .filter((r) => r.id === "concepts:roundabout")
+        .map((r) => r.site)
+        .sort(),
+    ).toEqual(["lima", "sidney"]);
+  });
+
+  it("stamps a shard's site on a legacy unit that carries none", async () => {
+    const unstamped = SIDNEY.map(({ site: _site, ...u }) => u);
+    const { results } = await search({ query: "wastewater", max_results: 20 }, [
+      sitesRoute(["lima", "sidney"]),
+      shard("/ask-index.json", LIMA),
+      shard("/network/sidney/ask-index.json", unstamped),
+    ]);
+    expect(results.map((r) => r.site)).toEqual(["sidney"]);
+  });
+
+  it("scores each unit against its own site's vector, not a same-id vector from another site", async () => {
+    // The query embeds due north. Only Sidney's glossary vector points north; Lima's points east.
+    // Keyed by bare id, one of the two `concepts:roundabout` vectors would overwrite the other and
+    // both sites' glossary units would share it. Keyed per site, only Sidney's earns the vector
+    // channel, so it outranks Lima's — whose BM25 score it ties.
+    const lima = LIMA.filter((u) => u.feed === "concepts").map((u) => ({
+      ...u,
+      text: "glossary roundabout",
+    }));
+    const sidney = SIDNEY.filter((u) => u.feed === "concepts").map((u) => ({
+      ...u,
+      text: "glossary roundabout",
+    }));
+    // A vector-only unit lengthens the vector list, so missing from it costs a rank, not a tie.
+    const circle: AskUnit = {
+      id: "records:circle",
+      feed: "records",
+      title: "Traffic circle",
+      url: "/u/c",
+      text: "traffic circle",
+      site: "lima",
+    };
+    const ai = { run: async () => ({ data: [[1, 0]] }) };
+    const { results } = await search(
+      { query: "roundabout", max_results: 20 },
+      [
+        sitesRoute(["lima", "sidney"]),
+        shard("/ask-index.json", [...lima, circle]),
+        shard("/network/sidney/ask-index.json", sidney),
+        shard("/ask-embeddings.json", [
+          { id: "concepts:roundabout", embedding: [0, 1] },
+          { id: "records:circle", embedding: [0.9, 0.1] },
+        ]),
+        shard("/network/sidney/ask-embeddings.json", [{ id: "concepts:roundabout", embedding: [1, 0] }]),
+      ],
+      { AI: ai },
+    );
+    const glossary = results.filter((r) => r.id === "concepts:roundabout").map((r) => r.site);
+    expect(glossary).toEqual(["sidney", "lima"]);
+  });
+
+  it("filters.site still scopes to one site's own index, skipping the fan-out", async () => {
+    const fetchStub = routingFetch(network);
+    vi.stubGlobal("fetch", fetchStub);
+    const content = await handleSearchCorpus(
+      { query: "roundabout", filters: { site: "sidney" }, max_results: 20 },
+      REQ,
+    );
+    const { results } = JSON.parse(content[0].text) as Envelope;
+    expect(new Set(results.map((r) => r.site))).toEqual(new Set(["sidney"]));
+    expect(fetchStub.calls.map((c) => new URL(c.url).pathname)).toEqual(["/network/sidney/ask-index.json"]);
+  });
+
+  it("fails rather than narrowing to lima when the network manifest is missing", async () => {
+    await expect(
+      search({ query: "roundabout" }, [
+        {
+          test: (url) => url.pathname === "/mcp-sites.json",
+          respond: () => new Response("", { status: 404 }),
+        },
+        shard("/ask-index.json", LIMA),
+      ]),
+    ).rejects.toThrow(/mcp-sites/);
+  });
+
+  it("fails rather than silently dropping a site the manifest lists but the deploy lacks", async () => {
+    await expect(
+      search({ query: "roundabout" }, [
+        sitesRoute(["lima", "sidney"]),
+        shard("/ask-index.json", LIMA),
+        {
+          test: (url) => url.pathname === "/network/sidney/ask-index.json",
+          respond: () => new Response("", { status: 404 }),
+        },
+      ]),
+    ).rejects.toMatchObject({ message: expect.stringContaining('"sidney"') });
   });
 });

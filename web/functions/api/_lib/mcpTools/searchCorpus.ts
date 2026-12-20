@@ -28,8 +28,10 @@
 // out where it came from. That is what makes compact mode a complete answer rather than a stub.
 
 import { AskIndexNotFound, loadAskIndex } from "../askIndexLoad";
+import { loadAskEmbeddings } from "../askEmbeddingsLoad";
 import { mcpSiteRoot } from "@watermark/core/mcpSites";
-import { siteAssetUrl, unknownSite } from "../mcpSite";
+import { LIMA_SLUG } from "@watermark/core/routes";
+import { loadMcpSites, siteAssetUrl, unknownSite } from "../mcpSite";
 import { type McpCitation, buildCitation } from "../mcpCitation";
 import { type VersionInfo, loadDocVersionsSafe } from "../docVersionsLoad";
 import { dedupeByCluster, parseDeduplicate, parseVersionPolicy } from "../mcpDedup";
@@ -44,8 +46,8 @@ import {
   resolveKnobs,
   truncateToTokens,
 } from "../mcpGovern";
-import { type HybridRetrievalEnv, hybridSearch } from "../hybridRetrieve";
-import type { AskUnit, CorpusFilters, Hit } from "../retrieval";
+import { type EmbeddingsSource, type HybridRetrievalEnv, hybridSearch } from "../hybridRetrieve";
+import type { AskUnit, CorpusFilters, EmbeddingEntry, Hit } from "../retrieval";
 import { applyCorpusFilters, prepare, tokenize } from "../retrieval";
 import { type Tier, tierHit } from "../mcpTier";
 
@@ -85,6 +87,9 @@ interface SearchCorpusParams {
 /** ids_only: the leanest candidate list — an id to fetch and its rank score. */
 interface IdsOnlyHit {
   id: string;
+  /** Ids are unique only within a site (each site's glossary mints the same `concepts:*` ids), so
+   * the site is part of the address a follow-up fetch needs. */
+  site: string | null;
   score: number;
 }
 
@@ -112,6 +117,7 @@ interface CompactHit {
 /** full: the legacy shape — the whole flattened unit text (opt-in, #1580). */
 interface FullHit {
   id: string;
+  site: string | null;
   feed: string;
   title: string;
   text: string;
@@ -266,6 +272,7 @@ function fullHit(h: Hit, topScore: number, requestUrl: string): FullHit {
   const verdict = tierHit(u.feed, u.source_kind, h.score, topScore);
   return {
     id: u.id,
+    site: u.site ?? null,
     feed: u.feed,
     title: u.title,
     text: u.text,
@@ -295,7 +302,7 @@ function renderHits(
 ): SearchHit[] {
   switch (mode) {
     case "ids_only":
-      return hits.map((h) => ({ id: h.unit.id, score: roundScore(h.score) }));
+      return hits.map((h) => ({ id: h.unit.id, site: h.unit.site ?? null, score: roundScore(h.score) }));
     case "full":
       return hits.map((h) => fullHit(h, topScore, requestUrl));
     case "snippets":
@@ -323,6 +330,89 @@ function shrinkSearchHit(item: SearchHit, capTokens: number): SearchHit {
     return { ...item, snippet: truncateToTokens(item.snippet, budget) };
   }
   return item; // ids_only — nothing to shrink
+}
+
+/** The units one search ranks, where their vectors come from, and — for a network-wide search —
+ * the published units behind the internal keys the ranking ran on. */
+interface Corpus {
+  units: AskUnit[];
+  embeddings: EmbeddingsSource | undefined;
+  originals: Map<string, AskUnit> | null;
+}
+
+/** One site's index, read from where that site's assets live. Lima's is the root asset. */
+async function loadSiteIndex(requestUrl: string, site: string): Promise<AskUnit[]> {
+  try {
+    return await loadAskIndex(requestUrl, siteAssetUrl("ask-index.json", requestUrl, site));
+  } catch (e) {
+    if (e instanceof AskIndexNotFound) throw unknownSite(site);
+    throw e;
+  }
+}
+
+/** The internal ranking key for a unit in a network-wide search — never rendered. */
+function networkKey(site: string, id: string): string {
+  return `${site}::${id}`;
+}
+
+/**
+ * Every published site's units, ranked as one pool — what a search with no `site` spans.
+ *
+ * Fans out over the per-site shards the build already emits (the same assets a site-scoped call
+ * reads, so the isolate caches serve both), rather than shipping a second merged copy of every
+ * index and vector file. Two things make the shards unsafe to concatenate as they are:
+ *
+ *  - **Ids are unique only within a site.** Each site's glossary emits the same `concepts:*`
+ *    units, and the retrieval kernel (`vectorSearch`, `rrf`) joins on `unit.id`, so two sites'
+ *    `concepts:npdes` would share one vector and one fused rank. Ranking therefore runs on a
+ *    site-qualified key, and the published unit (its own id) is restored before rendering.
+ *  - **Embeddings are matched by id.** Each shard's vectors are re-keyed the same way, so a unit
+ *    only ever scores against its own site's vector.
+ *
+ * BM25 statistics (idf, average length) are computed over the merged pool, so a term common on
+ * one site and rare on another is weighted for the network the caller asked about.
+ */
+async function loadNetworkCorpus(requestUrl: string, env: HybridRetrievalEnv): Promise<Corpus> {
+  const sites = await loadMcpSites(requestUrl);
+  const shards = await Promise.all(sites.map((site) => loadSiteIndex(requestUrl, site)));
+  const units: AskUnit[] = [];
+  const originals = new Map<string, AskUnit>();
+  sites.forEach((site, i) => {
+    for (const u of shards[i]) {
+      const unit = u.site ? u : { ...u, site };
+      const key = networkKey(site, u.id);
+      originals.set(key, unit);
+      units.push({ ...unit, id: key });
+    }
+  });
+  const embeddings = async (): Promise<EmbeddingEntry[] | null> => {
+    const parts = await Promise.all(
+      sites.map((site) =>
+        loadAskEmbeddings(
+          requestUrl,
+          site === LIMA_SLUG && env.ASK_EMBEDDINGS_URL
+            ? env.ASK_EMBEDDINGS_URL
+            : siteAssetUrl("ask-embeddings.json", requestUrl, site),
+        ),
+      ),
+    );
+    const merged = parts.flatMap((part, i) =>
+      (part ?? []).map((e) => ({ ...e, id: networkKey(sites[i], e.id) })),
+    );
+    return merged.length > 0 ? merged : null;
+  };
+  return { units, embeddings, originals };
+}
+
+/**
+ * The corpus a call searches. A named site reads its own index (the root one for Lima); no site
+ * reads every published site's. An unpublished site is INVALID_PARAMS, never another site's rows.
+ */
+async function loadCorpus(requestUrl: string, site: string | null, env: HybridRetrievalEnv): Promise<Corpus> {
+  if (site === null) return loadNetworkCorpus(requestUrl, env);
+  const units = await loadSiteIndex(requestUrl, site);
+  const embeddings = mcpSiteRoot(site) ? siteAssetUrl("ask-embeddings.json", requestUrl, site) : undefined;
+  return { units, embeddings, originals: null };
 }
 
 const EMPTY: Governed<SearchHit> = { results: [], token_estimate: 0, truncated: false, next_cursor: null };
@@ -359,19 +449,10 @@ export async function handleSearchCorpus(
 
   // The site facet also picks WHICH index to load. The root `/ask-index.json` holds Lima's units
   // only, so filtering it by any other slug returned nothing — a peer's record was unsearchable
-  // however it was asked for. A named site loads its own index (and the vectors beside it).
-  const site = filters.site ?? null;
-  const indexUrl = siteAssetUrl("ask-index.json", requestUrl, site);
-  const embeddingsUrl = mcpSiteRoot(site) ? siteAssetUrl("ask-embeddings.json", requestUrl, site) : undefined;
-  let units0: AskUnit[];
-  try {
-    units0 = await loadAskIndex(requestUrl, indexUrl);
-  } catch (e) {
-    if (site && e instanceof AskIndexNotFound) throw unknownSite(site);
-    throw e;
-  }
-
-  const units = applyCorpusFilters(units0, filters);
+  // however it was asked for. A named site loads its own index (and the vectors beside it); no
+  // site searches every published site's index as one pool.
+  const corpus = await loadCorpus(requestUrl, filters.site ?? null, env);
+  const units = applyCorpusFilters(corpus.units, filters);
 
   // Rank the whole (filtered) matched pool at a page-independent depth, then slice the
   // cursor window. Ranking the full pool — not just `offset + maxResults` deep — keeps the
@@ -381,7 +462,7 @@ export async function handleSearchCorpus(
   // cheap, and only the sliced window (`maxResults + 1`, one look-ahead) is rendered, so
   // `full` mode still never materializes hits we'll drop.
   const prepared = prepare(units);
-  const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl, embeddingsUrl);
+  const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl, corpus.embeddings);
   // Collapse a filing's version/duplicate cluster to its canonical member (#1590), retaining a
   // superseded version only when it carries a query-relevant term the canonical lacks. Runs over the
   // full ranked pool (before the cursor slice) so the canonical is chosen across every page and
@@ -404,8 +485,13 @@ export async function handleSearchCorpus(
   // deduped[0] is the strongest match across every page) — not the page-local top, which would
   // spuriously promote page 2's leader to `direct` (#1591).
   const topScore = deduped.length > 0 ? deduped[0].score : 0;
+  // A network-wide pool ranked on site-qualified keys; hand back each site's own unit (its id).
+  const originals = corpus.originals;
+  const ranked = originals
+    ? deduped.map((h) => ({ ...h, unit: originals.get(h.unit.id) ?? h.unit }))
+    : deduped;
   const window = renderHits(
-    deduped.slice(offset, offset + knobs.maxResults + 1),
+    ranked.slice(offset, offset + knobs.maxResults + 1),
     query,
     mode,
     snippetTokens,

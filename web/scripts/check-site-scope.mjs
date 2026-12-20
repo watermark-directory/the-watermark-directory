@@ -159,6 +159,37 @@ if (jsonLeaks.length > 0) {
   process.exit(1);
 }
 
+/**
+ * `/mcp-sites.json` is the list a blank-site `search_corpus` fans out over, so it must name exactly
+ * the shards the build wrote: a listed site with no index fails every network-wide search, and an
+ * emitted shard the list omits is a site a blank search silently never reaches.
+ */
+const manifestPath = join(DIST, "mcp-sites.json");
+if (!existsSync(manifestPath)) {
+  console.error(
+    "check-site-scope: no /mcp-sites.json in the build — a blank-site search_corpus has nothing to span",
+  );
+  process.exit(1);
+}
+const listed = new Set(JSON.parse(readFileSync(manifestPath, "utf-8")).sites);
+const emitted = new Set(["lima"]);
+for (const site of readdirSync(NETWORK)) {
+  if (existsSync(join(NETWORK, site, "ask-index.json"))) emitted.add(site);
+}
+const manifestDrift = [
+  ...[...listed]
+    .filter((s) => !emitted.has(s))
+    .map((s) => `${s}: listed in /mcp-sites.json, but no ask-index.json`),
+  ...[...emitted]
+    .filter((s) => !listed.has(s))
+    .map((s) => `${s}: ships an ask-index.json, but /mcp-sites.json omits it`),
+];
+if (manifestDrift.length > 0) {
+  console.error("check-site-scope: /mcp-sites.json disagrees with the emitted search shards:\n");
+  for (const l of manifestDrift.sort()) console.error(`  ${l}`);
+  process.exit(1);
+}
+
 const leaks = [];
 const allowedEmpty = [];
 for (const [route, bySite] of byRoute) {
