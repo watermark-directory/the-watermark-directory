@@ -59,3 +59,17 @@ def test_unwired_permit_exits_cleanly(
     assert result.exit_code == 0, result.output
     assert not isinstance(result.exception, NotImplementedError)
     assert "No wired air permit" in result.output
+
+
+@pytest.mark.usefixtures("_site_scoped")
+@pytest.mark.parametrize(
+    "flags", [["--no2-conversion", "invalid"], ["--pollutant", "not-a-pollutant"]]
+)
+def test_bad_dispersion_options_still_error_on_an_unwired_site(
+    flags: list[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The permit exit must not swallow a usage error: validate first, then decline to model.
+    monkeypatch.setattr("watermark.cli.air.get_settings", lambda: Settings(site="sandusky"))
+    result = runner.invoke(app, ["--site", "sandusky", "air", "dispersion", *flags])
+    assert result.exit_code == 2, result.output
+    assert "No wired air permit" not in result.output

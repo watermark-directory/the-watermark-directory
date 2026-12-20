@@ -464,12 +464,13 @@ def dispersion_cmd(
     campus = active_profile(settings).campus
     if campus is None:
         _no_facility(settings.site)
-    elif campus.air_permit_relpath is None:
-        _no_permit(settings.site)
     if pollutant not in POLLUTANTS:
         raise typer.BadParameter(f"unknown pollutant {pollutant!r}; known: {list(POLLUTANTS)}")
     if no2_conversion not in ("ARM2", "full"):
         raise typer.BadParameter(f"--no2-conversion must be ARM2 or full, not {no2_conversion!r}")
+    # After the option checks, so a bad flag is still an error on an unwired site (#2328 review).
+    if campus is not None and campus.air_permit_relpath is None:
+        _no_permit(settings.site)
 
     # The periods come from the NAAQS table itself (AQ-24); a pollutant with none (VOC) has
     # nothing to screen against, so it is refused rather than reported as "no exceedance".
