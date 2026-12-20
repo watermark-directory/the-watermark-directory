@@ -50,9 +50,9 @@ _WUE_CITE = (
 # The empirical ceiling on evaporative-hyperscale water-use effectiveness (WS-16, #1616). The
 # blowdown-method upper bound (blowdown x (CoC-1)) is a valid *cooling* bound only if the
 # disclosed discharge is pure cooling-tower blowdown. Cross-check the WUE it implies
-# (consumptive / IT energy); when it exceeds this ceiling the discharge is physically
-# unreachable for cooling alone — strong evidence it bundles non-cooling (process/sanitary)
-# flow — so the cooling-only upper bound is capped here instead of publishing an unreachable
+# (consumptive / IT energy); when it exceeds this ceiling the basis is physically
+# unreachable for cooling alone (it carries, or merely bounds, non-cooling flow) — so the
+# cooling-only upper bound is capped here instead of publishing an unreachable
 # evaporative loss. The ceiling is the top of the real evaporative range, not a thermodynamic
 # limit; it is applied per :func:`_derive_evaporative_tower` and never drops below the
 # facility's own central WUE (a plant may cite one above this generic ceiling).
@@ -60,7 +60,7 @@ _WUE_CEILING_L_PER_KWH = 2.2  # top of the ~1.8-2.2 L/kWh real evaporative-hyper
 _WUE_CEILING_CITE = (
     "evaporative-hyperscale WUE ceiling ~2.2 L/kWh (top of the ~1.8-2.2 L/kWh real-world "
     "evaporative range; Google fleet avg ~1.1) — a blowdown-implied cooling WUE above this "
-    "indicates the disclosed discharge is not all cooling-tower blowdown"
+    "indicates the blowdown basis cannot be all cooling-tower blowdown"
 )
 
 _CYCLES = 5.0  # cooling-tower cycles of concentration (typical 4-6)
@@ -483,8 +483,8 @@ def _derive_evaporative_tower(
         # (never below the facility's own central WUE, so the cap can't invert the low/high
         # bracket). The cross-check is at the HIGH IT load — the upper bound's energy
         # denominator (#1632) — so the cap co-scales with the disclosed MW range. Above the
-        # ceiling the discharge is unreachable for cooling alone — it bundles non-cooling
-        # (process/sanitary) flow — so cap the cooling-only bound to the ceiling.
+        # ceiling the basis is unreachable for cooling alone (a ceiling on total wastewater, or a
+        # discharge carrying non-cooling flow) — so cap the cooling-only bound to the ceiling.
         ceiling_wue = max(wue_l_per_kwh, _WUE_CEILING_L_PER_KWH)
         implied_wue = _wue_from_consumptive_mgd(it_load_high, blowdown_consumptive)
         if implied_wue > ceiling_wue:
@@ -492,18 +492,17 @@ def _derive_evaporative_tower(
             consumptive_high = _consumptive_mgd_from_power(it_load_high, ceiling_wue)
             high_cite = (
                 f"cooling upper bound capped at the WUE ceiling: {it_load_high:g} MW (high IT) x "
-                f"{ceiling_wue:g} L/kWh = {consumptive_high:.2f} MGD. The disclosed "
-                f"{blowdown_mgd:g} MGD blowdown x (CoC-1) = {blowdown_consumptive:g} MGD implies "
+                f"{ceiling_wue:g} L/kWh = {consumptive_high:.2f} MGD. Taken as blowdown, the "
+                f"{blowdown_mgd:g} MGD basis x (CoC-1) = {blowdown_consumptive:g} MGD would imply "
                 f"~{implied_wue:.1f} L/kWh cooling WUE, above the ~{ceiling_wue:g} L/kWh ceiling, "
-                f"so the {blowdown_mgd:g} MGD discharge is not all cooling blowdown (it bundles "
-                f"process/sanitary flow) and cooling alone can't reach it. {_WUE_CEILING_CITE}; "
-                f"{blowdown_cite}"
+                f"so cooling alone cannot reach that basis and the bound is capped. "
+                f"{_WUE_CEILING_CITE}; {blowdown_cite}"
             )
             # Intake at the capped bound follows the evap fraction (consumptive / frac), NOT the
             # uncapped blowdown x CoC — that inflated intake belongs to the discarded raw figure.
             makeup_high_cite = (
                 f"upper-bound intake = capped consumptive {consumptive_high:.2f} MGD / evap "
-                "fraction (WUE-ceiling cap; disclosed blowdown bundles non-cooling flow)"
+                "fraction (WUE-ceiling cap; the blowdown basis exceeds what cooling can reach)"
             )
         else:
             consumptive_high = blowdown_consumptive

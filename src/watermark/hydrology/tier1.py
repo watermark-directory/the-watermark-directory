@@ -500,8 +500,10 @@ def run_tier1(
     )
     # Keep the wet_pv provenance honest with the branch actually used: the cited sanitary
     # basis is document-sourced; the profile fallback is a modeling assumption, not a document.
+    # What the document establishes is a firm-capacity CEILING on the campus's wastewater, not
+    # an actual discharge (#2090 follow-up) — so the surcharge test is an upper-bound stress.
     campus_base_cite = (
-        "campus industrial discharge, document"
+        "campus wastewater firm-capacity ceiling, document; actual discharge not established"
         if basis is not None
         else f"{settings.site} profile dry-weather base, assumption"
     )

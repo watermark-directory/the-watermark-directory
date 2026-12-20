@@ -413,7 +413,8 @@ def test_ws16_blowdown_upper_bound_capped_at_wue_ceiling(hydro_settings: Setting
     cite = b.consumptive_high.citation or ""
     assert "capped" in cite and "2.2 L/kWh" in cite
     assert "10 MGD" in cite and "5.3 L/kWh" in cite
-    assert "not all cooling" in cite
+    assert "cooling alone cannot reach" in cite
+    assert "bundles" not in cite  # a ceiling establishes no discharge composition
 
 
 def test_ws16_no_cap_when_blowdown_implies_a_reachable_wue() -> None:

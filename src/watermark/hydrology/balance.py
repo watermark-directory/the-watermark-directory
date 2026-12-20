@@ -262,7 +262,14 @@ def _campus_node(
 
     return_flow = None
     fm2_route = routing.route("bosc-fm2") if routing is not None else None
-    if fm2_route is not None and fm2_route.status != "confirmed":
+    if fm2_route is None:
+        # No curated route at all: the watch-item's prose is a research-dossier feature, not a
+        # record, so it never stands in for one. Fail closed (#2090 follow-up).
+        warnings.append(
+            "BOSC campus: no routed discharge — FM-2 has no curated route in routing.yaml, so "
+            "the watch-item's flow is not taken as documented (theory fm2-city-forcemain)."
+        )
+    elif fm2_route.status != "confirmed":
         # A curated route the record does not establish: no flow, and say why (#2090 follow-up).
         warnings.append(
             f"BOSC campus: no routed discharge — FM-2 is {fm2_route.status.upper()}, not "
@@ -271,7 +278,7 @@ def _campus_node(
     else:
         structured_fm2, structured_fm2_cite = (
             routing.forcemain_design_flow("bosc-fm2") if routing is not None else (None, None)
-        )
+        )  # a confirmed route: its design flow, else the watch-item's stated figure
         fm2_mgd, _expanding, fm2_approx = _design_mgd(
             structured_fm2,
             str((fm2_feat.get("properties") or {}).get("summary", "")),

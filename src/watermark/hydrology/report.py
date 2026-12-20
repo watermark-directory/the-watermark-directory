@@ -1037,8 +1037,11 @@ def render_report(*, settings: Settings | None = None, live: bool = False) -> st
             + f" → **{basis.consumptive_high.value:g} MGD** consumptive (upper bound)\n"
         )
         w(
-            f"- top-down: IT load {_ev(basis.it_load)} x WUE {_ev(basis.wue)} → "
-            f"**{basis.consumptive_low.value:g} MGD** consumptive\n" + bottom_up
+            # The low bound runs on the LOW IT load, not the central one shown on ``it_load`` —
+            # its own citation carries the operands, so the arithmetic on the page closes.
+            f"- top-down: {basis.consumptive_low.citation or 'IT load x WUE'} "
+            f"(central IT load {_ev(basis.it_load)}, WUE {_ev(basis.wue)}) → "
+            f"**{basis.consumptive_low.value:g} MGD** consumptive (lower bound)\n" + bottom_up
         )
         w(
             f"\nThey bracket the consumptive demand at "

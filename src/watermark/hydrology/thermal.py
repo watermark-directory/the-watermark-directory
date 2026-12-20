@@ -876,20 +876,34 @@ def _blowdown_exemption(
     """OAC 3745-1-06 (O)(5): is a closed-cycle blowdown < 5% of the receiving 7Q10 (exempt)?
 
     ``(None, None)`` when it does not bear (not a closed-cycle discharge, no disclosed blowdown,
-    or no cited 7Q10). At the Ottawa's 0.2 cfs 7Q10 the 5% threshold is ~0.01 cfs — Lima's 2.5 MGD
-    blowdown is ~600x that, so **not** exempt; the off-ramp is surfaced with its arithmetic.
+    or no cited 7Q10). When the blowdown figure is a documented **ceiling**
+    (``SiteFacility.blowdown_is_ceiling``) and sits above the threshold, the verdict is
+    **undetermined** (``None`` with a note): a ceiling bounds the actual discharge from above, so
+    it can establish exemption (ceiling under the threshold) but never its absence. Lima's 2.5 MGD
+    is the BOSC pump station's firm capacity (#2090 follow-up), ~600x the Ottawa's ~0.01 cfs
+    threshold — so the off-ramp is surfaced with its arithmetic and stated as conditional.
     """
     if model not in _CLOSED_CYCLE or fac.blowdown_mgd is None or q7 is None:
         return None, None
     blowdown_cfs = units.mgd_to_cfs(fac.blowdown_mgd)
     threshold_cfs = 0.05 * q7.value
-    exempt = blowdown_cfs < threshold_cfs
+    below = blowdown_cfs < threshold_cfs
+    if fac.blowdown_is_ceiling and not below:
+        threshold_mgd = units.cfs_to_mgd(threshold_cfs)
+        note = (
+            f"OAC 3745-1-06 (O)(5): the {fac.blowdown_mgd:g} MGD ({blowdown_cfs:.3f} cfs) blowdown "
+            f"basis is a capacity ceiling, not a documented discharge, and exceeds 5% of the "
+            f"{q7.value:g} cfs 7Q10 = {threshold_cfs:.3f} cfs — at that ceiling it would NOT be "
+            f"exempt from the thermal-mixing-zone rule; actual blowdown is not on record, so "
+            f"exemption is undetermined (it holds only below ~{threshold_mgd:.4f} MGD)"
+        )
+        return None, note
     note = (
         f"OAC 3745-1-06 (O)(5): closed-cycle blowdown {fac.blowdown_mgd:g} MGD "
         f"({blowdown_cfs:.3f} cfs) vs 5% of the {q7.value:g} cfs 7Q10 = {threshold_cfs:.3f} cfs — "
-        f"{'exempt' if exempt else 'NOT exempt'} from the thermal-mixing-zone rule"
+        f"{'exempt' if below else 'NOT exempt'} from the thermal-mixing-zone rule"
     )
-    return exempt, note
+    return below, note
 
 
 # --- RIS biological context ------------------------------------------------

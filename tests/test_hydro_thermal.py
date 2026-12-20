@@ -144,11 +144,15 @@ def test_summer_30q10_is_the_least_degenerate_flow_and_still_exceeds() -> None:
     assert [fs.flow_label for fs in s.flow_screens] == ["1Q10", "7Q10", "summer 30Q10"]
 
 
-def test_closed_cycle_blowdown_exemption_is_evaluated_and_not_met_at_lima() -> None:
+def test_closed_cycle_blowdown_exemption_is_undetermined_at_lima_on_a_ceiling() -> None:
+    # Lima's 2.5 MGD is the pump station's firm CAPACITY (#2090 follow-up), ~600x the 5%-of-7Q10
+    # threshold. A ceiling above the threshold cannot establish that the actual discharge exceeds
+    # it, so the verdict is undetermined (None) — with the arithmetic and the condition stated.
     s = _campus(thermal.build_screen(_offline()))
-    assert s.blowdown_exempt is False  # 2.5 MGD >> 5% of the 0.2 cfs 7Q10
+    assert s.blowdown_exempt is None
     assert s.blowdown_exempt_note is not None
-    assert "NOT exempt" in s.blowdown_exempt_note
+    assert "capacity ceiling" in s.blowdown_exempt_note
+    assert "undetermined" in s.blowdown_exempt_note
     assert "(O)(5)" in s.blowdown_exempt_note
 
 

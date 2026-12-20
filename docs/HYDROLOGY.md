@@ -236,7 +236,7 @@ This is a design-basis / scope-completeness reading, not a sizing of the roundab
 
 The cooling demand is **sourced**, derived from disclosed campus data by two methods:
 
-- top-down: IT load 275.00 MW `[inference: derived]` x WUE 1.80 L/kWh `[inference: assumption]` → **2.85 MGD** consumptive
+- top-down: 250 MW (low IT) x 1.8 L/kWh (power x WUE) (central IT load 275.00 MW `[inference: derived]`, WUE 1.80 L/kWh `[inference: assumption]`) → **2.85 MGD** consumptive (lower bound)
 - bottom-up: pump-station capacity as blowdown x 5 cycles, capped at the physical evaporative-WUE ceiling (the campus's wastewater ceiling is not purely cooling blowdown, so the raw figure is unreachable for cooling alone) → **4.18 MGD** consumptive (upper bound)
 
 

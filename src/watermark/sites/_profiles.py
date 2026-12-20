@@ -257,6 +257,7 @@ _LIMA = SiteProfile(
                 "(OAC 3745-49-03, 2025-10-08; data/extracted/permits/3859883.epa.yaml)."
             ),
             blowdown_mgd=2.5,  # BOSC pump-station firm capacity, as a blowdown upper bound
+            blowdown_is_ceiling=True,  # a capacity ceiling, not a disclosed discharge
             blowdown_citation=(
                 "BOSC pump station 2.5 MGD firm capacity at full build-out (County CMAR RFQ "
                 "§A.6, Res #137-26) — a procured ceiling on the campus's total wastewater, "

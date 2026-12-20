@@ -60,8 +60,8 @@ tier1:
       value: 18.56
       unit: MGD
       source: derived
-      citation: SWMM RDII (R=0.05, assumption) over 340 ac + 2.5 MGD campus dry base (campus industrial
-        discharge, document), 25-yr storm
+      citation: SWMM RDII (R=0.05, assumption) over 340 ac + 2.5 MGD campus dry base (campus wastewater
+        firm-capacity ceiling, document; actual discharge not established), 25-yr storm
       confidence: medium
       asof: null
       low: null

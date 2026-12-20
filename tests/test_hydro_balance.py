@@ -212,6 +212,29 @@ def test_planned_fm2_routes_no_flow_but_still_bounds_the_blowdown(
     assert any("FM-2 is PLANNED" in w for w in balance.warnings)
 
 
+def test_fm2_without_a_curated_route_fails_closed(
+    hydro_settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """No ``bosc-fm2`` row in routing.yaml ⇒ no campus flow, never the watch-item's 2.5 MGD prose.
+
+    The watch-item is a research-dossier feature, not a record. Before this guard a missing
+    routing table fell through to parsing its summary and re-published the withdrawn estimate as
+    a documented return flow.
+    """
+    from watermark.hydrology import routing as routing_mod
+
+    real = routing_mod.RoutingTable.route
+
+    def _no_fm2(self: routing_mod.RoutingTable, via: str) -> routing_mod.BoscRoute | None:
+        return None if via == "bosc-fm2" else real(self, via)
+
+    monkeypatch.setattr(routing_mod.RoutingTable, "route", _no_fm2)
+    balance = build_water_balance(settings=hydro_settings, live=False)
+    campus = balance.node("bosc-campus")
+    assert campus is not None and campus.return_flow is None
+    assert any("no curated route" in w for w in balance.warnings)
+
+
 def test_assimilative_matches_suffixed_receiving_water(hydro_settings: Settings) -> None:
     # A receiving water carrying a river-mile / place suffix ("Dug Run at River Mile 3.1")
     # must still resolve its cited 7Q10 ("dug run"): the lookup normalizes the same way
