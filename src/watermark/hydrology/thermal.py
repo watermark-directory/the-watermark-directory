@@ -1293,10 +1293,25 @@ def _scenarios(
                     instream_fraction=(
                         round(instream / reject.value, 4) if reject.value > 0 else None
                     ),
-                    discharge_flow=ProvenancedValue.from_document(
-                        fac.blowdown_mgd,
-                        "MGD",
-                        fac.blowdown_citation or "disclosed cooling blowdown",
+                    # A documented CEILING run as the blowdown is an assumed upper bound, not a
+                    # documented discharge (#2090 follow-up): the ceiling is on record, the flow
+                    # through it is not.
+                    discharge_flow=(
+                        ProvenancedValue.assume(
+                            fac.blowdown_mgd,
+                            "MGD",
+                            why=(
+                                "assumed blowdown upper bound — "
+                                f"{fac.blowdown_citation or 'a documented ceiling'}; "
+                                "actual blowdown not on record"
+                            ),
+                        )
+                        if fac.blowdown_is_ceiling
+                        else ProvenancedValue.from_document(
+                            fac.blowdown_mgd,
+                            "MGD",
+                            fac.blowdown_citation or "disclosed cooling blowdown",
+                        )
                     ),
                     effluent_c=ProvenancedValue.derived(
                         round(analog_c, 1),
