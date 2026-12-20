@@ -1143,6 +1143,12 @@ class SiteProfile(BaseModel):
     noaa_fallback_24h_depth_in: dict[int, float]
     parcels_relpath: str  # relative to settings.data_dir
     footprint_relpath: str  # relative to settings.data_dir
+    # How the stormwater screens name the modeled area and cite its acreage (#2330). Unset, both
+    # derive from the site (`storm_area_name` / `storm_area_citation` in `hydrology.stormwater`),
+    # so a peer's storm result never carries another site's campus name or parcel owner. Lima
+    # sets them to keep the wording its committed hydrology artifacts were written with.
+    storm_area_label: str | None = None
+    parcels_citation_note: str | None = None
     # The FEDERAL-LAND boundary (#1664), relative to settings.data_dir — committed GeoJSON pulled
     # from the DoD MIRTA site register by `watermark federal-land`. This is a THIRD land path,
     # deliberately not folded into `parcels_relpath`: a parcel assemblage is a county CAMA record
