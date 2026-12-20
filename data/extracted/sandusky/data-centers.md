@@ -23,6 +23,10 @@ been read. As of 2026-12-17 the record holds:
   developer (26-0527-EL-BLN);
 - Ohio EPA's final air permit-to-install P0137086 (2024-12-27) for **186 emergency diesel
   generators** at 2509 Hayes Ave (#1377).
+- Ohio EPA's water instruments for the site (#1384): a sanitary-sewer PTI naming the City of
+  Sandusky's plant as the receiving facility at 0.0079 MGD, stormwater-only NPDES coverages, and
+  two isolated-wetland permits. **No process or cooling-water discharge authorization was found**
+  in the 2026-12-20 portal search (§4).
 
 **The ~282 MW on-site gas generation carried since #1283 is not attributed to this site by any
 source found.** It is withdrawn to `[open]` (§3). The air instrument that does exist is for diesel
@@ -174,35 +178,141 @@ from the permit unless tagged:
 
 ## 4 — Water and land
 
-- **Water supply: Erie County** — "Water supply to this development is supplied by Erie County"
-  `[verified]` as the township's written answer (trustees minutes, 2025-03-25). Volumes and the
-  service agreement are `[open]`.
-- **Zoning: I-2 Heavy Industrial** `[verified]` (same minutes). No rezoning was found.
-- **Wastewater:** Ohio EPA reportedly dropped the statewide data-center general NPDES permit
-  (OHD000001) on about 2026-07-21 and now reviews data-center discharges case by case
-  `[reference]` (ABC6). Any NOI coverage under it is therefore moot. The "NEO01 SITE STORM SEWER"
-  permit carried in #1283 is an Ohio EPA **isolated wetland permit**: Ohio EPA's public-notice
-  index lists "Aligned Data Centers - NEO01 Site Storm Sewer" (application noticed 2026-03-05,
-  final issuance 2026-05-21) and "Aligned Data Centers - NEO01 Phase 2" (2026-08-06, final
-  2026-09-30), both Surface Water Programs, Erie County `[verified]` as index entries (searched
-  2026-12-20). Neither permit has been read; that is #1384.
-- **Brownfield (VAP):** a public-notice listing on Notice Registry
+Resolved as far as instruments allow on 2026-12-20 (#1384). Every Ohio EPA document below was read
+from the eDocument portal (`h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=<n>`,
+found by an Erie County entity search for `*ALIGNED*` and `2509 HAYES*`) and is pinned here by
+sha256. **None is filed under `data/documents/` yet:** filing needs a push to the artifact vault,
+and no vault credential was available to this session. Until they are filed, each is
+`[verified]` as read, not as held.
+
+### The answer, in one paragraph
+
+The campus is **served water by Erie County** (township's statement) and **sends its sanitary
+sewage to the City of Sandusky's plant** (Aligned's own sewer-permit application). The first
+building's sewer is designed for **0.0079 MGD** (about 7,900 gallons a day), which is sanitary
+flow. **The 2026-12-20 portal search found no process or cooling-water discharge authorization
+for this site**: no individual NPDES permit turned up, the statewide data-center general permit was
+never finalized, and the site's NPDES coverages found are stormwater only. The search is a floor,
+not an enumeration, so an individual permit stays an open question rather than a proven absence. **How much water the campus draws, and what it
+uses it for, is `[open]`.** The company's "closed-loop" cooling statement stays a claim.
+
+### Supply
+
+- **Water supply: Erie County.** "Water supply to this development is supplied by Erie County"
+  `[verified]` as the township's written answer (trustees minutes, 2025-03-25). No service
+  agreement, tap permit or volume has been found `[open]`; the Erie County water department was not
+  asked.
+- Both isolated-wetland permits (below) require the permittee to coordinate with Ohio EPA's
+  Division of Drinking and Ground Water "in the event the facility proposes to purchase water, or
+  plans to install wells or a surface water intake" `[verified]` (Part II.G of each: 252279W
+  PDF p. 3, 262664W PDF p. 3). That is a
+  **conditional**. It does not say any of those will happen, and it is not evidence of a well or an
+  intake. No well log, intake permit or ODNR withdrawal registration has been looked for `[open]`.
+- **Cooling:** "air plus a closed-loop water-glycol system" is the company's statement to the press
+  `[reference]`. No instrument read here describes the cooling system. Do not read the small
+  sanitary design flow as proof of a dry cooling design: it measures what goes down the sewer, not
+  what is drawn or evaporated `[open]`.
+
+### Wastewater — to the City of Sandusky WPC
+
+- **Ohio EPA Surface Water PTI DSWPTI-251011** (DSW-5669, "Private Sanitary Main, 2509 Hayes Ave"),
+  issued 2025-10-22 to Aligned Data Centers (NEO) PropCo, LLC `[verified]` (approval letter and
+  permit, docid 3875578, PDF pp. 1-2). The application (docid 3875587, a scanned eBusiness form,
+  read from the rendered pages; page numbers are the PDF's) states:
+  - the project is "Aligned Data Center NEO01", a "+/-214,000 SF data center building", on
+    +/-130.54 acres with about 45 acres disturbed (p. 9; the 214,000 SF figure also p. 3);
+  - start-up and design flow **0.0079 MGD average daily, 0.027 MGD peak hourly**, non-residential;
+    sewer hydraulic capacity 1.26 MGD (all p. 11);
+  - receiving treatment facility **"Sandusky WWTP"**, and the system it connects to holds NPDES
+    permit **"2PF00001\*QD"** (pp. 12 and 5), the prior revision of the City of Sandusky WPC permit in this corpus
+    (`data/extracted/oepa/sandusky/2PF00001.npdes.yaml`, now `*SD`);
+  - present plant flow "13" MGD and proposed "13.29" MGD (p. 12). Those two figures differ by 0.29 MGD,
+    not by the 0.0079 MGD design flow; the form does not explain the gap `[open]`;
+  - "Possibility for future buildings on same property to tie into this main" (p. 9), while the
+    design flow covers this building only.
+  All of the above is `[verified]` as the applicant's statements on the form, not as measured flow.
+- **DSWPTI-250335**, an earlier private sanitary main for the same address, issued 2025-07-21 under
+  the facility name "2509 HAYES LLC" `[verified]` (docid 4292822, an internal Ohio EPA forward of the
+  issuance email with the stamped plan set). Its notice list includes Erie County and City of
+  Sandusky addresses (PDF p. 1; permit issuance PDF p. 3). Its design flow is not in the text layer of that copy `[open]`.
+- **The old plant's industrial NPDES permit is gone.** Ohio EPA terminated permit 2IC00011\*ND
+  (OH0000264, Kyklos Bearing International) on 2025-10-27 because it had expired without a renewal
+  application `[verified]` (docid 3881293, PDF p. 1).
+- **No individual NPDES permit for the data center turned up** in the 2026-12-20 portal search
+  (Erie County, entities `*ALIGNED*` and `2509 HAYES*`) `[verified]` as an absence from that
+  search only. Whether one exists or has been applied for under another name is `[open]`.
+- **OHD000001 (statewide data-center general permit):** Ohio EPA's notice index carries only the
+  hearing notice (2025-10-09) and the draft (2025-10-30, "a first time issuance") `[verified]`
+  (notices 215462 and 215991). No final-issuance notice was found. ABC6 reports that Ohio EPA
+  "decided not to move forward with finalizing the general permit" (2026-07-21) `[reference]`.
+  Ohio EPA's own permit page now returns 404, so the decision itself is `[reference]` only. **The
+  standing watch on OHD000001 can stop; a discharge from this campus would need an individual
+  permit, and none was found.** Watching for one is the watch to keep.
+- `plant_receiving` in the site profile is populated from these two instruments. It is not 7Q10
+  screened: Sandusky Bay is an embayment, not a river reach.
+
+### Stormwater
+
+- **Construction stormwater, 2GC07739\*AG** under the general permit OHC000006: NOI filed
+  2024-05-07 by Aligned Data Centers Neo Propco, LLC for "Aligned Data Center", Hayes Avenue; **44.75
+  acres** of disturbance; receiving stream "Lake Erie"; start 2024-05-01, estimated completion
+  2026-01-31 `[verified]` (NOI, docid 2831261, PDF p. 1). The NOI answers "No" to PTI and isolated-wetland
+  permits; both were later issued, for later phases. The portal holds 28 documents under this number
+  through 2026-10-16; only the NOI is read.
+- **Industrial stormwater, 2GR02489\*AG** under OHR000007, Sector AD: NOI filed 2026-03-11;
+  approved 2026-03-23, effective 2026-04-01, expiring 2027-05-31 `[verified]` (NOI docid 4058132,
+  PDF p. 1; approval docid 4060600, PDF p. 1, which carries the quotations below; limits table
+  PDF p. 2). The approval reads: discharges "to Mills Creek, via Outfall 001 (existing
+  onsite private 60" storm sewer)". It sets **weekly** monitoring for pH, TSS, COD, oil and grease,
+  **PCBs**, arsenic, zinc, copper, molybdenum and nickel, and if PCBs are detected "you shall cease
+  discharging until further notice." This is a stormwater permit, and the PCB condition belongs to
+  the brownfield (the prior owner's coverage was 2GR02400\*BG), not to data-center operation.
+
+### Isolated wetlands — the "NEO01 Site Storm Sewer" permit
+
+- The "NEO01 SITE STORM SEWER" carried since #1283 is an **Ohio EPA Level Two Isolated Wetland
+  Permit, ID 252279W** (portal DSW401252279W), issued 2026-05-21 to Aligned Data Centers, LLC
+  `[verified]` (permit, docid 4124848, PDF p. 1; application noticed 2026-03-05, notice 219453;
+  final notice 221729). It describes "a data center campus consisting of four data centers", in the **Mills Creek
+  watershed**, and authorizes **0.004 ac permanent and 0.92 ac temporary** impact to Category 2
+  Wetland 1/4 (Part I, PDF p. 2). Mitigation: 0.1 credits from Pearson Metropark (Part III, PDF
+  p. 5). Part II.G: "The project area is located in an area of probable karst" (PDF p. 3). Valid 5
+  years (Part II.A, PDF p. 2).
+- **Phase 2, ID 262664W** (portal DSW401262664W), issued 2026-09-30 to Aligned Data Centers, LLC
+  `[verified]` (permit, docid 4277524, PDF p. 1; notices 223485 and 224977): a 138 kV overhead
+  transmission line and a permanent substation access road, **0.33 ac permanent and 1.27 ac
+  temporary** impact to Wetland 1/4 (Part I, PDF p. 2). Mitigation: 1.0 credit from the Henry Creek
+  Mitigation Bank (Part III, PDF p. 5). Same karst and water-purchase conditions (PDF p. 3).
+- Correction: the 252279W issue date is **2026-05-21**. The 2025-09-11 date carried in #1283 is the
+  date of the earliest portal document filed under that number (docid 3972543), not an approval.
+- The two permits print the watershed differently: "HUC 04260000-02-00" in 252279W and "HUC
+  04100011-1-03" in 262664W (Part I.A, PDF p. 2 of each). Both name Mills Creek and the Sandusky watershed (HUC 04100011). The
+  first looks like a typo in the permit; it is recorded as printed.
+
+### Land
+
+- **Zoning: I-2 Heavy Industrial** `[verified]` (trustees minutes, 2025-03-25). No rezoning was
+  found.
+- **Brownfield (VAP):** the portal carries a Voluntary Action Program file for the site under
+  322003519001 ("2509 HAYES LLC", 2021-2026) and 322003519002 ("ALIGNED DATA CENTER", 2026)
+  `[verified]` as index entries; none is read. A public-notice listing on Notice Registry
   (<https://www.noticeregistry.com/ohio/notice/public-hearing-sandusky-271684>) read, in search
   results, that Aligned Data Centers NEO PropCo LLC submitted a Proposed Interim Remedial Action
   Plan for the 129-acre site to Ohio EPA's Northwest District (DERR/VAP), with notice dates
-  2026-03-28 and 2026-04-04 `[reference]`. The page now returns HTTP 410, no copy was kept, and the
-  newspaper of record for the notice is unidentified, so **the submission and its date (2026-03-23,
-  as the snippet gave it) are `[open]`** until the notice or the Ohio EPA file is read.
+  2026-03-28 and 2026-04-04 `[reference]`. The page now returns HTTP 410 and no copy was kept, so
+  **the submission and its date are `[open]`** until the VAP file is read.
 
 ## Instruments to pull (priority order)
 
 1. OPSB 26-0527-EL-BLN Staff Report (2026-07-17) and the Staff data-request responses — hand
    download from PUCO DIS (the LoN itself is read, from the applicant's site).
 2. Ohio EPA VAP file for 2509 Hayes Ave (the reported interim RAP; submission date `[open]`).
-3. Ohio EPA isolated wetland permits "NEO01 Site Storm Sewer" and "NEO01 Phase 2" (#1384), and
-   any Title V application for facility 0322022037. The air PTI is read (#1377).
+3. File the Ohio EPA water instruments read in §4 into `data/documents/oepa/sandusky/` (needs a
+   vault push; sha256 pins are in Sources), and read the rest of the 2GC07739 file and the VAP
+   file. Any Title V application for facility 0322022037. The air PTI is read (#1377).
 4. The executed Perkins Twp development agreement and TIF agreement (Res. 2023-184 / 2023-214).
-5. Erie County Recorder deed for the KBI parcel(s); Erie County water service agreement.
+5. Erie County Recorder deed for the KBI parcel(s); Erie County water service agreement or tap
+   record (the supply volume is the open water question).
 6. Ohio SOS filings for Aligned Data Centers (NEO) Propco, LLC — hand pull from
    businesssearch.ohiosos.gov, shelved under `sos/sandusky/` (#1953).
 
@@ -243,6 +353,33 @@ from the permit unless tagged:
   <https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3351564> `[verified]`
   (sha256 `2474a26544b8ad6d99fd6b70799307850037047f974d8bd88ad8de7dbdeecd02`, read 2026-12-20);
   the draft (docid 3298300) and the completeness letter (docid 3252475) are filed beside it
+- Ohio EPA eDocument portal, Aligned water instruments (read 2026-12-20, **not filed**; URL form
+  `https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=<n>`) `[verified]`:
+  - docid 3875578, DSWPTI-251011 approval and permit, sha256
+    `ca0a703ef55351d1a38b630681eed1e3aa33870e863b36e2f010fd76804f46b7`
+  - docid 3875587, DSWPTI-251011 application (scanned), sha256
+    `8ed8a1778257b355cc0df49eb337347b51c01e040f45d98c01f42bab1901afca`
+  - docid 4292822, DSWPTI-250335 issuance forward and plan set, sha256
+    `c3720be2b33cfc7dfcc9dbd32cba82c108c254c4d4f13ded006f52c57ee7d95f`
+  - docid 3881293, termination of 2IC00011\*ND, sha256
+    `2a336d8e9e7f2ee3e31cba4cbc46545909672e94e06ea4a08ff0ceafcba6762a`
+  - docid 2831261, OHC000006 NOI for 2GC07739, sha256
+    `1c035ab40246459798fd375c2661013e63b79e324f29b853ef111e5426e05c97`
+  - docid 4058132, OHR000007 NOI for 2GR02489, sha256
+    `d03200c096594cf1d38570ab53e92980942abb524bcd0ad0b36d6d35ec458fb0`
+  - docid 4060600, OHR000007 approval for 2GR02489, sha256
+    `1d134b873eeebe60da24c5aff9375546db3136b6628b9448e6e8295576bfa666`
+  - docid 4124848, isolated wetland permit 252279W, sha256
+    `541cd6e5a20d9371e1a727730e338dab0b2b74f5837139d36f0982d7c89c38a6`
+  - docid 4277524, isolated wetland permit 262664W, sha256
+    `9669975951387db47694fcb6dbec748fe67027ec6dc5f4d435c26953a0b5dcd7`
+- Ohio EPA public notices, isolated wetland permits 252279W and 262664W:
+  <https://notices.epa.ohio.gov/notices-view/219453>, <https://notices.epa.ohio.gov/notices-view/221729>,
+  <https://notices.epa.ohio.gov/notices-view/223485>, <https://notices.epa.ohio.gov/notices-view/224977>
+  `[verified]` (read 2026-12-20)
+- Ohio EPA public notices, OHD000001 hearing and draft:
+  <https://notices.epa.ohio.gov/notices-view/215462>, <https://notices.epa.ohio.gov/notices-view/215991>
+  `[verified]` (read 2026-12-20; no final-issuance notice found)
 - Ohio EPA public notices, P0137086 draft and final:
   <https://notices.epa.ohio.gov/notices-view/207900>, <https://notices.epa.ohio.gov/notices-view/208830>
   `[verified]` (read 2026-12-20)
