@@ -1,7 +1,7 @@
 # Wapakoneta / Auglaize Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Wapakoneta watershed point (upper Auglaize River → **Maumee** at
-Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18; the developer's own site, projectapollo.co, and its three webinars added 2026-12-19** (#2184). Tags are BOSC evidentiary discipline:
+Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18; the developer's own site, projectapollo.co, and its three webinars added 2026-12-19; Duos's November 8-K exhibits and the December press added 2026-12-20** (#2184). Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. This records the public record as of the date above
@@ -1249,11 +1249,100 @@ agreement" (W3 00:19:34).
 - **The operator** is "Duos" in every spoken account and in none of the written ones.
 - **CTS is a WAEDC investor by its own account.**
 - **To pull:**
-  - Duos's next 10-K or 8-K, for the capital commitment;
+  - Duos's next 10-K or 8-K, for the capital commitment (the November 8-Ks are read in §Update
+    2026-12-20);
   - the City's 2024 financial report, for the kWh-tax and revenue baselines;
   - the county sales-tax passage (W3 00:24:02), from the audio;
   - the AEP feasibility study;
   - the electric service agreement, when it exists.
+
+## Update 2026-12-20 — Duos's November SEC filings and the December press
+
+Sources: two Duos exhibits fetched from EDGAR and shelved under `data/documents/wapakoneta/sec/`
+(sha256 and EDGAR URLs in that shelf's `filename-map.yaml`), and three press reports linked at the
+end of this section. What Duos's officers said in a filing is `[verified]` as to the filing. What
+the press reports, and what anyone says about the project, is `[reference]`. **Still no
+instrument:** no development agreement, benefit plan or annexation petition has been published, so
+`facilities=()` stands.
+
+### What Duos told the SEC in November
+
+EDGAR's full-text search finds no Duos filing that names Wapakoneta, Auglaize, Short Road, "Project
+Apollo" or Colotech. Duos filed three 8-Ks after its Q3 10-Q (2026-11-17, -18 and -24); two bear on
+this site.
+
+- **The earnings call (8-K 0001079973-26-001549, filed 2026-11-17, `0001079973-26-001549/ex99x2.htm`).**
+  Recker says Duos sells "the community first before we actually engage in the land", and then
+  "There is one site where we have a final buy-in; I believe that's mid-December in Ohio. And that's
+  one of our larger sites." `[verified]` as to the filing.
+  - `[inference]` **That is most likely Wapakoneta.** It is in Ohio, Duos was due before Council in
+    December, and the webinars name Duos as the capital partner. The call names no town, so another
+    Ohio site is not excluded `[open]`.
+  - **No mid-December decision happened.** The December meeting took no motion (§Update 2026-12-18),
+    and the Council president told the Lima News that an agreement needs three public readings. Asked
+    whether Council would request one by its next meeting, he said probably not. Recker's timetable ran
+    ahead of Council's.
+- **The investor deck (8-K 0001400253-26-000032, filed 2026-11-18, `0001400253-26-000032/ex99x1.htm`).**
+  - "Duos develops and operates modular AI colocation sites of 1 to 20 megawatts", and "We own the
+    building. Our customers bring the compute."
+  - A "1 – 20 MW TARGET SITE SIZE" in "Tier 3 and Tier 4 markets", and "100+ MW IDENTIFIED
+    OPPORTUNITIES … No commitments assumed."
+  - "Duos per MW Build $6.5M", against "$10 - 12M" for others.
+  - `[inference]` Project Apollo as described (two 25 MW buildings, 50 MW) is above that target
+    size, which fits Recker's "one of our larger sites".
+- **What this does to the operator question.** Duos's own filed model is owner and operator. That
+  agrees with the webinars and with Patel's statement to Council, and not with the written Q&A's
+  "CTS or … an end-user tenant". The weight now falls on Duos `[inference]`. No filing names the
+  Ohio site, so the operator of *this* facility stays `[reference]` until an instrument names it.
+- **The capital figures do not reconcile `[open]`.** At $6.5 million per MW, 50 MW is about $325
+  million `[inference]`. The press reports "$600 million" (Lima News, 2026-12-08 and 12-09), and the
+  webinar says "over $1 billion". The deck's figure is for the building, power and cooling; its
+  customers bring the computers. So the larger totals may include the tenant's equipment or later
+  phases `[inference]`. The record does not say which.
+
+### The December press
+
+- **Lima News, 2026-12-08 (Deesarine Ballayan).** Council met "Monday night". Recker "was listed as
+  a guest petitioner … but did not appear", and Patel spoke for him.
+  - The text names "Chris Talowsky" as "lawyer for both companies"; the same article's photo caption
+    and the minutes name Mike Burton. Talowsky appears nowhere else in the record `[open]`.
+  - Council President Doll: an agreement would be reviewed "three times publicly before taking steps
+    toward annexation". He also says the companies "may choose to pass on building in Wapakoneta if
+    a decision is not made by November". The article gives no year `[open]`.
+  - An opposing residents' group reports an online petition with 904 signatures, by its own count.
+- **Lima News, 2026-12-09 (Peter Bonasso).** The open house was "Tuesday at Wapakoneta High School".
+  Patel is "Duos Tech's chief operating officer". He calls no tax abatement and no non-disclosure
+  agreements two of Council's "conditions", and says of them, "I'm quite confident we meet it."
+- **WLIO, 2026-12-08 (Todd Cummins).** "two 25-megawatt data center buildings on 30 acres in the
+  industrial park on Short Road". Radford is "chief technology officer of Duos Technologies Group",
+  where Webinar 2 introduces him as senior vice president. He says Duos will put "as much as $1.65
+  million every year into funds for the city directly". That is the payments figure again, and it
+  does not say whether the payments sit inside the $50 million.
+- **The December meeting's date now leans to 2026-12-07.** The Lima News reported Council on "Monday
+  night" (12-07) in a story dated 12-08, and placed the open house on Tuesday (12-08). That agrees
+  with the agenda and the City's file name, and outweighs the inference in §Update 2026-12-19, which
+  rested on the minutes' own header. A minutes header that borrowed the open house's date and venue
+  would explain the conflict `[inference]`. The City's confirmation is still the instrument `[open]`.
+
+### What this changes in the open list
+
+- **The $50 million.** Still `[open]`. No benefit plan or development agreement has been published.
+  CTS's counsel calls a written agreement "the next step", and Council has not asked for one.
+- **The operator.** Leans to Duos on Duos's own filed model. It stays `[reference]` for this site.
+- **The county sales-tax passage** (W3 00:24:02). Still needs the audio.
+- **To pull:**
+  - the development agreement, when Council requests it, and its three readings;
+  - the City's confirmation of the December meeting date;
+  - Duos's FY2026 10-K, which should name its larger committed sites;
+  - who "Chris Talowsky" is, if anyone.
+
+### Sources
+
+- <https://www.sec.gov/Archives/edgar/data/1396536/000107997326001549/ex99x2.htm>
+- <https://www.sec.gov/Archives/edgar/data/1396536/000140025326000032/ex99x1.htm>
+- <https://www.limaohio.com/news/2026/12/08/wapak-residents-split-on-data-center/>
+- <https://www.limaohio.com/top-stories/2026/12/09/wapak-data-center-developers-field-resident-concerns/>
+- <https://www.hometownstations.com/2026/12/08/data-center-developers-discuss-project-apollo-with-wapakoneta-residents/>
 
 ## Appendix — the City's statement, as pasted (2026-10-12)
 
