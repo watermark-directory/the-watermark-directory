@@ -93,7 +93,7 @@ instead of shadows, mono for every number.
   action. Used *sparingly* — when forest appears, it means something. `#3d8f63` is the brighter
   wordmark period; `#7fb89a` is forest legible on the ink bar.
 - **The evidence palette is fixed and never recolored:** verified (forest), inference (amber
-  `#9a6a14`), open (muted), scope-gap/redaction (oxblood `#7a2230`), key figure (highlight
+  `#855a0e`), open (muted), scope-gap/redaction (oxblood `#7a2230`), key figure (highlight
   `#f3e7c4`). These are *semantics*, not decoration.
 
 ### Type

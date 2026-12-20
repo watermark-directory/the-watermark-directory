@@ -104,7 +104,7 @@ const bulletRows = [
     label: `${r.label} — mixed at ${CHRONIC_FLOW_LABEL}`,
     value: r.mixedC,
     // A modelled row's rise is amber ([inference]); a permittee's reported load is its own record.
-    fill: r.modelled ? "#9a6a14" : undefined,
+    fill: r.modelled ? "#855a0e" : undefined,
     evidence: (r.modelled ? "inference" : "verified") as "verified" | "inference",
     evidenceNote: r.modelled ? "modeled from the disclosed IT load" : "ECHO DMR reported record",
   })),
@@ -540,7 +540,7 @@ const pctOf = (f: number | null | undefined): string =>
     align-items: baseline;
     flex-wrap: wrap;
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 6px;
@@ -572,7 +572,7 @@ const pctOf = (f: number | null | undefined): string =>
     overflow-x: auto;
   }
   .thermal-table {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
   }
   .thermal-table td:nth-child(n + 3) {
     font-family: var(--font-mono);
@@ -586,7 +586,7 @@ const pctOf = (f: number | null | undefined): string =>
   .cell-sub {
     display: block;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
   }
   /* Over the criterion is a breach of a constraint — the one place oxblood belongs. The evidence
@@ -601,7 +601,7 @@ const pctOf = (f: number | null | undefined): string =>
   }
   .monitor-only {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -619,7 +619,7 @@ const pctOf = (f: number | null | undefined): string =>
   .verdict-tag {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     font-weight: 700;
@@ -628,7 +628,7 @@ const pctOf = (f: number | null | undefined): string =>
   }
   .screen-verdict p {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: var(--fs-sm-rel);
   }
 
   .caveats {
@@ -636,7 +636,7 @@ const pctOf = (f: number | null | undefined): string =>
     padding-left: 1.1rem;
   }
   .caveats li {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     line-height: 1.5;
     margin-top: 4px;

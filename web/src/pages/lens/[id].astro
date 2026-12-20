@@ -231,7 +231,7 @@ const withheld = lens.facets.length - facets.length;
     margin: 0 auto;
   }
   .ln-eyebrow {
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bosc-forest);
@@ -250,7 +250,7 @@ const withheld = lens.facets.length - facets.length;
     padding-bottom: 0.15rem;
   }
   .ln-q {
-    font-size: 1.15rem;
+    font-size: var(--fs-lg-rel);
     font-weight: 700;
     line-height: 1.4;
     margin: 0.45rem 0 0;
@@ -274,14 +274,14 @@ const withheld = lens.facets.length - facets.length;
     min-width: 260px;
   }
   .ln-blurb {
-    font-size: 0.86rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.6;
     color: var(--bosc-ink);
     margin: 0;
     max-width: 38rem;
   }
   .ln-note {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.5;
     color: var(--bosc-faint);
     margin: 0.7rem 0 0;
@@ -289,7 +289,7 @@ const withheld = lens.facets.length - facets.length;
   }
   .ln-axis-title,
   .ln-feeds-l {
-    font-size: 0.64rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -305,7 +305,7 @@ const withheld = lens.facets.length - facets.length;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 600;
     color: var(--bosc-ink);
     background: var(--bosc-surface);
@@ -313,7 +313,7 @@ const withheld = lens.facets.length - facets.length;
     padding: 3px 9px;
   }
   .ln-achip-n {
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
     font-family: var(--bosc-mono);
   }
@@ -326,7 +326,7 @@ const withheld = lens.facets.length - facets.length;
   }
   .ln-feed {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-muted);
     background: var(--bosc-surface);
     border: 1px solid var(--bosc-rule);
@@ -342,7 +342,7 @@ const withheld = lens.facets.length - facets.length;
     margin: 0.25rem 0 0;
   }
   .ln-sub {
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin: 0.5rem 0 0;
@@ -361,12 +361,12 @@ const withheld = lens.facets.length - facets.length;
     padding-left: 0.7rem;
   }
   .ln-facets a {
-    font-size: 0.86rem;
+    font-size: var(--fs-sm-rel);
     font-weight: 700;
   }
   .ln-facet-b {
     display: block;
-    font-size: 0.76rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.45;
     color: var(--bosc-faint);
     margin-top: 0.1rem;
@@ -380,14 +380,14 @@ const withheld = lens.facets.length - facets.length;
     flex-wrap: wrap;
   }
   .ln-score-eyebrow {
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 700;
     color: var(--bosc-forest);
   }
   .ln-score-note {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
     max-width: 26rem;
     text-align: right;
@@ -433,7 +433,7 @@ const withheld = lens.facets.length - facets.length;
     color: var(--bosc-muted);
   }
   .ln-group-label {
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -441,7 +441,7 @@ const withheld = lens.facets.length - facets.length;
   }
   .ln-group-count {
     margin-left: auto;
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
     font-family: var(--bosc-mono);
   }
@@ -482,14 +482,14 @@ const withheld = lens.facets.length - facets.length;
     font-family: var(--bosc-mono);
   }
   .ln-place {
-    font-size: 0.86rem;
+    font-size: var(--fs-sm-rel);
     font-weight: 700;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .ln-cell-text {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.35;
     color: var(--bosc-muted);
     text-align: right;
@@ -503,7 +503,7 @@ const withheld = lens.facets.length - facets.length;
   }
   .ln-cell-num {
     text-align: right;
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     font-weight: 600;
     font-family: var(--bosc-mono);
     color: var(--bosc-ink);
@@ -515,7 +515,7 @@ const withheld = lens.facets.length - facets.length;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     padding: 3px 9px;
   }
@@ -528,7 +528,7 @@ const withheld = lens.facets.length - facets.length;
     border-bottom: 1px solid var(--line-faint);
   }
   .ln-chip-note {
-    font-size: 0.76rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.5;
     color: var(--bosc-faint);
     margin: 0 0 0.55rem;
@@ -543,7 +543,7 @@ const withheld = lens.facets.length - facets.length;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.74rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     background: var(--bosc-surface);
     border: 1px solid var(--bosc-rule);
@@ -563,12 +563,12 @@ const withheld = lens.facets.length - facets.length;
   .ln-foot {
     padding: 0.7rem 1.1rem;
     background: var(--bosc-surface);
-    font-size: 0.75rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
     line-height: 1.45;
   }
   .ln-metrics {
-    font-size: 0.74rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
     margin: 0.55rem 0 0;
     font-family: var(--bosc-mono);
@@ -583,7 +583,7 @@ const withheld = lens.facets.length - facets.length;
     gap: 0.5rem;
   }
   .ln-more-l {
-    font-size: 0.64rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -594,7 +594,7 @@ const withheld = lens.facets.length - facets.length;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     font-weight: 700;
     color: inherit;
     text-decoration: none;
@@ -611,7 +611,7 @@ const withheld = lens.facets.length - facets.length;
   }
   .ln-more-n {
     font-family: var(--bosc-mono);
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
   }
 

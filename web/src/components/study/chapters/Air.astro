@@ -112,22 +112,22 @@ const stackClause = stackAssumed
 
 <style>
   .air-lead {
-    font-size: 1.02rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     max-width: 660px;
     margin: 0 0 1.2rem;
   }
   .air-lead code {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
   }
   .air-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
   }
   .air-table th {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -143,10 +143,10 @@ const stackClause = stackAssumed
   /* The screen verdict is a status, not evidence: amber, never the evidence palette. */
   .air-flag {
     font-family: var(--bosc-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
   }
   .air-flag--over {
-    color: #9a6a14;
+    color: #855a0e;
     font-weight: 700;
   }
   .air-caveats {
@@ -154,13 +154,13 @@ const stackClause = stackAssumed
     padding-left: 1.1rem;
   }
   .air-caveats li {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin-bottom: 0.4rem;
   }
   .air-annexline {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
     margin-top: 1rem;
   }

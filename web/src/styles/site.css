@@ -382,13 +382,13 @@ a { color: var(--bosc-link); }
   height: 18px;
   background: var(--bosc-forest);
   color: var(--bosc-bg);
-  font-size: 10px;
+  font-size: var(--fs-nano);
   font-weight: 700;
   letter-spacing: 0;
 }
 
 .account-chip-role {
-  font-size: 10px;
+  font-size: var(--fs-nano);
   font-family: var(--font-mono);
   color: rgba(255, 255, 255, 0.6);
   text-transform: uppercase;
@@ -399,7 +399,7 @@ a { color: var(--bosc-link); }
   background: none;
   border: none;
   color: rgba(255, 255, 255, 0.5);
-  font-size: 10px;
+  font-size: var(--fs-nano);
   font-family: var(--font-mono);
   cursor: pointer;
   padding: 0 2px;
@@ -621,7 +621,7 @@ a { color: var(--bosc-link); }
 .switcher-fl-campus { display: inline-flex; align-items: center; gap: 4px; }
 .switcher-fl-inv { color: var(--bosc-faint); }
 .switcher-fl-confirmed { color: var(--bosc-muted); }
-.switcher-fl-construction { color: #9a6a14; }
+.switcher-fl-construction { color: #855a0e; }
 .switcher-fl-operational { color: var(--bosc-ink); }
 
 /* ---- Search (client-side, scripts/search.ts) ---- */
@@ -997,9 +997,34 @@ a { color: var(--bosc-link); }
    letter, so 66ch sets about 80 characters. Global classes join this list; a page-scoped block
    sets `max-width: var(--measure)` in its own style block (a scoped rule outranks this one). */
 :root { --measure: 66ch; }
-/* The --fs-* tokens are px. Where a block was sized in rem, these keep the token as the floor and
-   still grow with the reader's browser font size (13px = 0.8125rem, 10px = 0.625rem at 16px). */
-:root { --fs-meta-rel: max(var(--fs-meta), 0.8125rem); --fs-nano-rel: max(var(--fs-nano), 0.625rem); }
+/* The --fs-* tokens are px. A block that was sized in rem uses the -rel form: the token is the floor
+   and the text still grows with the reader's browser font size. */
+:root {
+  --fs-nano-rel: max(var(--fs-nano), 0.625rem);
+  --fs-micro-rel: max(var(--fs-micro), 0.6875rem);
+  --fs-caption-rel: max(var(--fs-caption), 0.75rem);
+  --fs-meta-rel: max(var(--fs-meta), 0.8125rem);
+  --fs-sm-rel: max(var(--fs-sm), 0.875rem);
+  --fs-body-rel: max(var(--fs-body), 1rem);
+  --fs-lg-rel: max(var(--fs-lg), 1.125rem);
+  --fs-h3-rel: max(var(--fs-h3), 1.25rem);
+  --fs-h2-rel: max(var(--fs-h2), 1.5rem);
+  --fs-title-rel: max(var(--fs-title), 2.25rem);
+  --fs-display-rel: max(var(--fs-display), 2.5rem);
+  --fs-hero-rel: max(var(--fs-hero), 3.25rem);
+}
+/* Tap floor (WCAG 2.5.8): a standalone control is at least 24px on its short side. Padding makes up
+   the difference from the element's own line height, so the text does not move and an inline link
+   grows its hit area without reflowing. `html:root` outranks a page-scoped padding. Links inside a
+   sentence are exempt; a new short control joins this list. */
+:root { --tap-min: 24px; }
+html:root :is(.footer-col a, .trail-link, .platform-link, .nmap-chip, .nmap-reset, .switcher-filter input,
+  .dir-frame-link, .dirh-sec-link, .dirh-locator-head a, .home-story-toc, .leads-back, .nav-mega-spine-head) {
+  padding-block: max(0px, calc((var(--tap-min) - 1lh) / 2));
+}
+/* An inline box ignores line height, so these two need a block box for the padding to count. */
+html:root :is(.trail-link, .nav-mega-spine-head) { display: inline-block; }
+.brand { min-width: var(--tap-min); min-height: var(--tap-min); justify-content: center; }
 .prose > :is(p, ul, ol, dl, blockquote),
 .content > :is(p, ul, ol),
 .section-lead,
@@ -1035,6 +1060,8 @@ a { color: var(--bosc-link); }
   vertical-align: top;
 }
 .prose th { background: var(--bosc-surface); }
+/* A long path in inline code breaks instead of pushing the page sideways. */
+.prose :not(pre) > code { overflow-wrap: anywhere; }
 /* A wide table scrolls inside itself on a phone instead of pushing the page sideways. */
 @media (max-width: 720px) { .prose table { display: block; overflow-x: auto; } }
 .prose img { max-width: 100%; height: auto; }
@@ -1706,14 +1733,14 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
 .footer-col { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 100px; }
 .footer-col-heading {
   font-family: var(--bosc-mono);
-  font-size: 10px;
+  font-size: var(--fs-nano);
   font-weight: 600;
   letter-spacing: 1.3px;
   text-transform: uppercase;
   color: var(--bosc-faint);
   margin-bottom: var(--sp-1);
 }
-.footer-col a { font-size: 13.5px; color: var(--bosc-muted); text-decoration: none; line-height: 1.35; transition: color 0.12s; }
+.footer-col a { font-size: var(--fs-sm); color: var(--bosc-muted); text-decoration: none; line-height: 1.35; transition: color 0.12s; }
 .footer-col a:hover, .footer-col a:focus-visible { color: var(--bosc-link); }
 
 /* ============================================================================
@@ -1746,7 +1773,8 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
   }
 }
 @media (max-width: 800px) {
-  .nav-burger { display: inline-block; }
+  /* 44px hit area around the 22px glyph; the negative margin keeps the bar's layout. */
+  .nav-burger { display: inline-block; padding: 11px; margin: -11px; }
   /* sr-only but focusable — keyboard/AT users reach it and toggle with Space. */
   .nav-toggle {
     display: block;
@@ -2204,7 +2232,7 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
   --td-check-line: #bcd2c4;
   --td-check-bg: #e4ece4;
   --td-amber-rule: #dcc98a;
-  --td-amber-text: #9a6a14;
+  --td-amber-text: #855a0e;
 }
 
 .teardown {

@@ -133,7 +133,7 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
             {
               label: `Consumptive draw · ${worst.scenario.name}`,
               value: drawV.value as number,
-              fill: "#9a6a14",
+              fill: "#855a0e",
               evidence: grounded(drawV) ? "verified" : "inference",
               evidenceNote: drawV.citation ?? drawV.source ?? undefined,
             },
@@ -351,21 +351,21 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
 
 <style>
   .hydro-caveats { margin: 6px 0 0; padding-left: 1.1rem; }
-  .hydro-caveats li { font-size: 0.85rem; color: var(--bosc-muted); line-height: 1.5; margin-top: 4px; }
+  .hydro-caveats li { font-size: var(--fs-sm-rel); color: var(--bosc-muted); line-height: 1.5; margin-top: 4px; }
   .bracket-panel { border: 1px solid var(--bosc-rule); background: #efece2; padding: 16px 18px; margin: 14px 0; }
   .bracket-title { font-weight: 700; color: var(--bosc-ink); margin: 0 0 4px; }
 
   /* The load → cooling → water derivation chain (#1632): the head is the IT load that was
      carried in the basis but never rendered. Documentary: square corners, a thin rule, no shadow. */
   .derivation-chain { border: 1px solid var(--bosc-rule); background: #efece2; padding: 12px 14px; margin: 12px 0; }
-  .dc-caption { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bosc-muted); margin-bottom: 8px; }
+  .dc-caption { display: block; font-size: var(--fs-caption-rel); text-transform: uppercase; letter-spacing: 0.08em; color: var(--bosc-muted); margin-bottom: 8px; }
   .dc-flow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
   .dc-step { display: inline-flex; align-items: baseline; gap: 6px; }
   .dc-step strong { color: var(--bosc-ink); font-size: 1.05rem; }
-  .dc-range, .dc-note { color: var(--bosc-muted); font-size: 0.82rem; }
-  .dc-note code { font-size: 0.76rem; }
+  .dc-range, .dc-note { color: var(--bosc-muted); font-size: var(--fs-meta-rel); }
+  .dc-note code { font-size: var(--fs-caption-rel); }
   .dc-arrow { color: var(--bosc-muted); font-weight: 700; }
-  .dc-basis { font-size: 0.8rem; color: var(--bosc-muted); line-height: 1.5; margin: 8px 0 0; }
+  .dc-basis { font-size: var(--fs-meta-rel); color: var(--bosc-muted); line-height: 1.5; margin: 8px 0 0; }
 
   .cross-link { border-top: 1px solid var(--bosc-rule); padding-top: 12px; margin-top: 18px; }
 </style>

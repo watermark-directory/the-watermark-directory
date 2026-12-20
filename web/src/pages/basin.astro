@@ -514,7 +514,7 @@ const EV_INK: Record<string, string> = {
   }
   .basin-kicker {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--fs-nano);
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -534,7 +534,7 @@ const EV_INK: Record<string, string> = {
   }
   .basin-eyebrow {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--fs-micro);
     font-weight: 700;
     letter-spacing: 1.6px;
     text-transform: uppercase;
@@ -548,14 +548,14 @@ const EV_INK: Record<string, string> = {
     flex-wrap: wrap;
   }
   .basin-title-row h1 {
-    font-size: 40px;
+    font-size: var(--fs-display);
     font-weight: 800;
     letter-spacing: -1px;
     line-height: 1.02;
   }
   .basin-huc {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--fs-micro);
     font-weight: 700;
     letter-spacing: 0.6px;
     color: var(--forest);
@@ -565,7 +565,7 @@ const EV_INK: Record<string, string> = {
   }
   .basin-dek {
     max-width: 640px;
-    font-size: 15.5px;
+    font-size: var(--fs-body);
     line-height: 1.55;
     color: var(--ink-prose);
     margin: 14px 0 0;
@@ -601,7 +601,7 @@ const EV_INK: Record<string, string> = {
   }
   .basin-tile-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--fs-nano);
     letter-spacing: 1.2px;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -633,11 +633,11 @@ const EV_INK: Record<string, string> = {
   }
   .basin-tile-value .u {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-caption);
     color: var(--ink-faint);
   }
   .basin-tile-sub {
-    font-size: 11.5px;
+    font-size: var(--fs-caption);
     color: var(--ink-muted);
     margin-top: 6px;
     line-height: 1.35;
@@ -671,13 +671,13 @@ const EV_INK: Record<string, string> = {
   }
   .basin-sec-dek {
     max-width: var(--measure);
-    font-size: 13.5px;
+    font-size: var(--fs-sm);
     line-height: 1.5;
     color: var(--ink-muted);
     margin: -8px 0 16px;
   }
   .basin-stub {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     color: var(--ink-faint);
     margin: 0;
   }
@@ -711,22 +711,22 @@ const EV_INK: Record<string, string> = {
   }
   .basin-map-mono {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--fs-micro);
     fill: var(--ink-faint);
   }
   .basin-map-mono.is-forest {
-    font-size: 10px;
+    font-size: var(--fs-nano);
     fill: var(--forest);
   }
   .basin-map-label {
     font-family: var(--font-sans, Archivo, sans-serif);
-    font-size: 12px;
+    font-size: var(--fs-caption);
     font-weight: 700;
     fill: var(--ink-muted);
   }
   .basin-map-code {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--fs-nano);
     font-weight: 700;
     fill: var(--ink);
   }
@@ -757,7 +757,7 @@ const EV_INK: Record<string, string> = {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: 12.5px;
+    font-size: var(--fs-meta);
     color: var(--ink-prose);
   }
   .basin-legend-sq {
@@ -793,14 +793,14 @@ const EV_INK: Record<string, string> = {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    font-size: 12.5px;
+    font-size: var(--fs-meta);
     color: var(--ink-muted);
     line-height: 1.4;
   }
   .basin-map-src {
     padding: 12px 16px;
     border-top: 1px solid var(--line-hair);
-    font-size: 11px;
+    font-size: var(--fs-micro);
     color: var(--ink-faint);
     line-height: 1.4;
   }
@@ -826,7 +826,7 @@ const EV_INK: Record<string, string> = {
     padding: 18px 20px;
   }
   .basin-panel-t {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     font-weight: 700;
     margin-bottom: 2px;
   }
@@ -860,7 +860,7 @@ const EV_INK: Record<string, string> = {
     gap: 14px;
     flex-wrap: wrap;
     margin-top: 10px;
-    font-size: 12.5px;
+    font-size: var(--fs-meta);
   }
   .basin-agg-note {
     margin: 14px 0 0;
@@ -883,14 +883,14 @@ const EV_INK: Record<string, string> = {
     gap: 2px;
   }
   .basin-hydro-stat b {
-    font-size: 20px;
+    font-size: var(--fs-h3);
     font-weight: 600;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
   .basin-hydro-stat span {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--fs-nano);
     letter-spacing: 0.5px;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -901,7 +901,7 @@ const EV_INK: Record<string, string> = {
   }
   .basin-hydro-table .ta-r {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-caption);
     color: var(--ink-muted);
   }
 
@@ -922,7 +922,7 @@ const EV_INK: Record<string, string> = {
   }
   .basin-th {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--fs-nano);
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -942,15 +942,15 @@ const EV_INK: Record<string, string> = {
   }
   .basin-row-code {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-caption);
     font-weight: 700;
   }
   .basin-row-place {
-    font-size: 14px;
+    font-size: var(--fs-sm);
     font-weight: 700;
   }
   .basin-row-sub {
-    font-size: 12.5px;
+    font-size: var(--fs-meta);
     color: var(--ink-muted);
   }
   .basin-row-phase {
@@ -958,7 +958,7 @@ const EV_INK: Record<string, string> = {
     align-items: center;
     gap: 7px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--fs-micro);
     letter-spacing: 0.5px;
     text-transform: uppercase;
   }
@@ -1025,7 +1025,7 @@ const EV_INK: Record<string, string> = {
   }
   .basin-outfall-t {
     display: block;
-    font-size: 14.5px;
+    font-size: var(--fs-sm);
     font-weight: 700;
   }
   .basin-outfall-m {
@@ -1037,7 +1037,7 @@ const EV_INK: Record<string, string> = {
   .basin-outfall-flow {
     flex: 0 0 auto;
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: var(--fs-meta);
     font-weight: 700;
   }
   .basin-outfall-ch {
@@ -1046,7 +1046,7 @@ const EV_INK: Record<string, string> = {
   .basin-flag {
     flex: 0 0 auto;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--fs-nano);
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -1083,7 +1083,7 @@ const EV_INK: Record<string, string> = {
     background: var(--bone-sunk);
   }
   .basin-foot-gaps {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     line-height: 1.5;
     max-width: 680px;
   }
@@ -1097,7 +1097,7 @@ const EV_INK: Record<string, string> = {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
     font-weight: 600;
     padding: 8px 14px;
     text-decoration: none;

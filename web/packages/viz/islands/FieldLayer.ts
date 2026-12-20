@@ -61,7 +61,7 @@ export const DEFAULT_FIELD_COLORS: FieldColors = {
   rampLow: [245, 242, 234], // --bone-surface
   rampMid: [31, 111, 74], // --forest
   rampHigh: [22, 32, 26], // --ink
-  tintInference: [154, 106, 20], // --ev-inference-fg
+  tintInference: [133, 90, 14], // --ev-inference-fg
   tintGap: [122, 34, 48], // --ev-gap-fg
   isopleth: [22, 32, 26], // --ink
 };

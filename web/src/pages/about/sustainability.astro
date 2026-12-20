@@ -645,7 +645,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 600;
     color: var(--bosc-forest);
     text-decoration: none;
@@ -654,7 +654,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   .sust-back:hover { text-decoration: underline; }
 
   .sust-eyebrow {
-    font-size: 0.75rem;
+    font-size: var(--fs-caption-rel);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bosc-forest);
@@ -684,7 +684,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   .sust-section { margin-top: 56px; }
 
   .sust-eyebrow-sm {
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bosc-forest);
@@ -749,7 +749,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   }
 
   .sust-gop-body {
-    font-size: 0.84rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin: 0;
@@ -774,7 +774,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   }
 
   .sust-ai-tag {
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -789,7 +789,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   }
 
   .sust-ai-body {
-    font-size: 0.84rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin: 0;
@@ -797,7 +797,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   }
 
   .sust-ai-model {
-    font-size: 0.75rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
     font-family: var(--bosc-mono);
   }
@@ -812,7 +812,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   }
 
   .sust-ai-banner-text {
-    font-size: 0.875rem;
+    font-size: var(--fs-sm-rel);
     color: var(--data-axis);
     line-height: 1.5;
     flex: 1 1 320px;
@@ -831,13 +831,13 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   }
 
   .sust-report-period {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     font-family: var(--bosc-mono);
     color: var(--bosc-muted);
   }
 
   .sust-report-note {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
   }
 
@@ -865,7 +865,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   }
 
   .sust-illustrative-text {
-    font-size: 0.84rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     flex: 1 1 320px;
@@ -894,12 +894,12 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   .sust-carbon-row:last-child { border-bottom: none; }
 
   .sust-carbon-label {
-    font-size: 0.84rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
   }
 
   .sust-carbon-value {
-    font-size: 0.875rem;
+    font-size: var(--fs-sm-rel);
     font-weight: 700;
     font-family: var(--bosc-mono);
     color: var(--bosc-ink);
@@ -936,7 +936,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   .sust-panel-icon { display: flex; }
 
   .sust-panel-label {
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -950,7 +950,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   }
 
   .sust-panel-note {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
     margin-top: 10px;
     line-height: 1.5;
@@ -967,7 +967,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   /* ── Proportion strips (data categories, not evidence) ───────────────── */
 
   .sust-stack-label {
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -998,7 +998,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     font-family: var(--bosc-mono);
   }
@@ -1032,14 +1032,14 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   .sust-method-item {}
 
   .sust-method-title {
-    font-size: 0.84rem;
+    font-size: var(--fs-meta-rel);
     font-weight: 700;
     color: var(--bosc-ink);
     margin-bottom: 5px;
   }
 
   .sust-method-body {
-    font-size: 0.8125rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin: 0;
@@ -1049,7 +1049,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
     margin-top: 16px;
     padding-top: 14px;
     border-top: 1px solid var(--bosc-rule);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     font-family: var(--bosc-mono);
     color: var(--bosc-faint);
     line-height: 1.7;
@@ -1071,7 +1071,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   .sust-cta-body { flex: 1 1 320px; }
 
   .sust-cta-eyebrow {
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.11em;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -1079,7 +1079,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   }
 
   .sust-cta-heading {
-    font-size: 1.25rem;
+    font-size: var(--fs-h3-rel);
     font-weight: 800;
     color: var(--bosc-surface);
     margin-top: 4px;
@@ -1087,7 +1087,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
   }
 
   .sust-cta-sub {
-    font-size: 0.875rem;
+    font-size: var(--fs-sm-rel);
     color: var(--data-5);
     margin-top: 6px;
     line-height: 1.5;
@@ -1101,7 +1101,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
     background: var(--bosc-surface);
     color: var(--bosc-ink);
     font-weight: 800;
-    font-size: 0.875rem;
+    font-size: var(--fs-sm-rel);
     padding: 12px 20px;
     text-decoration: none;
     transition: transform 0.12s ease;
@@ -1115,7 +1115,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
     margin-top: 22px;
     padding-top: 16px;
     border-top: 1px solid var(--bosc-rule);
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     font-family: var(--bosc-mono);
     color: var(--bosc-faint);
     line-height: 1.7;

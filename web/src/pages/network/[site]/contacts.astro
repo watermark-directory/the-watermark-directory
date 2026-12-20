@@ -177,7 +177,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   .contacts-back {
     display: inline-block;
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.02em;
     color: var(--bosc-muted);
     text-decoration: none;
@@ -192,7 +192,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   }
   .contacts-kicker {
     font-family: var(--bosc-mono);
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     text-transform: uppercase;
     letter-spacing: 0.09em;
     color: var(--bosc-muted);
@@ -218,7 +218,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
     align-items: center;
     gap: 0.4rem;
     font-family: var(--bosc-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     letter-spacing: 0.02em;
     color: var(--bosc-forest);
     border: 1px solid var(--bosc-rule);
@@ -243,7 +243,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
     align-items: center;
     gap: 0.4rem;
     font-family: var(--bosc-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     padding: 0.28rem 0.55rem;
     cursor: pointer;
@@ -251,7 +251,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   }
   .contacts-filter:hover { color: var(--bosc-ink); }
   .contacts-filter-n {
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
   }
   .contacts-count {
@@ -262,7 +262,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   }
   .contacts-count-l {
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.02em;
     color: var(--bosc-muted);
     white-space: nowrap;
@@ -285,7 +285,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   }
   .contact-kind {
     font-family: var(--bosc-mono);
-    font-size: 0.64rem;
+    font-size: var(--fs-nano-rel);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--bosc-muted);
@@ -296,7 +296,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   .contact-kind.is-organizer { color: var(--bosc-forest); }
   .contact-place {
     font-family: var(--bosc-mono);
-    font-size: 0.64rem;
+    font-size: var(--fs-nano-rel);
     color: var(--bosc-faint);
   }
   .contact-name {
@@ -306,7 +306,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
     margin: 0 0 0.15rem;
   }
   .contact-role {
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     margin-bottom: 0.4rem;
   }
@@ -324,7 +324,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   }
   .contact-link {
     font-family: var(--bosc-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-forest);
     text-decoration: none;
   }
@@ -334,7 +334,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
     align-items: center;
     gap: 0.9rem;
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
   }
   .contact-source { display: inline-flex; align-items: center; gap: 0.3rem; }
@@ -343,12 +343,12 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   .contact-aside { flex: none; text-align: right; }
   .contact-id {
     font-family: var(--bosc-mono);
-    font-size: 0.64rem;
+    font-size: var(--fs-nano-rel);
     color: var(--bosc-faint);
   }
   .contacts-listfoot {
     margin-top: 1.4rem;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
   }
   .contacts-listfoot a { color: var(--bosc-forest); }
