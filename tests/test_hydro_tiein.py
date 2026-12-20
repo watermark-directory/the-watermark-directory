@@ -14,13 +14,13 @@ import pytest
 
 from watermark.config import Settings
 from watermark.hydrology.tiein import (
-    OPEN_ITEMS,
     ControlPoint,
     fit_similarity,
     load_overflow_inventory,
     load_tie_in,
     screen_tie_in,
 )
+from watermark.sites import SITES, SanitaryTieIn
 
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data"
@@ -29,7 +29,16 @@ FINDING = DATA / "extracted/lima/cole-st-drainage-tie-in.md"
 
 @pytest.fixture(scope="module")
 def screen():  # type: ignore[no-untyped-def]
-    return screen_tie_in(Settings(data_dir=DATA))
+    return screen_tie_in(Settings(site="lima", data_dir=DATA))
+
+
+def _lima_inputs() -> SanitaryTieIn:
+    inputs = SITES["lima"].sanitary_tie_in
+    assert inputs is not None
+    return inputs
+
+
+LIMA_INPUTS = _lima_inputs()
 
 
 def test_similarity_fit_recovers_a_known_transform() -> None:
@@ -66,20 +75,51 @@ def test_tie_in_location_and_distances(screen) -> None:  # type: ignore[no-untyp
     assert screen.structure == "47"
     assert screen.latitude == pytest.approx(40.78764, abs=0.0003)
     assert screen.longitude == pytest.approx(-84.12326, abs=0.0004)
-    assert screen.outfall_037.distance_mi == pytest.approx(3.10, abs=0.02)
+    assert screen.site == "lima"
+    assert screen.named_outfall.label.startswith("cso 037")
+    assert screen.named_outfall.distance_mi == pytest.approx(3.10, abs=0.02)
     assert screen.nearest_overflow_station == "333"
     assert screen.northernmost_overflow_station == "333"
     assert screen.nearest_overflow.distance_mi == pytest.approx(0.98, abs=0.02)
-    assert screen.north_of_all_overflows_ft > 10 * screen.tolerance_ft
+    # Radial distance and due-north separation are different quantities; never conflate them.
+    assert screen.north_of_all_overflows_ft.value == pytest.approx(4916, abs=5)
+    assert screen.north_of_all_overflows_ft.value < screen.nearest_overflow.distance_ft.value
     assert screen.beyond_tolerance_of_every_overflow
-    assert screen.american_bath_wwtp.distance_mi == pytest.approx(0.45, abs=0.02)
-    assert screen.lima_wwtp.distance_mi == pytest.approx(4.47, abs=0.02)
+    assert screen.receiving_potw.label == "AMERICAN-BATH WWTP"
+    assert screen.receiving_potw.distance_mi == pytest.approx(0.45, abs=0.02)
+    assert screen.municipal_potw.label == "LIMA WWTP"
+    assert screen.municipal_potw.distance_mi == pytest.approx(4.47, abs=0.02)
+
+
+def test_every_quantity_carries_provenance(screen) -> None:  # type: ignore[no-untyped-def]
+    pvs = [
+        screen.easting_ft,
+        screen.northing_ft,
+        screen.north_of_all_overflows_ft,
+        screen.nearest_overflow.distance_ft,
+        screen.named_outfall.distance_ft,
+        screen.receiving_potw.distance_ft,
+        screen.municipal_potw.distance_ft,
+    ]
+    for pv in pvs:
+        assert pv.source == "derived"
+        assert pv.citation and LIMA_INPUTS.tie_in_relpath in pv.citation
+        assert pv.asof
+        assert pv.low is not None and pv.high is not None  # the tie-in's tolerance, as a band
+    assert "edoc-1840393.pdf" in (screen.nearest_overflow.distance_ft.citation or "")
+    assert "4230061.pdf" in screen.fit_citation
+
+
+def test_a_site_without_a_drawn_tie_in_is_refused() -> None:
+    peer = next(slug for slug, p in SITES.items() if p.sanitary_tie_in is None)
+    with pytest.raises(ValueError, match="no sanitary_tie_in"):
+        screen_tie_in(Settings(site=peer, data_dir=DATA))
 
 
 def test_screen_always_carries_its_open_items(screen) -> None:  # type: ignore[no-untyped-def]
     # A tie-in is not a drainage conclusion: the route past 47 and the missing basin polygon must
     # ride on every result, so no caller can quote the distances without them.
-    assert screen.open_items == list(OPEN_ITEMS)
+    assert screen.open_items == load_tie_in(DATA, LIMA_INPUTS.tie_in_relpath).open_items
     joined = " ".join(screen.open_items)
     assert "past structure 47" in joined
     assert "basin boundary" in joined
@@ -87,7 +127,7 @@ def test_screen_always_carries_its_open_items(screen) -> None:  # type: ignore[n
 
 
 def test_overflow_inventory_shape() -> None:
-    inv = load_overflow_inventory(DATA).overflow_inventory
+    inv = load_overflow_inventory(DATA, LIMA_INPUTS.overflow_inventory_relpath).overflow_inventory
     assert inv.npdes_id == "OH0026069"
     kinds = [p.kind for p in inv.points]
     assert kinds.count("constructed_sso") == 34
@@ -96,18 +136,20 @@ def test_overflow_inventory_shape() -> None:
     o037 = next(p for p in inv.points if p.station == "037")
     assert (o037.latitude, o037.longitude) == (40.744167, -84.137778)
     # Every row cites the page it came from, and every page cited was read from the image.
-    tie = load_tie_in(DATA)
+    tie = load_tie_in(DATA, LIMA_INPUTS.tie_in_relpath)
     assert tie.georeference.control_points
-    raw = load_overflow_inventory(DATA)
+    raw = load_overflow_inventory(DATA, LIMA_INPUTS.overflow_inventory_relpath)
     assert {p.page for p in inv.points} <= set(raw.pages_read)
 
 
 def test_finding_quotes_the_computed_figures(screen) -> None:  # type: ignore[no-untyped-def]
     text = FINDING.read_text(encoding="utf-8")
     assert f"{screen.nearest_overflow.distance_mi:.2f} mi" in text
-    assert f"{screen.outfall_037.distance_mi:.2f} mi" in text
-    assert f"{screen.american_bath_wwtp.distance_mi:.2f} mi" in text
-    assert f"{screen.lima_wwtp.distance_mi:.2f} mi" in text
+    assert f"{screen.named_outfall.distance_mi:.2f} mi" in text
+    assert f"{screen.receiving_potw.distance_mi:.2f} mi" in text
+    assert f"{screen.municipal_potw.distance_mi:.2f} mi" in text
+    north_mi = screen.north_of_all_overflows_ft.value / 5280
+    assert f"{north_mi:.2f} mi due north" in text
     assert f"{screen.latitude:.5f}" in text
     assert re.search(r"max residual \*\*1\.\d ft\*\*", text)
     # It is published as a negative at inference strength, never as verified.

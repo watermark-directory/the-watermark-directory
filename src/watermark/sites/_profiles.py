@@ -45,6 +45,7 @@ from watermark.sites._model import (
     FederalInstallation,
     GensetRatingBasis,
     ItLoadGrounding,
+    SanitaryTieIn,
     SiteFacility,
     SiteProfile,
 )
@@ -133,6 +134,13 @@ _LIMA = SiteProfile(
     hydrology_reaches_relpath="reference/hydrology/reaches.yaml",
     reach_nav_relpath="reference/hydrology/reach-nav.yaml",
     routed_hydrograph_relpath="reference/hydrology/routed-hydrograph.yaml",
+    sanitary_tie_in=SanitaryTieIn(
+        tie_in_relpath="extracted/permits/4230061.tie-in.yaml",
+        overflow_inventory_relpath="extracted/oepa/lima/edoc-1840393.overflow-inventory.yaml",
+        receiving_potw_npdes="OH0023841",  # American-Bath (Allen County) — eDoc 4116228
+        municipal_potw_npdes="OH0026069",  # City of Lima WWTP — 2022 Form 2A inventory
+        named_outfall="037",
+    ),
     # per-site onboard reach outputs (Lima = legacy un-slugged paths)
     climatology_relpath="reference/hydrology/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/atlas14-corridor-ddf.yaml",

@@ -30,6 +30,7 @@ kind: plan_georeference
 pages_read: [0, 3, 16]
 image_pages_read: [0, 3, 16]
 dpi: 200
+asof: '2026-08-14'   # the plan set's Ohio EPA approval date (DSW-7312), the drawing read here
 source_text_excerpt: >-
   HORIZONTAL REFERENCE POINTS (OHIO NORTH ZONE)* … 204 1152 GPS IPS W/ CAP 412656.880 1521133.122 /
   205 1152 GPS IPS W/ CAP 412676.568 1520369.625 / 206 1152 GPS IPS W/ CAP 412545.753 1517742.492 …
@@ -89,6 +90,18 @@ georeference:
       [inference] Control #206 plots at the North Cole St / Bluelick Rd intersection on the index
       map; converted to WGS84 it falls about 0.36 mi due north of the American-Bath WWTP's ECHO
       coordinate (3226 N Cole St), i.e. on Cole St. The georeference lands where the street does.
+
+# Carried onto every `screen_tie_in` result, so no caller can quote the distances without them.
+open_items:
+  - >-
+    [open] Downstream routing of the existing 10-inch W Bluelick Rd main past structure 47 is
+    not drawn; it needs the Allen County Sanitary Engineering collection-system map.
+  - >-
+    [open] No Cole St. SSO basin boundary (sewershed polygon) is in the corpus, so the tie-in is
+    screened against the City's overflow POINTS, not tested for containment in the basin.
+  - >-
+    [open] The permanent 2,700 GPM pump station and its force main are named but not drawn; its
+    receiving point is not on the record.
 
 confidence: medium
 warnings:

@@ -53,6 +53,7 @@ notes: >
   the approved BOSC-1A plan set's one point of connection (structure 47, an Allen County main in
   W Bluelick Rd), georeferenced from the set's own survey control and screened against every
   overflow point in the City of Lima's 2022 Ohio EPA inventory by
-  watermark.hydrology.tiein. Negative at [inference] strength: 0.98 mi north of the City's
-  northernmost overflow point, 3.10 mi from CSO 037, 0.45 mi from the County's American-Bath
+  watermark.hydrology.tiein. Negative at [inference] strength for the drawn pathway: no City
+  connection is drawn; the tie-in is 0.98 mi from (about 0.93 mi due north of) the City's
+  northernmost overflow point, 3.10 mi from CSO 037 and 0.45 mi from the County's American-Bath
   WWTP; the route past structure 47 and the Cole St. basin boundary stay [open].

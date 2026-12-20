@@ -2,13 +2,17 @@
 
 **Issue:** #2090 (sub-issue of #1261; bears on #1760 and lead `SSO-DESIGN-STORM`) · **As of:** 2026-12-20
 
-**Outcome:** **negative, at `[inference]` strength.** The campus's drawn sanitary pathway does not
-reach the City of Lima's collection system, so it reaches neither the City's Cole St. SSO basin
-nor CSO outfall 037. The one point of connection the approved plan set draws (structure 47) sits
-on an Allen County main in W Bluelick Rd, 0.98 mi north of the northernmost overflow point the
-City has filed with Ohio EPA, 3.1 mi from outfall 037, and 0.45 mi from the County's American-Bath
-WWTP. Every primary record that names a receiving plant names American-Bath. The Cole St.
-convergence was a coincidence of street names, and on this record it is **retired**.
+**Outcome:** **negative, at `[inference]` strength.** No connection to the City of Lima's
+collection system is drawn anywhere in the approved plan set `[verified]`. The one point of
+connection it draws (structure 47) sits on an Allen County main in W Bluelick Rd. That point is
+0.98 mi from the City's nearest overflow point (SSO 333, also its northernmost, which the tie-in
+lies about 0.93 mi due north of), 3.1 mi from outfall 037, and 0.45 mi from the County's
+American-Bath WWTP. Every primary record that names a receiving plant names American-Bath, so the
+records support an American-Bath destination at `[inference]` strength. They do **not** exclude
+City flow outright: whether the tie-in lies in the Cole St. basin, or upstream of outfall 037,
+stays `[open]` until the route past structure 47 and the basin boundary are on the record (§5).
+The Cole St. convergence is **retired as a drawn-pathway coincidence**: nothing drawn or
+authorized connects the campus to it, and the street name was the only link.
 
 It is not a `[verified]` negative, because two records that would make it one are missing (§5).
 It also does **not** cover the separate 2.5 MGD "FM-2" pathway the hydrology model routes to the
@@ -77,8 +81,9 @@ page image. The rows carry the City's own coordinates. `[verified]`
 | American-Bath WWTP (County, NPDES OH0023841) | **0.45 mi** (2,365 ft) | ECHO |
 | City of Lima WWTP (OH0026069) | **4.47 mi** (23,619 ft) | ECHO |
 
-SSO 333 is also the **northernmost** point in the City's whole inventory. The tie-in sits about
-4,900 ft north of it, roughly fifty times the tie-in's tolerance. `[inference]` from the
+SSO 333 is also the **northernmost** point in the City's whole inventory. Measured due north
+rather than in a straight line, the tie-in sits about 4,916 ft (0.93 mi) north of it, roughly
+fifty times the tie-in's tolerance. `[inference]` from the
 measurements above.
 
 **What the distances do and do not show.** Distance is not drainage. A sewer can carry flow a long
