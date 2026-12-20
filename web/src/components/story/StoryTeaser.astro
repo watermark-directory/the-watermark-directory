@@ -60,7 +60,7 @@ const { title, dek, href, variant = "full" } = Astro.props as Props;
   }
   .story-teaser-eyebrow {
     font-family: var(--bosc-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     letter-spacing: 1.4px;
     text-transform: uppercase;
     color: var(--bosc-forest);
@@ -82,26 +82,26 @@ const { title, dek, href, variant = "full" } = Astro.props as Props;
     white-space: nowrap;
   }
   .story-teaser-title {
-    font-size: 1.5rem;
+    font-size: var(--fs-h2-rel);
     font-weight: 800;
     letter-spacing: -0.01em;
     line-height: 1.1;
     color: var(--bosc-ink);
   }
   .story-teaser-dek {
-    font-size: 0.98rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.5;
     color: var(--bosc-ink);
     max-width: 52ch;
   }
   .story-teaser-note {
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.5;
     color: var(--bosc-muted);
     max-width: 56ch;
   }
   .story-teaser-go {
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     font-weight: 700;
     color: var(--bosc-forest);
     margin-top: 0.4rem;
@@ -111,9 +111,9 @@ const { title, dek, href, variant = "full" } = Astro.props as Props;
     padding: 1rem 1.1rem;
   }
   .story-teaser--compact .story-teaser-title {
-    font-size: 1.25rem;
+    font-size: var(--fs-h3-rel);
   }
   .story-teaser--compact .story-teaser-dek {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
   }
 </style>

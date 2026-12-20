@@ -148,7 +148,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   }
   .studycover-eyebrow {
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -163,7 +163,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
     margin: 0;
   }
   .studycover-dek {
-    font-size: 1.02rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     color: #3a4036;
     max-width: 640px;
@@ -178,7 +178,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   }
   .studycover-facchip {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -190,7 +190,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   }
   .studycover-count {
     font-family: var(--bosc-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     margin: 0.8rem 0 0;
   }
@@ -202,7 +202,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
     padding-top: 1.2rem;
   }
   .studycover-legendnote {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
     max-width: 640px;
   }
@@ -215,7 +215,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   }
   .studypart-num {
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -228,7 +228,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
     margin: 0.2rem 0 0;
   }
   .studypart-dek {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
     max-width: 640px;
     margin: 0.4rem 0 0;
@@ -255,7 +255,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   }
   .studytoc-num {
     font-family: var(--bosc-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
     flex: 0 0 auto;
   }
@@ -266,12 +266,12 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   .studytoc-title {
     display: block;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: var(--fs-body-rel);
     letter-spacing: -0.15px;
   }
   .studytoc-dek {
     display: block;
-    font-size: 0.83rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.5;
     color: var(--bosc-muted);
     margin-top: 2px;
@@ -279,7 +279,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   .studytoc-reason {
     display: block;
     font-family: var(--bosc-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.45;
     color: var(--bosc-faint);
     margin-top: 4px;
@@ -288,6 +288,6 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
     border-top: 1px solid var(--bosc-rule);
     margin-top: 2.4rem;
     padding-top: 1rem;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
   }
 </style>

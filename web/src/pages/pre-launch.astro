@@ -205,25 +205,25 @@ const repoHref = "https://github.com/watermark-directory/the-watermark-directory
       .pl-bar { max-width: 1180px; margin: 0 auto; padding: 22px 36px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
       .pl-word { font-weight: 800; font-size: 1.32rem; letter-spacing: -0.6px; }
       .pl-dot { color: #3d8f63; }
-      .pl-status { display: inline-flex; align-items: center; gap: 7px; font-family: var(--bosc-mono); font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase; color: #9aa89a; border: 1px solid #2b362e; padding: 4px 10px; }
+      .pl-status { display: inline-flex; align-items: center; gap: 7px; font-family: var(--bosc-mono); font-size: var(--fs-micro-rel); letter-spacing: 1px; text-transform: uppercase; color: #9aa89a; border: 1px solid #2b362e; padding: 4px 10px; }
       .pl-status-dot { width: 6px; height: 6px; background: #3d8f63; }
-      .pl-bar-submit { margin-left: auto; font-size: 0.84rem; font-weight: 600; color: #bcd2c4; text-decoration: none; }
+      .pl-bar-submit { margin-left: auto; font-size: var(--fs-meta-rel); font-weight: 600; color: #bcd2c4; text-decoration: none; }
       /* hero */
       .pl-hero-wrap { border-top: 1px solid #2b362e; }
       .pl-hero { max-width: 1180px; margin: 0 auto; padding: 60px 36px 56px; display: flex; gap: 50px; flex-wrap: wrap; align-items: flex-start; }
       .pl-hero-main { flex: 1 1 540px; max-width: 660px; }
-      .pl-eyebrow { font-family: var(--bosc-mono); font-size: 0.74rem; letter-spacing: 2px; text-transform: uppercase; color: #7fb89a; }
+      .pl-eyebrow { font-family: var(--bosc-mono); font-size: var(--fs-caption-rel); letter-spacing: 2px; text-transform: uppercase; color: #7fb89a; }
       .pl-h1 { font-size: 3.3rem; font-weight: 800; letter-spacing: -2.2px; line-height: 0.99; margin: 16px 0 0; }
-      .pl-lead { font-size: 1.12rem; line-height: 1.55; color: #cdd6cd; margin: 20px 0 0; max-width: 600px; }
+      .pl-lead { font-size: var(--fs-lg-rel); line-height: 1.55; color: #cdd6cd; margin: 20px 0 0; max-width: 600px; }
       .pl-lead b { color: var(--bosc-bg); }
       .pl-notify { margin-top: 32px; max-width: 520px; }
-      .pl-notify-kicker { font-family: var(--bosc-mono); font-size: 0.68rem; letter-spacing: 1.2px; text-transform: uppercase; color: #9aa89a; margin-bottom: 10px; }
+      .pl-notify-kicker { font-family: var(--bosc-mono); font-size: var(--fs-micro-rel); letter-spacing: 1.2px; text-transform: uppercase; color: #9aa89a; margin-bottom: 10px; }
       .pl-notify-fields { display: flex; gap: 10px; flex-wrap: wrap; }
       .pl-notify-btn { flex: 0 0 auto; display: inline-flex; align-items: center; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.95rem; color: var(--bosc-ink); background: #7fb89a; padding: 13px 24px; text-decoration: none; }
       .pl-notify-btn:hover { background: #9ccbb0; }
       .pl-notify-btn--ghost { background: transparent; color: #bcd2c4; border: 1px solid #3a463d; }
       .pl-notify-btn--ghost:hover { background: #0f1712; color: var(--bosc-bg); }
-      .pl-notify-fine { font-size: 0.78rem; color: #8c9789; margin-top: 10px; line-height: 1.5; }
+      .pl-notify-fine { font-size: var(--fs-caption-rel); color: #8c9789; margin-top: 10px; line-height: 1.5; }
       .pl-notify-fine a { color: #bcd2c4; font-weight: 600; }
       /* ledger */
       .pl-ledger { flex: 1 1 300px; max-width: 360px; border: 1px solid #2b362e; }
@@ -233,35 +233,35 @@ const repoHref = "https://github.com/watermark-directory/the-watermark-directory
       .pl-stat:nth-child(odd) { border-right: 1px solid #2b362e; }
       .pl-stat-n { font-family: var(--bosc-mono); font-size: 2.1rem; font-weight: 600; letter-spacing: -1.5px; line-height: 1; color: var(--bosc-bg); }
       .pl-stat-l { font-family: var(--bosc-mono); font-size: var(--fs-nano-rel); letter-spacing: 1px; text-transform: uppercase; color: #8c9789; margin-top: 7px; }
-      .pl-ledger-foot { padding: 14px 15px; border-top: 1px solid #2b362e; font-size: 0.78rem; line-height: 1.5; color: #9aa89a; }
+      .pl-ledger-foot { padding: 14px 15px; border-top: 1px solid #2b362e; font-size: var(--fs-caption-rel); line-height: 1.5; color: #9aa89a; }
       /* shape of what's coming (bone) */
       .pl-coming { background: var(--bosc-bg); color: var(--bosc-ink); }
       .pl-coming .pl-section { padding-top: 50px; padding-bottom: 44px; }
       .pl-coming-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
       .pl-h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.7px; margin: 0; }
-      .pl-coming-sub { font-size: 0.9rem; color: var(--bosc-faint); }
+      .pl-coming-sub { font-size: var(--fs-sm-rel); color: var(--bosc-faint); }
       .pl-hyps { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--bosc-ink); }
       .pl-hyp { padding: 22px 22px 24px; }
       .pl-hyp + .pl-hyp { border-left: 1px solid var(--bosc-rule); }
       .pl-hyp-top { display: flex; align-items: center; gap: 10px; }
-      .pl-hyp-n { font-family: var(--bosc-mono); font-size: 0.74rem; font-weight: 600; border: 1px solid; padding: 1px 8px; }
+      .pl-hyp-n { font-family: var(--bosc-mono); font-size: var(--fs-caption-rel); font-weight: 600; border: 1px solid; padding: 1px 8px; }
       .pl-hyp-status { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-family: var(--bosc-mono); font-size: var(--fs-nano-rel); letter-spacing: 0.8px; text-transform: uppercase; color: var(--bosc-faint); }
       .pl-hyp-name { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.4px; margin-top: 15px; }
-      .pl-hyp-claim { font-size: 0.86rem; color: var(--bosc-muted); line-height: 1.5; margin-top: 7px; }
+      .pl-hyp-claim { font-size: var(--fs-sm-rel); color: var(--bosc-muted); line-height: 1.5; margin-top: 7px; }
       /* how (page canvas) */
       .pl-how { background: var(--bosc-page); color: var(--bosc-ink); border-top: 1px solid var(--bosc-rule); }
       .pl-how .pl-section { padding-top: 50px; padding-bottom: 46px; }
-      .pl-how-kicker { font-family: var(--bosc-mono); font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--bosc-muted); margin-bottom: 22px; }
+      .pl-how-kicker { font-family: var(--bosc-mono); font-size: var(--fs-micro-rel); letter-spacing: 2px; text-transform: uppercase; color: var(--bosc-muted); margin-bottom: 22px; }
       .pl-principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
       .pl-principle { border-top: 2px solid var(--bosc-ink); padding-top: 17px; }
-      .pl-principle-k { font-family: var(--bosc-mono); font-size: 0.8rem; font-weight: 600; color: var(--bosc-forest); }
+      .pl-principle-k { font-family: var(--bosc-mono); font-size: var(--fs-meta-rel); font-weight: 600; color: var(--bosc-forest); }
       .pl-principle-t { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.3px; margin-top: 11px; }
-      .pl-principle-b { font-size: 0.9rem; color: var(--bosc-muted); line-height: 1.55; margin-top: 8px; }
+      .pl-principle-b { font-size: var(--fs-sm-rel); color: var(--bosc-muted); line-height: 1.55; margin-top: 8px; }
       /* CTA (ink) */
       .pl-cta { background: var(--bosc-ink); color: var(--bosc-bg); }
       .pl-cta-inner { padding-top: 44px; padding-bottom: 44px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
       .pl-cta-text { flex: 1 1 440px; }
-      .pl-cta-kicker { font-family: var(--bosc-mono); font-size: 0.68rem; letter-spacing: 1.4px; text-transform: uppercase; color: #7fb89a; }
+      .pl-cta-kicker { font-family: var(--bosc-mono); font-size: var(--fs-micro-rel); letter-spacing: 1.4px; text-transform: uppercase; color: #7fb89a; }
       .pl-cta-h { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.8px; margin-top: 8px; line-height: 1.05; }
       .pl-cta-b { font-size: 0.96rem; color: #bcd2c4; line-height: 1.55; margin-top: 10px; max-width: 560px; }
       .pl-cta-btn { display: inline-flex; align-items: center; gap: 8px; background: #7fb89a; color: var(--bosc-ink); font-weight: 800; font-size: 0.95rem; padding: 14px 22px; text-decoration: none; }
@@ -269,10 +269,10 @@ const repoHref = "https://github.com/watermark-directory/the-watermark-directory
       /* footer (deep ink) */
       .pl-foot { background: #0f1712; color: #9aa89a; border-top: 1px solid #2b362e; }
       .pl-foot-inner { padding-top: 24px; padding-bottom: 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-      .pl-foot-word { font-family: var(--bosc-mono); font-size: 0.78rem; color: #7d8a86; }
-      .pl-foot-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--bosc-mono); font-size: 0.68rem; letter-spacing: 0.5px; text-transform: uppercase; color: #9aa89a; border: 1px solid #2b362e; padding: 3px 10px; }
-      .pl-foot-meta { margin-left: auto; font-size: 0.8rem; color: #7d8a86; line-height: 1.5; }
-      .pl-ea-link { font-size: 0.75rem; color: #7d8a86; text-decoration: none; font-family: var(--bosc-mono); white-space: nowrap; }
+      .pl-foot-word { font-family: var(--bosc-mono); font-size: var(--fs-caption-rel); color: #7d8a86; }
+      .pl-foot-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--bosc-mono); font-size: var(--fs-micro-rel); letter-spacing: 0.5px; text-transform: uppercase; color: #9aa89a; border: 1px solid #2b362e; padding: 3px 10px; }
+      .pl-foot-meta { margin-left: auto; font-size: var(--fs-meta-rel); color: #7d8a86; line-height: 1.5; }
+      .pl-ea-link { font-size: var(--fs-caption-rel); color: #7d8a86; text-decoration: none; font-family: var(--bosc-mono); white-space: nowrap; }
       .pl-ea-link:hover { color: #bcd2c4; }
       @media (max-width: 720px) {
         .pl-h1 { font-size: 2.3rem; letter-spacing: -1.2px; }

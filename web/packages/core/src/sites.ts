@@ -526,7 +526,7 @@ export const FACILITY_STATUS_META: Record<
 > = {
   investigation: { label: "Investigating", color: "#566159", bg: "#e8e4d8", dot: "#8c9389" },
   confirmed: { label: "Confirmed", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
-  construction: { label: "Under construction", color: "#9a6a14", bg: "#efe6d0", dot: "#9a6a14" },
+  construction: { label: "Under construction", color: "#855a0e", bg: "#efe6d0", dot: "#855a0e" },
   live: { label: "Live", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
 };
 

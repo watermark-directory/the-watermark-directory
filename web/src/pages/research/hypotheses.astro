@@ -282,7 +282,7 @@ const statusSwatch = (kind: "live" | "new") =>
     margin: 0 auto;
   }
   .dir-eyebrow {
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bosc-forest);
@@ -296,7 +296,7 @@ const statusSwatch = (kind: "live" | "new") =>
   }
   .dir-lead {
     max-width: var(--measure);
-    font-size: 0.97rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     color: var(--bosc-muted);
     margin: 0;
@@ -342,7 +342,7 @@ const statusSwatch = (kind: "live" | "new") =>
     gap: 0.55rem;
   }
   .dir-hcard-n {
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 800;
     font-family: var(--bosc-mono);
     color: #f5f2ea;
@@ -354,7 +354,7 @@ const statusSwatch = (kind: "live" | "new") =>
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.64rem;
+    font-size: var(--fs-nano-rel);
     font-weight: 700;
     border-radius: 999px;
     padding: 2px 9px;
@@ -368,7 +368,7 @@ const statusSwatch = (kind: "live" | "new") =>
   .dir-hcard-check {
     margin-left: auto;
     font-weight: 800;
-    font-size: 0.88rem;
+    font-size: var(--fs-sm-rel);
     display: none;
   }
   .dir-hcard-name {
@@ -378,13 +378,13 @@ const statusSwatch = (kind: "live" | "new") =>
     margin-top: 0.7rem;
   }
   .dir-hcard-q {
-    font-size: 0.86rem;
+    font-size: var(--fs-sm-rel);
     font-weight: 700;
     line-height: 1.4;
     margin-top: 0.5rem;
   }
   .dir-hcard-claim {
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     line-height: 1.45;
     margin-top: 0.25rem;
@@ -393,7 +393,7 @@ const statusSwatch = (kind: "live" | "new") =>
     margin-top: 0.7rem;
     padding-top: 0.6rem;
     border-top: 1px solid #ece8dc;
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     color: var(--ink-faint);
     font-family: var(--bosc-mono);
   }
@@ -458,7 +458,7 @@ const statusSwatch = (kind: "live" | "new") =>
     flex-wrap: wrap;
   }
   .dir-frame-name {
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 800;
@@ -472,7 +472,7 @@ const statusSwatch = (kind: "live" | "new") =>
     max-width: 32rem;
   }
   .dir-frame-claim {
-    font-size: 0.88rem;
+    font-size: var(--fs-sm-rel);
     font-weight: 700;
     color: var(--bosc-muted);
     margin-top: 0.6rem;
@@ -488,7 +488,7 @@ const statusSwatch = (kind: "live" | "new") =>
     margin-bottom: 0.15rem;
   }
   .dir-frame-blurb {
-    font-size: 0.84rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.55;
     color: #3a4036;
     margin: 0.6rem 0 0;
@@ -497,7 +497,7 @@ const statusSwatch = (kind: "live" | "new") =>
   .dir-frame-link {
     display: inline-block;
     margin-top: 0.7rem;
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     font-weight: 700;
     color: var(--bosc-forest);
     text-decoration: none;
@@ -506,7 +506,7 @@ const statusSwatch = (kind: "live" | "new") =>
     text-decoration: underline;
   }
   .dir-axis-title {
-    font-size: 0.64rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -517,7 +517,7 @@ const statusSwatch = (kind: "live" | "new") =>
     margin-bottom: 0.65rem;
   }
   .dir-axis-label {
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     color: #566159;
     margin-bottom: 0.4rem;
@@ -531,7 +531,7 @@ const statusSwatch = (kind: "live" | "new") =>
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 600;
     color: #3a4036;
     background: #f5f2ea;
@@ -540,7 +540,7 @@ const statusSwatch = (kind: "live" | "new") =>
     padding: 3px 11px;
   }
   .dir-achip-n {
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     color: var(--ink-faint);
     font-family: var(--bosc-mono);
   }
@@ -558,7 +558,7 @@ const statusSwatch = (kind: "live" | "new") =>
     flex-wrap: wrap;
   }
   .dir-score-eyebrow {
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 700;
@@ -606,13 +606,13 @@ const statusSwatch = (kind: "live" | "new") =>
     background: #ece8dc;
   }
   .dir-divide-l {
-    font-size: 0.75rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 800;
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
   .dir-divide-n {
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     color: var(--ink-faint);
   }
   .dir-grouphead {
@@ -634,7 +634,7 @@ const statusSwatch = (kind: "live" | "new") =>
     font-family: var(--bosc-mono);
   }
   .dir-group-label {
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -642,7 +642,7 @@ const statusSwatch = (kind: "live" | "new") =>
   }
   .dir-group-count {
     margin-left: auto;
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     color: var(--ink-faint);
     font-family: var(--bosc-mono);
   }
@@ -685,14 +685,14 @@ const statusSwatch = (kind: "live" | "new") =>
     font-family: var(--bosc-mono);
   }
   .dir-place {
-    font-size: 0.86rem;
+    font-size: var(--fs-sm-rel);
     font-weight: 700;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .dir-cell-text {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.35;
     color: #566159;
   }
@@ -701,7 +701,7 @@ const statusSwatch = (kind: "live" | "new") =>
   }
   .dir-cell-num {
     text-align: right;
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     font-weight: 600;
     font-family: var(--bosc-mono);
     color: var(--bosc-ink);
@@ -713,7 +713,7 @@ const statusSwatch = (kind: "live" | "new") =>
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     border-radius: 999px;
     padding: 3px 9px;
@@ -733,7 +733,7 @@ const statusSwatch = (kind: "live" | "new") =>
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.74rem;
+    font-size: var(--fs-caption-rel);
     color: #566159;
     background: var(--bosc-surface);
     border: 1px solid var(--bosc-rule);

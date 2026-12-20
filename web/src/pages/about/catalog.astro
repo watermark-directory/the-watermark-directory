@@ -382,7 +382,7 @@ function siteScopeLabel(scope: string): string {
     align-items: center;
     gap: 5px;
     font-family: var(--bosc-mono);
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-forest);
     text-decoration: none;
     letter-spacing: 0.04em;
@@ -393,7 +393,7 @@ function siteScopeLabel(scope: string): string {
   }
 
   .cat-title {
-    font-size: 2.5rem;
+    font-size: var(--fs-display-rel);
     font-weight: 800;
     letter-spacing: -0.06rem;
     color: var(--bosc-ink);
@@ -411,7 +411,7 @@ function siteScopeLabel(scope: string): string {
 
   .cat-stub {
     color: var(--bosc-muted);
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     margin-top: 2rem;
   }
 
@@ -458,7 +458,7 @@ function siteScopeLabel(scope: string): string {
   /* ── Access meta ── */
   .access-meta {
     font-family: var(--bosc-mono);
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
     padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--bosc-rule);
@@ -494,7 +494,7 @@ function siteScopeLabel(scope: string): string {
     left: 9px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 0.81rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-faint);
     pointer-events: none;
     line-height: 1;
@@ -502,7 +502,7 @@ function siteScopeLabel(scope: string): string {
   }
   .cat-search {
     font-family: var(--bosc-mono);
-    font-size: 0.75rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-ink);
     background: var(--bosc-bg);
     border: 1px solid var(--bosc-rule);
@@ -522,7 +522,7 @@ function siteScopeLabel(scope: string): string {
   }
   .fbtn {
     font-family: var(--bosc-mono);
-    font-size: 0.625rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     padding: 0.31rem 0.75rem;
@@ -552,7 +552,7 @@ function siteScopeLabel(scope: string): string {
   }
   .cat-count {
     font-family: var(--bosc-mono);
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
     margin-left: auto;
   }
@@ -605,14 +605,14 @@ function siteScopeLabel(scope: string): string {
     color: var(--bosc-ink) !important;
   }
   .sort-ind {
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-ink);
   }
 
   /* ── Cell helpers ── */
   .coll-td {
     font-family: var(--bosc-mono);
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     color: var(--bosc-ink);
     white-space: nowrap;
@@ -621,7 +621,7 @@ function siteScopeLabel(scope: string): string {
   }
   .ds-name {
     display: block;
-    font-size: 0.81rem;
+    font-size: var(--fs-meta-rel);
     font-weight: 600;
     color: var(--bosc-ink);
     line-height: 1.35;
@@ -630,7 +630,7 @@ function siteScopeLabel(scope: string): string {
   .ds-slug {
     display: block;
     font-family: var(--bosc-mono);
-    font-size: 0.625rem;
+    font-size: var(--fs-nano-rel);
     color: var(--bosc-faint);
   }
   .src-link {
@@ -641,19 +641,19 @@ function siteScopeLabel(scope: string): string {
   }
   .src-desc {
     display: block;
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     line-height: 1.5;
     margin-bottom: 0.375rem;
   }
   .lic {
-    font-size: 0.75rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     line-height: 1.5;
   }
   .scope {
     font-family: var(--bosc-mono);
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-muted);
   }
 
@@ -707,7 +707,7 @@ function siteScopeLabel(scope: string): string {
 
   /* ── Footer ── */
   .cat-foot {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     border-top: 1px solid var(--bosc-rule);
     padding-top: 1rem;

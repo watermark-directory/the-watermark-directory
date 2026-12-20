@@ -49,7 +49,7 @@ export interface Swatch {
 export const PHASE_PILL: Record<SiteStatus, Swatch> = {
   live: { label: "Live", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
   building: { label: "Building", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
-  queued: { label: "Queued", color: "#9a6a14", bg: "#efe6d0", dot: "#9a6a14" },
+  queued: { label: "Queued", color: "#855a0e", bg: "#efe6d0", dot: "#855a0e" },
   tracking: { label: "Tracking", color: "#566159", bg: "#e8e4d8", dot: "#8c9389" },
 };
 
