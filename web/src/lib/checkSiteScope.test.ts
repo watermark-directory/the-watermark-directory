@@ -70,10 +70,7 @@ describe("check-site-scope — per-site JSON feeds", () => {
   it("lets Lima's own pages fetch the root feeds — they are its record", () => {
     const out = runGuard({
       ...CLEAN,
-      [`network/${REF}/environment/air/index.html`]: page(
-        `${REF}-air`,
-        '<x src="/feeds/air/dispersion.json">',
-      ),
+      [`network/${REF}/walk/who/index.html`]: page(`${REF}-air`, '<x src="/feeds/graph.json">'),
     });
     expect(out).toContain("check-site-scope: clean");
   });

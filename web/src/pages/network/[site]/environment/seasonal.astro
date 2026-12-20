@@ -12,7 +12,7 @@ import Base from "~/layouts/Base.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { SeasonalField as SeasonalFieldData } from "@watermark/core/feeds";
 import { isReferenceSite } from "@watermark/core/readiness";
-import { withBase } from "@watermark/core/site";
+import { siteHref } from "@watermark/core/site";
 
 // The seasonal water field view (#1236, epic #1237): the deck.gl FieldLayer island over the seasonal
 // net-atmospheric-withdrawal climograph (`water-seasonal-field` feed), plus the always-rendered
@@ -23,8 +23,8 @@ const site = siteForSlug(slug);
 const isRef = isReferenceSite(slug);
 
 // Build-time: the same object feed the island fetches, used here to server-render the table.
-const field: SeasonalFieldData | null = hasFeed("water-seasonal-field")
-  ? loadFeed<SeasonalFieldData>("water-seasonal-field")
+const field: SeasonalFieldData | null = hasFeed("water-seasonal-field", slug)
+  ? loadFeed<SeasonalFieldData>("water-seasonal-field", slug)
   : null;
 const months = field?.available ? field.months : [];
 
@@ -34,7 +34,8 @@ const fmtMult = (v: number | null): string => (v == null ? "—" : `${v}×`);
 const fieldLead = isRef
   ? "the JSMC data-center campus's modeled cooling draw"
   : `${site?.place}'s disclosed cooling draw`;
-const mapSrc = withBase("/feeds/water/seasonal.json");
+// This site's own feed — the network-root one was Lima's, whatever page fetched it.
+const mapSrc = siteHref(slug, "/feeds/water/seasonal.json");
 ---
 
 <Base title="Seasonal withdrawal" section="environment">
