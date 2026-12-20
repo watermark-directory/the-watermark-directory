@@ -110,7 +110,7 @@ const lenses = LENS_ORDER.map((id) => {
     margin: 0.3rem 0 0.6rem;
   }
   .lx-lead {
-    max-width: 58rem;
+    max-width: var(--measure);
     font-size: 0.97rem;
     line-height: 1.6;
     color: var(--bosc-muted);
@@ -199,13 +199,13 @@ const lenses = LENS_ORDER.map((id) => {
     display: block;
     margin-top: 0.3rem;
     font-family: var(--bosc-mono);
-    font-size: 0.68rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-faint);
   }
   .lx-foot {
     margin: 1.6rem 0 0;
-    max-width: 58rem;
-    font-size: 0.79rem;
+    max-width: var(--measure);
+    font-size: var(--fs-meta-rel);
     line-height: 1.55;
     color: var(--bosc-faint);
   }

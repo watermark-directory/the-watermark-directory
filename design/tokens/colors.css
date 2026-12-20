@@ -16,7 +16,7 @@
   --ink:        #16201a; /* primary ink: headlines, frame rules, solid buttons */
   --ink-prose:  #3a4036; /* long-form body prose */
   --ink-muted:  #566159; /* secondary text, labels, ghost-button ink */
-  --ink-faint:  #8c9389; /* tertiary: captions, units, provenance meta */
+  --ink-faint:  #5f685f; /* tertiary: captions, units, provenance meta — 4.5:1+ on every bone surface (was #8c9389, ~2.8:1) */
   --ink-ghost:  #a8a596; /* quietest: row indices, disabled chevrons */
 
   /* --- Forest (the one signal) --- */

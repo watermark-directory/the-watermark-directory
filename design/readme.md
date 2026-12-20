@@ -88,7 +88,7 @@ instead of shadows, mono for every number.
   sunk wells (footers, provenance strips) `#efece2`; faint zebra bands `#ece8dc`. Bone is *warm* —
   never a cool gray.
 - **Ink, not black.** Text and frames are `#16201a` (a near-black green-black), stepping down
-  through prose `#3a4036`, muted `#566159`, faint `#8c9389`, ghost `#a8a596`.
+  through prose `#3a4036`, muted `#566159`, faint `#5f685f`, ghost `#a8a596`.
 - **One signal: forest `#1f6f4a`.** Live, verified, links, the accent rail, the affirmative
   action. Used *sparingly* — when forest appears, it means something. `#3d8f63` is the brighter
   wordmark period; `#7fb89a` is forest legible on the ink bar.
