@@ -1,7 +1,7 @@
 /**
  * Flow-view join (epic #1237 / #1235) — turns the three shipping feeds into the
  * `FlowReach[]` the `FlowLayer` advects over, keyed by reach `node_id`. Pure + typed, so it
- * unit-tests offline and the runtime `/feeds/flow.json` endpoint and the island share one
+ * unit-tests offline and the runtime per-site `/network/<id>/feeds/flow.json` endpoint and the island share one
  * join. No deck.gl import.
  *
  * The join:
