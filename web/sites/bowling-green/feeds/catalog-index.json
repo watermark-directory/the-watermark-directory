@@ -1,6 +1,6 @@
 {
   "site": "bowling-green",
-  "catalog_version": "6d7baed4c96b2fafd781399beb5f7caac64d22e875f1ca83c29ca3957efd4d8d",
+  "catalog_version": "fab9029c011c17fd11ac0c11fac38610892957ec7016c181a0932c53d7d1249b",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -889,6 +889,14 @@
       "site": "bowling-green",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

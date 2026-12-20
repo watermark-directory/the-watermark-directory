@@ -1,6 +1,6 @@
 {
   "site": "hamilton-middletown",
-  "catalog_version": "d0e5e9e3c5adb3b65eb2a2e7a0ff6369c5b95bcc361ac9ffb6fb1e4d396e6046",
+  "catalog_version": "da96ff5b8535435055d53d19714a9655cb79ab25817c98992c1145f7c35380d0",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "hamilton-middletown",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:hamilton-middletown:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "hamilton-middletown",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

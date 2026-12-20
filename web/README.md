@@ -312,7 +312,7 @@ mounted `client:only` so their JS (deck.gl + MapLibre, ~heavy) loads
 has a **server-rendered no-JS fallback** (a legend + feature table, or the entity
 list) that doubles as a plain data view.
 
-- **Corridor map** (`/bosc/watershed/map`, [#71](https://github.com/watermark-directory/the-watermark-directory/issues/71)) — [`packages/viz/islands/CorridorMap.tsx`](packages/viz/islands/CorridorMap.tsx), deck.gl `GeoJsonLayer`s over a MapLibre basemap with dated Esri Wayback aerials. Styled **entirely from the feed** (`color`/`role`/`radius`); the data is the geo feeds merged by the `/feeds/geo/corridor-map.geojson` endpoint.
+- **Corridor map** (`/bosc/watershed/map`, [#71](https://github.com/watermark-directory/the-watermark-directory/issues/71)) — [`packages/viz/islands/CorridorMap.tsx`](packages/viz/islands/CorridorMap.tsx), deck.gl `GeoJsonLayer`s over a MapLibre basemap with dated Esri Wayback aerials. Styled **entirely from the feed** (`color`/`role`/`radius`); the data is the **site's own** geo feeds merged by the per-site `/network/<id>/feeds/geo/corridor-map.geojson` endpoint (`mergedGeo(slug)`), and it opens on that site's registry viewport (`corridorViewState`).
 - **Entity graph** (`/wiki/graph`, [#73](https://github.com/watermark-directory/the-watermark-directory/issues/73)) — [`packages/viz/islands/EntityGraph.tsx`](packages/viz/islands/EntityGraph.tsx), a deck.gl `OrthographicView` over nodes/edges laid out at build time by `d3-force` (`/feeds/graph.json`, deterministic). Click a node → its wiki page; entity pages deep-link `/wiki/graph#<slug>` to focus a neighborhood.
 
 The islands are build-verified (bundle, mount, endpoint fetch); a quick **browser

@@ -1,6 +1,6 @@
 {
   "site": "sidney",
-  "catalog_version": "f6f7d158c86a82636c74555999526b2a85b6c3a1c4ac8f610889463963ad1f3f",
+  "catalog_version": "789232aced09aa0eedb3d2ee1d7fc4735685f8116668f279cd29bc320f56cedc",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "sidney",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

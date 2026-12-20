@@ -1,6 +1,6 @@
 {
   "site": "troy-piqua",
-  "catalog_version": "20ad082d47b6027c9f46f1abb38ea234e5a627f7ff334baaa7572dd30b783714",
+  "catalog_version": "80d5376ae0d64619f58aa70640d2dcb3bad09098d2c523d88328f0c4a7c2d490",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "troy-piqua",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

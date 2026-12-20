@@ -17,7 +17,7 @@
  * the prose without crashing the build.
  */
 import type { Feature, FeatureCollection, Polygon } from "geojson";
-import { hasFeed } from "@watermark/core/bundle";
+import { activeSite, hasFeed } from "@watermark/core/bundle";
 import { round } from "@watermark/core/format";
 import { loadGeo } from "./geo";
 import type { GeoProps } from "./geoStyle";
@@ -260,8 +260,10 @@ export function buildDefenseNexus(): DefenseNexusData {
     };
   }
 
-  const campus = loadGeo("geo/campus") as FeatureCollection<Polygon, GeoProps>;
-  const jsmc = loadGeo("geo/jsmc") as FeatureCollection<Polygon, GeoProps>;
+  // The ambient site (the report page renders inside `runWithSite`), as before `loadGeo` took a slug.
+  const slug = activeSite();
+  const campus = loadGeo("geo/campus", slug) as FeatureCollection<Polygon, GeoProps>;
+  const jsmc = loadGeo("geo/jsmc", slug) as FeatureCollection<Polygon, GeoProps>;
   const cr = outerRings(campus);
   const jr = outerRings(jsmc);
   const near = nearest(cr, jr);

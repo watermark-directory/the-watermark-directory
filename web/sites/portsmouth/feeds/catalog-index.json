@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "338bfcbe543a722249916f52120cd1fc8393abf1f5b62f9f07ea14628be40866",
+  "catalog_version": "69f954584980ac094049dcad1e1ec83932d77e184fc71c452f76246afcbb62b8",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "portsmouth",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

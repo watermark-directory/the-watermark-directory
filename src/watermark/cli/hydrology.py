@@ -605,11 +605,40 @@ def derive_low_flows(
     offline: bool = typer.Option(
         False, "--offline", help="Use cached NWIS records only; never fetch."
     ),
+    site_gauges: bool = typer.Option(
+        False,
+        "--site-gauges",
+        help="Derive at the active site's own registered gauges (SiteProfile.nwis_sites) "
+        "into its per-site file, instead of the shared curated-mainstem reference.",
+    ),
 ) -> None:
-    """Regenerate the derived mainstem 7Q10 reference (USGS NWIS daily record -> LP3)."""
-    from watermark.hydrology.basin import derive_basin_low_flows, write_derived_low_flows
+    """Regenerate the derived 7Q10 reference (USGS NWIS daily record -> LP3).
+
+    Default: the curated mainstem gauges behind the basin screen (shared file). With
+    `--site-gauges` (and `watermark --site <slug>`): every gauge the site registers, written to
+    `data/reference/hydrology/<slug>/low-flow-7q10.site-gages.derived.yaml` — at-gauge values,
+    with any gauge too short for an LP3 fit recorded as omitted rather than given a number.
+    """
+    from watermark.hydrology.basin import (
+        derive_basin_low_flows,
+        derive_site_low_flows,
+        write_derived_low_flows,
+        write_site_low_flows,
+    )
 
     settings = offline_settings("hydro", offline)
+    if site_gauges:
+        result = derive_site_low_flows(settings=settings)
+        path = write_site_low_flows(result, settings=settings)
+        console.print(f"[green]Wrote[/] {path} — {len(result['gages'])} at-gauge 7Q10s:")
+        for gage, entry in result["gages"].items():
+            console.print(
+                f"  {gage}  {entry['seven_q10_cfs']:8.2f} cfs  "
+                f"[dim]{entry['gage_name']} ({entry['complete_years']} yr)[/]"
+            )
+        for gage, why in result["omitted"].items():
+            console.print(f"  {gage}  [yellow]omitted[/] [dim]{why['reason']}[/]")
+        return
     streams = derive_basin_low_flows(settings=settings)
     path = write_derived_low_flows(streams, settings=settings)
     console.print(f"[green]Wrote[/] {path} — {len(streams)} mainstem 7Q10s:")

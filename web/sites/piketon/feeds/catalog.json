@@ -2233,6 +2233,56 @@
     }
   },
   {
+    "id": "hydrology-site-gauge-low-flows",
+    "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+    "scope": "reference",
+    "collection": "hydrology",
+    "status": "reviewed",
+    "producer_kind": "derived",
+    "command": "derive-low-flows",
+    "connector_ref": "watermark.hydrology.connectors.nwis",
+    "source": "USGS NWIS daily discharge at the gauges a site registers (SiteProfile.nwis_sites), fit by log-Pearson III over the derivation's fixed 1980-2024 window",
+    "external_url": "https://waterservices.usgs.gov/",
+    "license": "U.S. Government work (USGS-derived)",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "7q10",
+      "low-flow",
+      "usgs-nwis",
+      "site-profile"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/hydrology/{site}/low-flow-7q10.site-gages.derived.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": false,
+      "sha256": null,
+      "size_bytes": 0,
+      "lfs_materialized": true,
+      "file_count": 0,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "USGS NWIS daily discharge at the gauges a site registers (SiteProfile.nwis_sites), fit by log-Pearson III over the derivation's fixed 1980-2024 window",
+      "source_kind": "derived",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark derive-low-flows",
+      "verified": false
+    }
+  },
+  {
     "id": "lsc-status-report",
     "title": "Ohio LSC Status Report of Legislation",
     "scope": "reference",
