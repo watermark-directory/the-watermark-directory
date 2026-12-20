@@ -5,8 +5,9 @@
 # finding: nothing here is asserted beyond what that artifact already tags. Loaded by
 # watermark.site.leads (LeadItem, extra="forbid"); the peer of Lima's data/site/leads.yaml.
 #
-# No entry sets `issue`: `watermark leads sync` treats an `issue` as GitHub-owned and replaces or
-# drops it (gh_leads.merge_leads), so the tracking issue is cited in `source` instead.
+# No entry sets `issue`; the tracking issue is cited in `source` instead. That was a workaround for
+# `watermark leads sync` once treating any lead with an `issue` as GitHub-owned and dropping it;
+# gh_leads.merge_leads now owns only `GH-<n>` ids, so a curated lead may set `issue` safely.
 leads:
 - id: TENANT
   kind: question
