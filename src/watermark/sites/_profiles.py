@@ -4076,7 +4076,25 @@ _SANDUSKY = SiteProfile(
     demand_pressure_relpath="reference/eia/sandusky/demand-pressure.yaml",
     grid_relpath="reference/eia/sandusky/grid-profile.yaml",
     toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),  # [open] pending an identified corridor
-    plant_receiving={},  # [open] the Aligned site water/wastewater plan is undisclosed; Sandusky WWTP (3.8 MGD) → Sandusky Bay/Lake Erie
+    # [verified] The campus's sanitary sewage goes to the City of Sandusky WPC (#1384): Aligned's
+    # application for Ohio EPA PTI DSWPTI-251011 (issued 2025-10-22) names "Sandusky WWTP" as the
+    # receiving facility and its NPDES permit "2PF00001*QD", at a design flow of 0.0079 MGD for the
+    # NEO01 building. That plant discharges to Sandusky Bay (2PF00001*SD, committed). The 3.8 MGD
+    # carried here before had no source; the permit's own basis is 15.7 MGD average design flow.
+    # Water SUPPLY (Erie County) and any process/cooling draw stay [open]; the 2026-12-20 portal
+    # search found no permit discharging them. The key is not a watch-item id: Sandusky commits
+    # no watch-items.geojson yet, so this is the fallback receiving water only. No 7Q10
+    # screening: the bay is an embayment, not a reach.
+    plant_receiving={
+        "sandusky-wpc": (
+            "Sandusky Bay (Lake Erie), outfall 2PF00001001",
+            "Ohio EPA NPDES 2PF00001*SD, City of Sandusky WPC, Part II station table: outfall "
+            "001 discharges 'approximately 1900 feet north into Sandusky Bay' "
+            "(data/extracted/oepa/sandusky/2PF00001.npdes.yaml); the campus connects per Ohio "
+            "EPA PTI DSWPTI-251011 application, receiving facility 'Sandusky WWTP', NPDES "
+            "'2PF00001*QD', 0.0079 MGD design (data/extracted/sandusky/data-centers.md §4)",
+        ),
+    },
     abstraction_gage="04199000",  # [reference] Huron River at Milan (nearest active discharge gage; no gage on the site's own creeks)
     supply_gage_primary="TODO",  # [open] refill supply gage — pending the site's water-balance model
     supply_gage_secondary="TODO",

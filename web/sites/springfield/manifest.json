@@ -2,9 +2,9 @@
   "site": "springfield",
   "bundle_version": "1.0.0",
   "contract_version": "2.13.0",
-  "generated_at": "2026-12-20T21:15:03+00:00",
+  "generated_at": "2026-12-20T21:41:52+00:00",
   "feed_count": 35,
-  "row_total": 529,
+  "row_total": 531,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -101,7 +101,7 @@
       "media_type": "application/json",
       "schema": "schemas/documents.schema.json",
       "kind": "collection",
-      "count": 1
+      "count": 3
     },
     {
       "name": "exhibits",
