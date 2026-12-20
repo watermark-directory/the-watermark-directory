@@ -164,6 +164,12 @@ from watermark.hydrology.models._stormwater import (
     DischargePeak as DischargePeak,
 )
 from watermark.hydrology.models._stormwater import (
+    DocumentaryFootprint as DocumentaryFootprint,
+)
+from watermark.hydrology.models._stormwater import (
+    FootprintRecordKind as FootprintRecordKind,
+)
+from watermark.hydrology.models._stormwater import (
     HsgDrainageBasis as HsgDrainageBasis,
 )
 from watermark.hydrology.models._stormwater import (
@@ -235,8 +241,10 @@ __all__ = [
     "DesignStorm",
     "DetentionDesign",
     "DischargePeak",
+    "DocumentaryFootprint",
     "DroughtDrawdown",
     "Flag",
+    "FootprintRecordKind",
     "HarmonicMeanFlow",
     "HsgDrainageBasis",
     "HydroFinding",

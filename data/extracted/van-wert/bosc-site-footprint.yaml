@@ -7,6 +7,10 @@
 # building/impervious/developed stay [open] pending a site-plan / stormwater-permit extraction.
 # Source tags: reference = committed GIS reference dataset; connector = a live public-data read;
 # document = transcribed from a corpus instrument; assumption = a stated modeling input.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: >-
   North of U.S. Route 30 between Stripe Road and Mendon Road, Ridge / Hoaglin / Pleasant Townships
   as annexed into the City of Van Wert, Van Wert County, OH — the QTS "Van Wert Mega Site"

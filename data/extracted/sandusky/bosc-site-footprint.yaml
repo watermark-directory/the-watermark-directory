@@ -7,6 +7,10 @@
 # stormwater-permit extraction lands.
 # Source tags: reference = committed GIS reference dataset; connector = a live public-data read;
 # document = transcribed from a corpus instrument; assumption = a stated modeling input.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: >-
   2509 Hayes Avenue, Perkins Township, Erie County, OH 44870: the former KBI/GM bearing plant,
   parcel 32-01325.000. #1375 (places), sub-issue of #1283.

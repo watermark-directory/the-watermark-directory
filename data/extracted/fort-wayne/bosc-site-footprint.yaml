@@ -5,6 +5,10 @@
 # footprint. parcel_acres is the GIS-measured planar area; developed/impervious stay [open] pending
 # the deed/rezoning/stormwater-permit extraction (#360/#362). Source tags: reference = committed
 # GIS reference dataset; connector = a live public-data read; assumption = a stated modeling input.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: 7510 Zodiac Way, Fort Wayne, IN 46816 (Allen County); IDEM AI ID 133680
 operator: Hatchworks LLC (Google "Project Zodiac" data center)
 boundary_basis: >-
