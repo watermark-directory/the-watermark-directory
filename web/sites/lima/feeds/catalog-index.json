@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "4023ba30d4b9926f53fad4827c1a0fbfd63d76cb6921a92ef626ca028acfac78",
+  "catalog_version": "2399593dad7c3da7db4084ce70a7699319bdcfa5f4104be4235228878665c0bf",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -2321,6 +2321,14 @@
       "site": "lima",
       "local_id": "rsei-inventory",
       "title": "Allen County, OH RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:sandusky-aligned-air",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "sandusky-aligned-air",
+      "title": "Sandusky — Aligned NEO01 emergency generators, Ohio EPA air PTI P0137086 (Extraction)",
       "feed": "catalog"
     },
     {

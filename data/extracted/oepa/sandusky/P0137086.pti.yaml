@@ -1,0 +1,312 @@
+# Reviewed transcription of the FINAL Ohio EPA air Permit-to-Install for the Aligned NEO01
+# data center, 2509 Hayes Ave, Perkins Township, Erie County (issue #1377).
+#
+# The PDF is a SCAN with an OmniPage OCR layer. The OCR layer was used to locate terms; every
+# figure below was read off the rendered page image (the OCR layer reads "NEO01" as "NE001"
+# throughout — an extraction artifact, not the document's spelling). Page citations are the
+# permit's own printed page numbers ("Page N of 74") unless marked PDF p.; printed page N is
+# PDF page N+7.
+doc_id: P0137086-2474a265
+source_path: data/documents/oepa/sandusky/air/edoc-3351564.pdf
+kind: epa
+# 0-based PDF pages consulted: cover letter (0-1), Response to Comments (2-3), title (4),
+# authorization (7), facility-wide terms + fuel tables (32-35), group headers (39, 47, 55, 64, 73),
+# emissions-unit terms for Group 1 (39-46).
+pages_read: [0, 1, 2, 3, 4, 7, 32, 33, 34, 35, 39, 40, 41, 42, 43, 44, 45, 46, 47, 55, 64, 73]
+image_pages_read: [4, 7, 32, 33, 34, 39, 64, 73]
+dpi: 110
+source_text_excerpt: >-
+  "RE: FINAL AIR POLLUTION PERMIT-TO-INSTALL / Facility ID: 0322022037 / Permit Number: P0137086
+  / Permit Type: Initial Installation / County: Erie ... Application Number(s): A0077067 ...
+  Permit Description: PTI for 186 emergency generators at a data center. ... Permit Fee:
+  $4,650.00 / Issue Date: 12/27/2024 / Effective Date: 12/27/2024 ... Aligned NEO01 Sandusky,
+  2509 Hayes Ave, Sandusky, OH 44870 ... Entered into the Journal of the Director on: Date:
+  12/27/2024 ... Anne M. Vogel, Director"
+
+action:
+  confidence: high
+  warnings:
+    - >-
+      THIS IS NOT THE ~282 MW GAS PLANT. #1283 carried "~282 MW of on-site gas generation (15
+      engines)" for this site from local press; the register withdrew it to [open] on
+      2026-12-18 because the matching Wärtsilä order names no customer. This permit is the air
+      instrument that DOES exist at 2509 Hayes Ave, and it is for EMERGENCY generators burning
+      only ultra-low sulfur diesel. It neither confirms nor rules out a separate gas plant; it
+      does show that the site's permitted combustion fleet, as of this instrument, is diesel
+      backup. Nothing in it is prime power.
+    - >-
+      DO NOT CONFUSE THIS FACILITY WITH THE CITY PLANT. data/extracted/oepa/sandusky/
+      2PF00001.npdes.yaml is the CITY of Sandusky's wastewater plant; this is a private data
+      center in Perkins Township. They share the county and the agency only.
+    - >-
+      DO NOT CONFUSE THIS PERMIT WITH P0134570. The register (data-centers.md §3, through
+      2026-12-18) named "a draft PTI P0134570 for 132 diesel generators" as unattributed. That
+      permit is Montauk Innovations LLC, 1101 Beech Rd SW, New Albany (Licking County), Ohio EPA
+      facility 0145000570 — not this site.
+    - >-
+      A COMMENT IS NOT A FINDING. The Response to Comments reproduces four technical comments
+      and Ohio EPA's answers; the document does not say who submitted them.
+
+  agency: Ohio EPA
+  program: Air Permit-to-Install (Division of Air Pollution Control), OAC Chapter 3745-31
+  permit_no: P0137086
+  facility_id: '0322022037'
+  application_nos: [A0077067]
+  action: final permit issued
+  action_date: '2024-12-27'
+  effective_date: '2024-12-27'
+  expiration_date: null
+  plans_received_date: '2024-10-09'   # completeness letter edoc-3252475: "P0137086 received on 10/09/2024"
+  permit_type: Initial Installation
+  permit_fee_usd: 4650.00
+  signed_by: Anne M. Vogel, Director, Ohio EPA — entered into the Journal of the Director 12/27/2024
+  applicant: Aligned NEO01 Sandusky
+  applicant_address: 2800 Summit Avenue, Plano, TX 75074
+  contact_name: Eric Benson
+  project_name: Aligned NEO01 Sandusky
+  site_address: 2509 Hayes Ave, Sandusky, OH 44870 (Perkins Township, Erie County)
+  district_office: Ohio EPA DAPC, Northwest District Office, 347 N. Dunbridge Rd., Bowling Green
+  affected_resource: air
+  parcel_ids: []
+  permit_description: '"PTI for 186 emergency generators at a data center."'
+  note: >-
+    The operative air instrument for the Aligned NEO01 campus, superseding the draft noticed
+    2024-11-19 (comment period closed 2024-12-21). Appealable to the Environmental Review
+    Appeals Commission within 30 days of notice under R.C. 3745.04. Whether an appeal was taken
+    is not established here.
+
+# --- The permit cover's own regulatory checklist ------------------------------
+regulatory_applicability:
+  tag: '[verified]'
+  note: >-
+    Read off the yes/no checklist printed on the final permit's cover letter (PDF p. 1). The
+    draft's checklist (edoc-3298300, PDF p. 1) is identical.
+  toxic_review: false
+  psd: false
+  synthetic_minor_to_avoid_major_nsr: true
+  cems: false
+  mact_gact: true
+  nsps: true
+  neshaps: false
+  netting: false
+  major_non_attainment: false
+  modeling_submitted: true
+  major_ghg: false
+  synthetic_minor_to_avoid_major_ghg: false
+
+major_source_status:
+  tag: '[verified]'
+  source: >-
+    Ohio EPA's Permit Strategy Write-Up, bound into the DRAFT (edoc-3298300, PDF pp. 3-4) — not
+    carried in the final.
+  title_v: >-
+    MAJOR. "Aligned is considered a major source for Title V purposes but is a true minor source
+    for Hazardous Air Pollutants."
+  nsr_psd: >-
+    SYNTHETIC MINOR. "The facility is requesting federally enforceable limitations to avoid
+    major source status under New Source Review (NSR) which would require a Prevention of
+    Significant Deterioration (PSD) permit." Erie County "is in attainment for all NAAQS".
+  hap: TRUE MINOR (unrestricted total HAP PTE 2.03 tpy).
+  title_v_watch:
+    tag: '[open]'
+    statement: >-
+      A Title V-major source will need a Title V operating permit. Nothing in this chain shows
+      an application, and the permit text read here was not searched for the Title V
+      application deadline term. Watch Ohio EPA notices for facility 0322022037.
+
+# --- The fleet ----------------------------------------------------------------
+emission_unit_groups:
+  tag: '[verified]'
+  source: >-
+    Final permit, Section C group headers and equipment-description tables (printed pp. 33, 41,
+    49, 58, 67); building assignment from the draft's Permit Strategy Write-Up (edoc-3298300,
+    PDF p. 3).
+  total_units: 186
+  fuel: ultra-low sulfur diesel (ULSD) only — "The emergency generators will burn only ultra-low sulfur diesel (ULSD)" (write-up)
+  service: emergency (stationary, compression-ignition)
+  groups:
+    - group: 1
+      units: P001-P014
+      count: 14
+      building: NEO01
+      description: >-
+        "Generator. Caterpillar C-175 with SCR, 28.96 mmBtu/hr, 3000 ekW, 4423 bhp, compression
+        ignition, internal combustion engine (CI ICE), diesel-fired, stationary"
+      rating_ekw: 3000
+      scr: true
+    - group: 2
+      units: P015-P042
+      count: 28
+      building: NEO01
+      description: >-
+        "Generator. Caterpillar 3516E without SCR, 28.52 mmBtu/hr, 3000 ekW, 4393 bhp, ..."
+      rating_ekw: 3000
+      scr: false
+    - group: 3
+      units: P043-P105
+      count: 63
+      building: NEO02-NEO04
+      description: >-
+        "Generator. Without SCR, 3000 ekW, compression ignition, internal combustion engine (CI
+        ICE), diesel-fired, stationary, displacement less than 10 liters per cylinder."
+      rating_ekw: 3000
+      scr: false
+      engine_models_permitted: [CAT 3516E, CAT C-175, Rolls Royce MTU DS3000]
+    - group: 4
+      units: P106-P182
+      count: 77
+      building: NEO02-NEO04
+      description: >-
+        "Generator, with SCR, 3000 ekW, compression ignition, internal combustion engine (CI
+        ICE), diesel-fired, stationary, displacement less than 10 liters per cylinder."
+      rating_ekw: 3000
+      scr: true
+      engine_models_permitted: [CAT 3516E, CAT C-175, Rolls Royce MTU DS3000]
+    - group: 5
+      units: P183-P186
+      count: 4
+      building: null   # the write-up assigns no building to the house generators
+      description: '"House Generator H-1 [..H-4], 14.14 mmBtu/hr, w/o SCR"'
+      rating_ekw: null   # the permit states heat input only for the house units
+      scr: false
+      engine_models_permitted: [CAT 3512C, CAT C32]
+  engine_models_note: >-
+    Groups 3-5 are permitted against ALTERNATE engine models (printed pp. 27-28, Tables 1-2 list
+    an emission factor per model), so the vendor for the NEO02-NEO04 halls is not fixed by the
+    permit. Groups 1-2 (NEO01) name one model each.
+  fuel_storage: >-
+    "182 4,968 gal fuel storage tanks and four 2,000 gal fuel storage tanks", determined permit-
+    exempt (write-up). The tank counts match the hall (182) and house (4) generator counts;
+    the write-up does not say they are paired [inference].
+
+fleet_arithmetic:
+  tag: '[inference]'
+  statement: >-
+    Arithmetic on the transcribed figures, stated by no source. The 182 hall generators (Groups
+    1-4) at 3,000 ekW each total 546 MW of emergency backup at permitted build-out; the four
+    house units carry no electrical rating and are excluded. NEO01 (Groups 1-2, 42 units) is
+    126 MW of that; NEO02-NEO04 (Groups 3-4, 140 units) is 420 MW. 91 of the 182 hall units
+    (Groups 1 and 4) carry SCR.
+  hall_backup_mw: 546
+  neo01_backup_mw: 126
+  neo02_neo04_backup_mw: 420
+  cross_check: >-
+    The press figure carried as [reference] in the register — four buildings, the first ~96 MW
+    — is consistent with this split: four buildings is what the write-up's NEO01 + NEO02-NEO04
+    names, and 126 MW of NEO01 backup is in the range an N+1 or similar fleet for ~96-110 MW of
+    IT would need. The redundancy configuration (N, N+1, 2N) is not on this record, so the
+    IT load is not.
+
+# --- Facility-wide limits -------------------------------------------------------
+facility_wide_limits:
+  tag: '[verified]'
+  source: Final permit, Section B, Facility-Wide Term B.4 (printed pp. 26-28); repeated in each group's b)(1)a.
+  basis: OAC rule 3745-31-05(D) — "Federally enforceable limitations to avoid NSR"
+  nox_tpy: 215.0
+  co_tpy: 207.9
+  averaging: rolling, 12-month period, emissions units P001 through P186 combined
+  mechanism: >-
+    A fuel-use formula (B.4.b)(1)): the summed product of gallons burned at <=25% and >25% load
+    and per-model lb/gal emission factors (Tables 1-4, "based on the manufacturer's design
+    specifications in the permit application") must stay at or under 215.0 tons NOx and 207.9
+    tons CO.
+  nox_emission_factors_lb_per_gal:   # printed pp. 27-28, Tables 1 and 2
+    le_25pct_load:
+      group_1_cat_c175_scr: 0.011
+      group_2_cat_3516e: 0.348
+      group_3: {cat_3516e: 0.348, cat_c175: 0.105, mtu_ds3000: 0.474}
+      group_4_scr: {cat_3516e: 0.035, cat_c175: 0.011, mtu_ds3000: 0.047}
+      group_5: {cat_3512c: 0.236, cat_c32: 0.230}
+    gt_25pct_load:
+      group_1_cat_c175_scr: 0.034
+      group_2_cat_3516e: 0.314
+      group_3: {cat_3516e: 0.314, cat_c175: 0.336, mtu_ds3000: 0.298}
+      group_4_scr: {cat_3516e: 0.031, cat_c175: 0.034, mtu_ds3000: 0.030}
+      group_5: {cat_3512c: 0.301, cat_c32: 0.273}
+
+unrestricted_pte_tpy:
+  tag: '[verified]'
+  source: Draft, Permit Strategy Write-Up Table 1 (edoc-3298300, PDF pp. 3-4)
+  basis: '"calculated assuming each engine operates 500 hours per year"'
+  nox: 1771
+  co: 519.09
+  voc: 178.30
+  pm10_pm25: 71.69
+  so2: 2.58
+  total_hap: 2.03
+
+cap_vs_pte:
+  tag: '[inference]'
+  statement: >-
+    The NOx cap (215.0 tpy) is about 12% of the unrestricted 500-hour NOx PTE (1,771 tpy). The
+    fuel-use limit is what holds the facility under the 250 tpy PSD threshold, and the gallons
+    it allows depend on which engine model and SCR state burn them — an SCR unit emits roughly
+    a tenth of an uncontrolled one per gallon (Table 2). Running hours are therefore not fixed
+    by the cap; they trade against the fleet mix.
+
+# --- Per-engine terms (Group 1 read in full; the others repeat the pattern) ----
+engine_terms:
+  tag: '[verified]'
+  source: Final permit, Section C.1 (Group 1, printed pp. 33-40); the same structure repeats for Groups 2-5.
+  nsps: >-
+    40 CFR Part 60 Subpart IIII. Groups 1-4 (3000 kW) are certified to 40 CFR 1039 Appendix I
+    Table 1 values: 0.20 g PM/kW-hr, 6.4 g NOx+NMHC/kW-hr, 3.5 g CO/kW-hr.
+  bat_nox: >-
+    OAC 3745-31-05(A)(3) BAT for NOx = the Subpart IIII standards, for Groups 1-4. BAT does not
+    apply to CO, VOC, PM10, PM2.5 or SO2 for those groups (PTE < 10 tpy each), nor to any
+    pollutant for Group 5. Groups 3-4 gained the NOx BAT term between draft and final (Response
+    to Comments, topic 3).
+  neshap: >-
+    40 CFR 63 Subpart ZZZZ (RICE), area-source requirements, P001-P186. Ohio EPA does not
+    accept delegation; U.S. EPA Region 5 implements and enforces it (Facility-Wide Term B.3).
+  maintenance_and_testing_hours: >-
+    "Maintenance checks and readiness testing of the emergency ICE shall be limited to 100 hours
+    per year; however, there is no time limit on operations during emergency situations."
+  ohio_rule_110_exemption: >-
+    To keep the OAC 3745-110-03(K)(2) exemption, an engine may not run 500 hours or more in any
+    consecutive 12 months; at or above 500 hours its NOx limit becomes 3.0 g/hp-hr.
+
+response_to_comments:
+  tag: '[verified]'
+  source: Final permit, Response to Comments (PDF pp. 3-4)
+  draft_notice: Ohio EPA Weekly Review 2024-11-21; comment period ended 2024-12-21; no hearing recorded
+  topics:
+    - topic: Air Toxics Modeling
+      outcome: >-
+        Ohio EPA agreed modeling was not required (air toxics < 1.0 tpy; fossil-fuel combustion
+        exempt under Engineering Guide #69 Q22) and removed the air-toxics modeling terms.
+    - topic: Combining Terms
+      outcome: The fuel-use recordkeeping in B.4.c)(1) was condensed to <=25% and >25% load totals.
+    - topic: BAT Requirements
+      outcome: NOx BAT terms added to Groups 3 and 4, whose NOx PTE exceeds 10 tpy.
+    - topic: Typographical Errors
+      outcome: The CAT C32 >25%-load NOx factor corrected to 0.273 lb/gal; SCR recordkeeping unit ranges corrected.
+
+companion_sources:
+  - path: data/documents/oepa/sandusky/air/edoc-3298300.pdf
+    what: DRAFT PTI, 2024-11-19 — source of the Permit Strategy Write-Up (major_source_status, building split, unrestricted PTE, fuel tanks)
+    image_pages_read: [2, 3]
+  - path: data/documents/oepa/sandusky/air/edoc-3252475.pdf
+    what: Completeness letter, 2024-10-10 — source of plans_received_date (application received 2024-10-09)
+
+open_items:
+  - item: Title V operating permit
+    tag: '[open]'
+    note: Ohio EPA calls the facility Title V-major; no application or permit is in this chain.
+  - item: Building construction state
+    tag: '[open]'
+    note: >-
+      A PTI authorizes installation; it does not show what is installed. The register records
+      only building 1 under construction. Ohio EPA's isolated-wetland permits for "NEO01 Site
+      Storm Sewer" (final 2026-05-21) and "NEO01 Phase 2" (final 2026-09-30) were seen in Ohio
+      EPA's public-notice index on 2026-12-20 and are not read here (#1384).
+  - item: Redundancy configuration
+    tag: '[open]'
+    note: >-
+      The permit states backup capacity, not IT load or the N / N+1 / 2N arrangement; any IT
+      figure derived from 546 MW is an [inference].
+  - item: The ~282 MW gas-engine claim
+    tag: '[open]'
+    note: >-
+      Not supported by this instrument. No Ohio EPA public notice under "Aligned" in Erie County
+      other than this PTI and the two wetland permits was found on 2026-12-20.

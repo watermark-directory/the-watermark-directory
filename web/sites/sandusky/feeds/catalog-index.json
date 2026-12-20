@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "76547ecc0fe1552425da8648a82f0913b4655835e670617003f52f57dfe656f9",
+  "catalog_version": "3e35c928bcc3b932059035a0704a696f92cfbfd670ff9f62165b2527940ca870",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -1052,6 +1052,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:sandusky:sandusky-aligned-air",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "sandusky-aligned-air",
+      "title": "Sandusky — Aligned NEO01 emergency generators, Ohio EPA air PTI P0137086 (Extraction)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:sandusky:sandusky-grid",
       "kind": "dataset",
       "site": "sandusky",
@@ -1132,11 +1140,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "entity:sandusky:ALIGNED NEO01 SANDUSKY",
+      "kind": "entity",
+      "site": "sandusky",
+      "local_id": "ALIGNED NEO01 SANDUSKY",
+      "title": "Aligned NEO01 Sandusky",
+      "feed": "entities"
+    },
+    {
       "handle": "entity:sandusky:CITY OF SANDUSKY",
       "kind": "entity",
       "site": "sandusky",
       "local_id": "CITY OF SANDUSKY",
       "title": "City of Sandusky",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:sandusky:ERIC BENSON",
+      "kind": "entity",
+      "site": "sandusky",
+      "local_id": "ERIC BENSON",
+      "title": "Eric Benson",
       "feed": "entities"
     },
     {
@@ -1188,6 +1212,14 @@
       "feed": "records"
     },
     {
+      "handle": "record:sandusky:oepa/sandusky/P0137086.pti.yaml",
+      "kind": "record",
+      "site": "sandusky",
+      "local_id": "oepa/sandusky/P0137086.pti.yaml",
+      "title": "Aligned NEO01 Sandusky",
+      "feed": "records"
+    },
+    {
       "handle": "record:sandusky:sandusky/perkins-township/2023-11-14-aligned-development-agreement.resolution.yaml",
       "kind": "record",
       "site": "sandusky",
@@ -1210,6 +1242,14 @@
       "local_id": "sandusky/perkins-township/2025-03-25-aligned-tirc-continuation.resolution.yaml",
       "title": "Perkins Township Trustees Resolution 2025-37 — Accept the Township's Tax Incentive Review Council (TIRC) recommendation to continue the TIF agreement with Aligned Data Center, 2025-03-25",
       "feed": "records"
+    },
+    {
+      "handle": "timeline:sandusky:P0137086",
+      "kind": "timeline",
+      "site": "sandusky",
+      "local_id": "P0137086",
+      "title": "Air Permit-to-Install (Division of Air Pollution Control), OAC Chapter 3745-31 P0137086 — final permit issued (Aligned NEO01 Sandusky)",
+      "feed": "timeline"
     }
   ]
 }

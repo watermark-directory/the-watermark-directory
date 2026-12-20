@@ -1,7 +1,7 @@
 # Sandusky / Erie Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Sandusky watershed point (Sandusky Bay → Lake Erie). Status **as
-of 2026-12-17** (#1283; first opened 2026-11-02). Tags are BOSC evidentiary discipline:
+of 2026-12-20** (#1283; first opened 2026-11-02). Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. The Perkins Township minutes and the county's
@@ -20,10 +20,13 @@ been read. As of 2026-12-17 the record holds:
 - the Ohio Tax Credit Authority's 75%, 15-year Data Center Tax Exemption (2023-09-25);
 - the township's own written answers that the site is zoned I-2 and is served water by Erie County;
 - FirstEnergy's OPSB filing for a new 345/138 kV substation whose stated purpose is to serve the
-  developer (26-0527-EL-BLN).
+  developer (26-0527-EL-BLN);
+- Ohio EPA's final air permit-to-install P0137086 (2024-12-27) for **186 emergency diesel
+  generators** at 2509 Hayes Ave (#1377).
 
 **The ~282 MW on-site gas generation carried since #1283 is not attributed to this site by any
-source found.** It is withdrawn to `[open]` (§3).
+source found.** It is withdrawn to `[open]` (§3). The air instrument that does exist is for diesel
+backup, not gas prime power.
 
 ## Disambiguation guardrail — run first, always
 
@@ -104,13 +107,37 @@ source found.** It is withdrawn to `[open]` (§3).
   says "The data center developer was not named" `[reference]` (Power Engineering). **No source
   ties that order to Aligned or to Perkins Township.** It is not this site's until an instrument
   says so.
-- No Ohio EPA air permit (PTI/PTIO/PBR) for 2509 Hayes Ave and no OPSB generation case for Aligned
-  has been found `[open]`. Ohio EPA eDocument sits behind a CAPTCHA; a draft PTI P0134570 for 132
-  diesel generators names no facility in what was seen and is **not** attached here.
-- **Backup generators:** a resident told the trustees on 2026-05-26 that generators are visible on
-  both sides of the building and "consume a large amount of diesel fuel" `[verified]` as a statement
-  made at the meeting, **not** as a fact about the equipment (Perkins Twp trustees minutes). It
-  points to diesel backup rather than gas prime power `[inference]`.
+- No OPSB generation case for Aligned has been found `[open]`.
+- **Correction (2026-12-20):** this register said a draft PTI **P0134570** for 132 diesel
+  generators "names no facility". It does: it is Montauk Innovations LLC, 1101 Beech Rd SW, New
+  Albany (Licking County), Ohio EPA facility 0145000570. It is not this site's.
+
+### Emergency generation — Ohio EPA PTI P0137086 `[verified]`
+
+The site's air instrument is a **final permit-to-install, P0137086**, issued 2024-12-27 to
+"Aligned NEO01 Sandusky", 2509 Hayes Ave (Ohio EPA facility 0322022037; application A0077067,
+received 2024-10-09; draft noticed 2024-11-19). It is filed under `data/documents/oepa/sandusky/air/`
+and read in `data/extracted/oepa/sandusky/P0137086.pti.yaml`. All of the following is `[verified]`
+from the permit unless tagged:
+
+- **186 emergency generators burning only ultra-low sulfur diesel**, in five groups: 14 Caterpillar
+  C-175 with SCR and 28 Caterpillar 3516E without SCR (building NEO01); 63 without SCR and 77 with
+  SCR (buildings NEO02–NEO04); and 4 house generators at 14.14 mmBtu/hr. Every hall unit (Groups
+  1–4, 182 units) is rated **3000 ekW** in the issued permit. The building split comes from Ohio
+  EPA's write-up in the draft.
+- **Synthetic minor for NSR:** facility-wide caps of **NOx 215.0** and **CO 207.9 tons per rolling 12
+  months**, enforced by a fuel-use formula. Ohio EPA's write-up in the draft puts unrestricted NOx
+  PTE at 1,771 tpy (500 h per engine) and calls the facility a **Title V major source** and a true
+  minor for HAPs.
+- Maintenance and readiness testing is limited to 100 hours a year per engine; emergency
+  operation is unlimited.
+- **Arithmetic `[inference]`:** 182 × 3 MW = **546 MW** of permitted backup across four buildings,
+  126 MW of it in NEO01. No source states a total. The PTI authorizes installation; it does not
+  show how much is built.
+- This answers the resident's 2026-05-26 statement to the trustees that generators visible on
+  both sides of the building "consume a large amount of diesel fuel" (`[verified]` as a statement
+  at the meeting): the permitted fleet is diesel.
+- The permit neither confirms nor rules out a separate gas plant. Nothing in it is prime power.
 
 ### Transmission and utility
 
@@ -154,7 +181,11 @@ source found.** It is withdrawn to `[open]` (§3).
 - **Wastewater:** Ohio EPA reportedly dropped the statewide data-center general NPDES permit
   (OHD000001) on about 2026-07-21 and now reviews data-center discharges case by case
   `[reference]` (ABC6). Any NOI coverage under it is therefore moot. The "NEO01 SITE STORM SEWER"
-  permit carried in #1283 has no public record found `[open]`.
+  permit carried in #1283 is an Ohio EPA **isolated wetland permit**: Ohio EPA's public-notice
+  index lists "Aligned Data Centers - NEO01 Site Storm Sewer" (application noticed 2026-03-05,
+  final issuance 2026-05-21) and "Aligned Data Centers - NEO01 Phase 2" (2026-08-06, final
+  2026-09-30), both Surface Water Programs, Erie County `[verified]` as index entries (searched
+  2026-12-20). Neither permit has been read; that is #1384.
 - **Brownfield (VAP):** a public-notice listing on Notice Registry
   (<https://www.noticeregistry.com/ohio/notice/public-hearing-sandusky-271684>) read, in search
   results, that Aligned Data Centers NEO PropCo LLC submitted a Proposed Interim Remedial Action
@@ -168,7 +199,8 @@ source found.** It is withdrawn to `[open]` (§3).
 1. OPSB 26-0527-EL-BLN Staff Report (2026-07-17) and the Staff data-request responses — hand
    download from PUCO DIS (the LoN itself is read, from the applicant's site).
 2. Ohio EPA VAP file for 2509 Hayes Ave (the reported interim RAP; submission date `[open]`).
-3. Ohio EPA air permits for the site, or a documented absence (eDocument by facility address).
+3. Ohio EPA isolated wetland permits "NEO01 Site Storm Sewer" and "NEO01 Phase 2" (#1384), and
+   any Title V application for facility 0322022037. The air PTI is read (#1377).
 4. The executed Perkins Twp development agreement and TIF agreement (Res. 2023-184 / 2023-214).
 5. Erie County Recorder deed for the KBI parcel(s); Erie County water service agreement.
 6. Ohio SOS filings for Aligned Data Centers (NEO) Propco, LLC — hand pull from
@@ -206,6 +238,14 @@ source found.** It is withdrawn to `[open]` (§3).
 - ATSI/Ohio Edison, Letter of Notification, OPSB 26-0527-EL-BLN, 2026-04-27:
   <https://www.firstenergycorp.com/content/dam/corporate/transmission/Ohio/Sandusky-South-SS-and-138kV-Loops-LON-26-0527.pdf>
   `[verified]` (sha256 `9b4b4bb8015f5e1c12c305595ed88b862222d9a813010738c86509c2c33c9bf9`, read 2026-12-18)
+- Ohio EPA, final air PTI P0137086 (Aligned NEO01 Sandusky, facility 0322022037), 2024-12-27,
+  filed as `data/documents/oepa/sandusky/air/edoc-3351564.pdf`:
+  <https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3351564> `[verified]`
+  (sha256 `2474a26544b8ad6d99fd6b70799307850037047f974d8bd88ad8de7dbdeecd02`, read 2026-12-20);
+  the draft (docid 3298300) and the completeness letter (docid 3252475) are filed beside it
+- Ohio EPA public notices, P0137086 draft and final:
+  <https://notices.epa.ohio.gov/notices-view/207900>, <https://notices.epa.ohio.gov/notices-view/208830>
+  `[verified]` (read 2026-12-20)
 - Notice Registry, VAP interim RAP notice (HTTP 410 since; search-result text only, no copy kept):
   <https://www.noticeregistry.com/ohio/notice/public-hearing-sandusky-271684> `[reference]`
 - Power Engineering on the Wärtsilä order: <https://www.power-eng.com/?p=132064> `[reference]`

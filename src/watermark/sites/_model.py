@@ -197,7 +197,8 @@ class GensetRatingBasis(StrEnum):
     the backup number (the load report's chain step, the register it renders, the redaction
     callout) has to branch on it, and the alternative is regexing ``air_permit_citation`` prose.
 
-    * ``disclosed`` — the issued permit states the per-engine rating. Nothing on the network yet.
+    * ``disclosed`` — the issued permit states the per-engine rating (Sandusky: "3000 ekW" for
+      the 182 hall generators of final PTI P0137086, #1377 — no redaction).
     * ``draft_only`` — stated on the DRAFT public notice and **redacted as CBI in the issued
       permit** (Lima: ~2,750 ekW on eDocs 3987141/3987144, withheld from final 4132514 under an
       Ohio EPA trade-secret grant). Still a record figure — ``[verified: draft]`` — but the

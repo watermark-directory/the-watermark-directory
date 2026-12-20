@@ -1,1 +1,48 @@
-[]
+[
+  {
+    "date": "2024-12-27",
+    "category": "epa_permit_action",
+    "title": "Air Permit-to-Install (Division of Air Pollution Control), OAC Chapter 3745-31 P0137086 — final permit issued (Aligned NEO01 Sandusky)",
+    "ref": "P0137086",
+    "parties": [
+      "Aligned NEO01 Sandusky",
+      "Eric Benson"
+    ],
+    "detail": "affected air",
+    "source": "oepa/sandusky/P0137086.pti.yaml",
+    "also_sources": [],
+    "source_doc_rel": "oepa/sandusky/air/edoc-3351564.pdf",
+    "citation": {
+      "source": "oepa/sandusky/P0137086.pti.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        33,
+        34,
+        35,
+        36,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        56,
+        65,
+        74
+      ],
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  }
+]

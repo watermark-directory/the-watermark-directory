@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-18T20:00:55+00:00'
+  generated_at: '2026-12-20T18:54:32+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 302
-    bytes: 1190048062
-    distinct_addresses: 294
+    artifacts: 305
+    bytes: 1234444612
+    distinct_addresses: 297
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -790,6 +790,21 @@ artifacts:
 - rel: documents/oepa/sandusky/2PF00001.pdf
   sha256: 6fe19aeec55f1bd2de61bff9efb1d74c08cc0e8de209c99af0c41d28f30e9d52
   bytes: 946124
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/air/edoc-3252475.pdf
+  sha256: 41e42c8e51a33463f5237ad02bd6109a6e80629caa8424f07d602e5a67c7379b
+  bytes: 166134
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/air/edoc-3298300.pdf
+  sha256: 81c9c2cdfd7ed0427b6eaeeb3509486bd78f40bf37b6fa766fb501c729d78bad
+  bytes: 26861892
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/air/edoc-3351564.pdf
+  sha256: 2474a26544b8ad6d99fd6b70799307850037047f974d8bd88ad8de7dbdeecd02
+  bytes: 17368524
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/sidney/1PD00009.c43b66fd.pdf

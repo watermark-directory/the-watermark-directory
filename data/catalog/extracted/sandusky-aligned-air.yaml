@@ -1,0 +1,44 @@
+id: sandusky-aligned-air
+title: Sandusky — Aligned NEO01 emergency generators, Ohio EPA air PTI P0137086 (Extraction)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    The Ohio EPA DAPC permit-to-install chain for facility 0322022037 / permit P0137086 — the
+    application completeness letter (2024-10-10), the draft permit noticed for comment
+    (2024-11-19, with Ohio EPA's Permit Strategy Write-Up bound in) and the FINAL permit
+    (2024-12-27, with Response to Comments) — retrieved 2026-12-20 from Ohio EPA's eDocument
+    public portal (h14221.hylandcloudgov.com, searched by Package/Permit Number) after the permit
+    number was confirmed in Ohio EPA's own public-notice index
+    (data/documents/oepa/sandusky/air/filename-map.yaml). The permit PDFs are scans with an OCR
+    layer that misreads "NEO01" as "NE001"; every figure in the extraction was read off the
+    rendered page image. No vision extraction pass was run.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:sandusky
+storage:
+- relpath: extracted/oepa/sandusky/P0137086.pti.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- oepa
+- air-permit
+- permits
+- emergency-generators
+- data-center
+- synthetic-minor
+- sandusky
+- erie-county
+notes: >-
+  186 emergency ULSD generators at 2509 Hayes Ave, Perkins Township: 182 hall units at 3000 ekW
+  (rating stated in the issued permit, not redacted) across buildings NEO01 (42) and NEO02-NEO04
+  (140), plus 4 house units at 14.14 mmBtu/hr. Facility-wide synthetic-minor caps NOx 215.0 / CO
+  207.9 tpy (rolling 12 mo) by a fuel-use formula; Title V major per Ohio EPA's write-up. This is
+  the instrument that grounds the Sandusky SiteFacility (facility domain live). ⚠️ It is DIESEL
+  BACKUP — it does not support the ~282 MW gas-engine claim #1283 once carried, which stays
+  unattributed. ⚠️ The draft PTI P0134570 the register once left unattributed is Montauk
+  Innovations, New Albany — not this site.

@@ -355,6 +355,9 @@
     "oepa/piketon/0PB00031.pdf",
     "oepa/portsmouth/0PD00013.pdf",
     "oepa/sandusky/2PF00001.pdf",
+    "oepa/sandusky/air/edoc-3252475.pdf",
+    "oepa/sandusky/air/edoc-3298300.pdf",
+    "oepa/sandusky/air/edoc-3351564.pdf",
     "oepa/sidney/1PD00009.c43b66fd.pdf",
     "oepa/sidney/1PD00009.pdf",
     "oepa/sidney/1PV00037.pdf",
@@ -619,6 +622,6 @@
     "west-union/acrwd/minutes/Minutes-July 26.pdf",
     "west-union/county/development-agreement.pdf"
   ],
-  "documents_with_passages": 489,
-  "passage_count": 9324
+  "documents_with_passages": 492,
+  "passage_count": 9489
 }
