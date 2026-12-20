@@ -3,6 +3,7 @@ import { selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
 import Base from "~/layouts/Base.astro";
 import FigureStat from "~/components/FigureStat.astro";
+import DrawdownBudget from "~/components/DrawdownBudget.astro";
 import BulletChart from "~/components/charts/BulletChart.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type {
@@ -19,6 +20,7 @@ import { siteRouteOffered } from "@watermark/core/readiness";
 import { fmtRanged } from "@watermark/core/format";
 import { COOLING_MODEL_LABELS } from "@watermark/core/study";
 import { buildThermal } from "@watermark/core/thermal";
+import { buildWaterBudget } from "@watermark/core/waterBudget";
 import StudyAnnexBanner from "~/components/study/StudyAnnexBanner.astro";
 
 // The memo cross-link below is a deep link into the legal facet, which is now corpus-scoped
@@ -98,6 +100,13 @@ const hasGroundwater = hasFeed("drawdown") || hasFeed("dewatering");
 // flow; the thermal page screens the same load's HEAT against Ohio's temperature criterion. Read
 // through the shared `buildThermal` derivation rather than the raw feed, so the headroom formula
 // lives in one place and this teaser can never disagree with the page it links to.
+// The reservoir-drawdown budget (#1363) — the OPERATING constraint where supply is off-stream
+// storage; the 7Q10 bullet below it is then the worst-case bound. Null for a site whose bundle
+// carries no `water-budget` feed: the section is omitted, never borrowed from another city.
+const waterBudget = buildWaterBudget();
+// The documented route the campus's returns take to the public sewer, when a scenario carries one.
+const routedReturn = scenarios.map((s) => s.campus_routed_discharge).find((d) => d?.citation);
+
 const thermal = buildThermal();
 const thermalCritical = thermal?.meta.critical_count ?? 0;
 const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [];
@@ -123,6 +132,29 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
     )}
 
     {
+      waterBudget && (
+        <DrawdownBudget
+          budget={waterBudget}
+          returnRoute={routedReturn?.citation ?? null}
+          dischargeHref={siteRouteOffered(slug, "/study/discharge") ? withSite("/study/discharge") : null}
+        />
+      )
+    }
+
+    {
+      waterBudget && showScreen && (
+        <>
+          <h2 id="bound">The bound — the same draw against the river's low flow</h2>
+          <p class="card-meta">
+            Set the campus's net loss against the {riverName} at its design low flow and it measures
+            the <em>scale</em> of the basin stress. It is the ceiling on the question above, not a
+            withdrawal anyone proposes to make from the river.
+          </p>
+        </>
+      )
+    }
+
+    {
       showScreen && drawV && lowV && worst && (
         <BulletChart
           kicker="Bullet · draw vs design low flow"
@@ -144,7 +176,7 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
               evidenceNote: lowV.citation ?? lowV.source ?? undefined,
             },
           ]}
-          note={`The modeled ${worst.scenario.name} cooling draw (${fmt(drawV)}) is about ${drawRatio}× the ${riverName}'s 7Q10 design low flow (${fmt(lowV)}) — the drought flow Ohio writes discharge permits at. This is a basin-scale worst-case bound, not a river withdrawal: Lima draws treated water from five off-stream reservoirs (~15 BG) filled from the Auglaize and Ottawa at high flow, so the operating constraint is reservoir drawdown, not instantaneous river depletion.${liveV?.value != null ? ` Live flow today (${fmt(liveV)}) is far higher, but the screen is written for the dry floor.` : ""}`}
+          note={`The modeled ${worst.scenario.name} cooling draw (${fmt(drawV)}) is about ${drawRatio}× the ${riverName}'s 7Q10 design low flow (${fmt(lowV)}) — the drought flow Ohio writes discharge permits at. This is a basin-scale worst-case bound.${waterBudget ? ` It is not a river withdrawal: the supply is ${waterBudget.reservoirCount} off-stream reservoirs (${waterBudget.totalStorageBg.toFixed(1)} BG) filled from the ${waterBudget.rivers.map((r) => r.river.replace(/ River$/, "")).join(" and ")} at high flow, so the operating constraint is the reservoir drawdown above, not instantaneous river depletion.` : ""}${liveV?.value != null ? ` Live flow today (${fmt(liveV)}) is far higher, but the screen is written for the dry floor.` : ""}`}
         />
       )
     }
