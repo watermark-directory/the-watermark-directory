@@ -92,7 +92,7 @@ describe("wikiSites — which builds the wiki unions over", () => {
         lima: { entities: [] },
         "fort-wayne": { entities: [] },
         // Registered but NOT selectable: it emits no page tree, so nothing can link into it.
-        wilmington: { entities: [node("RLR INVESTMENTS")] },
+        "west-union": { entities: [node("RLR INVESTMENTS")] },
       }),
     );
     expect(net.wikiSites()).toEqual(["lima", "fort-wayne"]);

@@ -68,12 +68,15 @@ SCREENING bracket, not a permit) and `story` stays `absent`.
 
 ## Review gate (blocking)
 
-- [ ] Every written reference value is reviewed against a cited source (no fabricated values).
-- [ ] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation.
-- [ ] basin-screen coverage is sane for this site's receiving waters.
-- [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md).
-- [ ] Self-research first pass reviewed (run with --research; triage data/research/<slug>-<date>/).
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'wilmington' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
+Walked 2026-12-20 against `docs/onboarding.md` §4 (#1277). Promoted the same day.
+
+- [~] Every written reference value is reviewed against a cited source (no fabricated values). **Not attested end-to-end:** the 2026-12-20 pass reviewed the data-center register, the Ohio EPA and court instruments it added (#1471) and the low-flow screen, not every connector output. Tick this when a reviewer has.
+- [x] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. (`ssurgo-hsg ok — HSG C; matches profile`; `bosc-site-footprint.yaml` dominant_hsg C `[verified]`, #1470.)
+- [x] basin-screen coverage is sane for this site's receiving waters. (Little Miami inventory, 7/129 screened; at-site Todd Fork 7Q10 transferred from 03244000, 219 → 79 mi², `low-flow-screen.md` §3.3. The Lytle Creek violation is a finding, not a coverage defect.)
+- [x] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md). (`CLINTON_PARCEL_SCHEMA` auditor CAMA + `WILMINGTON_ZONING_SCHEMA` + national NFHL, #1470.)
+- [~] The civic registry is enumerated (`data/reference/subdivisions/wilmington/subdivisions.yaml`). **Not done — waived for promotion** on 2026-12-20, on the precedent of Urbana, Troy-Piqua and Fort Wayne, promoted without one. Still owed.
+- [x] Self-research first pass reviewed (2026-06-22, below).
+- [x] PROMOTION DONE 2026-12-20: `status: live` + `selectable: true` in `data/sites.yaml`, then `watermark sites sync` (#1277). Readiness at promotion: tier `case`; facility `seeded` (no air permit on the record as of 2026-12-20 — see `../oepa/wilmington/1GC10581.cgp.epa.yaml`).
 
 ## Self-research (Phase 5; #247) — 2026-06-22
 
