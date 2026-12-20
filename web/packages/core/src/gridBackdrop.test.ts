@@ -139,6 +139,17 @@ describe("gridBackdrop — the backup record is feed-sourced, not a second copy 
     expect(r?.cite.length).toBeGreaterThan(0);
   });
 
+  it("Sidney's record is read from a DRAFT with no final — graded pending, total derived", () => {
+    const r = buildBackupRecord("sidney");
+    expect(r).not.toBeNull();
+    expect(r?.nEngines).toBe(184); // the 2.75 MW units; the draft's six smaller ones are outside
+    expect(r?.perEngineMw).toBe(2.75);
+    expect(r?.backupMw).toBeCloseTo(506, 5);
+    expect(r?.totalBasis).toBe("derived"); // the draft states no fleet total
+    // Not Lima's grade: nothing has been redacted here, because nothing has been issued.
+    expect(r?.ratingBasis).toBe("draft_pending");
+  });
+
   it("a facility with no disclosed gensets is null — it never inherits Lima's fleet", () => {
     // Urbana's facility is site-plan-grounded (floor area, no air permit); WPAFB is a federal
     // enclave, which is forbidden genset fields at the type level; Coshocton has no feed at all.

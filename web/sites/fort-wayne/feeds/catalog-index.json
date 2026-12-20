@@ -1,7 +1,7 @@
 {
   "site": "fort-wayne",
   "catalog_version": "835cbfa5a3aba5a4f5989fbcaa44569572394aaca66714bae64dd85eaee6d6c0",
-  "contract_version": "2.11.0",
+  "contract_version": "2.12.0",
   "atoms": [
     {
       "handle": "concept:fort-wayne:7q10",

@@ -214,12 +214,17 @@ Amazon-owned, **cooling-water-discharging** Ohio data center that is **not this 
   Source: sidneyoh.com/526; DCD Oct 2025.
 - **Power utility:** AES Ohio (Dayton Power & Light / DP&L). `[verified]`
   Source: sidneyoh.com/526.
-- **Power draw (MW):** `[open]` — not disclosed in public records reviewed. The `_SIDNEY`
-  `SiteFacility` (#1378, 2026-07-13) carries an **investment-scaled `[inference]` screening
-  bracket** for the IT load (~150 / 250 / 350 MW low/central/high = the disclosed $3B campus ÷ a
-  ~$8.5–20M per MW-IT hyperscale construction-cost band) so the profile's power stack has an
-  input — it is **not** a disclosure and does **not** close this `[open]`; the disclosed
-  interconnection/air-permit MW remains the target to pull. No floor area is disclosed, so the
+- **Power draw (MW):** `[open]` — not disclosed in public records reviewed. From #1378
+  (2026-07-13) to 2026-12-20 the `_SIDNEY` `SiteFacility` carried an **investment-scaled
+  `[inference]` screening bracket** for the IT load (~150 / 250 / 350 MW low/central/high = the
+  disclosed $3B campus ÷ a ~$8.5–20M per MW-IT hyperscale construction-cost band). **Replaced
+  2026-12-20** by a bracket derived from the draft air permit's fleet (P0141118, eDoc 4330768):
+  184 generators × 2.75 MW = 506 MW of backup nameplate, × the network's N+1 convention (IT ≈
+  0.80–0.96 of backup, from Lima's 275/313) = **405 / 445 / 485 MW** low/central/high
+  `[inference]`. The new band sits wholly **above** the old one and the two are **not
+  reconciled**: a draft fleet may be sized for full build-out or beyond N+1, and a capex screen
+  may run low. Neither is a disclosure and neither closes this `[open]`; the draft states no
+  load, and the interconnection MW remains the target to pull. No floor area is disclosed, so the
   network's usual floor-area screen (Urbana #1327 / Troy-Piqua / Bowling Green) does not apply.
   **Re-checked 2026-07-31 (#1383): still `[open]`.** Five state permits have now issued across
   this project and **not one of them states a load** — a construction-stormwater coverage, an
@@ -505,6 +510,9 @@ Full watch log, per-route negatives and next-check queries:
   2026-07-31 verified negative was correct on its date and was overtaken when the application
   arrived 2026-08-03. That is about 513 MW of backup nameplate by arithmetic `[inference]`. It is
   **not** the campus load, which stays `[open]`, and the **final** permit is still to come.
+  Since 2026-12-20 the site profile grounds its facility on this draft (the 184 × 2.75 MW units,
+  rating basis `draft_pending`), which moved `facility` readiness from `seeded` to `live`; the
+  grade is to be re-read against the final.
   Jurisdiction for the air program is Ohio EPA **NWDO** (not RAPCA, which covers
   Clark/Darke/Greene/Miami/Montgomery/Preble); surface water for the same county is **SWDO**.
 - **OHD000001 (draft data-center NPDES general permit):** **abandoned.** Ohio EPA Community Notice
@@ -648,7 +656,8 @@ structured in [`incentive-instruments.yaml`](incentive-instruments.yaml)). What 
     D. Whitacre, Advanced Civil Design Inc, E-68154, 2026-04-16; Ohio EPA approved 2026-06-16
     (internal DSW-7167, cross-checking the PTI already held). **No cooling design**: "cooling",
     "pump", "force main", "manhole" and every pipe material are absent from its text layer, so the
-    campus MW and cooling method stay `[open]` and `facility` readiness stays `seeded`. It carries
+    campus MW and cooling method stay `[open]` and `facility` readiness stayed `seeded` on this
+    pull (it moved to `live` on 2026-12-20, on the draft air permit, not on this plan set). It carries
     no building footprint either. Structured read
     [`../oepa/sidney/4158406.plan.yaml`](../oepa/sidney/4158406.plan.yaml). The companion
     **application package (eDoc `4158414`, 18 pp.)** was **read 2026-12-18** by OCR on 300 DPI

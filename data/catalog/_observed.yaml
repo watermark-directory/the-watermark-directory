@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T14:47:53.148075+00:00'
+reconciled_at: '2026-12-20T16:16:10.129376+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -61,10 +61,10 @@ entries:
     site_scope: basin-shared
   air-met-stations:
     exists: true
-    sha256: 8b6acdccd658a4e534f8f2cd7e15c393d31e210408fcc7bf37b99ca24a22e24e
-    size_bytes: 2870
+    sha256: b757c18fe4a2db3e77aa33a4ea71dcce25dae31861b80f9c8a5961689eee5df3
+    size_bytes: 4519
     lfs_materialized: true
-    file_count: 2
+    file_count: 3
     missing: []
     asof: null
     stale: false
@@ -82,6 +82,14 @@ entries:
         exists: true
         sha256: 8815e144a081374d59d50ab86b37fc411d63aa85106b33367103e4cdb28dc915
         size_bytes: 1420
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      sidney:
+        exists: true
+        sha256: 2b1544f800206c9f92e46f35075ad3ba4a4076d8cfb03c028b76d9445c2f143a
+        size_bytes: 1649
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -369,8 +377,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: efb5f48678014bfc00dce8ed0c337673a83b427cc2db108529a545274db7fdfa
-    size_bytes: 814323
+    sha256: fe777f575a306a7e0bb4aef2372a7331cffde4e8d3cb5a997b11065452d5fb60
+    size_bytes: 815123
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -572,8 +580,8 @@ entries:
         stale: false
       sidney:
         exists: true
-        sha256: 5d02bfca9fab84874aa19e4266cdbfa925c38f7a0ad100a966b420231f165b88
-        size_bytes: 67298
+        sha256: 89bdfd012d7b9d1fc51c77f6e5cb8922df0c6574d2b85b1cc3919ac84e9e3423
+        size_bytes: 68098
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -876,8 +884,8 @@ entries:
     site_scope: site:shalersville
   data-centers-sidney:
     exists: true
-    sha256: 5d02bfca9fab84874aa19e4266cdbfa925c38f7a0ad100a966b420231f165b88
-    size_bytes: 67298
+    sha256: 89bdfd012d7b9d1fc51c77f6e5cb8922df0c6574d2b85b1cc3919ac84e9e3423
+    size_bytes: 68098
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1453,8 +1461,8 @@ entries:
     site_scope: basin-shared
   eia-consumer-energy:
     exists: true
-    sha256: 01a4175fe7d58347895759746bf5a8d87248cad83428e05e0108d50a0806271e
-    size_bytes: 101506
+    sha256: f27769774422ea6768523617ad94f1dec18d212bfcb4459a5afa02c8b2650f26
+    size_bytes: 105655
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -1616,8 +1624,8 @@ entries:
         stale: false
       sidney:
         exists: true
-        sha256: 27e447a04909a5c9c4652a1432cc273efb858ebddc130173d1a490de9fb0a081
-        size_bytes: 1232
+        sha256: 2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3
+        size_bytes: 5381
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1720,8 +1728,8 @@ entries:
         stale: false
   eia-demand-pressure:
     exists: true
-    sha256: 09fd968643c5016a03974934253322be0179184a18787f97de39eb45e59a6408
-    size_bytes: 31135
+    sha256: 01115f9ffa611bc4cf70bbb31a63a2eb69c0631fbb8aed7bc31a1609b0d4c582
+    size_bytes: 31131
     lfs_materialized: true
     file_count: 10
     missing: []
@@ -1763,8 +1771,8 @@ entries:
         stale: false
       sidney:
         exists: true
-        sha256: 45b4574f97ebc8aef8e2b3b0619a2993879492430ae589d4b2fc5d6d94833ebb
-        size_bytes: 3115
+        sha256: 30664dc818092e61ea0ea26b9dde464bc82f384028e466462462ba24597568d5
+        size_bytes: 3111
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1811,8 +1819,8 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: 5c4870fd664aadb45743d45162ec31523ec257880bdd0613acb51004892f9634
-    size_bytes: 144044
+    sha256: 3da1c9657f6e9d2b0aaa3fb6d9d7291ce02dfbca45c6662b958e41e94f94308b
+    size_bytes: 144033
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -1974,8 +1982,8 @@ entries:
         stale: false
       sidney:
         exists: true
-        sha256: 81f3657e91d850f20f296f84e28e70252004c1aa8c7e4b7124a9ddf1ae24d32b
-        size_bytes: 5922
+        sha256: 7f79fcc9d751c847d6a3b19ff52d4f73fb7f797833b35ef8122410ab7b4039aa
+        size_bytes: 5911
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3603,8 +3611,8 @@ entries:
     site_scope: site:sandusky
   oepa-sidney:
     exists: true
-    sha256: a254e908dc86870dbd82dbcfafdedd930f7dd974cd6e288042330f88b225b93d
-    size_bytes: 67008
+    sha256: f80a0ee145ee46c39d5ca306d1ce208771bb69ddd387fafb73e044eb7be33785
+    size_bytes: 67214
     lfs_materialized: true
     file_count: 13
     missing: []
@@ -4377,8 +4385,8 @@ entries:
     site_scope: site:sidney
   sidney-regulatory-watch:
     exists: true
-    sha256: 22c2445ba265ccc2e3f7cf96d26d4db13c2aa2eecde027599269d3736279b078
-    size_bytes: 164187
+    sha256: dc21fb0d2df3baf5916e17deb166d06438fbd0403c04554f8f854d3dfe7f8c7c
+    size_bytes: 168038
     lfs_materialized: true
     file_count: 3
     missing: []

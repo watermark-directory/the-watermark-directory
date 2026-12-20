@@ -90,17 +90,28 @@ const redaction: TeardownRedaction | null =
       }
     : null;
 
+// A third situation, distinct from both (Sidney): the rating IS on the record, but only on a
+// draft permit whose final has not issued. Nothing is redacted — there is no issued permit — and
+// nobody "cites" the backup total, because it is this platform's count × rating, not a figure
+// the draft states. So the lead neither reveals a redaction nor claims the rating is absent.
+const draftPending = backup?.ratingBasis === "draft_pending";
+
 // The report's own headline + meta, composed from the same feed figures the body renders (#1771)
 // rather than restated as Lima's. A site with no disclosed fleet leads with the absence.
 const backupText = backup ? fmtBackupMw(backup) : null;
 const h1 = redaction
   ? "The number everyone cites is the backup — and it's redacted"
-  : backup
-    ? "The number everyone cites is the backup, not the load"
-    : "The load this site will carry is not on the record";
-const description = backupText
-  ? `The famous ${backupText} is backup, not load${redaction ? " — and the number behind it is redacted in the issued permit" : ""}. So the working load is an inference: ${backupText} backup → IT via N+1 → × PUE ≈ ${Math.round(draw.central)} MW${pctOfUtility !== null && baseline ? `, ~${pctOfUtility.toFixed(1)}% of all retail electricity ${baseline.utilityLabel} sells` : ""}${jobs !== null ? `, for ~${jobs} jobs` : ""}.`
-  : `No backup-generation record is on this site's file, so the load it will carry stays [open]. What the inference chain can still say: IT via N+1 → × PUE ≈ ${Math.round(draw.central)} MW.`;
+  : draftPending
+    ? "The draft permit states the backup, not the load"
+    : backup
+      ? "The number everyone cites is the backup, not the load"
+      : "The load this site will carry is not on the record";
+const description =
+  draftPending && backupText
+    ? `A draft air permit lists ${backup?.nEngines} emergency gensets — ${backupText} of backup by count × rating, not a load, and no final permit has issued. So the working load is an inference: ${backupText} backup → IT via N+1 → × PUE ≈ ${Math.round(draw.central)} MW${pctOfUtility !== null && baseline ? `, ~${pctOfUtility.toFixed(1)}% of all retail electricity ${baseline.utilityLabel} sells` : ""}${jobs !== null ? `, for ~${jobs} jobs` : ""}.`
+    : backupText
+      ? `The famous ${backupText} is backup, not load${redaction ? " — and the number behind it is redacted in the issued permit" : ""}. So the working load is an inference: ${backupText} backup → IT via N+1 → × PUE ≈ ${Math.round(draw.central)} MW${pctOfUtility !== null && baseline ? `, ~${pctOfUtility.toFixed(1)}% of all retail electricity ${baseline.utilityLabel} sells` : ""}${jobs !== null ? `, for ~${jobs} jobs` : ""}.`
+      : `No backup-generation record is on this site's file, so the load it will carry stays [open]. What the inference chain can still say: IT via N+1 → × PUE ≈ ${Math.round(draw.central)} MW.`;
 ---
 
 <ReportShell
@@ -112,7 +123,15 @@ const description = backupText
 >
   <Fragment slot="lead">
       <p class="section-lead">
-        {backup ? (
+        {backup && draftPending ? (
+          <Fragment>
+            A <em>draft</em> air permit lists {backup.nEngines} emergency gensets at a stated
+            per-engine rating: <strong>{backupText}</strong> of <em>backup generation</em> by
+            count × rating, <strong>not the operating load</strong> — and{" "}
+            <strong>no final permit has issued</strong>, so the fleet itself can still change.
+            The working draw can only be inferred:
+          </Fragment>
+        ) : backup ? (
           <Fragment>
             Every summary repeats <strong>{backupText}</strong>. It is <em>backup generation</em> —
             {" "}{backup.nEngines} emergency gensets — <strong>not the operating load</strong>, and
@@ -184,7 +203,7 @@ const description = backupText
                   <code>
                     {backup.ratingBasis === "derived" || backup.totalBasis === "derived"
                       ? "[inference]"
-                      : backup.ratingBasis === "draft_only"
+                      : backup.ratingBasis === "draft_only" || backup.ratingBasis === "draft_pending"
                         ? "[verified: draft]"
                         : "[verified]"}
                   </code>

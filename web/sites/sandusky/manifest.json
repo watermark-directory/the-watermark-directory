@@ -1,8 +1,8 @@
 {
   "site": "sandusky",
   "bundle_version": "1.0.0",
-  "contract_version": "2.11.0",
-  "generated_at": "2026-12-19T18:25:14+00:00",
+  "contract_version": "2.12.0",
+  "generated_at": "2026-12-20T15:58:10+00:00",
   "feed_count": 31,
   "row_total": 498,
   "readiness": {

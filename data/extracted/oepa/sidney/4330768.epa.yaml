@@ -135,8 +135,10 @@ what_this_does_not_establish:
     note: >-
       The draft discloses the backup fleet, not the load. Under the SiteFacility model a permit
       disclosure of the fleet is the "air-permit-grounded" mode (Lima, Fort Wayne), from which the
-      IT load is DERIVED as an [inference]. Whether to ground Sidney's facility on a DRAFT is a
-      separate decision, not made here; the profile is unchanged by this extraction.
+      IT load is DERIVED as an [inference]. This extraction left that decision open. It was taken
+      on 2026-12-20: the Sidney profile now grounds its fleet on this draft (184 x 2.75 MW, rating
+      basis `draft_pending`) and derives an IT band of 405-485 MW from it. That band is the
+      profile's inference; nothing in this document states it, and the IT load stays [open] here.
   - what: The legal applicant
     status: '[open]'
     note: See action.applicant.
