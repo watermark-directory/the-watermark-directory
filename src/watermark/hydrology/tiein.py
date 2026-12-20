@@ -37,7 +37,7 @@ from pyproj import Transformer
 from watermark.config import Settings, get_settings
 from watermark.hydrology._geo import haversine_ft
 from watermark.hydrology.basin import _BASIN_POTW_INVENTORY
-from watermark.hydrology.models import ProvenancedValue
+from watermark.hydrology.models import ProvenancedValue, SourceKind
 from watermark.sites import SanitaryTieIn, active_profile
 from watermark.yamlio import safe_load
 
@@ -131,6 +131,16 @@ class OverflowInventoryExtraction(BaseModel):
     overflow_inventory: OverflowInventory
 
 
+class FitProvenance(BaseModel):
+    """Provenance for the pixel -> State Plane fit as a whole (the fit is not a single number)."""
+
+    source: SourceKind
+    citation: str
+    confidence: Literal["high", "medium", "low"]
+    asof: str
+    basis: str  # why the confidence is what it is
+
+
 class SimilarityFit(BaseModel):
     """Pixel -> State Plane fit: ``E + iN = a * (x - i*y) + b`` (image y runs down)."""
 
@@ -195,7 +205,7 @@ class TieInScreen(BaseModel):
     longitude: float
     tolerance_ft: float
     fit: SimilarityFit
-    fit_citation: str
+    fit_provenance: FitProvenance
     scale_check_ratio: float  # fitted ft/px over the printed scale's nominal ft/px
     named_outfall: Distance
     nearest_overflow: Distance
@@ -362,7 +372,24 @@ def screen_tie_in(settings: Settings | None = None) -> TieInScreen:
         longitude=round(lon, 6),
         tolerance_ft=tol,
         fit=fit,
-        fit_citation=tie_cite,
+        fit_provenance=FitProvenance(
+            source="derived",
+            citation=tie_cite,
+            # The fit is between surveyed coordinates printed on the sheet and their plotted
+            # markers; it is graded on how well it closes and on its scale against the printed one.
+            confidence=(
+                "high"
+                if fit.max_residual_ft <= 5.0
+                and abs(fit.ft_per_pixel / tie.render.nominal_ft_per_pixel - 1.0) <= 0.005
+                else "medium"
+            ),
+            asof=tie_doc.asof,
+            basis=(
+                f"{len(tie.control_points)} control points close to "
+                f"{fit.max_residual_ft:.1f} ft; fitted scale "
+                f"{fit.ft_per_pixel / tie.render.nominal_ft_per_pixel:.4f} of the printed scale"
+            ),
+        ),
         scale_check_ratio=round(fit.ft_per_pixel / tie.render.nominal_ft_per_pixel, 4),
         named_outfall=out_dist,
         nearest_overflow=near_dist,

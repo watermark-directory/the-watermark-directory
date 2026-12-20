@@ -107,7 +107,12 @@ def test_every_quantity_carries_provenance(screen) -> None:  # type: ignore[no-u
         assert pv.asof
         assert pv.low is not None and pv.high is not None  # the tie-in's tolerance, as a band
     assert "edoc-1840393.pdf" in (screen.nearest_overflow.distance_ft.citation or "")
-    assert "4230061.pdf" in screen.fit_citation
+    fp = screen.fit_provenance
+    assert fp.source == "derived"
+    assert "4230061.pdf" in fp.citation
+    assert fp.confidence == "high"  # closes to ~1 ft at the printed scale
+    assert fp.asof == "2026-08-14"
+    assert "control points close to" in fp.basis
 
 
 def test_a_site_without_a_drawn_tie_in_is_refused() -> None:
