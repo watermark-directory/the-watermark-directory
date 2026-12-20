@@ -10,7 +10,13 @@ from rich.table import Table
 
 from watermark.cli._base import console, get_settings, leads_app
 from watermark.site import leads as leads_mod
-from watermark.site.gh_leads import GithubLeadsError, fetch_site_issues, issue_to_lead, merge_leads
+from watermark.site.gh_leads import (
+    GithubLeadsError,
+    fetch_site_issues,
+    is_gh_backed,
+    issue_to_lead,
+    merge_leads,
+)
 from watermark.sites import site_scoped_path
 
 
@@ -30,8 +36,8 @@ def leads_sync(
     """Pull open GitHub issues tagged area:evidence + site:<slug> into leads.yaml.
 
     Issues with ``lead:kind:*`` and ``lead:status:*`` labels are mapped to
-    :class:`~watermark.site.feeds.LeadItem`s and merged with any hand-curated entries
-    (those with no ``issue`` field) that are preserved verbatim.
+    :class:`~watermark.site.feeds.LeadItem`s and merged with the hand-curated entries (every
+    lead whose id is not ``GH-<n>``, whether or not it cites an ``issue``), preserved verbatim.
     """
     settings = get_settings()
     slug = settings.site
@@ -68,9 +74,9 @@ def leads_sync(
 
     merged = merge_leads(gh_items, existing)
 
-    existing_gh_ids = {item.issue for item in existing if item.issue is not None}
-    new_gh_ids = {item.issue for item in gh_items}
-    n_preserved = sum(1 for item in existing if item.issue is None)
+    existing_gh_ids = {item.issue for item in existing if is_gh_backed(item)}
+    new_gh_ids = {item.issue for item in merged if is_gh_backed(item)}
+    n_preserved = sum(1 for item in existing if not is_gh_backed(item))
     n_added = len(new_gh_ids - existing_gh_ids)
     n_removed = len(existing_gh_ids - new_gh_ids)
     n_updated = len(existing_gh_ids & new_gh_ids)

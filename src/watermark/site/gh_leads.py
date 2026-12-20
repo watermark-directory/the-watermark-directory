@@ -2,10 +2,17 @@
 
 Issues are the source of truth for GH-backed leads. An issue qualifies when it carries
 both ``area:evidence`` and ``site:<slug>`` labels, plus the lead-vocabulary labels
-(``lead:kind:*``, ``lead:status:*``, optionally ``lead:tag:*``). Hand-curated leads
-with no ``issue`` field in the existing store are preserved verbatim through
-:func:`merge_leads`; GH-backed entries (those with a matching ``issue`` number) are
-replaced wholesale on each sync.
+(``lead:kind:*``, ``lead:status:*``, optionally ``lead:tag:*``).
+
+Ownership is decided by the lead's ``id``, not its ``issue``: a GH-backed lead is one this
+module minted, so its id is ``GH-<number>`` (:func:`issue_to_lead`), and only those are
+replaced wholesale on each sync. Every other lead is hand-curated and preserved verbatim
+through :func:`merge_leads` — **including one that sets ``issue``**. Curated boards use
+``issue`` to cite the tracking issue behind a lead, and the site renders it as a link
+(``web/src/pages/network/[site]/leads.astro``); before this rule a sync deleted every such
+lead, or collapsed several curated leads into one ``GH-<n>`` mirror of their shared issue.
+A fetched issue that a curated lead already cites is not mirrored alongside it: the curated
+entry is the board's statement of that question.
 """
 
 from __future__ import annotations
@@ -137,19 +144,35 @@ def issue_to_lead(issue: GithubIssue) -> LeadItem | None:
     )
 
 
+_GH_ID_PREFIX = "GH-"
+
+
+def is_gh_backed(item: LeadItem) -> bool:
+    """True when *item* was minted from a GitHub issue by :func:`issue_to_lead` (id ``GH-<n>``)."""
+    return item.id.startswith(_GH_ID_PREFIX)
+
+
 def merge_leads(
     gh_items: list[LeadItem],
     existing: list[LeadItem],
 ) -> list[LeadItem]:
     """Merge GH-fetched leads with a site's existing store.
 
-    - *preserved*: existing leads with ``issue is None`` (hand-curated) — kept verbatim.
-    - *gh_items*: the fresh GH-sourced set — replaces any prior GH-backed entries wholesale.
+    - *preserved*: existing leads whose id is not ``GH-<n>`` (hand-curated) — kept verbatim,
+      whether or not they cite a tracking ``issue``.
+    - *gh_items*: the fresh GH-sourced set — replaces any prior GH-backed entries wholesale,
+      less any issue a preserved lead already cites (it would duplicate that lead).
 
     Result: ``preserved + sorted(gh_items, key=issue_number)``.
     """
-    preserved = [item for item in existing if item.issue is None]
-    gh_sorted = sorted(gh_items, key=lambda x: x.issue or 0)
+    preserved = [item for item in existing if not is_gh_backed(item)]
+    cited = {item.issue for item in preserved if item.issue is not None}
+    shadowed = sorted(item.issue for item in gh_items if item.issue in cited)
+    gh_sorted = sorted(
+        (item for item in gh_items if item.issue not in cited), key=lambda x: x.issue or 0
+    )
+    if shadowed:
+        log.info("gh_leads.shadowed_by_curated", issues=shadowed)
     log.info(
         "gh_leads.merged",
         preserved=len(preserved),
