@@ -106,6 +106,24 @@ def _footprint_path(settings: Settings) -> Path:
     return settings.data_dir / active_profile(settings).footprint_relpath
 
 
+def storm_area_name(settings: Settings) -> str:
+    """The name a storm result gives its modeled area: the site's own, never another site's."""
+    prof = active_profile(settings)
+    if prof.storm_area_label:
+        return prof.storm_area_label
+    if prof.facility is not None:
+        return f"{prof.facility.name} site ({prof.place})"
+    return f"{prof.place} site"
+
+
+def storm_area_citation(path: Path, settings: Settings) -> str:
+    """The citation on the modeled acreage: the committed geometry file and what it records."""
+    note = active_profile(settings).parcels_citation_note or (
+        "recorded ownership holding; see the file's bosc:provenance"
+    )
+    return f"{path.name} ({note})"
+
+
 def load_footprint_record(
     settings: Settings | None = None,
 ) -> SiteFootprint | DocumentaryFootprint | None:
@@ -212,7 +230,7 @@ def run_storm_scenario(
 
     acres = geo.parcels_total_acres(path, settings=settings)
     area = ProvenancedValue.from_document(
-        acres, "acre", citation=f"{path.name} (recorded Bistrozzi parcel footprints)"
+        acres, "acre", citation=storm_area_citation(path, settings)
     )
     hsg = _resolve_hsg(path, settings=settings, live=live)
 
@@ -265,7 +283,7 @@ def run_storm_scenario(
         )
 
     runoff = StormRunoff(
-        name="BOSC data-center campus",
+        name=storm_area_name(settings),
         area=area,
         hsg=hsg.pre_hsg,
         hsg_drainage=hsg,
@@ -954,7 +972,7 @@ def screen_campus_discharge(
         footprint_area=ProvenancedValue.from_document(
             round(acres, 1),
             "acre",
-            citation=f"{parcels.name} (recorded Bistrozzi parcel footprints)",
+            citation=storm_area_citation(parcels, settings),
         ),
         impervious_acres=footprint.impervious_acres,
         developed_acres=footprint.developed_acres,

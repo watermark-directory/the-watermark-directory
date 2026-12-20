@@ -8,8 +8,10 @@ acreage is ``[open]``, which the loader reads as "no model-ready footprint" rath
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import pytest
+import yaml
 from pydantic import ValidationError
 
 from watermark.config import Settings
@@ -73,19 +75,55 @@ def test_an_undeclared_documentary_shaped_record_still_fails_loudly(tmp_path: Pa
         stormwater.load_site_footprint(settings)
 
 
-def test_a_documentary_record_still_needs_its_boundary(tmp_path: Path) -> None:
-    settings = _write(
-        tmp_path, "springfield", "record_kind: documentary\nsite: x\nreceiving_water: y\n"
-    )
-    with pytest.raises(ValidationError):
+def _committed(slug: str) -> dict[str, Any]:
+    data: dict[str, Any] = safe_load((DATA / SITES[slug].footprint_relpath).read_text("utf-8"))
+    return data
+
+
+def _dump(tmp_path: Path, record: dict[str, Any]) -> Settings:
+    return _write(tmp_path, "springfield", yaml.safe_dump(record, sort_keys=False))
+
+
+@pytest.mark.parametrize("missing", [None, "boundary_basis", "parcel_acres", "receiving_water"])
+def test_a_documentary_record_needs_each_required_field(
+    tmp_path: Path, missing: str | None
+) -> None:
+    # Start from a committed documentary record and drop exactly one field, so each case can only
+    # fail on the constraint it names; the unmodified copy (missing=None) is the control.
+    record = _committed("springfield")
+    if missing is None:
+        assert isinstance(
+            stormwater.load_footprint_record(_dump(tmp_path, record)), DocumentaryFootprint
+        )
+        return
+    del record[missing]
+    with pytest.raises(ValidationError, match=missing):
+        stormwater.load_footprint_record(_dump(tmp_path, record))
+
+
+@pytest.mark.parametrize("kind", ["permit", "documentery", "Permit", ""])
+def test_record_kind_is_a_closed_vocabulary(tmp_path: Path, kind: str) -> None:
+    # Start from Lima's valid permit record and change only record_kind: "permit" is the control,
+    # and any other value is rejected rather than read as either kind.
+    record = {**_committed("lima"), "record_kind": kind}
+    settings = _dump(tmp_path, record)
+    if kind == "permit":
+        assert isinstance(stormwater.load_footprint_record(settings), SiteFootprint)
+        return
+    with pytest.raises(ValidationError, match="record_kind"):
         stormwater.load_footprint_record(settings)
 
 
-def test_a_permit_record_cannot_pass_as_documentary(tmp_path: Path) -> None:
-    # The kind is a closed vocabulary: a typo is not silently read as either.
-    settings = _write(tmp_path, "springfield", "record_kind: documentery\nsite: x\n")
-    with pytest.raises(ValidationError):
-        stormwater.load_footprint_record(settings)
+def test_a_peer_storm_result_carries_its_own_name_and_citation() -> None:
+    lima = Settings(site="lima", data_dir=DATA)
+    assert stormwater.storm_area_name(lima) == "BOSC data-center campus"
+    assert "Bistrozzi" in stormwater.storm_area_citation(Path("p.geojson"), lima)
+    spr = Settings(site="springfield", data_dir=DATA)
+    assert stormwater.storm_area_name(spr) == '5C Data Centers "CMH01" site (Springfield)'
+    assert "Bistrozzi" not in stormwater.storm_area_citation(Path("p.geojson"), spr)
+    for slug in SITES:
+        if slug != "lima":
+            assert "BOSC" not in stormwater.storm_area_name(Settings(site=slug, data_dir=DATA))
 
 
 def test_the_discharge_screen_names_why_it_is_held_out() -> None:

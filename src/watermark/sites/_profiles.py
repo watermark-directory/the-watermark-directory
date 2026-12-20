@@ -115,6 +115,8 @@ _LIMA = SiteProfile(
     },
     parcels_relpath="reference/periplus/bosc-parcels.geojson",
     footprint_relpath="extracted/plans/bosc-site-footprint.yaml",
+    storm_area_label="BOSC data-center campus",
+    parcels_citation_note="recorded Bistrozzi parcel footprints",
     corridor_geo_relpath="reference/periplus",  # the frozen Periplus corridor study area + centerline
     dewatering_wellfield_relpath="reference/ohio-waterwells/lima-campus-dewatering.csv",
     # The Ottawa River reach bracketing the campus: gains from the Lima gage (upstream, 128 sq mi)
