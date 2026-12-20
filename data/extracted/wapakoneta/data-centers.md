@@ -1412,7 +1412,19 @@ were read by OCR at 300 DPI. Residents' addresses in them are not repeated here.
   - A project company under another name (an "Apollo" LLC, say) would not show in a search by these
     names `[open]`. Re-run the search when a development agreement names its parties.
   - CTS's identity therefore cannot come from Ohio yet. Its home-state record (South Carolina is
-    the only state its site names) is now the next instrument `[open]`.
+    the only state its site names) was the next instrument.
+- **South Carolina Secretary of State.** Its business search asks for a CAPTCHA, so the requester
+  ran it by hand on 2026-12-20, for Colocation Technology, CTS Infrastructure and CTS SC Holdings,
+  and reports that **no entity is registered there either** `[reference]`. Again the requester's
+  search, not a captured record.
+  - `[inference]` South Carolina is named on CTS's site, not shown to be where it was formed, so
+    the absence there does not make CTS unregistered anywhere.
+  - The one address on the record is the 11-16 minutes' "909 Corporate Drive, CA" (§2026-11-16).
+    If "CA" means California, that state's business search is the next instrument; it may also
+    be a transcription of something else `[open]`. Delaware, where many LLCs form, is the other
+    candidate, and its free search gives names only.
+  - Duos's agreement with "CTS Infrastructure LLC" to buy "CTS SC Holdings LLC" (§Note 14 above)
+    would name each party's state of formation, if Duos ever files it as an exhibit `[open]`.
 
 ### The Council record, October and November `[verified]` as to the minutes
 
@@ -1450,8 +1462,9 @@ were read by OCR at 300 DPI. Residents' addresses in them are not repeated here.
 - The operator, the land and the generators' air permit are each still unfiled, which is
   consistent with the City's account of "only information gathering".
 - **To pull:** the 12-21 agenda and minutes (the December date, and any development agreement on
-  first reading); the South Carolina record for CTS, and the Ohio SOS search again once an
-  agreement names its parties; an Ohio EPA air permit, once one is filed.
+  first reading); CTS's state of formation (California, on the minutes' "CA", or Delaware), and
+  the Ohio SOS search again once an agreement names its parties; an Ohio EPA air permit, once one
+  is filed.
 
 ## Appendix — the City's statement, as pasted (2026-10-12)
 
