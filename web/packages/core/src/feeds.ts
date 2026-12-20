@@ -685,7 +685,7 @@ export interface DewateringReport {
   caveats: string[];
 }
 
-// --- the reservoir-drawdown budget (`water-budget` feed, contract 2.12.0, #1363) ---------------
+// --- the reservoir-drawdown budget (`water-budget` feed, contract 2.13.0, #1363) ---------------
 // The OPERATING water constraint for a site supplied from off-stream storage: the campus's
 // makeup draws down shared reservoirs, so the binding screen is drawdown, not the instantaneous
 // river depletion `hydrology-scenarios` bounds (`watermark.hydrology.supply`).
@@ -1638,10 +1638,13 @@ export type FacilityKind = "data_center" | "federal_installation";
  *  The genset count is a verbatim permit disclosure everywhere it appears; the rating is not, and
  *  the backup total inherits whichever grade this carries. `draft_only` — stated on the draft
  *  public notice and redacted as CBI in the issued permit (Lima's ~2,750 ekW): still a record
- *  figure, `[verified: draft]`, and the redaction is the story. `derived` — the permit states no
+ *  figure, `[verified: draft]`, and the redaction is the story. `draft_pending` — stated on a
+ *  draft whose final has NOT issued (Sidney's draft PTI P0141118): also `[verified: draft]`, but
+ *  nothing is redacted because there is no issued permit, so it must never render the withheld-
+ *  record story. `derived` — the permit states no
  *  electrical rating at all and the figure is back-derived (Fort Wayne, from heat input):
  *  `[inference]`, so a total resting on it is never rendered as verified. */
-export type GensetRatingBasis = "disclosed" | "draft_only" | "derived";
+export type GensetRatingBasis = "disclosed" | "draft_only" | "draft_pending" | "derived";
 
 /** One disclosed facility — the `facility` feed row (`bosc.site.feeds.FacilityItem`, #1628/#1664). */
 export interface FacilityItem {
@@ -1668,6 +1671,7 @@ export interface FacilityItem {
   // marker as data. Null total = no total is on this fleet's record, so a consumer that needs
   // one derives it from count × rating and must label it derived. `genset_rating_basis` grades
   // the per-engine rating (`draft_only` = on the draft, CBI-redacted in the issued permit;
+  // `draft_pending` = on a draft whose final has not issued;
   // `derived` = back-derived from heat input) so a consumer can grade the backup figure without
   // reading permit prose.
   genset_count?: number | null;

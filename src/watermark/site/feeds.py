@@ -798,7 +798,14 @@ from watermark.sites import (
 #   `pages_read: []`) and every other category keep null locators: none is invented. Additive
 #   for feed READERS; a pre-2.11 timeline.schema.json rejects the new key — MINOR, schema
 #   refresh required.
-# 2.12.0: adds the `water-budget` object feed (#1363) — the reservoir-drawdown budget
+# 2.12.0: `FacilityItem.genset_rating_basis` gains a fourth grade, `draft_pending` — a
+#   per-engine rating stated on a DRAFT air permit whose final has not issued (Sidney's draft
+#   PTI P0141118). It is not `draft_only`: that grade means the issued permit REDACTS the rating
+#   (Lima), and every consumer renders it as a withheld record — a claim that is false where
+#   there is no issued permit yet. Additive for feed READERS that treat the grade as an open
+#   string; a pre-2.12 facility.schema.json rejects the new enum member — MINOR, schema refresh
+#   required.
+# 2.13.0: adds the `water-budget` object feed (#1363) — the reservoir-drawdown budget
 #   (`watermark.hydrology.models.SupplyBudgetProfile`). The volume axis has so far reached the
 #   site only as `hydrology-scenarios`' "N x the Ottawa 7Q10" figure, which is the worst-case
 #   bound: the supply is off-stream upground storage, so the governing frame is the draw on
@@ -809,8 +816,8 @@ from watermark.sites import (
 #   total agrees with the supply system's, the sequent-peak `RefillAdequacy`. Gated on the
 #   supply file's own `meta.site`, and withheld for a site whose cooling basis is bracketed —
 #   so a peer never inherits another city's reservoirs. MINOR — one additive feed, fully
-#   back-compatible (a pre-2.12 bundle simply has no budget to render).
-CONTRACT_VERSION = "2.12.0"
+#   back-compatible (a pre-2.13 bundle simply has no budget to render).
+CONTRACT_VERSION = "2.13.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1013,8 +1020,9 @@ class FacilityItem(BaseModel):
     it_load_citation: str | None = None  # a NON-permit derivation basis (screening bracket)
     # --- disclosed backup generation (#1771) ----------------------------------
     # The air permit's genset fleet: the count, the per-engine rating, and the grade of that
-    # rating (`draft_only` = on the draft, CBI-redacted in the issued permit — Lima; `derived` =
-    # no electrical rating on the record, back-derived from heat input — Fort Wayne). All None
+    # rating (`draft_only` = on the draft, CBI-redacted in the issued permit — Lima;
+    # `draft_pending` = on a draft whose final has not issued — Sidney; `derived` = no
+    # electrical rating on the record, back-derived from heat input — Fort Wayne). All None
     # for a facility with no disclosed on-site generation.
     genset_count: int | None = None
     genset_mw: float | None = None  # MW each (ekW)

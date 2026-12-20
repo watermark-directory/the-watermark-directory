@@ -22,7 +22,7 @@ from watermark.hydrology.model import PumpStation, RefillAdequacy, Reservoir, Wa
 from watermark.pipeline.hydrology import load_supply_budget
 from watermark.site.feeds import CONTRACT_VERSION
 
-_CV = "2.12.0"
+_CV = "2.13.0"
 
 
 def _manifest(bundle: Path) -> dict[str, Any]:
@@ -40,7 +40,7 @@ def _budget(bundle: Path) -> dict[str, Any] | None:
 
 
 def test_contract_version_bumped_for_the_water_budget_feed() -> None:
-    """One new feed → MINOR (2.11.0 → 2.12.0), back-compatible: a reader that doesn't know
+    """One new feed → MINOR (2.13.0 → 2.13.0), back-compatible: a reader that doesn't know
     `water-budget` is unaffected, and a pre-2.12 bundle simply has no budget to render."""
     assert CONTRACT_VERSION == _CV
 

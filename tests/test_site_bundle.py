@@ -19,13 +19,13 @@ from jsonschema.validators import Draft202012Validator
 
 from watermark.config import Settings
 from watermark.pipeline.corpus import relpath_in_scope
-from watermark.sites import SITES, effective_corpus_scope, get_profile
+from watermark.sites import SITES, GensetRatingBasis, effective_corpus_scope, get_profile
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 COMMITTED_SCHEMAS = REPO_ROOT / "data" / "site" / "bundle" / "schemas"
 # The expected bundle contract version (kept in step with `watermark.site.feeds.CONTRACT_VERSION`);
 # the fresh-export assertions below pin it so a bump lands here in one place.
-_CV = "2.12.0"
+_CV = "2.13.0"
 # The per-site offline bundles (#727): a full `watermark export` per registered site, the
 # committed input the Astro build reads with no Python step (`web/sites/<slug>/`).
 COMMITTED_BUNDLES = REPO_ROOT / "web" / "sites"
@@ -1242,8 +1242,8 @@ def test_troy_piqua_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> 
     assert len(records) == 3
 
 
-def test_sidney_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None:
-    """Sidney rose ``backdrop`` -> ``case``, and TWO domains moved to get it there.
+def test_sidney_exports_at_reference_tier(site_bundle: Callable[[str], Path]) -> None:
+    """Sidney rose ``backdrop`` -> ``case`` -> ``reference``, one domain at a time, each on a source.
 
     ``places`` moved first, on #1379's committed campus geometry:
     ``data/reference/sidney/parcel-assemblage.geojson`` is the Shelby County auditor CAMA record
@@ -1265,19 +1265,28 @@ def test_sidney_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None
     would have narrated. That is the shape epic #1968 retired: the domain asked for prose the record
     could not support, while the record itself read live. It now moves on the record.
 
-    What did NOT move is equally the point, and pinning it here is what makes this a guard:
-    ``facility`` stays ``seeded`` because the #1630 downgrade still holds — AWS discloses no floor
-    area and no interconnection figure, so the IT load is an investment-scaled ``[inference]``
-    bracket, never a disclosure. Committing land does not ground a load, and neither do permits:
-    five state instruments have now issued across this project and not one states a megawatt.
-    A future change that floats either off geometry or paperwork alone fails here."""
+    ``facility`` moved last, and for a long time it was the pin that made this test a guard: it
+    stayed ``seeded`` through five issued state instruments, because the #1630 downgrade held —
+    an investment-scaled ``[inference]`` bracket is a screen, never a disclosure, and neither land
+    nor paperwork grounds a load. What moved it is an instrument that names a fleet: Ohio EPA's
+    DRAFT air Permit-to-Install P0141118 (eDoc 4330768, 2026-11-09), 184 emergency generators rated
+    2.75 MW. The profile grounds on it deliberately and grades it ``draft_pending`` — on a draft,
+    no final issued — so the facility is instrument-grounded and the tier is ``reference``.
+
+    The guard that survives: the draft states a BACKUP fleet and no load. The IT band is derived
+    from it and stays ``[inference]``; ``live`` here means "an agency instrument documents the
+    facility", not "the megawatts are disclosed". A change that drops the draft grounding without
+    a final to replace it puts this back to ``seeded``, and should."""
     manifest = _manifest(site_bundle("sidney"))
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "case", f"sidney should now be a Case site, got {readiness}"
+    assert readiness["tier"] == "reference", f"sidney should be a Reference site, got {readiness}"
     domains = readiness["domains"]
     assert domains["backdrop"] == "live"
-    assert domains["facility"] == "seeded"  # disclosed but screening-only → seeded (#1630)
+    assert domains["facility"] == "live"  # fleet read from draft air PTI P0141118 (draft_pending)
+    campus = SITES["sidney"].campus
+    assert campus is not None and campus.genset_rating_basis is GensetRatingBasis.DRAFT_PENDING
+    assert campus.air_permit_relpath is None  # the permit-basis air model waits for the final
     assert domains["places"] == "live"  # committed campus geometry (#1379)
     assert domains["record"] == "live"  # WWTP permit + DMR >= RECORD_LIVE_THRESHOLD (#1383)
     # ``inquiry`` live on the study (#1971). #1947 asked Sidney to author a Project Rey walk to lift

@@ -1432,6 +1432,31 @@ def test_lima_carries_the_cited_backup_total_not_the_product() -> None:
     assert lima.genset_rating_basis is GensetRatingBasis.DRAFT_ONLY
 
 
+def test_sidney_reads_its_fleet_from_a_draft_and_grades_it_pending() -> None:
+    """Sidney's fleet is on a DRAFT air permit with no final issued — its own grade, not Lima's.
+
+    ``draft_only`` says the issued permit redacted what its draft stated; rendering Sidney under
+    it would publish a redaction that has not happened. ``draft_pending`` is the honest grade,
+    and it has an expiry: the final regrades it. The draft states no fleet total and no load, so
+    the total stays absent and the IT band is this profile's derivation over 184 x 2.75 MW — the
+    six smaller units the draft also lists are deliberately outside that product.
+    """
+    from watermark.sites import GensetRatingBasis, ItLoadGrounding
+
+    sidney = SITES["sidney"].facility
+    assert sidney is not None
+    assert sidney.genset_count == 184 and sidney.genset_mw == 2.75
+    assert sidney.genset_rating_basis is GensetRatingBasis.DRAFT_PENDING
+    assert sidney.genset_total_mw is None and sidney.genset_total_citation is None
+    assert sidney.it_load_grounding is ItLoadGrounding.PERMIT
+    assert sidney.air_permit_citation is not None and "DRAFT" in sidney.air_permit_citation
+    assert "4330768" in sidney.air_permit_citation
+    backup = sidney.genset_count * sidney.genset_mw
+    assert backup == 506.0
+    assert sidney.it_load_low_mw is not None and sidney.it_load_high_mw is not None
+    assert sidney.it_load_low_mw < sidney.it_load_mw < sidney.it_load_high_mw < backup
+
+
 def test_fort_wayne_declares_a_derived_rating_and_no_cited_total() -> None:
     """Fort Wayne's permit states heat input, not an electrical rating, and states no total.
 

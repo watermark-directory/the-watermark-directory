@@ -228,7 +228,7 @@ notes: >-
   would otherwise inherit the reference site's river, zone criterion and permittees as its own. A
   site-matched screen with no facility rows is dropped rather than shipped as a `count == 1` shell
   (the issue-1364 present-but-empty rule the sibling object feeds carry).
-  The `water-budget` object feed (issue 1363, contract 2.12.0) is the reservoir-drawdown budget —
+  The `water-budget` object feed (issue 1363, contract 2.13.0) is the reservoir-drawdown budget —
   the operating water constraint for a site supplied from off-stream storage, where the 7Q10
   multiple in `hydrology-scenarios` is only the worst-case bound. It assembles the committed
   `water-supply.yaml` and `refill-adequacy.yaml` (both part of the `hydrology` entry already

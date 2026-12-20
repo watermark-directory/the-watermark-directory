@@ -1,7 +1,7 @@
 {
   "site": "van-wert",
   "catalog_version": "d0a2b5f1f70b7fe49144c35bb39b6b80a0f38f1d2845f382cdcd90755dc3b6a5",
-  "contract_version": "2.12.0",
+  "contract_version": "2.13.0",
   "atoms": [
     {
       "handle": "concept:van-wert:7q10",

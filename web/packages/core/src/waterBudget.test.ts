@@ -101,7 +101,7 @@ function bundle(payload: WaterBudgetFeed | null): string {
     join(dir, "manifest.json"),
     JSON.stringify({
       bundle_version: "test",
-      contract_version: "2.12.0",
+      contract_version: "2.13.0",
       generated_at: "2026-01-01T00:00:00Z",
       feed_count: feeds.length,
       row_total: feeds.length,

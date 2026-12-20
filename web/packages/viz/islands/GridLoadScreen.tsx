@@ -102,11 +102,13 @@ export default function GridLoadScreen({
               <em>
                 {backup.ratingBasis === "draft_only"
                   ? "(draft)"
-                  : backup.ratingBasis === "derived"
-                    ? "(derived from heat input)"
-                    : backup.totalBasis === "derived"
-                      ? "(count × rating)"
-                      : "(permit)"}
+                  : backup.ratingBasis === "draft_pending"
+                    ? "(draft permit; final not issued)"
+                    : backup.ratingBasis === "derived"
+                      ? "(derived from heat input)"
+                      : backup.totalBasis === "derived"
+                        ? "(count × rating)"
+                        : "(permit)"}
               </em>
             </>
           ) : (
@@ -193,6 +195,12 @@ export default function GridLoadScreen({
             <>
               The per-engine rating that pins it is redacted in the issued permit — the band above exists{" "}
               <em>because</em> the record is withheld.
+            </>
+          ) : backup.ratingBasis === "draft_pending" ? (
+            <>
+              The fleet is read from a <em>draft</em> air permit; no final has issued, and a final can differ
+              from its draft. The operating load is not stated on it — the band above is{" "}
+              <code>[inference]</code> from the backup.
             </>
           ) : backup.ratingBasis === "derived" ? (
             <>
