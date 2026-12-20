@@ -527,6 +527,11 @@ class SiteFacility(BaseModel):
     # site's own power-derived consumptive as the high bound (no Lima FM-2 leak).
     blowdown_mgd: float | None = None
     blowdown_citation: str | None = None
+    # True when ``blowdown_mgd`` is a documented CEILING (a capacity or reservation), not a
+    # measured or disclosed discharge (#2090 follow-up). A ceiling above a regulatory threshold
+    # does not establish that the actual discharge exceeds it, so threshold verdicts read off a
+    # ceiling are conditional (the thermal (O)(5) exemption reports ``None``, not ``False``).
+    blowdown_is_ceiling: bool | None = None
     # The intake peer of ``blowdown_mgd``: a cooling MAKEUP withdrawal the record states outright
     # — a contracted service quantity, a permitted withdrawal, an operator disclosure (#1995).
     # Sidney is the network's inverse case and the reason this exists: AWS discloses no MW and no
@@ -640,6 +645,7 @@ class SiteFacility(BaseModel):
             ("gross_floor_area_sqft", self.gross_floor_area_sqft),
             ("disclosed_investment_usd", self.disclosed_investment_usd),
             ("blowdown_mgd", self.blowdown_mgd),
+            ("blowdown_is_ceiling", self.blowdown_is_ceiling),
             ("makeup_mgd", self.makeup_mgd),
             ("wue_l_per_kwh", self.wue_l_per_kwh),
             ("cycles_of_concentration", self.cycles_of_concentration),

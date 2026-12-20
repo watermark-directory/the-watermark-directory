@@ -1172,7 +1172,7 @@ def hydro_hypotheses(
     )
     for hr in comparison.hypotheses:
         built = ", ".join(r.via for r in hr.routing_applied) or "—"
-        held = ", ".join(r.via for r in hr.excluded_theorized) or "—"
+        held = ", ".join(r.via for r in hr.excluded) or "—"
         x7 = hr.diff_vs_baseline.multiple_of_7q10
         table.add_row(
             hr.hypothesis.name,
@@ -1184,10 +1184,10 @@ def hydro_hypotheses(
         )
     console.print(table)
     for hr in comparison.hypotheses:
-        for br in hr.excluded_theorized:
+        for br in hr.excluded:
             console.print(
                 f"[dim]{hr.hypothesis.name}: held out {br.via} → {', '.join(br.to)} "
-                f"(status: {br.status}) — Shawnee II has no confirmed BOSC routing.[/]"
+                f"(status: {br.status}) — not a confirmed BOSC route.[/]"
             )
     console.print(
         "\n[dim]`level` frames the same Lima-loop numbers against its scale (macro=Maumee "

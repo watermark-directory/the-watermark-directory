@@ -41,7 +41,7 @@ effluent-dominated at low flow.*
 1. **Interim BOSC sanitary discharge: 0.13 MGD at 83 °F** ([sanitary-economics.yaml](sanitary-economics.yaml); minutes 2025-07-29) [document]. Two notes:
    - **Thermal.** 83 °F is a warm return; the model carries flow but not temperature. A warm discharge into a low-flow stream is an additional (unmodeled) assimilative stressor — flagged for a thermal screen.
    - **Scale coincidence.** The *interim* sanitary flow (0.13 MGD) happens to equal the Ottawa 7Q10 (0.13 MGD) — i.e. even the small early-phase return matches the river's entire 7-day-10-year low flow.
-   - The **permanent** return is the FM-2 **2.5 MGD** industrial discharge already in the model.
+   - The **permanent** return was modelled as a **2.5 MGD** FM-2 industrial discharge to the City; that figure is the County pump station's total firm capacity, and FM-2 is now graded *planned* and held out of the model (#2090 follow-up).
 2. **The Cridersville / Shawnee Oaks reroute loads the worst-violating node.** The County is rerouting ~200+ homes + the Shawnee Oaks domestic flow onto **Shawnee II** (the $1M 0% loan, #137-26) — the same plant that already screens at **0.04:1** on the Ottawa. The reroute adds domestic flow on top of the BOSC industrial return to the most over-allocated receiving water. (Not yet quantified in MGD in the record — followup.)
 
 ## What the run shows

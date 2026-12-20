@@ -23,5 +23,5 @@ violations:
     detail: '`../economics-baseline.md` does not resolve from this file''s directory'
   - node: docs/bigger-picture.md:114
     detail: '`../economics-baseline.md` does not resolve from this file''s directory'
-  - node: docs/toxics-and-the-corridor.md:173
+  - node: docs/toxics-and-the-corridor.md:178
     detail: '`gis-map.md` does not resolve from this file''s directory'

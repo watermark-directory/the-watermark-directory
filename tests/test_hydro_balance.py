@@ -112,8 +112,8 @@ def test_wwtp_design_flow_sourced_from_structured_field_not_prose(hydro_settings
     assert flows["watch-shawnee-ii-wwtp"].value == pytest.approx(mgd_to_cfs(3.0))
     assert flows["watch-american-ii-wwtp"].value == pytest.approx(mgd_to_cfs(1.2))
     assert flows["watch-lima-wwtp"].value == pytest.approx(mgd_to_cfs(18.5))
-    # The campus FM-2 discharge is structured too.
-    assert flows["bosc-campus"].value == pytest.approx(mgd_to_cfs(2.5))
+    # The campus routes no discharge: FM-2 is PLANNED, not confirmed (#2090 follow-up).
+    assert "bosc-campus" not in flows
     # The structured value's authoritative NPDES citation flows into the evidence record —
     # not a generic watch-item id (WS-22 provenance).
     assert "2PK00002" in (flows["watch-shawnee-ii-wwtp"].citation or "")
@@ -188,26 +188,51 @@ def test_campus_consumptive_is_derived_not_placeholder(hydro_settings: Settings)
     assert "tbd" not in joined
 
 
-def test_fm2_grounds_both_the_return_flow_and_the_blowdown_bound(hydro_settings: Settings) -> None:
-    """The FM-2 figure plays two roles from ONE document, so they are not independent (#1634).
+def test_planned_fm2_routes_no_flow_but_still_bounds_the_blowdown(
+    hydro_settings: Settings,
+) -> None:
+    """FM-2 is PLANNED, so the campus routes no discharge — but the 2.5 MGD still bounds cooling.
 
-    The campus ``return_flow`` (the routed discharge to Lima) and the cooling bracket's
-    bottom-up upper bound (``SiteFacility.blowdown_mgd`` taken as tower blowdown) are the same
-    ~2.5 MGD CMAR RFQ §A.6 discharge, held as two copies. Lock them to one figure: a silent
-    divergence between the copies would otherwise read as two agreeing observations.
+    Until the #2090 follow-up the one CMAR RFQ figure played two roles (#1634): the campus
+    ``return_flow`` ("FM-2 to Lima") and the cooling bracket's bottom-up blowdown bound. The RFQ
+    procures FM-2 but nothing draws or authorizes it, and 2.5 MGD is the pump station's TOTAL firm
+    capacity, not an FM-2 flow, so the routed role is gone and says why. The blowdown role never
+    depended on where the water goes and stays, re-cited to the pump station's capacity.
     """
-    from watermark.hydrology.units import mgd_to_cfs
     from watermark.sites import active_profile
 
     facility = active_profile(hydro_settings).facility
-    assert facility is not None and facility.blowdown_mgd is not None
+    assert facility is not None and facility.blowdown_mgd == pytest.approx(2.5)
+    assert "pump station" in (facility.blowdown_citation or "").lower()
+    assert "fm2" not in (facility.blowdown_citation or "").lower()
     balance = build_water_balance(settings=hydro_settings, live=False)
     campus = balance.node("bosc-campus")
-    assert campus is not None and campus.return_flow is not None
-    assert campus.return_flow.value == pytest.approx(mgd_to_cfs(facility.blowdown_mgd), abs=0.01)
-    # Both trace to the same FM-2 discharge — the shared provenance the coupling rests on.
-    assert "fm2" in (campus.return_flow.citation or "").lower()
-    assert "fm2" in (facility.blowdown_citation or "").lower()
+    assert campus is not None and campus.return_flow is None
+    assert campus.consumptive_use is not None  # the cooling draw is unaffected
+    assert any("FM-2 is PLANNED" in w for w in balance.warnings)
+
+
+def test_fm2_without_a_curated_route_fails_closed(
+    hydro_settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """No ``bosc-fm2`` row in routing.yaml ⇒ no campus flow, never the watch-item's 2.5 MGD prose.
+
+    The watch-item is a research-dossier feature, not a record. Before this guard a missing
+    routing table fell through to parsing its summary and re-published the withdrawn estimate as
+    a documented return flow.
+    """
+    from watermark.hydrology import routing as routing_mod
+
+    real = routing_mod.RoutingTable.route
+
+    def _no_fm2(self: routing_mod.RoutingTable, via: str) -> routing_mod.BoscRoute | None:
+        return None if via == "bosc-fm2" else real(self, via)
+
+    monkeypatch.setattr(routing_mod.RoutingTable, "route", _no_fm2)
+    balance = build_water_balance(settings=hydro_settings, live=False)
+    campus = balance.node("bosc-campus")
+    assert campus is not None and campus.return_flow is None
+    assert any("no curated route" in w for w in balance.warnings)
 
 
 def test_assimilative_matches_suffixed_receiving_water(hydro_settings: Settings) -> None:

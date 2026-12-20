@@ -17,12 +17,12 @@ Three estimators of the campus IT load, then a shared accelerator chain:
   per-accelerator peak FLOPS. This is the central estimate.
 
 * **Cooling-water back-solve (independent cross-check).** The disclosed cooling
-  consumptive figures from ``CoolingBasis`` (power x WUE low ≈ 3.1 MGD; FM-2
-  blowdown x cycles high ≈ 10 MGD) divided back by WUE recover an IT energy ->
+  consumptive figures from ``CoolingBasis`` (power x WUE low ≈ 3.1 MGD; pump-station
+  capacity as blowdown x cycles high ≈ 10 MGD) divided back by WUE recover an IT energy ->
   IT load. The low recovers ~275 MW (the buildout scenario derived 3.1-10 MGD *from*
   275 MW, so the loop closes); the high, if the whole 10 MGD were evaporative cooling,
-  implies a much larger load — an UPPER bound only, because FM-2 is not purely
-  cooling blowdown. NOTE: this method shares method 1's WUE assumption, so it is a
+  implies a much larger load — an UPPER bound only, because the campus's wastewater
+  ceiling is not purely cooling blowdown. NOTE: this method shares method 1's WUE assumption, so it is a
   consistency check, **not** a fully independent line of evidence — said plainly.
 
 * **Building footprint / floorspace (plans-based, WEAKEST — flagged heavily).**
@@ -89,9 +89,9 @@ _RACK_CITE = (
     "+ 1 NIC, non-standard depth for GPU/cooling layouts)"
 )
 
-# A defensible cap on the water method's high IT load: the FM-2 10 MGD upper bound,
-# if taken as pure evaporative cooling at WUE 1.8, implies ~876 MW — but FM-2 is not
-# purely cooling, so we report it as an upper bound and note its weakness rather than
+# A defensible cap on the water method's high IT load: the 10 MGD upper bound (the pump
+# station's 2.5 MGD wastewater ceiling as blowdown), if taken as pure evaporative cooling at
+# WUE 1.8, implies ~876 MW — but that ceiling is not purely cooling, so we report it as an upper bound and note its weakness rather than
 # treating it as a real second load.
 
 

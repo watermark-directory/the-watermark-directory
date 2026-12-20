@@ -565,7 +565,10 @@ async def sanitary_basis(_args: dict[str, Any]) -> dict[str, Any]:
             f"{p.plant} ({p.npdes or 'NPDES n/a'} -> {p.receiving_water}): "
             f"{p.avg_design_flow.value:g} MGD avg / {peak}{pf}{head}"
         )
-    lines.append(f"Campus FM-2 industrial: {basis.campus_industrial.value:g} MGD (document)")
+    lines.append(
+        f"Campus industrial ceiling: {basis.campus_industrial.value:g} MGD "
+        "(BOSC pump-station firm capacity, document; not an FM-2 flow)"
+    )
     lines.append(f"I/I remediation: ${basis.ii_remediation_musd.value:g}M; {basis.decree_note}")
     return _scoped("\n".join(lines))
 

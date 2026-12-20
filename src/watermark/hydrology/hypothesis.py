@@ -55,7 +55,8 @@ class HypothesisResult(BaseModel):
     result: ScenarioResult
     diff_vs_baseline: ScenarioDiff
     routing_applied: list[BoscRoute] = []  # BOSC routes treated as built under this hypothesis
-    excluded_theorized: list[BoscRoute] = []  # theorized routes held out (e.g. Shawnee II FM-3)
+    # Unconfirmed routes held out — planned (Lima's FM-2) or theorized (Shawnee II's FM-3).
+    excluded: list[BoscRoute] = []
 
 
 class HypothesisComparison(BaseModel):
@@ -96,8 +97,9 @@ def default_hypotheses(
             name="buildout-confirmed",
             level="site",
             description=(
-                "Campus cooling draw vs the Ottawa, BOSC routed to Lima (FM-2) + "
-                "American Bath/II (FM-1) only — the confirmed routing."
+                "Campus cooling draw vs the Ottawa, BOSC routed to American Bath/II (FM-1) "
+                "only — the confirmed routing. FM-2 to the City sewer is planned (procured, "
+                "not authorized) and held out."
             ),
             scenario=build,
             basis="confirmed BOSC routing (routing.yaml; DOSSIER §1)",
@@ -145,7 +147,7 @@ def run_hypotheses(
                 result=result,
                 diff_vs_baseline=scenario_stage.diff(base, result),
                 routing_applied=applied,
-                excluded_theorized=excluded,
+                excluded=excluded,
             )
         )
     log.info("hydro.hypotheses", n=len(results), levels=sorted({h.level for h in hyps}))

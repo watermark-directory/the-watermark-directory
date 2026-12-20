@@ -247,4 +247,15 @@ Water-balance / stormwater modeling of the Lima municipal loop. Defers to the ro
   by `watermark thermal --offline --write`, where `--offline` serves the committed **fixtures**
   so the artifact regenerates byte-stable on a clean checkout — a bare `hydro_offline=True` with
   an empty `data/cache/` silently writes a screen with no reported record in it.
+- **A campus route feeds the balance only when it is `confirmed`** (`routing.py`, #2090
+  follow-up). `bosc_routing` statuses are `confirmed` (drawn or authorized on a primary record),
+  `planned` (a primary record procures or designs the pipe, but no approved plan draws it, nothing
+  authorizes discharge through it, and no record states its flow) and `theorized` (no primary
+  record). Only `confirmed` routes are campus receivers or serve a `forcemain_design_flow`; the
+  other two are surfaced as balance warnings. Lima's FM-2 to the City sewer is `planned`: the
+  County's CMAR RFQ procures the 16" main, but its 2.5 MGD was the **pump station's total firm
+  capacity**, never an FM-2 flow, and the only discharge authorization names American-Bath. So the
+  cited baseline routes **no** campus discharge; the 2.5 MGD what-if is the off-by-default
+  `fm2-city-forcemain` theory. Never re-add it to `network.yaml` on a research-dossier feature;
+  promote it only on a record that draws, permits or authorizes it.
 - Sync throughout (`httpx.Client`) to match the rest of the pipeline.
