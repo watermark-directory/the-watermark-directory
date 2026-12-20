@@ -1,0 +1,32 @@
+id: wilmington-sharp-litigation
+title: Wilmington — Sharp et al. v. City of Wilmington, S.D. Ohio 1:26-cv-00448 (Extraction)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    The one filing govinfo's United States Courts Opinions collection publishes for S.D. Ohio
+    1:26-cv-00448 (package USCOURTS-ohsd-1_26-cv-00448, one granule as of 2026-12-20): Doc. 22, the
+    2026-06-09 order of Judge Jeffery P. Hopkins granting Amazon Data Services, Inc. intervention as of
+    right (data/documents/legal/wilmington/filename-map.yaml). Read from the ECF text layer.
+license: Public record (federal court order)
+access_tier: public
+site_scope: site:wilmington
+storage:
+- relpath: extracted/legal/wilmington/sharp-v-wilmington.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- litigation
+- federal-court
+- zoning
+- data-center
+- amazon-data-services
+- wilmington
+notes: >-
+  Moves Amazon Data Services' intervention from [reported] to [verified] (Doc. 22, Rule 24(a)(2)). The
+  ~2026-07-14 order requiring the City to redo three ordinances is NOT on govinfo and stays [open] — a PACER
+  pull. Refresh when the docket is pulled.

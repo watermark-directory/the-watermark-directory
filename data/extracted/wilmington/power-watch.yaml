@@ -239,6 +239,14 @@ open_filings:
     pass_2026_10_27: >-
       [open] Controlled negative — no air document surfaced. Detail in
       pass_2026_10_27.SWOAQA-AIR-PTI. Not proof no application exists.
+    edoc_rerun_2026_12_20: >-
+      [open] eDocument portal ONLY, run for #1471; the rest of this watch was not re-run, so
+      meta.checked_on does not move. Clinton x AIR PERMIT: 309 documents, complete, newest
+      2026-11-02, still no Amazon / CMH / Ardent / TAC entity. New this pass: entity searches for
+      the campus code itself, "*CMH165*" and "*CMH16*", return no AIR PERMIT rows. Under NPDES they
+      surface the campus's two construction-stormwater coverages (1GC10581, 1GC11129), which name
+      no generators. Detail and the full query list:
+      data/extracted/oepa/wilmington/1GC10581.cgp.epa.yaml (air_permit_search).
   - id: EAST-FORK-SUBSTATION
     tag: '[open]'
     what: >-

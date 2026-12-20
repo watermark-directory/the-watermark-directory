@@ -1,0 +1,45 @@
+id: wilmington-amazon-construction-stormwater
+title: Wilmington — Amazon Data Services construction-stormwater coverages 1GC10581 + 1GC11129, Ohio EPA OHC000006 (Extraction)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Ten Ohio EPA Division of Surface Water documents for two facility permit numbers under the
+    Construction Site Stormwater General Permit OHC000006 — the campus coverage 1GC10581 ("Wilmington
+    Data Center", NOI 2026-03-18, approved 2026-04-09, Igel co-permittee 2026-09-23) and the offsite
+    water/sanitary coverage 1GC11129 ("Wilmington Data Center-CMH165- Offsite Water and Sanitary
+    Extensions", NOI 2026-10-15, approved 2026-10-20) — retrieved 2026-12-20 from Ohio EPA's eDocument
+    public portal (h14221.hylandcloudgov.com) by an entity search for the campus code CMH165 and a complete
+    CLINTON x NPDES sweep (data/documents/oepa/wilmington/stormwater/filename-map.yaml). Born-digital text
+    layers; read by hand, no vision pass.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:wilmington
+storage:
+- relpath: extracted/oepa/wilmington/1GC10581.cgp.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/wilmington/1GC11129.cgp.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- oepa
+- npdes
+- construction-stormwater
+- ohc000006
+- data-center
+- amazon-data-services
+- wilmington
+- clinton-county
+notes: >-
+  The first Ohio EPA instruments in the corpus filed by Amazon Data Services, Inc. for the Wilmington
+  campus: 332 ac of construction coverage (declared through 2029-12-30) and a 7.75-ac linear coverage for a
+  12-inch water main and 10-inch + 6-inch force mains the City will own. ⚠️ CONSTRUCTION COVERAGE ONLY — no
+  IT load, cooling, generator or operating-discharge figure; it does not ground the SiteFacility (facility
+  stays seeded). 1GC10581.cgp.epa.yaml also records the dated 2026-12-20 negative: Ohio EPA's portal
+  indexes no air permit for the campus under Clinton County, *AMAZON*, *CMH*, *CMH165* or *ARDENT*.
+  ⚠️ The NOI's "PTI: YET_TO_APPLY" is a surface-water PTI question, not an air-permit status.
