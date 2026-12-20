@@ -1,7 +1,7 @@
 # Wapakoneta / Auglaize Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Wapakoneta watershed point (upper Auglaize River → **Maumee** at
-Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18; the developer's own site, projectapollo.co, and its three webinars added 2026-12-19; Duos's November 8-K exhibits, the December press, and the sales-tax passage read from the audio added 2026-12-20** (#2184). Tags are BOSC evidentiary discipline:
+Defiance → Lake Erie). Status **as of 2026-11-03; CTS's November appearances and Duos's Q3 2026 10-Q added 2026-11-17; the 11-16 and December Council minutes added 2026-12-18; the developer's own site, projectapollo.co, and its three webinars added 2026-12-19; Duos's November 8-K exhibits, the December press, the sales-tax passage read from the audio, and a pass over the public sources added 2026-12-20** (#2184). Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. This records the public record as of the date above
@@ -304,7 +304,8 @@ No return marks any seat ex officio or as a City designation, and every director
 - **The tip (2026-11-02).** A resident reported that "the mayor and the council president" sit on
   WAEDC's board, which WAEDC's own returns bear out for both `[verified]` as to the returns, and
   that the Mayor did not acknowledge a speaker on data centers at the 2026-11-02 meeting. That
-  second claim is `[open]` until the minutes or a recording are posted.
+  second claim is `[open]`. The minutes, now read, record the speaker heard twice and answered, and
+  no exchange with the Mayor either way (§Update 2026-12-20 (public checks)).
 
 **Council's executive sessions with WAEDC.** Five more sessions inviting Bloomfield are in the
 2024–2025 minutes, in addition to the 2024-10-21 session (§2) and the two 2026 sessions (§1.2a). None
@@ -1383,6 +1384,65 @@ the figure is twice-read by machine, not verified. The speaker's account is `[re
 - **What the audio confirms elsewhere.** The moderator's "in addition to the community benefits"
   (00:20:12) and "the city's share of property tax" in the bottom line (00:22:23) are spoken that
   way. They are not caption errors (§The money, above). The $50 million question stays `[open]`.
+
+## Update 2026-12-20 (public checks) — what the public sources show without a records request
+
+A pass over the online public sources that could name the operator, the land or the meeting date.
+Two City Council meetings the shelf lacked are added to `governance/` (10-19 and 11-02, agenda and
+minutes each; hashes and source URLs in that shelf's `filename-map.yaml`). They are image-only and
+were read by OCR at 300 DPI. Residents' addresses in them are not repeated here.
+
+### Nothing names the operator or the land yet
+
+- **County parcels.** Auglaize County's parcel layer (`BasemapServices/Parcels_and_Addresses_2019`,
+  queried 2026-12-20) records transfers through 2026-12-17. No parcel's owner or mailing name
+  matches Duos, CTS, Colocation or Apollo, and no Short Road parcel has changed hands since 2025.
+  So no land has passed to the developers on the county record `[reference]`. An option or a lease
+  would not show on this layer `[open]`.
+- **Ohio EPA.** Its eDocument search holds 64 Auglaize County air-permit documents dated 2026, every
+  one for an existing facility. A statewide full-text search for "Duos" returns nothing dated after
+  2025. **No air permit to install has been filed for the generators** `[reference]`.
+- **Ohio Secretary of State.** The business search sits behind a bot check this pass could not, and
+  did not try to, get past. The searches for Duos Technologies, Duos Edge AI, Colocation Technology
+  Services and CTS Infrastructure stay `[open]` for a person to run.
+
+### The Council record, October and November `[verified]` as to the minutes
+
+- **2026-10-19.** Three residents spoke against the project; one asked for "a moratorium" and posed
+  sixteen questions. SSD Price said "the six-week timeline noted at last council meeting was in
+  reference to the company's informational campaign to the public, not to a decision-making
+  timeline", and that "there have been no negotiations or approvals, only information gathering".
+  He added that data centers "could potentially be placed in areas surrounding the city limits, but
+  with no benefits to the city". Councilman Sheipline said councilors "will not move forward with a
+  project if the citizens of Wapakoneta are in opposition."
+- **2026-11-02.** A resident played an audio recording of a data center and asked for a decision
+  timeline. President Doll answered that "a formal ordinance would need to be presented to Council
+  for consideration and it would be read three times prior to a vote". That matches what he told
+  the Lima News in December.
+  - **§1.7's tip, checked.** The tip said the Mayor did not acknowledge a speaker on data centers at
+    this meeting. The minutes record the speaker heard twice (as a guest petition and under
+    miscellaneous business), and answered by Doll, Dunlap and Price. They record no exchange with
+    the Mayor either way. Minutes summarize, so the claim is not disproved. It is unsupported by
+    the record `[open]`.
+
+### The December meeting's date
+
+- The City's Council page says Council "holds its meetings on the first and third Mondays of every
+  month". 2026-12-07 was the first Monday, and 12-08 a Tuesday.
+- With the agenda ("DECEMBER 7, 2026 … at Wapak High School") and the Lima News ("Monday night"),
+  three sources now put the meeting on 12-07 against the minutes' header alone `[inference]`.
+- The minutes of the next meeting will approve the December minutes by date. The 12-21 agenda was
+  not posted on 2026-12-20 `[open]`.
+- The City's audio recordings, which its Council page links on archive.org, stop in 2015. They do
+  not reach this meeting.
+
+### What this changes in the open list
+
+- The 11-02 minutes are pulled, and the tip is checked as far as minutes can check it.
+- The operator, the land and the generators' air permit are each still unfiled, which is
+  consistent with the City's account of "only information gathering".
+- **To pull:** the 12-21 agenda and minutes (the December date, and any development agreement on
+  first reading); the SOS records, by a person; an Ohio EPA air permit, once one is filed.
 
 ## Appendix — the City's statement, as pasted (2026-10-12)
 

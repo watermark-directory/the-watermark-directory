@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-19T18:22:24+00:00'
+  generated_at: '2026-12-20T12:58:35+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 51
-    bytes: 26197310
-    distinct_addresses: 51
+    artifacts: 55
+    bytes: 29100898
+    distinct_addresses: 55
 artifacts:
 - rel: documents/wapakoneta/auglaize-commissioners/April 2, 2026_0.pdf
   sha256: f67b97945a919d4dafd3e33edc36bb5f85a0c231c5bb4642b26dd154a52f4fc0
@@ -102,6 +102,16 @@ artifacts:
   bytes: 28955
   media_type: application/pdf
   redistributable: true
+- rel: documents/wapakoneta/governance/10-19-2026-Agenda.pdf
+  sha256: 4ea9c321fafae7d92e2f6883b2af062e2aff20fb7c7f836ca3aada94b0f8e43a
+  bytes: 118950
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/10-19-2026-Minutes.pdf
+  sha256: c62403ae63ecd489aaa00053455bb94b057bb44a25f17067bfa554e8eb7341fe
+  bytes: 2179673
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/wapakoneta/governance/10-21-2024-Minutes.pdf
   sha256: 7e6b35253f5d6cba3000b5a6b5fa52d743e96f2ee2ca37aab8a51a8104e27323
   bytes: 25432
@@ -110,6 +120,11 @@ artifacts:
 - rel: documents/wapakoneta/governance/10-5-2026-Minutes.pdf
   sha256: 93ba9fd03f2c439d7bc06aed4da85126cf8b45ef8c8e8df3da35c11995a9baba
   bytes: 889919
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/11-02-2026-Agenda.pdf
+  sha256: c9585ea6ba4f238f04ea19f90d1c59a45e4887a245a78d5dbe78b6a2433467cc
+  bytes: 105311
   media_type: application/pdf
   redistributable: true
 - rel: documents/wapakoneta/governance/11-04-2019-Minutes.pdf
@@ -140,6 +155,11 @@ artifacts:
 - rel: documents/wapakoneta/governance/11-18-2024-Minutes.pdf
   sha256: 85ba11b468ea99ba9fcaa6e841322439f1d776c29c98eb9ec119a6c58a5c1e49
   bytes: 63192
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/11-2-2026-Minutes.pdf
+  sha256: 8b07d4d776af7a095a4be12b74682784cfce887b2ba3e875746f69ea99859728
+  bytes: 499654
   media_type: application/pdf
   redistributable: true
 - rel: documents/wapakoneta/governance/11-21-2022-minutes.pdf
