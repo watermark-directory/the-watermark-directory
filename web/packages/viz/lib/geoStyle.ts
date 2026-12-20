@@ -102,3 +102,67 @@ export function layersPresent(features: GeoFeature[]): string[] {
   for (const l of present) if (!ordered.includes(l)) ordered.push(l);
   return ordered;
 }
+
+/** The DeckGL viewport a corridor map opens at. */
+export interface MapViewState {
+  longitude: number;
+  latitude: number;
+  zoom: number;
+  pitch: number;
+  bearing: number;
+}
+
+/**
+ * The corridor map's widest-detail opening zoom. It is the context view (watershed, corridor,
+ * floodplain), so it opens no closer than this even where a site's registry `map_zoom` is tighter
+ * — Lima's registry zoom is 14, and its corridor map has always opened at 12.5.
+ */
+export const CORRIDOR_MAX_ZOOM = 12.5;
+
+/** `[minLon, minLat, maxLon, maxLat]` over every coordinate of the features, or null if none. */
+export function featureBounds(features: GeoFeature[]): [number, number, number, number] | null {
+  let b: [number, number, number, number] | null = null;
+  const visit = (c: unknown): void => {
+    if (!Array.isArray(c)) return;
+    if (typeof c[0] === "number" && typeof c[1] === "number") {
+      const [x, y] = c as [number, number];
+      b = b ? [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)] : [x, y, x, y];
+      return;
+    }
+    for (const child of c) visit(child);
+  };
+  const walk = (g: Geometry | null): void => {
+    if (!g) return;
+    if (g.type === "GeometryCollection") for (const sub of g.geometries) walk(sub);
+    else visit(g.coordinates);
+  };
+  for (const f of features) walk(f.geometry);
+  return b;
+}
+
+/**
+ * Where a site's corridor map opens: centred on the site's own registry viewport (`map_lat`/
+ * `map_lon`, the town), zoomed to `min(map_zoom, CORRIDOR_MAX_ZOOM)`; with no registry viewport,
+ * centred on the site's own features. Never another site's coordinates — `null` when the site
+ * has neither, and the caller decides (the island falls back to fitting whatever it loads).
+ */
+export function corridorViewState(
+  view: { lat: number; lon: number; zoom: number } | null,
+  features: GeoFeature[],
+): MapViewState | null {
+  if (view) {
+    return {
+      longitude: view.lon,
+      latitude: view.lat,
+      zoom: Math.min(view.zoom, CORRIDOR_MAX_ZOOM),
+      pitch: 0,
+      bearing: 0,
+    };
+  }
+  const b = featureBounds(features);
+  if (!b) return null;
+  const span = Math.max(b[2] - b[0], b[3] - b[1], 1e-6);
+  // ~360° spans zoom 0; fit the larger side into roughly a third of that tile scale per level.
+  const zoom = Math.min(CORRIDOR_MAX_ZOOM, Math.max(3, Math.log2(360 / span) - 0.5));
+  return { longitude: (b[0] + b[2]) / 2, latitude: (b[1] + b[3]) / 2, zoom, pitch: 0, bearing: 0 };
+}

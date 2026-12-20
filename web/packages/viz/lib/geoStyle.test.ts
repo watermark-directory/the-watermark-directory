@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_OFF, hexToRgb, layerLabel, layersPresent, rgba, type GeoFeature } from "./geoStyle";
+import {
+  CORRIDOR_MAX_ZOOM,
+  DEFAULT_OFF,
+  corridorViewState,
+  featureBounds,
+  hexToRgb,
+  layerLabel,
+  layersPresent,
+  rgba,
+  type GeoFeature,
+} from "./geoStyle";
 
 const FALLBACK: [number, number, number] = [120, 120, 130];
 
@@ -72,5 +82,57 @@ describe("DEFAULT_OFF", () => {
   it("hides the heavy RSEI overlay by default, nothing else", () => {
     expect(DEFAULT_OFF.has("rsei")).toBe(true);
     expect(DEFAULT_OFF.has("corridor")).toBe(false);
+  });
+});
+
+describe("corridorViewState — a site's map opens on that site", () => {
+  const pt = (lon: number, lat: number): GeoFeature => ({
+    type: "Feature",
+    geometry: { type: "Point", coordinates: [lon, lat] },
+    properties: { layer: "campus" },
+  });
+
+  it("centres on the registry viewport, never closer than the corridor zoom cap", () => {
+    // Lima's registry viewport (zoom 14) → its historic corridor-map opening, unchanged.
+    expect(corridorViewState({ lat: 40.792, lon: -84.122, zoom: 14 }, [])).toEqual({
+      longitude: -84.122,
+      latitude: 40.792,
+      zoom: CORRIDOR_MAX_ZOOM,
+      pitch: 0,
+      bearing: 0,
+    });
+    // Bowling Green's wider registry zoom is kept.
+    expect(corridorViewState({ lat: 41.402, lon: -83.64, zoom: 11 }, [])).toMatchObject({
+      longitude: -83.64,
+      latitude: 41.402,
+      zoom: 11,
+    });
+  });
+
+  it("falls back to the site's own feature bounds, then to null", () => {
+    const v = corridorViewState(null, [pt(-83.7, 41.3), pt(-83.5, 41.5)]);
+    expect(v?.longitude).toBeCloseTo(-83.6);
+    expect(v?.latitude).toBeCloseTo(41.4);
+    expect(v?.zoom).toBeLessThanOrEqual(CORRIDOR_MAX_ZOOM);
+    expect(corridorViewState(null, [])).toBeNull();
+  });
+
+  it("bounds every coordinate of nested geometries", () => {
+    const poly: GeoFeature = {
+      type: "Feature",
+      geometry: {
+        type: "Polygon",
+        coordinates: [
+          [
+            [0, 0],
+            [2, 0],
+            [2, 3],
+            [0, 0],
+          ],
+        ],
+      },
+      properties: { layer: "campus" },
+    };
+    expect(featureBounds([poly, pt(-1, 5)])).toEqual([-1, 0, 2, 5]);
   });
 });
