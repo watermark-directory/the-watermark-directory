@@ -943,6 +943,24 @@ class DischargeReach(BaseModel):
         return self
 
 
+class SanitaryTieIn(BaseModel):
+    """Inputs to the sanitary tie-in screen (#2090, `watermark.hydrology.tiein`).
+
+    A site carries this only when the record holds a DRAWN point of connection to a public sewer
+    (a reviewed georeference extraction) and the municipal POTW's filed overflow inventory to
+    screen it against. ``None`` on the profile means the screen does not apply, and
+    `screen_tie_in` refuses rather than borrowing another site's inputs.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    tie_in_relpath: str  # reviewed georeference extraction, relative to data_dir
+    overflow_inventory_relpath: str  # municipal POTW overflow inventory, relative to data_dir
+    receiving_potw_npdes: str  # the plant the record names as receiving the tie-in's flow
+    municipal_potw_npdes: str  # the plant whose overflow inventory is screened
+    named_outfall: str  # the overflow station the site's question names (Lima: CSO 037)
+
+
 class SiteProfile(BaseModel):
     """Everything specific to one watershed-point site. Frozen — a fixed reference value.
 
@@ -1160,6 +1178,8 @@ class SiteProfile(BaseModel):
     hydrology_reaches_relpath: str | None = None
     reach_nav_relpath: str | None = None
     routed_hydrograph_relpath: str | None = None
+    # The sanitary tie-in screen's inputs (#2090). None = no drawn tie-in on record for this site.
+    sanitary_tie_in: SanitaryTieIn | None = None
 
     # --- Per-site onboard reach outputs (point-specific writes; relative to data_dir) ----
     # The point-specific connector outputs `watermark onboard` writes. Lima keeps its legacy

@@ -800,3 +800,21 @@ leads:
     agency there is no downstream SSO or CSO from its point of connection, and it named a receiving
     plant that is not the City's. #2090 still needs the geometry from the plan sets (4230061 /
     4230062) to test it, and a negative there remains a good and publishable outcome.
+    UPDATE 2026-12-20 (issue #2090) - THE COLE ST. COINCIDENCE IS RETIRED AS A DRAWN-PATHWAY
+    COINCIDENCE, A NEGATIVE AT [inference] STRENGTH. No City connection is drawn [verified], and
+    the records support an American-Bath destination; basin and outfall containment stay [open].
+    The approved plan set draws exactly one point of connection, structure 47 on the existing
+    10" Allen County main in W Bluelick Rd [verified]. Georeferenced from the set's own survey
+    control (three control points close to 1.2 ft; the tie-in is held to +/-100 ft), it sits
+    0.98 mi from (about 0.93 mi due north of) the NORTHERNMOST overflow point in the City's
+    entire 2022 Ohio EPA inventory (SSO 333), 3.10 mi from CSO outfall 037 and 0.45 mi from the
+    County's American-Bath WWTP [inference]. The County Sanitary Engineer's own authorization
+    letter (eDoc 4116228) names American-Bath as the receiving POTW [verified], so the receiving
+    utility corroborates the applicant's answer. No record puts the County main into the City
+    system. Two things still stand between this and a [verified] negative: the route of the
+    Bluelick main past structure 47, and any Cole St. basin boundary in the corpus. Both are
+    [open]. The negative covers the DRAWN pathway only. The separately-modelled 2.5 MGD FM-2 to
+    the City (network.yaml) rests on a Periplus feature its own source marks "planned", and no
+    primary record draws it. That is recorded, not resolved. This lead's own subject, the
+    25-year vs 5-year design-storm discrepancy, is unaffected. See
+    data/extracted/lima/cole-st-drainage-tie-in.md.
