@@ -15,7 +15,7 @@
   {
     "id": "CRUSOE-WHERE",
     "origin": "lead",
-    "question": "Where is Crusoe? A state-award operator with no parcel on any Clark County record",
+    "question": "Where is Crusoe? No parcel instrument in this corpus",
     "detail": "Crusoe is reported to hold a state data-center award for a Springfield project [reference], but no instrument in this corpus places it. On 2026-12-20 Ohio EPA's public-notice index for Clark County (all programs, 1,015 notices) returned no Crusoe, Vultr or Constant Company notice — only CMH01 Holdings LP's three air notices. The City's Ord. 26-189 moratorium (from ~2026-07-28) pauses \"newly proposed\" >25 MW facilities, and the county's ZA-2026-01 confines data centers to an I-2 district no county-administered township has — so a Crusoe filing would surface as a City application after the moratorium, an I-2 rezoning, an OPSB/ATSI need, or an air-permit notice.",
     "source": "data/extracted/oepa/springfield/P0137676.ptio.yaml (open_items) · data/extracted/springfield/data-centers.md",
     "kind": "question",
@@ -28,7 +28,7 @@
   {
     "id": "PTIO-LAPSE-2027-01-09",
     "origin": "lead",
-    "question": "The CMH01 air permit lapses on 2027-01-09 unless construction of the 48 generators has begun",
+    "question": "The CMH01 air permit lapses on 2027-01-09 unless construction of the 48 generators has begun or been contracted",
     "detail": "Final FEPTIO P0137676 (issued 2025-07-09) authorizes 48 new 2,000 kW emergency diesel units B004-B051. Under its own terms a PTIO not acted on lapses 18 months after issue. Whether construction of the permitted units has begun or been contracted is not on the record; reported construction of the campus is not the same fact. Watch the Ohio EPA eDocument portal (Package/Permit Number P0137676) for an extension request, a PTIO modification, or an installation notice.",
     "source": "data/extracted/oepa/springfield/P0137676.ptio.yaml",
     "kind": "signal",
