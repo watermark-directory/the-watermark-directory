@@ -13,7 +13,10 @@ kind: epa
 # authorization (7), facility-wide terms + fuel tables (32-35), group headers (39, 47, 55, 64, 73),
 # emissions-unit terms for Group 1 (39-46).
 pages_read: [0, 1, 2, 3, 4, 7, 32, 33, 34, 35, 39, 40, 41, 42, 43, 44, 45, 46, 47, 55, 64, 73]
-image_pages_read: [4, 7, 32, 33, 34, 39, 64, 73]
+# 47 and 55 (the Group 2 and Group 3 headers) were first read from the OCR layer only; their
+# counts, unit ranges, models and ratings were re-checked against the rendered images on
+# 2026-12-20 (PR #2328 review) and match.
+image_pages_read: [4, 7, 32, 33, 34, 39, 47, 55, 64, 73]
 dpi: 110
 source_text_excerpt: >-
   "RE: FINAL AIR POLLUTION PERMIT-TO-INSTALL / Facility ID: 0322022037 / Permit Number: P0137086
