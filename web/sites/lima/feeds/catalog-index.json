@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "aa7f653ce49a5c0beffa9bab23ea5174386286e50c890cd0fd3337178e42321e",
+  "catalog_version": "cd27c957333e4a24bbe3180c6ebf3a9f00cced6f4cad421960eed1888b67b30a",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -2401,6 +2401,14 @@
       "site": "lima",
       "local_id": "sos",
       "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:springfield-cmh01-air",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "springfield-cmh01-air",
+      "title": "Springfield — CMH01 Holdings LP emergency generators, Ohio EPA air FEPTIO P0137676 (Extraction)",
       "feed": "catalog"
     },
     {

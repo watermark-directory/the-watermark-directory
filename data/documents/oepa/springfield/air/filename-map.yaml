@@ -1,0 +1,135 @@
+# Capture / alias manifest — the CMH01 Holdings LP air-permit chain, Ohio EPA DAPC via RAPCA,
+# issues #1414 (the power/emissions instrument) and #1413 (seed the record).
+#
+# Two documents covering the federally enforceable permit-to-install-and-operate (FEPTIO) for
+# "CMH01 Holdings LP", Facility ID 0812105048, permit P0137676, at 601 Benjamin Dr, Springfield:
+# the DRAFT noticed for comment and the FINAL permit. Both come from Ohio EPA's eDocument public
+# portal, which serves documents by numeric document ID with no filename in the response, so the
+# docid IS the as-served identity and the file is named for it; the canonical name is recorded
+# beside it (the oepa/sandusky/air/ and oepa/bowling-green/air/ precedent, #1377 / #1437).
+#
+# Raw bytes are never edited. The `content_verified` date is read from each file's OWN page
+# (the date line of the cover letter and the Authorization page), never from the URL, the
+# portal index or the fetch time.
+#
+# evidence: native_text = born-digital PDF text layer (pdftotext -layout) confirms identity +
+#           date; ocr_image = scanned pages with an OmniPage OCR layer, identity + date read off
+#           the rendered page image.
+meta:
+  subject: >-
+    The Ohio EPA air permit-to-install-and-operate chain for the 5C Data Centers "CMH01" campus,
+    601 Benjamin Dr, Springfield, Clark County — draft through final issuance (issues #1414 /
+    #1413, under the Springfield readiness epic #1270)
+  collection: oepa/springfield/air/
+  captured_by: issue #1414 (readiness(springfield) — the power/emissions instrument)
+  generated_at: '2026-12-20'
+  policy: >-
+    non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so
+    `edoc-<docid>.pdf` preserves the server's own document identity.
+
+  scope_warning: >-
+    THIS SUBDIRECTORY IS A DIFFERENT FACILITY FROM ITS PARENT. `oepa/springfield/` holds the
+    CITY's wastewater instrument (NPDES 1PE00007*VD, Springfield WWTP, 965 Dayton Ave — see the
+    filename-map one level up). `oepa/springfield/air/` holds a PRIVATE data center's air
+    instrument (CMH01 Holdings LP, 601 Benjamin Dr), which shares nothing with the city plant but
+    the county and the agency.
+
+  premise_correction: >-
+    ISSUE #1414 WAS FILED SAYING THE PERMIT WAS "a records pull to RAPCA, not a web sweep" AND
+    THAT NOTHING HAD SURFACED ON THE PUBLIC WEB (2026-07-10). THE FINAL PERMIT HAD ALREADY ISSUED,
+    ON 2025-07-09 — a year before that refresh. RAPCA processed it, but the documents sit on Ohio
+    EPA's statewide eDocument portal (h14221.hylandcloudgov.com), which answered a plain
+    Package/Permit Number search. The permit number first surfaced in Ohio EPA's own public-notice
+    index (notices.epa.ohio.gov), searched by County = Clark and Program = Air Pollution Programs,
+    which returned three CMH01 Holdings LP notices before any byte was fetched. The register's
+    "3 existing + 16 planned diesel backup generators" (City FAQ) is not what was permitted: the
+    instrument authorizes 48 new units beside the 3 existing.
+
+  identifiers:
+    facility_id: '0812105048'        # Ohio EPA premise/facility ID
+    permit_number: P0137676
+    application_numbers: [A0078823]
+    local_air_agency: Regional Air Pollution Control Agency (RAPCA), 117 South Main St., Dayton, OH 45422-1280
+    portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx  # Package/Permit Number = P0137676
+    public_notices:
+      application_received: https://notices.epa.ohio.gov/notices-view/209816   # action 2025-02-07, A0078823
+      draft: https://notices.epa.ohio.gov/notices-view/212581                  # action 2025-06-03
+      final: https://notices.epa.ohio.gov/notices-view/213485                  # action 2025-07-09
+
+  portal_index: >-
+    Searched 2026-12-20 by Package/Permit Number = P0137676; the portal returned FOUR documents,
+    all indexed to entity "CMH01 HOLDINGS LP", program AIR PERMIT, county CLARK, secondary ID
+    0812105048: docid 3670657 (6/3/2025, DRAFT FOR PUBLIC COMMENT), 3715072 and 3715074 (both
+    7/9/2025, APPROVAL OR ACKNOWLEDGEMENT), and 3718419 (7/9/2025, PUBLICNOTICE OR PUBLIC
+    RESPONSE). Two are shelved; the other two are recorded below and not shelved.
+
+documents:
+  - filename: edoc-3670657.pdf
+    canonical: P0137676-draft-permit-to-install-and-operate-2025-06-03.pdf
+    title: >-
+      DRAFT Air Pollution Permit-to-Install and Operate — CMH01 Holdings LP, Facility ID
+      0812105048, Permit P0137676, Initial Installation, with the public notice and Ohio EPA's
+      Permit Strategy Write-Up
+    issuer: Ohio EPA DAPC (processed by RAPCA)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3670657
+    sha256: 53b434ff81e0c889ed968993f6a981fc0284ec64d6e5644e758358f3ef70b218
+    bytes: 568642
+    content_type: application/pdf
+    pages: 28
+    fetched_at: '2026-12-20T20:53:25Z'
+    content_verified: '2025-06-03'   # cover-letter date line "06/03/2025" + "Issued: 06/03/2025" on the title page
+    evidence: native_text
+    status: downloaded
+    note: >-
+      Born digital (Microsoft Word), so its text layer is trustworthy. Kept for the one thing the
+      final does not carry: Ohio EPA's Permit Strategy Write-Up (PDF pp. 2-3), which states the
+      synthetic-minor rationale (avoid NOx RACT and Title V), names the three existing units as
+      Kohler B001-B003 under Permit-by-Rule, and gives the per-engine fuel figure.
+
+  - filename: edoc-3715072.pdf
+    canonical: P0137676-final-permit-to-install-and-operate-2025-07-09.pdf
+    title: >-
+      FINAL Air Pollution Permit-to-Install and Operate — CMH01 Holdings LP, Facility ID
+      0812105048, Permit P0137676, Initial Installation, with Response to Comments
+    issuer: Ohio EPA (John Logue, Director) — processed and administered by RAPCA
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3715072
+    sha256: 79e2745dd94f60dbfdb5f08be29ea34803a3c06213658062515d9d05cf5eb4c9
+    bytes: 6082519
+    content_type: application/pdf
+    pages: 29
+    fetched_at: '2026-12-20T20:53:25Z'
+    content_verified: '2025-07-09'   # cover-letter date line; "Issue Date: 07/09/2025" and Journal date on the Authorization page (printed p. 1)
+    evidence: ocr_image
+    status: downloaded
+    note: >-
+      The operative instrument. 48 emergency diesel generators B004-B051, each "2,000 kW
+      Baudouin generator"; facility-wide synthetic-minor NOx cap 99.1 tons per rolling 12 months.
+      Front matter is five PDF pages (cover letter, Response to Comments, title page, table of
+      contents): printed page N = PDF page N+5. The copy ends at printed page 24 although every
+      page is footed "of 26" — see the extraction's warnings. Read in
+      data/extracted/oepa/springfield/P0137676.ptio.yaml.
+
+not_shelved:
+  - docid: '3715074'
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3715074
+    sha256: eeda366545db7b7ee9ba2e31c6197630e1d352d2d0341760e20d6ad2299c8c9b
+    bytes: 6082518
+    pages: 29
+    fetched_at: '2026-12-20T20:53:25Z'
+    reason: >-
+      A second portal copy of the final permit, indexed beside 3715072 under the same date and
+      type. The bytes differ (one byte shorter, and `cmp -l` reports 2,335 differing offsets
+      before the shorter file ends), but pdftotext gives identical text for every page and the
+      page count is the same. NOT a
+      checksum-verified duplicate, so this record does not call it one; it is not shelved
+      because nothing in it is cited that 3715072 does not carry.
+  - docid: '3718419'
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3718419
+    sha256: 5cffc25337473b6d91ac4444214347abdc5f2fb87a9a60424e7583abb1fe4f28
+    bytes: 81904
+    pages: 1
+    fetched_at: '2026-12-20T20:53:25Z'
+    reason: >-
+      A one-page "Working Copy of a Permit in Progress" of the Response to Comments ("No comments
+      were received"), born digital. The same page is bound into the final at PDF p. 3, which is
+      the copy cited.
