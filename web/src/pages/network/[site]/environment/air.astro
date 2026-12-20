@@ -12,7 +12,7 @@ import StudyAnnexBanner from "~/components/study/StudyAnnexBanner.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { DispersionField } from "@watermark/core/feeds";
 import { isReferenceSite } from "@watermark/core/readiness";
-import { withBase } from "@watermark/core/site";
+import { siteHref } from "@watermark/core/site";
 
 // The air-dispersion field view (#1234, epic #1237): the deck.gl FieldLayer island over the
 // gridded AERMOD screening surface, plus the always-rendered peak-concentration table that is the
@@ -23,8 +23,8 @@ const site = siteForSlug(slug);
 const isRef = isReferenceSite(slug);
 
 // Build-time: the same feed the island fetches, used here to server-render the peak table.
-const fields: DispersionField[] = hasFeed("air-dispersion-field")
-  ? loadFeed<DispersionField[]>("air-dispersion-field")
+const fields: DispersionField[] = hasFeed("air-dispersion-field", slug)
+  ? loadFeed<DispersionField[]>("air-dispersion-field", slug)
   : [];
 
 const periodLabel = (ave: string): string => (ave.toUpperCase() === "ANNUAL" ? "Annual" : `${ave}-hour`);
@@ -52,7 +52,8 @@ const fmt = (v: number | null): string => (v == null ? "—" : v.toFixed(2));
 const fieldLead = isRef
   ? "the JSMC campus emergency-generator plant (114 gensets, ~2,750 ekW/engine)"
   : `${site?.place}'s disclosed emergency-generator plant`;
-const mapSrc = withBase("/feeds/air/dispersion.json");
+// This site's own feed — the network-root one was Lima's, whatever page fetched it.
+const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
 ---
 
 <Base title="Air dispersion" section="environment">
