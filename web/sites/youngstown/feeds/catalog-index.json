@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "70f1ad3033828f1debbc7f3b988304036d90f836edfc66ecdd66313459e647ee",
+  "catalog_version": "d5de10cd7a88e513769977f63aa42b32a80a7414c4758bea187e726f9316daa4",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "youngstown",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:youngstown:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

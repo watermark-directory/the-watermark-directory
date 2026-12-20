@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T16:49:25.813283+00:00'
+reconciled_at: '2026-12-20T17:11:59.918719+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -2601,8 +2601,8 @@ entries:
         stale: false
   hydrology-low-flow-7q10:
     exists: true
-    sha256: 5691ab5de6d00ee178065b0e152728657eb55ed1b36dbac521343beceb3f63f4
-    size_bytes: 115060
+    sha256: 061583c1ff3ee09b5ca8499e913d67d8caf0bfe44fde10afd3919071f48178dd
+    size_bytes: 119016
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -2976,6 +2976,41 @@ entries:
         exists: true
         sha256: 26c42877443b8796cc90b71d2c1b8fd349b59707c753ca98612f7443d82ab9ac
         size_bytes: 2233
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+  hydrology-site-gauge-low-flows:
+    exists: true
+    sha256: 5cc4e91356ce09037603446c438f15897d5e520c79a65b36c5f46e29bee13271
+    size_bytes: 6308
+    lfs_materialized: true
+    file_count: 3
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      hamilton-middletown:
+        exists: true
+        sha256: 9808fee751bbe56ee11916625cd742d03b1533821f2b250a62a83bb5a12a55c7
+        size_bytes: 1904
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      wpafb:
+        exists: true
+        sha256: c02a6a147497865775b1cfe7583db0f1c512aa1c48f99545958f35356fc027b1
+        size_bytes: 2277
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      xenia:
+        exists: true
+        sha256: 5d0c861a5da6b5a83964e4778721096e9df776304946d477208e57a583cdb333
+        size_bytes: 2127
         lfs_materialized: true
         file_count: 1
         asof: null

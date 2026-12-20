@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-20T16:49:25.813283+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-20T17:11:59.918719+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **265** catalogued datasets — **225** reviewed.
-- **256** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **266** catalogued datasets — **226** reviewed.
+- **257** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -90,7 +90,7 @@ Snapshot reconciled: **2026-12-20T16:49:25.813283+00:00**. Regenerate with `wate
 | reference | findlay-gis | 1 | 1 | 0 | 0 |
 | reference | gleif | 1 | 1 | 0 | 0 |
 | reference | greenops | 5 | 5 | 0 | 0 |
-| reference | hydrology | 11 | 11 | 0 | 0 |
+| reference | hydrology | 12 | 12 | 0 | 0 |
 | reference | lima-gis | 1 | 1 | 0 | 0 |
 | reference | lsc | 1 | 1 | 0 | 0 |
 | reference | network | 1 | 1 | 0 | 0 |
@@ -119,45 +119,45 @@ Snapshot reconciled: **2026-12-20T16:49:25.813283+00:00**. Regenerate with `wate
 
 | site | relevant | present | missing |
 | --- | --- | --- | --- |
-| akron | 61 | 43 | 18 |
-| ashville | 62 | 50 | 12 |
-| athens | 61 | 43 | 18 |
-| bowling-green | 66 | 58 | 8 |
-| bryan | 63 | 50 | 13 |
-| canton | 62 | 50 | 12 |
-| cleveland | 61 | 43 | 18 |
-| columbus | 61 | 49 | 12 |
-| coshocton | 62 | 44 | 18 |
-| defiance | 64 | 52 | 12 |
-| findlay | 74 | 66 | 8 |
-| fort-recovery | 61 | 43 | 18 |
-| fort-wayne | 51 | 44 | 7 |
-| fremont | 61 | 43 | 18 |
-| greenville | 62 | 50 | 12 |
-| hamilton-middletown | 62 | 50 | 12 |
-| lancaster | 61 | 43 | 18 |
-| lima | 124 | 119 | 5 |
-| lordstown | 62 | 50 | 12 |
-| mansfield | 62 | 50 | 12 |
-| new-albany | 62 | 50 | 12 |
-| ottawa | 65 | 55 | 10 |
-| piketon | 64 | 52 | 12 |
-| portsmouth | 64 | 52 | 12 |
-| sandusky | 65 | 55 | 10 |
-| shalersville | 62 | 50 | 12 |
-| sidney | 70 | 64 | 6 |
-| springfield | 61 | 50 | 11 |
-| tiffin | 63 | 51 | 12 |
-| toledo | 67 | 55 | 12 |
-| troy-piqua | 65 | 56 | 9 |
-| urbana | 64 | 55 | 9 |
-| van-wert | 70 | 62 | 8 |
-| wapakoneta | 70 | 58 | 12 |
-| west-union | 66 | 55 | 11 |
-| wilmington | 65 | 57 | 8 |
-| wpafb | 63 | 53 | 10 |
-| xenia | 62 | 50 | 12 |
-| youngstown | 64 | 53 | 11 |
+| akron | 62 | 43 | 19 |
+| ashville | 63 | 50 | 13 |
+| athens | 62 | 43 | 19 |
+| bowling-green | 67 | 58 | 9 |
+| bryan | 64 | 50 | 14 |
+| canton | 63 | 50 | 13 |
+| cleveland | 62 | 43 | 19 |
+| columbus | 62 | 49 | 13 |
+| coshocton | 63 | 44 | 19 |
+| defiance | 65 | 52 | 13 |
+| findlay | 75 | 66 | 9 |
+| fort-recovery | 62 | 43 | 19 |
+| fort-wayne | 52 | 44 | 8 |
+| fremont | 62 | 43 | 19 |
+| greenville | 63 | 50 | 13 |
+| hamilton-middletown | 63 | 51 | 12 |
+| lancaster | 62 | 43 | 19 |
+| lima | 125 | 119 | 6 |
+| lordstown | 63 | 50 | 13 |
+| mansfield | 63 | 50 | 13 |
+| new-albany | 63 | 50 | 13 |
+| ottawa | 66 | 55 | 11 |
+| piketon | 65 | 52 | 13 |
+| portsmouth | 65 | 52 | 13 |
+| sandusky | 66 | 55 | 11 |
+| shalersville | 63 | 50 | 13 |
+| sidney | 71 | 64 | 7 |
+| springfield | 62 | 50 | 12 |
+| tiffin | 64 | 51 | 13 |
+| toledo | 68 | 55 | 13 |
+| troy-piqua | 66 | 56 | 10 |
+| urbana | 65 | 55 | 10 |
+| van-wert | 71 | 62 | 9 |
+| wapakoneta | 71 | 58 | 13 |
+| west-union | 67 | 55 | 12 |
+| wilmington | 66 | 57 | 9 |
+| wpafb | 64 | 54 | 10 |
+| xenia | 63 | 51 | 12 |
+| youngstown | 65 | 53 | 12 |
 
 ## Integrity gaps
 

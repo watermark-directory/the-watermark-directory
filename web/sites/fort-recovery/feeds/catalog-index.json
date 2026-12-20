@@ -1,6 +1,6 @@
 {
   "site": "fort-recovery",
-  "catalog_version": "97b2f32c59b59f42db00a0ef0cae19e321a8b54dd4293abc109ed95f420c49c0",
+  "catalog_version": "d37410ba2b00929653e63099d1194901817a6f3e19f72099630525472f02bab3",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "fort-recovery",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-recovery:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "fort-recovery",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

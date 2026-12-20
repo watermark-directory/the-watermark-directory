@@ -1,6 +1,6 @@
 {
   "site": "tiffin",
-  "catalog_version": "5399c31476f48d558774b1996fa4eb723eb415ce2d2d01abf67f19146aad917b",
+  "catalog_version": "2950afba21ea540c6518ce678023982eb4fc07b424f437260d238d24678ea660",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "tiffin",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

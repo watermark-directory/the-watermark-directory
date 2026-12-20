@@ -282,3 +282,43 @@ streams:
       design_flow_cfs: 15.47
       designated_use: "Poe Ditch (the immediate receptor): LIMITED RESOURCE WATER; Agricultural + Industrial Water Supply; Secondary Contact Recreation. North Branch Portage River (RM 8.56, the reach whose criteria are applied): Warmwater Habitat; Agricultural + Industrial Water Supply; Primary Contact Recreation."
       note: "The largest POTW in the Portage basin discharging to one of its smallest waters: 15.47 cfs of design flow against a 0.364 cfs 7Q10 is 0.024:1, about 42x effluent dominance — the second most effluent-dominated municipal discharge in the network after Van Wert's Town Creek (0.026:1), and on a far larger plant. Under design-flow low-flow conditions Poe Ditch below this outfall IS effluent, not diluted effluent. Two things not to misread. (1) The regulated stream here is not the ditch: Ohio EPA applies the NORTH BRANCH PORTAGE's Warmwater Habitat criteria to protect the higher-quality water downstream, so a screen keyed on Poe Ditch's own Limited Resource Water designation reads the wrong criteria for this permit. (2) Poe Ditch itself is NOT MONITORED under this permit at all, so there is no instream record against which to check what this ratio implies."
+
+  # ── The Little Miami at Xenia's Ford Road outfall (#458) ────────────────────────────────────
+  # The first cited design low flow on the Little Miami in this table, and it is permit-scoped
+  # for the usual reason: Ohio EPA built it AT THIS OUTFALL by combining two gauges (Little Miami
+  # near Oldtown 03240000 + Massies Creek at Wilberforce 03241500) over 1952-2023. It is not the
+  # value at either gauge, and it is not the river-wide screening proxy — the bare
+  # "little miami river" key belongs to the derived Milford mainstem gauge (95.74 cfs), 60+ river
+  # miles downstream, which would overstate the dilution here about 8x.
+  #
+  # The binding is safe by the Bowling Green test: the fact sheet's discharger flow (3.6 MGD,
+  # printed as 5.57 cfs) and the design flow ECHO carries for OH0028193 (3.6 MGD) agree exactly.
+  # It has NO effect on today's basin screen, and that is stated rather than hidden: ECHO's
+  # receiving_water for OH0028193 is null, so the screen still counts the plant
+  # `no_receiving_water`. The value is here so the denominator is on record when that changes.
+  #
+  # Independent check, different arithmetic and a different record window, so agreement is
+  # corroboration and not identity: the network's own derived at-gauge 7Q10s for the same two
+  # gauges over 1980-2024 are 10.10 + 2.16 = 12.26 cfs
+  # (xenia/low-flow-7q10.site-gages.derived.yaml) against the regulator's 11.50.
+  #
+  # NOT bound here, and not to be inferred from this entry: the same Table 12 states separate
+  # flows for Glady Run upstream of the Glady Run WWTP (7Q10 0.12 cfs), Beaver Creek, Little
+  # Beaver Creek and Sugar Creek, each drainage-area-adjusted from 03241500. Those are the
+  # denominators for OTHER permits in the same joint allocation; each waits for its own permit's
+  # fact sheet (Glady Run OH0028207, Beavercreek OH0025381) before it is bound.
+  little miami river (xenia ford road wwtp outfall, rm 77.03):
+    seven_q10_cfs: 11.50
+    source: document
+    permits: ["OH0028193", "1PD00015"]
+    citation: "Ohio EPA \"Fact Sheet for NPDES Permit Renewal, City of Xenia – Ford Road WWTP, 2025\" (permit 1PD00015*OD, application OH0028193), Table 12 \"Instream Conditions and Discharger Flow\", printed p.27 of 35 — Little Miami River (upstream of Xenia - Ford Rd. WWTP), 7Q10 annual 11.50 cfs, basis \"USGS #03240000 & 03241500, 1952-2023\". Image-verified: every figure here was read from a 200 DPI render of the source page (data/documents/oepa/xenia/1PD00015.pdf, 0-based page 67; the 5.57 cfs (3.6 MGD) discharger flow is the same table's continuation on printed p.28, 0-based page 68) and agrees with the text layer digit for digit. The PDF is born-digital, not a scan (Creator \"Acrobat PDFMaker 25 for Word\"; embedded fonts on every page and no page-sized image on any), so the text layer is the authored text rather than OCR. Cross-checked against the fact sheet's own acute dilution arithmetic on printed p.12 (\"1Q10 + [WWTP flow rate] = 9.86 cfs + 5.57 cfs\"); structured read at data/extracted/oepa/xenia/1PD00015.npdes.yaml. [verified]"
+    confidence: high
+    context:
+      one_q10_cfs: 9.86
+      thirty_q10_summer_cfs: 13.99
+      thirty_q10_winter_cfs: 34.81
+      harmonic_mean_cfs: 62.81
+      mixing_pct_avg: 100
+      mixing_pct_max: 100
+      design_flow_cfs: 5.57
+      note: "Chronic dilution at this outfall is 11.50 / 5.57 = 2.06:1 — `tight` under the 1.0/10.0 screening bands [derived from the two cited figures]. The fact sheet's own acute dilution ratio is 2.77 to 1 ((9.86 + 5.57) / 5.57, printed p.12). Five dischargers are allocated together as interactive in this study (Xenia Ford Road, Xenia Glady Run, Montgomery Co. Eastern Regional, Greene Co. Beavercreek, Greene Co. Sugarcreek; printed p.11), so this is the flow upstream of the FIRST of them, not the flow available to the group. #458"

@@ -2164,7 +2164,20 @@ _XENIA = SiteProfile(
         0.0,
         0.0,
     ),  # [open] pending an identified corridor (incl. the WPAFB plume overlay)
-    plant_receiving={},  # [open] pending the Xenia-area WWTP NPDES fact sheet(s)
+    plant_receiving={
+        "xenia-ford-road-wwtp": (
+            "Little Miami River",
+            # The one Xenia-area plant whose permit AND fact sheet are in the corpus. The cited
+            # 7Q10 at this outfall (11.50 cfs) is permit-bound in low-flow-7q10.yaml.
+            "NPDES 1PD00015*OD / OH0028193 (City of Xenia Ford Road WWTP); → Little Miami River "
+            "at River Mile 77.03; design flow 3.6 MGD [verified — "
+            "data/extracted/oepa/xenia/1PD00015.npdes.yaml]",
+        ),
+        # [open] Xenia Glady Run WWTP (OH0028207, 4.0 MGD) and Greene Co. Beavercreek WRRF
+        # (OH0025381, 10.6 MGD): ECHO's receiving_water is null for both and neither permit is in
+        # the corpus. The Ford Road fact sheet names their streams (Glady Run, Beaver Creek) as
+        # WLA context only — not a substitute for each plant's own permit (#458).
+    },
     abstraction_gage="03240000",  # [verified] Little Miami River near Oldtown OH
     supply_gage_primary="03240000",  # [verified] Little Miami River near Oldtown
     supply_gage_secondary="03241500",  # [verified] Massies Creek at Wilberforce (the local tributary)
@@ -2468,7 +2481,26 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
         0.0,
         0.0,
     ),  # [open] pending the identified corridor (the Middletown Works + Hamilton industrial reach)
-    plant_receiving={},  # [open] pending the Hamilton/Middletown WWTP + industrial NPDES fact sheet(s)
+    plant_receiving={
+        "hamilton-wrf": (
+            "Great Miami River",
+            # The permit's authorization sentence names the Great Miami alone. ECHO lists
+            # "GREAT MIAMI RIVER, TWO MILE CREEK" for the permit as a whole (the second is an
+            # SSO station's water), which the basin screen rightly refuses as a compound.
+            "NPDES 1PE00002*OD / OH0025445 (City of Hamilton Water Reclamation Facility); → Great "
+            "Miami River (no river mile printed); design flow 32.0 MGD [verified — "
+            "data/extracted/oepa/hamilton-middletown/1PE00002.npdes.yaml]",
+        ),
+        "middletown-wwtp": (
+            "Great Miami River",
+            "NPDES 1PE00003*RD / OH0026522 (City of Middletown WWTP); → Great Miami River; design "
+            "flow 26 MGD [verified — data/extracted/oepa/hamilton-middletown/1PE00003.npdes.yaml]",
+        ),
+        # [open] Neither permit binds a fact sheet, so there is no CITED 7Q10 at either outfall —
+        # only the derived at-gauge values (03274000 Hamilton, 03272100 Middletown). [open] The
+        # Middletown Works industrial permit (OH0009997, ECHO name AK STEEL CORPORATION MIDDLETOWN
+        # WORKS; receiving water and design flow both null in ECHO) is not in the corpus (#469).
+    },
     abstraction_gage="03274000",  # [verified] Great Miami River at Hamilton OH
     supply_gage_primary="03274000",  # [verified] Great Miami River at Hamilton
     supply_gage_secondary="03272100",  # [verified] Great Miami River at Middletown (the Works reach)

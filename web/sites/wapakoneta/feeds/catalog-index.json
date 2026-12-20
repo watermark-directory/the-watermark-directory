@@ -1,6 +1,6 @@
 {
   "site": "wapakoneta",
-  "catalog_version": "2fead5480f6b18ebe69091d90c47b150718d632698d704810fd9684aa042894e",
+  "catalog_version": "2d88a706ed20d4f6189e75e20235439a7f9b4c74451b270664ce318830cf4bf6",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -873,6 +873,14 @@
       "site": "wapakoneta",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

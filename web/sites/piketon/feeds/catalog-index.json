@@ -1,6 +1,6 @@
 {
   "site": "piketon",
-  "catalog_version": "f2698e0c2044071574dc67a29613c8c8848379d941923cb60dc9b3aac0787d13",
+  "catalog_version": "8560a83f97483de19450fc8192344de2ff9deb82ebca2a664ad72dd4ac95864b",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "piketon",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

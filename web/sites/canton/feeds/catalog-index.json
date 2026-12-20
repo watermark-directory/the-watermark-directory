@@ -1,6 +1,6 @@
 {
   "site": "canton",
-  "catalog_version": "0478c212d382ba1d98fd58263c0bb82c6bf96205139d3661f4d7857b0ec7d836",
+  "catalog_version": "b275842f19200008998c41f57b535bde1f5df6d6ac497d33d550d57810f8583a",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "canton",
       "local_id": "hydrology-routing",
       "title": "Per-Site Discharge Routing — WWTP receiving stream, permitted design flow, forcemains",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:hydrology-site-gauge-low-flows",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "hydrology-site-gauge-low-flows",
+      "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
       "feed": "catalog"
     },
     {

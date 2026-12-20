@@ -7,11 +7,16 @@ tables and the ECHO POTW inventory) — no network.
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
 
 import pytest
 
 from watermark.config import Settings
 from watermark.hydrology import basin
+from watermark.hydrology.connectors._cache import HydroOfflineError
+from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -432,3 +437,157 @@ def test_a_permit_cannot_have_two_design_low_flows(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="claimed by two entries"):
         basin.load_permit_low_flows(settings=Settings(data_dir=tmp_path))
+
+
+# ── Site-gauge derivation (#458 / #464 / #469) ───────────────────────────────────────────────
+# The basin derivation is driven by the curated mainstem table; this axis is driven by the
+# gauges a registered site declares. Hermetic: the LP3 fit is stubbed, so no NWIS record (live
+# or fixture) is read — what is under test is which gauges are asked for and what is recorded.
+
+
+def _stub_lff(
+    site_no: str, *, q7: float, years: int, start: str = "1980-01-01", end: str = "2024-12-31"
+) -> SimpleNamespace:
+    stat = SimpleNamespace(lp3_cfs=SimpleNamespace(value=q7))
+    return SimpleNamespace(
+        site_no=site_no,
+        site_name=f"Gauge {site_no}",
+        period_start=start,
+        period_end=end,
+        complete_years=years,
+        stat=lambda label: stat if label == "7Q10" else None,
+    )
+
+
+def test_site_low_flows_are_driven_by_the_profiles_own_gauges(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    xenia = Settings(data_dir=REPO_ROOT / "data", site="xenia")
+    asked: list[str] = []
+
+    def fake(*, site_no: str, **_: Any) -> SimpleNamespace:
+        asked.append(site_no)
+        if site_no == "03242050":  # the short Spring Valley record
+            return _stub_lff(site_no, q7=86.7, years=3, end="1983-09-29")
+        return _stub_lff(site_no, q7=10.096, years=44)
+
+    monkeypatch.setattr(basin, "compute_low_flow_frequency", fake)
+    result = basin.derive_site_low_flows(settings=xenia)
+
+    # Exactly the profile's gauges, in the profile's order — not the curated mainstem table.
+    assert asked == list(active_profile(xenia).nwis_sites)
+    assert result["site"] == "xenia"
+    assert set(result["gages"]) == {"03240000", "03241500"}
+    entry = result["gages"]["03241500"]
+    assert entry["seven_q10_cfs"] == 10.1
+    assert entry["source"] == "derived"
+    assert entry["period"] == "1980-01-01..2024-12-31"
+    assert entry["complete_years"] == 44
+    # A gauge the basin screen also uses names its screen key; one it does not, does not.
+    assert result["gages"]["03240000"]["basin_screen_key"] == "Little Miami River near Oldtown"
+    assert "basin_screen_key" not in entry
+    # A short record is a recorded gap with its reason — and NO number, though one was computed.
+    short = result["omitted"]["03242050"]
+    assert short["complete_years"] == 3
+    assert "20-year floor" in short["reason"]
+    assert "seven_q10_cfs" not in short
+
+
+def test_site_low_flows_record_an_unusable_gauge_and_raise_on_an_offline_gap(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    hm = Settings(data_dir=REPO_ROOT / "data", site="hamilton-middletown")
+
+    def broken(*, site_no: str, **_: Any) -> SimpleNamespace:
+        if site_no == "03272100":
+            raise ValueError("no daily values")
+        return _stub_lff(site_no, q7=0.0, years=44)
+
+    monkeypatch.setattr(basin, "compute_low_flow_frequency", broken)
+    result = basin.derive_site_low_flows(settings=hm)
+    assert result["gages"] == {}
+    assert "no daily values" in result["omitted"]["03272100"]["reason"]
+    assert "zero or undefined" in result["omitted"]["03274000"]["reason"]
+
+    def offline(**_: Any) -> SimpleNamespace:
+        raise HydroOfflineError("no fixture")
+
+    # A missing fixture is an infrastructure gap, never recorded as "this gauge has no record".
+    monkeypatch.setattr(basin, "compute_low_flow_frequency", offline)
+    with pytest.raises(HydroOfflineError):
+        basin.derive_site_low_flows(settings=hm)
+
+
+def test_site_low_flows_round_trip_to_a_slug_scoped_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        basin,
+        "compute_low_flow_frequency",
+        lambda *, site_no, **_: _stub_lff(site_no, q7=50.0, years=30),
+    )
+    derive_from = Settings(data_dir=REPO_ROOT / "data", site="wpafb")  # reads mainstem-gages.yaml
+    write_to = Settings(data_dir=tmp_path, site="wpafb")
+    path = basin.write_site_low_flows(
+        basin.derive_site_low_flows(settings=derive_from), settings=write_to
+    )
+    assert path == tmp_path / "reference/hydrology/wpafb/low-flow-7q10.site-gages.derived.yaml"
+    loaded = basin.load_site_low_flows(settings=write_to)
+    assert set(loaded) == set(active_profile(write_to).nwis_sites)
+    assert all(
+        v.source == "derived" and v.unit == "cfs" and v.value == 50.0 for v in loaded.values()
+    )
+    # Another site's file is a different file: nothing is read across slugs.
+    assert basin.load_site_low_flows(settings=Settings(data_dir=tmp_path, site="xenia")) == {}
+
+
+@pytest.mark.parametrize(
+    ("slug", "expected", "omitted"),
+    [
+        ("xenia", {"03240000": 10.1, "03241500": 2.16}, {"03242050"}),
+        ("wpafb", {"03270000": 178.05, "03270500": 217.77, "03263000": 67.88}, set()),
+        ("hamilton-middletown", {"03274000": 407.67, "03272100": 361.58}, set()),
+    ],
+)
+def test_committed_site_gauge_low_flows(
+    slug: str, expected: dict[str, float], omitted: set[str]
+) -> None:
+    settings = Settings(data_dir=REPO_ROOT / "data", site=slug)
+    loaded = basin.load_site_low_flows(settings=settings)
+    assert {g: v.value for g, v in loaded.items()} == pytest.approx(expected, abs=0.5)
+    doc = safe_load(basin.site_gage_low_flows_path(settings).read_text(encoding="utf-8"))
+    assert set(doc["omitted"]) == omitted
+    # Every registered gauge is accounted for: a value or a stated reason, never silence.
+    assert set(doc["gages"]) | set(doc["omitted"]) == set(active_profile(settings).nwis_sites)
+    # Where a gauge also backs the basin screen, the two committed files state the same figure.
+    shared = basin.load_derived_low_flows(settings=settings)
+    for entry in doc["gages"].values():
+        if key := entry.get("basin_screen_key"):
+            assert shared[basin._norm(key)].value == entry["seven_q10_cfs"]
+    # At-gauge values never leak into the screen's lookups (no aliases, a separate file).
+    assert not any("site-gages" in (v.citation or "") for v in shared.values())
+
+
+def test_xenia_ford_road_low_flow_is_permit_bound_and_cited(data_settings: Settings) -> None:
+    by_permit = basin.load_permit_low_flows(settings=data_settings)
+    ford = by_permit[basin.normalize_permit("OH0028193")]
+    assert ford == by_permit[basin.normalize_permit("1PD00015*OD")]
+    assert ford.value == 11.50
+    assert ford.source == "document"
+    assert "Table 12" in (ford.citation or "")
+    # Permit-scoped: the river-wide Little Miami key stays the derived mainstem proxy.
+    river = basin.build_low_flow_lookup(settings=data_settings)[basin._norm("little miami river")]
+    assert river.source == "derived"
+
+
+def test_plant_receiving_waters_are_grounded_on_committed_permits() -> None:
+    for slug, fid, relpath in [
+        ("xenia", "xenia-ford-road-wwtp", "oepa/xenia/1PD00015.npdes.yaml"),
+        ("hamilton-middletown", "hamilton-wrf", "oepa/hamilton-middletown/1PE00002.npdes.yaml"),
+        ("hamilton-middletown", "middletown-wwtp", "oepa/hamilton-middletown/1PE00003.npdes.yaml"),
+    ]:
+        settings = Settings(data_dir=REPO_ROOT / "data", site=slug)
+        water, citation = active_profile(settings).plant_receiving[fid]
+        assert relpath in citation
+        extraction = (REPO_ROOT / "data/extracted" / relpath).read_text(encoding="utf-8")
+        assert f"receiving_water: {water}" in extraction
