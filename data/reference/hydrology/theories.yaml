@@ -104,3 +104,50 @@ theories:
             is a scenario knob, not measured. A rebalance off the FM-1 American plants.
           confidence: low
         citation: "Theorized FM-3 diverter discharging to the Ottawa via Shawnee II (status:theorized)."
+
+  # --- Theory 3: FM-2 — campus industrial discharge to the City of Lima sewer --------
+  # Until the #2090 follow-up this was a CONFIRMED node of the cited baseline (network.yaml
+  # `bosc-fm2-return`, 2.5 MGD). It is re-graded here because no primary record supports it as
+  # a flow: the County's CMAR RFQ (Res #137-26) PROCURES a 16" forcemain from the BOSC pump
+  # station to the City's 78" sewer at Woodward & Grand [verified: procurement], but the approved
+  # BOSC-1A plan set draws only a connection to an Allen County main, the one discharge
+  # authorization on record (County Sanitary Engineer, 2DP00130) names the American-Bath POTW,
+  # and no City-side record of campus service was produced. The route is `planned` in
+  # routing.yaml; the FLOW reaching the Lima WWTP through it is this theory. Lima WWTP
+  # discharges to the Ottawa at `lima-reach`, so enabling it adds campus EFFLUENT there.
+  - id: fm2-city-forcemain
+    name: "FM-2 — campus industrial discharge via the City of Lima sewer + WWTP"
+    description: >
+      What-if: the planned 16" FM-2 is built and carries campus industrial wastewater to the
+      City of Lima 78" sewer and on to the Lima WWTP, on top of the plant's 18.5 MGD permitted
+      municipal design. The pipe is procured on a primary record (County CMAR RFQ, Res #137-26);
+      its construction, any City acceptance or discharge authorization, and the flow it carries
+      are not. The injected 2.5 MGD is an UPPER BOUND — the BOSC pump station's firm capacity at
+      full build-out, shared with FM-1 — not a documented FM-2 flow. The County Sanitary
+      Engineer's news-reported redesign (Res #582-26; Lima News 2026-07-30, [reference]) sends up
+      to 500,000 gpd to the American plants with "excess" to the City, so the share reaching the
+      City, if any, is open.
+    status: theorized
+    enabled: false
+    confidence: low
+    citation: >-
+      routing.yaml bosc-fm2 (status:planned); County RFQ for CMAR, BOSC Pump Station & Forcemain
+      (bosc-prr-production-2026-06-12 pp. 87-95); extracted/lima/cole-st-drainage-tie-in.md §4.
+    add_nodes:
+      - id: bosc-fm2-return
+        name: "BOSC FM-2 industrial discharge (via Lima sewer + Lima WWTP) — planned route"
+        kind: outfall
+        receiving_water: Ottawa River
+        downstream: lima-reach
+        status: theorized
+        inject_component: effluent
+        inject_cfs:
+          value: 3.868
+          unit: cfs
+          source: assumption
+          citation: >-
+            2.5 MGD upper bound = the BOSC pump station's firm capacity at full build-out
+            (County CMAR RFQ, Res #137-26), taken as if ALL of it reached the City via FM-2. Not a
+            documented FM-2 flow; the FM-1/FM-2 split is on no primary record.
+          confidence: low
+        citation: "Planned FM-2 -> City of Lima 78\" sewer -> Lima WWTP -> Ottawa River (routing.yaml bosc-fm2, status:planned)."

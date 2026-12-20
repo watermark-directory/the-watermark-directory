@@ -11,21 +11,43 @@
 #    (This externalizes what used to be hardcoded / prose-parsed in the balance.)
 #
 # 2. `bosc_routing` — where the BOSC data-center campus sends its OWN wastewater,
-#    by forcemain. This is the requirement to encode explicitly: BOSC output is
-#    routed to Lima (FM-2) and the American plants (FM-1) — both CONFIRMED — while
-#    Shawnee II has NO known routing. The "FM-3 to Shawnee II" lead is recorded as
-#    status:theorized so it is never silently treated as a real route: confirmed
-#    routes feed the balance, theorized routes are surfaced as a caveat and held out.
+#    by forcemain. Each route carries one of three statuses, and only one feeds the balance:
 #
-# Source for the BOSC routing: the Periplus watch-items.geojson forcemain features
-# (`bosc-fm1`, `bosc-fm2`, `theorized-fm3-shawnee-ii`) and the WWTP `status` flags
-# (`bosc_fm1_receiver`).
+#      confirmed  — the route is drawn or authorized on a primary record. Feeds the balance.
+#      planned    — a primary record PROCURES or DESIGNS the pipe, but no approved plan draws
+#                   it, no permit or authorization covers discharge through it, and no record
+#                   states the flow it carries. Held OUT of the balance and surfaced as a
+#                   caveat: the pipe is a documented intention, the flow is not a fact.
+#      theorized  — no primary record at all (a lead). Held out and surfaced as a caveat.
+#
+#    FM-1 (campus -> American Bath / American II) is confirmed: the County Sanitary Engineer's
+#    letter authorizes the campus's non-domestic discharge to the American-Bath POTW
+#    (extracted/oepa/lima/2dp00130-conveyance-and-authorization.yaml), and the County's CMAR RFQ
+#    describes the 10"/8" main. FM-2 (campus -> the City of Lima 78" sewer -> Lima WWTP) is
+#    PLANNED (#2090 follow-up): the same RFQ (Res #137-26, 2026-02-26) describes a 16", ~17,900 LF
+#    forcemain to the 78" sewer at Woodward & Grand [verified: procurement], but the approved
+#    BOSC-1A plan set draws only a connection to an Allen County main (permits/4230061.plan.yaml,
+#    4230062.plan.yaml), the only discharge authorization on record names American-Bath, and the
+#    City's production holds no capacity letter or other City-side record of campus service. The
+#    2.5 MGD that used to ride on FM-2 is the BOSC PUMP STATION's firm capacity at full build-out
+#    (both forcemains together), not a flow through FM-2. See extracted/lima/cole-st-drainage-tie-in.md §4.
+#    "FM-3 to Shawnee II" stays theorized. The 2.5 MGD FM-2-to-City what-if survives as the
+#    off-by-default `fm2-city-forcemain` overlay in theories.yaml.
+#
+# Source for the BOSC routing: the County's BOSC Pump Station & Forcemain RFQ for CMAR
+# (Res #137-26; extracted/legal/prr-mandamus/bosc-prr-production-2026-06-12.response-index.yaml,
+# pp. 86-95), the County Sanitary Engineer's authorization letter, and the Periplus
+# watch-items.geojson forcemain features (`bosc-fm1`, `bosc-fm2`, `theorized-fm3-shawnee-ii` —
+# which mark FM-1/FM-2 `planned` and FM-3 `theorized`) for geometry and ids.
 
 meta:
   subject: BOSC + municipal WWTP discharge routing
   source: Ohio EPA NPDES fact sheets (data/documents/oepa/*) + watch-items.geojson
   caveats:
-    - BOSC wastewater is routed to Lima (FM-2) and American Bath/II (FM-1) only.
+    - BOSC wastewater is routed to American Bath/II (FM-1) only on the confirmed record.
+    - "FM-2 to the City of Lima sewer is PLANNED — procured (County CMAR RFQ, Res #137-26) but
+      not drawn on the approved plan set, not authorized for discharge, and carrying no
+      documented flow; held out of the balance (#2090 follow-up)."
     - Shawnee II has NO confirmed BOSC routing; "FM-3 to Shawnee II" is an
       unconfirmed lead (new construction, no existing main) recorded as
       status:theorized and excluded from the balance.
@@ -57,20 +79,34 @@ wwtp_receiving:
     confidence: high
     citation: "Ohio EPA NPDES permit 2PE00000 (City of Lima WWTP) cover page — outfall 2PE00000001 to the Ottawa River at River Mile 37.6 (data/extracted/oepa/2PE00000.npdes.yaml; #1536)"
 
-# BOSC campus -> receiver, by forcemain. Confirmed routes are document/plan-cited;
-# the theorized route is a lead only.
+# BOSC campus -> receiver, by forcemain. Confirmed routes are document/plan-cited and feed
+# the balance; planned routes are procured but unauthorized; the theorized route is a lead only.
 bosc_routing:
   - via: bosc-fm2
     to: [watch-lima-fm2-terminus]
-    design_flow_mgd: 2.5  # BOSC industrial discharge to Lima (structured source for the campus node)
-    status: confirmed
-    confidence: high
-    citation: 'BOSC FM-2 (16", 17,900 LF) -> City of Lima 78" sewer (watch-items bosc-fm2 / lima-fm2-terminus)'
+    # No design_flow_mgd: no record states a flow through FM-2. The 2.5 MGD once carried here is
+    # the BOSC pump station's firm capacity across BOTH forcemains (RFQ), not an FM-2 flow.
+    status: planned
+    confidence: medium
+    citation: >-
+      PLANNED, not confirmed. County RFQ for CMAR, BOSC Pump Station & Forcemain (Res #137-26,
+      2026-02-26; bosc-prr-production-2026-06-12 pp. 87-95): a 16" forcemain, ~17,900 LF, from
+      the BOSC PS to the City of Lima 78" gravity sewer at Woodward Ave & Grand Ave
+      [verified: procurement]. Not drawn on the approved BOSC-1A plan set (permits/4230061,
+      4230062: connection to an Allen County main only); no City acceptance or discharge
+      authorization on record (the County Sanitary Engineer authorizes non-domestic discharge to
+      American-Bath only); flow through it undocumented. Watch-items bosc-fm2 /
+      watch-lima-fm2-terminus mark it status:planned.
   - via: bosc-fm1
     to: [watch-american-bath-wwtp, watch-american-ii-wwtp]
     status: confirmed
     confidence: high
-    citation: 'BOSC FM-1 (10"->8", 20,100 LF) -> American Bath + American II WWTP (watch-items status bosc_fm1_receiver)'
+    citation: >-
+      BOSC FM-1 (10"->8", ~20,100 LF) -> American Bath + American II WWTP. Allen County Sanitary
+      Engineer's authorization of the campus's non-domestic discharge to the American-Bath POTW
+      (extracted/oepa/lima/2dp00130-conveyance-and-authorization.yaml); County RFQ for CMAR
+      (Res #137-26) describes the 10" main to American Bath splitting 8" onward; watch-items
+      status bosc_fm1_receiver.
   - via: theorized-fm3-shawnee-ii
     to: [watch-shawnee-ii-wwtp]
     status: theorized

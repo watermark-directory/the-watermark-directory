@@ -593,8 +593,9 @@ screens:
       value: 2.5
       unit: MGD
       source: document
-      citation: bosc-fm2 2.5 MGD industrial discharge (CMAR RFQ §A.6), taken as cooling
-        blowdown upper bound
+      citation: 'BOSC pump station 2.5 MGD firm capacity at full build-out (County
+        CMAR RFQ §A.6, Res #137-26) — a procured ceiling on the campus''s total wastewater,
+        taken as cooling blowdown upper bound'
       confidence: high
       asof: null
       low: null
@@ -729,10 +730,12 @@ screens:
       temperature (OH0026069 outfall 901 (Downstream Monitoring)) is 3.8 degC below
       the reference design ambient the criteria table supplies, so the observed rung
       is the one used.
-  blowdown_exempt: false
-  blowdown_exempt_note: 'OAC 3745-1-06 (O)(5): closed-cycle blowdown 2.5 MGD (3.868
-    cfs) vs 5% of the 0.2 cfs 7Q10 = 0.010 cfs — NOT exempt from the thermal-mixing-zone
-    rule'
+  blowdown_exempt: null
+  blowdown_exempt_note: 'OAC 3745-1-06 (O)(5): the 2.5 MGD (3.868 cfs) blowdown basis
+    is a capacity ceiling, not a documented discharge, and exceeds 5% of the 0.2 cfs
+    7Q10 = 0.010 cfs — at that ceiling it would NOT be exempt from the thermal-mixing-zone
+    rule; actual blowdown is not on record, so exemption is undetermined (it holds
+    only below ~0.0065 MGD)'
   flag: critical
   detail: 'Project BOSC: ~316.2 MW condenser rejection vs Ottawa River thermal capacity
     — 2,470x over at 7Q10 (only 0.04% of the rejection exhausts the capacity) [critical].'

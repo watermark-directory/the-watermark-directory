@@ -921,7 +921,7 @@ export interface ThermalDischargeScreen {
   scenarios: ThermalScenario[]; // modelled rows only
   dmr?: ThermalDmrObservation | null;
   calibration?: ThermalCalibration | null; // modelled rows only
-  blowdown_exempt?: boolean | null; // null = not a closed-cycle case
+  blowdown_exempt?: boolean | null; // null = not a closed-cycle case, or undetermined (note says which)
   blowdown_exempt_note?: string | null;
   flag: ThermalFlag;
   detail: string;

@@ -48,8 +48,13 @@ limits on every discharge.
     <p class="dil-framing">
       Before the campus takes a drop, read what the river already carries. At design low flow the three
       county WWTPs discharge <strong>{dilution.discharge.wwtpCfs} cfs</strong> of treated effluent into
-      streams whose <em>natural</em> low flow totals just <strong>{dilution.discharge.naturalCfs} cfs</strong> —
-      and the campus adds its own routed <strong>{dilution.discharge.campusFm2Cfs} cfs</strong> FM-2 discharge.
+      streams whose <em>natural</em> low flow totals just <strong>{dilution.discharge.naturalCfs} cfs</strong>{dilution.discharge.campusFm2Cfs > 0 ? (
+        <> — and the campus adds its own routed <strong>{dilution.discharge.campusFm2Cfs} cfs</strong> discharge.</>
+      ) : (
+        <>. No campus discharge is counted: the one authorization on record sends its non-domestic wastewater to
+        the County's American-Bath plant, already in that figure at its permitted design flow, and the 16-inch
+        &ldquo;FM-2&rdquo; to the City's sewer is procured but neither drawn on an approved plan nor authorized.</>
+      )}
       The Ottawa leaving Lima runs <strong>{dilution.discharge.effluentPct}% treated effluent</strong>, before
       counting a drop of what the campus evaporates.
     </p>

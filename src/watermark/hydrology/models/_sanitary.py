@@ -165,7 +165,7 @@ class SanitaryBasis(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     plants: list[SanitaryPlant]
-    campus_industrial: ProvenancedValue  # MGD, the BOSC FM-2 industrial discharge
+    campus_industrial: ProvenancedValue  # MGD, BOSC pump-station firm capacity (a ceiling)
     ii_remediation_musd: ProvenancedValue  # $M of documented I/I remediation
     decree_note: str = ""
     source_note: str = ""

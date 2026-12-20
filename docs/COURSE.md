@@ -146,8 +146,9 @@ analysis, not a missing document.
    dischargers — mirror that dilution thesis, or is Lima distinct? A basin-scale
    read using the ECHO NPDES inventory already in the corpus. `[analysis]`
 4. **Hydrology, expanded to hypotheses.** Reflect that BOSC output routes to
-   **Lima (FM-2)** and **American II (FM-1)** only; **Shawnee II has no known
-   routing** (the FM-3 lead is theorized, not confirmed). Then run hypotheses at
+   **American Bath + American II (FM-1)** only; the **FM-2 to the City of Lima** sewer is
+   *planned* (procured by the County, never authorized) and held out; **Shawnee II has no
+   known routing** (the FM-3 lead is theorized, not confirmed). Then run hypotheses at
    three levels — **macro** (Maumee basin), **local** (Lima loop), **site**
    (per-campus / per-WWTP). `[in progress]`
 5. **Localized economics.** Move past utility consumption to quantitative local
@@ -355,8 +356,8 @@ assumption|derived`. (`watermark.hydrology`, see [HYDROLOGY.md](HYDROLOGY.md).)
    **~20 ac-ft** basin, with the blanket-paved **full-buildout bound** a separate deck at
    **657 cfs / ~45 ac-ft**. **Sanitary wet-weather surcharge:** dry-weather base + RDII gives a
    **~18.6 MGD** storm peak, judged only against the plants that actually receive campus flow
-   (FM-1 → American Bath + American II, FM-2 → City of Lima; **Shawnee II is excluded — no
-   campus routing**). It **exceeds** American II's documented wet-weather headroom of 2.4 MGD
+   (FM-1 → American Bath + American II; the planned FM-2 → City of Lima is not judged;
+   **Shawnee II is excluded — no campus routing**). It **exceeds** American II's documented wet-weather headroom of 2.4 MGD
    (peak 3.6 − permitted average 1.2) — i.e. SSO risk, tying to the 1996 consent decree. The engine is a
    native extension that may not load (it gets `Killed: 9` under macOS hardened runtime on
    some wheels — ad-hoc `codesign` the swmm-toolkit dylibs to clear it); everything
@@ -391,7 +392,8 @@ assumption|derived`. (`watermark.hydrology`, see [HYDROLOGY.md](HYDROLOGY.md).)
    wet-weather headroom** (peak − average): 18.6 MGD vs American II's 2.4 MGD. (Shawnee II's
    9.6 MGD headroom is tabulated but not judged — #1159 restricted the comparison to plants
    the routing table shows actually receive campus flow, and Shawnee II receives none.) The campus dry
-   base is the **document-cited 2.5 MGD FM-2** discharge (RDII R stays a flagged assumption).
+   base is the **document-cited 2.5 MGD BOSC pump-station firm capacity** — a procured ceiling,
+   not a metered flow (RDII R stays a flagged assumption).
    The decisive context is regulatory and now surfaces as a finding: the collection system is
    already under a **2005 OEPA mandate to eliminate all SSO bypassing by 2015**, with **$11.8M**
    of storm-water I/I remediation and a **21→48-inch trunk** rebuilt purely to equalize

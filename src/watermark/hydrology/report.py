@@ -126,9 +126,35 @@ def _render_toxic_screen(emit: Callable[[str], None], settings: Settings) -> Non
         )
 
 
+def _fm2_held_out_note(campus_cfs: float) -> str:
+    """Why the routed loop counts no campus discharge — or, if a theory re-added it, what it is.
+
+    FM-2 (campus -> the City's 78" sewer -> Lima WWTP) was a confirmed 2.5 MGD node until the
+    #2090 follow-up re-graded it ``planned``: the County's CMAR RFQ procures the pipe, but no
+    approved plan draws it, nothing authorizes discharge through it, and 2.5 MGD is the pump
+    station's total firm capacity, not an FM-2 flow.
+    """
+    if campus_cfs > 0:
+        return (
+            f"\nThis run enables the `fm2-city-forcemain` theory: **{campus_cfs:.2f} cfs** of campus "
+            "industrial discharge routed to the Lima WWTP via the *planned* FM-2 — an upper bound "
+            "(the pump station's whole firm capacity), not a documented flow.\n"
+        )
+    return (
+        '\n**No campus discharge is routed.** The 16-inch "FM-2" to the City\'s 78-inch sewer is '
+        "*procured* — the County's CMAR RFQ (Res #137-26) describes it `[verified]` — but no "
+        "approved plan draws it, no record authorizes discharge through it, and the 2.5 MGD once "
+        "routed down it is the BOSC pump station's total firm capacity, not an FM-2 flow. The one "
+        "discharge authorization on record sends the campus's non-domestic wastewater to the "
+        "County's American-Bath plant, which is already counted at its permitted design flow. "
+        "Whether any campus flow reaches the City is `[open]`; the 2.5 MGD what-if is the "
+        "off-by-default `fm2-city-forcemain` theory.\n"
+    )
+
+
 def _render_stormwater_pathway_note(emit: Callable[[str], None], settings: Settings) -> None:
     """The campus's SECOND discharge pathway — stormwater to Pike Run via the BOSC Storm
-    Outfall — distinct from the FM-2 *process* discharge routed through Lima's WWTP above.
+    Outfall — distinct from the campus's *process* wastewater, which goes to the sanitary sewer.
 
     Sourced from the committed SWP3 extraction (eDoc 4091286), not re-derived: no cited
     storm low-flow magnitude exists for this pathway, so it stays a receiving-water fact
@@ -158,8 +184,8 @@ def _render_stormwater_pathway_note(emit: Callable[[str], None], settings: Setti
     pike = low_flow_for("Pike Run", settings=settings)
     pike_q7 = f"{pike.value:g} cfs" if pike is not None else "no cited 7Q10"
     emit(
-        "\n**A second campus pathway — stormwater to Pike Run.** Distinct from the FM-2 "
-        "*process* discharge above (routed to Lima's WWTP), the campus's **stormwater** "
+        "\n**A second campus pathway — stormwater to Pike Run.** Distinct from the campus's "
+        "*process* wastewater (sent to the sanitary sewer), the campus's **stormwater** "
         "leaves the site via a constructed **BOSC Storm Outfall** channel that discharges "
         f"to **Pike Run** — the loop's most flow-starved tributary (7Q10 **{pike_q7}**, "
         "already shown undiluted by the American Bath WWTP). "
@@ -247,13 +273,14 @@ def _render_routed_network(emit: Callable[[str], None], settings: Settings) -> N
         return
 
     # Break the routed effluent into three named parts so no claim leans on the wrong flow:
-    #   - campus FM-2 (bosc-fm2-return): the data center's OWN industrial discharge;
+    #   - campus FM-2 (bosc-fm2-return): the data center's OWN industrial discharge — present only
+    #     when the `fm2-city-forcemain` theory is enabled, since FM-2 is `planned`, not confirmed;
     #   - the City of Lima WWTP (lima-wwtp): the major municipal plant's own design flow
     #     (18.5 MGD, OEPA 2PE00000 / OH0026069) — counted since #1536, absent on peers;
     #   - the three small county WWTPs (Dug Run / Pike Run / Ottawa tributaries): the
     #     data-center-independent municipal effluent, reported separately so "the river is
     #     mostly effluent" does not lean on either the campus's or the big plant's flow.
-    campus = baseline.reach("bosc-fm2-return")
+    campus = baseline.reach("bosc-fm2-return")  # None in the cited baseline (FM-2 planned)
     campus_cfs = campus.gain.value if campus is not None and campus.gain is not None else 0.0
     lima_muni = baseline.reach("lima-wwtp")
     lima_muni_cfs = (
@@ -300,7 +327,7 @@ def _render_routed_network(emit: Callable[[str], None], settings: Settings) -> N
     emit(
         "\n### The whole loop at design low flow: a routed mass balance\n\n"
         "The screen above reads each plant against its *own* tributary in isolation. "
-        "Routing the cited headwater 7Q10s, the document-cited WWTP/campus discharges, and "
+        "Routing the cited headwater 7Q10s, the document-cited WWTP discharges, and "
         "the cooling draw through the cited confluence graph "
         "(`data/reference/hydrology/network.yaml`) shows the system picture the per-stream "
         "rows miss. At design low flow the loop's streams carry, in total, only "
@@ -313,12 +340,9 @@ def _render_routed_network(emit: Callable[[str], None], settings: Settings) -> N
         + (
             "The City of Lima WWTP — the major municipal plant — then adds its own "
             f"**{lima_muni_cfs:.2f} cfs** design discharge (18.5 MGD, OEPA NPDES 2PE00000 / "
-            "OH0026069, outfall to the Ottawa at RM 37.6), and the campus adds its documented "
-            f"**{campus_cfs:.2f} cfs** FM-2 industrial discharge (piped to that same plant via "
-            "Lima's 78\" sewer), together taking the Ottawa leaving Lima to "
-            f"**{gage_fraction:.0%} treated effluent** — now counting the municipal plant's own "
-            "design flow that the corpus previously lacked (#1536; the FM-2 is the campus's "
-            "increment on top of the plant's permitted baseline, not a double count).\n"
+            "OH0026069, outfall to the Ottawa at RM 37.6), taking the Ottawa leaving Lima to "
+            f"**{gage_fraction:.0%} treated effluent** with no campus discharge counted (#1536).\n"
+            + _fm2_held_out_note(campus_cfs)
             if lima_muni_cfs > 0
             else "The campus then adds its own documented "
             f"**{campus_cfs:.2f} cfs** FM-2 industrial discharge (routed via Lima's sewer + "
@@ -423,7 +447,7 @@ def _render_water_supply(emit: Callable[[str], None], settings: Settings) -> Non
         f"{budget.drought_reserve_days_buildout:g} days "
         f"(-{budget.drought_reserve_lost_days:g})**. Its evaporative "
         f"**{budget.campus_consumptive.value:g} MGD** consumptive is a permanent loss to the basin "
-        "— the returns (FM-2/FM-1) go *downstream* to the Ottawa via the WWTPs, never back to the "
+        "— the returns (FM-1; FM-2 is only planned) go *downstream* to the Ottawa via the WWTPs, never back to the "
         "reservoirs, so the full makeup draws storage down. This is a far harder number to rebut "
         "than the 7Q10 multiple: the campus alone is a fifth of the city's water production, drawn "
         "from a finite reserve that must be refilled by high-flow pumping from two rivers whose "
@@ -578,9 +602,10 @@ def _render_tier1_swmm(emit: Callable[[str], None], settings: Settings) -> None:
             )
         emit(
             f"\nThat **{sur[0].wet_weather_peak.value:.1f} MGD** is the campus's *total* "
-            "wet-weather sanitary peak; it splits across FM-1 (the small American Bath / "
-            "American II plants) and FM-2 (the City of Lima sewer). The corpus does not "
-            "quantify the split, so it is not apportioned — but the total alone is several "
+            "wet-weather sanitary peak. The confirmed route is FM-1 to the small American Bath / "
+            "American II plants; a 16-inch FM-2 to the City of Lima sewer is procured but not "
+            "authorized, and no primary record quantifies a split between them, so none is "
+            "apportioned — but the total alone is several "
             f"times even American II's whole wet-weather headroom ({sur[0].headroom_mgd:g} MGD), "
             "so the small FM-1 plants cannot absorb their share. The RDII rate is an "
             "uncalibrated screening assumption — but the direction is robust, and it lands on "
@@ -888,8 +913,9 @@ def _render_sanitary_context(emit: Callable[[str], None], settings: Settings) ->
             f"of storm-water I/I remediation and a 21-inch trunk replaced by 48-inch purely to\n"
             f"equalize wet-weather I/I. So each plant's nominal wet-weather headroom (peak minus\n"
             f"permitted average) is already documented as effectively spent before the campus\n"
-            f"adds load. The campus's documented dry-weather contribution is the {san.campus_industrial.value:g}\n"
-            f"MGD FM-2 industrial discharge; the storm RDII multiplier on top remains an assumption.\n"
+            f"adds load. The campus's documented dry-weather ceiling is the BOSC pump station's\n"
+            f"{san.campus_industrial.value:g} MGD firm capacity (County CMAR RFQ) — a procured ceiling, not a\n"
+            f"metered flow; the storm RDII multiplier on top remains an assumption.\n"
         )
     from watermark.hydrology.stormplan import load_inventory
 
@@ -999,23 +1025,28 @@ def render_report(*, settings: Settings | None = None, live: bool = False) -> st
         # The cap state is an explicit flag on the derived basis (not a citation string-match).
         capped = basis.consumptive_high_capped
         bottom_up = (
-            f"- bottom-up: FM-2 blowdown x {basis.cycles_of_concentration.value:g} cycles"
+            f"- bottom-up: pump-station capacity as blowdown x "
+            f"{basis.cycles_of_concentration.value:g} cycles"
             + (
-                ", capped at the physical evaporative-WUE ceiling (FM-2 is not purely cooling "
-                "blowdown, so the raw blowdown figure is unreachable for cooling alone)"
+                ", capped at the physical evaporative-WUE ceiling (the campus's wastewater "
+                "ceiling is not purely cooling blowdown, so the raw figure is unreachable for "
+                "cooling alone)"
                 if capped
                 else ""
             )
             + f" → **{basis.consumptive_high.value:g} MGD** consumptive (upper bound)\n"
         )
         w(
-            f"- top-down: IT load {_ev(basis.it_load)} x WUE {_ev(basis.wue)} → "
-            f"**{basis.consumptive_low.value:g} MGD** consumptive\n" + bottom_up
+            # The low bound runs on the LOW IT load, not the central one shown on ``it_load`` —
+            # its own citation carries the operands, so the arithmetic on the page closes.
+            f"- top-down: {basis.consumptive_low.citation or 'IT load x WUE'} "
+            f"(central IT load {_ev(basis.it_load)}, WUE {_ev(basis.wue)}) → "
+            f"**{basis.consumptive_low.value:g} MGD** consumptive (lower bound)\n" + bottom_up
         )
         w(
             f"\nThey bracket the consumptive demand at "
             f"**{basis.consumptive_low.value:g}-{basis.consumptive_high.value:g} MGD**"
-            + ("." if capped else " (FM-2 is not purely cooling blowdown).")
+            + ("." if capped else " (the wastewater ceiling is not purely cooling blowdown).")
             + " The conclusion is robust to the range.\n"
         )
     elif basis is not None:
