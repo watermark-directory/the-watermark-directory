@@ -94,6 +94,20 @@ describe("gridLoad — the backup figure renders at the grade its record earns (
     expect(backupRegister({ ...lima, ratingBasis: "derived" })).toBe("assumption");
   });
 
+  it("a pending draft is a document for the rating, but its multiplied total is an assumption", () => {
+    // Sidney: the draft states the per-engine rating and no fleet total, and no final has issued.
+    const sidney: BackupRecord = {
+      ...lima,
+      backupMw: 506,
+      totalBasis: "derived",
+      approximate: false,
+      nEngines: 184,
+      ratingBasis: "draft_pending",
+    };
+    expect(backupRegister(sidney)).toBe("assumption");
+    expect(fmtBackupMw(sidney)).toBe("506 MW");
+  });
+
   it("a total this platform multiplied out is an assumption, however good the rating", () => {
     expect(backupRegister({ ...lima, totalBasis: "derived", approximate: false })).toBe("assumption");
   });

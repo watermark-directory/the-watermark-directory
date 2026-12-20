@@ -192,7 +192,7 @@ class GensetRatingBasis(StrEnum):
     """How a facility's **per-engine** genset rating is grounded (#1771).
 
     The genset count is a verbatim permit disclosure everywhere it appears; the *rating* is not,
-    and the two disclosed fleets on the network are grounded differently in ways the backup figure
+    and the disclosed fleets on the network are grounded differently in ways the backup figure
     inherits. Carried as a typed grade — the ``it_load_source`` idiom — because every consumer of
     the backup number (the load report's chain step, the register it renders, the redaction
     callout) has to branch on it, and the alternative is regexing ``air_permit_citation`` prose.
@@ -202,6 +202,13 @@ class GensetRatingBasis(StrEnum):
       permit** (Lima: ~2,750 ekW on eDocs 3987141/3987144, withheld from final 4132514 under an
       Ohio EPA trade-secret grant). Still a record figure — ``[verified: draft]`` — but the
       redaction is the story, not a footnote.
+    * ``draft_pending`` — stated on a DRAFT permit and **no final has issued** (Sidney: 2.75 MW
+      on draft PTI P0141118, eDoc 4330768, comment period closed 2026-12-18). A record figure —
+      ``[verified: draft]`` — but a different situation from ``draft_only``: nothing has been
+      redacted, because there is no issued permit to redact it. It must never render Lima's
+      "the issued permit withholds" story; and it is a grade with an expiry — when the final
+      issues it becomes ``disclosed`` (the final states the rating) or ``draft_only`` (it does
+      not), and which one is read off the final, not assumed here.
     * ``derived`` — the permit states no electrical rating at all and the figure is back-derived
       (Fort Wayne: 26.4 MMBTU/hr heat input per engine at an assumed electrical efficiency).
       ``[inference]`` — a backup total resting on it is an inference too, never ``[verified]``.
@@ -209,6 +216,7 @@ class GensetRatingBasis(StrEnum):
 
     DISCLOSED = "disclosed"  # the issued permit states the per-engine rating
     DRAFT_ONLY = "draft_only"  # on the draft; CBI-redacted in the issued permit (Lima)
+    DRAFT_PENDING = "draft_pending"  # on the draft; no final issued yet (Sidney)
     DERIVED = "derived"  # no rating on the record — back-derived (Fort Wayne, heat input)
 
 

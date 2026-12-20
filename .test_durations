@@ -3927,7 +3927,7 @@
     "tests/test_site_bundle.py::test_sibling_bundle_has_no_leads_feed": 0.0002123748417943716,
     "tests/test_site_bundle.py::test_sibling_bundle_narrows_cross_site_feeds": 0.0027241248171776533,
     "tests/test_site_bundle.py::test_sidney_exports_at_backdrop_tier": 3.8434467499610037,
-    "tests/test_site_bundle.py::test_sidney_exports_at_case_tier": 0.0012872081715613604,
+    "tests/test_site_bundle.py::test_sidney_exports_at_reference_tier": 0.0012872081715613604,
     "tests/test_site_bundle.py::test_stub_site_exports_at_stub_tier[coshocton]": 0.0004479996860027313,
     "tests/test_site_bundle.py::test_stub_site_exports_at_stub_tier[piketon]": 0.000431958120316267,
     "tests/test_site_bundle.py::test_stub_site_exports_at_stub_tier[sandusky]": 0.00042708381079137325,

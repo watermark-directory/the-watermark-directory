@@ -88,20 +88,22 @@ describe("sites registry — the Watermark network (#304)", () => {
     const sid = SITES.find((s) => s.slug === "sidney");
     expect(sid?.selectable).toBe(true);
     expect(sid?.status).toBe("live");
-    // Same readiness shape as Troy-Piqua and Urbana, and promoted on the same reasoning. Sidney
+    // Promoted on the same reasoning as Troy-Piqua and Urbana. Sidney
     // reaches it by a different route: its `inquiry` is live off a study its OWN corpus grounds
     // (the executed City instruments, #1380), never off an authored walk — #1947 was closed
     // precisely because the walk it asked for was not what the domain measures.
+    //
+    // It was promoted at `case`, level with Troy-Piqua, with `facility: seeded` as a deliberate
+    // resting state: the eDocument portal then returned ZERO air-permit documents for the campus.
+    // That zero ended on 2026-11-09, when Ohio EPA issued DRAFT air PTI P0141118 (eDoc 4330768).
+    // The draft states the standby fleet (184 x 2.75 MW), which is an instrument under #1630, so
+    // the facility domain is `live` and the tier is `reference`. The grade is `draft_pending`:
+    // no final has issued, and the IT load the fleet implies is this platform's inference.
     const sidReadiness = loadManifest("sidney").readiness;
-    expect(sidReadiness).toEqual(loadManifest("troy-piqua").readiness);
-    expect(sidReadiness?.tier).toBe("case");
+    expect(sidReadiness?.tier).toBe("reference");
     expect(sidReadiness?.domains).toEqual({
       backdrop: "live",
-      // A deliberate resting state, not a gap to close: Ohio EPA's eDocument portal returns ZERO
-      // air-permit documents for this campus under any of its three filed names while the same
-      // query shape returns 19 Amazon air-permit documents statewide, so the zero is a zero. No
-      // instrument grounds the load and no document discloses the cooling design (#1630).
-      facility: "seeded",
+      facility: "live",
       places: "live",
       record: "live",
       inquiry: "live",
@@ -142,7 +144,6 @@ describe("sites registry — the Watermark network (#304)", () => {
     // #1630's grounding paths are therefore closed by instruments rather than by an unsuccessful
     // search, so reaching for `live` here would mean re-grading a documented negative.
     const vwtReadiness = loadManifest("van-wert").readiness;
-    expect(vwtReadiness).toEqual(loadManifest("sidney").readiness);
     expect(vwtReadiness).toEqual(loadManifest("troy-piqua").readiness);
     expect(vwtReadiness?.tier).toBe("case");
     expect(vwtReadiness?.domains).toEqual({
@@ -169,7 +170,6 @@ describe("sites registry — the Watermark network (#304)", () => {
     // gas plant beside it (OPSB 25-0973-EL-BLN) is a separate OPSB-permitted facility.
     const bgnReadiness = loadManifest("bowling-green").readiness;
     expect(bgnReadiness).toEqual(loadManifest("van-wert").readiness);
-    expect(bgnReadiness).toEqual(loadManifest("sidney").readiness);
     expect(bgnReadiness).toEqual(loadManifest("troy-piqua").readiness);
     expect(bgnReadiness?.tier).toBe("case");
     expect(bgnReadiness?.domains).toEqual({
@@ -482,19 +482,19 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     // Every registered site is counted exactly once — either at a tier, or as unbuilt.
     expect(tiered + net.unbuilt).toBe(SITES.length);
     expect(net.unbuilt).toBeGreaterThan(0);
-    // Four now: Lima, Findlay (#1466), and — since #1971 dropped the retired `story` domain from
+    // Five now: Lima, Findlay (#1466), Sidney (its draft air permit, 2026-12-20), and — since #1971 dropped the retired `story` domain from
     // the tier vector — fort-wayne and wpafb. Neither of those two gained a source; both already
     // carried all four record-bearing domains live, and the only thing holding them at `case` was
     // a domain that measured whether someone had authored a walk. (#1457 was literally an issue to
     // flip fort-wayne to `reference` by committing a leads YAML.) The READINESS tier is domain
     // activation, so sites reaching it is the model working, not a backdoor — `is_reference_site`,
     // the network-global-host ROLE, is a different axis and stays Lima's alone (asserted below).
-    expect(net.byTier.reference).toBe(4);
+    expect(net.byTier.reference).toBe(5);
     expect(
       SITES.filter((s) => siteRollup(s.slug).tier === "reference")
         .map((s) => s.slug)
         .sort(),
-    ).toEqual(["findlay", "fort-wayne", "lima", "wpafb"]);
+    ).toEqual(["findlay", "fort-wayne", "lima", "sidney", "wpafb"]);
     // The sums are the per-site rollups, so the ledger and the scorecard can never disagree.
     const built = SITES.map((s) => siteRollup(s.slug)).filter((r) => r.tier !== null);
     expect(net.documents).toBe(built.reduce((n, r) => n + (r.documents ?? 0), 0));

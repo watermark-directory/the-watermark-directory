@@ -166,9 +166,10 @@ def _engine_mw_from_profile(settings: Settings) -> ProvenancedValue | None:
                 f"genset_rating_basis=derived) — basis: {citation}"
             ),
         )
-    # ``disclosed`` (the issued permit states it) or ``draft_only`` (stated on the draft notice,
-    # CBI-redacted in the issued permit — still a record figure, at medium confidence; the
-    # profile's citation already names the draft).
+    # ``disclosed`` (the issued permit states it), or one of the two draft grades — ``draft_only``
+    # (stated on the draft notice, CBI-redacted in the issued permit) and ``draft_pending``
+    # (stated on a draft whose final has not issued). Either draft is still a record figure, at
+    # medium confidence; the profile's citation already names the draft.
     return ProvenancedValue.from_document(
         fac.genset_mw,
         "MW",
