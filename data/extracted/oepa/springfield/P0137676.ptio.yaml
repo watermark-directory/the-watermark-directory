@@ -166,17 +166,23 @@ fleet_arithmetic:
   tag: '[inference]'
   statement: >-
     Arithmetic on the transcribed figures, stated by no source. The 48 permitted units at
-    2,000 kW each are 96 MW of emergency backup; with the three existing 2 MW Kohler units the
-    site's disclosed backup is 102 MW. The redundancy configuration (N, N+1, 2N) is not on this
-    record, so the IT load is not.
+    2,000 kW each are 96 MW of emergency backup — the identical fleet the site profile models.
+    With the three existing 2 MW Kohler units, which stay under Permit-by-Rule (a separate
+    authorization), the site's disclosed backup is 102 MW. The redundancy configuration (N, N+1,
+    2N) is not on this record, so the IT load is not.
+  rating_basis: >-
+    Equipment-table 2,000 kW per unit (Section C.1); the Response to Comments' "2.64 MW" is
+    unreconciled. At 2.64 MW the 48 units would be ~126.7 MW. The Kohler units' 2 MW is the
+    Response to Comments' own description.
   permitted_backup_mw: 96
   existing_pbr_backup_mw: 6
   site_backup_mw: 102
   cross_check: >-
     The register's disclosed figures — a 50 MW first tranche (Vultr / AMD MI355X, [reference]),
     77 MW (construction manager's page, [reference]) and "up to 150 MW max load" (City FAQ) —
-    sit around this fleet: 102 MW of backup supports roughly 82-98 MW of IT at the network's
-    N+1 ratios, which covers the first tranche and falls short of 150 MW. Nothing here supports
+    sit around this fleet: the 96 MW permitted fleet supports roughly 77-92 MW of IT at the
+    network's N+1 ratios (82-98 MW if the 6 MW of PBR units are counted), which covers the
+    first tranche and falls short of 150 MW. Nothing here supports
     the ~900 MW buildout figure. Load beyond what this fleet backs would need more permitted
     generation or unbacked load; neither is on the record.
 
@@ -270,7 +276,7 @@ open_items:
     tag: '[open]'
     note: >-
       The permit states backup units, not IT load or the N / N+1 / 2N arrangement; any IT figure
-      derived from 102 MW is an [inference].
+      derived from the 96 MW fleet (or 102 MW with the PBR units) is an [inference].
   - item: Crusoe air permit
     tag: '[open]'
     note: >-

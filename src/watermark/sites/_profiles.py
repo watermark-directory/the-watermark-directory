@@ -2028,8 +2028,10 @@ _SPRINGFIELD = SiteProfile(
     # PERMIT-GROUNDED since #1414: Ohio EPA FINAL FEPTIO P0137676 (Facility 0812105048), issued
     # 2025-07-09 to CMH01 Holdings LP at 601 Benjamin Dr and administered by RAPCA, authorizes 48
     # emergency diesel generators B004-B051, each "2,000 kW Baudouin generator", beside three
-    # existing 2 MW Kohler units (B001-B003) kept under Permit-by-Rule — 51 x 2.0 MW = 102 MW of
-    # disclosed backup. The wired permit makes `is_instrument_grounded` True, so the facility domain
+    # existing 2 MW Kohler units (B001-B003) kept under Permit-by-Rule. `genset_count` is the
+    # identical data-hall fleet the PTIO authorizes (48 x 2.0 MW = 96 MW) — the air model, the
+    # AERMOD source list and the ledger read it as exactly that; the three PBR units carry a
+    # different authorization and are NOT in it (no rate group for them is on this permit). The wired permit makes `is_instrument_grounded` True, so the facility domain
     # reads `live`. The IT load is DERIVED [inference] from that backup at the network's N+1 ratios
     # (the Sandusky/Fort Wayne convention); the redundancy configuration is not on the record. The
     # City FAQ's 150 MW max load and the ~900 MW buildout are NOT supported by this fleet and stay
@@ -2053,16 +2055,17 @@ _SPRINGFIELD = SiteProfile(
                 "not an owner-operated hyperscale campus). City of Springfield 5C FAQ."
             ),
             # [verified] final FEPTIO P0137676: B004-B051 "2,000 kW Baudouin generator" (Section C.1,
-            # printed pp. 17-18, image) + B001-B003 "three existing 2 MW Kohler engines to remain
-            # authorized under PBR" (Response to Comments, PDF p. 3, image).
-            genset_count=51,
+            # printed pp. 17-18, image). The three existing 2 MW Kohler engines B001-B003 "remain
+            # authorized under PBR" (Response to Comments, PDF p. 3, image) — a separate
+            # authorization, so outside the identical fleet this field counts.
+            genset_count=48,
             genset_mw=2.0,
             genset_rating_basis=GensetRatingBasis.DISCLOSED,
-            # No genset_total_mw: no backup TOTAL is stated anywhere on the record; 102 MW is this
-            # profile's own arithmetic (51 x 2.0) and must be labelled derived wherever it renders.
-            it_load_mw=90.0,  # [inference] N+1 convention IT ~= 0.88 x backup (102 MW) — the Fort Wayne ratio
-            it_load_low_mw=82.0,  # [inference] 0.80 x 102 (Lima's 250/313 low ratio)
-            it_load_high_mw=98.0,  # [inference] 0.96 x 102 (Lima's 300/313 high ratio)
+            # No genset_total_mw: no backup TOTAL is stated anywhere on the record; 96 MW is this
+            # profile's own arithmetic (48 x 2.0) and must be labelled derived wherever it renders.
+            it_load_mw=84.0,  # [inference] N+1 convention IT ~= 0.88 x backup (96 MW) — the Fort Wayne ratio
+            it_load_low_mw=77.0,  # [inference] 0.80 x 96 (Lima's 250/313 low ratio)
+            it_load_high_mw=92.0,  # [inference] 0.96 x 96 (Lima's 300/313 high ratio)
             air_permit_citation=(
                 "Ohio EPA FINAL Air Permit-to-Install and Operate (FEPTIO) P0137676 (Facility "
                 "0812105048, application A0078823), issued and effective 2025-07-09, expiring "
@@ -2072,7 +2075,8 @@ _SPRINGFIELD = SiteProfile(
                 "unreconciled; the equipment table's kW rating is carried) + 3 existing 2 MW Kohler "
                 "units under Permit-by-Rule; synthetic minor to avoid Title V and NOx RACT — NOx 99.1 "
                 "tpy, 4,320 operating hours and 854,064 gal ULSD per rolling 12 months for B004-B051. "
-                "IT load is DERIVED [inference] at the network's N+1 ratios over 102 MW of backup; a 2N "
+                "IT load is DERIVED [inference] at the network's N+1 ratios over the 96 MW permitted "
+                "fleet (the 6 MW of PBR Kohler units excluded; with them, 102 MW and ~82-98 MW); a 2N "
                 "fleet would roughly halve it, and the redundancy configuration is not on the record. "
                 "The City FAQ's 'up to 150 MW max load' (the prior HIGH) and a 50 MW first tranche "
                 "[reference] bracket this band; ~900 MW stays [open]. A PTIO authorizes installation, "
