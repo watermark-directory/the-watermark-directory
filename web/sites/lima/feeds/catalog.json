@@ -9216,6 +9216,60 @@
     }
   },
   {
+    "id": "springfield-cmh01-air",
+    "title": "Springfield — CMH01 Holdings LP emergency generators, Ohio EPA air FEPTIO P0137676 (Extraction)",
+    "scope": "extracted",
+    "collection": "oepa",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "The Ohio EPA DAPC permit-to-install-and-operate chain for facility 0812105048 / permit P0137676, processed by RAPCA: the draft noticed for comment (2025-06-03, with Ohio EPA's Permit Strategy Write-Up bound in) and the FINAL permit (2025-07-09, with Response to Comments) — retrieved 2026-12-20 from Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com, searched by Package/Permit Number) after Ohio EPA's own public-notice index returned the application, draft and final notices for CMH01 Holdings LP (data/documents/oepa/springfield/air/filename-map.yaml). The final is a scan with an OCR layer; every figure in the extraction was read off the rendered page image. No vision extraction pass was run.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:springfield",
+    "cadence": "static",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "oepa",
+      "air-permit",
+      "permits",
+      "emergency-generators",
+      "data-center",
+      "synthetic-minor",
+      "springfield",
+      "clark-county"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/oepa/springfield/P0137676.ptio.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "b111d70b45bb95231a47ab0adb6e0cbb13b194b4eeb6fc31f79473c6ddeee27a",
+      "size_bytes": 16012,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "The Ohio EPA DAPC permit-to-install-and-operate chain for facility 0812105048 / permit P0137676, processed by RAPCA: the draft noticed for comment (2025-06-03, with Ohio EPA's Permit Strategy Write-Up bound in) and the FINAL permit (2025-07-09, with Response to Comments) — retrieved 2026-12-20 from Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com, searched by Package/Permit Number) after Ohio EPA's own public-notice index returned the application, draft and final notices for CMH01 Holdings LP (data/documents/oepa/springfield/air/filename-map.yaml). The final is a scan with an OCR layer; every figure in the extraction was read off the rendered page image. No vision extraction pass was run.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "tiffin-council-instruments",
     "title": "Tiffin — City Council Primary-Instrument Set (Resolution 2026-42, the data-center moratorium)",
     "scope": "extracted",
@@ -10940,7 +10994,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 4,
+      "sites_present": 5,
       "sites_total": 39
     },
     "citation": {
@@ -14767,9 +14821,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44",
+      "sha256": null,
       "size_bytes": 677894,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 3,
       "stale": false,
       "asof": null
