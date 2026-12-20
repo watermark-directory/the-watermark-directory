@@ -9,7 +9,7 @@ omitted here and supplied by the :class:`SiteProfile` model defaults — only th
 
 from __future__ import annotations
 
-from watermark.facility.screening import ceiling_screen, floor_area_screen, investment_screen
+from watermark.facility.screening import ceiling_screen, floor_area_screen
 from watermark.sites._gis_schemas import (
     ADAMS_PARCEL_SCHEMA,
     ALLEN_IN_PARCEL_SCHEMA,
@@ -2735,9 +2735,6 @@ _TROY_PIQUA = SiteProfile(
 # Miami buried-valley sole-source aquifer as Troy/Piqua (groundwater-dominated HSG A/B), and a
 # compressor/refrigeration-manufacturing town (Emerson/Copeland HQ) — the upstream sibling of the
 # Troy/Piqua manufacturing reach. Tracking -> onboarding (#481 / epic #440).
-# Neither floor area nor load disclosed → INVESTMENT SCREENING off the disclosed $3B campus
-# ($8.5-20M per MW-IT band; watermark.facility.screening — #1641 D2).
-_SIDNEY_LOAD = investment_screen(3_000_000_000)
 _SIDNEY = SiteProfile(
     slug="sidney",
     basin="great-miami",  # [verified] upper Great Miami River → Ohio River (HUC-8 05080001)
@@ -2748,6 +2745,13 @@ _SIDNEY = SiteProfile(
     ],
     nasa_power_lat=40.2842,  # [verified] Sidney, OH city centroid (40deg17'03"N 84deg09'21"W)
     nasa_power_lon=-84.1558,
+    # [derived] AERMET stations — owed since the facility carries a genset fleet (draft PTI
+    # P0141118). Nearest to the facility anchor with a full 2023 record, per
+    # data/reference/air/sidney/met-stations.yaml: Dayton International (KDAY, 40.5 km — two
+    # nearer stations were passed over for 2023 recovery below AERMET's floor) + the
+    # Wilmington, OH radiosonde (ILN, 99.5 km). Representativeness is [open].
+    air_surface_station="724290-93815",
+    air_upperair_station="USM00072426",
     rsei_fips="39149",  # [verified] Shelby County, OH
     econ_fips="39149",
     eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — EIA-861 2024 Service_Territory, Shelby Co [verified] (not 'City of Shelby' #17043, a Richland-Co muni)
@@ -2937,41 +2941,65 @@ _SIDNEY = SiteProfile(
             end_use_citation=(
                 "[verified] hyperscale data-center campus — Amazon Web Services (public disclosure)."
             ),
-            it_load_mw=_SIDNEY_LOAD.central,  # [inference] SCREENING central (MW-midpoint); see it_load_citation
-            it_load_low_mw=_SIDNEY_LOAD.low,  # $3B / ~$20M per MW-IT (capex-intensive / liquid-AI) whole-campus screen
-            it_load_high_mw=_SIDNEY_LOAD.high,  # $3B / ~$8.5M per MW-IT (capex-light / air-cooled) whole-campus screen
-            it_load_source=ItLoadGrounding.SCREENING,
-            it_load_citation=(
-                "[inference] SCREENING bracket — NOT a disclosure; the disclosed interconnection/"
-                "air-permit MW stays [open]. Re-checked 2026-07-31 (#1383) and still absent: Ohio "
-                "EPA's eDocument portal returns ZERO air-permit documents for Shelby County under "
-                "any of the three names this campus is filed as ('Sidney Data Center Campus', "
-                "'CMH-232', 'Amazon Data Services'), and EPA's FRS carries the site with NPDES as "
-                "its ONLY program system — while the same query shape returns 19 Amazon air-permit "
-                "documents statewide (including the Licking County CMH050 draft, public notice and "
-                "permit), so the zero is a zero and not a broken search. The state permits that HAVE "
-                "issued for this project — construction stormwater 1GC10596*AG, isolated-wetland "
-                "authorization 251911W, sanitary-sewer PTI DSWPTI-260517, the City's own road "
-                "wetland permit 252256W, and AES's adjacent transmission-reroute coverage "
-                "1GC11112*AG — carry no megawatt field at all. "
-                "See data/extracted/sidney/regulatory-watch.yaml. "
-                "AWS discloses NEITHER a gross floor area NOR a load for this campus, so "
-                "the floor-area screen used elsewhere in the network (Urbana #1327 / Troy-Piqua / "
-                "Bowling Green) has no input; this brackets instead off the ONE disclosed hard figure "
-                "— the $3 billion campus investment (sidneyoh.com/526; Data Center Dynamics Oct 2025) "
-                "— divided by a hyperscale critical-IT construction-cost band of ~$8.5-20M per MW-IT "
-                "([reference] industry cost norm, NOT a Sidney disclosure): $20M/MW -> 150 MW low, "
-                "~353 MW high ($8.5M/MW), ~251 MW central (MW-midpoint; watermark.facility.screening "
-                "— #1641 D2). $3B spans land + shell + all "
-                "phases (screen runs high) while it is a multi-year campus (near-term load runs low), "
-                "the two roughly offsetting to an order-of-magnitude ~150-350 MW. Corroborated (not a "
-                "second source): comparable disclosed AWS-Ohio hyperscale-campus interconnections sit "
-                "~100-250 MW/campus (interconnection.fyi [reference], a DIFFERENT Amazon campus in "
-                "Franklin County — not Sidney's figure). Replace with the disclosed load the moment an "
-                "OEPA air PTI or a PJM interconnection filing names this campus's MW."
+            # THE FLEET, from Ohio EPA draft air PTI P0141118 (eDoc 4330768, action date
+            # 2026-11-09) — a DRAFT. Grounding on it was a deliberate choice made after the
+            # 2026-12-18 pass found it (#1998): the draft is an agency instrument and names a
+            # fleet, which the investment screen this replaced never could. What it is NOT is an
+            # issued permit, and a final can differ from its draft, so every field below is
+            # graded to that and the rating carries `DRAFT_PENDING`, not Lima's `DRAFT_ONLY`.
+            #
+            # The draft lists 190 emergency generators. The model takes one count x one rating,
+            # so — Lima's precedent, which carries its 114 hall gensets and leaves the smaller
+            # HUBGEN out — `genset_count` is the 184 units the draft rates at 2.75 MW (132 MTU,
+            # P001-P112 + P165-P184; 52 Caterpillar, P113-P164). The six smaller units (P185 at
+            # 0.40 MW, P186 at 0.25 MW, P187-P190 at 1.60 MW each; 7.05 MW together) are named
+            # in the citation and excluded from the product. Restating the count as 190 would
+            # multiply six engines by a rating the draft does not give them.
+            genset_count=184,  # [verified: draft] 132 + 52 units rated 2.75 MW (eDoc 4330768)
+            genset_mw=2.75,  # [verified: draft] stated per-engine rating, both 2.75 MW groups
+            genset_rating_basis=GensetRatingBasis.DRAFT_PENDING,
+            # No genset_total_mw: the draft states no fleet total. 184 x 2.75 = 506 MW is this
+            # profile's arithmetic (513.05 MW with the six smaller units), so a consumer derives
+            # it and must label it derived — never [verified].
+            #
+            # IT load — [inference], the network's N+1 convention applied to the 506 MW above
+            # (Lima: 275 central / 250-300 over ~313 MW backup, i.e. ~0.88 with a 0.80-0.96 band).
+            # The draft carries NO load figure; these three numbers are derived, not read.
+            # ⚠️ They sit ABOVE the $3B investment screen this replaced (~150-353 MW, ~251
+            # central). The two are different inferences from different records and are not
+            # reconciled here: a draft fleet can be sized for full build-out or carry redundancy
+            # beyond N+1 (either would put the real load below this band), and a capex screen
+            # over an announced figure can run low. The divergence is reported, not smoothed.
+            it_load_mw=445.0,  # [inference] ~0.88 x 506 MW
+            it_load_low_mw=405.0,  # [inference] ~0.80 x 506 MW
+            it_load_high_mw=485.0,  # [inference] ~0.96 x 506 MW
+            air_permit_citation=(
+                "[verified: draft] Ohio EPA DRAFT air Permit-to-Install P0141118 (eDocument "
+                "4330768, action date 2026-11-09; facility ID 0375015024, application A0082227, "
+                "'CMH232 Campus'), committed data/extracted/oepa/sidney/4330768.epa.yaml. A DRAFT: "
+                "public hearing 2026-12-15, comment period closed 2026-12-18, and NO final permit "
+                "had issued when this was written — a final can differ from its draft, and at "
+                "Lima the issued permit redacted the per-engine rating its draft stated. The "
+                "draft lists 190 emergency generators fired on ULSD or HVO: 132 MTU units at "
+                "2.75 MW (P001-P112, P165-P184) and 52 Caterpillar units at 2.75 MW (P113-P164) "
+                "— the 184 carried as genset_count — plus six smaller units not in that product "
+                "(P185 0.40 MW, P186 0.25 MW, P187-P190 1.60 MW each). It states no fleet total "
+                "and NO operating or IT load: 506 MW (184 x 2.75) and the 405-485 MW IT band "
+                "(central 445) are [inference], the latter by the network's N+1 convention "
+                "(IT ~0.88 x backup, Lima's 275/313). That band sits above the ~150-353 MW "
+                "investment screen it replaced ($3B over a ~$8.5-20M per MW-IT [reference] cost "
+                "norm; watermark.facility.screening); the two are not reconciled. Also on the "
+                "draft and unresolved: the facility-wide NOx cap is stated twice, as 164.0 and as "
+                "165.0 tons per rolling 12 months; the printed address is 2852 W Millcreek Rd, "
+                "which matches no situs elsewhere in this record; and the applicant's legal "
+                "person is not established by the extraction ([open]). The air program files "
+                "this campus as 'CMH232 Campus' (no hyphen); the 401 program files it 'CMH-232'. "
+                "Re-read against the FINAL when it issues and regrade genset_rating_basis from "
+                "what the final states. See data/extracted/sidney/regulatory-watch.yaml."
             ),
-            # No disclosed gensets or air permit (site-plan-grounded) → genset/backup basis and the
-            # air-dispatch fleet model are absent; genset_count/genset_mw/air_permit_citation stay None.
+            # air_permit_relpath stays None (Fort Wayne's posture): the permit-basis air model
+            # reads Lima's extraction shape (per-engine lb/hr rate groups), and wiring a DRAFT's
+            # limits in as permit caps is a separate decision for the final.
             facility_type=(
                 'hyperscale data-center campus (Ohio EPA: "Sidney Data Center Campus" / "CMH-232"; '
                 'locally "Project Galaxy"; operator Amazon Web Services, Inc.; '
@@ -3024,10 +3052,11 @@ _SIDNEY = SiteProfile(
                 "data/extracted/sidney/regulatory-watch.yaml."
             ),
             # THE CONTRACTED WATER ACCOUNT (#1995) — both sides of it, stated in an executed
-            # instrument. This is the network's inverse case: no MW and no floor area are
-            # disclosed here, so the IT-load screen above is an [inference], while the GALLONS are
-            # [verified]. `buildout_scenario` therefore drives the water chapter from these rather
-            # than from that screen, which would stack an inference on an inference.
+            # instrument. This is the network's inverse case: no operating MW and no floor area
+            # are disclosed here, so the IT load above is an [inference] (N+1 over a draft
+            # fleet), while the GALLONS are [verified]. `buildout_scenario` therefore drives the
+            # water chapter from these rather than from that load, which would stack an
+            # inference on an inference.
             # ⚠️ 4,600,000 gal/yr is the WITHDRAWAL, not the consumption — the register carried it
             # as "projected cooling-water consumption" and `incentive-instruments.yaml`
             # (`corrections_to_the_register`) corrects it. Consumption is the DIFFERENCE, 3,440,000

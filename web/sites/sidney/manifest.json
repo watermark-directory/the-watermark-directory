@@ -1,15 +1,15 @@
 {
   "site": "sidney",
   "bundle_version": "1.0.0",
-  "contract_version": "2.11.0",
-  "generated_at": "2026-12-19T18:25:16+00:00",
+  "contract_version": "2.12.0",
+  "generated_at": "2026-12-20T16:19:06+00:00",
   "feed_count": 38,
-  "row_total": 1535,
+  "row_total": 1539,
   "readiness": {
-    "tier": "case",
+    "tier": "reference",
     "domains": {
       "backdrop": "live",
-      "facility": "seeded",
+      "facility": "live",
       "places": "live",
       "record": "live",
       "inquiry": "live"
@@ -261,7 +261,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 146
+      "count": 150
     },
     {
       "name": "open-questions",

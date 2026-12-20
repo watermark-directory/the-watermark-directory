@@ -719,6 +719,60 @@ newly_surfaced:
       - data/documents/grid/sidney/4184081.pdf
 
 # ── What the next check should do ─────────────────────────────────────────────
+# ── 2026-12-20: no route re-run; one grounding decision, one failed PUCO read ──
+pass_2026_12_20:
+  ran_on: '2026-12-20'
+  previous_pass: '2026-12-18'
+  scope: >-
+    NOT a watch pass. No eDoc, ECHO, FERC or Envirofacts route was re-run, so meta.checked_on and
+    meta.edoc_checked_on stand. Two things happened and both belong on this record: the site
+    profile was grounded on the draft air permit read on 2026-12-18, and the one-time PUCO
+    stipulation read named in next_check was attempted and could not be made.
+  facility_grounding:
+    tag: '[verified: draft] for the fleet; [inference] for the load'
+    statement: >-
+      Sidney's SiteFacility now reads its standby fleet from DRAFT air PTI P0141118 (eDoc 4330768,
+      data/extracted/oepa/sidney/4330768.epa.yaml): 184 engines at 2.75 MW, graded `draft_pending`.
+      That grade is new. It means the rating is read from a draft and no final has issued, which
+      is a different fact from Lima's `draft_only`, where a final issued with the rating redacted.
+      The draft's six smaller engines (4 x 1.60 MW, one 0.40 MW, one 0.25 MW) are outside the
+      profile's fleet, and the draft states no fleet total, so none is cited.
+    what_it_changes: >-
+      The readiness facility domain moves from `seeded` to `live` and the tier from `case` to
+      `reference`, because #1630 keys `live` on an instrument-grounded facility and a draft permit
+      is an instrument. The IT load on the profile is now 445 MW (405 to 485), this platform's N+1
+      inference over 506 MW of 2.75 MW nameplate. It replaces the 150 to ~353 MW screen taken from
+      the $3 billion investment figure. The two screens do not agree and are not reconciled here.
+    what_it_does_not_change: >-
+      The campus megawatts stay `[open]`. The draft permits backup generators. It states no
+      contracted load, no IT load and no cooling design. A fleet sized for redundancy bounds the
+      load from above. It does not disclose it.
+    re_read_on_the_final: >-
+      Every figure above is owed a re-read against the final PTI: the engine count, the per-engine
+      rating, and whether the final redacts what the draft printed. If the final redacts the
+      rating, the grade becomes `draft_only`. If it restates it, the grade becomes `disclosed`.
+  puco_stipulation_read:
+    tag: '[open — access blocked]'
+    route: >-
+      https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=25-0958-EL-AIR, the View All link
+      (`CaseRecord.aspx?Caseno=25-0958&link=DIVA`) and the site home page, in the desktop app's
+      built-in browser. This is the route that opened on 2026-12-10.
+    result: >-
+      Not a negative. An ACCESS FAILURE. All three URLs returned HTTP 200 with a 6,780-byte page
+      holding no text: the WAF's JavaScript check. The script that check loads
+      (dis.puc.state.oh.us/TSPD/...?type=10) failed every time with a connection reset, across
+      five page loads in one session, so the check never cleared and no docket page
+      rendered. The browser pane was not on screen during the attempt. Whether that is why the
+      check failed is `[open]`. On 2026-12-10 there was no challenge at all.
+    what_was_not_read: >-
+      The 2026-07-21 Stipulation and Recommendation (66 pp.) and the 2026-09-03 tariff exhibit
+      (209 pp.). Neither was opened. Nothing about a data-center or large-load provision in either
+      is established by this attempt, in either direction. The 2026-12-10 index-only negative
+      stands exactly as written and no wider.
+    not_done: >-
+      No workaround was tried. The check is bot detection, and getting past it by other means is
+      not something this watch does.
+
 # ── The 2026-12-18 pass: the portal MOVED, and the air draft is out ───────────
 # The eDoc re-run the 2026-12-10 pass left owed (triggers set to 2026-12-17), run one day late.
 # The portal was not down. It had moved. Every eDoc row is answered here for the first time since
@@ -2054,6 +2108,9 @@ next_check:
       PUCO 25-958-EL-AIR: the Opinion and Order, still pending at 2026-12-10. Also, as a one-time
       pull, read the 2026-07-21 Stipulation and the 2026-09-03 tariff exhibit for any large-load or
       data-center provision.
+    attempted: >-
+      2026-12-20, and blocked (pass_2026_12_20.puco_stipulation_read). The read is still owed.
+      Retry with the browser pane on screen.
     route: dis.puc.state.oh.us in a RENDERED browser (pass_2026_12_10). curl and httpx stay blocked.
   - date: '2026-12-15'
     what: >-

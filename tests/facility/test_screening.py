@@ -66,7 +66,10 @@ def test_ceiling_screen_rejects_non_positive_pue() -> None:
 # (slug, screen) — every PURE floor-area/investment/ceiling screening site: its whole bracket is
 # re-derived from its disclosed field, so a mistyped literal fails here.
 _FLOOR_AREA_SITES = ("urbana", "troy-piqua", "wilmington")
-_INVESTMENT_SITES = ("sidney",)
+# No site is investment-screened today: Sidney was the only one until its facility was grounded
+# on draft air PTI P0141118 (its IT load is now an N+1 inference over the draft's fleet, not a
+# capex screen). The helper stays tested above; a future investment-screened site goes here.
+_INVESTMENT_SITES: tuple[str, ...] = ()
 _CEILING_SITES = ("van-wert",)
 
 
