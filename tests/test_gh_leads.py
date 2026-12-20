@@ -223,3 +223,42 @@ def test_fixture_kind_mapping(fixture_issue_number: int, expected_kind: str) -> 
     lead = issue_to_lead(issue)
     assert lead is not None
     assert lead.kind == expected_kind
+
+
+def test_sync_reports_shadowed_mirrors_apart_from_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A GH-42 mirror dropped because a curated lead now cites #42 (still open in the fixture) is
+    # "shadowed", not "closed"; GH-99, whose issue the fetch no longer returns, is the closed one.
+    import yaml
+    from typer.testing import CliRunner
+
+    from watermark.cli import app
+    from watermark.config import get_settings
+
+    store = tmp_path / "site" / "leads.yaml"
+    store.parent.mkdir(parents=True)
+    curated = _hand_curated("CURATED").model_copy(update={"issue": 42})
+    leads = [curated, _gh_lead(42), _gh_lead(99)]
+    store.write_text(
+        yaml.safe_dump({"leads": [item.model_dump(exclude_none=True) for item in leads]}),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("WATERMARK_DATA_DIR", str(tmp_path))
+    get_settings.cache_clear()
+    try:
+        result = CliRunner().invoke(
+            app,
+            ["--site", "lima", "leads", "sync", "--dry-run", "--fixture", str(_FIXTURE)],
+            terminal_width=200,
+        )
+    finally:
+        get_settings.cache_clear()
+    assert result.exit_code == 0, result.output
+    rows = {
+        line.split("│")[1].strip(): line.split("│")[2].strip()
+        for line in result.output.splitlines()
+        if line.count("│") >= 3
+    }
+    assert rows["GH-backed removed (closed)"] == "1"
+    assert rows["GH-backed shadowed by a curated lead"] == "1"

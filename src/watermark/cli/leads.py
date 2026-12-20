@@ -77,14 +77,18 @@ def leads_sync(
     existing_gh_ids = {item.issue for item in existing if is_gh_backed(item)}
     new_gh_ids = {item.issue for item in merged if is_gh_backed(item)}
     n_preserved = sum(1 for item in existing if not is_gh_backed(item))
+    # An issue still open on GitHub but already cited by a curated lead is not mirrored; it is
+    # "shadowed", not closed, so it is counted apart from the mirrors whose issue went away.
+    shadowed_ids = {item.issue for item in gh_items} - new_gh_ids
     n_added = len(new_gh_ids - existing_gh_ids)
-    n_removed = len(existing_gh_ids - new_gh_ids)
+    n_closed = len(existing_gh_ids - new_gh_ids - shadowed_ids)
     n_updated = len(existing_gh_ids & new_gh_ids)
 
     table = Table("metric", "count")
     table.add_row("hand-curated (preserved)", str(n_preserved))
     table.add_row("GH-backed added/updated", str(n_added + n_updated))
-    table.add_row("GH-backed removed (closed)", str(n_removed))
+    table.add_row("GH-backed removed (closed)", str(n_closed))
+    table.add_row("GH-backed shadowed by a curated lead", str(len(shadowed_ids)))
     table.add_row("total after merge", str(len(merged)))
     console.print(table)
 
