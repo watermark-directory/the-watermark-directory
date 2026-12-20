@@ -7,6 +7,7 @@
 // slug becomes a URL. An absent site keeps the historical default, Lima.
 
 import { isSiteSlug, mcpSiteRoot } from "@watermark/core/mcpSites";
+import { fetchWithTimeout } from "./http";
 import { McpError, RPC } from "./mcpDispatch";
 
 /** The call's `site`, trimmed; null when absent or blank (→ the default site, Lima). */
@@ -30,4 +31,42 @@ export function unknownSite(site: string): McpError {
 export function siteAssetUrl(asset: string, requestUrl: string, site: string | null): string {
   if (site !== null && !isSiteSlug(site)) throw unknownSite(site);
   return new URL(`${mcpSiteRoot(site)}/${asset}`, requestUrl).toString();
+}
+
+// Keyed by resolved URL, like the ask-index cache: the manifest is immutable per deploy.
+const sitesCache = new Map<string, Promise<string[]>>();
+
+/** Test seam: drop the isolate cache. */
+export function _resetMcpSitesCache(): void {
+  sitesCache.clear();
+}
+
+async function fetchMcpSites(url: string): Promise<string[]> {
+  const res = await fetchWithTimeout(url);
+  if (!res.ok) throw new Error(`mcp-sites fetch failed: ${res.status}`);
+  const body = (await res.json()) as { sites?: unknown };
+  const sites = Array.isArray(body?.sites) ? body.sites : null;
+  if (!sites || sites.length === 0 || !sites.every((s) => typeof s === "string" && isSiteSlug(s))) {
+    throw new Error("mcp-sites.json is malformed");
+  }
+  return [...new Set(sites as string[])];
+}
+
+/**
+ * Every site whose MCP assets this deploy publishes, from the build-time `/mcp-sites.json`
+ * (`src/pages/mcp-sites.json.ts`). A network-wide read fans out over exactly this list, so it can
+ * never name a shard the build did not write, and a newly published peer joins with no edit here.
+ * Throws when the manifest is missing or malformed: answering from Lima alone would silently
+ * narrow a search the caller was told spans the network.
+ */
+export function loadMcpSites(requestUrl: string): Promise<string[]> {
+  const url = new URL("/mcp-sites.json", requestUrl).toString();
+  let inflight = sitesCache.get(url);
+  if (!inflight) {
+    inflight = fetchMcpSites(url);
+    // Don't pin a failure for the isolate's lifetime — a transient fetch error retries next call.
+    inflight.catch(() => sitesCache.delete(url));
+    sitesCache.set(url, inflight);
+  }
+  return inflight;
 }
