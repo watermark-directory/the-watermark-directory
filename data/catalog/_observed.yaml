@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T21:50:22.732023+00:00'
+reconciled_at: '2026-12-20T22:20:49.925614+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -401,8 +401,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 54eb9d40e634c77d259693f77ee5b74c7d0db2eea3a27430bde8a218ec34664a
-    size_bytes: 834743
+    sha256: 7bf40074887f96d003bd0df1458598395431bd48d7970052da31e901a8681b7b
+    size_bytes: 834853
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -612,8 +612,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: 5bba07518c063945457bda7130e4bbaeebb360fed5d74f0b6deca621c3e3e2f7
-        size_bytes: 19972
+        sha256: 03dbf4198500149c0ca2bad9c6978be01d12a170b4e62020fea19db1e87ab746
+        size_bytes: 20082
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1752,7 +1752,7 @@ entries:
         stale: false
   eia-demand-pressure:
     exists: true
-    sha256: 878eb4d68d73a65dfbaefb25bfe0993311aa51e3ff6bfa8bdc0fe04cc00fff29
+    sha256: b4840e1d9c0be1fc69f1a74b9ab8977405a419cd5e1977e933a41900f91951cc
     size_bytes: 34232
     lfs_materialized: true
     file_count: 11
@@ -1811,7 +1811,7 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: 4427d81f78959781a9e01274396bcad10fd0d307aefa19f698196d22e103fd66
+        sha256: c03e0a40730d37e095409eaa2838509d48ed5491c545ed02c4069b3555a661f1
         size_bytes: 3108
         lfs_materialized: true
         file_count: 1
@@ -1851,8 +1851,8 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: df489c178eeb46f6d56cb9192afca2ce374737cca4c1aebce61a46448d56f5f3
-    size_bytes: 146303
+    sha256: ae92e3f678fa8381251f69a4a1cd05dceefe7f7be972a762c64180f71f932ec2
+    size_bytes: 146304
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -2022,8 +2022,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: cfa7a41f25598d8dc53697c0898deaa99fb8df476f6be8ccbfc65edb8e180055
-        size_bytes: 5900
+        sha256: 9b2700a7fe00f609f4f21a3858358c2ef7ea30a9ad53f935a3663b84530554e2
+        size_bytes: 5901
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4509,8 +4509,8 @@ entries:
         stale: false
   springfield-cmh01-air:
     exists: true
-    sha256: c8de1ef9f5b63db84479651a4576c6a9cae0015d1843878e8ca5e698db302b12
-    size_bytes: 16094
+    sha256: b73f1c9026ab1809405ba5503c7ac6e7f2525b0fa5b6cbc53dc5a255670b4860
+    size_bytes: 16554
     lfs_materialized: true
     file_count: 1
     missing: []

@@ -25,7 +25,7 @@
       "stats": [
         {
           "label": "IT load",
-          "value": "82–98",
+          "value": "77–92",
           "unit": "MW",
           "evidence": "inference",
           "basis": "modeled",
@@ -246,11 +246,11 @@
         },
         {
           "label": "Campus share of utility load",
-          "value": "6.80%",
+          "value": "6.35%",
           "unit": null,
           "evidence": "inference",
           "basis": "modeled",
-          "sub": "~119 MW disclosed campus draw",
+          "sub": "~111 MW disclosed campus draw",
           "source": null,
           "warn": null
         }
