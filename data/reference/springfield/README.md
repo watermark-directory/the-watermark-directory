@@ -66,6 +66,12 @@ during #1411 discovery: `FS/Zoning` (county township zoning, `TOWNSHIP`/`ZONING`
 
 - Onboarding seed — **review every value against a cited source before promotion** (`web/src/lib/sites.ts` `status`/`selectable`, parity-gated).
 - County/City **zoning** GIS is jurisdiction-specific and is **not** populated by the portable reach connectors — it needs a per-jurisdiction connector (see `docs/onboarding.md`). The **parcel** GIS is now wired (`CLARK_PARCEL_SCHEMA`, #1411).
+- ⚠️ **Geometry and CAMA must come from one pull.** The committed CAMA properties were copied
+  from the recorded response `tests/fixtures/hydrology/clark_gis/eae299b0dad44e6b.json`,
+  `fetched_at` **2026-12-20T18:41:56Z** (layer dataLastEditDate 2026-12-19). A live connector
+  pull refreshes the geometry but not that fixture. When the geometry is refreshed, re-record the
+  fixture from the same pull before copying any CAMA value again, and update `read` in the
+  provenance; otherwise the file mixes two roll dates.
 
 ## Regenerate
 

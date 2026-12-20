@@ -170,3 +170,34 @@ def test_springfield_hsg_is_ssurgo_with_the_undrained_tie_stated(
     assert undrained_b == undrained_d == 14
     for cited in ("45%", "26%", "19%", "10%", "71%", "B 14 / D 14"):
         assert cited in s.hsg_citation
+
+
+def test_a_quoted_parcel_id_cannot_widen_the_query(
+    hydro_settings_for: Callable[[str], Settings], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A verbatim-id site passes the caller's string through, so the literal is escaped."""
+    seen: list[str] = []
+
+    def capture(where: str, **_: object) -> list[allen_gis.Parcel]:
+        seen.append(where)
+        return []
+
+    monkeypatch.setattr(allen_gis, "query_parcels", capture)
+    spr = hydro_settings_for("springfield")
+    assert allen_gis.fetch_parcel("x' OR '1'='1", settings=spr) is None
+    assert seen == ["PIN='x'' OR ''1''=''1'"]
+
+
+def test_discover_finds_clark_pins_under_springfield(
+    tmp_path: Path, hydro_settings_for: Callable[[str], Settings]
+) -> None:
+    from watermark.poi.discover import discover_candidates
+
+    (tmp_path / "note.md").write_text(
+        f"The campus is parcel {CAMPUS}; a suffixed PIN reads 3050700016207034T.", encoding="utf-8"
+    )
+    cands = discover_candidates(
+        roots=[tmp_path], settings=hydro_settings_for("springfield"), names=False
+    )
+    found = {c.normalized for c in cands if c.kind == "parcel-id"}
+    assert found == {CAMPUS, "3050700016207034T"}

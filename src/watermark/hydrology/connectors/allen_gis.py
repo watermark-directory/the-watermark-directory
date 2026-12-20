@@ -344,7 +344,10 @@ def fetch_parcel(parcel_no: str, *, settings: Settings | None = None) -> Parcel 
     settings = settings or get_settings()
     schema = _parcel_schema(settings)
     normalized = normalize_parcel_id(parcel_no, rule=schema.id_normalize)
-    matches = query_parcels(f"{schema.id_field}='{normalized}'", settings=settings)
+    # Escape the literal: a verbatim-id site (#1411) passes the caller's string through
+    # unchanged, so a stray quote must not be able to widen the ArcGIS ``where`` predicate.
+    literal = normalized.replace("'", "''")
+    matches = query_parcels(f"{schema.id_field}='{literal}'", settings=settings)
     return matches[0] if matches else None
 
 
