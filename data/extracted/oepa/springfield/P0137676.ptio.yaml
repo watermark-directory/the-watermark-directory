@@ -10,10 +10,11 @@ doc_id: P0137676-79e2745d
 source_path: data/documents/oepa/springfield/air/edoc-3715072.pdf
 kind: epa
 # 0-based PDF pages consulted: cover letter (0-1), Response to Comments (2), title (3),
-# authorization + emissions-unit roster (5-11), facility-wide terms (19-20), emissions-unit
+# authorization + emissions-unit roster (5-11), Part A FAQ with the 18-month installation
+# deadline (15, printed p. 11), facility-wide terms (19-20), emissions-unit
 # group terms (21-28).
-pages_read: [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
-image_pages_read: [0, 2, 5, 21, 23, 24, 27]
+pages_read: [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+image_pages_read: [0, 2, 5, 15, 21, 23, 24, 27]
 dpi: 110
 source_text_excerpt: >-
   "RE: FINAL AIR POLLUTION PERMIT-TO-INSTALL AND OPERATE / Facility ID: 0812105048 / Permit

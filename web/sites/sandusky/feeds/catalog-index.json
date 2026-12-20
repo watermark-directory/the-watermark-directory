@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "3e35c928bcc3b932059035a0704a696f92cfbfd670ff9f62165b2527940ca870",
+  "catalog_version": "e7de9a228cfab9185bcf6aed6cfb556e6e051661096f0a85e409594d75e21dc8",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -1194,6 +1194,78 @@
       "local_id": "npdes:2PF00001",
       "title": "City of Sandusky Water Pollution Control wastewater treatment works",
       "feed": "entities"
+    },
+    {
+      "handle": "lead:sandusky:BUILDINGS-2-4",
+      "kind": "lead",
+      "site": "sandusky",
+      "local_id": "BUILDINGS-2-4",
+      "title": "Only NEO01 is documented building by building; NEO02–NEO04 are permitted but undescribed",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:sandusky:ENERGIZED",
+      "kind": "lead",
+      "site": "sandusky",
+      "local_id": "ENERGIZED",
+      "title": "Is any capacity energized yet, and when is the new substation in service?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:sandusky:GAS-PLANT",
+      "kind": "lead",
+      "site": "sandusky",
+      "local_id": "GAS-PLANT",
+      "title": "Is there any on-site gas generation, or was the ~282 MW figure never this site's?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:sandusky:OWNERSHIP-CLOSE",
+      "kind": "lead",
+      "site": "sandusky",
+      "local_id": "OWNERSHIP-CLOSE",
+      "title": "Did the AIP / MGX / GIP purchase of Aligned close, and does it change the Propco?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:sandusky:TENANT",
+      "kind": "lead",
+      "site": "sandusky",
+      "local_id": "TENANT",
+      "title": "Who is the campus being built for?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:sandusky:TIF-AGREEMENT",
+      "kind": "lead",
+      "site": "sandusky",
+      "local_id": "TIF-AGREEMENT",
+      "title": "What do the executed development and TIF agreements actually say?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:sandusky:TITLE-DEED",
+      "kind": "lead",
+      "site": "sandusky",
+      "local_id": "TITLE-DEED",
+      "title": "When did the KBI parcel convey to Aligned, and for how much?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:sandusky:VAP-REMEDY",
+      "kind": "lead",
+      "site": "sandusky",
+      "local_id": "VAP-REMEDY",
+      "title": "What does the brownfield cleanup plan leave in the ground, and what are the PCB findings?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:sandusky:WATER-DRAW",
+      "kind": "lead",
+      "site": "sandusky",
+      "local_id": "WATER-DRAW",
+      "title": "How much water will the campus draw from Erie County, and for what?",
+      "feed": "leads"
     },
     {
       "handle": "record:sandusky:grid/sandusky/sandusky-south-substation-26-0527.project.yaml",
