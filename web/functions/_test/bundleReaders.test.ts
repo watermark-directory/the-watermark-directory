@@ -793,3 +793,73 @@ describe("structured citations on bundle readers (#1584)", () => {
     expect(results[0]).not.toHaveProperty("evidence");
   });
 });
+
+describe("site resolution", () => {
+  // The root `/feeds/*` are Lima's. `get_timeline {site:"sidney"}` used to ignore `site` and return
+  // Lima's chronology; every reader that takes `site` now reads that site's own copy.
+  const SIDNEY_TIMELINE = [
+    { date: "2025-06-01", category: "epa_permit_action", title: "Sidney WWTP renewal" },
+  ];
+  const SIDNEY_ENTITIES = [{ key: "city-of-sidney", display: "City of Sidney", kind: "government" }];
+  const SIDNEY_FACTS: unknown[] = [];
+
+  function peerRoute(site: string, name: string, data: unknown): FetchRoute {
+    return {
+      test: (url) => url.pathname === `/network/${site}/feeds/${name}.json`,
+      respond: () => jsonResponse(200, data),
+    };
+  }
+
+  beforeEach(() => {
+    vi.stubGlobal(
+      "fetch",
+      routingFetch([
+        feedRoute("timeline", TIMELINE),
+        feedRoute("entities", ENTITIES),
+        peerRoute("sidney", "timeline", SIDNEY_TIMELINE),
+        peerRoute("sidney", "entities", SIDNEY_ENTITIES),
+        peerRoute("sidney", "facts", SIDNEY_FACTS),
+        peerRoute("sidney", "documents", []),
+        peerRoute("sidney", "records", []),
+        {
+          test: (url) => url.pathname.startsWith("/network/") && url.pathname.includes("/feeds/"),
+          respond: () => new Response("", { status: 404 }),
+        },
+      ]),
+    );
+  });
+
+  it("get_timeline reads the named site's own chronology, never Lima's", async () => {
+    const env = await run(handleGetTimeline, { site: "sidney" });
+    expect(env.results.map((e) => e.title)).toEqual(["Sidney WWTP renewal"]);
+  });
+
+  it("get_timeline keeps Lima as the default and for site:lima", async () => {
+    for (const args of [{}, { site: "lima" }]) {
+      const env = await run(handleGetTimeline, args);
+      expect(env.results).toHaveLength(TIMELINE.length);
+    }
+  });
+
+  it("get_entities, get_documents, get_document and get_facts follow the same site", async () => {
+    expect((await run(handleGetEntities, { site: "sidney" })).results.map((e) => e.key)).toEqual([
+      "city-of-sidney",
+    ]);
+    expect((await run(handleGetDocuments, { site: "sidney" })).results).toEqual([]);
+    expect((await run(handleGetFacts, { site: "sidney" })).results).toEqual([]);
+    // A Lima record id is not found on Sidney: the lookup ran against Sidney's feeds.
+    const doc = await run(handleGetDocument, { document_id: "oepa/2PE00000.npdes.yaml", site: "sidney" });
+    expect(doc.results).toEqual([]);
+  });
+
+  it("rejects a site with no published bundle rather than falling back to Lima", async () => {
+    await expect(run(handleGetTimeline, { site: "atlantis" })).rejects.toMatchObject({
+      code: -32602,
+      message: expect.stringContaining('"atlantis"'),
+    });
+  });
+
+  it("rejects a malformed site before it reaches a URL", async () => {
+    await expect(run(handleGetTimeline, { site: "../../secret" })).rejects.toMatchObject({ code: -32602 });
+  });
+});

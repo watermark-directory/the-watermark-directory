@@ -27,7 +27,9 @@
 // caller can cite the hit straight off the discovery card instead of fetching the record to find
 // out where it came from. That is what makes compact mode a complete answer rather than a stub.
 
-import { loadAskIndex } from "../askIndexLoad";
+import { AskIndexNotFound, loadAskIndex } from "../askIndexLoad";
+import { mcpSiteRoot } from "@watermark/core/mcpSites";
+import { siteAssetUrl, unknownSite } from "../mcpSite";
 import { type McpCitation, buildCitation } from "../mcpCitation";
 import { type VersionInfo, loadDocVersionsSafe } from "../docVersionsLoad";
 import { dedupeByCluster, parseDeduplicate, parseVersionPolicy } from "../mcpDedup";
@@ -349,13 +351,27 @@ export async function handleSearchCorpus(
   });
   const offset = decodeCursorOffset(p.cursor);
 
-  const units0 = await loadAskIndex(requestUrl);
-
   // Structured facet filters (#1582): narrow the pool to units matching every present facet
   // over indexed fields (site/feed/source_kind/verified/date/confidence) before ranking, so
   // unrelated feeds and records don't crowd the results. Legacy top-level site/collection are
   // folded in by parseFilters. Site stays a special case (tagged-index guard) inside the helper.
-  const units = applyCorpusFilters(units0, parseFilters(p));
+  const filters = parseFilters(p);
+
+  // The site facet also picks WHICH index to load. The root `/ask-index.json` holds Lima's units
+  // only, so filtering it by any other slug returned nothing — a peer's record was unsearchable
+  // however it was asked for. A named site loads its own index (and the vectors beside it).
+  const site = filters.site ?? null;
+  const indexUrl = siteAssetUrl("ask-index.json", requestUrl, site);
+  const embeddingsUrl = mcpSiteRoot(site) ? siteAssetUrl("ask-embeddings.json", requestUrl, site) : undefined;
+  let units0: AskUnit[];
+  try {
+    units0 = await loadAskIndex(requestUrl, indexUrl);
+  } catch (e) {
+    if (site && e instanceof AskIndexNotFound) throw unknownSite(site);
+    throw e;
+  }
+
+  const units = applyCorpusFilters(units0, filters);
 
   // Rank the whole (filtered) matched pool at a page-independent depth, then slice the
   // cursor window. Ranking the full pool — not just `offset + maxResults` deep — keeps the
@@ -365,7 +381,7 @@ export async function handleSearchCorpus(
   // cheap, and only the sliced window (`maxResults + 1`, one look-ahead) is rendered, so
   // `full` mode still never materializes hits we'll drop.
   const prepared = prepare(units);
-  const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl);
+  const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl, embeddingsUrl);
   // Collapse a filing's version/duplicate cluster to its canonical member (#1590), retaining a
   // superseded version only when it carries a query-relevant term the canonical lacks. Runs over the
   // full ranked pool (before the cursor slice) so the canonical is chosen across every page and

@@ -116,6 +116,49 @@ for (const site of readdirSync(NETWORK)) {
  */
 const isEmptyState = (region) => region.includes('class="stub-note"');
 
+/**
+ * The per-site MCP assets — `/network/<id>/ask-index.json` and `/network/<id>/feeds/<feed>.json`.
+ *
+ * They carry no `<article>`, so the region comparison above never sees them, and they are the
+ * exact surface where this bug class surfaced for agents: the MCP readers used to fetch only the
+ * root assets, which are Lima's, so `get_timeline {site:"sidney"}` answered with Lima's events.
+ * Two checks, both on what was emitted: every ask-index unit is stamped with its own site (the
+ * index stamps `site` on every unit, so a Lima unit under Sidney's URL is self-identifying), and a
+ * non-empty peer feed is never byte-identical to the root copy, which is Lima's.
+ */
+const jsonLeaks = [];
+for (const site of readdirSync(NETWORK)) {
+  const siteDir = join(NETWORK, site);
+  if (!statSync(siteDir).isDirectory()) continue;
+  const indexFile = join(siteDir, "ask-index.json");
+  if (existsSync(indexFile)) {
+    const foreign = JSON.parse(readFileSync(indexFile, "utf-8")).filter((u) => u.site !== site);
+    if (foreign.length > 0) {
+      const from = [...new Set(foreign.map((u) => u.site))].join(", ");
+      jsonLeaks.push(`/network/${site}/ask-index.json — ${foreign.length} unit(s) stamped ${from}`);
+    }
+  }
+  const feedsDir = join(siteDir, "feeds");
+  if (!existsSync(feedsDir)) continue;
+  for (const name of readdirSync(feedsDir)) {
+    const root = join(DIST, "feeds", name);
+    if (!existsSync(root)) continue;
+    const body = readFileSync(join(feedsDir, name), "utf-8");
+    if (body !== "[]" && body === readFileSync(root, "utf-8")) {
+      jsonLeaks.push(`/network/${site}/feeds/${name} — byte-identical to the root (Lima's) /feeds/${name}`);
+    }
+  }
+}
+if (jsonLeaks.length > 0) {
+  console.error(`check-site-scope: ${jsonLeaks.length} per-site MCP asset(s) carry another site's record:\n`);
+  for (const l of jsonLeaks.sort()) console.error(`  ${l}`);
+  console.error(
+    "\nPass the route's slug explicitly to every bundle read (`loadFeed(name, slug)`, " +
+      "`runWithSite(slug, …)`) — an unscoped read resolves Lima's bundle.",
+  );
+  process.exit(1);
+}
+
 const leaks = [];
 const allowedEmpty = [];
 for (const [route, bySite] of byRoute) {
