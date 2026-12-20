@@ -1285,6 +1285,36 @@
         "canonical_document_id": null,
         "version": null,
         "supersedes": []
+      },
+      {
+        "rel": "wapakoneta/sec/0001079973-26-001549/ex99x2.htm",
+        "name": "ex99x2.htm",
+        "size_bytes": 62742,
+        "suffix": "htm",
+        "media_type": "text/html",
+        "render_class": "html",
+        "published": true,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "wapakoneta/sec/0001400253-26-000032/ex99x1.htm",
+        "name": "ex99x1.htm",
+        "size_bytes": 24760,
+        "suffix": "htm",
+        "media_type": "text/html",
+        "render_class": "html",
+        "published": true,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
       }
     ]
   }
