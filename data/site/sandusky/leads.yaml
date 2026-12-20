@@ -4,6 +4,9 @@
 # committed artifact where the gap is recorded (`source`), and each is an open question, not a
 # finding: nothing here is asserted beyond what that artifact already tags. Loaded by
 # watermark.site.leads (LeadItem, extra="forbid"); the peer of Lima's data/site/leads.yaml.
+#
+# No entry sets `issue`: `watermark leads sync` treats an `issue` as GitHub-owned and replaces or
+# drops it (gh_leads.merge_leads), so the tracking issue is cited in `source` instead.
 leads:
 - id: TENANT
   kind: question
@@ -16,8 +19,7 @@ leads:
     Propco, LLC), and the Ohio EPA wetland permits describe "a data center campus consisting of four
     data centers". The development agreement and the TCA application are the instruments most
     likely to say more, and neither is in hand.
-  source: data/extracted/sandusky/data-centers.md §1.2 (no tenant named), §2 (incentives), §4 (252279W project description)
-  issue: 1382
+  source: data/extracted/sandusky/data-centers.md §1.2 (no tenant named), §2 (incentives), §4 (252279W project description); tracked in #1382
 - id: GAS-PLANT
   kind: question
   status: unanswered
@@ -30,8 +32,7 @@ leads:
     diesel generators, not prime power. The OPSB substation filing is silent on self-generation. An
     OPSB generation case, an Ohio EPA air application for gas engines, or a PJM behind-the-meter
     filing would settle it; none has been found.
-  source: data/extracted/sandusky/data-centers.md §3 (gas generation withdrawn to [open]); data/extracted/oepa/sandusky/P0137086.pti.yaml
-  issue: 1377
+  source: data/extracted/sandusky/data-centers.md §3 (gas generation withdrawn to [open]); data/extracted/oepa/sandusky/P0137086.pti.yaml; tracked in #1377
 - id: WATER-DRAW
   kind: question
   status: unanswered
@@ -48,8 +49,7 @@ leads:
     "in the event the facility proposes to purchase water, or plans to install wells or a surface
     water intake." The same application gives the plant's flow as 13 MGD now and 13.29 MGD with the
     project, a 0.29 MGD step the 0.0079 MGD design flow does not explain.
-  source: data/extracted/sandusky/data-centers.md §4 (Supply; Wastewater — DSWPTI-251011)
-  issue: 1384
+  source: data/extracted/sandusky/data-centers.md §4 (Supply; Wastewater — DSWPTI-251011); tracked in #1384
 - id: TITLE-DEED
   kind: question
   status: unanswered
@@ -60,8 +60,7 @@ leads:
     32-01325.000, but its last-sale fields still read 2008, so the conveyance from the prior owner
     (2509 Hayes LLC / KBI) is not on the record. The press figure of about $52M is a report, not an
     instrument. The Erie County Recorder deed would give grantor, grantee, date and conveyance fee.
-  source: data/extracted/sandusky/data-centers.md §1.1 (owner of record; deed [open]), §1.2 ($52M [reference])
-  issue: 1382
+  source: data/extracted/sandusky/data-centers.md §1.1 (owner of record; deed [open]), §1.2 ($52M [reference]); tracked in #1382
 - id: OWNERSHIP-CLOSE
   kind: signal
   status: review
@@ -72,8 +71,7 @@ leads:
     a company release and DCD search results only. That changes the parent, not the Propco that holds
     the parcel and the permits. An instrument confirming the close (a regulatory filing or the
     parties' own closing notice, read in full) is still owed.
-  source: data/extracted/sandusky/data-centers.md §1.1 (ownership of Aligned, [reference])
-  issue: 1382
+  source: data/extracted/sandusky/data-centers.md §1.1 (ownership of Aligned, [reference]); tracked in #1382
 - id: BUILDINGS-2-4
   kind: signal
   status: unanswered
@@ -85,8 +83,7 @@ leads:
     building and notes the "possibility for future buildings on same property to tie into this
     main". No local or state approval specific to buildings 2–4 has been found, and a PTI authorizes
     installation, not what is built.
-  source: data/extracted/sandusky/data-centers.md §3 (P0137086 building split), §4 (DSWPTI-251011; 252279W)
-  issue: 1382
+  source: data/extracted/sandusky/data-centers.md §3 (P0137086 building split), §4 (DSWPTI-251011; 252279W); tracked in #1382
 - id: ENERGIZED
   kind: question
   status: unanswered
@@ -110,8 +107,7 @@ leads:
     payments to the Township, Perkins Schools and EHOVE". The executed agreements are not in hand,
     so the annual amounts, the term and whether Aligned reimbursed the township's counsel fees are
     open. A public-records request to Perkins Township is the route.
-  source: data/extracted/sandusky/data-centers.md §2 (executed agreement not in hand [open]); data/extracted/sandusky/perkins-township/
-  issue: 1382
+  source: data/extracted/sandusky/data-centers.md §2 (executed agreement not in hand [open]); data/extracted/sandusky/perkins-township/; tracked in #1382
 - id: VAP-REMEDY
   kind: question
   status: unanswered
@@ -124,5 +120,4 @@ leads:
     sampling and a stop to discharge if PCBs are detected, which is a condition about the former
     bearing plant, not the data center. The VAP file and any eDMR results for 2GR02489 are the
     instruments.
-  source: data/extracted/sandusky/data-centers.md §4 (Stormwater — 2GR02489; Land — VAP)
-  issue: 1384
+  source: data/extracted/sandusky/data-centers.md §4 (Stormwater — 2GR02489; Land — VAP); tracked in #1384
