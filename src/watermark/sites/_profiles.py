@@ -115,6 +115,8 @@ _LIMA = SiteProfile(
     },
     parcels_relpath="reference/periplus/bosc-parcels.geojson",
     footprint_relpath="extracted/plans/bosc-site-footprint.yaml",
+    storm_area_label="BOSC data-center campus",
+    parcels_citation_note="recorded Bistrozzi parcel footprints",
     corridor_geo_relpath="reference/periplus",  # the frozen Periplus corridor study area + centerline
     dewatering_wellfield_relpath="reference/ohio-waterwells/lima-campus-dewatering.csv",
     # The Ottawa River reach bracketing the campus: gains from the Lima gage (upstream, 128 sq mi)
@@ -403,7 +405,7 @@ _FINDLAY = SiteProfile(
     # `cropland` pre-cover but not enough to adopt Ottawa's `developed_campus`: a use class is not
     # an impervious fraction, and a wind campus is mostly pervious ground around turbine pads and
     # access drives. Needs the OEPA Rule-5 / CGP construction-stormwater NOI or a site plan — the
-    # same instrument that would let load_site_footprint() validate and the discharge screen run.
+    # same instrument that would make the footprint a `permit` record and let the discharge screen run.
     pre_cover="TODO",
     post_cover="TODO",
     developed_pervious_cover="TODO",
@@ -427,9 +429,9 @@ _FINDLAY = SiteProfile(
     # 403, Kofile CountyFusion = login-gated). See the geojson's `bosc:provenance`.
     parcels_relpath="reference/findlay/parcel-assemblage.geojson",
     # The footprint record is documentary, not a permit transcription: like every peer's (Sidney,
-    # Ottawa, Wilmington, Van Wert) it deliberately does NOT validate as `SiteFootprint` — no
-    # Rule-5/CGP earth-disturbance permit for the hub is in the corpus, so the discharge screen
-    # stays held out rather than run on invented acreages.
+    # Ottawa, Wilmington, Van Wert) it declares `record_kind: documentary`, so load_site_footprint()
+    # reads it as "no model-ready footprint" — no Rule-5/CGP earth-disturbance permit for the hub
+    # is in the corpus, so the discharge screen stays held out rather than run on invented acreages.
     footprint_relpath="extracted/findlay/bosc-site-footprint.yaml",
     # per-site onboard reach outputs (slug-scoped — never clobber Lima)
     climatology_relpath="reference/hydrology/findlay/nasa-power-climatology.yaml",
