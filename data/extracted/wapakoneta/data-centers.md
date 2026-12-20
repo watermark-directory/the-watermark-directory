@@ -1420,9 +1420,16 @@ were read by OCR at 300 DPI. Residents' addresses in them are not repeated here.
   - `[inference]` South Carolina is named on CTS's site, not shown to be where it was formed, so
     the absence there does not make CTS unregistered anywhere.
   - The one address on the record is the 11-16 minutes' "909 Corporate Drive, CA" (§2026-11-16).
-    If "CA" means California, that state's business search is the next instrument; it may also
-    be a transcription of something else `[open]`. Delaware, where many LLCs form, is the other
-    candidate, and its free search gives names only.
+    If "CA" means California, that state's business search was the next instrument; it may also
+    be a transcription of something else `[open]`.
+- **California Secretary of State.** Its bizfile search is behind bot protection, so the requester
+  ran it by hand on 2026-12-20, for the same three names, and reports that **no entity is
+  registered there either** `[reference]`. Again the requester's search, not a captured record.
+  - `[inference]` So "CA" on the minutes does not lead to a California LLC under any of these
+    names. What "909 Corporate Drive, CA" refers to stays `[open]`; the minutes are the only
+    record of it, and a clerk's summary.
+  - Three states have now come back empty (Ohio, South Carolina, California). Delaware, where many
+    LLCs form, is the remaining candidate; its free search gives names only `[open]`.
   - Duos's agreement with "CTS Infrastructure LLC" to buy "CTS SC Holdings LLC" (§Note 14 above)
     would name each party's state of formation, if Duos ever files it as an exhibit `[open]`.
 
@@ -1462,7 +1469,8 @@ were read by OCR at 300 DPI. Residents' addresses in them are not repeated here.
 - The operator, the land and the generators' air permit are each still unfiled, which is
   consistent with the City's account of "only information gathering".
 - **To pull:** the 12-21 agenda and minutes (the December date, and any development agreement on
-  first reading); CTS's state of formation (California, on the minutes' "CA", or Delaware), and
+  first reading); CTS's state of formation (Delaware, now that Ohio, South Carolina and
+  California are empty), and
   the Ohio SOS search again once an agreement names its parties; an Ohio EPA air permit, once one
   is filed.
 
