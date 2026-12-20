@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "67b97b9319fac1a6205f1a4deb3ccd030a34400272e021e85152dc1ac63293db",
-      "size_bytes": 17312,
+      "sha256": "03dbf4198500149c0ca2bad9c6978be01d12a170b4e62020fea19db1e87ab746",
+      "size_bytes": 20082,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -653,6 +653,60 @@
     }
   },
   {
+    "id": "springfield-cmh01-air",
+    "title": "Springfield — CMH01 Holdings LP emergency generators, Ohio EPA air FEPTIO P0137676 (Extraction)",
+    "scope": "extracted",
+    "collection": "oepa",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "The Ohio EPA DAPC permit-to-install-and-operate chain for facility 0812105048 / permit P0137676, processed by RAPCA: the draft noticed for comment (2025-06-03, with Ohio EPA's Permit Strategy Write-Up bound in) and the FINAL permit (2025-07-09, with Response to Comments) — retrieved 2026-12-20 from Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com, searched by Package/Permit Number) after Ohio EPA's own public-notice index returned the application, draft and final notices for CMH01 Holdings LP (data/documents/oepa/springfield/air/filename-map.yaml). The final is a scan with an OCR layer; every figure in the extraction was read off the rendered page image. No vision extraction pass was run.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:springfield",
+    "cadence": "static",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "oepa",
+      "air-permit",
+      "permits",
+      "emergency-generators",
+      "data-center",
+      "synthetic-minor",
+      "springfield",
+      "clark-county"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/oepa/springfield/P0137676.ptio.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "b73f1c9026ab1809405ba5503c7ac6e7f2525b0fa5b6cbc53dc5a255670b4860",
+      "size_bytes": 16554,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "The Ohio EPA DAPC permit-to-install-and-operate chain for facility 0812105048 / permit P0137676, processed by RAPCA: the draft noticed for comment (2025-06-03, with Ohio EPA's Permit Strategy Write-Up bound in) and the FINAL permit (2025-07-09, with Response to Comments) — retrieved 2026-12-20 from Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com, searched by Package/Permit Number) after Ohio EPA's own public-notice index returned the application, draft and final notices for CMH01 Holdings LP (data/documents/oepa/springfield/air/filename-map.yaml). The final is a scan with an OCR layer; every figure in the extraction was read off the rendered page image. No vision extraction pass was run.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "abatement-parameters",
     "title": "Clark County, OH Abatement Parameters + What-If Scenario Knobs",
     "scope": "reference",
@@ -793,11 +847,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "5911ca3f3274e4647232b7dc2fa5de52b4d0258130db9c107b8051cd1c6a1eec",
+      "size_bytes": 1553,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1178,8 +1232,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "27e447a04909a5c9c4652a1432cc273efb858ebddc130173d1a490de9fb0a081",
-      "size_bytes": 1232,
+      "sha256": "2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3",
+      "size_bytes": 5381,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -1234,8 +1288,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "ff94e0b0f452390997655b6c7c7515109442fe094a08e8c1d2fabdcd3e1dd1ad",
-      "size_bytes": 3114,
+      "sha256": "c03e0a40730d37e095409eaa2838509d48ed5491c545ed02c4069b3555a661f1",
+      "size_bytes": 3108,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -1292,8 +1346,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "366ede5e36ef7319c494dbdf81b56ec489cfab9d5fd0a9b4e7ef30b5d076311d",
-      "size_bytes": 5907,
+      "sha256": "9b2700a7fe00f609f4f21a3858358c2ef7ea30a9ad53f935a3663b84530554e2",
+      "size_bytes": 5901,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -2698,9 +2752,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44",
+      "sha256": null,
       "size_bytes": 677894,
-      "lfs_materialized": true,
+      "lfs_materialized": false,
       "file_count": 3,
       "stale": false,
       "asof": null

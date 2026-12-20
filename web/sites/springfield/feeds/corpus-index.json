@@ -11,6 +11,17 @@
     "updated": "2026-08-26"
   },
   {
+    "id": "artifact/cmh01-holdings",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "CMH01 Holdings LP",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": "2026-12-20"
+  },
+  {
     "id": "artifact/mad-river",
     "node_class": "artifact",
     "kind": "entity",
@@ -33,13 +44,24 @@
     "updated": "2026-08-26"
   },
   {
+    "id": "artifact/rob-rudolph",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Rob Rudolph",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": "2026-12-20"
+  },
+  {
     "id": "artifact/site-springfield",
     "node_class": "artifact",
     "kind": "site",
     "label": "Springfield",
     "scope": "site",
     "links_out": 3,
-    "links_in": 10,
+    "links_in": 13,
     "lines": 14,
     "updated": null
   },
@@ -924,6 +946,17 @@
     "updated": "2026-08-26"
   },
   {
+    "id": "record/oepa-springfield-p0137676-ptio",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Reviewed transcription of the FINAL Ohio EPA air Permit-to-Install and Operate for the 5C",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-20"
+  },
+  {
     "id": "record/springfield-bosc-site-footprint",
     "node_class": "record",
     "kind": "record",
@@ -943,7 +976,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-11-02"
+    "updated": "2026-12-20"
   },
   {
     "id": "relation/city-of-springfield-operates-npdes-1pe00007",
@@ -955,6 +988,17 @@
     "links_in": 0,
     "lines": 16,
     "updated": "2026-08-26"
+  },
+  {
+    "id": "relation/cmh01-holdings-represented-by-rob-rudolph",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "CMH01 HOLDINGS represented_by ROB RUDOLPH",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 15,
+    "updated": "2026-12-20"
   },
   {
     "id": "relation/npdes-1pe00007-discharges-to-mad-river",
