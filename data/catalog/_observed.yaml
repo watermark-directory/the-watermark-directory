@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T22:57:59.451600+00:00'
+reconciled_at: '2026-12-20T23:08:36.731538+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -401,8 +401,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: e9f8d40e93acbf741afea20683c9acd95c1a2153c7d323547c72b3521fa5e510
-    size_bytes: 845874
+    sha256: 9e211fcb285e912165fe81e131896472f71fc18f4828f2aff0d866963208cc7c
+    size_bytes: 847749
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -612,8 +612,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: 8951d0874ef6537250c0536a2b6c885f09f016b630dc840b23f9b220f815eb44
-        size_bytes: 25492
+        sha256: 89b512a62a38fa89c049898c77328d6a29b885e306caf6f79fb35a632d4c5c1d
+        size_bytes: 27367
         lfs_materialized: true
         file_count: 1
         asof: null
