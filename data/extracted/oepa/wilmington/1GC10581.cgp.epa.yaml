@@ -1,0 +1,145 @@
+doc_id: wilmington-data-center-npdes-cgp-coverage-1GC10581
+source_path: data/documents/oepa/wilmington/stormwater/edoc-4076873.pdf
+companion_sources:
+- data/documents/oepa/wilmington/stormwater/edoc-4076856.pdf   # the New NOI, submitted 2026-03-18
+- data/documents/oepa/wilmington/stormwater/edoc-4076858.pdf   # a second portal copy of the same NOI (same text, different bytes)
+- data/documents/oepa/wilmington/stormwater/edoc-4076859.pdf   # NOI site map, "LIMITS OF DISTURBANCE ≈ 332 ACRES"
+- data/documents/oepa/wilmington/stormwater/edoc-4271453.pdf   # Igel co-permittee approval, 2026-09-23
+kind: epa
+pages_read: [0, 1]
+image_pages_read: [0]   # edoc-4076859.pdf, the site map (an image with no text layer)
+dpi: 0
+method: manual review of clean PDF text layers (Ohio EPA eBusiness-generated NOI forms + approval letters; not scans)
+source_text_excerpt: >-
+  April 9, 2026 ... Amazon Data Services, Inc. Robert Truedinger 410 Terry Ave. N Seattle WA 98109 ... Re:
+  Approval Under Ohio EPA National Pollutant Discharge Elimination System (NPDES) - Construction Site
+  Stormwater General Permit - OHC000006 ... Facility Name: Wilmington Data Center ... Facility Location:
+  1488 U.S. Route 68 ... County: Clinton ... Ohio EPA Facility Permit Number: 1GC10581*AG ... Permit
+  Effective Date: April 9, 2026 ... Permit Expiration Date: April 22, 2028 ... John Logue Director
+action:
+  confidence: high
+  warnings:
+  - >-
+    THIS IS A CONSTRUCTION COVERAGE, NOT AN OPERATING PERMIT. Coverage under OHC000006 authorizes
+    stormwater discharges from earth disturbance. It says nothing about the campus's IT load, its cooling
+    system, its generators or its operating wastewater, and it must not be read as grounding any of them.
+    It does not lift the facility readiness domain (watermark.sites ItLoadGrounding: only a permit- or
+    disclosure-grounded load, or a document-disclosed cooling mechanism, does).
+  - >-
+    "PTI: YET_TO_APPLY" is the NOI form's answer to "Are These Permits Required? PTI". On this Division of
+    Surface Water form the PTI asked about is a surface-water permit-to-install (e.g. for sewers or
+    treatment works). Do NOT read it as the status of an AIR permit-to-install; the form does not say
+    which PTI the applicant meant, and air permitting is a different division.
+  - >-
+    The declared start (2026-05-14) and completion (2029-12-30) are planning dates on the form, not
+    evidence of when earth disturbance began or will end.
+  - >-
+    The NOI point (39.41800412, -83.84138039) is the applicant's reported site point. It is not a parcel
+    centroid; the parcel geometry is data/reference/wilmington/parcel-assemblage.geojson.
+  - >-
+    George J. Igel & Co., Inc. is also a co-permittee on Lima's campus coverage 2GC08468
+    (data/extracted/permits/lma1a-npdes-cgp-coverage.epa.yaml). That is the same general contractor
+    appearing on two Ohio data-center sites. It is NOT an evidentiary link between the Lima land-assembly
+    graph and Wilmington (data/extracted/wilmington/data-centers.md, "Discipline guardrail"). The contacts
+    differ (Christopher Batdorff at Lima, Drew Capehart here).
+  agency: Ohio EPA (Division of Surface Water)
+  program: NPDES Construction Site Stormwater General Permit (OHC000006) coverage
+  permit_no: 1GC10581*AG
+  action: approved
+  permit_action: new
+  action_date: '2026-04-09'
+  plans_received_date: '2026-03-18'   # "Electronically submitted on 03/18/2026", Application ID 283388890
+  expiration_date: '2028-04-22'
+  applicant: Amazon Data Services, Inc.
+  applicant_address: 410 Terry Ave. N, Seattle, WA 98109
+  contact_name: Robert Truedinger (Director, Environmental)
+  contact_firm: Amazon Data Services, Inc.
+  project_name: Wilmington Data Center
+  site_address: 1488 U.S. Route 68, Wilmington, Clinton County, OH 45177 (NOI point 39.41800412, -83.84138039)
+  affected_resource: construction stormwater; receiving stream Lytle Creek
+  note: >-
+    Initial NPDES construction-stormwater coverage for the Amazon Data Services campus on the former Cosler
+    Farm, approved effective 2026-04-09 under OHC000006. Applicant Amazon Data Services, Inc. (the same
+    legal person the auditor records as owner of parcel 285-13-02-01-0000-00 and the court admitted as
+    intervenor-defendant in Sharp, Doc. 22). Signed John Logue, Director.
+
+facility_permit_number: 1GC10581
+general_permit: OHC000006
+receiving_stream: Lytle Creek
+director: John Logue
+total_land_disturbance_acres: 332.0   # NOI Section III; the site map's annotation reads "≈ 332 ACRES"
+project_window: 2026-05-14 (declared start) -> 2029-12-30 (estimated completion)
+other_permits_declared_on_noi:   # the NOI's "Are These Permits Required?" row, as printed
+  pti: YET_TO_APPLY
+  individual_401_wqc: 'NO'
+  individual_npdes: 'NO'
+  isolated_wetland: 'NO'
+  usace_nationwide_permit: PENDING
+
+coverage_history:
+  - date: '2026-03-18'
+    event: Amazon Data Services, Inc. submits the NOI (Coverage Type = New) for the Wilmington Data Center
+    source: data/documents/oepa/wilmington/stormwater/edoc-4076856.pdf
+    detail: >-
+      Application ID 283388890; facility contact Seth Bell; receiving stream Lytle Creek; total land
+      disturbance 332.0 ac; declared start 2026-05-14, estimated completion 2029-12-30; SWP3 attachment
+      <None>; signed Robert Truedinger, Director, Environmental.
+  - date: '2026-04-09'
+    event: Ohio EPA APPROVES 1GC10581*AG — campus construction coverage
+    source: data/documents/oepa/wilmington/stormwater/edoc-4076873.pdf
+    detail: Facility Permit Number 1GC10581*AG; effective 2026-04-09; expires 2028-04-22. Signed John Logue, Director.
+  - date: '2026-09-23'
+    event: George J. Igel & Co., Inc. approved as Co-Permittee under 1GC10581*AG
+    source: data/documents/oepa/wilmington/stormwater/edoc-4271453.pdf
+    detail: Co-Permittee NOI by George J. Igel & Co., Inc. (Drew Capehart, 3500 Alum Creek Drive, Columbus OH 43207); effective 2026-09-23.
+
+co_permittees:
+  - name: George J. Igel & Co., Inc.
+    contact: Drew Capehart
+    effective: '2026-09-23'
+    source: data/documents/oepa/wilmington/stormwater/edoc-4271453.pdf
+
+# The search that found this coverage also asked the question the facility domain turns on. Recorded
+# here, dated, because a negative is evidence only with its query attached.
+air_permit_search:
+  date: '2026-12-20'
+  portal: Ohio EPA eDocument public portal (h14221.hylandcloudgov.com), via watermark.oepa.portal
+  queries:
+    - query: County = CLINTON, Program = AIR PERMIT (complete county sweep)
+      result: >-
+        309 rows, 1 of 1 page, not truncated; newest document 2026-11-02. No entity names Amazon, Amazon
+        Data Services, CMH165, Ardent or TAC. The largest entities are ATSG - ABX Air (Air Park), Ahresty
+        Wilmington Corp, the Wilmington Sanitary Landfill and AZEK.
+    - query: Entity = *AMAZON*, Program = AIR PERMIT (statewide)
+      result: >-
+        19 rows: Amazon Data Services - CMH050 (Licking), Amazon.com Services LLC - CLE9 / CAK4
+        (Cuyahoga), Amazon.com Services LLC - OOH9 (Madison). None in Clinton County.
+    - query: Entity = *CMH*, Program = AIR PERMIT (statewide)
+      result: >-
+        200 rows, not truncated: "CMHnnn" campus entities (CMH050-CMH232) in Licking, Franklin, Union,
+        Fayette, Stark and Shelby counties, of which only CMH050 is indexed under the Amazon name, plus
+        Aligned and CMH01 Holdings entities. No CMH165 and no Clinton County entity.
+    - query: Entity = *CMH165* and *CMH16*, Program = AIR PERMIT
+      result: no rows
+    - query: Entity = *ARDENT*, Program = AIR PERMIT (statewide)
+      result: 5 rows, all ARDENT MILLS LLC (Franklin County), a flour miller, not the Wilmington developer.
+  finding: >-
+    [verified, dated negative] As of 2026-12-20 Ohio EPA's eDocument portal indexes no air permit-to-install,
+    application or correspondence for the Wilmington data center under any name tried. This is a
+    statement about the portal's index on that date, not proof that no application exists: an application
+    received but not yet posted, or one filed under a name not tried, would not appear. The register's
+    "252 Tier-4 diesel generators" stays [reported] with no instrument behind it.
+
+cross_refs:
+  - data/extracted/oepa/wilmington/1GC11129.cgp.epa.yaml                 # the offsite water/sewer coverage for the same campus
+  - data/extracted/regulatory/ohc000006-construction-stormwater-gp.yaml  # the governing general permit
+  - data/extracted/wilmington/data-centers.md                             # the register (§1.5 regulatory record)
+  - data/extracted/legal/wilmington/sharp-v-wilmington.yaml               # Amazon Data Services as intervenor-defendant
+
+relevance:
+  tags: [verified, npdes, construction-stormwater, ohc000006, wilmington, amazon-data-services, igel, coverage]
+  note: >-
+    The first Ohio EPA instrument in the corpus filed by Amazon Data Services, Inc. for the Wilmington
+    campus: construction-stormwater coverage 1GC10581*AG, effective 2026-04-09, for 332 acres of
+    disturbance through a declared 2029-12-30 completion. Read from clean PDF text layers, retrieved
+    2026-12-20 (#1471).

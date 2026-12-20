@@ -4,7 +4,7 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-20T22:47:45.307314+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-20T22:48:21.761726+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
@@ -35,13 +35,13 @@ Snapshot reconciled: **2026-12-20T22:47:45.307314+00:00**. Regenerate with `wate
 | extracted | fort-wayne | 2 | 2 | 0 | 0 |
 | extracted | fremont | 1 | 1 | 0 | 0 |
 | extracted | greenville | 1 | 1 | 0 | 0 |
-| extracted | grid | 8 | 8 | 0 | 0 |
+| extracted | grid | 7 | 7 | 0 | 0 |
 | extracted | hamilton-middletown | 1 | 1 | 0 | 0 |
 | extracted | history | 1 | 1 | 0 | 0 |
 | extracted | idem | 1 | 1 | 0 | 0 |
 | extracted | lacrpc | 2 | 2 | 0 | 0 |
 | extracted | lancaster | 1 | 1 | 0 | 0 |
-| extracted | legal | 25 | 24 | 1 | 0 |
+| extracted | legal | 26 | 25 | 1 | 0 |
 | extracted | lima | 3 | 3 | 0 | 0 |
 | extracted | limaohio | 1 | 1 | 0 | 0 |
 | extracted | lordstown | 1 | 1 | 0 | 0 |
@@ -49,7 +49,7 @@ Snapshot reconciled: **2026-12-20T22:47:45.307314+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 1 | 0 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 34 | 34 | 0 | 0 |
+| extracted | oepa | 35 | 35 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 1 | 0 | 0 |
@@ -63,7 +63,6 @@ Snapshot reconciled: **2026-12-20T22:47:45.307314+00:00**. Regenerate with `wate
 | extracted | shawnee-township | 1 | 1 | 0 | 0 |
 | extracted | sidney | 5 | 5 | 0 | 0 |
 | extracted | sos | 1 | 1 | 0 | 0 |
-| extracted | springfield | 1 | 1 | 0 | 0 |
 | extracted | tiffin | 2 | 2 | 0 | 0 |
 | extracted | toledo | 3 | 3 | 0 | 0 |
 | extracted | troy-piqua | 2 | 2 | 0 | 0 |
@@ -147,7 +146,7 @@ Snapshot reconciled: **2026-12-20T22:47:45.307314+00:00**. Regenerate with `wate
 | sandusky | 67 | 58 | 9 |
 | shalersville | 63 | 50 | 13 |
 | sidney | 71 | 64 | 7 |
-| springfield | 65 | 56 | 9 |
+| springfield | 63 | 54 | 9 |
 | tiffin | 64 | 51 | 13 |
 | toledo | 68 | 55 | 13 |
 | troy-piqua | 66 | 56 | 10 |
@@ -155,7 +154,7 @@ Snapshot reconciled: **2026-12-20T22:47:45.307314+00:00**. Regenerate with `wate
 | van-wert | 71 | 62 | 9 |
 | wapakoneta | 71 | 58 | 13 |
 | west-union | 67 | 55 | 12 |
-| wilmington | 66 | 57 | 9 |
+| wilmington | 68 | 59 | 9 |
 | wpafb | 64 | 54 | 10 |
 | xenia | 63 | 51 | 12 |
 | youngstown | 65 | 53 | 12 |

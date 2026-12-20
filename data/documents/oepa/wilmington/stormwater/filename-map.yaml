@@ -1,0 +1,191 @@
+# Capture / alias manifest — the Amazon Data Services construction-stormwater coverages for the
+# Wilmington data center ("CMH165"), Ohio EPA Division of Surface Water, issue #1471.
+#
+# Ten documents across two Ohio EPA facility permit numbers under the statewide Construction Site
+# Stormwater General Permit OHC000006: 1GC10581 (the on-campus coverage, "Wilmington Data Center")
+# and 1GC11129 (the offsite water main + force mains, "Wilmington Data Center-CMH165- Offsite Water
+# and Sanitary Extensions"). All ten come from Ohio EPA's eDocument public portal, which serves
+# documents by numeric document ID with no filename, so the docid IS the as-served identity and
+# the file is named for it (the oepa/sandusky/air/ and oepa/bowling-green/air/ precedent).
+#
+# Raw bytes are never edited. `content_verified` is read from each file's OWN text (the letter
+# date line or the NOI's "Electronically submitted on" / DocuSign date), never from the URL, the
+# portal index or the fetch time. Every document here is born-digital (eBusiness-generated forms
+# and letters); the two map attachments carry no date of their own.
+meta:
+  subject: >-
+    Ohio EPA NPDES construction-stormwater general-permit (OHC000006) coverage for the Amazon Data
+    Services, Inc. data center at 1488 S US-68, Wilmington, Clinton County, and for its offsite water
+    and sanitary extensions (issue #1471, under the Wilmington readiness epic #1277)
+  collection: oepa/wilmington/stormwater/
+  captured_by: issue #1471 (readiness(wilmington) — seed the record)
+  generated_at: '2026-12-20'
+  portal_filenames: edoc
+  policy: >-
+    non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so
+    `edoc-<docid>.pdf` preserves the server's own document identity.
+  scope_warning: >-
+    THIS SUBDIRECTORY IS A DIFFERENT PERMITTEE FROM ITS PARENT. `oepa/wilmington/` holds the
+    individual NPDES permits of the City WWTP and six other Lytle Creek / Todd Fork dischargers.
+    `oepa/wilmington/stormwater/` holds a PRIVATE data-center developer's CONSTRUCTION coverage.
+    It is not an operating discharge permit, and it discloses no IT load, no cooling system and no
+    generators.
+  how_found: >-
+    The portal's Entity Name field matched "*CMH165*" (the campus code printed on the Clinton County
+    auditor's mailing line for parcel 285-13-02-01-0000-00) under Program = NPDES, which surfaced
+    1GC11129; a complete CLINTON x NPDES sweep (1,745 rows, 3 of 3 pages, not truncated, 2026-12-20)
+    then surfaced 1GC10581 under entity "WILMINGTON DATA CENTER". The same day an entity search for
+    "*CMH165*" / "*CMH16*" under Program = AIR PERMIT returned no rows, and a complete CLINTON x AIR
+    PERMIT sweep (309 rows, 1 of 1 page, newest doc 2026-11-02) named no Amazon, CMH, Ardent or TAC
+    entity. That negative is recorded in data/extracted/oepa/wilmington/1GC10581.cgp.epa.yaml.
+  identifiers:
+    general_permit: OHC000006
+    facility_permit_numbers: [1GC10581, 1GC11129]
+    portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
+
+documents:
+  # ── 1GC10581 — the campus ("Wilmington Data Center", 332 ac) ─────────────────────────────
+  - filename: edoc-4076856.pdf
+    canonical: 1GC10581-noi-new-amazon-data-services-2026-03-18.pdf
+    title: >-
+      Ohio EPA NOI (EPA 4494), Application ID 283388890, Coverage Type New — applicant Amazon Data
+      Services, Inc.; facility "Wilmington Data Center", 1488 U.S. Route 68; 332.0 ac disturbance
+    permit_id: 1GC10581
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4076856
+    sha256: 50d5ad284b0894189334f237a57c55821ce458334938f59bf542aa68c55ffcb5
+    bytes: 10009
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-20T20:59:22Z'
+    content_verified: '2026-03-18'   # "Electronically submitted on 03/18/2026"
+    evidence: native_text
+  - filename: edoc-4076858.pdf
+    canonical: 1GC10581-noi-new-amazon-data-services-2026-03-18.copy-2.pdf
+    title: >-
+      A second portal copy of the same NOI (Application ID 283388890). Its text layer is identical
+      to edoc-4076856.pdf; the bytes differ (different sha256), so both are kept.
+    permit_id: 1GC10581
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4076858
+    sha256: 4948d84b915616dcf168a99fa2991531329bbe92e3f3fb961b3117d1ba92da17
+    bytes: 10009
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-20T20:59:22Z'
+    content_verified: '2026-03-18'
+    evidence: native_text
+  - filename: edoc-4076859.pdf
+    canonical: 1GC10581-noi-site-map.pdf
+    title: >-
+      NOI site-map attachment — aerial image annotated "LIMITS OF DISTURBANCE ≈ 332 ACRES" and
+      "SITE", south of W Truesdell St and west of US-68
+    permit_id: 1GC10581
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4076859
+    sha256: 1c8371a90746b14347a0fb2b57bcc89529b1f45b0425bb0b70b244ab3776e4be
+    bytes: 1156054
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-20T20:59:23Z'
+    content_verified: null   # an image with no date of its own; filed with the 2026-04-09 portal set
+    evidence: image
+  - filename: edoc-4076873.pdf
+    canonical: 1GC10581AG-approval-letter-2026-04-09.pdf
+    title: >-
+      Ohio EPA approval letter to Amazon Data Services, Inc. (Robert Truedinger) — Facility Permit
+      Number 1GC10581*AG, effective 2026-04-09, expires 2028-04-22; signed John Logue, Director
+    permit_id: 1GC10581
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4076873
+    sha256: 4e7290d9005e8dce327362201c752c604b841b74413472e87489f3190827d9ca
+    bytes: 139152
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-20T20:59:25Z'
+    content_verified: '2026-04-09'   # letter date line
+    evidence: native_text
+  - filename: edoc-4271453.pdf
+    canonical: 1GC10581AG-co-permittee-approval-george-j-igel-2026-09-23.pdf
+    title: >-
+      Ohio EPA co-permittee approval to George J. Igel & Co., Inc. (Drew Capehart, 3500 Alum Creek
+      Drive, Columbus) under 1GC10581*AG, effective 2026-09-23
+    permit_id: 1GC10581
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4271453
+    sha256: 9094544471a2236b888d618eed78aa3964f248aca8973b7661a042a301f148f7
+    bytes: 138774
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-20T20:59:26Z'
+    content_verified: '2026-09-23'   # letter date line
+    evidence: native_text
+
+  # ── 1GC11129 — offsite water main + force mains (7.75 ac, linear) ─────────────────────────
+  - filename: edoc-4293669.pdf
+    canonical: 1GC11129-noi-new-amazon-data-services-2026-10-15.pdf
+    title: >-
+      Ohio EPA NOI (EPA 4494), Application ID 288776399, Coverage Type New — applicant Amazon Data
+      Services, Inc.; facility "Wilmington Data Center-CMH165- Offsite Water and Sanitary
+      Extensions"; 7.75 ac disturbance; signed Shannon Moore, Regional Environmental Manager
+    permit_id: 1GC11129
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4293669
+    sha256: 162578dd1a0cfeac9735937b5236bd26565191a9ba8d3efd3083e0ca4e635e4c
+    bytes: 10920
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-20T20:58:35Z'
+    content_verified: '2026-10-15'   # "Electronically submitted on 10/15/2026"
+    evidence: native_text
+  - filename: edoc-4293670.pdf
+    canonical: 1GC11129-noi-site-plan-jmt-60pct-2026-09-16.pdf
+    title: >-
+      NOI site-plan attachment — "CMH-165 OFFSITE WATER MAIN AND FORCE MAIN", sheet ES500, Johnson,
+      Mirmiran & Thompson, Inc., "60% DESIGN - NOT FOR CONSTRUCTION", City of Wilmington title block
+    permit_id: 1GC11129
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4293670
+    sha256: 4e8bac5249d15043ddbff611aff7877f0bddd2e00d8b1001621e23a66200d944
+    bytes: 4123153
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-20T20:58:38Z'
+    content_verified: '2026-09-16'   # sheet date in the title block, text layer
+    evidence: native_text
+  - filename: edoc-4293671.pdf
+    canonical: 1GC11129-noi-signed-form-docusign-2026-10-09.pdf
+    title: >-
+      The DocuSign-signed paper copy of the same NOI (Application ID 288776399), signed Robb
+      Truedinger, Director, Environmental, dated 2026-10-09; declared start 2026-11-09 (the
+      electronic submission says 2026-11-06)
+    permit_id: 1GC11129
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4293671
+    sha256: 198f07396a8946a02bb76b1bb46fb06a1b9e4bce91c28f6ce92a3b99b2ec091f
+    bytes: 154293
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-20T20:58:39Z'
+    content_verified: '2026-10-09'   # DocuSign date under the signature
+    evidence: native_text
+  - filename: edoc-4293672.pdf
+    canonical: 1GC11129-noi-watershed-map.pdf
+    title: >-
+      NOI watershed-map attachment — the ODNR "Ohio Watershed Map" with "PROJECT SITE" marked in
+      the Little Miami basin
+    permit_id: 1GC11129
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4293672
+    sha256: d4ef6366d4aa71ebd054be61d0464020d575c2b50bd793adf4a6ae955a571993
+    bytes: 5149082
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-20T20:58:42Z'
+    content_verified: null   # a locator map with no date of its own
+    evidence: image
+  - filename: edoc-4293673.pdf
+    canonical: 1GC11129AG-approval-letter-2026-10-20.pdf
+    title: >-
+      Ohio EPA approval letter to Amazon Data Services, Inc. (Robb Truedinger) — Facility Permit
+      Number 1GC11129*AG, effective 2026-10-20, expires 2028-04-22; signed John Logue, Director
+    permit_id: 1GC11129
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4293673
+    sha256: 26b98d84d479d1cf407ca1fb47817200e8ea8eba74c82665261197cb9123e72f
+    bytes: 139227
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-20T20:58:43Z'
+    content_verified: '2026-10-20'   # letter date line
+    evidence: native_text

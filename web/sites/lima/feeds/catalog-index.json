@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "e8d1d11d68cee8c0af868d323c4f797373af6a17f0fa35a42bf43d9c65e2fb59",
+  "catalog_version": "cd27c957333e4a24bbe3180c6ebf3a9f00cced6f4cad421960eed1888b67b30a",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -2412,22 +2412,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:lima:springfield-grid",
-      "kind": "dataset",
-      "site": "lima",
-      "local_id": "springfield-grid",
-      "title": "Springfield — the ATSI 138 kV tap to 5C's Benjamin Substation, OPSB 24-0809-EL-BNR (Extraction)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lima:springfield-record",
-      "kind": "dataset",
-      "site": "lima",
-      "local_id": "springfield-record",
-      "title": "Springfield — the governance record (Ord. 24-341 Enterprise Zone, Ord. 26-189 moratorium, the county I-2 data-center regime, the five airport/JEDD rezonings)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:lima:subdivisions",
       "kind": "dataset",
       "site": "lima",
@@ -2716,11 +2700,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:wilmington-amazon-construction-stormwater",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "wilmington-amazon-construction-stormwater",
+      "title": "Wilmington — Amazon Data Services construction-stormwater coverages 1GC10581 + 1GC11129, Ohio EPA OHC000006 (Extraction)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:wilmington-power-instruments",
       "kind": "dataset",
       "site": "lima",
       "local_id": "wilmington-power-instruments",
       "title": "Wilmington — the AES Ohio 345 kV build-out, PJM M-3 Need Dayton-2025-002 + OPSB 25-0871-EL-BLN (Extractions)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:wilmington-sharp-litigation",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "wilmington-sharp-litigation",
+      "title": "Wilmington — Sharp et al. v. City of Wilmington, S.D. Ohio 1:26-cv-00448 (Extraction)",
       "feed": "catalog"
     },
     {

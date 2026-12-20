@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "f055142408020440c03ca513c88427f79289d3e7d669d031b84f94fb5321c852",
-      "size_bytes": 37551,
+      "sha256": "b916bb7a22ad183998c6560850efc3a2f64f934717ecd186acb329ab1a09dc52",
+      "size_bytes": 43162,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -227,8 +227,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "f055142408020440c03ca513c88427f79289d3e7d669d031b84f94fb5321c852",
-      "size_bytes": 37551,
+      "sha256": "b916bb7a22ad183998c6560850efc3a2f64f934717ecd186acb329ab1a09dc52",
+      "size_bytes": 43162,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -796,6 +796,65 @@
     }
   },
   {
+    "id": "wilmington-amazon-construction-stormwater",
+    "title": "Wilmington — Amazon Data Services construction-stormwater coverages 1GC10581 + 1GC11129, Ohio EPA OHC000006 (Extraction)",
+    "scope": "extracted",
+    "collection": "oepa",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Ten Ohio EPA Division of Surface Water documents for two facility permit numbers under the Construction Site Stormwater General Permit OHC000006 — the campus coverage 1GC10581 (\"Wilmington Data Center\", NOI 2026-03-18, approved 2026-04-09, Igel co-permittee 2026-09-23) and the offsite water/sanitary coverage 1GC11129 (\"Wilmington Data Center-CMH165- Offsite Water and Sanitary Extensions\", NOI 2026-10-15, approved 2026-10-20) — retrieved 2026-12-20 from Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com) by an entity search for the campus code CMH165 and a complete CLINTON x NPDES sweep (data/documents/oepa/wilmington/stormwater/filename-map.yaml). Born-digital text layers; read by hand, no vision pass.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:wilmington",
+    "cadence": "static",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "oepa",
+      "npdes",
+      "construction-stormwater",
+      "ohc000006",
+      "data-center",
+      "amazon-data-services",
+      "wilmington",
+      "clinton-county"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/oepa/wilmington/1GC10581.cgp.epa.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/oepa/wilmington/1GC11129.cgp.epa.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "0d8fd0619b3b9c6e672747b4a90c99fa4e1a542d5e2408d4e0c891a53f40a51a",
+      "size_bytes": 15658,
+      "lfs_materialized": true,
+      "file_count": 2,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Ten Ohio EPA Division of Surface Water documents for two facility permit numbers under the Construction Site Stormwater General Permit OHC000006 — the campus coverage 1GC10581 (\"Wilmington Data Center\", NOI 2026-03-18, approved 2026-04-09, Igel co-permittee 2026-09-23) and the offsite water/sanitary coverage 1GC11129 (\"Wilmington Data Center-CMH165- Offsite Water and Sanitary Extensions\", NOI 2026-10-15, approved 2026-10-20) — retrieved 2026-12-20 from Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com) by an entity search for the campus code CMH165 and a complete CLINTON x NPDES sweep (data/documents/oepa/wilmington/stormwater/filename-map.yaml). Born-digital text layers; read by hand, no vision pass.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "wilmington-power-instruments",
     "title": "Wilmington — the AES Ohio 345 kV build-out, PJM M-3 Need Dayton-2025-002 + OPSB 25-0871-EL-BLN (Extractions)",
     "scope": "extracted",
@@ -861,8 +920,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "e8b389536f6358a01f241a4258b7ae41305a8f54b94ea7053a9d1aa77f973076",
-      "size_bytes": 93551,
+      "sha256": "212bdab4b034e7141b54cf1e2e49f7684d439c9f1ad8c48fdce7d6d207e5fbba",
+      "size_bytes": 94194,
       "lfs_materialized": true,
       "file_count": 4,
       "stale": false,
@@ -871,6 +930,58 @@
     "observed_network": null,
     "citation": {
       "source": "Eleven captured sources across four routes, plus five blocked-or-negative routes recorded as per-source negatives (PUCO DIS, the opsb.ohio.gov pretty-URL case pages, wnewsj.com, journal-news.com, and PJM's own 2025 TEAC materials). INTERCONNECTION: PJM's Transmission Expansion Advisory Committee \"Dayton Supplemental Projects\" decks for all three 2026 meetings (2026-02-03 item 06, 2026-05-08 item 05, 2026-07-07 item 11), retrieved 2026-08-06 from pjm.com and read from their PDF text layers. The 2026-07-07 deck carries M-3 Need Dayton-2025-002 (the Clinton Substation / Wilmington load ramp), Need Dayton-2025-001 (the Fayette Substation / Jeffersonville ramp) and the joint priced solution; the other two decks are committed because they establish that the Wilmington need appears in the July cycle ONLY, which is a read result rather than a lucky find. SITING: the statutory service copy of AES Ohio's Letter of Notification for OPSB case 25-0871-EL-BLN, obtained from the CITY OF WILMINGTON's own website (wilmingtonohio.gov, served via storage.googleapis.com/proudcity) rather than from the applicant — the custody chain runs through the local government that was served, and is stated in data/documents/grid/wilmington/filename-map.yaml. It is a two-page scan with NO text layer; its identity, dateline and text were read off a 200-DPI render, never from OCR digits or from its filename. APPLICANT MATERIAL: AES Ohio's Fayette-Clinton fact sheet (March 2026), project-need board and FAQ, plus its Fayette Customer East and West project pages — the last two captured because they are where AES, in its own words, attaches the \"1.5 GW\" to Jeffersonville. ARCHIVED: the AES Clinton 345kV Substation Extension project page, recovered from the Internet Archive's single 2023-03-30 capture after the live URL was unpublished (HTTP 403 Drupal \"Access denied\"). SECONDARY: a landowner-side consultancy's public information packet on the intervention filings, tagged [reference] throughout and used only as a finding aid to a docket the PUCO block keeps out of reach. GEOMETRY: the Clinton Substation was located on the Clinton County auditor's CAMA parcel layer — the same layer SiteProfile.parcels_url points at — and measured against the committed corridor geometry at data/reference/wilmington/parcel-assemblage.geojson; OpenStreetMap way/36923781 corroborates the name and voltages as [reference]. No vision extraction pass was run beyond the render read of the two-page service letter.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "wilmington-sharp-litigation",
+    "title": "Wilmington — Sharp et al. v. City of Wilmington, S.D. Ohio 1:26-cv-00448 (Extraction)",
+    "scope": "extracted",
+    "collection": "legal",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "The one filing govinfo's United States Courts Opinions collection publishes for S.D. Ohio 1:26-cv-00448 (package USCOURTS-ohsd-1_26-cv-00448, one granule as of 2026-12-20): Doc. 22, the 2026-06-09 order of Judge Jeffery P. Hopkins granting Amazon Data Services, Inc. intervention as of right (data/documents/legal/wilmington/filename-map.yaml). Read from the ECF text layer.",
+    "external_url": null,
+    "license": "Public record (federal court order)",
+    "access_tier": "public",
+    "site_scope": "site:wilmington",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "litigation",
+      "federal-court",
+      "zoning",
+      "data-center",
+      "amazon-data-services",
+      "wilmington"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/legal/wilmington/sharp-v-wilmington.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "b94e2e77825df2c77692c131bc2ad8290736b2506bea32a21887bd21ad206d4b",
+      "size_bytes": 4554,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "The one filing govinfo's United States Courts Opinions collection publishes for S.D. Ohio 1:26-cv-00448 (package USCOURTS-ohsd-1_26-cv-00448, one granule as of 2026-12-20): Doc. 22, the 2026-06-09 order of Judge Jeffery P. Hopkins granting Amazon Data Services, Inc. intervention as of right (data/documents/legal/wilmington/filename-map.yaml). Read from the ECF text layer.",
       "source_kind": "reference",
       "page": null,
       "pages": null,

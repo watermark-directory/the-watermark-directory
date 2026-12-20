@@ -293,7 +293,8 @@ through **two new 138 kV retail delivery points**, and the load addition is **~2
 The PJM need number is ATSI-2024-044. The campus load therefore lands in **PJM ATSI**, while the
 county backdrop is DP&L / DAY. The retail utility is Ohio Edison `[inference]`: Ohio Edison is
 named in the notice's cost allocation, and the PUCO territory map is `[open]`. The demand-pressure
-feed stays on the county default, with this caveat in the profile (#1416). Read in
+feed stays on the county default, with this caveat in the profile (#1416); the campus price is
+pinned to the ATSI zone ($45.84/MWh 2025 day-ahead mean), not DAY's $46.42. Read in
 `data/extracted/grid/springfield/24-0809-el-bnr-benjamin-substation-tap.project.yaml`. The copy is
 the applicant's own; the DIS docket copy was unreachable.
 

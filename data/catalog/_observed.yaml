@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-20T22:47:45.307314+00:00'
+reconciled_at: '2026-12-20T22:48:21.761726+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -401,8 +401,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: e70cc67132cffa393f732772d6d0f838732372685eeb3bef3713c22e69b9c666
-    size_bytes: 840167
+    sha256: 52970efd3d807f576e0101b306761509000fedcedcb1a20611b0b01f20438efa
+    size_bytes: 840464
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -612,8 +612,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: 420f9b20219b861a2d4a5ba9d1bd0c457775c05c0e1da4ac1955f592938ebaef
-        size_bytes: 25396
+        sha256: 03dbf4198500149c0ca2bad9c6978be01d12a170b4e62020fea19db1e87ab746
+        size_bytes: 20082
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -676,8 +676,8 @@ entries:
         stale: false
       wilmington:
         exists: true
-        sha256: f055142408020440c03ca513c88427f79289d3e7d669d031b84f94fb5321c852
-        size_bytes: 37551
+        sha256: b916bb7a22ad183998c6560850efc3a2f64f934717ecd186acb329ab1a09dc52
+        size_bytes: 43162
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -988,8 +988,8 @@ entries:
     site_scope: site:west-union
   data-centers-wilmington:
     exists: true
-    sha256: f055142408020440c03ca513c88427f79289d3e7d669d031b84f94fb5321c852
-    size_bytes: 37551
+    sha256: b916bb7a22ad183998c6560850efc3a2f64f934717ecd186acb329ab1a09dc52
+    size_bytes: 43162
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1851,8 +1851,8 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: e360bb2e436eea36289dae1740b81b367169cb6dd519b469b7a86d4f0889c4de
-    size_bytes: 146891
+    sha256: ae92e3f678fa8381251f69a4a1cd05dceefe7f7be972a762c64180f71f932ec2
+    size_bytes: 146304
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -2022,8 +2022,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: 7e679044ac0d9adcf412762825cbad4ced2bf6b7a45a2660bbe4fc4051711b29
-        size_bytes: 6488
+        sha256: 9b2700a7fe00f609f4f21a3858358c2ef7ea30a9ad53f935a3663b84530554e2
+        size_bytes: 5901
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4517,26 +4517,6 @@ entries:
     asof: null
     stale: false
     site_scope: site:springfield
-  springfield-grid:
-    exists: true
-    sha256: 6ea7b91745d22cadb9ee585065ea048a2b4bc1e700f2059d7348a810bfda4127
-    size_bytes: 7947
-    lfs_materialized: true
-    file_count: 1
-    missing: []
-    asof: null
-    stale: false
-    site_scope: site:springfield
-  springfield-record:
-    exists: true
-    sha256: 84259651485719c3ff5f3b781aa3bb2c64244d0310aa2db9e44ac47a590b34c5
-    size_bytes: 33218
-    lfs_materialized: true
-    file_count: 5
-    missing: []
-    asof: null
-    stale: false
-    site_scope: site:springfield
   subdivisions:
     exists: true
     sha256: 397cefb9dd09a4fa7beb8e54ef15879cb7df6ac2d1bfeb7a23ecc0da3fd4a89c
@@ -4906,12 +4886,32 @@ entries:
     asof: null
     stale: false
     site_scope: site:wilmington
+  wilmington-amazon-construction-stormwater:
+    exists: true
+    sha256: 0d8fd0619b3b9c6e672747b4a90c99fa4e1a542d5e2408d4e0c891a53f40a51a
+    size_bytes: 15658
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wilmington
   wilmington-power-instruments:
     exists: true
-    sha256: e8b389536f6358a01f241a4258b7ae41305a8f54b94ea7053a9d1aa77f973076
-    size_bytes: 93551
+    sha256: 212bdab4b034e7141b54cf1e2e49f7684d439c9f1ad8c48fdce7d6d207e5fbba
+    size_bytes: 94194
     lfs_materialized: true
     file_count: 4
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wilmington
+  wilmington-sharp-litigation:
+    exists: true
+    sha256: b94e2e77825df2c77692c131bc2ad8290736b2506bea32a21887bd21ad206d4b
+    size_bytes: 4554
+    lfs_materialized: true
+    file_count: 1
     missing: []
     asof: null
     stale: false

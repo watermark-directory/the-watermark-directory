@@ -130,6 +130,36 @@
     "relation_basis": null
   },
   {
+    "src": "AMAZON DATA SERVICES",
+    "rel": "represented_by",
+    "dst": "ROBERT TRUEDINGER DIRECTOR",
+    "date": "",
+    "ref": "",
+    "source": "oepa/wilmington/1GC10581.cgp.epa.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
+    "src": "AMAZON DATA SERVICES",
+    "rel": "represented_by",
+    "dst": "ROBB TRUEDINGER DIRECTOR",
+    "date": "",
+    "ref": "",
+    "source": "oepa/wilmington/1GC11129.cgp.epa.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
+    "src": "AMAZON DATA SERVICES",
+    "rel": "represented_by",
+    "dst": "NOI SIGNED BY SHANNON MOORE REGIONAL ENVIRONMENTAL MANAGER",
+    "date": "",
+    "ref": "",
+    "source": "oepa/wilmington/1GC11129.cgp.epa.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
     "src": "GENERAL DYNAMICS LAND SYSTEMS",
     "rel": "owned_by",
     "dst": "GENERAL DYNAMICS",

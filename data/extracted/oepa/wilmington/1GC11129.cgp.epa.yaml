@@ -1,0 +1,103 @@
+doc_id: wilmington-cmh165-offsite-water-sanitary-npdes-cgp-coverage-1GC11129
+source_path: data/documents/oepa/wilmington/stormwater/edoc-4293673.pdf
+companion_sources:
+- data/documents/oepa/wilmington/stormwater/edoc-4293669.pdf   # the New NOI, electronically submitted 2026-10-15
+- data/documents/oepa/wilmington/stormwater/edoc-4293671.pdf   # the DocuSign-signed form copy, 2026-10-09
+- data/documents/oepa/wilmington/stormwater/edoc-4293670.pdf   # site plan, JMT sheet ES500, 60% design, 2026-09-16
+- data/documents/oepa/wilmington/stormwater/edoc-4293672.pdf   # ODNR watershed locator map
+kind: epa
+pages_read: [0, 1]
+image_pages_read: [0]   # edoc-4293672.pdf (locator map) and edoc-4293670.pdf (site plan) viewed as images
+dpi: 0
+method: manual review of clean PDF text layers (Ohio EPA eBusiness-generated NOI forms + approval letter; not scans)
+source_text_excerpt: >-
+  A new data center campus (CMH 165) is being developed near the City of Wilmington, in Clinton County,
+  Ohio. The data center requires water and wastewater service to support its operational needs. The data
+  center owner has agreed to replace the City of Wilmington's existing 8-inch water main with a new 12-inch
+  PVC water main and install two parallel force mains (10-inch and 6-inch) for purposes of operating the
+  data center and supporting the City's growth and development plans. ... the City will assume ownership
+  and operational responsibility for the new infrastructure.
+action:
+  confidence: high
+  warnings:
+  - >-
+    A CONSTRUCTION COVERAGE FOR LINEAR UTILITY WORK. The listed facility address (1488 S US 68) is the data
+    center's; the NOI itself says the disturbance is "in linear corridors along W Truesdell St and through
+    farm fields ... towards Lytle Creek and the Wilmington Wastewater Treatment facility." It discloses pipe
+    sizes, not flows: no water demand, no sewer flow and no cooling figure. Do not derive one from a
+    diameter.
+  - >-
+    The site plan is "60% DESIGN - NOT FOR CONSTRUCTION". Alignments on it are not as-built.
+  - >-
+    "PTI: YET_TO_APPLY" on this Division of Surface Water form refers to a surface-water permit-to-install
+    (the force mains are sewers). It is not an air-permit status.
+  - >-
+    Two declared start dates: the electronic submission (2026-10-15) says 2026-11-06 -> 2027-05-11; the
+    DocuSign-signed form (2026-10-09) says 2026-11-09 -> 2027-05-14. Both are planning dates. The approved
+    coverage is the electronic Application ID 288776399.
+  agency: Ohio EPA (Division of Surface Water)
+  program: NPDES Construction Site Stormwater General Permit (OHC000006) coverage
+  permit_no: 1GC11129*AG
+  action: approved
+  permit_action: new
+  action_date: '2026-10-20'
+  plans_received_date: '2026-10-15'   # "Electronically submitted on 10/15/2026", Application ID 288776399
+  expiration_date: '2028-04-22'
+  applicant: Amazon Data Services, Inc.
+  applicant_address: 1812 Boren Ave, Seattle, WA 98101
+  contact_name: Robb Truedinger (Director, Environmental); NOI signed by Shannon Moore (Regional Environmental Manager)
+  contact_firm: Amazon Data Services, Inc.
+  project_name: Wilmington Data Center-CMH165- Offsite Water and Sanitary Extensions
+  site_address: 1488 S US 68, Wilmington, Union Township, Clinton County, OH 45177 (NOI point 39.42815546, -83.85759281)
+  affected_resource: construction stormwater; receiving stream Lytle Creek / City of Wilmington MS4
+  note: >-
+    Coverage for the offsite utility work that connects the Amazon campus to the City's water and sewer
+    systems: a 12-inch PVC water main replacing the City's existing 8-inch main, and two parallel force
+    mains (10-inch and 6-inch), which the City will own and operate. Designed by Johnson, Mirmiran &
+    Thompson, Inc. (Cockeysville MD) on a City of Wilmington title block. Signed John Logue, Director.
+
+facility_permit_number: 1GC11129
+general_permit: OHC000006
+receiving_stream: Lytle Creek, City of Wilmington MS4
+director: John Logue
+total_land_disturbance_acres: 7.75
+project_window: 2026-11-06 (declared start) -> 2027-05-11 (estimated completion)
+campus_code: CMH165   # [verified] printed in the facility name; also on the auditor's owner mailing line "[CMH165]"
+infrastructure_disclosed:
+  water_main: 12-inch PVC, replacing the City's existing 8-inch water main
+  force_mains: two parallel, 10-inch and 6-inch
+  owner_after_construction: City of Wilmington ("the City will assume ownership and operational responsibility")
+  designer: Johnson, Mirmiran & Thompson, Inc. (sheet ES500, 60% design, 2026-09-16)
+other_permits_declared_on_noi:
+  pti: YET_TO_APPLY
+  individual_401_wqc: 'NO'
+  individual_npdes: 'NO'
+  isolated_wetland: 'NO'
+  usace_nationwide_permit: 'NO'
+
+coverage_history:
+  - date: '2026-10-09'
+    event: Robb Truedinger signs the NOI form (DocuSign)
+    source: data/documents/oepa/wilmington/stormwater/edoc-4293671.pdf
+    detail: DocuSign Envelope 7E945640-60D1-8EF9-8387-2FA1AEE771D6; declared start 2026-11-09, completion 2027-05-14.
+  - date: '2026-10-15'
+    event: Amazon Data Services, Inc. submits the NOI electronically (Coverage Type = New)
+    source: data/documents/oepa/wilmington/stormwater/edoc-4293669.pdf
+    detail: Application ID 288776399; 7.75 ac; declared start 2026-11-06, completion 2027-05-11; signed Shannon Moore.
+  - date: '2026-10-20'
+    event: Ohio EPA APPROVES 1GC11129*AG
+    source: data/documents/oepa/wilmington/stormwater/edoc-4293673.pdf
+    detail: Facility Permit Number 1GC11129*AG; effective 2026-10-20; expires 2028-04-22. Signed John Logue, Director.
+
+cross_refs:
+  - data/extracted/oepa/wilmington/1GC10581.cgp.epa.yaml   # the campus coverage, and the dated air-permit negative
+  - data/extracted/oepa/wilmington/1PD00013.npdes.yaml     # the WWTP the force mains run to
+  - data/extracted/wilmington/data-centers.md               # register §1 ($25M AWS-funded water/sewer/road infrastructure)
+
+relevance:
+  tags: [verified, npdes, construction-stormwater, ohc000006, wilmington, amazon-data-services, water-main, force-main, cmh165]
+  note: >-
+    The first instrument that names the Wilmington campus's water and sewer connection: a 12-inch water main
+    and 10-inch + 6-inch force mains toward Lytle Creek and the City WWTP, built by Amazon Data Services and
+    handed to the City. It corroborates the register's [verified] "AWS-funded water/sewer" thread with
+    pipe sizes, but discloses no flow. Retrieved 2026-12-20 (#1471).

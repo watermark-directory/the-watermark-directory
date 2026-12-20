@@ -1,7 +1,7 @@
 # Wilmington / Clinton Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Wilmington watershed point (Lytle Creek → Todd Fork →
-**Little Miami**). Status **as of 2026-07-11; litigation and ballot updated 2026-11-02**. Tags are BOSC evidentiary discipline:
+**Little Miami**). Status **as of 2026-07-11; litigation and ballot updated 2026-11-02; Ohio EPA instruments and the *Sharp* intervention order added 2026-12-20**. Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reported]` = credible secondary,
 `[reference]`, `[inference]`, `[open]`.
 
@@ -510,3 +510,83 @@ certified (reported due by 2026-11-24). Wilmington registered voters: 7,383.
   `[reference]` (read, not captured).
 - <https://www.statenews.org/section/the-ohio-newsroom/2026-11-10/heres-how-every-data-center-related-ballot-measure-fared-in-ohio>
   `[reference]`.
+
+## Update 2026-12-20 — the first Amazon instruments, and the air permit that is still not there
+
+A pull for #1471 on 2026-12-20. Like the updates above, it deletes nothing; where an entry above is
+now answered, this section names it.
+
+### Ohio EPA: two construction-stormwater coverages filed by Amazon Data Services `[verified]`
+
+The campus code on the auditor's owner mailing line, **CMH165** (§1), is also the name Amazon filed
+under at Ohio EPA. An eDocument-portal entity search for it, then a complete CLINTON × NPDES sweep
+(1,745 rows, not truncated), returned two facility permit numbers under the Construction Site
+Stormwater General Permit **OHC000006**. Ten documents, filed under
+`data/documents/oepa/wilmington/stormwater/`:
+
+- `[verified — 1GC10581.cgp.epa.yaml]` **1GC10581*AG, "Wilmington Data Center", 1488 U.S. Route 68.**
+  Applicant **Amazon Data Services, Inc.** (NOI submitted 2026-03-18, signed Robert Truedinger,
+  Director, Environmental). Approved **2026-04-09**; expires 2028-04-22. **332.0 ac** of land
+  disturbance, receiving stream **Lytle Creek**, declared window 2026-05-14 → 2029-12-30. Army Corps
+  Nationwide Permit: **PENDING** on the form. **George J. Igel & Co., Inc.** added as co-permittee
+  2026-09-23.
+- `[verified — 1GC11129.cgp.epa.yaml]` **1GC11129*AG, "Wilmington Data Center-CMH165- Offsite Water
+  and Sanitary Extensions".** Same applicant; approved **2026-10-20**; 7.75 ac of linear work along W
+  Truesdell St toward Lytle Creek and the WWTP. The NOI states the scope: a **12-inch PVC water main**
+  replacing the City's existing 8-inch main, and **two parallel force mains (10-inch and 6-inch)**,
+  which the City will own and operate. Johnson, Mirmiran & Thompson design sheet, 60%, 2026-09-16.
+  This is the first instrument behind §1's `[verified]` FAQ line on AWS-funded water and sewer work.
+  It gives pipe sizes only; **no flow, demand or cooling figure**. Nothing here answers §1.3's
+  `[open]` reserved MGD.
+- ⚠️ Neither is an operating permit. Neither discloses IT load, cooling or generators, and **neither
+  grounds the SiteFacility**: facility readiness stays `seeded` (§1's load is still the floor-area
+  `[inference]` screen).
+- ⚠️ Both NOIs answer "PTI: YET_TO_APPLY". On this Division of Surface Water form that is a
+  surface-water permit-to-install (the force mains are sewers). It is **not** the status of an air
+  permit.
+- `[verified]` **The applicant is Amazon Data Services, Inc.**, the same legal person as the auditor's
+  owner of record (§1) and the intervenor in *Sharp* (below). That answers part of #1956's question
+  of which Amazon entity appears in the Wilmington instruments; the SOS foreign-qualification pull is
+  still #1956's.
+- Igel is also a co-permittee on Lima's campus coverage (2GC08468). That is a general contractor
+  working two Ohio sites, **not** a link between the Lima graph and this register (see the Discipline
+  guardrail above).
+
+### The air permit: a dated negative, re-run `[verified negative, 2026-12-20]`
+
+§1.5's SWOAQA PTI is **still not on the record**. Clinton × AIR PERMIT returned 309 documents
+(complete, newest 2026-11-02), with no Amazon, CMH, Ardent or TAC entity. Entity searches for
+`*CMH165*` and `*CMH16*` under AIR PERMIT returned no rows. `*CMH*` statewide returned 200 rows
+(campus entities CMH050–CMH232 in six other counties, of which only CMH050 is indexed under the
+Amazon name) and no Clinton entity. Full query list:
+`1GC10581.cgp.epa.yaml` → `air_permit_search`. This is a statement about the portal's index on that
+date. It is not proof that no application exists. The **252 Tier-4 generators stay `[reported]`**
+with no instrument behind them.
+
+### *Sharp*: the intervention order is now a primary record `[verified]`
+
+- `[verified — data/extracted/legal/wilmington/sharp-v-wilmington.yaml]` govinfo publishes exactly one
+  opinion granule for S.D. Ohio 1:26-cv-00448: **Doc. 22, filed 2026-06-09**, Judge Hopkins,
+  **granting Amazon Data Services, Inc. intervention as of right** under Rule 24(a)(2). Plaintiffs
+  opposed it (Doc. 20); the Wilmington Defendants supported it (Doc. 19). It set the TRO /
+  preliminary-injunction hearing on Doc. 5 for 2026-06-16. This upgrades §1.2's `[reported]`
+  "granted defendant-intervenor Jun 2026". The motion's own 2026-05-22 date stays `[reported]`.
+- `[open]` **The ~2026-07-14 order is still unpulled.** It is not in govinfo's package, and
+  CourtListener refused automated access (HTTP 403). §1.2's `[open]` on its exact holdings and
+  ordinance numbers stands. PACER is the route.
+
+### Still `[open]` under #1471 after this pull
+
+The ordinance stack (O-25-73, the TIF, the paused CRA, the PILOT, the annexation, O-26-04 … O-26-07,
+O-26-33 and its outcome, the 2026-09-03 emergency re-enactment); the *Sharp* ~2026-07-14 order and
+docket; *Brooks*; the BOE official canvass; ECHO OH0028134 compliance history; the Clinton County
+commissioners' minutes check; the Recorder deed (grantor). The SOS pulls are #1956's.
+
+### Sources (added 2026-12-20)
+
+- Ohio EPA eDocument portal: <https://h14221.hylandcloudgov.com/publicportal/edochome.aspx>.
+  Docids 4076856, 4076858, 4076859, 4076873, 4271453 (1GC10581) and 4293669–4293673 (1GC11129);
+  provenance in `data/documents/oepa/wilmington/stormwater/filename-map.yaml`.
+- govinfo package USCOURTS-ohsd-1_26-cv-00448:
+  <https://www.govinfo.gov/app/details/USCOURTS-ohsd-1_26-cv-00448>, in corpus as
+  `data/documents/legal/wilmington/USCOURTS-ohsd-1_26-cv-00448-0.pdf`.
