@@ -20,6 +20,9 @@
 # Solved by watermark.hydrology.supply (`bosc supply`).
 
 meta:
+  # The site this system serves. The file is un-slugged in the basin-shared tree, so the
+  # bundle export gates the `water-budget` feed on this key — a peer never inherits it (#1363).
+  site: lima
   subject: Lima municipal water supply (Auglaize + Ottawa -> upground reservoirs -> WTP)
   sources:
     - "City of Lima, Dept. of Utilities — Water Supply & Treatment (https://www.limaohio.gov/249/Water-Supply-Treatment), accessed 2026-06-09: reservoir names, build years, capacities, river sourcing, pump-station counts, ~15 MGD treated."

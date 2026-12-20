@@ -1,7 +1,7 @@
 {
   "site": "bowling-green",
   "catalog_version": "6d7baed4c96b2fafd781399beb5f7caac64d22e875f1ca83c29ca3957efd4d8d",
-  "contract_version": "2.12.0",
+  "contract_version": "2.13.0",
   "atoms": [
     {
       "handle": "concept:bowling-green:7q10",

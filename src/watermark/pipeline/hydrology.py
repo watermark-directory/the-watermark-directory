@@ -30,6 +30,7 @@ from watermark.hydrology.model import (
     ScenarioDiff,
     ScenarioResult,
     StormRunoff,
+    SupplyBudgetProfile,
     WaterBalance,
     WaterBudget,
     WaterSupplySystem,
@@ -41,6 +42,7 @@ from watermark.hydrology.stormwater import (
 )
 from watermark.hydrology.units import mgd_to_cfs
 from watermark.logging import get_logger
+from watermark.sites import active_profile
 
 log = get_logger(__name__)
 
@@ -70,6 +72,39 @@ def run_water_budget(
         reserve_lost_days=budget.drought_reserve_lost_days,
     )
     return supply, budget, findings
+
+
+def load_supply_budget(*, settings: Settings | None = None) -> SupplyBudgetProfile | None:
+    """The published reservoir-drawdown budget for the active site, or ``None`` (#1363).
+
+    Offline and deterministic: the committed supply system, the campus draw derived from the
+    site's own cooling basis, and the committed refill-adequacy analysis — the last only when
+    it was run on this site's supply gauges against this budget's demands (the artifact shares
+    the same un-slugged tree, and a peer's ``watermark refill --write`` lands on the same path).
+
+    **Site-gated by the supply file's own ``meta.site``** — it is one un-slugged file in the
+    basin-shared ``reference/hydrology/`` tree, so an ungated export would hand every peer the
+    reference site's reservoirs as its own. ``None`` also when the site's cooling basis is
+    bracketed (undisclosed method): there is then no single makeup figure to draw on storage,
+    and the budget is withheld rather than built from the envelope.
+    """
+    settings = settings or get_settings()
+    supply = supply_stage.load_supply(settings=settings)
+    if supply is None or supply.site != settings.site or not supply.reservoirs:
+        return None
+    try:
+        budget = supply_stage.campus_budget_from_cooling(supply, settings=settings)
+    except ValueError:
+        log.info("hydro.supply_budget.bracketed_basis", site=settings.site)
+        return None
+    prof = active_profile(settings)
+    return supply_stage.build_supply_budget_profile(
+        supply,
+        budget,
+        site=settings.site,
+        refill=refill_stage.load_refill_adequacy(settings=settings),
+        refill_gages=[g for g in (prof.supply_gage_primary, prof.supply_gage_secondary) if g],
+    )
 
 
 def run_roundabout(

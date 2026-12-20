@@ -685,6 +685,91 @@ export interface DewateringReport {
   caveats: string[];
 }
 
+// --- the reservoir-drawdown budget (`water-budget` feed, contract 2.13.0, #1363) ---------------
+// The OPERATING water constraint for a site supplied from off-stream storage: the campus's
+// makeup draws down shared reservoirs, so the binding screen is drawdown, not the instantaneous
+// river depletion `hydrology-scenarios` bounds (`watermark.hydrology.supply`).
+
+/** One upground reservoir (`watermark.hydrology.model.Reservoir`). */
+export interface SupplyReservoir {
+  id: string;
+  name: string;
+  built?: number | null;
+  capacity_mg: number;
+  surface_area_acres?: number | null;
+  source_river: string;
+  citation?: string | null;
+}
+
+/** Storage grouped by the river that refills it (`RiverStorage`). */
+export interface RiverStorage {
+  river: string;
+  capacity_mg: number;
+  share_pct: number;
+  /** Reservoir ids — resolve names through `supply.reservoirs`. */
+  reservoirs: string[];
+  pump_stations?: number | null;
+  /** The USGS gauge on the refill river. */
+  gage?: string | null;
+}
+
+/** The modelled drawdown budget (`WaterBudget`) — an `[inference]` on `[reference]` storage. */
+export interface WaterBudget {
+  tier: string;
+  scenario: string;
+  total_storage_mg: number;
+  municipal_production: ProvenancedValue;
+  campus_makeup: ProvenancedValue;
+  campus_consumptive: ProvenancedValue;
+  gross_production_mgd: number;
+  campus_share_pct: number;
+  drought_reserve_days_baseline: number;
+  drought_reserve_days_buildout: number;
+  drought_reserve_lost_days: number;
+  annual_refill_burden_mg: number;
+  plant_headroom_mgd?: number | null;
+  warnings: string[];
+}
+
+/** One demand scenario run through the gauge record (`RefillScenario`). */
+export interface RefillScenario {
+  label: string;
+  demand_mgd: number;
+  required_storage_mg: number;
+  pct_of_capacity: number;
+  worst_spell_start?: string | null;
+  worst_spell_days?: number | null;
+  survives: boolean;
+}
+
+/** The refill-adequacy screen over the aligned gauge record (`RefillAdequacy`). The per-river
+ *  flow statistics and the evaporation sink ride in the feed too; only what a page reads is typed. */
+export interface RefillAdequacy {
+  period_start: string;
+  period_end: string;
+  aligned_days?: number | null;
+  storage_capacity_mg: number;
+  annual_supply_multiple?: number | null;
+  scenarios: RefillScenario[];
+}
+
+/** The `water-budget` object feed (`SupplyBudgetProfile`). */
+export interface WaterBudgetFeed {
+  site: string;
+  supply: {
+    site?: string | null;
+    reservoirs: SupplyReservoir[];
+    plant_capacity: ProvenancedValue;
+    current_production: ProvenancedValue;
+    sources: string[];
+    caveats: string[];
+  };
+  total_storage_mg: number;
+  storage_by_river: RiverStorage[];
+  budget: WaterBudget;
+  refill?: RefillAdequacy | null;
+}
+
 // --- the thermal / CWA §316(a) screen (`thermal` feed, contract 1.41.0) ------------------------
 // The third cooling axis: the platform publishes cooling VOLUME (`hydrology-scenarios`) and
 // discharge CHEMISTRY (the toxics screen); these carry the discharge's HEAT

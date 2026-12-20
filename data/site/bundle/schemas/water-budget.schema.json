@@ -1,0 +1,768 @@
+{
+  "$defs": {
+    "DroughtDrawdown": {
+      "additionalProperties": false,
+      "description": "One demand scenario's sequent-peak storage requirement over the historical record.\n\nThe sequent-peak (Rippl) ``required_storage_mg`` is the maximum cumulative deficit of\n(demand - pumpable river inflow) — the active storage a reservoir must hold to deliver\nthe constant demand through the worst historical drawdown. If it stays under the actual\nstorage capacity the system survives that drought; the headroom is the safety margin.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "demand_mgd": {
+          "title": "Demand Mgd",
+          "type": "number"
+        },
+        "required_storage_mg": {
+          "title": "Required Storage Mg",
+          "type": "number"
+        },
+        "pct_of_capacity": {
+          "title": "Pct Of Capacity",
+          "type": "number"
+        },
+        "worst_spell_start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Worst Spell Start"
+        },
+        "worst_spell_days": {
+          "default": 0,
+          "title": "Worst Spell Days",
+          "type": "integer"
+        },
+        "survives": {
+          "default": true,
+          "title": "Survives",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label",
+        "demand_mgd",
+        "required_storage_mg",
+        "pct_of_capacity"
+      ],
+      "title": "DroughtDrawdown",
+      "type": "object"
+    },
+    "ProvenancedValue": {
+      "additionalProperties": false,
+      "description": "A single numeric quantity tagged with its provenance.\n\nConstruct via the classmethods (:meth:`from_document`, :meth:`from_connector`,\n:meth:`assume`, :meth:`derived`) so the ``source`` tag is never forgotten.\n\nA **measured or derived estimate** may also carry a quantitative uncertainty range\n(#760): optional absolute ``low``/``high`` bounds around the central ``value``,\n*orthogonal* to the qualitative ``confidence`` enum. The convention: a document- or\nconnector-verbatim figure is a single value (no band); an estimate whose honest\nrepresentation is \"226 ± ~35 ac\" carries ``low``/``high`` so downstream consumers\n(the bundle, the frontend, the Monte-Carlo engine #271) see the spread as data, not\nprose buried in the citation. The estimate constructors (:meth:`derived`,\n:meth:`assume`, :meth:`from_reference`) take the range inline; :meth:`with_range`\nattaches one to any value (e.g. a document-anchored central with a derived band).",
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "document",
+            "connector",
+            "reference",
+            "assumption",
+            "derived"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citation"
+        },
+        "confidence": {
+          "default": "medium",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "asof": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asof"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "source"
+      ],
+      "title": "ProvenancedValue",
+      "type": "object"
+    },
+    "PumpStation": {
+      "additionalProperties": false,
+      "description": "Pump stations lifting one river's water into its reservoirs (the refill side).",
+      "properties": {
+        "river": {
+          "title": "River",
+          "type": "string"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "gage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gage"
+        },
+        "feeds": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Feeds",
+          "type": "array"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citation"
+        }
+      },
+      "required": [
+        "river",
+        "count"
+      ],
+      "title": "PumpStation",
+      "type": "object"
+    },
+    "RefillAdequacy": {
+      "additionalProperties": false,
+      "description": "Can high-flow pumping refill Lima's reservoirs against demand, incl. the campus?\n\nTwo questions, two answers: (1) in a normal year the rivers carry far more than demand\n(``annual_supply_multiple``), so refill is trivially adequate; (2) the binding case is a\nprolonged drought when both rivers fall below demand and the system draws down storage —\nanswered by the sequent-peak :class:`DroughtDrawdown` per demand scenario. The campus\nraises demand, so it raises the storage the worst drought calls on; the residual risk is\na drought longer/deeper than the gauged record. A *derived* screening analysis.",
+      "properties": {
+        "tier": {
+          "const": "tier0",
+          "default": "tier0",
+          "title": "Tier",
+          "type": "string"
+        },
+        "period_start": {
+          "title": "Period Start",
+          "type": "string"
+        },
+        "period_end": {
+          "title": "Period End",
+          "type": "string"
+        },
+        "aligned_days": {
+          "title": "Aligned Days",
+          "type": "integer"
+        },
+        "storage_capacity_mg": {
+          "title": "Storage Capacity Mg",
+          "type": "number"
+        },
+        "combined_mean_cfs": {
+          "title": "Combined Mean Cfs",
+          "type": "number"
+        },
+        "annual_demand_mg": {
+          "title": "Annual Demand Mg",
+          "type": "number"
+        },
+        "annual_supply_multiple": {
+          "title": "Annual Supply Multiple",
+          "type": "number"
+        },
+        "rivers": {
+          "items": {
+            "$ref": "#/$defs/RiverFlowStat"
+          },
+          "title": "Rivers",
+          "type": "array"
+        },
+        "scenarios": {
+          "items": {
+            "$ref": "#/$defs/DroughtDrawdown"
+          },
+          "title": "Scenarios",
+          "type": "array"
+        },
+        "evaporation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReservoirEvaporation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "caveats": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "period_start",
+        "period_end",
+        "aligned_days",
+        "storage_capacity_mg",
+        "combined_mean_cfs",
+        "annual_demand_mg",
+        "annual_supply_multiple",
+        "rivers",
+        "scenarios",
+        "method"
+      ],
+      "title": "RefillAdequacy",
+      "type": "object"
+    },
+    "Reservoir": {
+      "additionalProperties": false,
+      "description": "One Lima upground (off-stream) storage reservoir.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "built": {
+          "title": "Built",
+          "type": "integer"
+        },
+        "capacity_mg": {
+          "title": "Capacity Mg",
+          "type": "number"
+        },
+        "surface_area_acres": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Surface Area Acres"
+        },
+        "source_river": {
+          "title": "Source River",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citation"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "built",
+        "capacity_mg",
+        "source_river"
+      ],
+      "title": "Reservoir",
+      "type": "object"
+    },
+    "ReservoirEvaporation": {
+      "additionalProperties": false,
+      "description": "First-order open-water evaporation sink on the reservoir storage (``derived``).\n\nReference ET0 (FAO-56 Penman-Monteith, from the committed NASA POWER climatology) scaled\nby an **open-water coefficient** over the reservoirs' combined open-water surface area\n(ODNR Division of Wildlife fishing-map acreages). A *screening* sink: grass ET0 under-\nstates warm-season pool evaporation — open water's albedo is far lower (~0.06-0.08 vs\ngrass 0.23) and it carries no canopy resistance (rs -> 0 vs 70 s/m), so a Penman open-\nwater estimate runs ~1.05-1.3x ET0 in the warm season — hence the ``open_water_coefficient``\n(WS-17 / #1617). Precipitation onto the pool is not credited, so the term stays conservative\n(it can only tighten the drought bound). Folded into the sequent-peak as an added monthly\nloss on storage (subtracted from the pumpable inflow, by calendar month).",
+      "properties": {
+        "source": {
+          "const": "derived",
+          "default": "derived",
+          "title": "Source",
+          "type": "string"
+        },
+        "surface_area_acres": {
+          "title": "Surface Area Acres",
+          "type": "number"
+        },
+        "et0_method": {
+          "default": "FAO-56 Penman-Monteith",
+          "title": "Et0 Method",
+          "type": "string"
+        },
+        "et0_annual_mm": {
+          "title": "Et0 Annual Mm",
+          "type": "number"
+        },
+        "open_water_coefficient": {
+          "default": 1.0,
+          "title": "Open Water Coefficient",
+          "type": "number"
+        },
+        "monthly_evap_mgd": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Monthly Evap Mgd",
+          "type": "object"
+        },
+        "annual_evap_mg": {
+          "title": "Annual Evap Mg",
+          "type": "number"
+        },
+        "mean_evap_mgd": {
+          "title": "Mean Evap Mgd",
+          "type": "number"
+        },
+        "peak_month": {
+          "title": "Peak Month",
+          "type": "string"
+        },
+        "peak_evap_mgd": {
+          "title": "Peak Evap Mgd",
+          "type": "number"
+        },
+        "citation": {
+          "title": "Citation",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "surface_area_acres",
+        "et0_annual_mm",
+        "monthly_evap_mgd",
+        "annual_evap_mg",
+        "mean_evap_mgd",
+        "peak_month",
+        "peak_evap_mgd",
+        "citation"
+      ],
+      "title": "ReservoirEvaporation",
+      "type": "object"
+    },
+    "RiverFlowStat": {
+      "additionalProperties": false,
+      "description": "Flow-duration + drought characterization of one supply river's gage record.\n\nThe reservoirs are filled from each river only when flow is available; this is the\nrefill side of the storage budget. The percentiles are *exceedance* flows (``p90``\nis the flow exceeded 90% of days — a low value), so the tail (``p95``/``p99``)\nmeasures how reliably the river can be pumped through a drought.",
+      "properties": {
+        "site_no": {
+          "title": "Site No",
+          "type": "string"
+        },
+        "site_name": {
+          "title": "Site Name",
+          "type": "string"
+        },
+        "river": {
+          "title": "River",
+          "type": "string"
+        },
+        "period_start": {
+          "title": "Period Start",
+          "type": "string"
+        },
+        "period_end": {
+          "title": "Period End",
+          "type": "string"
+        },
+        "record_days": {
+          "title": "Record Days",
+          "type": "integer"
+        },
+        "mean_cfs": {
+          "title": "Mean Cfs",
+          "type": "number"
+        },
+        "median_cfs": {
+          "title": "Median Cfs",
+          "type": "number"
+        },
+        "min_cfs": {
+          "title": "Min Cfs",
+          "type": "number"
+        },
+        "p90_cfs": {
+          "title": "P90 Cfs",
+          "type": "number"
+        },
+        "p95_cfs": {
+          "title": "P95 Cfs",
+          "type": "number"
+        },
+        "p99_cfs": {
+          "title": "P99 Cfs",
+          "type": "number"
+        },
+        "passby_cfs": {
+          "title": "Passby Cfs",
+          "type": "number"
+        },
+        "pct_days_below_demand": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pct Days Below Demand"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "site_no",
+        "site_name",
+        "river",
+        "period_start",
+        "period_end",
+        "record_days",
+        "mean_cfs",
+        "median_cfs",
+        "min_cfs",
+        "p90_cfs",
+        "p95_cfs",
+        "p99_cfs",
+        "passby_cfs"
+      ],
+      "title": "RiverFlowStat",
+      "type": "object"
+    },
+    "RiverStorage": {
+      "additionalProperties": false,
+      "description": "One source river's share of the off-stream storage (the reservoirs its stations fill).",
+      "properties": {
+        "river": {
+          "title": "River",
+          "type": "string"
+        },
+        "capacity_mg": {
+          "title": "Capacity Mg",
+          "type": "number"
+        },
+        "share_pct": {
+          "title": "Share Pct",
+          "type": "number"
+        },
+        "reservoirs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reservoirs",
+          "type": "array"
+        },
+        "pump_stations": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pump Stations"
+        },
+        "gage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gage"
+        }
+      },
+      "required": [
+        "river",
+        "capacity_mg",
+        "share_pct",
+        "reservoirs"
+      ],
+      "title": "RiverStorage",
+      "type": "object"
+    },
+    "WaterBudget": {
+      "additionalProperties": false,
+      "description": "A screening storage water-budget on Lima's supply: baseline vs the campus draw.\n\nBecause the reservoirs decouple withdrawal from instantaneous low flow, the\nlow-flow constraint is reservoir **drawdown**, not a 7Q10 intake. The campus is a\ntreated-supply customer: its makeup adds to plant production and to reservoir\ndrawdown (its returns go *downstream* to the Ottawa via the WWTPs, not back to\nstorage), and its evaporative consumptive is a permanent loss to the basin. The\nheadline metrics are the drought-reserve (zero-refill drawdown) days and the\ncampus's share of plant production — both far harder to rebut than a 7Q10 multiple.",
+      "properties": {
+        "tier": {
+          "const": "tier0",
+          "default": "tier0",
+          "title": "Tier",
+          "type": "string"
+        },
+        "scenario": {
+          "default": "buildout",
+          "title": "Scenario",
+          "type": "string"
+        },
+        "total_storage_mg": {
+          "title": "Total Storage Mg",
+          "type": "number"
+        },
+        "municipal_production": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "campus_makeup": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "campus_consumptive": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "gross_production_mgd": {
+          "title": "Gross Production Mgd",
+          "type": "number"
+        },
+        "campus_share_pct": {
+          "title": "Campus Share Pct",
+          "type": "number"
+        },
+        "drought_reserve_days_baseline": {
+          "title": "Drought Reserve Days Baseline",
+          "type": "number"
+        },
+        "drought_reserve_days_buildout": {
+          "title": "Drought Reserve Days Buildout",
+          "type": "number"
+        },
+        "drought_reserve_lost_days": {
+          "title": "Drought Reserve Lost Days",
+          "type": "number"
+        },
+        "annual_refill_burden_mg": {
+          "title": "Annual Refill Burden Mg",
+          "type": "number"
+        },
+        "plant_headroom_mgd": {
+          "title": "Plant Headroom Mgd",
+          "type": "number"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "total_storage_mg",
+        "municipal_production",
+        "campus_makeup",
+        "campus_consumptive",
+        "gross_production_mgd",
+        "campus_share_pct",
+        "drought_reserve_days_baseline",
+        "drought_reserve_days_buildout",
+        "drought_reserve_lost_days",
+        "annual_refill_burden_mg",
+        "plant_headroom_mgd"
+      ],
+      "title": "WaterBudget",
+      "type": "object"
+    },
+    "WaterSupplySystem": {
+      "additionalProperties": false,
+      "description": "Lima's intake/storage/treatment system: dual-river -> upground reservoirs -> WTP.\n\nThe supply half the routed network presumes. Its defining feature is *off-stream\nstorage*: five upground reservoirs (~15 billion gallons) filled by pumping from the\nAuglaize and Ottawa at high flow, so withdrawal is decoupled from the instantaneous\n7Q10 — the binding low-flow constraint is reservoir drawdown, not intake depletion.",
+      "properties": {
+        "site": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Site"
+        },
+        "reservoirs": {
+          "items": {
+            "$ref": "#/$defs/Reservoir"
+          },
+          "title": "Reservoirs",
+          "type": "array"
+        },
+        "pump_stations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PumpStation"
+          },
+          "title": "Pump Stations",
+          "type": "array"
+        },
+        "plant_capacity": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "current_production": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "caveats": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reservoirs",
+        "plant_capacity",
+        "current_production"
+      ],
+      "title": "WaterSupplySystem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The published reservoir-drawdown budget: the supply system, the campus draw on it, and\n— where the gauged record has been analyzed — the drought storage it calls on (#1363).\n\nThe operating-reality companion to the 7Q10 consumptive screen. That screen sets the\ncampus's evaporative loss against a river the campus does not withdraw from, and is\ndisclosed as a worst-case bound; this is the constraint the system actually runs on.\nThree registers ride together and must not be collapsed when rendered: ``supply`` is the\nutility's own published system (``[reference]`` capacities, document-cited production),\n``budget`` is a modeled draw on that storage (``[inference]``), and ``refill`` is a\nderived sequent-peak analysis of the USGS record (``[inference]`` on ``[verified]`` flows).\n\n``refill`` is carried only when its storage capacity agrees with the supply system's —\nthe two are separate committed files, and a drought requirement measured against a\ndifferent storage total is not this system's.",
+  "properties": {
+    "site": {
+      "title": "Site",
+      "type": "string"
+    },
+    "supply": {
+      "$ref": "#/$defs/WaterSupplySystem"
+    },
+    "total_storage_mg": {
+      "title": "Total Storage Mg",
+      "type": "number"
+    },
+    "storage_by_river": {
+      "items": {
+        "$ref": "#/$defs/RiverStorage"
+      },
+      "title": "Storage By River",
+      "type": "array"
+    },
+    "budget": {
+      "$ref": "#/$defs/WaterBudget"
+    },
+    "refill": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RefillAdequacy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "site",
+    "supply",
+    "total_storage_mg",
+    "storage_by_river",
+    "budget"
+  ],
+  "title": "SupplyBudgetProfile",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
