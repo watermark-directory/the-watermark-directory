@@ -1309,7 +1309,13 @@ this site.
 - **Lima News, 2026-12-08 (Deesarine Ballayan).** Council met "Monday night". Recker "was listed as
   a guest petitioner … but did not appear", and Patel spoke for him.
   - The text names "Chris Talowsky" as "lawyer for both companies"; the same article's photo caption
-    and the minutes name Mike Burton. Talowsky appears nowhere else in the record `[open]`.
+    and the minutes name Mike Burton. Talowsky appears nowhere else in the record.
+  - **She is not the companies' lawyer `[reference]`.** The requester reports learning this from
+    her directly, at a community meeting on 2026-12-19. That is a first-hand account, not a
+    document. With the photo caption and the minutes both naming Burton, the article's attribution
+    is most likely an error `[inference]`. So the statement the article reports in her name, that
+    "the next step is a written agreement", has no known speaker `[open]`. A correction from the
+    Lima News would be the instrument.
   - Council President Doll: an agreement would be reviewed "three times publicly before taking steps
     toward annexation". He also says the companies "may choose to pass on building in Wapakoneta if
     a decision is not made by November". The article gives no year `[open]`.
@@ -1331,7 +1337,8 @@ this site.
 ### What this changes in the open list
 
 - **The $50 million.** Still `[open]`. No benefit plan or development agreement has been published.
-  CTS's counsel calls a written agreement "the next step", and Council has not asked for one.
+  The Lima News reports a written agreement as "the next step", in words it attributes to the wrong
+  person (above), and Council has not asked for one.
 - **The operator.** Leans to Duos on Duos's own filed model. It stays `[reference]` for this site.
 - **The county sales-tax passage** (W3 00:24:02). Read from the audio; see §Update 2026-12-20
   (audio) below.
@@ -1339,7 +1346,7 @@ this site.
   - the development agreement, when Council requests it, and its three readings;
   - the City's confirmation of the December meeting date;
   - Duos's FY2026 10-K, which should name its larger committed sites;
-  - who "Chris Talowsky" is, if anyone.
+  - a Lima News correction of the Talowsky attribution, if one runs.
 
 ### Sources
 
