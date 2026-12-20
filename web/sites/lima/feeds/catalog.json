@@ -5400,21 +5400,29 @@
       "usaspending",
       "bistrozzi",
       "jsmc",
-      "negative-search"
+      "negative-search",
+      "sanitary-sewer",
+      "consent-decree",
+      "american-bath"
     ],
     "storage": [
       {
         "relpath": "extracted/lima/federal-authorization-instrument-search.md",
         "media_type": "text/markdown",
         "lfs": false
+      },
+      {
+        "relpath": "extracted/lima/cole-st-drainage-tie-in.md",
+        "media_type": "text/markdown",
+        "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "34fd95a7446e55343da159443e2b71093b588786c5fbe1e7f04f6764f7f7247e",
-      "size_bytes": 13935,
+      "sha256": "0a04a03f8d33297a41adb03296b0fb0bd9b001568dc9bec8372f8219b0e8ff3a",
+      "size_bytes": 22832,
       "lfs_materialized": true,
-      "file_count": 1,
+      "file_count": 2,
       "stale": false,
       "asof": null
     },
@@ -6322,6 +6330,11 @@
         "lfs": false
       },
       {
+        "relpath": "extracted/oepa/lima/edoc-1840393.overflow-inventory.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
         "relpath": "extracted/oepa/lima/edoc-1840394.engineering.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
@@ -6704,10 +6717,10 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "e0c5bbcd457d5c4aad4931fdb37a9829b57cd5f6c8d9d5af9637dc532cab099e",
-      "size_bytes": 457845,
+      "sha256": "3bb7553ddcbc5b4984afe5f8eca697ae8942f3149ffb30871c011290523a59ed",
+      "size_bytes": 471327,
       "lfs_materialized": true,
-      "file_count": 90,
+      "file_count": 91,
       "stale": false,
       "asof": null
     },
@@ -8095,6 +8108,11 @@
         "lfs": false
       },
       {
+        "relpath": "extracted/permits/4230061.tie-in.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
         "relpath": "extracted/permits/4230062.plan.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
@@ -8137,10 +8155,10 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "5ee9c6d9c62be09eadd200179a92277d4bc4d0d648ecd34954cfd6a99490a222",
-      "size_bytes": 139522,
+      "sha256": "b2c58cedc8a41b349abff4b6de33f6a65d757fee6b23319ff37e9a9aa02356c2",
+      "size_bytes": 145165,
       "lfs_materialized": true,
-      "file_count": 34,
+      "file_count": 35,
       "stale": false,
       "asof": null
     },

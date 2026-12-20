@@ -1,0 +1,100 @@
+# Georeference of the BOSC-1A sanitary point of connection (structure 47) drawn in the approved
+# plan set 4230061 (DSW-7312, approved 2026-08-14). Issue #2090.
+#
+# WHAT THIS ADDS. 4230061.plan.yaml / 4230062.plan.yaml record WHAT the set draws — a 12" gravity
+# tail tying into the existing 10" W Bluelick Rd main at structure 47, coordinated with the Allen
+# County Sanitary Engineering Department. They do not say WHERE that is on the ground. This file
+# does, from the set's own survey control, so the tie-in can be tested against the City of Lima's
+# overflow inventory (data/extracted/oepa/lima/edoc-1840393.overflow-inventory.yaml) as geometry
+# instead of as a street name. The arithmetic is `watermark.hydrology.tiein`.
+#
+# HOW. The title sheet 1A-C-0001 (page 0) prints a HORIZONTAL REFERENCE POINTS table (Ohio State
+# Plane North, NAD83(2011), US survey feet) and plots the same points on its 1" = 300' INDEX MAP.
+# Three of them (#204, #205, #206) sit on W Bluelick Rd, bracketing the tie-in. Their plotted
+# markers were located on a 200-DPI render of page 0 (pixel = 1.5 ft at the printed scale), and a
+# similarity transform (scale + rotation + shift) was fitted from pixel to State Plane. Structure 47
+# is not labelled on the index map, so its pixel position was TRANSFERRED from the 1" = 200' overall
+# sanitary plan 1A-C-5000 (page 3, 200-DPI render), where it is labelled: measured there as 740 ft
+# east of where the overhead-electric (OHE) corridor crosses Bluelick Rd, and on the south side of
+# the road; the same OHE crossing was then located on the index map. Independently, 1A-C-5000 puts
+# 47 at the foot of the site's south-west boundary line, and that corner on the index map falls
+# within ~45 ft of the transferred point.
+#
+# TAG VOCABULARY: [verified] printed in the drawing set · [inference] reasoned and labelled ·
+# [open] not established here. The control coordinates are [verified]; every pixel measurement and
+# everything derived from one is [inference], carried with its tolerance.
+
+doc_id: edoc-4230061-tie-in-georeference
+source_path: data/documents/permits/bistrozzi-permits/4230061.pdf
+kind: plan_georeference
+pages_read: [0, 3, 16]
+image_pages_read: [0, 3, 16]
+dpi: 200
+source_text_excerpt: >-
+  HORIZONTAL REFERENCE POINTS (OHIO NORTH ZONE)* … 204 1152 GPS IPS W/ CAP 412656.880 1521133.122 /
+  205 1152 GPS IPS W/ CAP 412676.568 1520369.625 / 206 1152 GPS IPS W/ CAP 412545.753 1517742.492 …
+  THE COORDINATES SHOWN ON THIS MAP ARE BASED ON THE OHIO STATE PLANE COORDINATE SYSTEM, NORTH ZONE
+  NAD 83 (2011) … INDEX MAP SCALE: 1" = 300'
+
+georeference:
+  crs: EPSG:6549        # NAD83(2011) / Ohio North (ftUS) — [verified] "OHIO STATE PLANE … NORTH ZONE NAD 83 (2011)"
+  datum_note: >-
+    [verified] The datum note says NAD 83 (2011); the table footnote says "NAD 83 (NSRS2007)". The
+    two realizations differ by centimetres here. [inference] Immaterial at this file's tolerance.
+  render:
+    page: 0
+    sheet: 1A-C-0001 (title sheet, INDEX MAP)
+    dpi: 200
+    printed_scale_ft_per_inch: 300
+    nominal_ft_per_pixel: 1.5
+  control_points:     # northing/easting [verified] from the page-0 table; pixel [inference] measured
+    - id: '204'
+      description: 1152 GPS IPS W/ CAP
+      northing_ft: 412656.880
+      easting_ft: 1521133.122
+      pixel_x: 6088
+      pixel_y: 5758
+    - id: '205'
+      description: 1152 GPS IPS W/ CAP
+      northing_ft: 412676.568
+      easting_ft: 1520369.625
+      pixel_x: 5580
+      pixel_y: 5746
+    - id: '206'
+      description: 1152 GPS IPS W/ CAP
+      northing_ft: 412545.753
+      easting_ft: 1517742.492
+      pixel_x: 3828
+      pixel_y: 5833
+  tie_in:
+    structure: '47'
+    pixel_x: 4693
+    pixel_y: 5810
+    tolerance_ft: 100
+    method: >-
+      [inference] Transferred from 1A-C-5000 (page 3, 1" = 200') to the index map via the OHE
+      crossing of Bluelick Rd, cross-checked against the site's south-west boundary corner. The
+      100 ft tolerance covers the transfer (two sheets, two scales) and the marker reads; the
+      control fit itself closes to a few feet (see `watermark.hydrology.tiein`).
+    drawn_facts:
+      - '[verified] 12" SS from structure 45 to structure 47 (1A-C-5000, 1A-C-5121)'
+      - '[verified] 47 sits on the EXISTING 10" SAN in BLUELICK RD, south side (1A-C-5121)'
+      - '[verified] inverts 816.08 (12" N, in) / 815.91 (10" E, out) — profile 1A-SSWR-0041, 4230062 p5'
+      - >-
+        [verified] "REMOVE THE EXISTING MANHOLE AND RECONNECT THE SANITARY MAIN. COORDINATE THE
+        MANHOLE REMOVAL AND PIPE RECONNECTION WITH THE ALLEN COUNTY SANITARY ENGINEERING
+        DEPARTMENT." (1A-C-5121)
+  sanity_checks:
+    - >-
+      [inference] Control #206 plots at the North Cole St / Bluelick Rd intersection on the index
+      map; converted to WGS84 it falls about 0.36 mi due north of the American-Bath WWTP's ECHO
+      coordinate (3226 N Cole St), i.e. on Cole St. The georeference lands where the street does.
+
+confidence: medium
+warnings:
+  - >-
+    The tie-in coordinate is a MEASURED position on a drawing, not a surveyed one. Use it at its
+    100 ft tolerance and never quote it to more precision than that.
+  - >-
+    A tie-in is not a drainage conclusion. Where the 10" Bluelick main goes after structure 47
+    is not drawn in this set and stays [open] (see 4230061.plan.yaml `open_after_this_pull`).

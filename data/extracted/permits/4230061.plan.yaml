@@ -115,6 +115,10 @@ point_of_connection:
   location: existing 10" sanitary main, W Bluelick Rd
   inverts: '816.08 (12" N, proposed in) / 815.91 (10" E, existing out)'   # [verified] profile 1A-SSWR-0041 in 4230062 p5
   outflow_direction: east along W Bluelick Rd     # [verified] the 10" E invert; [inference] downstream of the sheet
+  georeference: >-
+    [inference] 40.78764, -84.12326 (Ohio North E 1,519,040 / N 412,580 ftUS), +/-100 ft, fitted
+    from this set's own control points #204-#206 — see 4230061.tie-in.yaml and the #2090 screen
+    in data/extracted/lima/cole-st-drainage-tie-in.md.
   authority_named: Allen County Sanitary Engineering Department; American Township (road crossing)
   finding: >-
     [verified] The set draws exactly one connection to an existing public sewer, and it is to the

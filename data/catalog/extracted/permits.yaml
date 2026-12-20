@@ -88,6 +88,9 @@ storage:
 - relpath: extracted/permits/4230061.plan.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: extracted/permits/4230061.tie-in.yaml
+  media_type: application/x-yaml
+  lfs: false
 - relpath: extracted/permits/4230062.plan.yaml
   media_type: application/x-yaml
   lfs: false

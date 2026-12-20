@@ -13,6 +13,9 @@ storage:
 - relpath: extracted/lima/federal-authorization-instrument-search.md
   media_type: text/markdown
   lfs: false
+- relpath: extracted/lima/cole-st-drainage-tie-in.md
+  media_type: text/markdown
+  lfs: false
 refresh:
   cadence: static
 provenance: document
@@ -27,6 +30,9 @@ tags:
 - bistrozzi
 - jsmc
 - negative-search
+- sanitary-sewer
+- consent-decree
+- american-bath
 notes: >
   Site-scoped investigative findings for the Lima reference watershed point (Ottawa/Auglaize
   corridor, Allen County OH). Distinct from the slug-scoped civic meetings tree
@@ -43,3 +49,10 @@ notes: >
   authorization posture stays undisclosed/[open], now investigated and bounded rather than a
   standing un-run inference (cf. Urbana #1353). Backs docs/defense-nexus.md and the
   data/hypotheses/defense/lima.yaml assessment cell.
+  cole-st-drainage-tie-in.md is the #2090 test of the Cole St. drainage question with geometry:
+  the approved BOSC-1A plan set's one point of connection (structure 47, an Allen County main in
+  W Bluelick Rd), georeferenced from the set's own survey control and screened against every
+  overflow point in the City of Lima's 2022 Ohio EPA inventory by
+  watermark.hydrology.tiein. Negative at [inference] strength: 0.98 mi north of the City's
+  northernmost overflow point, 3.10 mi from CSO 037, 0.45 mi from the County's American-Bath
+  WWTP; the route past structure 47 and the Cole St. basin boundary stay [open].
