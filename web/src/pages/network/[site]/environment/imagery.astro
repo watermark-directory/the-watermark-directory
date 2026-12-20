@@ -12,6 +12,8 @@ import Base from "~/layouts/Base.astro";
 import { hasFeed } from "@watermark/core/bundle";
 import type { WaybackRelease } from "@watermark/core/feeds";
 import { loadImagery } from "@watermark/viz/geo";
+import { imageryCenter, imageryViewState } from "@watermark/viz/geoStyle";
+import { mapView } from "@watermark/core/sites";
 import { siteHref } from "@watermark/core/site";
 
 // Build-time: read the imagery feed so the page server-renders a real
@@ -30,9 +32,11 @@ const wayback = feed?.meta?.wayback;
 const releases: WaybackRelease[] = wayback?.releases ?? [];
 const aoi = feed?.features ?? [];
 const bbox = aoi[0]?.properties?.bbox;
-const center: [number, number] = bbox
-  ? [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2]
-  : [-84.1234, 40.7969];
+// The AOI's own bbox, else this site's registry point — never Lima's coordinates, which used to be
+// hard-coded here for any feed without a bbox. With neither, there is nothing of this site's to
+// draw tiles of, so the static strip is omitted rather than pointed at someone else's ground.
+const center = imageryCenter(bbox, mapView(slug));
+const view = imageryViewState(bbox, mapView(slug));
 
 // Slippy-tile (XYZ) coords for the AOI centroid — one 256px tile per dated release
 // gives a static before/during/after strip without JavaScript.
@@ -44,15 +48,17 @@ function lonLatToTile([lon, lat]: [number, number], z: number): { x: number; y: 
   const y = Math.floor(((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n);
   return { x, y };
 }
-const { x: tileX, y: tileY } = lonLatToTile(center, TILE_Z);
-const tileFor = (release: number): string =>
-  (wayback?.tile_url_template ?? "")
-    .replace("{release}", String(release))
-    .replace("{z}", String(TILE_Z))
-    .replace("{y}", String(tileY))
-    .replace("{x}", String(tileX));
+const tile = center ? lonLatToTile(center, TILE_Z) : null;
+const tileFor = (release: number): string | null =>
+  tile
+    ? (wayback?.tile_url_template ?? "")
+        .replace("{release}", String(release))
+        .replace("{z}", String(TILE_Z))
+        .replace("{y}", String(tile.y))
+        .replace("{x}", String(tile.x))
+    : null;
 
-const frames = releases.map((r) => ({ label: r.date, src: tileFor(r.release) }));
+const frames = tile ? releases.map((r) => ({ label: r.date, src: tileFor(r.release) ?? "" })) : [];
 // This site's own endpoint — the network-root one served Lima's ladder to every site.
 const src = siteHref(slug, "/feeds/geo/imagery.geojson");
 const siteName = aoi[0]?.properties?.label ?? "Data-center campus — imagery AOI";
@@ -80,7 +86,7 @@ const aoiName = siteName.replace(/ — imagery AOI$/, "");
       ) : (
         <>
           <div class="deck-surface">
-            <ImagerySlider client:only="react" src={src} />
+            <ImagerySlider client:only="react" src={src} view={view} />
             <noscript>
               <div class="deck-loading">
                 Interactive map needs JavaScript — the dated strip below carries the same aerials.
@@ -89,7 +95,13 @@ const aoiName = siteName.replace(/ — imagery AOI$/, "");
           </div>
 
           <h2>Dated aerials (no-JS)</h2>
-          <BeforeAfterSlider frames={frames} />
+          {frames.length > 0 ? (
+            <BeforeAfterSlider frames={frames} />
+          ) : (
+            <p class="stub-note">
+              No location is on file for this site's imagery yet, so there is no fixed frame to show.
+            </p>
+          )}
 
           <h2>Releases</h2>
           <table>
@@ -101,7 +113,7 @@ const aoiName = siteName.replace(/ — imagery AOI$/, "");
                 <tr>
                   <td>{r.date}</td>
                   <td><code>{r.release}</code></td>
-                  <td><a href={tileFor(r.release)} rel="noopener">tile</a></td>
+                  <td>{tileFor(r.release) ? <a href={tileFor(r.release)} rel="noopener">tile</a> : "—"}</td>
                 </tr>
               ))}
             </tbody>

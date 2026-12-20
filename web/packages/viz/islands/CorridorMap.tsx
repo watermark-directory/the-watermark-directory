@@ -23,6 +23,7 @@ import {
   layerLabel,
   layersPresent,
   rgba,
+  UNPLACED_VIEW_STATE,
   type GeoFeature,
   type GeoProps,
   type MapViewState,
@@ -38,15 +39,6 @@ const BASEMAPS: Record<string, string | null> = {
   "aerial 2014": `${WAYBACK}/5844/{z}/{y}/{x}`,
   "aerial 2024": `${WAYBACK}/16453/{z}/{y}/{x}`,
   street: null, // the MapLibre vector basemap shows through
-};
-// Only when a site has neither a registry viewport nor a single feature: the continental US, so
-// an unplaceable site opens on no other site's ground (the old default was Lima's, for everyone).
-const UNPLACED_VIEW_STATE: MapViewState = {
-  longitude: -98.6,
-  latitude: 39.8,
-  zoom: 3.5,
-  pitch: 0,
-  bearing: 0,
 };
 
 function layerFor(key: string, features: GeoFeature[]): GeoJsonLayer<GeoProps> {
