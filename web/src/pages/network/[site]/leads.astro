@@ -49,6 +49,8 @@ const needsCount = lockedSections(slug).length;
 const stats = leadStats(leads, closedCount);
 const submitHref = withSite("/submit");
 const recordHref = withSite("/site/");
+// Past this many characters of detail + note a lead is clamped behind "Show full lead".
+const LEAD_CLAMP_CHARS = 320;
 const ghIssue = (n: number): string =>
   `https://github.com/watermark-directory/the-watermark-directory/issues/${n}`;
 ---
@@ -184,9 +186,16 @@ const ghIssue = (n: number): string =>
               const s = STATUS_META[l.status];
               // Anchored by lead id so the study's gap panels can deep-link `/leads#<id>`
               // (the missing-impact-study epic) — the SAME ask, one board.
+              // A long lead shows its first lines; a no-JS checkbox (the filter's own pattern) opens
+              // the rest, and a deep link to `#<id>` opens it too. The text is clamped, never
+              // removed, so search and screen readers still get all of it.
+              const long = l.detail.length + (l.note?.length ?? 0) > LEAD_CLAMP_CHARS;
               return (
                 <article id={l.id} class:list={["lead", `lead--${k.mod}`, `lead-${l.kind}`]}>
                   <div class="lead-body">
+                    {long && (
+                      <input type="checkbox" id={`lm-${l.id}`} class="lead-more-toggle" aria-label={`Show the full text of lead ${l.id}`} />
+                    )}
                     <div class="lead-meta">
                       <span class="lead-kind">{k.label}</span>
                       <span class:list={["lead-chip", `is-${s.mod}`]}>
@@ -200,6 +209,12 @@ const ghIssue = (n: number): string =>
                     <p class="lead-detail">{l.detail}</p>
                     <div class="lead-foot">
                       {l.note && <span class="lead-note">{l.note}</span>}
+                      {long && (
+                        <label class="lead-more" for={`lm-${l.id}`} aria-hidden="true">
+                          <span class="lead-more-open">Show full lead</span>
+                          <span class="lead-more-close">Show less</span>
+                        </label>
+                      )}
                       {l.issue && (
                         <a class="lead-gh" href={ghIssue(l.issue)} rel="noopener noreferrer" title="Linked tracking issue">
                           <Icon name="repo" size={11} /> #{l.issue}

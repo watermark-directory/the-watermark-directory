@@ -27,12 +27,6 @@
   /* Swiss 03 foundational palette — bone paper, ink, one forest signal. */
   --bosc-ink: var(--ink);
   --bosc-muted: var(--ink-muted);
-  /* Site override of the design-system token. Upstream --ink-faint is #8c9389, which is
-     2.5–3.0:1 on the bone surfaces — below WCAG AA (4.5:1) for the 10–12px labels, counts
-     and provenance lines it carries here. #5f685f clears 4.5:1 on every bone surface and
-     still sits a step lighter than --ink-muted. Declared on :root so the ~45 scoped style
-     blocks that read var(--ink-faint) directly pick it up too. */
-  --ink-faint: #5f685f;
   --bosc-faint: var(--ink-faint);      /* lightest labels / provenance */
   --bosc-rule: var(--line-hair);       /* the hairline */
   --bosc-bg: var(--bone-surface);      /* bone — the dominant paper surface */
@@ -243,9 +237,9 @@ a { color: var(--bosc-link); }
   width: 15rem;
   background: var(--bosc-bg);
   color: var(--bosc-ink);
-  border: 1px solid var(--bosc-rule);
+  /* Flat, per the design system: an ink frame separates the menu from the page, not a shadow. */
+  border: 1px solid var(--bosc-ink);
   border-top: 3px solid var(--bosc-forest);
-  box-shadow: 0 16px 34px -18px rgba(22, 32, 26, 0.5) !important;
   padding: var(--sp-1) 0;
   z-index: 25;
 }
@@ -259,7 +253,7 @@ a { color: var(--bosc-link); }
 }
 .nav-dd-item:hover { background: var(--td-tint); }
 .nav-dd-item-label { font-size: var(--fs-meta); font-weight: 700; }
-.nav-dd-item-blurb { font-size: var(--fs-caption); color: var(--bosc-faint); }
+.nav-dd-item-blurb { font-size: var(--fs-meta); color: var(--bosc-faint); }
 .nav-dd-hr { border: 0; border-top: 1px solid var(--bosc-rule); margin: 0.3rem 0; }
 
 /* "The site" mega-menu (design "Chrome") — two intro tiles + the story spine. The environment and
@@ -274,9 +268,9 @@ a { color: var(--bosc-link); }
   max-width: calc(100vw - 2rem);
   background: var(--bosc-bg);
   color: var(--bosc-ink);
-  border: 1px solid var(--bosc-rule);
+  /* Flat, per the design system: an ink frame separates the menu from the page, not a shadow. */
+  border: 1px solid var(--bosc-ink);
   border-top: 3px solid var(--bosc-forest);
-  box-shadow: 0 16px 34px -18px rgba(22, 32, 26, 0.5) !important;
   z-index: 25;
 }
 .nav-mega-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-1); padding: var(--sp-2); border-bottom: 1px solid var(--bosc-rule); }
@@ -289,13 +283,13 @@ a { color: var(--bosc-link); }
 .nav-mega-spine-head { display: flex; align-items: baseline; gap: var(--sp-2); text-decoration: none; }
 .nav-mega-spine-title { font-size: var(--fs-micro); font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--bosc-forest); }
 .nav-mega-spine-count { font-size: var(--fs-nano); color: var(--bosc-faint); font-family: var(--bosc-mono); }
-.nav-mega-spine-blurb { font-size: var(--fs-micro); color: var(--bosc-muted); line-height: 1.4; margin: 0.25rem 0 0.5rem; }
+.nav-mega-spine-blurb { font-size: var(--fs-meta); color: var(--bosc-muted); line-height: 1.4; margin: 0.25rem 0 0.5rem; }
 .nav-mega-link { display: flex; gap: var(--sp-2); align-items: baseline; padding: var(--sp-1) var(--sp-2); text-decoration: none; color: var(--bosc-ink); }
 .nav-mega-link:hover { background: var(--td-tint); }
 .nav-mega-num { flex: 0 0 auto; font-size: var(--fs-nano); font-weight: 700; color: var(--bosc-faint); font-family: var(--bosc-mono); min-width: 0.8rem; }
 .nav-mega-link-main { display: flex; flex-direction: column; min-width: 0; }
 .nav-mega-link-label { font-size: var(--fs-caption); font-weight: 600; line-height: 1.25; }
-.nav-mega-link-blurb { font-size: var(--fs-micro); color: var(--bosc-faint); }
+.nav-mega-link-blurb { font-size: var(--fs-meta); color: var(--bosc-faint); }
 .nav-mega-toc { display: inline-block; margin-top: 0.45rem; padding: var(--sp-1) var(--sp-2); font-size: var(--fs-caption); font-weight: 700; color: var(--bosc-forest); text-decoration: none; }
 /* #781 — the story spine, locked on a thinner peer (story not surfaced yet): muted, lock glyph. */
 .nav-mega-spine-head.is-locked { color: var(--bosc-faint); display: flex; align-items: center; gap: 0.35rem; }
@@ -474,9 +468,9 @@ a { color: var(--bosc-link); }
   flex-direction: column;
   background: var(--bosc-bg);
   color: var(--bosc-ink);
-  border: 1px solid var(--bosc-rule);
+  /* Flat, per the design system: an ink frame separates the menu from the page, not a shadow. */
+  border: 1px solid var(--bosc-ink);
   border-top: 3px solid var(--bosc-forest);
-  box-shadow: 0 16px 34px -20px rgba(22, 32, 26, 0.5) !important;
   overflow: hidden;
   padding: 0;
 }
@@ -998,6 +992,21 @@ a { color: var(--bosc-link); }
   }
 }
 .prose { max-width: 52rem; }
+/* The measure. Running text is capped near 80 characters a line; the containers stay wide so
+   tables, charts and figures keep their room. `ch` is the width of "0", wider than the average
+   letter, so 66ch sets about 80 characters. Global classes join this list; a page-scoped block
+   sets `max-width: var(--measure)` in its own style block (a scoped rule outranks this one). */
+:root { --measure: 66ch; }
+.prose > :is(p, ul, ol, dl, blockquote),
+.content > :is(p, ul, ol),
+.section-lead,
+.callout > :is(p, ul, ol),
+.about-principles > li,
+.ask-crossref,
+.lead-detail,
+.hublede-item,
+.mth-prose,
+.nmap-cap-line { max-width: var(--measure); }
 .prose h1 { font-size: var(--fs-title); line-height: 1.2; margin-top: 0.2rem; }
 .prose h2 { margin-top: 2.5rem; padding-bottom: var(--sp-1); border-bottom: 1px solid var(--bosc-rule); }
 .prose h3 { margin-top: 1.6rem; }
@@ -1023,6 +1032,8 @@ a { color: var(--bosc-link); }
   vertical-align: top;
 }
 .prose th { background: var(--bosc-surface); }
+/* A wide table scrolls inside itself on a phone instead of pushing the page sideways. */
+@media (max-width: 720px) { .prose table { display: block; overflow-x: auto; } }
 .prose img { max-width: 100%; height: auto; }
 .prose blockquote {
   margin: 1rem 0;
@@ -1032,7 +1043,7 @@ a { color: var(--bosc-link); }
 }
 
 /* The section lead/blurb under an H1. */
-.section-lead { color: var(--bosc-muted); font-size: var(--fs-body); max-width: 52rem; }
+.section-lead { color: var(--bosc-muted); font-size: var(--fs-body); }
 .stub-note {
   margin: 1rem 0 0;
   padding: var(--sp-2) var(--sp-3);
@@ -1163,7 +1174,7 @@ a { color: var(--bosc-link); }
 .home-chapter-n { flex: 0 0 auto; width: 26px; height: 26px; background: var(--bosc-forest); color: var(--bosc-bg); font-size: var(--fs-meta); font-weight: 800; font-family: var(--bosc-mono); display: flex; align-items: center; justify-content: center; }
 .home-chapter-main { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
 .home-chapter-title { font-size: var(--fs-sm); font-weight: 700; line-height: 1.25; }
-.home-chapter-skill { font-size: var(--fs-caption); color: var(--bosc-forest); font-weight: 600; }
+.home-chapter-skill { font-size: var(--fs-meta); color: var(--bosc-forest); font-weight: 600; }
 @media (max-width: 560px) { .home-story-grid { grid-template-columns: 1fr; } }
 
 /* ===== Open leads board (design "Site Leads") ============================== */
@@ -1225,7 +1236,8 @@ a { color: var(--bosc-link); }
 .lead--signal, .lead--claim { border-left-color: var(--bosc-inference); }
 .lead--question { border-left-color: var(--bosc-forest); }
 .lead--redaction { border-left-color: var(--bosc-open); }
-.lead-body { flex: 1 1 auto; min-width: 0; padding: var(--sp-4) var(--sp-4); }
+/* relative: anchors the visually-hidden .lead-more-toggle */
+.lead-body { position: relative; flex: 1 1 auto; min-width: 0; padding: var(--sp-4) var(--sp-4); }
 .lead-meta { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
 .lead-kind { font-size: var(--fs-nano); font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--bosc-muted); background: var(--bosc-surface); border: 1px solid var(--bosc-rule); padding: var(--sp-1) var(--sp-2); font-family: var(--bosc-mono); }
 .lead-chip { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-nano); font-weight: 700; padding: var(--sp-1) var(--sp-2); }
@@ -1238,9 +1250,21 @@ a { color: var(--bosc-link); }
 .lead-tag.is-inference { color: var(--bosc-inference); }
 .lead-source { margin-left: auto; min-width: 0; font-size: var(--fs-micro); color: var(--bosc-faint); font-family: var(--bosc-mono); overflow-wrap: anywhere; }
 .lead-title { font-size: var(--fs-body); font-weight: 700; line-height: 1.3; margin: 0.55rem 0 0.25rem; }
-.lead-detail { font-size: var(--fs-meta); color: var(--bosc-muted); line-height: 1.5; margin: 0; max-width: 38rem; }
+.lead-detail { font-size: var(--fs-meta); color: var(--bosc-muted); line-height: 1.5; margin: 0; }
 .lead-foot { display: flex; align-items: center; gap: var(--sp-3); margin-top: 0.7rem; flex-wrap: wrap; }
-.lead-note { font-size: var(--fs-micro); font-style: italic; color: var(--bosc-inference); }
+.lead-note { font-size: var(--fs-meta); font-style: italic; color: var(--bosc-inference); }
+/* Long leads: first lines only until opened. The checkbox sits first in .lead-body so `~` reaches
+   the detail and the foot; `.lead:target` opens a lead that was deep-linked. */
+.lead-more-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.lead-more-toggle:not(:checked) ~ .lead-detail,
+.lead-more-toggle:not(:checked) ~ .lead-foot .lead-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.lead-more-toggle:not(:checked) ~ .lead-foot .lead-note { -webkit-line-clamp: 2; line-clamp: 2; }
+.lead:target .lead-detail, .lead:target .lead-note { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+.lead-more { font-size: var(--fs-meta); font-weight: 600; color: var(--bosc-forest); text-decoration: underline; cursor: pointer; padding: var(--sp-1) 0; }
+.lead-more-toggle:focus-visible ~ .lead-foot .lead-more { outline: 2px solid var(--bosc-forest); outline-offset: 2px; }
+.lead-more-toggle:checked ~ .lead-foot .lead-more-open,
+.lead-more-toggle:not(:checked) ~ .lead-foot .lead-more-close,
+.lead:target .lead-more { display: none; }
 .lead-gh { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-micro); font-weight: 600; color: var(--bosc-muted); background: var(--bosc-surface); border: 1px solid var(--bosc-rule); padding: var(--sp-1) var(--sp-2); text-decoration: none; font-family: var(--bosc-mono); transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 .lead-gh:hover { border-color: var(--bosc-forest); color: var(--bosc-forest); }
 .lead-action { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: var(--sp-2); padding: var(--sp-4) var(--sp-4) var(--sp-4) 0; }
@@ -1271,7 +1295,7 @@ a { color: var(--bosc-link); }
 .leads-lc-num { flex: 0 0 auto; width: 22px; height: 22px; background: var(--td-verified-bg); border: 2px solid var(--td-tint-line); display: flex; align-items: center; justify-content: center; font-size: var(--fs-nano); font-weight: 800; color: var(--bosc-forest); font-family: var(--bosc-mono); }
 .leads-lc-main { display: flex; flex-direction: column; gap: var(--sp-1); }
 .leads-lc-title { font-size: var(--fs-meta); font-weight: 700; color: var(--bosc-ink); }
-.leads-lc-desc { font-size: var(--fs-caption); color: var(--bosc-faint); line-height: 1.45; }
+.leads-lc-desc { font-size: var(--fs-meta); color: var(--bosc-faint); line-height: 1.45; }
 .leads-closed { background: var(--td-tint); border: 1px solid var(--td-tint-line); padding: var(--sp-4) var(--sp-5); }
 .leads-closed-head { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: 0.8rem; }
 .leads-closed-tag { margin-left: auto; display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-micro); font-weight: 700; color: var(--bosc-forest); }
@@ -1320,7 +1344,7 @@ a { color: var(--bosc-link); }
   gap: 0.35em;
   padding: 0.1em 0.6em;
   border-radius: 999px;
-  font-size: 0.72em;
+  font-size: max(0.72em, var(--fs-nano));
   font-weight: 700;
   letter-spacing: 0.01em;
   vertical-align: middle;
@@ -1667,7 +1691,7 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
 .footer-wordmark { color: var(--bosc-ink); letter-spacing: -0.2px; }
 .footer-manifesto {
   font-family: var(--bosc-mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   color: var(--bosc-faint);
   letter-spacing: 0.1px;
   line-height: 1.7;
@@ -2795,7 +2819,7 @@ a.walk-dot:hover { opacity: 0.82; }
 .hublede-item-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: var(--fs-meta); font-weight: 600; line-height: 1.4; }
 a.hublede-item-t { color: var(--bosc-ink); text-decoration: none; }
 a.hublede-item-t:hover { color: var(--bosc-forest); text-decoration: underline; }
-.hublede-item-m { display: block; font-size: var(--fs-caption); color: var(--bosc-muted); line-height: 1.45; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hublede-item-m { display: block; font-size: var(--fs-meta); color: var(--bosc-muted); line-height: 1.45; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Tallies — the sectors, roles, or agencies behind the count. */
 .hublede-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: 0.9rem; }
@@ -3315,7 +3339,7 @@ a.hublede-chip:hover { border-color: var(--bosc-forest); color: var(--bosc-fores
 .chart-val { font-family: var(--bosc-mono); font-size: var(--fs-nano); fill: var(--bosc-faint); }
 .chart-val.is-peak { fill: var(--bosc-ink); font-weight: 700; font-size: var(--fs-micro); }
 .chart-foot { display: flex; align-items: center; gap: var(--sp-2); margin-top: 0.5rem; font-size: var(--fs-caption); color: var(--bosc-muted); flex-wrap: wrap; }
-.chart-caption { font-size: var(--fs-caption); color: var(--bosc-muted); line-height: 1.45; }
+.chart-caption { font-size: var(--fs-meta); color: var(--bosc-muted); line-height: 1.45; }
 .chart-legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin-top: 0.45rem; font-size: var(--fs-caption); color: var(--bosc-muted); }
 .chart-legend--wide { gap: var(--sp-2) var(--sp-6); margin-top: 0.85rem; font-size: var(--fs-meta); color: var(--bosc-ink); }
 .chart-legend-item { display: inline-flex; align-items: center; gap: var(--sp-2); }
