@@ -34,8 +34,11 @@ leads:
     instrument. The developer's Q&A (captured 2026-12-19) calls 200 MW "the most the site could
     theoretically reach" and says any phase beyond 50 MW would need its own application and new AEP
     and PJM studies. In the first webinar Duos's CEO added, "You're not going to see me come back and
-    ask for 100 acre[s] … that's not my model." Neither statement is a binding limit.
-  source: Wapakoneta Daily News 2026-10-08; City Facebook statement; JobsOhio WCOIC listing; Project Apollo Community Q&A, Electricity q.5; Project Apollo Webinar 1 · data/extracted/wapakoneta/data-centers.md §1.2–1.3, §Update 2026-12-19 (webinars)
+    ask for 100 acre[s] … that's not my model." Neither statement is a binding limit. Duos's
+    November investor deck, filed with the SEC, gives a "1 – 20 MW TARGET SITE SIZE" and "100+ MW
+    IDENTIFIED OPPORTUNITIES … No commitments assumed"; on its earnings call Recker called an Ohio
+    site "one of our larger sites." At 50 MW, Project Apollo is already above that target size.
+  source: Wapakoneta Daily News 2026-10-08; City Facebook statement; JobsOhio WCOIC listing; Project Apollo Community Q&A, Electricity q.5; Project Apollo Webinar 1; Duos 8-K exhibits 0001079973-26-001549 (ex99x2) and 0001400253-26-000032 (ex99x1) · data/extracted/wapakoneta/data-centers.md §1.2–1.3, §Update 2026-12-19 (webinars), §Update 2026-12-20
   issue: 2184
 - id: BLOWDOWN-DESTINATION
   kind: question

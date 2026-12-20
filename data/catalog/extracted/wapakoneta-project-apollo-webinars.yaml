@@ -10,8 +10,10 @@ producer:
     documents/wapakoneta/reference/project-apollo-webinar-{1,2,3}.<id>.en-orig.vtt (hashes in that
     shelf's filename-map.yaml). De-duplicated from the rolling caption track and grouped into
     timestamped paragraphs of about 30 seconds; nothing corrected or added. Machine captions: check
-    a figure or a quotation against the recording before citing it. The developer's account,
-    [reference] throughout.
+    a figure or a quotation against the recording before citing it. One stretch of Webinar 3
+    (00:19:30–00:26:00), garbled in the captions, is also read from the audio by a local Whisper
+    model (faster-whisper, medium.en, 2026-12-20), whose file records the audio hash; the audio
+    is not shelved. The developer's account, [reference] throughout.
 license: >-
   The developer's own public recordings, posted on YouTube and linked from its site. The derived
   transcripts are published for reading and citation under the wapakoneta collection's public-site
@@ -27,6 +29,9 @@ storage:
   media_type: text/markdown
   lfs: false
 - relpath: extracted/wapakoneta/webinars/project-apollo-webinar-3.transcript.md
+  media_type: text/markdown
+  lfs: false
+- relpath: extracted/wapakoneta/webinars/project-apollo-webinar-3.audio-0019-0026.whisper.md
   media_type: text/markdown
   lfs: false
 refresh:
