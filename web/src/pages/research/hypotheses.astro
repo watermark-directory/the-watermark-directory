@@ -43,7 +43,7 @@ const hyps = HYPOTHESIS_ORDER.map((key) => ({
 const statusSwatch = (kind: "live" | "new") =>
   kind === "live"
     ? { color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" }
-    : { color: "#8c9389", bg: "#e8e4d8", dot: "#8c9389" };
+    : { color: "#5f685f", bg: "#e8e4d8", dot: "#8c9389" };
 ---
 
 <Base
@@ -394,12 +394,12 @@ const statusSwatch = (kind: "live" | "new") =>
     padding-top: 0.6rem;
     border-top: 1px solid #ece8dc;
     font-size: 0.72rem;
-    color: #8c9389;
+    color: var(--ink-faint);
     font-family: var(--bosc-mono);
   }
   .dir-hyp-note {
     font-size: 0.79rem;
-    color: #8c9389;
+    color: var(--ink-faint);
     line-height: 1.5;
     margin: 0.7rem 0 0;
   }
@@ -509,7 +509,7 @@ const statusSwatch = (kind: "live" | "new") =>
     font-size: 0.64rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #8c9389;
+    color: var(--ink-faint);
     font-weight: 700;
     margin-bottom: 0.7rem;
   }
@@ -541,7 +541,7 @@ const statusSwatch = (kind: "live" | "new") =>
   }
   .dir-achip-n {
     font-size: 0.66rem;
-    color: #8c9389;
+    color: var(--ink-faint);
     font-family: var(--bosc-mono);
   }
 
@@ -571,7 +571,7 @@ const statusSwatch = (kind: "live" | "new") =>
   }
   .dir-score-note {
     font-size: 0.78rem;
-    color: #8c9389;
+    color: var(--ink-faint);
     max-width: 24rem;
     text-align: right;
   }
@@ -592,7 +592,7 @@ const statusSwatch = (kind: "live" | "new") =>
     font-size: 0.62rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #8c9389;
+    color: var(--ink-faint);
     font-weight: 700;
   }
   .dir-th.is-right {
@@ -613,7 +613,7 @@ const statusSwatch = (kind: "live" | "new") =>
   }
   .dir-divide-n {
     font-size: 0.72rem;
-    color: #8c9389;
+    color: var(--ink-faint);
   }
   .dir-grouphead {
     display: flex;
@@ -643,7 +643,7 @@ const statusSwatch = (kind: "live" | "new") =>
   .dir-group-count {
     margin-left: auto;
     font-size: 0.68rem;
-    color: #8c9389;
+    color: var(--ink-faint);
     font-family: var(--bosc-mono);
   }
   /* Each row is a link to the site it names (#1862) — the row IS the click target, so the
@@ -697,7 +697,7 @@ const statusSwatch = (kind: "live" | "new") =>
     color: #566159;
   }
   .dir-cell-text.is-muted {
-    color: #8c9389;
+    color: var(--ink-faint);
   }
   .dir-cell-num {
     text-align: right;
@@ -756,7 +756,7 @@ const statusSwatch = (kind: "live" | "new") =>
     padding: 0.7rem 1.1rem;
     background: var(--bosc-surface);
     font-size: 0.75rem;
-    color: #8c9389;
+    color: var(--ink-faint);
     line-height: 1.45;
   }
 
