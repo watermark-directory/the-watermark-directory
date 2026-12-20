@@ -154,6 +154,11 @@ def test_closed_cycle_blowdown_exemption_is_undetermined_at_lima_on_a_ceiling() 
     assert "capacity ceiling" in s.blowdown_exempt_note
     assert "undetermined" in s.blowdown_exempt_note
     assert "(O)(5)" in s.blowdown_exempt_note
+    # The evaporative scenario runs the same ceiling as an ASSUMED blowdown, not a document.
+    evap = _scenario(s, thermal.SCENARIO_EVAPORATIVE)
+    assert evap.discharge_flow is not None
+    assert evap.discharge_flow.source == "assumption"
+    assert "not on record" in (evap.discharge_flow.citation or "")
 
 
 def test_ris_biological_context_is_present_and_sorted_most_sensitive_first() -> None:
