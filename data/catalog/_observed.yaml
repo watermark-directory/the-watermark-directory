@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-19T22:02:34.354729+00:00'
+reconciled_at: '2026-12-20T10:44:18.455886+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -369,8 +369,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 4c41e5dad7464351300b4059a953876d0ccd84804db8ee205629ddcef409b0e5
-    size_bytes: 784051
+    sha256: fdd780deb4fe338eb1add944d778bc4bfe7301b11c750465f7f2902469cce38c
+    size_bytes: 799932
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -628,8 +628,8 @@ entries:
         stale: false
       wapakoneta:
         exists: true
-        sha256: 7fb0cfc94b54cab1505c826b9c03fdb664051c5e9d2dff51a7e54bce70262aae
-        size_bytes: 84821
+        sha256: ad503eedfc85831615964896c1dabfb90c171bb1a480a907cee7007ed3389db8
+        size_bytes: 100702
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -936,8 +936,8 @@ entries:
     site_scope: site:van-wert
   data-centers-wapakoneta:
     exists: true
-    sha256: 7fb0cfc94b54cab1505c826b9c03fdb664051c5e9d2dff51a7e54bce70262aae
-    size_bytes: 84821
+    sha256: ad503eedfc85831615964896c1dabfb90c171bb1a480a907cee7007ed3389db8
+    size_bytes: 100702
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -4719,6 +4719,16 @@ entries:
     size_bytes: 37440
     lfs_materialized: true
     file_count: 4
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wapakoneta
+  wapakoneta-project-apollo-webinars:
+    exists: true
+    sha256: 2d167d9189e8c456904ca7ee146d78c4ed0df4909884277b833807c09c0c75e5
+    size_bytes: 132279
+    lfs_materialized: true
+    file_count: 3
     missing: []
     asof: null
     stale: false

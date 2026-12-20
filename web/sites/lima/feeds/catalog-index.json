@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "afa406b3803ee38767991db43148064c1184a78dc58b82968073a12f27a555e4",
+  "catalog_version": "25aeeb014989299dd67d0d6ad7632c4c2f569f3431b5e81afb37f9341c1e5c6c",
   "contract_version": "2.11.0",
   "atoms": [
     {
@@ -2625,6 +2625,14 @@
       "site": "lima",
       "local_id": "wapakoneta-governance",
       "title": "Wapakoneta — Data-Center Zoning (Ord. 2024-46 / 2024-48) — codified text, 2024 Council record, and the R.C. 149.43 request draft",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:wapakoneta-project-apollo-webinars",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "wapakoneta-project-apollo-webinars",
+      "title": "Project Apollo webinars 1–3 (2026-11-24, 12-01, 12-04) — transcripts from YouTube's automatic captions",
       "feed": "catalog"
     },
     {

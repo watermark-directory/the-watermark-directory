@@ -14,7 +14,10 @@ leads:
     "CTS" by acronym: QTS, the Van Wert operator, is a different company. The Project Apollo site
     (captured 2026-12-19) gives projectapollo@colotech.co as its contact, which ties the Wapakoneta
     project to the colotech.co footprint by its own address. That is still a name, not the SOS record.
-  source: City of Wapakoneta Facebook statement (undated); Wapakoneta Daily News 2026-10-08; colotech.co capture 2026-10-18 · data/extracted/wapakoneta/data-centers.md
+    In the developer's webinars (captured 2026-12-19) the co-founders are introduced as Greg Pattin
+    (spelling from machine captions) and Ruslan Zinurov, and Duos Technologies Group as "the
+    project's capital partner and operator."
+  source: City of Wapakoneta Facebook statement (undated); Wapakoneta Daily News 2026-10-08; colotech.co capture 2026-10-18; Project Apollo webinars 1–3 (YouTube captions, captured 2026-12-19) · data/extracted/wapakoneta/data-centers.md
   issue: 2184
 - id: CTS-200MW-CEILING
   kind: signal
@@ -30,8 +33,9 @@ leads:
     electric capacity. The feasibility study itself, via a records request to the City, is the
     instrument. The developer's Q&A (captured 2026-12-19) calls 200 MW "the most the site could
     theoretically reach" and says any phase beyond 50 MW would need its own application and new AEP
-    and PJM studies.
-  source: Wapakoneta Daily News 2026-10-08; City Facebook statement; JobsOhio WCOIC listing; Project Apollo Community Q&A, Electricity q.5 · data/extracted/wapakoneta/data-centers.md §1.2–1.3
+    and PJM studies. In the first webinar Duos's CEO added, "You're not going to see me come back and
+    ask for 100 acre[s] … that's not my model." Neither statement is a binding limit.
+  source: Wapakoneta Daily News 2026-10-08; City Facebook statement; JobsOhio WCOIC listing; Project Apollo Community Q&A, Electricity q.5; Project Apollo Webinar 1 · data/extracted/wapakoneta/data-centers.md §1.2–1.3, §Update 2026-12-19 (webinars)
   issue: 2184
 - id: BLOWDOWN-DESTINATION
   kind: question
@@ -46,8 +50,10 @@ leads:
     into tanker trucks by a licensed industrial waste contractor, documented on a manifest, and taken
     to a licensed facility for recycling or disposal." That is the developer's account. It narrows
     the question from a recurring water stream to an occasional glycol change-out, but the receiving
-    facility, and what its permit lets it take, are still unnamed.
-  source: City of Wapakoneta Facebook statement (undated); Project Apollo Community Q&A, Water q.3 and Environmental q.2 (projectapollo.co, captured 2026-12-19) · data/extracted/wapakoneta/data-centers.md §1.4, §Update 2026-12-19
+    facility, and what its permit lets it take, are still unnamed. In the second webinar Duos says the
+    fluid "stays in for … 10 years" and, when drained, "goes out under a waste manifest to an
+    approved … disposal facility", still unnamed.
+  source: City of Wapakoneta Facebook statement (undated); Project Apollo Community Q&A, Water q.3 and Environmental q.2 (projectapollo.co, captured 2026-12-19); Project Apollo Webinar 2 · data/extracted/wapakoneta/data-centers.md §1.4, §Update 2026-12-19
   issue: 2184
 - id: CTS-COUNSEL-ON-WAEDC
   kind: signal
@@ -62,8 +68,11 @@ leads:
     its directors. Two other local letter-signers (Telephone Service Company's COO and the
     Superintendent) are WAEDC directors on the same list. When Burton's engagement by CTS began, and
     whether WAEDC's board took up its letter with him present or recused, are open. This is a fact
-    about seats, not a finding that anyone acted improperly.
-  source: WAEDC Form 990-EZ e-file FY2023–FY2025 (data/documents/wapakoneta/irs/); Wapakoneta City Council minutes, December 2026 meeting; WAEDC letter to Council (projectapollo.co, captured 2026-12-19) · data/extracted/wapakoneta/data-centers.md §1.7, §Update 2026-12-19
+    about seats, not a finding that anyone acted improperly. In the third webinar CTS's co-founder
+    said, "We recently joined the local economic development council as an investor." So by the
+    developer's own account CTS also funds WAEDC. When it joined, at what level, and whether before
+    WAEDC's September letter, are open.
+  source: WAEDC Form 990-EZ e-file FY2023–FY2025 (data/documents/wapakoneta/irs/); Wapakoneta City Council minutes, December 2026 meeting; WAEDC letter to Council (projectapollo.co, captured 2026-12-19); Project Apollo Webinar 3 · data/extracted/wapakoneta/data-centers.md §1.7, §Update 2026-12-19, §Update 2026-12-19 (webinars)
   issue: 2184
 - id: ORD-2024-48-TEXT
   kind: question
