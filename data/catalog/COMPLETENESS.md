@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-20T22:48:21.761726+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-20T22:57:59.451600+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **270** catalogued datasets — **230** reviewed.
-- **261** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **272** catalogued datasets — **232** reviewed.
+- **263** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -35,7 +35,7 @@ Snapshot reconciled: **2026-12-20T22:48:21.761726+00:00**. Regenerate with `wate
 | extracted | fort-wayne | 2 | 2 | 0 | 0 |
 | extracted | fremont | 1 | 1 | 0 | 0 |
 | extracted | greenville | 1 | 1 | 0 | 0 |
-| extracted | grid | 7 | 7 | 0 | 0 |
+| extracted | grid | 8 | 8 | 0 | 0 |
 | extracted | hamilton-middletown | 1 | 1 | 0 | 0 |
 | extracted | history | 1 | 1 | 0 | 0 |
 | extracted | idem | 1 | 1 | 0 | 0 |
@@ -63,6 +63,7 @@ Snapshot reconciled: **2026-12-20T22:48:21.761726+00:00**. Regenerate with `wate
 | extracted | shawnee-township | 1 | 1 | 0 | 0 |
 | extracted | sidney | 5 | 5 | 0 | 0 |
 | extracted | sos | 1 | 1 | 0 | 0 |
+| extracted | springfield | 1 | 1 | 0 | 0 |
 | extracted | tiffin | 2 | 2 | 0 | 0 |
 | extracted | toledo | 3 | 3 | 0 | 0 |
 | extracted | troy-piqua | 2 | 2 | 0 | 0 |
@@ -146,7 +147,7 @@ Snapshot reconciled: **2026-12-20T22:48:21.761726+00:00**. Regenerate with `wate
 | sandusky | 67 | 58 | 9 |
 | shalersville | 63 | 50 | 13 |
 | sidney | 71 | 64 | 7 |
-| springfield | 63 | 54 | 9 |
+| springfield | 65 | 56 | 9 |
 | tiffin | 64 | 51 | 13 |
 | toledo | 68 | 55 | 13 |
 | troy-piqua | 66 | 56 | 10 |
