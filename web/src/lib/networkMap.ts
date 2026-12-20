@@ -40,9 +40,13 @@ export function networkMapRows(): MappableSite[] {
   }));
 }
 
-/** The built model for the whole network, at a given viewBox width. */
-export function networkMapModel(width?: number): NetworkMapModel {
-  return buildNetworkMap(networkMapRows(), width === undefined ? {} : { width });
+/**
+ * The built model for the whole network, at a given viewBox width. `clusterRadius` folds nearby
+ * non-open sites into numbered squares — the homepage's compact instance asks for it, `/network`
+ * does not.
+ */
+export function networkMapModel(width?: number, opts: { clusterRadius?: number } = {}): NetworkMapModel {
+  return buildNetworkMap(networkMapRows(), { ...(width === undefined ? {} : { width }), ...opts });
 }
 
 /** One selectable value on a filter axis. */

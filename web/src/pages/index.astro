@@ -173,7 +173,9 @@ const doors = [
 // A narrower viewBox than `/network`'s, on purpose. The SVG scales to its container, so legibility
 // depends on the ratio of glyph to frame — building the hero's instance at 420 rather than 640 is
 // what makes its type readable once it is scaled into a ~30rem column.
-const mapModel = networkMapModel(420);
+// `clusterRadius` matches the 26-unit click target: any two non-open sites close enough to share
+// a target fold into one numbered square, which the enhancer zooms into.
+const mapModel = networkMapModel(420, { clusterRadius: 26 });
 
 const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   idx: String(i + 1).padStart(2, "0"),
