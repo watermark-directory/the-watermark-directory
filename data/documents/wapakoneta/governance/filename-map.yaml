@@ -621,3 +621,67 @@ documents:
     years"; Dipan Patel "of Duos Tech" says Duos "would be responsible for operating the facility";
     Bloomfield dates CTS / Duos's first contact to March 2026. p.4: the Law Director reports Duncan &
     Allen retained to review "any development agreement for the data center proposal".
+- filename: 10-19-2026-Agenda.pdf
+  title: City Council agenda, 2026-10-19
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/7d4c52c3-d6d3-457a-9ecc-54df891cac15/10-19-2026-Agenda.pdf
+  sha256: 4ea9c321fafae7d92e2f6883b2af062e2aff20fb7c7f836ca3aada94b0f8e43a
+  bytes: 118950
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-20T12:57:29Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    "DATE: OCTOBER 19, 2026 7:30 PM at City Hall". Guest petitions include a resident on "data
+    center". No data-center ordinance is on it.
+- filename: 10-19-2026-Minutes.pdf
+  title: City Council minutes, 2026-10-19
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/a75db604-6f03-4901-a31e-6e3726a1eb9d/10-19-2026-Minutes.pdf
+  sha256: c62403ae63ecd489aaa00053455bb94b057bb44a25f17067bfa554e8eb7341fe
+  bytes: 2179673
+  pages: 6
+  content_type: application/pdf
+  fetched_at: '2026-12-20T12:57:29Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    Image-only ("Microsoft: Print To PDF"); read by OCR at 300 DPI. pp.3-4: three residents oppose the
+    project and one asks for a moratorium; SSD Price says "the six-week timeline noted at last council
+    meeting was in reference to the company's informational campaign to the public, not to a
+    decision-making timeline". p.5: Price says "there have been no negotiations or approvals, only
+    information gathering". p.6: Sheipline says councilors "will not move forward with a project if
+    the citizens of Wapakoneta are in opposition".
+- filename: 11-02-2026-Agenda.pdf
+  title: City Council agenda, 2026-11-02
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/8b5b451c-7066-4f7b-b65a-8cea61fed378/11-02-2026-Agenda.pdf
+  sha256: c9585ea6ba4f238f04ea19f90d1c59a45e4887a245a78d5dbe78b6a2433467cc
+  bytes: 105311
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-20T12:57:29Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    "DATE: NOVEMBER 2, 2026 7:30 PM at City Hall". No guest petitions are listed and no data-center
+    item is on it.
+- filename: 11-2-2026-Minutes.pdf
+  title: City Council minutes, 2026-11-02
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/5e158ff9-69a8-4348-9d23-baa3fc899a6c/11-2-2026-Minutes.pdf
+  sha256: 8b07d4d776af7a095a4be12b74682784cfce887b2ba3e875746f69ea99859728
+  bytes: 499654
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-20T12:57:29Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    Image-only; read by OCR at 300 DPI. The City's file name drops the zero the agenda's keeps
+    (11-2 against 11-02); both are kept as received. p.1: a resident plays an audio file of a data
+    center as a guest petition and asks for a decision timeline; President Doll answers that "a
+    formal ordinance would need to be presented to Council for consideration and it would be read
+    three times prior to a vote". p.2: she "tried again to share an audio file" under Miscellaneous
+    Business. The minutes record her heard twice, and answered by Doll, Dunlap and SSD Price.
