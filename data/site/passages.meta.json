@@ -412,6 +412,8 @@
     "oepa/sidney/4417947.pdf",
     "oepa/sidney/4417950.pdf",
     "oepa/springfield/1PE00007.pdf",
+    "oepa/springfield/air/edoc-3670657.pdf",
+    "oepa/springfield/air/edoc-3715072.pdf",
     "oepa/toledo/2PF00000.pdf",
     "oepa/troy-piqua/1PD00008.fs.pdf",
     "oepa/troy-piqua/1PD00008.pdf",
@@ -632,6 +634,6 @@
     "west-union/acrwd/minutes/Minutes-July 26.pdf",
     "west-union/county/development-agreement.pdf"
   ],
-  "documents_with_passages": 501,
-  "passage_count": 9502
+  "documents_with_passages": 503,
+  "passage_count": 9559
 }

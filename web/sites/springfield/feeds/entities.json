@@ -1,5 +1,30 @@
 [
   {
+    "key": "CMH01 HOLDINGS",
+    "display": "CMH01 Holdings LP",
+    "kind": "corporate",
+    "classification": "corporate_domestic",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "CMH01 Holdings LP"
+    ],
+    "signals": [],
+    "roles": {
+      "epa_applicant": 1
+    },
+    "parcels": [],
+    "addresses": [
+      "601 Benjamin Dr, Springfield, OH 45502"
+    ],
+    "sources": [
+      "oepa/springfield/P0137676.ptio.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "GENERAL DYNAMICS",
     "display": "GENERAL DYNAMICS CORPORATION",
     "kind": "corporate",
@@ -84,6 +109,29 @@
     "addresses": [],
     "sources": [
       "oepa/springfield/1PE00007.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "ROB RUDOLPH",
+    "display": "Rob Rudolph",
+    "kind": "individual",
+    "classification": "individual",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Rob Rudolph"
+    ],
+    "signals": [],
+    "roles": {
+      "permit_contact": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/springfield/P0137676.ptio.yaml"
     ],
     "lei": null,
     "uei": null,

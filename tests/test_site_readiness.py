@@ -67,14 +67,18 @@ def test_facility_states() -> None:
     assert (
         domain_states(urbana, _counts(**{"economics-demand-pressure": 1}))["facility"] == "seeded"
     )
-    # Announced-ceiling [reference] → seeded (Springfield's 5C FAQ / AMD supercluster announcement).
+    # Announced-ceiling [reference] → seeded (Van Wert's announced "up to" ceiling). Springfield
+    # held this example until its final air FEPTIO P0137676 surfaced (#1414) — now permit → live.
+    van_wert = SITES["van-wert"]
+    assert van_wert.facility is not None
+    assert van_wert.facility.it_load_grounding is ItLoadGrounding.REFERENCE
+    assert (
+        domain_states(van_wert, _counts(**{"economics-demand-pressure": 1}))["facility"] == "seeded"
+    )
     springfield = SITES["springfield"]
     assert springfield.facility is not None
-    assert springfield.facility.it_load_grounding is ItLoadGrounding.REFERENCE
-    assert (
-        domain_states(springfield, _counts(**{"economics-demand-pressure": 1}))["facility"]
-        == "seeded"
-    )
+    assert springfield.facility.it_load_grounding is ItLoadGrounding.PERMIT
+    assert domain_states(springfield, _counts())["facility"] == "live"
     # No facility disclosed → absent (grid backdrop only, no fabricated campus load share).
     xenia = SITES["xenia"]
     assert xenia.facility is None

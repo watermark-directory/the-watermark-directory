@@ -39,6 +39,8 @@ enters this register.
   avoid the municipal tap. `[verified]`
 - **Air:** 3 existing + 16 planned diesel backup generators; "all generators operate under Ohio
   EPA permits." `[verified]`
+  *Note 2026-12-20:* the permit is pinned, and it authorizes **48** new units, not 16 — see
+  "Update 2026-12-20".
 - **Investment/jobs:** up to **$1.3B** total (Constant Company capital $901,311,378 per JobsOhio);
   ~120 FT jobs, >$14M payroll; footprint 67,000 → 214,000 ft². Utility: **Ohio Edison** (FirstEnergy). `[verified]`
 - **Instruments:** City **Enterprise Zone** abatement (15-yr/100%, 2028–2042, ~$95M to 5C); State
@@ -150,7 +152,7 @@ request (#1688 / #1415). See `data/reference/oepa/cooling-reconciliation.yaml`. 
 
 ## Pinnable instruments to ingest (priority — the "pin" half of #454)
 
-1. **Ohio EPA Air PTI** — 5C, 601 Benjamin Drive generators (Ohio EPA eDocument System / Air Services,
+1. **Ohio EPA Air PTI** — *pinned 2026-12-20: final FEPTIO P0137676, see below.* 5C, 601 Benjamin Drive generators (Ohio EPA eDocument System / Air Services,
    Clark County). **Highest value** — carries the generator count/rating (the power / heat-rejection
    figure that drives the cooling-draw scenario). Expect a parallel Crusoe PTI.
 2. **Ohio SOS business filings** — 5C Data Centers USA Inc; 5C Group Inc; The Constant Company LLC;
@@ -230,3 +232,41 @@ MO** and are excluded.
 - ZA-2026-01 initiation (minutes): <https://www.clarkcountyohio.gov/AgendaCenter/ViewFile/Minutes/_04292026-1232>
 - ZA-2026-01 adoption: <https://www.springfieldnewssun.com/local/clark-county-approves-new-zoning-rules-for-data-centers/article_941ca03e-6407-53b8-85b4-e86901b4c0b4.html>
 - Vultr 50 MW: <https://www.datacenterdynamics.com/en/news/vultr-plans-50mw-amd-mi355x-cluster-in-springfield-ohio/>
+
+## Update 2026-12-20 — the air instrument
+
+### Final FEPTIO P0137676 — CMH01 Holdings LP `[verified]`
+
+The air permit #1414 asked for has existed since **2025-07-09**. Ohio EPA issued a final federally
+enforceable Permit-to-Install and Operate, **P0137676** (facility **0812105048**, application
+A0078823), to **CMH01 Holdings LP**, 601 Benjamin Dr. RAPCA processed it, but the documents are on
+Ohio EPA's statewide eDocument portal, not only in a RAPCA file. Ohio EPA's public-notice index
+found the application (2025-02-07), the draft (2025-06-03) and the final. Read in
+`data/extracted/oepa/springfield/P0137676.ptio.yaml`; the bytes and their provenance are in
+`data/documents/oepa/springfield/air/filename-map.yaml`.
+
+- **Fleet:** 48 new emergency diesel generators, B004–B051, each listed as a "2,000 kW Baudouin
+  generator". Three existing 2 MW Kohler units, B001–B003, stay under Permit-by-Rule. The FAQ's
+  "3 existing + 16 planned" is not what was permitted.
+- **Limits:** synthetic minor to avoid Title V and NOx RACT. NOx is capped at 99.1 tpy, with
+  4,320 operating hours and 854,064 gal of ULSD per rolling 12 months for B004–B051.
+- **The permit disagrees with itself on the rating.** Its Response to Comments says "2.64 MW
+  Baudouin engines". The equipment table says 2,000 kW. The 2,000 kW figure is carried, and the
+  conflict is `[open]`.
+- **What it supports `[inference]`:** the 48 permitted units at 2.0 MW are 96 MW of backup
+  (102 MW with the three Permit-by-Rule Kohler units, which the fleet figures leave out). At the
+  network's N+1 ratios 96 MW backs about 77–92 MW of IT. That covers the 50 MW Vultr first tranche
+  `[reference]`. It is short of the FAQ's 150 MW maximum, and far short of the ~900 MW figure,
+  which no instrument supports. The redundancy configuration is not on the record.
+- **Watch `[open]`:** a PTIO lapses 18 months after issue, on **2027-01-09**, unless construction
+  of the permitted units has begun or been contracted. Reported construction of the campus is not
+  the same fact.
+- **The permit holder is CMH01 Holdings LP.** "5C Data Centers" appears only in Ohio EPA's notice
+  of the application. The corporate tie between the two is `[open]` (#1954).
+
+### Crusoe — dated negative `[verified]`
+
+On 2026-12-20 the Ohio EPA public-notice index was searched for Clark County across all programs
+(1,015 notices). No notice names Crusoe, Vultr or The Constant Company, and no data center appears
+other than CMH01 Holdings LP. This is a negative for the index, not proof that no Crusoe filing
+exists under another entity name.
