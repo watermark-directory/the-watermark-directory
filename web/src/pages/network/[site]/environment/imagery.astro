@@ -12,7 +12,7 @@ import Base from "~/layouts/Base.astro";
 import { hasFeed } from "@watermark/core/bundle";
 import type { WaybackRelease } from "@watermark/core/feeds";
 import { loadImagery } from "@watermark/viz/geo";
-import { withBase } from "@watermark/core/site";
+import { siteHref } from "@watermark/core/site";
 
 // Build-time: read the imagery feed so the page server-renders a real
 // before/during/after view (dated Wayback tiles over the AOI centroid) plus the
@@ -53,7 +53,8 @@ const tileFor = (release: number): string =>
     .replace("{x}", String(tileX));
 
 const frames = releases.map((r) => ({ label: r.date, src: tileFor(r.release) }));
-const src = withBase("/feeds/geo/imagery.geojson");
+// This site's own endpoint — the network-root one served Lima's ladder to every site.
+const src = siteHref(slug, "/feeds/geo/imagery.geojson");
 const siteName = aoi[0]?.properties?.label ?? "Data-center campus — imagery AOI";
 // The feed label carries an " — imagery AOI" suffix for the map legend; strip it (anchored
 // to the end) for prose so a label without the suffix never leaks the fragment in.
