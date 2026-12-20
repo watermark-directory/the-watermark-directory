@@ -260,12 +260,12 @@ def poi_curate(
     """
     from datetime import date
 
-    from watermark.hydrology.connectors.allen_gis import normalize_parcel_id
+    from watermark.hydrology.connectors.allen_gis import normalize_site_parcel_id
     from watermark.poi import discover_candidates, merge_candidates
     from watermark.poi.curate import CurateError, profile_text, scaffold_from_group, write_profile
 
     settings = get_settings()
-    target = normalize_parcel_id(parcel_no)
+    target = normalize_site_parcel_id(parcel_no, settings=settings)
     cands = [
         c
         for c in discover_candidates(settings=settings)

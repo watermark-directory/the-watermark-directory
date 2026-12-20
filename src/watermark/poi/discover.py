@@ -22,12 +22,23 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from watermark.config import Settings, get_settings
-from watermark.hydrology.connectors.allen_gis import normalize_parcel_id
+from watermark.hydrology.connectors.allen_gis import normalize_site_parcel_id
 from watermark.poi.model import POICandidate
 from watermark.poi.store import load_pois
 
-# Deed-format Allen County parcel id (2-4-2-3.3) — mirrors allen_gis._PARCEL_ID_RE.
+# Deed-format Allen County parcel id (2-4-2-3.3) — the fallback for a site with no parcel schema.
 _PARCEL_RE = re.compile(r"\b\d{2}-\d{4}-\d{2}-\d{3}\.\d{3}\b")
+
+
+def _parcel_re(settings: Settings) -> re.Pattern[str]:
+    """The ACTIVE site's ``GisParcelSchema.deed_id_regex`` (as ``allen_gis.scan_parcel_ids``
+    compiles it), so a non-Allen site's ids (Clark's 16-digit PINs, #1411) are discovered;
+    Allen's pattern only when the site has no parcel schema wired."""
+    from watermark.sites import active_profile
+
+    schema = active_profile(settings).gis_parcel
+    return re.compile(schema.deed_id_regex) if schema else _PARCEL_RE
+
 
 # Conservative US street address: number + optional direction + 1-3 capitalized name
 # words + a street-type suffix. A lead to verify, not a precise extractor.
@@ -77,12 +88,12 @@ def covered_parcels(*, settings: Settings | None = None) -> set[str]:
     covered: set[str] = set()
     for poi in load_pois(settings=settings):
         for pid in poi.front.parcels:
-            covered.add(normalize_parcel_id(pid))
+            covered.add(normalize_site_parcel_id(pid, settings=settings))
         for sf in poi.front.surface_forms:
             if sf.type == "parcel-id":
-                covered.add(normalize_parcel_id(sf.value))
+                covered.add(normalize_site_parcel_id(sf.value, settings=settings))
             if sf.resolved_parcel:
-                covered.add(normalize_parcel_id(sf.resolved_parcel))
+                covered.add(normalize_site_parcel_id(sf.resolved_parcel, settings=settings))
     return covered
 
 
@@ -179,6 +190,7 @@ def discover_candidates(
     scan_roots = roots if roots is not None else _default_roots(settings)
     repo_root = settings.data_dir.parent
     match_names = _facility_name_matcher(settings) if names else _no_names
+    parcel_re = _parcel_re(settings)
 
     hits: dict[tuple[str, str], _Acc] = {}
 
@@ -198,8 +210,13 @@ def discover_candidates(
                 text = path.read_text(encoding="utf-8", errors="ignore")
             except OSError:
                 continue
-            for m in _PARCEL_RE.finditer(text):
-                add("parcel-id", m.group(0), normalize_parcel_id(m.group(0)), path)
+            for m in parcel_re.finditer(text):
+                add(
+                    "parcel-id",
+                    m.group(0),
+                    normalize_site_parcel_id(m.group(0), settings=settings),
+                    path,
+                )
             for m in _ADDRESS_RE.finditer(text):
                 value = re.sub(r"\s+", " ", m.group(0)).strip(" .")
                 add("address", value, value.upper(), path)

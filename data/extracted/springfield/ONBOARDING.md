@@ -13,7 +13,8 @@ Springfield is the network's **second Miami-basin site** (epic #451 / onboarding
   81 POTW) — **14 screened**, replacing the meaningless Maumee 7/129. The distinguishing **Buck Creek
   / C.J. Brown Reservoir** second supply has **no derivable discharge 7Q10** — gage 03268100 is a
   reservoir-release / stage gage with no daily-discharge record (1980-2024) — recorded as a finding.
-  SSURGO still skipped (no footprint → HSG B stays `[inference]`).
+  SSURGO now runs over the committed CMH01 holding (#1411): plurality **B** on a drained basis
+  (B 45% + B/D 26%; undrained B/D tie), confirming the prior `[inference]` with that qualification.
 - [x] **Economics** — county baseline + consumer-energy ran (high-confidence: Clark Co). RSEI toxics ran (Clark Co, 35 facilities / 28 scored; top by modeled Score: International Steel Wool). grid-profile ran on the now-pinned serving utility **Dayton Power & Light** (AES Ohio, EIA-861 #4922; PJM/PUCO) — verified from the EIA-861 2024 Service_Territory: Clark Co is DP&L/Duke/Ohio-Edison, no AEP.
 - [~] **Data-center activity** — self-research first pass (#247) found `[verified]` **zero** Springfield
   primary documents in the corpus. The follow-up discover-and-pin sweep (#454) found the activity is
@@ -24,7 +25,10 @@ Springfield is the network's **second Miami-basin site** (epic #451 / onboarding
   Motors "Springfield APA" prose note is **scoped out** (#453) — an armored-vehicle plant Asset Purchase
   Agreement, no data-center link; it stays a quarantined out-of-graph note. **Still `[open]`:** the primary
   instruments (air PTI, SOS, deed, EZ/TCA) are listed in `data-centers.md` but not yet ingested.
-- [ ] **Per-jurisdiction GIS** — Clark County parcels / City of Springfield zoning connector (the known lift; see docs/onboarding.md). Flood = national NFHL (wired).
+- [~] **Per-jurisdiction GIS** — Clark County **parcels wired** (`CLARK_PARCEL_SCHEMA`, county AGOL `parcel_joined`, #1411):
+  the 7-parcel, ~154-ac `CMH01 HOLDINGS LP` holding at 601 Benjamin Dr is committed as
+  `reference/springfield/parcel-assemblage.geojson` → **places live**. City / county **zoning** layers
+  found on `ago.clarkcountyohio.gov/ccoarcgis` but not yet wired. Flood = national NFHL (wired).
 
 ## Last onboard run (2026-06-21, `--research`)
 
@@ -96,7 +100,7 @@ NPDES + Mad-River-at-Springfield 7Q10 (with #445/#446); and ~~pin the Clark Coun
 ## Review gate (blocking)
 
 - [ ] Every written reference value is reviewed against a cited source (no fabricated values).
-- [ ] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. (HSG B is `[inference]`; footprint needed.)
+- [x] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. (HSG B confirmed by SSURGO over the CMH01 holding, drained basis — #1411.)
 - [x] basin-screen coverage is sane for this site's receiving waters. (**Great Miami inventory + Mad River 7Q10 committed; 14/81 screened (#446/#455). The Springfield WWTP itself is unscreened — ECHO carries no receiving water for it — exactly like Lima WWTP.**)
 - [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md).
 - [x] Self-research first pass reviewed (Phase 5, 2026-06-21; data-center = barest leg, receiving-water screen empty; proposals triaged — 4 filed as sub-issues of #452, 3 resolved/moot recorded above).
