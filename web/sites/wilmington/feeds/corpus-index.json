@@ -8,7 +8,7 @@
     "links_out": 1,
     "links_in": 3,
     "lines": 14,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "artifact/city-of-wilmington",
@@ -74,7 +74,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "artifact/npdes-1ii00129",
@@ -173,7 +173,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "artifact/robert-truedinger-director",
@@ -184,7 +184,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "artifact/site-wilmington",
@@ -1141,7 +1141,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 20,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "record/oepa-wilmington-1gc10581-cgp-epa",
@@ -1152,7 +1152,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 13,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "record/oepa-wilmington-1gc11129-cgp-epa",
@@ -1163,7 +1163,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 17,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "record/oepa-wilmington-1ii00129-npdes",
@@ -1273,7 +1273,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-11-17"
+    "updated": "2026-12-20"
   },
   {
     "id": "record/wilmington-low-flow-screen",
@@ -1295,7 +1295,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-10-27"
+    "updated": "2026-12-20"
   },
   {
     "id": "relation/amazon-data-services-represented-by-noi-signed-by-shannon-moore-regional-environment",
@@ -1306,7 +1306,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 16,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "relation/amazon-data-services-represented-by-robb-truedinger-director",
@@ -1317,7 +1317,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 15,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "relation/amazon-data-services-represented-by-robert-truedinger-director",
@@ -1328,7 +1328,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 15,
-    "updated": null
+    "updated": "2026-12-20"
   },
   {
     "id": "relation/city-of-wilmington-operates-npdes-1ii00129",
