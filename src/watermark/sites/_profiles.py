@@ -2147,6 +2147,7 @@ _SPRINGFIELD = SiteProfile(
     # two "retail delivery points" to 5C's own Benjamin Substation, ~200 MVA in two phases, costs
     # allocated among "ATSI, Ohio Edison and the Customer" (PDF pp. 2-6) — PJM zone ATSI, not DAY.
     serving_utility_citation="EIA-861 2024 Service_Territory: Clark County, OH is served by Dayton Power & Light (#4922), Duke Energy Ohio (#3542) and Ohio Edison — no AEP; DP&L #4922 is carried here as the COUNTY BENCHMARK LSE, not as the campus's retail utility, and every DP&L-denominated figure on this page (the campus share of utility sales included) is a share of that benchmark. [verified] CAVEAT — the 5C CMH01 campus at 601 Benjamin Dr is served off ATSI's East Springfield-North Titus 138 kV line through the customer-owned Benjamin Substation (OPSB 24-0809-EL-BNR, ~200 MVA, PJM need ATSI-2024-044), so its load lands in PJM ATSI; the retail utility is Ohio Edison [inference — named in the notice's cost allocation; the PUCO territory map is open].",
+    serving_utility_is_county_benchmark=True,  # DP&L #4922 is the Clark County benchmark, not 5C CMH01's LSE (ATSI Benjamin Substation tap; Ohio Edison [inference])
     # The LMP is the CAMPUS's pricing zone (grid.market labels it so), and the campus connects on
     # ATSI's 138 kV line under PJM need ATSI-2024-044 [verified, OPSB 24-0809-EL-BNR] — so ATSI, not
     # the county-benchmark DAY zone (DAY's 2025 mean was $46.42/MWh, pnode 34508503).

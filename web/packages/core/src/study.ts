@@ -1208,9 +1208,11 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
   power(slug, facility) {
     const backdrop = buildGridBackdrop(slug);
     if (!backdrop) return EMPTY_COMPOSITION;
+    // A county-benchmark utility is a denominator, not the campus's supplier
+    // (`SiteProfile.serving_utility_is_county_benchmark`): both stats say so (`impact_study.py`).
     const stats: FigureStatData[] = [
       {
-        label: "Serving utility",
+        label: backdrop.countyBenchmark ? "County-benchmark utility" : "Serving utility",
         value: backdrop.utilityName,
         evidence: "verified",
         basis: "grounded",
@@ -1220,7 +1222,7 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
     const utilityShare = backdrop.denominators.find((d) => d.key === "utility")?.sharePct;
     if (backdrop.campus && utilityShare != null) {
       stats.push({
-        label: "Campus share of utility load",
+        label: backdrop.countyBenchmark ? "Campus share of county-benchmark utility load" : "Campus share of utility load",
         value: `${utilityShare.toFixed(2)}%`,
         evidence: "inference",
         basis: "modeled",
