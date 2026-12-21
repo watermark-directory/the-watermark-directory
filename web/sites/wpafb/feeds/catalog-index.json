@@ -1,7 +1,7 @@
 {
   "site": "wpafb",
-  "catalog_version": "35f4a2d15ae513a51c09f523e2ab91f4d2ba901552284ed452538aa4ddcdbf22",
-  "contract_version": "2.14.0",
+  "catalog_version": "24575299945020acd75c72b50b4da84206ee762021f36f85055acbeaf77fcaaf",
+  "contract_version": "2.13.0",
   "atoms": [
     {
       "handle": "concept:wpafb:7q10",
@@ -1170,6 +1170,102 @@
       "local_id": "UNITED STATES DEPARTMENT OF THE AIR FORCE WRIGHT PATTERSON AFB",
       "title": "United States Department of the Air Force (Wright-Patterson AFB)",
       "feed": "entities"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-ACREAGE",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-ACREAGE",
+      "title": "The DoD boundary maps 5,230 acres; the 1991 agreement says ~8,200",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-AES-DCT",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-AES-DCT",
+      "title": "PUCO adopted the AES Ohio rate-plan stipulation on 2026-12-16. What are the data-center tariff's terms?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-DAYTON-MDL",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-DAYTON-MDL",
+      "title": "Dayton v. United States went to Judge Gergel's MDL in June 2026. Has anything been ruled since?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-DAYTON-ORD-EFFECTIVE",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-DAYTON-ORD-EFFECTIVE",
+      "title": "Dayton's data-center prohibition (Ord. 32194-26) passed 2026-06-24. When did it take effect, and what does the signed text say?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-DOD-CLOUD",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-DOD-CLOUD",
+      "title": "Is any DoD-cloud capacity sited at or near the base, or is the IL5/IL6 thread entity-level only?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-EI-LETTER",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-EI-LETTER",
+      "title": "EPA reads both indicators \"not under control\". The letter that changed them is not in the corpus",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-FYR6",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-FYR6",
+      "title": "The sixth five-year review closed on 2025-10-08 by EPA's milestone list. What did it find?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-NPDES-DATES",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-NPDES-DATES",
+      "title": "Both base NPDES permits are Effective to 2030. When were they reissued, and on what terms?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-PFAS-SLIP",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-PFAS-SLIP",
+      "title": "The DoD moved WPAFB's PFAS RI/FS end date ten years, 2032 to 2042, in its 2026-06-30 chart",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-POWER-WATER",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-POWER-WATER",
+      "title": "The base's electrical load and raw-water withdrawal are disclosed nowhere",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-UNION-FLYER",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-UNION-FLYER",
+      "title": "Project Flyer: a ~300 MW Panattoni campus proposed in Union, northern Montgomery County. Who is the tenant, and what did Union decide on 12-17?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:wpafb:WPAFB-WWTP-FACTSHEETS",
+      "kind": "lead",
+      "site": "wpafb",
+      "local_id": "WPAFB-WWTP-FACTSHEETS",
+      "title": "Dayton WRF (72 MGD) and Tri-Cities North (11.2 MGD) have no receiving water on record",
+      "feed": "leads"
     },
     {
       "handle": "record:wpafb:oepa/wpafb/edoc-2090290.npdes.yaml",

@@ -58,3 +58,271 @@ sources:
 #     MGD): receiving-water + passby resolution is the #464/#463 verification/screen task.
 #   - WPAFB's own NPDES OH0010243 + OH0105422: confirmed "Effective" in EPA ECHO
 #     (cwa_rest_services, FRS 110001987958); fact-sheet PDFs are the standing-watch pull.
+
+# Standing PFAS/CERCLA watch pass (#1399), captured 2026-12-21. Web pages, docket HTML and API
+# JSON are git-tracked evidence; the PDFs are vaulted (VAULTED_SUFFIXES). Captured as served by curl
+# (generic desktop UA). `fetched_utc` is the write time of the fetch. Not captured on 2026-12-21:
+# semspub.epa.gov (TCP reset — the sixth five-year review PDF and EPA's concurrence), the AFCEC
+# Administrative Record (ar.afcec-cloud.af.mil timeout; ar.cce.af.mil HTTP 503), and ECHO
+# cwa_rest_services (HTTP 429 — permit issue/effective dates). Register: data/extracted/wpafb/regulatory-watch.md
+watch_sources:
+  - file: watch/epa-siteprofile-cleanup-0504939.html
+    url: 'https://cumulis.epa.gov/supercpad/SiteProfiles/index.cfm?fuseaction=second.cleanup&id=0504939'
+    fetched_utc: '2026-12-21T20:37:48Z'
+    sha256: c2f72b7c9ff951dea6f9556bb455c241bbb4b2c95ee5fcbc556ae61c2913a07b
+    title: "EPA Superfund site profile, WPAFB 'Cleanup Activities' narrative (stale: narrates FYRs only through the 3rd, 2011)"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/epa-siteprofile-second.healthenv-0504939.html
+    url: 'https://cumulis.epa.gov/supercpad/SiteProfiles/index.cfm?fuseaction=second.healthenv&id=0504939'
+    fetched_utc: '2026-12-21T20:37:59Z'
+    sha256: 9e236ed142744a3413428f8cc8bb3cbcfe0d48db6c7bccdea9ab449f046b6bad
+    title: "EPA 'Health & Environment' performance measures: Human Exposure Under Control = No; Groundwater Migration Under Control = No; Construction Complete = Yes; SWRAU = No (no change date shown)"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/epa-siteprofile-second.schedule-0504939.html
+    url: 'https://cumulis.epa.gov/supercpad/SiteProfiles/index.cfm?fuseaction=second.schedule&id=0504939'
+    fetched_utc: '2026-12-21T20:38:00Z'
+    sha256: 8b346864dfa66ce46b2065b8fdb29ec07556ec3b4266201cdf0553ed59044c74
+    title: "EPA 'Cleanup Progress' (SEMS-derived): Most Recent Five-Year Review 10/08/2025; OU-level milestones incl. OU14 (sitewide) RI start 08/30/2022, OU14 removal est. Sep–Nov 2027 to Sep–Nov 2028"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/epa-siteprofile-second.docdata-0504939.html
+    url: 'https://cumulis.epa.gov/supercpad/SiteProfiles/index.cfm?fuseaction=second.docdata&id=0504939'
+    fetched_utc: '2026-12-21T20:37:58Z'
+    sha256: c9c42c715760aab3ace245f4ce04b4bff5253b11b5e7924c3aeea2b960b0d70e
+    title: "EPA 'Site Documents & Data': collections + EPA ID OH7571724312, NPL Final"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/epa-siteprofile-second.OU-0504939.html
+    url: 'https://cumulis.epa.gov/supercpad/SiteProfiles/index.cfm?fuseaction=second.OU&id=0504939'
+    fetched_utc: '2026-12-21T20:38:01Z'
+    sha256: 22bb58c4f194fa9bac5d4d02e3e685277baca7d6c457b814e8600f42748fdb36
+    title: "EPA site profile, operable-units tab"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/epa-siteprofile-keydocs-col70314.html
+    url: 'https://cumulis.epa.gov/supercpad/SiteProfiles/index.cfm?fuseaction=second.scs&id=0504939&doc=Y&colid=70314&region=05&type=SC'
+    fetched_utc: '2026-12-21T20:38:17Z'
+    sha256: 7534b0ff2c2dce1818651762eeb412ef2a8711ebd5fc3f642565c1e687b61fbd
+    title: "Key-documents collection shell; table is loaded by JS from https://semspub.epa.gov/src/cachejson/05/SC/70314 (NOT captured: semspub.epa.gov resets every connection from this network)"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/wpafb-cev1-environmental-management.html
+    url: 'https://www.wpafb.af.mil/Units/cev1/'
+    fetched_utc: '2026-12-21T20:48:14Z'
+    sha256: a9128a21e3db7a1537051b7a880d190c2240fcd3da6f6fdff125ccd027f005ed
+    title: "88 ABW Environmental Management page: Notice of Initiation of the sixth FYR; 'final FYR Report is anticipated by December 2025'; AR at https://ar.cce.af.mil/Search (503 on 2026-12-21)"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/cl-recap-ohsd-309740-1.0.pdf
+    url: 'https://storage.courtlistener.com/recap/gov.uscourts.ohsd.309740/gov.uscourts.ohsd.309740.1.0.pdf'
+    fetched_utc: '2026-12-21T20:38:51Z'
+    sha256: 3118910c6a760cdca6982e947bae190c548c985998356b6fa54c3ac3e2a05100
+    title: "Complaint, City of Dayton v. United States, S.D. Ohio 1:26-cv-00178-SJD, Doc 1, filed 02/19/26, 24 pp (RECAP copy)"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/courtlistener-docket-72298125.html
+    url: 'https://www.courtlistener.com/docket/72298125/city-of-dayton-ohio-v-united-states/'
+    fetched_utc: '2026-12-21T20:39:12Z'
+    sha256: 8a33d9e880aa1bcbe7331098b7504d2d2a852f197718b616592594c358bf9b24
+    title: "RECAP docket, S.D. Ohio 1:26-cv-00178 (Cincinnati; Dlott; terminated 02/19/2026, transferred out — divisional)"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/courtlistener-docket-72301264.html
+    url: 'https://www.courtlistener.com/docket/72301264/city-of-dayton-ohio-v-united-states/'
+    fetched_utc: '2026-12-21T20:39:27Z'
+    sha256: c144194d9e9c943c446d927361a756f05e10b79d484676f8003362ec70d156df
+    title: "RECAP docket, S.D. Ohio 3:26-cv-00056 (Dayton; Newman / MJ Gentry); Doc 3 06/04/2026; transferred out — district 06/04/2026"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/courtlistener-docket-73447904.html
+    url: 'https://www.courtlistener.com/docket/73447904/city-of-dayton-ohio-v-united-states/'
+    fetched_utc: '2026-12-21T20:50:22Z'
+    sha256: 5beca28a18bcd7a69cc73a1af7972cbec3b4ebfec87b6d53d11e37281b85fee2
+    title: "RECAP docket, D.S.C. 2:26-cv-02217-RMG (Gergel); Doc 3 JPML transfer order text; Doc 6 'MDL MEMBER CASE OPENED' 06/05/2026; last known filing 06/05/2026"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/courtlistener-search-ohsd-city-of-dayton-2026.html
+    url: 'https://www.courtlistener.com/?type=r&q=%22City%20of%20Dayton%22&case_name=dayton%20united%20states&court=ohsd&filed_after=02%2F01%2F2026'
+    fetched_utc: '2026-12-21T20:40:23Z'
+    sha256: 78c3d8eaceff1c43fdf04f92283914287677809eb01a04748f7982eb898dd271
+    title: "RECAP search results (S.D. Ohio) — shows both 1:26-cv-00178 and 3:26-cv-00056"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/courtlistener-search-dsc-city-of-dayton-2026.html
+    url: 'https://www.courtlistener.com/?type=r&q=%22City%20of%20Dayton%22&court=scd&filed_after=01%2F01%2F2026'
+    fetched_utc: '2026-12-21T20:40:23Z'
+    sha256: 43a667b8918e2ea0cc795daa936e2892a42ea591206585196d3f21fb580be357
+    title: "RECAP search results (D.S.C.) — 2:26-cv-02217"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/dod-cleanup-pfas.html
+    url: 'https://www.acq.osd.mil/eie/eer/ecc/pfas/data/cleanup-pfas.html'
+    fetched_utc: '2026-12-21T20:37:49Z'
+    sha256: 800059e8bb4b5789767d56038300e11c18416d429dae28d34a46ac6ab353730b
+    title: "DoW 'Cleanup of PFAS' page, progress as of June 30, 2026 (243 installations' RI/FS end dates shifted since 2025-09-30)"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/dod-727-status-chart-2026-06-30.pdf
+    url: 'https://www.acq.osd.mil/eie/eer/ecc/pfas/docs/data/727-status-chart.pdf'
+    fetched_utc: '2026-12-21T20:40:30Z'
+    sha256: 30f295a2489f1bc08f458f020538ce4736f3a8972daea4de33bcc28b15745b10
+    title: "DoW status chart, 727 installations, as of 2026-06-30; WPAFB row on p. 49 (pdf), footnote 6 on last page"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/dod-DoW-PFAS-ProgressSept3025.pdf
+    url: 'https://www.acq.osd.mil/eie/eer/ecc/pfas/docs/data/DoW-PFAS-ProgressSept3025.pdf'
+    fetched_utc: '2026-12-21T20:42:12Z'
+    sha256: 487a549f8a8af8b878a2db0a79c6b4e5bbb74eeaafb251cec4279f29466f6287
+    title: "DoW status chart, 723 installations, as of 2025-09-30; WPAFB row p. 48 (pdf)"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/dod-DoD-PFAS-Progress-31MAR25.wayback.pdf
+    url: 'https://web.archive.org/web/20251216165507id_/https://www.acq.osd.mil/eie/eer/ecc/pfas/docs/data/DoD-PFAS-Progress-31MAR25.pdf'
+    fetched_utc: '2026-12-21T20:42:30Z'
+    sha256: 87ec6cacdce81e36aa849b4ac42fe2584e7269ad161c6565693e6690016f0336
+    title: "DoD status chart as of 2025-03-31 (live URL now 404; Wayback capture 2025-12-16); WPAFB row p. 39 (pdf)"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/dod-PFAS-Interim-Actions-List.pdf
+    url: 'https://www.acq.osd.mil/eie/eer/ecc/pfas/docs/data/PFAS-Interim-Actions-List.pdf'
+    fetched_utc: '2026-12-21T20:40:30Z'
+    sha256: 1f212d63ddb4cf73d8f7d88ee38991fdfd48aca4161a5ee7af73be8e9cdb9090
+    title: "DoW list of installations with PFAS interim actions complete/underway as of 2026-06-30 (WPAFB: 3)"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/fr-2026-10086.pdf
+    url: 'https://www.govinfo.gov/content/pkg/FR-2026-05-20/pdf/2026-10086.pdf'
+    fetched_utc: '2026-12-21T20:42:59Z'
+    sha256: 5300f1c1aa28491a180b7e71bd61b60c147c832c3e75c99bf3b527b81441edf7
+    title: "91 FR 29425 (2026-05-20), proposed rule, Extending the Compliance Deadline for the PFOA and PFOS MCLs, EPA-HQ-OW-2025-1742"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/fr-2026-10085.pdf
+    url: 'https://www.govinfo.gov/content/pkg/FR-2026-05-20/pdf/2026-10085.pdf'
+    fetched_utc: '2026-12-21T20:42:59Z'
+    sha256: 48a92fe08948c2c26dee6da2f54f7eec72abe012052743ec37ad1637a7fa8a5b
+    title: "91 FR 29413 (2026-05-20), proposed rule, Rescission of Regulatory Determinations ... Four PFAS (PFHxS, PFNA, HFPO-DA, HI mixtures), EPA-HQ-OW-2025-0654"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/fr-api-docket-EPA-HQ-OW-2025-1742.json
+    url: 'https://www.federalregister.gov/api/v1/documents.json?per_page=30&order=newest&conditions[docket_id]=EPA-HQ-OW-2025-1742'
+    fetched_utc: '2026-12-21T20:42:59Z'
+    sha256: 91148b8702c569a295b7ae212acfade066d363e626474c397254b7ae2433ecbb
+    title: "FR API: count 1 (proposed rule only) — no final rule published as of fetch"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/fr-api-docket-EPA-HQ-OW-2025-0654.json
+    url: 'https://www.federalregister.gov/api/v1/documents.json?per_page=30&order=newest&conditions[docket_id]=EPA-HQ-OW-2025-0654'
+    fetched_utc: '2026-12-21T20:42:59Z'
+    sha256: b582560e84b6d2bd5c48f33f01d1615c6b43c1c90cc0f6ef6cbbf1b6ec12dd8e
+    title: "FR API: count 1 (proposed rule only) — no final rule published as of fetch"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/echo-dfr-OH0010243.json
+    url: 'https://echodata.epa.gov/echo/dfr_rest_services.get_dfr?output=JSON&p_id=OH0010243'
+    fetched_utc: '2026-12-21T20:44:10Z'
+    sha256: 650b907ed9d929f832b07b581d7617e253e8641d2346cdb81d1b0f347259b413
+    title: "EPA ECHO Detailed Facility Report JSON (FRS 110001987958; ICIS-NPDES extract 12/18/2026): both permits Effective, exp. OH0010243 11/30/2030, OH0105422 09/30/2030; quarterly CWA status"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+  - file: watch/mcd-news-aquiferproject2024.html
+    url: 'https://www.mcdwater.org/news/aquiferproject2024'
+    fetched_utc: '2026-12-21T20:50:07Z'
+    sha256: 9eebda235db5105a789c48f39c66b32d5fbbff1033d95dca6a0645b0b5a30462
+    title: "Miami Conservancy District release (dated Dec 5, 2024; posted Dec 18, 2024): $200k MCD/OWDA BVA vulnerability study"
+    extraction: data/extracted/wpafb/regulatory-watch.md
+
+# Facility-posture pass (#1400), captured 2026-12-21. Local descriptive filenames; bytes as served;
+# the served URL is the record. Scanned PDFs (Dayton, Fairborn minutes, Union) have no text layer and were
+# read by OCR, which is a reading aid only. Not captured: the PUCO Opinion & Order, Staff Report and
+# Stipulation PDFs (DIS serves a reCAPTCHA interstitial, not bypassed), and Washington Township's
+# HR2026-002 (not posted; its Laserfiche minutes sit behind a Cloudflare challenge). Register:
+# data/extracted/wpafb/data-centers.md §3.
+posture_sources:
+  - file: posture/dayton/commission-agenda-packet_2026-04-22.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Agenda/_04222026-1611'
+    fetched_utc: '2026-12-21T20:46:42Z'
+    sha256: 15e6a2b8958dbbdbfda9b99fdbef80ed293bcdf8e8ef3819f6e267a8e7e42141
+    title: "application/pdf|Dayton City Commission 2026-04-22 agenda packet (scanned); Res. 6927-26 draft text at PDF pp.111-112, PND memo p.113"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/dayton/commission-minutes_2026-04-22.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Minutes/_04222026-1611'
+    fetched_utc: '2026-12-21T20:46:45Z'
+    sha256: 6015210e055ffa312ee83b5f2dc4e5bce6607e11dbfdc515086a17d16cfc751f
+    title: "application/pdf|Dayton City Commission minutes 2026-04-22 (scanned); Res. 6927-26 adopted 5-0 as emergency"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/dayton/commission-minutes_2026-06-17.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Minutes/_06172026-1635'
+    fetched_utc: '2026-12-21T20:46:47Z'
+    sha256: 2f880b94825835cfafefaaca43f523c89f0616a4683dc232770f9737894cd632
+    title: "application/pdf|Dayton City Commission minutes 2026-06-17 (scanned); public hearing PLN2026-00037; Ord. 32194-26 first reading"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/dayton/commission-agenda-packet_2026-06-24.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Agenda/_06242026-1637'
+    fetched_utc: '2026-12-21T20:46:49Z'
+    sha256: 94ecff28321a53edf2c5315e662443552a7157b388533c3508e0323048ad32f3
+    title: "application/pdf|Dayton City Commission 2026-06-24 agenda packet (scanned); Ord. 32194-26 text PDF pp.282-286, Exh. A p.300ff, Exh. B p.304ff; Plan Board transmittal/minutes/staff report pp.287-299"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/dayton/commission-minutes_2026-06-24.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Minutes/_06242026-1637'
+    fetched_utc: '2026-12-21T20:46:53Z'
+    sha256: eaad80ebf009e9dbd638c15e11d8dc8a74944e43c79d6508d4e644ae77abbb5a
+    title: "application/pdf|Dayton City Commission minutes 2026-06-24 (scanned); Ord. 32194-26 second reading, passed 4-0 (Mayor absent, excused)"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/dayton/planboard-minutes_2026-04-14.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Minutes/_04142026-1604'
+    fetched_utc: '2026-12-21T20:46:55Z'
+    sha256: 5995749bf0267a5edc6c46a04bd5dfb3b8aa797d94da02d45a39ac0eeac9d37c
+    title: "application/pdf|Dayton City Plan Board minutes 2026-04-14 (text layer); PLN2026-00037 recommended approval 7-0"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/fairborn/res38-26_packet_council-2026-08-17.pdf
+    url: 'https://fairborn.granicus.com/MetaViewer.php?view_id=2&event_id=955&meta_id=51400'
+    fetched_utc: '2026-12-21T20:55:46Z'
+    sha256: 1a5d4e805f00b1caf8e476f7ebbf34304f86392e7c4d474d3747372376947d95
+    title: "application/pdf|Fairborn City Council 2026-08-17 agenda attachment: CM memo (Riggs, 2026-08-13) + draft Resolution 38-26 (12-month moratorium: data centers, self-storage, gas stations/c-stores/car washes; 6-mo extension; scanned, 8pp)"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/fairborn/council-minutes_2026-08-17.pdf
+    url: 'https://fairbornoh.new.swagit.com/videos/396262/minutes'
+    fetched_utc: '2026-12-21T20:55:47Z'
+    sha256: 55b5cc1de55e1c1ce9d81fddfa7a851125793aa6ac41259b78fb79d055c22571
+    title: "application/pdf|Fairborn City Council minutes 2026-08-17 (scanned, 8pp): Res. 38-26 first reading by title then adopted 6-0, pp.1-3"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/fairborn/council-agenda_2026-08-17.html
+    url: 'https://fairbornoh.new.swagit.com/videos/396262/agenda'
+    fetched_utc: '2026-12-21T20:55:48Z'
+    sha256: 2aa5648915d55201794bd7300e4be259579f1f3ccbd7bc4987ac0f472dda04a2
+    title: "text/html; charset=utf-8|Fairborn City Council agenda 2026-08-17 (HTML) listing Res. 38-26"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/puco/CaseRecord_25-0958-EL-AIR.html
+    url: 'https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=25-0958-EL-AIR'
+    fetched_utc: '2026-12-21T20:57:29Z'
+    sha256: 00fee7f5813f684dbfef0272da122bab89e009ff43d8431afb2388ae8b72a7e2
+    title: "text/html; charset=utf-8|PUCO DIS case record page 25-0958-EL-AIR (HTML; lists 15 most recent filings incl. 12/16/2026 Opinion & Order adopting stipulation)"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/puco/CaseRecord_25-0960-EL-ATA.html
+    url: 'https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=25-0960-EL-ATA'
+    fetched_utc: '2026-12-21T20:57:30Z'
+    sha256: 8e09275aa337313e196e7fb2d99368fba7c8fca640bfe48c3b8bc720f8e9fadb
+    title: "text/html; charset=utf-8|PUCO DIS case record page 25-0960-EL-ATA (HTML; lists 15 most recent filings incl. 12/16/2026 Opinion & Order adopting stipulation)"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/puco/DocumentRecord_OpinionOrder_2026-12-16.html
+    url: 'https://dis.puc.state.oh.us/DocumentRecord.aspx?DocID=b8c37855-0016-4a05-a37c-054acec532d9'
+    fetched_utc: '2026-12-21T20:57:31Z'
+    sha256: fa7fe90a8401b45187c27c29dc8b0a9bf495a3727d21d65717e4358b8ffac197
+    title: "text/html; charset=utf-8|PUCO DIS document record for 12/16/2026 Opinion & Order (consolidated 25-0958/0959/0960/0961; CMID A1001001A26L16B45804H00666). PDF itself NOT captured: ViewImage.aspx gated by reCAPTCHA"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/project-flyer_page.html
+    url: 'https://www.unionoh.org/1320/Project-Flyer'
+    fetched_utc: '2026-12-21T21:01:12Z'
+    sha256: 84d81c87472c3bd010159f0c601eeb1d405f40e63cf63563110ffd4ae0b52624
+    title: "text/html; charset=utf-8|City of Union OH web page 'Panattoni Data Center Project' (Project Flyer): existing L1 zoning, $180M/15yr incentives, $11.8M reclaimed-water force main"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/city-manager-presentation_2026-11-23.pdf
+    url: 'https://www.unionoh.org/DocumentCenter/View/817/City-Managers-Presentation-from-11-23-2026-Meeting'
+    fetched_utc: '2026-12-21T21:01:13Z'
+    sha256: bc297f2edca7d641344500039ac9649c65d68d30a8b6d09b67cced74e1f53b5b
+    title: "application/pdf|City of Union City Manager's Report 2026-11-23: Panattoni data center, $12M/yr incentive, $28.3M infrastructure"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/panattoni-project-flyer-presentation_2026-11-23.pdf
+    url: 'https://www.unionoh.org/DocumentCenter/View/818/Panattoni-Development-Project-Flyer-Presentation'
+    fetched_utc: '2026-12-21T21:01:14Z'
+    sha256: f7939d8840a619c702b8cf1be7a69e39d442e0e3fd2867fbcee88fbbf989bb08
+    title: "application/pdf|Panattoni 'Project Flyer' presentation to Union council 2026-11-23 (posted by city): 200+ ac, 3x320k + 1x288k SF, ~300 MW, L1 zoning, no rezoning"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/council-minutes_2026-11-23.pdf
+    url: 'https://www.unionoh.org/AgendaCenter/ViewFile/Minutes/_11232026-42'
+    fetched_utc: '2026-12-21T21:01:14Z'
+    sha256: 33e0caf93f514efc017838de93edf1850f77bcd5655fd4d7192f3b98adcd12a1
+    title: "application/pdf|Union City Council minutes 2026-11-23 (scanned): data center presentation; 327-signature charter-amendment petition; CM: data center a permitted use; height variance to BZA expected"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/council-agenda_2026-11-23.pdf
+    url: 'https://www.unionoh.org/AgendaCenter/ViewFile/Agenda/_11232026-42'
+    fetched_utc: '2026-12-21T21:01:15Z'
+    sha256: 0f8d65fd3905b5fecab2ae31f935b01765292e7a9454ef2bc2dd007ae6a9c5b1
+    title: "application/pdf|Union City Council agenda 2026-11-23 (scanned)"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/special-council-agenda_2026-12-17.pdf
+    url: 'https://www.unionoh.org/AgendaCenter/ViewFile/Agenda/_12172026-46'
+    fetched_utc: '2026-12-21T21:01:15Z'
+    sha256: f5880c438468c1877006379995a58facd82709e6e7f9e559d578e6c2ee2d641e
+    title: "application/pdf|Union special council agenda 2026-12-17 (scanned): Ord. 1813 180-day data-center moratorium (emergency); Ord. 1814 submitting citizen-initiated charter amendment Sec. 9.05 'Prohibition of Construction of a Data Center'"
+    extraction: data/extracted/wpafb/data-centers.md

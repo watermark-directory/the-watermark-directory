@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T22:27:45.118863+00:00'
+reconciled_at: '2026-12-21T22:29:04.979313+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -409,8 +409,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: e38f4704c29d60b282ea5f7a6f9a25e5df65da64a37d628d2ddc587129bff2b5
-    size_bytes: 857780
+    sha256: 52d1c5508caf0869b6d7fedeb41ab2e7b38eddae4422ec8e55d6ba3fb775efbf
+    size_bytes: 865053
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -692,8 +692,8 @@ entries:
         stale: false
       wpafb:
         exists: true
-        sha256: 216ad685f3b811c94ebc048ff2bece60a9240ea67be13230cf83b02eaf8e09d5
-        size_bytes: 8393
+        sha256: 617f4a43e768cf8c2c3e2e4c0cea9712287033103aa078a07e4f95f82cbafb5b
+        size_bytes: 15666
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1006,8 +1006,8 @@ entries:
     site_scope: site:wilmington
   data-centers-wpafb:
     exists: true
-    sha256: 216ad685f3b811c94ebc048ff2bece60a9240ea67be13230cf83b02eaf8e09d5
-    size_bytes: 8393
+    sha256: 617f4a43e768cf8c2c3e2e4c0cea9712287033103aa078a07e4f95f82cbafb5b
+    size_bytes: 15666
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1867,8 +1867,8 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: 4970fde442f4439ff16f19074424f491d3dc7117b2b4a690c1221a125d60292e
-    size_bytes: 149913
+    sha256: 4ac401b9d810f6d117ab5c6fdc9eda9f1b2738d42775d738200d8065d30d0f93
+    size_bytes: 149381
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -2038,8 +2038,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: e8cf559dd2fff9a0d23d0c880b186e969695bf9f3d3e662489d1a29290820cf2
-        size_bytes: 7020
+        sha256: 7e679044ac0d9adcf412762825cbad4ced2bf6b7a45a2660bbe4fc4051711b29
+        size_bytes: 6488
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4733,8 +4733,8 @@ entries:
     site_scope: site:wilmington
   subdivisions-wpafb:
     exists: true
-    sha256: caa8e410cf91fadbc007aa31d52bdc1f065e7be0b0dc5ba3a8089d859bd8810a
-    size_bytes: 2952250
+    sha256: e5ab5cc765c20ae17ed4beaf0227d31393743662f2cac874def3e3a5ab8dd36d
+    size_bytes: 2952342
     lfs_materialized: true
     file_count: 23
     missing: []
@@ -5032,10 +5032,10 @@ entries:
     site_scope: site:wilmington
   wpafb:
     exists: true
-    sha256: 20083b6476535c0546744c0e5a580f9bad6f329a446526c765ef54600c728006
-    size_bytes: 25968
+    sha256: 6816388325238200e0ad2f1120bc3aa85795a6bd2a08abd7aa0b39c93b67e024
+    size_bytes: 34581
     lfs_materialized: true
-    file_count: 5
+    file_count: 6
     missing: []
     asof: null
     stale: false

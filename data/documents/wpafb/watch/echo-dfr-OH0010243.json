@@ -1,0 +1,4746 @@
+{
+"Results":{
+"Message":"Success",
+"MultipleFRSFacilities":{
+}
+,
+"RegistryID":"110001987958",
+"Reports":{
+"HasPollRpt":"Y",
+"HasAimRpt":"N",
+"HasBiosolidAnnualRpt":"N",
+"HasBflmRpt":"N"
+}
+,
+"Permits":[
+{
+"Statute":"",
+"EPASystem":"FRS",
+"EPARegion":"05",
+"SourceID":"110001987958",
+"FacilityName":"WRIGHT-PATTERSON AIR FORCE BASE",
+"FacilityStreet":"5135 PEARSON RD",
+"FacilityCity":"WRIGHT-PATTERSON AFB",
+"FacilityState":"OH",
+"FacilityZip":"45433",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.82125",
+"Longitude":"-84.03529",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"ADDRESS MATCHING-HOUSE NUMBER",
+"RefPointDesc":"ENTRANCE POINT OF A FACILITY OR STATION",
+"Scale":null,
+"AccuracyValue":"50",
+"AccuracyScore":"50",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"05",
+"SourceID":"37352",
+"FacilityName":"US AIR FORCE WRIGHT PATTERSON AFB",
+"FacilityStreet":"NORTH OF STATE ROUTE 444 AREAS A AND C",
+"FacilityCity":"FAIRBORN",
+"FacilityState":"OH",
+"FacilityZip":"45324",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.8071",
+"Longitude":"-84.0697",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"80",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"05",
+"SourceID":"3600055133",
+"FacilityName":"WRIGHT PATTERSON AIR FORCE BASE",
+"FacilityStreet":"1450 LITTRELL ROAD",
+"FacilityCity":"FAIRBORN",
+"FacilityState":"OH",
+"FacilityZip":"45433",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.829344",
+"Longitude":"-84.030405",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"50",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"05",
+"SourceID":"42965",
+"FacilityName":"US AIR FORCE WRIGHT PATTERSON AFB",
+"FacilityStreet":"SOUTH OF STATE ROUTE 444 AREA B",
+"FacilityCity":"DAYTON",
+"FacilityState":"OH",
+"FacilityZip":"45424",
+"FacilityFipsCode":"39113",
+"FacilityCountyName":"Montgomery County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.8071",
+"Longitude":"-84.0697",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"80",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"05",
+"SourceID":"600017924",
+"FacilityName":"WRIGHT PATTERSON AIR FORCE BASE",
+"FacilityStreet":"88 ABW CEV 5490 PEARSON ROAD",
+"FacilityCity":"WRIGHT PATTERSON AIR FORCE BASE",
+"FacilityState":"OH",
+"FacilityZip":"45433",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.8071",
+"Longitude":"-84.0697",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"5",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"EPARegion":"05",
+"SourceID":"OH0000000829700441",
+"FacilityName":"WRIGHT-PATTERSON AIR FORCE BASE",
+"FacilityStreet":"88 CEG/CEIE",
+"FacilityCity":"FAIRBORN",
+"FacilityState":"OH",
+"FacilityZip":"454335209",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"Major Emissions",
+"Areas":"CAAMACT, CAANSPS, CAASIP, CAATVP",
+"ExpDate":null,
+"Latitude":"39.8071",
+"Longitude":"-84.0697",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"928110",
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"5",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Operating"
+}
+,{
+"Statute":"CAA",
+"EPASystem":"CEDRI",
+"EPARegion":"05",
+"SourceID":"CEDRI10001864",
+"FacilityName":"WRIGHT-PATTERSON AIR FORCE BASE",
+"FacilityStreet":"STATE ROUTE 444",
+"FacilityCity":"WRIGHT-PATTERSON AFB",
+"FacilityState":"OH",
+"FacilityZip":"45433",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.8071",
+"Longitude":"-84.0697",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":"17630",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"05",
+"SourceID":"OH0105422",
+"FacilityName":"U.S. AIR FORCE WRIGHT-PATTERSON AIR FORCE BASE",
+"FacilityStreet":"PRAIRIE AND RIVERVIEW ROADS",
+"FacilityCity":"WRIGHT-PATTERSON AFB",
+"FacilityState":"OH",
+"FacilityZip":"45433",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"Non-Major: NPDES Individual Permit",
+"Areas":null,
+"ExpDate":"09/30/2030",
+"Latitude":"39.800882",
+"Longitude":"-84.083982",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"9711",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"WGS84",
+"CollectDesc":"Unknown",
+"RefPointDesc":"Monitoring Point",
+"Scale":"24000",
+"AccuracyValue":"500",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Effective"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"05",
+"SourceID":"OH0010243",
+"FacilityName":"WRIGHT-PATTERSON AIR FORCE BASE",
+"FacilityStreet":"1450 LITTRELL ROAD (88 CEG/CEIEA)",
+"FacilityCity":"WPAFB",
+"FacilityState":"OH",
+"FacilityZip":"45433",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"Non-Major: NPDES Individual Permit",
+"Areas":null,
+"ExpDate":"11/30/2030",
+"Latitude":"39.826887",
+"Longitude":"-84.030749",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"9711",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"WGS84",
+"CollectDesc":"Unknown",
+"RefPointDesc":"Monitoring Point",
+"Scale":"24000",
+"AccuracyValue":"500",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Effective"
+}
+,{
+"Statute":"EP313",
+"EPASystem":"TRI",
+"EPARegion":"5",
+"SourceID":"45433SDDSFDEPAR",
+"FacilityName":"U.S. DOD USAF WRIGHT-PATTERSON AFB OH",
+"FacilityStreet":"DEPARTMENT OF THE AIR FORCE WPAFB",
+"FacilityCity":"WRIGHT PATTERSON AFB",
+"FacilityState":"OH",
+"FacilityZip":"45433",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"Toxics Release Inventory",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.8071",
+"Longitude":"-84.0697",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"9711",
+"NAICS":"928110",
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"INTERPOLATION - DIGITAL MAP SRCE (TIGER)",
+"RefPointDesc":"OTHER",
+"Scale":"100000",
+"AccuracyValue":"5",
+"AccuracyScore":"80",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Last Reported for 2025"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"EPARegion":"05",
+"SourceID":"OH2570090066",
+"FacilityName":"DEPARTMENT OF THE AIR FORCE AREA A",
+"FacilityStreet":"5185 CHASE ST",
+"FacilityCity":"WRIGHT-PATTERSON AFB",
+"FacilityState":"OH",
+"FacilityZip":"45433-5209",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"LQG",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.815005",
+"Longitude":"-84.035673",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"928110",
+"DQURL":null,
+"HdatumDesc":"WGS84",
+"CollectDesc":"Address Geocode",
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Active (H    )"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"EPARegion":"05",
+"SourceID":"OH7571724312",
+"FacilityName":"DEPARTMENT OF THE AIR FORCE BASE AREA B",
+"FacilityStreet":"1918 13TH ST BLDG 20479",
+"FacilityCity":"WRIGHT-PATTERSON AFB",
+"FacilityState":"OH",
+"FacilityZip":"45433",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"LQG, Operating TSDF",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.779312",
+"Longitude":"-84.090753",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"92811",
+"DQURL":null,
+"HdatumDesc":"WGS84",
+"CollectDesc":"Address Geocode",
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Active (HPA S)"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"EPARegion":"05",
+"SourceID":"OHR000150987",
+"FacilityName":"WRIGHT PATTERSON AIR FORCE BASE BLDG 479",
+"FacilityStreet":"WPAFB AREA B",
+"FacilityCity":"FAIRBORN",
+"FacilityState":"OH",
+"FacilityZip":"45324",
+"FacilityFipsCode":"39057",
+"FacilityCountyName":"Greene County",
+"Universe":"Other",
+"Areas":null,
+"ExpDate":null,
+"Latitude":null,
+"Longitude":null,
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":null,
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Inactive (     )"
+}
+,{
+"Statute":"SDWA",
+"EPASystem":"SDWIS",
+"EPARegion":"05",
+"SourceID":"OH2903412",
+"FacilityName":"WRIGHT-PATTERSON AFB AREA A PWS",
+"FacilityStreet":null,
+"FacilityCity":null,
+"FacilityState":"OH",
+"FacilityZip":null,
+"FacilityFipsCode":null,
+"FacilityCountyName":null,
+"Universe":"OWNER:  Private, PRIMARY SERVICE AREA DESCRIPTION:  Residential Area, SOURCE: Ground water, TYPE:  Community water system",
+"Areas":"Population Served:  16551",
+"ExpDate":null,
+"Latitude":null,
+"Longitude":null,
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":null,
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Active"
+}
+,{
+"Statute":"SDWA",
+"EPASystem":"SDWIS",
+"EPARegion":"05",
+"SourceID":"OH2903312",
+"FacilityName":"WRIGHT-PATTERSON AFB AREA B PWS",
+"FacilityStreet":null,
+"FacilityCity":null,
+"FacilityState":"OH",
+"FacilityZip":null,
+"FacilityFipsCode":null,
+"FacilityCountyName":null,
+"Universe":"OWNER:  Private, PRIMARY SERVICE AREA DESCRIPTION:  Residential Area, SOURCE: Ground water, TYPE:  Community water system",
+"Areas":"Population Served:  11034",
+"ExpDate":null,
+"Latitude":null,
+"Longitude":null,
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":null,
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Active"
+}
+]
+,
+"SystemExtractDates":{
+"Dates":[
+{
+"EPASystem":"ICIS-Air",
+"SystemExtractDate":"12/18/2026"
+}
+,{
+"EPASystem":"ICIS-NPDES",
+"SystemExtractDate":"12/18/2026"
+}
+,{
+"EPASystem":"RCRAInfo",
+"SystemExtractDate":"12/18/2026"
+}
+,{
+"EPASystem":"SDWIS",
+"SystemExtractDate":"10/07/2026"
+}
+]
+}
+,
+"EnforcementComplianceSummaries":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate3Yr":"01/01/2024",
+"StartDate5Yr":"12/19/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate3Yr":"10/01/2023",
+"StartDate5Yr":"12/19/2021",
+"EndDate":"09/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate3Yr":"01/01/2024",
+"StartDate5Yr":"12/19/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"SDWA",
+"StartDate3Yr":"07/01/2023",
+"StartDate5Yr":"07/01/2021",
+"EndDate":"06/30/2026"
+}
+]
+,
+"Summaries":[
+{
+"Statute":"CAA",
+"Inspections":"1",
+"LastInspection":"09/13/2024",
+"CurrentStatus":"No Violation Identified",
+"QtrsInNC":"0",
+"QtrsInSNC":"0",
+"InformalActions":null,
+"FormalActions":null,
+"Cases":null,
+"TotalPenalties":null,
+"TotalCasePenalties":null
+}
+,{
+"Statute":"CWA",
+"Inspections":"2",
+"LastInspection":"05/01/2025",
+"CurrentStatus":"No Violation Identified",
+"QtrsInNC":"2",
+"QtrsInSNC":"2",
+"InformalActions":"1",
+"FormalActions":null,
+"Cases":null,
+"TotalPenalties":null,
+"TotalCasePenalties":null
+}
+,{
+"Statute":"RCRA",
+"Inspections":"14",
+"LastInspection":"07/28/2026",
+"CurrentStatus":"No Violation Identified",
+"QtrsInNC":"2",
+"QtrsInSNC":"0",
+"InformalActions":"2",
+"FormalActions":"2",
+"Cases":"2",
+"TotalPenalties":"$7,500",
+"TotalCasePenalties":"$10,000"
+}
+,{
+"Statute":"SDWA",
+"Inspections":"6",
+"LastInspection":"12/04/2025",
+"CurrentStatus":"No Violation Identified",
+"QtrsInNC":"0",
+"QtrsInSNC":"0",
+"InformalActions":"4",
+"FormalActions":"4",
+"Cases":"2",
+"TotalPenalties":"$0",
+"TotalCasePenalties":"$0"
+}
+]
+}
+,
+"NAICS":{
+"Sources":[
+{
+"NAICSCodes":[
+{
+"SourceID":"45433SDDSFDEPAR",
+"EPASystem":"TRI",
+"NAICSCode":"928110",
+"NAICSDesc":"National Security"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"NAICSCode":"928110",
+"NAICSDesc":"National Security"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"OH2570090066",
+"EPASystem":"RCRAInfo",
+"NAICSCode":"928110",
+"NAICSDesc":"National Security"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"OH7571724312",
+"EPASystem":"RCRAInfo",
+"NAICSCode":"92811",
+"NAICSDesc":"National Security"
+}
+]
+}
+]
+}
+,
+"SBEEventTotals":{
+}
+,
+"SIC":{
+"Sources":[
+{
+"SICCodes":[
+{
+"SourceID":"45433SDDSFDEPAR",
+"EPASystem":"TRI",
+"SICCode":"9711",
+"SICDesc":"National Security"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"OH0010243",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"9711",
+"SICDesc":"National Security"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"OH0105422",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"9711",
+"SICDesc":"National Security"
+}
+]
+}
+]
+}
+,
+"EffluentGuidelines":{
+}
+,
+"InspectionEnforcementSummary":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"12/19/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate":"12/19/2021",
+"EndDate":"09/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate":"12/19/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"SDWA",
+"StartDate":"07/01/2021",
+"EndDate":"06/30/2026"
+}
+]
+,
+"Source":[
+{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"SourceID":"OH0000000829700441",
+"InspectionCount":"1",
+"DateLastInspection":"09/13/2024",
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"OH0010243",
+"InspectionCount":"1",
+"DateLastInspection":"05/01/2025",
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"OH0105422",
+"InspectionCount":"1",
+"DateLastInspection":"05/01/2025",
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"OH2570090066",
+"InspectionCount":"5",
+"DateLastInspection":"06/23/2026",
+"FormalEnfActCount":"2",
+"TotalPenalties":"$7,500"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"OH7571724312",
+"InspectionCount":"9",
+"DateLastInspection":"07/28/2026",
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"OHR000150987",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"SDWA",
+"EPASystem":"SDWIS",
+"SourceID":"OH2903312",
+"InspectionCount":null,
+"DateLastInspection":null,
+"FormalEnfActCount":"2",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"SDWA",
+"EPASystem":"SDWIS",
+"SourceID":"OH2903412",
+"InspectionCount":null,
+"DateLastInspection":null,
+"FormalEnfActCount":"2",
+"TotalPenalties":"$0"
+}
+]
+}
+,
+"ComplianceHistory":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"12/19/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate":"12/19/2021",
+"EndDate":"09/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate":"12/19/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"SDWA",
+"StartDate":"07/01/2021",
+"EndDate":"06/30/2026"
+}
+]
+,
+"Inspection":[
+{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"11/17/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000AP50577"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"04/10/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 04/20/2026 Facility Reported Deviations",
+"CompMonitorID":"OH000AT323570"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"03/24/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000AP48315"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/13/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35725E30731"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/13/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35725E30729"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/13/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35725E30727"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/13/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35725E30732"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/13/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35725E30728"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/13/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35725E30730"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/07/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35722E30724"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/07/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35722E30721"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/07/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35722E30722"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/07/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35722E30725"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/07/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35722E30726"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/07/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35722E30719"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/07/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35722E30723"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/07/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS35722E30720"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"09/10/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000AP46510"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/06/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 03/11/2025 Facility Reported Deviations",
+"CompMonitorID":"OH000AT300502"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE On-Site",
+"LeadAgency":"State",
+"Date":"09/13/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000AF22819"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"09/09/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000AP44484"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"05/30/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 06/05/2024 Facility Reported Deviations",
+"CompMonitorID":"OH000AT285215"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/26/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 03/27/2024 Facility Reported Deviations",
+"CompMonitorID":"OH000AT282510"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"03/13/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000AP44120"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"02/27/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000AP43687"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/24/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS33379E25763"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/24/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS33383E25764"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"12/08/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000AP43400"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"04/12/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 05/09/2023 Facility Reported Deviations",
+"CompMonitorID":"OH000AT262300"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/27/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32254E22811"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/27/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32256E22814"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/27/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32256E22816"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/27/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32254E22813"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/27/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32254E22812"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/27/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32256E22815"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/27/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32254E22810"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/27/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32256E22817"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/24/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32278E22818"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/24/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32279E22821"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/24/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32278E22819"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"01/24/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"OH000AS32279E22820"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"04/25/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 05/26/2022 Facility Reported Deviations",
+"CompMonitorID":"OH000AT243385"
+}
+,{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"01/25/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000AP40589"
+}
+,{
+"Statute":"CWA",
+"SourceID":"OH0010243",
+"EPASystem":"ICIS-NPDES",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Base Program - Evaluation",
+"LeadAgency":"State",
+"Date":"05/01/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000NQ0000113612"
+}
+,{
+"Statute":"CWA",
+"SourceID":"OH0105422",
+"EPASystem":"ICIS-NPDES",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Base Program - Evaluation",
+"LeadAgency":"State",
+"Date":"05/01/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"OH000NQ0000113670"
+}
+,{
+"Statute":"CWA",
+"SourceID":"R5-OH-00393",
+"EPASystem":"ICIS (OIL)",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Plan Review - Off-Site",
+"LeadAgency":"EPA",
+"Date":"01/27/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000FOIL0000000000000559"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH2570090066",
+"EPASystem":"RCRAInfo/ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"06/23/2026",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH2570090066",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Evaluation",
+"LeadAgency":"EPA",
+"Date":"07/30/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000F1743692"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH2570090066",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"07/30/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH2570090066",
+"EPASystem":"RCRAInfo/ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"08/14/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH2570090066",
+"EPASystem":"RCRAInfo/ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"09/27/2023",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH2570090066",
+"EPASystem":"RCRAInfo/ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"04/21/2022",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"Violations Or Compliance Issues Were Found",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"State",
+"Date":"07/28/2026",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"051"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"EPASystem":"RCRAInfo/ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"06/23/2026",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Evaluation",
+"LeadAgency":"EPA",
+"Date":"07/30/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000F1743706"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"07/30/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"Undetermined, Agency May Still be Determining",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"State",
+"Date":"07/23/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"050"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"State",
+"Date":"08/15/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"049"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"EPASystem":"RCRAInfo/ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"08/14/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"EPASystem":"RCRAInfo/ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"09/27/2023",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"Violations Or Compliance Issues Were Found",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"State",
+"Date":"08/31/2023",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"048"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"EPASystem":"RCRAInfo/ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"04/21/2022",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"Violations Or Compliance Issues Were Found",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903312",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Evaluation",
+"LeadAgency":"EPA",
+"Date":"12/04/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000F1759685"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903312",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Evaluation",
+"LeadAgency":"EPA",
+"Date":"12/04/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000F1759687"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903312",
+"EPASystem":"ICIS",
+"ActivityType":"Offsite Record Review",
+"InspectionType":"Desk Audit",
+"LeadAgency":"EPA",
+"Date":"08/13/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000F1743816"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903312",
+"EPASystem":"SDWIS",
+"ActivityType":null,
+"InspectionType":"Sanitary Survey, Complete",
+"LeadAgency":"State",
+"Date":"10/02/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"13"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903312",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Evaluation",
+"LeadAgency":"EPA",
+"Date":"04/27/2022",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000F1584364"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903312",
+"EPASystem":"SDWIS",
+"ActivityType":null,
+"InspectionType":"Sanitary Survey, Complete",
+"LeadAgency":"State",
+"Date":"11/16/2021",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"12"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903412",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Evaluation",
+"LeadAgency":"EPA",
+"Date":"12/04/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000F1759684"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903412",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Evaluation",
+"LeadAgency":"EPA",
+"Date":"12/04/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000F1759683"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903412",
+"EPASystem":"ICIS",
+"ActivityType":"Offsite Record Review",
+"InspectionType":"Desk Audit",
+"LeadAgency":"EPA",
+"Date":"08/13/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000F1743817"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903412",
+"EPASystem":"SDWIS",
+"ActivityType":null,
+"InspectionType":"Sanitary Survey, Complete",
+"LeadAgency":"State",
+"Date":"10/02/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"12"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903412",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Evaluation",
+"LeadAgency":"EPA",
+"Date":"04/27/2022",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"05000F1584361"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903412",
+"EPASystem":"SDWIS",
+"ActivityType":null,
+"InspectionType":"Sanitary Survey, Complete",
+"LeadAgency":"State",
+"Date":"11/16/2021",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"11"
+}
+]
+}
+,
+"ComplianceSummary":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"01/01/2024",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate":"10/01/2023",
+"EndDate":"09/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate":"01/01/2024",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"SDWA",
+"StartDate":"07/01/2023",
+"EndDate":"06/30/2026"
+}
+]
+,
+"Source":[
+{
+"Statute":"CAA",
+"SourceID":"OH0000000829700441",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/19/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"OH0010243",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"09/30/2026",
+"QtrsInNC":"2"
+}
+,{
+"Statute":"CWA",
+"SourceID":"OH0105422",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"09/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH2570090066",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/19/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH7571724312",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/19/2026",
+"QtrsInNC":"2"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OHR000150987",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/19/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903312",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903412",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+]
+}
+,
+"CWA3YrCompliance":{
+"Header":{
+"Qtr1Start":"10/01/2023",
+"Qtr1End":"12/31/2023",
+"Qtr2Start":"01/01/2024",
+"Qtr2End":"03/31/2024",
+"Qtr3Start":"04/01/2024",
+"Qtr3End":"06/30/2024",
+"Qtr4Start":"07/01/2024",
+"Qtr4End":"09/30/2024",
+"Qtr5Start":"10/01/2024",
+"Qtr5End":"12/31/2024",
+"Qtr6Start":"01/01/2025",
+"Qtr6End":"03/31/2025",
+"Qtr7Start":"04/01/2025",
+"Qtr7End":"06/30/2025",
+"Qtr8Start":"07/01/2025",
+"Qtr8End":"09/30/2025",
+"Qtr9Start":"10/01/2025",
+"Qtr9End":"12/31/2025",
+"Qtr10Start":"01/01/2026",
+"Qtr10End":"03/31/2026",
+"Qtr11Start":"04/01/2026",
+"Qtr11End":"06/30/2026",
+"Qtr12Start":"07/01/2026",
+"Qtr12End":"09/30/2026",
+"Qtr13Start":"10/01/2026",
+"Qtr13End":"12/18/2026"
+}
+,
+"Sources":[
+{
+"Status":[
+{
+"SourceID":"OH0010243",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"Significant/Category I Noncompliance",
+"Qtr6Status":"Significant/Category I Noncompliance",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified",
+"Qtr13Status":"Undetermined"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"OH0105422",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified",
+"Qtr13Status":"Undetermined"
+}
+]
+}
+]
+}
+,
+"CWARNCCompliance":{
+"Header":{
+"Qtr1Start":"10/01/2023",
+"Qtr1End":"12/31/2023",
+"Qtr2Start":"01/01/2024",
+"Qtr2End":"03/31/2024",
+"Qtr3Start":"04/01/2024",
+"Qtr3End":"06/30/2024",
+"Qtr4Start":"07/01/2024",
+"Qtr4End":"09/30/2024",
+"Qtr5Start":"10/01/2024",
+"Qtr5End":"12/31/2024",
+"Qtr6Start":"01/01/2025",
+"Qtr6End":"03/31/2025",
+"Qtr7Start":"04/01/2025",
+"Qtr7End":"06/30/2025",
+"Qtr8Start":"07/01/2025",
+"Qtr8End":"09/30/2025",
+"Qtr9Start":"10/01/2025",
+"Qtr9End":"12/31/2025",
+"Qtr10Start":"01/01/2026",
+"Qtr10End":"03/31/2026",
+"Qtr11Start":"04/01/2026",
+"Qtr11End":"06/30/2026",
+"Qtr12Start":"07/01/2026",
+"Qtr12End":"09/30/2026"
+}
+,
+"Sources":[
+{
+"Status":[
+{
+"SourceID":"OH0010243",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":"Resolved",
+"Qtr4Status":"Resolved",
+"Qtr5Status":"Effluent - Non-monthly Average Limit",
+"Qtr6Status":"Effluent - Non-monthly Average Limit",
+"Qtr7Status":"Resolved",
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"OH0105422",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+]
+}
+,
+"CWA3YrD80D90Counts":{
+"Header":{
+"Qtr1Start":"10/01/2023",
+"Qtr1End":"12/31/2023",
+"Qtr2Start":"01/01/2024",
+"Qtr2End":"03/31/2024",
+"Qtr3Start":"04/01/2024",
+"Qtr3End":"06/30/2024",
+"Qtr4Start":"07/01/2024",
+"Qtr4End":"09/30/2024",
+"Qtr5Start":"10/01/2024",
+"Qtr5End":"12/31/2024",
+"Qtr6Start":"01/01/2025",
+"Qtr6End":"03/31/2025",
+"Qtr7Start":"04/01/2025",
+"Qtr7End":"06/30/2025",
+"Qtr8Start":"07/01/2025",
+"Qtr8End":"09/30/2025",
+"Qtr9Start":"10/01/2025",
+"Qtr9End":"12/31/2025",
+"Qtr10Start":"01/01/2026",
+"Qtr10End":"03/31/2026",
+"Qtr11Start":"04/01/2026",
+"Qtr11End":"06/30/2026",
+"Qtr12Start":"07/01/2026",
+"Qtr12End":"09/30/2026",
+"Qtr13Start":"10/01/2026",
+"Qtr13End":"12/18/2026"
+}
+,
+"Sources":[
+{
+"Status":[
+{
+"SourceID":"OH0010243",
+"MissingLate":"MISSING",
+"Qtr1Count":null,
+"Qtr2Count":null,
+"Qtr3Count":"24",
+"Qtr4Count":null,
+"Qtr5Count":null,
+"Qtr6Count":null,
+"Qtr7Count":null,
+"Qtr8Count":null,
+"Qtr9Count":null,
+"Qtr10Count":null,
+"Qtr11Count":null,
+"Qtr12Count":null,
+"Qtr13Count":null
+}
+]
+}
+]
+}
+,
+"CWAEffluentComplianceEXP":{
+"Header":{
+"Qtr1Start":"10/01/2023",
+"Qtr1End":"12/31/2023",
+"Qtr2Start":"01/01/2024",
+"Qtr2End":"03/31/2024",
+"Qtr3Start":"04/01/2024",
+"Qtr3End":"06/30/2024",
+"Qtr4Start":"07/01/2024",
+"Qtr4End":"09/30/2024",
+"Qtr5Start":"10/01/2024",
+"Qtr5End":"12/31/2024",
+"Qtr6Start":"01/01/2025",
+"Qtr6End":"03/31/2025",
+"Qtr7Start":"04/01/2025",
+"Qtr7End":"06/30/2025",
+"Qtr8Start":"07/01/2025",
+"Qtr8End":"09/30/2025",
+"Qtr9Start":"10/01/2025",
+"Qtr9End":"12/31/2025",
+"Qtr10Start":"01/01/2026",
+"Qtr10End":"03/31/2026",
+"Qtr11Start":"04/01/2026",
+"Qtr11End":"06/30/2026",
+"Qtr12Start":"07/01/2026",
+"Qtr12End":"09/30/2026",
+"Qtr13Start":"10/01/2026",
+"Qtr13End":"12/18/2026",
+"Mnth1Start":"10/01/2023",
+"Mnth1End":"10/31/2023",
+"Mnth2Start":"11/01/2023",
+"Mnth2End":"11/30/2023",
+"Mnth3Start":"12/01/2023",
+"Mnth3End":"12/31/2023",
+"Mnth4Start":"01/01/2024",
+"Mnth4End":"01/31/2024",
+"Mnth5Start":"02/01/2024",
+"Mnth5End":"02/29/2024",
+"Mnth6Start":"03/01/2024",
+"Mnth6End":"03/31/2024",
+"Mnth7Start":"04/01/2024",
+"Mnth7End":"04/30/2024",
+"Mnth8Start":"05/01/2024",
+"Mnth8End":"05/31/2024",
+"Mnth9Start":"06/01/2024",
+"Mnth9End":"06/30/2024",
+"Mnth10Start":"07/01/2024",
+"Mnth10End":"07/31/2024",
+"Mnth11Start":"08/01/2024",
+"Mnth11End":"08/31/2024",
+"Mnth12Start":"09/01/2024",
+"Mnth12End":"09/30/2024",
+"Mnth13Start":"10/01/2024",
+"Mnth13End":"10/31/2024",
+"Mnth14Start":"11/01/2024",
+"Mnth14End":"11/30/2024",
+"Mnth15Start":"12/01/2024",
+"Mnth15End":"12/31/2024",
+"Mnth16Start":"01/01/2025",
+"Mnth16End":"01/31/2025",
+"Mnth17Start":"02/01/2025",
+"Mnth17End":"02/28/2025",
+"Mnth18Start":"03/01/2025",
+"Mnth18End":"03/31/2025",
+"Mnth19Start":"04/01/2025",
+"Mnth19End":"04/30/2025",
+"Mnth20Start":"05/01/2025",
+"Mnth20End":"05/31/2025",
+"Mnth21Start":"06/01/2025",
+"Mnth21End":"06/30/2025",
+"Mnth22Start":"07/01/2025",
+"Mnth22End":"07/31/2025",
+"Mnth23Start":"08/01/2025",
+"Mnth23End":"08/31/2025",
+"Mnth24Start":"09/01/2025",
+"Mnth24End":"09/30/2025",
+"Mnth25Start":"10/01/2025",
+"Mnth25End":"10/31/2025",
+"Mnth26Start":"11/01/2025",
+"Mnth26End":"11/30/2025",
+"Mnth27Start":"12/01/2025",
+"Mnth27End":"12/31/2025",
+"Mnth28Start":"01/01/2026",
+"Mnth28End":"01/31/2026",
+"Mnth29Start":"02/01/2026",
+"Mnth29End":"02/28/2026",
+"Mnth30Start":"03/01/2026",
+"Mnth30End":"03/31/2026",
+"Mnth31Start":"04/01/2026",
+"Mnth31End":"04/30/2026",
+"Mnth32Start":"05/01/2026",
+"Mnth32End":"05/31/2026",
+"Mnth33Start":"06/01/2026",
+"Mnth33End":"06/30/2026",
+"Mnth34Start":"07/01/2026",
+"Mnth34End":"07/31/2026",
+"Mnth35Start":"08/01/2026",
+"Mnth35End":"08/31/2026",
+"Mnth36Start":"09/01/2026",
+"Mnth36End":"09/30/2026",
+"Mnth37Start":"10/01/2026",
+"Mnth37End":"10/31/2026",
+"Mnth38Start":"11/01/2026",
+"Mnth38End":"11/30/2026",
+"Mnth39Start":"12/01/2026",
+"Mnth39End":"12/18/2026"
+}
+,
+"Sources":[
+{
+"Parameters":[
+{
+"SourceID":"OH0010243",
+"ParameterCode":"50060",
+"ParameterName":"Chlorine, total residual",
+"DischargePoint":"003 - A",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"NMth",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":"R",
+"Qtr5Value":"4005%",
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":"R",
+"Mnth13Value":"OCT 3637%",
+"Mnth14Status":"R",
+"Mnth14Value":"NOV 4005%",
+"Mnth15Status":null,
+"Mnth15Value":"DEC",
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":null,
+"Mnth23Status":null,
+"Mnth23Value":null,
+"Mnth24Status":null,
+"Mnth24Value":null,
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+]
+}
+]
+}
+,
+"CWACSComplianceNew":{
+}
+,
+"CWAPSComplianceNew":{
+}
+,
+"CWASECompliance":{
+"Header":{
+"Qtr1Start":"10/01/2023",
+"Qtr1End":"12/31/2023",
+"Qtr2Start":"01/01/2024",
+"Qtr2End":"03/31/2024",
+"Qtr3Start":"04/01/2024",
+"Qtr3End":"06/30/2024",
+"Qtr4Start":"07/01/2024",
+"Qtr4End":"09/30/2024",
+"Qtr5Start":"10/01/2024",
+"Qtr5End":"12/31/2024",
+"Qtr6Start":"01/01/2025",
+"Qtr6End":"03/31/2025",
+"Qtr7Start":"04/01/2025",
+"Qtr7End":"06/30/2025",
+"Qtr8Start":"07/01/2025",
+"Qtr8End":"09/30/2025",
+"Qtr9Start":"10/01/2025",
+"Qtr9End":"12/31/2025",
+"Qtr10Start":"01/01/2026",
+"Qtr10End":"03/31/2026",
+"Qtr11Start":"04/01/2026",
+"Qtr11End":"06/30/2026",
+"Qtr12Start":"07/01/2026",
+"Qtr12End":"09/30/2026",
+"Qtr13Start":"10/01/2026",
+"Qtr13End":"12/18/2026"
+}
+,
+"Sources":[
+{
+"Violations":[
+{
+"SourceID":"OH0010243",
+"ViolationDesc":"Permit Violations - Violation Specified in Comment",
+"NPDESViolationId":"3680032472",
+"Agency":"State",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":"11/21/2024-12/24/2024",
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null
+}
+]
+}
+]
+}
+,
+"CWAEffluentALRExceedencesEXP":{
+}
+,
+"AirCompliance":{
+"Header":{
+"Qtr1Start":"01/01/2024",
+"Qtr1End":"03/31/2024",
+"Qtr2Start":"04/01/2024",
+"Qtr2End":"06/30/2024",
+"Qtr3Start":"07/01/2024",
+"Qtr3End":"09/30/2024",
+"Qtr4Start":"10/01/2024",
+"Qtr4End":"12/31/2024",
+"Qtr5Start":"01/01/2025",
+"Qtr5End":"03/31/2025",
+"Qtr6Start":"04/01/2025",
+"Qtr6End":"06/30/2025",
+"Qtr7Start":"07/01/2025",
+"Qtr7End":"09/30/2025",
+"Qtr8Start":"10/01/2025",
+"Qtr8End":"12/31/2025",
+"Qtr9Start":"01/01/2026",
+"Qtr9End":"03/31/2026",
+"Qtr10Start":"04/01/2026",
+"Qtr10End":"06/30/2026",
+"Qtr11Start":"07/01/2026",
+"Qtr11End":"09/30/2026",
+"Qtr12Start":"10/01/2026",
+"Qtr12End":"12/31/2026"
+}
+,
+"Sources":[
+{
+"PermitHistory":{
+"SourceID":"OH0000000829700441",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified"
+}
+,
+"HPVHistory":{
+"SourceID":"OH0000000829700441",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+,
+"HPVProgramsPollutants":[
+]
+,
+"FRVProgramsPollutants":[
+]
+,
+"AFSPrograms":[
+]
+}
+]
+}
+,
+"BflmCompliance":{
+}
+,
+"RCRACompliance":{
+"Qtr1Start":"01/01/2024",
+"Qtr1End":"03/31/2024",
+"Qtr2Start":"04/01/2024",
+"Qtr2End":"06/30/2024",
+"Qtr3Start":"07/01/2024",
+"Qtr3End":"09/30/2024",
+"Qtr4Start":"10/01/2024",
+"Qtr4End":"12/31/2024",
+"Qtr5Start":"01/01/2025",
+"Qtr5End":"03/31/2025",
+"Qtr6Start":"04/01/2025",
+"Qtr6End":"06/30/2025",
+"Qtr7Start":"07/01/2025",
+"Qtr7End":"09/30/2025",
+"Qtr8Start":"10/01/2025",
+"Qtr8End":"12/31/2025",
+"Qtr9Start":"01/01/2026",
+"Qtr9End":"03/31/2026",
+"Qtr10Start":"04/01/2026",
+"Qtr10End":"06/30/2026",
+"Qtr11Start":"07/01/2026",
+"Qtr11End":"09/30/2026",
+"Qtr12Start":"10/01/2026",
+"Qtr12End":"12/31/2026"
+,
+"Sources":[
+{
+"Status":{
+"SourceID":"OH2570090066",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified"
+}
+,
+"Evaluations":[
+]
+,
+"Violations":[
+]
+}
+,{
+"Status":{
+"SourceID":"OH7571724312",
+"Qtr1Status":"Violation Identified",
+"Qtr2Status":"Violation",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified"
+}
+,
+"Evaluations":[
+]
+,
+"Violations":[
+{
+"SourceID":"OH7571724312",
+"ViolationType":"FSS",
+"Violation":"Federal or State Statute",
+"Agency":"EPA",
+"Qtr1Status":"04/21/2022",
+"Qtr2Status":"06/06/2024",
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null,
+"RCRAViolReportURL":"https://echo.epa.gov/violation-report?p_id=OH7571724312&p_viol_activity_location=OH&p_viol_seq=45&p_viol_determined_by_agency=E"
+}
+,{
+"SourceID":"OH7571724312",
+"ViolationType":"264.D",
+"Violation":"TSD - Contingency Plan and Emergency Procedures",
+"Agency":"EPA",
+"Qtr1Status":"09/27/2023",
+"Qtr2Status":"06/06/2024",
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null,
+"RCRAViolReportURL":"https://echo.epa.gov/violation-report?p_id=OH7571724312&p_viol_activity_location=OH&p_viol_seq=46&p_viol_determined_by_agency=E"
+}
+]
+}
+,{
+"Status":{
+"SourceID":"OHR000150987",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified"
+}
+,
+"Evaluations":[
+]
+,
+"Violations":[
+]
+}
+]
+}
+,
+"SDWISCompliance":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026",
+"Qtr13Start":"07/01/2026",
+"Qtr13End":"09/30/2026"
+,
+"Sources":[
+{
+"Status":{
+"SourceID":"OH2903312",
+"Qtr1Status":"No Violation",
+"Qtr2Status":"No Violation",
+"Qtr3Status":"No Violation",
+"Qtr4Status":"No Violation",
+"Qtr5Status":"No Violation",
+"Qtr6Status":"No Violation",
+"Qtr7Status":"No Violation",
+"Qtr8Status":"No Violation",
+"Qtr9Status":"No Violation",
+"Qtr10Status":"No Violation",
+"Qtr11Status":"No Violation",
+"Qtr12Status":"No Violation",
+"Qtr13Status":"In Progress"
+}
+,
+"RulesViolated":[
+]
+}
+,{
+"Status":{
+"SourceID":"OH2903412",
+"Qtr1Status":"No Violation",
+"Qtr2Status":"No Violation",
+"Qtr3Status":"No Violation",
+"Qtr4Status":"No Violation",
+"Qtr5Status":"No Violation",
+"Qtr6Status":"No Violation",
+"Qtr7Status":"No Violation",
+"Qtr8Status":"No Violation",
+"Qtr9Status":"No Violation",
+"Qtr10Status":"No Violation",
+"Qtr11Status":"No Violation",
+"Qtr12Status":"No Violation",
+"Qtr13Status":"In Progress"
+}
+,
+"RulesViolated":[
+]
+}
+]
+}
+,
+"Watersheds":{
+"WBD12s":[
+{
+"WBD12":"050800011903",
+"WBD12Name":"Huffman Dam-Mad River",
+"ICISWaterBodyNames":null,
+"BeachCloseLastYearFlg":"No",
+"BeachCloseLast2yrsFlg":"No",
+"PossibleImpairingParameters":"Oxygen demand, chem. (low level) (COD)",
+"E90PossibleImpairingParameters":null,
+"EsaAquaticSpeciesFlg":"Yes"
+}
+,{
+"WBD12":"050800011904",
+"WBD12Name":"City of Dayton-Mad River",
+"ICISWaterBodyNames":null,
+"BeachCloseLastYearFlg":"No",
+"BeachCloseLast2yrsFlg":"No",
+"PossibleImpairingParameters":"Oxygen demand, chem. (low level) (COD)",
+"E90PossibleImpairingParameters":null,
+"EsaAquaticSpeciesFlg":"Yes"
+}
+]
+}
+,
+"AssessedWaters":{
+"AssessmentUnits":[
+{
+"State":"OH",
+"ReportingCycle":"2024",
+"AssessmentUnitIdentifier":"OH050800011904",
+"AUURL":"https://mywaterway.epa.gov/waterbody-report/21OHIO/OH050800011904",
+"AssessmentUnitName":"City of Dayton-Mad River",
+"WaterCondition":"Impaired - 303(d) Listed - With Restoration Plan",
+"CauseGroupsImpaired":"HABITAT ALTERATIONS | HYDROLOGIC ALTERATION | ORGANIC ENRICHMENT/OXYGEN DEPLETION",
+"DrinkingWaterUse":null,
+"EcologicalUse":"Not Supporting",
+"AquaticLifeUse":"Not Supporting",
+"FishConsumptionUse":"Fully Supporting",
+"RecreationUse":"Not Assessed",
+"OtherUse":null
+}
+,{
+"State":"OH",
+"ReportingCycle":"2024",
+"AssessmentUnitIdentifier":"OH050800011903",
+"AUURL":"https://mywaterway.epa.gov/waterbody-report/21OHIO/OH050800011903",
+"AssessmentUnitName":"Huffman Dam-Mad River",
+"WaterCondition":"Impaired - 303(d) Listed",
+"CauseGroupsImpaired":"PATHOGENS",
+"DrinkingWaterUse":null,
+"EcologicalUse":"Insufficient Information",
+"AquaticLifeUse":"Insufficient Information",
+"FishConsumptionUse":"Not Assessed",
+"RecreationUse":"Not Supporting",
+"OtherUse":null
+}
+,{
+"State":"OH",
+"ReportingCycle":"2024",
+"AssessmentUnitIdentifier":"OHLR050800019003",
+"AUURL":"https://mywaterway.epa.gov/waterbody-report/21OHIO/OHLR050800019003",
+"AssessmentUnitName":"Mad River Mainstem (Donnels Creek to mouth)",
+"WaterCondition":"Impaired - 303(d) Listed",
+"CauseGroupsImpaired":"PATHOGENS | POLYCHLORINATED BIPHENYLS (PCBS)",
+"DrinkingWaterUse":"Insufficient Information",
+"EcologicalUse":"Fully Supporting",
+"AquaticLifeUse":"Fully Supporting",
+"FishConsumptionUse":"Not Supporting",
+"RecreationUse":"Not Supporting",
+"OtherUse":null
+}
+]
+}
+,
+"Notices":{
+"ProgramDates":[
+{
+"Program":"CWA",
+"StartDate":"12/19/2021",
+"EndDate":"09/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate":"12/19/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"SDWA",
+"StartDate":"07/01/2021",
+"EndDate":"06/30/2026"
+}
+,{
+"Program":"SDWA / 1412/1414",
+"StartDate":null,
+"EndDate":null
+}
+]
+,
+"Notice":[
+{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"OH0010243",
+"ActionType":"Base Program - Letter of Violation/ Warning Letter",
+"LeadAgency":"State",
+"NoticeDate":"11/21/2024",
+"EnfIdentifier":"OH-I00106796",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"OH7571724312",
+"ActionType":"WRITTEN INFORMAL",
+"LeadAgency":"EPA",
+"NoticeDate":"05/02/2024",
+"EnfIdentifier":"001",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"OH7571724312",
+"ActionType":"WRITTEN INFORMAL",
+"LeadAgency":"EPA",
+"NoticeDate":"01/18/2023",
+"EnfIdentifier":"001",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"SDWA",
+"EPASystem":"SDWIS",
+"SourceID":"OH2903312",
+"ActionType":"Federal Violation/Reminder Notice",
+"LeadAgency":"EPA",
+"NoticeDate":"01/10/2024",
+"EnfIdentifier":"9999900000000000003",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"SDWA",
+"EPASystem":"SDWIS",
+"SourceID":"OH2903312",
+"ActionType":"Federal issued Formal Notice of Violation",
+"LeadAgency":"EPA",
+"NoticeDate":"01/01/2024",
+"EnfIdentifier":"9999900000000000001",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"SDWA",
+"EPASystem":"SDWIS",
+"SourceID":"OH2903412",
+"ActionType":"Federal issued Formal Notice of Violation",
+"LeadAgency":"EPA",
+"NoticeDate":"01/10/2024",
+"EnfIdentifier":"9999900000000000001",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"SDWA",
+"EPASystem":"SDWIS",
+"SourceID":"OH2903412",
+"ActionType":"Federal Violation/Reminder Notice",
+"LeadAgency":"EPA",
+"NoticeDate":"01/10/2024",
+"EnfIdentifier":"9999900000000000003",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"SDWA / 1412/1414",
+"EPASystem":"ICIS",
+"SourceID":"37352",
+"ActionType":"Notice of Violation",
+"LeadAgency":"EPA",
+"NoticeDate":"01/10/2024",
+"EnfIdentifier":"05-200236731",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"SDWA / 1412/1414",
+"EPASystem":"ICIS",
+"SourceID":"42965",
+"ActionType":"Notice of Violation",
+"LeadAgency":"EPA",
+"NoticeDate":"01/10/2024",
+"EnfIdentifier":"05-200236732",
+"OfficialFlag":"Y"
+}
+]
+}
+,
+"FormalActions":{
+"ProgramDates":[
+{
+"Program":"RCRA",
+"StartDate":"12/19/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"SDWA",
+"StartDate":"07/01/2021",
+"EndDate":"06/30/2026"
+}
+]
+,
+"Action":[
+{
+"Statute":"RCRA",
+"SourceID":"OH2570090066",
+"ActionType":"FINAL 3008(A) COMPLIANCE ORDER",
+"LeadAgency":"EPA",
+"ActionDate":"09/14/2023",
+"PenaltyAmount":"$7,500",
+"PenaltyDesc":"Final Monetary Penalty"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"OH2570090066",
+"ActionType":"INITIAL 3008(A) COMPLIANCE",
+"LeadAgency":"EPA",
+"ActionDate":"09/14/2023",
+"PenaltyAmount":null,
+"PenaltyDesc":null
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903312",
+"ActionType":"Federal Final Administrative Order issued",
+"LeadAgency":"EPA",
+"ActionDate":"09/09/2024",
+"PenaltyAmount":null,
+"PenaltyDesc":null
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903312",
+"ActionType":"Federal Final Administrative Order issued",
+"LeadAgency":"EPA",
+"ActionDate":"09/03/2024",
+"PenaltyAmount":null,
+"PenaltyDesc":null
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903412",
+"ActionType":"Federal Final Administrative Order issued",
+"LeadAgency":"EPA",
+"ActionDate":"09/09/2024",
+"PenaltyAmount":null,
+"PenaltyDesc":null
+}
+,{
+"Statute":"SDWA",
+"SourceID":"OH2903412",
+"ActionType":"Federal Final Administrative Order issued",
+"LeadAgency":"EPA",
+"ActionDate":"09/03/2024",
+"PenaltyAmount":null,
+"PenaltyDesc":null
+}
+]
+}
+,
+"ICISFormalActions":{
+"ProgramDates":[
+{
+"Program":"RCRA",
+"StartDate":"12/19/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"SDWA",
+"StartDate":"07/01/2021",
+"EndDate":"06/30/2026"
+}
+]
+,
+"Action":[
+{
+"StatuteCode":"RCRA",
+"LawSectionCode":"3005",
+"CaseID":"05-2023-9913",
+"ActivityName":"Wright-Patterson Air Force Base (Area A) (ESA)",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"Wright-Patterson Air Force Base (Area A) (ESA)",
+"IssueDate":"09/14/2023",
+"NumberSettlements":"1",
+"TotalCostRecovery":"$0",
+"SettlementDate":"09/14/2023",
+"LatestSettlementEnteredDate":"09/14/2023",
+"FederalPenalty":"$7,500",
+"StateLocalPenalty":"$0",
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+,{
+"StatuteCode":"RCRA",
+"LawSectionCode":"3005",
+"CaseID":"05-2023-9912",
+"ActivityName":"Wright-Patterson Air Force Base (ESA) (Area B)",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"Wright-Patterson Air Force Base (ESA) (Area B)",
+"IssueDate":"09/14/2023",
+"NumberSettlements":"1",
+"TotalCostRecovery":"$0",
+"SettlementDate":"09/14/2023",
+"LatestSettlementEnteredDate":"09/14/2023",
+"FederalPenalty":"$2,500",
+"StateLocalPenalty":"$0",
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+,{
+"StatuteCode":"SDWA",
+"LawSectionCode":"1412/1414",
+"CaseID":"05-2024-1044",
+"ActivityName":"AWOM LLC, Wright-Patterson AFB Area A PWS | AOC",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"AWOM LLC, Wright-Patterson AFB Area A PWS | AOC",
+"IssueDate":"08/30/2024",
+"NumberSettlements":"1",
+"TotalCostRecovery":"$0",
+"SettlementDate":"08/30/2024",
+"LatestSettlementEnteredDate":"08/30/2024",
+"FederalPenalty":"$0",
+"StateLocalPenalty":"$0",
+"SepCost":"$0",
+"CompActionCost":"$12,000"
+}
+,{
+"StatuteCode":"SDWA",
+"LawSectionCode":"1412/1414",
+"CaseID":"05-2024-1048",
+"ActivityName":"AWOM LLC, Wright-Patterson AFB Area B PWS | AOC",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"AWOM LLC, Wright-Patterson AFB Area B PWS | AOC",
+"IssueDate":"08/30/2024",
+"NumberSettlements":"1",
+"TotalCostRecovery":"$0",
+"SettlementDate":"08/30/2024",
+"LatestSettlementEnteredDate":"08/30/2024",
+"FederalPenalty":"$0",
+"StateLocalPenalty":"$0",
+"SepCost":"$0",
+"CompActionCost":"$12,000"
+}
+]
+}
+,
+"CaseFormalActions":{
+"ProgramDates":[
+{
+"Program":"RCRA",
+"StartDate":"12/19/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"SDWA",
+"StartDate":"07/01/2021",
+"EndDate":"06/30/2026"
+}
+]
+,
+"Action":[
+{
+"DataSource":"I",
+"StatuteCode":"RCRA",
+"LawSectionCode":"3002",
+"CaseID":"05-2023-9913",
+"ActivityID":"3603723070",
+"EPASystem":"ICIS",
+"SourceID":"RCRAINFO/OH2570090066",
+"ActivityName":"Wright-Patterson Air Force Base (Area A) (ESA)",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"Wright-Patterson Air Force Base (Area A) (ESA)",
+"IssueDate":"09/14/2023",
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":"$0",
+"SettlementDate":"09/14/2023",
+"FederalPenalty":"$7,500",
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":"$7,500",
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+]
+}
+}
+,{
+"DataSource":"I",
+"StatuteCode":"RCRA",
+"LawSectionCode":"3005",
+"CaseID":"05-2023-9912",
+"ActivityID":"3603723069",
+"EPASystem":"ICIS",
+"SourceID":"RCRAINFO/OH7571724312",
+"ActivityName":"Wright-Patterson Air Force Base (ESA) (Area B)",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"Wright-Patterson Air Force Base (ESA) (Area B)",
+"IssueDate":"09/14/2023",
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":"$0",
+"SettlementDate":"09/14/2023",
+"FederalPenalty":"$2,500",
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":"$2,500",
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+]
+}
+}
+,{
+"DataSource":"I",
+"StatuteCode":"RCRA",
+"LawSectionCode":"3002",
+"CaseID":"05-2023-9913",
+"ActivityID":"3603723070",
+"EPASystem":"ICIS",
+"SourceID":"RCRAINFO/OH7571724312",
+"ActivityName":"Wright-Patterson Air Force Base (Area A) (ESA)",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"Wright-Patterson Air Force Base (Area A) (ESA)",
+"IssueDate":"09/14/2023",
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":"$0",
+"SettlementDate":"09/14/2023",
+"FederalPenalty":"$7,500",
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":"$7,500",
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+]
+}
+}
+,{
+"DataSource":"R",
+"StatuteCode":"RCRA",
+"LawSectionCode":null,
+"CaseID":null,
+"ActivityID":null,
+"EPASystem":"RCRAInfo",
+"SourceID":"RCRAINFO/OH2570090066",
+"ActivityName":null,
+"LeadAgency":"EPA",
+"CaseType":"INITIAL 3008(A) COMPLIANCE",
+"CaseName":null,
+"IssueDate":null,
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":null,
+"SettlementDate":"09/14/2023",
+"FederalPenalty":null,
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":null,
+"SepCost":null,
+"CompActionCost":null
+}
+]
+}
+}
+,{
+"DataSource":"R",
+"StatuteCode":"RCRA",
+"LawSectionCode":null,
+"CaseID":null,
+"ActivityID":null,
+"EPASystem":"RCRAInfo",
+"SourceID":"RCRAINFO/OH2570090066",
+"ActivityName":null,
+"LeadAgency":"EPA",
+"CaseType":"FINAL 3008(A) COMPLIANCE ORDER",
+"CaseName":null,
+"IssueDate":null,
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":null,
+"SettlementDate":"09/14/2023",
+"FederalPenalty":"$7,500",
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":null,
+"SepCost":null,
+"CompActionCost":null
+}
+]
+}
+}
+,{
+"DataSource":"S",
+"StatuteCode":"SDWA",
+"LawSectionCode":null,
+"CaseID":null,
+"ActivityID":null,
+"EPASystem":"SDWIS",
+"SourceID":"SFDW/OH2903412",
+"ActivityName":null,
+"LeadAgency":"EPA",
+"CaseType":"Federal Final Administrative Order issued",
+"CaseName":null,
+"IssueDate":null,
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":null,
+"SettlementDate":"09/09/2024",
+"FederalPenalty":null,
+"StateLocalPenalty":null,
+"PenaltyAmountCollected":null,
+"SepCost":null,
+"CompActionCost":null
+}
+]
+}
+}
+,{
+"DataSource":"S",
+"StatuteCode":"SDWA",
+"LawSectionCode":null,
+"CaseID":null,
+"ActivityID":null,
+"EPASystem":"SDWIS",
+"SourceID":"SFDW/OH2903312",
+"ActivityName":null,
+"LeadAgency":"EPA",
+"CaseType":"Federal Final Administrative Order issued",
+"CaseName":null,
+"IssueDate":null,
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":null,
+"SettlementDate":"09/09/2024",
+"FederalPenalty":null,
+"StateLocalPenalty":null,
+"PenaltyAmountCollected":null,
+"SepCost":null,
+"CompActionCost":null
+}
+]
+}
+}
+,{
+"DataSource":"S",
+"StatuteCode":"SDWA",
+"LawSectionCode":null,
+"CaseID":null,
+"ActivityID":null,
+"EPASystem":"SDWIS",
+"SourceID":"SFDW/OH2903412",
+"ActivityName":null,
+"LeadAgency":"EPA",
+"CaseType":"Federal Final Administrative Order issued",
+"CaseName":null,
+"IssueDate":null,
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":null,
+"SettlementDate":"09/03/2024",
+"FederalPenalty":null,
+"StateLocalPenalty":null,
+"PenaltyAmountCollected":null,
+"SepCost":null,
+"CompActionCost":null
+}
+]
+}
+}
+,{
+"DataSource":"S",
+"StatuteCode":"SDWA",
+"LawSectionCode":null,
+"CaseID":null,
+"ActivityID":null,
+"EPASystem":"SDWIS",
+"SourceID":"SFDW/OH2903312",
+"ActivityName":null,
+"LeadAgency":"EPA",
+"CaseType":"Federal Final Administrative Order issued",
+"CaseName":null,
+"IssueDate":null,
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":null,
+"SettlementDate":"09/03/2024",
+"FederalPenalty":null,
+"StateLocalPenalty":null,
+"PenaltyAmountCollected":null,
+"SepCost":null,
+"CompActionCost":null
+}
+]
+}
+}
+,{
+"DataSource":"I",
+"StatuteCode":"SDWA",
+"LawSectionCode":"1412/1414",
+"CaseID":"05-2024-1048",
+"ActivityID":"3604699126",
+"EPASystem":"ICIS",
+"SourceID":"SFDW/OH2903312",
+"ActivityName":"AWOM LLC, Wright-Patterson AFB Area B PWS | AOC",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"AWOM LLC, Wright-Patterson AFB Area B PWS | AOC",
+"IssueDate":"08/30/2024",
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":"$0",
+"SettlementDate":"08/30/2024",
+"FederalPenalty":"$0",
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":null,
+"SepCost":"$0",
+"CompActionCost":"$12,000"
+}
+]
+}
+}
+,{
+"DataSource":"I",
+"StatuteCode":"SDWA",
+"LawSectionCode":"1412/1414",
+"CaseID":"05-2024-1044",
+"ActivityID":"3604107503",
+"EPASystem":"ICIS",
+"SourceID":"SFDW/OH2903412",
+"ActivityName":"AWOM LLC, Wright-Patterson AFB Area A PWS | AOC",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"AWOM LLC, Wright-Patterson AFB Area A PWS | AOC",
+"IssueDate":"08/30/2024",
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":"$0",
+"SettlementDate":"08/30/2024",
+"FederalPenalty":"$0",
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":null,
+"SepCost":"$0",
+"CompActionCost":"$12,000"
+}
+]
+}
+}
+]
+}
+,
+"TRIHistory":{
+"Sources":[
+{
+"ReleaseYear":[
+{
+"SourceID":"45433SDDSFDEPAR",
+"Year":"2024",
+"TotalAirEmissions":"117",
+"SurfaceWaterDischarges":null,
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"117",
+"TotalOffSiteReleases":null,
+"TotalReleasesTransfers":"117"
+}
+,{
+"SourceID":"45433SDDSFDEPAR",
+"Year":"2023",
+"TotalAirEmissions":"122",
+"SurfaceWaterDischarges":null,
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"122",
+"TotalOffSiteReleases":"16",
+"TotalReleasesTransfers":"138"
+}
+,{
+"SourceID":"45433SDDSFDEPAR",
+"Year":"2022",
+"TotalAirEmissions":"149",
+"SurfaceWaterDischarges":null,
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"149",
+"TotalOffSiteReleases":"4",
+"TotalReleasesTransfers":"153"
+}
+,{
+"SourceID":"45433SDDSFDEPAR",
+"Year":"2021",
+"TotalAirEmissions":"109",
+"SurfaceWaterDischarges":null,
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"109",
+"TotalOffSiteReleases":"195",
+"TotalReleasesTransfers":"304"
+}
+,{
+"SourceID":"45433SDDSFDEPAR",
+"Year":"2020",
+"TotalAirEmissions":"87",
+"SurfaceWaterDischarges":null,
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"87",
+"TotalOffSiteReleases":null,
+"TotalReleasesTransfers":"87"
+}
+,{
+"SourceID":"45433SDDSFDEPAR",
+"Year":"2019",
+"TotalAirEmissions":"54",
+"SurfaceWaterDischarges":null,
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"54",
+"TotalOffSiteReleases":"49",
+"TotalReleasesTransfers":"103"
+}
+,{
+"SourceID":"45433SDDSFDEPAR",
+"Year":"2018",
+"TotalAirEmissions":"49",
+"SurfaceWaterDischarges":null,
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"49",
+"TotalOffSiteReleases":"10",
+"TotalReleasesTransfers":"59"
+}
+,{
+"SourceID":"45433SDDSFDEPAR",
+"Year":"2017",
+"TotalAirEmissions":"39",
+"SurfaceWaterDischarges":null,
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"39",
+"TotalOffSiteReleases":"20",
+"TotalReleasesTransfers":"59"
+}
+,{
+"SourceID":"45433SDDSFDEPAR",
+"Year":"2016",
+"TotalAirEmissions":"24,379",
+"SurfaceWaterDischarges":null,
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"24,379",
+"TotalOffSiteReleases":"4",
+"TotalReleasesTransfers":"24,383"
+}
+,{
+"SourceID":"45433SDDSFDEPAR",
+"Year":"2015",
+"TotalAirEmissions":"38,662",
+"SurfaceWaterDischarges":null,
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"38,662",
+"TotalOffSiteReleases":null,
+"TotalReleasesTransfers":"38,662"
+}
+]
+}
+]
+}
+,
+"TRIReleases":{
+"TRIFacilities":null,
+"Header":[
+{
+"Year10":"2024",
+"Year9":"2023",
+"Year8":"2022",
+"Year7":"2021",
+"Year6":"2020",
+"Year5":"2019",
+"Year4":"2018",
+"Year3":"2017",
+"Year2":"2016",
+"Year1":"2015"
+}
+]
+,
+"Chemicals":[
+{
+"ChemicalName":"Benzene",
+"Year10Pounds":null,
+"Year9Pounds":null,
+"Year8Pounds":null,
+"Year7Pounds":null,
+"Year6Pounds":"20",
+"Year5Pounds":"28",
+"Year4Pounds":"17",
+"Year3Pounds":"17",
+"Year2Pounds":"22",
+"Year1Pounds":"29"
+}
+,
+{
+"ChemicalName":"Hydrochloric acid (acid aerosols including mists, vapors, gas, fog, and other airborne forms of any particle size)",
+"Year10Pounds":null,
+"Year9Pounds":null,
+"Year8Pounds":null,
+"Year7Pounds":null,
+"Year6Pounds":null,
+"Year5Pounds":null,
+"Year4Pounds":null,
+"Year3Pounds":null,
+"Year2Pounds":"24,335",
+"Year1Pounds":"38,622"
+}
+,
+{
+"ChemicalName":"Naphthalene",
+"Year10Pounds":"117",
+"Year9Pounds":"138",
+"Year8Pounds":"153",
+"Year7Pounds":"304",
+"Year6Pounds":"67",
+"Year5Pounds":"75",
+"Year4Pounds":"42",
+"Year3Pounds":"42",
+"Year2Pounds":"26",
+"Year1Pounds":"11"
+}
+]
+}
+,
+"DmrPollLoads":{
+"Header":[
+{
+"Year5":"2026",
+"Year4":"2025",
+"Year3":"2024",
+"Year2":"2023",
+"Year1":"2022"
+}
+]
+,
+"Loads":[
+{
+"SourceID":"OH0010243",
+"LoadingsType":"DMR Pollutant Loadings (lb/year)",
+"Year5Value":"0",
+"Year4Value":"0",
+"Year3Value":"45.32",
+"Year2Value":"2.07",
+"Year1Value":"0.0013"
+}
+,
+{
+"SourceID":"OH0010243",
+"LoadingsType":"DMR Pollutant Loadings - Load Over Limit (lb/year)",
+"Year5Value":"0",
+"Year4Value":"0",
+"Year3Value":"44.04",
+"Year2Value":"1.63",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"OH0010243",
+"LoadingsType":"DMR Conventional Loadings (lb/year)",
+"Year5Value":null,
+"Year4Value":null,
+"Year3Value":null,
+"Year2Value":null,
+"Year1Value":null
+}
+,
+{
+"SourceID":"OH0010243",
+"LoadingsType":"DMR Conventional Loadings - Load Over Limit (lb/year)",
+"Year5Value":null,
+"Year4Value":"0",
+"Year3Value":null,
+"Year2Value":null,
+"Year1Value":null
+}
+,
+{
+"SourceID":"OH0010243",
+"LoadingsType":"DMR Toxic-Weighted Loadings (lb-eq/year)",
+"Year5Value":"0",
+"Year4Value":"0",
+"Year3Value":"22.59",
+"Year2Value":"1.04",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"OH0010243",
+"LoadingsType":"DMR Toxic-Weighted Loadings - Load Over Limit (lb-eq/year)",
+"Year5Value":"0",
+"Year4Value":"0",
+"Year3Value":"22.02",
+"Year2Value":"0.8166",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"OH0105422",
+"LoadingsType":"DMR Pollutant Loadings (lb/year)",
+"Year5Value":"5,920",
+"Year4Value":"973",
+"Year3Value":"654",
+"Year2Value":"13,313",
+"Year1Value":"7,834"
+}
+,
+{
+"SourceID":"OH0105422",
+"LoadingsType":"DMR Pollutant Loadings - Load Over Limit (lb/year)",
+"Year5Value":"0",
+"Year4Value":"0",
+"Year3Value":"0",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"OH0105422",
+"LoadingsType":"DMR Conventional Loadings (lb/year)",
+"Year5Value":null,
+"Year4Value":null,
+"Year3Value":null,
+"Year2Value":null,
+"Year1Value":null
+}
+,
+{
+"SourceID":"OH0105422",
+"LoadingsType":"DMR Conventional Loadings - Load Over Limit (lb/year)",
+"Year5Value":null,
+"Year4Value":null,
+"Year3Value":null,
+"Year2Value":null,
+"Year1Value":null
+}
+,
+{
+"SourceID":"OH0105422",
+"LoadingsType":"DMR Toxic-Weighted Loadings (lb-eq/year)",
+"Year5Value":"0.0215",
+"Year4Value":"0.0137",
+"Year3Value":"0",
+"Year2Value":"0.0232",
+"Year1Value":"0.0034"
+}
+,
+{
+"SourceID":"OH0105422",
+"LoadingsType":"DMR Toxic-Weighted Loadings - Load Over Limit (lb-eq/year)",
+"Year5Value":"0",
+"Year4Value":"0",
+"Year3Value":"0",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+]
+}
+,
+"RCRAWasteHistory":{
+"Header":[
+{
+"Year4":"2026",
+"Year3":"2025",
+"Year2":"2024",
+"Year1":"2023"
+}
+]
+,
+"WasteHistory":[
+{
+"SourceID":"OH2570090066",
+"WasteType":"Hazardous Waste",
+"Year4Value":"4,610",
+"Year3Value":"6,746",
+"Year2Value":"7,462",
+"Year1Value":"6,996"
+}
+,
+{
+"SourceID":"OH2570090066",
+"WasteType":"Acute Hazardous Waste",
+"Year4Value":"3",
+"Year3Value":"0",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"OH2570090066",
+"WasteType":"Pharmaceutical Hazardous Waste",
+"Year4Value":"125",
+"Year3Value":"95",
+"Year2Value":"119",
+"Year1Value":"166"
+}
+,
+{
+"SourceID":"OH7571724312",
+"WasteType":"Hazardous Waste",
+"Year4Value":"11,508",
+"Year3Value":"16,071",
+"Year2Value":"19,902",
+"Year1Value":"38,342"
+}
+,
+{
+"SourceID":"OH7571724312",
+"WasteType":"Acute Hazardous Waste",
+"Year4Value":"1 - 2",
+"Year3Value":"0",
+"Year2Value":"5 - 19",
+"Year1Value":"5"
+}
+,
+{
+"SourceID":"OH7571724312",
+"WasteType":"Pharmaceutical Hazardous Waste",
+"Year4Value":"0",
+"Year3Value":"0",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+]
+}
+,
+"AirQuality":{
+"Ozone8hr1997Area":"Dayton-Springfield Area OH",
+"Ozone8hr2008Area":null,
+"Ozone8hr2015Area":null,
+"Lead1978Area":null,
+"Lead2008Area":null,
+"CarbonMonoxide1971Area":null,
+"NitrogenDioxide1971Area":null,
+"SulfurDioxide1971Area":null,
+"SulfurDioxide2010Area":null,
+"ParticulateMatter1987Area":null,
+"ParticulateMatter1997Area":"Dayton-Springfield OH",
+"ParticulateMatter2006Area":null,
+"ParticulateMatter2012Area":null
+}
+,
+"AirQualityNAAs":{
+"AirQualityNAA":[
+{
+"Pollutant":"Ozone",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"Yes",
+"MaintStatusStandards":"1-Hour Ozone (1979); 8-Hour Ozone (1997)"
+}
+,{
+"Pollutant":"Lead",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"No",
+"MaintStatusStandards":null
+}
+,{
+"Pollutant":"Particulate Matter",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"Yes",
+"MaintStatusStandards":"PM-2.5 (1997)"
+}
+,{
+"Pollutant":"Carbon Monoxide",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"No",
+"MaintStatusStandards":null
+}
+,{
+"Pollutant":"Sulfur Dioxide",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"No",
+"MaintStatusStandards":null
+}
+]
+}
+,
+"SiteVisits":{
+"Sources":[
+{
+"SiteVisit":[
+{
+"SourceID":"OH2903312",
+"VisitDate":"10/02/2024",
+"VisitReason":"Sanitary Survey, Complete",
+"Agency":"District",
+"DataVerification":"N",
+"Distribution":"N",
+"ManagementOperation":"N",
+"FinishedWaterStorage":"N",
+"OperatorCompliance":"N",
+"OtherEvaluation":"Z",
+"Pumps":"N",
+"Security":"N",
+"Source":"N",
+"Financial":"N",
+"Treatment":"N"
+}
+,{
+"SourceID":"OH2903312",
+"VisitDate":"11/16/2021",
+"VisitReason":"Sanitary Survey, Complete",
+"Agency":"District",
+"DataVerification":"Z",
+"Distribution":"N",
+"ManagementOperation":"N",
+"FinishedWaterStorage":"N",
+"OperatorCompliance":"N",
+"OtherEvaluation":"Z",
+"Pumps":"N",
+"Security":"N",
+"Source":"N",
+"Financial":"N",
+"Treatment":"N"
+}
+]
+}
+,{
+"SiteVisit":[
+{
+"SourceID":"OH2903412",
+"VisitDate":"10/02/2024",
+"VisitReason":"Sanitary Survey, Complete",
+"Agency":"District",
+"DataVerification":"N",
+"Distribution":"N",
+"ManagementOperation":"N",
+"FinishedWaterStorage":"N",
+"OperatorCompliance":"N",
+"OtherEvaluation":"Z",
+"Pumps":"N",
+"Security":"N",
+"Source":"N",
+"Financial":"N",
+"Treatment":"N"
+}
+,{
+"SourceID":"OH2903412",
+"VisitDate":"11/16/2021",
+"VisitReason":"Sanitary Survey, Complete",
+"Agency":"District",
+"DataVerification":"Z",
+"Distribution":"N",
+"ManagementOperation":"N",
+"FinishedWaterStorage":"N",
+"OperatorCompliance":"N",
+"OtherEvaluation":"Z",
+"Pumps":"N",
+"Security":"N",
+"Source":"N",
+"Financial":"N",
+"Treatment":"N"
+}
+]
+}
+]
+}
+,
+"SanitarySurveys":{
+"Sources":[
+{
+"SanitarySurvey":[
+{
+"SourceID":"OH2903312",
+"VisitDate":"10/02/2024",
+"VisitType":"Sanitary Survey, Complete",
+"Agency":"District",
+"DataVerification":"N",
+"Distribution":"N",
+"ManagementOperation":"N",
+"FinishedWaterStorage":"N",
+"OperatorCompliance":"N",
+"OtherEvaluation":"Z",
+"Pumps":"N",
+"Security":"N",
+"Source":"N",
+"Financial":"N",
+"Treatment":"N",
+"DataVerificationDesc":"No deficiencies or recommendations.",
+"DistributionDesc":"No deficiencies or recommendations.",
+"ManagementOperationDesc":"No deficiencies or recommendations.",
+"FinishedWaterStorageDesc":"No deficiencies or recommendations.",
+"OperatorComplianceDesc":"No deficiencies or recommendations.",
+"OtherEvaluationDesc":"Not Applicable",
+"PumpsDesc":"No deficiencies or recommendations.",
+"SecurityDesc":"No deficiencies or recommendations.",
+"SourceDesc":"No deficiencies or recommendations.",
+"FinancialDesc":"No deficiencies or recommendations.",
+"TreatmentDesc":"No deficiencies or recommendations."
+}
+,{
+"SourceID":"OH2903312",
+"VisitDate":"11/16/2021",
+"VisitType":"Sanitary Survey, Complete",
+"Agency":"District",
+"DataVerification":"Z",
+"Distribution":"N",
+"ManagementOperation":"N",
+"FinishedWaterStorage":"N",
+"OperatorCompliance":"N",
+"OtherEvaluation":"Z",
+"Pumps":"N",
+"Security":"N",
+"Source":"N",
+"Financial":"N",
+"Treatment":"N",
+"DataVerificationDesc":"Not Applicable",
+"DistributionDesc":"No deficiencies or recommendations.",
+"ManagementOperationDesc":"No deficiencies or recommendations.",
+"FinishedWaterStorageDesc":"No deficiencies or recommendations.",
+"OperatorComplianceDesc":"No deficiencies or recommendations.",
+"OtherEvaluationDesc":"Not Applicable",
+"PumpsDesc":"No deficiencies or recommendations.",
+"SecurityDesc":"No deficiencies or recommendations.",
+"SourceDesc":"No deficiencies or recommendations.",
+"FinancialDesc":"No deficiencies or recommendations.",
+"TreatmentDesc":"No deficiencies or recommendations."
+}
+]
+}
+,{
+"SanitarySurvey":[
+{
+"SourceID":"OH2903412",
+"VisitDate":"10/02/2024",
+"VisitType":"Sanitary Survey, Complete",
+"Agency":"District",
+"DataVerification":"N",
+"Distribution":"N",
+"ManagementOperation":"N",
+"FinishedWaterStorage":"N",
+"OperatorCompliance":"N",
+"OtherEvaluation":"Z",
+"Pumps":"N",
+"Security":"N",
+"Source":"N",
+"Financial":"N",
+"Treatment":"N",
+"DataVerificationDesc":"No deficiencies or recommendations.",
+"DistributionDesc":"No deficiencies or recommendations.",
+"ManagementOperationDesc":"No deficiencies or recommendations.",
+"FinishedWaterStorageDesc":"No deficiencies or recommendations.",
+"OperatorComplianceDesc":"No deficiencies or recommendations.",
+"OtherEvaluationDesc":"Not Applicable",
+"PumpsDesc":"No deficiencies or recommendations.",
+"SecurityDesc":"No deficiencies or recommendations.",
+"SourceDesc":"No deficiencies or recommendations.",
+"FinancialDesc":"No deficiencies or recommendations.",
+"TreatmentDesc":"No deficiencies or recommendations."
+}
+,{
+"SourceID":"OH2903412",
+"VisitDate":"11/16/2021",
+"VisitType":"Sanitary Survey, Complete",
+"Agency":"District",
+"DataVerification":"Z",
+"Distribution":"N",
+"ManagementOperation":"N",
+"FinishedWaterStorage":"N",
+"OperatorCompliance":"N",
+"OtherEvaluation":"Z",
+"Pumps":"N",
+"Security":"N",
+"Source":"N",
+"Financial":"N",
+"Treatment":"N",
+"DataVerificationDesc":"Not Applicable",
+"DistributionDesc":"No deficiencies or recommendations.",
+"ManagementOperationDesc":"No deficiencies or recommendations.",
+"FinishedWaterStorageDesc":"No deficiencies or recommendations.",
+"OperatorComplianceDesc":"No deficiencies or recommendations.",
+"OtherEvaluationDesc":"Not Applicable",
+"PumpsDesc":"No deficiencies or recommendations.",
+"SecurityDesc":"No deficiencies or recommendations.",
+"SourceDesc":"No deficiencies or recommendations.",
+"FinancialDesc":"No deficiencies or recommendations.",
+"TreatmentDesc":"No deficiencies or recommendations."
+}
+]
+}
+]
+}
+,
+"ViolationsEnforcementActions":{
+"Sources":[
+{
+"Violations":[
+{
+"SourceID":"OH2903312",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"09/09/2024",
+"EnforcementType":"Formal",
+"EnforcementActionTypeDesc":"Federal Final Administrative Order issued",
+"EnforcementId":"9999900000000000004",
+"Agency":"EPA"
+}
+]
+}
+,{
+"SourceID":"OH2903312",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"01/10/2024",
+"EnforcementType":"Informal",
+"EnforcementActionTypeDesc":"Federal Violation/Reminder Notice",
+"EnforcementId":"9999900000000000003",
+"Agency":"EPA"
+}
+]
+}
+,{
+"SourceID":"OH2903312",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"09/03/2024",
+"EnforcementType":"Formal",
+"EnforcementActionTypeDesc":"Federal Final Administrative Order issued",
+"EnforcementId":"9999900000000000002",
+"Agency":"EPA"
+}
+]
+}
+,{
+"SourceID":"OH2903312",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"01/01/2024",
+"EnforcementType":"Informal",
+"EnforcementActionTypeDesc":"Federal issued Formal Notice of Violation",
+"EnforcementId":"9999900000000000001",
+"Agency":"EPA"
+}
+]
+}
+,{
+"SourceID":"OH2903312",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"01/22/2000",
+"EnforcementType":"Resolving",
+"EnforcementActionTypeDesc":"State Compliance achieved",
+"EnforcementId":"497",
+"Agency":"State"
+}
+]
+}
+,{
+"SourceID":"OH2903312",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"01/24/1997",
+"EnforcementType":"Informal",
+"EnforcementActionTypeDesc":"State Public Notification received",
+"EnforcementId":"397",
+"Agency":"State"
+}
+]
+}
+,{
+"SourceID":"OH2903312",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"01/08/1997",
+"EnforcementType":"Informal",
+"EnforcementActionTypeDesc":"State Public Notification requested",
+"EnforcementId":"297",
+"Agency":"State"
+}
+]
+}
+,{
+"SourceID":"OH2903312",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"01/08/1997",
+"EnforcementType":"Informal",
+"EnforcementActionTypeDesc":"State Violation/Reminder Notice",
+"EnforcementId":"197",
+"Agency":"State"
+}
+]
+}
+]
+}
+,{
+"Violations":[
+{
+"SourceID":"OH2903412",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"09/09/2024",
+"EnforcementType":"Formal",
+"EnforcementActionTypeDesc":"Federal Final Administrative Order issued",
+"EnforcementId":"9999900000000000004",
+"Agency":"EPA"
+}
+]
+}
+,{
+"SourceID":"OH2903412",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"01/10/2024",
+"EnforcementType":"Informal",
+"EnforcementActionTypeDesc":"Federal Violation/Reminder Notice",
+"EnforcementId":"9999900000000000003",
+"Agency":"EPA"
+}
+]
+}
+,{
+"SourceID":"OH2903412",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"09/03/2024",
+"EnforcementType":"Formal",
+"EnforcementActionTypeDesc":"Federal Final Administrative Order issued",
+"EnforcementId":"9999900000000000002",
+"Agency":"EPA"
+}
+]
+}
+,{
+"SourceID":"OH2903412",
+"CompliancePeriodBeginDate":null,
+"CompliancePeriodEndDate":null,
+"NonCompliancePeriodBeginDate":null,
+"NonCompliancePeriodEndDate":null,
+"ViolationID":null,
+"FederalRule":null,
+"ContaminantName":null,
+"ViolationCategoryCode":null,
+"ViolationCategoryDesc":null,
+"ViolationMeasure":null,
+"StateMCL":null,
+"FederalMCL":null,
+"ResolvedDate":null,
+"Status":null,
+"EnforcementActions":[
+{
+"EnforcementDate":"01/10/2024",
+"EnforcementType":"Informal",
+"EnforcementActionTypeDesc":"Federal issued Formal Notice of Violation",
+"EnforcementId":"9999900000000000001",
+"Agency":"EPA"
+}
+]
+}
+]
+}
+]
+}
+,
+"LeadAndCopperRule5Yr":{
+"Sources":[
+{
+"SourceID":"OH2903312",
+"PbSampleDates":"2021-01-01 - 2021-12-31;2022-01-01 - 2022-12-31;2023-01-01 - 2023-12-31;2024-07-01 - 2024-12-31;2025-01-01 - 2025-06-30;2026-01-01 - 2026-12-31;",
+"CuSampleDates":null,
+"LeadSamples":[
+{
+"PB90":"0 mg/L",
+"PB90Value":"0",
+"PB90Units":"mg/L",
+"PB90Dates":"2026-01-01 - 2026-12-31"
+}
+,{
+"PB90":"0 mg/L",
+"PB90Value":"0",
+"PB90Units":"mg/L",
+"PB90Dates":"2025-01-01 - 2025-06-30"
+}
+,{
+"PB90":".0025 mg/L",
+"PB90Value":".0025",
+"PB90Units":"mg/L",
+"PB90Dates":"2024-07-01 - 2024-12-31"
+}
+,{
+"PB90":"0 mg/L",
+"PB90Value":"0",
+"PB90Units":"mg/L",
+"PB90Dates":"2023-01-01 - 2023-12-31"
+}
+,{
+"PB90":"0 mg/L",
+"PB90Value":"0",
+"PB90Units":"mg/L",
+"PB90Dates":"2022-01-01 - 2022-12-31"
+}
+,{
+"PB90":".0016 mg/L",
+"PB90Value":".0016",
+"PB90Units":"mg/L",
+"PB90Dates":"2021-01-01 - 2021-12-31"
+}
+]
+,
+"iPB90":"6",
+"CopperSamples":[
+]
+,
+"iCU90":"0",
+"PbALE":"0.015 mg/L",
+"PbALEValue":"0.015",
+"PbALEUnits":"mg/L",
+"CuALE":"1.3 mg/L",
+"CuALEValue":"1.3",
+"CuALEUnits":"mg/L",
+"RuleCode350Viol":null,
+"LeadCopperRuleHealthBasedViol":null,
+"PbViol":null,
+"CuViol":null,
+"LeadAndCopperViol":null
+}
+,{
+"SourceID":"OH2903412",
+"PbSampleDates":"2021-01-01 - 2021-12-31;2022-01-01 - 2022-12-31;2023-01-01 - 2023-12-31;2024-07-01 - 2024-12-31;2025-01-01 - 2025-06-30;2026-01-01 - 2026-12-31;",
+"CuSampleDates":null,
+"LeadSamples":[
+{
+"PB90":"0 mg/L",
+"PB90Value":"0",
+"PB90Units":"mg/L",
+"PB90Dates":"2026-01-01 - 2026-12-31"
+}
+,{
+"PB90":".0021 mg/L",
+"PB90Value":".0021",
+"PB90Units":"mg/L",
+"PB90Dates":"2025-01-01 - 2025-06-30"
+}
+,{
+"PB90":"0 mg/L",
+"PB90Value":"0",
+"PB90Units":"mg/L",
+"PB90Dates":"2024-07-01 - 2024-12-31"
+}
+,{
+"PB90":".0021 mg/L",
+"PB90Value":".0021",
+"PB90Units":"mg/L",
+"PB90Dates":"2023-01-01 - 2023-12-31"
+}
+,{
+"PB90":".012 mg/L",
+"PB90Value":".012",
+"PB90Units":"mg/L",
+"PB90Dates":"2022-01-01 - 2022-12-31"
+}
+,{
+"PB90":".0051 mg/L",
+"PB90Value":".0051",
+"PB90Units":"mg/L",
+"PB90Dates":"2021-01-01 - 2021-12-31"
+}
+]
+,
+"iPB90":"6",
+"CopperSamples":[
+]
+,
+"iCU90":"0",
+"PbALE":"0.015 mg/L",
+"PbALEValue":"0.015",
+"PbALEUnits":"mg/L",
+"CuALE":"1.3 mg/L",
+"CuALEValue":"1.3",
+"CuALEUnits":"mg/L",
+"RuleCode350Viol":null,
+"LeadCopperRuleHealthBasedViol":null,
+"PbViol":null,
+"CuViol":null,
+"LeadAndCopperViol":null
+}
+]
+}
+,
+"Tribes":[
+]
+,
+"WebFireDocuments":[
+{
+"RegistryId":"110001987958",
+"FacilityName":"WRIGHT-PATTERSON AIR FORCE BASE",
+"ReportSubmissionDate":"2018-01-30",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3) .xml",
+"ReportDocType":"AER",
+"DocumentType":"XML",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=2401132"
+}
+,{
+"RegistryId":"110001987958",
+"FacilityName":"WRIGHT-PATTERSON AIR FORCE BASE",
+"ReportSubmissionDate":"2018-01-30",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3) .pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=2401133"
+}
+,{
+"RegistryId":"110001987958",
+"FacilityName":"WRIGHT-PATTERSON AIR FORCE BASE",
+"ReportSubmissionDate":"2018-01-30",
+"DocumentName":"Tab 1-Compliance Report 31Jan - 31Dec2017.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=2401134"
+}
+,{
+"RegistryId":"110001987958",
+"FacilityName":"WRIGHT-PATTERSON AIR FORCE BASE",
+"ReportSubmissionDate":"2017-02-01",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3) .xml",
+"ReportDocType":"AER",
+"DocumentType":"XML",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=1243137"
+}
+,{
+"RegistryId":"110001987958",
+"FacilityName":"WRIGHT-PATTERSON AIR FORCE BASE",
+"ReportSubmissionDate":"2017-02-01",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3) .pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=1243138"
+}
+,{
+"RegistryId":"110001987958",
+"FacilityName":"WRIGHT-PATTERSON AIR FORCE BASE",
+"ReportSubmissionDate":"2017-02-01",
+"DocumentName":"Tab 1- Compliance Report 31Jan - 31Dec2016.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=1243139"
+}
+]
+,
+"CAEDDocuments":[
+]
+,
+"SpatialMetadata":{
+"RegistryID":"110001987958",
+"Latitude83":"39.82125",
+"Longitude83":"-84.03529",
+"CollectionMethod":"ADDRESS MATCHING-HOUSE NUMBER",
+"ReferencePoint":"ENTRANCE POINT OF A FACILITY OR STATION",
+"CalculatedAccuracy":"50 Meters",
+"CoordinateSourceSystem":"FRS",
+"CoordinateSourceSystemId":"110001987958"
+}
+,
+"ACS2024Demographics":{
+"Radius":"1",
+"CenterLatitude":"39.82125",
+"CenterLongitude":"-84.03529",
+"TotalAreaSQMiles":"3.14 sq.mi.",
+"LandArea":"96%",
+"WaterArea":"4%",
+"PopulationDensity":"898/sq.mi.",
+"PercentMinority":"24%",
+"Households":"1,368",
+"HousingUnits":"1,527",
+"HouseholdsPublicAssistance":"29",
+"PersonsBelowPovertyLevel":"508",
+"PercentBelowPovertyLevel":"19%",
+"PersonsBelowLowIncomeLevel":"1,157",
+"PercentBelowLowIncomeLevel":"44%",
+"ACSPopulation":"2,720",
+"ACSPovertyBasis":"2,625",
+"PercentPeopleOfColor":"24%",
+"White":"2,171 (80%)",
+"AfricanAmerican":"224 (8%)",
+"HispanicOrigin":"97 (4%)",
+"Asian":"45 (2%)",
+"HawaiinPacificIslander":"0 (0%)",
+"AmericanIndian":"0 (0%)",
+"OtherMultiracial":"275 (10%)",
+"Child":"110 (4%)",
+"Minors":"487 (18%)",
+"Adults":"2,234 (82%)",
+"Seniors":"552 (20%)",
+"Less9thGrade":"145 (7.38%)",
+"Grades9to12":"189 (9.61%)",
+"HSDiploma":"602 (30.62%)",
+"SomeCollege":"346 (17.6%)",
+"BSBA":"385 (19.58%)",
+"IncomeLess15k":"243 (17.75%)",
+"Income15to25k":"170 (12.42%)",
+"Income25to50k":"272 (19.87%)",
+"Income50to75k":"288 (21.04%)",
+"Income75kPlus":"396 (28.93%)"
+}
+,
+"SABACS2024Demographics":{
+"SABACS2024DemographicDetails":{
+"PWSID":"OH2903412",
+"TotalAreaSQMiles":"5.451 sq.mi.",
+"LandArea":"95%",
+"WaterArea":"5%",
+"PopulationDensity":"64/sq.mi.",
+"PercentMinority":"33%",
+"Households":"49",
+"HousingUnits":"70",
+"HouseholdsPublicAssistance":"0",
+"PersonsBelowPovertyLevel":"24",
+"PercentBelowPovertyLevel":"14%",
+"PersonsBelowLowIncomeLevel":"24",
+"PercentBelowLowIncomeLevel":"14%",
+"ACSPopulation":"333",
+"ACSPovertyBasis":"166",
+"PercentPeopleOfColor":"33%",
+"White":"232 (70%)",
+"AfricanAmerican":"59 (18%)",
+"HispanicOrigin":"20 (6%)",
+"Asian":"6 (2%)",
+"HawaiinPacificIslander":"0 (0%)",
+"AmericanIndian":"0 (0%)",
+"OtherMultiracial":"24 (7%)",
+"Child":"8 (2%)",
+"Minors":"35 (11%)",
+"Adults":"298 (89%)",
+"Seniors":"18 (5%)",
+"Less9thGrade":"24 (15.69%)",
+"Grades9to12":"0 (0%)",
+"HSDiploma":"20 (13.07%)",
+"SomeCollege":"17 (11.11%)",
+"BSBA":"86 (56.21%)",
+"IncomeLess15k":"0 (0%)",
+"Income15to25k":"0 (0%)",
+"Income25to50k":"0 (0%)",
+"Income50to75k":"2 (4.08%)",
+"Income75kPlus":"47 (95.92%)"
+}
+,
+"AvailablePWSIds":{
+"PwsidList":"['OH2903312','OH2903412']"
+}
+,
+"BoundaryType":"Service Area"
+}
+,
+"MinorTTDemographics":{
+}
+,
+"AWSDocs":{
+}
+,
+"Industries":"National Security and International Affairs",
+"MapOutput":{
+"IconBaseURL":"https://echo.epa.gov/themes/custom/echo/images/map/",
+"PopUpBaseURL":"https://echodata.epa.gov/echo/echo_rest_services.pop_up?p_id=",
+"CenterLatitude":"39.82125",
+"CenterLongitude":"-84.03529",
+"LocationalDataSource":"FRS",
+"EstimatedAccuracyMeters":"50",
+"ReferencePoint":"ENTRANCE POINT OF A FACILITY OR STATION",
+"MapData":[
+{
+"LAT":"39.82125",
+"LON":"-84.03529",
+"ICON":"MULT-IC-MJ-1.png",
+"TYPE":"Facility",
+"NAME":"WRIGHT-PATTERSON AIR FORCE BASE",
+"PUV":"110001987958"
+}
+]
+}
+}
+}

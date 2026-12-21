@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "216ad685f3b811c94ebc048ff2bece60a9240ea67be13230cf83b02eaf8e09d5",
-      "size_bytes": 8393,
+      "sha256": "617f4a43e768cf8c2c3e2e4c0cea9712287033103aa078a07e4f95f82cbafb5b",
+      "size_bytes": 15666,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -225,8 +225,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "216ad685f3b811c94ebc048ff2bece60a9240ea67be13230cf83b02eaf8e09d5",
-      "size_bytes": 8393,
+      "sha256": "617f4a43e768cf8c2c3e2e4c0cea9712287033103aa078a07e4f95f82cbafb5b",
+      "size_bytes": 15666,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -761,14 +761,19 @@
         "relpath": "extracted/wpafb/groundwater-screen.md",
         "media_type": "text/markdown",
         "lfs": false
+      },
+      {
+        "relpath": "extracted/wpafb/regulatory-watch.md",
+        "media_type": "text/markdown",
+        "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "20083b6476535c0546744c0e5a580f9bad6f329a446526c765ef54600c728006",
-      "size_bytes": 25968,
+      "sha256": "6816388325238200e0ad2f1120bc3aa85795a6bd2a08abd7aa0b39c93b67e024",
+      "size_bytes": 34581,
       "lfs_materialized": true,
-      "file_count": 5,
+      "file_count": 6,
       "stale": false,
       "asof": null
     },
@@ -3429,8 +3434,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "caa8e410cf91fadbc007aa31d52bdc1f065e7be0b0dc5ba3a8089d859bd8810a",
-      "size_bytes": 2952250,
+      "sha256": "e5ab5cc765c20ae17ed4beaf0227d31393743662f2cac874def3e3a5ab8dd36d",
+      "size_bytes": 2952342,
       "lfs_materialized": true,
       "file_count": 23,
       "stale": false,
