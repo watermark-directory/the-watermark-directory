@@ -10,6 +10,23 @@ two distinct records) is currently carried in the `SiteProfile` as `[inference]`
 **no primary cited source in the corpus**. Until each is verified against the primary record named
 here, they stay **to-verify, not findings.** `[open]`
 
+> **Status update 2026-12-21 (promotion review, #1272).** The "to-verify" status below is the
+> 2026-07-02 state and is **superseded** for two of the three claims; the text is kept as written.
+>
+> - **Claim 1 (sole-source aquifer): verified** by #1397, `ssa-53fr15876.epa.yaml` (53 FR 15876,
+>   FRL-3369-5).
+> - **Claim 2 (chlorinated-solvent plume): verified** by #1397, `cercla-ffa-1991.epa.yaml`. The
+>   1991 FFA's Findings of Fact name trichloroethylene among the VOCs in the base's supply wells,
+>   on the Miami Buried Valley Aquifer.
+> - **Claim 3 (PFAS): the 1991 FFA does not reach it**; it predates the issue. What is on the record
+>   now is the DoD's own PFAS status chart (WPAFB: PA/SI complete, RI underway, RI/FS end moved to
+>   2042-06) and EPA's "not under control" indicators `[verified]`, plus the City of Dayton's
+>   complaint against the United States, which is `[verified]` as what the City alleges in a filed
+>   pleading, not as a finding (`regulatory-watch.md` §2–§4). No CERCLA decision document on PFAS
+>   has been read; the sixth five-year review is `[open]`.
+>
+> Open items 1 and 3 below are closed; 2, 4 (the PA/SI document itself), 5 and 6 stand.
+
 ## Why a groundwater screen (not the surface screen)
 
 The bound Tier-0 surface tools screen an outfall's design flow against the receiving stream's
