@@ -976,7 +976,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-12-21"
+    "updated": "2026-12-20"
   },
   {
     "id": "question/lead-nda-request",
@@ -998,7 +998,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-12-21"
+    "updated": "2026-12-20"
   },
   {
     "id": "question/lead-ptio-lapse-2027-01-09",
@@ -1042,7 +1042,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-12-21"
+    "updated": "2026-12-20"
   },
   {
     "id": "record/oepa-springfield-1pe00007-npdes",
@@ -1086,7 +1086,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-12-21"
+    "updated": "2026-12-20"
   },
   {
     "id": "record/springfield-city-commission-2026-07-14-ord-26-18",
@@ -1097,7 +1097,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-12-21"
+    "updated": "2026-12-20"
   },
   {
     "id": "record/springfield-clark-county-2026-07-08-res-2026-054",
@@ -1108,7 +1108,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-12-21"
+    "updated": "2026-12-20"
   },
   {
     "id": "record/springfield-clark-county-2026-08-12-res-2026-064",
@@ -1119,7 +1119,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-12-21"
+    "updated": "2026-12-20"
   },
   {
     "id": "record/springfield-clark-county-2026-09-09-res-2026-070",
@@ -1130,7 +1130,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-12-21"
+    "updated": "2026-12-20"
   },
   {
     "id": "record/springfield-data-centers",
@@ -1141,7 +1141,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-12-21"
+    "updated": "2026-12-20"
   },
   {
     "id": "relation/city-of-springfield-operates-npdes-1pe00007",
