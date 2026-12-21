@@ -28,6 +28,7 @@ from watermark.sites._gis_schemas import (
     MIDDLETON_ZONING_SCHEMA,
     NATIONAL_NFHL_FLOOD_SCHEMA,
     OHIO_STATEWIDE_PARCEL_SCHEMA,
+    PERKINS_ZONING_SCHEMA,
     PIQUA_ZONING_SCHEMA,
     PUTNAM_PARCEL_SCHEMA,
     RICHLAND_PARCEL_SCHEMA,
@@ -4060,13 +4061,16 @@ _SANDUSKY = SiteProfile(
     parcels_url=(  # [verified] Erie County GIS auditor-CAMA parcels (#1375; replaces the 2023 OGRIP slice)
         "https://arcgis.eriecounty.oh.gov/arcgisdev/rest/services/WMAS/Parcels/MapServer/0"
     ),
-    zoning_url="TODO",  # [open] pending a Perkins Township / City of Sandusky zoning REST discovery
+    zoning_url=(  # [verified] Perkins Township parcel-level zoning (ArcGIS Online; last edited 2019)
+        "https://services3.arcgis.com/r00vmm8eIzAwdHlO/arcgis/rest/services/"
+        "Perkins_Zoning/FeatureServer/0"
+    ),
     floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28)
         "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
     ),
     hydro_utm_epsg=32617,  # [verified] UTM 17N (Sandusky ~82.71 degW; zone 17 spans 84-78 degW)
     gis_parcel=ERIE_PARCEL_SCHEMA,  # [verified] owner + CAMA on one county layer (#1375)
-    gis_zoning=None,  # [open] pending a Perkins Twp / Sandusky zoning-layer discovery
+    gis_zoning=PERKINS_ZONING_SCHEMA,  # [verified] layer exists; 2019-dated, see its caveats
     gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "sandusky-gis"}),
     design_lat=41.4489,  # [verified] city centroid = NOAA Atlas-14 point
     design_lon=-82.7080,
@@ -4144,8 +4148,9 @@ _SANDUSKY = SiteProfile(
                 "[verified] the party named in Perkins Twp's development agreement, Res. 2023-184 "
                 "(trustees, 2023-11-14), at 2509 Hayes Avenue; Ohio Tax Credit Authority 75%/15-yr "
                 "Data Center Tax Exemption to the same entity (Governor's release, 2023-09-25). "
-                "FirstEnergy's OPSB 26-0527-EL-BLN names the customer 'Aligned Data Centers NEO "
-                "PropCo LLC' [reference]. The deed owner of record is [open]."
+                "ATSI / Ohio Edison's OPSB 26-0527-EL-BLN Letter of Notification names the customer "
+                "'Aligned Data Centers NEO PropCo LLC' [verified] as the applicants' statement (LoN "
+                "pp. 1-2, read #1385). The deed instrument (KBI -> Aligned) is [open]."
             ),
             facility_type="data center campus (Aligned NEO-01; tenant and end use not named)",  # [verified] the incentives are for a data center; type beyond that [open]
             # [verified] final PTI P0137086, Section C: Groups 1-4 = 14 + 28 + 63 + 77 generators,
@@ -4180,8 +4185,8 @@ _SANDUSKY = SiteProfile(
                 "payroll). Floor area, investment, IT load, generation and cooling volume are all "
                 "[open] — the press figures (129 ac, ~$52M purchase, '>$200M', 4 buildings / first "
                 "~96 MW) are [reference] and not carried here. Serving utility Ohio Edison is "
-                "[reference] (OPSB 26-0527-EL-BLN, Letter of Notification not yet read). See "
-                "data/extracted/sandusky/data-centers.md."
+                "[verified] as the applicants' statement in OPSB 26-0527-EL-BLN's Letter of "
+                "Notification (LoN pp. 1-2, read #1385). See data/extracted/sandusky/data-centers.md."
             ),
         ),
     ),

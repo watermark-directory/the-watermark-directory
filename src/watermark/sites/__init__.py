@@ -87,6 +87,9 @@ from watermark.sites._gis_schemas import (
     OHIO_STATEWIDE_PARCEL_SCHEMA as OHIO_STATEWIDE_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
+    PERKINS_ZONING_SCHEMA as PERKINS_ZONING_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
     PUTNAM_PARCEL_SCHEMA as PUTNAM_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
