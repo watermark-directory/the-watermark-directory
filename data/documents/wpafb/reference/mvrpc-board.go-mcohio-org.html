@@ -1,0 +1,928 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board and Commission Details | Montgomery County</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@800&display=swap');
+
+
+/* Style the body */
+body {
+	height: 100%;
+    font-family: 'Open Sans', sans-serif;
+    font-size:1em;
+    margin: 0;
+    padding: 0;
+
+}
+
+
+/* Style the navigation bar links */
+a {
+  color: #2a6297;
+  text-decoration: none;
+}
+
+/* Change color on hover */
+a:hover {
+  color: #bf2c37;
+  text-decoration: underline;
+}
+
+
+@media screen and (min-width: 800px) {
+  .wrapper {
+    flex: 1;
+	flex-wrap:wrap;
+  }
+
+
+.wrapper {
+  display: flex;
+  flex-wrap:wrap;
+  flex-direction: row;
+  min-height: 100vh;
+
+}
+	
+	
+.left_column {
+  background: #1768b5;
+  max-width: 300px;
+  min-width: 150px;
+  border-right:solid 1px #144271;
+}
+
+
+/* Style the top navigation bar */
+.navbar {
+  display: flex;
+  background-color: #1768b5;
+  flex-direction: column;
+  max-width: 300px;
+  min-width: 150px;
+}
+
+/* Style the navigation bar links */
+.navbar a {
+  color: white;
+  padding: 14px 20px;
+  text-decoration: none;
+  text-align: left;
+}
+
+/* Change color on hover */
+.navbar a:hover {
+  background-color: #FFF;
+  color: black;
+}
+
+.right_column {
+  background: white;
+  flex: 1;
+  vertical-align:top;
+  min-height: 100%;
+
+}
+
+
+
+
+/* Header/logo Title */
+.header {
+  padding: 1px;
+  text-align: center;
+  background-color: #144271;
+  border-bottom:solid 3px #5191cd;
+  color:#FFF;
+  text-decoration:none;
+}
+
+/* Style the navigation bar links */
+.header a {
+  color: white;
+  text-decoration: none;
+}
+
+/* Change text color on hover */
+.header a:hover {
+  background-color: #D3D3D3;
+  color: #f9a13a;
+  text-decoration:none;
+}
+
+
+.heading_title{
+	text-transform: uppercase;
+	font-weight:bold;
+	font-size: 1em;
+}
+
+
+
+.main_content {
+  background: white;
+  flex: 1;
+  vertical-align:top;
+  padding-left:15px;
+  margin-right:15px;
+
+
+}
+
+
+button.image-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+	
+	
+.sr-only {   /*use this to hide text visually.  For example text Label for an image button*/
+  position: absolute;
+  left: -9999px;
+}
+	
+	
+.green.button {
+  display: inline-block;
+  background-color: #2e7d32; /* dark green */
+  color: #ffffff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  text-decoration: none; /* removes underline for <a> */
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+	
+	
+.green.button:hover {
+  background-color: #256628;
+}
+
+.green.button:active {
+  background-color: #1b4d1d;
+}
+	
+.green.button:focus {
+  outline: 3px solid #ffbf47;   /* high-contrast focus ring */
+  outline-offset: 2px;
+}
+
+
+/* Department Title Section - Column container */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Create two unequal columns that sits next to each other */
+/* Sidebar/left column */
+.side {
+  max-width: 200px;
+  background-color: #4f8bc9;
+  padding: 20px;
+}
+
+
+/* Create two equal columns for the page title and optional image */
+.sub_header_column {
+  flex: 50%;
+  padding-top: 10px;
+  height:125px;
+  vertical-align:top;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+
+
+.page_title{
+	text-transform: uppercase;
+	font-weight:bold;
+	font-size:1.7em;
+	margin-top:-0.4em;
+	margin-bottom:0.25em;
+
+}
+
+
+.page_subtitle{
+	font-weight:normal;
+	font-size:1.5em;
+	margin-top:-0.4em;
+	margin-bottom:30px;
+
+}
+
+
+
+.page_logo{
+	font-weight:normal;
+	font-size:1.5em;
+	margin-top:-0.4em;
+	margin-bottom:30px;
+
+}
+
+
+
+.headline{
+	color:black;
+	font-weight:bold;
+	font-size: 1.5em;
+}
+
+.subhead1{
+
+	color:#e21a23;
+	font-size: 1.3em;
+	font-weight:bold;
+
+}
+
+
+
+.subhead2 {
+	color:#4f8bc9;
+	font-weight:bold;
+	font-size: 1em;
+
+}
+
+.red{
+color:#e21a23;
+
+}
+
+
+.blue{
+color:#4f8bc9;
+}
+	
+	
+/* Footer */
+.footer {
+  padding: 2px;
+  text-align: center;
+  background-color: #144271;
+  border-top: solid 2px #4f8bc9;
+  color:#FFF;
+  font-size:12px;
+}
+
+</style>
+
+<link rel="stylesheet" href="accessibility.css">
+</head>
+
+
+
+
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="wrapper">
+
+<div class="left_column">
+  <div style="background-color:#144271; height:10px;">&nbsp;</div>
+<div align="center" style="padding-top:15px; padding-bottom:15px; background-image: linear-gradient(#144271,  #144271, #1c4c7d, #2f69a0, #1768b5);">
+  <a href="https://www.mcohio.org"><img src="https://go.mcohio.org/applications/images/mc_logo.png" width="128" height="113" alt="Montgomery County, Ohio logo" longdesc="County Logo"></a><br/>
+  
+ </div>
+
+
+  <!-- Navigation Bar -->
+    <div class="navbar">
+	  <a href="https://go.mcohio.org/applications/BCC/boards/">Boards & Commissions</a>
+	  <a href="https://www.mcohio.org/685/Board-of-County-Commissioners">BCC Home</a>
+	  <a href="https://www.mcohio.org">Montgomery County Home</a>
+    </div>
+</div>
+  
+  
+<div class="right_column">
+
+  <!-- Header -->
+
+<div class="header">
+<a href="https://go.mcohio.org"><p style="text-align: center;" class="heading_title">Montgomery County, Ohio:  The Birthplace of Innovation</p></a>
+</div>
+
+  
+  
+<div class="main_content" id="main-content" role="main" tabindex="-1"> 
+
+<div class="row">
+      <div class="sub_header_column">
+           <h1 class="page_title">Board and Commission Details</h1>
+                 <p class="page_subtitle">Board of County Commissioners</p>
+      </div>
+      
+     <div class="sub_header_column" style="text-align:right;">
+
+      </div>
+</div>
+
+   
+ 
+
+
+
+
+<!-- jQuery --> 
+<script src="https://code.jquery.com/jquery-3.4.0.min.js"></script> 
+
+<!-- Multi level Menu CSS -->
+<link rel="stylesheet" href="main.css">
+	
+	
+ <style>
+    .inactiveseat_container {
+        position: relative;
+        text-align: center;
+    }
+
+    .top-left {
+        position: absolute;
+        top: 8px;
+        left: 16px;
+    }
+
+    .top-right {
+        position: absolute;
+        top: 8px;
+        margin-left:5em;
+
+    }
+
+
+    .circle {
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      border-radius: 50%;
+      font-size: 0.8em;
+      color: #fff;
+      text-align: center;
+      background: #000
+    }
+
+</style>
+	
+	
+
+
+
+
+	
+    <div class="container" style="margin-top: -50px;">
+        <h2 class="section-header">Miami Valley Regional Planning Commission - MVRPC - Executive Committee</h2>
+    </div>
+	  
+
+	
+	
+
+	  
+    <div class="responsive-two-column-grid"> 
+    
+    
+    
+    		<div><h3 class="gold-header">Board Information</h3>
+             		
+                    
+                     <p> 
+       					 
+                         
+                        
+<div class="form-row">
+                                           
+                                                    <div class="form-group">
+                                                      <label for="Statute"><strong>ORC Code</strong></label><br/>
+                                                    	 713.21<br/><br/>
+                                                    </div>
+                                            </div> 
+                                            
+                                            <div class="form-row">       
+                                                     <div class="form-group">
+                                                      <label for="Statute"><strong>Function</strong></label><br/>
+                                                    	Studies maps, plans, recommends and reports the physical, environmental, social, economic and governmental characteristic, functions, services and other aspects of a community; as well as, assists local governments in making the most effective use of available resources<br/><br/>
+                                                    </div>   
+                                            </div>  
+                                            
+                                            
+                                             <div class="form-row">       
+                                                     <div class="form-group">
+                                                      <label for="Composition"><strong>Composition</strong></label><br/>
+                                                      Elected officials from Miami Valley governmental entities and selected representatives from non-governmental entities<br/><br/>
+                                                    </div>      
+                                            
+                                             </div>      
+                                             
+                                             
+                                             <div class="form-row">       
+                                                     <div class="form-group">
+                                                      <label for="Meeting"><strong>Meetings</strong></label><br/>
+                                                      First Thursday, Monthly 8:30 PM (Full) 1st Thursday monthly (Directors)<br/><br/>
+                                                    </div>      
+                                            
+                                             </div>
+                                             
+                                             
+                                              <div class="form-row">       
+                                                     <div class="form-group">
+                                                      <label for="TermLength"><strong>Term Length</strong></label><br/>
+                                                      Two years officers - One year  members<br/><br/>
+                                                    </div>      
+                                            
+                                             </div>
+                                             
+
+         
+         					<br/>
+                   <h4 class="gold-header">Contact Details</h4>
+
+
+                                <div class="form-row">
+                                      <div class="form-largegroup">
+                                      Brian O. Martin<br/>
+                                      Miami Valley Regional Planning Commission<br/> 10 North Ludlow Street<br/>
+                                      Dayton, OH 45402<br/>
+                                      937-223-6323<br/>
+                                      bmartin@mvrpc.org
+                                      </div>
+                                </div>
+
+          
+          						
+          
+             			 
+                     </p>
+     
+             </div>
+            
+      
+            
+            
+            <div> 
+            
+            <h3 id="board-seats-heading" class="gold-header">Board Seats</h3>
+            
+            <p>		 
+
+				 				
+                              
+		
+
+                              
+                             <div class="board-seat-scroll" role="region" aria-labelledby="board-seats-heading" tabindex="0">
+<table class="boardlist">
+								<tr bgcolor="#ddd" bordercolordark="black" style="height:2em;">
+									<th scope="col">Seat</th>
+									<th scope="col">NAME</th>
+									<th scope="col">APPOINTING AUTHORITY</th>
+									<th scope="col">EXPIRATION DATE</th>
+									<th scope="col">TERM</th>
+								</tr>
+
+
+										 
+                                 
+								
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">1. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Joanna Garcia</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">2. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Debborah Wallace</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">3. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Julie Reese</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">4. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Chuck Letner</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">5. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Brooks Compton</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">6. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Larry Holmes</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">7. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Matthew Joseph</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">8. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Rap Hankins</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">9. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Richard Gould</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">10. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Woodrow Stroud</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">11. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Georgeann Godsey</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">12. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Ted S. Mercer</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">13. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Judy Dodge</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">14. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Steve Byington</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">15. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Brenda Carroll</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">16. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Rachael Vonderhaar</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">17. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Sara Lommatzsch</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">18. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Anthony Bornhorst</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">19. &nbsp;</td>
+                                            <td valign="top" class="boardlist">John Agenbroad</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">20. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Marvin Moeller</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">21. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Yvette Page</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">22. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Robin Oda</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">23. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Joseph Graves</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+											
+											
+										
+                               
+                                        <tr bordercolordark="black" style="height:3em;">
+											<td valign="top" align="right" class="boardlist">24. &nbsp;</td>
+                                            <td valign="top" class="boardlist">Brian Housh</td>
+                                            <td valign="top" class="boardlist"></td>
+                                            <td valign="top" class="boardlist">Term of Office</td>
+                                            
+                                            <td valign="top" class="boardlist">1</td>
+                                        </tr>
+									
+											
+											
+									
+ 							</table>
+</div>
+
+				
+             </div>
+             
+    </div>
+    
+
+    
+
+  
+
+                         
+  
+    
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+
+
+
+<div class="footer">
+  <p>&copy; Copyright  2026. Montgomery County, Ohio</p>
+</div>
+ 
+
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>
