@@ -229,7 +229,9 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
     # sit behind a reCAPTCHA: it has no single source document, so it cannot be joined to one.
     # `grid/sandusky/sandusky-south-substation-26-0527.project.yaml` joins to nothing for the same
     # reason: its 134-page Letter of Notification is vaulted, not catalogued as a single downloadable source.
-    assert len(unjoined) <= 16, unjoined
+    # `portsmouth/land-assembly.yaml` (#2256) is a compiled register over the Recorder's index and the
+    # CAMA roll, like Bowling Green's and Urbana's: it cites many instruments and joins to none.
+    assert len(unjoined) <= 17, unjoined
     assert "grid/van-wert/van-wert-haviland-138kv.project.yaml" in unjoined
     assert "grid/piketon/opsb-26-0746-el-bgn.docket.yaml" in unjoined
 

@@ -105,7 +105,7 @@
     "label": "Portsmouth · Green Twp",
     "scope": "site",
     "links_out": 3,
-    "links_in": 28,
+    "links_in": 29,
     "lines": 14,
     "updated": null
   },
@@ -1141,6 +1141,17 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
+    "updated": "2026-12-21"
+  },
+  {
+    "id": "record/portsmouth-land-assembly",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Tilted Gate LLC — Scioto County land-assembly register (Project Dazzler, Green Township).",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
     "updated": "2026-12-21"
   },
   {

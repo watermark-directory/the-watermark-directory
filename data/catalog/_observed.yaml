@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T19:36:23.658785+00:00'
+reconciled_at: '2026-12-21T20:00:31.700071+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -409,8 +409,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 75d0f66f11492eb7b12f503d689932813363c745f3f217aed655a9aa1754726e
-    size_bytes: 855108
+    sha256: 39dbe31a86779800a824eecb329340a169afc15243ad6a906f1222d70e4b3949
+    size_bytes: 857394
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -588,8 +588,8 @@ entries:
         stale: false
       portsmouth:
         exists: true
-        sha256: 5bd74af399c01d7fc73ca1ca2cc3dac41985f3210afbeebd63a878e62b6239bb
-        size_bytes: 16925
+        sha256: 448cf6f10fd9fe9749bfa05796c6f592091e1404e1e6ddaa8b8084e5f4eb385d
+        size_bytes: 19211
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -886,8 +886,8 @@ entries:
     site_scope: site:piketon
   data-centers-portsmouth:
     exists: true
-    sha256: 5bd74af399c01d7fc73ca1ca2cc3dac41985f3210afbeebd63a878e62b6239bb
-    size_bytes: 16925
+    sha256: 448cf6f10fd9fe9749bfa05796c6f592091e1404e1e6ddaa8b8084e5f4eb385d
+    size_bytes: 19211
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -3924,8 +3924,8 @@ entries:
     site_scope: site:ottawa
   parcel-assemblage:
     exists: true
-    sha256: f4ecd3f9ed359473300023d648beb6a7142fc02608003dbde3db8ea475dcf078
-    size_bytes: 674876
+    sha256: aa6caf351e1ecaa8f0f823b45dae40037a6da3e0ccf6abc419485fd09e1d0579
+    size_bytes: 675017
     lfs_materialized: true
     file_count: 14
     missing: []
@@ -3975,8 +3975,8 @@ entries:
         stale: false
       portsmouth:
         exists: true
-        sha256: b9e4f54d0d39d1e227cde37fd22d311903e9cb1a7321932c460a4db0adae7950
-        size_bytes: 81879
+        sha256: 7a9eb1df19de5345a80f9e7c4faa673c7d7ca443c21c7b7266cdd7e714d587a4
+        size_bytes: 82020
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4115,6 +4115,16 @@ entries:
     asof: null
     stale: false
     site_scope: lima-legacy
+  portsmouth-land-assembly:
+    exists: true
+    sha256: bcb407052dd0ae0a9ed42c2100711b36c0945c9ddd48f99f08382273129ab4a9
+    size_bytes: 15242
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:portsmouth
   portsmouth-tilted-gate-air:
     exists: true
     sha256: a3f7ecc36d19872cd745ebc14513593a215250fdc6c584bfee0220e7a4a8e971

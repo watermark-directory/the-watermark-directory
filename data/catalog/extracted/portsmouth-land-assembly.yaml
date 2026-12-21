@@ -1,0 +1,40 @@
+id: portsmouth-land-assembly
+title: "Portsmouth — Tilted Gate LLC land-assembly register (Project Dazzler, Green Township): the Recorder's index against the auditor's roll"
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    A compiled chain, not a deed read. The Scioto County Recorder's public grantor/grantee index
+    (Fidlar AVA, https://ohscioto.fidlar.com/OHScioto/AvaWeb/), searched 2026-12-21 by party name
+    for TILTED GATE, VIRGINIA HOLDING, NORFOLK RAILWAY, YAKHNITSKIY, DAZZLER and GOOGLE (the last
+    three returned nothing, recorded as dated negatives), set against the auditor's CAMA roll read
+    the same day through the county engineer's OneView layer (the response recorded as
+    tests/fixtures/hydrology/scioto_gis/b154fff6bd4b9207.json). Entity links cite the committed
+    Ohio SOS registration and the Ohio EPA air permit. No deed image was bought or read.
+license: Public record (Ohio county recorder index; county auditor GIS service)
+access_tier: public
+site_scope: site:portsmouth
+storage:
+- relpath: extracted/portsmouth/land-assembly.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- land-assembly
+- recorder
+- deeds
+- cama
+- data-center
+- portsmouth
+- scioto-county
+notes: >-
+  Nine recorded deeds into Tilted Gate LLC (2025-12-17 to 2026-12-17) and one Notice of
+  Commencement naming Holder Construction Group. Virginia Holding Corporation (956/51) and Norfolk
+  Railway Company (956/75) conveyed the core on 2025-12-30 at $1.00 recited consideration; the
+  auditor's roll carries $99,430,875 and $8,899,000 on the matching conveyances, and the two
+  figures are kept apart. Seven parcel IDs deeded to Tilted Gate are not yet in its name on the
+  roll. Google is named by no instrument; Mikhail Yakhnitskiy, the air permit's addressee, by no
+  county record.
