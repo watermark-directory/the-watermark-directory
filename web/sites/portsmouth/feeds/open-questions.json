@@ -104,11 +104,11 @@
     "signal": null
   },
   {
-    "id": "ROLL-LAG",
+    "id": "ROLL-MISMATCH",
     "origin": "lead",
-    "question": "Seven parcels deeded to Tilted Gate are not yet in its name on the auditor's roll",
-    "detail": "The Recorder's index shows deeds to Tilted Gate for 06-1410, 06-0274.002, 06-0178, 06-0179, 06-0661, 06-0001.001 and 06-2998. The 2026-12-21 roll does not carry them in its name, so the committed parcel geometry is a floor. A re-pull after the roll catches up, or the deeds' own legal descriptions, would close it.",
-    "source": "data/extracted/portsmouth/land-assembly.yaml (totals.index_parcels_not_yet_on_roll)",
+    "question": "Seven parcels deeded to Tilted Gate are not in its name on the auditor's roll",
+    "detail": "The Recorder's index shows deeds to Tilted Gate for 06-1410, 06-0274.002, 06-0178, 06-0179, 06-0661, 06-0001.001 and 06-2998. The 2026-12-21 roll does not carry them in its name. Why is open: a roll lag, a later conveyance out, or a renumbering, so the committed parcel geometry is not shown to be either a floor or the whole holding. A later re-pull of the roll, or the deeds' own legal descriptions, would tell them apart.",
+    "source": "data/extracted/portsmouth/land-assembly.yaml (totals.index_parcels_not_on_roll)",
     "kind": "signal",
     "status": "unanswered",
     "issue": null,
