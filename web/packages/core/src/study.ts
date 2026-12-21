@@ -1222,7 +1222,9 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
     const utilityShare = backdrop.denominators.find((d) => d.key === "utility")?.sharePct;
     if (backdrop.campus && utilityShare != null) {
       stats.push({
-        label: backdrop.countyBenchmark ? "Campus share of county-benchmark utility load" : "Campus share of utility load",
+        label: backdrop.countyBenchmark
+          ? "Campus share of county-benchmark utility load"
+          : "Campus share of utility load",
         value: `${utilityShare.toFixed(2)}%`,
         evidence: "inference",
         basis: "modeled",
