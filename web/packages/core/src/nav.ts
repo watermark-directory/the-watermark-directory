@@ -213,8 +213,8 @@ export function sections(): Section[] {
       // single root `/docs/` build, with its own section id (untangled from `reports`, which is the
       // per-site long-form landing). Global href, like the other network-global sections below.
       id: "docs",
-      label: "Docs",
-      tab: "Docs",
+      label: "Essays",
+      tab: "Essays",
       href: "/docs/",
       blurb:
         "The investigation's long-form prose — the dossier, the water and economics reads, the legal analyses, and the framing essays.",
@@ -270,8 +270,8 @@ export function sections(): Section[] {
       // drawing. Its TOC is the five lenses, which is also what makes each `/lens/<id>` page
       // searchable (`search.ts` walks the nav model).
       id: "lens",
-      label: "Lenses",
-      tab: "Lenses",
+      label: "Compare sites",
+      tab: "Compare sites",
       href: "/lens/",
       blurb:
         "Five standing ways to read a buildout — the land it takes, the power it pulls, what it draws from the ground and air, what it costs the public, and how the decision was made.",
@@ -329,8 +329,9 @@ export interface MegaLink {
   num?: string;
   locked?: boolean;
 }
-/** The "The site" mega-menu: the destination tiles (Overview · Open leads · Contacts · Reports —
- *  Reports re-homed here from the network Research ▾ dropdown, reverting #1305) and the story spine.
+/** The Overview mega-menu (was "The site"): the destination tiles (Site home · Open leads ·
+ *  Contacts; Reports moved to the study dropdown's "Deep dives" in the vocabulary pass) and the
+ *  story spine.
  *  The environment + economy themes it crosses are now first-class site-tier dropdown tabs (#1307),
  *  not a column here. The spine carries `locked` when the story is locked for the active (peer)
  *  site (#781). */
@@ -409,10 +410,10 @@ export function networkTabs(hypotheses: HypothesisItem[] = []): NavItem[] {
       // adjudicate — are the second. This is the network tier's only lens surface, so `/lens/*`
       // sits well inside the nav-diet ceiling; #1916 gives the home page the other one.
       kind: "dropdown",
-      label: "Lenses",
+      label: "Compare sites",
       section: "lens",
       children: [
-        { label: "All five lenses", href: "/lens/", blurb: "The network, read five standing ways" },
+        { label: "All five topics", href: "/lens/", blurb: "Every site, read five standing ways" },
         { divider: true as const },
         ...LENS_ORDER.map((id) => ({
           label: `${LENSES[id].number} · ${LENSES[id].name}`,
@@ -470,7 +471,12 @@ export function networkTabs(hypotheses: HypothesisItem[] = []): NavItem[] {
 
 /**
  * Site-tier left tabs — shown inside a site. A 4-tab bar (the nav diet, #1893, retained):
- * The site · **The impact study** · **Lenses** · The record.
+ * Overview · **The impact study** · **Topics** · The record.
+ *
+ * The vocabulary pass renamed three of them for a newcomer: "The site" → Overview (it collided
+ * with the `/site/` segment, which is The record), Lenses → Topics on this tier (the network
+ * tier's is "Compare sites"), and Reports left the Overview mega for the study dropdown's
+ * "Deep dives". The reasoning below is #1915's and still holds; only the words changed.
  *
  * ## Why lenses are a primary tab beside the study (#1915)
  *
@@ -527,13 +533,14 @@ export function siteTabs(): NavItem[] {
   return [
     {
       kind: "mega",
-      label: "The site",
-      // Reports re-homed into this mega (reverting #1305), so the tab also lights on a report route.
+      // "Overview", not "The site" (the vocabulary pass): the old name collided with the `/site/`
+      // URL segment, which is The record, and told a newcomer nothing about what opens.
+      label: "Overview",
       section: "home",
-      match: ["leads", "contacts", "story", "reports"],
+      match: ["leads", "contacts", "story"],
       mega: {
         tiles: [
-          { label: "Overview", href: base, blurb: "The site at a glance — the front door", icon: "home" },
+          { label: "Site home", href: base, blurb: "The site at a glance — the front door", icon: "home" },
           {
             label: "Open leads",
             href: `${base}/leads`,
@@ -545,16 +552,6 @@ export function siteTabs(): NavItem[] {
             href: `${base}/contacts`,
             blurb: "The people and bodies to reach on this site",
             icon: "contacts",
-          },
-          {
-            // Reports — the long-form analysis over the record — is the site-tier capstone, re-homed
-            // here from the network Research ▾ dropdown (reverting #1305). Like the leads/contacts
-            // tiles it always links; a peer whose corpus can't support the read shows the lock on the
-            // reports index itself (the readiness `reports` gate), not a nav marker.
-            label: "Reports",
-            href: `${base}/reports`,
-            blurb: "Long-form analysis over the record",
-            icon: "reports",
           },
         ],
         spine: {
@@ -583,6 +580,11 @@ export function siteTabs(): NavItem[] {
       label: "The impact study",
       shortLabel: "Study",
       section: "study",
+      // Reports moved here from the Overview mega (the vocabulary pass). There were four long-form
+      // reading paths on a site (the study, the story, Reports and the network essays); Reports is
+      // the long-form analysis BEHIND the study's chapters, so it belongs under the study's door as
+      // its deep dives, not beside the site home as a peer. Its routes light this tab.
+      match: ["reports"],
       children: [
         {
           label: "The impact study",
@@ -596,6 +598,14 @@ export function siteTabs(): NavItem[] {
             href: `${base}/study/${c.id}`,
           })),
         ]),
+        { divider: true },
+        {
+          // Always links, as it did from the mega: a peer whose corpus can't support the read
+          // shows the lock on the reports index itself (the readiness `reports` gate).
+          label: "Deep dives — the reports",
+          href: `${base}/reports`,
+          blurb: "Long-form analysis behind the chapters",
+        },
       ],
     },
     {
@@ -605,7 +615,10 @@ export function siteTabs(): NavItem[] {
       // the surviving `/environment/*` and `/economy/*` LEAF routes lighting this tab, since the
       // sections those pages still declare are the ones their lenses gather.
       kind: "dropdown",
-      label: "Lenses",
+      // "Topics" on the site tier, "Compare sites" on the network tier (the vocabulary pass). The
+      // same five lenses, but two different acts: here a reader explores ONE site by subject; up
+      // there they carry a subject across the network. One word for both hid that difference.
+      label: "Topics",
       section: "lens",
       match: ["environment", "economy"],
       children: lensChildren,
@@ -632,7 +645,7 @@ export function siteTabs(): NavItem[] {
 export function comingSoonSiteTabs(site: NetworkSite): NavItem[] {
   const base = siteBase(site.slug);
   return [
-    { kind: "link", label: "The site", section: "home", href: base },
+    { kind: "link", label: "Overview", section: "home", href: base },
     { kind: "link", label: "The story", section: "story", href: base, locked: true },
     { kind: "link", label: "The record", shortLabel: "Record", section: "site", href: base, locked: true },
   ];
@@ -644,7 +657,9 @@ export function comingSoonSiteTabs(site: NetworkSite): NavItem[] {
 export function platformLinks(): { label: string; section: SectionId; href: string }[] {
   return [
     // Docs are network-global-host (#1304): a single root `/docs/` build, not per-site.
-    { label: "Docs", section: "docs", href: "/docs/" },
+    // "Essays", not "Docs" (the vocabulary pass): beside a record that holds Documents, "Docs"
+    // read as the source files. The home's corpus strip already counts these as Essays.
+    { label: "Essays", section: "docs", href: "/docs/" },
     { label: "Wiki", section: "wiki", href: "/wiki/" },
   ];
 }

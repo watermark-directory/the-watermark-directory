@@ -194,7 +194,7 @@ const SITE_CHILDREN: Record<string, TrailNode> = {
   // landings themselves (that is the #1893 prefix/section agreement this issue inherited), so the
   // segment is a namespace. The whole-network index at the root `/lens/` is a different scope and
   // would be a misleading "up" from inside a site.
-  lens: { label: "Lenses", unlinked: true, children: { [PARAM]: { label: lensLabel } } },
+  lens: { label: "Topics", unlinked: true, children: { [PARAM]: { label: lensLabel } } },
   reports: {
     label: "Reports",
     slash: true,
@@ -287,14 +287,14 @@ const ROOT: TrailNode = {
     // `[...slug]` — a narrative doc's slug can itself be nested (`legal/mandamus-analysis`), and
     // the intermediate directory has no landing, so the whole remainder is one crumb.
     docs: {
-      label: "Docs",
+      label: "Essays",
       slash: true,
       children: { [PARAM]: { label: humanize, fromTitle: true, rest: true } },
     },
     // The five lens landings (#1914). The leaf label is the lens's own name out of the model, not
     // a humanized slug — so `disclosure` reads "Disclosure" by declaration, and a sixth lens
     // arrives with a crumb already written rather than with one nobody remembered to add.
-    lens: { label: "Lenses", slash: true, children: { [PARAM]: { label: lensLabel } } },
+    lens: { label: "Compare sites", slash: true, children: { [PARAM]: { label: lensLabel } } },
     methodology: { label: "Methodology", children: { [PARAM]: { label: humanize, fromTitle: true } } },
     network: {
       label: "All sites",
@@ -465,7 +465,7 @@ export function trailFor(pathname: string, opts: TrailOptions = {}): Crumb[] {
       const lens = lensForRoute(`/${segment}/${segments[i + 1]}`);
       if (lens) {
         const siteRoot = href.slice(0, -(segment.length + 1));
-        crumbs.push({ label: "Lenses" }, { label: LENSES[lens].name, href: `${siteRoot}/lens/${lens}` });
+        crumbs.push({ label: "Topics" }, { label: LENSES[lens].name, href: `${siteRoot}/lens/${lens}` });
         continue;
       }
     }

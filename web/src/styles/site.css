@@ -287,6 +287,8 @@ a { color: var(--bosc-link); }
 .nav-mega-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-1); padding: var(--sp-2); border-bottom: 1px solid var(--bosc-rule); }
 .nav-mega-tile { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3) var(--sp-3); text-decoration: none; color: var(--bosc-ink); background: var(--bosc-surface); border: 1px solid var(--bosc-rule); }
 .nav-mega-tile:hover { border-color: var(--bosc-forest); }
+/* An odd tile count: the first tile (the site home) takes the whole top row. */
+.nav-mega-tile:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .nav-mega-tile-label { font-size: var(--fs-sm); font-weight: 800; }
 .nav-mega-tile-blurb { font-size: var(--fs-caption); color: var(--bosc-faint); }
 .nav-mega-cols { display: block; }
@@ -1193,6 +1195,16 @@ html:root :is(.trail-link, .nav-mega-spine-head) { display: inline-block; }
 .home-door--archive .home-door-desc { color: var(--bosc-muted); }
 .home-door--archive .home-door-go { color: var(--bosc-forest); }
 .home-door--archive:hover { box-shadow: 0 6px 18px rgba(20, 24, 40, 0.1); }
+
+/* Start here — the site home's ordered newcomer path (story → study), then a quiet researcher row. */
+.home-start { display: grid; gap: var(--sp-4); margin: 1.7rem 0 0; max-width: 46rem; }
+.home-start-h { margin: 0; font-size: var(--fs-caption); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bosc-muted); }
+.home-start .home-study { margin: 0; }
+.home-research { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-5); max-width: 46rem; margin: var(--sp-4) 0 1.7rem; padding-top: var(--sp-3); border-top: 1px solid var(--bosc-rule); font-size: var(--fs-sm); }
+.home-research-k { color: var(--bosc-muted); }
+.home-research a { color: var(--bosc-forest); font-weight: 700; text-decoration: none; }
+.home-research a:hover, .home-research a:focus-visible { text-decoration: underline; }
+.home-research-n { font-family: var(--bosc-mono); font-size: var(--fs-micro); font-weight: 400; color: var(--td-faint); }
 
 /* The third entry — a slim "ask the record" banner under the two doors. */
 .home-ask { display: flex; align-items: center; gap: var(--sp-3); max-width: 46rem; margin: -0.4rem 0 1.7rem; padding: var(--sp-3) var(--sp-4); border: 1.5px solid var(--td-tint-line); border-radius: 12px; background: var(--td-tint); text-decoration: none; color: var(--bosc-ink); transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }

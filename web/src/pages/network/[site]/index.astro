@@ -130,64 +130,63 @@ const stats: FigureStatData[] = [
       </div>
     </div>
 
-    {/* The primary artifact — the impact study, full-width above the entry fork (the promotion
-        pass). The count line is the verdict rollup, real per-site: gaps are named, not hidden.
-        The href + title come from `siteHomePromotions()`, which is one of the five surfaces the
-        nav-diet ceiling is counted over (#1893) — so this band is a declared surface, not an
-        in-page link the rule can't see. */}
-    <a class="home-study" href={withBase(studyDoor.href)}>
-      <div class="home-study-main">
-        <span class="home-study-eyebrow">The primary artifact · for the resident &amp; the official</span>
-        <span class="home-study-title">{studyDoor.label}</span>
-        <span class="home-study-desc">
-          The environmental and economic study that should precede any abatement or rezoning —
-          assembled from the public record. Where the record is silent, the silence is the finding.
-        </span>
-      </div>
-      <div class="home-study-side">
-        <span class="home-study-count">
-          {study.data} of {study.total} chapters on the record · {study.gap}{" "}
-          {study.gap === 1 ? "gap" : "gaps"} named
-        </span>
-        <span class="home-study-go">Open the study →</span>
-      </div>
-    </a>
-
-    {/* The entry fork — the researcher's library (quiet outline). The newcomer's guided-walk door
-        joins it only when the site surfaces a readable story; with Lima's walk held as coming-soon
-        (#1526) a visible teaser stands in its place, advertising the walk without opening it. */}
-    <div class="home-doors">
-      <a class="home-door home-door--archive" href={withSite("/site/")}>
-        <div class="home-door-top">
-          <span class="home-door-eyebrow">For the researcher</span>
-          <span class="home-door-count">{num(nDocuments)} files</span>
-        </div>
-        <span class="home-door-title">Browse the record</span>
-        <span class="home-door-desc">
-          Straight to the documents, records, timeline, and entities. Provenance-first;
-          follow any citation to its source.
-        </span>
-        <span class="home-door-go">Enter the library →</span>
-      </a>
-      {story ? (
+    {/* Start here (the newcomer-first pass). The home used to open with three equal doors (the
+        study, the record, the story) and asked a first-time reader to choose before they knew
+        anything. Now it gives one ordered path: the guided story first (when the site surfaces a
+        readable one: it teaches how to read a record), then the impact study, the site's primary
+        artifact. With no readable story the study leads alone, and a coming-soon walk keeps its
+        teaser after it. The study band's href + title still come from `siteHomePromotions()`,
+        one of the five surfaces the nav-diet ceiling is counted over (#1893). */}
+    <section class="home-start" aria-labelledby="home-start-h">
+      <h2 class="home-start-h" id="home-start-h">
+        {story ? "New here? Start with the story, then read the study." : "Start here"}
+      </h2>
+      {story && (
         <a class="home-door home-door--walk" href={withStory("")}>
           <div class="home-door-top">
-            <span class="home-door-eyebrow">For the newcomer</span>
+            <span class="home-door-eyebrow">Step 1 · learn to read the record</span>
             <span class="home-door-count">{nChapters} chapters · ~18 min</span>
           </div>
-          <span class="home-door-title">Read the story</span>
+          <span class="home-door-title">Take the story</span>
           <span class="home-door-desc">
-            A path that teaches you to read the record one document at a time — no jargon, no
-            prior knowledge.
+            One project, read one document at a time: a deed, a permit, a cost estimate. No
+            jargon, no prior knowledge.
           </span>
           <span class="home-door-go">▶ Start the story →</span>
         </a>
-      ) : comingSoonStory ? (
+      )}
+      <a class="home-study" href={withBase(studyDoor.href)}>
+        <div class="home-study-main">
+          <span class="home-study-eyebrow">
+            {story ? "Step 2 · " : ""}The primary artifact · for the resident &amp; the official
+          </span>
+          <span class="home-study-title">{studyDoor.label}</span>
+          <span class="home-study-desc">
+            The environmental and economic study that should precede any abatement or rezoning —
+            assembled from the public record. Where the record is silent, the silence is the finding.
+          </span>
+        </div>
+        <div class="home-study-side">
+          <span class="home-study-count">
+            {study.data} of {study.total} chapters on the record · {study.gap}{" "}
+            {study.gap === 1 ? "gap" : "gaps"} named
+          </span>
+          <span class="home-study-go">Open the study →</span>
+        </div>
+      </a>
+      {!story && comingSoonStory && (
         <div id="story">
           <StoryTeaser title={comingSoonStory.title} dek={comingSoonStory.dek} href={withStory("")} variant="full" />
         </div>
-      ) : null}
-    </div>
+      )}
+    </section>
+
+    {/* The researcher's way in: quieter, one row, after the newcomer path rather than beside it. */}
+    <nav class="home-research" aria-label="For researchers">
+      <span class="home-research-k">Already know what you're after?</span>
+      <a href={withSite("/site/")}>Browse the record <span class="home-research-n">{num(nDocuments)} files</span> →</a>
+      <a href={withBase("/ask")}>Ask the corpus a question →</a>
+    </nav>
 
     {/* The story · six chapters (design "Site Home" Live) — the narrative spine, one project
         read one document at a time. Present only when the site surfaces a story (#1256). */}
@@ -218,16 +217,6 @@ const stats: FigureStatData[] = [
         {stats.map((s) => <FigureStat stat={s} size="sm" />)}
       </div>
     </div>
-
-    {/* The third way in — a question, not a path. Answers are cited and drawn only from the corpus. */}
-    <a class="home-ask" href={withBase("/ask")}>
-      <span class="home-ask-mark" aria-hidden="true">✦</span>
-      <span class="home-ask-text">
-        <strong>Or just ask the record a question.</strong> Answers are drawn only from the
-        corpus, every claim cited — and where the record is silent, it says so.
-      </span>
-      <span class="home-ask-go">Ask the corpus →</span>
-    </a>
 
     <div class="home-disclaimer" id="disclaimer">
       <span class="footer-pill"><span class="dot" aria-hidden="true"></span>provenance-first</span>
