@@ -4858,6 +4858,14 @@ _PORTSMOUTH = SiteProfile(
     ],
     nasa_power_lat=38.606686,  # [verified] Dazzler footprint (permits/dazzler-permits/4081910.epa.yaml)
     nasa_power_lon=-82.839197,  # [verified] "approx. 38.606686 latitude, -82.839197 longitude"
+    # [derived] AERMET stations — owed since the facility carries a genset fleet (final PTI
+    # P0140356). Nearest to the anchor with a full 2023 record, per
+    # data/reference/air/portsmouth/met-stations.yaml: Huntington Tri-State (KHTS, 36.5 km,
+    # 99.7% recovery) + the Wilmington, OH radiosonde (ILN, 124.1 km). The record calls its
+    # anchor a substitution because no parcel geometry is committed yet; the point it uses is
+    # the stormwater application's own footprint coordinate above. Representativeness is [open].
+    air_surface_station="724250-03860",
+    air_upperair_station="USM00072426",
     rsei_fips="39145",  # [verified] Scioto County, OH (state 39 / county 145)
     econ_fips="39145",
     eia861_utility_number=14006,  # [verified] Ohio Power Co (AEP Ohio) — PUCO Electric Service Areas layer at the footprint
