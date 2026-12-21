@@ -17,7 +17,7 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
 
 **Open questions live on the leads board** (`data/site/portsmouth/leads.yaml`, #2256): the end
 user, the permit addressee, the deeds' contents, cooling, water source, interconnection, the
-stormwater NOV, which parcels carry which halls, the roll's lag behind the recorder, and the
+stormwater NOV, which parcels carry which halls, why the roll and the recorder disagree, and the
 abatement terms. Each is a question, not a finding.
 
 ## Disambiguation guardrail — run first, always
