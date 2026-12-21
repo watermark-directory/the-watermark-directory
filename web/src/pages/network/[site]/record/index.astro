@@ -39,10 +39,10 @@ const span = recordSpan(timeline);
 const latest = facetAvailable(slug, "timeline") ? recentEvents(timeline, 3) : [];
 // The lede's CTA and its event rows both land on `/timeline`, which a site with no dated events no
 // longer builds (#1894) — so the deep link is offered on exactly the terms the page is. Same for
-// the transcription-warning link into `/site/records/`: the count comes from the feed, the page
+// the transcription-warning link into `/record/records/`: the count comes from the feed, the page
 // comes from the facet, and a site can carry the one without opening the other.
 const timelineHref = facetAvailable(slug, "timeline") ? withSite("/timeline") : null;
-const recordsHref = facetAvailable(slug, "records") ? withSite("/site/records/") : null;
+const recordsHref = facetAvailable(slug, "records") ? withSite("/record/records/") : null;
 const exported = isoDate(manifest.generated_at);
 const year = (iso: string): string => iso.slice(0, 4);
 const empty = nFiles === 0 && records.length === 0 && timeline.length === 0;
@@ -89,7 +89,7 @@ const allDoors: Door[] = [
     band: "sources",
     facet: "documents",
     kind: "Catalog",
-    href: withSite("/site/documents/"),
+    href: withSite("/record/documents/"),
     count: num(nFiles),
     title: "Documents",
     desc: "Source-document catalog, grouped by collection — names, types, sizes, LFS status.",
@@ -100,7 +100,7 @@ const allDoors: Door[] = [
     band: "sources",
     facet: "records",
     kind: "Structured records",
-    href: withSite("/site/records/"),
+    href: withSite("/record/records/"),
     count: num(count("records")),
     title: "Records",
     desc: "Structured record groups read from the corpus — deeds, permits, filings, plans, cost estimates.",
@@ -122,7 +122,7 @@ const allDoors: Door[] = [
     band: "context",
     facet: "exhibits",
     kind: "Curated excerpts",
-    href: withSite("/site/exhibits"),
+    href: withSite("/record/exhibits"),
     count: num(count("exhibits")),
     title: "Exhibits",
     desc: "Curated, citable slices of the source record.",
@@ -133,7 +133,7 @@ const allDoors: Door[] = [
     band: "who",
     facet: "people",
     kind: "Profiles",
-    href: withSite("/site/people/"),
+    href: withSite("/record/people/"),
     count: num(count("people")),
     title: "People",
     desc: "Individual profiles — roles, affiliations, aliases, sources.",
@@ -144,7 +144,7 @@ const allDoors: Door[] = [
     band: "who",
     facet: "places",
     kind: "Geography",
-    href: withSite("/site/places/"),
+    href: withSite("/record/places/"),
     count: num(count("places")),
     title: "Places & parcels",
     desc: "The campus, the corridor sites, and the parcels the record turns on.",
@@ -155,7 +155,7 @@ const allDoors: Door[] = [
     band: "who",
     facet: "legal",
     kind: "Filings & analysis",
-    href: withSite("/site/legal"),
+    href: withSite("/record/legal"),
     count: num(meetings.length),
     title: "Legal history",
     desc: "Meeting summaries, PRR & mandamus, and Select-Committee testimony.",
@@ -179,7 +179,7 @@ const allDoors: Door[] = [
     band: "context",
     facet: "reference",
     kind: "External data",
-    href: withSite("/site/reference/"),
+    href: withSite("/record/reference/"),
     count: num(refCount),
     title: "Reference datasets",
     desc: "Authoritative external datasets, each documented with its provenance and gaps.",

@@ -5,7 +5,7 @@
 // visible rows would quietly search 250 of 1,619 files and report a confident, wrong count.
 //
 // Instead this fetches the per-site `catalog.json` (built by
-// `pages/network/[site]/site/documents/catalog.json.ts`) the first time a filter is touched, and
+// `pages/network/[site]/record/documents/catalog.json.ts`) the first time a filter is touched, and
 // renders matches across the WHOLE listing — scoped to this page's collection/container. The
 // fetch is lazy so a reader who never filters never pays for it, and everything degrades to the
 // SSR page plus its pager with JS off.

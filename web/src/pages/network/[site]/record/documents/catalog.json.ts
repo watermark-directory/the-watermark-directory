@@ -9,7 +9,7 @@ import type { DocumentCollectionItem } from "@watermark/core/feeds";
 import { facetAvailable } from "@watermark/core/readiness";
 import { withSitePaths } from "@watermark/core/sites";
 
-// Static per-site endpoint: `/network/<site>/site/documents/catalog.json` (#1887).
+// Static per-site endpoint: `/network/<site>/record/documents/catalog.json` (#1887).
 //
 // The filter toolbar on every documents landing needs to search the WHOLE listing, not just the
 // 250 rows the current page happens to carry — otherwise "type: pdf" on a 7-page production is a

@@ -59,7 +59,7 @@ describe("study registry — invariants", () => {
   it("numbers chapters continuously and builds site-rooted hrefs", () => {
     expect(chapterNumber(STUDY_CHAPTERS[0].id)).toBe(1);
     expect(chapterNumber(STUDY_CHAPTERS[STUDY_CHAPTERS.length - 1].id)).toBe(STUDY_CHAPTERS.length);
-    expect(studyHref("lima")).toBe("/network/american-sugar-creek-allen-co/study/");
+    expect(studyHref("lima")).toBe("/network/lima/study/");
     expect(studyHref("fort-wayne", "water-supply")).toBe("/network/fort-wayne/study/water-supply");
   });
 });

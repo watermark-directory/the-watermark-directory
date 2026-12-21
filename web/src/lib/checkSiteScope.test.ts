@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
-const REF = "american-sugar-creek-allen-co"; // Lima's URL id — the root feeds are its record
+const REF = "lima"; // Lima's URL id — the root feeds are its record
 const roots: string[] = [];
 afterAll(() => {
   for (const r of roots) rmSync(r, { recursive: true, force: true });

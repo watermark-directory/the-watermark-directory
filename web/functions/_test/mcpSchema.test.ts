@@ -98,7 +98,7 @@ const UNITS: AskUnit[] = [
     id: "records:oepa/permit.npdes.yaml",
     feed: "records",
     title: "NPDES permit — effluent limits",
-    url: "/network/lima/site/records/permit/",
+    url: "/network/lima/record/records/permit/",
     text: "the NPDES permit sets effluent limits for total phosphorus discharge from the facility",
     source: "data/documents/oepa/permit.pdf",
     page: 3,

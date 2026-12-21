@@ -93,7 +93,7 @@ describe("the record-facet declaration", () => {
  * collision that is understood but not yet fixed, and emptying it was the acceptance bar for the
  * one entry it ever held (#1905).
  *
- * That entry was `/site/reference/ — urbana and troy-piqua serve identical content`. Every
+ * That entry was `/record/reference/ — urbana and troy-piqua serve identical content`. Every
  * published dataset's README was written about **Allen County, OH (FIPS 39003)** while the
  * DATASETS behind them were genuinely per-site (`rsei-inventory` / `economics-baseline` are
  * `slug-scoped` — each site materializes its own title and its own county's data). The scoping was
@@ -122,9 +122,9 @@ describe("no two sites serve the same content at the same facet route", () => {
     // Re-run the check with the read the page used to do (the whole curated set for every site,
     // regardless of whose corpus it came from). Every peer pair collides, which is the failure the
     // assertion above is now standing guard over — not a property that happens to hold today.
-    const preFix = collisionsAt("/site/legal/", () => JSON.stringify(LEGAL.map((d) => d.slug)));
+    const preFix = collisionsAt("/record/legal/", () => JSON.stringify(LEGAL.map((d) => d.slug)));
     expect(preFix.length).toBe(SELECTABLE.length - 1);
-    expect(preFix[0]).toContain("/site/legal/");
+    expect(preFix[0]).toContain("/record/legal/");
   });
 });
 

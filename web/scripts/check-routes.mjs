@@ -240,7 +240,7 @@ const all = routes();
   const sizes = sitePages.map(({ file }) => statSync(file).size).sort((a, b) => a - b);
   const floor = sizes[Math.floor(sizes.length * 0.1)] ?? 0;
   const docPages = sitePages.filter(
-    ({ route }) => route.includes("/site/documents") || /\/doc\/[^/]+$/.test(route),
+    ({ route }) => route.includes("/record/documents") || /\/doc\/[^/]+$/.test(route),
   );
   const over = docPages
     .map(({ file, route }) => ({ route, content: statSync(file).size - floor }))

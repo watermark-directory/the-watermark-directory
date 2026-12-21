@@ -8,7 +8,7 @@
  * now a mistyped or dead URL returned the network directory page and told the browser, search
  * engines, and any link checker that it was the page you asked for.
  *
- * For `functions/network/[site]/site/documents/[[rel]].ts` that behaviour is fatal rather than
+ * For `functions/network/[site]/record/documents/[[rel]].ts` that behaviour is fatal rather than
  * merely untidy: it decides whether a path is a retired document URL by asking the asset server
  * first (`ctx.next()`) and redirecting only what genuinely 404s. With no 404 page, nothing ever
  * 404s, and every cited legacy document URL would quietly serve the directory instead of

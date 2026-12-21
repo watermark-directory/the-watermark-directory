@@ -164,7 +164,7 @@ export function sections(): Section[] {
       id: "site",
       label: "The record",
       tab: "Record",
-      href: `${base}/site/`,
+      href: `${base}/record/`,
       blurb: "Documents, records, exhibits, people & places, legal history, and the environmental data.",
       toc: [
         { label: "Documents", anchor: "documents" },
@@ -474,7 +474,7 @@ export function networkTabs(hypotheses: HypothesisItem[] = []): NavItem[] {
  * Overview · **The impact study** · **Topics** · The record.
  *
  * The vocabulary pass renamed three of them for a newcomer: "The site" → Overview (it collided
- * with the `/site/` segment, which is The record), Lenses → Topics on this tier (the network
+ * with the `/record/` segment, which is The record), Lenses → Topics on this tier (the network
  * tier's is "Compare sites"), and Reports left the Overview mega for the study dropdown's
  * "Deep dives". The reasoning below is #1915's and still holds; only the words changed.
  *
@@ -533,7 +533,7 @@ export function siteTabs(): NavItem[] {
   return [
     {
       kind: "mega",
-      // "Overview", not "The site" (the vocabulary pass): the old name collided with the `/site/`
+      // "Overview", not "The site" (the vocabulary pass): the old name collided with the `/record/`
       // URL segment, which is The record, and told a newcomer nothing about what opens.
       label: "Overview",
       section: "home",
@@ -628,7 +628,7 @@ export function siteTabs(): NavItem[] {
       label: "The record",
       shortLabel: "Record",
       section: "site",
-      href: `${base}/site/`,
+      href: `${base}/record/`,
       match: ["timeline"],
     },
   ];
@@ -727,7 +727,7 @@ export function contextualLeaves(): ContextualLeaf[] {
       label: "How to read any record",
       // Lima's, from every site — the page is Lima-only (its teardowns use Lima's own OPC, air and
       // NPDES records), so this is one route the whole network points at, not one per site.
-      href: `${siteBase(LIMA_SLUG)}/site/records/how-to-read`,
+      href: `${siteBase(LIMA_SLUG)}/record/records/how-to-read`,
       blurb: "The five-beat teardown grammar, shown across three genuinely different record types.",
       via: "the 'New to the record?' line on every site's records index",
       why:
@@ -802,7 +802,7 @@ export function footerGroups(): FooterGroup[] {
         // whose walk is hidden/#1256 or coming-soon/#1526) shows none rather than leaking into
         // Lima's story.
         ...(story ? [{ label: "The story", href: storyRoot }] : []),
-        { label: "The record", href: `${base}/site/` },
+        { label: "The record", href: `${base}/record/` },
       ],
     },
     {

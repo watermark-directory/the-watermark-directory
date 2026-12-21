@@ -443,7 +443,7 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
       producer: "the operator's own filings — a permit application, a rezoning, an interconnection request",
     },
     references: [
-      { label: "The record", path: "/site/" },
+      { label: "The record", path: "/record/" },
       { label: "Timeline", path: "/timeline", requiresFeed: "timeline" },
       { label: "End use & workloads", path: "/reports/end-use-and-workloads" },
     ],
@@ -494,7 +494,7 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
       producer: "the county recorder and auditor — recorded instruments are public records",
     },
     references: [
-      { label: "Places & parcels", path: "/site/places", requiresFeed: "geo/campus" },
+      { label: "Places & parcels", path: "/record/places", requiresFeed: "geo/campus" },
       { label: "Timeline", path: "/timeline", requiresFeed: "timeline" },
     ],
     recordGroups: [...ASSEMBLY_GROUPS],

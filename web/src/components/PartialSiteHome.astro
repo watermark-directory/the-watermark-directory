@@ -57,12 +57,12 @@ const fac = FACILITY_STATUS_META[facilityStatus(slug)];
 // Section → its landing route + the feed whose row count is worth showing (omitted where a count
 // would mislead — `economy`/`environment` are object/geo reads, not a tally).
 const SECTION_ROUTE: Record<ReadinessSection, string> = {
-  record: "/site/",
+  record: "/record/",
   timeline: "/timeline",
-  people: "/site/people/",
-  places: "/site/places/",
-  exhibits: "/site/exhibits",
-  legal: "/site/legal/",
+  people: "/record/people/",
+  places: "/record/places/",
+  exhibits: "/record/exhibits",
+  legal: "/record/legal/",
   environment: "/lens/environment",
   economy: "/lens/economy",
   reports: "/reports/",

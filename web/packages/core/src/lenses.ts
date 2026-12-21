@@ -159,7 +159,7 @@ export const LENSES: Record<LensId, Lens> = {
     facets: [
       {
         label: "Places & parcels",
-        route: "/site/places/",
+        route: "/record/places/",
         blurb: "Per-parcel profiles drawn from this site's own record",
         facet: "places",
       },
@@ -308,13 +308,13 @@ export const LENSES: Record<LensId, Lens> = {
     facets: [
       {
         label: "Documents",
-        route: "/site/documents/",
+        route: "/record/documents/",
         blurb: "The source-document catalog, as received",
         facet: "documents",
       },
       {
         label: "Records",
-        route: "/site/records/",
+        route: "/record/records/",
         blurb: "Structured extractions from this site's own corpus",
         facet: "records",
       },
@@ -326,25 +326,25 @@ export const LENSES: Record<LensId, Lens> = {
       },
       {
         label: "Exhibits",
-        route: "/site/exhibits",
+        route: "/record/exhibits",
         blurb: "The documents that carry the keystone figures",
         facet: "exhibits",
       },
       {
         label: "People",
-        route: "/site/people/",
+        route: "/record/people/",
         blurb: "The actors the record names, tied back to the pages that name them",
         facet: "people",
       },
       {
         label: "Legal history",
-        route: "/site/legal/",
+        route: "/record/legal/",
         blurb: "Filings, hearing transcripts, and records-access analyses out of this site's corpus",
         facet: "legal",
       },
       {
         label: "Reference data",
-        route: "/site/reference/",
+        route: "/record/reference/",
         blurb: "The external datasets this site owns",
         facet: "reference",
       },

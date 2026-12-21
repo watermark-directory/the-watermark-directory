@@ -31,7 +31,7 @@ describe("trailFor", () => {
   });
 
   it("resolves the deepest content route in the build", () => {
-    const crumbs = trailFor(`${SITE_BASE}/site/records/permits/4132514-epa-yaml`, {
+    const crumbs = trailFor(`${SITE_BASE}/record/records/permits/4132514-epa-yaml`, {
       leaf: "Air permit-to-install 04-13251",
       labels: { permits: "Permits & approvals" },
     });
@@ -41,9 +41,9 @@ describe("trailFor", () => {
     expect(crumbs.map((c) => c.href)).toEqual([
       "/",
       SITE_BASE,
-      `${SITE_BASE}/site/`,
-      `${SITE_BASE}/site/records/`,
-      `${SITE_BASE}/site/records/permits/`,
+      `${SITE_BASE}/record/`,
+      `${SITE_BASE}/record/records/`,
+      `${SITE_BASE}/record/records/permits/`,
       undefined,
     ]);
   });
@@ -77,16 +77,16 @@ describe("trailFor", () => {
     const crumbs = trailFor(`${SITE_BASE}/doc/a1b2c3d4`, {
       leaf: "0001_Notice.pdf",
       insert: [
-        { label: "Documents", href: `${SITE_BASE}/site/documents/` },
-        { label: "legal", href: `${SITE_BASE}/site/documents/legal/` },
-        { label: "prr-mandamus", href: `${SITE_BASE}/site/documents/legal/prr-mandamus/` },
+        { label: "Documents", href: `${SITE_BASE}/record/documents/` },
+        { label: "legal", href: `${SITE_BASE}/record/documents/legal/` },
+        { label: "prr-mandamus", href: `${SITE_BASE}/record/documents/legal/prr-mandamus/` },
       ],
     });
     expect(render(crumbs)).toBe("Directory › Lima › Documents › legal › prr-mandamus › 0001_Notice.pdf");
   });
 
   it("prefers a page-supplied label for a segment the model cannot name", () => {
-    const crumbs = trailFor(`${SITE_BASE}/site/documents/legal/prr-mandamus/page-4`, {
+    const crumbs = trailFor(`${SITE_BASE}/record/documents/legal/prr-mandamus/page-4`, {
       labels: { legal: "Legal & records-access", "prr-mandamus": "prr-mandamus" },
     });
     expect(render(crumbs)).toBe(
@@ -175,10 +175,10 @@ describe("lens-gathered leaves climb through their lens", () => {
 
 describe("trailDeclared", () => {
   it("accepts a declared route pattern and rejects an undeclared one", () => {
-    expect(trailDeclared("/network/*/site/records/*/*")).toBe(true);
+    expect(trailDeclared("/network/*/record/records/*/*")).toBe(true);
     expect(trailDeclared("/docs/**")).toBe(true);
     expect(trailDeclared("/")).toBe(true);
-    expect(trailDeclared("/network/*/site/newthing")).toBe(false);
+    expect(trailDeclared("/network/*/record/newthing")).toBe(false);
   });
 });
 
@@ -188,7 +188,7 @@ describe("the trail model agrees with the section model", () => {
   // labels to be re-typed identically.
   it("labels each record facet's index the way the facet declares it", () => {
     for (const facet of Object.values(RECORD_FACETS)) {
-      // `route` is site-relative (`/site/records/`); the facets that live off `/site/` are the
+      // `route` is site-relative (`/record/records/`); the facets that live off `/record/` are the
       // record's own leaves, which is what this trail level covers.
       const crumbs = trailFor(`${SITE_BASE}${facet.route}`);
       expect(crumbs.at(-1)?.label, `facet ${facet.route}`).toBe(facet.label);
@@ -197,7 +197,7 @@ describe("the trail model agrees with the section model", () => {
 
   it("labels the section landings the way SECTION_META does", () => {
     const landings: [string, keyof typeof SECTION_META][] = [
-      ["/site/", "record"],
+      ["/record/", "record"],
       ["/timeline", "timeline"],
       ["/environment/", "environment"],
       ["/leads", "leads"],

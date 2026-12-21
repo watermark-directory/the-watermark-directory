@@ -6,7 +6,7 @@ const index = new Map<string, WikiTarget>([
   [
     norm("Cynthia Leis"),
     {
-      url: "/network/american-sugar-creek-allen-co/site/people/cynthia-leis/",
+      url: "/network/lima/record/people/cynthia-leis/",
       label: "Cynthia Leis",
       kind: "person",
     },
@@ -39,7 +39,7 @@ describe("renderBody — light markdown", () => {
 
   it("resolves `[[wiki links]]` via the index; flags unresolved ones", () => {
     expect(renderBody("ask [[Cynthia Leis]] today", index)).toBe(
-      '<p>ask <a href="/network/american-sugar-creek-allen-co/site/people/cynthia-leis/">Cynthia Leis</a> today</p>',
+      '<p>ask <a href="/network/lima/record/people/cynthia-leis/">Cynthia Leis</a> today</p>',
     );
     expect(renderBody("who is [[Nobody]]?", index)).toContain(
       '<span class="wikilink-missing" title="unresolved wiki link">Nobody</span>',

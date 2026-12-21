@@ -15,7 +15,7 @@ const HITS: Hit[] = [
       id: "records:opc.summary",
       feed: "records",
       title: "Roundabouts OPC — summary",
-      url: "/network/american-sugar-creek-allen-co/site/records/opc/",
+      url: "/network/lima/record/records/opc/",
       text: "opinion of probable cost roadway subtotal",
       source: "data/documents/aedg/PRR-01-bundle.ocr.pdf",
       page: 318,
@@ -28,7 +28,7 @@ const HITS: Hit[] = [
       id: "timeline:nda",
       feed: "timeline",
       title: "2019 — NDA signed",
-      url: "/network/american-sugar-creek-allen-co/timeline",
+      url: "/network/lima/timeline",
       text: "confidentiality agreement",
       source: "data/extracted/legal/nda.yaml",
       source_kind: "document",
@@ -87,7 +87,7 @@ describe("extractCitations", () => {
     expect(cites.map((c) => c.marker)).toEqual([1, 2]);
     expect(cites[0]).toMatchObject({
       id: "records:opc.summary",
-      url: "/network/american-sugar-creek-allen-co/site/records/opc/",
+      url: "/network/lima/record/records/opc/",
       source: "data/documents/aedg/PRR-01-bundle.ocr.pdf",
       page: 318,
     });
@@ -109,7 +109,7 @@ describe("candidateCitations", () => {
     expect(cands[0]).toMatchObject({
       marker: 1,
       id: "records:opc.summary",
-      url: "/network/american-sugar-creek-allen-co/site/records/opc/",
+      url: "/network/lima/record/records/opc/",
       page: 318,
     });
     expect(cands[1]).toMatchObject({ marker: 2, id: "timeline:nda", page: null });

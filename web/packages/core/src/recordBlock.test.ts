@@ -57,12 +57,8 @@ describe("recordToBlock", () => {
   });
 
   it("links the compact row at the record screen and pre-fills the correction deep link", () => {
-    expect(b.href).toBe(
-      "/network/american-sugar-creek-allen-co/site/records/permits/permits-4132514-epa-yaml",
-    );
-    expect(b.correctHref).toContain(
-      "/network/american-sugar-creek-allen-co/submit?ref_kind=record&ref_id=permits%2F4132514.epa.yaml",
-    );
+    expect(b.href).toBe("/network/lima/record/records/permits/permits-4132514-epa-yaml");
+    expect(b.correctHref).toContain("/network/lima/submit?ref_kind=record&ref_id=permits%2F4132514.epa.yaml");
     expect(b.kind.startsWith("Record · ")).toBe(true);
   });
 

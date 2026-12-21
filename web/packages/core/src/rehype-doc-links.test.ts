@@ -55,17 +55,15 @@ describe("rehype-doc-links — guards (data-independent)", () => {
 describe("rehype-doc-links — generated-page (LINK_MAP) branch", () => {
   it("rewrites a bare generated-page basename to its IA route, base-prefixed", () => {
     expect(rewrite("docs/narrative/x.md", "entities.md")).toBe("/wiki/entities/");
-    expect(
-      rewrite("docs/narrative/x.md", "entities.md", { base: "/network/american-sugar-creek-allen-co" }),
-    ).toBe("/wiki/entities/");
+    expect(rewrite("docs/narrative/x.md", "entities.md", { base: "/network/lima" })).toBe("/wiki/entities/");
   });
 
   it("rewrites the retired notebooks link to the OPC scenario page, base-prefixed", () => {
     // notebooks.md (the legacy generated page) now points at the native OPC scenario explorer.
     expect(LINK_MAP["notebooks.md"]).toBe("/reports/opc-scenario");
-    expect(
-      rewrite("docs/narrative/x.md", "notebooks.md", { base: "/network/american-sugar-creek-allen-co" }),
-    ).toBe("/network/american-sugar-creek-allen-co/reports/opc-scenario");
+    expect(rewrite("docs/narrative/x.md", "notebooks.md", { base: "/network/lima" })).toBe(
+      "/network/lima/reports/opc-scenario",
+    );
   });
 
   it("preserves the #hash across a rewrite (splitHash)", () => {
@@ -86,24 +84,22 @@ describe("rehype-doc-links — data-driven branches (representative real entries
     expect(siblingRewrite(target)).toBe(`/docs/${slugForRepoPath(target)}`);
   });
 
-  it("rewrites a published reference README to its /site/reference/<slug> route", () => {
+  it("rewrites a published reference README to its /record/reference/<slug> route", () => {
     const target = [...PUBLISHED_REFERENCE][0];
     expect(target).toBeTypeOf("string");
-    expect(siblingRewrite(target)).toBe(`/site/reference/${refSlugForRepoPath(target)}`);
+    expect(siblingRewrite(target)).toBe(`/record/reference/${refSlugForRepoPath(target)}`);
   });
 
-  it("rewrites a published legal doc to its /site/legal/<slug> route", () => {
+  it("rewrites a published legal doc to its /record/legal/<slug> route", () => {
     const target = [...PUBLISHED_LEGAL][0];
     expect(target).toBeTypeOf("string");
-    expect(siblingRewrite(target)).toBe(`/site/legal/${legalSlugForRepoPath(target)}`);
+    expect(siblingRewrite(target)).toBe(`/record/legal/${legalSlugForRepoPath(target)}`);
   });
 
   it("keeps the migrated-doc route network-global (no site base) even when a base is set (#1304)", () => {
     // The docs build moved to a single root `/docs/`, so a migrated-doc link is NOT prefixed with
     // the Lima site base — it resolves to the same global route regardless of the plugin's `base`.
     const target = [...MIGRATED][0];
-    expect(siblingRewrite(target, { base: "/network/american-sugar-creek-allen-co" })).toBe(
-      `/docs/${slugForRepoPath(target)}`,
-    );
+    expect(siblingRewrite(target, { base: "/network/lima" })).toBe(`/docs/${slugForRepoPath(target)}`);
   });
 });

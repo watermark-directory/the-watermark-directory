@@ -44,7 +44,7 @@ export type ExtractionStatus = "extracted" | "catalogued";
  * re-applies it from the table's `data-rec-base` — a shared constant is what keeps the asset from
  * repeating 15 bytes 52 times, without letting the two halves invent different routes.
  */
-export const RECORD_ROUTE_BASE = "/site/records/";
+export const RECORD_ROUTE_BASE = "/record/records/";
 
 /** One record read from a document — enough to name it and open it. */
 export interface ExtractionRef {

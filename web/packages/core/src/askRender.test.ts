@@ -11,10 +11,10 @@ import {
   withBasePath,
 } from "./askRender";
 
-const SITE = "/network/american-sugar-creek-allen-co";
+const SITE = "/network/lima";
 
 // Shaped like what `buildAskIndex` actually emits, which is the whole point of the #1890 fix:
-// `url` is SITE-ROOTED (`siteUrl(...)`, not `/site/...`), `source` is the extracted artifact the
+// `url` is SITE-ROOTED (`siteUrl(...)`, not `/record/...`), `source` is the extracted artifact the
 // record was read from, and `doc_rel` — not `source` — is the join to the source document.
 const CITES: AskCitation[] = [
   {
@@ -22,7 +22,7 @@ const CITES: AskCitation[] = [
     id: "records:opc",
     feed: "records",
     title: "Roundabouts OPC — summary",
-    url: `${SITE}/site/records/opc/`,
+    url: `${SITE}/record/records/opc/`,
     source: "aedg/roundabouts.summary.opc.yaml",
     doc_rel: "aedg/PRR-01-bundle.ocr.pdf",
     page: 318,
@@ -41,9 +41,7 @@ describe("escapeHtml", () => {
 
 describe("withBasePath", () => {
   it("joins base + root-absolute path without doubling slashes", () => {
-    expect(withBasePath("/network/american-sugar-creek-allen-co", "/site/records/opc/")).toBe(
-      "/network/american-sugar-creek-allen-co/site/records/opc/",
-    );
+    expect(withBasePath("/network/lima", "/record/records/opc/")).toBe("/network/lima/record/records/opc/");
     expect(withBasePath("/", "/timeline")).toBe("/timeline");
   });
 });
@@ -61,7 +59,7 @@ describe("citationHref", () => {
     // The deploy base is `/` in every environment (BASE_PATH is unset), so a permalink built from
     // it alone — which is what this did before — is unroutable. Asserted against a peer so a
     // Lima-shaped answer can't pass: the site must come from the citation, not from a constant.
-    const peer: AskCitation = { ...CITES[0], url: "/network/urbana/site/records/opc/" };
+    const peer: AskCitation = { ...CITES[0], url: "/network/urbana/record/records/opc/" };
     expect(citationHref(peer, "/")).toBe("/network/urbana/doc/ps6mee06/");
     expect(citationHref(CITES[0], "/preview")).toBe(`/preview${SITE}/doc/ps6mee06/`);
   });
@@ -69,14 +67,14 @@ describe("citationHref", () => {
   it("keeps the unit's own page when nothing joins it to a document", () => {
     // The common case by volume: 2,481 of the network's 2,587 units carry no `doc_rel`.
     const c: AskCitation = { ...CITES[0], doc_rel: null, source_kind: "derived", source: null };
-    expect(citationHref(c, "/")).toBe(`${SITE}/site/records/opc/`);
+    expect(citationHref(c, "/")).toBe(`${SITE}/record/records/opc/`);
   });
 
   it("does not promise a permalink to a document that isn't routed (#1887)", () => {
     // `isRoutableDoc` excludes OS exhaust — 54 of Lima's catalogued files. They stay listed and
     // fetchable, but the static build mints no page, so the citation keeps the page that exists.
     const junk: AskCitation = { ...CITES[0], doc_rel: "aedg/scans/Thumbs.db" };
-    expect(citationHref(junk, "/")).toBe(`${SITE}/site/records/opc/`);
+    expect(citationHref(junk, "/")).toBe(`${SITE}/record/records/opc/`);
   });
 
   it("keeps a network-global unit on its own page — it has no site to root a permalink in", () => {
@@ -150,7 +148,7 @@ describe("renderSources", () => {
     expect(html).toContain("Sources used");
     // Document-joined citation links to the document itself, not the abstract records page.
     expect(html).toContain(`href="${SITE}/doc/ps6mee06/"`);
-    expect(html).not.toContain(`href="${SITE}/site/records/opc/"`);
+    expect(html).not.toContain(`href="${SITE}/record/records/opc/"`);
     expect(html).toContain("evidence-verified");
     expect(html).toContain("p.318");
   });

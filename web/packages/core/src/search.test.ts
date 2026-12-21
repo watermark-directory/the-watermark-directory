@@ -165,7 +165,7 @@ describe("each site's own shard", () => {
     // site with both open listed `/timeline` twice.
     //
     // Exempt by design: a Timeline event and a Meeting summary are individually searchable rows
-    // that all land on the one page carrying them (`/timeline`, `/site/legal#meetings`). Asserting
+    // that all land on the one page carrying them (`/timeline`, `/record/legal#meetings`). Asserting
     // on everything EXCEPT those — rather than on a list of "landing" kinds — means a NEW kind that
     // accidentally duplicates a destination fails here instead of being quietly exempt.
     const SHARED_DESTINATION = new Set(["Timeline", "Meeting"]);

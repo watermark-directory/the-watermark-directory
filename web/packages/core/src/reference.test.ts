@@ -61,7 +61,7 @@ describe("scopedReference", () => {
 // `scopedReference` has resolved the right DATASETS per site since #1260. What leaked was the
 // PROSE: one README per dataset, all of it written about Allen County, OH — so Urbana and
 // Troy-Piqua served byte-identical, Lima-worded documentation of their own different data, and
-// Fort Wayne's `/site/reference/rsei` described an Ohio county under an Indiana watershed point.
+// Fort Wayne's `/record/reference/rsei` described an Ohio county under an Indiana watershed point.
 // The guards below hold the fix's two halves: every README declares whose words it is, and no
 // site's page names a county outside its own scope.
 
@@ -178,7 +178,7 @@ describe("no reference page names a county outside the reading site's scope", ()
         const text = renderedText(d.slug, site.slug);
         for (const county of COUNTIES) {
           if (county !== site.county && text.includes(county)) {
-            leaks.push(`/site/reference/${d.slug} on ${site.slug} names ${county}`);
+            leaks.push(`/record/reference/${d.slug} on ${site.slug} names ${county}`);
           }
         }
       }

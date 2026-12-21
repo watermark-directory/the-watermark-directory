@@ -33,7 +33,7 @@ function activeWalkCodename(): string {
 
 /**
  * Prefix a path with the **active** site's root and the deploy base.
- * `withSite("/site/")` → e.g. `/network/american-sugar-creek-allen-co/site/` on a Lima page.
+ * `withSite("/record/")` → e.g. `/network/lima/record/` on a Lima page.
  * Pass "" for the site home. The ambient peer of `siteHref(slug, …)` (`./base`).
  */
 export function withSite(path = ""): string {

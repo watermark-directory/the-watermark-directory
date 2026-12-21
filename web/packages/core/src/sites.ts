@@ -225,7 +225,7 @@ export function siteBadge(site: NetworkSite): string {
 /**
  * Resolve which network site a route belongs to — the switcher's *current* state (#316), and
  * the site-vs-network chrome tier. Only a **selectable** (built) site triggers the site tier:
- * `/network/american-sugar-creek-allen-co[/…]` → the live build. A coming-soon site lives at
+ * `/network/lima[/…]` → the live build. A coming-soon site lives at
  * `/network/<slug>` too, but it's not selectable, so it stays on neutral **network** chrome
  * (the directory `/`, the `/network/<slug>` watch pages, and the cross-cutting globals all →
  * `null`). `base` strips an Astro base prefix.

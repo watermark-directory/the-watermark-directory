@@ -78,7 +78,7 @@ export interface CoverageFamily {
 
 export const COVERAGE_FAMILIES: CoverageFamily[] = [
   {
-    pattern: "^/network/[^/]+/site/documents/.*/page-\\d+/$",
+    pattern: "^/network/[^/]+/record/documents/.*/page-\\d+/$",
     label: "Paginated document listings",
     verdict: "represented",
     note:
@@ -185,7 +185,7 @@ export const COVERAGE_FAMILIES: CoverageFamily[] = [
  *    is not selectable, so every built copy said the site has no federal enclave. Now `getStaticPaths`
  *    reads the same gate and the pages don't exist.
  *  - **−13 rows, no routes.** The same walk indexed the record facets past their own `facetStatus`,
- *    so a locked `/site/legal/` or `/site/reference/` on a peer had a row pointing at its lock. Those
+ *    so a locked `/record/legal/` or `/record/reference/` on a peer had a row pointing at its lock. Those
  *    routes still build — a lock is a real destination with a real ask — but they are misses again,
  *    which they always were before #1915 covered them by accident.
  *  - **−5 routes.** `/about/data` retired to `/about/catalog` (one feed had two addresses, and only

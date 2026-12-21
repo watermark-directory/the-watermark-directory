@@ -1,5 +1,5 @@
 ---
-// Pages 2..N of a container listing (#1887) — `…/site/documents/<collection>/<container>/page-N/`.
+// Pages 2..N of a container listing (#1887) — `…/record/documents/<collection>/<container>/page-N/`.
 //
 // The deepest route in the document layer, at five segments below the site root. The paths it
 // replaces reached sixteen.
@@ -61,7 +61,7 @@ const { collectionTitle, collectionSlug, containerSlug, page, entries } = Astro.
   entries: DocumentEntry[];
 };
 
-const base = `/site/documents/${collectionSlug}/${containerSlug}`;
+const base = `/record/documents/${collectionSlug}/${containerSlug}`;
 const pages = pageCount(entries.length, DOCS_PER_PAGE);
 const rows = pageSlice(entries, page, DOCS_PER_PAGE);
 const folders = folderFacets(entries);

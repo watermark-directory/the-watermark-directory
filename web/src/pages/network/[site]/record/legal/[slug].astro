@@ -30,8 +30,8 @@ const { Content } = await render(entry);
 <Base title={doc.title} section="site" description={doc.blurb}>
   <article class="prose">
     <p>
-      <a href={withSite("/site/")}>← The record</a> ·
-      <a href={withSite("/site/legal/")}>Legal history</a>
+      <a href={withSite("/record/")}>← The record</a> ·
+      <a href={withSite("/record/legal/")}>Legal history</a>
     </p>
     <p class="card-meta">{doc.group}</p>
     <Content />

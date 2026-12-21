@@ -49,8 +49,9 @@ is **site-internal only** (`web/src/*`). Each package owns its `tsconfig.json`; 
 shared-root `web/vitest.config.ts` scopes each package's tests via `projects` (site / core /
 charts / viz / functions — the Functions tests live under `web/functions/_test`). The
 frontend is structured as **the BOSC network** (Epic #308):
-one build hosting a network of watershed-point sites — Lima (the live reference build)
-is physically re-rooted under **`/bosc`** so future sites are clean siblings, with
+one build hosting a network of watershed-point sites — every site lives at
+**`/network/<slug>`** (Lima, the live reference build, at `/network/lima`; it was `/bosc`, then
+`/network/american-sugar-creek-allen-co`, both 301'd) so sites are clean siblings, with
 cross-cutting pages (about, wiki, ask, search, the `/network/*` hub) global at the root
 and a topbar switcher (`@watermark/core`'s `sites.ts`) between them. Charts are a hand-rolled SVG
 library (`@watermark/charts` + `web/src/components/charts/`) — indigo encodes data, the evidence

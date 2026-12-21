@@ -7,7 +7,7 @@
  *
  * A link is resolved relative to its file's repo location, then rewritten:
  *   1. a migrated narrative doc            → its `/docs/<slug>` route
- *   2. a published reference README        → its `/site/reference/<slug>` route
+ *   2. a published reference README        → its `/record/reference/<slug>` route
  *   3. a known legacy generated page (LINK_MAP) → its new-IA route
  *   4. any other in-repo file (data/, …)   → the GitHub source (so corpus and
  *      not-yet-migrated links resolve to the canonical artifact, not a 404)
@@ -80,11 +80,11 @@ export default function rehypeDocLinks(options: DocLinkOptions = {}) {
         //    build moved to a single root, so it is NOT prefixed with the Lima site base.
         target = `/docs/${slugForRepoPath(resolved)}`;
       } else if (PUBLISHED_REFERENCE.has(resolved)) {
-        // 2. a published reference README → its /site/reference/<slug> route
-        target = `${base}/site/reference/${refSlugForRepoPath(resolved)}`;
+        // 2. a published reference README → its /record/reference/<slug> route
+        target = `${base}/record/reference/${refSlugForRepoPath(resolved)}`;
       } else if (PUBLISHED_LEGAL.has(resolved)) {
-        // 2b. a published legal-history doc → its /site/legal/<slug> route
-        target = `${base}/site/legal/${legalSlugForRepoPath(resolved)}`;
+        // 2b. a published legal-history doc → its /record/legal/<slug> route
+        target = `${base}/record/legal/${legalSlugForRepoPath(resolved)}`;
       } else if (LINK_MAP[resolved]) {
         // 3. a correctly-pathed legacy generated page → its IA route
         target = toRoute(LINK_MAP[resolved]);

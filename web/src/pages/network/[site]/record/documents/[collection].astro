@@ -1,5 +1,5 @@
 ---
-// A collection's landing (#1887) — `…/site/documents/<collection>/`.
+// A collection's landing (#1887) — `…/record/documents/<collection>/`.
 //
 // Two shapes, chosen by `collectionLayout`. Most collections are small enough to show every file
 // on one page; `legal` (1,732) and `commissioners` (995) instead break out their containers, and
@@ -42,7 +42,7 @@ const { collection } = Astro.props as { collection: DocumentCollectionItem };
 const summary = summarizeCollections([collection])[0] as CollectionSummary;
 const layout = collectionLayout(summary);
 
-const base = `/site/documents/${collection.slug}`;
+const base = `/record/documents/${collection.slug}`;
 // Flat layout carries page 1 of every file; containers layout carries only the loose ones —
 // the files that arrived outside any production.
 const listed: DocumentEntry[] = layout === "flat" ? collection.entries : entriesFor(collection, null);

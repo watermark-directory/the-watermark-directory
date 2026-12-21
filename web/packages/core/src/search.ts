@@ -477,10 +477,10 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
         const instrument = r.fields?.instrument_no;
         push({
           title: r.title,
-          // The record's OWN leaf (`/site/records/<group>/<id>`), not its group index. A result
+          // The record's OWN leaf (`/record/records/<group>/<id>`), not its group index. A result
           // that lands on a 23-row index and leaves the reader to spot the row is a near miss;
           // the leaf is where the record block and its citation actually are.
-          url: at(`/site/records/${r.group}/${slugify(r.rel)}/`),
+          url: at(`/record/records/${r.group}/${slugify(r.rel)}/`),
           section: RECORD,
           text: blob(r.group, r.confidence, ...r.warnings, String(instrument ?? "")),
           kind: "Record",
@@ -493,7 +493,7 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       for (const group of [...new Set(records.map((r) => r.group))]) {
         push({
           title: groupLabel(group),
-          url: at(`/site/records/${group}/`),
+          url: at(`/record/records/${group}/`),
           section: RECORD,
           text: blob("record group", `${records.filter((r) => r.group === group).length} records`),
           kind: "Records",
@@ -517,7 +517,7 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       docs.push(...documentRows(slug, loadFeed<DocumentCollectionItem[]>("documents")));
     }
 
-    // Meeting summaries render as a section OF the legal-history index (`/site/legal#meetings`),
+    // Meeting summaries render as a section OF the legal-history index (`/record/legal#meetings`),
     // so they are reachable only while that facet is open. A site with meetings and no legal
     // documents of its own would have nowhere to send a reader — `searchCoverage.ts` records that
     // as a known unindexable, rather than this quietly emitting a link into a lock page.
@@ -525,7 +525,7 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       for (const m of loadFeed<MeetingItem[]>("meetings")) {
         push({
           title: `${m.date} — ${m.kind}`,
-          url: at("/site/legal#meetings"),
+          url: at("/record/legal#meetings"),
           section: RECORD,
           text: blob(m.summary),
           kind: "Meeting",
@@ -538,7 +538,7 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       for (const p of loadFeed<PlaceItem[]>("places")) {
         push({
           title: p.name,
-          url: at(`/site/places/${p.slug}/`),
+          url: at(`/record/places/${p.slug}/`),
           section: RECORD,
           text: blob(p.kind, ...p.aliases, ...p.tags, p.body),
           kind: "Place",
@@ -550,7 +550,7 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       for (const p of loadFeed<PersonItem[]>("people")) {
         push({
           title: p.name,
-          url: at(`/site/people/${p.slug}/`),
+          url: at(`/record/people/${p.slug}/`),
           section: RECORD,
           text: blob(...p.aliases, ...p.roles, ...p.affiliations, p.summary),
           kind: "Person",
@@ -563,7 +563,7 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       for (const e of loadFeed<ExhibitItem[]>("exhibits")) {
         push({
           title: e.title,
-          url: at(`/site/exhibits#${e.slug}`),
+          url: at(`/record/exhibits#${e.slug}`),
           section: RECORD,
           text: blob(e.caption, e.source, e.pages),
           kind: "Exhibit",
@@ -577,7 +577,7 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       for (const d of scopedLegal(slug)) {
         push({
           title: d.title,
-          url: at(`/site/legal/${d.slug}`),
+          url: at(`/record/legal/${d.slug}`),
           section: RECORD,
           text: blob(d.group, d.blurb),
           kind: "Legal",
@@ -590,7 +590,7 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       for (const d of scopedReference(slug)) {
         push({
           title: d.title,
-          url: at(`/site/reference/${d.slug}`),
+          url: at(`/record/reference/${d.slug}`),
           section: RECORD,
           text: blob("reference data", d.blurb),
           kind: "Reference",
@@ -731,7 +731,7 @@ function documentRows(slug: string, collections: DocumentCollectionItem[]): Sear
   for (const c of collections) {
     rows.push({
       title: c.title,
-      url: `${base}/site/documents/${c.slug}/`,
+      url: `${base}/record/documents/${c.slug}/`,
       section: "The record",
       text: blob(c.description, `${c.entries.length} documents`),
       kind: "Collection",
@@ -743,7 +743,7 @@ function documentRows(slug: string, collections: DocumentCollectionItem[]): Sear
     for (const container of summaries.get(c.slug)?.containers ?? []) {
       rows.push({
         title: `${container.slug} — ${c.title}`,
-        url: `${base}/site/documents/${c.slug}/${container.slug}/`,
+        url: `${base}/record/documents/${c.slug}/${container.slug}/`,
         section: "The record",
         text: blob(
           c.title,

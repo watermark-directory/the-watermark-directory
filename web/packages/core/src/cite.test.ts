@@ -34,7 +34,7 @@ describe("citeRecord", () => {
     expect(cited?.key).toBe(LIMA_PERMIT);
     // The SAME address the record screen mints (`[group]/[id].astro` keys on `slugify(rel)`) —
     // a second spelling of the id here would 404 silently.
-    expect(cited?.href).toBe(`/site/records/permits-epa/${slugify(LIMA_PERMIT)}`);
+    expect(cited?.href).toBe(`/record/records/permits-epa/${slugify(LIMA_PERMIT)}`);
     expect(cited?.label.length).toBeGreaterThan(0);
     expect(cited?.detail).toBe("Permits");
   });
@@ -88,7 +88,7 @@ describe("citeDataset", () => {
   it("resolves a dataset the site owns", () => {
     const cited = citeDataset("eia", "lima");
     expect(cited?.kind).toBe("reference");
-    expect(cited?.href).toBe("/site/reference/eia");
+    expect(cited?.href).toBe("/record/reference/eia");
     expect(cited?.evidence).toBe("reference");
   });
 
@@ -206,7 +206,7 @@ describe("citeGroups", () => {
   it("resolves declared groups against the site's own records, with counts", () => {
     const groups = citeGroups(["permits-epa", "deeds"], "lima");
     expect(groups.map((g) => g.group)).toEqual(["permits-epa", "deeds"]);
-    expect(groups[0].href).toBe("/site/records/permits-epa/");
+    expect(groups[0].href).toBe("/record/records/permits-epa/");
     expect(groups[0].count).toBeGreaterThan(0);
   });
 

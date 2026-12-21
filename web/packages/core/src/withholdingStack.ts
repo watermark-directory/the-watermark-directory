@@ -119,15 +119,15 @@ export const STACK_CLOSE = {
   links: [
     {
       label: "the full withholding map",
-      href: withSite("/site/legal/withholding-map"),
+      href: withSite("/record/legal/withholding-map"),
     },
     {
       label: "the mandamus production analysis",
-      href: withSite("/site/legal/prr-production"),
+      href: withSite("/record/legal/prr-production"),
     },
     {
       label: "the Select-Committee testimony",
-      href: withSite("/site/legal/written-testimony"),
+      href: withSite("/record/legal/written-testimony"),
     },
   ],
 };
