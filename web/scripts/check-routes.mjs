@@ -94,12 +94,16 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * it the 30 per-document pages under `doc/`); the rest is the search shards and site-scoped
  * indexes that gain a site. Again a corpus, not chrome.
  *
- * **Raised 480 → 500 MB on 2026-12-21**, at 5,555 files / 483 MB, when WPAFB was promoted to
- * `selectable` (#1272). The same build before the flip measured 5,425 files / 472 MB (Sandusky and
- * Wilmington already selectable), so the promotion costs +130 files / +11 MB. Of that, 10.0 MB is
- * `network/wpafb/` itself (5.6 MB of it the 69 per-document pages under `doc/`); the rest is the
- * search shards and site-scoped indexes that gain a site. A corpus, not chrome. ⚠️ Springfield's
- * promotion is in flight and will add its own ~10 MB: re-measure there, don't assume this headroom.
+ * **Raised 480 → 500 MB on 2026-12-21**, at 5,518 files / 481 MB, when Springfield was promoted to
+ * `selectable` (#1270). The same build before the flip measured 5,425 files / 472 MB, matching CI's
+ * measurement of that `main` exactly, so the promotion costs +93 files / +9 MB. Of that, 7.4 MB is
+ * `network/springfield/` itself (2.0 MB of it the 24 per-document pages under `doc/`); the rest is
+ * the search shards and site-scoped indexes that gain a site. A corpus, not chrome.
+ *
+ * **WPAFB promoted on top of Springfield (#1272), budget kept at 500 MB.** Measured in isolation
+ * (Springfield not yet flipped) WPAFB took the build from 5,425 files / 472 MB to 5,555 / 483 MB:
+ * +130 files / +11 MB, 10.0 MB of it `network/wpafb/` (5.6 MB the 69 per-document pages).
+ * With both promoted: measured in the next commit.
  *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.

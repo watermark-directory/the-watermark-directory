@@ -35,6 +35,7 @@ from watermark.sites._gis_schemas import (
     SCIOTO_PARCEL_SCHEMA,
     SHELBY_PARCEL_SCHEMA,
     SIDNEY_ZONING_SCHEMA,
+    SPRINGFIELD_ZONING_SCHEMA,
     VAN_WERT_PARCEL_SCHEMA,
     WILMINGTON_ZONING_SCHEMA,
     WOOD_PARCEL_SCHEMA,
@@ -1978,15 +1979,15 @@ _SPRINGFIELD = SiteProfile(
     parcels_url=(  # [verified] Clark County AGOL auditor-CAMA parcels (#1411)
         "https://services3.arcgis.com/VYdZ1CPI3COqRVej/arcgis/rest/services/parcel_joined/FeatureServer/0"
     ),
-    # [open] zoning not wired: the City publishes WMAS/City_Zoning and the county FS/Zoning on
-    # ago.clarkcountyohio.gov/ccoarcgis (both MapServers, found #1411) — a GisZoningSchema each.
-    zoning_url="TODO",
+    # [verified] the City's own districts (WMAS/City_Zoning layer 0, #1270). City limits only:
+    # the six township holding parcels sit on the county FS/Zoning layer instead (not wired).
+    zoning_url="https://ago.clarkcountyohio.gov/ccoarcgis/rest/services/WMAS/City_Zoning/MapServer/0",
     floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28)
         "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
     ),
     hydro_utm_epsg=32617,  # [verified] UTM 17N (Springfield ~83.81 degW; zone 17 spans 84-78 degW)
     gis_parcel=CLARK_PARCEL_SCHEMA,  # [verified] owner + CAMA on one county layer (#1411)
-    gis_zoning=None,  # [open] layers found (#1411), no GisZoningSchema yet
+    gis_zoning=SPRINGFIELD_ZONING_SCHEMA,  # [verified] City districts, catalog-only (#1270)
     gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "springfield-gis"}),
     design_lat=39.9242,  # [verified] city centroid = NOAA Atlas-14 point
     design_lon=-83.8089,
