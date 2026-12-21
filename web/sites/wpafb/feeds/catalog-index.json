@@ -1,6 +1,6 @@
 {
   "site": "wpafb",
-  "catalog_version": "0bbcf759c193aa1539b7f3714d3cb3b76a5c62f31b7efb1d2f34ca93208d92c3",
+  "catalog_version": "35f4a2d15ae513a51c09f523e2ab91f4d2ba901552284ed452538aa4ddcdbf22",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -1057,6 +1057,14 @@
       "site": "wpafb",
       "local_id": "sos",
       "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wpafb:subdivisions-wpafb",
+      "kind": "dataset",
+      "site": "wpafb",
+      "local_id": "subdivisions-wpafb",
+      "title": "Montgomery + Greene County OH political subdivisions — meeting-records registry (Dayton · WPAFB)",
       "feed": "catalog"
     },
     {
