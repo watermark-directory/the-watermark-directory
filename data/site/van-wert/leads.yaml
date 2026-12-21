@@ -183,6 +183,10 @@ leads:
     cooling is an operator FAQ claim.
     Re-swept 2026-08-05: still dry (35 QTS documents in the eDoc portal, none newer than
     2026-07-30). QTS's whole Ohio air fleet is Licking County.
+    Re-swept 2026-12-21, 153 days after the certification: still dry. 36 QTS documents statewide
+    (the new one is Licking County), and zero campus rows among Van Wert County's 348 air-permit
+    documents, whose newest is 2026-12-04 and which carried a new permit (National Lime & Stone
+    P0141578) from correspondence to approval inside the window. Facility stays `seeded`.
     ⚠️ Do NOT reach for `live` by re-grading the load or the cooling. The network's rule is to let
     the domain lock and ask for the source.
   source: data/extracted/oepa/van-wert/2GC08872.noi.npdes.yaml · data/extracted/van-wert/regulatory-watch.yaml
@@ -237,7 +241,12 @@ leads:
     contractor is open. This is a live watch rather than a settled absence: Sidney's campus produced
     exactly such a co-permittee filing, so the form does get used in this state and its absence here
     is a fact about this project's stage.
-  source: data/extracted/oepa/van-wert/2GC08872.approval.npdes.yaml
+    Still none on 2026-12-21 (2GC08872: 3 documents, unchanged), although the City's 2026-11-23
+    minutes now record the VWAED director reporting that "excavation has started on the QTS
+    worksite", and press named Suffolk Construction as the contractor on 2026-10-25 [reference].
+    An eDoc search for "SUFFOLK" statewide returns only a Delaware County road project. Whether
+    Suffolk is an "operator" that must file is not established by any captured record.
+  source: data/extracted/oepa/van-wert/2GC08872.approval.npdes.yaml · data/documents/van-wert/council/11.23.26.pdf
   issue: 1408
 
 - id: USACE-NWP-VERIFICATION
@@ -304,7 +313,7 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: An incentive package exists as a negotiation and as no instrument
+  title: The incentive is now named on the record as a CRA agreement, and it is still no instrument
   detail: >
     Five named routes were searched to a dated negative on 2026-08-05: the City's own legislation and
     minutes through Ord. 26-07-040, the County Commissioners' published 2026 agenda index (63
@@ -315,10 +324,16 @@ leads:
     report says VWAED's director "is concluding incentives and development agreements for the data
     center and hopes to have those done by the next council meeting". One does not conclude what is
     already signed — so as of that date the package was live and unexecuted.
-  source: data/extracted/van-wert/incentive-water-instruments.yaml · data/documents/van-wert/council/7.13.26.pdf
+    The 2026-11-23 minutes name the form: VWAED's director gave "an update on the CRA regarding
+    QTS", said the benefits-package term sheets are complete and with Lincolnview (the school
+    district) for review with no set date, and told Council it will receive "the CRA document and
+    any supporting documents. No term sheet will be provided at this time." So the instrument is a
+    Community Reinvestment Area agreement — against press reports in October of "zero incentives"
+    [reference] — and as of 2026-12-21 it has not reached Council at any reading.
+  source: data/extracted/van-wert/incentive-water-instruments.yaml · data/documents/van-wert/council/7.13.26.pdf · data/documents/van-wert/council/11.23.26.pdf
   issue: 1407
   note: >-
-    Re-check the 2026-07-27 and 2026-08-10 minutes; neither was published as of 2026-08-05.
+    The term sheets are stated not to be coming to Council; they are an R.C. 149.43 request if wanted.
 
 - id: STATE-EXEMPTION-STATUS
   kind: question

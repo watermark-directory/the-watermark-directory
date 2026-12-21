@@ -10,8 +10,11 @@ source_path: data/documents/oepa/portsmouth/air/edoc-4358565.pdf
 kind: epa
 # 0-based PDF pages consulted: cover letter (0), Response to Comments (2-13), authorization (14-15),
 # facility-wide terms (52-58), the three generator-group headers (59, 67, 74), Group 1 terms (59-62).
-pages_read: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 52, 53, 55, 59, 60, 61, 62, 67, 74]
-image_pages_read: [0, 7, 8, 14, 52, 59, 67, 74]
+# The authorization list (15-51) was located through the OCR layer and its unit-to-equipment
+# mapping checked on the page images at every range boundary (15, 16, 22, 27, 31, 32, 36, 37, 38).
+# The modeling figures (Response 8, pp. 5-6) and the 100-hour limit (p. 63) were checked on the images too.
+pages_read: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 22, 27, 31, 32, 36, 37, 38, 52, 53, 55, 59, 60, 61, 62, 67, 74]
+image_pages_read: [0, 4, 5, 7, 8, 14, 15, 16, 22, 27, 31, 32, 36, 37, 38, 52, 59, 62, 67, 74]
 dpi: 100
 source_text_excerpt: >-
   "RE: FINAL AIR POLLUTION PERMIT-TO-INSTALL / Facility ID: 0773000253 / Permit Number: P0140356 /
@@ -113,7 +116,14 @@ emission_unit_groups:
   tag: '[verified]'
   source: >-
     Final permit, Section C group headers and equipment-description tables (pp. 60, 68, 75), read
-    off the page images; the equipment-ID families from the authorization list (pp. 16-52).
+    off the page images; the equipment-ID families from the authorization list (pp. 16-52), whose
+    unit-to-equipment mapping was read off the page images at every range boundary: P001 =
+    DC1_G001 (p. 17), P047 = DC1_G047 and P048 = DC2_G001 (p. 23), P094 = DC2_G047 and P095 =
+    DC3_G01 (p. 28), P130 = DC3_G36 (p. 32), P131 = DC4_G01 (p. 33), P166 = DC4_G36 and P167 =
+    CMDA_G01 (p. 37), P176 = CMDA_G10 and P177 = GEN01 (p. 38), P186 = GEN10 (p. 39), P187 =
+    DC3_G37 and P193-P197 (p. 16), P188-P192 (p. 17). The rows between boundaries were not each
+    checked on the image; the sequence is continuous at every boundary read. The permit writes
+    the IDs with underscores (DC1_G001), as transcribed here.
   total_generators: 197
   fuel: >-
     ultra-low sulfur diesel (ULSD, <= 15 ppm sulfur, 40 CFR 60.4207(b)) "or renewable diesel fuel
@@ -125,19 +135,19 @@ emission_unit_groups:
       count: 186
       rating_ekw: 2750
       by_equipment_id:
-        - {units: P001-P047, ids: DC1-G001 through DC1-G047, count: 47, building: DC1}
-        - {units: P048-P094, ids: DC2-G001 through DC2-G047, count: 47, building: DC2}
-        - {units: P095-P130, ids: DC3-G01 through DC3-G36, count: 36, building: DC3}
-        - {units: P131-P166, ids: DC4-G01 through DC4-G36, count: 36, building: DC4}
-        - {units: P167-P176, ids: CMDA-G01 through CMDA-G10, count: 10, building: null}
+        - {units: P001-P047, ids: DC1_G001 through DC1_G047, count: 47, building: DC1}
+        - {units: P048-P094, ids: DC2_G001 through DC2_G047, count: 47, building: DC2}
+        - {units: P095-P130, ids: DC3_G01 through DC3_G36, count: 36, building: DC3}
+        - {units: P131-P166, ids: DC4_G01 through DC4_G36, count: 36, building: DC4}
+        - {units: P167-P176, ids: CMDA_G01 through CMDA_G10, count: 10, building: null}
         - {units: P177-P186, ids: GEN01 through GEN10, count: 10, building: null}
     - group: 2
       units: P187-P192
       count: 6
       rating_ekw: 1750
       by_equipment_id:
-        - {units: P187-P188, ids: DC3-G37 and DC3-G38, count: 2, building: DC3}
-        - {units: P189-P190, ids: DC4-G37 and DC4-G38, count: 2, building: DC4}
+        - {units: P187-P188, ids: DC3_G37 and DC3_G38, count: 2, building: DC3}
+        - {units: P189-P190, ids: DC4_G37 and DC4_G38, count: 2, building: DC4}
         - {units: P191-P192, ids: GEN11 and GEN12, count: 2, building: null}
     - group: 3
       units: P193-P197
