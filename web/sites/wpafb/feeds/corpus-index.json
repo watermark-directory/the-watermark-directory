@@ -17,7 +17,7 @@
     "label": "Dayton · WPAFB",
     "scope": "site",
     "links_out": 3,
-    "links_in": 12,
+    "links_in": 25,
     "lines": 14,
     "updated": null
   },
@@ -891,6 +891,138 @@
     "updated": null
   },
   {
+    "id": "question/lead-wpafb-acreage",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The DoD boundary maps 5,230 acres; the 1991 agreement says ~8,200",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-aes-dct",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "PUCO adopted the AES Ohio rate-plan stipulation on 2026-12-16. What are the data-center tariff's terms?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 21,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-dayton-mdl",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Dayton v. United States went to Judge Gergel's MDL in June 2026. Has anything been ruled since?",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-dayton-ord-effective",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Dayton's data-center prohibition (Ord. 32194-26) passed 2026-06-24. When did it take effect, and what does the signed text say?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-dod-cloud",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Is any DoD-cloud capacity sited at or near the base, or is the IL5/IL6 thread entity-level only?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-ei-letter",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "EPA reads both indicators \"not under control\". The letter that changed them is not in the corpus",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 18,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-fyr6",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The sixth five-year review closed on 2025-10-08 by EPA's milestone list. What did it find?",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 21,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-npdes-dates",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Both base NPDES permits are Effective to 2030. When were they reissued, and on what terms?",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 18,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-pfas-slip",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The DoD moved WPAFB's PFAS RI/FS end date ten years, 2032 to 2042, in its 2026-06-30 chart",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 20,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-power-water",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The base's electrical load and raw-water withdrawal are disclosed nowhere",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 20,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-union-flyer",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Project Flyer: a ~300 MW Panattoni campus proposed in Union, northern Montgomery County. Who is the tenant, and what did Union decide on 12-17?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 24,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-wwtp-factsheets",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Dayton WRF (72 MGD) and Tri-Cities North (11.2 MGD) have no receiving water on record",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 18,
+    "updated": null
+  },
+  {
     "id": "record/oepa-wpafb-edoc-2090290-npdes",
     "node_class": "record",
     "kind": "record",
@@ -921,7 +1053,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-08-04"
+    "updated": "2026-12-21"
   },
   {
     "id": "record/wpafb-dayton-ccr-2025-pfas",
@@ -955,6 +1087,17 @@
     "links_in": 0,
     "lines": 23,
     "updated": "2026-07-02"
+  },
+  {
+    "id": "record/wpafb-regulatory-watch",
+    "node_class": "record",
+    "kind": "record",
+    "label": "WPAFB — standing PFAS / CERCLA regulatory watch (#1399)",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 19,
+    "updated": "2026-12-21"
   },
   {
     "id": "record/wpafb-ssa-53fr15876-epa",
