@@ -1,13 +1,14 @@
 # Portsmouth / Scioto Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Portsmouth watershed point (the Ohio River mainstem in Scioto
-County, above the Scioto confluence — HUC8 05090103). Status **as of 2026-12-17** (#484). Tags
+County, above the Scioto confluence — HUC8 05090103). Status **as of 2026-12-21** (#484, #2256). Tags
 are BOSC evidentiary discipline: `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. Unlike most tracking-site registers, **this one rests
 partly on instruments the corpus already holds**: the Project Dazzler permit file under
-`data/documents/permits/dazzler-permits/` (extracted to `data/extracted/permits/dazzler-permits/`)
-and the Tilted Gate LLC SOS registration. Everything else is cited by URL. Nothing here is
+`data/documents/permits/dazzler-permits/` (extracted to `data/extracted/permits/dazzler-permits/`),
+the Tilted Gate LLC SOS registration, and Ohio EPA's final air permit-to-install P0140356
+(`data/extracted/oepa/portsmouth/P0140356.pti.yaml`). Everything else is cited by URL. Nothing here is
 fabricated; every figure is cited or marked `[open]`.
 
 **The finding is a permitted-in-progress campus with a Google contact on the filing, not a Google
@@ -62,9 +63,22 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
 - **Power:** the footprint lies in **AEP Ohio** territory (Ohio Power Co, EIA-861 #14006, PJM AEP
   zone) — the PUCO Electric Service Areas layer returns AEP Ohio and no co-op at
   38.6067,−82.8392 `[verified]` (queried 2026-12-17). The developer says AEP is building a
-  substation alongside the campus `[reference]` (projectdazzler.com). **MW load `[open]`**: no
-  PUCO, OPSB or PJM filing for this site was found; tracker estimates of 100–450 MW carry no
-  source and are not used.
+  substation alongside the campus `[reference]` (projectdazzler.com). **Interconnection MW
+  `[open]`**: no PUCO, OPSB or PJM filing for this site was found; tracker estimates of 100–450 MW
+  carry no source and are not used.
+- **Backup generation (the sizing evidence):** Ohio EPA final air PTI **P0140356** (facility
+  0773000253), issued 2026-11-17 to Tilted Gate LLC, permits **197 emergency diesel generators** —
+  186 × 2,750 eKW, 6 × 1,750 eKW, 5 × 1,000 eKW — and **32 cooling towers** `[verified]`
+  (`P0140356.pti.yaml`, read off the page images). Ohio EPA's Response to Comments says the
+  application covers "a potential full buildout of the campus, including all four data center
+  buildings": DC1 and DC2 are "the first two planned data center halls", east of Gallia Pike and
+  "expected to be air-cooled"; DC3 and DC4, west of Gallia Pike, are "entirely speculative at this
+  time and may be water-cooled if constructed" `[verified]` as the regulator's account. The 94
+  generators carrying DC1/DC2 equipment IDs total 258.5 MW and all 197 total 527.0 MW
+  `[inference]` (arithmetic; no total is stated). The profile's IT load, **~228 MW (207–248)**, is
+  an `[inference]` at the network's N+1 ratios over the DC1/DC2 basis; the redundancy
+  configuration is not on the record, and a 2N fleet would roughly halve it. Diesel storage is
+  1,156,000 gal `[verified]` (Response 20).
 
 ### Financial / tax instruments
 
@@ -102,7 +116,13 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
   `data/extracted/oepa/portsmouth/0PD00013.npdes.yaml`) is not stated anywhere; that plant is
   context, not the campus's path.
 - **Stormwater:** an NPDES construction general permit was "to be submitted 04/03/2026" per the
-  401 form `[verified]` (`4081890.epa.yaml`). Coverage itself is `[open]`.
+  401 form `[verified]` (`4081890.epa.yaml`). Ohio EPA's air permit states the Division of Surface
+  Water issued "a construction stormwater general permit (0GC04936*AG, issued June 10, 2026)"
+  `[verified]` as Ohio EPA's statement (P0140356, Responses 25–26). The eDocument portal indexes
+  three construction-stormwater coverages, "PROJECT DAZZLER MASS EXCAVATION PART 1 / 2 / 3"
+  (0GC04936, 0GC05003, 0GC05133), and a **Notice of Violation dated 2026-08-26** under Part 1 with
+  a response ("ROV or RTC") dated 2026-11-09 `[reference]` — portal index rows only; none of
+  those documents is read here.
 - **Aquatic resources:** USACE Huntington District's JD letter (2026-02-05, LRH-2025-00939-OHR)
   found 23.18 ac of 6 wetlands, 14,306 lf of 8 streams and a 6.52-ac open-water marina potentially
   jurisdictional `[verified]` (`4081903.epa.yaml`). The individual 404 public notice proposes fill
@@ -131,16 +151,24 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
     wetland impact with $3,906,680 in mitigation payments `[reference]` (Free Press, quoting the
     permit — URL under Sources). It is a state permit for non-federal wetlands, so its acreage is
     not comparable to the 3.12 ac in the federal notice.
-  - **§401 certification: decision `[open]`.** A same-day conditional certification, and an
-    Ohio EPA statement that the barge revision needed no further state action, were seen only in
-    an aggregator summary whose source could not be identified; neither is used until Ohio EPA
-    eDocs is read.
+  - **§401 certification:** Ohio EPA states that the isolated wetland permit (262431W) and the
+    "Section 401 Water Quality Certification (252253A1)" were "both issued June 10, 2026"
+    `[verified]` as Ohio EPA's statement in the air permit (P0140356, Responses 25–26). The
+    certification's conditions are `[open]` until the instrument itself is read; the portal
+    indexes 401 records under DSW401252253A1 dated 2026-06-10 and later. Whether the barge
+    revision needed further state action is `[open]` (aggregator summary only).
   - The public hearing is dated 2026-05-06 at Green Local Schools by the Free Press and around
     2026-05-07 elsewhere `[reference]`; the hearing notice is `[open]`.
-- **Air PTI:** a draft permit-to-install covering **197 emergency diesel generators** and **32
-  cooling towers**, administered by the Portsmouth Local Air Agency; public meeting 2026-09-16,
-  comments closed 2026-09-18 `[reference]` (Portsmouth Daily Times, 2026-08-29). Permit number
-  and final issuance `[open]`.
+- **Air PTI P0140356 — FINAL, issued 2026-11-17** `[verified]` (`P0140356.pti.yaml`). Draft
+  noticed 2026-08-14, hearing 2026-09-16, comments closed 2026-09-18. Synthetic minor for NSR:
+  NOx 225.70 / CO 126.20 tpy (federally enforceable) and PM10/PM2.5 7.60 tpy (state-only), by an
+  hours formula over all 197 engines; Title V major per Ohio EPA's write-up. Administered by the
+  Portsmouth Local Air Agency. The final cover letter is addressed to "Mikhail Yakhnitskiy,
+  Tilted Gate LLC, intersection of Morse Rd and Beech Rd SW, New Albany" — who that is and whose
+  site is at that address are `[open]`. The application's named contact and trade-secret
+  correspondent is Michael Montfort, at a Washington DC address with a `wsgr.com` email `[verified]`
+  (`data/documents/oepa/portsmouth/air/edoc-4087153.pdf`). Appeal
+  to ERAC `[open]`.
 
 ## Instruments to pull (priority order)
 
@@ -151,14 +179,17 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
    conflict and names the signatory.
 3. **Scioto County Common Pleas docket, McDavid v. Board of Commissioners** — case number,
    status.
-4. **Air PTI** (Portsmouth Local Air Agency) — permit number, final issuance; the generator
-   fleet is the first sizing evidence for load.
+4. ~~**Air PTI**~~ — pulled 2026-12-21: P0140356, final 2026-11-17 (see Regulatory record).
+   Next on the same portal: the **2026-08-26 NOV** under CGP 0GC04936 and its response, and the
+   401 / IWP instruments themselves.
 5. **Recorder / auditor** — deed(s) into Tilted Gate LLC for the 792-ac assembly.
 6. **AEP / PJM** — the substation the developer describes, and any TEAC need near Franklin
    Furnace or Wheelersburg; that would state the load.
 
 ## Sources
 
+- `data/extracted/oepa/portsmouth/P0140356.pti.yaml` — Ohio EPA final air PTI P0140356 (sources
+  under `data/documents/oepa/portsmouth/air/`) `[verified]`.
 - `data/extracted/permits/dazzler-permits/` — ten extractions of the Project Dazzler 404 / 401 /
   JD / mitigation file (sources under `data/documents/permits/dazzler-permits/`).
 - `data/extracted/permits/sos-tilted-gate-llc-2025-09-29.sos.yaml` — Ohio SOS foreign-LLC

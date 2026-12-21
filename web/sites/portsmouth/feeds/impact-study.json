@@ -1,11 +1,11 @@
 [
   {
     "chapter": "method",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "method",
-      "facilityKey": null,
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
       "status": "data",
       "statusReasons": [],
       "stats": [],
@@ -15,34 +15,46 @@
   },
   {
     "chapter": "project",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "project",
-      "facilityKey": null,
-      "status": "gap",
-      "statusReasons": [
-        "a disclosed project — none is on the record at this site yet; the day one is, this chapter names it."
-      ],
-      "stats": [],
-      "gaps": [
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
+      "status": "data",
+      "statusReasons": [],
+      "stats": [
         {
-          "wouldScreen": "the project this study screens — its operator, scale, load, and cooling design.",
-          "missingRecord": "a disclosed project — none is on the record at this site yet; the day one is, this chapter names it.",
-          "producer": "the operator's own filings — a permit application, a rezoning, an interconnection request",
-          "leadIds": null
+          "label": "IT load",
+          "value": "207–248",
+          "unit": "MW",
+          "evidence": "inference",
+          "basis": "modeled",
+          "sub": "bracket grounded by an instrument on the record",
+          "source": "air permit (committed)",
+          "warn": null
+        },
+        {
+          "label": "Cooling",
+          "value": "not disclosed",
+          "unit": null,
+          "evidence": "open",
+          "basis": null,
+          "sub": null,
+          "source": null,
+          "warn": null
         }
       ],
+      "gaps": [],
       "caveats": []
     }
   },
   {
     "chapter": "assembly",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "assembly",
-      "facilityKey": null,
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
       "status": "partial",
       "statusReasons": [
         "the record carries no conveyance instrument — the land history has not been produced for this site"
@@ -54,27 +66,34 @@
   },
   {
     "chapter": "water-supply",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "water-supply",
-      "facilityKey": null,
-      "status": "na",
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
+      "status": "gap",
       "statusReasons": [
-        "No disclosed project — this chapter is computed the day one is on the record."
+        "a disclosed cooling method and a metered or contracted water quantity; neither is on the record here."
       ],
       "stats": [],
-      "gaps": [],
+      "gaps": [
+        {
+          "wouldScreen": "how much water this project consumes at buildout — monthly, against the receiving water's cited design low flows.",
+          "missingRecord": "a disclosed cooling method and a metered or contracted water quantity; neither is on the record here.",
+          "producer": "the water utility's contract, a wastewater permit application, or the operator's cooling-plant spec",
+          "leadIds": null
+        }
+      ],
       "caveats": []
     }
   },
   {
     "chapter": "discharge",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "discharge",
-      "facilityKey": null,
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
       "status": "partial",
       "statusReasons": [
         "baseline context only — the project-side record has not been produced"
@@ -88,75 +107,103 @@
   },
   {
     "chapter": "heat",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "heat",
-      "facilityKey": null,
-      "status": "na",
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
+      "status": "gap",
       "statusReasons": [
-        "No disclosed project — this chapter is computed the day one is on the record."
+        "a thermal characterization for this project — none exists on the record."
       ],
       "stats": [],
-      "gaps": [],
+      "gaps": [
+        {
+          "wouldScreen": "how much heat the discharge adds to a reach screened against Ohio's numeric temperature criterion at its design low flows.",
+          "missingRecord": "a thermal characterization for this project — none exists on the record.",
+          "producer": "the NPDES application's thermal load sheet, or the permit's §316(a) demonstration",
+          "leadIds": null
+        }
+      ],
       "caveats": []
     }
   },
   {
     "chapter": "groundwater",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "groundwater",
-      "facilityKey": null,
-      "status": "na",
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
+      "status": "gap",
       "statusReasons": [
-        "No disclosed project — this chapter is computed the day one is on the record."
+        "a well survey and any dewatering record — neither has been produced."
       ],
       "stats": [],
-      "gaps": [],
+      "gaps": [
+        {
+          "wouldScreen": "the wells within the drawdown radius, and whether construction dewatering was permitted and where the water went.",
+          "missingRecord": "a well survey and any dewatering record — neither has been produced.",
+          "producer": "state well logs, a dewatering permit, and the contractor's discharge records",
+          "leadIds": null
+        }
+      ],
       "caveats": []
     }
   },
   {
     "chapter": "stormwater",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "stormwater",
-      "facilityKey": null,
-      "status": "na",
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
+      "status": "gap",
       "statusReasons": [
-        "No disclosed project — this chapter is computed the day one is on the record."
+        "the site grading and drainage plan — requested, not produced."
       ],
       "stats": [],
-      "gaps": [],
+      "gaps": [
+        {
+          "wouldScreen": "the runoff a campus-scale impervious surface adds to the design storm, routed down the reach.",
+          "missingRecord": "the site grading and drainage plan — requested, not produced.",
+          "producer": "the site plan's grading/drainage sheets and the construction stormwater permit (NOI)",
+          "leadIds": null
+        }
+      ],
       "caveats": []
     }
   },
   {
     "chapter": "air",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "air",
-      "facilityKey": null,
-      "status": "na",
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
+      "status": "gap",
       "statusReasons": [
-        "No disclosed project — this chapter is computed the day one is on the record."
+        "an air-permit application for this project — none is on the record."
       ],
       "stats": [],
-      "gaps": [],
+      "gaps": [
+        {
+          "wouldScreen": "the dispersion footprint of the campus's permitted backup-generator fleet.",
+          "missingRecord": "an air-permit application for this project — none is on the record.",
+          "producer": "the state air permit application (PTI/Title V) and its emissions tables",
+          "leadIds": null
+        }
+      ],
       "caveats": []
     }
   },
   {
     "chapter": "labor",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "labor",
-      "facilityKey": null,
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
       "status": "data",
       "statusReasons": [],
       "stats": [
@@ -179,15 +226,13 @@
   },
   {
     "chapter": "power",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "power",
-      "facilityKey": null,
-      "status": "partial",
-      "statusReasons": [
-        "no disclosed campus load to size against the grid — the backdrop stands on its own"
-      ],
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
+      "status": "data",
+      "statusReasons": [],
       "stats": [
         {
           "label": "Serving utility",
@@ -198,37 +243,57 @@
           "sub": "PJM Interconnection",
           "source": null,
           "warn": null
+        },
+        {
+          "label": "Campus share of utility load",
+          "value": "4.79%",
+          "unit": null,
+          "evidence": "inference",
+          "basis": "modeled",
+          "sub": "~296 MW disclosed campus draw",
+          "source": null,
+          "warn": null
         }
       ],
       "gaps": [],
       "caveats": [
-        "Grid foundation layer (#94): per-site grid backdrop only. This site has no disclosed campus load (no SiteFacility with an IT load on its profile), so there is no load to express as a share. That is not a finding that no campus exists — the site's register may document one whose load is undisclosed. The utility/BA/state denominators are real connector-sourced data; the campus load share awaits a disclosed load."
+        "The demand share and households-equivalent are the robust, EIA-cited headline; the price-pressure band is a STYLIZED screening sensitivity, not a forecast of retail bills.",
+        "The campus buys at wholesale/industrial rates, not the residential price shown — residential price is the consumer-impact reference, not the campus bill.",
+        "Facility draw is itself an assumption-laden estimate: its IT load is inferred (N+1) from the air-permit genset backup, scaled by a PUE band (#87); the load factor and transmission coefficient are assumptions.",
+        "Grid foundation layer (#94). The state, AEP Ohio (Ohio Power Company), and PJM denominators are now all connector-sourced — Ohio retail from EIA (shared with #91), per-utility retail from the EIA-861 file, and PJM annual demand from EIA-930. The campus is a single load equal to a material fraction of its serving utility's entire retail sales. Denominator vintages differ (utility EIA-861 2024 / BA EIA-930 2024 / state EIA 2025 (1-year spread)): the EIA state seriesid route publishes ahead of the EIA-861 bulk file and the EIA-930 annual sum, so the three shares are not struck against one common year."
       ]
     }
   },
   {
     "chapter": "fiscal",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "fiscal",
-      "facilityKey": null,
-      "status": "na",
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
+      "status": "gap",
       "statusReasons": [
-        "No disclosed project — this chapter is computed the day one is on the record."
+        "no fiscal accounting and no incentive instrument is on the record"
       ],
       "stats": [],
-      "gaps": [],
+      "gaps": [
+        {
+          "wouldScreen": "what tax revenue is being traded away and for how long, before the trade is approved.",
+          "missingRecord": "the county auditor's abatement report and the year-by-year exemption ledger — public records, none produced into this record. Where the agreement itself is on the record it states the TERMS of the trade, never its cost to the taxing bodies.",
+          "producer": "the county auditor, the school board, and the enterprise-zone/CRA agreement itself",
+          "leadIds": null
+        }
+      ],
       "caveats": []
     }
   },
   {
     "chapter": "governance",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "governance",
-      "facilityKey": null,
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
       "status": "partial",
       "statusReasons": [
         "the record carries no legislative instrument and no minutes — the decision path has not been produced for this site"
@@ -240,14 +305,14 @@
   },
   {
     "chapter": "balance",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "balance",
-      "facilityKey": null,
-      "status": "na",
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
+      "status": "partial",
       "statusReasons": [
-        "No disclosed project — this chapter is computed the day one is on the record."
+        "synthesizes the screened chapters — 2 on the record, 1 partial, 5 gap"
       ],
       "stats": [],
       "gaps": [],
@@ -256,11 +321,11 @@
   },
   {
     "chapter": "missing",
-    "facility_key": null,
+    "facility_key": "tilted-gate-llc-project-dazzler-green-township",
     "lead_ids": [],
     "model": {
       "id": "missing",
-      "facilityKey": null,
+      "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
       "status": "data",
       "statusReasons": [],
       "stats": [],
