@@ -28,7 +28,7 @@
     "cooling_model": "unknown",
     "cooling_model_source": "assumption",
     "cooling_model_citation": "cooling method not disclosed in the record",
-    "parcels_relpath": null,
+    "parcels_relpath": "reference/portsmouth/parcel-assemblage.geojson",
     "footprint_relpath": null
   }
 ]
