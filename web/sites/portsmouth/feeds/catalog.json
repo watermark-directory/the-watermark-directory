@@ -3111,11 +3111,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "d831979780c02405ed92bb58456832d35bd6376cff46ca4ffbbe29412bd74c28",
+      "size_bytes": 81882,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
