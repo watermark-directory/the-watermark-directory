@@ -24,10 +24,10 @@ const WITH_DEFIANCE: NetworkSite[] = SITES.map((s) =>
 );
 
 describe("multi-site chrome parity (#746)", () => {
-  const real = selectablePathsFrom(SITES); // Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta + Wilmington + Sandusky
+  const real = selectablePathsFrom(SITES); // Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta + Wilmington + Sandusky + Springfield
   const withDef = selectablePathsFrom(WITH_DEFIANCE); // ...+ Defiance
 
-  it("today's build has exactly eleven selectable sites (Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta + Wilmington + Sandusky)", () => {
+  it("today's build has exactly twelve selectable sites (Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta + Wilmington + Sandusky + Springfield)", () => {
     expect(real.map((p) => p.props.slug).sort()).toEqual([
       "bowling-green", // promoted #1433
       "findlay", // promoted #1265
@@ -35,6 +35,7 @@ describe("multi-site chrome parity (#746)", () => {
       "lima",
       "sandusky", // promoted #1283
       "sidney", // promoted #1992
+      "springfield", // promoted #1270
       "troy-piqua",
       "urbana",
       "van-wert", // promoted #1267
@@ -52,6 +53,7 @@ describe("multi-site chrome parity (#746)", () => {
       "lima",
       "sandusky",
       "sidney",
+      "springfield",
       "troy-piqua",
       "urbana",
       "van-wert",

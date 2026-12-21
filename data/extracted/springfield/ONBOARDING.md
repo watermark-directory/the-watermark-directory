@@ -1,6 +1,6 @@
 # Onboarding — Springfield (springfield)
 
-Living record for the Springfield watershed point (basin: great-miami), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/src/lib/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Springfield watershed point (basin: great-miami), scaffolded by `watermark onboard`. Check items as you complete them. Promotion is the `status`/`selectable` pair for `springfield` in `data/sites.yaml`, then `watermark sites sync`; it was made on 2026-12-21 (#1270), with checklist item 1 still open on one value (see the review gate).
 
 Springfield is the network's **second Miami-basin site** (epic #451 / onboarding #452): the **Mad River mid-corridor** node — ~20 mi downstream of the Urbana headwaters (#441) and ~25 mi upstream of Dayton / Wright-Patterson AFB (#442) — on the same **Mad River buried-valley sole-source aquifer** (US-EPA designated; the Springfield municipal **well field** is the textbook draw on that outwash sand & gravel). What distinguishes it from headwater Urbana is a **second, managed supply water**: Buck Creek, regulated by USACE **C.J. Brown Reservoir** — a two-source, partly-impounded hydrology versus Urbana's single free-flowing reach. The geology is the deliberate **inverse** of the Maumee lake-plain sites (groundwater-dominated HSG B vs. poorly-drained Black Swamp clays HSG D; sink = Ohio River, not Lake Erie; no Maumee-style nutrient TMDL).
 
@@ -29,10 +29,12 @@ Springfield is the network's **second Miami-basin site** (epic #451 / onboarding
   county's ZA-2026-01 and five airport/JEDD rezonings (record → live, 8 records). **Still
   `[open]`:** the SOS filing chain (#1954), the deed / auditor transfers, the TCA agreement, the
   water-service agreement.
-- [~] **Per-jurisdiction GIS** — Clark County **parcels wired** (`CLARK_PARCEL_SCHEMA`, county AGOL `parcel_joined`, #1411):
+- [x] **Per-jurisdiction GIS** — Clark County **parcels wired** (`CLARK_PARCEL_SCHEMA`, county AGOL `parcel_joined`, #1411):
   the 7-parcel, ~154-ac `CMH01 HOLDINGS LP` holding at 601 Benjamin Dr is committed as
-  `reference/springfield/parcel-assemblage.geojson` → **places live**. City / county **zoning** layers
-  found on `ago.clarkcountyohio.gov/ccoarcgis` but not yet wired. Flood = national NFHL (wired).
+  `reference/springfield/parcel-assemblage.geojson` → **places live**. **Zoning wired 2026-12-21**
+  (`SPRINGFIELD_ZONING_SCHEMA`): the City's own `WMAS/City_Zoning` layer 0, polygon-only, city
+  limits only; catalog in `reference/springfield-gis/zoning-districts.yaml`. The county's township
+  layer (`FS/Zoning`) is not wired. Flood = national NFHL (wired).
 
 ## Last onboard run (2026-06-21, `--research`)
 
