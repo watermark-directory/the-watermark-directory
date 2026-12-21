@@ -95,6 +95,22 @@ const kappaBand =
           </tbody>
         </table>
 
+        {/* A county benchmark is a denominator, not the campus's supplier
+            (SiteProfile.serving_utility_is_county_benchmark): the chain row's citation names who
+            actually serves the campus, and every utility share below is a share of the benchmark. */}
+        {backdrop.countyBenchmark && (
+          <div class="callout callout--open">
+            <p class="callout-title">{backdrop.utilityName} is a county benchmark, not the campus's utility</p>
+            <p>
+              The EIA-861 service-territory file is county-grained. {backdrop.utilityName} is the
+              benchmark utility for this county; the disclosed campus is served by a different
+              retail utility, named with its evidence register in the citation above. So the
+              campus share of utility sales below is a share of the <strong>benchmark</strong>'s
+              retail sales — a sense of scale, not a share of the campus's supplier.
+            </p>
+          </div>
+        )}
+
         <h2 id="denominators">What those systems already carry</h2>
         <p>
           The load denominators, connector-sourced from the EIA. These are the figures a campus

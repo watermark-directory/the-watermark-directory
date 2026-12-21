@@ -53,6 +53,12 @@ export interface GridBackdropData {
   /** The five cited identifications, in service-chain order. */
   chain: GridChainRow[];
   utilityName: string;
+  /**
+   * True when the utility is the county's EIA-861 **benchmark**, not the campus's own retail
+   * utility (`SiteProfile.serving_utility_is_county_benchmark`). Every campus share against it is
+   * then a share of the benchmark, and a surface must not call it the campus's supplier.
+   */
+  countyBenchmark: boolean;
   /** EIA-861 ownership ("Investor Owned" / "Municipal" / "Cooperative"); null when unread. */
   ownership: string | null;
   baName: string;
@@ -122,6 +128,7 @@ export function buildGridBackdrop(slug?: string): GridBackdropData | null {
   if (gp === null) return null;
 
   const su = gp.serving_utility;
+  const countyBenchmark = su.county_benchmark === true;
   const share = gp.load_share ?? null;
   const denominators: GridDenominator[] = [];
   const push = (
@@ -136,7 +143,7 @@ export function buildGridBackdrop(slug?: string): GridBackdropData | null {
   };
   push(
     "utility",
-    gp.utility_profile.utility,
+    countyBenchmark ? `${gp.utility_profile.utility} (county benchmark)` : gp.utility_profile.utility,
     gp.utility_profile.retail_sales_gwh.value,
     gp.utility_profile.retail_sales_gwh.citation,
     share?.share_of_utility_pct.value,
@@ -160,13 +167,16 @@ export function buildGridBackdrop(slug?: string): GridBackdropData | null {
 
   return {
     chain: [
-      chainRow("utility", su.utility),
+      countyBenchmark
+        ? { ...chainRow("utility", su.utility), label: "County-benchmark utility (not the campus's)" }
+        : chainRow("utility", su.utility),
       chainRow("holding_company", su.holding_company),
       chainRow("balancing_authority", su.balancing_authority),
       chainRow("rto", su.rto),
       chainRow("retail_regulator", su.retail_regulator),
     ],
     utilityName: gp.utility_profile.utility,
+    countyBenchmark,
     ownership: gp.utility_profile.ownership || null,
     baName: gp.ba_profile.ba,
     customers: gp.utility_profile.customers?.value ?? null,
@@ -215,7 +225,11 @@ export function buildGridBaseline(slug?: string): GridBaseline | null {
   const dp = buildDemandPressure(slug);
   const householdKwh = dp?.avg_household_kwh_yr.value ?? null;
   return {
-    utilityLabel: gp.utility_profile.utility,
+    // The load report reads "share of <label> retail sales": a benchmark says it is one.
+    utilityLabel:
+      gp.serving_utility.county_benchmark === true
+        ? `${gp.utility_profile.utility} (county benchmark)`
+        : gp.utility_profile.utility,
     utilityRetailGwh: utilityGwh,
     utilityCite: gp.utility_profile.retail_sales_gwh.citation ?? "",
     householdKwhYr: householdKwh,

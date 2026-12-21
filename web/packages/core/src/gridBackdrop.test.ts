@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBackupRecord, buildDemandPressure, buildGridBackdrop } from "./gridBackdrop";
+import { buildBackupRecord, buildDemandPressure, buildGridBackdrop, buildGridBaseline } from "./gridBackdrop";
 
 // The grid backdrop reads the committed per-site bundles (`web/sites/<slug>/`), so these run
 // against real reference data — which is the point: the feed exists so the presentation tier
@@ -156,5 +156,27 @@ describe("gridBackdrop — the backup record is feed-sourced, not a second copy 
     expect(buildBackupRecord("urbana")).toBeNull();
     expect(buildBackupRecord("wpafb")).toBeNull();
     expect(buildBackupRecord("coshocton")).toBeNull();
+  });
+});
+
+describe("gridBackdrop — a county-benchmark utility says it is one", () => {
+  // Springfield's EIA-861 utility (DP&L #4922) is the Clark County benchmark; the 5C CMH01 campus
+  // is served through ATSI's Benjamin Substation tap (Ohio Edison, [inference]). Every surface that
+  // names the utility or divides by it must read as a benchmark, never as the campus's supplier.
+  it("Springfield's chain row, utility denominator and load-report label all say benchmark", () => {
+    const b = buildGridBackdrop("springfield");
+    expect(b?.countyBenchmark).toBe(true);
+    const utility = b?.chain.find((r) => r.key === "utility");
+    expect(utility?.label).toMatch(/County-benchmark/);
+    expect(utility?.value).toMatch(/\(county benchmark\)$/);
+    expect(b?.denominators.find((d) => d.key === "utility")?.label).toMatch(/\(county benchmark\)$/);
+    expect(buildGridBaseline("springfield")?.utilityLabel).toMatch(/\(county benchmark\)$/);
+  });
+
+  it("a site whose utility serves the campus keeps the plain labels", () => {
+    const b = buildGridBackdrop("lima");
+    expect(b?.countyBenchmark).toBe(false);
+    expect(b?.chain.find((r) => r.key === "utility")?.label).toBe("Serving retail utility");
+    expect(buildGridBaseline("lima")?.utilityLabel).not.toMatch(/benchmark/);
   });
 });

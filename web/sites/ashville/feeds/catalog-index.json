@@ -1,7 +1,7 @@
 {
   "site": "ashville",
   "catalog_version": "c51bd697a0aed9427aebd310a93974bea394f056e4590259a38f70c5adce014f",
-  "contract_version": "2.13.0",
+  "contract_version": "2.14.0",
   "atoms": [
     {
       "handle": "concept:ashville:7q10",

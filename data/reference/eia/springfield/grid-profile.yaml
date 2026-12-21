@@ -1,6 +1,6 @@
 serving_utility:
   utility:
-    value: Dayton Power & Light Co
+    value: Dayton Power & Light Co (county benchmark)
     source: reference
     citation: 'EIA-861 2024 Service_Territory: Clark County, OH is served by Dayton
       Power & Light (#4922), Duke Energy Ohio (#3542) and Ohio Edison — no AEP; DP&L
@@ -36,9 +36,13 @@ serving_utility:
     source: reference
     citation: Ohio retail electric service is PUCO-regulated (intrastate)
     confidence: high
-  note: Serving utility is identified from the EIA-861 service-territory file; RTO=PJM
-    Interconnection is authoritative. The retail service-territory boundary is formally
-    confirmed against the EIA-861 territory file / PUCO map (#94).
+  note: The county-benchmark utility (Dayton Power & Light Co) is identified from
+    the EIA-861 service-territory file — it is NOT the campus's retail utility (see
+    the utility citation), so every figure struck against it is a share of the county
+    benchmark; RTO=PJM Interconnection is authoritative. The campus's own retail utility
+    can be confirmed only against the PUCO service-territory map (#94), not this county-grained
+    EIA-861 file.
+  county_benchmark: true
 utility_profile:
   utility: Dayton Power & Light Co
   ownership: Investor Owned
@@ -153,6 +157,8 @@ load_share:
     unit: percent
     source: derived
     citation: campus 877 GWh / Dayton Power & Light Co 13,818 GWh (EIA-861 2024 per-utility)
+      — share of the county-benchmark utility's retail sales, not of the campus's
+      own retail utility
     confidence: medium
     asof: null
     low: null
@@ -178,8 +184,10 @@ load_share:
 note: 'Grid foundation layer (#94). The state, Dayton Power & Light Co, and PJM denominators
   are now all connector-sourced — Ohio retail from EIA (shared with #91), per-utility
   retail from the EIA-861 file, and PJM annual demand from EIA-930. The campus is
-  a single load equal to a material fraction of its serving utility''s entire retail
-  sales. Denominator vintages differ (utility EIA-861 2024 / BA EIA-930 2024 / state
-  EIA 2025 (1-year spread)): the EIA state seriesid route publishes ahead of the EIA-861
+  expressed against the county-benchmark utility''s entire retail sales: Dayton Power
+  & Light Co is the county''s EIA-861 benchmark, not the campus''s own retail utility,
+  so the utility share is a sense of scale, not a share of the campus''s supplier.
+  Denominator vintages differ (utility EIA-861 2024 / BA EIA-930 2024 / state EIA
+  2025 (1-year spread)): the EIA state seriesid route publishes ahead of the EIA-861
   bulk file and the EIA-930 annual sum, so the three shares are not struck against
   one common year.'

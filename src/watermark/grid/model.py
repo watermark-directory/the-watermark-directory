@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.hydrology.model import ProvenancedValue, SourceKind
 
@@ -56,6 +56,11 @@ class ServingUtility(BaseModel):
     rto: CitedFact  # the wholesale-market RTO/ISO (FERC-jurisdictional)
     retail_regulator: CitedFact  # the state retail regulator (PUCO)
     note: str = ""
+    # True when ``utility`` is the county's EIA-861 BENCHMARK utility rather than the campus's
+    # own retail utility (``SiteProfile.serving_utility_is_county_benchmark``). Every share struck
+    # against it is then a share of the benchmark, and readers must say so. Omitted from the dump
+    # when false, so a site that never set it serializes exactly as before the field existed.
+    county_benchmark: bool = Field(default=False, exclude_if=lambda v: not v)
 
 
 class UtilityProfile(BaseModel):

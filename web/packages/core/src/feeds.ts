@@ -1556,6 +1556,9 @@ export interface ServingUtility {
   rto: CitedFact;
   retail_regulator: CitedFact;
   note?: string;
+  /** True when `utility` is the county's EIA-861 BENCHMARK utility, not the campus's own retail
+   *  utility — every share struck against it is a share of the benchmark. Absent ⇒ false. */
+  county_benchmark?: boolean;
 }
 
 /**

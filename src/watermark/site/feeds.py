@@ -817,7 +817,16 @@ from watermark.sites import (
 #   supply file's own `meta.site`, and withheld for a site whose cooling basis is bracketed —
 #   so a peer never inherits another city's reservoirs. MINOR — one additive feed, fully
 #   back-compatible (a pre-2.13 bundle simply has no budget to render).
-CONTRACT_VERSION = "2.13.0"
+# 2.14.0: the `grid` feed's `ServingUtility` gains `county_benchmark` — true when the EIA-861
+#   utility is the county's BENCHMARK, not the disclosed campus's own retail utility
+#   (`SiteProfile.serving_utility_is_county_benchmark`). Springfield is the first: DP&L #4922 is
+#   the Clark County benchmark while the 5C CMH01 campus connects through ATSI's Benjamin
+#   Substation tap (retail utility Ohio Edison, [inference]). Readers label the utility and the
+#   campus `share_of_utility_pct` as a share of the benchmark instead of the campus's supplier.
+#   Omitted from the dump when false, so no other site's feed bytes change. Additive for feed
+#   READERS; a pre-2.14 grid.schema.json (additionalProperties: false) rejects the key — MINOR,
+#   schema refresh required.
+CONTRACT_VERSION = "2.14.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

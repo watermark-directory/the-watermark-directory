@@ -148,7 +148,11 @@ const related: { label: string; href: string; note: string }[] = [
     ) : (
       <Fragment>{area}'s labor baseline is not in the bundle yet</Fragment>
     )}{grid && (
-      <Fragment>, on <strong>{grid.utilityName}</strong>'s wires inside {grid.baName}</Fragment>
+      grid.countyBenchmark ? (
+        <Fragment>, against <strong>{grid.utilityName}</strong> as the county-benchmark utility inside {grid.baName}</Fragment>
+      ) : (
+        <Fragment>, on <strong>{grid.utilityName}</strong>'s wires inside {grid.baName}</Fragment>
+      )
     )}. That's the denominator every megawatt and every job claim gets read against.
   </p>
   {
