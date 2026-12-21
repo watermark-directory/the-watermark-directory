@@ -105,6 +105,9 @@ from watermark.sites._gis_schemas import (
     SIDNEY_ZONING_SCHEMA as SIDNEY_ZONING_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
+    SPRINGFIELD_ZONING_SCHEMA as SPRINGFIELD_ZONING_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
     VAN_WERT_PARCEL_SCHEMA as VAN_WERT_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (

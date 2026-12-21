@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "ff8c7c73b7979d2bfd021256545c9c9cb9bf6a0e765e6b1f8e4b7c5468a3b420",
+  "catalog_version": "90791d77f88f11c3a4a6d9027655f72c5376a6380788f1f5093613d62efca1f7",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -2428,6 +2428,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:springfield-gis",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "springfield-gis",
+      "title": "City of Springfield, Ohio Zoning Districts",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:springfield-grid",
       "kind": "dataset",
       "site": "lima",
@@ -2521,6 +2529,14 @@
       "site": "lima",
       "local_id": "subdivisions-sidney",
       "title": "Shelby County OH political subdivisions — meeting-records registry",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-springfield",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-springfield",
+      "title": "Clark County OH political subdivisions — meeting-records registry (Springfield)",
       "feed": "catalog"
     },
     {
