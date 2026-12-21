@@ -126,7 +126,7 @@ describe("multi-site chrome parity (#746)", () => {
     // unbuilt tree); the overview is live, the unbuilt sections are locked markers.
     const base = siteBase("defiance");
     const links = tabs.map((t) => (t.kind === "link" ? t : null));
-    expect(links.map((t) => t?.label)).toEqual(["The site", "The story", "The record"]);
+    expect(links.map((t) => t?.label)).toEqual(["Overview", "The story", "The record"]);
     expect(links.map((t) => Boolean(t?.locked))).toEqual([false, true, true]);
     for (const t of links) expect(t?.href).toBe(base);
   });

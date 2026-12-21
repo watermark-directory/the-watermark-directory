@@ -97,7 +97,7 @@ describe("trailFor", () => {
   it("uses the page title only where the leaf's name is data", () => {
     // A declared leaf keeps its editorial label even though Base always passes the page title.
     expect(render(trailFor(`${SITE_BASE}/environment/rsei`, { leaf: "Toxics" }))).toBe(
-      "Directory › Lima › Lenses › Environment › RSEI / toxics",
+      "Directory › Lima › Topics › Environment › RSEI / toxics",
     );
     expect(render(trailFor("/wiki/entities/qts-realty-trust", { leaf: "QTS Realty Trust" }))).toBe(
       "Directory › Wiki › Entities › QTS Realty Trust",
@@ -106,7 +106,7 @@ describe("trailFor", () => {
 
   it("folds a nested narrative slug into one crumb — its parent directory has no landing", () => {
     expect(render(trailFor("/docs/legal/mandamus-analysis", { leaf: "The mandamus analysis" }))).toBe(
-      "Directory › Docs › The mandamus analysis",
+      "Directory › Essays › The mandamus analysis",
     );
   });
 
@@ -133,7 +133,7 @@ describe("trailFor", () => {
 describe("lens-gathered leaves climb through their lens", () => {
   it("names the lens that declares the leaf, linked to that site's lens landing", () => {
     const crumbs = trailFor(`${SITE_BASE}/environment/hydrology`);
-    expect(render(crumbs)).toBe("Directory › Lima › Lenses › Environment › Hydrology");
+    expect(render(crumbs)).toBe("Directory › Lima › Topics › Environment › Hydrology");
     expect(crumbs[2].href).toBeUndefined(); // no per-site lens index
     expect(crumbs[3].href).toBe(`${SITE_BASE}/lens/environment`);
   });
@@ -141,14 +141,14 @@ describe("lens-gathered leaves climb through their lens", () => {
   it("uses the owning lens, not the URL prefix", () => {
     // The map lives under /environment/ but the Land lens is what gathers it.
     expect(render(trailFor(`${SITE_BASE}/environment/map`))).toBe(
-      "Directory › Lima › Lenses › Land › Watershed map",
+      "Directory › Lima › Topics › Land › Watershed map",
     );
     expect(render(trailFor(`${SITE_BASE}/economy/grid`))).toBe(
-      "Directory › Lima › Lenses › Power › The grid backdrop",
+      "Directory › Lima › Topics › Power › The grid backdrop",
     );
     // A #fragment facet (Power's consumer-energy section) doesn't steal the page from Economy.
     expect(render(trailFor(`${SITE_BASE}/economy/economics-baseline`))).toBe(
-      "Directory › Lima › Lenses › Economy › Localized labor baseline",
+      "Directory › Lima › Topics › Economy › Localized labor baseline",
     );
   });
 
