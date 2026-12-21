@@ -5,13 +5,23 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-09-03T12:25:50+00:00'
+  generated_at: '2026-12-21T17:17:23+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 13
-    bytes: 52985053
-    distinct_addresses: 13
+    artifacts: 15
+    bytes: 64386779
+    distinct_addresses: 15
 artifacts:
+- rel: documents/van-wert/council/11.23.26.pdf
+  sha256: ca99b594b12067b19c573f5f431f59e497a15c50225559a0cdcb75ee0e76822d
+  bytes: 2576191
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/van-wert/council/11.9.26.pdf
+  sha256: 16d444b5feb33ff1cbac0886d456bd53c2ccaed14dde7c93f7f61404a70eed2f
+  bytes: 8825535
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/van-wert/council/26-05-028-draft-ordinance.pdf
   sha256: 039823955abb314a99f96cab530d30292aec5bd37fdcfe82b6460aa78ef56d7a
   bytes: 671600

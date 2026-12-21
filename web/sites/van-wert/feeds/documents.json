@@ -289,6 +289,36 @@
     "description": "",
     "entries": [
       {
+        "rel": "van-wert/council/11.23.26.pdf",
+        "name": "11.23.26.pdf",
+        "size_bytes": 2576191,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "van-wert/council/11.9.26.pdf",
+        "name": "11.9.26.pdf",
+        "size_bytes": 8825535,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
         "rel": "van-wert/council/26-05-028-draft-ordinance.pdf",
         "name": "26-05-028-draft-ordinance.pdf",
         "size_bytes": 671600,
