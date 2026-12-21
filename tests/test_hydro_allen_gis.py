@@ -455,6 +455,29 @@ def test_esri_polygon_to_geojson_rewinds_and_keeps_holes() -> None:
     assert _ring_area(inner) < 0  # hole now clockwise
 
 
+def _square(lo: float, hi: float, *, clockwise: bool) -> list[list[float]]:
+    ring = [[lo, lo], [hi, lo], [hi, hi], [lo, hi], [lo, lo]]  # counter-clockwise
+    return ring[::-1] if clockwise else ring
+
+
+def test_esri_polygon_to_geojson_attaches_each_hole_to_the_smallest_exterior() -> None:
+    # Concentric rings: exterior [0,10], hole [2,8], island exterior [3,7], hole [4,6]. Esri
+    # allows an island inside a hole and ring order does not name the parent, so the inner hole
+    # must go to the island, not to the first exterior that happens to contain it.
+    big = _square(0, 10, clockwise=True)
+    big_hole = _square(2, 8, clockwise=False)
+    island = _square(3, 7, clockwise=True)
+    island_hole = _square(4, 6, clockwise=False)
+    for order in ([big, big_hole, island, island_hole], [island_hole, island, big_hole, big]):
+        geom = allen_gis.esri_polygon_to_geojson({"rings": order})
+        assert geom is not None and geom["type"] == "MultiPolygon"
+        by_size = sorted(geom["coordinates"], key=lambda poly: -abs(_ring_area(poly[0])))
+        assert [len(poly) for poly in by_size] == [2, 2]  # each exterior carries exactly one hole
+        (big_out, big_in), (isl_out, isl_in) = by_size
+        assert abs(_ring_area(big_out)) == 100 and abs(_ring_area(big_in)) == 36
+        assert abs(_ring_area(isl_out)) == 16 and abs(_ring_area(isl_in)) == 4
+
+
 def test_esri_polygon_to_geojson_two_exteriors_is_a_multipolygon() -> None:
     a = [[0.0, 0.0], [0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]]
     b = [[5.0, 5.0], [5.0, 6.0], [6.0, 6.0], [6.0, 5.0], [5.0, 5.0]]

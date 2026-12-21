@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "f140ff6b24374f95da0b5c526a25140714cf6699c8918886256af32dfdad4e83",
-      "size_bytes": 18884,
+      "sha256": "5bd74af399c01d7fc73ca1ca2cc3dac41985f3210afbeebd63a878e62b6239bb",
+      "size_bytes": 16925,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -218,8 +218,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "f140ff6b24374f95da0b5c526a25140714cf6699c8918886256af32dfdad4e83",
-      "size_bytes": 18884,
+      "sha256": "5bd74af399c01d7fc73ca1ca2cc3dac41985f3210afbeebd63a878e62b6239bb",
+      "size_bytes": 16925,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -730,59 +730,6 @@
     }
   },
   {
-    "id": "portsmouth-land-assembly",
-    "title": "Portsmouth — Tilted Gate LLC land-assembly register (Project Dazzler, Green Township): the Recorder's index against the auditor's roll",
-    "scope": "extracted",
-    "collection": "portsmouth",
-    "status": "reviewed",
-    "producer_kind": "manual",
-    "command": null,
-    "connector_ref": null,
-    "source": "A compiled chain, not a deed read. The Scioto County Recorder's public grantor/grantee index (Fidlar AVA, https://ohscioto.fidlar.com/OHScioto/AvaWeb/), searched 2026-12-21 by party name for TILTED GATE, VIRGINIA HOLDING, NORFOLK RAILWAY, YAKHNITSKIY, DAZZLER and GOOGLE (the last three returned nothing, recorded as dated negatives), set against the auditor's CAMA roll read the same day through the county engineer's OneView layer (the response recorded as tests/fixtures/hydrology/scioto_gis/b154fff6bd4b9207.json). Entity links cite the committed Ohio SOS registration and the Ohio EPA air permit. No deed image was bought or read.",
-    "external_url": null,
-    "license": "Public record (Ohio county recorder index; county auditor GIS service)",
-    "access_tier": "public",
-    "site_scope": "site:portsmouth",
-    "cadence": "on-demand",
-    "ttl_days": null,
-    "last_refreshed": null,
-    "tags": [
-      "land-assembly",
-      "recorder",
-      "deeds",
-      "cama",
-      "data-center",
-      "portsmouth",
-      "scioto-county"
-    ],
-    "storage": [
-      {
-        "relpath": "extracted/portsmouth/land-assembly.yaml",
-        "media_type": "application/x-yaml",
-        "lfs": false
-      }
-    ],
-    "observed": {
-      "exists": true,
-      "sha256": "06397673abc26afcf376ae4418cb418b51a35066b171097fb6f404d3772fa667",
-      "size_bytes": 15050,
-      "lfs_materialized": true,
-      "file_count": 1,
-      "stale": false,
-      "asof": null
-    },
-    "observed_network": null,
-    "citation": {
-      "source": "A compiled chain, not a deed read. The Scioto County Recorder's public grantor/grantee index (Fidlar AVA, https://ohscioto.fidlar.com/OHScioto/AvaWeb/), searched 2026-12-21 by party name for TILTED GATE, VIRGINIA HOLDING, NORFOLK RAILWAY, YAKHNITSKIY, DAZZLER and GOOGLE (the last three returned nothing, recorded as dated negatives), set against the auditor's CAMA roll read the same day through the county engineer's OneView layer (the response recorded as tests/fixtures/hydrology/scioto_gis/b154fff6bd4b9207.json). Entity links cite the committed Ohio SOS registration and the Ohio EPA air permit. No deed image was bought or read.",
-      "source_kind": "reference",
-      "page": null,
-      "pages": null,
-      "confidence": "medium",
-      "note": null,
-      "verified": false
-    }
-  },
-  {
     "id": "portsmouth-tilted-gate-air",
     "title": "Portsmouth — Tilted Gate LLC (Project Dazzler) emergency generators and cooling towers, Ohio EPA air PTI P0140356 (Extraction)",
     "scope": "extracted",
@@ -819,8 +766,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "2497beff1395bc51e03b4a92aa95a107a4993a85344e763518159481317f6a44",
-      "size_bytes": 18127,
+      "sha256": "a3f7ecc36d19872cd745ebc14513593a215250fdc6c584bfee0220e7a4a8e971",
+      "size_bytes": 19137,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -1489,8 +1436,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "a4791045475db7eaf4126fed90bad093870395b79f40f130da12b341d67b1014",
-      "size_bytes": 3175,
+      "sha256": "366e9df15d218b4c642e9b9eb71b16f42feb58ccc6d8747e05cc2f7fc204070f",
+      "size_bytes": 3336,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -1547,8 +1494,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "414decbb4b660df4bc9ff6fed718dbe725cfc2ae5221e8597f7098b5b70ef218",
-      "size_bytes": 6021,
+      "sha256": "12b4ce620d112c2049e5fd15186e20c9d3dd630c1db964c1b62075c5772c4783",
+      "size_bytes": 6186,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -3165,8 +3112,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "d831979780c02405ed92bb58456832d35bd6376cff46ca4ffbbe29412bd74c28",
-      "size_bytes": 81882,
+      "sha256": "b9e4f54d0d39d1e227cde37fd22d311903e9cb1a7321932c460a4db0adae7950",
+      "size_bytes": 81879,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,

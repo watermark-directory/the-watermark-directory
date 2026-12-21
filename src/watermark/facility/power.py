@@ -332,7 +332,10 @@ def derive_power_basis(*, settings: Settings | None = None) -> PowerBasis | None
         backup_pv = ProvenancedValue.derived(
             round(backup_mw, 1),
             "MW",
-            citation=f"{fac.genset_count} gensets x {fac.genset_mw:g} MW each (the site's air permit)",
+            citation=(
+                f"{fac.genset_count} gensets x {fac.genset_mw:g} MW each (the site's air permit)"
+                + (f"; scope: {fac.load_scope}" if fac.load_scope else "")
+            ),
         )
         implied_pue_pv = ProvenancedValue.derived(
             round(implied_pue, 2),
@@ -380,6 +383,7 @@ def derive_power_basis(*, settings: Settings | None = None) -> PowerBasis | None
                 f"{fac.it_load_mw:g} MW IT (central) x PUE {pue_central:g} — total facility draw; "
                 f"band = {fac.it_load_low_mw:g}-{fac.it_load_high_mw:g} MW IT x PUE {pue_lo:g}-{pue_hi:g} "
                 "(efficient .. cooling-dominated)"
+                + (f"; scope: {fac.load_scope}" if fac.load_scope else "")
             ),
             low=round(fac.it_load_low_mw * pue_lo, 1),
             high=round(fac.it_load_high_mw * pue_hi, 1),

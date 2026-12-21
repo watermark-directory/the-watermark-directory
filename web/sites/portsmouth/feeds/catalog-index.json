@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "b8727a58cf62737962cc8b31dbcf860f132125b09b72d1845c35bdae463c9074",
+  "catalog_version": "d4e13072bfd3191326425a17fda7d7433869939f83287bdd9de2a82c7aef2629",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -1044,14 +1044,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:portsmouth:portsmouth-land-assembly",
-      "kind": "dataset",
-      "site": "portsmouth",
-      "local_id": "portsmouth-land-assembly",
-      "title": "Portsmouth — Tilted Gate LLC land-assembly register (Project Dazzler, Green Township): the Recorder's index against the auditor's roll",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:portsmouth:portsmouth-tilted-gate-air",
       "kind": "dataset",
       "site": "portsmouth",
@@ -1345,14 +1337,6 @@
       "site": "portsmouth",
       "local_id": "permits/dazzler-permits/4081910.epa.yaml",
       "title": "Project Dazzler",
-      "feed": "records"
-    },
-    {
-      "handle": "record:portsmouth:portsmouth/land-assembly.yaml",
-      "kind": "record",
-      "site": "portsmouth",
-      "local_id": "portsmouth/land-assembly.yaml",
-      "title": "Tilted Gate LLC / \"Project Dazzler\" — Gallia Pike, Raike Ln and Braunlin Rd, Green Township (Franklin Furnace 45629), the campus Ohio EPA permitted under final air PTI P0140356",
       "feed": "records"
     },
     {

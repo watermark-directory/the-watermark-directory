@@ -614,6 +614,21 @@ withhold:
     # collection review, which was written before page 7 was seen.
     # review: { by: goedelsoup, date: 2026-08-14, result: withhold, basis: aggregated-personal-contact-details }
     - van-wert/council/5.11.26.pdf
+    # The City's 2026-11-09 and 2026-11-23 minutes, ingested 2026-12-21 for the #1408 watch pass.
+    # Every page of both was rendered and OCR'd (no text layer). Unlike the earlier minutes in this
+    # collection, these PRINT public speakers' home addresses inline in the body: three private
+    # residents across the two files ("<name>, <street address>"), one per speaker, plus a forwarded
+    # e-mail on 11.9.26.pdf p. 10 carrying an Ohio Chamber of Commerce officer's work address (an
+    # institutional contact, not personal). It is NOT the 5.11.26 roster — no aggregation, each
+    # address incidental to a named speaker — so the Findlay basis does not apply on its face.
+    # WITHHELD PENDING HUMAN REVIEW anyway, in the conservative direction: the passage index would
+    # make each name+address pair searchable, which the collection note above says was never
+    # intended for speakers. Withhold is exposure control, not removal: the bytes stay vaulted,
+    # the filename-map rows and every citation to them survive, and the research agent still reads
+    # them. Clearing them is a two-line delete plus `watermark passages`, for a reviewer to decide.
+    # review: { by: claude-session, date: 2026-12-21, result: withhold-pending-review, basis: residential-addresses-in-body }
+    - van-wert/council/11.9.26.pdf
+    - van-wert/council/11.23.26.pdf
     # Ottawa Village "Verification of Lead Consumer Notice Issuance", eDoc docid 4251474,
     # published to the Ohio EPA portal 2026-08-27. Cleared boundary (the `oepa` collection's
     # standing auto-publish rule), carved back out on the screen that rule's own ⚠️ note demands

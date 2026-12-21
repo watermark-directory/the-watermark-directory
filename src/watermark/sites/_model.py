@@ -469,6 +469,10 @@ class SiteFacility(BaseModel):
     it_load_mw: float | None = None  # central IT load (N+1 backup ~= IT, or floor-area screening)
     it_load_low_mw: float | None = None  # low end of the range
     it_load_high_mw: float | None = None  # high end
+    # Which part of the campus the IT load covers, when it is not the whole permitted build-out
+    # (a phased campus whose load is sized on the planned buildings only). Rides on the facility-draw
+    # citation so every standalone demand/grid record names its scope. ``None`` = the whole facility.
+    load_scope: str | None = None
     # The disclosing air permit + committed extraction, when the load is permit-grounded;
     # also the citation the genset/backup figures carry. ``None`` for a site whose load is
     # not permit-disclosed — then ``it_load_citation`` carries the derivation basis instead.
