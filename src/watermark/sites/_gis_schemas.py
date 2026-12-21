@@ -1863,6 +1863,51 @@ CLARK_PARCEL_SCHEMA = GisParcelSchema(
 )
 
 
+# City of Springfield, Ohio zoning (Springfield / CMH01, #1270). The City's own districts are a
+# MapServer on the county's ArcGIS Enterprise (``WMAS/City_Zoning`` layer 0 "Springfield City
+# Zoning"; layer 1 is the frozen "pre 2025 Changes" copy). Polygon-only (no parcel id), city limits
+# only. The county's ``FS/Zoning`` layer is its unincorporated-township complement; a profile holds
+# one ``gis_zoning``, and this one is registered because the CMH01 data-hall parcel lies in the City.
+SPRINGFIELD_ZONING_SCHEMA = GisZoningSchema(
+    connector="springfield_gis",
+    reference_dir="springfield-gis",  # shared with the Clark parcel + NFHL flood schemas
+    page_size=1000,  # the layer's maxRecordCount
+    object_id_field="OBJECTID",
+    parcel_field=None,  # polygon-only layer: no parcel id to join on (the Findlay/Wilmington case)
+    zoning_field="Zone",
+    http_method="GET",
+    id_normalize="verbatim",
+    meta=GisMeta(
+        subject="City of Springfield, Ohio zoning districts (catalog)",
+        source="Clark County, Ohio ArcGIS Enterprise (ago.clarkcountyohio.gov/ccoarcgis) — "
+        "WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning'",
+        source_url=(
+            "https://ago.clarkcountyohio.gov/ccoarcgis/rest/services/WMAS/City_Zoning/MapServer/0"
+        ),
+        caveats=(
+            "Values are verbatim from the City zoning layer's Zone field (e.g. 'CITY I-LI'); "
+            "Zonedesc carries the pre-code-update label (e.g. 'CITY M-1') and is not requested.",
+            "Codes are kept exactly as the layer spells them. It carries variants of one "
+            "district ('CITY C-DT' and 'CITY_C-DT'; a bare 'R-HD' beside 'CITY R-HD') and 78 "
+            "'TWP'-prefixed polygons inside the City layer; neither is merged or explained here.",
+            "Polygon-only layer (no parcel id): the district catalog is supported; per-parcel "
+            "zoning joins are not.",
+            "Coverage is Springfield CITY LIMITS ONLY. Unincorporated Clark County townships "
+            "carry their district on the county's FS/Zoning FeatureServer layer 0 instead "
+            "(TOWNSHIP / ZONING / ZONINGDESC), which is not wired here.",
+            "CURRENCY: the layer reports no editing info. Its own fields bound it: the latest "
+            "Edit_Date is 2025-07-23 and the latest Ord_Date01 is 2025-07-01 (Ord. 25-184). A "
+            "map amendment passed after mid-2025 may not be drawn yet; read a district against "
+            "the ordinance, not the layer alone.",
+            "Right-place guard: City of Springfield, CLARK County OHIO (FIPS 39023). Not "
+            "Springfield IL / MO / MA, and not Springfield Township.",
+            "Field names, counts (16,268 polygons, 30 districts) and the date bounds confirmed "
+            "from the live layer-0 metadata + statistics queries (2026-12-21).",
+        ),
+    ),
+)
+
+
 # Scioto County, Ohio (Portsmouth / Project Dazzler, #2256) — the county's OWN auditor-CAMA join, on
 # the Scioto County Engineer's ArcGIS Server ("OneView" — the map the Auditor's site links to),
 # ``OneView/ParcelDocuments`` MapServer layer 0 ``SciotoParcels``. It replaces the OGRIP statewide
