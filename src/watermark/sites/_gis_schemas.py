@@ -1724,6 +1724,50 @@ ERIE_PARCEL_SCHEMA = GisParcelSchema(
 )
 
 
+# Perkins Township (Erie County, OH) zoning — the Sandusky watershed point's campus (#1283). The
+# township's districts are a parcel-level polygon layer on ArcGIS Online (one polygon per parcel,
+# `PROPERTYNU` the dashed Erie parcel number), rendered by the "Perkins Township Zoning" web map and
+# application. Field names, district counts and the 2509 Hayes read are from the live layer
+# (2026-12-21). Its currency is the caveat that matters: it was last edited in 2019.
+PERKINS_ZONING_SCHEMA = GisZoningSchema(
+    connector="perkins_gis_zoning",
+    reference_dir="sandusky-gis",  # shared with the Erie parcel + NFHL flood schemas
+    page_size=1000,  # the layer's maxRecordCount
+    object_id_field="OBJECTID",
+    parcel_field="PROPERTYNU",  # dashed Erie parcel number, e.g. 32-01325.000
+    zoning_field="Zoning",
+    http_method="GET",
+    id_normalize="verbatim",  # stored dashed, as the Erie auditor prints it
+    meta=GisMeta(
+        subject="Perkins Township, Erie County, Ohio zoning districts (parcel-level)",
+        source="ArcGIS Online hosted feature service 'Perkins_Zoning' (services3/r00vmm8eIzAwdHlO, "
+        "owner account MSherlund_ECGISAB), layer 0 'Perkins Zoning', the layer of the 'Perkins "
+        "Township Zoning' web map and application",
+        source_url=(
+            "https://services3.arcgis.com/r00vmm8eIzAwdHlO/arcgis/rest/services/"
+            "Perkins_Zoning/FeatureServer/0"
+        ),
+        caveats=(
+            "Values are verbatim from the Perkins Township zoning layer.",
+            "CURRENCY: editingInfo.dataLastEditDate is 2019-05-23. The layer predates the "
+            "Aligned transfer, so its owner field (`OwnName`) is stale: parcel 32-01325.000 at "
+            "2509 Hayes reads '2509 HAYES LLC', not Aligned. Take owners from the Erie auditor "
+            "layer (ERIE_PARCEL_SCHEMA), never from this one.",
+            "Parcel 32-01325.000 reads I-2. That agrees with the trustees' 2025-03-25 written "
+            "answers (I-2 Heavy Industrial), but a 2019 map cannot show a later change; the "
+            "minutes are the current record.",
+            "Township coverage only: 5,707 polygons over 15 district codes (A, C-1, C-2, I-1, I-2, "
+            "MA, P-B-O, P.U.D., R-1, R-1A, R-1B, R-2, R-3, R-R, RD) plus one polygon whose code "
+            "is blank. The City of Sandusky's districts are not in it.",
+            "Native CRS is Ohio North state plane (WKID 102722 / 3734); request outSR=4326.",
+            "Right-state guard: Perkins Township, ERIE County OHIO (Sandusky 44870). Not the "
+            "Perkins Townships of other states.",
+            "Field names confirmed from the live layer-0 metadata + queries (2026-12-21).",
+        ),
+    ),
+)
+
+
 # Clark County, OH parcels (Springfield watershed point; #1411). The county's ArcGIS Online org
 # (orgId VYdZ1CPI3COqRVej, the org behind the "Clark County Ohio GeoHub") hosts the auditor CAMA
 # join as `parcel_joined` FeatureServer layer 0 — the same vendor shape as Champaign's CCEO

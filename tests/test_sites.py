@@ -1879,3 +1879,21 @@ def test_bowling_green_assemblage_is_one_holding_and_three_other_claims() -> Non
     assert any("`parcel_role`, NOT `role`" in c for c in prov["caveats"])
     assert any("THE WINDOW WAS STILL OPEN" in c and "2026-08-06" in c for c in prov["caveats"])
     assert any("LIMES" in c and "one letter" in c for c in prov["caveats"])
+
+
+def test_sandusky_zoning_schema_is_the_perkins_layer_and_says_it_is_dated() -> None:
+    """Sandusky's campus sits in Perkins Township, whose parcel-level zoning layer exists and is
+    now wired (#1283), replacing ``zoning_url="TODO"`` / ``gis_zoning=None``. The layer is dated
+    (last edited 2019-05-23, before the Aligned transfer), so its owner field is stale; the schema
+    records that, and that the I-2 it shows for 32-01325.000 agrees with the 2025 minutes."""
+    from watermark.sites import PERKINS_ZONING_SCHEMA
+
+    z = SITES["sandusky"].gis_zoning
+    assert z is not None and z is PERKINS_ZONING_SCHEMA
+    assert z.connector == "perkins_gis_zoning" and z.reference_dir == "sandusky-gis"
+    assert z.parcel_field == "PROPERTYNU" and z.id_normalize == "verbatim"
+    assert z.out_fields == ("OBJECTID", "PROPERTYNU", "Zoning")
+    assert "Perkins_Zoning/FeatureServer/0" in z.meta.source_url
+    assert SITES["sandusky"].zoning_url == z.meta.source_url  # profile endpoint matches schema
+    assert any("2019-05-23" in c and "stale" in c for c in z.meta.caveats)
+    assert any("I-2" in c and "2025-03-25" in c for c in z.meta.caveats)

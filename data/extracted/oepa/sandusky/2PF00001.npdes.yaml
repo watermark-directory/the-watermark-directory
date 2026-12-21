@@ -140,7 +140,9 @@ permit:
     and does NOT resolve where the profile's 3.8 MGD comes from or what it refers to (e.g., a
     current average flow rather than design flow) — flagged here because a water-balance
     calculation built on the profile's figure would differ from this permit's own loadings basis
-    by roughly a factor of four.
+    by roughly a factor of four. RESOLVED 2026-12-20 (#1384): no source for the 3.8 MGD was found,
+    and the profile comment is gone. `plant_receiving` now cites this permit and the campus's
+    DSWPTI-251011 connection (0.0079 MGD) instead; the profile carries no plant design flow.
   - >-
     "HRT" NAMES TWO THINGS THIS PERMIT DOES NOT EXPLICITLY EQUATE. Part I,B.7 (sheet 15)
     describes an EXISTING "HRT" with "a design capacity of 16 MGD" feeding bypass station 603,
