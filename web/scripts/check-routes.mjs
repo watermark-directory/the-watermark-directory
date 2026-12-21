@@ -103,7 +103,9 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * **WPAFB promoted on top of Springfield (#1272), budget kept at 500 MB.** Measured in isolation
  * (Springfield not yet flipped) WPAFB took the build from 5,425 files / 472 MB to 5,555 / 483 MB:
  * +130 files / +11 MB, 10.0 MB of it `network/wpafb/` (5.6 MB the 69 per-document pages).
- * With both promoted: measured in the next commit.
+ * With both promoted (2026-12-21, on top of Springfield's 5,518 files / 481 MB) the build measures
+ * 5,648 files / 492 MB: WPAFB again costs +130 files / +11 MB, so the two promotions add up and
+ * share the one raise. 8 MB of headroom remains; the next promotion should expect to raise it.
  *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
