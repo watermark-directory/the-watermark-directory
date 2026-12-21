@@ -96,6 +96,9 @@ from watermark.sites._gis_schemas import (
     RICHLAND_PARCEL_SCHEMA as RICHLAND_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
+    SCIOTO_PARCEL_SCHEMA as SCIOTO_PARCEL_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
     SHELBY_PARCEL_SCHEMA as SHELBY_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
