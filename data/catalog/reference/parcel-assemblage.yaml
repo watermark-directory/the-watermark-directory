@@ -19,7 +19,7 @@ storage:
   lfs: false
 refresh:
   cadence: on-demand
-  last_refreshed: '2026-12-21'
+  last_refreshed: '2026-07-13'
 provenance: connector
 tags:
 - parcels
