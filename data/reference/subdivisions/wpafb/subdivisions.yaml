@@ -25,9 +25,11 @@
 # Montgomery BCC row carries `meeting_schedule: null`, and the Greene RPCC is not enumerated.
 #
 # `publishing:` is a live-web finding folded in BY HAND (`watermark --site wpafb subdivisions
-# discover` is read-only and never rewrites this file). No discovery pass has run: every row is
-# `platform: unknown` with no `discovered:` block, i.e. NOT YET LOOKED. Websites are the ones the
-# grounding source prints. See src/watermark/civic/CLAUDE.md.
+# discover` is read-only and never rewrites this file). A read-only discovery pass ran on
+# 2026-12-21, but its findings are NOT folded in yet: every row is still `platform: unknown` with no
+# `discovered:` block. Websites are the hosts the grounding source prints; ten of them are printed
+# without a scheme (the Montgomery BOE roster), and `https://` was prefixed on 2026-12-21 after each
+# host answered over TLS. See src/watermark/civic/CLAUDE.md.
 meta:
   site: wpafb
   subject: Montgomery County and Greene County, Ohio political subdivisions — public-meeting records registry (Dayton · WPAFB)
@@ -476,7 +478,7 @@ subdivisions:
     note: >-
       The roster prints one five-seat OAKWOOD MAYOR/COUNCIL office, filed under CITIES.
     publishing:
-      website: www.oakwoodohio.gov
+      website: https://www.oakwoodohio.gov
       records_url: null
       platform: unknown
 
@@ -489,7 +491,7 @@ subdivisions:
     grounded_from: montgomery-boe-cities-2026-12
     note: Two at-large and four district seats plus a Mayor.
     publishing:
-      website: www.trotwood.org
+      website: https://www.trotwood.org
       records_url: null
       platform: unknown
 
@@ -504,7 +506,7 @@ subdivisions:
       Six council seats plus a Mayor. ⚠️ Not the City of Union in any other state, nor any Union
       Township.
     publishing:
-      website: www.unionoh.org
+      website: https://www.unionoh.org
       records_url: null
       platform: unknown
 
@@ -517,7 +519,7 @@ subdivisions:
     grounded_from: montgomery-boe-cities-2026-12
     note: Six council seats plus a Mayor.
     publishing:
-      website: www.vandaliaohio.org
+      website: https://www.vandaliaohio.org
       records_url: null
       platform: unknown
 
@@ -530,7 +532,7 @@ subdivisions:
     grounded_from: montgomery-boe-cities-2026-12
     note: Six council seats plus a Mayor.
     publishing:
-      website: www.westcarrollton.org
+      website: https://www.westcarrollton.org
       records_url: null
       platform: unknown
 
@@ -623,7 +625,7 @@ subdivisions:
     grounded_from: montgomery-boe-villages-2026-12
     note: Six council seats (FARMERSVILLE VILLAGE COUNCIL) plus a Mayor.
     publishing:
-      website: www.farmersville.us
+      website: https://www.farmersville.us
       records_url: null
       platform: unknown
 
@@ -636,7 +638,7 @@ subdivisions:
     grounded_from: montgomery-boe-villages-2026-12
     note: Six council seats plus a Mayor.
     publishing:
-      website: www.newlebanonoh.org
+      website: https://www.newlebanonoh.org
       records_url: null
       platform: unknown
 
@@ -649,7 +651,7 @@ subdivisions:
     grounded_from: montgomery-boe-villages-2026-12
     note: Six council seats plus a Mayor.
     publishing:
-      website: www.phillipsburgoh.com
+      website: https://www.phillipsburgoh.com
       records_url: null
       platform: unknown
 
@@ -664,7 +666,7 @@ subdivisions:
     office: 3510 SUDACHI DR. DAYTON , OH 45414
     grounded_from: montgomery-boe-townships-2026-12
     publishing:
-      website: butlertownship.com
+      website: https://butlertownship.com
       records_url: null
       platform: unknown
 
@@ -676,7 +678,7 @@ subdivisions:
     office: 8207 ARLINGTON RD. BROOKVILLE , OH 45309
     grounded_from: montgomery-boe-townships-2026-12
     publishing:
-      website: www.claytownshipoffices.com
+      website: https://www.claytownshipoffices.com
       records_url: null
       platform: unknown
 
