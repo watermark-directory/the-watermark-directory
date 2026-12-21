@@ -27,7 +27,7 @@
     "status": "unanswered",
     "tag": "open",
     "title": "Brooks v. City of Wilmington: a challenge to the emergency clause that took the Cosler Farm re-zoning out of referendum reach",
-    "detail": "Resident Rachel Brooks sued over the emergency clause on the 2026-09-03 re-enactment (reported by Fox19 / WCPO). At a TRO hearing the City agreed to take no action for a week. No ruling, court or case number has been found. If the clause falls, the Cosler Farm rezoning becomes referable; if it stands, the 2026-11-03 votes reach only the Ardent/TAC corridor. Close with the court docket.\n",
+    "detail": "Resident Rachel Brooks sued over the emergency clause on the 2026-09-03 re-enactment (reported by Fox19 / WCPO). At a TRO hearing the City agreed to take no action for a week. No ruling, court or case number has been found. If the clause falls, the Cosler Farm rezoning becomes referable; if it stands, the Cosler Farm rezoning stays outside the 2026-11-03 votes. Which campus those votes do reach is a separate open question (WIL-REFERENDUM-SCOPE). Close with the court docket.\n",
     "source": "data/extracted/wilmington/data-centers.md \"Update 2026-11-02\" (The Sharp order and the emergency re-enactment)",
     "issue": 1471,
     "note": null
@@ -60,7 +60,7 @@
     "status": "unanswered",
     "tag": "open",
     "title": "With the data-center general permit withdrawn, which instrument will disclose cooling blowdown into Lytle Creek?",
-    "detail": "Ohio EPA withdrew the statewide data-center general permit OHD000001 on 2026-07-21, so no coverage list will ever exist. A campus that sewers to the City discharges through the WWTP (OH0028134 -> Lytle Creek -> Todd Fork -> Little Miami, a State and National Scenic River) and holds no NPDES permit of its own; its blowdown would be disclosed in the City's industrial-user or pretreatment permit and sewer-use agreement. The force mains in 1GC11129 make the sewer route the likely one [inference]. The low-flow screen already finds the WWTP's own design discharge gets a chronic dilution of 0.0015:1 at Lytle Creek's 7Q10 (flagged as a violation), before any campus flow is added. Close by requesting the industrial-user permit (or establishing that none has issued).\n",
+    "detail": "Ohio EPA withdrew the statewide data-center general permit OHD000001 on 2026-07-21, so no coverage list will ever exist. A campus that sewers to the City discharges through the WWTP (OH0028134 -> Lytle Creek -> Todd Fork -> Little Miami, a State and National Scenic River) and holds no NPDES permit of its own; its blowdown would be disclosed in the City's industrial-user or pretreatment permit and sewer-use agreement. The force mains in 1GC11129 make the sewer route the likely one [inference]. The low-flow screen already finds the WWTP's own design discharge gets a chronic dilution of 0.0015:1 at Lytle Creek's 7Q10, before any campus flow is added. That \"violation\" label is the screen's own threshold on its computed ratio [inference], not a permit limit, a compliance determination or an enforcement record. Close by requesting the industrial-user permit (or establishing that none has issued), which would also show whether any compliance finding exists.\n",
     "source": "data/extracted/wilmington/data-centers.md §1.3, §1.5 · data/extracted/wilmington/low-flow-screen.md · data/extracted/oepa/wilmington/1GC11129.cgp.epa.yaml",
     "issue": 1471,
     "note": null
@@ -92,8 +92,8 @@
     "kind": "question",
     "status": "unanswered",
     "tag": "open",
-    "title": "Who is \"Ardent/TAC\"? The second corridor was rezoned for a developer that holds no Clinton County land",
-    "detail": "O-26-04 through O-26-07 rezoned four parcels (545.893 ac) for a second campus reported as Ardent/TAC; investment, MW and end user are undisclosed. The auditor's record shows ownership of the four tracts unchanged, so no Ardent or TAC entity holds land in the county. Ohio EPA's portal shows no Ardent data-center filing (only Ardent Mills, Franklin County). Establish the registered legal name before recording any negative: a search on a trade name that returns nothing is not evidence of non-registration.\n",
+    "title": "Who is \"Ardent/TAC\"? The second corridor was rezoned for a developer that does not hold the four rezoned tracts",
+    "detail": "O-26-04 through O-26-07 rezoned four parcels (545.893 ac) for a second campus reported as Ardent/TAC; investment, MW and end user are undisclosed. The auditor's record shows ownership of the four tracts unchanged, so no Ardent or TAC entity holds those tracts. Whether any such entity holds other land in the county is unknown until its legal name is established. Ohio EPA's portal shows no Ardent data-center filing (only Ardent Mills, Franklin County). Establish the registered legal name before recording any negative: a search on a trade name that returns nothing is not evidence of non-registration.\n",
     "source": "data/extracted/wilmington/data-centers.md §2 · data/reference/wilmington/parcel-assemblage.geojson",
     "issue": 1956,
     "note": null
