@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T22:18:00.924978+00:00'
+reconciled_at: '2026-12-21T22:27:45.118863+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1867,8 +1867,8 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: 4ac401b9d810f6d117ab5c6fdc9eda9f1b2738d42775d738200d8065d30d0f93
-    size_bytes: 149381
+    sha256: 4970fde442f4439ff16f19074424f491d3dc7117b2b4a690c1221a125d60292e
+    size_bytes: 149913
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -2038,8 +2038,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: 7e679044ac0d9adcf412762825cbad4ced2bf6b7a45a2660bbe4fc4051711b29
-        size_bytes: 6488
+        sha256: e8cf559dd2fff9a0d23d0c880b186e969695bf9f3d3e662489d1a29290820cf2
+        size_bytes: 7020
         lfs_materialized: true
         file_count: 1
         asof: null
