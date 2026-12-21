@@ -214,8 +214,10 @@ meta:
       governs it. The bodies with jurisdiction AROUND it are the WPAFB Airport Zoning board (four
       counties) and the adjoining municipalities — Riverside, Huber Heights and Dayton on the
       Montgomery side, Fairborn, Beavercreek and Bath Township on the Greene side."
-    - "`platform: unknown` WITHOUT a `discovered:` block = not yet looked (every row today). It never
-      means the body withholds records, and a null `records_url` is never evidence of withholding."
+    - "`platform: unknown` WITHOUT a `discovered:` block = no finding recorded here (every row today).
+      The read-only discovery pass of 2026-12-21 ran, but its results are not folded in, so this marks
+      an unrecorded finding, not a body nobody looked at. It never means the body withholds records,
+      and a null `records_url` is never evidence of withholding."
 
 subdivisions:
   # ── Montgomery County ──────────────────────────────────────────────────────────────────────────
