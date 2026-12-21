@@ -63,8 +63,8 @@ notes: >-
   (UTM 17N) against 703.617 ac on the roll, from the county's own OneView ParcelDocuments layer
   via the scioto_gis field-map. That server is ArcGIS with no f=geojson and no paging, so the
   connector now reads Esri JSON natively (geometry_format: esri_json — rings rewound to RFC 7946,
-  each hole attached to the smallest exterior that contains it) and refuses a result it cannot
-  page rather than truncating it. The roll lags the recorder: seven parcel IDs the recorder index
+  each hole attached to the smallest exterior holding all of its vertices, inside or on the
+  boundary) and refuses a result it cannot page rather than truncating it. The roll lags the recorder: seven parcel IDs the recorder index
   shows conveyed to Tilted Gate are not yet in its name, so this file is a floor, not the whole
   holding. The recorded OWNERSHIP assemblage, not a surveyed developed footprint.
   Van Wert (#1403): the FIVE parcels deeded to QTS VAN WERT LLC — the "Van Wert Mega Site"
