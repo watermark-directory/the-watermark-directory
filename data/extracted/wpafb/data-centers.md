@@ -1,7 +1,8 @@
 # Wright-Patterson AFB / Dayton (Greene + Montgomery Co.), OH — Data-Center Activity Register
 
 Discover-and-pin register for the WPAFB watershed point — the **Mad River / Great Miami**
-corridor and the Dayton defense metro. Status **as of 2026-07-02**. Tags are BOSC evidentiary
+corridor and the Dayton defense metro. Status **as of 2026-07-02**; §3 (the posture layer, #1400)
+added **2026-12-21**, and it changes §2: a sited proposal now exists in Montgomery County. Tags are BOSC evidentiary
 discipline: `[verified]` = on-record in a government/primary source (often two+), `[reported]` =
 credible secondary / investigative journalism, not officially confirmed, `[reference]` =
 published-record assertion carried in the corpus, `[inference]`, `[open]`.
@@ -60,6 +61,9 @@ host a local hospital, bank, or county. This is the corpus's own framing (writte
 
 ## 2 — Sited-facility scan (expected: flat no-primary-record) `[open]`
 
+> **Superseded for Montgomery County on 2026-12-21**: see §3.5, Project Flyer in the City of
+> Union. The statements below are the 2026-07-02 state and are kept as written.
+
 `[verified]` **The BOSC corpus holds zero primary records** — no Montgomery/Greene County deed,
 NPDES permit, SOS shell filing, or meeting record — of a *sited* data-center facility in the
 Dayton/WPAFB corridor (the corpus is entirely Lima/Allen County; see the onboarding findings pass,
@@ -90,6 +94,101 @@ confirms nothing sited. Do **not** infer a facility from the DoD-cloud thread in
    Heights; heavy-industrial rezonings 2023–2026. `[open]`
 6. **WPAFB federal enclave** — treat separately; federal/military land won't appear in county CAMA.
    The base's own IT/cloud footprint is a DoD real-property question, not a county parcel. `[open]`
+
+## 3 — Posture layer and the first sited proposal (#1400) — 2026-12-21
+
+Captures are under `data/documents/wpafb/posture/`, with URL, fetch time and sha256 in
+`data/documents/wpafb/SOURCES.yaml` (`posture_sources`). The Dayton, Fairborn and Union scans have
+no text layer; they were read by OCR, so cite them by page and check the image, never the OCR.
+
+**These are corridor record, not this site's facility.** WPAFB's `facility` domain is the
+enclave itself (#1664). A ban is not a facility, and a campus in another municipality is not
+bridged into the profile (#1400's own discipline).
+
+### 3.1 City of Dayton — data centers prohibited in all districts `[verified]`
+
+- **Emergency Resolution No. 6927-26**, adopted **5-0 on 2026-04-22**: a moratorium "not to
+  exceed one hundred eighty (180) days" on accepting and processing zoning, occupancy and
+  building approvals for data centers, effective immediately, exempting projects already
+  permitted or with an application pending (`dayton/commission-minutes_2026-04-22.pdf`, book
+  p. 2516; text at `commission-agenda-packet_2026-04-22.pdf` PDF pp. 111–112).
+- **Ordinance No. 32194-26** (Plan Board case PLN2026-00037; Plan Board recommended approval 7-0
+  on 2026-04-14): first reading and public hearing 2026-06-17, **passed 4-0 on second reading on
+  2026-06-24**, the Mayor absent and excused (`commission-minutes_2026-06-24.pdf` p. 4, book
+  p. 2593; `planboard-minutes_2026-04-14.pdf`). The text (packet of 2026-06-24, PDF pp. 282–286)
+  defines "Data Center" as "a physical room, building, or facility that primarily houses
+  infrastructure …", and enacts §150.417 Prohibited Uses: the listed uses "are prohibited in all
+  Districts", item (4) "Data centers". The packet copy is stamped DRAFT.
+- `[open]` The effective date (the ordinance carries no effective-date section) and the signed
+  or codified text.
+- Press frames the ban as part of the AdaptDayton rewrite and reports a 100,000 sq ft threshold
+  `[reported]`. The record shows a standalone text amendment bundled with gas-station and
+  car-wash rules, and the ordinance text states no size threshold.
+
+### 3.2 Washington Township (Montgomery Co.) — 360-day moratorium `[verified, not captured]`
+
+Limited Home Rule **Resolution HR2026-002**, a 360-day moratorium on zoning permits and approvals
+for new data-center uses, adopted as an emergency **3-0 on 2026-04-20** (motion M2026-076),
+trustees' regular-session minutes p. 4. Read on the township's Laserfiche portal on 2026-12-21;
+the bytes were not captured (Cloudflare challenge) and the resolution is not posted on the
+township's resolutions page. A Zoning Commission workshop (2026-10-20) took up making data centers
+conditional rather than by-right; `[open]` whether anything was adopted.
+
+### 3.3 City of Fairborn (Greene Co., the base's front door) — 12-month moratorium `[verified]`
+
+**Resolution 38-26** sets twelve-month moratoriums on approving data centers, self-storage, and gas
+stations / convenience stores / car washes, extendable by up to six months. Adopted **6-0 on
+2026-08-17** (`fairborn/council-minutes_2026-08-17.pdf` pp. 1–3; text and the city planner's memo
+in `res38-26_packet_council-2026-08-17.pdf`). It takes effect "at the earliest time permitted by
+law"; the exact date is `[open]`.
+⚠️ #1400's "Fairborn restrictions passed by ~2026-04" is **not supported**: no data-center item
+appears on any Fairborn council, work-session or planning-board agenda from January through July
+2026. The undated press report of a six-month crypto-mining ban matches no 2026 instrument.
+
+### 3.4 PUCO 25-0958-EL-AIR — the AES Ohio rate plan `[verified in part]`
+
+The docket consolidates 25-0958-EL-AIR, -0959-EL-AAM, -0960-EL-ATA and -0961-EL-RDR. On
+**2026-12-16** the Commission filed a 39-page Opinion & Order that "adopts the stipulation
+resolving all issues" in AES Ohio's three-year rate plan (`puco/DocumentRecord_OpinionOrder_2026-12-16.html`,
+`CaseRecord_25-0958-EL-AIR.html`).
+
+- `[open]` **The data-center tariff's terms.** The Order PDF, the Staff Report and the
+  Stipulation all sit behind a reCAPTCHA on DIS and were not captured (Order CMID
+  A1001001A26L16B45804H00666). A reading of the Order's first pages on screen puts the Staff
+  Report's filing at 2026-05-19 (not the reported 05-21) and the Stipulation at 2026-07-21, with
+  the City of Dayton among its signatories. Those are `[reported]` here until the PDF is captured.
+- `[reported]` AES Ohio's 2026-07-21 release says the settlement includes "a new Data Center
+  Tariff as recommended by the PUCO"
+  (<https://www.aes-ohio.com/press-release/aes-ohio-files-unopposed-settlement-its-three-year-rate-plan>).
+
+### 3.5 City of Union (northern Montgomery Co.) — "Project Flyer", a sited proposal `[verified]`
+
+The §2 negative no longer holds for Montgomery County. At the Union council meeting of
+**2026-11-23** (`union/council-minutes_2026-11-23.pdf`, read by OCR):
+
+- Panattoni presented **Project Flyer**, a proposed cloud-computing campus on approximately 201
+  acres along North Montgomery County Line Road and Peters Pike: four data-center buildings, an
+  administration building and a substation yard, with "300 megawatts of capacity from AES Ohio"
+  estimated and initial operations anticipated in 2028. These are the developer's own figures.
+- The city manager said the property is zoned L-1 Light Industrial, that a data center is a
+  permitted use there ("you do not" have a role, Council was told), that a height variance is
+  expected and would go to the BZA, and that he had signed a nondisclosure agreement at the
+  prospective client's request. He described annexation steps with a county hearing on
+  2026-12-15, without stating that this site needs one.
+- Proposed payments to the City of $12 million a year for 15 years ($180 million) and about
+  $28.3 million of infrastructure, including $11.8 million for "a potential nonpotable water
+  system" with a force main from the wastewater plant; use of treated wastewater "remained under
+  evaluation". A 327-signature petition for a special election was delivered the same day.
+- The special meeting of **2026-12-17** listed **Ordinance 1813** (a 180-day data-center
+  moratorium) and **Ordinance 1814** (submitting a citizen-initiated charter section 9.05,
+  "Prohibition of Construction of a Data Center", to a special election)
+  (`union/special-council-agenda_2026-12-17.pdf`). `[open]` The outcome of both.
+- `[open]` The tenant; which county the parcels lie in (the road is the Montgomery–Miami line);
+  any annexation; and any Ohio EPA air PTI or construction-stormwater coverage, which was not
+  searched, so no negative is asserted.
+- `[inference]` Not this site's facility. Union lies on the far (northwest) side of Dayton from
+  the base, off the Mad River reach this site screens. Whether it belongs to a watershed point of
+  its own is a registry question for the user, not something this register settles.
 
 ## Hydrology hook (for any sited find)
 

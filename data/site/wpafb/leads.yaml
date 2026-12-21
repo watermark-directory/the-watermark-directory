@@ -1,0 +1,160 @@
+# Dayton · WPAFB — the open-leads board (#1398).
+#
+# Hand-curated, one entry per real open question on the WPAFB record. Every lead names the committed
+# artifact where the gap is recorded (`source`), and each is an open question, not a finding:
+# nothing here is asserted beyond what that artifact already tags. Loaded by watermark.site.leads
+# (LeadItem, extra="forbid"); the peer of Lima's data/site/leads.yaml.
+#
+# The spine: a federal enclave on a US-EPA sole-source aquifer, whose CERCLA record (1991 FFA) is in
+# the corpus, whose PFAS indicators EPA now reads "not under control", whose PFAS cleanup date
+# slipped ten years in the DoD's 2026-06-30 chart, and whose downgradient city is suing the United
+# States. No data-center facility is sited here; the DoD-cloud thread is entity-level only.
+leads:
+- id: WPAFB-FYR6
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'The sixth five-year review closed on 2025-10-08 by EPA''s milestone list. What did it find?'
+  detail: >
+    EPA's SEMS-derived milestone list dates the most recent five-year review 10/08/2025 [verified],
+    the first written after the PFAS indicators went to "not under control". The report and EPA's
+    concurrence were not read: semspub.epa.gov reset every connection and the AFCEC Administrative
+    Record was down on 2026-12-21. Its protectiveness determinations, and whether it addresses
+    PFAS at all, are [open]. Close with the signed report (semspub collection SC/70314 or the AFCEC
+    AR) and EPA's concurrence letter.
+  source: 'data/extracted/wpafb/regulatory-watch.md §1'
+  issue: 1399
+- id: WPAFB-EI-LETTER
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'EPA reads both indicators "not under control". The letter that changed them is not in the corpus'
+  detail: >
+    The site profile shows Human Exposure and Groundwater Migration both "No" [verified] but prints
+    no date or reason. The 2024-12-16 date and the PFAS-standard rationale are press-reported
+    (Dayton Daily News). Close with EPA's letter from the Administrative Record.
+  source: 'data/extracted/wpafb/regulatory-watch.md §2'
+  issue: 1399
+- id: WPAFB-PFAS-SLIP
+  kind: signal
+  status: unanswered
+  tag: open
+  title: 'The DoD moved WPAFB''s PFAS RI/FS end date ten years, 2032 to 2042, in its 2026-06-30 chart'
+  detail: >
+    The date held between the March and September 2025 charts and moved to 2042-06 in the June 2026
+    chart, with footnote 6 citing further testing "to characterize the full extent of PFAS impacts
+    in all media" [verified]. What fieldwork drove it, and what it means for the interim
+    interception systems, is not on the record. Close with the Air Force's explanation (RAB minutes,
+    the AR, or a congressional response) and the next quarterly chart.
+  source: 'data/extracted/wpafb/regulatory-watch.md §4'
+  issue: 1399
+- id: WPAFB-DAYTON-MDL
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'Dayton v. United States went to Judge Gergel''s MDL in June 2026. Has anything been ruled since?'
+  detail: >
+    Filed 2026-02-19 (S.D. Ohio 1:26-cv-00178), reassigned to 3:26-cv-00056, transferred 2026-06-04
+    and opened as D.S.C. 2:26-cv-02217-RMG "MDL MEMBER CASE" [verified]. That the MDL is AFFF MDL
+    2873 is an [inference] from the judge. RECAP shows nothing after 2026-06-05. Close with the
+    D.S.C. docket sheet (PACER) and any bellwether or case-management order naming it.
+  source: 'data/extracted/wpafb/regulatory-watch.md §3'
+  issue: 1399
+- id: WPAFB-NPDES-DATES
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'Both base NPDES permits are Effective to 2030. When were they reissued, and on what terms?'
+  detail: >
+    ECHO shows OH0010243 (exp. 2030-11-30) and OH0105422 (exp. 2030-09-30) Effective, and the two
+    SNC quarters of late 2024 – early 2025 since cleared [verified]. The issue/effective dates and
+    Ohio EPA's final actions were not read (ECHO throttled). Close with the Ohio EPA eDocument
+    permit records and fact sheets.
+  source: 'data/extracted/wpafb/regulatory-watch.md §6'
+  issue: 1399
+- id: WPAFB-WWTP-FACTSHEETS
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'Dayton WRF (72 MGD) and Tri-Cities North (11.2 MGD) have no receiving water on record'
+  detail: >
+    ECHO returned no receiving water for OH0024881 or OH0049646, so the two largest metro
+    dischargers stay outside the site's plant_receiving map, and passby minimums are [open]. Close
+    with the Ohio EPA permit fact sheets.
+  source: 'src/watermark/sites/_profiles.py (_WPAFB.plant_receiving comment) · data/documents/wpafb/SOURCES.yaml (deferred list)'
+  issue: 464
+- id: WPAFB-POWER-WATER
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'The base''s electrical load and raw-water withdrawal are disclosed nowhere'
+  detail: >
+    The enclave profile carries both as null: no instrument in the corpus states them, and none may
+    be inferred from acreage or population served. The grid layer carries the AES Ohio / PJM DAY
+    backdrop with load_share null. Close with a DLA Energy / AES Ohio contract figure, an Ohio
+    water-withdrawal registration for the base's well fields, or a DoD energy report naming WPAFB.
+  source: 'data/reference/wpafb/enclave.yaml (power.note) · data/reference/wpafb/README.md'
+  issue: 1272
+- id: WPAFB-ACREAGE
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'The DoD boundary maps 5,230 acres; the 1991 agreement says ~8,200'
+  detail: >
+    The MIRTA polygon is 36% short of the FFA's acreage across four mapped parts, carried as a
+    coverage caveat rather than reconciled. Which land the register omits (leased, easement, or
+    disposed parcels) is not on the record. Close with the installation's real-property inventory
+    or a current base boundary from the Air Force.
+  source: 'data/reference/wpafb/enclave.yaml (land.acreage_note)'
+  issue: 1396
+- id: WPAFB-DOD-CLOUD
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'Is any DoD-cloud capacity sited at or near the base, or is the IL5/IL6 thread entity-level only?'
+  detail: >
+    The corpus carries the Google Distributed Cloud / GDIT / Rapid Sustainment Office thread as
+    published record, explicitly not tied to a sited facility. No deed, permit or interconnection
+    request ties any DoD-cloud capacity to a site (Union's Project Flyer names no tenant; see
+    WPAFB-UNION-FLYER). Close with a
+    primary instrument (an OEPA air PTI, an AES Ohio large-load request, a rezoning) or a dated
+    negative from the next sweep.
+  source: 'data/extracted/wpafb/data-centers.md §1–§2'
+  issue: 467
+- id: WPAFB-UNION-FLYER
+  kind: signal
+  status: unanswered
+  tag: open
+  title: 'Project Flyer: a ~300 MW Panattoni campus proposed in Union, northern Montgomery County. Who is the tenant, and what did Union decide on 12-17?'
+  detail: >
+    Presented to Union council 2026-11-23 on ~201 acres zoned L-1, a permitted use by the city
+    manager's account, under an NDA he signed at the prospective client's request [verified]. The
+    300 MW and the 2028 start are the developer's figures. On 2026-12-17 a special meeting listed a
+    180-day moratorium (Ord. 1813) and a charter ban for the ballot (Ord. 1814); outcomes [open].
+    The tenant, the county the parcels lie in, annexation, and any Ohio EPA air PTI are [open].
+    Corridor record only: not bridged into WPAFB's facility. Close with the 12-17 minutes and an
+    Ohio EPA eDocument search on the site.
+  source: 'data/extracted/wpafb/data-centers.md §3.5'
+  issue: 1400
+- id: WPAFB-AES-DCT
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'PUCO adopted the AES Ohio rate-plan stipulation on 2026-12-16. What are the data-center tariff''s terms?'
+  detail: >
+    The Opinion & Order (39 pp.) adopting the stipulation is docketed [verified], but it, the Staff
+    Report and the Stipulation sit behind a reCAPTCHA on DIS and were not captured. Thresholds,
+    minimum-demand and contract-term provisions are [open]. Close with a hand download of the
+    Order (CMID A1001001A26L16B45804H00666) and the tariff sheets filed 2026-09-03.
+  source: 'data/extracted/wpafb/data-centers.md §3.4'
+  issue: 1400
+- id: WPAFB-DAYTON-ORD-EFFECTIVE
+  kind: question
+  status: low
+  tag: open
+  title: 'Dayton''s data-center prohibition (Ord. 32194-26) passed 2026-06-24. When did it take effect, and what does the signed text say?'
+  detail: >
+    The captured ordinance is the packet copy stamped DRAFT, and it has no effective-date section.
+    Close with the signed ordinance or the codified §150.417 from the Clerk of Commission.
+  source: 'data/extracted/wpafb/data-centers.md §3.1'
+  issue: 1400
