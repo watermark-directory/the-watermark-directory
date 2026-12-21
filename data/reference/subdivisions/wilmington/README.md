@@ -33,8 +33,14 @@ consolidated directory of officials, so the set is:
   the roster prints no cadence and no meeting place for them.
 - `publishing.platform: unknown` without a `discovered:` block = *not yet looked*, never
   *publishes nothing*; a null `records_url` is never evidence of withholding.
-- The county's EvoGov meeting archives render their document lists client-side; a plain fetch
-  sees no documents.
+- Neither county-run minutes route yields a document as of 2026-12-21. The commissioners'
+  archive page is empty both as served and when rendered in a full browser. The Port Authority's
+  minutes link answers 301 to its own homepage (see `clinton-county-port-authority` in the
+  registry). Both are dated route findings, not evidence of withholding: the pull is a records
+  request.
+- The RPC's `/minutes` and `/agendas-1` pages mix three bodies (Full Commission, Executive
+  Committee, Land Bank), and the generic fetcher assigns no body per document. So the RPC row
+  carries **no** `records_url` until a body-aware route exists; the pages are named in its note.
 - A seeded registry does **not** flip the `record` readiness domain live (#1220). It rises only
   when meetings are actually ingested and summarized.
 

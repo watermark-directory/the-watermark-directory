@@ -200,7 +200,7 @@ subdivisions:
       on any project, as the page itself says.
     publishing:
       website: https://clintoncountyrpc.org/
-      records_url: https://clintoncountyrpc.org/minutes
+      records_url: null
       platform: unknown
       discovered:
         asof: '2026-12-21'
@@ -209,7 +209,11 @@ subdivisions:
           GoDaddy Website Builder (files on img1.wsimg.com; not in the Platform enum). /minutes links 92
           PDFs and /agendas-1 links 89, for the Full Commission, the Executive Committee and the Land
           Bank alike (e.g. "Minutes for March 17th, 2026.pdf", "AGENDA 8.13.2026 Exec Committee.pdf"), so
-          an ingest must split them by body. Plain document links, so the generic fetcher can read them.
+          an ingest must split them by body. ⚠️ records_url is deliberately NULL: the generic fetcher sets
+          no body per document and applies no body filter, so pointing it at
+          https://clintoncountyrpc.org/minutes would file Executive Committee and Land Bank minutes
+          under the Full Commission. Set it only once a body-aware route (a per-body filter on the
+          link text, or separate per-body pages) exists.
 
   - slug: clinton-county-rural-zoning-commission
     name: Clinton County Rural Zoning Commission
