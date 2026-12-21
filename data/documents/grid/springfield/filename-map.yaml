@@ -1,0 +1,54 @@
+# Capture / alias manifest — Springfield (Clark County) transmission instrument, issue #1416
+# (serving utility + grid posture), under the Springfield readiness epic #1270.
+#
+# One document: the ATSI construction notice for the 138 kV tap to the customer-owned Benjamin
+# Substation that serves the 5C Data Centers "CMH01" campus at 601 Benjamin Dr. Raw bytes are
+# never edited and the file keeps the name the server served it under (the last URL segment;
+# the server sends no Content-Disposition).
+#
+# The `content_verified` date is read from the file's OWN text layer (its cover-page date line),
+# never from the URL, the fetch time or outside knowledge.
+#
+# evidence: native_text = PDF text layer (pypdf) confirms the identity + date quoted below.
+meta:
+  subject: >-
+    The East Springfield-North Titus 138 kV Transmission Line Tap to Benjamin Substation Project —
+    American Transmission Systems, Incorporated (ATSI, a FirstEnergy company) construction notice,
+    OPSB Case No. 24-0809-EL-BNR, filed for two new 138 kV retail delivery points to 5C Data Center
+    USA, Inc. (issue #1416)
+  collection: grid/springfield/
+  captured_by: issue #1416 (readiness(springfield) — serving utility + grid posture), epic #1270
+  generated_at: '2026-12-20'
+  policy: non-destructive — as-served bytes, as-served filename.
+
+  copy_warning: >-
+    THIS IS THE APPLICANT'S OWN COPY, NOT THE DOCKETED ONE. It was fetched from FirstEnergy's
+    transmission-projects page, not from the PUCO Docketing Information System: DIS refused the
+    automated fetch (an F5 bot challenge) and was not worked around. The copy carries no DIS
+    filing stamp, so the date this notice was DOCKETED, and whether OPSB Staff suspended or
+    accepted it, are not established by this file. The cover page's own date is the filing date
+    the applicant printed, nothing more.
+
+documents:
+  - filename: e-springfield-n-titus-cn.pdf
+    canonical: opsb-24-0809-el-bnr-atsi-construction-notice-2024-09-30.pdf
+    title: >-
+      Construction Notice — East Springfield-North Titus 138 kV Transmission Line Tap to Benjamin
+      Substation Project, OPSB Case No. 24-0809-EL-BNR, with Exhibits 1-6 (maps, general layout,
+      PJM SRRTEP Committee - Western supplemental-project slides for need ATSI-2024-044, structure
+      drawings)
+    issuer: American Transmission Systems, Incorporated (FirstEnergy)
+    source_url: https://www.firstenergycorp.com/content/dam/corporate/transmission/Ohio/e-springfield-n-titus-cn.pdf
+    index_url: https://www.firstenergycorp.com/about/transmission_projects/ohio.html
+    sha256: 7748ac5de313916e3067d868cb94e7e379ce11372a420695e620eb7ef78efea4
+    bytes: 14339032
+    content_type: application/pdf
+    pages: 70
+    fetched_at: '2026-12-20'
+    content_verified: '2024-09-30'   # cover page (PDF p. 0): "September 30, 2024"
+    evidence: native_text
+    status: downloaded
+    note: >-
+      Born digital (Acrobat Distiller from PScript5; PDF metadata title "E Springfield-N Titus
+      138kV Tap to Benjamin SS CN Cover", created 2024-09-27). The text layer is the record for
+      the narrative pages 0-6 and the PJM slides 13-17; the map exhibits are images.

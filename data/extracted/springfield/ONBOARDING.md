@@ -23,8 +23,12 @@ Springfield is the network's **second Miami-basin site** (epic #451 / onboarding
   water) + a separate **Crusoe** build (75 MW), both with state/city subsidy instruments; the giant
   "New Carlisle" hyperscale story is **Indiana**, not Clark County (guardrail). The Roshel / International
   Motors "Springfield APA" prose note is **scoped out** (#453) — an armored-vehicle plant Asset Purchase
-  Agreement, no data-center link; it stays a quarantined out-of-graph note. **Still `[open]`:** the primary
-  instruments (air PTI, SOS, deed, EZ/TCA) are listed in `data-centers.md` but not yet ingested.
+  Agreement, no data-center link; it stays a quarantined out-of-graph note. **Ingested 2026-12-20 (#1413, #1414, #1416,
+  #1417):** the final air FEPTIO P0137676 (facility → live), ATSI's OPSB 24-0809-EL-BNR tap to the
+  Benjamin Substation, City Ord. 24-341 (Enterprise Zone) and Ord. 26-189 (moratorium), and the
+  county's ZA-2026-01 and five airport/JEDD rezonings (record → live, 8 records). **Still
+  `[open]`:** the SOS filing chain (#1954), the deed / auditor transfers, the TCA agreement, the
+  water-service agreement.
 - [~] **Per-jurisdiction GIS** — Clark County **parcels wired** (`CLARK_PARCEL_SCHEMA`, county AGOL `parcel_joined`, #1411):
   the 7-parcel, ~154-ac `CMH01 HOLDINGS LP` holding at 601 Benjamin Dr is committed as
   `reference/springfield/parcel-assemblage.geojson` → **places live**. City / county **zoning** layers
@@ -99,9 +103,10 @@ NPDES + Mad-River-at-Springfield 7Q10 (with #445/#446); and ~~pin the Clark Coun
 
 ## Review gate (blocking)
 
-- [ ] Every written reference value is reviewed against a cited source (no fabricated values).
+- [ ] Every written reference value is reviewed against a cited source (no fabricated values). (2026-12-20: every value written by #1413/#1414/#1416/#1417 is page-cited in its extraction; the older reference/ tree has not been re-reviewed end to end — left unchecked.)
 - [x] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. (HSG B confirmed by SSURGO over the CMH01 holding, drained basis — #1411.)
 - [x] basin-screen coverage is sane for this site's receiving waters. (**Great Miami inventory + Mad River 7Q10 committed; 14/81 screened (#446/#455). The Springfield WWTP itself is unscreened — ECHO carries no receiving water for it — exactly like Lima WWTP.**)
-- [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md).
+- [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md). (Parcels wired — `CLARK_PARCEL_SCHEMA`, #1411; flood = national NFHL; zoning layers found but `gis_zoning=None`, no schema yet.)
+- [ ] The civic registry is enumerated (`data/reference/subdivisions/springfield/subdivisions.yaml`) — not yet scaffolded; it needs a committed county roster. Bodies on record so far: Clark County BOCC, Rural Zoning Commission, Planning Commission; City of Springfield City Commission.
 - [x] Self-research first pass reviewed (Phase 5, 2026-06-21; data-center = barest leg, receiving-water screen empty; proposals triaged — 4 filed as sub-issues of #452, 3 resolved/moot recorded above).
 - [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'springfield' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
