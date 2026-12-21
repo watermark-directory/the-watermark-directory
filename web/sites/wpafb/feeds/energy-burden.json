@@ -22,7 +22,7 @@
     "high": null
   },
   "residential_electricity_price": {
-    "value": 16.96,
+    "value": 16.9,
     "unit": "cents/kWh",
     "source": "connector",
     "citation": "EIA ELEC.PRICE.OH-RES.A (2025)",
@@ -32,20 +32,20 @@
     "high": null
   },
   "electricity_annual_cost": {
-    "value": 1780.8,
+    "value": 1774.5,
     "unit": "USD/yr",
     "source": "derived",
-    "citation": "10500 kWh/yr x 16.96 cents/kWh",
+    "citation": "10500 kWh/yr x 16.9 cents/kWh",
     "confidence": "medium",
     "asof": null,
     "low": null,
     "high": null
   },
   "electricity_burden_pct": {
-    "value": 2.77,
+    "value": 2.76,
     "unit": "percent",
     "source": "derived",
-    "citation": "$1,781/yr electricity / $64,403 median household income",
+    "citation": "$1,774/yr electricity / $64,403 median household income",
     "confidence": "medium",
     "asof": null,
     "low": null,
@@ -62,7 +62,7 @@
     "high": null
   },
   "residential_gas_price": {
-    "value": 13.85,
+    "value": 13.93,
     "unit": "$/Mcf",
     "source": "connector",
     "citation": "EIA NG.N3010OH3.A (2025)",
@@ -72,10 +72,10 @@
     "high": null
   },
   "gas_annual_cost": {
-    "value": 969.5,
+    "value": 975.1,
     "unit": "USD/yr",
     "source": "derived",
-    "citation": "70 Mcf/yr x 13.85 $/Mcf",
+    "citation": "70 Mcf/yr x 13.93 $/Mcf",
     "confidence": "medium",
     "asof": null,
     "low": null,
@@ -85,17 +85,17 @@
     "value": 1.51,
     "unit": "percent",
     "source": "derived",
-    "citation": "$970/yr gas / $64,403 median household income",
+    "citation": "$975/yr gas / $64,403 median household income",
     "confidence": "medium",
     "asof": null,
     "low": null,
     "high": null
   },
   "combined_annual_cost": {
-    "value": 2750.3,
+    "value": 2749.6,
     "unit": "USD/yr",
     "source": "derived",
-    "citation": "$1,781/yr electricity + $970/yr gas",
+    "citation": "$1,774/yr electricity + $975/yr gas",
     "confidence": "medium",
     "asof": null,
     "low": null,

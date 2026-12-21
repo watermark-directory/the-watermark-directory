@@ -30,7 +30,7 @@
     "links_out": 1,
     "links_in": 0,
     "lines": 13,
-    "updated": "2026-07-14"
+    "updated": "2026-12-21"
   },
   {
     "id": "concept/7q10",
@@ -1042,7 +1042,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 20,
-    "updated": "2026-07-14"
+    "updated": "2026-12-21"
   },
   {
     "id": "record/wpafb-data-centers",
@@ -1086,7 +1086,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-07-02"
+    "updated": "2026-12-21"
   },
   {
     "id": "record/wpafb-regulatory-watch",

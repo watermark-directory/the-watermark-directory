@@ -2312,8 +2312,12 @@ _WPAFB = SiteProfile(
         "(May 4, 1988), FRL-3369-5, SDWA 1424(e); the Dayton municipal + WPAFB production well fields "
         "draw on it - data/extracted/wpafb/ssa-53fr15876.epa.yaml] - so the valley fill is "
         "well-drained HSG A/B, the INVERSE of the Maumee lake-plain Black Swamp clays (HSG D); the "
-        "HSG A/B letter itself stays [inference] pending an SSURGO area-weighted confirmation "
-        "(onboard SSURGO needs a footprint)"
+        "HSG A/B letter itself stays [inference]. SSURGO does NOT confirm it: grid-sampled over the "
+        "only committed geometry, the DoD MIRTA enclave boundary (reference/wpafb/federal-land."
+        "geojson), on 2026-12-21 the dominant group flips with grid density (grid 8: B, 6 rated "
+        "points; grid 12: C, 16; grid 16: C 9 / B/D 8 / B 6 / C/D 4 of 27 rated, of 70 sampled) "
+        "- most points fall on unrated urban/made land. No stable dominant group, so no letter is "
+        "substituted; there is no development footprint here for a stormwater scenario to need one"
     ),
     pre_cover="TODO",  # [open] development land-cover scenario — pending an identified site
     post_cover="TODO",
