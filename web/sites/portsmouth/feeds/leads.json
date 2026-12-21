@@ -1,0 +1,112 @@
+[
+  {
+    "id": "END-USER",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "Is Google the end user of the Tilted Gate campus?",
+    "detail": "The applicant on every permit and the grantee on every deed is Tilted Gate LLC. The one Google link on the record is an applicant contact with a google.com address on the Ohio EPA 401 application. No instrument the corpus holds names Google as owner, tenant or party, and the Scioto County Recorder's index returns nothing for GOOGLE. The CRA agreement, a lease or memorandum of lease, or an AEP service agreement would name the end user if any instrument does.\n",
+    "source": "data/extracted/portsmouth/land-assembly.yaml (entity links); data/extracted/portsmouth/data-centers.md §1 (Google link)",
+    "issue": null,
+    "note": null
+  },
+  {
+    "id": "YAKHNITSKIY",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "Who is Mikhail Yakhnitskiy, the addressee of the final air permit?",
+    "detail": "Ohio EPA addressed final PTI P0140356's cover letter to \"Mikhail Yakhnitskiy, Tilted Gate LLC\" at an intersection in New Albany (Morse Rd and Beech Rd SW). He signs no instrument the corpus holds, appears on neither the SOS registration nor the Recorder's index, and the New Albany address is not a premises. Whose site sits at that intersection is also open.\n",
+    "source": "data/extracted/oepa/portsmouth/P0140356.pti.yaml (cover letter); data/extracted/portsmouth/land-assembly.yaml (dated negative)",
+    "issue": null,
+    "note": null
+  },
+  {
+    "id": "DEEDS",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "What do the two railroad-entity deeds actually convey, and for what?",
+    "detail": "The Recorder's index lists deed 956/51 (Virginia Holding Corporation, 25 pp) and 956/75 (Norfolk Railway Company, 23 pp), both dated 2025-12-30, at $1.00 recited consideration. The auditor's roll carries $99,430,875 and $8,899,000 on the matching conveyances. Only the deed images and the conveyance-fee statements can say what was sold, what was reserved, and what was paid. The images are a paid download from the Recorder and have not been bought.\n",
+    "source": "data/extracted/portsmouth/land-assembly.yaml (conveyances, limitations)",
+    "issue": null,
+    "note": null
+  },
+  {
+    "id": "COOLING",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "Will the campus be air-cooled, and why does the air permit carry 32 cooling towers?",
+    "detail": "Ohio EPA's Response to Comments says DC1/DC2 are \"expected to be air-cooled\" and DC3/DC4 \"may be water-cooled if constructed\". The same permit authorizes 32 cooling towers, each capped at 5,160 gpm recirculation and 2,712,096,000 gal/yr. A developer expectation does not settle a permitted capacity; the profile keeps cooling UNKNOWN until a water instrument does.\n",
+    "source": "data/extracted/oepa/portsmouth/P0140356.pti.yaml (Responses 15, 17, 19); data/extracted/portsmouth/data-centers.md §1 (backup generation)",
+    "issue": null,
+    "note": null
+  },
+  {
+    "id": "WATER-SOURCE",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "Who supplies the campus's water, and how much has been asked for?",
+    "detail": "No supplier, withdrawal or consumption figure is on the record. Press reports a county sanitary-engineer capacity study tied to the Wheelersburg system, paid in part by Google, and an isolated-wetland permit near the Scioto Water Inc. Sugar Camp source-protection area; both are reference-grade. A will-serve letter, a water-service agreement or a WWFRP registration would answer.\n",
+    "source": "data/extracted/portsmouth/data-centers.md §1 (water / hydrology hook)",
+    "issue": null,
+    "note": null
+  },
+  {
+    "id": "INTERCONNECTION",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "How many megawatts has AEP Ohio been asked to serve?",
+    "detail": "The developer says AEP is building a substation beside the campus. No PUCO, OPSB or PJM filing for this site has been found, and tracker estimates of 100-450 MW carry no source. The air permit sizes backup generation (527 MW across all 197 engines, 258.5 MW for DC1/DC2), which bounds the IT load only by inference.\n",
+    "source": "data/extracted/portsmouth/data-centers.md §1 (power); src/watermark/sites/_profiles.py (_PORTSMOUTH facility)",
+    "issue": null,
+    "note": null
+  },
+  {
+    "id": "NOV-0GC04936",
+    "kind": "signal",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "What did Ohio EPA's 2026-08-26 Notice of Violation on the mass-excavation permit find?",
+    "detail": "The eDocument portal indexes a Notice of Violation dated 2026-08-26 under construction stormwater coverage 0GC04936 (\"PROJECT DAZZLER MASS EXCAVATION PART 1\") and a response dated 2026-11-09. Only the index rows have been seen; neither document has been read.\n",
+    "source": "data/extracted/portsmouth/data-centers.md §1 (stormwater)",
+    "issue": null,
+    "note": null
+  },
+  {
+    "id": "HALLS-ON-PARCELS",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "Which parcels carry DC1/DC2, and which the \"speculative\" DC3/DC4?",
+    "detail": "The committed holding is two principal blocks (~485 ac east, ~225 ac west) separated by a 7.7 m strip outside it. The air permit puts DC1/DC2 east of Gallia Pike and DC3/DC4 west of it. Neither the strip's identity nor any parcel-to-hall assignment is on the record; the Notice of Commencement's attached plat (2026R-4783) and the site plans in the stormwater coverages are the instruments that would show it.\n",
+    "source": "data/reference/portsmouth/parcel-assemblage.geojson (bosc:provenance caveats); data/extracted/portsmouth/land-assembly.yaml (other_instruments)",
+    "issue": null,
+    "note": null
+  },
+  {
+    "id": "ROLL-MISMATCH",
+    "kind": "signal",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "Seven parcels deeded to Tilted Gate are not in its name on the auditor's roll",
+    "detail": "The Recorder's index shows deeds to Tilted Gate for 06-1410, 06-0274.002, 06-0178, 06-0179, 06-0661, 06-0001.001 and 06-2998. The 2026-12-21 roll does not carry them in its name. Why is open: a roll lag, a later conveyance out, or a renumbering, so the committed parcel geometry is not shown to be either a floor or the whole holding. A later re-pull of the roll, or the deeds' own legal descriptions, would tell them apart.\n",
+    "source": "data/extracted/portsmouth/land-assembly.yaml (totals.index_parcels_not_on_roll)",
+    "issue": null,
+    "note": null
+  },
+  {
+    "id": "CRA-TERMS",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "What abatement did the commissioners actually grant, and to whom?",
+    "detail": "Secondary sources conflict: 75% for 15 years with a PILOT, against a commissioner-quoted \"closer to a 50% effective rate\". The CRA agreement and the 2026-01-22 resolution would settle the terms and name the signatory. An Open Meetings Act suit (McDavid v. Board of Commissioners) alleges the CRA was created in improper executive sessions; its docket is unsearched.\n",
+    "source": "data/extracted/portsmouth/data-centers.md §1 (financial / tax instruments)",
+    "issue": null,
+    "note": null
+  }
+]

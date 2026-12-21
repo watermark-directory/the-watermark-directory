@@ -4827,8 +4827,8 @@ _BOWLING_GREEN = SiteProfile(
 
 
 # Portsmouth / Scioto County — the network's Ohio-mainstem node in Scioto County, registered
-# to HOME "Project Dazzler" (the hyperscale campus in Green Township, Scioto County — Google's LLC
-# on ~792-914 ac west of U.S. Route 52 near Franklin Furnace/Jr. Furnace, ~38.6067,-82.8392). The
+# to HOME "Project Dazzler" (the hyperscale campus in Green Township, Scioto County — Tilted Gate LLC's,
+# Google an [inference] from a filing contact, on ~792-914 ac west of U.S. Route 52 near Franklin Furnace/Jr. Furnace, ~38.6067,-82.8392). The
 # ten Dazzler §401/PTI wetland-mitigation filings landed FLAT in `data/extracted/permits/*.epa.yaml`
 # (their source PDFs are correctly under `data/documents/permits/dazzler-permits/`), so with no site
 # owning them they fell through Lima's whole-tree-minus-peers scope and rendered inside Lima's

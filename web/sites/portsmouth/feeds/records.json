@@ -363,7 +363,7 @@
         "recorder_index_deeds_to_grantee": 9,
         "distinct_parcel_ids_in_index_legals": 9,
         "parcels_on_roll_in_grantee_name": 26,
-        "index_parcels_not_yet_on_roll": [
+        "index_parcels_not_on_roll": [
           "06-1410",
           "06-0274.002",
           "06-0178",

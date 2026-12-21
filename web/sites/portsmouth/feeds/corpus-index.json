@@ -105,7 +105,7 @@
     "label": "Portsmouth · Green Twp",
     "scope": "site",
     "links_out": 3,
-    "links_in": 29,
+    "links_in": 39,
     "lines": 14,
     "updated": null
   },
@@ -998,6 +998,116 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 11,
+    "updated": null
+  },
+  {
+    "id": "question/lead-cooling",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Will the campus be air-cooled, and why does the air permit carry 32 cooling towers?",
+    "scope": "site",
+    "links_out": 3,
+    "links_in": 0,
+    "lines": 23,
+    "updated": null
+  },
+  {
+    "id": "question/lead-cra-terms",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "What abatement did the commissioners actually grant, and to whom?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
+  },
+  {
+    "id": "question/lead-deeds",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "What do the two railroad-entity deeds actually convey, and for what?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 20,
+    "updated": null
+  },
+  {
+    "id": "question/lead-end-user",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Is Google the end user of the Tilted Gate campus?",
+    "scope": "site",
+    "links_out": 3,
+    "links_in": 0,
+    "lines": 23,
+    "updated": null
+  },
+  {
+    "id": "question/lead-halls-on-parcels",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Which parcels carry DC1/DC2, and which the \"speculative\" DC3/DC4?",
+    "scope": "site",
+    "links_out": 3,
+    "links_in": 0,
+    "lines": 23,
+    "updated": null
+  },
+  {
+    "id": "question/lead-interconnection",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "How many megawatts has AEP Ohio been asked to serve?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
+  },
+  {
+    "id": "question/lead-nov-0gc04936",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "What did Ohio EPA's 2026-08-26 Notice of Violation on the mass-excavation permit find?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
+  },
+  {
+    "id": "question/lead-roll-mismatch",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Seven parcels deeded to Tilted Gate are not in its name on the auditor's roll",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 20,
+    "updated": null
+  },
+  {
+    "id": "question/lead-water-source",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Who supplies the campus's water, and how much has been asked for?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
+  },
+  {
+    "id": "question/lead-yakhnitskiy",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Who is Mikhail Yakhnitskiy, the addressee of the final air permit?",
+    "scope": "site",
+    "links_out": 3,
+    "links_in": 0,
+    "lines": 22,
     "updated": null
   },
   {
