@@ -16557,6 +16557,106 @@
     }
   },
   {
+    "id": "subdivisions-wilmington",
+    "title": "Clinton County OH political subdivisions — meeting-records registry (Wilmington)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Nine as-served HTML captures committed under data/documents/wilmington/reference/ — the Clinton County Board of Elections elected-officials roster, the county's Commissioners, County Boards and Directory pages, the Regional Planning Commission's home page, and the City of Wilmington's Public Meetings, Council, Planning Commission and BZA pages; publishing blocks from a read-only discovery pass (`watermark --site wilmington subdivisions discover`, 2026-12-21) folded in by hand",
+    "external_url": null,
+    "license": "public record / public domain",
+    "access_tier": "public",
+    "site_scope": "site:wilmington",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": "2026-12-21",
+    "tags": [
+      "subdivisions",
+      "civic",
+      "meetings",
+      "wilmington"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/wilmington/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/wilmington/reference/filename-map.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/wilmington/reference/clinton-county-elected-officials.boe-ohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/wilmington/reference/clinton-county-commissioners.co-clinton-oh-us.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/wilmington/reference/clinton-county-boards.co-clinton-oh-us.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/wilmington/reference/clinton-county-directory.co-clinton-oh-us.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/wilmington/reference/clinton-county-rpc-home.clintoncountyrpc-org.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/wilmington/reference/wilmington-public-meetings.wilmingtonohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/wilmington/reference/wilmington-city-council.wilmingtonohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/wilmington/reference/wilmington-planning-commission.wilmingtonohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/wilmington/reference/wilmington-board-of-zoning-appeals.wilmingtonohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "3fadc8e7f88d436fbee2178beec801595d1c66f92c48e08ae871adb4f5a6a693",
+      "size_bytes": 1533077,
+      "lfs_materialized": true,
+      "file_count": 11,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Nine as-served HTML captures committed under data/documents/wilmington/reference/ — the Clinton County Board of Elections elected-officials roster, the county's Commissioners, County Boards and Directory pages, the Regional Planning Commission's home page, and the City of Wilmington's Public Meetings, Council, Planning Commission and BZA pages; publishing blocks from a read-only discovery pass (`watermark --site wilmington subdivisions discover`, 2026-12-21) folded in by hand",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "subdivisions-youngstown",
     "title": "Mahoning County Political-Subdivision Meeting-Records Registry (Youngstown)",
     "scope": "reference",
