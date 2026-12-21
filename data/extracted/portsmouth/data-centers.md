@@ -15,6 +15,11 @@ fabricated; every figure is cited or marked `[open]`.
 instrument.** The applicant on every permit document is Tilted Gate LLC. A Google email address
 appears on one of them. No instrument the corpus holds names Google as owner, tenant or party.
 
+**Open questions live on the leads board** (`data/site/portsmouth/leads.yaml`, #2256): the end
+user, the permit addressee, the deeds' contents, cooling, water source, interconnection, the
+stormwater NOV, which parcels carry which halls, the roll's lag behind the recorder, and the
+abatement terms. Each is a question, not a finding.
+
 ## Disambiguation guardrail — run first, always
 
 - **"Portsmouth" in "PORTS" is not this site.** The DOE Portsmouth Gaseous Diffusion Plant
