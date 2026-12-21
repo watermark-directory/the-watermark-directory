@@ -378,7 +378,7 @@
       "limitations": [
         "NO DEED IMAGE WAS READ. The Recorder sells images per page; buying them is a decision for the user, not this register. Every row is an index entry.",
         "THE INDEX'S CONSIDERATION IS RECITED, NOT PAID. $1.00 on the two railroad-entity deeds is the figure the index carries; the roll's sale amounts come from the auditor's conveyance record. The two are not comparable and neither is the price of the land on its own.",
-        "THE ROLL LAGS THE INDEX. Seven parcel IDs deeded to Tilted Gate are not yet in its name on the CAMA. The committed parcel geometry is therefore a floor.",
+        "THE ROLL AND THE INDEX DISAGREE. On 2026-12-21 the index showed deeds to Tilted Gate for seven parcel IDs that the CAMA did not carry in its name. The cause (a roll lag, a later conveyance out, or a renumbering) is [open], as recorded for 06-1410, so the committed parcel geometry is not shown to be either a floor or the whole holding.",
         "A NAME SEARCH FINDS ONLY THE NAMES SEARCHED. The six names above were searched; an entity under another name (an affiliate, a nominee) would not appear."
       ]
     },
@@ -455,6 +455,14 @@
         14,
         15,
         16,
+        17,
+        23,
+        28,
+        32,
+        33,
+        37,
+        38,
+        39,
         53,
         54,
         56,

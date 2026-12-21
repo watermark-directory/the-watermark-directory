@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "d2bd89e80b851b5f3c4c13cfb7d3eb242a9e53da2e110e8485701830e7d36d46",
+  "catalog_version": "b8727a58cf62737962cc8b31dbcf860f132125b09b72d1845c35bdae463c9074",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -1250,86 +1250,6 @@
       "local_id": "npdes:0PD00013",
       "title": "Lawson Run WWTP",
       "feed": "entities"
-    },
-    {
-      "handle": "lead:portsmouth:COOLING",
-      "kind": "lead",
-      "site": "portsmouth",
-      "local_id": "COOLING",
-      "title": "Will the campus be air-cooled, and why does the air permit carry 32 cooling towers?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:portsmouth:CRA-TERMS",
-      "kind": "lead",
-      "site": "portsmouth",
-      "local_id": "CRA-TERMS",
-      "title": "What abatement did the commissioners actually grant, and to whom?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:portsmouth:DEEDS",
-      "kind": "lead",
-      "site": "portsmouth",
-      "local_id": "DEEDS",
-      "title": "What do the two railroad-entity deeds actually convey, and for what?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:portsmouth:END-USER",
-      "kind": "lead",
-      "site": "portsmouth",
-      "local_id": "END-USER",
-      "title": "Is Google the end user of the Tilted Gate campus?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:portsmouth:HALLS-ON-PARCELS",
-      "kind": "lead",
-      "site": "portsmouth",
-      "local_id": "HALLS-ON-PARCELS",
-      "title": "Which parcels carry DC1/DC2, and which the \"speculative\" DC3/DC4?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:portsmouth:INTERCONNECTION",
-      "kind": "lead",
-      "site": "portsmouth",
-      "local_id": "INTERCONNECTION",
-      "title": "How many megawatts has AEP Ohio been asked to serve?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:portsmouth:NOV-0GC04936",
-      "kind": "lead",
-      "site": "portsmouth",
-      "local_id": "NOV-0GC04936",
-      "title": "What did Ohio EPA's 2026-08-26 Notice of Violation on the mass-excavation permit find?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:portsmouth:ROLL-LAG",
-      "kind": "lead",
-      "site": "portsmouth",
-      "local_id": "ROLL-LAG",
-      "title": "Seven parcels deeded to Tilted Gate are not yet in its name on the auditor's roll",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:portsmouth:WATER-SOURCE",
-      "kind": "lead",
-      "site": "portsmouth",
-      "local_id": "WATER-SOURCE",
-      "title": "Who supplies the campus's water, and how much has been asked for?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:portsmouth:YAKHNITSKIY",
-      "kind": "lead",
-      "site": "portsmouth",
-      "local_id": "YAKHNITSKIY",
-      "title": "Who is Mikhail Yakhnitskiy, the addressee of the final air permit?",
-      "feed": "leads"
     },
     {
       "handle": "record:portsmouth:oepa/portsmouth/0PD00013.npdes.yaml",

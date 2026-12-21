@@ -65,16 +65,17 @@ Per-site onboarding tree for the Portsmouth · Green Twp watershed point (basin:
     deed 956/51 (2026R-0533) and NORFOLK RAILWAY COMPANY on 956/75 (2026R-0534). Both are dated
     2025-12-30 and recorded 2026-01-29, with $1.00 consideration on the index. No deed image was
     read, so their contents are `[open]`.
-  - **The roll lags the recorder.** The index shows deeds to Tilted Gate for seven more parcel
-    IDs that the layer does not yet show in that name (06-1410, 06-0274.002, 06-0178, 06-0179,
-    06-0661, 06-0001.001 and 06-2998). The holding here is a floor.
+  - **The roll and the recorder disagree.** On 2026-12-21 the index showed deeds to Tilted Gate
+    for seven parcel IDs that the layer did not show in that name (06-1410, 06-0274.002, 06-0178,
+    06-0179, 06-0661, 06-0001.001 and 06-2998). Why is `[open]` (a roll lag, a later conveyance
+    out, or a renumbering), so the file is not shown to be either a floor or the whole holding.
   - **The permit's halls are not placed on parcels.** The holding is two principal blocks, an
     eastern ~485 ac and a western ~225 ac, separated by a 7.7 m strip outside it. The PTI's
     Response to Comments puts DC1/DC2 east of Gallia Pike and DC3/DC4 west; which parcels carry
     which is `[open]`.
   - **The boundary is the recorded ownership holding**, not a surveyed disturbance footprint or a
     site plan.
-  - **Eleven small lots read 0 acres on the roll.** On those features `acres` is null and
+  - **Ten small lots read 0 acres on the roll.** On those features `acres` is null and
     `cama_acres_reported` keeps the 0; their size is the planar figure only.
   - **Class codes are verbatim.** No land-use reading of them is asserted.
 

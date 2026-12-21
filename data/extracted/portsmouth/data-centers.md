@@ -94,18 +94,22 @@ abatement terms. Each is a question, not a finding.
 - **The grantors:** the Recorder's index names Virginia Holding Corporation (deed 956/51, 25 pp)
   and Norfolk Railway Company (956/75, 23 pp). Both deeds are dated 2025-12-30, were recorded
   2026-01-29, and recite $1.00 consideration on the index `[verified]` as index entries
-  (`data/extracted/portsmouth/land-assembly.yaml`). The roll carries $99,430,875 and $8,899,000 on
-  the matching conveyances. **The two figures are not the same quantity**, and neither is the
-  price until the deeds and conveyance-fee statements are read. Seven later deeds from
-  individuals and New Steel International bring smaller parcels in.
-- **The roll lags the recorder:** seven parcel IDs deeded to Tilted Gate are not yet in its name
-  on the roll, so the committed geometry is a floor `[verified]`.
+  (`data/extracted/portsmouth/land-assembly.yaml`). The roll carries $99,430,875 on conveyance 71
+  and $8,899,000 on conveyance 72. Conveyance 72 prints no deed reference, so its match to the
+  Norfolk deed is provisional `[inference]`. **The two figures are not the
+  same quantity**, and neither is the price until the deeds and conveyance-fee statements are
+  read. Seven other deeds, from individuals and New Steel International, bring smaller parcels
+  in.
+- **The roll and the index disagree:** on 2026-12-21 the Recorder's index showed deeds to Tilted
+  Gate for seven parcel IDs that the roll did not carry in its name `[verified]`. Why (a roll
+  lag, a later conveyance out, or a renumbering) is `[open]`, so the committed geometry is not
+  shown to be either a floor or the whole holding.
 - **Contractor of record:** a Notice of Commencement (2026R-4783, recorded 2026-08-03) names Holder
   Construction Group LLC `[verified]` as an index entry. That corroborates the fire department's
   account below.
-- **Whose campus:** no county record names Google, Dazzler or Mikhail Yakhnitskiy (the Recorder's
-  index returns nothing for any of them, 2026-12-21). Whether Virginia Holding Corporation is a
-  Norfolk Southern affiliate is `[open]`.
+- **Whose campus:** the Recorder's index returned no entries for Google, Dazzler or Mikhail
+  Yakhnitskiy on a party-name search on 2026-12-21. No other county record was searched for
+  them. Whether Virginia Holding Corporation is a Norfolk Southern affiliate is `[open]`.
 
 ### Financial / tax instruments
 

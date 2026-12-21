@@ -455,6 +455,68 @@ def test_esri_polygon_to_geojson_rewinds_and_keeps_holes() -> None:
     assert _ring_area(inner) < 0  # hole now clockwise
 
 
+def _square(lo: float, hi: float, *, clockwise: bool) -> list[list[float]]:
+    ring = [[lo, lo], [hi, lo], [hi, hi], [lo, hi], [lo, lo]]  # counter-clockwise
+    return ring[::-1] if clockwise else ring
+
+
+def test_esri_polygon_to_geojson_attaches_each_hole_to_the_smallest_exterior() -> None:
+    # Concentric rings: exterior [0,10], hole [2,8], island exterior [3,7], hole [4,6]. Esri
+    # allows an island inside a hole and ring order does not name the parent, so the inner hole
+    # must go to the island, not to the first exterior that happens to contain it.
+    big = _square(0, 10, clockwise=True)
+    big_hole = _square(2, 8, clockwise=False)
+    island = _square(3, 7, clockwise=True)
+    island_hole = _square(4, 6, clockwise=False)
+    for order in ([big, big_hole, island, island_hole], [island_hole, island, big_hole, big]):
+        geom = allen_gis.esri_polygon_to_geojson({"rings": order})
+        assert geom is not None and geom["type"] == "MultiPolygon"
+        by_size = sorted(geom["coordinates"], key=lambda poly: -abs(_ring_area(poly[0])))
+        assert [len(poly) for poly in by_size] == [2, 2]  # each exterior carries exactly one hole
+        (big_out, big_in), (isl_out, isl_in) = by_size
+        assert abs(_ring_area(big_out)) == 100 and abs(_ring_area(big_in)) == 36
+        assert abs(_ring_area(isl_out)) == 16 and abs(_ring_area(isl_in)) == 4
+
+
+def test_esri_polygon_to_geojson_keeps_a_hole_that_touches_its_exterior() -> None:
+    # Esri lets rings touch at a vertex: this hole's first vertex (10, 5) sits ON the exterior's
+    # edge. A first-vertex point-in-ring test misses it and promotes the hole to an exterior,
+    # giving a MultiPolygon whose parts overlap (100 + 2 instead of 100 - 2).
+    exterior = [[0.0, 0.0], [0.0, 10.0], [10.0, 10.0], [10.0, 5.0], [10.0, 0.0], [0.0, 0.0]]
+    hole = [[10.0, 5.0], [8.0, 6.0], [8.0, 4.0], [10.0, 5.0]]
+    assert _ring_area(exterior) < 0 and _ring_area(hole) > 0  # Esri winding
+    geom = allen_gis.esri_polygon_to_geojson({"rings": [exterior, hole]})
+    assert geom is not None and geom["type"] == "Polygon"
+    outer, inner = geom["coordinates"]
+    assert abs(_ring_area(outer)) - abs(_ring_area(inner)) == 98
+
+
+def test_esri_polygon_to_geojson_does_not_hand_a_hole_to_a_neighbour_it_only_grazes() -> None:
+    # Two exteriors share the edge x = 10. The hole sits inside the right one and touches the
+    # shared edge; it must not be attached to the left exterior, which it only grazes.
+    left = [[0.0, 0.0], [0.0, 10.0], [10.0, 10.0], [10.0, 0.0], [0.0, 0.0]]
+    right = [[10.0, 0.0], [10.0, 10.0], [20.0, 10.0], [20.0, 0.0], [10.0, 0.0]]
+    hole = [[10.0, 5.0], [12.0, 4.0], [12.0, 6.0], [10.0, 5.0]]
+    assert _ring_area(left) < 0 and _ring_area(right) < 0 and _ring_area(hole) > 0
+    geom = allen_gis.esri_polygon_to_geojson({"rings": [left, right, hole]})
+    assert geom is not None and geom["type"] == "MultiPolygon"
+    left_poly, right_poly = sorted(geom["coordinates"], key=lambda poly: min(x for x, _ in poly[0]))
+    assert len(left_poly) == 1 and len(right_poly) == 2
+
+
+def test_esri_polygon_to_geojson_keeps_a_small_interior_hole_inside_its_exterior() -> None:
+    # WGS84 parcel edges are a tiny fraction of a degree. An on-edge tolerance scaled to the edge
+    # length called every vertex of this strictly interior hole a boundary point, so the hole was
+    # promoted to an overlapping exterior.
+    s = 2**-15
+    outer = [[0.0, -s], [-s, 0.0], [0.0, s], [s, 0.0], [0.0, -s]]  # clockwise (Esri exterior)
+    hole = [[-s / 4, -s / 4], [s / 4, -s / 4], [0.0, s / 4], [-s / 4, -s / 4]]  # counter-clockwise
+    assert _ring_area(outer) < 0 and _ring_area(hole) > 0
+    geom = allen_gis.esri_polygon_to_geojson({"rings": [outer, hole]})
+    assert geom is not None and geom["type"] == "Polygon"
+    assert len(geom["coordinates"]) == 2
+
+
 def test_esri_polygon_to_geojson_two_exteriors_is_a_multipolygon() -> None:
     a = [[0.0, 0.0], [0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]]
     b = [[5.0, 5.0], [5.0, 6.0], [6.0, 6.0], [6.0, 5.0], [5.0, 5.0]]
