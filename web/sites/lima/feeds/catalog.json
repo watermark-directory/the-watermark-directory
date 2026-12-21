@@ -16040,6 +16040,56 @@
     }
   },
   {
+    "id": "springfield-gis",
+    "title": "City of Springfield, Ohio Zoning Districts",
+    "scope": "reference",
+    "collection": "springfield-gis",
+    "status": "reviewed",
+    "producer_kind": "connector",
+    "command": "--site springfield zoning --districts",
+    "connector_ref": "watermark.hydrology.connectors.lima_gis",
+    "source": "Clark County, Ohio ArcGIS Enterprise — WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning'",
+    "external_url": "https://ago.clarkcountyohio.gov/ccoarcgis/rest/services/WMAS/City_Zoning/MapServer/0",
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:springfield",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": "2026-12-21",
+    "tags": [
+      "zoning",
+      "springfield",
+      "clark-county",
+      "gis"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/springfield-gis/zoning-districts.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "436e420ab41d245cc438aea06b73cdcb526244d251fa1d9a2081648bea790894",
+      "size_bytes": 2863,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Clark County, Ohio ArcGIS Enterprise — WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning'",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark --site springfield zoning --districts",
+      "verified": true
+    }
+  },
+  {
     "id": "subdivisions",
     "title": "Allen County Political-Subdivision Meeting-Records Registry",
     "scope": "reference",
@@ -16614,6 +16664,112 @@
     "observed_network": null,
     "citation": {
       "source": "City of Sidney \"Rules of the City Council, February 2024\" (adopted by ordinance) and the Shelby County \"2024 Township Representatives\" sheet, both committed under data/documents/sidney/reference/; publishing blocks from a read-only discovery pass (`watermark --site sidney subdivisions discover`) folded in by hand",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "subdivisions-springfield",
+    "title": "Clark County OH political subdivisions — meeting-records registry (Springfield)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Ten as-served captures committed under data/documents/springfield/reference/ — the Clark County Board of Elections elected-officials roster, six Clark County pages (Board of Commissioners, Planning Commission, Rural Zoning Commission, Board of Zoning Appeals, Central CEDA Regional Planning Commission, Zoning Jurisdiction), the Clark County-Springfield Transportation Coordinating Committee's home page, the City of Springfield's City Commission page, and the City's 2026 PrimeGov meeting archive (JSON); publishing blocks from a read-only discovery pass (`watermark --site springfield subdivisions discover`, 2026-12-21) folded in by hand",
+    "external_url": null,
+    "license": "public record / public domain",
+    "access_tier": "public",
+    "site_scope": "site:springfield",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": "2026-12-21",
+    "tags": [
+      "subdivisions",
+      "civic",
+      "meetings",
+      "clark-county",
+      "springfield"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/springfield/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/filename-map.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/clark-county-elected-officials.boe-ohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/clark-county-board-of-commissioners.clarkcountyohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/clark-county-planning-commission.clarkcountyohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/clark-county-rural-zoning-commission.clarkcountyohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/clark-county-board-of-zoning-appeals.clarkcountyohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/central-ceda-regional-planning-commission.clarkcountyohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/clark-county-zoning-jurisdiction.clarkcountyohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/clark-county-springfield-tcc.clarktcc-com.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/springfield-city-commission.springfieldohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/springfield/reference/springfield-primegov-archived-meetings-2026.springfieldohio-primegov-com.json",
+        "media_type": "application/json",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "91fc581f9b4c9e611692c212341c00d858ceab7770fef02ff582ad44b3be0952",
+      "size_bytes": 2007945,
+      "lfs_materialized": true,
+      "file_count": 12,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Ten as-served captures committed under data/documents/springfield/reference/ — the Clark County Board of Elections elected-officials roster, six Clark County pages (Board of Commissioners, Planning Commission, Rural Zoning Commission, Board of Zoning Appeals, Central CEDA Regional Planning Commission, Zoning Jurisdiction), the Clark County-Springfield Transportation Coordinating Committee's home page, the City of Springfield's City Commission page, and the City's 2026 PrimeGov meeting archive (JSON); publishing blocks from a read-only discovery pass (`watermark --site springfield subdivisions discover`, 2026-12-21) folded in by hand",
       "source_kind": "reference",
       "page": null,
       "pages": null,

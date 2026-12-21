@@ -1,0 +1,261 @@
+# Capture / alias manifest — Springfield (Clark County, Ohio) reference rosters, issue #1270.
+#
+# The grounded sources for the Springfield site's political-subdivision meeting-records registry
+# (data/reference/subdivisions/springfield/subdivisions.yaml) — onboarding checklist item 5.
+#
+# ⚠️ THERE IS NO CLARK COUNTY "DIRECTORY OF OFFICIALS". The county's CivicPlus site carries a page
+# per board and no roster of township, village or school bodies. So, as at Sidney, Wilmington and
+# Sandusky, the registry is grounded on a SET of committed captures, each for what it prints:
+#
+#   · the Clark County Board of Elections elected-officials roster — the one county-published list
+#     that enumerates EVERY local government (the two cities, eight villages, ten townships, the
+#     school districts and ESCs), by office, seat count and office contact line. It prints no
+#     cadence.
+#   · six county pages — the Board of County Commissioners, the Clark County Planning Commission,
+#     the Rural Zoning Commission, the Board of Zoning Appeals and the Central CEDA Regional
+#     Planning Commission (each prints its cadence and place), and the Zoning Jurisdiction page
+#     (which government answers zoning questions where; no bodies).
+#   · the Clark County Springfield Transportation Coordinating Committee's home page (an hour and a
+#     dated list; no day rule). The county site's TCC link redirects to that host.
+#   · the City of Springfield's City Commission page (its cadence) and the JSON its PrimeGov
+#     meeting portal serves for the 2026 archive (the only committed source that names the City
+#     Planning Board and the City Board of Zoning Appeals).
+#
+# The ten web pages are captured as served, so they are git-tracked HTML evidence like
+# sandusky/reference/, not vaulted bytes; the PrimeGov response is the same kind of evidence in
+# JSON. Raw bytes are never edited.
+#
+# NOT CAPTURED, and why (2026-12-21):
+#   · Springfield Township's own site. The roster's www.spfldtwp.org redirects to
+#     springfieldtownshipclarkoh.gov, which answered a bot-challenge interstitial (HTTP 403, "Just a
+#     moment..."). A challenge is not passed by automation, so the township's trustees row rests on
+#     the roster alone and its zoning bodies are [open].
+#   · The City's own site at the roster's address. www.springfield.oh.us did not connect (timeout);
+#     the city serves springfieldohio.gov, captured above.
+#   · The City's "2026 Board Calendars" (a download linked from its Planning & Zoning page) — a
+#     binary, which would be a vault record, not an HTML capture.
+#
+# Filenames are DESCRIPTIVE, not as-served: the servers' own basenames are bare route segments
+# (`Commission`, `Rural-Zoning-Commission`, `cnm.aspx`, `ListArchivedMeetings`), which collide or
+# carry no meaning. The route each came from is `source_url`.
+#
+# ⚠️ The Board of Elections roster is the response to a FORM POST, not a GET. Its URL serves a
+# selector; the roster is what the ASP.NET page returns after selecting district type
+# "ALL OFFICIALS - EXCLUDING CENTRAL COMMITTEE MEMBERS" (option value X3) with output
+# "Screen Display" and pressing "Display Officials" (the page's __VIEWSTATE / __EVENTVALIDATION
+# hidden fields posted back as served, with its session cookie). Re-fetching the URL alone returns
+# the ~20 KB selector, not this ~716 KB roster. The form state is recorded in `request`.
+#
+# `content_verified` is read from each capture's OWN text. Only the BOE roster prints a date of
+# its own ("last updated: 12/18/26 10:50:08 PM"); the others print none and are recorded
+# as_captured, dated by their fetch.
+#
+# evidence: html_capture = as-served response bytes of a web page
+#           json_capture = as-served response bytes of a JSON endpoint the official site's own
+#                          portal calls
+meta:
+  subject: >-
+    Clark County, Ohio / City of Springfield — the official rosters and body pages that ground
+    the Springfield civic registry (onboarding item 5, issue #1270)
+  collection: springfield/reference/
+  captured_by: 'issue #1270 (Springfield onboarding checklist item 5 — the civic registry)'
+  generated_at: '2026-12-21'
+  policy: non-destructive — as-served bytes, descriptive filenames (source_url is the route).
+
+documents:
+  # ── County-wide enumeration ─────────────────────────────────────────────────
+  - filename: clark-county-elected-officials.boe-ohio-gov.html
+    id: clark-boe-elected-officials-2026-12
+    title: Clark County Board of Elections — Elected Officials (all officials, excluding central committee)
+    issuer: Clark County Board of Elections (via the Ohio SOS-hosted lookup.boe.ohio.gov)
+    source_url: https://lookup.boe.ohio.gov/vtrapp/clark/cnm.aspx
+    landing_page: https://www.boe.ohio.gov/clark/elected-officials/
+    request:
+      method: POST
+      cmbDistrictCat: X3            # "ALL OFFICIALS - EXCLUDING CENTRAL COMMITTEE MEMBERS"
+      output: rdo_screen            # "Screen Display"
+      btnsubmit: Display Officials
+    sha256: decea17198b83b6d64fb0b60638c75370505d27c3deef8c4264115006e6bd44c
+    bytes: 716086
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:42:33Z'
+    content_verified: '2026-12-18'
+    content_verified_note: >-
+      The page prints "The Elected Official Information was last updated: 12/18/26 10:50:08 PM".
+    evidence: html_capture
+    grounds: >-
+      Names and types of every local government whose voters vote in Clark County: the County
+      Commissioners (3 seats, 50 E Columbia St); the cities of New Carlisle (Council, 7 seats) and
+      Springfield (Mayor, 1 seat; City Commission, 4 seats); eight villages (Catawba, Clifton,
+      Donnelsville, Enon, North Hampton, South Charleston, South Vienna, Tremont City; 6 council
+      seats each, or 3 commission seats for South Charleston; Boards of Public Affairs at Catawba
+      and South Vienna); ten townships (Bethel, German, Green, Harmony, Mad River, Madison,
+      Moorefield, Pike, Pleasant, Springfield; 3 trustee seats each); ten school-district boards
+      of education and the Clark County and Greene County ESC governing boards. An office contact
+      line, and for most a website, for each office. NO meeting cadence for any body.
+
+  # ── County ─────────────────────────────────────────────────────────────────
+  - filename: clark-county-board-of-commissioners.clarkcountyohio-gov.html
+    id: clark-commissioners-page-2026-12
+    title: Clark County, OH — Board of County Commissioners
+    issuer: Clark County Board of County Commissioners
+    source_url: https://www.clarkcountyohio.gov/121/Commission
+    sha256: ff8f2dad70b4089c4281a791b27e77d46e9be7f648e3d64a9db1c81fc14dbb2b
+    bytes: 97466
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:47:13Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      Regular Sessions: "Every Wednesday" / "8:30 a.m." / "First Wednesday of the Month- Public
+      Work Sessions beginning at 5:00 p.m. with regular sessions to follow at 5:30 p.m." / "3130
+      East Main Street Springfield, OH 45503 Conference Room 151 First Floor"; evening and special
+      sessions; "a three-member board elected at large ... the legislative and executive body of
+      the county"; its duties; its physical address.
+
+  - filename: clark-county-planning-commission.clarkcountyohio-gov.html
+    id: clark-planning-commission-page-2026-12
+    title: Clark County, OH — Clark County Planning Commission
+    issuer: Clark County Planning Commission (Clark County Community & Economic Development)
+    source_url: https://www.clarkcountyohio.gov/297/Clark-County-Planning-Commission
+    sha256: e8bedccfa70707e4191854e9264f466f40261e00c78e637ef4153a7b86794957
+    bytes: 93054
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:47:13Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The CPC's role (rezoning recommendations, major subdivisions), membership (eight appointed
+      members plus the three County Commissioners, by represented area), and "Regular meetings of
+      the CPC are held on the 1st Wednesday of each month, beginning at 2:00 pm in Conference Room
+      151 at the Springview Government Center, 3130 E. Main Street, Springfield, OH 45505."
+
+  - filename: clark-county-rural-zoning-commission.clarkcountyohio-gov.html
+    id: clark-rural-zoning-commission-page-2026-12
+    title: Clark County, OH — Rural Zoning Commission
+    issuer: Clark County Rural Zoning Commission (Clark County Community & Economic Development)
+    source_url: https://www.clarkcountyohio.gov/311/Rural-Zoning-Commission
+    sha256: 634d70827595ea348932392f3a34e4e826a8b1b5e62112b150036c336d8f2d63
+    bytes: 91876
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:47:14Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The RZC's role (rezoning hearings for the unincorporated areas under county zoning
+      jurisdiction), five members appointed by the commissioners, and "Regular meetings of the RZC
+      are held on the 2nd Thursday (following the 2nd Wednesday) of each month, beginning at 9:00
+      am. in Conference Room 151 at the Springview Government Center, 3130 E. Main Street,
+      Springfield, OH 45505. Special meetings may be called at anytime."
+
+  - filename: clark-county-board-of-zoning-appeals.clarkcountyohio-gov.html
+    id: clark-bza-page-2026-12
+    title: Clark County, OH — Board of Zoning Appeals
+    issuer: Clark County Board of Zoning Appeals (Clark County Community & Economic Development)
+    source_url: https://www.clarkcountyohio.gov/298/Board-of-Zoning-Appeals
+    sha256: 8e1e73d22223d62a780d7ae7bcbeae79865ddd7c722abc716aa929de6738b0f8
+    bytes: 92947
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:47:14Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The BZA's role (variances, conditional uses, appeals from the Zoning Inspector), five
+      members, and "Regular meetings of the BZA are generally held on the 4th Thursday of the
+      month, beginning at 2:00 pm in Conference Room 151 at the Springview Government Center, 3130
+      E. Main Street, Springfield, OH 45505."
+
+  - filename: central-ceda-regional-planning-commission.clarkcountyohio-gov.html
+    id: central-ceda-rpc-page-2026-12
+    title: Clark County, OH — Central CEDA Regional Planning Commission of Clark County
+    issuer: Central CEDA Regional Planning Commission (Clark County Community & Economic Development)
+    source_url: https://www.clarkcountyohio.gov/310/Central-CEDA-Regional-Planning-Commissio
+    sha256: 97070ebecf2fe26471fe7c6eef895206fdf79f21c329d4fa7f03458c37cee555
+    bytes: 107452
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:47:15Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The CEDA commission's role, its seven members (two each appointed by Springfield Township,
+      the City of Springfield and the county commissioners, the seventh by the six), "Regular
+      meetings of the CEDA are generally held on the 1st Thursday of the month (after the 1st
+      Wednesday), beginning at 3:00 pm. in Conference Room 151 at the Springview Government Center,
+      3130 E. Main Street, Springfield, OH 45505.", a 2026 filing-deadline / meeting-date table,
+      and links to the CEDA agreements.
+
+  - filename: clark-county-zoning-jurisdiction.clarkcountyohio-gov.html
+    id: clark-zoning-jurisdiction-page-2026-12
+    title: Clark County, OH — Zoning Jurisdiction Map & Information
+    issuer: Clark County Community & Economic Development
+    source_url: https://www.clarkcountyohio.gov/302/Zoning-Jurisdiction-Map-Information
+    sha256: f518b9804701b76f9f41a22718fce2fd29949e22221a37638fda6137b9e698a5
+    bytes: 96876
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:47:16Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      Who answers zoning questions where: the county for "Bethel, Green, Harmony, Mad River,
+      Madison, Moorefield, and Pleasant townships"; the City of New Carlisle, the City of
+      Springfield, German, Pike and Springfield townships ("Contact Township Office" for
+      Springfield Township) and six villages for themselves. No bodies, no cadence.
+
+  - filename: clark-county-springfield-tcc.clarktcc-com.html
+    id: clark-tcc-page-2026-12
+    title: Clark County Springfield Transportation Coordinating Committee — home page
+    issuer: Clark County Springfield Transportation Coordinating Committee
+    source_url: https://www.clarktcc.com/
+    landing_page: https://www.clarkcountyohio.gov/167/Transportation-Coordinating-Committee-TC
+    sha256: ffb5615e5b97abcbae73f489c4e89a5f885d09898cc8f994819e38be90925ee6
+    bytes: 178307
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T20:47:16Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "TCC Board Meetings — All meetings start at 10:30 a.m. and are open to the public." with a
+      dated list (October 9, 2026; November 2026 "No Meeting"; December 11, 2026, Springview
+      Government Center), and the Main Office, "Springview Government Center 3130 E. Main Street
+      Springfield, OH 45505". An hour, no day rule. The county page at landing_page answers a 302
+      to this host.
+
+  # ── City of Springfield ────────────────────────────────────────────────────
+  - filename: springfield-city-commission.springfieldohio-gov.html
+    id: springfield-city-commission-page-2026-12
+    title: City of Springfield, Ohio — City of Springfield, Ohio Commission
+    issuer: City of Springfield, Ohio
+    source_url: https://springfieldohio.gov/city-of-springfield-ohio-commission/
+    sha256: b5af62db4bb9908a948a58a7ab2496e33843320f896f4878f18b1f1902280fb2
+    bytes: 292093
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T20:47:17Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "The City Commission consists of five members who serve four-year terms."; its powers; and
+      "The City Commission is required to meet at least 48 times each year. No more than 14 days
+      may pass without a meeting of the body. Meetings of the City Commission are held in the Forum
+      of City Hall on Tuesday evenings. These legislative meetings begin at 7:00 p.m."
+
+  - filename: springfield-primegov-archived-meetings-2026.springfieldohio-primegov-com.json
+    id: springfield-primegov-meetings-2026
+    title: City of Springfield, Ohio — PrimeGov public portal, archived meetings for 2026
+    issuer: City of Springfield, Ohio (PrimeGov meeting portal)
+    source_url: https://springfieldohio.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026
+    landing_page: https://springfieldohio.primegov.com/public/portal
+    request:
+      method: GET
+    sha256: 9bc84dcbf0af4f9c2618dca753535badf5a102342cf693a6ffd8e7ac5ac7cb84
+    bytes: 175416
+    content_type: application/json; charset=utf-8
+    fetched_at: '2026-12-21T20:47:17Z'
+    content_verified: null
+    evidence: json_capture
+    grounds: >-
+      125 dated 2026 meeting records (2026-01-02 to 2026-12-15) with title, committeeId, time and
+      document list: among them 25 "City Commission Regular Meeting" (committeeId 1), 7 "City
+      Planning Board" (committeeId 2) and 10 "Board of Zoning Appeals" (committeeId 4, one title
+      with a trailing space), and "Public Hearing - Melody Parks Planned Development"
+      (2026-03-10). No cadence, no body description, no location. The landing page renders this
+      list client-side and prints no body names in its HTML.

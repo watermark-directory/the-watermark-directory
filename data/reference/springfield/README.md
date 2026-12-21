@@ -59,13 +59,19 @@ Per-site onboarding tree for the Springfield watershed point (basin: great-miami
 The county self-hosts more layers at `ago.clarkcountyohio.gov/ccoarcgis/rest/services`, found
 during #1411 discovery: `FS/Zoning` (county township zoning, `TOWNSHIP`/`ZONING`/`ZONINGDESC`),
 `WMAS/City_Zoning` (City of Springfield zoning), and older parcel MapServers (`WMAS/Parcels_View`,
-`Pivot/Parcel_CAMA_State_Plane`). Neither zoning layer has a `GisZoningSchema` yet, so
-`zoning_url` stays `TODO`. The county org is `VYdZ1CPI3COqRVej` (the "Clark County Ohio GeoHub").
+`Pivot/Parcel_CAMA_State_Plane`). The City layer is now wired (`SPRINGFIELD_ZONING_SCHEMA`,
+catalog in [`../springfield-gis/`](../springfield-gis/README.md)); the county township layer is
+not. The county org is `VYdZ1CPI3COqRVej` (the "Clark County Ohio GeoHub").
 
 ## Known gaps & caveats
 
-- Onboarding seed — **review every value against a cited source before promotion** (`web/src/lib/sites.ts` `status`/`selectable`, parity-gated).
-- County/City **zoning** GIS is jurisdiction-specific and is **not** populated by the portable reach connectors — it needs a per-jurisdiction connector (see `docs/onboarding.md`). The **parcel** GIS is now wired (`CLARK_PARCEL_SCHEMA`, #1411).
+- Onboarding seed — every value except the PJM ATSI LMP ($45.84/MWh) was reviewed against a
+  cited source before promotion (2026-12-21; `data/extracted/springfield/ONBOARDING.md`,
+  "Reference-value review"). The LMP matches only its recorded fixture: PJM's live pull returned
+  HTTP 401 (#2343).
+- **Zoning:** the City's districts are wired (`SPRINGFIELD_ZONING_SCHEMA`, City limits only).
+  The six township parcels are zoned on the county layer, which is not wired. The **parcel**
+  GIS is wired (`CLARK_PARCEL_SCHEMA`, #1411).
 - ⚠️ **Geometry and CAMA must come from one pull.** The committed CAMA properties were copied
   from the recorded response `tests/fixtures/hydrology/clark_gis/eae299b0dad44e6b.json`,
   `fetched_at` **2026-12-20T18:41:56Z** (layer dataLastEditDate 2026-12-19). A live connector

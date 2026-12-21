@@ -1,0 +1,81 @@
+id: subdivisions-springfield
+title: Clark County OH political subdivisions — meeting-records registry (Springfield)
+scope: reference
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Ten as-served captures committed under data/documents/springfield/reference/ — the Clark
+    County Board of Elections elected-officials roster, six Clark County pages (Board of
+    Commissioners, Planning Commission, Rural Zoning Commission, Board of Zoning Appeals, Central
+    CEDA Regional Planning Commission, Zoning Jurisdiction), the Clark County-Springfield
+    Transportation Coordinating Committee's home page, the City of Springfield's City Commission
+    page, and the City's 2026 PrimeGov meeting archive (JSON); publishing blocks from a read-only
+    discovery pass (`watermark --site springfield subdivisions discover`, 2026-12-21) folded in by
+    hand
+license: public record / public domain
+access_tier: public
+# A peer registry, slug-scoped like subdivisions-sandusky / subdivisions-wilmington and
+# deliberately not a `{site}`-templated entry. A seeded registry does not make `record` live.
+site_scope: site:springfield
+storage:
+- relpath: reference/subdivisions/springfield/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: documents/springfield/reference/filename-map.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: documents/springfield/reference/clark-county-elected-officials.boe-ohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/springfield/reference/clark-county-board-of-commissioners.clarkcountyohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/springfield/reference/clark-county-planning-commission.clarkcountyohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/springfield/reference/clark-county-rural-zoning-commission.clarkcountyohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/springfield/reference/clark-county-board-of-zoning-appeals.clarkcountyohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/springfield/reference/central-ceda-regional-planning-commission.clarkcountyohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/springfield/reference/clark-county-zoning-jurisdiction.clarkcountyohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/springfield/reference/clark-county-springfield-tcc.clarktcc-com.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/springfield/reference/springfield-city-commission.springfieldohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/springfield/reference/springfield-primegov-archived-meetings-2026.springfieldohio-primegov-com.json
+  media_type: application/json
+  lfs: false
+refresh:
+  cadence: on-demand
+  last_refreshed: '2026-12-21'
+provenance: document
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- meetings
+- clark-county
+- springfield
+notes: >-
+  Onboarding checklist item 5 for Springfield (#1270). Clark County publishes no directory of
+  officials, so — as at Sandusky and Wilmington — the grounded sources are a LIST, and the
+  completeness anchor is the county Board of Elections roster (a form POST, recorded in the capture
+  manifest), which names every city, village, township and school board but prints no cadence. 35
+  bodies: the county board, Planning Commission, Rural Zoning Commission and BZA; the Central CEDA
+  Regional Planning Commission and the TCC; the City of Springfield's Commission, Planning Board
+  and BZA; the New Carlisle council; 8 villages; 10 townships; and the 7 school boards whose
+  office line the roster prints in Clark County. Cadence is grounded for the commissioners, the
+  Planning Commission, the RZC, the county BZA, the CEDA commission and the City Commission.
+  Springfield Township's own site answered with a bot challenge, so its zoning bodies stay [open].
+  The city's Planning Board and BZA are named only by the PrimeGov archive JSON; no fetcher reads
+  PrimeGov yet.
