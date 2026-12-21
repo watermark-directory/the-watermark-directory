@@ -23,14 +23,29 @@ interface Props {
   ariaLabel?: string;
 }
 const { items, ariaLabel = "Breadcrumb" } = Astro.props;
+
+/**
+ * On a phone a long trail (a record leaf is six crumbs) wraps to three lines before the page
+ * starts. Below the compact rung the crumbs between the site and the parent fold into one `…`
+ * marker. They're clipped, not removed, so a screen reader still announces the whole ancestry;
+ * the `…` itself is aria-hidden. Only trails of six or more fold: shorter ones fit as they are.
+ */
+const FOLD_FROM = 6;
+const fold = items.length >= FOLD_FROM;
+const isMiddle = (i: number) => fold && i >= 2 && i < items.length - 2;
 ---
 
 {
   items.length > 0 && (
     <nav class="trail" aria-label={ariaLabel}>
       <ol class="trail-list">
-        {items.map((crumb, i) => (
-          <li class="trail-item">
+        {items.map((crumb, i) => [
+          fold && i === 2 && (
+            <li class="trail-item trail-fold" aria-hidden="true">
+              …
+            </li>
+          ),
+          <li class:list={["trail-item", { "trail-mid": isMiddle(i) }]} title={crumb.label}>
             {crumb.href ? (
               <a class="trail-link" href={withBase(crumb.href)}>
                 {crumb.label}
@@ -43,8 +58,8 @@ const { items, ariaLabel = "Breadcrumb" } = Astro.props;
                 {crumb.label}
               </span>
             )}
-          </li>
-        ))}
+          </li>,
+        ])}
       </ol>
     </nav>
   )

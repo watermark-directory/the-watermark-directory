@@ -81,6 +81,15 @@ interface TrailNode {
    * the case `unlinked` would over-solve by dropping the "up" affordance altogether.
    */
   landing?: (href: string) => string;
+  /**
+   * On a section prefix whose leaves are gathered by LENSES (`/environment/*`, `/economy/*`),
+   * climb through the lens that lists the leaf (`Lenses › Land › Watershed map`) rather than the
+   * retired section crumb. The site bar lights the Lenses tab on these leaves and the reader most
+   * likely arrived from a lens landing, so a trail through "The environment" (a page that no
+   * longer exists, only a 301) contradicted the chrome. Falls back to `label`/`landing` for a leaf
+   * no lens declares.
+   */
+  viaLens?: boolean;
   children?: Record<string, TrailNode>;
 }
 
@@ -146,6 +155,7 @@ const SITE_CHILDREN: Record<string, TrailNode> = {
   economy: {
     label: "The economy",
     slash: true,
+    viaLens: true,
     // Its landing is the Economy lens now (#1915); the leaves below kept their `/economy/` prefix.
     landing: (href) => href.replace(/\/economy$/, "/lens/economy"),
     children: {
@@ -158,9 +168,10 @@ const SITE_CHILDREN: Record<string, TrailNode> = {
   environment: {
     label: "The environment",
     slash: true,
+    viaLens: true,
     // Its landing is the Environment lens now (#1915). NOTE the leaves do not all belong to that
-    // lens — map, imagery, and enclave are the LAND lens's — but a crumb names where a reader is
-    // in the URL tree, not which reading brought them, so the section stays their ancestor.
+    // lens — map, imagery, and enclave are the LAND lens's. `viaLens` resolves each leaf to the
+    // lens that declares it, so `/environment/map` climbs Lenses › Land, not Environment.
     landing: (href) => href.replace(/\/environment$/, "/lens/environment"),
     children: {
       air: { label: "Air dispersion" },
@@ -346,6 +357,15 @@ function siteLabel(segment: string): string {
   return currentSiteForPath(`/network/${segment}`)?.place ?? humanize(segment);
 }
 
+/**
+ * The lens whose facets list `route` (a site-relative leaf path like `/environment/map`). A facet
+ * declared with a `#fragment` points into another lens's page and is skipped, so the lens that
+ * owns the page wins (`/economy/economics-baseline` → Economy, not Power).
+ */
+export function lensForRoute(route: string): (typeof LENS_ORDER)[number] | undefined {
+  return LENS_ORDER.find((id) => LENSES[id].facets.some((f) => !f.route.includes("#") && f.route === route));
+}
+
 /** A lens's crumb — its declared name (#1914), so the trail can't drift from the model. */
 function lensLabel(segment: string): string {
   const lens = LENS_ORDER.find((id) => id === segment);
@@ -440,6 +460,14 @@ export function trailFor(pathname: string, opts: TrailOptions = {}): Crumb[] {
     if (child.unlinked) {
       crumbs.push({ label });
       continue;
+    }
+    if (child.viaLens) {
+      const lens = lensForRoute(`/${segment}/${segments[i + 1]}`);
+      if (lens) {
+        const siteRoot = href.slice(0, -(segment.length + 1));
+        crumbs.push({ label: "Lenses" }, { label: LENSES[lens].name, href: `${siteRoot}/lens/${lens}` });
+        continue;
+      }
     }
     crumbs.push({ label, href: child.landing ? child.landing(href) : child.slash ? `${href}/` : href });
   }

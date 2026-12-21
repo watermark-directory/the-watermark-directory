@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { RECORD_FACETS, SECTION_META } from "./readiness";
 import { SITE_BASE, WALK_BASE } from "./routes";
-import { type Crumb, trailDeclared, trailFor } from "./trail";
+import { type Crumb, lensForRoute, trailDeclared, trailFor } from "./trail";
 
 /** `Directory › A › B` — the shape assertions read against, so a diff shows the whole trail. */
 const render = (crumbs: Crumb[]): string => crumbs.map((c) => c.label).join(" › ");
@@ -96,8 +96,8 @@ describe("trailFor", () => {
 
   it("uses the page title only where the leaf's name is data", () => {
     // A declared leaf keeps its editorial label even though Base always passes the page title.
-    expect(render(trailFor(`${SITE_BASE}/environment/rsei`, { leaf: "RSEI / toxics" }))).toBe(
-      "Directory › Lima › The environment › RSEI / toxics",
+    expect(render(trailFor(`${SITE_BASE}/environment/rsei`, { leaf: "Toxics" }))).toBe(
+      "Directory › Lima › Lenses › Environment › RSEI / toxics",
     );
     expect(render(trailFor("/wiki/entities/qts-realty-trust", { leaf: "QTS Realty Trust" }))).toBe(
       "Directory › Wiki › Entities › QTS Realty Trust",
@@ -127,6 +127,49 @@ describe("trailFor", () => {
     const crumbs = trailFor("/wiki/entities/qts/nonsense");
     expect(render(crumbs)).toBe("Directory › Wiki › Entities › Qts › Nonsense");
     expect(crumbs.at(-1)?.href).toBeUndefined();
+  });
+});
+
+describe("lens-gathered leaves climb through their lens", () => {
+  it("names the lens that declares the leaf, linked to that site's lens landing", () => {
+    const crumbs = trailFor(`${SITE_BASE}/environment/hydrology`);
+    expect(render(crumbs)).toBe("Directory › Lima › Lenses › Environment › Hydrology");
+    expect(crumbs[2].href).toBeUndefined(); // no per-site lens index
+    expect(crumbs[3].href).toBe(`${SITE_BASE}/lens/environment`);
+  });
+
+  it("uses the owning lens, not the URL prefix", () => {
+    // The map lives under /environment/ but the Land lens is what gathers it.
+    expect(render(trailFor(`${SITE_BASE}/environment/map`))).toBe(
+      "Directory › Lima › Lenses › Land › Watershed map",
+    );
+    expect(render(trailFor(`${SITE_BASE}/economy/grid`))).toBe(
+      "Directory › Lima › Lenses › Power › The grid backdrop",
+    );
+    // A #fragment facet (Power's consumer-energy section) doesn't steal the page from Economy.
+    expect(render(trailFor(`${SITE_BASE}/economy/economics-baseline`))).toBe(
+      "Directory › Lima › Lenses › Economy › Localized labor baseline",
+    );
+  });
+
+  it("every environment/economy leaf resolves to some lens", () => {
+    for (const leaf of [
+      "air",
+      "enclave",
+      "flow",
+      "groundwater",
+      "hydrology",
+      "imagery",
+      "map",
+      "rsei",
+      "seasonal",
+      "thermal",
+    ]) {
+      expect(lensForRoute(`/environment/${leaf}`), leaf).toBeDefined();
+    }
+    for (const leaf of ["economics-baseline", "grid"]) {
+      expect(lensForRoute(`/economy/${leaf}`), leaf).toBeDefined();
+    }
   });
 });
 

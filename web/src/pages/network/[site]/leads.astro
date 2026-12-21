@@ -51,6 +51,8 @@ const submitHref = withSite("/submit");
 const recordHref = withSite("/site/");
 // Past this many characters of detail + note a lead is clamped behind "Show full lead".
 const LEAD_CLAMP_CHARS = 320;
+/** Roughly one line of the mono source strip at the card's width. */
+const LEAD_SOURCE_CLAMP_CHARS = 90;
 const ghIssue = (n: number): string =>
   `https://github.com/watermark-directory/the-watermark-directory/issues/${n}`;
 ---
@@ -189,7 +191,9 @@ const ghIssue = (n: number): string =>
               // A long lead shows its first lines; a no-JS checkbox (the filter's own pattern) opens
               // the rest, and a deep link to `#<id>` opens it too. The text is clamped, never
               // removed, so search and screen readers still get all of it.
-              const long = l.detail.length + (l.note?.length ?? 0) > LEAD_CLAMP_CHARS;
+              // A long source list counts too: it's one line until opened, so it needs the toggle.
+              const long =
+                l.detail.length + (l.note?.length ?? 0) > LEAD_CLAMP_CHARS || l.source.length > LEAD_SOURCE_CLAMP_CHARS;
               return (
                 <article id={l.id} class:list={["lead", `lead--${k.mod}`, `lead-${l.kind}`]}>
                   <div class="lead-body">
@@ -203,7 +207,7 @@ const ghIssue = (n: number): string =>
                         {s.label}
                       </span>
                       <span class:list={["lead-tag", `is-${l.tag}`]}>[{l.tag}]</span>
-                      <span class="lead-source">{l.source}</span>
+                      <span class="lead-source" title={l.source}>{l.source}</span>
                     </div>
                     <h2 class="lead-title">{l.title}</h2>
                     <p class="lead-detail">{l.detail}</p>

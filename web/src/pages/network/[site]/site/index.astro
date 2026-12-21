@@ -48,8 +48,31 @@ const year = (iso: string): string => iso.slice(0, 4);
 const empty = nFiles === 0 && records.length === 0 && timeline.length === 0;
 
 // Door ids match the section's nav anchors so the rail (shown on leaf pages) resolves.
+/**
+ * The doors in three bands rather than one flat grid of ten (a reader scanning ten equal tiles has
+ * no idea where to start). Bands follow the question a reader brings: the sources themselves, then
+ * who and where they name, then the material that frames them. Within "Sources" the order is the
+ * reading order a newcomer wants: the catalog, what was read out of it, and when it happened.
+ */
+type Band = "sources" | "who" | "context";
+const BANDS: { id: Band; title: string; blurb: string }[] = [
+  {
+    id: "sources",
+    title: "The sources",
+    blurb:
+      "Start here: the documents as received, the records read out of them, and the order things happened in.",
+  },
+  { id: "who", title: "Who & where", blurb: "The people, places and proceedings the sources name." },
+  {
+    id: "context",
+    title: "Context",
+    blurb: "Curated excerpts, shared vocabulary, outside datasets and the environment the site sits in.",
+  },
+];
+
 interface Door {
   id: string;
+  band: Band;
   /** The record facet this door opens — dropped when the facet is locked for this site. A door
    *  with no facet is not a facet (the environment cross-link) and is always shown. */
   facet?: RecordFacet;
@@ -63,6 +86,7 @@ interface Door {
 const allDoors: Door[] = [
   {
     id: "documents",
+    band: "sources",
     facet: "documents",
     kind: "Catalog",
     href: withSite("/site/documents/"),
@@ -73,6 +97,7 @@ const allDoors: Door[] = [
   },
   {
     id: "records",
+    band: "sources",
     facet: "records",
     kind: "Structured records",
     href: withSite("/site/records/"),
@@ -83,6 +108,7 @@ const allDoors: Door[] = [
   },
   {
     id: "timeline",
+    band: "sources",
     facet: "timeline",
     kind: "Chronology",
     href: withSite("/timeline"),
@@ -93,6 +119,7 @@ const allDoors: Door[] = [
   },
   {
     id: "exhibits",
+    band: "context",
     facet: "exhibits",
     kind: "Curated excerpts",
     href: withSite("/site/exhibits"),
@@ -103,6 +130,7 @@ const allDoors: Door[] = [
   },
   {
     id: "people",
+    band: "who",
     facet: "people",
     kind: "Profiles",
     href: withSite("/site/people/"),
@@ -113,6 +141,7 @@ const allDoors: Door[] = [
   },
   {
     id: "places",
+    band: "who",
     facet: "places",
     kind: "Geography",
     href: withSite("/site/places/"),
@@ -123,6 +152,7 @@ const allDoors: Door[] = [
   },
   {
     id: "legal",
+    band: "who",
     facet: "legal",
     kind: "Filings & analysis",
     href: withSite("/site/legal"),
@@ -136,6 +166,7 @@ const allDoors: Door[] = [
     // (#1892 — one taxonomy per noun). This door is the record's cross-reference to that one
     // canonical build; the record's own `[[wiki links]]` resolve there too.
     id: "concepts",
+    band: "context",
     kind: "Glossary",
     href: withBase("/wiki/concepts/"),
     count: num(count("concepts")),
@@ -145,6 +176,7 @@ const allDoors: Door[] = [
   },
   {
     id: "reference",
+    band: "context",
     facet: "reference",
     kind: "External data",
     href: withSite("/site/reference/"),
@@ -155,6 +187,7 @@ const allDoors: Door[] = [
   },
   {
     id: "environment",
+    band: "context",
     kind: "Hydrology, air & toxics",
     href: withSite("/lens/environment"),
     count: "live",
@@ -164,6 +197,11 @@ const allDoors: Door[] = [
   },
 ];
 const doors = allDoors.filter((d) => d.facet === undefined || facetAvailable(slug, d.facet));
+// A band with no open door is dropped whole, heading included — a thin peer shows fewer bands,
+// never an empty one.
+const bands = BANDS.map((b) => ({ ...b, doors: doors.filter((d) => d.band === b.id) })).filter(
+  (b) => b.doors.length > 0,
+);
 ---
 
 <Base title="The record" section="site" rail={false}>
@@ -234,9 +272,15 @@ const doors = allDoors.filter((d) => d.facet === undefined || facetAvailable(slu
       }
     </HubLede>
 
-    <div class="hub-grid">
-      {
-        doors.map((d) => (
+    {
+      bands.map((band) => (
+        <section class="hub-band" aria-labelledby={`band-${band.id}`}>
+          <h2 class="hub-subhead" id={`band-${band.id}`}>
+            {band.title}
+          </h2>
+          <p class="hub-band-blurb">{band.blurb}</p>
+          <div class="hub-grid">
+            {band.doors.map((d) => (
           <a class="hub-door" id={d.id} href={d.href}>
             <div class="hub-door-top">
               <span class="hub-door-kind">{d.kind}</span>
@@ -250,8 +294,10 @@ const doors = allDoors.filter((d) => d.facet === undefined || facetAvailable(slu
               <span class="hub-door-arrow" aria-hidden="true">›</span>
             </div>
           </a>
-        ))
-      }
-    </div>
+            ))}
+          </div>
+        </section>
+      ))
+    }
   </div>
 </Base>
