@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T23:08:22.028866+00:00'
+reconciled_at: '2026-12-21T23:16:40.101555+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -61,8 +61,8 @@ entries:
     site_scope: basin-shared
   air-met-stations:
     exists: true
-    sha256: 6ca061123f22dcae691777ef172963e235de203ff6d4a6d8d00807f3557c8779
-    size_bytes: 9096
+    sha256: 2540c35a5da7b26661ddb2ba95335bb39acac9c218dae0c79f9f871f86c97a2c
+    size_bytes: 9054
     lfs_materialized: true
     file_count: 6
     missing: []
@@ -88,8 +88,8 @@ entries:
         stale: false
       portsmouth:
         exists: true
-        sha256: a7b055a5e80a55172a177f5b5baaba3b52f3cfe56f7858d3e92c99a2da3b35df
-        size_bytes: 1482
+        sha256: f6e8e4e264d0083c6357e15122b00bef423b1423052fe71c51b15c849a925ab2
+        size_bytes: 1440
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3030,10 +3030,10 @@ entries:
         stale: false
   hydrology-site-gauge-low-flows:
     exists: true
-    sha256: 5cc4e91356ce09037603446c438f15897d5e520c79a65b36c5f46e29bee13271
-    size_bytes: 6308
+    sha256: e62cb579303c20c80be18d6dfa7bb8e9b9bd5b530dd6f0881dfc1594a5f57772
+    size_bytes: 8066
     lfs_materialized: true
-    file_count: 3
+    file_count: 4
     missing: []
     asof: null
     stale: false
@@ -3043,6 +3043,14 @@ entries:
         exists: true
         sha256: 9808fee751bbe56ee11916625cd742d03b1533821f2b250a62a83bb5a12a55c7
         size_bytes: 1904
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: 84858bcec08103bdb18cc869eb29be94ca06c5781886a68ce0cefa7abc6d5490
+        size_bytes: 1758
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3924,8 +3932,8 @@ entries:
     site_scope: site:ottawa
   parcel-assemblage:
     exists: true
-    sha256: e7d52000209f9bcfe47c61974bc3e0db35e4fc9e603800f7c18fd82eed895862
-    size_bytes: 675089
+    sha256: 556934d962664fd89ea04394b42099b4de3d8993fee0b55e0846b6fd18e660d4
+    size_bytes: 675158
     lfs_materialized: true
     file_count: 14
     missing: []
@@ -3975,8 +3983,8 @@ entries:
         stale: false
       portsmouth:
         exists: true
-        sha256: 8526e343a3b605351ef6e84f58612e1fdbfeb52c558e6ee64e9b4f49d431d87b
-        size_bytes: 82092
+        sha256: d8da01d84a3fcfcc0b35261eee85c23bb1898ce5c9e4501680765488278b7b4d
+        size_bytes: 82161
         lfs_materialized: true
         file_count: 1
         asof: null
