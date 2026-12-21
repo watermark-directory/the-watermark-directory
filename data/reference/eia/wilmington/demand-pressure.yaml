@@ -28,10 +28,10 @@ annual_consumption_gwh:
   low: null
   high: null
 state_retail_sales_gwh:
-  value: 161934.0
+  value: 161909.4
   unit: GWh/yr
   source: connector
-  citation: EIA ELEC.SALES.OH-ALL.A (2025); 161934 million kWh
+  citation: EIA ELEC.SALES.OH-ALL.A (2025); 161909 million kWh
   confidence: high
   asof: '2025'
   low: null
@@ -40,7 +40,7 @@ demand_share_pct:
   value: 1.96
   unit: percent
   source: derived
-  citation: campus 3174.1 GWh / Ohio retail 161934 GWh
+  citation: campus 3174.1 GWh / Ohio retail 161909 GWh
   confidence: medium
   asof: null
   low: null
@@ -64,7 +64,7 @@ households_equivalent:
   low: null
   high: null
 residential_price:
-  value: 16.96
+  value: 16.9
   unit: cents/kWh
   source: connector
   citation: EIA ELEC.PRICE.OH-RES.A (2025)
@@ -87,7 +87,7 @@ price_pressure_pct_low:
   value: 0.98
   unit: percent
   source: derived
-  citation: 1.96012% demand x 0.5 transmission (STYLIZED lower bound)
+  citation: 1.96042% demand x 0.5 transmission (STYLIZED lower bound)
   confidence: low
   asof: null
   low: null
@@ -96,7 +96,7 @@ price_pressure_pct_high:
   value: 1.96
   unit: percent
   source: derived
-  citation: 1.96012% demand x 1 transmission (STYLIZED upper bound)
+  citation: 1.96042% demand x 1 transmission (STYLIZED upper bound)
   confidence: low
   asof: null
   low: null
