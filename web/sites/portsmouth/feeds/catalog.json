@@ -3096,7 +3096,7 @@
     "site_scope": "slug-scoped",
     "cadence": "on-demand",
     "ttl_days": null,
-    "last_refreshed": "2026-07-13",
+    "last_refreshed": "2026-12-21",
     "tags": [
       "parcels",
       "gis",
@@ -3112,8 +3112,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "d831979780c02405ed92bb58456832d35bd6376cff46ca4ffbbe29412bd74c28",
-      "size_bytes": 81882,
+      "sha256": "b9e4f54d0d39d1e227cde37fd22d311903e9cb1a7321932c460a4db0adae7950",
+      "size_bytes": 81879,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
