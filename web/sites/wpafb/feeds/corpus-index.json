@@ -1100,17 +1100,6 @@
     "updated": "2026-12-21"
   },
   {
-    "id": "record/wpafb-regulatory-watch",
-    "node_class": "record",
-    "kind": "record",
-    "label": "WPAFB — standing PFAS / CERCLA regulatory watch (#1399)",
-    "scope": "site",
-    "links_out": 2,
-    "links_in": 0,
-    "lines": 21,
-    "updated": "2026-12-21"
-  },
-  {
     "id": "record/wpafb-ssa-53fr15876-epa",
     "node_class": "record",
     "kind": "record",
