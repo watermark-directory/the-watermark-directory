@@ -1,38 +1,84 @@
 id: subdivisions-sandusky
-title: Erie County Political-Subdivision Meeting-Records Registry (Sandusky)
+title: Erie County OH political subdivisions — meeting-records registry (Sandusky)
 scope: reference
-status: needs-review
+status: reviewed
 producer:
   kind: manual
   source: >-
-    Hand-curated registry, scaffolded empty by `watermark onboard sandusky` (2026-12-17). No Erie
-    County roster is committed yet, so no body is enumerated and no discovery sweep has run. When
-    one lands, publishing blocks come from a read-only discovery pass
-    (`watermark --site sandusky subdivisions discover`) folded in by hand — discovery never
-    rewrites this file, so it is not a regenerator.
-license: Public records (local government open data)
+    Eleven as-served HTML captures committed under data/documents/sandusky/reference/ — the Erie
+    County Board of Elections elected-officials roster, the county's Board of Commissioners,
+    Commission Meeting Dates/Agenda and Erie Regional Planning Commission pages, Perkins
+    Township's About Administration, Meetings & Minutes, Zoning Commission and Board of Zoning
+    Appeals pages, and the City of Sandusky's City Commission, Planning Commission and BZA pages;
+    publishing blocks from a read-only discovery pass (`watermark --site sandusky subdivisions
+    discover`, 2026-12-21) folded in by hand
+license: public record / public domain
 access_tier: public
-# A peer registry, slug-scoped like subdivisions-piketon / subdivisions-ashville and deliberately
-# not a `{site}`-templated entry: each is grounded in its own county's roster and reviewed body by
-# body. Empty is the honest state until a roster lands, and it does not make `record` live.
+# A peer registry, slug-scoped like subdivisions-wilmington / subdivisions-piketon and deliberately
+# not a `{site}`-templated entry: each is grounded in its own county's captures and reviewed body
+# by body. A seeded registry does not make `record` live.
 site_scope: site:sandusky
 storage:
 - relpath: reference/subdivisions/sandusky/subdivisions.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: documents/sandusky/reference/filename-map.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: documents/sandusky/reference/erie-county-elected-officials.boe-ohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/sandusky/reference/erie-county-commissioners.eriecounty-oh-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/sandusky/reference/erie-county-commission-meetings.eriecounty-oh-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/sandusky/reference/erie-regional-planning-commission.eriecounty-oh-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/sandusky/reference/perkins-township-administration.perkinstownship-com.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/sandusky/reference/perkins-township-meetings-minutes.perkinstownship-com.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/sandusky/reference/perkins-township-zoning-commission.perkinstownship-com.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/sandusky/reference/perkins-township-board-of-zoning-appeals.perkinstownship-com.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/sandusky/reference/sandusky-city-commission.cityofsandusky-com.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/sandusky/reference/sandusky-planning-commission.cityofsandusky-com.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/sandusky/reference/sandusky-board-of-zoning-appeals.cityofsandusky-com.html
+  media_type: text/html
+  lfs: false
 refresh:
   cadence: on-demand
-provenance: connector
+  last_refreshed: '2026-12-21'
+provenance: document
 schema_ref: watermark.civic.models.Registry
 tags:
 - subdivisions
 - civic
+- meetings
 - erie-county
 - sandusky
-- meeting-records
 notes: >-
-  EMPTY SCAFFOLD (#1283). Next step: commit an Erie County directory of officials under
-  data/documents/sandusky/reference/, enumerate the meeting-holding bodies from it (the Perkins
-  Township trustees — who adopted the Aligned development agreement and TIF — the Erie County
-  commissioners, the City of Sandusky commission and the Perkins Local Schools board at minimum),
-  then run discovery and fold confirmed publishing blocks in by hand.
+  Onboarding checklist item 5 for Sandusky (#1283). Erie County publishes no directory of
+  officials, so — as at Sidney and Wilmington — the grounded sources are a LIST, and the
+  completeness anchor is the county Board of Elections roster (a form POST, recorded in the capture
+  manifest), which names every city, village, township and school board but prints no cadence. 30
+  bodies: the county board and the Erie Regional Planning Commission; Perkins Township's trustees,
+  Zoning Commission and BZA (the campus's township); the City of Sandusky's Commission, Planning
+  Commission and BZA; the Huron and Vermilion councils; 5 villages; the 8 other townships; and the
+  7 school boards seated in the county. Cadence is grounded for the ERPC, the Perkins Zoning
+  Commission and BZA, and the Sandusky City Commission; the commissioners' Res. No. 26-01 (a PDF)
+  was read but not committed, so their row stays null. ⚠️ Discovery proposed the township-wide or
+  city-wide minutes page for the Perkins and Sandusky zoning bodies — the wrong body; each body's
+  own page is recorded instead.

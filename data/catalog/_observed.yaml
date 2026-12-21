@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T14:45:21.933283+00:00'
+reconciled_at: '2026-12-21T15:48:08.211909+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4609,10 +4609,10 @@ entries:
     site_scope: site:portsmouth
   subdivisions-sandusky:
     exists: true
-    sha256: ad3ca1aa84db56b7a1e60f4647dcd889788c54cfccf47db9f8afd5a997617867
-    size_bytes: 1248
+    sha256: cbba56aac5e430f30a5df1d4be0fbaf6460cfa621a85cb38385305ddc53fbbeb
+    size_bytes: 3079068
     lfs_materialized: true
-    file_count: 1
+    file_count: 13
     missing: []
     asof: null
     stale: false
