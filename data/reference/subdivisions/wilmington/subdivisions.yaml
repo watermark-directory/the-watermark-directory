@@ -1,0 +1,709 @@
+# Wilmington (wilmington) — political-subdivision public-meeting records registry. Issue #1277,
+# onboarding checklist item 5 (waived at promotion on 2026-12-20, filled here 2026-12-21).
+#
+# ⚠️ THERE IS NO CLINTON COUNTY "DIRECTORY OF OFFICIALS". Findlay's 32 bodies rest on one
+# county-published roster that prints every body's cadence and office. Clinton County publishes no
+# such document: its EvoGov department directory lists county offices only (no township, village or
+# school body). So, as at Sidney, `meta.grounded_sources` is a LIST of committed captures under
+# data/documents/wilmington/reference/ (see its filename-map.yaml), each cited only for what it
+# prints. The completeness anchor is the Clinton County Board of Elections elected-officials
+# roster, the one county-published list that names every local government; it prints offices and
+# seat counts and NO cadence. So most township, village and school rows carry
+# `meeting_schedule: null` and `office: null`. That is the schema behaving correctly — a cadence is
+# transcribed from a committed source or it is not asserted — not a gap in the transcription.
+#
+# The record bodies (#1471's ordinance stack, the Port Authority's role in the PILOT, the RPC's
+# county-wide data-center policy work, the county Rural Zoning Commission's 2026 amendment) are
+# the rows grounded from the county's and the city's own pages.
+#
+# `publishing:` is a live-web finding folded in BY HAND (`watermark --site wilmington subdivisions
+# discover` is read-only and never rewrites this file). See src/watermark/civic/CLAUDE.md.
+meta:
+  site: wilmington
+  subject: Clinton County, Ohio political subdivisions — public-meeting records registry
+  description: >-
+    Meeting-holding bodies for the Wilmington watershed point (Clinton County, Todd Fork / Little
+    Miami). Grounded facts come from the committed captures below; every body whose cadence no
+    committed source prints carries `meeting_schedule: null`, with what WAS observed live kept in
+    its note. The `publishing:` block is the read-only discovery pass folded in by hand and carries
+    its own `discovered:` provenance.
+  grounded_sources:
+    - id: clinton-boe-elected-officials-2026-12
+      file: data/documents/wilmington/reference/clinton-county-elected-officials.boe-ohio-gov.html
+      title: Clinton County Board of Elections — Elected Officials (all, excluding central committee)
+      asof: "2026-12-18"        # the page's own "last updated: 12/18/26"
+      note: >-
+        The response to a FORM POST (district type X3), not a GET of its URL — the request is
+        recorded in the capture manifest. Grounds `name`/`type` for every city, village, township
+        and school-board row, and `governing_body` as the OFFICE title it prints ("Township
+        Trustee", "Member of Council", "Member of Board of Education"), kept verbatim rather than
+        normalized to "Board of Trustees". It prints no cadence for any body. ⚠️ Cite it for the
+        BODY, never for a current officeholder beyond its own 2026-12-18 date.
+    - id: clinton-commissioners-page-2026-12
+      file: data/documents/wilmington/reference/clinton-county-commissioners.co-clinton-oh-us.html
+      title: Clinton County, Ohio — County Commissioners department page
+      asof: "2026-12-21"        # captured; the page prints no date of its own
+    - id: clinton-county-boards-page-2026-12
+      file: data/documents/wilmington/reference/clinton-county-boards.co-clinton-oh-us.html
+      title: Clinton County, Ohio — County Boards (commissioner-appointed)
+      asof: "2026-12-21"
+    - id: clinton-county-directory-2026-12
+      file: data/documents/wilmington/reference/clinton-county-directory.co-clinton-oh-us.html
+      title: Clinton County, Ohio — Department Directory
+      asof: "2026-12-21"
+    - id: clinton-rpc-home-2026-12
+      file: data/documents/wilmington/reference/clinton-county-rpc-home.clintoncountyrpc-org.html
+      title: Clinton County Regional Planning Commission — home page
+      asof: "2026-12-21"
+    - id: wilmington-public-meetings-2026-12
+      file: data/documents/wilmington/reference/wilmington-public-meetings.wilmingtonohio-gov.html
+      title: City of Wilmington — Public Meetings
+      asof: "2026-12-21"
+    - id: wilmington-city-council-page-2026-12
+      file: data/documents/wilmington/reference/wilmington-city-council.wilmingtonohio-gov.html
+      title: City of Wilmington — City Council
+      asof: "2026-12-21"
+    - id: wilmington-planning-commission-page-2026-12
+      file: data/documents/wilmington/reference/wilmington-planning-commission.wilmingtonohio-gov.html
+      title: City of Wilmington — Planning Commission
+      asof: "2026-12-21"
+    - id: wilmington-bza-page-2026-12
+      file: data/documents/wilmington/reference/wilmington-board-of-zoning-appeals.wilmingtonohio-gov.html
+      title: City of Wilmington — Board of Zoning Appeals
+      asof: "2026-12-21"
+  county_enumeration:
+    tag: '[verified]'
+    statement: >-
+      The Clinton County Board of Elections roster names one city (Wilmington), nine villages
+      (Blanchester, Clarksville, Martinsville, Midland, New Vienna, Port William, Sabina,
+      Harveysburg, Lynchburg), thirteen townships (Adams, Chester, Clark, Green, Jefferson, Liberty,
+      Marion, Richland, Union, Vernon, Washington, Wayne, Wilson) and nine school-district boards of
+      education.
+    source: clinton-boe-elected-officials-2026-12
+    note: >-
+      The completeness anchor. Every city, township and the seven villages Clinton County's own
+      roster names without qualification are enumerated as rows. NOT enumerated: Harveysburg and
+      Lynchburg villages, and five of the nine school districts (Fairfield, Fayetteville-Perry,
+      Greeneview, Lynchburg-Clay, Miami Trace) — the roster lists them because some of their voters
+      vote in Clinton County `[inference]`, and the bodies sit in neighbouring counties
+      `[reference — not grounded by any committed source here]`. Add one if the record reaches it.
+  caveats:
+    - "Meeting cadence is transcribed verbatim from a committed capture, in the page's own phrasing
+      (the commissioners' 'till end of business', the RPC's 'unless otherwise noticed'). Where no
+      committed source prints a cadence the field is null and the note records what was observed
+      live and where — never promoted into the grounded field."
+    - "⚠️ NONE of the City of Wilmington's pages prints a standing cadence for Council, the Planning
+      Commission or the BZA. The city's meeting calendar lists dated meetings (Council and its public
+      workshop on the 1st and 3rd Thursday through 2027; Planning Commission on the 1st Tuesday;
+      BZA on the 1st Monday), and the Planning Commission's 2027 dates sheet says meetings 'are held
+      only when there are scheduled items for the agenda'. A dated calendar is not a standing rule:
+      a missing-meeting audit built on an inferred cadence would report false absences for a body
+      that meets only when it has business. The governing instrument is the City's codified
+      ordinances / council rules, not yet committed."
+    - "⚠️ Same-name traps. Ohio has a Union, a Liberty, a Washington, a Wayne, a Jefferson, a Green,
+      a Marion, a Clark, a Chester, a Richland, a Vernon, an Adams and a Wilson Township in other
+      counties — Liberty Township, BUTLER County is itself a separate data-center zoning fight
+      (data/extracted/wilmington/data-centers.md). 'Wilmington' is also a city in Delaware and
+      North Carolina, and 'Clinton County' exists in fourteen states. Every row here is tied to
+      Clinton County, Ohio by the county Board of Elections roster that lists it."
+    - "`platform: unknown` WITH a `discovered:` block = looked at, CMS not fingerprintable or not in
+      the enum. `unknown` WITHOUT one = not yet looked. Neither ever means the body withholds
+      records, and a null `records_url` is never evidence of withholding."
+    - "⚠️ Neither county-run minutes route yields a document on 2026-12-21. The commissioners'
+      'Agendas and Minutes' page (EvoGov) is EMPTY — checked both as served and rendered in a full
+      browser, so it is not a client-side list a scraper missed. The Port Authority's 'minutes and
+      agendas can be found HERE' link (co.clinton.oh.us/departments/PortAuthority/CCPAPastMeetings)
+      answers 301 to the Port Authority's own homepage. Both are dated route findings, not evidence
+      that either body keeps no minutes: the pull is an R.C. 149.43 request to the clerk."
+    - "⚠️ The discovery classifier reports `granicus` for every City of Wilmington page. That is a
+      FALSE POSITIVE: the city runs ProudCity (a WordPress platform — 57 `wp-content` references on
+      the Council page) whose page config carries the null keys `search_granicus_site` /
+      `search_granicus_link_local`. Folded in as `wordpress`, never as `granicus`."
+
+subdivisions:
+  # ── County ─────────────────────────────────────────────────────────────────
+  - slug: clinton-county-commissioners
+    name: Board of Clinton County Commissioners
+    type: county_board
+    governing_body: Board of County Commissioners
+    meeting_schedule: >-
+      The Board of Clinton County Commissioners meet on Mondays and Wednesdays from 8:00 a.m. till
+      end of business each week.
+    office: 1850 Davids Drive, Suite 208 Wilmington, Ohio 45177
+    grounded_from: clinton-commissioners-page-2026-12
+    note: >-
+      Enumerated here as at Findlay (no separately ingested commissioners' corpus for this county,
+      unlike Lima's). The county board appoints the Port Authority's seven members and its zoning
+      boards (County Boards page), and its own page carried a 2026-09-16 notice of a public meeting
+      on a zoning amendment (RZC 04-2026). data-centers.md found no commissioner-level
+      data-center action in its 2026-07-11 sweep, with the primary-record minutes check still
+      `[open]` — this body's minutes are that check.
+    publishing:
+      website: https://co.clinton.oh.us/departments/countycommissioners
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          EvoGov county CMS (not in the Platform enum). The archive page discovery picks as records_url,
+          /departments/countycommissioners/CommissionersMeetingArchive-AgendasandMinutes, has a heading
+          and NO documents — as served and rendered in a browser — so no records_url is recorded. The
+          only meeting document the department page links is the RZC 04-2026 public-hearing notice
+          (media/COMMISSIONERS PUBLIC HEARINGS/). Minutes are a records request.
+
+  - slug: clinton-county-port-authority
+    name: Clinton County Port Authority
+    type: special_district
+    governing_body: Port Authority Board
+    meeting_schedule: >-
+      The Port Authority Board currently meets once a month with meetings held at the Air Park.
+    office: Wilmington Air Park 1113 Airport Road Wilmington, Ohio 45177
+    grounded_from: clinton-county-boards-page-2026-12
+    note: >-
+      `office` is from the county directory capture (clinton-county-directory-2026-12), which
+      describes the Port Authority as "a special purpose government" that "owns and operates the
+      Wilmington Air Park"; the governing body and cadence are from the County Boards page ("seven
+      members all of whom are appointed by the County Commissioners"). One of the four payees of the
+      Amazon campus's 30-year PILOT and the publisher of the data-center FAQ the site's record
+      cites (data-centers.md §1.1, `[verified]` from the FAQ).
+    publishing:
+      website: https://www.chooseclintoncountyoh.org/about-us/board
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The Port Authority's board page lists the seven members and says "Port Authority Board Meeting
+          Minutes and Agendas can be found HERE", linking
+          https://co.clinton.oh.us/departments/PortAuthority/CCPAPastMeetings — which answers HTTP 301 to
+          https://www.chooseclintoncountyoh.org (its own homepage). A dead route, recorded so the next
+          pass does not re-derive it; no records_url until a working one is found.
+
+  - slug: clinton-county-rpc
+    name: Clinton County Regional Planning Commission
+    type: special_district
+    governing_body: Full Commission
+    meeting_schedule: >-
+      all future Full Commission meetings will now be held at 6:15pm on the third Tuesday of each
+      month, unless otherwise noticed.
+    office: Suite 116, 1850 Davids Dr., Wilmington, OH, 45177
+    grounded_from: clinton-rpc-home-2026-12
+    note: >-
+      The County Boards page says "The RPC is made up of a 19-member board. The County Commissioners
+      appoint 11 of those members. This board meets once a month." It also holds an Executive
+      Committee and runs the county Land Bank, both of which meet separately (dated on the RPC home
+      page) — a SECOND and THIRD meeting series not enumerated as bodies here. ⚠️ Its home page on
+      2026-12-21 carried a county-wide survey on "Next Generation" uses including "data centers and
+      digital infrastructure", following a 2026-12-08 public workshop — policy work, not a hearing
+      on any project, as the page itself says.
+    publishing:
+      website: https://clintoncountyrpc.org/
+      records_url: https://clintoncountyrpc.org/minutes
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          GoDaddy Website Builder (files on img1.wsimg.com; not in the Platform enum). /minutes links 92
+          PDFs and /agendas-1 links 89, for the Full Commission, the Executive Committee and the Land
+          Bank alike (e.g. "Minutes for March 17th, 2026.pdf", "AGENDA 8.13.2026 Exec Committee.pdf"), so
+          an ingest must split them by body. Plain document links, so the generic fetcher can read them.
+
+  - slug: clinton-county-rural-zoning-commission
+    name: Clinton County Rural Zoning Commission
+    type: county_department
+    governing_body: Rural Zoning Commission
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-county-boards-page-2026-12
+    note: >-
+      "This Board is comprised of 5 Members appointed by the Board of Commissioners, for a five-year
+      term. The RZC serves as an advisory board to the Board of County Commissioners on all
+      modifications to the County Zoning Map or the County Zoning Resolution." The page prints no
+      cadence. The county-side zoning body for the unincorporated, zoned townships — distinct from
+      the City's Planning Commission, which acted on the annexed campus.
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: clinton-county-bza
+    name: Clinton County Board of Zoning Appeals
+    type: county_department
+    governing_body: Board of Zoning Appeals
+    meeting_schedule: This Board meets as needed
+    office: null
+    grounded_from: clinton-county-boards-page-2026-12
+    note: >-
+      "comprised of five members appointed by the Board of Commissioners for a 5-year term. Members
+      of this board must live in a zoned township." Distinct from the City's BZA (slug
+      `wilmington-bza`).
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  # ── City of Wilmington ─────────────────────────────────────────────────────
+  - slug: wilmington-city-council
+    name: Wilmington City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 69 N. SOUTH ST. WILMINGTON , OH 45177
+    grounded_from: wilmington-city-council-page-2026-12
+    note: >-
+      The city page grounds the body: "The legislative authority of the City is vested in a
+      seven-member council whose members are elected to two-year terms." `office` is the line the
+      BOE roster (clinton-boe-elected-officials-2026-12) prints for President of Council, kept
+      verbatim including its spacing; the roster also lists three at-large and four ward seats.
+      No committed source prints a cadence. Observed live 2026-12-21 on
+      https://wilmingtonohio.gov/city-council-meetings/: a "City Council Public Workshop" and a
+      "City Council Meeting" on the same dates, the first and third Thursday of each month through
+      2027 — a calendar, not a rule. The body whose ordinance stack #1471 tracks — O-25-73, the TIF,
+      the paused CRA, the rezonings O-26-04 to O-26-07 and O-26-33 (data-centers.md, mostly
+      `[reported]` until the instruments are pulled); its minutes and packets are that pull.
+    publishing:
+      website: https://wilmingtonohio.gov/departments/city-council/
+      records_url: https://wilmingtonohio.gov/city-council-meetings/
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          ProudCity (WordPress). Discovery reported `granicus` — a false positive on the theme's null
+          search_granicus_* config keys (see caveats). /city-council-meetings/ lists one page per meeting
+          (agenda and video linked from each), not document files, so the generic fetcher reads it as an
+          honest empty until a per-meeting crawl exists. The Council page also links a Google Drive folder
+          of "2026 City Council Meeting Packets". Documents the city does post sit on
+          storage.googleapis.com/proudcity/wilmingtonoh/ (the route of the two Planning
+          Commission agendas data-centers.md already located).
+
+  - slug: wilmington-planning-commission
+    name: Wilmington Planning Commission
+    type: city
+    governing_body: Planning Commission
+    meeting_schedule: null
+    office: null
+    grounded_from: wilmington-planning-commission-page-2026-12
+    note: >-
+      "The Wilmington Planning Commission consists of 4 appointed members, as well as the Mayor, the
+      Service Director, and the Park Board President." It reviews and recommends to Council "all
+      proposed zoning text and map amendments" — the data-center campus came before it on
+      2026-01-06 and in special session 2026-03-25 (data-centers.md). No cadence printed. Observed
+      live 2026-12-21: the city's 2027 "Dates and Deadlines" sheet lists first-Tuesday dates and
+      says meetings "are held only when there are scheduled items for the agenda"; the public
+      meetings page places them in the "City of Wilmington Municipal Building Council Chambers".
+    publishing:
+      website: https://wilmingtonohio.gov/departments/planning-commission/
+      records_url: https://wilmingtonohio.gov/planning-commission-meetings/
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          ProudCity (WordPress); discovery's `granicus` is the same false positive. The meetings page
+          lists one page per meeting (2026-01-06, the 2026-03-25 special, ...) and links Google Drive
+          folders "2026 Planning Commission Files" and "2027 Planning Commission Files".
+
+  - slug: wilmington-bza
+    name: Wilmington Board of Zoning Appeals
+    type: city
+    governing_body: Board of Zoning Appeals
+    meeting_schedule: null
+    office: null
+    grounded_from: wilmington-bza-page-2026-12
+    note: >-
+      Hears appeals from the Building Inspector and decides "permits for conditional uses,
+      development plans or other uses as required by the Wilmington Zoning Code" and variances. No
+      cadence printed. Observed live 2026-12-21: dated meetings on the first Monday at 5:30 pm in
+      the Municipal Building Council Chambers. Distinct from the county BZA
+      (`clinton-county-bza`).
+    publishing:
+      website: https://wilmingtonohio.gov/departments/board-of-zoning-appeals/
+      records_url: https://wilmingtonohio.gov/bza-meetings/
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          ProudCity (WordPress); discovery's `granicus` is the same false positive. Per-meeting pages,
+          as for Council.
+
+  # ── Villages (7) — names grounded in clinton-boe-elected-officials-2026-12 ──
+  # Website, where given, is the one the BOE roster itself prints on the village's Mayor line.
+  - slug: blanchester
+    name: Village of Blanchester
+    type: village
+    governing_body: Member of Council
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: >-
+      Six council seats; also a three-seat Board of Trustees of Public Affairs (the village's
+      utility board), a separate meeting-holding body not enumerated as a row. The roster prints
+      "318 E. MAIN ST. BLANCHESTER , OH 45107" on the Mayor's line, not the Council's, so it is not
+      promoted to `office`.
+    publishing:
+      website: https://www.blanvillage.com/council
+      records_url: null
+      platform: wix
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Wix, verified (wix.com / static.wixstatic.com signatures). Discovery's records candidates
+          (/bpa-meeting-minutes and its yearly copies) are the Board of Trustees of Public Affairs'
+          minutes, NOT Council's, so they are not recorded as this body's records_url. The site posts
+          Council legislation by year ("2025 Documents": ordinances and resolutions), and no Council
+          minutes page was found.
+
+  - slug: clarksville
+    name: Village of Clarksville
+    type: village
+    governing_body: Member of Council
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: >-
+      The roster shows all six council seats VACANT as of 2026-12-18. Mayor's line: "205 W. MAIN
+      ST. CLARKSVILLE , OH 45113".
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: martinsville
+    name: Village of Martinsville
+    type: village
+    governing_body: Member of Council
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: Six council seats, three vacant as of 2026-12-18. Served by the county-owned Martinsville/Midland sewer (County Boards page).
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: midland
+    name: Village of Midland
+    type: village
+    governing_body: Member of Council
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: >-
+      Six council seats, three vacant as of 2026-12-18. Mayor's line: "111 S. BROADWAY MIDLAND , OH
+      45148".
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: new-vienna
+    name: Village of New Vienna
+    type: village
+    governing_body: Member of Council
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: Six council seats.
+    publishing:
+      website: https://newvienna.webnode.page/
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's http://www.newvienna.net/ answers 301 to https://newvienna.webnode.page/ (Webnode,
+          not in the Platform enum). Its navigation carries no minutes, agenda or council page.
+
+  - slug: port-william
+    name: Village of Port William
+    type: village
+    governing_body: Member of Council
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: Six council seats, two vacant as of 2026-12-18.
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: sabina
+    name: Village of Sabina
+    type: village
+    governing_body: Member of Council
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: >-
+      Six council seats, one vacant as of 2026-12-18. Mayor's line: "99 N. HOWARD ST. SABINA , OH
+      45169".
+    publishing:
+      website: http://sabinaohio.us/
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          A hand-built static site (no CMS signature). Its Government menu lists Ordinances, Resolutions
+          and Elected Officials; no minutes or agenda page found.
+
+  # ── Townships (13) — grounded in clinton-boe-elected-officials-2026-12 ─────
+  # Three trustee seats each; the roster prints no township-hall address or cadence for any.
+  - slug: adams-township
+    name: Adams Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: chester-township
+    name: Chester Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: clark-township
+    name: Clark Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: green-township
+    name: Green Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: The roster's fiscal-officer line is "PO BOX 309 NEW VIENNA , OH 45159" — a mailing address, not a meeting place.
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: jefferson-township
+    name: Jefferson Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: liberty-township
+    name: Liberty Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: >-
+      ⚠️ Not Liberty Township, BUTLER County — the separate data-center zoning fight data-centers.md
+      names. This is Clinton County's.
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: marion-township
+    name: Marion Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: richland-township
+    name: Richland Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: union-township
+    name: Union Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: >-
+      The Amazon campus's township. Its annexation into the City was a Type II annexation and the
+      auditor carries the annexed acreage in tax district 285 "UNION TWP-WILMINGTON"
+      (data-centers.md, `[verified — auditor CAMA]`), so the land stays in the township while the
+      City zones it. ⚠️ Ohio has a Union Township in many counties (Clermont, Warren, Madison and
+      others); this one is tied to Clinton County by the county BOE roster.
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: vernon-township
+    name: Vernon Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: The roster's fiscal-officer line is "PO BOX 3 CLARKSVILLE , OH 45113" — a mailing address, not a meeting place.
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: washington-township
+    name: Washington Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: wayne-township
+    name: Wayne Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  - slug: wilson-township
+    name: Wilson Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: null
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: null
+      records_url: null
+      platform: unknown
+
+  # ── School boards (4 of 9) — grounded in clinton-boe-elected-officials-2026-12 ──
+  # Five members each. `office` and the website are the district's own line on the roster.
+  - slug: wilmington-city-schools-board
+    name: Wilmington City School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 341 S. NELSON AVE WILMINGTON , OH 45177
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: >-
+      Named (as "Wilmington City Schools") among the four payees of the Amazon campus's PILOT,
+      from the FAQ (data-centers.md §1.1). The separate School Compensation Agreement signed
+      2025-11-19 is recorded there without its counterparty named; whether this board is it is
+      `[open]` until the instrument is pulled.
+    publishing:
+      website: http://www.wilmington.k12.oh.us/information/boe
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's URL answered HTTP 500 on 2026-12-21. Not searched further.
+          The website is the one the BOE roster prints, kept as the lead; a stale
+          roster link is not evidence the board publishes nothing.
+
+  - slug: clinton-massie-schools-board
+    name: Clinton-Massie Local School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 2556 LEBANON RD. CLARKSVILLE , OH 45113
+    grounded_from: clinton-boe-elected-officials-2026-12
+    note: The roster spells it "Clinton Massie Local School District" (no hyphen).
+    publishing:
+      website: http://www.clinton-massie.k12.oh.us/leadership/board_of_education
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's URL timed out (connect) on 2026-12-21. Not searched further.
+          The website is the one the BOE roster prints, kept as the lead; a stale
+          roster link is not evidence the board publishes nothing.
+
+  - slug: east-clinton-schools-board
+    name: East Clinton Local School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 97 ASTRO WAY SABINA , OH 45169
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: http://www.east-clinton.k12.oh.us/BOE/BOE_Homepage.html
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's URL refused the connection on 2026-12-21. Not searched further.
+          The website is the one the BOE roster prints, kept as the lead; a stale
+          roster link is not evidence the board publishes nothing.
+
+  - slug: blanchester-schools-board
+    name: Blanchester Local School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 951 CHERRY ST. BLANCHESTER , OH 45107
+    grounded_from: clinton-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.blanschools.org/board-members.html
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's URL answered HTTP 404 on 2026-12-21. Not searched further.
+          The website is the one the BOE roster prints, kept as the lead; a stale
+          roster link is not evidence the board publishes nothing.

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T13:25:18.585646+00:00'
+reconciled_at: '2026-12-21T13:59:03.653159+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4657,6 +4657,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:wapakoneta
+  subdivisions-wilmington:
+    exists: true
+    sha256: 3fadc8e7f88d436fbee2178beec801595d1c66f92c48e08ae871adb4f5a6a693
+    size_bytes: 1533077
+    lfs_materialized: true
+    file_count: 11
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wilmington
   subdivisions-youngstown:
     exists: true
     sha256: f0e85402536796211383a5945c5c5c22d4d1cd4a12501aeee43809771afb484b

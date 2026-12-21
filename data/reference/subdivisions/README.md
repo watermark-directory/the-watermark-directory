@@ -205,6 +205,24 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard wapakoneta
 | --- | --- | --- |
 | `reference/subdivisions/wapakoneta/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-wilmington` — Clinton County OH political subdivisions — meeting-records registry (Wilmington)
+
+Source: Nine as-served HTML captures committed under data/documents/wilmington/reference/ — the Clinton County Board of Elections elected-officials roster, the county's Commissioners, County Boards and Directory pages, the Regional Planning Commission's home page, and the City of Wilmington's Public Meetings, Council, Planning Commission and BZA pages; publishing blocks from a read-only discovery pass (`watermark --site wilmington subdivisions discover`, 2026-12-21) folded in by hand · License: public record / public domain · Access: public · Site scope: site:wilmington · Refresh: on-demand, last 2026-12-21
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/wilmington/subdivisions.yaml` | application/x-yaml | no |
+| `documents/wilmington/reference/filename-map.yaml` | application/x-yaml | no |
+| `documents/wilmington/reference/clinton-county-elected-officials.boe-ohio-gov.html` | text/html | no |
+| `documents/wilmington/reference/clinton-county-commissioners.co-clinton-oh-us.html` | text/html | no |
+| `documents/wilmington/reference/clinton-county-boards.co-clinton-oh-us.html` | text/html | no |
+| `documents/wilmington/reference/clinton-county-directory.co-clinton-oh-us.html` | text/html | no |
+| `documents/wilmington/reference/clinton-county-rpc-home.clintoncountyrpc-org.html` | text/html | no |
+| `documents/wilmington/reference/wilmington-public-meetings.wilmingtonohio-gov.html` | text/html | no |
+| `documents/wilmington/reference/wilmington-city-council.wilmingtonohio-gov.html` | text/html | no |
+| `documents/wilmington/reference/wilmington-planning-commission.wilmingtonohio-gov.html` | text/html | no |
+| `documents/wilmington/reference/wilmington-board-of-zoning-appeals.wilmingtonohio-gov.html` | text/html | no |
+
 ### `subdivisions-youngstown` — Mahoning County Political-Subdivision Meeting-Records Registry (Youngstown)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard youngstown` (2026-12-17). No Mahoning County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site youngstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:youngstown · Refresh: on-demand
