@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-09-03T12:25:50+00:00'
+  generated_at: '2026-12-21T20:50:02+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 3
-    bytes: 3700951
-    distinct_addresses: 3
+    artifacts: 5
+    bytes: 4399838
+    distinct_addresses: 5
 artifacts:
 - rel: documents/wpafb/ccr/2025-Water-Quality-Report.pdf
   sha256: 3d82a6b53b03d422b74a308c07c0f095c0ce63c78683eb53a0bea63f987c0ffd
@@ -21,6 +21,16 @@ artifacts:
   sha256: 67899e9e1f782e55f547207c1fccc292070b127ca2fbfb6158f6aef0cd37162a
   bytes: 2385648
   media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/reference/greene-county-elected-officials.boe-ohio-gov.pdf
+  sha256: c117a2e66dd971d7c32f479089734b406046d3bad69c7e951b71da2c3a90212f
+  bytes: 632328
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/reference/montgomery-county-planning-commission-2026-dates.selectmcohio-com.docx
+  sha256: 53acaf39830bdf45bb8d14ba1609b0b7a684db981a9a7438f64a1f5e9cca120b
+  bytes: 66559
+  media_type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
   redistributable: true
 - rel: documents/wpafb/ssa/SSA_greatmiaminorth_FR.pdf
   sha256: ed935b037a721d5de753db5051a3b0ddaddf46e4c4864217bd6d0ff5405d5c3b

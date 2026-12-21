@@ -1,0 +1,1098 @@
+# Dayton · WPAFB (wpafb) — political-subdivision public-meeting records registry. Issue #1272.
+# Onboarding checklist item 5, enumerated 2026-12-21 from captures committed under
+# data/documents/wpafb/reference/ (see its filename-map.yaml).
+#
+# ⚠️ THERE IS NO MONTGOMERY COUNTY "DIRECTORY OF OFFICIALS" IN THIS SET, AND THE TWO COUNTIES ARE
+# GROUNDED DIFFERENTLY — that difference is the point of the file.
+#
+#   · MONTGOMERY (the site's county) is anchored, as at Wilmington, by the county Board of
+#     Elections elected-officials roster (lookup.boe.ohio.gov, a FORM POST). It names every city,
+#     village, township and school board whose voters vote in the county, with seat counts, an
+#     office line and a website — and NO cadence. Three further POSTs (district types CITIES,
+#     VILLAGES, TOWNSHIPS) are captured because the all-officials output does not print a body's
+#     TYPE for titles like "MORAINE COUNCIL" or "OAKWOOD MAYOR/COUNCIL"; the typed outputs do.
+#     Cadence comes only from a body's own captured page (Dayton, Huber Heights, Riverside) or the
+#     county's boards-and-commissions application (go.mcohio.org), which prints a "Meetings" field.
+#   · GREENE (the base's other county, Fairborn at the main gate) publishes a Findlay-style list:
+#     the Greene County BOE "2026 ELECTED OFFICIALS LIST" PDF prints every city, village, township
+#     and school board WITH its regular-meeting cadence and office. So Greene rows carry cadences
+#     and Montgomery rows mostly do not — the schema behaving correctly, not a transcription gap.
+#
+# ⚠️ www.mcohio.org and www.greenecountyohio.gov answered every request with a Cloudflare challenge
+# (HTTP 403, "Attention Required!") on 2026-12-21. Nothing behind them was captured, and no
+# challenge was solved. So the Montgomery County Board of Commissioners' own page (cadence) and the
+# Greene County Regional Planning & Coordinating Commission's page are NOT in this set: the
+# Montgomery BCC row carries `meeting_schedule: null`, and the Greene RPCC is not enumerated.
+#
+# `publishing:` is a live-web finding folded in BY HAND (`watermark --site wpafb subdivisions
+# discover` is read-only and never rewrites this file). No discovery pass has run: every row is
+# `platform: unknown` with no `discovered:` block, i.e. NOT YET LOOKED. Websites are the ones the
+# grounding source prints. See src/watermark/civic/CLAUDE.md.
+meta:
+  site: wpafb
+  subject: Montgomery County and Greene County, Ohio political subdivisions — public-meeting records registry (Dayton · WPAFB)
+  description: >-
+    Meeting-holding bodies for the Dayton · WPAFB watershed point (Mad River / Great Miami): every
+    general-purpose local government and in-county school board of Montgomery County, the
+    county-level and regional bodies relevant to water and land, and the Greene County bodies
+    adjacent to the Wright-Patterson enclave. Grounded facts come from the committed captures below;
+    every body whose cadence no committed source prints carries `meeting_schedule: null`. The
+    `publishing:` block is the read-only discovery pass folded in by hand and carries its own
+    `discovered:` provenance (none yet).
+  grounded_sources:
+    - id: montgomery-boe-elected-officials-2026-12
+      file: data/documents/wpafb/reference/montgomery-county-elected-officials.boe-ohio-gov.html
+      title: Montgomery County Board of Elections — Elected Officials (all, excluding central committee)
+      asof: "2026-12-19"        # the page's own "last updated: 12/19/26 12:35:23 AM"
+      note: >-
+        The response to a FORM POST (district type X3), not a GET of its URL — the request is
+        recorded in the capture manifest. The completeness anchor for Montgomery County. Grounds
+        `name` and `governing_body` (the OFFICE title it prints) and `office` (the line printed on
+        that title) for every school-board row. It prints no cadence for any body. ⚠️ Cite it for
+        the BODY, never for a current officeholder beyond its own 2026-12-19 date.
+    - id: montgomery-boe-cities-2026-12
+      file: data/documents/wpafb/reference/montgomery-county-elected-officials-cities.boe-ohio-gov.html
+      title: Montgomery County Board of Elections — Elected Officials, district type CITIES
+      asof: "2026-12-19"
+      note: >-
+        FORM POST, district type 4. Grounds `type: city` (and name, office title, office line) for
+        the 17 municipalities it files as cities — Springboro among them, which is not enumerated
+        (see county_enumeration).
+    - id: montgomery-boe-villages-2026-12
+      file: data/documents/wpafb/reference/montgomery-county-elected-officials-villages.boe-ohio-gov.html
+      title: Montgomery County Board of Elections — Elected Officials, district type VILLAGES
+      asof: "2026-12-19"
+      note: FORM POST, district type 5. Files Carlisle as a VILLAGE, with Farmersville, New Lebanon, Phillipsburg and Verona.
+    - id: montgomery-boe-townships-2026-12
+      file: data/documents/wpafb/reference/montgomery-county-elected-officials-townships.boe-ohio-gov.html
+      title: Montgomery County Board of Elections — Elected Officials, district type TOWNSHIPS
+      asof: "2026-12-19"
+      note: FORM POST, district type 6. Ten townships, Clearcreek among them (not enumerated).
+    - id: montgomery-county-boards-2026-12
+      file: data/documents/wpafb/reference/montgomery-county-boards-directory.go-mcohio-org.html
+      title: Montgomery County, Ohio — Boards and Commissions directory (Board of County Commissioners)
+      asof: "2026-12-21"        # captured; the page prints no date of its own
+      note: >-
+        The county's commissioner-appointed boards ("more than 40"), on go.mcohio.org — a
+        different host from the Cloudflare-fronted www.mcohio.org. Grounds the Board of County
+        Commissioners' name and the existence of the appointed bodies; per-board pages below.
+    - id: montgomery-planning-commission-board-2026-12
+      file: data/documents/wpafb/reference/montgomery-county-planning-commission-board.go-mcohio-org.html
+      title: Montgomery County — Board and Commission Details, Planning Commission (bid=41)
+      asof: "2026-12-21"
+    - id: montgomery-port-authority-board-2026-12
+      file: data/documents/wpafb/reference/port-authority-board.go-mcohio-org.html
+      title: Montgomery County — Board and Commission Details, Port Authority (Dayton and Montgomery County) (bid=42)
+      asof: "2026-12-21"
+    - id: montgomery-wpafb-airport-zoning-board-2026-12
+      file: data/documents/wpafb/reference/wpafb-airport-zoning-board.go-mcohio-org.html
+      title: Montgomery County — Board and Commission Details, WPAFB Airport Zoning (bid=50)
+      asof: "2026-12-21"
+    - id: montgomery-mvrpc-board-2026-12
+      file: data/documents/wpafb/reference/mvrpc-board.go-mcohio-org.html
+      title: Montgomery County — Board and Commission Details, Miami Valley Regional Planning Commission - MVRPC - Executive Committee (bid=32)
+      asof: "2026-12-21"
+    - id: montgomery-planning-commission-dates-2026
+      file: data/documents/wpafb/reference/montgomery-county-planning-commission-2026-dates.selectmcohio-com.docx
+      title: Montgomery County Planning Commission — 2026 Closing Dates for Case Submissions and Planning Commission Dates (memo, 2025-12-02)
+      asof: "2025-12-02"        # the memo's own DATE line
+    - id: montgomery-planning-page-2026-12
+      file: data/documents/wpafb/reference/montgomery-county-planning.selectmcohio-com.html
+      title: SelectMCOhio (Montgomery County) — Planning
+      asof: "2026-12-21"
+    - id: mvrpc-board-of-directors-2026-12
+      file: data/documents/wpafb/reference/mvrpc-board-of-directors.mvrpc-org.html
+      title: Miami Valley Regional Planning Commission — Board of Directors (Meeting Center)
+      asof: "2026-12-21"
+    - id: mcd-meetings-2026-12
+      file: data/documents/wpafb/reference/mcd-meetings-and-minutes.mcdwater-org.html
+      title: Miami Conservancy District — Board Meetings, Agendas and Minutes
+      asof: "2026-12-21"
+    - id: montgomery-swcd-home-2026-12
+      file: data/documents/wpafb/reference/montgomery-swcd-home.montgomeryswcd-org.html
+      title: Montgomery Soil & Water Conservation District — home page
+      asof: "2026-12-21"
+    - id: dayton-city-commission-office-2026-12
+      file: data/documents/wpafb/reference/dayton-city-commission-office.daytonohio-gov.html
+      title: City of Dayton — City Commission Office
+      asof: "2026-12-21"
+    - id: huber-heights-council-2026-12
+      file: data/documents/wpafb/reference/huber-heights-council.hhoh-org.html
+      title: City of Huber Heights — Council
+      asof: "2026-12-21"
+    - id: riverside-city-council-2026-12
+      file: data/documents/wpafb/reference/riverside-city-council.riversideoh-gov.html
+      title: City of Riverside — City Council
+      asof: "2026-12-21"
+    - id: riverside-planning-commission-2026-12
+      file: data/documents/wpafb/reference/riverside-planning-commission.riversideoh-gov.html
+      title: City of Riverside — Planning Commission
+      asof: "2026-12-21"
+    - id: greene-boe-elected-officials-2026-12
+      file: data/documents/wpafb/reference/greene-county-elected-officials.boe-ohio-gov.pdf
+      title: Greene County Board of Elections — 2026 Elected Officials List (PDF)
+      asof: "2026-12-07"        # the server's Last-Modified; the PDF prints no date of its own
+      note: >-
+        A GET of a PDF linked from boe.ohio.gov/greene/elected-officials/. Findlay-style: prints
+        each body's office, "Regular Meetings" / "Work Sessions" cadence and website. Its own
+        DISCLAIMER says it "is believed to be accurate, but is not guaranteed" and that each
+        jurisdiction supplies its own data — a cadence here is the jurisdiction's self-report via
+        the BOE. The completeness anchor for Greene County, though only the bodies adjacent to the
+        enclave are enumerated.
+    - id: fairborn-city-council-2026-12
+      file: data/documents/wpafb/reference/fairborn-city-council.fairbornoh-gov.html
+      title: City of Fairborn — City Council
+      asof: "2026-12-21"
+    - id: fairborn-planning-board-2026-12
+      file: data/documents/wpafb/reference/fairborn-planning-board.fairbornoh-gov.html
+      title: City of Fairborn — Planning Board
+      asof: "2026-12-21"
+    - id: beavercreek-public-meetings-2026-12
+      file: data/documents/wpafb/reference/beavercreek-public-meetings.beavercreekohio-gov.html
+      title: City of Beavercreek — Public Meetings
+      asof: "2026-12-21"
+    - id: beavercreek-planning-commission-2026-12
+      file: data/documents/wpafb/reference/beavercreek-planning-commission.beavercreekohio-gov.html
+      title: City of Beavercreek — Planning Commission
+      asof: "2026-12-21"
+  county_enumeration:
+    tag: '[verified]'
+    statement: >-
+      The Montgomery County Board of Elections roster files seventeen municipalities as CITIES
+      (Brookville, Centerville, Clayton, Dayton, Englewood, Germantown, Huber Heights, Kettering,
+      Miamisburg, Moraine, Oakwood, Riverside, Springboro, Trotwood, Union, Vandalia, West
+      Carrollton), five as VILLAGES (Carlisle, Farmersville, New Lebanon, Phillipsburg, Verona) and
+      ten TOWNSHIPS (Butler, Clay, Clearcreek, German, Harrison, Jackson, Jefferson, Miami, Perry,
+      Washington), and lists twenty-two boards of education plus three ESC governing boards.
+    source: montgomery-boe-elected-officials-2026-12
+    note: >-
+      The completeness anchor. NOT enumerated as rows: Springboro (city), Carlisle and Verona
+      (villages), Clearcreek Township, and six school boards (Beavercreek, Fairborn, Carlisle,
+      Springboro, Preble Shawnee, Tri-County North) plus the Montgomery, Preble and Warren County
+      ESC boards. The roster lists them because some of their voters vote in Montgomery County
+      `[inference]`; the bodies sit in Warren, Preble or Greene County `[reference — not grounded
+      by any committed source here]`, and the roster's own office lines (SPRINGBORO, CARLISLE,
+      VERONA, CAMDEN, LEWISBURG, BEAVERCREEK, FAIRBORN) are consistent with that. Fairborn's and
+      Beavercreek's boards of education are also on the Greene roster, with cadences. Add one if
+      the record reaches it. The Montgomery County ESC governing board is in-county and omitted only
+      for parity with Wilmington, which did not enumerate ESC boards.
+  not_captured:
+    - body: Board of Montgomery County Commissioners — own page (cadence)
+      route: https://www.mcohio.org/685/Board-of-County-Commissioners
+      why: Cloudflare challenge (HTTP 403) on 2026-12-21; not solved. Row kept, cadence null.
+    - body: Greene County Regional Planning & Coordinating Commission
+      route: https://www.greenecountyohio.gov/ (all paths)
+      why: >-
+        Cloudflare challenge (HTTP 403) on 2026-12-21; not solved. No captured source names the
+        body, so it is not enumerated. The Greene County Board of Commissioners' cadence is
+        grounded from the Greene BOE PDF instead.
+    - body: Montgomery County Land Reutilization Corporation (Land Bank)
+      route: https://www.mclandbank.com/
+      why: >-
+        The host resolved but returned an empty reply / HTTP/2 protocol error to every request on
+        2026-12-21, and the land bank is not on the county's boards-and-commissions directory. No
+        captured source names it, so it is not enumerated.
+  caveats:
+    - "Meeting cadence is transcribed verbatim from a committed capture, in the page's own phrasing.
+      Where no committed source prints a standing cadence the field is null — a dated calendar is
+      not a standing rule (the county Planning Commission's 2026 dates memo lists second-Thursday
+      dates; the cadence comes from the county board page that states the rule)."
+    - "⚠️ The Montgomery BOE roster prints every title UPPER-CASE (\"BUTLER TOWNSHIP TRUSTEE\",
+      \"DAYTON CITY COMMISSION\"). `governing_body` is that office title with the place name
+      removed and title-cased (\"Township Trustee\", \"City Commission\", \"Village Council\",
+      \"Mayor/Council\"); `office` is kept verbatim, upper-case and with the roster's \" , OH\"
+      spacing."
+    - "⚠️ Same-name traps. Montgomery County's Jefferson and Miami Townships share names with Greene
+      County townships on the Greene roster (not enumerated); Jackson, German and Washington
+      Townships recur across Ohio; Union is a city here and a township in a dozen counties. Every
+      row is tied to its county by the BOE roster that lists it."
+    - "⚠️ Two of the Montgomery cities straddle a county line (Huber Heights and Union reach into
+      Miami County `[reference]`); both are enumerated because the Montgomery roster files them as
+      cities with Montgomery office lines. Wright-Patterson itself is a federal enclave: no row here
+      governs it. The bodies with jurisdiction AROUND it are the WPAFB Airport Zoning board (four
+      counties) and the adjoining municipalities — Riverside, Huber Heights and Dayton on the
+      Montgomery side, Fairborn, Beavercreek and Bath Township on the Greene side."
+    - "`platform: unknown` WITHOUT a `discovered:` block = not yet looked (every row today). It never
+      means the body withholds records, and a null `records_url` is never evidence of withholding."
+
+subdivisions:
+  # ── Montgomery County ──────────────────────────────────────────────────────────────────────────
+  - slug: montgomery-county-commissioners
+    name: Montgomery County Board of County Commissioners
+    type: county_board
+    governing_body: Board of County Commissioners
+    meeting_schedule: null
+    office: 451 W. THIRD ST. 11TH FLOOR DAYTON , OH 45422
+    grounded_from: montgomery-county-boards-2026-12
+    note: >-
+      The boards directory names the "Board of County Commissioners" (Carolyn Rice, Commission
+      President; Judy Dodge; Mary McDonald) and its Clerk of Commission. `office` is the line the
+      BOE roster (montgomery-boe-elected-officials-2026-12) prints on MONTGOMERY COUNTY COMMISSIONER
+      (three seats), kept verbatim. No captured source prints a cadence: the body's own page on
+      www.mcohio.org was behind a Cloudflare challenge on 2026-12-21 (meta.not_captured). The
+      county board appoints the Planning Commission, sits on the WPAFB Airport Zoning board, and
+      appoints to the Port Authority with the City of Dayton.
+    publishing:
+      website: https://www.mcohio.org/685/Board-of-County-Commissioners
+      records_url: null
+      platform: unknown
+
+  - slug: montgomery-county-planning-commission
+    name: Montgomery County Planning Commission
+    type: county_department
+    governing_body: Planning Commission
+    meeting_schedule: Second Thursday of each month, 8:30 AM
+    office: 451 W. Third St. Dayton, OH 45422
+    grounded_from: montgomery-planning-commission-board-2026-12
+    note: >-
+      "Eleven members appointed by BCC(including three County Commissioners)", ORC 713.22; function
+      "Prepares and maintains a comprehensive plan to promote orderly and efficient development of
+      county land". The SelectMCOhio Planning page (montgomery-planning-page-2026-12) adds that it
+      "serves as the platting authority for unincorporated township lands within the County" and
+      advises townships on zoning amendments. `office` is the board page's contact block
+      (Community & Economic Development); the 2026 dates memo (montgomery-planning-commission-dates-2026)
+      prints "451 West Third Street, 10th Floor Dayton, OH 45422-1110" on its letterhead and lists
+      thirteen second-Thursday meeting dates from 2026-01-08 to 2027-01-07 — consistent with, but
+      not the source of, the cadence. ⚠️ Not the City of Montgomery (Hamilton County) Planning
+      Commission, which shares the name in search results.
+    publishing:
+      website: https://www.selectmcohio.com/planning
+      records_url: null
+      platform: unknown
+
+  - slug: montgomery-port-authority
+    name: Port Authority (Dayton and Montgomery County)
+    type: special_district
+    governing_body: null
+    meeting_schedule: Monthly
+    office: The Dayton Port 8 N. Main Street Dayton, OH 45402
+    grounded_from: montgomery-port-authority-board-2026-12
+    note: >-
+      ORC 4582.21; function "Economic Development Financing"; "Nine members appointed by County and
+      City of Dayton", four-year terms. The page names no governing-body title, so none is
+      supplied. Its own site (daytonport.com, styled "Dayton/Montgomery County Port Authority",
+      Squarespace) links a "board-of-trustees" route under the text "Who We Are" — not captured.
+      "Monthly" is the county page's whole Meetings entry; it states no day.
+    publishing:
+      website: https://daytonport.com/
+      records_url: null
+      platform: unknown
+
+  - slug: wpafb-airport-zoning
+    name: WPAFB Airport Zoning
+    type: special_district
+    governing_body: null
+    meeting_schedule: null
+    office: 451 W. Third St. Dayton, OH 45422
+    grounded_from: montgomery-wpafb-airport-zoning-board-2026-12
+    note: >-
+      The joint body that "Regulates land use and reduces hazards to health and safety in areas
+      around Wright Patterson Air Force Base", composed of "Three Montgomery County Commissioners,
+      three Clark County Commissioners, three Greene County Commissioners and three Miami County
+      Commissioners" (ORC 4563.03). ⚠️ The page's Meetings field prints "4563.03" — the ORC
+      section, not a cadence — so `meeting_schedule` is null. `office` is the page's contact block
+      (a Montgomery County address). The one meeting-holding body in this registry whose
+      jurisdiction is defined BY the base; its minutes are the land-use record around the fence.
+    publishing:
+      website: https://go.mcohio.org/applications/BCC/boards/board_view.cfm?bid=50
+      records_url: null
+      platform: unknown
+
+  - slug: mvrpc
+    name: Miami Valley Regional Planning Commission
+    type: special_district
+    governing_body: Board of Directors
+    meeting_schedule: >-
+      The Board of Directors meets at the Dayton Area Board of Realtors (DABR) the first Thursday
+      of every month (subject to cancellation).
+    office: 10 North Ludlow Street Dayton, OH 45402
+    grounded_from: mvrpc-board-of-directors-2026-12
+    note: >-
+      The regional planning commission (ORC 713.21) for the Dayton region; Greene County is also a
+      member `[reference]`. `office` is the contact block on the county's board page
+      (montgomery-mvrpc-board-2026-12), which also prints "First Thursday, Monthly 8:30 PM (Full)
+      1st Thursday monthly (Directors)". ⚠️ The two captures disagree on the hour: the MVRPC page's
+      upcoming-meeting teaser shows "9:00 a.m. - 10:30 a.m.", and "8:30 PM" on the county page is
+      most likely a typo for a.m. `[inference]`; only the day is common ground, and the verbatim
+      MVRPC sentence (which states no hour) is the one transcribed. The MVRPC Executive Committee,
+      TAC and Water & Environment subcommittee are separate meeting series, not enumerated.
+    publishing:
+      website: https://www.mvrpc.org/our-members/meeting-center/board-directors
+      records_url: null
+      platform: unknown
+
+  - slug: miami-conservancy-district
+    name: Miami Conservancy District
+    type: special_district
+    governing_body: Board of Directors
+    meeting_schedule: null
+    office: MCD Headquarters, 38 E. Monument Ave., Dayton, OH 45402
+    grounded_from: mcd-meetings-2026-12
+    note: >-
+      The Great Miami flood-protection and water district. The page prints "Meeting location is MCD
+      Headquarters, 38 E. Monument Ave., Dayton, OH 45402 unless otherwise announced" and that
+      "Confirmed meeting times and locations are announced on our news page" — no standing cadence,
+      so null. `office` is that printed meeting location. It posts minutes for the Board of
+      Directors, the Board of Appraisers, and two subdistricts (Aquifer Preservation; River Corridor
+      Improvement) — separate series an ingest must split by body.
+    publishing:
+      website: https://www.mcdwater.org/about-mcd/meetings-and-minutes
+      records_url: null
+      platform: unknown
+
+  - slug: montgomery-swcd
+    name: Montgomery Soil & Water Conservation District
+    type: special_district
+    governing_body: Board of Supervisors
+    meeting_schedule: Board meetings are held the first Wednesday of each month.
+    office: 10025 Amity Road, Brookville, Ohio 45309
+    grounded_from: montgomery-swcd-home-2026-12
+    note: >-
+      "a political subdivision of the State of Ohio" "administered by an elected Board of
+      Supervisors" (three-year terms). The page prints no meeting hour or meeting place.
+    publishing:
+      website: https://www.montgomeryswcd.org/
+      records_url: null
+      platform: unknown
+
+  # ── Cities (16 councils + 1 planning commission) — BOE roster, district type CITIES ─────────────
+  # Office is the line the roster prints on the COUNCIL title, kept verbatim with its spacing;
+  # website is the one the roster prints. Cadence null unless a captured city page prints one.
+  - slug: brookville-city-council
+    name: Brookville City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 301 SYCAMORE ST. P.O. BOX 10 BROOKVILLE , OH 45309
+    grounded_from: montgomery-boe-cities-2026-12
+    note: Six council seats (BROOKVILLE CITY COUNCIL) plus a Mayor.
+    publishing:
+      website: https://brookvilleohio.com/
+      records_url: null
+      platform: unknown
+
+  - slug: centerville-city-council
+    name: Centerville City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 100 W. SPRING VALLEY RD. CENTERVILLE , OH 45458
+    grounded_from: montgomery-boe-cities-2026-12
+    note: Six council seats plus a Mayor.
+    publishing:
+      website: https://www.centervilleohio.gov/
+      records_url: null
+      platform: unknown
+
+  - slug: clayton-city-council
+    name: Clayton City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 6996 TAYWOOD RD. ENGLEWOOD , OH 45315
+    grounded_from: montgomery-boe-cities-2026-12
+    note: >-
+      Three at-large and three ward seats (wards 1-3) plus a Mayor. The office line is the
+      at-large title's; it prints an ENGLEWOOD mailing city.
+    publishing:
+      website: https://www.clayton.oh.us/
+      records_url: null
+      platform: unknown
+
+  - slug: englewood-city-council
+    name: Englewood City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 333 W. NATIONAL RD. ENGLEWOOD , OH 45322
+    grounded_from: montgomery-boe-cities-2026-12
+    note: Six council seats plus a Mayor.
+    publishing:
+      website: https://www.englewood.oh.us/
+      records_url: null
+      platform: unknown
+
+  - slug: germantown-city-council
+    name: Germantown City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 1 N. PLUM ST. GERMANTOWN , OH 45327
+    grounded_from: montgomery-boe-cities-2026-12
+    note: Six council seats plus a Mayor.
+    publishing:
+      website: https://germantown.oh.us/
+      records_url: null
+      platform: unknown
+
+  - slug: kettering-city-council
+    name: Kettering City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 3600 SHROYER RD. KETTERING , OH 45429
+    grounded_from: montgomery-boe-cities-2026-12
+    note: Two at-large and four district seats plus a Mayor.
+    publishing:
+      website: https://www.ketteringoh.org/
+      records_url: null
+      platform: unknown
+
+  - slug: miamisburg-city-council
+    name: Miamisburg City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 10 N. FIRST ST. MIAMISBURG , OH 45342
+    grounded_from: montgomery-boe-cities-2026-12
+    note: Three at-large and four ward seats plus a Mayor.
+    publishing:
+      website: https://cityofmiamisburg.com/
+      records_url: null
+      platform: unknown
+
+  - slug: moraine-city-council
+    name: Moraine City Council
+    type: city
+    governing_body: Council
+    meeting_schedule: null
+    office: 4200 DRYDEN RD. MORAINE , OH 45439
+    grounded_from: montgomery-boe-cities-2026-12
+    note: >-
+      The roster titles it MORAINE COUNCIL (two at-large, four district seats) and files it
+      under district type CITIES.
+    publishing:
+      website: https://ci.moraine.oh.us/
+      records_url: null
+      platform: unknown
+
+  - slug: oakwood-city-council
+    name: Oakwood City Council
+    type: city
+    governing_body: Mayor/Council
+    meeting_schedule: null
+    office: 30 PARK AVE. OAKWOOD , OH 45419
+    grounded_from: montgomery-boe-cities-2026-12
+    note: >-
+      The roster prints one five-seat OAKWOOD MAYOR/COUNCIL office, filed under CITIES.
+    publishing:
+      website: www.oakwoodohio.gov
+      records_url: null
+      platform: unknown
+
+  - slug: trotwood-city-council
+    name: Trotwood City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 3035 OLIVE RD. TROTWOOD , OH 45426
+    grounded_from: montgomery-boe-cities-2026-12
+    note: Two at-large and four district seats plus a Mayor.
+    publishing:
+      website: www.trotwood.org
+      records_url: null
+      platform: unknown
+
+  - slug: union-city-council
+    name: Union City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 118 N. MAIN ST. UNION , OH 45322
+    grounded_from: montgomery-boe-cities-2026-12
+    note: >-
+      Six council seats plus a Mayor. ⚠️ Not the City of Union in any other state, nor any Union
+      Township.
+    publishing:
+      website: www.unionoh.org
+      records_url: null
+      platform: unknown
+
+  - slug: vandalia-city-council
+    name: Vandalia City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 333 JAMES E. BOHANAN DR. VANDALIA , OH 45377
+    grounded_from: montgomery-boe-cities-2026-12
+    note: Six council seats plus a Mayor.
+    publishing:
+      website: www.vandaliaohio.org
+      records_url: null
+      platform: unknown
+
+  - slug: west-carrollton-city-council
+    name: West Carrollton City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: null
+    office: 300 E. CENTRAL AVE. WEST CARROLLTON , OH 45449
+    grounded_from: montgomery-boe-cities-2026-12
+    note: Six council seats plus a Mayor.
+    publishing:
+      website: www.westcarrollton.org
+      records_url: null
+      platform: unknown
+
+  # The three cities on the base's Montgomery side carry their own captured page.
+  - slug: dayton-city-commission
+    name: Dayton City Commission
+    type: city
+    governing_body: City Commission
+    meeting_schedule: >-
+      6:00 p.m. on the first, third, and fifth Wednesday of the month; 8:30 a.m. on the second and
+      fourth Wednesday of the month
+    office: 101 W. Third St. Second Floor Dayton, OH 45402
+    grounded_from: dayton-city-commission-office-2026-12
+    note: >-
+      Name and type from the BOE CITIES roster (DAYTON CITY COMMISSION, four seats, plus DAYTON CITY
+      MAYOR). The page prints the two meeting times as two lines under "Meetings"; they are joined
+      here with a semicolon and nothing else changed. The county seat; the City and the County
+      jointly appoint the Port Authority. Dayton's Plan Board and BZA are separate bodies, not
+      captured.
+    publishing:
+      website: https://www.daytonohio.gov/159/City-Commission-Office
+      records_url: null
+      platform: unknown
+
+  - slug: huber-heights-city-council
+    name: Huber Heights City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: >-
+      6:00 p.m. 2nd and 4th Monday of every month (except for the 4th Monday in June, July, August,
+      and December and holidays)
+    office: Huber Heights City Governance Center - Council Chambers 6151 Brandt Pike
+    grounded_from: huber-heights-council-2026-12
+    note: >-
+      Name and type from the BOE CITIES roster (two at-large and six ward seats plus a Mayor; the
+      roster's office line is "6131 TAYLORSVILLE RD. HUBER HEIGHTS , OH 45424"). `office` is the
+      meeting place the Council page prints. The page also prints work sessions at "6:00 p.m.
+      Generally, 1st and 3rd Tuesdays of every month prior to City Council Meetings" — a second
+      series, not transcribed into the cadence. Near the base `[reference — not grounded by a
+      committed source here]`.
+    publishing:
+      website: https://www.hhoh.org/279/Council
+      records_url: null
+      platform: unknown
+
+  - slug: riverside-city-council
+    name: Riverside City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: >-
+      The City Council holds Regular City Council Meetings on the first and third Mondays of each
+      month at 6:00 p.m. in the Council Chambers at City Hall, 5200 Springfield Street, Suite 100,
+      Riverside, OH 45431.
+    office: 5200 SPRINGFIELD ST. RIVERSIDE , OH 45431
+    grounded_from: riverside-city-council-2026-12
+    note: >-
+      Name and type from the BOE CITIES roster (RIVERSIDE COUNCIL, six seats, plus RIVERSIDE MAYOR);
+      `office` is that roster line. Adjoins the base `[reference — not grounded by a committed
+      source here]`.
+    publishing:
+      website: https://www.riversideoh.gov/government/city_council/index.php
+      records_url: null
+      platform: unknown
+
+  - slug: riverside-planning-commission
+    name: Riverside Planning Commission
+    type: city
+    governing_body: Planning Commission
+    meeting_schedule: null
+    office: null
+    grounded_from: riverside-planning-commission-2026-12
+    note: >-
+      "The Planning Commission acts as the platting authority for the City" and "makes
+      recommendations to Council regarding land uses and design standards"; "five (5) residents
+      appointed by City Council and the Mayor as an Ex-Officio member (non-voting)". No cadence
+      printed. Enumerated (unlike other cities' planning bodies) because Riverside adjoins the base
+      `[reference]`.
+    publishing:
+      website: https://www.riversideoh.gov/government/boards_commission/planning_commission/index.php
+      records_url: null
+      platform: unknown
+
+  # ── Villages (3) — grounded in the BOE roster, district type VILLAGES ───────────────────────────
+  - slug: farmersville
+    name: Village of Farmersville
+    type: village
+    governing_body: Village Council
+    meeting_schedule: null
+    office: 117 E. WALNUT ST. FARMERSVILLE , OH 45325
+    grounded_from: montgomery-boe-villages-2026-12
+    note: Six council seats (FARMERSVILLE VILLAGE COUNCIL) plus a Mayor.
+    publishing:
+      website: www.farmersville.us
+      records_url: null
+      platform: unknown
+
+  - slug: new-lebanon
+    name: Village of New Lebanon
+    type: village
+    governing_body: Village Council
+    meeting_schedule: null
+    office: 198 S. CLAYTON RD. NEW LEBANON , OH 45345
+    grounded_from: montgomery-boe-villages-2026-12
+    note: Six council seats plus a Mayor.
+    publishing:
+      website: www.newlebanonoh.org
+      records_url: null
+      platform: unknown
+
+  - slug: phillipsburg
+    name: Village of Phillipsburg
+    type: village
+    governing_body: Village Council
+    meeting_schedule: null
+    office: 10868 BROOKVILLE PHILLIPSBURG RD. P.O. BOX 172 PHILLIPSBURG , OH 45354
+    grounded_from: montgomery-boe-villages-2026-12
+    note: Six council seats plus a Mayor.
+    publishing:
+      website: www.phillipsburgoh.com
+      records_url: null
+      platform: unknown
+
+  # ── Townships (9) — grounded in the BOE roster, district type TOWNSHIPS ─────────────────────────
+  # Three trustee seats each plus a fiscal officer; `office` is the line the roster prints on the
+  # TRUSTEE title. No township cadence is printed by any captured source.
+  - slug: butler-township
+    name: Butler Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: 3510 SUDACHI DR. DAYTON , OH 45414
+    grounded_from: montgomery-boe-townships-2026-12
+    publishing:
+      website: butlertownship.com
+      records_url: null
+      platform: unknown
+
+  - slug: clay-township
+    name: Clay Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: 8207 ARLINGTON RD. BROOKVILLE , OH 45309
+    grounded_from: montgomery-boe-townships-2026-12
+    publishing:
+      website: www.claytownshipoffices.com
+      records_url: null
+      platform: unknown
+
+  - slug: german-township
+    name: German Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: 12102 STATE ROUTE 725 WEST GERMANTOWN , OH 45327
+    grounded_from: montgomery-boe-townships-2026-12
+    note: >-
+      ⚠️ Ohio has German Townships in other counties; this one is tied to Montgomery County by
+      the county BOE roster.
+    publishing:
+      website: https://german-township.org/
+      records_url: null
+      platform: unknown
+
+  - slug: harrison-township
+    name: Harrison Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: 5945 NORTH DIXIE DR. DAYTON , OH 45414
+    grounded_from: montgomery-boe-townships-2026-12
+    publishing:
+      website: https://www.harrisontownship.org/
+      records_url: null
+      platform: unknown
+
+  - slug: jackson-township
+    name: Jackson Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: 49 E. WALNUT ST. FARMERSVILLE , OH 45325
+    grounded_from: montgomery-boe-townships-2026-12
+    note: >-
+      ⚠️ Ohio has a Jackson Township in many counties (Allen County's is a Lima registry slug);
+      this one is tied to Montgomery County by the county BOE roster.
+    publishing:
+      website: https://www.jtwpmc.com/
+      records_url: null
+      platform: unknown
+
+  - slug: jefferson-township
+    name: Jefferson Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: One Business Park DAYTON , OH 45417
+    grounded_from: montgomery-boe-townships-2026-12
+    note: >-
+      ⚠️ Greene County also has a Jefferson Township (Bowersville), not enumerated here.
+    publishing:
+      website: https://www.jeffersontwp.net/
+      records_url: null
+      platform: unknown
+
+  - slug: miami-township
+    name: Miami Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: 2700 LYONS RD. MIAMISBURG , OH 45342
+    grounded_from: montgomery-boe-townships-2026-12
+    note: >-
+      ⚠️ Greene County also has a Miami Township (Yellow Springs), not enumerated here.
+    publishing:
+      website: https://www.miamitownship.com/
+      records_url: null
+      platform: unknown
+
+  - slug: perry-township
+    name: Perry Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: 3025 JOHNSVILLE BROOKVILLE RD. BROOKVILLE , OH 45309
+    grounded_from: montgomery-boe-townships-2026-12
+    publishing:
+      website: https://www.perrytownship-mcoh.org/
+      records_url: null
+      platform: unknown
+
+  - slug: washington-township
+    name: Washington Township
+    type: township
+    governing_body: Township Trustee
+    meeting_schedule: null
+    office: 8200 MCEWEN RD. CENTERVILLE , OH 45458
+    grounded_from: montgomery-boe-townships-2026-12
+    note: >-
+      ⚠️ Clinton County (Wilmington) also has a Washington Township slug; separate registries
+      keep them apart.
+    publishing:
+      website: https://www.washingtontwp.org/
+      records_url: null
+      platform: unknown
+
+  # ── School boards (16 of 22) — grounded in the BOE roster (all officials) ───────────────────────
+  # Five members each (Dayton Public: seven). `name` is the roster's office title less "MEMBER",
+  # title-cased; the district's legal name is not printed there and is not supplied here.
+  - slug: brookville-schools-board
+    name: Brookville Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 75 JUNE PL. BROOKVILLE , OH 45309
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.brookvilleschools.org/
+      records_url: null
+      platform: unknown
+
+  - slug: centerville-schools-board
+    name: Centerville Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 111 VIRGINIA AVE. CENTERVILLE , OH 45428
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.centerville.k12.oh.us/
+      records_url: null
+      platform: unknown
+
+  - slug: dayton-public-schools-board
+    name: Dayton Public Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 136 S. LUDLOW ST. DAYTON , OH 45402
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.dps.k12.oh.us/
+      records_url: null
+      platform: unknown
+
+  - slug: huber-heights-schools-board
+    name: Huber Heights Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 5954 LANGFORD RD. HUBER HEIGHTS , OH 45424
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.myhhcs.org/
+      records_url: null
+      platform: unknown
+
+  - slug: jefferson-township-schools-board
+    name: Jefferson Township Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 2625 S. UNION RD. DAYTON , OH 45417
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.jeffersontwp.k12.oh.us/
+      records_url: null
+      platform: unknown
+
+  - slug: kettering-schools-board
+    name: Kettering Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 580 LINCOLN PARK BLVD. KETTERING , OH 45429
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.ketteringschools.org/
+      records_url: null
+      platform: unknown
+
+  - slug: mad-river-schools-board
+    name: Mad River Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 801 OLD HARSHMAN RD. RIVERSIDE , OH 45431
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.madriverschools.org/
+      records_url: null
+      platform: unknown
+
+  - slug: miamisburg-schools-board
+    name: Miamisburg Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 540 E. PARK AVE. MIAMISBURG , OH 45342
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.miamisburgcityschools.org/
+      records_url: null
+      platform: unknown
+
+  - slug: new-lebanon-schools-board
+    name: New Lebanon Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 320 SOUTH FULS RD. NEW LEBANON , OH 45345
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.newlebanonschools.org/
+      records_url: null
+      platform: unknown
+
+  - slug: northmont-schools-board
+    name: Northmont Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 4001 OLD SALEM RD. ENGLEWOOD , OH 45322
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.northmontschools.net/
+      records_url: null
+      platform: unknown
+
+  - slug: northridge-schools-board
+    name: Northridge Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 2008 TIMBER LN. DAYTON , OH 45414
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.northridgeschools.org/Board.aspx
+      records_url: null
+      platform: unknown
+
+  - slug: oakwood-schools-board
+    name: Oakwood Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 20 RUBICON RD. OAKWOOD , OH 45409
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.oakwoodschools.org/
+      records_url: null
+      platform: unknown
+
+  - slug: trotwood-madison-schools-board
+    name: Trotwood-Madison Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 3594 N. SNYDER RD. TROTWOOD , OH 45426
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.trotwood.k12.oh.us/
+      records_url: null
+      platform: unknown
+
+  - slug: valley-view-schools-board
+    name: Valley View Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 59 PEFFLEY ST. GERMANTOWN , OH 45327
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.valleyview.k12.oh.us/
+      records_url: null
+      platform: unknown
+
+  - slug: vandalia-butler-schools-board
+    name: Vandalia-Butler Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 500 S. DIXIE DR. VANDALIA , OH 45377
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.vbcsd.com/
+      records_url: null
+      platform: unknown
+
+  - slug: west-carrollton-schools-board
+    name: West Carrollton Board of Education
+    type: special_district
+    governing_body: Member of Board of Education
+    meeting_schedule: null
+    office: 430 E. PEASE AVE. WEST CARROLLTON , OH 45449
+    grounded_from: montgomery-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.westcarrolltonschools.com/
+      records_url: null
+      platform: unknown
+
+  # ── Greene County — the bodies adjacent to the enclave (6) ─────────────────────────────────────
+  # Grounded in the Greene County BOE 2026 Elected Officials List, which prints cadence and office,
+  # and, where a body's own captured page prints a fuller cadence, in that page. The rest of Greene
+  # County (Bellbrook, Xenia, six villages, eleven other townships, seven school boards, the ESC
+  # and JVS) is on the same roster WITH cadences and is not enumerated here — add a row from it
+  # when the record reaches the body.
+  - slug: greene-county-commissioners
+    name: Greene County Board of Commissioners
+    type: county_board
+    governing_body: Board of Commissioners
+    meeting_schedule: >-
+      Regular Meetings: Thursdays at 1:00 pm. Alternate Schedule: If there is a holiday or
+      scheduling conflict, the Board will meet on Tuesday of that week at 9 a.m. Work Sessions:
+      Directly after a scheduled meeting, if needed
+    office: 35 Greene Street Xenia, Ohio 45385
+    grounded_from: greene-boe-elected-officials-2026-12
+    note: >-
+      The roster prints the three field labels ("Regular Meetings", "Alternate Schedule", "Work
+      Sessions") as columns beside their values; they are kept as inline labels. Three
+      commissioners (one term expiring 12/31/2026). Sits on the WPAFB Airport Zoning board
+      (`wpafb-airport-zoning`). Its own page on greenecountyohio.gov was behind a Cloudflare
+      challenge on 2026-12-21.
+    publishing:
+      website: https://www.greenecountyohio.gov
+      records_url: null
+      platform: unknown
+
+  - slug: fairborn-city-council
+    name: Fairborn City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: >-
+      Start at 6 p.m. Meetings are held the first and third Monday of each month in Council
+      Chambers, located at 44 W. Hebble Avenue. If the regular meeting falls on a holiday, the
+      meeting is on Tuesday.
+    office: 44 West Hebble Avenue Fairborn, Ohio 45324
+    grounded_from: fairborn-city-council-2026-12
+    note: >-
+      `type` and `office` from the Greene BOE list (greene-boe-elected-officials-2026-12: "City of
+      Fairborn", "Charter Municipality", Mayor plus six council members), which prints the same
+      cadence as "1st and 3rd Monday monthly 6:00 PM Council Chambers". The Council page also prints
+      work sessions starting at 5 p.m. on the first and third Monday "in the Fire Training Room" —
+      a second series, not transcribed into the cadence. The city at the base's main gate.
+    publishing:
+      website: https://www.fairbornoh.gov/government/city_council/index.php
+      records_url: null
+      platform: unknown
+
+  - slug: fairborn-planning-board
+    name: Fairborn Planning Board
+    type: city
+    governing_body: Planning Board
+    meeting_schedule: >-
+      Planning Board meets the 2nd Tuesday of each month and as needed in the Fairborn Government
+      Center Council Chambers located at 44 West Hebble Avenue Fairborn, Ohio 45324.
+    office: null
+    grounded_from: fairborn-planning-board-2026-12
+    note: >-
+      "makes recommendations to the Fairborn City Council on matters affecting physical growth and
+      development, amendments to the Comprehensive Land Use Plan" (Boards & Committees page, same
+      wording). The meeting place is in the cadence; no separate office is printed.
+    publishing:
+      website: https://www.fairbornoh.gov/government/boards___committees/planning_board.php
+      records_url: null
+      platform: unknown
+
+  - slug: beavercreek-city-council
+    name: Beavercreek City Council
+    type: city
+    governing_body: City Council
+    meeting_schedule: >-
+      Regular City Council meetings are held the second and fourth Monday of each month at 6 p.m.
+      Work sessions are held on the third Monday of each month at 5 p.m.
+    office: 1368 Research Park Drive Beavercreek, Ohio 45432
+    grounded_from: beavercreek-public-meetings-2026-12
+    note: >-
+      `type` and `office` from the Greene BOE list ("City of Beavercreek", "Charter Municipality",
+      Mayor plus six council members), which prints the same cadence ("2nd and 4th Monday monthly
+      6:00 PM, City Hall, Council Chambers, 2nd Floor"; work sessions "3rd Monday monthly 5:00
+      PM"). The Public Meetings page adds that meetings are "held in the Council Chambers on the
+      second floor of Beavercreek City Hall". Beavercreek Township is a separate body on the Greene
+      roster, not enumerated.
+    publishing:
+      website: https://www.beavercreekohio.gov/131/Public-Meetings
+      records_url: null
+      platform: unknown
+
+  - slug: beavercreek-planning-commission
+    name: Beavercreek Planning Commission
+    type: city
+    governing_body: Planning Commission
+    meeting_schedule: 6 p.m. First Wednesday each month
+    office: City Hall, Council Chamber 1368 Research Park Drive Beavercreek, OH 45432
+    grounded_from: beavercreek-planning-commission-2026-12
+    note: >-
+      The Public Meetings page (beavercreek-public-meetings-2026-12) prints the same rule as
+      "Regular Planning Commission meetings are held the first Wednesday of the month at 6 p.m."
+      and says "Special workshops are held as needed" on the commission's own page. Beavercreek's
+      BZA ("6 p.m. on the second Wednesday of each month, as needed") is printed on the same page
+      and not enumerated.
+    publishing:
+      website: https://www.beavercreekohio.gov/149/Planning-Commission
+      records_url: null
+      platform: unknown
+
+  - slug: bath-township
+    name: Bath Township
+    type: township
+    governing_body: null
+    meeting_schedule: 1st and 3rd Wednesday monthly, Township Building Meeting Room
+    office: 1006 W. Yellow Springs-Fairfield Rd Fairborn, Ohio 45324
+    grounded_from: greene-boe-elected-officials-2026-12
+    note: >-
+      The roster prints the cadence and the place as two columns of the "Regular Meetings" row; they
+      are joined with a comma. It lists three trustees (by name, no title), a Fiscal Officer and a
+      Township Administrator — no office title for the board, so `governing_body` is null rather
+      than a supplied "Board of Trustees". Observed live 2026-12-21 on https://www.bathtwp.us/: a
+      "Regular Business Meeting - Dec. 22" and workshop meetings Dec. 2 and Dec. 16 — dated
+      listings, not a rule, and the Dec. 22 date (a Tuesday) does not fit the printed cadence, so
+      the township's own calendar should be read against it. Bath Township's BZA also meets.
+    publishing:
+      website: https://www.bathtwp.us/
+      records_url: null
+      platform: unknown
