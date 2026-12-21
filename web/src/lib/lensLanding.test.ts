@@ -79,12 +79,13 @@ describe("facetOffered — the one gate the landing, the route and the index sha
 
   it("withholds the federal enclave everywhere it isn't one", () => {
     // The starkest case, and the reason the route gate matters as much as the door: the `enclave`
-    // feed exists ONLY on wpafb, which is not selectable, so this door opens on no site that
-    // currently builds. Four copies of "this site has no federal enclave on the record" were
-    // built and indexed before the gate reached the route.
+    // feed exists ONLY on wpafb, so this door opens on that one site and on no other that builds.
+    // Four copies of "this site has no federal enclave on the record" were built and indexed
+    // before the gate reached the route. (Until wpafb's promotion, #1272, it opened nowhere.)
     const enclave = facets.find((f) => f.route === "/environment/enclave");
     expect(enclave?.requires).toEqual(["enclave"]);
-    for (const slug of selectable) expect(facetOffered(slug, enclave!), slug).toBe(false);
+    expect(selectable).toContain("wpafb");
+    for (const slug of selectable) expect(facetOffered(slug, enclave!), slug).toBe(slug === "wpafb");
   });
 
   it("defers to the declared record-facet gate rather than re-deriving one", () => {

@@ -94,6 +94,13 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * it the 30 per-document pages under `doc/`); the rest is the search shards and site-scoped
  * indexes that gain a site. Again a corpus, not chrome.
  *
+ * **Raised 480 → 500 MB on 2026-12-21**, at 5,555 files / 483 MB, when WPAFB was promoted to
+ * `selectable` (#1272). The same build before the flip measured 5,425 files / 472 MB (Sandusky and
+ * Wilmington already selectable), so the promotion costs +130 files / +11 MB. Of that, 10.0 MB is
+ * `network/wpafb/` itself (5.6 MB of it the 69 per-document pages under `doc/`); the rest is the
+ * search shards and site-scoped indexes that gain a site. A corpus, not chrome. ⚠️ Springfield's
+ * promotion is in flight and will add its own ~10 MB: re-measure there, don't assume this headroom.
+ *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
  *
@@ -104,7 +111,7 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
 const FILE_BUDGET = 6_000;
-const SIZE_BUDGET = 480 * 1024 * 1024;
+const SIZE_BUDGET = 500 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
 /** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */

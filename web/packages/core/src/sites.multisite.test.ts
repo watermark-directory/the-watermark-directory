@@ -24,10 +24,10 @@ const WITH_DEFIANCE: NetworkSite[] = SITES.map((s) =>
 );
 
 describe("multi-site chrome parity (#746)", () => {
-  const real = selectablePathsFrom(SITES); // Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta + Wilmington + Sandusky
+  const real = selectablePathsFrom(SITES); // Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta + Wilmington + Sandusky + WPAFB
   const withDef = selectablePathsFrom(WITH_DEFIANCE); // ...+ Defiance
 
-  it("today's build has exactly eleven selectable sites (Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta + Wilmington + Sandusky)", () => {
+  it("today's build has exactly twelve selectable sites (Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta + Wilmington + Sandusky + WPAFB)", () => {
     expect(real.map((p) => p.props.slug).sort()).toEqual([
       "bowling-green", // promoted #1433
       "findlay", // promoted #1265
@@ -40,6 +40,7 @@ describe("multi-site chrome parity (#746)", () => {
       "van-wert", // promoted #1267
       "wapakoneta", // promoted #2184
       "wilmington", // promoted #1277
+      "wpafb", // promoted #1272
     ]);
   });
 
@@ -57,6 +58,7 @@ describe("multi-site chrome parity (#746)", () => {
       "van-wert",
       "wapakoneta",
       "wilmington",
+      "wpafb",
     ]);
     const def = withDef.find((p) => p.props.slug === "defiance");
     expect(def?.params.site).toBe(siteBase("defiance").replace("/network/", ""));

@@ -261,8 +261,8 @@ sites:
     county: "Montgomery County, OH"
     codename: null
     mono: "WPA"
-    status: "queued"
-    selectable: false
+    status: "live"
+    selectable: true
     issue: "1272"
     map_lat: 39.8261
     map_lon: -84.0494
