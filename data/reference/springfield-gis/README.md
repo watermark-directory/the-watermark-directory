@@ -54,7 +54,7 @@ and the county layer carries no edit date at all.
 
 Source: Clark County, Ohio ArcGIS Enterprise — WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning' · License: Public records (local government open data) · Access: public · Site scope: site:springfield · Refresh: on-demand, last 2026-12-21
 
-Regenerate: `watermark zoning --districts`
+Regenerate: `watermark --site springfield zoning --districts`
 
 | file | type | lfs |
 | --- | --- | --- |

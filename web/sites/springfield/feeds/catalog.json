@@ -3344,7 +3344,7 @@
     "collection": "springfield-gis",
     "status": "reviewed",
     "producer_kind": "connector",
-    "command": "zoning --districts",
+    "command": "--site springfield zoning --districts",
     "connector_ref": "watermark.hydrology.connectors.lima_gis",
     "source": "Clark County, Ohio ArcGIS Enterprise — WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning'",
     "external_url": "https://ago.clarkcountyohio.gov/ccoarcgis/rest/services/WMAS/City_Zoning/MapServer/0",
@@ -3383,7 +3383,7 @@
       "page": null,
       "pages": null,
       "confidence": "medium",
-      "note": "watermark zoning --districts",
+      "note": "watermark --site springfield zoning --districts",
       "verified": true
     }
   },
@@ -3475,8 +3475,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "9d4fd069059402629a2610e363ddffbadad48b84147dba6fb57e38d119683f22",
-      "size_bytes": 2007640,
+      "sha256": "91fc581f9b4c9e611692c212341c00d858ceab7770fef02ff582ad44b3be0952",
+      "size_bytes": 2007945,
       "lfs_materialized": true,
       "file_count": 12,
       "stale": false,
