@@ -195,6 +195,34 @@ def test_power_withholds_the_screening_bracket_until_grounded() -> None:
     assert by_live["power"].model.gaps == []
 
 
+@pytest.mark.parametrize("benchmark", [True, False])
+def test_power_labels_a_county_benchmark_utility_as_one(benchmark: bool) -> None:
+    """A county-benchmark utility (``ServingUtility.county_benchmark``, Springfield's DP&L) is a
+    denominator, not the campus's supplier — both power stats say so; a site without the flag
+    keeps the plain labels (``study.ts`` parity)."""
+    share = {
+        "campus_load_mw": {"value": 100.0},
+        "annual_consumption_gwh": {"value": 700.0},
+        "share_of_utility_pct": {"value": 5.0},
+    }
+    grid: dict[str, Any] = {
+        "serving_utility": {"county_benchmark": True} if benchmark else {},
+        "utility_profile": {"utility": "Test Power", "retail_sales_gwh": {"value": 14000.0}},
+        "ba_profile": {"ba": "PJM"},
+        "load_share": share,
+        "note": "",
+    }
+    by = _build({"facility": [_facility()], "grid": grid}, {"facility": 1, "grid": 1})
+    labels = [s.label for s in by["power"].model.stats]
+    if benchmark:
+        assert labels[:2] == [
+            "County-benchmark utility",
+            "Campus share of county-benchmark utility load",
+        ]
+    else:
+        assert labels[:2] == ["Serving utility", "Campus share of utility load"]
+
+
 def test_balance_synthesizes_the_screened_chapters() -> None:
     payloads = {"facility": [_facility()], "hydrology-scenarios": [_scenario()]}
     counts = {"facility": 1, "hydrology-scenarios": 1}
