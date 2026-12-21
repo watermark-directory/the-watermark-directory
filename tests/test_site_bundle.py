@@ -601,6 +601,7 @@ _EXPORT_GUARDED_SITES = (
     "lima",
     "ottawa",
     "piketon",
+    "portsmouth",
     "sandusky",
     "sidney",
     "springfield",
