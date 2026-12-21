@@ -30,6 +30,15 @@ describe("canonicalRedirect", () => {
     expect(res?.headers.get("Location")).toBe(`${CANONICAL}/network/lima/study/?h=water`);
   });
 
+  it("keeps a double-slash path on the canonical origin (no open redirect)", () => {
+    const res = canonicalRedirect(new Request(`${ALIAS}//outside.example/path?q=1`), CANONICAL);
+    expect(res?.status).toBe(301);
+    const location = new URL(res?.headers.get("Location") ?? "");
+    expect(location.origin).toBe(CANONICAL);
+    expect(location.pathname).toBe("//outside.example/path");
+    expect(location.search).toBe("?q=1");
+  });
+
   it("redirects HEAD too, and static assets", () => {
     expect(canonicalRedirect(new Request(`${ALIAS}/robots.txt`, { method: "HEAD" }), CANONICAL)?.status).toBe(
       301,

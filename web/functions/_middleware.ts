@@ -97,10 +97,15 @@ export function canonicalRedirect(request: Request, canonicalOrigin: string | un
   if (url.pathname.startsWith("/api/")) return null;
   let target: URL;
   try {
-    target = new URL(url.pathname + url.search, canonicalOrigin);
+    // Parse the origin first and SET the path. Resolving `pathname` against it as a relative
+    // reference would read a `//other.host/x` path as an authority and redirect off-site.
+    target = new URL(canonicalOrigin);
   } catch {
     return null; // a malformed APP_BASE_URL must not take the site down
   }
+  target.pathname = url.pathname;
+  target.search = url.search;
+  target.hash = "";
   if (target.host === url.host) return null;
   return new Response(null, { status: 301, headers: { Location: target.href, "X-Robots-Tag": "noindex" } });
 }
