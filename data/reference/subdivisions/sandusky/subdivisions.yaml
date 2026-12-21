@@ -103,14 +103,18 @@ meta:
       the roster's own signal that only part of the city votes in Erie County `[inference]`, and
       the city is seated in a neighbouring county `[reference — not grounded by any committed
       source here]`; the Bellevue CSD, Firelands LSD (office printed at South Amherst), Monroeville
-      LSD and Western Reserve LSD (Collins) boards; and both ESC boards — listed because some of
-      their voters vote in Erie County `[inference]`, seated in neighbouring counties `[reference —
-      not grounded by any committed source here]`. North Point ESC's Erie subdistrict prints an
-      office in Sandusky, but an ESC governing board is one multi-county board, not a body of this
-      county; it is left out as Wilmington left its ESC boards out. Add one if the record reaches
-      it. Vermilion (city) and Milan (village) are enumerated though both reach across the county
-      line `[reference]`: the roster lists every one of their seats, and their office lines print
-      in Erie County places.
+      LSD and Western Reserve LSD (Collins) boards, listed because some of their voters vote in
+      Erie County `[inference]` and seated in neighbouring counties `[reference — not grounded by
+      any committed source here]`. Also NOT enumerated, by a SCOPE RULE rather than a seat claim:
+      both ESC boards. An educational service center has one multi-county governing board, which
+      is not a body of this county, so it is left out as Wilmington left its ESC boards out. That
+      says nothing about where either is seated: North Point ESC's Erie subdistrict prints an
+      office at 4918 Milan Rd, Sandusky. Add one if the record reaches it. Vermilion (city) and
+      Milan (village) are enumerated though both reach across the county line `[reference]`,
+      because their office lines print in Erie County places. The roster does NOT list every
+      Vermilion seat: it prints the President of Council, the at-large seat and Wards 1-3, and no
+      Ward 4 or Ward 5 seat, consistent with only part of the city voting in Erie County
+      `[inference]`.
   caveats:
     - "Meeting cadence is transcribed verbatim from a committed capture, in the page's own phrasing
       (the ERPC's 'meetings held are held', its typo kept; its 'as needed'). Where no committed
@@ -193,8 +197,9 @@ subdivisions:
       Ave. Sandusky, Ohio 44870" and says "Please call (419) 627-7524 to verify meeting has not been
       canceled." Its member list seats the three county commissioners, a member at large and a
       member plus alternate for each participating jurisdiction — Perkins Township and the City of
-      Sandusky among them. ⚠️ "(as needed)": the parsed cadence is the 4th Thursday, so a
-      completeness audit will overcount for a body that meets only when it has business. Staff
+      Sandusky among them. ⚠️ "(as needed)": a conditional schedule, so `parse_cadence` returns no
+      cadence for it and the completeness audit expects no dates. A month with no meeting is not a
+      missing record for a body that meets only when it has business. Staff
       (the county Department of Planning and Development) review rezonings for unincorporated
       areas; Perkins Township zones itself (its own Zoning Commission and BZA, below).
     publishing:

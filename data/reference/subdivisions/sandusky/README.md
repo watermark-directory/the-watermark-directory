@@ -37,9 +37,12 @@ consolidated directory of officials, so the set is:
 - Township, village and school rows carry only a name, a type, the BOE's office title and its
   contact line: the roster prints no cadence for them. Where a body's own page was seen to print
   one (Vermilion Township, Kelleys Island, Huron's Council), it is in the note, not the field.
-- **No row for the City of Bellevue, four school boards or the two ESC boards.** The roster lists
-  them because some of their voters vote in Erie County; the bodies sit in neighbouring counties
-  (see `meta.county_enumeration`).
+- **No row for the City of Bellevue or four school boards.** The roster lists them because some
+  of their voters vote in Erie County; the bodies sit in neighbouring counties (see
+  `meta.county_enumeration`).
+- **No row for the two ESC boards, by scope rule.** An educational service center has one
+  multi-county board, not a body of this county. That is not a claim about where it sits: North
+  Point ESC's Erie subdistrict prints an office in Sandusky.
 - **Discovery picked the wrong body's page for four rows.** For the Perkins Zoning Commission and
   BZA it proposed the trustees' Meetings & Minutes page, and for the Sandusky Planning Commission
   and BZA the City Commission's agendas page (site-wide nav links). Each body's own page, which
