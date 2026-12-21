@@ -1,0 +1,162 @@
+# Capture / alias manifest — the Tilted Gate LLC ("Project Dazzler") air-permit chain, Ohio EPA
+# DAPC, under the Portsmouth readiness epic #2256.
+#
+# Four documents covering the permit-to-install chain for "Tilted Gate LLC", Facility ID
+# 0773000253, permit P0140356: the applicant's trade-secret justification letter (with the public
+# copy of the application bound in), Ohio EPA's trade-secret determination, the draft PTI noticed
+# for comment, and the final PTI. All come from Ohio EPA's eDocument public portal, which serves
+# documents by numeric document ID with no filename in the response (no Content-Disposition
+# header), so the docid IS the as-served identity and the file is named for it; the canonical
+# name is recorded beside it (the oepa/sandusky/air/ precedent, #1377).
+#
+# Raw bytes are never edited. The `content_verified` date is read from each file's OWN page (the
+# date line of the letter), never from the URL, the portal index or the fetch time.
+#
+# evidence: native_text = born-digital PDF text layer (pdftotext -layout) confirms identity +
+#           date; ocr_image = scanned pages with an OmniPage OCR layer, identity + date read off
+#           the rendered page image.
+meta:
+  subject: >-
+    The Ohio EPA air permit-to-install chain for the Tilted Gate LLC data center ("Project
+    Dazzler"), Gallia Pike, Franklin Furnace, Green Township, Scioto County — trade-secret
+    request through final issuance (Portsmouth readiness epic #2256)
+  collection: oepa/portsmouth/air/
+  captured_by: issue #2256 (readiness(portsmouth) — the facility-grounding instrument)
+  generated_at: '2026-12-21'
+  policy: >-
+    non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so
+    `edoc-<docid>.pdf` preserves the server's own document identity.
+
+  scope_warning: >-
+    THIS SUBDIRECTORY IS A DIFFERENT FACILITY FROM ITS PARENT. `oepa/portsmouth/` holds the CITY
+    of Portsmouth's wastewater instrument (NPDES 0PD00013, Lawson Run WWTP — see the filename-map
+    one level up). `oepa/portsmouth/air/` holds a PRIVATE data center's air instrument (Tilted
+    Gate LLC, Franklin Furnace, Green Township), which shares nothing with the city plant but
+    the county and the agency. Nothing on this record says the campus discharges to Lawson Run.
+
+  discovery: >-
+    The register (data/extracted/portsmouth/data-centers.md, 2026-12-17) knew of a draft PTI for
+    "197 emergency diesel generators and 32 cooling towers" only from the Portsmouth Daily Times,
+    with permit number and issuance [open]. An entity-name search of the eDocument portal for
+    "*TILTED*" returns only an unrelated "THE TILTED FARMER" (3PR00595); a "*DAZZLER*" search
+    returns the Division of Surface Water's 401 / IWP / construction-stormwater records under
+    "PROJECT DAZZLER" and no air record; "*GOOGLE*" returns nothing. The air chain surfaced in a
+    county x program sweep (County = SCIOTO, Program = AIR PERMIT, 396 rows, complete — not
+    truncated) on 2026-12-21, indexed under entity "TILTED GATE LLC", secondary id 0773000253.
+    So an entity search is not proof of absence on this portal.
+
+  identifiers:
+    facility_id: '0773000253'        # Ohio EPA premise/facility ID
+    permit_number: P0140356
+    application_numbers: [A0081302, A0082213]   # final PTI authorization page (A0082213 not seen elsewhere)
+    permit_by_rule: PBR21984          # fire pumps, guard-house and lift-station generators — not in this permit
+    administering_agency: Portsmouth City Health Dept., Air Pollution Unit (Portsmouth Local Air Agency), 605 Washington St., 3rd Floor, Portsmouth OH 45662
+    portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx  # County = SCIOTO, Program = AIR PERMIT
+
+  not_filed:
+    note: >-
+      The portal indexes the FINAL permit under four docids, all dated 11/17/2026 with
+      description "APPROVAL OR ACKNOWLEDGEMENT - P0140356". Each is 85 pages and their pdftotext
+      layers are byte-identical; the PDFs differ by 2-10 bytes, consistent with separate
+      distribution copies of one scan. Only 4358565 is filed. The other three were fetched,
+      hashed and set aside on 2026-12-21; any one can be re-fetched and re-hashed against the
+      values below.
+    copies:
+      - docid: '4358567'
+        sha256: e3e18d0bb2623b6c87200f23a524ab75b505c5ded1e21b20bcaaa4aa54e3b4b3
+        bytes: 18515881
+      - docid: '4358577'
+        sha256: 0d01f4dd1bf6ce41e53fb028b3f44f547bb8ae3059f9434777af3c4cbb5bfdaa
+        bytes: 18515887
+      - docid: '4358584'
+        sha256: 0af655d975f454947f8d15b123a6e5ea2f7f3ec4ed695c164fb2981f75db0806
+        bytes: 18515889
+
+documents:
+  - filename: edoc-4087153.pdf
+    canonical: P0140356-trade-secret-justification-and-public-application-2026-03-31.pdf
+    title: >-
+      Tilted Gate LLC trade-secret justification letter to the Portsmouth Local Air Agency
+      (Cindy Charles, Director), re PTI application A0081302 and PBR notification PBR21984, with
+      the public (redacted) copy of the application bound in
+    issuer: Tilted Gate LLC (signed Michael Montfort)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4087153
+    sha256: 19d979b91dd4bc3a6f67a90ca9d9aa67a1328416e90fea5c7a2cb4c1363bd5b9
+    bytes: 3465010
+    content_type: application/pdf
+    pages: 729
+    fetched_at: '2026-12-21T17:14:00Z'
+    content_verified: '2026-03-31'   # letter date line, p. 1: "March 31, 2026"
+    evidence: native_text
+    status: downloaded
+    note: >-
+      Portal date 3/31/2026, doc type "Trade Secret Correspondence". Claims as trade secret the
+      "size / rating of emergency generators and fire pumps", "cooling system flowrates" and
+      "internal layout details". The FINAL permit nonetheless prints the generator ratings
+      (2,750 / 1,750 / 1,000 eKW) and, in its Response to Comments, the per-tower recirculation
+      rate — read the figures there, not here. Lists the PBR equipment: three guard-house
+      generators, two fire-pump engines, two wastewater lift-station generators.
+
+  - filename: edoc-4087151.pdf
+    canonical: P0140356-trade-secret-determination-2026-04-16.pdf
+    title: >-
+      Ohio EPA letter to Michael Montfort, Tilted Gate LLC — recognition of trade-secret
+      protection for information in PTIO application "A008132" and PBR21984
+    issuer: Ohio EPA (Marc Glasgow, Supervising Attorney)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4087151
+    sha256: ffb7f0ae5f4d30655b81c7788220d00eacc42f7fa7b035b9e16332bb1058bbf6
+    bytes: 179966
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-21T17:14:00Z'
+    content_verified: '2026-04-16'   # letter date line, p. 1: "Date April 16, 2026"
+    evidence: native_text
+    status: downloaded
+    note: >-
+      Addressed to Montfort at "Galia Pike, Franklin Furnace" (sic). The application number is
+      printed "A008132"; the applicant's own letter and the permits say A0081302 — recorded as
+      written, not corrected.
+
+  - filename: edoc-4229883.pdf
+    canonical: P0140356-draft-permit-to-install-2026-08-14.pdf
+    title: >-
+      DRAFT Air Pollution Permit-to-Install — Tilted Gate LLC, Facility ID 0773000253, Permit
+      P0140356, Initial Installation, with Ohio EPA's Permit Strategy Write-Up and the public
+      notice
+    issuer: Ohio EPA DAPC / Portsmouth City Health Dept., Air Pollution Unit
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4229883
+    sha256: 611acd32106bfe5fae31c18751245ff47d70035b50143d2e47088780d2b9703d
+    bytes: 15263408
+    content_type: application/pdf
+    pages: 71
+    fetched_at: '2026-12-21T17:14:00Z'
+    content_verified: '2026-08-14'   # cover-letter date line "08/14/2026", read off the page image
+    evidence: ocr_image
+    status: downloaded
+    note: >-
+      Kept for what the final does not carry: Ohio EPA's Permit Strategy Write-Up (PDF p. 3) —
+      the unrestricted PTE at 500 h/engine/yr (NOx 3,664.00 tpy), the Title V-major / HAP
+      true-minor determination, and the PBR equipment kept out of this permit.
+
+  - filename: edoc-4358565.pdf
+    canonical: P0140356-final-permit-to-install-2026-11-17.pdf
+    title: >-
+      FINAL Air Pollution Permit-to-Install — Tilted Gate LLC, Facility ID 0773000253, Permit
+      P0140356, Initial Installation, with Response to Comments
+    issuer: Ohio EPA (John Logue, Director; Robert Hodanbosi, Chief, DAPC)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4358565
+    sha256: 080f4d5e52adbd57652b62a9678787127eb7b723e2f799f5b1c3d098b8d505c5
+    bytes: 18515879
+    content_type: application/pdf
+    pages: 85
+    fetched_at: '2026-12-21T17:14:00Z'
+    content_verified: '2026-11-17'   # cover-letter date line + "Issue Date: 11/17/2026" (PDF p. 15), read off the page images
+    evidence: ocr_image
+    status: downloaded
+    note: >-
+      The operative instrument. 197 emergency diesel generators (P001-P197) in three rating
+      groups and 32 cooling towers (P205-P236); facility-wide synthetic-minor caps NOx 225.70 /
+      CO 126.20 tons per rolling 12 months (federally enforceable) and PM10/PM2.5 7.60 tons
+      (state-only). PDF pp. 2-14 are the Response to Comments; the permit's own page numbers
+      ("Page N of 85") are the PDF page numbers. Read in
+      data/extracted/oepa/portsmouth/P0140356.pti.yaml.

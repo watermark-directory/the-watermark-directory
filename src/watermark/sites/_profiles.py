@@ -4837,7 +4837,8 @@ _BOWLING_GREEN = SiteProfile(
 # collection" rule) subtracts the Dazzler subtree from Lima and homes it here — the same fix pattern
 # as Troy/Piqua's #1484 relocation. Backdrop onboarded 2026-12-17 (`watermark onboard portsmouth`:
 # Atlas-14, NASA POWER, QCEW + ACS, RSEI, EIA consumer-energy + grid on AEP Ohio), so backdrop and
-# record are live; facility (no disclosed load) and places (no committed footprint) stay absent.
+# record are live. Facility is live on Ohio EPA's final air PTI P0140356 (2026-11-17, #2256);
+# places stays absent until the campus parcels are committed.
 _PORTSMOUTH = SiteProfile(
     slug="portsmouth",
     # The footprint's own drainage (#2256). The Dazzler filings place it in HUC8 05090103 (Little
@@ -4908,7 +4909,74 @@ _PORTSMOUTH = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] the disclosed Project Dazzler SiteFacility — pending the site-plan/permit hunt
+    # grid / facility — the Tilted Gate LLC campus ("Project Dazzler", #2256), grounded on Ohio EPA
+    # FINAL air PTI P0140356 (Facility 0773000253, issued 2026-11-17; committed extraction
+    # oepa/portsmouth/P0140356.pti.yaml, every figure read off the page images). The permit's
+    # fleet is 197 emergency diesel generators in three rating groups and 32 cooling towers, sized
+    # for FOUR buildings — but Ohio EPA's own Response to Comments 15 calls DC1/DC2 "the first two
+    # planned data center halls" and DC3/DC4 "entirely speculative at this time". So the genset
+    # basis below is the 94 units that carry a DC1/DC2 equipment ID (all 2,750 eKW), not the
+    # full build-out; the 527.0 MW full-build-out sum is in the citation, labelled derived. That
+    # wired permit makes `is_instrument_grounded` True, so the facility domain reads `live`.
+    # Cooling is deliberately left UNKNOWN: the regulator's account is hedged ("expected to be
+    # air-cooled", "Ohio EPA's understanding") and the permit authorizes 32 towers for DC3/DC4.
+    # air_permit_relpath stays unwired: the air dispatch model reads Lima's per-engine lb/hr
+    # shape over a homogeneous fleet, and this permit spans three ratings (the Sandusky choice).
+    facilities=(
+        SiteFacility(
+            name="Tilted Gate LLC / Project Dazzler (Green Township)",
+            status=FacilityLifecycle.CONSTRUCTION,  # [verified] CGP 0GC04936*AG issued 2026-06-10 and "large-scale earthwork construction activity at the site" (P0140356 Responses 24-26); generators installed [open]
+            operator="Tilted Gate LLC",
+            operator_citation=(
+                "[verified] the applicant and permittee on Ohio EPA air PTI P0140356 (final, "
+                "2026-11-17), on every Ohio EPA / USACE wetland filing (permits/dazzler-permits/), "
+                "and a Delaware LLC registered in Ohio 2025-09-29 (SOS 202527204518; "
+                "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml). The 401 application's contact "
+                "is a google.com address [verified]; that Google is the end user is an "
+                "[inference] from it, and no instrument held names Google as owner, tenant or "
+                "party. The deed owner of the campus land is [open]."
+            ),
+            facility_type="data center campus (Tilted Gate LLC; four buildings permitted, two planned)",  # [verified] P0140356 permit description + Response 15
+            # [verified] P0140356 Section C.1 (p. 60, read off the image): P001-P047 = DC1-G001..G047
+            # and P048-P094 = DC2-G001..G047, each "2,750 eKW diesel fired emergency generator".
+            genset_count=94,
+            genset_mw=2.75,
+            genset_rating_basis=GensetRatingBasis.DISCLOSED,
+            # No genset_total_mw: the permit states no backup TOTAL. 258.5 MW (94 x 2.75) and the
+            # 527.0 MW full build-out are this profile's own arithmetic and are labelled derived.
+            it_load_mw=227.5,  # [inference] N+1 convention IT ~= 0.88 x backup (258.5 MW) — the Fort Wayne ratio
+            it_load_low_mw=206.8,  # [inference] 0.80 x 258.5 (Lima's 250/313 low ratio)
+            it_load_high_mw=248.2,  # [inference] 0.96 x 258.5 (Lima's 300/313 high ratio)
+            air_permit_citation=(
+                "Ohio EPA Air PTI P0140356 (Facility 0773000253), FINAL, issued 2026-11-17 by the "
+                "Director, administered by the Portsmouth Local Air Agency; committed "
+                "data/extracted/oepa/portsmouth/P0140356.pti.yaml: 197 emergency diesel "
+                "generators — 186 x 2,750 eKW, 6 x 1,750 eKW, 5 x 1,000 eKW (ratings stated in "
+                "the issued permit) — and 32 cooling towers; facility-wide synthetic-minor caps "
+                "NOx 225.70 / CO 126.20 tpy (rolling 12 mo, hours formula). Ohio EPA calls DC1 and "
+                "DC2 'the first two planned data center halls' and DC3/DC4 'entirely speculative' "
+                "(Response 15), so the backup basis here is the 94 DC1/DC2 units = 258.5 MW "
+                "[inference, arithmetic]; all 197 units sum to 527.0 MW at permitted full "
+                "build-out [inference, arithmetic]. A PTI authorizes installation, not what is "
+                "built. IT load is DERIVED [inference] at the network's N+1 ratios; a 2N fleet "
+                "would roughly halve it, and the redundancy configuration is not on the record."
+            ),
+            disclosure_citation=(
+                "[verified] Gallia Pike, Franklin Furnace OH 45629, Green Twp, Scioto Co. — west of "
+                "U.S. 52, east of the Ohio River, south of County Road 7 (permits/dazzler-permits/"
+                "4071697.epa.yaml); DC1/DC2 east of Gallia Pike, DC3/DC4 permitted west of it "
+                "(P0140356 Response 15). The applicant describes a '~792-acre data center campus "
+                "(two buildings, ~1.7M sq ft)' on its 401 form [verified as the applicant's own "
+                "statement]. Diesel storage 1,156,000 gal (P0140356 Response 20) [verified]. "
+                "Cooling: Ohio EPA says DC1/DC2 'are expected to be air-cooled' and DC3/DC4 'may be "
+                "water-cooled if constructed', each of 32 towers at a 5,160 gpm maximum "
+                "recirculation rate [verified as the regulator's account; not a withdrawal]; the "
+                "cooling-water source is [open]. The CRA abatement terms, investment and MW "
+                "interconnection are [open] (press figures [reference] only). See "
+                "data/extracted/portsmouth/data-centers.md."
+            ),
+        ),
+    ),
     serving_utility_citation=(
         "AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PUCO Electric Service Areas layer "
         "returns AEP Ohio, and no co-op, at the Dazzler footprint 38.6067,-82.8392 (queried "
