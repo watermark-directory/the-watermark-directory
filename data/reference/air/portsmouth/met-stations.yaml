@@ -3,12 +3,11 @@
 site: portsmouth
 year: 2023
 anchor:
-  lat: 38.606686
-  lon: -82.839197
-  basis: loop_centroid
-  source: assumption
-  citation: 'SUBSTITUTED: the site''s hydrology loop centroid (nasa_power_lat/lon)
-    — no committed facility parcel geometry locates the campus'
+  lat: 38.607655
+  lon: -82.838733
+  basis: facility_parcels
+  source: derived
+  citation: centroid of the 26-parcel facility assemblage (reference/portsmouth/parcel-assemblage.geojson)
 surface:
   station_id: 724250-03860
   wban: '03860'
@@ -17,7 +16,7 @@ surface:
   latitude: 38.365
   longitude: -82.555
   elevation_m: 255.0
-  distance_km: 36.5
+  distance_km: 36.6
   coverage_fraction: 0.997
 upperair:
   station_id: USM00072426

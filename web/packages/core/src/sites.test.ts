@@ -188,7 +188,7 @@ describe("sites registry — the Watermark network (#304)", () => {
     }
   });
 
-  it("comingSoonSites() is every non-selectable site (not Lima, Urbana, Fort Wayne, Troy-Piqua, Sidney, Findlay, Van Wert, Bowling Green, Wapakoneta, Wilmington, Sandusky, Springfield, or WPAFB), each carrying a tracking issue", () => {
+  it("comingSoonSites() is every non-selectable site (not Lima, Urbana, Fort Wayne, Troy-Piqua, Sidney, Findlay, Van Wert, Bowling Green, Wapakoneta, Wilmington, Sandusky, Springfield, WPAFB, or Portsmouth), each carrying a tracking issue", () => {
     const soon = comingSoonSites();
     expect(soon.some((s) => s.slug === ACTIVE_SITE_SLUG)).toBe(false);
     expect(soon.some((s) => s.slug === "fort-wayne")).toBe(false); // Fort Wayne is now selectable (#741)
@@ -202,6 +202,7 @@ describe("sites registry — the Watermark network (#304)", () => {
     expect(soon.some((s) => s.slug === "sandusky")).toBe(false); // Sandusky is now selectable (#1283)
     expect(soon.some((s) => s.slug === "springfield")).toBe(false); // Springfield is now selectable (#1270)
     expect(soon.some((s) => s.slug === "wpafb")).toBe(false); // WPAFB is now selectable (#1272)
+    expect(soon.some((s) => s.slug === "portsmouth")).toBe(false); // Portsmouth is now selectable (#2256)
     expect(soon.map((s) => s.slug)).toEqual([
       "defiance",
       "toledo",
@@ -216,7 +217,6 @@ describe("sites registry — the Watermark network (#304)", () => {
       "coshocton",
       "piketon",
       "mansfield",
-      "portsmouth",
       "newark",
       "zanesville",
       "fremont",

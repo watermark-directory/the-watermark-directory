@@ -1,6 +1,6 @@
 # Onboarding — Portsmouth · Green Twp (portsmouth)
 
-Living record for the Portsmouth · Green Twp watershed point (basin: little-scioto-tygarts), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/packages/core/src/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Portsmouth · Green Twp watershed point (basin: little-scioto-tygarts), scaffolded by `watermark onboard`. Check items as you complete them; promotion is the `status`/`selectable` edit in `data/sites.yaml` (done 2026-12-21; see Promotion review).
 
 ## Dimension coverage
 
@@ -10,7 +10,8 @@ Living record for the Portsmouth · Green Twp watershed point (basin: little-sci
   P0140356 (`oepa/portsmouth/P0140356.pti.yaml`, facility live, #2256), the Tilted Gate SOS registration, and the
   land-assembly register (`portsmouth/land-assembly.yaml`: the Recorder's index against the auditor's roll, #2256).
   Open questions are on the leads board (`data/site/portsmouth/leads.yaml`).
-- [ ] **Civic records** — per-site subdivisions registry + meeting minutes/agendas (feeds record; scaffolded empty, evidence-gated)
+- [~] **Civic records** — the subdivisions registry is enumerated (38 Scioto County bodies, 2026-12-21; see item 5).
+  No meeting minutes or agendas are ingested yet, so it adds nothing to `record`.
 - [~] **Per-jurisdiction GIS** — Scioto County **parcels wired** (`SCIOTO_PARCEL_SCHEMA`, the county engineer's OneView
   `ParcelDocuments` layer 0, an ArcGIS 10.3 server read as Esri JSON without paging, #2256): the 26-parcel Tilted Gate
   holding is committed (`reference/portsmouth/parcel-assemblage.geojson`), so places is live. Flood is the national NFHL.
@@ -35,16 +36,84 @@ Living record for the Portsmouth · Green Twp watershed point (basin: little-sci
 
 ## Readiness (2026-12-21)
 
-Tier **reference**: backdrop, facility, places, record and inquiry are all `live` (#2256). Facility rose on final air
-PTI P0140356, places on the Tilted Gate parcel holding. The site stays `tracking` / not selectable: promotion is the
-separate, parity-gated edit below.
+Tier **reference**: backdrop, facility, places, record and inquiry are all `live` (#2256), on the committed bundle
+before and after the promotion review (`web/sites/portsmouth/manifest.json`, contract 2.14.0). Facility rose on final
+air PTI P0140356, places on the Tilted Gate parcel holding.
+
+## Promotion review (2026-12-21, #2256)
+
+The sections above are the onboarding record and are kept as written; where they disagree with this review, this
+review is current. Four PRs carried the work before this one: #2344 (facility), #2346 (places), #2347 (the entity
+chain and the land-assembly register) and #2348 (leads).
+
+### Reference-value review
+
+Method: `watermark onboard portsmouth` re-run live into a fresh git worktree of `main` (`fab964fa1`), whose
+git-ignored connector cache was therefore empty, then `watermark --site portsmouth eia`, `air stations`,
+`derive-low-flows --site-gauges`, `lmp` and `parcels --owner "TILTED GATE"` (to a scratch path), and
+`watermark npdes --basin little-scioto-tygarts --bulk --refresh-bulk` (freshly downloaded archives); then a diff
+against the committed files. What the runs do not regenerate was checked by hand.
+
+| value | source checked | result |
+|---|---|---|
+| `hydrology/portsmouth/nasa-power-climatology.yaml` | NASA POWER climatology API | identical |
+| `hydrology/portsmouth/atlas14-corridor-ddf.yaml` (20 depths) | NOAA HDSC PFDS point query, PDS English depths | identical, 20 of 20 (the onboard step failed on a local TLS error; fetched directly with curl, using the connector's own query and grid layout). The file's `meta.subject` still reads the scaffold label `TODO`; the values are unaffected |
+| `hydrology/low-flow-7q10.derived.yaml` | USGS NWIS daily values | identical. USGS reset connections on six gauges in other basins (Maumee, Little Miami, Sandusky, Ohio Brush Creek, Stillwater; Caesar Creek has no data in the window); none is a Portsmouth gauge |
+| `hydrology/portsmouth/low-flow-7q10.site-gages.derived.yaml` | USGS NWIS daily values, LP3 | **new, committed**: 03216600 Ohio River at Greenup Dam 9,463.62 cfs at the gauge; 03216070 Ironton omitted (7 complete years, under the 20-year floor). Not a screening denominator |
+| `economics/portsmouth/baseline.yaml` | BLS QCEW + Census ACS | identical |
+| `rsei/portsmouth/inventory.yaml` | EPA RSEI bulk tables | identical |
+| `eia/portsmouth/consumer-energy.yaml`, `demand-pressure.yaml`, `grid-profile.yaml` | EIA API v2 + EIA-861 | identical (Ohio residential 16.90 ¢/kWh, retail 161,909.38 GWh, residential gas 13.93 $/Mcf; AEP Ohio #14006, 48,652.9 GWh) |
+| `air/portsmouth/met-stations.yaml` | NOAA ISD / IGRA station inventories | **regenerated, committed**: the anchor moved from the loop centroid to the holding's centroid (38.607655, −82.838733) now that parcel geometry exists. Same stations (surface 724250-03860, Huntington Tri-State; upper-air USM00072426); surface distance 36.5 → 36.6 km |
+| `echo/little-scioto-tygarts-wwtp.*` | EPA ECHO bulk downloads, published 2026-12-20 | **refreshed, committed**. The POTW set the screen reads is unchanged (30; same design flows and receiving waters). EPA's newer files add nine NON-POTW general-permit facilities (174 → 183), clear Deering Elem's and Worthington's compliance flags, and move Ironton WWTP's HUC-12 |
+| `portsmouth/parcel-assemblage.geojson`, geometry and CAMA | Scioto County OneView `ParcelDocuments` layer 0, live | the live response is **identical** to the recorded fixture (26 parcels; every attribute and geometry). Every derived property reproduces from it: the CAMA fields verbatim (dates from epoch-ms, legal descriptions with runs of spaces collapsed), `acres` (null at the ten zero-acre parcels), total CAMA 703.617 ac, planar 712.944 ac in UTM 17N. Three `situs_address` values now carry the town and ZIP, as the connector composes them from `LocCity`/`LocZipCode`; the connector layer is re-synced, nothing authored changed |
+| `nwis_sites` 03216600, 03216070 | USGS NWIS site service | Ohio River at Greenup Dam near Greenup, KY; Ohio River at Ironton, OH |
+| `rsei_fips` / `econ_fips` 39145 | Census geocoder at the design point | Scioto County (39145); county subdivision Green township (3914531836) |
+| `hydro_utm_epsg` 32617 | longitude −82.8392 | between 84°W and 78°W, so UTM zone 17 |
+| `design_lat/lon` 38.606686, −82.839197 | the committed holding | inside it; 0.11 km from the holding's centroid |
+| facility (`it_load_mw` 227.5 [206.8–248.2], PUE, `load_scope`) | P0140356 (#2344) | the 258.5 MW DC1/DC2 backup fleet is verified against the permit's page images; the IT band is `[inference]` from that fleet by the network's ratios, and is tagged so |
+| demand and grid arithmetic | recomputed | 227.5 × 1.3 = 295.75 MW; × 8,760 h × 0.9 = 2,332.1 GWh on the rounded 295.8 MW the citation names; 1.44% of Ohio retail, 4.79% of AEP Ohio, 0.286% of PJM; 222,105 household-equivalents |
+| `lmp_usd_mwh` 45.81 (AEP zone, pnode 8445784) | PJM Data Miner 2 | **not attested live**: PJM rejected the key (HTTP 401, #2343). It matches its recorded fixture (`tests/fixtures/economics/pjm_lmp/1ea1516ff7ce4741.json`: 8,760 h, mean 45.8075) only |
+
+Findings:
+
+- **The parcel geometry is the roll's reading on 2026-12-21, not the holding.** The Recorder's index shows deeds to
+  Tilted Gate for seven parcel IDs the roll does not carry in its name (06-1410, 06-0274.002, 06-0178, 06-0179,
+  06-0661, 06-0001.001, 06-2998). Why is `[open]` (a roll lag, a later conveyance out, or a renumbering), so the
+  712.9 ac is not shown to be either a floor or the whole holding. Lead `ROLL-MISMATCH`. The re-pull confirms the
+  roll is unchanged; it cannot settle the disagreement.
+- **Profile placeholders stay honest absences**: `zoning_url`, `corridor_name`, the cover scenarios, the abstraction
+  and supply gauges, the passby flows and the toxic-corridor box read `TODO`/zero. Each is `[open]`, and nothing
+  publishes a value from them.
+- **The research pass's "entity-graph scope leak" is not one.** Portsmouth's entity feed carries the General
+  Dynamics / JSMC chain, but so do every other site's (Springfield's, WPAFB's, Sandusky's): the defense-contractor
+  overlay is folded into every site's graph by design, and the feed says to treat a match as a cross-reference, not a
+  site-local finding. Whether a network-wide overlay belongs on a peer's entity pages is a network question, not this
+  promotion's.
+
+### Self-research triage (2026-12-21)
+
+`onboard`'s research step, run on its own (claude-opus-4-8, 38 turns, $1.95;
+`data/research/onboard-portsmouth-portsmouth-green-twp-data-cen-2026-12-21/`). Five proposals:
+
+1. **A screening denominator for the unit**: the Lawson Run WWTP fact sheet's regulatory 7Q10 (10,600 cfs, Ohio
+   River at MP 353.9). Valid and the open half of item 3, but it is one outfall's permit-scoped value below the dam,
+   and the README explains why a below-dam figure would overstate dilution for the six plants upstream. Not adopted
+   here; a follow-up.
+2. **The General Dynamics "leak"**: declined, see Findings.
+3. **The campus wastewater pathway** (Lawson Run vs an on-site plant): already lead `WATER-SOURCE`; the air permit's
+   `WWTPGEN1/2` IDs are a new angle, now added to that lead's detail.
+4. **The 2026-08-26 NOV and the stormwater coverages**: already lead `NOV-0GC04936`; extraction is the follow-up.
+5. **A Tier-0 runoff screen for Ginat Creek and Grays Branch**: valid, blocked on the footprint (`TODO` covers) and
+   on the halls' placement (lead `HALLS-ON-PARCELS`).
 
 ## Review gate (blocking)
 
-- [ ] Every written reference value is reviewed against a cited source (no fabricated values).
-- [x] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. (C over the Tilted Gate holding on a 24x24 grid, 2026-12-21, #2256; the default grid's B/C tie is recorded in the citation.)
-- [ ] basin-screen coverage is sane for this site's receiving waters.
-- [~] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md). (Parcels: `SCIOTO_PARCEL_SCHEMA`, #2256. Zoning: not wired.)
-- [ ] Civic registry: enumerate the county's meeting-holding bodies for 'portsmouth' from a committed roster into data/reference/subdivisions/portsmouth/subdivisions.yaml; run `watermark --site portsmouth subdivisions discover` and fold confirmed platforms in BY HAND (discovery is read-only). An empty registry does not make record live.
-- [ ] Self-research first pass reviewed (run with --research; triage data/research/<slug>-<date>/).
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status: live + selectable: true for 'portsmouth' in data/sites.yaml (the identity SSOT), then run `watermark sites sync` to regenerate the frontend registry. NOTHING under web/ is hand-edited to promote a site. Parity-gated; onboard never auto-promotes. Promotion is what publishes the site's inner pages at all — an un-promoted site serves only its landing page, however complete its bundle is.
+Walked 2026-12-21 against `docs/onboarding.md` §4 (#2256).
+
+- [ ] Every written reference value is reviewed against a cited source (no fabricated values). **Reviewed 2026-12-21, attested except one value; see Reference-value review.** Every connector output was re-pulled live into a clean checkout with an empty cache: all are identical except the met-stations anchor (now the holding's centroid), the new site-gauge file and EPA's ECHO revision, whose regenerated files are committed. The parcel geometry, the CAMA properties, the profile constants and the derived demand and grid values were checked against their sources by hand. **Not attested:** the PJM AEP-zone LMP, $45.81/MWh (key rejected, HTTP 401, #2343; matches its recorded fixture only). **Also open, and not a defect of any value:** the parcel geometry is the roll's reading, and seven parcels the Recorder shows deeded to Tilted Gate are not on it, cause `[open]` (`ROLL-MISMATCH`). The box stays unticked until the LMP is re-pulled live.
+- [x] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. (C over the Tilted Gate holding on a 24x24 grid, 2026-12-21, #2256; the default grid's B/C tie is recorded in the citation. The 2026-12-21 re-pull reports "B; DIFFERS" at the default grid, as recorded.)
+- [ ] basin-screen coverage is sane for this site's receiving waters. **Not met, and recorded.** 0 of 30 POTWs screened (re-run 2026-12-21 on the refreshed inventory): 27 `no_7q10`, 3 `no_receiving_water`. No gauge is registered for the Little Scioto–Tygarts unit, because the one Ohio-mainstem 7Q10 the platform derives (Greenup Dam) is scoped below the dam and six of the unit's nine Ohio River plants, and the campus, sit above it. Unscreenable, never unaffected. The campus's own receiving water is `[open]` (leads `WATER-SOURCE`, `COOLING`).
+- [~] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md). Parcels: `SCIOTO_PARCEL_SCHEMA` (#2346), live-verified 2026-12-21. Flood: national FEMA NFHL. Zoning: `gis_zoning=None`. No Green Township or Scioto County zoning layer has been found, and whether the township zones at all is not grounded by a committed source `[open]`; the box stays partial until one is.
+- [x] The civic registry is enumerated (`data/reference/subdivisions/portsmouth/subdivisions.yaml`, 2026-12-21). 38 bodies, each `grounded_from` one of two committed captures (`data/documents/portsmouth/reference/filename-map.yaml`): the Scioto County BOE roster anchors every city, village, township and school board (no cadence); the county site's JavaScript bundle (the site renders client-side) grounds the commissioners, Land Bank, Health Department, Planning Commission and Southern Ohio Port Authority with cadences. Roster-only rows carry null cadence and office; the roster's local-office lines are officeholders' home addresses and are not transcribed. Green Township has no website that a search found. `subdivisions discover` ran read-only; only the county board had a homepage to probe (platform `unknown`, folded in).
+- [x] Self-research first pass reviewed (2026-12-21; five proposals triaged above).
+- [x] PROMOTION DONE 2026-12-21: `status: live` + `selectable: true` in `data/sites.yaml`, then `watermark sites sync` (#2256). Readiness at promotion: tier `reference`; backdrop, facility, places, record and inquiry all `live` (`web/sites/portsmouth/manifest.json`). Items 1, 3 and 4 are open as recorded above; promotion is the user's call on that record.

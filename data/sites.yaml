@@ -494,8 +494,8 @@ sites:
     county: "Scioto County, OH"
     codename: null
     mono: "PSM"
-    status: "tracking"
-    selectable: false
+    status: "live"
+    selectable: true
     issue: "2256"  # readiness epic; under the Scioto-basin expansion umbrella #484
     map_lat: 38.6067
     map_lon: -82.8392

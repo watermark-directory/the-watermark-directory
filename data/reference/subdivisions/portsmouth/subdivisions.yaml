@@ -1,19 +1,567 @@
 # Portsmouth · Green Twp (portsmouth) — political-subdivision public-meeting records registry.
-# Scaffolded empty by `watermark onboard portsmouth` (#1524). Enumerate this site's
-# meeting-holding bodies BELOW from a committed county roster (grounded facts:
-# name/type/governing_body/meeting_schedule/office, each with `grounded_from`), then run
-# `watermark --site portsmouth subdivisions discover` and fold the confirmed
-# `publishing:` platforms in BY HAND — discovery is read-only (see civic/CLAUDE.md).
-# An empty registry is honest: it does NOT make the record domain live.
+# Issue #2256, onboarding checklist item 5 (filled 2026-12-21).
+#
+# ⚠️ THERE IS NO SCIOTO COUNTY DIRECTORY OF OFFICIALS AS A PAGE OF ITS OWN. As at Sidney,
+# Wilmington, Sandusky and Springfield, `meta.grounded_sources` is a LIST of committed captures
+# under data/documents/portsmouth/reference/ (see its filename-map.yaml), each cited only for what
+# it prints. The completeness anchor is the Scioto County Board of Elections elected-officials
+# roster, the one county-published list that names every local government. It prints offices and
+# seat counts, an office contact block for the county offices only, and NO cadence. So every city,
+# village, township and school row it alone grounds carries `meeting_schedule: null` and
+# `office: null`. That is the schema behaving correctly: a cadence or an office is transcribed
+# from a committed source or it is not asserted. The roster's lines for local offices are
+# officeholders' own home addresses, which this registry never transcribes.
+#
+# The five county bodies with a cadence are grounded on the county's own site, sciotocountyoh.com,
+# which renders client-side: the text is in its JavaScript bundle, captured as served alongside
+# the HTML shell that loads it.
+#
+# The record bodies are Project Dazzler's. The Tilted Gate holding lies wholly in GREEN TOWNSHIP
+# (data/reference/portsmouth/parcel-assemblage.geojson). The county commissioners approved the CRA
+# abatement on 2026-01-22 and are the defendants in the McDavid Open Meetings Act suit, both
+# `[reference]` from press only (data/extracted/portsmouth/data-centers.md).
+#
+# `publishing:` is a live-web finding folded in BY HAND (`watermark --site portsmouth subdivisions
+# discover` is read-only and never rewrites this file). See src/watermark/civic/CLAUDE.md. No row
+# carries one except the county board's: discovery has a homepage to probe for no other body.
 meta:
   site: portsmouth
-  subject: Portsmouth · Green Twp political subdivisions — public-meeting records registry
+  subject: Scioto County, Ohio political subdivisions — public-meeting records registry
   description: >-
-    Meeting-holding bodies for the Portsmouth · Green Twp watershed point, each with the verbatim
-    governing-body meeting cadence and contact carried in a committed county roster, plus
-    a `publishing:` block recording where the body posts its minutes/agendas online. The
-    grounded roster facts are immutable source; the `publishing:` block is filled by the
-    read-only discovery pass and carries its own `discovered:` provenance. Empty until
-    the bodies are enumerated by hand.
-  grounded_sources: []
-subdivisions: []
+    Meeting-holding bodies for the Portsmouth watershed point (Scioto County; Green Township,
+    Little Scioto–Tygarts unit). Grounded facts come from the committed captures below; every
+    body whose cadence no committed source prints carries `meeting_schedule: null`. The
+    `publishing:` block is the read-only discovery pass folded in by hand and carries its own
+    `discovered:` provenance; only the county board's is folded in.
+  grounded_sources:
+    - id: scioto-boe-elected-officials-2026-12
+      file: data/documents/portsmouth/reference/scioto-county-elected-officials.boe-ohio-gov.html
+      title: Scioto County Board of Elections — Elected Officials (all, excluding central committee)
+      asof: "2026-12-19"        # the page's own "last updated: 12/19/26 02:45:05 AM"
+      note: >-
+        The response to a FORM POST (district type X3), not a GET of its URL; the request is
+        recorded in the capture manifest. Grounds `name`/`type` for every city, village, township
+        and school-board row, and `governing_body` as the OFFICE title it prints ("GREEN TWP
+        TRUSTEE", "COUNCIL MEMBER OF OTWAY", "GREEN SCHOOL DISTRICT"), kept verbatim rather than
+        normalized. It prints no cadence for any body. ⚠️ Cite it for the BODY, never for a
+        current officeholder beyond its own 2026-12-19 date.
+    - id: scioto-county-site-2026-12
+      file: data/documents/portsmouth/reference/scioto-county-site-bundle-index-Ty40othL.sciotocountyoh-com.js
+      title: Scioto County, Ohio — official website, rendered text (the JavaScript bundle)
+      asof: "2026-12-21"        # captured; the site prints no date of its own
+      note: >-
+        The site is a single-page app: its HTML (also captured,
+        scioto-county-home.sciotocountyoh-com.html) is an empty shell that loads this bundle.
+        Grounds the five-row meeting table (County Commissioners, Land Bank, Scioto County Health
+        Department, Planning Commission, Southern Ohio Port Authority: name, schedule, location as
+        printed) and the commissioners' mailing address. Nothing else.
+  county_enumeration:
+    tag: '[verified]'
+    statement: >-
+      The Scioto County Board of Elections roster names the County Commissioners (three seats);
+      the City of Portsmouth (Auditor, Solicitor, six ward council seats); four villages (New
+      Boston, Otway, Rarden, South Webster); sixteen townships (Bloom, Brush Creek, Clay, Green,
+      Harrison, Jefferson, Madison, Morgan, Nile, Porter, Rarden, Rush, Union, Valley, Vernon,
+      Washington); twelve school-district boards of education (Bloom, Clay, Eastern, Green,
+      Minford, New Boston, Northwest, Portsmouth City, Scioto Valley, Valley, Washington-Nile,
+      Wheelersburg); and the governing boards of two educational service centers (Ross-Pike
+      County; South Central Ohio).
+    source: scioto-boe-elected-officials-2026-12
+    note: >-
+      The completeness anchor. Enumerated as rows: the county board, the city council, all four
+      villages, all sixteen townships, and all twelve school boards. Unlike Clark County's roster,
+      Scioto's prints no office line for a school board, so the Springfield rule (enumerate the
+      boards whose office the roster places in the county) cannot be applied; every board is
+      enumerated, and the two whose names suggest a seat outside the county (Eastern, Scioto
+      Valley) say so as `[inference]`. NOT enumerated, by a SCOPE RULE: both ESC governing boards
+      (not a body of a city, village or township), as at Wilmington, Sandusky and Springfield.
+      Four further county bodies (Land Bank, Health Department, Planning Commission, Southern
+      Ohio Port Authority) are enumerated from the county site, which is the only committed source
+      that names them; the roster does not.
+  caveats:
+    - "Meeting cadence is transcribed verbatim from the county site's table, in its own phrasing
+      ('Thursdays @ 9:30', '2nd Wednesday (bi-monthly) @ 5:00'); the table's location column is
+      `office`. Where no committed source prints a cadence the field is null."
+    - "⚠️ 'Thursdays' (the commissioners) names a weekday with no ordinal, which the completeness
+      audit reads as weekly. 'bi-monthly' (the Port Authority) is ambiguous in English, and no
+      committed source settles it `[open]`. The transcription is not changed to suit the parser."
+    - "⚠️ Same-name traps `[reference]`. 'Green Township' is a township name in many Ohio
+      counties (Clark and Hamilton among them; see the Springfield registry); 'Portsmouth' is also
+      a city in Virginia and New Hampshire; Valley, Union, Jefferson, Madison, Morgan, Washington,
+      Harrison and Clay are township names that recur across Ohio. Every row here is tied to
+      Scioto County, OHIO by the county Board of Elections roster or the county's own site."
+    - "The roster's websites are recorded only where it prints one, and for no local body. The
+      address it prints for the County Auditor (www.sciotocountyohio.com) served a domain-parking
+      redirect on 2026-12-21; the county serves sciotocountyoh.com."
+    - "`platform: unknown` WITH a `discovered:` block = looked at, CMS not fingerprintable or not in
+      the enum. `unknown` WITHOUT one = not yet looked. Neither ever means the body withholds
+      records, and a null `records_url` is never evidence of withholding."
+
+subdivisions:
+  # ── County ─────────────────────────────────────────────────────────────────
+  - slug: scioto-county-commissioners
+    name: Scioto County Board of County Commissioners
+    type: county_board
+    governing_body: Board of County Commissioners
+    meeting_schedule: >-
+      Thursdays @ 9:30
+    office: Courthouse, Room 310
+    grounded_from: scioto-county-site-2026-12
+    note: >-
+      The county site's meeting table prints "County Commissioners" / "Thursdays @ 9:30" /
+      "Courthouse, Room 310"; its FAQ gives the mailing address "602 7th Street, Room 310,
+      Portsmouth, Ohio 45662". The BOE roster (scioto-boe-elected-officials-2026-12) lists three
+      commissioner offices by term start ("COMMISSIONER JAN 1", "JAN 2", "JAN 3"), one seat
+      each, with office lines at 602 7TH ST. The body whose acts the site's record carries: the
+      Project Dazzler CRA abatement approved 2026-01-22, and the McDavid Open Meetings Act suit
+      against it, both `[reference]` from press only (data/extracted/portsmouth/data-
+      centers.md); the resolution itself is not in the corpus `[open]`. "Thursdays" names no
+      ordinal, so the completeness audit reads it as weekly.
+    publishing:
+      website: https://sciotocountyoh.com/
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          `watermark --site portsmouth subdivisions discover scioto-county-commissioners --url
+          https://sciotocountyoh.com/` fingerprinted nothing: the site is a client-rendered app
+          whose HTML is an empty shell, so no CMS signature or agenda link is in what the probe
+          reads. The bundle (scioto-county-site-2026-12) lists 2024 meeting videos, which is not a
+          minutes or agenda archive. Not searched further; this is not evidence the board
+          publishes nothing.
+
+  - slug: scioto-county-planning-commission
+    name: Scioto County Planning Commission
+    type: county_department
+    governing_body: Planning Commission
+    meeting_schedule: >-
+      3rd Tuesday @ 11:00
+    office: Courthouse, Room 404
+    grounded_from: scioto-county-site-2026-12
+    note: >-
+      The county site's meeting table prints the row as "Planning Commission" only; "Scioto
+      County" in `name` is the site it sits on, and the body's full statutory name (county or
+      regional planning commission) is not grounded by any committed source `[open]`. Green
+      Township has no zoning layer this platform has found, so what this commission reviews for
+      the Tilted Gate holding is open too.
+
+  - slug: scioto-county-land-bank
+    name: Scioto County Land Bank
+    type: county_department
+    governing_body: Land Bank
+    meeting_schedule: >-
+      3rd Thursday @ 10:30
+    office: Courthouse, Room 404
+    grounded_from: scioto-county-site-2026-12
+    note: >-
+      Printed in the county site's meeting table as "Land Bank". Its statutory form (a county
+      land reutilization corporation) is not grounded by a committed source `[reference]`.
+
+  - slug: scioto-county-health-department
+    name: Scioto County Health Department
+    type: county_department
+    governing_body: Scioto County Health Department
+    meeting_schedule: >-
+      2nd Friday @ 12:00
+    office: Courthouse, Room 107
+    grounded_from: scioto-county-site-2026-12
+    note: >-
+      Printed in the county site's meeting table as "Scioto County Health Department"; the
+      meeting is presumably its board of health's `[inference]`, which the table does not say.
+
+  - slug: southern-ohio-port-authority
+    name: Southern Ohio Port Authority
+    type: special_district
+    governing_body: Southern Ohio Port Authority
+    meeting_schedule: >-
+      2nd Wednesday (bi-monthly) @ 5:00
+    office: 602 Court Street
+    grounded_from: scioto-county-site-2026-12
+    note: >-
+      Printed in the county site's meeting table. "(bi-monthly)" is ambiguous in English (every
+      two months, or twice a month) and the table does not settle it, so neither reading is
+      certified here `[open]`; the audit parser may read it as the 2nd Wednesday monthly. Its
+      role, if any, in Project Dazzler is not in the record.
+
+  # ── City — grounded in scioto-boe-elected-officials-2026-12 ──────────────────
+  - slug: portsmouth-city-council
+    name: City of Portsmouth City Council
+    type: city
+    governing_body: City Council (1ST WARD COUNCIL MEMBER … 6TH WARD COUNCIL MEMBER)
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      The roster lists the City of Portsmouth's elected offices as an Auditor and a Solicitor
+      (CITIES) and six ward council seats, one each (CITY WARDS). It prints no office contact
+      block and no cadence for the council, so both are null. The campus is in Green Township,
+      not the city `[verified]` (data/extracted/portsmouth/land-assembly.yaml); the city is the
+      site's namesake and county seat, and has no act in the record.
+
+  # ── Villages (4) — grounded in scioto-boe-elected-officials-2026-12 ──────────
+  - slug: new-boston-village-council
+    name: Village of New Boston Council
+    type: village
+    governing_body: NEW BOSTON COUNCIL MEMBER
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      The roster lists a mayor and six council seats for New Boston. It prints no office contact
+      block and no cadence, so both are null.
+
+  - slug: otway-village-council
+    name: Village of Otway Council
+    type: village
+    governing_body: COUNCIL MEMBER OF OTWAY
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      The roster lists a mayor and six council seats for Otway, and a village fiscal officer. It
+      prints no office contact block and no cadence, so both are null.
+
+  - slug: rarden-village-council
+    name: Village of Rarden Council
+    type: village
+    governing_body: COUNCIL MEMBER OF RARDEN
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      The roster lists a mayor and six council seats for Rarden. It prints no office contact
+      block and no cadence, so both are null.
+
+  - slug: south-webster-village-council
+    name: Village of South Webster Council
+    type: village
+    governing_body: COUNCIL MEMBER OF SOUTH WEBSTER
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      The roster lists a mayor and six council seats for South Webster. It prints no office
+      contact block and no cadence, so both are null.
+
+  # ── Townships (16) — grounded in scioto-boe-elected-officials-2026-12 ────────
+  - slug: bloom-township-trustees
+    name: Bloom Township Board of Trustees
+    type: township
+    governing_body: BLOOM TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: brush-creek-township-trustees
+    name: Brush Creek Township Board of Trustees
+    type: township
+    governing_body: BRUSH CREEK TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: clay-township-trustees
+    name: Clay Township Board of Trustees
+    type: township
+    governing_body: CLAY TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: green-township-trustees
+    name: Green Township Board of Trustees
+    type: township
+    governing_body: GREEN TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      The site's township: all 26 parcels of the Tilted Gate holding lie in Green Township
+      `[verified]` (data/reference/portsmouth/parcel-assemblage.geojson;
+      data/extracted/portsmouth/land-assembly.yaml), and its fire department posted the campus's
+      night-construction notice `[reference]`. Three trustee seats and a fiscal officer on the
+      roster, with no office contact block and no cadence, so both are null. No township website
+      was found on 2026-12-21. ⚠️ "Green Township" names a township in many Ohio counties, Clark
+      and Hamilton among them; this row is Scioto County's by the Scioto BOE roster.
+
+  - slug: harrison-township-trustees
+    name: Harrison Township Board of Trustees
+    type: township
+    governing_body: HARRISON TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: jefferson-township-trustees
+    name: Jefferson Township Board of Trustees
+    type: township
+    governing_body: JEFFERSON TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: madison-township-trustees
+    name: Madison Township Board of Trustees
+    type: township
+    governing_body: MADISON TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: morgan-township-trustees
+    name: Morgan Township Board of Trustees
+    type: township
+    governing_body: MORGAN TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: nile-township-trustees
+    name: Nile Township Board of Trustees
+    type: township
+    governing_body: NILE TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: porter-township-trustees
+    name: Porter Township Board of Trustees
+    type: township
+    governing_body: PORTER TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: rarden-township-trustees
+    name: Rarden Township Board of Trustees
+    type: township
+    governing_body: RARDEN TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: rush-township-trustees
+    name: Rush Township Board of Trustees
+    type: township
+    governing_body: RUSH TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: union-township-trustees
+    name: Union Township Board of Trustees
+    type: township
+    governing_body: UNION TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: valley-township-trustees
+    name: Valley Township Board of Trustees
+    type: township
+    governing_body: VALLEY TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: vernon-township-trustees
+    name: Vernon Township Board of Trustees
+    type: township
+    governing_body: VERNON TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  - slug: washington-township-trustees
+    name: Washington Township Board of Trustees
+    type: township
+    governing_body: WASHINGTON TWP TRUSTEE
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats and a fiscal officer on the roster. It prints no office contact block
+      and no cadence, so both are null.
+
+  # ── School boards (12) — grounded in scioto-boe-elected-officials-2026-12 ─────
+  - slug: bloom-school-board
+    name: Bloom School District Board of Education
+    type: special_district
+    governing_body: BLOOM SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Listed on the roster with five seats; it prints no office contact block and no cadence, so
+      both are null.
+
+  - slug: clay-school-board
+    name: Clay School District Board of Education
+    type: special_district
+    governing_body: CLAY SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Listed on the roster with five seats; it prints no office contact block and no cadence, so
+      both are null.
+
+  - slug: eastern-school-board
+    name: Eastern School District Board of Education
+    type: special_district
+    governing_body: EASTERN SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Listed on the roster with five seats, presumably because some of its voters vote in Scioto
+      County `[inference]`; where the district is seated is not grounded by a committed source
+      `[reference]`. No office block and no cadence.
+
+  - slug: green-school-board
+    name: Green School District Board of Education
+    type: special_district
+    governing_body: GREEN SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      The roster's "GREEN SCHOOL DISTRICT", five seats, no office block and no cadence. Ohio
+      EPA's public hearing on air PTI P0140356 was held at Green Local Schools on 2026-05-06
+      `[reference]` (data/extracted/portsmouth/data-centers.md). That the Tilted Gate parcels
+      lie in this district is likely `[inference]` from the township, and not grounded by a
+      committed source `[open]`.
+
+  - slug: minford-school-board
+    name: Minford School District Board of Education
+    type: special_district
+    governing_body: MINFORD SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Listed on the roster with five seats; it prints no office contact block and no cadence, so
+      both are null.
+
+  - slug: new-boston-school-board
+    name: New Boston School District Board of Education
+    type: special_district
+    governing_body: NEW BOSTON SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Listed on the roster with five seats; it prints no office contact block and no cadence, so
+      both are null.
+
+  - slug: northwest-school-board
+    name: Northwest School District Board of Education
+    type: special_district
+    governing_body: NORTHWEST SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Listed on the roster with five seats; it prints no office contact block and no cadence, so
+      both are null.
+
+  - slug: portsmouth-city-school-board
+    name: Portsmouth City School District Board of Education
+    type: special_district
+    governing_body: PORTSMOUTH CITY SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Listed on the roster with five seats; it prints no office contact block and no cadence, so
+      both are null.
+
+  - slug: scioto-valley-school-board
+    name: Scioto Valley School District Board of Education
+    type: special_district
+    governing_body: SCIOTO VALLEY SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Listed on the roster with five seats, presumably because some of its voters vote in Scioto
+      County `[inference]`; where the district is seated is not grounded by a committed source
+      `[reference]`. No office block and no cadence.
+
+  - slug: valley-school-board
+    name: Valley School District Board of Education
+    type: special_district
+    governing_body: VALLEY SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Listed on the roster with five seats; it prints no office contact block and no cadence, so
+      both are null.
+
+  - slug: washington-nile-school-board
+    name: Washington-Nile School District Board of Education
+    type: special_district
+    governing_body: WASHINGTON-NILE SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      The roster lists this board twice, under two spellings: "WASHINGTON-NILE SCHOOL DISTRICT"
+      (3 seats) and "WASHINGTON NILE SCHOOL DISTRICT" (2 seats), five seats in all. One body,
+      one row. No office block and no cadence.
+
+  - slug: wheelersburg-school-board
+    name: Wheelersburg School District Board of Education
+    type: special_district
+    governing_body: WHEELERSBURG SCHOOL DISTRICT
+    meeting_schedule: null
+    office: null
+    grounded_from: scioto-boe-elected-officials-2026-12
+    note: >-
+      Listed on the roster with five seats; it prints no office contact block and no cadence, so
+      both are null.

@@ -12230,7 +12230,7 @@
     "site_scope": "basin:little-scioto-tygarts",
     "cadence": "quarterly",
     "ttl_days": 180,
-    "last_refreshed": "2026-12-18",
+    "last_refreshed": "2026-12-21",
     "tags": [
       "npdes",
       "cwa",
@@ -12257,8 +12257,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "4f7ae359cab27cd45c51ce70f18bb41a02ebd5859a6ec564e2055f3d0dfa3b4e",
-      "size_bytes": 122123,
+      "sha256": "52a5052a4e74f369eda395d6155cfd68cf5e76ec5312e236b6f02d16f3f960c6",
+      "size_bytes": 127297,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -14346,7 +14346,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 3,
+      "sites_present": 4,
       "sites_total": 39
     },
     "citation": {
@@ -16401,47 +16401,67 @@
   },
   {
     "id": "subdivisions-portsmouth",
-    "title": "Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)",
+    "title": "Scioto County OH political subdivisions — meeting-records registry (Portsmouth)",
     "scope": "reference",
     "collection": "subdivisions",
-    "status": "needs-review",
+    "status": "reviewed",
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "source": "Three as-served captures committed under data/documents/portsmouth/reference/: the Scioto County Board of Elections elected-officials roster, and the Scioto County website's HTML shell with the JavaScript bundle that holds its text (the site renders client-side); one publishing block from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`, 2026-12-21) folded in by hand",
     "external_url": null,
-    "license": "Public records (local government open data)",
+    "license": "public record / public domain",
     "access_tier": "public",
     "site_scope": "site:portsmouth",
     "cadence": "on-demand",
     "ttl_days": null,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-21",
     "tags": [
       "subdivisions",
       "civic",
+      "meetings",
       "scioto-county",
-      "portsmouth",
-      "meeting-records"
+      "portsmouth"
     ],
     "storage": [
       {
         "relpath": "reference/subdivisions/portsmouth/subdivisions.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
+      },
+      {
+        "relpath": "documents/portsmouth/reference/filename-map.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/portsmouth/reference/scioto-county-elected-officials.boe-ohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/portsmouth/reference/scioto-county-home.sciotocountyoh-com.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/portsmouth/reference/scioto-county-site-bundle-index-Ty40othL.sciotocountyoh-com.js",
+        "media_type": "application/javascript",
+        "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "5ff0d580d0edb381a46fc5d4a0ab1adcc3bfa093fd28e4c302960f5018c43721",
-      "size_bytes": 1256,
+      "sha256": "23d3053ec326fdd43b7ac42efe25b8e82611d005f17b7e5546fc1e2b0cab2ae6",
+      "size_bytes": 900101,
       "lfs_materialized": true,
-      "file_count": 1,
+      "file_count": 5,
       "stale": false,
       "asof": null
     },
     "observed_network": null,
     "citation": {
-      "source": "Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source": "Three as-served captures committed under data/documents/portsmouth/reference/: the Scioto County Board of Elections elected-officials roster, and the Scioto County website's HTML shell with the JavaScript bundle that holds its text (the site renders client-side); one publishing block from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`, 2026-12-21) folded in by hand",
       "source_kind": "reference",
       "page": null,
       "pages": null,

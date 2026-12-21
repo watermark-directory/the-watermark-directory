@@ -1,38 +1,55 @@
 id: subdivisions-portsmouth
-title: Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)
+title: Scioto County OH political subdivisions — meeting-records registry (Portsmouth)
 scope: reference
-status: needs-review
+status: reviewed
 producer:
   kind: manual
   source: >-
-    Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No
-    Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has
-    run. When one lands, publishing blocks come from a read-only discovery pass
-    (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never
-    rewrites this file, so it is not a regenerator.
-license: Public records (local government open data)
+    Three as-served captures committed under data/documents/portsmouth/reference/: the Scioto
+    County Board of Elections elected-officials roster, and the Scioto County website's HTML shell
+    with the JavaScript bundle that holds its text (the site renders client-side); one publishing
+    block from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`,
+    2026-12-21) folded in by hand
+license: public record / public domain
 access_tier: public
-# A peer registry, slug-scoped like subdivisions-piketon / subdivisions-ashville and deliberately
-# not a `{site}`-templated entry: each is grounded in its own county's roster and reviewed body by
-# body. Empty is the honest state until a roster lands, and it does not make `record` live.
+# A peer registry, slug-scoped like subdivisions-springfield / subdivisions-sandusky and
+# deliberately not a `{site}`-templated entry. A seeded registry does not make `record` live.
 site_scope: site:portsmouth
 storage:
 - relpath: reference/subdivisions/portsmouth/subdivisions.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: documents/portsmouth/reference/filename-map.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: documents/portsmouth/reference/scioto-county-elected-officials.boe-ohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/portsmouth/reference/scioto-county-home.sciotocountyoh-com.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/portsmouth/reference/scioto-county-site-bundle-index-Ty40othL.sciotocountyoh-com.js
+  media_type: application/javascript
+  lfs: false
 refresh:
   cadence: on-demand
-provenance: connector
+  last_refreshed: '2026-12-21'
+provenance: document
 schema_ref: watermark.civic.models.Registry
 tags:
 - subdivisions
 - civic
+- meetings
 - scioto-county
 - portsmouth
-- meeting-records
 notes: >-
-  EMPTY SCAFFOLD (#484). Next step: commit a Scioto County directory of officials under
-  data/documents/portsmouth/reference/, enumerate the meeting-holding bodies from it (the Scioto
-  County commissioners — who approved the Project Dazzler CRA abatement on 2026-01-22 and are the
-  defendants in the Open Meetings Act suit over it — and the Green Township trustees at minimum),
-  then run discovery and fold confirmed publishing blocks in by hand.
+  Onboarding checklist item 5 for Portsmouth (#2256). Scioto County publishes no directory of
+  officials as a page of its own, so the grounded sources are a LIST, and the completeness anchor
+  is the county Board of Elections roster (a form POST, recorded in the capture manifest), which
+  names every city, village, township and school board but prints no cadence, and an office line
+  for county offices only. 38 bodies: the county board; the Land Bank, Health Department and
+  Planning Commission; the Southern Ohio Port Authority; the City of Portsmouth's council; 4
+  villages; 16 townships (Green, the Tilted Gate holding's, among them); and 12 school boards.
+  Cadence is grounded for the five county-site bodies only, from the site's JavaScript bundle,
+  because the site renders client-side and its HTML holds no text. Discovery is folded in for the
+  county board alone (platform unknown); no other body has a homepage on record.

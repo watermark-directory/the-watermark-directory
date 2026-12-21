@@ -61,8 +61,11 @@ leads:
     sanitary-engineer capacity study tied to the Wheelersburg system, paid in part by Google, and
     an isolated-wetland permit near the Scioto Water Inc. Sugar Camp source-protection area; both
     are reference-grade. A will-serve letter, a water-service agreement or a WWFRP registration
-    would answer.
-  source: data/extracted/portsmouth/data-centers.md §1 (water / hydrology hook)
+    would answer. The wastewater side is open too: air PTI P0140356 permits two generators with
+    equipment IDs WWTPGEN1 and WWTPGEN2 (P195-P196), which a commenter tied to an on-site
+    wastewater plant (Comment 26) and Ohio EPA neither confirmed nor denied, so whether the campus
+    would discharge through Portsmouth's Lawson Run WWTP or a plant of its own is unknown.
+  source: data/extracted/portsmouth/data-centers.md §1 (water / hydrology hook); data/extracted/oepa/portsmouth/P0140356.pti.yaml (equipment_id_note)
 - id: INTERCONNECTION
   kind: question
   status: unanswered

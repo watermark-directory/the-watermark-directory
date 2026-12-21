@@ -6,17 +6,17 @@ meta:
   source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
     + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
   pull:
-    retrieved: '2026-12-16'
+    retrieved: '2026-12-21'
     replayed: false
     published:
-      echo_exporter.zip: '2026-12-13'
-      npdes_downloads.zip: '2026-12-13'
+      echo_exporter.zip: '2026-12-20'
+      npdes_downloads.zip: '2026-12-20'
   watershed: Little Scioto-Tygarts — 1 HUC-8 subbasin (05090103), subregion 0509 (Middle
     Ohio, draining directly to the Ohio River above the Scioto confluence)
   huc8s:
     05090103: Little Scioto-Tygarts
   dedup_key: FRS RegistryID
-  count: 174
+  count: 183
   caveats:
   - The POTW flag rests on ICIS_PERMITS FACILITY_TYPE_INDICATOR; dedup keeps a POTW
     designation carried by any selected permit at the same FRS facility.
@@ -52,6 +52,27 @@ meta:
     reports no_7q10 — UNSCREENABLE, NEVER UNAFFECTED — until a gage is registered
     with its rationale.
 facilities:
+- frs_registry_id: '110072359390'
+  name: 4000098118 ANC POPLAR STREET PROJECT
+  npdes_id: KYR10V357
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: CLYFFESIDE BRANCH
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.441455
+  longitude: -82.606931
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
 - frs_registry_id: '110023140475'
   name: AA HWY PARK DEVELOPMENT - BLACKBIRD HOLL
   npdes_id: KY0106305
@@ -70,7 +91,7 @@ facilities:
   latitude: 38.630556
   longitude: -82.969722
   compliance_status: Effluent - Monthly Average Limit
-  informal_enf_count: 17
+  informal_enf_count: 16
   formal_enf_count: 1
   queried_huc8: 05090103
 - frs_registry_id: '110002108558'
@@ -602,9 +623,9 @@ facilities:
   informal_enf_count: 2
   formal_enf_count: 1
   queried_huc8: 05090103
-- frs_registry_id: '110009958457'
-  name: CARL BURGE CLAY CO
-  npdes_id: KYG840150
+- frs_registry_id: '110072362743'
+  name: BULK LIQUID TRANSPORT LLC
+  npdes_id: OHGR06921
   npdes_ids_secondary: []
   ownership: NON-POTW
   facility_type: NON-POTW
@@ -612,15 +633,15 @@ facilities:
   permit_status: EXP
   design_flow_mgd: null
   design_flow_missing: true
-  receiving_water: TYGARTS CRK
+  receiving_water: null
   huc8: 05090103
   huc8_name: Little Scioto-Tygarts
-  huc12: null
-  county: CARTER
-  latitude: 38.43574
-  longitude: -83.08859
-  compliance_status: Failure to Report DMR - Not Received
-  informal_enf_count: 10
+  huc12: 050901030105
+  county: null
+  latitude: 38.509656
+  longitude: -82.664346
+  compliance_status: No Violation Identified
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: 05090103
 - frs_registry_id: '110012262069'
@@ -682,6 +703,48 @@ facilities:
   county: BOYD
   latitude: 38.441455
   longitude: -82.606931
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110002452051'
+  name: CITY OF IRONTON
+  npdes_id: OHGQ00337
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: LAWRENCE
+  latitude: 38.5337
+  longitude: -82.68439
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072361168'
+  name: CITY OF PORTSMOUTH
+  npdes_id: OHGQ00340
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: null
+  latitude: 38.73151
+  longitude: -82.99742
   compliance_status: No Violation Identified
   informal_enf_count: null
   formal_enf_count: null
@@ -936,7 +999,7 @@ facilities:
   county: LAWRENCE
   latitude: 38.503982
   longitude: -82.581796
-  compliance_status: Violation Identified
+  compliance_status: No Violation Identified
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090103
@@ -1020,7 +1083,7 @@ facilities:
   county: CARTER
   latitude: 38.297147
   longitude: -83.295654
-  compliance_status: Failure to Report DMR - Not Received
+  compliance_status: No Violation Identified
   informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090103
@@ -1671,7 +1734,7 @@ facilities:
   receiving_water: null
   huc8: 05090103
   huc8_name: Little Scioto-Tygarts
-  huc12: 050901030104
+  huc12: 050901030105
   county: LAWRENCE
   latitude: 38.54287
   longitude: -82.6908
@@ -1700,6 +1763,27 @@ facilities:
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090103
+- frs_registry_id: '110009958457'
+  name: JOSH BURGE TRUCKING
+  npdes_id: KYG840150
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: CARTER
+  latitude: 38.43574
+  longitude: -83.08859
+  compliance_status: Failure to Report DMR - Not Received
+  informal_enf_count: 10
+  formal_enf_count: null
+  queried_huc8: 05090103
 - frs_registry_id: '110006217423'
   name: JOSHUA LANDINGS APTS WWTP
   npdes_id: OH0104426
@@ -1718,6 +1802,27 @@ facilities:
   latitude: 38.85589
   longitude: -82.85982
   compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072359683'
+  name: JOURNEY AUTO PARTS
+  npdes_id: OHGR00076
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: null
+  latitude: 38.72934
+  longitude: -83.05578
+  compliance_status: No Violation Identified
   informal_enf_count: null
   formal_enf_count: null
   queried_huc8: 05090103
@@ -1885,9 +1990,30 @@ facilities:
   county: CARTER
   latitude: 38.36961
   longitude: -83.12364
-  compliance_status: Violation Identified
+  compliance_status: Compliance/Permit Schedule - Violations
   informal_enf_count: 3
   formal_enf_count: 1
+  queried_huc8: 05090103
+- frs_registry_id: '110072363132'
+  name: LAWRENCE COUNTY & OTHERS
+  npdes_id: OHGQ00338
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030105
+  county: null
+  latitude: 38.535925
+  longitude: -82.683603
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
   queried_huc8: 05090103
 - frs_registry_id: '110072348253'
   name: LAWRENCE COUNTY JUVENILE CENTER
@@ -1906,7 +2032,7 @@ facilities:
   county: null
   latitude: 38.585278
   longitude: -82.635278
-  compliance_status: No Violation Identified
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: null
   formal_enf_count: null
   queried_huc8: 05090103
@@ -2116,7 +2242,28 @@ facilities:
   county: LAWRENCE
   latitude: 38.495785
   longitude: -82.652176
-  compliance_status: Violation Identified
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110006217414'
+  name: MCGOVNEY READY MIX INC
+  npdes_id: OHGR00871
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: SCIOTO
+  latitude: 38.731032
+  longitude: -82.970476
+  compliance_status: No Violation Identified
   informal_enf_count: null
   formal_enf_count: null
   queried_huc8: 05090103
@@ -2158,7 +2305,7 @@ facilities:
   county: null
   latitude: 38.53015
   longitude: -82.55599
-  compliance_status: No Violation Identified
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: null
   formal_enf_count: null
   queried_huc8: 05090103
@@ -2305,7 +2452,7 @@ facilities:
   county: CARTER
   latitude: 38.418994
   longitude: -83.145325
-  compliance_status: Violation Identified
+  compliance_status: No Violation Identified
   informal_enf_count: 3
   formal_enf_count: null
   queried_huc8: 05090103
@@ -2389,7 +2536,7 @@ facilities:
   county: CARTER
   latitude: 38.311722
   longitude: -83.130946
-  compliance_status: Violation Identified
+  compliance_status: No Violation Identified
   informal_enf_count: 2
   formal_enf_count: null
   queried_huc8: 05090103
@@ -2431,7 +2578,7 @@ facilities:
   county: null
   latitude: 38.609606
   longitude: -82.653806
-  compliance_status: No Violation Identified
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: null
   formal_enf_count: null
   queried_huc8: 05090103
@@ -2643,7 +2790,7 @@ facilities:
   county: GREENUP
   latitude: 38.55339
   longitude: -82.77233
-  compliance_status: Violation Identified
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: null
   formal_enf_count: null
   queried_huc8: 05090103
@@ -2666,6 +2813,27 @@ facilities:
   longitude: -83.235445
   compliance_status: No Violation Identified
   informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072360327'
+  name: PORTSMOUTH CAR CRUSHING
+  npdes_id: OHGR01178
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: null
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: 050901030606
+  county: null
+  latitude: 38.759236
+  longitude: -83.033134
+  compliance_status: No Violation Identified
+  informal_enf_count: null
   formal_enf_count: null
   queried_huc8: 05090103
 - frs_registry_id: '110000552401'
@@ -2727,7 +2895,7 @@ facilities:
   county: SCIOTO
   latitude: 38.754444
   longitude: -82.916944
-  compliance_status: Violation Identified
+  compliance_status: No Violation Identified
   informal_enf_count: null
   formal_enf_count: null
   queried_huc8: 05090103
@@ -2938,7 +3106,7 @@ facilities:
   county: SCIOTO
   latitude: 38.76825
   longitude: -82.87615
-  compliance_status: Violation Identified
+  compliance_status: No Violation Identified
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090103
@@ -3121,6 +3289,27 @@ facilities:
   design_flow_mgd: null
   design_flow_missing: true
   receiving_water: FRIENDSHIP CREEK
+  huc8: 05090103
+  huc8_name: Little Scioto-Tygarts
+  huc12: null
+  county: BOYD
+  latitude: 38.441455
+  longitude: -82.606931
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090103
+- frs_registry_id: '110072363173'
+  name: SMRP HUCKLEBERRY STREET
+  npdes_id: KYR10V335
+  npdes_ids_secondary: []
+  ownership: NON-POTW
+  facility_type: NON-POTW
+  permit_type: General Permit Covered Facility
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: CATLETTS CREEK
   huc8: 05090103
   huc8_name: Little Scioto-Tygarts
   huc12: null
@@ -3370,8 +3559,8 @@ facilities:
   facility_type: NON-POTW
   permit_type: General Permit Covered Facility
   permit_status: EXP
-  design_flow_mgd: 0.0
-  design_flow_missing: false
+  design_flow_mgd: null
+  design_flow_missing: true
   receiving_water: null
   huc8: 05090103
   huc8_name: Little Scioto-Tygarts
@@ -3673,7 +3862,7 @@ facilities:
   county: GREENUP
   latitude: 38.54747
   longitude: -82.71777
-  compliance_status: Violation Identified
+  compliance_status: No Violation Identified
   informal_enf_count: 12
   formal_enf_count: null
   queried_huc8: 05090103
@@ -3715,7 +3904,7 @@ facilities:
   county: null
   latitude: 38.597888
   longitude: -82.618649
-  compliance_status: No Violation Identified
+  compliance_status: Failure to Report DMR - Not Received
   informal_enf_count: null
   formal_enf_count: null
   queried_huc8: 05090103

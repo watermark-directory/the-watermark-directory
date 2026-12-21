@@ -107,6 +107,14 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * 5,648 files / 492 MB: WPAFB again costs +130 files / +11 MB, so the two promotions add up and
  * share the one raise. 8 MB of headroom remains; the next promotion should expect to raise it.
  *
+ * **Raised 500 → 510 MB on 2026-12-21**, when Portsmouth was promoted to `selectable` (#2256). The
+ * same build before the flip measured 5,648 files / 491.95 MB (WPAFB's figure above, unchanged);
+ * with the flip it is 5,739 files / 500.24 MB, 0.24 MB over the old line. The promotion costs +91
+ * files / +8.3 MB, 6.7 MB of it `network/portsmouth/` itself (1.3 MB its 15 per-document pages
+ * under `doc/`); the rest is search shards and site-scoped indexes that gain a site. The new line
+ * leaves ~9.8 MB, about one more promotion's cost at these sites' ~8-11 MB, so the next one after
+ * that should again expect to raise it. A corpus, not chrome.
+ *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
  *
@@ -117,7 +125,7 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
 const FILE_BUDGET = 6_000;
-const SIZE_BUDGET = 500 * 1024 * 1024;
+const SIZE_BUDGET = 510 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
 /** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */

@@ -237,5 +237,57 @@
         "supersedes": []
       }
     ]
+  },
+  {
+    "slug": "portsmouth",
+    "title": "Portsmouth",
+    "description": "",
+    "entries": [
+      {
+        "rel": "portsmouth/reference/scioto-county-elected-officials.boe-ohio-gov.html",
+        "name": "scioto-county-elected-officials.boe-ohio-gov.html",
+        "size_bytes": 542230,
+        "suffix": "html",
+        "media_type": "text/html",
+        "render_class": "html",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "portsmouth/reference/scioto-county-home.sciotocountyoh-com.html",
+        "name": "scioto-county-home.sciotocountyoh-com.html",
+        "size_bytes": 706,
+        "suffix": "html",
+        "media_type": "text/html",
+        "render_class": "html",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "portsmouth/reference/scioto-county-site-bundle-index-Ty40othL.sciotocountyoh-com.js",
+        "name": "scioto-county-site-bundle-index-Ty40othL.sciotocountyoh-com.js",
+        "size_bytes": 322351,
+        "suffix": "js",
+        "media_type": "application/octet-stream",
+        "render_class": "other",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      }
+    ]
   }
 ]
