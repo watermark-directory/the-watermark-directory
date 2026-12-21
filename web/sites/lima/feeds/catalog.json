@@ -16040,6 +16040,56 @@
     }
   },
   {
+    "id": "springfield-gis",
+    "title": "City of Springfield, Ohio Zoning Districts",
+    "scope": "reference",
+    "collection": "springfield-gis",
+    "status": "reviewed",
+    "producer_kind": "connector",
+    "command": "zoning --districts",
+    "connector_ref": "watermark.hydrology.connectors.lima_gis",
+    "source": "Clark County, Ohio ArcGIS Enterprise — WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning'",
+    "external_url": "https://ago.clarkcountyohio.gov/ccoarcgis/rest/services/WMAS/City_Zoning/MapServer/0",
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:springfield",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": "2026-12-21",
+    "tags": [
+      "zoning",
+      "springfield",
+      "clark-county",
+      "gis"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/springfield-gis/zoning-districts.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "436e420ab41d245cc438aea06b73cdcb526244d251fa1d9a2081648bea790894",
+      "size_bytes": 2863,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Clark County, Ohio ArcGIS Enterprise — WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning'",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark zoning --districts",
+      "verified": true
+    }
+  },
+  {
     "id": "subdivisions",
     "title": "Allen County Political-Subdivision Meeting-Records Registry",
     "scope": "reference",

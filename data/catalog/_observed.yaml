@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T21:17:22.798427+00:00'
+reconciled_at: '2026-12-21T21:28:00.502999+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4555,6 +4555,16 @@ entries:
     exists: true
     sha256: b73f1c9026ab1809405ba5503c7ac6e7f2525b0fa5b6cbc53dc5a255670b4860
     size_bytes: 16554
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:springfield
+  springfield-gis:
+    exists: true
+    sha256: 436e420ab41d245cc438aea06b73cdcb526244d251fa1d9a2081648bea790894
+    size_bytes: 2863
     lfs_materialized: true
     file_count: 1
     missing: []

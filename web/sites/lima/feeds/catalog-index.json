@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "759f710358931a10a0b3798b732518c83412c37876339832696bb57a519524bd",
+  "catalog_version": "17f7ec863f48add527fe574195783111aaafff2275850df63a3272a1d3667678",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -2425,6 +2425,14 @@
       "site": "lima",
       "local_id": "springfield-cmh01-air",
       "title": "Springfield — CMH01 Holdings LP emergency generators, Ohio EPA air FEPTIO P0137676 (Extraction)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:springfield-gis",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "springfield-gis",
+      "title": "City of Springfield, Ohio Zoning Districts",
       "feed": "catalog"
     },
     {
