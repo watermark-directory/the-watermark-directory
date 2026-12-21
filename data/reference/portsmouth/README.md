@@ -49,7 +49,7 @@ Per-site onboarding tree for the Portsmouth · Green Twp watershed point (basin:
   layer 0, read 2026-12-21; the layer publishes no edit date). The recorded response is
   `tests/fixtures/hydrology/scioto_gis/b154fff6bd4b9207.json`.
 
-  **Membership is a scan, not a guess.** Countywide, owner name, deeded owner and taxpayer name
+  **Membership is a scan of the roll, not a guess.** Countywide, owner name, deeded owner and taxpayer name
   containing `TILTED`, and owner mailing street `CENTERVILLE` in Wilmington, each return exactly
   these 26 parcels. No parcel stands in a name containing `DAZZLER`.
 
@@ -60,10 +60,14 @@ Per-site onboarding tree for the Portsmouth · Green Twp watershed point (basin:
   - **Sale amounts are whole-conveyance totals**, repeated on every parcel in the conveyance:
     $99,430,875 over 29 properties (conveyance 71, deed vol 956 p 51) and $8,899,000 over 33
     (conveyance 72), both 2026-01-28. Never sum `last_sale_amount`.
-  - **The grantors are `[open]`.** The layer does not carry the grantor. Parcel 06-1039.000 is
-    still owned by VIRGINIA HOLDING CORP (Norfolk, VA) and carries the same conveyance 71 and
-    deed 956/51 at $0, which suggests, but does not show, its role in that deed. Reading the
-    Recorder instruments is the next step.
+  - **The grantors come from the Recorder's index, not this layer.** The Scioto County
+    Recorder's public index (Fidlar AVA, read 2026-12-21) names VIRGINIA HOLDING CORPORATION on
+    deed 956/51 (2026R-0533) and NORFOLK RAILWAY COMPANY on 956/75 (2026R-0534). Both are dated
+    2025-12-30 and recorded 2026-01-29, with $1.00 consideration on the index. No deed image was
+    read, so their contents are `[open]`.
+  - **The roll lags the recorder.** The index shows deeds to Tilted Gate for seven more parcel
+    IDs that the layer does not yet show in that name (06-1410, 06-0274.002, 06-0178, 06-0179,
+    06-0661, 06-0001.001 and 06-2998). The holding here is a floor.
   - **The permit's halls are not placed on parcels.** The holding is two principal blocks, an
     eastern ~485 ac and a western ~225 ac, separated by a 7.7 m strip outside it. The PTI's
     Response to Comments puts DC1/DC2 east of Gallia Pike and DC3/DC4 west; which parcels carry
