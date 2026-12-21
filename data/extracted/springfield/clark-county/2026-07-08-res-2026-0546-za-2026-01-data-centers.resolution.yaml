@@ -1,0 +1,109 @@
+# Clark County Resolution 2026-0546 — zoning text amendment ZA-2026-01, the county data-center regime (I-2 conditional use, Section 749), adopted 2026-07-08
+#
+# ⚠️ The first line above is read VERBATIM as this record's label in the yidam corpus mirror.
+#
+# WHAT THIS IS: the Board of County Commissioners' journal of the public hearing and vote (Journal
+# 109, pp. 73-80). It is the county's official record of the ADOPTION. It is NOT the adopted text:
+# Section 749 itself was not posted as a document (see the shelf's filename-map `not_shelved`), so
+# the regime's content below is what the journal records the staff presenting, at the journal's
+# own level of summary. Every journal page carries "This journal may have been prepared in part
+# with the assistance of AI tools", and the posted copy is unsigned. Page numbers are 0-based PDF
+# indices; the journal's own page numbers are Journal 109 pp. 73-80 (PDF 0-7).
+#
+# TAG VOCABULARY: [verified] / [inference] / [reference] / [open] as in ENRICHMENT.md.
+
+as_of: '2026-12-20'
+site: springfield
+strengthens: [record]
+
+source:
+  instrument: county-commission-journal
+  file: data/documents/springfield/clark-county/M_07082026-1270.pdf
+  sha256: '4c1b71c41ab58cabea5b7d18256ae2f93d7fcbabf13026f919fdf4b916b09def'
+  content_verified: native_text
+pages_read: [0, 1, 2, 3, 6, 7]
+
+resolution:
+  instrument: >-
+    Clark County Board of Commissioners Resolution 2026-0546 — adopting Zoning Text Amendment
+    ZA-2026-01: data centers a conditional use in the Heavy Industrial (I-2) district only, under a
+    new Section 749 "Data Centers"
+  resolution_no: '2026-0546'
+  case: ZA-2026-01
+  body: Board of County Commissioners, Clark County, Ohio
+  body_kind: county_commissioners
+  subject_matter: zoning_text_amendment
+  adopted: '2026-07-08'            # [verified] p. 6, roll call after the hearing closed at 11:07 a.m.
+  outcome: adopted
+  vote: >-
+    [verified] 3-0 — p. 6: "Commissioner Patterson moved to approve Zoning Text Amendment
+    ZA-2026-01 as presented. Commissioner Kaffenbarger seconded … Commissioner Kaffenbarger, Yes;
+    Commissioner Patterson, Yes; Commissioner Rittenhouse, Yes".
+  effective: >-
+    [verified as stated, date inferred] p. 2 — asked when it would take effect, Mr. Dietz said
+    "30 days from today"; [inference] 2026-08-07.
+  amends: >-
+    [verified] p. 0 — Section 215 "Heavy Industrial District" and Chapter 10 "Definitions";
+    creates Section 749 "Data Centers"; and amends other chapters as needed.
+  initiated_by: Board of Clark County Commissioners   # [verified] p. 0
+  recommendations:
+    planning_commission: >-
+      [verified] p. 1 — recommends approval with a USDA prime-farmland definition added. The
+      journal prints the meeting date as "June 3, 2025"; [inference] a typo for 2026, since the
+      amendment's own timeline is 2026. Recorded as printed.
+    rural_zoning_commission: '[verified] p. 1 — June 11, 2026, recommends approval as presented'
+
+  regime_as_presented:       # [verified] p. 1 — the staff presentation as the journal records it
+    district: data centers allowed only as a conditional use in I-2 (Heavy Industrial)
+    no_i2_today: >-
+      [verified] p. 0 — "currently there are no I-2 parcels in the county under Clark County's
+      zoning code"; p. 1 — "none of the county-administered townships have I-2 zoning". So any data
+      center on county-zoned land needs a rezoning to I-2 and then a conditional-use hearing. A
+      resident's question on p. 3 drew the answer that two Springfield Township properties are
+      zoned I-2 — Springfield Township zones independently, which is why both statements can hold.
+    prohibited_on: limestone terrain; within 50 ft of wetlands or prime farmland; wellhead protection areas
+    setbacks: 500 ft from property lines; 300 ft from roads; 1,500 ft from homes, schools, farms, churches
+    exhaust_stacks: 1,000 to 2,000 ft from properties and homes, schools, farms, churches
+    generators: backup or emergency use only, not continuous operation
+    cooling: closed-loop systems required
+    water_supply: wells not allowed
+    utilities: capacity must be confirmed with providers
+    studies: stormwater, noise and vibration; noise tested within 6 months of operation
+    application_contents: >-
+      site, utility and traffic plans; noise analysis and a property-value impact study within
+      one mile; emergency-response certification; required external permits; emissions, water use
+      and wastewater details; a decommissioning plan with financial assurance
+  geography_limit: >-
+    [inference] County zoning governs only the county-administered (unincorporated, non-self-zoning)
+    townships. It does not reach the City of Springfield — where the 5C campus at 601 Benjamin Dr
+    sits — or land annexed into it. The journal records exactly this concern (p. 2): annexation
+    takes land out of county zoning, and the county "has no say".
+
+  record_statements:         # what the journal records speakers saying — attributed, not promoted
+    moratorium_authority: >-
+      [verified] p. 0 — Chief Legal Counsel Beau Thompson: county government "does not have the
+      authority to place moratoriums on data centers" (a municipality can; see Springfield Ord.
+      26-189).
+    county_knowledge: >-
+      [verified] pp. 0-1 — Cmsr. Rittenhouse: "to date, the county has no knowledge of anyone
+      putting a data center in the" … "use." The page break drops at least one word; the sentence is
+      recorded as printed and not completed here.
+    lexisnexis_property: >-
+      [verified] p. 2 — Cmsr. Rittenhouse: the data center "behind Melody Parks" is "the Lexus
+      Nexus property, which was built in the early 2000s. The property was repurchased, and that
+      company recently purchased an additional significant amount of land adjoining the property.
+      She will not be surprised if the property owner tries to annex it into the city."
+      [inference] This is the 5C CMH01 campus (City Ord. 24-341, Exhibit A: "5CDC purchased" the
+      LexisNexis facility). The adjoining purchase is unrecorded here — which parcels, when, by
+      which entity is [open] and is carried as a lead.
+    generators_claim: >-
+      [verified that it was said] p. 3 — a resident stated "the data center on East Main Street has
+      30 generators going 24/7". Unverified as fact; the air permit P0137676 limits the 48 new
+      units to 4,320 combined operating hours a year. [open] which facility the speaker meant.
+
+  confidence: high
+  warnings:
+    - adopted_text_not_posted — Section 749's codified text is not in the corpus
+    - journal_is_summary — every page carries an AI-assistance disclaimer
+    - posted_copy_unsigned
+    - planning_commission_date_printed_2025

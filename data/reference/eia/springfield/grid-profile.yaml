@@ -3,8 +3,15 @@ serving_utility:
     value: Dayton Power & Light Co
     source: reference
     citation: 'EIA-861 2024 Service_Territory: Clark County, OH is served by Dayton
-      Power & Light (#4922), Duke Energy Ohio (#3542) and Ohio Edison — no AEP; the
-      Springfield city LSE is DP&L #4922. [verified]'
+      Power & Light (#4922), Duke Energy Ohio (#3542) and Ohio Edison — no AEP; DP&L
+      #4922 is carried here as the COUNTY BENCHMARK LSE, not as the campus''s retail
+      utility, and every DP&L-denominated figure on this page (the campus share of
+      utility sales included) is a share of that benchmark. [verified] CAVEAT — the
+      5C CMH01 campus at 601 Benjamin Dr is served off ATSI''s East Springfield-North
+      Titus 138 kV line through the customer-owned Benjamin Substation (OPSB 24-0809-EL-BNR,
+      ~200 MVA, PJM need ATSI-2024-044), so its load lands in PJM ATSI; the retail
+      utility is Ohio Edison [inference — named in the notice''s cost allocation;
+      the PUCO territory map is open].'
     confidence: high
   holding_company:
     value: The AES Corporation (AES Ohio)

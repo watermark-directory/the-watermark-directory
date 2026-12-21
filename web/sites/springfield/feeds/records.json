@@ -1,5 +1,417 @@
 [
   {
+    "rel": "springfield/city-commission/2024-12-17-ord-24-341-cmh01-enterprise-zone.resolution.yaml",
+    "group": "local-legislation",
+    "title": "City of Springfield Ordinance No. 24-341 — authorizing the City Manager to enter into an Enterprise Zone Agreement with CMH01 Holdings Inc. (5C Data Centers, 601 Benjamin Dr): 100% real-property exemption for 15 years",
+    "confidence": "high",
+    "warnings": [
+      "scan_without_text_layer — every figure read off a page image",
+      "agreement_unexecuted — the ordinance is signed; the attached agreement is the form",
+      "entity_name_conflict — Inc. (ordinance, application) vs LP (agreement, air permit, OPSB notice)",
+      "totals_disagree — agreement $1,306,250,000 vs application maximum $1,320,392,000",
+      "minutes_figures_differ — $3.3 billion / $2.7 million in the minutes are not the instrument's"
+    ],
+    "fields": {
+      "instrument": "City of Springfield Ordinance No. 24-341 — authorizing the City Manager to enter into an Enterprise Zone Agreement with CMH01 Holdings Inc. (5C Data Centers, 601 Benjamin Dr): 100% real-property exemption for 15 years",
+      "ordinance_no": "24-341",
+      "body": "City Commission of the City of Springfield, Ohio",
+      "body_kind": "city_commission",
+      "subject_matter": "tax_abatement",
+      "adopted": "2024-12-17",
+      "outcome": "passed",
+      "effective": "[inference] 2024-12-31 — Section 3 (p. 2): \"shall take effect and be in force from and after fourteen (14) days from the date of its passage\"; the date is computed, not printed.",
+      "vote": "[verified] 5-0 — approved minutes of 2024-12-17, item 300-24 (Ordinance No. 24-341): \"On Motion of Dr. Estrop, seconded by Mrs. Houston, the Ordinance was passed. Yeas: Mrs. Brown, Dr. Estrop, Mrs. Houston, Mrs. Tackett, Mr. Rue — Yeas 5, Nays 0\".",
+      "signatures": "[verified] p. 2 — signed by the President and the Clerk of the City Commission. The attached agreement (p. 10) is UNEXECUTED: the City Manager (Bryan Heck) / Law Director approval block and the \"CMH01 Holdings,LP — By: Steve Perez, President and CEO\" block are blank, and both notary blocks read \"____ day of ______, 2024\".",
+      "parties": {
+        "city": "City of Springfield, Ohio, 76 E. High St., Springfield, OH 45503",
+        "enterprise_as_named_in_ordinance": "CMH01 Holdings Inc.",
+        "enterprise_as_named_in_agreement": "CMH01 Holdings, LP, 1500 Stanley St., Montreal QC, Canada, H3A 1N5     # [verified] p. 3",
+        "enterprise_as_named_in_application": "CMH01 Holdings Inc., 1500 Stanley St., Montreal",
+        "contact": "Benjamin Basson",
+        "principal": "Steve Perez",
+        "school_district_notified": "Clark-Shawnee Local School District"
+      },
+      "entity_name_conflict": "[verified] The ordinance names \"CMH01 Holdings Inc.\" and the agreement \"CMH01 Holdings, LP\". The air permit (P0137676) and the ATSI construction notice (24-0809-EL-BNR) both name \"CMH01 Holdings LP\". Which entity the City actually contracted with turns on an executed agreement this file does not contain. [open]",
+      "project": {
+        "site": "601 Benjamin Dr, Springfield, Ohio 45502",
+        "naics": "518210",
+        "nature_of_business": "Data center",
+        "description_in_application": "[verified] p. 14 item 8, the company's words: \"Existing data center was slated to be shuttered by LexisNexis. 5CDC purchased the facility and plans to rehab it to attract hyperscaler customers and construct a shell (147K sqft.), bringing over 200MW to the site in partnership with FirstEnergy. This will create 200 construction jobs and 100 permanent jobs at the site.\"",
+        "reasons_in_application": "[verified] p. 16 item 15.b: \"Required to make project economics work and attract customers away from core data center market in Dublin/New Albany, OH. Up to $1.32B investment required into onsite substation, rehabbing the existing legacy facility and building new ~150K sqft. structure onsite.\"",
+        "building": "[verified] p. 4 §2.d — expand the existing 67,000 sq ft facility by approximately 147,000 sq ft to approximately 214,000 sq ft.",
+        "land": "[verified] p. 4 §2.f — \"current and planned acquisition of approximately 40 acres of vacant land\". Which parcels is not stated. [open]",
+        "schedule": "[verified] p. 4 §2.e — begin November 2024, complete second quarter of 2025, \"pending exemption approval\". The application (p. 14 item 9) says begin December 2024, complete January 1, 2028. The two schedules disagree; neither is a commitment."
+      },
+      "investment": {
+        "agreement_total_usd": "~1306250000",
+        "phase_i_2024_2025_usd": 620750000,
+        "phase_ii_2028_usd": 685500000,
+        "agreement_minimum_usd": 16100000,
+        "application_table": {
+          "acquisition_of_buildings": [
+            3400000,
+            3400000
+          ],
+          "additions_new_construction": [
+            1000000,
+            413292000
+          ],
+          "improvements_to_existing_buildings": [
+            10700000,
+            10700000
+          ],
+          "machinery_and_equipment": [
+            1000000,
+            883000000
+          ],
+          "furniture_and_fixtures": [
+            0,
+            5000000
+          ],
+          "inventory": [
+            0,
+            5000000
+          ],
+          "total_new_project_investment": [
+            16100000,
+            1320392000
+          ]
+        },
+        "current_investment_at_application_usd": 3400000,
+        "existing_taxable_value_usd": 1445000,
+        "totals_disagree": "[verified] The agreement's $1,306,250,000 and the application's maximum $1,320,392,000 differ by $14,142,000. Neither is wrong on its own page; the agreement figure is the one the City adopted."
+      },
+      "employment": {
+        "schedule": {
+          "2024": 8,
+          "2025": 53,
+          "2026": 64,
+          "2027": 93,
+          "2028": 100
+        },
+        "payroll_2028_usd": 12688000,
+        "retained_payroll_usd": 450000,
+        "current_ohio_employment": 8
+      },
+      "incentive": {
+        "real_property_exemption": "100% for 15 years",
+        "prior_enterprise_zone_agreement": "[verified] p. 13 item 6.b — \"City of Springfield, Upon construction in 2005, 15-year property tax abatement\" (the previous owner's facility). [inference] This is the former LexisNexis data center's own earlier abatement; the application does not name the earlier enterprise."
+      },
+      "minutes_discrepancy": "[verified] The approved 2024-12-17 minutes record Mr. Franzen as describing \"a $3.3 billion investment\" and \"100 new jobs creating $2.7 million in payroll\", and identify the project as \"the 5CDC data center project at the Nextedge Industrial Park\" that \"plans to reuse the former Lexis Nexis facility\". The instrument says $1,306,250,000 and $12,688,000. The instrument controls; the minutes figures are what the journal records a speaker saying and are not promoted.",
+      "lexisnexis_link": "[verified] Exhibit A (p. 14) states 5CDC purchased the existing LexisNexis data center; the City minutes say the same. The Clark County BOCC journal of 2026-07-08 records Cmsr. Rittenhouse describing the data center \"behind Melody Parks\" as \"the Lexus Nexus property\", whose owner \"recently purchased an additional significant amount of land adjoining the property\". [inference] Both describe the 601 Benjamin Dr campus; the county journal's adjoining-land remark is the lead (see leads.yaml), not an instrument.",
+      "what_this_instrument_does_not_establish": [
+        "The executed agreement — the posted form is unsigned. [open]",
+        "The 200 MW figure is the company's own description of its plan, not a utility commitment; the utility record is the ATSI construction notice (grid/springfield). [reference-grade claim on a verified page]",
+        "Any sales-tax exemption — that is a state Tax Credit Authority instrument, not this one."
+      ]
+    },
+    "approximate_paths": [
+      "investment.agreement_total_usd"
+    ],
+    "citation": {
+      "source": "springfield/city-commission/2024-12-17-ord-24-341-cmh01-enterprise-zone.resolution.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "springfield/city-commission/2024-12-17/Ordinance No.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
+    "rel": "springfield/city-commission/2026-07-14-ord-26-189-hdcf-moratorium.resolution.yaml",
+    "group": "local-legislation",
+    "title": "City of Springfield Ordinance No. 26-189 — a six-month moratorium on the establishment, development, processing, review and approval of High-Density Computing Facilities (aggregate power demand over 25 MW) within the City",
+    "confidence": "high",
+    "warnings": [
+      "ordinance_number_handwritten — OCR layer garbles it; read off the image",
+      "effective_and_lapse_dates_computed — not printed on the instrument",
+      "publication_certificate_blank"
+    ],
+    "fields": {
+      "instrument": "City of Springfield Ordinance No. 26-189 — a six-month moratorium on the establishment, development, processing, review and approval of High-Density Computing Facilities (aggregate power demand over 25 MW) within the City",
+      "ordinance_no": "26-189",
+      "agenda_item": "159-26",
+      "body": "City Commission of the City of Springfield, Ohio",
+      "body_kind": "city_commission",
+      "subject_matter": "development_moratorium",
+      "introduced": null,
+      "adopted": "2026-07-14",
+      "outcome": "passed",
+      "readings": "second",
+      "vote": "[verified] 5-0 — minutes p. 1: \"On Motion of Mrs. Tackett, seconded by Mr. Wallace, the Ordinance passed. Yeas: Mr. Ricketts, Mr. Rigsbee, Mrs. Tackett, Mr. Wallace, Mr. Rue — Yeas 5, Nays 0\".",
+      "emergency": false,
+      "definition_verbatim": "\"High-Density Computing Facilities\" means any facility with aggregate power demand exceeding 25 MW, primarily engaged in large-scale cloud computing, server hosting, artificial intelligence processing, cryptocurrency mining, block-chain processing, co-location services, or similar digital infrastructure operations utilizing substantial computing power, cooling systems, utility infrastructure backup power generation, or on-site energy systems.",
+      "definition_source": "p. 0, first recital; the term \"further includes any associated or accessory infrastructure … including substations, cooling infrastructure, backup power generation, fuel storage systems, utility infrastructure, water infrastructure, fiber infrastructure\"",
+      "scope": {
+        "what_is_paused": "[verified] Section 2 (p. 1): \"the processing, review, consideration, approval, issuance, advancement, or furtherance of any application, request, filing, permit, rezoning, variance, planned unit development, site plan, utility coordination request, or development proposal associated with the construction, establishment, expansion, conversion, or operation of any newly proposed High-Density Computing Facility … within the City of Springfield\".",
+        "tolling": "[verified] Section 3 — suspends and tolls any time period prescribed by law within which a City body must act on an application or site plan, while the moratorium is in effect.",
+        "newly_proposed_only": "[verified] The operative noun is \"newly proposed\". [inference] The 5C CMH01 campus — air permit issued 2025-07-09, ATSI tap under construction from January 2025 — is not \"newly proposed\" on any reading of those records; whether \"expansion\" of an existing facility (the Phase 2 substation, any further building) is caught is not answered by the text. [open]",
+        "geography": "within the City of Springfield only (corporate limits). [verified] Section 2."
+      },
+      "clock": {
+        "effective": "[inference] 2026-07-28 — Section 6: \"shall take effect and be in force from and after fourteen (14) days from the date of passage\"; computed from the verified passage date.",
+        "duration": "six (6) months from the effective date",
+        "lapses": "[inference] on or about 2027-01-28, unless extended. No extension was found in the City's approved minutes through 2026-12-01 or the 2026-12-15 draft minutes and agenda (searched 2026-12-20). A dated negative, not proof of absence."
+      },
+      "stated_rationale": "[verified] Recitals: regional development pressure; energy, water and infrastructure demand; and H.B. 646 \"currently\" pending in the General Assembly, which \"may provide guidance\". The moratorium allows the Commission, Planning Board, City Manager and Community Development to study the Codified Ordinances (Section 4).",
+      "publication": "[verified] p. 2 — the clerk's publication certificate (Springfield News-Sun) is BLANK on the posted copy. Publication date [open].",
+      "what_this_instrument_does_not_establish": [
+        "Any application it actually paused — no City record names one. [open]",
+        "That Crusoe (or any named operator) is covered — the ordinance names no one.",
+        "The resident charter-amendment petition (7.5 MW threshold) — a separate instrument, not filed in this corpus. [open]"
+      ]
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "springfield/city-commission/2026-07-14-ord-26-189-hdcf-moratorium.resolution.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "springfield/city-commission/2026-07-14/Ordinance No.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
+    "rel": "springfield/clark-county/2026-07-08-res-2026-0546-za-2026-01-data-centers.resolution.yaml",
+    "group": "local-legislation",
+    "title": "Clark County Board of Commissioners Resolution 2026-0546 — adopting Zoning Text Amendment ZA-2026-01: data centers a conditional use in the Heavy Industrial (I-2) district only, under a new Section 749 \"Data Centers\"",
+    "confidence": "high",
+    "warnings": [
+      "adopted_text_not_posted — Section 749's codified text is not in the corpus",
+      "journal_is_summary — every page carries an AI-assistance disclaimer",
+      "posted_copy_unsigned",
+      "planning_commission_date_printed_2025"
+    ],
+    "fields": {
+      "instrument": "Clark County Board of Commissioners Resolution 2026-0546 — adopting Zoning Text Amendment ZA-2026-01: data centers a conditional use in the Heavy Industrial (I-2) district only, under a new Section 749 \"Data Centers\"",
+      "resolution_no": "2026-0546",
+      "case": "ZA-2026-01",
+      "body": "Board of County Commissioners, Clark County, Ohio",
+      "body_kind": "county_commissioners",
+      "subject_matter": "zoning_text_amendment",
+      "adopted": "2026-07-08",
+      "outcome": "adopted",
+      "vote": "[verified] 3-0 — p. 6: \"Commissioner Patterson moved to approve Zoning Text Amendment ZA-2026-01 as presented. Commissioner Kaffenbarger seconded … Commissioner Kaffenbarger, Yes; Commissioner Patterson, Yes; Commissioner Rittenhouse, Yes\".",
+      "effective": "[verified as stated, date inferred] p. 2 — asked when it would take effect, Mr. Dietz said \"30 days from today\"; [inference] 2026-08-07.",
+      "amends": "[verified] p. 0 — Section 215 \"Heavy Industrial District\" and Chapter 10 \"Definitions\"; creates Section 749 \"Data Centers\"; and amends other chapters as needed.",
+      "initiated_by": "Board of Clark County Commissioners",
+      "recommendations": {
+        "planning_commission": "[verified] p. 1 — recommends approval with a USDA prime-farmland definition added. The journal prints the meeting date as \"June 3, 2025\"; [inference] a typo for 2026, since the amendment's own timeline is 2026. Recorded as printed.",
+        "rural_zoning_commission": "[verified] p. 1 — June 11, 2026, recommends approval as presented"
+      },
+      "regime_as_presented": {
+        "district": "data centers allowed only as a conditional use in I-2 (Heavy Industrial)",
+        "no_i2_today": "[verified] p. 0 — \"currently there are no I-2 parcels in the county under Clark County's zoning code\"; p. 1 — \"none of the county-administered townships have I-2 zoning\". So any data center on county-zoned land needs a rezoning to I-2 and then a conditional-use hearing. A resident's question on p. 3 drew the answer that two Springfield Township properties are zoned I-2 — Springfield Township zones independently, which is why both statements can hold.",
+        "prohibited_on": "limestone terrain; within 50 ft of wetlands or prime farmland; wellhead protection areas",
+        "setbacks": "500 ft from property lines; 300 ft from roads; 1,500 ft from homes, schools, farms, churches",
+        "exhaust_stacks": "1,000 to 2,000 ft from properties and homes, schools, farms, churches",
+        "generators": "backup or emergency use only, not continuous operation",
+        "cooling": "closed-loop systems required",
+        "water_supply": "wells not allowed",
+        "utilities": "capacity must be confirmed with providers",
+        "studies": "stormwater, noise and vibration; noise tested within 6 months of operation",
+        "application_contents": "site, utility and traffic plans; noise analysis and a property-value impact study within one mile; emergency-response certification; required external permits; emissions, water use and wastewater details; a decommissioning plan with financial assurance"
+      },
+      "geography_limit": "[inference] County zoning governs only the county-administered (unincorporated, non-self-zoning) townships. It does not reach the City of Springfield — where the 5C campus at 601 Benjamin Dr sits — or land annexed into it. The journal records exactly this concern (p. 2): annexation takes land out of county zoning, and the county \"has no say\".",
+      "record_statements": {
+        "moratorium_authority": "[verified] p. 0 — Chief Legal Counsel Beau Thompson: county government \"does not have the authority to place moratoriums on data centers\" (a municipality can; see Springfield Ord. 26-189).",
+        "county_knowledge": "[verified] pp. 0-1 — Cmsr. Rittenhouse: \"to date, the county has no knowledge of anyone putting a data center in the\" … \"use.\" The page break drops at least one word; the sentence is recorded as printed and not completed here.",
+        "lexisnexis_property": "[verified] p. 2 — Cmsr. Rittenhouse: the data center \"behind Melody Parks\" is \"the Lexus Nexus property, which was built in the early 2000s. The property was repurchased, and that company recently purchased an additional significant amount of land adjoining the property. She will not be surprised if the property owner tries to annex it into the city.\" [inference] This is the 5C CMH01 campus (City Ord. 24-341, Exhibit A: \"5CDC purchased\" the LexisNexis facility). The adjoining purchase is unrecorded here — which parcels, when, by which entity is [open] and is carried as a lead.",
+        "generators_claim": "[verified that it was said] p. 3 — a resident stated \"the data center on East Main Street has 30 generators going 24/7\". Unverified as fact; the air permit P0137676 limits the 48 new units to 4,320 combined operating hours a year. [open] which facility the speaker meant."
+      }
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "springfield/clark-county/2026-07-08-res-2026-0546-za-2026-01-data-centers.resolution.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "springfield/clark-county/M_07082026-1270.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
+    "rel": "springfield/clark-county/2026-08-12-res-2026-0645-z-2026-03-07-airport-rezonings.resolution.yaml",
+    "group": "local-legislation",
+    "title": "Clark County Board of Commissioners Resolution 2026-0645 — rezoning cases Z-2026-03 (94.61 ac) and Z-2026-07 (~120 ac), filed by the City of Springfield, Green Township, from A-1 Agricultural to I-1 Light Industrial",
+    "confidence": "high",
+    "warnings": [
+      "journal_is_summary — every page carries an AI-assistance disclaimer",
+      "posted_copy_unsigned"
+    ],
+    "fields": {
+      "instrument": "Clark County Board of Commissioners Resolution 2026-0645 — rezoning cases Z-2026-03 (94.61 ac) and Z-2026-07 (~120 ac), filed by the City of Springfield, Green Township, from A-1 Agricultural to I-1 Light Industrial",
+      "resolution_no": "2026-0645",
+      "cases": [
+        "Z-2026-03",
+        "Z-2026-07"
+      ],
+      "body": "Board of County Commissioners, Clark County, Ohio",
+      "body_kind": "county_commissioners",
+      "subject_matter": "rezoning",
+      "adopted": "2026-08-12",
+      "outcome": "approved",
+      "vote": "[verified] p. 4 — each case moved by Cmsr. Patterson and carried 3-0 (Kaffenbarger, Patterson, Rittenhouse, each \"Yes\").",
+      "applicant_and_owner": "City of Springfield",
+      "purpose_as_filed": "[verified] p. 0 — \"for the purpose of ensuring zoning consistency for parcels\" around the Springfield-Beckley Airport and/or within the Joint Economic Development District (JEDD).",
+      "parcels": [
+        {
+          "case": "Z-2026-03",
+          "acres": 94.61,
+          "parcel_id": "1001200035000037",
+          "location": "along West Blee Road; south of West Valley, along Springfield-Jamestown Road"
+        },
+        {
+          "case": "Z-2026-07",
+          "acres": "~120",
+          "parcel_id": "1001100005000013",
+          "location": "1201-1699 W Blee Road (RZC minutes p. 12); West Jackson Road the closest road (journal p. 0)"
+        }
+      ],
+      "recommendations": {
+        "staff": "approve, with the County Engineer's (and for Z-03, ODOT's) conditions",
+        "planning_commission": "approve, 2026-07-01",
+        "rural_zoning_commission": "[verified] RZC minutes 2026-07-09, p. 11-12 — each recommended for approval 2-1 (Yes: Stridsberg, Gracy; No: Leis)."
+      },
+      "record_statements": {
+        "franzen_on_electra": "[verified] p. 1 — Assistant City Manager Tom Franzen: the rezoning \"did not start because of Electra\"; \"Although the recent sale of roughly 90 acres may make the new acreage appear directly tied to Electra\", it is a broader site-readiness effort. [open] which 90 acres, sold by whom to whom — not in this record.",
+        "jedd": "[verified] p. 1 — the JEDD \"includes a non-annexation clause\", collects a 1% income tax, and \"has been amended over time to add property\".",
+        "annexation": "[verified] p. 3 — Cmsr. Rittenhouse: the parcels \"could not be annexed without a continuous connection to city property, and the nearest city property is approximately four miles away\"."
+      },
+      "data_center_posture": "[inference] Under ZA-2026-01 (Res. 2026-0546, effective ~2026-08-07) a data center on county-zoned land requires I-2; these parcels went to I-1. The record's own statements to that effect are in the 2026-09-09 journal (Res. 2026-0705). The non-annexation clause and the four-mile gap are what keep the parcels under county zoning — a JEDD amendment or a contiguous annexation would change that. [open]"
+    },
+    "approximate_paths": [
+      "parcels.1.acres"
+    ],
+    "citation": {
+      "source": "springfield/clark-county/2026-08-12-res-2026-0645-z-2026-03-07-airport-rezonings.resolution.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "springfield/clark-county/M_08122026-1308.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
+    "rel": "springfield/clark-county/2026-09-09-res-2026-0705-z-2026-04-05-06-airport-rezonings.resolution.yaml",
+    "group": "local-legislation",
+    "title": "Clark County Board of Commissioners Resolution 2026-0705 — rezoning cases Z-2026-04 (6.14 ac), Z-2026-05 (71.19 ac) and Z-2026-06 (3.6 ac), filed by the City of Springfield, Green Township, from A-1 Agricultural to I-1 Light Industrial",
+    "confidence": "high",
+    "warnings": [
+      "journal_is_summary — every page carries an AI-assistance disclaimer",
+      "posted_copy_unsigned"
+    ],
+    "fields": {
+      "instrument": "Clark County Board of Commissioners Resolution 2026-0705 — rezoning cases Z-2026-04 (6.14 ac), Z-2026-05 (71.19 ac) and Z-2026-06 (3.6 ac), filed by the City of Springfield, Green Township, from A-1 Agricultural to I-1 Light Industrial",
+      "resolution_no": "2026-0705",
+      "cases": [
+        "Z-2026-04",
+        "Z-2026-05",
+        "Z-2026-06"
+      ],
+      "body": "Board of County Commissioners, Clark County, Ohio",
+      "body_kind": "county_commissioners",
+      "subject_matter": "rezoning",
+      "adopted": "2026-09-09",
+      "outcome": "approved",
+      "vote": "[verified] p. 5 — one motion by Cmsr. Patterson covering all three cases, with a letter to the County Engineer on Peacock Road truck traffic and Blee Road flooding; seconded by Cmsr. Kaffenbarger; 3-0 (Kaffenbarger, Patterson, Rittenhouse, each \"Yes\").",
+      "overrides_rzc": "[verified] pp. 0-1 — the RZC recommended against each case on 2026-08-06; the Planning Commission recommended approval on 2026-07-01; staff recommended approval with the Engineer's conditions. RZC minutes 2026-08-06, pp. 2-3: each recommendation to approve failed 1-2 (Yes: Leis; No: Gracy, Stridsberg). RZC minutes 2026-07-09, pp. 11-12: Z-04 and Z-05 died for lack of a second; no motion on Z-06.",
+      "parcels": [
+        {
+          "case": "Z-2026-04",
+          "acres": 6.14,
+          "parcel_id": "1001200035000028",
+          "location": "Springfield-Jamestown Rd, corner of Wesley and State Route 72"
+        },
+        {
+          "case": "Z-2026-05",
+          "acres": 71.19,
+          "location": "5232 Peacock Road; most frontage on Blee Road"
+        },
+        {
+          "case": "Z-2026-06",
+          "acres": 3.6,
+          "parcel_id": "1001200035000027",
+          "location": "along Route 72, immediately south of Z-2026-04"
+        }
+      ],
+      "five_case_total_acres": "[inference] 295.54 = 94.61 + ~120 + 6.14 + 71.19 + 3.6 (Z-03 and Z-07 in Res. 2026-0645); \"~\" carried from Z-07's \"approximately 120\".",
+      "data_center_statements": {
+        "rittenhouse": "asked Mr. Franzen whether he would object to parameters on the zoning \"to exclude data centers to hold this to supporting the aeronautical industries\".",
+        "franzen": "\"would not object to prohibiting data centers in the area\" but cautioned against defining permitted development narrowly; the focus is \"aerospace, aerospace suppliers, and defense-related businesses\"; the city \"has no interest in developing solar farms, data centers, or similar uses on the property\".",
+        "patterson": "\"data centers would not be allowed under this zoning due to the action the commissioners previously approved for data centers to be under I-2 zoning\".",
+        "dietz": "\"there is already a prohibition in place because the zoning is from A-1 to I-1, not I-2.\""
+      },
+      "no_deed_restriction": "[verified by absence] The motion as recorded (p. 5) attaches no data-center exclusion or other use condition to the rezoning; the protection is the zoning code's I-1/I-2 split, which a later I-2 rezoning or an annexation could remove. [inference]",
+      "jedd": "[verified] p. 2 — asked whether all three are in the JEDD, Mr. Franzen said \"two parcels around the barn on the corner of 72 and Wesley Road are not\", that the city has amended the JEDD to bring acquired property in, and that \"if the city ever acquires the farm that would make the property contiguous, then the city would at that time add the properties to the JEDD\". So part of this land sits OUTSIDE the JEDD's non-annexation clause today. [open] which farm, and whether any acquisition or JEDD amendment has followed."
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "springfield/clark-county/2026-09-09-res-2026-0705-z-2026-04-05-06-airport-rezonings.resolution.yaml",
+      "source_kind": "document",
+      "page": 1,
+      "pages": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "springfield/clark-county/M_09092026-1321.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
+  },
+  {
     "rel": "oepa/springfield/P0137676.ptio.yaml",
     "group": "permits-epa",
     "title": "CMH01 Holdings LP data center (601 Benjamin Dr)",
@@ -1344,5 +1756,107 @@
     "source_doc_rel": "oepa/springfield/1PE00007.pdf",
     "source_doc_render_class": "pdf",
     "source_doc_published": true
+  },
+  {
+    "rel": "grid/springfield/24-0809-el-bnr-benjamin-substation-tap.project.yaml",
+    "group": "siting-cases",
+    "title": "The East Springfield-North Titus 138 kV tap to Benjamin Substation — ATSI's construction notice for two new 138 kV retail delivery points to 5C Data Center USA, Inc., a ~200 MVA load addition in two phases (Phase 1 up to 100 MVA; Phase 2 an eleven-breaker 138 kV switching station)",
+    "confidence": null,
+    "warnings": [],
+    "fields": {
+      "meta": {
+        "subject": "The East Springfield-North Titus 138 kV tap to Benjamin Substation — ATSI's construction notice for two new 138 kV retail delivery points to 5C Data Center USA, Inc., a ~200 MVA load addition in two phases (Phase 1 up to 100 MVA; Phase 2 an eleven-breaker 138 kV switching station)",
+        "kind": "opsb-siting-case",
+        "case_number": "24-0809-EL-BNR",
+        "captured_for": "issue 1416 (epic 1270, readiness(springfield) — serving utility + grid posture)",
+        "extracted_at": "2026-12-20",
+        "method": "Read from the notice's own born-digital text layer (pypdf). Page citations are 0-based PDF page indices; the notice prints its own page numbers in the footer (PDF p. 1 = printed 1). The PJM slides (Exhibit 4) are cited by PDF index; their own slide numbers are 6, 11, 12, 13.",
+        "sources": {
+          "primary": [
+            {
+              "file": "data/documents/grid/springfield/e-springfield-n-titus-cn.pdf",
+              "sha256": "7748ac5de313916e3067d868cb94e7e379ce11372a420695e620eb7ef78efea4",
+              "what": "ATSI Construction Notice, OPSB Case No. 24-0809-EL-BNR, dated 2024-09-30 — the APPLICANT'S copy from FirstEnergy's transmission-projects page, not the DIS-stamped docket copy"
+            }
+          ],
+          "secondary": [
+            {
+              "url": "https://www.firstenergycorp.com/about/transmission_projects/ohio.html",
+              "what": "FirstEnergy's Ohio transmission-projects index, which links the notice"
+            }
+          ]
+        }
+      },
+      "docket_access_gap": {
+        "tag": "[open]",
+        "statement": "The PUCO Docketing Information System refused the automated fetch (an F5 bot challenge), so the docketed copy, its filing stamp, the Staff's disposition (an accelerated BNR notice is automatically approved unless suspended), and any later filing in this docket were not read. The applicant's copy carries the same case number on its cover; it does not prove what OPSB did with it."
+      },
+      "applicant": {
+        "name": "American Transmission Systems, Incorporated (ATSI), a FirstEnergy company",
+        "reference_number": "3215-1"
+      },
+      "customer": {
+        "name": "5C Data Center USA, Inc. (\"Customer\")",
+        "substation": "[verified] p. 1 — the new \"Customer Substation, which will be owned by the Customer and known as the Benjamin Substation\".",
+        "land_owner": "[verified] p. 5 — \"The Project is located entirely within property (Parcel No. 3300700004000071) owned by the Customer's holding entity CMH01 HOLDINGS LP. ATSI will obtain a new easement from the Customer\". This is the document that ties 5C Data Center USA, Inc. to CMH01 Holdings LP; the air permit P0137676 names only CMH01 Holdings LP.",
+        "location": "City of Springfield, Clark County, Ohio; \"general manufacturing district zoned land\""
+      },
+      "capacity": {
+        "load_addition": "[verified] pp. 2-3 — \"The proposed load addition is approximately 200 MVA.\"",
+        "delivery_points": "two new 138 kV retail delivery points",
+        "phase_1": {
+          "scope": "[verified] p. 3 — \"serving up to 100 MVA of load by installing a three-switch tap on the East Springfield-North Titus 138 kV Transmission Line and building 0.02 miles of new 138 kV line to the point of interconnection\"; p. 1 — an approximately 115-foot (0.02 mi) tap; two existing structures removed, four new laminated wood pole structures installed.",
+          "estimated_cost_notice_usd": 2608200,
+          "estimated_cost_pjm_usd": "~2470000",
+          "pjm_in_service": "2025-03-01",
+          "construction": "2025-01-06 to 2025-03-06 (anticipated)",
+          "line_length_conflict": "[verified] The notice says 0.02 mi / ~115 ft (pp. 1, 3); the PJM solution slide says \"approximately 0.1 miles of 138 kV line extension\" (p. 16). Both are ATSI's figures; the notice is the later, filing document."
+        },
+        "phase_2": {
+          "scope": "[verified] p. 3 — \"subject of a future OPSB submittal\": serve the full 200 MVA by converting the tap to a loop, \"building a new eleven-breaker, breaker-and-a-half 138 kV substation and installing three 30 MVAR capacitor banks\"; p. 17 — loop the East Springfield-London 138 kV line in and out of it too.",
+          "estimated_cost_pjm_usd": "~23600000",
+          "pjm_in_service": "2028-11-01",
+          "filing": "[open] — the future OPSB submittal for Phase 2 is not in the corpus"
+        },
+        "total_estimated_cost_pjm_usd": "~26070000",
+        "no_network_upgrades": "[verified] p. 3 — FE and PJM \"did not identify any FE or PJM Planning Criteria violations attributable to the load addition\", so no system upgrades beyond the direct connection facilities."
+      },
+      "pjm": {
+        "need_number": "ATSI-2024-044",
+        "supplemental_project": "s3524.1",
+        "need_meeting": "2024-06-14",
+        "solution_meeting": "2024-07-19",
+        "requested_in_service": "2026-09-25",
+        "problem_statement": "[verified] p. 14 — \"A retail customer has requested a new 138 kV delivery point in the East Springfield area. The anticipated load of the new customer connection is 200 MVA.\""
+      },
+      "grid_posture": {
+        "transmission_zone": "[verified] ATSI — every PJM slide is headed \"ATSI Transmission Zone M-3 Process\" (pp. 14-17), and the tapped line is ATSI's.",
+        "retail_utility": "[inference] Ohio Edison (FirstEnergy). The notice calls both points \"retail delivery points\" (p. 2) and allocates cost among \"ATSI, Ohio Edison and the Customer\" (p. 6); no other retail utility is named. The certified-territory instrument (the PUCO service-territory map for 601 Benjamin Dr) is not in the corpus. [open]",
+        "backdrop_contradiction": "The Springfield site profile's county grid backdrop is Dayton Power & Light / AES Ohio (EIA-861 #4922, PJM DAY), verified from EIA-861 for Clark County as a whole — a three-utility county (DP&L, Duke Energy Ohio, Ohio Edison). Both are true at their own scale: the county backdrop is DAY, and the campus load this notice serves lands in ATSI. Per issue #1416's own discipline the demand-pressure feed stays on the county-verified default, with this caveat attached in the profile's serving_utility_citation, until the territory instrument is pulled.",
+        "company_framing": "[verified that it was said] City Ord. 24-341 Exhibit A (p. 14) — the company's application: \"bringing over 200MW to the site in partnership with FirstEnergy\". A company claim, consistent with this notice's 200 MVA."
+      },
+      "what_this_record_does_not_establish": [
+        "That Phase 1 was energized on 2025-03-01 — that is ATSI's forecast, not an in-service record. [open]",
+        "The campus's actual or contracted demand — 200 MVA is the requested delivery capacity.",
+        "Anything about Crusoe — the notice names only 5C Data Center USA, Inc."
+      ]
+    },
+    "approximate_paths": [
+      "capacity.phase_1.estimated_cost_pjm_usd",
+      "capacity.phase_2.estimated_cost_pjm_usd",
+      "capacity.total_estimated_cost_pjm_usd"
+    ],
+    "citation": {
+      "source": "grid/springfield/24-0809-el-bnr-benjamin-substation-tap.project.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "grid/springfield/e-springfield-n-titus-cn.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": false
   }
 ]

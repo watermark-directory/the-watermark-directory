@@ -1,6 +1,6 @@
 {
   "site": "wilmington",
-  "catalog_version": "dfc502e15ce597748f40899529b635524a488567f6ec443fd821ac5bcb04c275",
+  "catalog_version": "9cef5dec7ee74834ae91bfe210d55ba34dab38fe4f355c16d9bfc65418025477",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -1346,78 +1346,6 @@
       "local_id": "npdes:1PX00010",
       "title": "Wilmington RV Resort",
       "feed": "entities"
-    },
-    {
-      "handle": "lead:wilmington:WIL-AIR-PTI",
-      "kind": "lead",
-      "site": "wilmington",
-      "local_id": "WIL-AIR-PTI",
-      "title": "252 Tier-4 diesel generators are reported, and Ohio EPA indexes no air permit for them",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:wilmington:WIL-ARDENT-IDENTITY",
-      "kind": "lead",
-      "site": "wilmington",
-      "local_id": "WIL-ARDENT-IDENTITY",
-      "title": "Who is \"Ardent/TAC\"? The second corridor was rezoned for a developer that holds no Clinton County land",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:wilmington:WIL-BROOKS",
-      "kind": "lead",
-      "site": "wilmington",
-      "local_id": "WIL-BROOKS",
-      "title": "Brooks v. City of Wilmington: a challenge to the emergency clause that took the Cosler Farm re-zoning out of referendum reach",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:wilmington:WIL-DISCHARGE-ROUTE",
-      "kind": "lead",
-      "site": "wilmington",
-      "local_id": "WIL-DISCHARGE-ROUTE",
-      "title": "With the data-center general permit withdrawn, which instrument will disclose cooling blowdown into Lytle Creek?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:wilmington:WIL-PJM-500MW",
-      "kind": "lead",
-      "site": "wilmington",
-      "local_id": "WIL-PJM-500MW",
-      "title": "AES Ohio asked PJM for 500 MW at a Clinton delivery point. No filing names the customer",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:wilmington:WIL-REFERENDUM-SCOPE",
-      "kind": "lead",
-      "site": "wilmington",
-      "local_id": "WIL-REFERENDUM-SCOPE",
-      "title": "The 2026-11-03 referendums rejected O-26-04 through O-26-07 by ~80%. Which campus do those ordinances actually reach?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:wilmington:WIL-SHARP-ORDER",
-      "kind": "lead",
-      "site": "wilmington",
-      "local_id": "WIL-SHARP-ORDER",
-      "title": "Which three ordinances did the Sharp court order redone, and on what holding? The order itself is not in the corpus",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:wilmington:WIL-SITE-PLAN",
-      "kind": "lead",
-      "site": "wilmington",
-      "local_id": "WIL-SITE-PLAN",
-      "title": "Nine buildings, twelve, or three? The site-plan exhibits were never published",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:wilmington:WIL-WATER-RESERVATION",
-      "kind": "lead",
-      "site": "wilmington",
-      "local_id": "WIL-WATER-RESERVATION",
-      "title": "What is the water reservation behind the campus? The first utility instrument gives pipe sizes, not flows",
-      "feed": "leads"
     },
     {
       "handle": "record:wilmington:grid/wilmington/clinton-delivery-point.interconnection.yaml",
