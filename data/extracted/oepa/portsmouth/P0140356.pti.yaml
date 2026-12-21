@@ -12,8 +12,9 @@ kind: epa
 # facility-wide terms (52-58), the three generator-group headers (59, 67, 74), Group 1 terms (59-62).
 # The authorization list (15-51) was located through the OCR layer and its unit-to-equipment
 # mapping checked on the page images at every range boundary (15, 16, 22, 27, 31, 32, 36, 37, 38).
+# The modeling figures (Response 8, pp. 5-6) and the 100-hour limit (p. 63) were checked on the images too.
 pages_read: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 22, 27, 31, 32, 36, 37, 38, 52, 53, 55, 59, 60, 61, 62, 67, 74]
-image_pages_read: [0, 7, 8, 14, 15, 16, 22, 27, 31, 32, 36, 37, 38, 52, 59, 67, 74]
+image_pages_read: [0, 4, 5, 7, 8, 14, 15, 16, 22, 27, 31, 32, 36, 37, 38, 52, 59, 62, 67, 74]
 dpi: 100
 source_text_excerpt: >-
   "RE: FINAL AIR POLLUTION PERMIT-TO-INSTALL / Facility ID: 0773000253 / Permit Number: P0140356 /

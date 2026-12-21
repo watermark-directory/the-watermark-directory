@@ -332,7 +332,10 @@ def derive_power_basis(*, settings: Settings | None = None) -> PowerBasis | None
         backup_pv = ProvenancedValue.derived(
             round(backup_mw, 1),
             "MW",
-            citation=f"{fac.genset_count} gensets x {fac.genset_mw:g} MW each (the site's air permit)",
+            citation=(
+                f"{fac.genset_count} gensets x {fac.genset_mw:g} MW each (the site's air permit)"
+                + (f"; scope: {fac.load_scope}" if fac.load_scope else "")
+            ),
         )
         implied_pue_pv = ProvenancedValue.derived(
             round(implied_pue, 2),
