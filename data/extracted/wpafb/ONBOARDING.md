@@ -1,6 +1,6 @@
 # Onboarding — Wright-Patterson AFB (wpafb)
 
-Living record for the Wright-Patterson AFB watershed point (basin: great-miami), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/src/lib/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Wright-Patterson AFB watershed point (basin: great-miami), scaffolded by `watermark onboard`. Check items as you complete them; promotion is the `status`/`selectable` edit in `data/sites.yaml` (done 2026-12-21; see Promotion review).
 
 WPAFB is the **downstream terminus of the Mad River corridor** (Urbana → Springfield → **Dayton/WPAFB**) and the **richest node** of the Miami expansion — the SW-Ohio analog to Lima's JSMC / tank-plant defense nexus, and the **only Miami site that already carries a corpus thread**. Two distinctive choices are baked into the profile and both are correct: it is the network's **first UTM 16N site** (`hydro_utm_epsg=32616`; the base at ~84.05°W is *west* of the 84°W meridian, not in zone 17 like the other Miami sites), and its economic/toxics unit is **Montgomery County (Dayton metro, FIPS 39113)** even though the base straddles Greene + Montgomery (see the economics caveat below). The water story here is deliberately **groundwater** — the Great Miami / Mad River Buried Valley sole-source aquifer + a documented TCE/PFAS plume — **not** the surface-7Q10 dilution screen the other sites run.
 
@@ -97,11 +97,75 @@ thread + scan for a sited facility).
   PFAS, ATSDR, OEPA — and kept **to-verify, not findings**). The live web research (parcel/SOS/permit +
   primary-source verification) is the remaining pass.
 
+## Promotion review (2026-12-21, #1272)
+
+Readiness on the committed bundle before and after this review: tier `reference`; backdrop,
+facility, places, record and inquiry all `live` (`web/sites/wpafb/manifest.json`). The sections
+above are the 2026-06/07 onboarding record and are kept as written; where they disagree with this
+review, this review is current. Three PRs carried the review's work: #2349 (civic registry),
+#2350 (leads, the #1399 watch and the #1400 posture layer), and the promotion PR.
+
+**Read this site as a federal installation, not a campus.** WPAFB's `facility` is the enclave
+(`FacilityKind.FEDERAL_INSTALLATION`, #1664): IT load, gensets and cooling are forbidden at the type
+level, its land is the DoD MIRTA boundary rather than a CAMA parcel, and its toxics row is reduced
+against its own reporting county (Greene, 39057), not the site's `rsei_fips` (Montgomery, 39113).
+Checklist items that assume a parcel layer or an IT load are marked as such below, not ticked.
+
+### Reference-value review
+
+Method: `watermark onboard wpafb` re-run live into a fresh git worktree of `main` (git-ignored
+connector cache therefore empty), plus `watermark --site wpafb derive-low-flows --site-gauges`,
+`watermark --site wpafb enclave` and `watermark --site wpafb lmp`; then `git diff` against the
+committed files. What the runs do not regenerate was checked by hand.
+
+| value | source checked | result |
+|---|---|---|
+| `hydrology/wpafb/nasa-power-climatology.yaml` | NASA POWER climatology API | values identical; the `meta.subject` label now reads "Dayton · WPAFB" (from `data/sites.yaml`), regenerated file committed |
+| `hydrology/wpafb/atlas14-corridor-ddf.yaml` (20 depths) | NOAA HDSC PFDS point query, PDS English depths | identical (the onboard step failed on a local TLS error; fetched directly with curl) |
+| `hydrology/low-flow-7q10.derived.yaml` | USGS NWIS daily values | identical |
+| `hydrology/wpafb/low-flow-7q10.site-gages.derived.yaml` | USGS NWIS daily values, LP3 | identical: 03270000 178.05, 03270500 217.77, 03263000 67.88 cfs |
+| `economics/wpafb/baseline.yaml` | BLS QCEW + Census ACS | identical |
+| `rsei/wpafb/inventory.yaml` (Montgomery 39113) | EPA RSEI v2.3.12 bulk tables (448 MB) | identical |
+| `rsei/wpafb/enclave.yaml` (one-facility reduction, Greene 39057) | same RSEI bulk, `build_enclave_rsei` | identical: 45433SDDSFDEPAR, Score 9,862.9, 1,837,521.2 lb, 1994–2022 |
+| `eia/wpafb/grid-profile.yaml` | EIA API v2 + EIA-861 | identical: Dayton Power & Light Co #4922, 13,817.6 GWh, 540,836 customers |
+| `eia/wpafb/consumer-energy.yaml` | EIA API v2 | **refreshed**: EIA revised its 2025 Ohio figures (residential 16.96 → 16.9 ¢/kWh; retail sales 161,934 → 161,909 GWh; residential gas 13.85 → 13.93 $/Mcf), and the connector now writes the series points. Regenerated file committed |
+| `wpafb/federal-land.geojson` | DoD MIRTA, live | geometry identical (zero symmetric difference); FEATURENAME, USAF, `Act`, not joint. UTM-16N area recomputes 5,230.4 ac, −36.2% against the FFA's ~8,200 |
+| `wpafb/enclave.yaml` water | EPA SDWIS, live | identical: OH2903412 (16,551 served, 479 connections) and OH2903312 (11,034, 545), both active CWS on groundwater |
+| `wpafb/enclave.yaml` wastewater | EPA ECHO | permit status attested from the ECHO Detailed Facility Report captured 2026-12-21 (`data/documents/wpafb/watch/echo-dfr-OH0010243.json`): both permits Effective, FRS 110001987958. **Not attested: the 1.152 MGD reported average flow.** `watermark enclave`'s ECHO call returned HTTP 429 for the whole session |
+| `wpafb/enclave.yaml` record figures | `cercla-ffa-1991.epa.yaml` against the FFA PDF's text layer | ~8,200 acres, ≥58 disposal sites, 3 well fields / 17 supply wells, 5 air-stripping units, NPL 54 FR 41021: all read in the source |
+| `nwis_sites`, gauge names | USGS NWIS (the live re-derivation) | 03270000 Mad River near Dayton, 03270500 Great Miami at Dayton, 03263000 Great Miami at Taylorsville |
+| `rsei_fips` / `econ_fips` 39113; `tri_county_fips` 39057 | live Census/BLS pulls; RSEI facility row | Montgomery County; the enclave's TRI row is in Greene |
+| `hydro_utm_epsg` 32616 | longitude −84.0494 | west of 84°W, so UTM zone 16 |
+| `design_lat/lon` 39.8261, −84.0494 ("base centroid") | MIRTA polygon | inside the base; 0.97 km from the polygon's centroid (39.8174, −84.0507). A named point, not the geometric centroid; NOAA/NASA values match at the committed point |
+| `lmp_usd_mwh` 46.42 (DAY, pnode 34508503) | PJM Data Miner 2 | **not attested**: the key was rejected (HTTP 401, #2343), and unlike ATSI/AEP there is no recorded DAY fixture to match it to |
+
+Findings:
+
+- **`groundwater-screen.md` was stale** (still "no primary cited source in the corpus" for claims
+  #1397 verified). It carries a dated status block now; the text below it is kept as written.
+- **`cercla-ffa-1991.epa.yaml` overstated its reach.** It called the 1991 FFA the verified
+  instrument behind the "TCE/PFAS" plume and tagged it `pfas`. The FFA names TCE among the VOCs in
+  the supply wells and predates PFAS entirely. Both notes now say so, and the `pfas` tag is
+  dropped; the PFAS half rests on `regulatory-watch.md`.
+- **`hsg_citation` now records the SSURGO measurement** (item 2), without changing the letter.
+- **Western Regional WRF is screened against the downstream Hamilton gauge** (03274000, 7Q10
+  407.67 cfs; 13.17:1, ok). The at-Dayton gauge's at-gauge 7Q10 is 217.77 cfs, which would give
+  about 7.0:1 `[inference: arithmetic]`. The basin screen does not read the site-gauge file by
+  design; recorded, not changed.
+- **Profile placeholders stay honest absences**: `parcels_url`/`zoning_url` `TODO`, the cover
+  scenarios, the NOAA fallback, the toxics box, the passby flows. Each is `[open]` and nothing
+  reads a value from them.
+- **The issue's "Fairborn restrictions ~2026-04" is not supported** (#1400); the instrument is
+  Res. 38-26 of 2026-08-17. See `data-centers.md` §3.3.
+
 ## Review gate (blocking)
 
-- [ ] Every written reference value is reviewed against a cited source (no fabricated values).
-- [ ] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. (HSG B is `[inference]`; footprint needed.)
-- [ ] basin-screen coverage is sane for this site's receiving waters. (**Currently the Maumee inventory; and the real screen here is groundwater — the sole-source aquifer + plume — not surface 7Q10.**)
-- [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md; + the federal-enclave register).
-- [x] Self-research first pass reviewed (Phase 5, 2026-06-22; groundwater-reframe + published-record DoD-cloud + the economic-unit caveat; all 5 proposals filed as sub-issues of #442).
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'wpafb' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
+Walked 2026-12-21 against `docs/onboarding.md` §4 (#1272).
+
+- [ ] Every written reference value is reviewed against a cited source (no fabricated values). **Reviewed 2026-12-21, attested except two values; see Reference-value review.** Every connector output was re-pulled live into a clean checkout with an empty cache: all are identical except the EIA consumer-energy revision, whose regenerated file is committed. The enclave geometry, water systems, RSEI row and record figures were checked against their sources by hand. **Not attested:** (1) the PJM DAY-zone LMP, $46.42/MWh (PJM key rejected, HTTP 401, #2343; no fixture to match); (2) ECHO's 1.152 MGD reported average flow for the base's permits (ECHO throttled every request, HTTP 429). The box stays unticked until both are re-pulled live.
+- [ ] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. **Not met, and recorded.** There is no development footprint or parcel geometry, so onboard skips the step. Run by hand over the only committed geometry, the MIRTA boundary, SSURGO gives no stable dominant group: grid 8 → B (6 rated points), grid 12 → C (16), grid 16 → C 9 / B/D 8 / B 6 / C/D 4 (27 rated of 70 sampled); most points fall on unrated urban or made land. The profile keeps `B` as `[inference]`, and `hsg_citation` now records this measurement. Whether HSG matters at all here is open: it parameterises a development stormwater scenario, and a federal installation with no sited campus has none to run.
+- [x] basin-screen coverage is sane for this site's receiving waters. Great Miami inventory, 17/81 dischargers screened, 0 violations, 5 tight (2026-12-21 live run). Both of the site's own plants are screened: Fairborn WRC → Mad River 17.94:1 (proxy 03269500, Mad River near Springfield, 166.55 cfs, conservative against the at-Dayton 178.05) and Western Regional WRF → Great Miami 13.17:1 (proxy 03274000 at Hamilton; see the finding above). Dayton WRF and Tri-Cities North stay unscreened for want of a receiving water in ECHO (lead WPAFB-WWTP-FACTSHEETS). The site's defining water screen is groundwater (the sole-source aquifer and the plume), which no surface screen models; it is carried as record (`groundwater-screen.md`, `regulatory-watch.md`), not as a number.
+- [x] A per-jurisdiction County/City GIS connector exists, **read for a federal enclave**. Parcels: `gis_parcel=None` is the correct answer, not a gap. The base is off the tax rolls, so no CAMA layer will ever hold it; its land path is the DoD MIRTA register (`watermark.connectors.federal`, `reference/wpafb/federal-land.geojson`), which is what makes `places` live (#1664). Zoning: `None`; a federal enclave is outside municipal zoning, and with no sited campus there is no parcel for a Dayton or Montgomery County layer to zone. The Montgomery County and Dayton layers are not wired, and nothing reads them. Flood: national FEMA NFHL. This item is ticked on the enclave reading; for a data-center campus it would be unmet.
+- [x] The civic registry is enumerated (`data/reference/subdivisions/wpafb/subdivisions.yaml`, #2349). 58 bodies, each `grounded_from` one of 23 committed captures (`data/documents/wpafb/reference/filename-map.yaml`). The Montgomery County BOE roster anchors the site's county (no cadence); the Greene County BOE list grounds the enclave's Greene neighbours with cadences; 13 cadences grounded, 45 null. Not enumerated: the Greene County RPCC and the Montgomery County Land Bank (their hosts refused capture). `subdivisions discover` ran read-only; **its platforms are not folded in yet** (every row `platform: unknown`), which is a follow-up.
+- [x] Self-research first pass reviewed (Phase 5, 2026-06-22; groundwater reframe, the entity-level DoD-cloud thread, the economic-unit caveat; all 5 proposals filed as sub-issues of #442).
+- [x] PROMOTION DONE 2026-12-21: `status: live` + `selectable: true` in `data/sites.yaml`, then `watermark sites sync` (#1272). Readiness at promotion: tier `reference`; backdrop, facility, places, record and inquiry all `live`. Items 1 and 2 are open as recorded above; promotion is the user's call on that record.
