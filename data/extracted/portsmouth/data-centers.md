@@ -80,6 +80,28 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
   configuration is not on the record, and a 2N fleet would roughly halve it. Diesel storage is
   1,156,000 gal `[verified]` (Response 20).
 
+### Land and ownership
+
+- **The holding:** 26 parcels stand in Tilted Gate LLC's name on the Scioto County auditor's roll,
+  712.9 ac planar, all in Green Township `[verified]`
+  (`data/reference/portsmouth/parcel-assemblage.geojson`). The Dazzler stormwater application's
+  own site coordinate lies inside it.
+- **The grantors:** the Recorder's index names Virginia Holding Corporation (deed 956/51, 25 pp)
+  and Norfolk Railway Company (956/75, 23 pp). Both deeds are dated 2025-12-30, were recorded
+  2026-01-29, and recite $1.00 consideration on the index `[verified]` as index entries
+  (`data/extracted/portsmouth/land-assembly.yaml`). The roll carries $99,430,875 and $8,899,000 on
+  the matching conveyances. **The two figures are not the same quantity**, and neither is the
+  price until the deeds and conveyance-fee statements are read. Seven later deeds from
+  individuals and New Steel International bring smaller parcels in.
+- **The roll lags the recorder:** seven parcel IDs deeded to Tilted Gate are not yet in its name
+  on the roll, so the committed geometry is a floor `[verified]`.
+- **Contractor of record:** a Notice of Commencement (2026R-4783, recorded 2026-08-03) names Holder
+  Construction Group LLC `[verified]` as an index entry. That corroborates the fire department's
+  account below.
+- **Whose campus:** no county record names Google, Dazzler or Mikhail Yakhnitskiy (the Recorder's
+  index returns nothing for any of them, 2026-12-21). Whether Virginia Holding Corporation is a
+  Norfolk Southern affiliate is `[open]`.
+
 ### Financial / tax instruments
 
 - **Abatement:** Scioto County commissioners approved a CRA abatement on 2026-01-22 `[reference]`.
@@ -182,7 +204,9 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
 4. ~~**Air PTI**~~ — pulled 2026-12-21: P0140356, final 2026-11-17 (see Regulatory record).
    Next on the same portal: the **2026-08-26 NOV** under CGP 0GC04936 and its response, and the
    401 / IWP instruments themselves.
-5. **Recorder / auditor** — deed(s) into Tilted Gate LLC for the 792-ac assembly.
+5. ~~**Recorder / auditor**~~ — index read 2026-12-21 (see Land and ownership). Next: the deed
+   **images** for 956/51 and 956/75 (a paid download), and the Notice of Commencement's plat
+   (2026R-4783).
 6. **AEP / PJM** — the substation the developer describes, and any TEAC need near Franklin
    Furnace or Wheelersburg; that would state the load.
 
@@ -192,6 +216,10 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
   under `data/documents/oepa/portsmouth/air/`) `[verified]`.
 - `data/extracted/permits/dazzler-permits/` — ten extractions of the Project Dazzler 404 / 401 /
   JD / mitigation file (sources under `data/documents/permits/dazzler-permits/`).
+- `data/extracted/portsmouth/land-assembly.yaml` — the Recorder's index against the auditor's
+  roll `[verified]` as index entries; no deed image read.
+- `data/reference/portsmouth/parcel-assemblage.geojson` — the 26-parcel holding from Scioto
+  County's CAMA layer `[verified]`.
 - `data/extracted/permits/sos-tilted-gate-llc-2025-09-29.sos.yaml` — Ohio SOS foreign-LLC
   registration.
 - `docs/DOSSIER.md` §8 — the Tilted Gate thread.

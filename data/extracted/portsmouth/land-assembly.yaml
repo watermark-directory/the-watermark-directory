@@ -1,0 +1,348 @@
+# Tilted Gate LLC — Scioto County land-assembly register (Project Dazzler, Green Township).
+# Issue #2256.
+#
+# THIS IS A COMPILED CHAIN FROM TWO COUNTY INDEXES, NOT A DEED READ. Every row below comes from
+# (a) the Scioto County Recorder's public grantor/grantee index (Fidlar AVA) and (b) the auditor's
+# CAMA roll via the county engineer's OneView layer. No deed IMAGE was read: images are a paid
+# download from the Recorder, which this register does not buy. So the parties, book/page,
+# document and recording dates and recited consideration are the Recorder's INDEX entries, and
+# everything a deed says beyond them — legal descriptions, reservations, easements, the
+# consideration actually paid, who signed for the grantor — is [open].
+#
+# TAG VOCABULARY (per CLAUDE.md / evidentiary-discipline):
+#   [verified]  — read directly from a county index or the CAMA roll, or a filed instrument the
+#                 corpus holds (the SOS registration, the air permit).
+#   [reference] — public reporting or a party's own statement. A lead, never a finding.
+#   [inference] — arithmetic or reasoning over [verified] values, shown.
+#   [open]      — not in the corpus.
+#
+# SEPARATION: Tilted Gate shares its registered agent, organizer and engineer with Lima's
+# Bistrozzi-side LLCs (data/extracted/portsmouth/data-centers.md). That shared fingerprint is an
+# [inference] about a network of single-purpose LLCs. Nothing in this register moves a Lima claim,
+# and no Lima claim moves this one.
+
+as_of: '2026-12-21'
+site: portsmouth
+strengthens: [record, places]
+issue: 'watermark-directory/the-watermark-directory#2256'
+county: Scioto County, OH (FIPS 39145)
+assembly: >-
+  Tilted Gate LLC / "Project Dazzler" — Gallia Pike, Raike Ln and Braunlin Rd, Green Township
+  (Franklin Furnace 45629), the campus Ohio EPA permitted under final air PTI P0140356
+
+source:
+  recorder_index:
+    tag: '[verified]'
+    instrument: county-recorder-index
+    system: Fidlar AVA (Scioto County Recorder)
+    url: https://ohscioto.fidlar.com/OHScioto/AvaWeb/
+    read: '2026-12-21'
+    searched_party_names: [TILTED GATE, VIRGINIA HOLDING, NORFOLK RAILWAY, YAKHNITSKIY, DAZZLER, GOOGLE]
+    note: >-
+      Party-name searches across all dates. The index is the Recorder's own chronological
+      record, so unlike the CAMA it keeps every conveyance, not only the last.
+  cama:
+    tag: '[verified]'
+    instrument: county-auditor-cama
+    layer: OneView/ParcelDocuments MapServer layer 0 (SciotoParcels — auditor CAMA join)
+    url: https://www.sciotocountyengineer.org/arcgis/rest/services/OneView/ParcelDocuments/MapServer/0
+    read: '2026-12-21'
+    recorded_response: tests/fixtures/hydrology/scioto_gis/b154fff6bd4b9207.json
+    committed_as: data/reference/portsmouth/parcel-assemblage.geojson
+
+# ---------------------------------------------------------------------------------------------
+# THE ENTITY
+# ---------------------------------------------------------------------------------------------
+entity:
+  name: TILTED GATE LLC
+  links:
+    - claim: A Delaware LLC registered in Ohio as a foreign LLC on 2025-09-29, filing 202527204518.
+      tag: '[verified]'
+      cite: data/extracted/permits/sos-tilted-gate-llc-2025-09-29.sos.yaml
+    - claim: Statutory agent Corporation Service Company, 1160 Dublin Rd Ste 400, Columbus.
+      tag: '[verified]'
+      cite: data/extracted/permits/sos-tilted-gate-llc-2025-09-29.sos.yaml
+    - claim: Michael Montfort signs the registration as Manager.
+      tag: '[verified]'
+      cite: data/extracted/permits/sos-tilted-gate-llc-2025-09-29.sos.yaml
+    - claim: >-
+        Michael Montfort is the "Permit Application Contact" on the air PTI application, at
+        1700 K St NW, Washington DC, with a wsgr.com address.
+      tag: '[verified]'
+      cite: data/extracted/oepa/portsmouth/P0140356.pti.yaml
+    - claim: >-
+        That the wsgr.com address makes Montfort outside counsel rather than an officer of the
+        beneficial owner.
+      tag: '[inference]'
+      note: The domain is a law firm's; his role beyond the filings is not on the record.
+    - claim: >-
+        The Ohio EPA 401 application lists "Randy Barrera (randybarrera@google.com), DC Project
+        Lead" as applicant contact.
+      tag: '[verified]'
+      cite: data/extracted/permits/dazzler-permits/4081890.epa.yaml
+    - claim: Google is the end user.
+      tag: '[inference]'
+      note: >-
+        From the google.com contact alone. No instrument the corpus holds — SOS, deed index,
+        CAMA, permit — names Google as owner, tenant or party, and the Recorder's index returns
+        no entry for GOOGLE (2026-12-21).
+    - claim: >-
+        Ohio EPA addressed the final PTI's cover letter to "Mikhail Yakhnitskiy, Tilted Gate
+        LLC", at the intersection of Morse Rd and Beech Rd SW, New Albany OH 43054.
+      tag: '[verified]'
+      cite: data/extracted/oepa/portsmouth/P0140356.pti.yaml
+    - claim: Who Mikhail Yakhnitskiy is, and his role in Tilted Gate.
+      tag: '[open]'
+      note: >-
+        Not a signatory on any instrument the corpus holds, and the Recorder's index returns no
+        entry for YAKHNITSKIY (2026-12-21). The New Albany address is an intersection, not a
+        premises.
+    - claim: >-
+        The CAMA roll mails Tilted Gate's tax bills to 2801 CENTERVILLE RD, WILMINGTON DE 19808
+        (24 parcels) and 2901 CENTERVILLE RD (2 parcels).
+      tag: '[verified]'
+      cite: data/reference/portsmouth/parcel-assemblage.geojson
+    - claim: Whose addresses 2801 and 2901 Centerville Rd are.
+      tag: '[open]'
+      note: >-
+        Delaware registered-agent addresses are common on single-purpose LLCs; which service, if
+        any, sits at these two numbers is not on the record here.
+
+# ---------------------------------------------------------------------------------------------
+# THE CONVEYANCES — every Recorder index entry with TILTED GATE LLC as a party.
+# ---------------------------------------------------------------------------------------------
+conveyances:
+  - id: virginia-holding-2026R-0533
+    instrument: 2026R-0533
+    instrument_type: DEED-WARRANTY
+    grantor: VIRGINIA HOLDING CORPORATION
+    grantee: TILTED GATE LLC
+    tag: '[verified]'
+    book_page: '956/51'
+    document_date: '2025-12-30'
+    recorded: '2026-01-29'
+    pages: 25
+    index_consideration_usd: 1.00
+    index_legal: SEE DOCUMENT FOR ALL PARCEL NUMBERS, MIDLAND CITY
+    cama:
+      conveyance_number: '71'
+      sale_amount_usd: 99430875
+      number_of_properties: 29
+      valid_sale: Y
+      parcels_on_roll_in_grantee_name:
+        ['06-1041.000', '06-1042.000', '06-1045.000', '06-1047.000', '06-1048.000',
+         '06-1051.000', '06-1052.000']
+    notes: >-
+      The roll and the index disagree on the money and both are recorded as written: the index
+      recites $1.00, the roll carries $99,430,875 over 29 properties. NEVER present either as
+      what the land cost without the deed and the conveyance-fee statement. Seven of the 29 stand
+      in Tilted Gate's name on the roll; 06-1039.000 is still in Virginia Holding's name under
+      the same deed. Where the remaining counted properties are is [open].
+
+  - id: norfolk-railway-2026R-0534
+    instrument: 2026R-0534
+    instrument_type: DEED-WARRANTY
+    grantor: NORFOLK RAILWAY COMPANY
+    grantee: TILTED GATE LLC
+    tag: '[verified]'
+    book_page: '956/75'
+    document_date: '2025-12-30'
+    recorded: '2026-01-29'
+    pages: 23
+    index_consideration_usd: 1.00
+    index_legal: SEE DOCUMENT FOR ALL PARCELS MIDLAND CITY LT 1-50
+    cama:
+      conveyance_number: '72'
+      conveyance_match_tag: '[inference]'
+      sale_amount_usd: 8899000
+      number_of_properties: 33
+      valid_sale: Y
+      parcels_on_roll_in_grantee_name: 17
+    notes: >-
+      That this deed is the roll's conveyance 72 is an [inference]: the roll prints no deed
+      volume/page for conveyance 72, but its seventeen Tilted Gate parcels are 06-0001.000 plus
+      sixteen MIDLAND CITY lots, conveyed the same day. The deed itself would settle it.
+
+  - id: new-steel-2026R-0535
+    instrument: 2026R-0535
+    instrument_type: DEED-WARRANTY
+    grantor: NEW STEEL INTERNATIONAL INC
+    grantee: TILTED GATE LLC
+    tag: '[verified]'
+    book_page: '956/98'
+    document_date: '2025-12-17'
+    recorded: '2026-01-29'
+    pages: 3
+    index_parcels: ['06-1410']
+    cama:
+      parcels_on_roll_in_grantee_name: []
+    notes: >-
+      The earliest-dated deed into Tilted Gate. 06-1410 is not in Tilted Gate's name on the
+      2026-12-21 roll; why (a roll lag, a later conveyance out, or a renumbering) is [open].
+
+  - id: faulkner-2026R-6800
+    instrument: 2026R-6800
+    instrument_type: DEED-WARRANTY
+    grantor: [FAULKNER RUSTY, FAULKNER LEONDA]
+    grantee: TILTED GATE LLC
+    tag: '[verified]'
+    book_page: '996/1'
+    document_date: '2026-10-23'
+    recorded: '2026-11-02'
+    pages: 3
+    index_parcels: ['06-0274.001', '06-0274.002']
+    index_address: 140 RAIKE LANE
+    cama:
+      conveyance_number: '1078'
+      sale_amount_usd: 200000
+      number_of_properties: 2
+      parcels_on_roll_in_grantee_name: ['06-0274.001']
+
+  - id: kilpatrick-2026R-7311
+    instrument: 2026R-7311
+    instrument_type: DEED-WARRANTY
+    grantor: KILPATRICK AUSTIN
+    grantee: TILTED GATE LLC
+    tag: '[verified]'
+    book_page: '998/725'
+    document_date: '2026-10-23'
+    recorded: '2026-11-23'
+    pages: 3
+    index_parcels: ['06-0178', '06-0179']
+    index_address: 2879 GALLIA PIKE
+    cama:
+      parcels_on_roll_in_grantee_name: []
+
+  - id: moore-2026R-7901
+    instrument: 2026R-7901
+    instrument_type: DEED-QUIT CLAIM
+    grantor: [MOORE LLOYD, MOORE DEBRA]
+    grantee: TILTED GATE LLC
+    tag: '[verified]'
+    book_page: '1002/68'
+    document_date: '2026-10-23'
+    recorded: '2026-12-17'
+    pages: 3
+    index_parcels: ['06-0001.002']
+    index_address: 3485 GALLIA PIKE
+
+  - id: moore-2026R-7902
+    instrument: 2026R-7902
+    instrument_type: DEED-WARRANTY
+    grantor: [MOORE CHRISTIAN P, MOORE RENEE]
+    grantee: TILTED GATE LLC
+    tag: '[verified]'
+    book_page: '1002/71'
+    document_date: '2026-10-23'
+    recorded: '2026-12-17'
+    pages: 3
+    index_parcels: ['06-0001.002']
+    index_address: 3485 GALLIA PIKE
+
+  - id: moore-2026R-7903
+    instrument: 2026R-7903
+    instrument_type: DEED-WARRANTY
+    grantor: [MOORE ADAM K, MOORE MICHELLE]
+    grantee: TILTED GATE LLC
+    tag: '[verified]'
+    book_page: '1002/74'
+    document_date: '2026-10-23'
+    recorded: '2026-12-17'
+    pages: 3
+    index_parcels: ['06-0001.002']
+    index_address: 3485 GALLIA PIKE
+    cama:
+      conveyance_number: E1377
+      sale_amount_usd: 0
+      valid_sale: N
+      parcels_on_roll_in_grantee_name: ['06-0001.002']
+    notes: >-
+      Three deeds from three Moore households into one parcel the same day — the shape of an
+      undivided-interest buy-out. That reading is an [inference]; the deeds would show it.
+
+  - id: moore-2026R-7904
+    instrument: 2026R-7904
+    instrument_type: DEED-WARRANTY
+    grantor: [MOORE LLOYD, MOORE DEBRA]
+    grantee: TILTED GATE LLC
+    tag: '[verified]'
+    book_page: '1002/77'
+    document_date: '2026-10-23'
+    recorded: '2026-12-17'
+    pages: 6
+    index_parcels: ['06-0661', '06-0001.001', '06-2998']
+    index_address: [3319 GALLIA PIKE, 3295 GALLIA PIKE, 0 GALLIA PIKE]
+    cama:
+      parcels_on_roll_in_grantee_name: []
+
+# Not a conveyance, but an index entry naming Tilted Gate as a party.
+other_instruments:
+  - id: notice-of-commencement-2026R-4783
+    instrument: 2026R-4783
+    instrument_type: LIENS-MECHANICS (Notice of Commencement, plat attached)
+    party_1: TILTED GATE LLC
+    party_2: HOLDER CONSTRUCTION GROUP LLC
+    tag: '[verified]'
+    book_page: '982/834'
+    document_date: '2026-07-07'
+    recorded: '2026-08-03'
+    pages: 7
+    notes: >-
+      Holder Construction as contractor of record, recorded. The register's earlier Holder
+      reference was the Green Township Fire Department relayed by press [reference]; this is the
+      county's own record of it. The attached plat would show the work area and is [open].
+
+# ---------------------------------------------------------------------------------------------
+# THE GRANTOR'S SIDE — Virginia Holding Corporation's own index, for context only.
+# ---------------------------------------------------------------------------------------------
+grantor_context:
+  virginia_holding_corporation:
+    roll_mailing_address: THREE COMMERCIAL PL, NORFOLK VA (06-1039.000)
+    tag: '[verified]'
+    same_day_self_conveyances:
+      - instrument: 2026R-0531
+        type: DEED-QUIT CLAIM (to itself, plat attached)
+        book_page: '956/42'
+        index_parcels: ['06-1041', '06-1053', '06-1054']
+      - instrument: 2026R-0532
+        type: DEED-QUIT CLAIM (to itself, plat attached)
+        book_page: '956/46'
+        index_parcels: ['06-1041', '06-1035', '06-1039']
+    notes: >-
+      Recorded the same minute as the conveyance to Tilted Gate. That they reconfigured the
+      parcels before the sale is an [inference] from "plat attached"; what moved is [open].
+      Earlier entries put Virginia Holding beside Haverhill North Coke Company (deeds of 2003
+      and 2011 over 06-1035, 1038, 1039, 1055-1057) — the coke plant whose emissions Ohio EPA
+      modeled cumulatively with Dazzler's (P0140356 RTC Response 8) — and grant easements to
+      Scioto Water Inc (2014) and Texas Eastern Transmission LP (2003).
+    relation_to_norfolk_southern:
+      tag: '[open]'
+      note: >-
+        Two railroad-named or railroad-addressed sellers conveyed on the same day. Whether
+        Virginia Holding Corporation is a Norfolk Southern affiliate is not established by
+        anything in the corpus; the Virginia SOS record would.
+
+totals:
+  recorder_index_deeds_to_grantee: 9
+  distinct_parcel_ids_in_index_legals: 9   # where the index lists them; 2026R-0533/0534 list none
+  parcels_on_roll_in_grantee_name: 26      # [verified] CAMA, 2026-12-21
+  index_parcels_not_yet_on_roll: ['06-1410', '06-0274.002', '06-0178', '06-0179', '06-0661', '06-0001.001', '06-2998']
+  first_deed_document_date: '2025-12-17'   # 2026R-0535
+  sos_registration: '2025-09-29'
+
+limitations:
+  - >-
+    NO DEED IMAGE WAS READ. The Recorder sells images per page; buying them is a decision for
+    the user, not this register. Every row is an index entry.
+  - >-
+    THE INDEX'S CONSIDERATION IS RECITED, NOT PAID. $1.00 on the two railroad-entity deeds is
+    the figure the index carries; the roll's sale amounts come from the auditor's conveyance
+    record. The two are not comparable and neither is the price of the land on its own.
+  - >-
+    THE ROLL LAGS THE INDEX. Seven parcel IDs deeded to Tilted Gate are not yet in its name on
+    the CAMA. The committed parcel geometry is therefore a floor.
+  - >-
+    A NAME SEARCH FINDS ONLY THE NAMES SEARCHED. The six names above were searched; an entity
+    under another name (an affiliate, a nominee) would not appear.
+
+confidence: high
