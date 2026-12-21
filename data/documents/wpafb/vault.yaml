@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-21T20:50:02+00:00'
+  generated_at: '2026-12-21T20:59:40+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 5
-    bytes: 4399838
-    distinct_addresses: 5
+    artifacts: 12
+    bytes: 11876462
+    distinct_addresses: 12
 artifacts:
 - rel: documents/wpafb/ccr/2025-Water-Quality-Report.pdf
   sha256: 3d82a6b53b03d422b74a308c07c0f095c0ce63c78683eb53a0bea63f987c0ffd
@@ -35,5 +35,40 @@ artifacts:
 - rel: documents/wpafb/ssa/SSA_greatmiaminorth_FR.pdf
   sha256: ed935b037a721d5de753db5051a3b0ddaddf46e4c4864217bd6d0ff5405d5c3b
   bytes: 38318
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/watch/cl-recap-ohsd-309740-1.0.pdf
+  sha256: 3118910c6a760cdca6982e947bae190c548c985998356b6fa54c3ac3e2a05100
+  bytes: 1308527
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/watch/dod-727-status-chart-2026-06-30.pdf
+  sha256: 30f295a2489f1bc08f458f020538ce4736f3a8972daea4de33bcc28b15745b10
+  bytes: 3404689
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/watch/dod-DoD-PFAS-Progress-31MAR25.wayback.pdf
+  sha256: 87ec6cacdce81e36aa849b4ac42fe2584e7269ad161c6565693e6690016f0336
+  bytes: 948422
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/watch/dod-DoW-PFAS-ProgressSept3025.pdf
+  sha256: 487a549f8a8af8b878a2db0a79c6b4e5bbb74eeaafb251cec4279f29466f6287
+  bytes: 951282
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/watch/dod-PFAS-Interim-Actions-List.pdf
+  sha256: 1f212d63ddb4cf73d8f7d88ee38991fdfd48aca4161a5ee7af73be8e9cdb9090
+  bytes: 116685
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/watch/fr-2026-10085.pdf
+  sha256: 48a92fe08948c2c26dee6da2f54f7eec72abe012052743ec37ad1637a7fa8a5b
+  bytes: 310933
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/watch/fr-2026-10086.pdf
+  sha256: 5300f1c1aa28491a180b7e71bd61b60c147c832c3e75c99bf3b527b81441edf7
+  bytes: 436086
   media_type: application/pdf
   redistributable: true
