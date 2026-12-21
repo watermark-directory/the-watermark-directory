@@ -1,0 +1,213 @@
+{
+  "params": {
+    "f": "json",
+    "returnGeometry": "false",
+    "where": "1=1",
+    "outFields": "Zone",
+    "groupByFieldsForStatistics": "Zone",
+    "outStatistics": "[{\"statisticType\": \"count\", \"onStatisticField\": \"OBJECTID\", \"outStatisticFieldName\": \"n\"}]"
+  },
+  "fetched_at": "2026-12-21T20:39:42.711885+00:00",
+  "payload": {
+    "displayFieldName": "",
+    "fieldAliases": {
+      "Zone": "Zone",
+      "n": "n"
+    },
+    "fields": [
+      {
+        "name": "Zone",
+        "type": "esriFieldTypeString",
+        "alias": "Zone",
+        "length": 25
+      },
+      {
+        "name": "n",
+        "type": "esriFieldTypeInteger",
+        "alias": "n"
+      }
+    ],
+    "features": [
+      {
+        "attributes": {
+          "Zone": "CITY P-PR",
+          "n": 46
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY C-NC",
+          "n": 283
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY_C-DT",
+          "n": 127
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY P-IE",
+          "n": 493
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY C-DT-C",
+          "n": 262
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY R-HD",
+          "n": 4889
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY C-LC",
+          "n": 1188
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY C-HC",
+          "n": 603
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY I-LI",
+          "n": 429
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY I-HI",
+          "n": 44
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY R-LD",
+          "n": 7699
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY R-AG",
+          "n": 40
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY_C-LC",
+          "n": 2
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY S-PD",
+          "n": 54
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP I-2",
+          "n": 12
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP B-3",
+          "n": 13
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP A",
+          "n": 12
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP R-7",
+          "n": 1
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP I-1",
+          "n": 11
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP R-1",
+          "n": 21
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP B-4",
+          "n": 1
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP R-4",
+          "n": 1
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP R-6",
+          "n": 1
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP N-R",
+          "n": 1
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "TWP I-3",
+          "n": 4
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY_C-DT-C",
+          "n": 5
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY P-DM",
+          "n": 22
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "R-HD",
+          "n": 1
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY_C-HC",
+          "n": 2
+        }
+      },
+      {
+        "attributes": {
+          "Zone": "CITY C-CH",
+          "n": 1
+        }
+      }
+    ]
+  }
+}

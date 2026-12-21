@@ -10,9 +10,10 @@ import pytest
 
 from watermark.config import Settings
 from watermark.hsg import normalize_hsg
-from watermark.hydrology.connectors import allen_gis
+from watermark.hydrology.connectors import allen_gis, lima_gis
 from watermark.site.gismap import campus_from_parcels
-from watermark.sites import CLARK_PARCEL_SCHEMA, SITES
+from watermark.sites import CLARK_PARCEL_SCHEMA, SITES, SPRINGFIELD_ZONING_SCHEMA
+from watermark.yamlio import safe_load
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ASSEMBLAGE = REPO_ROOT / "data" / "reference" / "springfield" / "parcel-assemblage.geojson"
@@ -36,6 +37,35 @@ def test_springfield_parcel_schema_is_clark_county_cama() -> None:
     assert s.gis_parcel.query_scope == ""  # single-county layer
     assert s.gis_parcel.id_normalize == "verbatim"  # a trailing-letter PIN must not collapse
     assert "VYdZ1CPI3COqRVej" in s.parcels_url and s.parcels_url.endswith("/FeatureServer/0")
+
+
+def test_springfield_zoning_is_the_city_layer_catalog_only() -> None:
+    """The City's own districts are wired (#1270): polygon-only, city limits only. The six
+    township holding parcels are zoned on the county layer, which a profile's single
+    ``gis_zoning`` does not reach, so the schema says so rather than implying full coverage."""
+    s = SITES["springfield"]
+    z = s.gis_zoning
+    assert z is SPRINGFIELD_ZONING_SCHEMA
+    assert z.connector == "springfield_gis" and z.reference_dir == "springfield-gis"
+    assert z.parcel_field is None and z.cited_meta is None  # no parcel join
+    assert z.out_fields == ("OBJECTID", "Zone")
+    assert s.zoning_url == z.meta.source_url
+    assert z.meta.source_url.endswith("WMAS/City_Zoning/MapServer/0")
+    assert any("CITY LIMITS ONLY" in c and "FS/Zoning" in c for c in z.meta.caveats)
+    assert any("2025-07-23" in c and "25-184" in c for c in z.meta.caveats)
+
+
+def test_springfield_zoning_catalog_replays_and_matches_the_committed_file(
+    hydro_settings: Settings,
+) -> None:
+    fs = hydro_settings.model_copy(update={"site": "springfield"})
+    cat = lima_gis.zoning_districts(settings=fs)
+    committed = safe_load(
+        (REPO_ROOT / "data/reference/springfield-gis/zoning-districts.yaml").read_text()
+    )
+    assert [d.model_dump() for d in cat] == committed["districts"]
+    assert committed["meta"]["polygon_total"] == 16268 == sum(d.polygon_count for d in cat)
+    assert {d.code for d in cat} >= {"CITY I-LI", "TWP A"}
 
 
 def test_clark_parcel_replays_from_fixture(hydro_settings: Settings) -> None:

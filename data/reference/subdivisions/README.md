@@ -201,6 +201,25 @@ Source: City of Sidney "Rules of the City Council, February 2024" (adopted by or
 | `documents/sidney/reference/shelby-township-officials-2024.pdf` | application/pdf | yes |
 | `documents/sidney/reference/filename-map.yaml` | application/x-yaml | no |
 
+### `subdivisions-springfield` — Clark County OH political subdivisions — meeting-records registry (Springfield)
+
+Source: Ten as-served captures committed under data/documents/springfield/reference/ — the Clark County Board of Elections elected-officials roster, six Clark County pages (Board of Commissioners, Planning Commission, Rural Zoning Commission, Board of Zoning Appeals, Central CEDA Regional Planning Commission, Zoning Jurisdiction), the Clark County-Springfield Transportation Coordinating Committee's home page, the City of Springfield's City Commission page, and the City's 2026 PrimeGov meeting archive (JSON); publishing blocks from a read-only discovery pass (`watermark --site springfield subdivisions discover`, 2026-12-21) folded in by hand · License: public record / public domain · Access: public · Site scope: site:springfield · Refresh: on-demand, last 2026-12-21
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/springfield/subdivisions.yaml` | application/x-yaml | no |
+| `documents/springfield/reference/filename-map.yaml` | application/x-yaml | no |
+| `documents/springfield/reference/clark-county-elected-officials.boe-ohio-gov.html` | text/html | no |
+| `documents/springfield/reference/clark-county-board-of-commissioners.clarkcountyohio-gov.html` | text/html | no |
+| `documents/springfield/reference/clark-county-planning-commission.clarkcountyohio-gov.html` | text/html | no |
+| `documents/springfield/reference/clark-county-rural-zoning-commission.clarkcountyohio-gov.html` | text/html | no |
+| `documents/springfield/reference/clark-county-board-of-zoning-appeals.clarkcountyohio-gov.html` | text/html | no |
+| `documents/springfield/reference/central-ceda-regional-planning-commission.clarkcountyohio-gov.html` | text/html | no |
+| `documents/springfield/reference/clark-county-zoning-jurisdiction.clarkcountyohio-gov.html` | text/html | no |
+| `documents/springfield/reference/clark-county-springfield-tcc.clarktcc-com.html` | text/html | no |
+| `documents/springfield/reference/springfield-city-commission.springfieldohio-gov.html` | text/html | no |
+| `documents/springfield/reference/springfield-primegov-archived-meetings-2026.springfieldohio-primegov-com.json` | application/json | no |
+
 ### `subdivisions-tiffin` — Seneca County Political-Subdivision Meeting-Records Registry (Tiffin)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard tiffin` (2026-12-18). No Seneca County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site tiffin subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:tiffin · Refresh: on-demand

@@ -1,0 +1,923 @@
+# Springfield (springfield) — political-subdivision public-meeting records registry.
+# Issue #1270, onboarding checklist item 5 (filled 2026-12-21).
+#
+# ⚠️ THERE IS NO CLARK COUNTY "DIRECTORY OF OFFICIALS". The county's CivicPlus site carries a page
+# per board and no consolidated roster of township, village or school bodies, so — as at Sidney,
+# Wilmington and Sandusky — `meta.grounded_sources` is a LIST of committed captures under
+# data/documents/springfield/reference/ (see its filename-map.yaml), each cited only for what it
+# prints. The completeness anchor is the Clark County Board of Elections elected-officials roster,
+# the one county-published list that names every local government. It prints offices, seat counts
+# and an office contact line per office, and NO cadence. So every city, village, township and
+# school row it alone grounds carries `meeting_schedule: null`. That is the schema behaving
+# correctly — a cadence is transcribed from a committed source or it is not asserted — not a gap in
+# the transcription.
+#
+# The record bodies are the CMH01 campus's. The campus building is at 601 Benjamin Dr in the CITY
+# of Springfield; six of the seven CMH01 HOLDINGS LP parcels (the ~115 ac agricultural block) are in
+# SPRINGFIELD TOWNSHIP (data/reference/springfield/README.md). The City Commission passed the
+# campus's Enterprise Zone abatement (Ord. 24-341) and the data-center moratorium (Ord. 26-189); the
+# county commissioners adopted the county data-center zoning text (Res. 2026-0546, ZA-2026-01) on the
+# Clark County Planning Commission's and Rural Zoning Commission's recommendations, and the two
+# airport-JEDD rezoning resolutions (2026-0645, 2026-0705) on the RZC's (data/extracted/springfield/).
+# Those rows are grounded from the county's and the city's own pages, which print cadence where the
+# roster does not.
+#
+# `publishing:` is a live-web finding folded in BY HAND (`watermark --site springfield subdivisions
+# discover` is read-only and never rewrites this file). See src/watermark/civic/CLAUDE.md.
+meta:
+  site: springfield
+  subject: Clark County, Ohio political subdivisions — public-meeting records registry
+  description: >-
+    Meeting-holding bodies for the Springfield watershed point (Clark County, Great Miami basin).
+    Grounded facts come from the committed captures below; every body whose cadence no committed
+    source prints carries `meeting_schedule: null`, with what WAS observed live kept in its note.
+    The `publishing:` block is the read-only discovery pass folded in by hand and carries its own
+    `discovered:` provenance.
+  grounded_sources:
+    - id: clark-boe-elected-officials-2026-12
+      file: data/documents/springfield/reference/clark-county-elected-officials.boe-ohio-gov.html
+      title: Clark County Board of Elections — Elected Officials (all, excluding central committee)
+      asof: "2026-12-18"        # the page's own "last updated: 12/18/26 10:50:08 PM"
+      note: >-
+        The response to a FORM POST (district type X3), not a GET of its URL — the request is
+        recorded in the capture manifest. Grounds `name`/`type` for every city, village, township
+        and school-board row, `governing_body` as the OFFICE title it prints ("Township Trustee -
+        Springfield Township", "Member of Council - Enon Village", "Member of Board of Education -
+        Clark-Shawnee LSD"), kept verbatim rather than normalized, and `office` as the contact line
+        it prints for that office. It prints no cadence for any body. ⚠️ Cite it for the BODY,
+        never for a current officeholder beyond its own 2026-12-18 date.
+    - id: clark-commissioners-page-2026-12
+      file: data/documents/springfield/reference/clark-county-board-of-commissioners.clarkcountyohio-gov.html
+      title: Clark County, OH — Board of County Commissioners
+      asof: "2026-12-21"        # captured; the page prints no date of its own
+    - id: clark-planning-commission-page-2026-12
+      file: data/documents/springfield/reference/clark-county-planning-commission.clarkcountyohio-gov.html
+      title: Clark County, OH — Clark County Planning Commission
+      asof: "2026-12-21"
+    - id: clark-rural-zoning-commission-page-2026-12
+      file: data/documents/springfield/reference/clark-county-rural-zoning-commission.clarkcountyohio-gov.html
+      title: Clark County, OH — Rural Zoning Commission
+      asof: "2026-12-21"
+    - id: clark-bza-page-2026-12
+      file: data/documents/springfield/reference/clark-county-board-of-zoning-appeals.clarkcountyohio-gov.html
+      title: Clark County, OH — Board of Zoning Appeals
+      asof: "2026-12-21"
+    - id: central-ceda-rpc-page-2026-12
+      file: data/documents/springfield/reference/central-ceda-regional-planning-commission.clarkcountyohio-gov.html
+      title: Clark County, OH — Central CEDA Regional Planning Commission of Clark County
+      asof: "2026-12-21"
+    - id: clark-zoning-jurisdiction-page-2026-12
+      file: data/documents/springfield/reference/clark-county-zoning-jurisdiction.clarkcountyohio-gov.html
+      title: Clark County, OH — Zoning Jurisdiction Map & Information
+      asof: "2026-12-21"
+      note: >-
+        Grounds WHICH government answers zoning questions for each place: the county's Community
+        & Economic Development staff for seven townships (Bethel, Green, Harmony, Mad River,
+        Madison, Moorefield, Pleasant), and the jurisdiction's own office for the City of
+        Springfield, the City of New Carlisle, German, Pike and Springfield townships and six
+        villages. Not a list of bodies; no row is grounded from it.
+    - id: clark-tcc-page-2026-12
+      file: data/documents/springfield/reference/clark-county-springfield-tcc.clarktcc-com.html
+      title: Clark County Springfield Transportation Coordinating Committee — home page
+      asof: "2026-12-21"
+    - id: springfield-city-commission-page-2026-12
+      file: data/documents/springfield/reference/springfield-city-commission.springfieldohio-gov.html
+      title: City of Springfield, Ohio — City of Springfield, Ohio Commission
+      asof: "2026-12-21"
+    - id: springfield-primegov-meetings-2026
+      file: data/documents/springfield/reference/springfield-primegov-archived-meetings-2026.springfieldohio-primegov-com.json
+      title: City of Springfield, Ohio — PrimeGov public portal, archived meetings for 2026 (JSON)
+      asof: "2026-12-21"
+      note: >-
+        The JSON the city's PrimeGov meeting portal serves for its 2026 archive (the portal page
+        itself renders client-side and prints no body names in its HTML). Grounds the City Planning
+        Board and the Board of Zoning Appeals by the meeting titles it lists ("City Planning
+        Board", committeeId 2; "Board of Zoning Appeals", committeeId 4), and nothing else: it is
+        a list of dated meetings, not a cadence or a body description.
+  county_enumeration:
+    tag: '[verified]'
+    statement: >-
+      The Clark County Board of Elections roster names two cities (New Carlisle, by its council;
+      Springfield, by its Mayor and City Commission), eight villages (Catawba, Clifton,
+      Donnelsville, Enon, North Hampton, South Charleston, South Vienna, Tremont City), ten
+      townships (Bethel, German, Green, Harmony, Mad River, Madison, Moorefield, Pike, Pleasant,
+      Springfield), ten school-district boards of education (Cedar-Cliff LSD, Clark-Shawnee LSD,
+      Fairborn CSD, Greenon LSD, Northeastern LSD, Northwestern LSD, Southeastern LSD, Springfield
+      City, Tecumseh LSD, Yellow Springs EVSD) and the governing boards of two educational service
+      centers (Clark County; Greene County).
+    source: clark-boe-elected-officials-2026-12
+    note: >-
+      The completeness anchor. Enumerated as rows: both cities, all eight villages, all ten
+      townships, and the seven school boards whose office line the roster prints in a Clark
+      County place the roster itself names (Clark-Shawnee and Northeastern and Northwestern and
+      Springfield City at Springfield, Greenon at Enon, Southeastern at South Charleston, Tecumseh
+      at New Carlisle). NOT enumerated: the Cedar-Cliff LSD (office printed at Cedarville),
+      Fairborn CSD (Fairborn) and Yellow Springs EVSD (Yellow Springs) boards, listed because some
+      of their voters vote in Clark County `[inference]`, with offices in places the roster names
+      as no Clark County government and seated in a neighbouring county `[reference — not
+      grounded by any committed source here]`. Also NOT enumerated, by a SCOPE RULE rather than a
+      seat claim: both ESC governing boards. An educational service center's board is not a body
+      of a city, village or township, so it is left out as Wilmington and Sandusky left theirs
+      out; that says nothing about where either sits (the Clark County ESC prints an office at 25
+      W Pleasant St, Springfield). Add one if the record reaches it. Clifton (village) is
+      enumerated though it reaches across the county line `[reference]`, because the roster lists
+      its council and the village is one of its own names. Two villages also elect a Board of
+      Public Affairs (Catawba, South Vienna, 3 seats each); those boards are noted on the village
+      rows, not enumerated, until the record reaches one.
+  caveats:
+    - "Meeting cadence is transcribed verbatim from a committed capture, in the page's own phrasing
+      (the RZC's '(following the 2nd Wednesday)', the BZA's and CEDA's 'generally'). Where the page
+      runs cadence and place into one sentence, the cadence clause is `meeting_schedule` and the
+      place is `office`; the rest of the sentence is quoted in the note. Where no committed source
+      prints a cadence the field is null and the note records what was observed and where — never
+      promoted into the grounded field."
+    - "⚠️ The commissioners' page prints its cadence as a bulleted list under 'Regular Sessions'
+      ('Every Wednesday' / '8:30 a.m.' / a nested 'First Wednesday of the Month- ...' item / the
+      place). `meeting_schedule` joins the first three items in their served order with single
+      spaces and adds no punctuation; the place is `office`. ⚠️ Measured 2026-12-21:
+      `audit.parse_cadence` reads it as the FIRST Wednesday only (the evening-session item's 'First'
+      is the only ordinal in the string), so the completeness audit UNDERCOUNTS this weekly board by
+      about three meetings a month. The transcription is not changed to suit the parser."
+    - "⚠️ The City Commission's 'on Tuesday evenings' names a weekday with no ordinal, which
+      `audit.parse_cadence` reads as WEEKLY (measured). The same page says the Commission must meet
+      'at least 48 times each year' and that 'No more than 14 days may pass without a meeting', so
+      an audit that expects every Tuesday may overcount. The transcription is not changed to suit
+      the parser."
+    - "⚠️ The RZC's schedule names two weekdays ('2nd Thursday (following the 2nd Wednesday)'); the
+      parenthetical is a rule for WHICH Thursday, not a second meeting day. `parse_cadence` reads it
+      as the 2nd Thursday (measured) and drops the 'following the 2nd Wednesday' clause. The two
+      readings name different dates in some months (October 2026: the 2nd Thursday is Oct 8, the
+      Thursday after the 2nd Wednesday is Oct 15), and no committed source settles which the
+      Commission means, so neither reading is certified here `[open]`. The CEDA's '1st Thursday of the month (after
+      the 1st Wednesday)' has the same shape but parses to NO cadence (measured), so the audit
+      expects no dates for it. The Planning Commission's and the county BZA's parse as the 1st
+      Wednesday and the 4th Thursday."
+    - "⚠️ Same-name traps `[reference]`. 'Springfield' here is BOTH the City of Springfield (the
+      county seat; the City Commission, Planning Board and BZA rows) and Springfield TOWNSHIP (its
+      trustees, at 2777 Springfield Xenia Rd) — six of the seven CMH01 parcels are in the township,
+      the campus building in the city. 'Springfield City' is also the school district's roster name,
+      and Springfield Township is a township name in many other Ohio counties. 'Clark County' is
+      also a county in Indiana, Nevada, Washington and other states; every row here is tied to
+      Clark County, OHIO by the county Board of Elections roster or the county's own pages. The
+      county has TWO planning commissions (the Clark County Planning Commission and the Central
+      CEDA Regional Planning Commission) and TWO zoning appeals boards on this registry (the
+      county's BZA and the City's), each a different body. Township names Bethel, German, Green,
+      Harmony, Mad River, Madison, Pike and Pleasant recur in other Ohio counties, and the
+      Northeastern and Northwestern LSD names recur elsewhere in Ohio."
+    - "The roster's websites are recorded as it prints them. Two did not answer as printed on
+      2026-12-21: the City's (www.springfield.oh.us, connection timed out; the city serves
+      springfieldohio.gov) and Springfield Township's (www.spfldtwp.org redirects to
+      springfieldtownshipclarkoh.gov, which answered a bot-challenge page, HTTP 403)."
+    - "`platform: unknown` WITH a `discovered:` block = looked at, CMS not fingerprintable or not in
+      the enum. `unknown` WITHOUT one = not yet looked. Neither ever means the body withholds
+      records, and a null `records_url` is never evidence of withholding."
+
+subdivisions:
+  # ── County ─────────────────────────────────────────────────────────────────
+  - slug: clark-county-commissioners
+    name: Clark County Board of County Commissioners
+    type: county_board
+    governing_body: Board of County Commissioners
+    meeting_schedule: >-
+      Every Wednesday 8:30 a.m. First Wednesday of the Month- Public Work Sessions beginning at
+      5:00 p.m. with regular sessions to follow at 5:30 p.m.
+    office: 3130 East Main Street Springfield, OH 45503 Conference Room 151 First Floor
+    grounded_from: clark-commissioners-page-2026-12
+    note: >-
+      "The Board of County Commissioners is a three-member board elected at large in
+      even-numbered years for four-year overlapping terms. The board is the legislative and
+      executive body of the county." The page adds that evening meetings "are held at the
+      discretion of the board throughout the county" and that "Special sessions are held only as
+      necessary". `office` is the place the page prints under Regular Sessions; its Contact Us
+      block prints the same street address. The BOE roster (clark-boe-elected-officials-2026-12)
+      prints a different office line for County Commissioner: "50 E Columbia St PO Box 2639
+      Springfield , OH 45501-2639". The body whose acts the site's record carries: Resolution
+      2026-0546 (ZA-2026-01, the county data-center zoning text), and Resolutions 2026-0645 and
+      2026-0705 (the airport-JEDD rezonings), all `[verified]` from its own journals
+      (data/extracted/springfield/clark-county/). ⚠️ Every journal page carries an AI-assistance
+      disclaimer and the posted copies are unsigned (see that shelf's filename-map).
+    publishing:
+      website: https://www.clarkcountyohio.gov/121/Commission
+      records_url: https://www.clarkcountyohio.gov/AgendaCenter/Board-of-County-Commissioners-2
+      platform: civicplus
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          CivicPlus, verified (civicplus / .civicplus.com / /agendacenter signatures; the page
+          footer reads 'Government Websites by CivicPlus'). Discovery proposed the Agenda Center's
+          MostRecent route for this category, which serves the latest single document; the
+          category's own Agenda Center page is recorded instead, as for Hancock County. The
+          category ('Board of County Commissioners') lists agendas, work-session and
+          public-hearing agendas and minutes; the three journals already in this corpus came from
+          its ViewFile/Minutes route, which serves an empty filename (see
+          data/documents/springfield/clark-county/filename-map.yaml).
+
+  - slug: clark-county-planning-commission
+    name: Clark County Planning Commission
+    type: county_department
+    governing_body: Clark County Planning Commission
+    meeting_schedule: >-
+      Regular meetings of the CPC are held on the 1st Wednesday of each month, beginning at 2:00 pm
+    office: >-
+      Conference Room 151 at the Springview Government Center, 3130 E. Main Street, Springfield,
+      OH 45505
+    grounded_from: clark-planning-commission-page-2026-12
+    note: >-
+      "The Clark County Planning Commission (CPC) reviews applications for rezoning requests and
+      forwards their recommendation to the respective Zoning Commission. The CPC also holds public
+      hearings to review and approve major subdivisions." It "consists of eight (8) members of the
+      county appointed by the Board of Clark County Commissioners, together with the three (3)
+      County Commissioners"; the member list includes appointees for Springfield Township and the
+      City of Springfield. `office` is where the page says meetings are held. The body whose
+      recommendation on ZA-2026-01 the commissioners' 2026-07-08 journal records (printed there as
+      "June 3, 2025"; see that extraction's warnings).
+    publishing:
+      website: https://www.clarkcountyohio.gov/297/Clark-County-Planning-Commission
+      records_url: https://www.clarkcountyohio.gov/AgendaCenter/Clark-County-Planning-Commission-1
+      platform: civicplus
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          CivicPlus, verified (civicplus / .civicplus.com / /agendacenter signatures; the page
+          footer reads 'Government Websites by CivicPlus'). Discovery proposed the Agenda Center's
+          MostRecent route for this category, which serves the latest single document; the
+          category's own Agenda Center page is recorded instead, as for Hancock County. Category
+          'Clark County Planning Commission'; its agendas are titled 'CPC <Month> <Year> Regular
+          Meeting'.
+
+  - slug: clark-county-rural-zoning-commission
+    name: Clark County Rural Zoning Commission
+    type: county_department
+    governing_body: Rural Zoning Commission
+    meeting_schedule: >-
+      Regular meetings of the RZC are held on the 2nd Thursday (following the 2nd Wednesday) of
+      each month, beginning at 9:00 am.
+    office: >-
+      Conference Room 151 at the Springview Government Center, 3130 E. Main Street, Springfield,
+      OH 45505
+    grounded_from: clark-rural-zoning-commission-page-2026-12
+    note: >-
+      "The Rural Zoning Commission (RZC) holds public hearings on applications for rezoning
+      requests for unincorporated areas of Clark County under county zoning jurisdiction." Five
+      members "appointed by the Board of Clark County Commissioners". "Special meetings may be
+      called at anytime." `office` is where the page says meetings are held. Its minutes of
+      2026-07-09 and 2026-08-06 (Z-2026-03 to Z-2026-07) are already in this corpus
+      (data/documents/springfield/clark-county/). ⚠️ County zoning reaches only the townships under
+      county zoning jurisdiction; the zoning-jurisdiction page
+      (clark-zoning-jurisdiction-page-2026-12) sends Springfield Township's zoning questions to the
+      township office and the City's to the City Planner, so neither CMH01 holding is zoned by this
+      body `[inference]`.
+    publishing:
+      website: https://www.clarkcountyohio.gov/311/Rural-Zoning-Commission
+      records_url: https://www.clarkcountyohio.gov/AgendaCenter/Rural-Zoning-Commission-5
+      platform: civicplus
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          CivicPlus, verified (civicplus / .civicplus.com / /agendacenter signatures; the page
+          footer reads 'Government Websites by CivicPlus'). Discovery proposed the Agenda Center's
+          MostRecent route for this category, which serves the latest single document; the
+          category's own Agenda Center page is recorded instead, as for Hancock County. Category
+          'Clark County Rural Zoning Commission'; the two RZC minutes in this corpus came from it.
+
+  - slug: clark-county-bza
+    name: Clark County Board of Zoning Appeals
+    type: county_department
+    governing_body: Board of Zoning Appeals
+    meeting_schedule: >-
+      Regular meetings of the BZA are generally held on the 4th Thursday of the month, beginning at
+      2:00 pm
+    office: >-
+      Conference Room 151 at the Springview Government Center, 3130 E. Main Street, Springfield,
+      OH 45505
+    grounded_from: clark-bza-page-2026-12
+    note: >-
+      "The Board of Zoning Appeals (BZA) hears applications for Variances and Conditional Use
+      requests under county zoning jurisdiction. The BZA also hears appeals brought forward from
+      decisions made by the Zoning Inspector." Five members residing "in the unincorporated areas
+      of Clark County that are regulated under the county's zoning regulations". Under ZA-2026-01 a
+      data center on county-zoned land is a conditional use in I-2, so a conditional-use hearing
+      would be this body's `[inference]`. Distinct from the City of Springfield's BZA
+      (`springfield-bza`).
+    publishing:
+      website: https://www.clarkcountyohio.gov/298/Board-of-Zoning-Appeals
+      records_url: https://www.clarkcountyohio.gov/AgendaCenter/Board-of-Zoning-Appeals-4
+      platform: civicplus
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          CivicPlus, verified (civicplus / .civicplus.com / /agendacenter signatures; the page
+          footer reads 'Government Websites by CivicPlus'). Discovery proposed the Agenda Center's
+          MostRecent route for this category, which serves the latest single document; the
+          category's own Agenda Center page is recorded instead, as for Hancock County. Category
+          'Board of Zoning Appeals' (the county's).
+
+  - slug: central-ceda-regional-planning-commission
+    name: Central CEDA Regional Planning Commission of Clark County
+    type: special_district
+    governing_body: Central CEDA Regional Planning Commission
+    meeting_schedule: >-
+      Regular meetings of the CEDA are generally held on the 1st Thursday of the month (after the
+      1st Wednesday), beginning at 3:00 pm.
+    office: >-
+      Conference Room 151 at the Springview Government Center, 3130 E. Main Street, Springfield,
+      OH 45505
+    grounded_from: central-ceda-rpc-page-2026-12
+    note: >-
+      "The Central CEDA Regional Planning Commission (CEDA) reviews applications for rezoning
+      requests and forwards their recommendation to the respective Zoning Commission. The CEDA also
+      holds public hearings to review and approve major subdivisions." Seven members: "two (2) by
+      Springfield Township, two (2) by the City of Springfield, and two (2) by the Board of Clark
+      County Commissioners", the seventh chosen by the six. The page prints a 2026 filing-deadline /
+      meeting-date table and links the CEDA agreements. The page does not expand "CEDA" or map the
+      commission's territory; whether the Springfield Township CMH01 parcels fall in it is `[open]`.
+    publishing:
+      website: https://www.clarkcountyohio.gov/310/Central-CEDA-Regional-Planning-Commissio
+      records_url: https://www.clarkcountyohio.gov/AgendaCenter/Central-CEDA-Regional-Planning-Commissio-3
+      platform: civicplus
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          CivicPlus, verified (civicplus / .civicplus.com / /agendacenter signatures; the page
+          footer reads 'Government Websites by CivicPlus'). Discovery proposed the Agenda Center's
+          MostRecent route for this category, which serves the latest single document; the
+          category's own Agenda Center page is recorded instead, as for Hancock County. Category
+          'Central CEDA Regional Planning Commission of Clark County'; agendas titled 'CEDA
+          <Month> <Year> Regular Meeting'.
+
+  - slug: clark-county-springfield-tcc
+    name: Clark County Springfield Transportation Coordinating Committee
+    type: special_district
+    governing_body: TCC Board
+    meeting_schedule: null
+    office: Springview Government Center 3130 E. Main Street Springfield, OH 45505
+    grounded_from: clark-tcc-page-2026-12
+    note: >-
+      The page prints "All meetings start at 10:30 a.m. and are open to the public." and a dated
+      list (October 9, 2026; "November 2026 No Meeting"; December 11, 2026, at the Springview
+      Government Center): an hour and a calendar, no day rule, so no cadence. `office` is the
+      page's "Main Office" address. It says the 2024-2025 board agendas and minutes "have been
+      moved to the Reports Library". The county site's TCC link
+      (/167/Transportation-Coordinating-Committee-TC) redirects to this host. Transportation
+      planning; nothing in the record yet ties it to the campus.
+    publishing:
+      website: https://www.clarktcc.com/
+      records_url: null
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress, verified (wp-content / wp-json / wp-includes). Discovery's records_url
+          (/events/tcc-board-meeting-42/) is a single calendar event, a false positive, not a
+          records page. The home page links each upcoming agenda as a Google Drive file and says
+          the 2024-2025 agendas and minutes moved to the Reports Library (/reports-library/), not
+          examined. records_url left null.
+
+  # ── City of Springfield (the campus building's city) ──────────────────────
+  - slug: springfield-city-commission
+    name: Springfield City Commission
+    type: city
+    governing_body: City Commission
+    meeting_schedule: >-
+      Meetings of the City Commission are held in the Forum of City Hall on Tuesday evenings. These
+      legislative meetings begin at 7:00 p.m.
+    office: 76 E High St Springfield , OH 45502
+    grounded_from: springfield-city-commission-page-2026-12
+    note: >-
+      "The City Commission consists of five members who serve four-year terms." and "The City
+      Commission is required to meet at least 48 times each year. No more than 14 days may pass
+      without a meeting of the body." `office` is the line the BOE roster
+      (clark-boe-elected-officials-2026-12) prints for "City Commission - Springfield" (4 seats;
+      it lists "City Mayor - Springfield", 1 seat, separately), kept verbatim including its spacing.
+      The body whose acts the site's record carries: Ordinance No. 24-341 (the CMH01 Enterprise
+      Zone abatement, 2024-12-17) and Ordinance No. 26-189 (the High-Density Computing Facility
+      moratorium, 2026-07-14), both `[verified]` from the signed instruments and approved minutes
+      (data/extracted/springfield/city-commission/). ⚠️ 'Tuesday evenings' parses as weekly (see
+      caveats).
+    publishing:
+      website: https://springfieldohio.gov/city-of-springfield-ohio-commission/
+      records_url: https://springfieldohio.primegov.com/public/portal
+      platform: granicus
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The city's own site is WordPress (wp-content / wp-json signatures), but that is not
+          where the Commission publishes. Discovery's records_url, /meetings/, holds only the 2026
+          and 2027 Commission Calendar downloads. The page's 'Agendas and Minutes' link goes to
+          the city's PrimeGov portal (springfieldohio.primegov.com), whose footer reads '(c) 2026
+          Granicus' and whose served page matched the granicus/legistar signatures, so the
+          platform is recorded as granicus and the portal as records_url. Every City Commission
+          document already in this corpus was served by that portal
+          (data/documents/springfield/city-commission/filename-map.yaml). The portal renders its
+          list client-side; its JSON archive (/api/v2/PublicPortal/ListArchivedMeetings?year=YYYY)
+          is what springfield-primegov-meetings-2026 captured. No fetcher reads PrimeGov yet, so a
+          fetch raises rather than returning an empty list.
+
+  - slug: springfield-planning-board
+    name: City of Springfield Planning Board
+    type: city
+    governing_body: City Planning Board
+    meeting_schedule: null
+    office: null
+    grounded_from: springfield-primegov-meetings-2026
+    note: >-
+      Grounded only by the city's meeting portal, which lists seven "City Planning Board" meetings
+      in 2026 (and one "City Planning Board Training"), all at 7:00 PM, six on a Monday and one
+      (2026-09-09) on a Wednesday — a calendar, not a rule, so no cadence. The portal's records
+      carry no location. No committed page describes the board's membership or powers; the city's
+      Planning & Zoning page links "2026 Board Calendars" as a download, not captured. Ordinance
+      26-189 names the "Planning Board" among those the moratorium allows to study the codified
+      ordinances (data/extracted/springfield/city-commission/). The same portal year lists a City
+      Commission "Public Hearing - Melody Parks Planned Development" (2026-03-10); the county
+      journal places the LexisNexis/CMH01 data center "behind Melody Parks", so that hearing's
+      record is a lead `[open]`.
+    publishing:
+      website: https://springfieldohio.primegov.com/public/portal
+      records_url: null
+      platform: granicus
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The city's PrimeGov portal (a Granicus product by its own footer; granicus/legistar
+          signatures). The portal is shared by every city body and renders client-side, so no
+          body-specific records page exists to record; the board's meetings are committeeId 2 in
+          the portal's JSON archive. records_url left null.
+
+  - slug: springfield-bza
+    name: City of Springfield Board of Zoning Appeals
+    type: city
+    governing_body: Board of Zoning Appeals
+    meeting_schedule: null
+    office: null
+    grounded_from: springfield-primegov-meetings-2026
+    note: >-
+      Grounded only by the city's meeting portal, which lists ten "Board of Zoning Appeals"
+      meetings in 2026 (one title carries a trailing space), at 5:30 PM save one at 6:30 PM, mostly
+      on Mondays with two (January, February) on Wednesdays — a calendar, not a rule, so no
+      cadence. No committed page describes the board. Distinct from the county BZA
+      (`clark-county-bza`).
+    publishing:
+      website: https://springfieldohio.primegov.com/public/portal
+      records_url: null
+      platform: granicus
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Same PrimeGov portal as the Planning Board; the BZA's meetings are committeeId 4 in its
+          JSON archive. records_url left null.
+
+  # ── Springfield Township (six of the seven CMH01 parcels) ─────────────────
+  - slug: springfield-township
+    name: Springfield Township
+    type: township
+    governing_body: Township Trustee - Springfield Township
+    meeting_schedule: null
+    office: 2777 Springfield Xenia Rd Springfield , OH 45506
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: >-
+      Three trustee seats. Six of the seven CMH01 HOLDINGS LP parcels — the ~115 ac CAUV-enrolled
+      agricultural block adjoining 601 Benjamin Dr — are in this township
+      (data/reference/springfield/README.md). The township zones itself: the county's
+      zoning-jurisdiction page (clark-zoning-jurisdiction-page-2026-12) answers zoning questions
+      for "Springfield Township" with "Contact Township Office" and the commissioners' 2026-07-08
+      journal records that "Springfield Township zones independently". Its own zoning commission
+      and board of zoning appeals are not grounded by any committed source `[open]`; the
+      township's site could not be captured (see caveats). It appoints two members of the Central
+      CEDA Regional Planning Commission (`central-ceda-regional-planning-commission`). ⚠️ Not the
+      City of Springfield.
+    publishing:
+      website: https://www.spfldtwp.org
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's website redirects to springfieldtownshipclarkoh.gov, which answered HTTP
+          403 with a bot-challenge interstitial ('Just a moment...') to the discovery fetch and to
+          a capture attempt on 2026-12-21. Not bypassed and not searched further; a blocked fetch
+          is not evidence the trustees publish nothing.
+
+  # ── Other city (1) — grounded in clark-boe-elected-officials-2026-12 ──────
+  - slug: new-carlisle-city-council
+    name: New Carlisle City Council
+    type: city
+    governing_body: Member of Council - New Carlisle
+    meeting_schedule: null
+    office: 331 S Church St PO Box 419 New Carlisle , OH 45344
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Seven council seats. The county's zoning-jurisdiction page lists the City of New Carlisle as zoning itself.
+    publishing:
+      website: https://newcarlisleohio.gov/
+      records_url: https://newcarlisleohio.gov/features/city-council-meetings/
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress, verified. The 'City Council Meetings' page served one document link on
+          2026-12-21 (the council packet for 2026-12-21); a fetch will see one document, an honest
+          floor. Its other candidates were event-calendar pages.
+
+  # ── Villages (8) — grounded in clark-boe-elected-officials-2026-12 ────────
+  # `office` and the website are the line the roster prints for the village COUNCIL (or, for South
+  # Charleston, its Commission).
+  - slug: catawba
+    name: Village of Catawba
+    type: village
+    governing_body: Member of Council - Catawba Village
+    meeting_schedule: null
+    office: 2 W PLEASANT ST PO BOX 25 CATAWBA , OH 43010
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: >-
+      Six council seats. The roster also lists a "Board of Public Affairs - Catawba Village" (3
+      seats) at the same line; not enumerated. The roster prints no website.
+
+  - slug: clifton
+    name: Village of Clifton
+    type: village
+    governing_body: Member of Council - Clifton Village
+    meeting_schedule: null
+    office: PO Box 27 Clifton , OH 45316
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Six council seats. The village reaches into Greene County `[reference]`.
+    publishing:
+      website: https://www.villageofclifton.com
+      records_url: null
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress, verified (the roster's www. host redirects to villageofclifton.com).
+          Discovery found no minutes or agenda page; not searched further.
+
+  - slug: donnelsville
+    name: Village of Donnelsville
+    type: village
+    governing_body: Member of Council - Donnelsville Village
+    meeting_schedule: null
+    office: 15 S Hampton St PO Box 36 Donnelsville , OH 45319
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Six council seats. The roster prints no website.
+
+  - slug: enon
+    name: Village of Enon
+    type: village
+    governing_body: Member of Council - Enon Village
+    meeting_schedule: null
+    office: 363 E Main St PO Box 232 Enon , OH 45323
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Six council seats.
+    publishing:
+      website: https://www.enonohio.com
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          No platform signature matched and no records page found. Not searched further.
+
+  - slug: north-hampton
+    name: Village of North Hampton
+    type: village
+    governing_body: Member of Council - North Hampton Village
+    meeting_schedule: null
+    office: 250 W Clark St PO Box 457 North Hampton , OH 45349
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: >-
+      Six council seats. The roster prints the Clerk-Treasurer's line with ZIP 45348 and the
+      council's with 45349; the council's is kept.
+    publishing:
+      website: https://www.northhamptonoh.com
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's website timed out (ConnectTimeout) on 2026-12-21. Not searched further.
+
+  - slug: south-charleston
+    name: Village of South Charleston
+    type: village
+    governing_body: Member of Commission - South Charleston Village
+    meeting_schedule: null
+    office: 35 S Chillicothe St PO Box X South Charleston , OH 45368
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Three commission seats; the roster lists a Commission, not a Council, for this village.
+    publishing:
+      website: https://www.villageofsouthcharleston.net
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's website refused the connection (ConnectError) on 2026-12-21. Not searched
+          further.
+
+  - slug: south-vienna
+    name: Village of South Vienna
+    type: village
+    governing_body: Member of Council - South Vienna Village
+    meeting_schedule: null
+    office: 149 W Main St PO Box 569 South Vienna , OH 45369-0569
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: >-
+      Six council seats. The roster also lists a "Board of Public Affairs - South Vienna Village" (3
+      seats); not enumerated.
+    publishing:
+      website: https://www.southvienna.org
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          No platform signature matched (served at southvienna.org) and no records page found. Not
+          searched further.
+
+  - slug: tremont-city
+    name: Village of Tremont City
+    type: village
+    governing_body: Member of Council - Tremont City Village
+    meeting_schedule: null
+    office: 26 E Main St PO Box 93 Tremont City , OH 45372
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Six council seats.
+    publishing:
+      website: https://www.villageoftremontcity.com
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's website refused the connection (ConnectError) on 2026-12-21. Not searched
+          further.
+
+  # ── Townships (9 more) — grounded in clark-boe-elected-officials-2026-12 ──
+  # Three trustee seats each. `office` and the website are the TRUSTEE line the roster prints.
+  - slug: bethel-township
+    name: Bethel Township
+    type: township
+    governing_body: Township Trustee - Bethel Township
+    meeting_schedule: null
+    office: 3333 Lake Road Medway , OH 45341
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Zoned by the county (clark-zoning-jurisdiction-page-2026-12).
+    publishing:
+      website: https://www.betheltownshipclark.org
+      records_url: https://www.betheltownshipclark.org/about/council-meetings
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          No platform signature matched. Discovery's records_url was a single file
+          (BT-Reorganization-Minutes.pdf); the page that lists it, /about/council-meetings (titled
+          for the trustees' meetings as served), links 137 agenda, minutes and attachment files
+          under /uploads/ (.pdf and .docx), so that page is recorded. Attachments (contracts,
+          appropriations) sit beside the minutes, so a fetch will classify some as `other`.
+
+  - slug: german-township
+    name: German Township
+    type: township
+    governing_body: Township Trustee - German Township
+    meeting_schedule: null
+    office: 3940 Lawrenceville Dr Springfield , OH 45504
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Zones itself (clark-zoning-jurisdiction-page-2026-12).
+    publishing:
+      website: https://www.germantownshipoh.com
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's website timed out (ReadTimeout) on 2026-12-21. Not searched further.
+
+  - slug: green-township
+    name: Green Township
+    type: township
+    governing_body: Township Trustee - Green Township
+    meeting_schedule: null
+    office: 4163 East Pitchin Rd Springfield , OH 45502
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Zoned by the county (clark-zoning-jurisdiction-page-2026-12). The roster prints no website.
+
+  - slug: harmony-township
+    name: Harmony Township
+    type: township
+    governing_body: Township Trustee - Harmony Township
+    meeting_schedule: null
+    office: 11000 E National Rd PO Box 212 South Vienna , OH 45369
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Zoned by the county (clark-zoning-jurisdiction-page-2026-12). The roster prints no website.
+
+  - slug: mad-river-township
+    name: Mad River Township
+    type: township
+    governing_body: Township Trustee - Mad River Township
+    meeting_schedule: null
+    office: 260 E Main St PO Box 34 Enon , OH 45323
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Zoned by the county (clark-zoning-jurisdiction-page-2026-12).
+    publishing:
+      website: https://www.madrivertownship.org
+      records_url: https://madrivertownship.org/meeting-minutes
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress (wp-content / wp-json / wp-includes). The Meeting Minutes page links the
+          trustees' minutes as PDFs named for their dates ('MRT-Minutes-August-21-2023.pdf'; 366
+          document links as served). ⚠️ The files sit under /wp-content/uploads/<YYYY>/<MM>/, an
+          upload date, never the meeting's.
+
+  - slug: madison-township
+    name: Madison Township
+    type: township
+    governing_body: Township Trustee - Madison Township
+    meeting_schedule: null
+    office: 228 W. Columbus St PO Box V South Charleston , OH 45368
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Zoned by the county (clark-zoning-jurisdiction-page-2026-12).
+    publishing:
+      website: https://www.madisontownshipoh.net
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          No platform signature matched and no records page found. Not searched further.
+
+  - slug: moorefield-township
+    name: Moorefield Township
+    type: township
+    governing_body: Township Trustee - Moorefield Township
+    meeting_schedule: null
+    office: 1616 Moorefield Rd Springfield , OH 45503-5983
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Zoned by the county (clark-zoning-jurisdiction-page-2026-12).
+    publishing:
+      website: https://www.moorefieldtownship.com
+      records_url: null
+      platform: wix
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Wix, verified (the roster's host redirects to moorefieldtownshipclark.gov). Discovery
+          proposed /meetings-minutes ('Meetings & Minutes'), which served no document link and no
+          post link in its HTML (the list renders client-side); its other candidates were single
+          blog posts ('Trustees Meeting January 12, 2026'). records_url left null until a fetch
+          can read the list.
+
+  - slug: pike-township
+    name: Pike Township
+    type: township
+    governing_body: Township Trustee - Pike Township
+    meeting_schedule: null
+    office: 11766 Troy Rd New Carlisle , OH 45344
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Zones itself (clark-zoning-jurisdiction-page-2026-12).
+    publishing:
+      website: https://www.piketownshipclarkcountyohio.net
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's website refused the connection (ConnectError) on 2026-12-21. Not searched
+          further.
+
+  - slug: pleasant-township
+    name: Pleasant Township
+    type: township
+    governing_body: Township Trustee - Pleasant Township
+    meeting_schedule: null
+    office: 7 W Pleasant St PO Box 39 Catawba , OH 43010
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: Zoned by the county (clark-zoning-jurisdiction-page-2026-12). The roster prints no website.
+
+  # ── School boards (7 of 10) — grounded in clark-boe-elected-officials-2026-12 ──
+  # Five members each. `office` and the website are the district's own line on the roster.
+  - slug: clark-shawnee-schools-board
+    name: Clark-Shawnee Local School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education - Clark-Shawnee LSD
+    meeting_schedule: null
+    office: 3680 Selma Pike Springfield , OH 45502
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: >-
+      The school district Ordinance No. 24-341 names as notified of the CMH01 Enterprise Zone
+      agreement for 601 Benjamin Dr ("school_district_notified", `[verified]` p. 4 recital k;
+      data/extracted/springfield/city-commission/). Which district(s) the six Springfield Township
+      CMH01 parcels lie in is not grounded by any committed source `[open]`. The roster prints no
+      website.
+
+  - slug: springfield-city-schools-board
+    name: Springfield City School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education - Springfield City
+    meeting_schedule: null
+    office: 1500 W JEFFERSON ST SPRINGFIELD , OH 45506
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: >-
+      Five seats, printed under two titles ("Member of Board of Education - Springfield City", 2
+      seats; "Member of  Board of Education-Springfield City", 3 seats, its double space kept). ⚠️
+      Not the City of Springfield's government. The roster prints no website.
+
+  - slug: greenon-schools-board
+    name: Greenon Local School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education - Greenon LSD
+    meeting_schedule: null
+    office: 500 Enon-Xenia Rd Enon , OH 45323
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: The roster prints no website.
+
+  - slug: northeastern-schools-board
+    name: Northeastern Local School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education - Northeastern LSD
+    meeting_schedule: null
+    office: 1414 Bowman Rd Springfield , OH 45502
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: The roster prints no website. ⚠️ The name recurs elsewhere in Ohio `[reference]`.
+
+  - slug: northwestern-schools-board
+    name: Northwestern Local School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education - Northwestern LSD
+    meeting_schedule: null
+    office: 5610 Troy Rd Springfield , OH 45502
+    grounded_from: clark-boe-elected-officials-2026-12
+    note: ⚠️ The name recurs elsewhere in Ohio `[reference]`.
+    publishing:
+      website: https://www.northwestern.k12.oh.us
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          No platform signature matched and no records page found on the homepage. Not searched
+          further.
+
+  - slug: southeastern-schools-board
+    name: Southeastern Local School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education - Southeastern LSD
+    meeting_schedule: null
+    office: 195 E Jamestown St PO Box Z South Charleston , OH 45368
+    grounded_from: clark-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.sels.us
+      records_url: https://www.sels.us/board-minutesagenda
+      platform: wix
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Wix, verified. 'Board Minutes/Dates' — 'Southeastern Board of Education Approved Meeting
+          Minutes', by year (2023-2026 and 'Previous Years'), plus the 2026 board meeting dates.
+          Two /_files/ugd/ PDF links in the served HTML; the year lists may load client-side, so a
+          fetch may see few documents.
+
+  - slug: tecumseh-schools-board
+    name: Tecumseh Local School District Board of Education
+    type: special_district
+    governing_body: Member of Board of Education - Tecumseh LSD
+    meeting_schedule: null
+    office: 9760 W National Rd New Carlisle , OH 45344
+    grounded_from: clark-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.tecumseh.k12.oh.us
+      records_url: https://www.tecumseh.k12.oh.us/board-minutes
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          A ParentSquare 'smartsites' school CMS (documents on files.smartsites.parentsquare.com;
+          not in the Platform enum). 'Board Minutes' links approved minutes as PDFs named for
+          their dates ('board_approved_minutes_010626_regular.pdf'; 70 document links as served);
+          agendas are at /board-agendas.
+

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T21:46:01.640067+00:00'
+reconciled_at: '2026-12-21T22:11:26.207573+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1867,8 +1867,8 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: 4970fde442f4439ff16f19074424f491d3dc7117b2b4a690c1221a125d60292e
-    size_bytes: 149913
+    sha256: 4ac401b9d810f6d117ab5c6fdc9eda9f1b2738d42775d738200d8065d30d0f93
+    size_bytes: 149381
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -2038,8 +2038,8 @@ entries:
         stale: false
       springfield:
         exists: true
-        sha256: e8cf559dd2fff9a0d23d0c880b186e969695bf9f3d3e662489d1a29290820cf2
-        size_bytes: 7020
+        sha256: 7e679044ac0d9adcf412762825cbad4ced2bf6b7a45a2660bbe4fc4051711b29
+        size_bytes: 6488
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4561,6 +4561,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:springfield
+  springfield-gis:
+    exists: true
+    sha256: 436e420ab41d245cc438aea06b73cdcb526244d251fa1d9a2081648bea790894
+    size_bytes: 2863
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:springfield
   springfield-grid:
     exists: true
     sha256: 6ea7b91745d22cadb9ee585065ea048a2b4bc1e700f2059d7348a810bfda4127
@@ -4681,6 +4691,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:sidney
+  subdivisions-springfield:
+    exists: true
+    sha256: 91fc581f9b4c9e611692c212341c00d858ceab7770fef02ff582ad44b3be0952
+    size_bytes: 2007945
+    lfs_materialized: true
+    file_count: 12
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:springfield
   subdivisions-tiffin:
     exists: true
     sha256: 5c5e58ea3ae65225c205937133e1c5ead69b73d0c7f8e0e4b17f9c823e92537b
