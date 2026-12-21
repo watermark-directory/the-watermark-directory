@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "f395fb8d173c7a6577536c08224c0d92966f1d4f8e1243a4240eebd422299fad",
+  "catalog_version": "759f710358931a10a0b3798b732518c83412c37876339832696bb57a519524bd",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -2521,6 +2521,14 @@
       "site": "lima",
       "local_id": "subdivisions-sidney",
       "title": "Shelby County OH political subdivisions — meeting-records registry",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-springfield",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-springfield",
+      "title": "Clark County OH political subdivisions — meeting-records registry (Springfield)",
       "feed": "catalog"
     },
     {

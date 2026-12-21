@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T20:13:03.966162+00:00'
+reconciled_at: '2026-12-21T21:17:22.798427+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4681,6 +4681,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:sidney
+  subdivisions-springfield:
+    exists: true
+    sha256: 9d4fd069059402629a2610e363ddffbadad48b84147dba6fb57e38d119683f22
+    size_bytes: 2007640
+    lfs_materialized: true
+    file_count: 12
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:springfield
   subdivisions-tiffin:
     exists: true
     sha256: 5c5e58ea3ae65225c205937133e1c5ead69b73d0c7f8e0e4b17f9c823e92537b
