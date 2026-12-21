@@ -64,9 +64,11 @@ notes: >-
   via the scioto_gis field-map. That server is ArcGIS with no f=geojson and no paging, so the
   connector now reads Esri JSON natively (geometry_format: esri_json — rings rewound to RFC 7946,
   each hole attached to the smallest exterior holding all of its vertices, inside or on the
-  boundary) and refuses a result it cannot page rather than truncating it. The roll lags the recorder: seven parcel IDs the recorder index
-  shows conveyed to Tilted Gate are not yet in its name, so this file is a floor, not the whole
-  holding. The recorded OWNERSHIP assemblage, not a surveyed developed footprint.
+  boundary) and refuses a result it cannot page rather than truncating it. On 2026-12-21 the
+  recorder index showed seven more parcel IDs conveyed to Tilted Gate that the roll did not carry
+  in its name; why is [open] (a roll lag, a later conveyance out, or a renumbering), so the file is
+  not shown to be either a floor or the whole holding. The recorded OWNERSHIP assemblage, not a
+  surveyed developed footprint.
   Van Wert (#1403): the FIVE parcels deeded to QTS VAN WERT LLC — the "Van Wert Mega Site"
   campus north of U.S. Route 30 between Stripe and Mendon Roads, 900.59 ac deeded / 901.502 ac
   planar and CONTIGUOUS (their union is one polygon), from the Van Wert County auditor CAMA via

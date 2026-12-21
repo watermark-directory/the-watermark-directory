@@ -504,6 +504,19 @@ def test_esri_polygon_to_geojson_does_not_hand_a_hole_to_a_neighbour_it_only_gra
     assert len(left_poly) == 1 and len(right_poly) == 2
 
 
+def test_esri_polygon_to_geojson_keeps_a_small_interior_hole_inside_its_exterior() -> None:
+    # WGS84 parcel edges are a tiny fraction of a degree. An on-edge tolerance scaled to the edge
+    # length called every vertex of this strictly interior hole a boundary point, so the hole was
+    # promoted to an overlapping exterior.
+    s = 2**-15
+    outer = [[0.0, -s], [-s, 0.0], [0.0, s], [s, 0.0], [0.0, -s]]  # clockwise (Esri exterior)
+    hole = [[-s / 4, -s / 4], [s / 4, -s / 4], [0.0, s / 4], [-s / 4, -s / 4]]  # counter-clockwise
+    assert _ring_area(outer) < 0 and _ring_area(hole) > 0
+    geom = allen_gis.esri_polygon_to_geojson({"rings": [outer, hole]})
+    assert geom is not None and geom["type"] == "Polygon"
+    assert len(geom["coordinates"]) == 2
+
+
 def test_esri_polygon_to_geojson_two_exteriors_is_a_multipolygon() -> None:
     a = [[0.0, 0.0], [0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]]
     b = [[5.0, 5.0], [5.0, 6.0], [6.0, 6.0], [6.0, 5.0], [5.0, 5.0]]

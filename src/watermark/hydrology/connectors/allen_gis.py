@@ -26,6 +26,7 @@ from __future__ import annotations
 import datetime
 import itertools
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any, cast
@@ -412,16 +413,23 @@ def _point_in_ring(pt: list[float], ring: list[list[float]]) -> bool:
 
 
 def _point_on_ring(pt: list[float], ring: list[list[float]], tol: float = 1e-9) -> bool:
-    """Whether ``pt`` lies on one of the ring's edges (collinear and within its extent)."""
+    """Whether ``pt`` lies within ``tol`` (coordinate units) of one of the ring's edges.
+
+    The test is a true distance, so it does not loosen on short edges: WGS84 parcel edges are a
+    tiny fraction of a degree, and a tolerance scaled to the edge would call interior points
+    boundary points. 1e-9 deg is about 0.1 mm on the ground.
+    """
     x, y = pt[0], pt[1]
     for (x0, y0, *_), (x1, y1, *_) in itertools.pairwise(ring):
-        cross = (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0)
-        scale = max(abs(x1 - x0), abs(y1 - y0), 1.0)
-        if (
-            abs(cross) <= tol * scale * scale
-            and min(x0, x1) - tol <= x <= max(x0, x1) + tol
-            and min(y0, y1) - tol <= y <= max(y0, y1) + tol
-        ):
+        dx, dy = x1 - x0, y1 - y0
+        length_sq = dx * dx + dy * dy
+        if length_sq == 0.0:  # a repeated vertex: its "edge" is a point
+            if math.hypot(x - x0, y - y0) <= tol:
+                return True
+            continue
+        # Clamp the projection to the segment, then measure the distance to that nearest point.
+        t = max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / length_sq))
+        if math.hypot(x - (x0 + t * dx), y - (y0 + t * dy)) <= tol:
             return True
     return False
 
