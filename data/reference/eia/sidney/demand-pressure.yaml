@@ -110,5 +110,6 @@ caveats:
   bills.
 - The campus buys at wholesale/industrial rates, not the residential price shown —
   residential price is the consumer-impact reference, not the campus bill.
-- 'Facility draw is itself an assumption-laden estimate (air-permit IT load x PUE
-  band, #87); the load factor and transmission coefficient are assumptions.'
+- 'Facility draw is itself an assumption-laden estimate: its IT load is inferred (N+1)
+  from the air-permit genset backup, scaled by a PUE band (#87); the load factor and
+  transmission coefficient are assumptions.'

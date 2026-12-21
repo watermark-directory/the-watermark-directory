@@ -271,7 +271,7 @@
       "caveats": [
         "The demand share and households-equivalent are the robust, EIA-cited headline; the price-pressure band is a STYLIZED screening sensitivity, not a forecast of retail bills.",
         "The campus buys at wholesale/industrial rates, not the residential price shown — residential price is the consumer-impact reference, not the campus bill.",
-        "Facility draw is itself an assumption-laden estimate (air-permit IT load x PUE band, #87); the load factor and transmission coefficient are assumptions.",
+        "Facility draw is itself an assumption-laden estimate: its IT load is inferred (N+1) from the air-permit genset backup, scaled by a PUE band (#87); the load factor and transmission coefficient are assumptions.",
         "Grid foundation layer (#94). The state, Dayton Power & Light Co, and PJM denominators are now all connector-sourced — Ohio retail from EIA (shared with #91), per-utility retail from the EIA-861 file, and PJM annual demand from EIA-930. The campus is a single load equal to a material fraction of its serving utility's entire retail sales. Denominator vintages differ (utility EIA-861 2024 / BA EIA-930 2024 / state EIA 2025 (1-year spread)): the EIA state seriesid route publishes ahead of the EIA-861 bulk file and the EIA-930 annual sum, so the three shares are not struck against one common year."
       ]
     }

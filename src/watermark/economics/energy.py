@@ -26,7 +26,7 @@ from watermark.facility.consumption import annual_consumption_gwh, load_factor_c
 from watermark.facility.power import derive_power_basis
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
-from watermark.sites import active_profile
+from watermark.sites import ItLoadGrounding, active_profile
 from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
@@ -50,6 +50,30 @@ _KAPPA_CITE = (
     "or forecast"
 )
 
+# What the facility draw's IT load actually rests on, by its typed grade (#1630) — so the caveat
+# names the load's real grounding instead of asserting an air permit for every site. A
+# screening-bracketed campus (Wilmington, Urbana) never had a permit-grounded load; saying it did
+# misstates the source in a committed reference file.
+_LOAD_BASIS: dict[ItLoadGrounding, str] = {
+    ItLoadGrounding.PERMIT: "inferred (N+1) from the air-permit genset backup",
+    ItLoadGrounding.DISCLOSURE: "disclosed in a filed primary instrument",
+    ItLoadGrounding.SCREENING: "a SCREENING bracket — an inference, not a disclosure",
+    ItLoadGrounding.REFERENCE: "an announced 'up to' ceiling, not a disclosure of the campus's own load",
+}
+
+
+def _facility_draw_caveat(grounding: ItLoadGrounding | None) -> str:
+    """The facility-draw caveat, naming the IT load's actual grounding (never a fixed phrase)."""
+    if grounding is None:
+        # derive_power_basis refuses an [open] load, so this is unreachable by construction; refuse
+        # rather than fall back to a phrase that would assert a grounding the load does not have.
+        raise ValueError("facility draw has no graded IT-load grounding — cannot state its basis")
+    return (
+        f"Facility draw is itself an assumption-laden estimate: its IT load is "
+        f"{_LOAD_BASIS[grounding]}, scaled by a PUE band (#87); the load factor and transmission "
+        "coefficient are assumptions."
+    )
+
 
 def build_consumer_energy(*, settings: Settings | None = None) -> ConsumerEnergyCosts:
     """Pull the state's EIA consumer energy-cost dataset (live or offline-from-fixture)."""
@@ -72,7 +96,8 @@ def derive_demand_pressure(
     settings = settings or get_settings()
     costs = costs or build_consumer_energy(settings=settings)
     power = derive_power_basis(settings=settings)
-    if power is None:
+    campus = active_profile(settings).campus
+    if power is None or campus is None:
         # No power basis: either no disclosed facility, or a facility whose IT load is entirely
         # `[open]` (a rezoning-only campus, #1628) — don't claim `facility is None` when it isn't.
         raise ValueError(
@@ -183,8 +208,7 @@ def derive_demand_pressure(
             "a forecast of retail bills.",
             "The campus buys at wholesale/industrial rates, not the residential price "
             "shown — residential price is the consumer-impact reference, not the campus bill.",
-            "Facility draw is itself an assumption-laden estimate (air-permit IT load x "
-            "PUE band, #87); the load factor and transmission coefficient are assumptions.",
+            _facility_draw_caveat(campus.it_load_grounding),
         ],
     )
 

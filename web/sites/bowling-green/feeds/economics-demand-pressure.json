@@ -114,6 +114,6 @@
   "caveats": [
     "The demand share and households-equivalent are the robust, EIA-cited headline; the price-pressure band is a STYLIZED screening sensitivity, not a forecast of retail bills.",
     "The campus buys at wholesale/industrial rates, not the residential price shown — residential price is the consumer-impact reference, not the campus bill.",
-    "Facility draw is itself an assumption-laden estimate (air-permit IT load x PUE band, #87); the load factor and transmission coefficient are assumptions."
+    "Facility draw is itself an assumption-laden estimate: its IT load is an announced 'up to' ceiling, not a disclosure of the campus's own load, scaled by a PUE band (#87); the load factor and transmission coefficient are assumptions."
   ]
 }
