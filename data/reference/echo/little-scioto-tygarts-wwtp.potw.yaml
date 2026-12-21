@@ -5,11 +5,11 @@ meta:
   source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
     + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
   pull:
-    retrieved: '2026-12-16'
+    retrieved: '2026-12-21'
     replayed: false
     published:
-      echo_exporter.zip: '2026-12-13'
-      npdes_downloads.zip: '2026-12-13'
+      echo_exporter.zip: '2026-12-20'
+      npdes_downloads.zip: '2026-12-20'
   watershed: Little Scioto-Tygarts — 1 HUC-8 subbasin (05090103), subregion 0509 (Middle
     Ohio, draining directly to the Ohio River above the Scioto confluence)
   huc8s:
@@ -219,7 +219,7 @@ facilities:
   county: LAWRENCE
   latitude: 38.503982
   longitude: -82.581796
-  compliance_status: Violation Identified
+  compliance_status: No Violation Identified
   informal_enf_count: 1
   formal_enf_count: null
   queried_huc8: 05090103
@@ -322,7 +322,7 @@ facilities:
   receiving_water: null
   huc8: 05090103
   huc8_name: Little Scioto-Tygarts
-  huc12: 050901030104
+  huc12: 050901030105
   county: LAWRENCE
   latitude: 38.54287
   longitude: -82.6908
@@ -664,7 +664,7 @@ facilities:
   county: GREENUP
   latitude: 38.54747
   longitude: -82.71777
-  compliance_status: Violation Identified
+  compliance_status: No Violation Identified
   informal_enf_count: 12
   formal_enf_count: null
   queried_huc8: 05090103

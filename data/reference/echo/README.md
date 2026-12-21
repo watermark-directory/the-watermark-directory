@@ -738,6 +738,13 @@ Three POTWs carry no `receiving_water`: Portsmouth Lawson Run WWTP (OH0027197), 
 names Pine Creek. Raceland's general permit (KYG200027) carries a `design_flow_mgd` of 999.0 and
 receiving water `VARIOUS`, which is a placeholder, not a plant size.
 
+**2026-12-21 rebuild** (files published 2026-12-20, `--bulk --refresh-bulk`, Portsmouth's
+promotion review): 196 rows → **183 facilities** (126 KY, 57 OH). The POTW set is unchanged at
+**30** (16 OH, 14 KY; 7 without a design flow; the same three without a receiving water). EPA's
+newer files differ in nine added NON-POTW general-permit facilities, Deering Elem WWTP's and
+Worthington WWTP's `compliance_status` (now "No Violation Identified"), and Ironton WWTP's
+HUC-12 (050901030104 → 050901030105). No figure the screen reads changed.
+
 **The screen reads 0 of 30, and that is the honest result.** No gage is registered for this
 unit. The nine POTWs naming the `OHIO RIVER` do not match the Greenup Dam entry, which is
 scoped `basins: [ohio-brush-creek]` because its conservatism holds only for frontage **below**
@@ -877,7 +884,7 @@ Regenerate: `watermark npdes --basin little-miami`
 
 ### `echo-little-scioto-tygarts-wwtp` — Little Scioto-Tygarts-unit NPDES discharger inventory (EPA ECHO bulk downloads)
 
-Source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS) · License: U.S. Government work (public domain) · Access: public · Site scope: basin:little-scioto-tygarts · Refresh: quarterly (ttl 180d), last 2026-12-18
+Source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS) · License: U.S. Government work (public domain) · Access: public · Site scope: basin:little-scioto-tygarts · Refresh: quarterly (ttl 180d), last 2026-12-21
 
 Regenerate: `watermark npdes --basin little-scioto-tygarts --bulk`
 

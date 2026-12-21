@@ -25,7 +25,7 @@ storage:
 refresh:
   cadence: quarterly
   ttl_days: 180
-  last_refreshed: '2026-12-18'
+  last_refreshed: '2026-12-21'
 provenance: connector
 schema_ref: watermark.hydrology.connectors.echo.Facility
 tags:
