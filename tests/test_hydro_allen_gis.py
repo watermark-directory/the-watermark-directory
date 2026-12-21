@@ -478,6 +478,32 @@ def test_esri_polygon_to_geojson_attaches_each_hole_to_the_smallest_exterior() -
         assert abs(_ring_area(isl_out)) == 16 and abs(_ring_area(isl_in)) == 4
 
 
+def test_esri_polygon_to_geojson_keeps_a_hole_that_touches_its_exterior() -> None:
+    # Esri lets rings touch at a vertex: this hole's first vertex (10, 5) sits ON the exterior's
+    # edge. A first-vertex point-in-ring test misses it and promotes the hole to an exterior,
+    # giving a MultiPolygon whose parts overlap (100 + 2 instead of 100 - 2).
+    exterior = [[0.0, 0.0], [0.0, 10.0], [10.0, 10.0], [10.0, 5.0], [10.0, 0.0], [0.0, 0.0]]
+    hole = [[10.0, 5.0], [8.0, 6.0], [8.0, 4.0], [10.0, 5.0]]
+    assert _ring_area(exterior) < 0 and _ring_area(hole) > 0  # Esri winding
+    geom = allen_gis.esri_polygon_to_geojson({"rings": [exterior, hole]})
+    assert geom is not None and geom["type"] == "Polygon"
+    outer, inner = geom["coordinates"]
+    assert abs(_ring_area(outer)) - abs(_ring_area(inner)) == 98
+
+
+def test_esri_polygon_to_geojson_does_not_hand_a_hole_to_a_neighbour_it_only_grazes() -> None:
+    # Two exteriors share the edge x = 10. The hole sits inside the right one and touches the
+    # shared edge; it must not be attached to the left exterior, which it only grazes.
+    left = [[0.0, 0.0], [0.0, 10.0], [10.0, 10.0], [10.0, 0.0], [0.0, 0.0]]
+    right = [[10.0, 0.0], [10.0, 10.0], [20.0, 10.0], [20.0, 0.0], [10.0, 0.0]]
+    hole = [[10.0, 5.0], [12.0, 4.0], [12.0, 6.0], [10.0, 5.0]]
+    assert _ring_area(left) < 0 and _ring_area(right) < 0 and _ring_area(hole) > 0
+    geom = allen_gis.esri_polygon_to_geojson({"rings": [left, right, hole]})
+    assert geom is not None and geom["type"] == "MultiPolygon"
+    left_poly, right_poly = sorted(geom["coordinates"], key=lambda poly: min(x for x, _ in poly[0]))
+    assert len(left_poly) == 1 and len(right_poly) == 2
+
+
 def test_esri_polygon_to_geojson_two_exteriors_is_a_multipolygon() -> None:
     a = [[0.0, 0.0], [0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]]
     b = [[5.0, 5.0], [5.0, 6.0], [6.0, 6.0], [6.0, 5.0], [5.0, 5.0]]

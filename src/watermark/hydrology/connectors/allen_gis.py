@@ -411,12 +411,45 @@ def _point_in_ring(pt: list[float], ring: list[list[float]]) -> bool:
     return inside
 
 
+def _point_on_ring(pt: list[float], ring: list[list[float]], tol: float = 1e-9) -> bool:
+    """Whether ``pt`` lies on one of the ring's edges (collinear and within its extent)."""
+    x, y = pt[0], pt[1]
+    for (x0, y0, *_), (x1, y1, *_) in itertools.pairwise(ring):
+        cross = (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0)
+        scale = max(abs(x1 - x0), abs(y1 - y0), 1.0)
+        if (
+            abs(cross) <= tol * scale * scale
+            and min(x0, x1) - tol <= x <= max(x0, x1) + tol
+            and min(y0, y1) - tol <= y <= max(y0, y1) + tol
+        ):
+            return True
+    return False
+
+
+def _ring_within(inner: list[list[float]], outer: list[list[float]]) -> bool:
+    """Every vertex of ``inner`` is inside or on ``outer``, and at least one is strictly inside.
+
+    Esri lets rings touch at a vertex, so a hole may share a point with its exterior's boundary;
+    testing one vertex alone misses that hole (or, the other way, claims a hole that only grazes
+    a neighbouring exterior's edge).
+    """
+    strictly = False
+    for pt in inner[:-1]:
+        if _point_on_ring(pt, outer):
+            continue
+        if not _point_in_ring(pt, outer):
+            return False
+        strictly = True
+    return strictly
+
+
 def esri_polygon_to_geojson(geometry: dict[str, Any] | None) -> dict[str, Any] | None:
     """Convert an Esri-JSON polygon (``{"rings": [...]}``) to an RFC-7946 Polygon/MultiPolygon.
 
     Esri orders an exterior ring clockwise and a hole counter-clockwise; RFC 7946 wants the
     opposite. Each ring is classified by its signed area, every hole is assigned to the smallest
-    exterior that contains its first vertex (an island may sit inside a hole), and every ring is reversed into RFC-7946 winding. A hole no
+    exterior that holds all of its vertices, inside or on the boundary (an island may sit inside a
+    hole, and Esri lets rings touch at a vertex), and every ring is reversed into RFC-7946 winding. A hole no
     exterior contains is kept as its own (reversed) exterior rather than dropped, so no surveyed
     area silently disappears. ``None`` / an empty geometry stays ``None`` — never a fabricated shape.
     """
@@ -434,7 +467,7 @@ def esri_polygon_to_geojson(geometry: dict[str, Any] | None) -> dict[str, Any] |
     for hole in holes:
         # The SMALLEST containing exterior: Esri allows an island inside a hole, and ring order
         # does not identify the parent, so the first match can be the island's outer ring.
-        hosts = [poly for poly in exteriors if _point_in_ring(hole[0], poly[0])]
+        hosts = [poly for poly in exteriors if _ring_within(hole, poly[0])]
         host = min(hosts, key=lambda poly: abs(_ring_signed_area(poly[0])), default=None)
         if host is None:
             outers.append([hole])  # an orphan: keep its area as an exterior
