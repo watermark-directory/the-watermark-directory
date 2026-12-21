@@ -96,9 +96,9 @@ abatement terms. Each is a question, not a finding.
   2026-01-29, and recite $1.00 consideration on the index `[verified]` as index entries
   (`data/extracted/portsmouth/land-assembly.yaml`). The roll carries $99,430,875 on conveyance 71
   and $8,899,000 on conveyance 72. Conveyance 72 prints no deed reference, so its match to the
-  Norfolk deed is provisional `[inference]`. **The two figures are not the
-  same quantity**, and neither is the price until the deeds and conveyance-fee statements are
-  read. Seven other deeds, from individuals and New Steel International, bring smaller parcels
+  Norfolk deed is provisional `[inference]`. **The index's $1.00 recited consideration is not
+  comparable to either roll amount**, and none of the three is the price until the deeds and
+  conveyance-fee statements are read. Seven other deeds, from individuals and New Steel International, bring smaller parcels
   in.
 - **The roll and the index disagree:** on 2026-12-21 the Recorder's index showed deeds to Tilted
   Gate for seven parcel IDs that the roll did not carry in its name `[verified]`. Why (a roll
