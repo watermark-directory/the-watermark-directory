@@ -1,19 +1,848 @@
 # Sandusky · Perkins Twp (sandusky) — political-subdivision public-meeting records registry.
-# Scaffolded empty by `watermark onboard sandusky` (#1524). Enumerate this site's
-# meeting-holding bodies BELOW from a committed county roster (grounded facts:
-# name/type/governing_body/meeting_schedule/office, each with `grounded_from`), then run
-# `watermark --site sandusky subdivisions discover` and fold the confirmed
-# `publishing:` platforms in BY HAND — discovery is read-only (see civic/CLAUDE.md).
-# An empty registry is honest: it does NOT make the record domain live.
+# Issue #1283, onboarding checklist item 5 (filled 2026-12-21).
+#
+# ⚠️ THERE IS NO ERIE COUNTY "DIRECTORY OF OFFICIALS". The county's site carries a page per
+# department and no consolidated roster of township, village or school bodies, so — as at Sidney
+# and Wilmington — `meta.grounded_sources` is a LIST of committed captures under
+# data/documents/sandusky/reference/ (see its filename-map.yaml), each cited only for what it
+# prints. The completeness anchor is the Erie County Board of Elections elected-officials roster,
+# the one county-published list that names every local government. It prints offices, seat counts
+# and an office contact line per office, and NO cadence. So most township, village and school rows
+# carry `meeting_schedule: null`. That is the schema behaving correctly — a cadence is transcribed
+# from a committed source or it is not asserted — not a gap in the transcription.
+#
+# The record bodies are the campus's: the Aligned NEO-01 campus is at 2509 Hayes Avenue in
+# PERKINS TOWNSHIP (data/extracted/sandusky/data-centers.md). Its development agreement, TIF and
+# TIRC continuation are acts of the Perkins Township trustees; its zoning (I-2, no rezoning found)
+# is the township Zoning Commission's and BZA's jurisdiction; its school beneficiary is the Perkins
+# Local School District board; its water is the county's and its sanitary sewage goes to the City
+# of Sandusky's plant. Those rows are grounded from the township's, the county's and the city's own
+# pages, which print cadence where the roster does not.
+#
+# `publishing:` is a live-web finding folded in BY HAND (`watermark --site sandusky subdivisions
+# discover` is read-only and never rewrites this file). See src/watermark/civic/CLAUDE.md.
 meta:
   site: sandusky
-  subject: Sandusky · Perkins Twp political subdivisions — public-meeting records registry
+  subject: Erie County, Ohio political subdivisions — public-meeting records registry
   description: >-
-    Meeting-holding bodies for the Sandusky · Perkins Twp watershed point, each with the verbatim
-    governing-body meeting cadence and contact carried in a committed county roster, plus
-    a `publishing:` block recording where the body posts its minutes/agendas online. The
-    grounded roster facts are immutable source; the `publishing:` block is filled by the
-    read-only discovery pass and carries its own `discovered:` provenance. Empty until
-    the bodies are enumerated by hand.
-  grounded_sources: []
-subdivisions: []
+    Meeting-holding bodies for the Sandusky · Perkins Twp watershed point (Erie County, Sandusky
+    Bay / Lake Erie). Grounded facts come from the committed captures below; every body whose
+    cadence no committed source prints carries `meeting_schedule: null`, with what WAS observed
+    live kept in its note. The `publishing:` block is the read-only discovery pass folded in by
+    hand and carries its own `discovered:` provenance.
+  grounded_sources:
+    - id: erie-boe-elected-officials-2026-12
+      file: data/documents/sandusky/reference/erie-county-elected-officials.boe-ohio-gov.html
+      title: Erie County Board of Elections — Elected Officials (all, excluding central committee)
+      asof: "2026-12-18"        # the page's own "last updated: 12/18/26"
+      note: >-
+        The response to a FORM POST (district type X3), not a GET of its URL — the request is
+        recorded in the capture manifest. Grounds `name`/`type` for every city, village, township
+        and school-board row, `governing_body` as the OFFICE title it prints ("PERKINS TOWNSHIP
+        TRUSTEE", "MILAN VILLAGE COUNCIL", "PERKINS LSD BOARD OF EDUCATION"), kept verbatim
+        rather than normalized, and `office` as the contact line it prints for that office. It
+        prints no cadence for any body. ⚠️ Cite it for the BODY, never for a current officeholder
+        beyond its own 2026-12-18 date.
+    - id: erie-commissioners-page-2026-12
+      file: data/documents/sandusky/reference/erie-county-commissioners.eriecounty-oh-gov.html
+      title: Erie County, Ohio — Board of Commissioners
+      asof: "2026-12-21"        # captured; the page prints no date of its own
+    - id: erie-commission-meetings-page-2026-12
+      file: data/documents/sandusky/reference/erie-county-commission-meetings.eriecounty-oh-gov.html
+      title: Erie County, Ohio — Commission Meeting Dates/Agenda
+      asof: "2026-12-21"
+    - id: erie-regional-planning-commission-page-2026-12
+      file: data/documents/sandusky/reference/erie-regional-planning-commission.eriecounty-oh-gov.html
+      title: Erie County, Ohio — Erie Regional Planning Commission (Planning Commission page)
+      asof: "2026-12-21"
+    - id: perkins-administration-page-2026-12
+      file: data/documents/sandusky/reference/perkins-township-administration.perkinstownship-com.html
+      title: Perkins Township — About Administration
+      asof: "2026-12-21"
+    - id: perkins-meetings-minutes-page-2026-12
+      file: data/documents/sandusky/reference/perkins-township-meetings-minutes.perkinstownship-com.html
+      title: Perkins Township — Meetings & Minutes
+      asof: "2026-12-21"
+    - id: perkins-zoning-commission-page-2026-12
+      file: data/documents/sandusky/reference/perkins-township-zoning-commission.perkinstownship-com.html
+      title: Perkins Township — Zoning Commission
+      asof: "2026-12-21"
+    - id: perkins-bza-page-2026-12
+      file: data/documents/sandusky/reference/perkins-township-board-of-zoning-appeals.perkinstownship-com.html
+      title: Perkins Township — Board of Zoning Appeals
+      asof: "2026-12-21"
+    - id: sandusky-city-commission-page-2026-12
+      file: data/documents/sandusky/reference/sandusky-city-commission.cityofsandusky-com.html
+      title: City of Sandusky — City Commission
+      asof: "2026-12-21"
+    - id: sandusky-planning-commission-page-2026-12
+      file: data/documents/sandusky/reference/sandusky-planning-commission.cityofsandusky-com.html
+      title: City of Sandusky — Planning Commission
+      asof: "2026-12-21"
+    - id: sandusky-bza-page-2026-12
+      file: data/documents/sandusky/reference/sandusky-board-of-zoning-appeals.cityofsandusky-com.html
+      title: City of Sandusky — Board of Zoning Appeals
+      asof: "2026-12-21"
+  county_enumeration:
+    tag: '[verified]'
+    statement: >-
+      The Erie County Board of Elections roster names four cities (Bellevue, Huron, Sandusky,
+      Vermilion), five villages (Bay View, Berlin Heights, Castalia, Kelleys Island, Milan), nine
+      townships (Berlin, Florence, Groton, Huron, Margaretta, Milan, Oxford, Perkins, Vermilion),
+      eleven school-district boards of education (Bellevue CSD, Edison LSD, Firelands LSD, Huron
+      CSD, Kelleys Island LSD, Margaretta LSD, Monroeville LSD, Perkins LSD, Sandusky CSD,
+      Vermilion LSD, Western Reserve LSD) and the boards of two educational service centers
+      (Lorain County ESC; North Point ESC, by its Erie, Huron and Ottawa subdistricts).
+    source: erie-boe-elected-officials-2026-12
+    note: >-
+      The completeness anchor. Enumerated as rows: three of the four cities, all five villages,
+      all nine townships, and the seven school boards whose office line the roster prints in an
+      Erie County place the roster itself names (Edison at Milan, Huron, Kelleys Island,
+      Margaretta at Castalia, Perkins and Sandusky at Sandusky, Vermilion). NOT enumerated: the
+      City of Bellevue — the roster lists only its FOURTH-WARD council seat among the ward seats,
+      the roster's own signal that only part of the city votes in Erie County `[inference]`, and
+      the city is seated in a neighbouring county `[reference — not grounded by any committed
+      source here]`; the Bellevue CSD, Firelands LSD (office printed at South Amherst), Monroeville
+      LSD and Western Reserve LSD (Collins) boards, listed because some of their voters vote in
+      Erie County `[inference]` and seated in neighbouring counties `[reference — not grounded by
+      any committed source here]`. Also NOT enumerated, by a SCOPE RULE rather than a seat claim:
+      both ESC boards. An educational service center has one multi-county governing board, which
+      is not a body of this county, so it is left out as Wilmington left its ESC boards out. That
+      says nothing about where either is seated: North Point ESC's Erie subdistrict prints an
+      office at 4918 Milan Rd, Sandusky. Add one if the record reaches it. Vermilion (city) and
+      Milan (village) are enumerated though both reach across the county line `[reference]`,
+      because their office lines print in Erie County places. The roster does NOT list every
+      Vermilion seat: it prints the President of Council, the at-large seat and Wards 1-3, and no
+      Ward 4 or Ward 5 seat, consistent with only part of the city voting in Erie County
+      `[inference]`.
+  caveats:
+    - "Meeting cadence is transcribed verbatim from a committed capture, in the page's own phrasing
+      (the ERPC's 'meetings held are held', its typo kept; its 'as needed'). Where no committed
+      source prints a cadence the field is null and the note records what was observed live and
+      where — never promoted into the grounded field."
+    - "⚠️ The Erie County commissioners' cadence is NOT on any committed capture. Their governing
+      instrument is Resolution No. 26-01 (adopted 2026-01-07), linked from the Clerk of the Board's
+      page as 'Establishing regular and special meetings of the Board of Commissioners'
+      (https://www.eriecounty.oh.gov/Downloads/26-01_ADA.pdf). Read live on 2026-12-21, it sets
+      regular sessions on Monday, Wednesday and Thursday mornings at 9:30 a.m. and fifty regular
+      sessions a year. It is a PDF, so committing it means a vault record, which this pass did not
+      make; until it is filed the row stays null and the resolution is named in its note."
+    - "⚠️ The audit's cadence parser reads singular weekday names. The City Commission's '2nd and
+      4th Mondays' is verbatim and parses to no cadence, so the completeness audit will report no
+      expected meetings for it until the parser reads plurals. The transcription is not changed to
+      suit the parser."
+    - "⚠️ Same-name traps `[reference]`. 'Sandusky' is also a COUNTY (Sandusky County, west of
+      Erie — a different county from the City of Sandusky, which is Erie County's seat) and a
+      township name in other Ohio counties. 'Huron' is the City of Huron, Huron Township and Huron
+      CSD here, and also Huron County, Erie's southern neighbour: the roster's own 'NORTH POINT ESC
+      (Huron Subdistrict)' prints an office in Norwalk, which is that county, not this city. Milan
+      (village and township), Vermilion (city and township), Berlin, Florence and Oxford township
+      names recur in other Ohio counties (Oxford Township, Butler County; Berlin Township, Delaware
+      County; Vermilion Township, Ashland County). 'Perkins' here is the township whose trustee
+      line the roster prints at 2610 Columbus Ave., Sandusky, and the Perkins Local School
+      District. Every row is tied to Erie County, Ohio by the county Board of Elections roster that
+      lists it."
+    - "`platform: unknown` WITH a `discovered:` block = looked at, CMS not fingerprintable or not in
+      the enum. `unknown` WITHOUT one = not yet looked. Neither ever means the body withholds
+      records, and a null `records_url` is never evidence of withholding."
+
+subdivisions:
+  # ── County ─────────────────────────────────────────────────────────────────
+  - slug: erie-county-commissioners
+    name: Erie County Board of Commissioners
+    type: county_board
+    governing_body: Board of Commissioners
+    meeting_schedule: null
+    office: 2900 Columbus Avenue Sandusky, OH 44870
+    grounded_from: erie-commissioners-page-2026-12
+    note: >-
+      The page grounds the body and its duties ("Hearings and rulings on annexations", "Serves on
+      boards and appoints members to boards and commissions"); its Commission Meeting Dates/Agenda
+      page (erie-commission-meetings-page-2026-12) says "State law requires the Board to meet in
+      public session at least 50 times a year" and lists dated agendas — Mondays, Wednesdays and
+      Thursdays through 2026 — with no standing rule. Neither prints a cadence. Observed live
+      2026-12-21: Res. No. 26-01 sets regular sessions "on Monday, Wednesday and Thursday mornings
+      at 9:30 a.m." at the County Services Center, 2900 Columbus Avenue, or the County Office
+      Building, 247 Columbus Avenue (see caveats; not yet committed). The board's 2025-10-01 journal
+      is already in this corpus (data/documents/sandusky/commissioners/): the Homestead Exemption
+      session where the data center came up in discussion and the board took no action
+      (data-centers.md).
+    publishing:
+      website: https://www.eriecounty.oh.gov/BoardofCommissioners.aspx
+      records_url: https://www.eriecounty.oh.gov/CommissionMeetingMinutes1.aspx
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The county site is a LINQ CMS (its footer: 'School CMS Created by LINQ'; not in the
+          Platform enum). Discovery's records_url, CommissionMeetingMinutes1.aspx, lists this
+          board's minutes only, as dated PDF links (2025-10-20 onward as served);
+          CommissionMeetingAgendas.aspx lists its agendas. The minutes file names are not dates
+          (the 2025-10-01 journal already in this corpus was served as 'October 123_ADA.pdf'),
+          so a fetch must date each file from its link text and verify it from the journal's own
+          header.
+
+  - slug: erie-regional-planning-commission
+    name: Erie Regional Planning Commission
+    type: special_district
+    governing_body: Regional Planning Commission
+    meeting_schedule: >-
+      Regional Planning Commission meetings held are held the 4th Thursday of the month (as
+      needed). Meetings are held at 5:00 P.M.
+    office: 3rd Floor, County Services Center 2900 Columbus Avenue Sandusky, OH 44870
+    grounded_from: erie-regional-planning-commission-page-2026-12
+    note: >-
+      The page places the meetings at the "Erie County Office Building, third floor 247 Columbus
+      Ave. Sandusky, Ohio 44870" and says "Please call (419) 627-7524 to verify meeting has not been
+      canceled." Its member list seats the three county commissioners, a member at large and a
+      member plus alternate for each participating jurisdiction — Perkins Township and the City of
+      Sandusky among them. ⚠️ "(as needed)": a conditional schedule, so `parse_cadence` returns no
+      cadence for it and the completeness audit expects no dates. A month with no meeting is not a
+      missing record for a body that meets only when it has business. Staff
+      (the county Department of Planning and Development) review rezonings for unincorporated
+      areas; Perkins Township zones itself (its own Zoning Commission and BZA, below).
+    publishing:
+      website: https://www.eriecounty.oh.gov/ErieRegionalPlanningCommission.aspx
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Same LINQ county CMS; no platform signature matched. Discovery found no records page,
+          and none of the ERPC pages captured or read (home, Planning Commission, FAQs, Zoning
+          and Jurisdictional Information) links ERPC minutes or agendas. Not found is not
+          withheld; the minutes are a records request to the ERPC office.
+
+  # ── Perkins Township (the campus's township) ──────────────────────────────
+  - slug: perkins-township
+    name: Perkins Township
+    type: township
+    governing_body: Board of Township Trustees
+    meeting_schedule: null
+    office: 2610 COLUMBUS AVE. SANDUSKY , OH 44870
+    grounded_from: perkins-administration-page-2026-12
+    note: >-
+      The administration page grounds the body: "Three elected Trustees form the Board of Township
+      Trustees that adopts laws, policies, and determines spending priorities and financial
+      commitments." `office` is the line the BOE roster (erie-boe-elected-officials-2026-12) prints
+      for PERKINS TOWNSHIP TRUSTEE (3 seats), kept verbatim including its spacing. No committed
+      source prints a cadence; the Meetings & Minutes page (perkins-meetings-minutes-page-2026-12)
+      says "Township meetings are posted on the website calendar . The schedule is subject to
+      change." Observed on that capture: 2026 agendas dated on the second and fourth Tuesdays
+      (January 13 and 27 onward, mostly) plus a "November 20, 2026 (S)" special — a calendar, not a rule.
+      The body whose acts the site's record carries: the Aligned development agreement (Res.
+      2023-184), the TIF (Res. 2023-214) and the TIRC continuation (Res. 2025-37), all
+      `[verified]` from its own minutes (data-centers.md).
+    publishing:
+      website: https://perkinstownship.com/
+      records_url: https://perkinstownship.com/about-administration/meetings-minutes/
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress, verified (wp-content / wp-json signatures). The Meetings & Minutes page
+          carries the trustees' agendas and minutes only, by year (2023-2026), as PDF links; the
+          zoning bodies keep theirs on their own pages. ⚠️ For an ingest: the 2026 minutes files
+          carry no kind in their names ('Jan-132026.pdf'), so they classify by link section, not
+          filename, and one agenda linked as 'January 27, 2026' is served as
+          'January-27-2025-Regular-Session-Agenda.pdf' — the meeting's date must come from the
+          document, never the file name.
+
+  - slug: perkins-township-zoning-commission
+    name: Perkins Township Zoning Commission
+    type: township
+    governing_body: Zoning Commission
+    meeting_schedule: >-
+      The Zoning Commission meets on the second Monday of each month at 4:00 P.M.
+    office: >-
+      the Big Meeting Room of the Perkins Township Services Facility, located at 2610 Columbus
+      Avenue, Sandusky, OH 44870
+    grounded_from: perkins-zoning-commission-page-2026-12
+    note: >-
+      "a 5-member body (1 alternate) responsible for making recommendations to the Perkins Township
+      Board of Trustees regarding potential amendments to the text of the Perkins Township Zoning
+      Resolution or the official Zoning Map"; members "appointed by the Perkins Township Board of
+      Trustees to serve a 5-year term". `office` is where the page says meetings are held. The
+      campus parcel is zoned I-2 with no rezoning found (data-centers.md), so this body's record is
+      where a rezoning or text amendment touching it would appear. ⚠️ Route trap: this page is
+      served at /zoning/board-of-zoning-appeals-2/, and the BZA's at
+      /zoning/board-of-zoning-appeals-2-2/ — the slugs do not name the bodies.
+    publishing:
+      website: https://perkinstownship.com/zoning/board-of-zoning-appeals-2/
+      records_url: https://perkinstownship.com/zoning/board-of-zoning-appeals-2/
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress. Discovery proposed the TRUSTEES' Meetings & Minutes page as records_url — a
+          false positive on the township-wide nav link, which carries no Zoning Commission
+          document. The Commission's own page links its agendas and minutes by year
+          ('ZC-Agenda', 'ZC-Meeting-Minutes' PDFs; 2024-2026 as served), so that page is
+          recorded. It also links application forms and a member interest form, which a fetch
+          classifies `other`.
+
+  - slug: perkins-township-bza
+    name: Perkins Township Board of Zoning Appeals
+    type: township
+    governing_body: Board of Zoning Appeals
+    meeting_schedule: >-
+      The BZA meets on the third Monday of every month at 4:00 P.M.
+    office: >-
+      the Big Meeting Room of the Perkins Township Services Facility, located at 2610 Columbus
+      Avenue, Sandusky, OH 44870
+    grounded_from: perkins-bza-page-2026-12
+    note: >-
+      "a 5-member body (1 alternate) responsible for hearing appeals from individuals who are
+      requesting exceptions or variances from the standards of the Perkins Township Zoning
+      Resolution"; it "also hears applications for conditional use permits". `office` is where the
+      page says meetings are held. Distinct from the City of Sandusky's BZA (`sandusky-bza`).
+    publishing:
+      website: https://perkinstownship.com/zoning/board-of-zoning-appeals-2-2/
+      records_url: https://perkinstownship.com/zoning/board-of-zoning-appeals-2-2/
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress. Discovery's records_url (the trustees' Meetings & Minutes page) is the same
+          false positive as for the Zoning Commission. The BZA's own page links its agendas and
+          minutes by year, so that page is recorded; it also carries variance and
+          conditional-use application forms (`other` to a fetch).
+
+  # ── City of Sandusky ───────────────────────────────────────────────────────
+  - slug: sandusky-city-commission
+    name: Sandusky City Commission
+    type: city
+    governing_body: City Commission
+    meeting_schedule: >-
+      The City Commission meets on the 2nd and 4th Mondays of the month at 5:00 pm.
+    office: 240 Columbus Avenue Sandusky, OH 44870
+    grounded_from: sandusky-city-commission-page-2026-12
+    note: >-
+      "The City Commission consists of seven electors of Sandusky, elected to represent the city at
+      large." The BOE roster prints SANDUSKY CITY COMMISSION, 7 seats, at "240 COLUMBUS AVENUE
+      SANDUSKY , OH 44870". The campus is outside the city, but its sanitary sewage goes to the
+      City of Sandusky's plant under an Ohio EPA PTI (data-centers.md §4), so the city's legislative
+      record is where any sewer-service agreement would surface. ⚠️ 'Mondays' (plural) does not
+      parse as a cadence (see caveats). ⚠️ Not Sandusky COUNTY.
+    publishing:
+      website: https://www.cityofsandusky.com/city_commission/index.php
+      records_url: https://www.cityofsandusky.com/city_commission/agendas___minutes.php
+      platform: revize
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Revize, verified (revize.com signatures; documents under /Documents/City Commission/).
+          The page lists the Commission's agendas and minutes by year from 2017 (243 + 243 PDF
+          links as served, plus one Finance/Budget file). Meetings stream on the city's YouTube
+          channel.
+
+  - slug: sandusky-planning-commission
+    name: Sandusky Planning Commission
+    type: city
+    governing_body: Planning Commission
+    meeting_schedule: null
+    office: null
+    grounded_from: sandusky-planning-commission-page-2026-12
+    note: >-
+      "There are seven members of the Planning Commission including six residents of the city and
+      one representative from the Sandusky City Commission." The page prints a time and a place
+      but no day: "Meetings are held at 4:30 pm (unless otherwise noted) at City Hall, 240 Columbus
+      Avenue, in the City Commission Chamber (first floor)." An hour with no day is not a cadence,
+      so it is kept here, not in `meeting_schedule`. Observed on the capture: dated 2026 agendas
+      and minutes, among them special meetings. The city's Boards & Commissions page says to
+      contact the Commission Clerk "about the frequency, dates and/or times of meetings". City
+      land use only; the campus is in Perkins Township.
+    publishing:
+      website: https://www.cityofsandusky.com/government/boards___commissions/planning_commission.php
+      records_url: https://www.cityofsandusky.com/government/boards___commissions/planning_commission.php
+      platform: revize
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Revize. Discovery proposed the City COMMISSION's agendas page as records_url — the
+          wrong body (the site-wide 'Meeting Agendas & Minutes' nav link). The Planning
+          Commission's own page links its agendas and minutes by year under /Documents/Boards &
+          Commissions/Planning Commission/, so that page is recorded.
+
+  - slug: sandusky-bza
+    name: Sandusky Board of Zoning Appeals
+    type: city
+    governing_body: Board of Zoning Appeals
+    meeting_schedule: null
+    office: null
+    grounded_from: sandusky-bza-page-2026-12
+    note: >-
+      "The Board is made up of five members who are residents of the city and serve three-year
+      terms." Same time-and-place line as the Planning Commission ("Meetings are held at 4:30 pm
+      (unless otherwise noted) at City Hall, 240 Columbus Avenue, in the City Commission Chamber
+      (first floor)"), no day, so no cadence. Distinct from Perkins Township's BZA
+      (`perkins-township-bza`).
+    publishing:
+      website: https://www.cityofsandusky.com/government/boards___commissions/board_of_zoning_appeals.php
+      records_url: https://www.cityofsandusky.com/government/boards___commissions/board_of_zoning_appeals.php
+      platform: revize
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Revize. Discovery's records_url is the City Commission's page, the same wrong-body nav
+          link; the BZA's own page links its agendas and minutes by year under /Documents/Boards
+          & Commissions/Board Of Zoning Appeals/ (2022-2026 as served), so that page is
+          recorded.
+
+  # ── Other cities (2) — grounded in erie-boe-elected-officials-2026-12 ──────
+  - slug: huron-city-council
+    name: Huron City Council
+    type: city
+    governing_body: HURON CITY COUNCIL
+    meeting_schedule: null
+    office: 417 MAIN STREET HURON , OH 44839
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: Seven seats. ⚠️ The City of Huron, not Huron Township or Huron County.
+    publishing:
+      website: https://www.cityofhuron.org
+      records_url: https://www.cityofhuron.org/government/city_council/agendas_minutes.php
+      platform: revize
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Revize (revize.com signatures). The page lists Council agendas and minutes, work
+          sessions and specials included (483 document links as served); its 'Council Meeting
+          Agenda' links also point at huron.granicus.com ViewPublisher. The page says regular
+          meetings are held in Council Chambers at Huron City Hall, 417 Main Street, at 6:30pm —
+          observed, not committed, so not promoted to `meeting_schedule`.
+
+  - slug: vermilion-city-council
+    name: Vermilion City Council
+    type: city
+    governing_body: VERMILION CITY PRESIDENT OF COUNCIL
+    meeting_schedule: null
+    office: CITY SERVICE CENTER 5335 DEVON DR. VERMILION , OH 44089
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: >-
+      The roster prints Council by seat (President of Council, Council-at-Large, and three ward
+      seats printed under two titles each, "COUNCIL 1ST WARD" and "WARD 1 COUNCIL"), all at the City
+      Service Center line kept here; `governing_body` is the presiding seat's title. The Mayor's
+      line is a different address (5511 Liberty Avenue). The city reaches into Lorain County
+      `[reference]`.
+    publishing:
+      website: https://www.cityofvermilionohio.gov
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's website answered HTTP 403 to the discovery fetch on 2026-12-21. Not
+          searched further; a blocked fetch is not evidence the council publishes nothing.
+
+  # ── Villages (5) — grounded in erie-boe-elected-officials-2026-12 ──────────
+  # `office` and the website are the line the roster prints for the village COUNCIL.
+  - slug: bay-view
+    name: Village of Bay View
+    type: village
+    governing_body: BAY VIEW VILLAGE COUNCIL
+    meeting_schedule: null
+    office: 304 E. BAYVIEW DR. BAY VIEW , OH 44870
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: Six council seats.
+    publishing:
+      website: https://villageofbayview.com
+      records_url: https://villageofbayview.com/minutes/
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress, verified. 'Council Minutes' page, one PDF per meeting named by date. ⚠️ At
+          least one file's name disagrees with its link text (the link '01-20-2026' is served as
+          '01022026.pdf'), so dates come from the document.
+
+  - slug: berlin-heights
+    name: Village of Berlin Heights
+    type: village
+    governing_body: BERLIN HEIGHTS VILLAGE COUNCIL
+    meeting_schedule: null
+    office: 8 WEST MAIN STREET P.O. BOX 30 BERLIN HEIGHTS , OH 44814
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: Six council seats. Distinct from Berlin Township (`berlin-township`), whose office line is also Berlin Heights.
+    publishing:
+      website: https://www.villageofberlinheights.com
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's website refused the connection (ConnectError) on 2026-12-21. Not searched
+          further.
+
+  - slug: castalia
+    name: Village of Castalia
+    type: village
+    governing_body: CASTALIA VILLAGE COUNCIL
+    meeting_schedule: null
+    office: 126 MAIN STREET P.O. BOX 451 CASTALIA , OH 44824
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: Five council seats.
+    publishing:
+      website: https://www.villageofcastalia.com
+      records_url: null
+      platform: wix
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Wix, verified (wix.com / static.wixstatic.com signatures). Discovery proposed
+          /meetings ('Meeting Agendas' / 'Meeting Minutes'). Its 243 document links are bare
+          /_files/ugd/ hashes, and only one carries a download name ('Castalia Village council
+          Agenda May 12,2026.docx'), so no link names its body and the page also sits beside a
+          ZONING section. records_url is left null until a fetch can tell Council's documents
+          from any other body's.
+
+  - slug: kelleys-island
+    name: Village of Kelleys Island
+    type: village
+    governing_body: KELLEYS ISLAND VILLAGE COUNCIL
+    meeting_schedule: null
+    office: 121 ADDISON ST P.O. BOX 469 KELLEYS ISLAND , OH 43438
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: Six council seats.
+    publishing:
+      website: https://kelleysisland.us
+      records_url: https://kelleysisland.us/meetings-minutes/
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress, verified. The Meetings & Minutes page lists Council's regular and special
+          meetings (minutes as .pdf, older ones as .docx). It says Council meets monthly at
+          Kelley's Hall — 10 a.m. on the second Saturday from October to April, 7 p.m. on the
+          second Thursday from May to September — and that special meetings and 'all the Boards
+          and Commissions are held as needed'. Observed, not committed, so `meeting_schedule`
+          stays null; a split-season cadence is also one the audit parser cannot model.
+
+  - slug: milan
+    name: Village of Milan
+    type: village
+    governing_body: MILAN VILLAGE COUNCIL
+    meeting_schedule: null
+    office: 11 S. MAIN STREET P.O. BOX 1450 MILAN , OH 44846
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: >-
+      Six council seats. Distinct from Milan Township (`milan-township`). The village reaches into
+      Huron County `[reference]`.
+    publishing:
+      website: https://milanohio.gov
+      records_url: null
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress, verified. Discovery found no minutes or agenda page; not searched further.
+
+  # ── Townships (8 more) — grounded in erie-boe-elected-officials-2026-12 ────
+  # Three trustee seats each. `office` and the website are the TRUSTEE line the roster prints.
+  - slug: berlin-township
+    name: Berlin Township
+    type: township
+    governing_body: BERLIN TOWNSHIP TRUSTEE
+    meeting_schedule: null
+    office: 12101 ST. RT. 61 P.O. BOX 52 BERLIN HEIGHTS , OH 44814
+    grounded_from: erie-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.berlintwpohio.com
+      records_url: null
+      platform: squarespace
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Squarespace, verified (static1.squarespace.com). Discovery found no minutes or agenda
+          page; not searched further.
+
+  - slug: florence-township
+    name: Florence Township
+    type: township
+    governing_body: FLORENCE TOWNSHIP TRUSTEE
+    meeting_schedule: null
+    office: 11011 CHAPEL ST. WAKEMAN , OH 44889
+    grounded_from: erie-boe-elected-officials-2026-12
+    publishing:
+      website: https://florencetwperieoh.gov
+      records_url: null
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress, verified. Discovery's records_url (/mc-events/trustee-meeting-cancelled/)
+          is a single calendar event, a false positive, not a records page. No minutes page
+          found; not searched further.
+
+  - slug: groton-township
+    name: Groton Township
+    type: township
+    governing_body: GROTON TOWNSHIP TRUSTEE
+    meeting_schedule: null
+    office: 9414 PORTLAND RD. CASTALIA , OH 44824
+    grounded_from: erie-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.grotontwp.com
+      records_url: null
+      platform: wix
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Wix, verified. Discovery proposed /minutes ('Meetings & Minutes'), whose document list
+          is rendered client-side: no document link in the served page, so the body each file
+          belongs to could not be checked. records_url left null until it can.
+
+  - slug: huron-township
+    name: Huron Township
+    type: township
+    governing_body: HURON TOWNSHIP TRUSTEE
+    meeting_schedule: null
+    office: 1820 BOGART ROAD HURON , OH 44839
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: ⚠️ Not the City of Huron (`huron-city-council`) and not Huron County.
+    publishing:
+      website: https://hurontwp.com
+      records_url: https://hurontwp.com/meeting-minutes/
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress (wp-content / wp-json). The Meeting Minutes page links the trustees' minutes
+          as PDFs (e.g. 'Trustees-January-6-2025.pdf').
+
+  - slug: margaretta-township
+    name: Margaretta Township
+    type: township
+    governing_body: MARGARETTA TOWNSHIP TRUSTEE
+    meeting_schedule: null
+    office: 114 MAIN STREET P.O. BOX 278 CASTALIA , OH 44824
+    grounded_from: erie-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.margarettatwp.org
+      records_url: https://www.margarettatwp.org/meeting-minutes
+      platform: wix
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Wix, verified. The page says 'Below are minutes for Margaretta Township Trustees
+          meetings.' and links them as /_files/ugd/ PDFs titled by date.
+
+  - slug: milan-township
+    name: Milan Township
+    type: township
+    governing_body: MILAN TOWNSHIP TRUSTEE
+    meeting_schedule: null
+    office: 1518 STATE RT. 113 E. MILAN , OH 44846
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: Not the Village of Milan (`milan`).
+    publishing:
+      website: https://milantwp.org
+      records_url: null
+      platform: wordpress
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          WordPress, verified. Minutes are filed one page per year (/2026-meeting-minutes/,
+          /2025-meeting-minutes/, and the 2024 page at /2022-meeting-minutes-copy-copy/); the
+          2026 page served no document link. records_url left null: a single-page fetch would
+          see one year at most.
+
+  - slug: oxford-township
+    name: Oxford Township
+    type: township
+    governing_body: OXFORD TOWNSHIP TRUSTEE
+    meeting_schedule: null
+    office: 11104 RANSOM RD. MONROEVILLE , OH 44847
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: >-
+      Its office line is a Monroeville mailing address; the Monroeville LSD board the roster also
+      lists is not enumerated (see `county_enumeration`). ⚠️ Not Oxford Township, Butler County.
+    publishing:
+      website: https://oxfordtownshipohio.com
+      records_url: https://oxfordtownshipohio.com/minutes.html
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          A hand-built static site (no CMS signature). minutes.html lists meeting dates back to
+          2017, but as served only one is a document link (meetmin/oct-29-2025.pdf); the rest
+          are text. A fetch will see one document, an honest floor.
+
+  - slug: vermilion-township
+    name: Vermilion Township
+    type: township
+    governing_body: VERMILION TOWNSHIP TRUSTEE
+    meeting_schedule: null
+    office: 1907 STATE ROAD VERMILION , OH 44089
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: Not the City of Vermilion (`vermilion-city-council`).
+    publishing:
+      website: https://www.vermiliontownship.com
+      records_url: https://www.vermiliontownship.com/meeting-minutes
+      platform: wix
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Wix, verified. 'Click to download each set of minutes in PDF format.' — dated links
+          back to 2018. The page says the Board of Trustees holds regular meetings at the
+          Vermilion Township Office Complex, 1907 State Road, 'on the first Wednesday of each
+          month at 6:30 p.m.' Observed, not committed, so not promoted to `meeting_schedule`.
+
+  # ── School boards (7 of 11) — grounded in erie-boe-elected-officials-2026-12 ──
+  # Five members each. `office` and the website are the district's own line on the roster.
+  - slug: perkins-schools-board
+    name: Perkins Local School District Board of Education
+    type: special_district
+    governing_body: PERKINS LSD BOARD OF EDUCATION
+    meeting_schedule: null
+    office: 3714 S. CAMPBELL SANDUSKY , OH 44870
+    grounded_from: erie-boe-elected-officials-2026-12
+    note: >-
+      The campus's school district: $300,000 of the $475,000 one-time payment in the 2023-12-19
+      trustees' minutes, and named among the recipients of the development agreement's annual
+      payments as the township's statement (data-centers.md, `[verified]` from those minutes).
+      A Perkins school board member said at the commissioners' 2025-10-01 session that he voted
+      on "the TIF Data Center"; the board's own minutes of that vote are not yet in the corpus
+      `[open]`.
+    publishing:
+      website: https://www.perkinsschools.org
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          No platform signature matched and discovery found no records page on the homepage. Not
+          searched further. The district's own board post cited in data-centers.md is a lead to
+          its board page.
+
+  - slug: sandusky-city-schools-board
+    name: Sandusky City School District Board of Education
+    type: special_district
+    governing_body: SANDUSKY CSD BOARD OF EDUCATION
+    meeting_schedule: null
+    office: 407 DECATUR STREET SANDUSKY , OH 44870
+    grounded_from: erie-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.scs-k12.net
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          No platform signature matched; no records page found. Not searched further.
+
+  - slug: huron-city-schools-board
+    name: Huron City School District Board of Education
+    type: special_district
+    governing_body: HURON CSD BOARD OF EDUCATION
+    meeting_schedule: null
+    office: 710 CLEVELAND ROAD, WEST HURON , OH 44839
+    grounded_from: erie-boe-elected-officials-2026-12
+    publishing:
+      website: https://huronk12.org
+      records_url: https://huronk12.org/meeting-minutes-2
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          No platform signature matched. The Board of Education's Meeting Minutes page (agendas
+          at /meeting-agendas) links regular, special and work-session minutes.
+
+  - slug: vermilion-schools-board
+    name: Vermilion Local School District Board of Education
+    type: special_district
+    governing_body: VERMILION LSD BOARD OF EDUCATION
+    meeting_schedule: null
+    office: 1250 SANFORD STREET VERMILION , OH 44089
+    grounded_from: erie-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.vermilionschools.org
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's website timed out (ReadTimeout) on 2026-12-21. Not searched further.
+
+  - slug: edison-schools-board
+    name: Edison Local School District Board of Education
+    type: special_district
+    governing_body: EDISON LSD BOARD OF EDUCATION
+    meeting_schedule: null
+    office: 140 S. MAIN ST. MILAN , OH 44846
+    grounded_from: erie-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.edisonchargers.org
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          Discovery's records_url is a Diligent Community portal
+          (edison-chargers.community.diligentoneplatform.com/Portal/), a client-side app the
+          generic fetcher cannot read; it is not BoardDocs, so it is not folded as `boarddocs`.
+          records_url left null; the portal is the lead.
+
+  - slug: margaretta-schools-board
+    name: Margaretta Local School District Board of Education
+    type: special_district
+    governing_body: MARGARETTA LSD BOARD OF EDUCATION
+    meeting_schedule: null
+    office: 3800 MAPLE AVE CASTALIA , OH 44824
+    grounded_from: erie-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.margarettaschooldistrict.com
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          LINQ school CMS (no enum value). Discovery's records_url is an article, 'Board Meeting
+          Dates 2026', not a minutes page; it says regular meetings 'are held on a schedule
+          determined by the board at the January organizational meeting'. No minutes page found;
+          not searched further.
+
+  - slug: kelleys-island-schools-board
+    name: Kelleys Island Local School District Board of Education
+    type: special_district
+    governing_body: KELLEYS ISLAND LSD BOARD OF EDUCATION
+    meeting_schedule: null
+    office: 528 DIVISION STREET P.O. BOX 349 KELLEYS ISLAND , OH 43438
+    grounded_from: erie-boe-elected-officials-2026-12
+    publishing:
+      website: https://www.kelleys.k12.oh.us
+      records_url: null
+      platform: unknown
+      discovered:
+        asof: '2026-12-21'
+        method: web
+        note: >-
+          The roster's website answered HTTP 403 on 2026-12-21. Not searched further.
