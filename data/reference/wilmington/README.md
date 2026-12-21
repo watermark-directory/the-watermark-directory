@@ -19,13 +19,17 @@ Per-site onboarding tree for the Wilmington watershed point (basin: little-miami
   the former Cosler Farm) plus two right-of-way strips, `290-26-01-12-0000-00` (7.040 ac on US 68)
   and `270-13-02-01-0000-00` (0.236 ac on SR 730) — **478.885 ac** in total. The consideration is
   the **whole deed's**, repeated on each parcel; summing it across the three triples the price.
+  As of 2026-12-21 the two strips no longer resolve in the live auditor layer; their legal
+  descriptions (`RES TO BE … ROW 2026DUP`) fit a transfer to road right-of-way `[inference]`.
+  The figures here are the 2026-07-30 extract's.
 
   **`petitioned_rezoning`** — a legislative schedule, not an assemblage. The four tracts City
   Council rezoned **5–2 on 2026-02-19/20**: **O-26-04** L T Land Development LLC (119.375 ac),
   **O-26-05** Matthew E Thompson (65.323 ac, situs 1957 SR 730), **O-26-06** June 11 2001 Ralph
   Larry Roberts II FT (190.065 ac) and **O-26-07** Jack L Webb RLT (170.116 ac) — **544.879 ac**,
-  ownership unchanged. **No Ardent/TAC entity holds any land in Clinton County**; a countywide
-  owner scan returns only unrelated surname matches. This is the Mansfield (#1431) rezone-footprint
+  ownership unchanged. No Ardent/TAC entity holds any of the four, and a countywide owner scan
+  for `ARDENT` and `TAC` returns only unrelated surname matches (re-run 2026-12-21). The
+  developer's registered legal name is unknown, so holdings under another name stay `[open]`. This is the Mansfield (#1431) rezone-footprint
   shape.
 
   **The "~1,000-acre corridor" is now a measurement.** The union of the seven polygons is a

@@ -134,7 +134,7 @@ load_share:
     low: null
     high: null
   state_retail_gwh:
-    value: 161934.0
+    value: 161909.4
     unit: GWh/yr
     source: connector
     citation: 'EIA ELEC.SALES.OH-ALL.A (2025); shared with #91'
@@ -164,7 +164,7 @@ load_share:
     value: 1.96
     unit: percent
     source: derived
-    citation: campus 3174 GWh / Ohio 161934 GWh (EIA 2025 retail)
+    citation: campus 3174 GWh / Ohio 161909 GWh (EIA 2025 retail)
     confidence: medium
     asof: null
     low: null

@@ -88,6 +88,12 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * 7 MB of it its 75 per-document pages (`network/wapakoneta/doc/`), the rest its site, study and
  * timeline pages. That is a corpus, not chrome, so it is the cost the budget exists to surface.
  *
+ * **Raised 460 → 480 MB on 2026-12-20**, at 5,324 files / 463 MB, when Wilmington was promoted to
+ * `selectable` (#1277). The same build before the flip measured 5,202 files / 453 MB, so the
+ * promotion costs +122 files / +10 MB. Of that, 8.2 MB is `network/wilmington/` itself (2.6 MB of
+ * it the 30 per-document pages under `doc/`); the rest is the search shards and site-scoped
+ * indexes that gain a site. Again a corpus, not chrome.
+ *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
  *
@@ -98,7 +104,7 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
 const FILE_BUDGET = 6_000;
-const SIZE_BUDGET = 460 * 1024 * 1024;
+const SIZE_BUDGET = 480 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
 /** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */

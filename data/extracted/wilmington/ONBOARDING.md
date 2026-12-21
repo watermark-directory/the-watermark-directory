@@ -44,7 +44,9 @@ SCREENING bracket, not a permit) and `story` stays `absent`.
   three deeded to **Amazon Data Services, Inc.** (478.885 ac; the 471.609-ac campus tract at
   1488 S US 68 plus two ROW strips, one deed — instrument **2025-00005287**, 2025-12-10,
   **$86,436,000**) and the four rezoned by **O-26-04 – O-26-07** (544.879 ac, ownership
-  unchanged — **no Ardent/TAC entity holds land in Clinton County**). Their union is a **single**
+  unchanged — no Ardent/TAC entity holds any of the four, and no Clinton County parcel is held
+  under an ARDENT or TAC name; the developer's legal name is unknown, so wider holdings stay
+  `[open]`). Their union is a **single**
   polygon whose area equals the sum of the parts, so the register's "~1,000+ ac corridor" is now a
   measurement rather than a sum of press acreages.
 - **`data/extracted/wilmington/bosc-site-footprint.yaml`** — the parcel-grounded footprint record;
@@ -66,14 +68,57 @@ SCREENING bracket, not a permit) and `story` stays `absent`.
   Agent: **Bohler Engineering** / Zoning: Light Industrial*. Ingesting those two PDFs is left to
   **#1471** with the rest of the ordinance stack — corpus ingest is that issue's subject.
 
+## Reference-value review (2026-12-21, #1277)
+
+Method: `watermark --site wilmington onboard wilmington` re-run live into a clean checkout whose
+connector cache was empty, so every value was fetched from its source (USGS NWIS, NRCS Soil Data
+Access, NASA POWER, BLS QCEW, Census, EIA API + EIA-861, EPA RSEI), then `git diff` against the
+committed files. What the onboard run does not regenerate was checked by hand against the cited
+source.
+
+| value | source checked | result |
+|---|---|---|
+| `nasa-power-climatology.yaml` | NASA POWER climatology API | identical |
+| `atlas14-corridor-ddf.yaml` (20 depths) | NOAA HDSC PFDS point query, PDS depths | identical (the onboard step failed on a local TLS error; fetched directly) |
+| `low-flow-7q10.derived.yaml` | USGS NWIS daily values | identical |
+| `economics/wilmington/baseline.yaml` | BLS QCEW + Census ACS | identical |
+| `rsei/wilmington/inventory.yaml` | EPA RSEI v2.3.12 bulk tables | identical |
+| SSURGO dominant HSG | NRCS Soil Data Access | `C`, matches the profile |
+| `eia/wilmington/consumer-energy.yaml`, `grid-profile.yaml`, `demand-pressure.yaml` | EIA API v2 | **refreshed**: EIA revised its 2025 Ohio figures (residential 16.96 → 16.9 ¢/kWh; retail sales 161,934 → 161,909 GWh). The committed values were EIA's at pull time; the files now carry the current release |
+| demand-pressure arithmetic | `floor_area_screen(1_920_299)` | recomputes: 312.1 MW IT × PUE 1.29 = 402.6 MW; 3,174.1 GWh/yr; 1.96% of Ohio retail |
+| `routing.yaml` design flow | Ohio EPA fact sheet 1PD00013.fs p. 3–4 | 3.0 MGD avg / 6.25 peak; PTI #1543170 → 4.5 / 9.0 MGD — matches |
+| `lytle creek` 7Q10 | 03244000 LP3 7Q10 × drainage-area ratio | 0.1654 × 9.0/219 = 0.0068 cfs — matches |
+| `nwis_sites` + Todd Fork gages | USGS NWIS site service | all five IDs, names and drainage areas match |
+| `rsei_fips` / `econ_fips` 39027 | live BLS/Census pulls | resolve to Clinton County, Ohio |
+| `eia861_utility_number` 4922 | EIA-861 (live grid-profile pull) | Dayton Power & Light Co |
+| `parcel-assemblage.geojson` | Clinton County auditor CAMA layer, live | campus tract and the four rezoned tracts match on owner, acreage, land use and last sale. **The two ROW strips (`290-26-01-12`, `270-13-02-01`) no longer resolve**; see below |
+
+Findings, none of which changes a published value:
+
+- **The two right-of-way strips are gone from the live auditor layer.** An owner search returns only
+  the 471.609-ac tract under Amazon. Their legal descriptions read `RES TO BE … ROW 2026DUP`, which
+  fits a transfer to road right-of-way in the 2026 duplicate `[inference]`. The committed 478.885-ac
+  Amazon total is therefore true **as of the 2026-07-30 extract**, not today; the geometry is a
+  dated extract and is left as recorded.
+- **`demand-pressure.yaml` carries a wrong generic caveat.** It says the facility draw comes from an
+  "air-permit IT load"; Wilmington's comes from the floor-area screen, as the value's own citation
+  says. The sentence is written by shared code (`watermark.economics.energy`) into ten sites' files,
+  so the fix is a cross-site change, not part of this promotion.
+- **The profile's `design_lat/lon` is labelled "city centroid" but is a named point.** The Census
+  place centroid is 39.4362, −83.8140, about 1.5 km away; both lie inside the city. The NOAA and
+  NASA values match their sources at the committed point.
+
 ## Review gate (blocking)
 
-- [ ] Every written reference value is reviewed against a cited source (no fabricated values).
-- [ ] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation.
-- [ ] basin-screen coverage is sane for this site's receiving waters.
-- [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md).
-- [ ] Self-research first pass reviewed (run with --research; triage data/research/<slug>-<date>/).
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'wilmington' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
+Walked 2026-12-20 against `docs/onboarding.md` §4 (#1277). Promoted the same day.
+
+- [x] Every written reference value is reviewed against a cited source (no fabricated values). Reviewed 2026-12-21; see **Reference-value review** below. Every connector output was re-pulled live into a clean checkout (empty cache) and diffed against the committed file; the profile constants, parcel geometry and derived values were checked against their cited sources by hand.
+- [x] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. (`ssurgo-hsg ok — HSG C; matches profile`; `bosc-site-footprint.yaml` dominant_hsg C `[verified]`, #1470.)
+- [x] basin-screen coverage is sane for this site's receiving waters. The site's own plant is screened by `watermark --site wilmington hydro` (Lytle Creek 7Q10 0.0068 cfs vs 4.64 cfs → 0.0015:1 chronic, flagged by the screen), from the `lytle creek` entry in `low-flow-7q10.yaml` (03244000 LP3 7Q10 0.1654 cfs × 9.0/219 mi²) and `routing.yaml`. The basin-wide `basin-screen` does **not** reach it: it now runs over the 37-plant POTW inventory (2 screened), and ECHO records no receiving water for OH0028134. The earlier "7/129, 1 violation" was the pre-#2244 all-NPDES run. The Lytle Creek result is a finding, not a coverage defect.
+- [x] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md). (`CLINTON_PARCEL_SCHEMA` auditor CAMA + `WILMINGTON_ZONING_SCHEMA` + national NFHL, #1470.)
+- [~] The civic registry is enumerated (`data/reference/subdivisions/wilmington/subdivisions.yaml`). **Not done — waived for promotion** on 2026-12-20, on the precedent of Urbana, Troy-Piqua and Fort Wayne, promoted without one. Still owed.
+- [x] Self-research first pass reviewed (2026-06-22, below).
+- [x] PROMOTION DONE 2026-12-20: `status: live` + `selectable: true` in `data/sites.yaml`, then `watermark sites sync` (#1277). Readiness at promotion: tier `case`; facility `seeded` (no air permit on the record as of 2026-12-20 — see `../oepa/wilmington/1GC10581.cgp.epa.yaml`).
 
 ## Self-research (Phase 5; #247) — 2026-06-22
 
