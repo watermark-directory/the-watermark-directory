@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T22:42:35.325778+00:00'
+reconciled_at: '2026-12-21T22:57:48.234562+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4653,10 +4653,10 @@ entries:
     site_scope: site:piketon
   subdivisions-portsmouth:
     exists: true
-    sha256: 5ff0d580d0edb381a46fc5d4a0ab1adcc3bfa093fd28e4c302960f5018c43721
-    size_bytes: 1256
+    sha256: 23d3053ec326fdd43b7ac42efe25b8e82611d005f17b7e5546fc1e2b0cab2ae6
+    size_bytes: 900101
     lfs_materialized: true
-    file_count: 1
+    file_count: 5
     missing: []
     asof: null
     stale: false

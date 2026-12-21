@@ -1,0 +1,130 @@
+# Capture / alias manifest — Portsmouth (Scioto County, Ohio) reference rosters, issue #2256.
+#
+# The grounded sources for the Portsmouth site's political-subdivision meeting-records registry
+# (data/reference/subdivisions/portsmouth/subdivisions.yaml) — onboarding checklist item 5.
+#
+# ⚠️ THERE IS NO SCIOTO COUNTY "DIRECTORY OF OFFICIALS" ON A PAGE OF ITS OWN. As at Sidney,
+# Wilmington, Sandusky and Springfield, the registry is grounded on a SET of committed captures,
+# each cited only for what it prints:
+#
+#   · the Scioto County Board of Elections elected-officials roster: the one county-published
+#     list that enumerates EVERY local government (the City of Portsmouth's ward council, four
+#     villages, sixteen townships, the school districts and ESCs), by office and seat count. It
+#     prints an office contact block for the county offices only, and NO meeting cadence for any
+#     body.
+#   · the Scioto County website (sciotocountyoh.com), which is a client-rendered single-page app:
+#     its HTML is an empty shell (`<div id="root">`) and every word a reader sees is in the
+#     JavaScript bundle the shell loads. So both are captured, and the BUNDLE is the grounding
+#     source. It carries a five-row meeting table (body, schedule, location) and the
+#     commissioners' office contact.
+#
+# The pages are captured as served, so they are git-tracked evidence like
+# springfield/reference/, not vaulted bytes (none of .html / .js is in VAULTED_SUFFIXES). Raw
+# bytes are never edited.
+#
+# ⚠️ The Board of Elections roster is the response to a FORM POST, not a GET. Its URL serves a
+# ~19 KB selector; the roster is what the ASP.NET page returns after selecting district type
+# "ALL OFFICIALS - EXCLUDING CENTRAL COMMITTEE MEMBERS" (option value X3) with output
+# "Screen Display" and pressing "Display Officials" (the page's __VIEWSTATE / __EVENTVALIDATION
+# hidden fields posted back as served, with its session cookie). The form state is in `request`.
+#
+# ⚠️ The roster prints officeholders' own names and home addresses for every local office (it
+# has no office contact block for them). That is public record and stays in the capture as
+# served; the registry transcribes BODIES, never a person's address.
+#
+# ⚠️ The bundle's filename carries a content hash (`index-Ty40othL.js`). The county's next site
+# deploy will serve a different file, so `source_url` names the bundle as the shell referenced
+# it on 2026-12-21; the shell capture proves the reference.
+#
+# NOT CAPTURED, and why (2026-12-21):
+#   · www.sciotocountyohio.com, the address the roster prints for the County Auditor: it now
+#     serves a domain-parking redirect (`window.location.href="/lander"`), not the county.
+#   · Green Township (Scioto County) has no website that a search found; its trustees' row
+#     rests on the roster alone.
+#
+# `content_verified` is read from each capture's OWN text. Only the BOE roster prints a date of
+# its own ("last updated: 12/19/26 02:45:05 AM"); the county site prints none and is recorded
+# as captured, dated by its fetch.
+#
+# evidence: html_capture = as-served response bytes of a web page
+#           js_capture   = as-served response bytes of the script a client-rendered official
+#                          page loads, which holds the page's text
+meta:
+  subject: >-
+    Scioto County, Ohio — the official roster and county-site text that ground the Portsmouth
+    civic registry (onboarding item 5, issue #2256)
+  collection: portsmouth/reference/
+  captured_by: 'issue #2256 (Portsmouth onboarding checklist item 5 — the civic registry)'
+  generated_at: '2026-12-21'
+  policy: non-destructive — as-served bytes, descriptive filenames (source_url is the route).
+
+documents:
+  # ── County-wide enumeration ─────────────────────────────────────────────────
+  - filename: scioto-county-elected-officials.boe-ohio-gov.html
+    id: scioto-boe-elected-officials-2026-12
+    title: Scioto County Board of Elections — Elected Officials (all officials, excluding central committee)
+    issuer: Scioto County Board of Elections (via the Ohio SOS-hosted lookup.boe.ohio.gov)
+    source_url: https://lookup.boe.ohio.gov/vtrapp/scioto/cnm.aspx
+    request:
+      method: POST
+      cmbDistrictCat: X3            # "ALL OFFICIALS - EXCLUDING CENTRAL COMMITTEE MEMBERS"
+      output: rdo_screen            # "Screen Display"
+      btnsubmit: Display Officials
+    sha256: cd57194ee2e6b8b5e789b1610d5d019a638ba89c5dc88fb3b7f7738675c742bc
+    bytes: 542230
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T22:53:48Z'
+    content_verified: '2026-12-19'
+    content_verified_note: >-
+      The page prints "The Elected Official Information was last updated: 12/19/26 02:45:05 AM".
+    evidence: html_capture
+    grounds: >-
+      Names and types of every local government whose voters vote in Scioto County: the County
+      Commissioners (three seats, "COMMISSIONER JAN 1/2/3", office 602 7TH ST, Portsmouth); the
+      City of Portsmouth (Auditor, Solicitor, and six ward council seats, "1ST WARD COUNCIL
+      MEMBER" … "6TH WARD COUNCIL MEMBER"); four villages (New Boston, Otway, Rarden, South
+      Webster; mayor and 6 council seats each, and a village fiscal officer at Otway); sixteen
+      townships (Bloom, Brush Creek, Clay, Green, Harrison, Jefferson, Madison, Morgan, Nile,
+      Porter, Rarden, Rush, Union, Valley, Vernon, Washington; 3 trustee seats and a fiscal
+      officer each); twelve school-district boards (Bloom, Clay, Eastern, Green, Minford, New
+      Boston, Northwest, Portsmouth City, Scioto Valley, Valley, Washington-Nile, Wheelersburg)
+      and two ESC governing boards (Ross-Pike County, listed under two spellings; South Central
+      Ohio). An office contact
+      block for the county offices only. NO meeting cadence for any body.
+
+  # ── County site ─────────────────────────────────────────────────────────────
+  - filename: scioto-county-home.sciotocountyoh-com.html
+    id: scioto-county-site-shell-2026-12
+    title: Scioto County, Ohio — official website (HTML shell)
+    issuer: Scioto County Board of Commissioners
+    source_url: https://sciotocountyoh.com/
+    sha256: b2abc69ea1add4b9503e9595a6a8b73106b2a2aa958c06bc711f289976058170
+    bytes: 706
+    content_type: text/html
+    fetched_at: '2026-12-21T22:54:21Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      Nothing by itself: an empty `<div id="root">` and the script reference
+      `/assets/index-Ty40othL.js`. Captured so the bundle below is shown to be the script the
+      county's own site loads.
+
+  - filename: scioto-county-site-bundle-index-Ty40othL.sciotocountyoh-com.js
+    id: scioto-county-site-2026-12
+    title: Scioto County, Ohio — official website, rendered text (the JavaScript bundle)
+    issuer: Scioto County Board of Commissioners
+    source_url: https://sciotocountyoh.com/assets/index-Ty40othL.js
+    sha256: 6647f8fd870c26cf5627d81ae6120036d0efbd59e30accb3cf21f75959be136e
+    bytes: 322351
+    content_type: application/javascript
+    fetched_at: '2026-12-21T22:54:29Z'
+    content_verified: null
+    evidence: js_capture
+    grounds: >-
+      A meeting table of five rows, each {name, schedule, location}: "County Commissioners" /
+      "Thursdays @ 9:30" / "Courthouse, Room 310"; "Land Bank" / "3rd Thursday @ 10:30" /
+      "Courthouse, Room 404"; "Scioto County Health Department" / "2nd Friday @ 12:00" /
+      "Courthouse, Room 107"; "Planning Commission" / "3rd Tuesday @ 11:00" / "Courthouse, Room
+      404"; "Southern Ohio Port Authority" / "2nd Wednesday (bi-monthly) @ 5:00" / "602 Court
+      Street". The commissioners' mailing address ("602 7th Street, Room 310, Portsmouth, Ohio
+      45662") in its FAQ. A list of commissioners' meeting videos (2024 titles).

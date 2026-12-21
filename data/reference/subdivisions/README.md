@@ -154,13 +154,17 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard piketon` (
 | --- | --- | --- |
 | `reference/subdivisions/piketon/subdivisions.yaml` | application/x-yaml | no |
 
-### `subdivisions-portsmouth` — Scioto County Political-Subdivision Meeting-Records Registry (Portsmouth)
+### `subdivisions-portsmouth` — Scioto County OH political subdivisions — meeting-records registry (Portsmouth)
 
-Source: Hand-curated registry, scaffolded empty by `watermark onboard portsmouth` (2026-12-17). No Scioto County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:portsmouth · Refresh: on-demand
+Source: Three as-served captures committed under data/documents/portsmouth/reference/: the Scioto County Board of Elections elected-officials roster, and the Scioto County website's HTML shell with the JavaScript bundle that holds its text (the site renders client-side); one publishing block from a read-only discovery pass (`watermark --site portsmouth subdivisions discover`, 2026-12-21) folded in by hand · License: public record / public domain · Access: public · Site scope: site:portsmouth · Refresh: on-demand, last 2026-12-21
 
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/subdivisions/portsmouth/subdivisions.yaml` | application/x-yaml | no |
+| `documents/portsmouth/reference/filename-map.yaml` | application/x-yaml | no |
+| `documents/portsmouth/reference/scioto-county-elected-officials.boe-ohio-gov.html` | text/html | no |
+| `documents/portsmouth/reference/scioto-county-home.sciotocountyoh-com.html` | text/html | no |
+| `documents/portsmouth/reference/scioto-county-site-bundle-index-Ty40othL.sciotocountyoh-com.js` | application/javascript | no |
 
 ### `subdivisions-sandusky` — Erie County OH political subdivisions — meeting-records registry (Sandusky)
 
