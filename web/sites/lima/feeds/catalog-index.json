@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "1952664f0a569e8301efd5f4411d5d4250a20d7727077cfbb9942bf86039af6c",
+  "catalog_version": "fbf7686fcbef25e04d0ea3451a28361ac55855739bb3cc161247c5e056c095d3",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -2281,6 +2281,14 @@
       "site": "lima",
       "local_id": "plans",
       "title": "Engineering-Plan Extractions (Project BOSC / LMA1A)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:portsmouth-tilted-gate-air",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "portsmouth-tilted-gate-air",
+      "title": "Portsmouth — Tilted Gate LLC (Project Dazzler) emergency generators and cooling towers, Ohio EPA air PTI P0140356 (Extraction)",
       "feed": "catalog"
     },
     {

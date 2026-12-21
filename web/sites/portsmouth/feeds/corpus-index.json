@@ -105,7 +105,7 @@
     "label": "Portsmouth · Green Twp",
     "scope": "site",
     "links_out": 3,
-    "links_in": 27,
+    "links_in": 28,
     "lines": 14,
     "updated": null
   },
@@ -117,8 +117,8 @@
     "scope": "site",
     "links_out": 1,
     "links_in": 5,
-    "lines": 22,
-    "updated": "2026-07-14"
+    "lines": 23,
+    "updated": "2026-12-21"
   },
   {
     "id": "artifact/timothy-chadwick",
@@ -1012,6 +1012,17 @@
     "updated": "2026-08-26"
   },
   {
+    "id": "record/oepa-portsmouth-p0140356-pti",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Reviewed transcription of the FINAL Ohio EPA air Permit-to-Install for the Tilted Gate LLC data",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": "2026-12-21"
+  },
+  {
     "id": "record/permits-dazzler-permits-4071697-epa",
     "node_class": "record",
     "kind": "record",
@@ -1130,7 +1141,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-12-18"
+    "updated": "2026-12-21"
   },
   {
     "id": "relation/city-of-portsmouth-operates-npdes-0pd00013",

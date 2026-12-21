@@ -56,16 +56,18 @@
     ],
     "signals": [],
     "roles": {
-      "epa_applicant": 10
+      "epa_applicant": 11
     },
     "parcels": [],
     "addresses": [
       "2801 Centerville Rd., 1st FL. (PMP 160), Wilmington, DE 19808",
       "2801 Centerville Rd., 1st Floor (PMB160), Wilmington, DE 19808",
       "2801 Centerville Road, 1st Floor (PMB 160), Wilmington, Delaware 19808",
-      "2801 Centerville Road, Wilmington, DE 19808"
+      "2801 Centerville Road, Wilmington, DE 19808",
+      "Gallia Pike, Franklin Furnace, OH 45629 (authorization, p. 15)"
     ],
     "sources": [
+      "oepa/portsmouth/P0140356.pti.yaml",
       "permits/dazzler-permits/4071697.epa.yaml",
       "permits/dazzler-permits/4071709.epa.yaml",
       "permits/dazzler-permits/4071710.epa.yaml",

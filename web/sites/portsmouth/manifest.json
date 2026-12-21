@@ -2,20 +2,26 @@
   "site": "portsmouth",
   "bundle_version": "1.0.0",
   "contract_version": "2.13.0",
-  "generated_at": "2026-12-21T14:47:17+00:00",
-  "feed_count": 29,
-  "row_total": 579,
+  "generated_at": "2026-12-21T17:23:07+00:00",
+  "feed_count": 31,
+  "row_total": 605,
   "readiness": {
     "tier": "case",
     "domains": {
       "backdrop": "live",
-      "facility": "absent",
+      "facility": "live",
       "places": "absent",
       "record": "live",
-      "inquiry": "seeded"
+      "inquiry": "live"
     }
   },
-  "facility": null,
+  "facility": {
+    "status": "construction",
+    "count": 1,
+    "primary_name": "Tilted Gate LLC / Project Dazzler (Green Township)",
+    "primary_operator": "Tilted Gate LLC",
+    "primary_end_use": null
+  },
   "feeds": [
     {
       "name": "records",
@@ -23,7 +29,7 @@
       "media_type": "application/json",
       "schema": "schemas/records.schema.json",
       "kind": "collection",
-      "count": 11
+      "count": 12
     },
     {
       "name": "timeline",
@@ -31,7 +37,7 @@
       "media_type": "application/json",
       "schema": "schemas/timeline.schema.json",
       "kind": "collection",
-      "count": 9
+      "count": 10
     },
     {
       "name": "entities",
@@ -138,11 +144,27 @@
       "count": 1
     },
     {
+      "name": "economics-demand-pressure",
+      "path": "feeds/economics-demand-pressure.json",
+      "media_type": "application/json",
+      "schema": "schemas/economics-demand-pressure.schema.json",
+      "kind": "object",
+      "count": 1
+    },
+    {
       "name": "energy-burden",
       "path": "feeds/energy-burden.json",
       "media_type": "application/json",
       "schema": "schemas/energy-burden.schema.json",
       "kind": "object",
+      "count": 1
+    },
+    {
+      "name": "facility",
+      "path": "feeds/facility.json",
+      "media_type": "application/json",
+      "schema": "schemas/facility.schema.json",
+      "kind": "collection",
       "count": 1
     },
     {
@@ -199,7 +221,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 65
+      "count": 66
     },
     {
       "name": "facts",
@@ -207,7 +229,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 133
+      "count": 152
     },
     {
       "name": "impact-study",
@@ -231,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 115
+      "count": 116
     },
     {
       "name": "corpus-nodes",
@@ -239,7 +261,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 115
+      "count": 116
     },
     {
       "name": "ask-embeddings",
