@@ -115,8 +115,46 @@ leads:
   detail: >
     The corpus carries the Google Distributed Cloud / GDIT / Rapid Sustainment Office thread as
     published record, explicitly not tied to a sited facility. No deed, permit or interconnection
-    request for a sited data center in the Dayton/WPAFB corridor has been found. Close with a
+    request ties any DoD-cloud capacity to a site (Union's Project Flyer names no tenant; see
+    WPAFB-UNION-FLYER). Close with a
     primary instrument (an OEPA air PTI, an AES Ohio large-load request, a rezoning) or a dated
     negative from the next sweep.
   source: 'data/extracted/wpafb/data-centers.md §1–§2'
   issue: 467
+- id: WPAFB-UNION-FLYER
+  kind: signal
+  status: unanswered
+  tag: open
+  title: 'Project Flyer: a ~300 MW Panattoni campus proposed in Union, northern Montgomery County. Who is the tenant, and what did Union decide on 12-17?'
+  detail: >
+    Presented to Union council 2026-11-23 on ~201 acres zoned L-1, a permitted use by the city
+    manager's account, under an NDA he signed at the prospective client's request [verified]. The
+    300 MW and the 2028 start are the developer's figures. On 2026-12-17 a special meeting listed a
+    180-day moratorium (Ord. 1813) and a charter ban for the ballot (Ord. 1814); outcomes [open].
+    The tenant, the county the parcels lie in, annexation, and any Ohio EPA air PTI are [open].
+    Corridor record only: not bridged into WPAFB's facility. Close with the 12-17 minutes and an
+    Ohio EPA eDocument search on the site.
+  source: 'data/extracted/wpafb/data-centers.md §3.5'
+  issue: 1400
+- id: WPAFB-AES-DCT
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'PUCO adopted the AES Ohio rate-plan stipulation on 2026-12-16. What are the data-center tariff''s terms?'
+  detail: >
+    The Opinion & Order (39 pp.) adopting the stipulation is docketed [verified], but it, the Staff
+    Report and the Stipulation sit behind a reCAPTCHA on DIS and were not captured. Thresholds,
+    minimum-demand and contract-term provisions are [open]. Close with a hand download of the
+    Order (CMID A1001001A26L16B45804H00666) and the tariff sheets filed 2026-09-03.
+  source: 'data/extracted/wpafb/data-centers.md §3.4'
+  issue: 1400
+- id: WPAFB-DAYTON-ORD-EFFECTIVE
+  kind: question
+  status: low
+  tag: open
+  title: 'Dayton''s data-center prohibition (Ord. 32194-26) passed 2026-06-24. When did it take effect, and what does the signed text say?'
+  detail: >
+    The captured ordinance is the packet copy stamped DRAFT, and it has no effective-date section.
+    Close with the signed ordinance or the codified §150.417 from the Clerk of Commission.
+  source: 'data/extracted/wpafb/data-centers.md §3.1'
+  issue: 1400

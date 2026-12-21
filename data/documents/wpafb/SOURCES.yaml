@@ -210,3 +210,119 @@ watch_sources:
     sha256: 9eebda235db5105a789c48f39c66b32d5fbbff1033d95dca6a0645b0b5a30462
     title: "Miami Conservancy District release (dated Dec 5, 2024; posted Dec 18, 2024): $200k MCD/OWDA BVA vulnerability study"
     extraction: data/extracted/wpafb/regulatory-watch.md
+
+# Facility-posture pass (#1400), captured 2026-12-21. Local descriptive filenames; bytes as served;
+# the served URL is the record. Scanned PDFs (Dayton, Fairborn minutes, Union) have no text layer and were
+# read by OCR, which is a reading aid only. Not captured: the PUCO Opinion & Order, Staff Report and
+# Stipulation PDFs (DIS serves a reCAPTCHA interstitial, not bypassed), and Washington Township's
+# HR2026-002 (not posted; its Laserfiche minutes sit behind a Cloudflare challenge). Register:
+# data/extracted/wpafb/data-centers.md §3.
+posture_sources:
+  - file: posture/dayton/commission-agenda-packet_2026-04-22.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Agenda/_04222026-1611'
+    fetched_utc: '2026-12-21T20:46:42Z'
+    sha256: 15e6a2b8958dbbdbfda9b99fdbef80ed293bcdf8e8ef3819f6e267a8e7e42141
+    title: "application/pdf|Dayton City Commission 2026-04-22 agenda packet (scanned); Res. 6927-26 draft text at PDF pp.111-112, PND memo p.113"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/dayton/commission-minutes_2026-04-22.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Minutes/_04222026-1611'
+    fetched_utc: '2026-12-21T20:46:45Z'
+    sha256: 6015210e055ffa312ee83b5f2dc4e5bce6607e11dbfdc515086a17d16cfc751f
+    title: "application/pdf|Dayton City Commission minutes 2026-04-22 (scanned); Res. 6927-26 adopted 5-0 as emergency"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/dayton/commission-minutes_2026-06-17.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Minutes/_06172026-1635'
+    fetched_utc: '2026-12-21T20:46:47Z'
+    sha256: 2f880b94825835cfafefaaca43f523c89f0616a4683dc232770f9737894cd632
+    title: "application/pdf|Dayton City Commission minutes 2026-06-17 (scanned); public hearing PLN2026-00037; Ord. 32194-26 first reading"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/dayton/commission-agenda-packet_2026-06-24.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Agenda/_06242026-1637'
+    fetched_utc: '2026-12-21T20:46:49Z'
+    sha256: 94ecff28321a53edf2c5315e662443552a7157b388533c3508e0323048ad32f3
+    title: "application/pdf|Dayton City Commission 2026-06-24 agenda packet (scanned); Ord. 32194-26 text PDF pp.282-286, Exh. A p.300ff, Exh. B p.304ff; Plan Board transmittal/minutes/staff report pp.287-299"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/dayton/commission-minutes_2026-06-24.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Minutes/_06242026-1637'
+    fetched_utc: '2026-12-21T20:46:53Z'
+    sha256: eaad80ebf009e9dbd638c15e11d8dc8a74944e43c79d6508d4e644ae77abbb5a
+    title: "application/pdf|Dayton City Commission minutes 2026-06-24 (scanned); Ord. 32194-26 second reading, passed 4-0 (Mayor absent, excused)"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/dayton/planboard-minutes_2026-04-14.pdf
+    url: 'https://www.daytonohio.gov/AgendaCenter/ViewFile/Minutes/_04142026-1604'
+    fetched_utc: '2026-12-21T20:46:55Z'
+    sha256: 5995749bf0267a5edc6c46a04bd5dfb3b8aa797d94da02d45a39ac0eeac9d37c
+    title: "application/pdf|Dayton City Plan Board minutes 2026-04-14 (text layer); PLN2026-00037 recommended approval 7-0"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/fairborn/res38-26_packet_council-2026-08-17.pdf
+    url: 'https://fairborn.granicus.com/MetaViewer.php?view_id=2&event_id=955&meta_id=51400'
+    fetched_utc: '2026-12-21T20:55:46Z'
+    sha256: 1a5d4e805f00b1caf8e476f7ebbf34304f86392e7c4d474d3747372376947d95
+    title: "application/pdf|Fairborn City Council 2026-08-17 agenda attachment: CM memo (Riggs, 2026-08-13) + draft Resolution 38-26 (12-month moratorium: data centers, self-storage, gas stations/c-stores/car washes; 6-mo extension; scanned, 8pp)"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/fairborn/council-minutes_2026-08-17.pdf
+    url: 'https://fairbornoh.new.swagit.com/videos/396262/minutes'
+    fetched_utc: '2026-12-21T20:55:47Z'
+    sha256: 55b5cc1de55e1c1ce9d81fddfa7a851125793aa6ac41259b78fb79d055c22571
+    title: "application/pdf|Fairborn City Council minutes 2026-08-17 (scanned, 8pp): Res. 38-26 first reading by title then adopted 6-0, pp.1-3"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/fairborn/council-agenda_2026-08-17.html
+    url: 'https://fairbornoh.new.swagit.com/videos/396262/agenda'
+    fetched_utc: '2026-12-21T20:55:48Z'
+    sha256: 2aa5648915d55201794bd7300e4be259579f1f3ccbd7bc4987ac0f472dda04a2
+    title: "text/html; charset=utf-8|Fairborn City Council agenda 2026-08-17 (HTML) listing Res. 38-26"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/puco/CaseRecord_25-0958-EL-AIR.html
+    url: 'https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=25-0958-EL-AIR'
+    fetched_utc: '2026-12-21T20:57:29Z'
+    sha256: 00fee7f5813f684dbfef0272da122bab89e009ff43d8431afb2388ae8b72a7e2
+    title: "text/html; charset=utf-8|PUCO DIS case record page 25-0958-EL-AIR (HTML; lists 15 most recent filings incl. 12/16/2026 Opinion & Order adopting stipulation)"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/puco/CaseRecord_25-0960-EL-ATA.html
+    url: 'https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=25-0960-EL-ATA'
+    fetched_utc: '2026-12-21T20:57:30Z'
+    sha256: 8e09275aa337313e196e7fb2d99368fba7c8fca640bfe48c3b8bc720f8e9fadb
+    title: "text/html; charset=utf-8|PUCO DIS case record page 25-0960-EL-ATA (HTML; lists 15 most recent filings incl. 12/16/2026 Opinion & Order adopting stipulation)"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/puco/DocumentRecord_OpinionOrder_2026-12-16.html
+    url: 'https://dis.puc.state.oh.us/DocumentRecord.aspx?DocID=b8c37855-0016-4a05-a37c-054acec532d9'
+    fetched_utc: '2026-12-21T20:57:31Z'
+    sha256: fa7fe90a8401b45187c27c29dc8b0a9bf495a3727d21d65717e4358b8ffac197
+    title: "text/html; charset=utf-8|PUCO DIS document record for 12/16/2026 Opinion & Order (consolidated 25-0958/0959/0960/0961; CMID A1001001A26L16B45804H00666). PDF itself NOT captured: ViewImage.aspx gated by reCAPTCHA"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/project-flyer_page.html
+    url: 'https://www.unionoh.org/1320/Project-Flyer'
+    fetched_utc: '2026-12-21T21:01:12Z'
+    sha256: 84d81c87472c3bd010159f0c601eeb1d405f40e63cf63563110ffd4ae0b52624
+    title: "text/html; charset=utf-8|City of Union OH web page 'Panattoni Data Center Project' (Project Flyer): existing L1 zoning, $180M/15yr incentives, $11.8M reclaimed-water force main"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/city-manager-presentation_2026-11-23.pdf
+    url: 'https://www.unionoh.org/DocumentCenter/View/817/City-Managers-Presentation-from-11-23-2026-Meeting'
+    fetched_utc: '2026-12-21T21:01:13Z'
+    sha256: bc297f2edca7d641344500039ac9649c65d68d30a8b6d09b67cced74e1f53b5b
+    title: "application/pdf|City of Union City Manager's Report 2026-11-23: Panattoni data center, $12M/yr incentive, $28.3M infrastructure"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/panattoni-project-flyer-presentation_2026-11-23.pdf
+    url: 'https://www.unionoh.org/DocumentCenter/View/818/Panattoni-Development-Project-Flyer-Presentation'
+    fetched_utc: '2026-12-21T21:01:14Z'
+    sha256: f7939d8840a619c702b8cf1be7a69e39d442e0e3fd2867fbcee88fbbf989bb08
+    title: "application/pdf|Panattoni 'Project Flyer' presentation to Union council 2026-11-23 (posted by city): 200+ ac, 3x320k + 1x288k SF, ~300 MW, L1 zoning, no rezoning"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/council-minutes_2026-11-23.pdf
+    url: 'https://www.unionoh.org/AgendaCenter/ViewFile/Minutes/_11232026-42'
+    fetched_utc: '2026-12-21T21:01:14Z'
+    sha256: 33e0caf93f514efc017838de93edf1850f77bcd5655fd4d7192f3b98adcd12a1
+    title: "application/pdf|Union City Council minutes 2026-11-23 (scanned): data center presentation; 327-signature charter-amendment petition; CM: data center a permitted use; height variance to BZA expected"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/council-agenda_2026-11-23.pdf
+    url: 'https://www.unionoh.org/AgendaCenter/ViewFile/Agenda/_11232026-42'
+    fetched_utc: '2026-12-21T21:01:15Z'
+    sha256: 0f8d65fd3905b5fecab2ae31f935b01765292e7a9454ef2bc2dd007ae6a9c5b1
+    title: "application/pdf|Union City Council agenda 2026-11-23 (scanned)"
+    extraction: data/extracted/wpafb/data-centers.md
+  - file: posture/union/special-council-agenda_2026-12-17.pdf
+    url: 'https://www.unionoh.org/AgendaCenter/ViewFile/Agenda/_12172026-46'
+    fetched_utc: '2026-12-21T21:01:15Z'
+    sha256: f5880c438468c1877006379995a58facd82709e6e7f9e559d578e6c2ee2d641e
+    title: "application/pdf|Union special council agenda 2026-12-17 (scanned): Ord. 1813 180-day data-center moratorium (emergency); Ord. 1814 submitting citizen-initiated charter amendment Sec. 9.05 'Prohibition of Construction of a Data Center'"
+    extraction: data/extracted/wpafb/data-centers.md

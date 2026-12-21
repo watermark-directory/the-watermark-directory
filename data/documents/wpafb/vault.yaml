@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-21T20:59:40+00:00'
+  generated_at: '2026-12-21T21:04:31+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 12
-    bytes: 11876462
-    distinct_addresses: 12
+    artifacts: 25
+    bytes: 118964082
+    distinct_addresses: 25
 artifacts:
 - rel: documents/wpafb/ccr/2025-Water-Quality-Report.pdf
   sha256: 3d82a6b53b03d422b74a308c07c0f095c0ce63c78683eb53a0bea63f987c0ffd
@@ -20,6 +20,71 @@ artifacts:
 - rel: documents/wpafb/cercla/wright-pattersonafb.pdf
   sha256: 67899e9e1f782e55f547207c1fccc292070b127ca2fbfb6158f6aef0cd37162a
   bytes: 2385648
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/dayton/commission-agenda-packet_2026-04-22.pdf
+  sha256: 15e6a2b8958dbbdbfda9b99fdbef80ed293bcdf8e8ef3819f6e267a8e7e42141
+  bytes: 18984379
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/dayton/commission-agenda-packet_2026-06-24.pdf
+  sha256: 94ecff28321a53edf2c5315e662443552a7157b388533c3508e0323048ad32f3
+  bytes: 51447065
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/dayton/commission-minutes_2026-04-22.pdf
+  sha256: 6015210e055ffa312ee83b5f2dc4e5bce6607e11dbfdc515086a17d16cfc751f
+  bytes: 13336753
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/dayton/commission-minutes_2026-06-17.pdf
+  sha256: 2f880b94825835cfafefaaca43f523c89f0616a4683dc232770f9737894cd632
+  bytes: 10348474
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/dayton/commission-minutes_2026-06-24.pdf
+  sha256: eaad80ebf009e9dbd638c15e11d8dc8a74944e43c79d6508d4e644ae77abbb5a
+  bytes: 6317419
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/dayton/planboard-minutes_2026-04-14.pdf
+  sha256: 5995749bf0267a5edc6c46a04bd5dfb3b8aa797d94da02d45a39ac0eeac9d37c
+  bytes: 261275
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/fairborn/council-minutes_2026-08-17.pdf
+  sha256: 55b5cc1de55e1c1ce9d81fddfa7a851125793aa6ac41259b78fb79d055c22571
+  bytes: 501866
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/fairborn/res38-26_packet_council-2026-08-17.pdf
+  sha256: 1a5d4e805f00b1caf8e476f7ebbf34304f86392e7c4d474d3747372376947d95
+  bytes: 419679
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/union/city-manager-presentation_2026-11-23.pdf
+  sha256: bc297f2edca7d641344500039ac9649c65d68d30a8b6d09b67cced74e1f53b5b
+  bytes: 792562
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/union/council-agenda_2026-11-23.pdf
+  sha256: 0f8d65fd3905b5fecab2ae31f935b01765292e7a9454ef2bc2dd007ae6a9c5b1
+  bytes: 202229
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/union/council-minutes_2026-11-23.pdf
+  sha256: 33e0caf93f514efc017838de93edf1850f77bcd5655fd4d7192f3b98adcd12a1
+  bytes: 546088
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/union/panattoni-project-flyer-presentation_2026-11-23.pdf
+  sha256: f7939d8840a619c702b8cf1be7a69e39d442e0e3fd2867fbcee88fbbf989bb08
+  bytes: 3521759
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wpafb/posture/union/special-council-agenda_2026-12-17.pdf
+  sha256: f5880c438468c1877006379995a58facd82709e6e7f9e559d578e6c2ee2d641e
+  bytes: 408072
   media_type: application/pdf
   redistributable: true
 - rel: documents/wpafb/reference/greene-county-elected-officials.boe-ohio-gov.pdf
