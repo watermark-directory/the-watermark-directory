@@ -74,7 +74,7 @@ Per-site onboarding tree for the Portsmouth · Green Twp watershed point (basin:
     which is `[open]`.
   - **The boundary is the recorded ownership holding**, not a surveyed disturbance footprint or a
     site plan.
-  - **Eleven small lots read 0 acres on the roll.** On those features `acres` is null and
+  - **Ten small lots read 0 acres on the roll.** On those features `acres` is null and
     `cama_acres_reported` keeps the 0; their size is the planar figure only.
   - **Class codes are verbatim.** No land-use reading of them is asserted.
 

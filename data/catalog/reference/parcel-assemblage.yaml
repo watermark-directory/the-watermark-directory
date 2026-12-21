@@ -19,7 +19,7 @@ storage:
   lfs: false
 refresh:
   cadence: on-demand
-  last_refreshed: '2026-07-13'
+  last_refreshed: '2026-12-21'
 provenance: connector
 tags:
 - parcels
@@ -28,7 +28,7 @@ tags:
 - footprint
 notes: >-
   The per-site data-center parcel assemblage geometry (WGS84 GeoJSON, friendly schema-decoded
-  properties + a bosc-provenance foreign member). Instantiated for three sites so far. Fort Wayne: the
+  properties + a bosc-provenance foreign member). Instantiated per site below. Fort Wayne: the
   11 parcels owned by Hatchworks LLC (the Google land-assembly shell behind Project Zodiac; mailing
   Mountain View CA / Wilmington DE) — anchor 6015 Adams Center Rd (transferred 2024-01-10) plus the
   Tillman Rd cluster (Jan-2024 + a second wave 2025-10-31), ~856 ac planar (UTM 16N). Urbana (#1326):
@@ -58,6 +58,15 @@ notes: >-
   is retired, not wrong, and the reconciliation is a geometric containment test against the 2023
   OGRIP layer. The same-day DP&L conveyance next door (26-03-429-009) is an [inference] lead,
   excluded.
+  Portsmouth (#2256): the 26 parcels the Scioto County auditor roll carries in the name of
+  TILTED GATE LLC, the applicant on the Project Dazzler air permit (P0140356). 712.944 ac planar
+  (UTM 17N) against 703.617 ac on the roll, from the county's own OneView ParcelDocuments layer
+  via the scioto_gis field-map. That server is ArcGIS with no f=geojson and no paging, so the
+  connector now reads Esri JSON natively (geometry_format: esri_json — rings rewound to RFC 7946,
+  each hole attached to the smallest exterior that contains it) and refuses a result it cannot
+  page rather than truncating it. The roll lags the recorder: seven parcel IDs the recorder index
+  shows conveyed to Tilted Gate are not yet in its name, so this file is a floor, not the whole
+  holding. The recorded OWNERSHIP assemblage, not a surveyed developed footprint.
   Van Wert (#1403): the FIVE parcels deeded to QTS VAN WERT LLC — the "Van Wert Mega Site"
   campus north of U.S. Route 30 between Stripe and Mendon Roads, 900.59 ac deeded / 901.502 ac
   planar and CONTIGUOUS (their union is one polygon), from the Van Wert County auditor CAMA via

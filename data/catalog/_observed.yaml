@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T19:18:38.375944+00:00'
+reconciled_at: '2026-12-21T19:33:24.981523+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -3924,8 +3924,8 @@ entries:
     site_scope: site:ottawa
   parcel-assemblage:
     exists: true
-    sha256: 97b19eddd0ec12bc102409c5338d4a483931620b29cd98c0c0782792ee6b4698
-    size_bytes: 674879
+    sha256: f4ecd3f9ed359473300023d648beb6a7142fc02608003dbde3db8ea475dcf078
+    size_bytes: 674876
     lfs_materialized: true
     file_count: 14
     missing: []
@@ -3975,8 +3975,8 @@ entries:
         stale: false
       portsmouth:
         exists: true
-        sha256: d831979780c02405ed92bb58456832d35bd6376cff46ca4ffbbe29412bd74c28
-        size_bytes: 81882
+        sha256: b9e4f54d0d39d1e227cde37fd22d311903e9cb1a7321932c460a4db0adae7950
+        size_bytes: 81879
         lfs_materialized: true
         file_count: 1
         asof: null

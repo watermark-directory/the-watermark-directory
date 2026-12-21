@@ -415,8 +415,8 @@ def esri_polygon_to_geojson(geometry: dict[str, Any] | None) -> dict[str, Any] |
     """Convert an Esri-JSON polygon (``{"rings": [...]}``) to an RFC-7946 Polygon/MultiPolygon.
 
     Esri orders an exterior ring clockwise and a hole counter-clockwise; RFC 7946 wants the
-    opposite. Each ring is classified by its signed area, every hole is assigned to the exterior
-    that contains its first vertex, and every ring is reversed into RFC-7946 winding. A hole no
+    opposite. Each ring is classified by its signed area, every hole is assigned to the smallest
+    exterior that contains its first vertex (an island may sit inside a hole), and every ring is reversed into RFC-7946 winding. A hole no
     exterior contains is kept as its own (reversed) exterior rather than dropped, so no surveyed
     area silently disappears. ``None`` / an empty geometry stays ``None`` — never a fabricated shape.
     """
@@ -430,8 +430,12 @@ def esri_polygon_to_geojson(geometry: dict[str, Any] | None) -> dict[str, Any] |
             outers.append([ring])
         else:
             holes.append(ring)
+    exteriors = list(outers)  # the classified exteriors only; an orphan never hosts a hole
     for hole in holes:
-        host = next((poly for poly in outers if _point_in_ring(hole[0], poly[0])), None)
+        # The SMALLEST containing exterior: Esri allows an island inside a hole, and ring order
+        # does not identify the parent, so the first match can be the island's outer ring.
+        hosts = [poly for poly in exteriors if _point_in_ring(hole[0], poly[0])]
+        host = min(hosts, key=lambda poly: abs(_ring_signed_area(poly[0])), default=None)
         if host is None:
             outers.append([hole])  # an orphan: keep its area as an exterior
         else:
