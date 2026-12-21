@@ -1,0 +1,37 @@
+id: springfield-grid
+title: Springfield — the ATSI 138 kV tap to 5C's Benjamin Substation, OPSB 24-0809-EL-BNR (Extraction)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    ATSI's construction notice for OPSB Case No. 24-0809-EL-BNR (2024-09-30, with the PJM SRRTEP
+    supplemental-project slides for need ATSI-2024-044 bound in as Exhibit 4), the applicant's own
+    copy from FirstEnergy's transmission-projects page, retrieved 2026-12-20
+    (data/documents/grid/springfield/filename-map.yaml). Born digital; read from its text layer.
+    The PUCO DIS docket copy was not reachable (F5 bot challenge) and is recorded as an open gap.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:springfield
+storage:
+- relpath: extracted/grid/springfield/24-0809-el-bnr-benjamin-substation-tap.project.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- grid
+- opsb
+- transmission
+- atsi
+- firstenergy
+- data-center
+- springfield
+notes: >-
+  Two new 138 kV retail delivery points to 5C Data Center USA, Inc.'s own Benjamin Substation on
+  land owned by "the Customer's holding entity CMH01 HOLDINGS LP"; ~200 MVA in two phases (Phase 1
+  up to 100 MVA, $2.61M notice / $2.47M PJM, forecast in service 2025-03-01; Phase 2 an
+  eleven-breaker 138 kV switching station + 3x30 MVAR, $23.6M, forecast 2028-11-01, a future OPSB
+  filing). The campus load lands in PJM ATSI while the county backdrop is DP&L / DAY; the retail
+  utility is Ohio Edison [inference]. ⚠️ The notice says 0.02 mi of new line, the PJM slide 0.1 mi.

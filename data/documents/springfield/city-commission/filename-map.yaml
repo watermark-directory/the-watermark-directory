@@ -1,0 +1,133 @@
+# Capture / alias manifest — City of Springfield (Ohio) City Commission instruments for the 5C
+# "CMH01" campus and the city's data-center moratorium, issues #1413 (seed the record) and #1417
+# (governance watch), under the Springfield readiness epic #1270.
+#
+# Five documents in three meeting subdirectories. The subdirectories exist for one reason: the
+# city's PrimeGov portal serves BOTH signed ordinances under the identical name "Ordinance
+# No.pdf", and an as-served name is never changed to break a collision. Each subdirectory is the
+# date of the meeting the instrument was acted on.
+#
+# Raw bytes are never edited and each file keeps the name in the server's Content-Disposition
+# header. For the minutes that header is percent-encoded ("Meetings683Approved%20Minutes_….pdf");
+# the file carries the decoded name, and the header value is recorded verbatim beside it. Every
+# URL was re-fetched on 2026-12-20 and returned bytes whose sha256 matches the shelved file.
+#
+# The `content_verified` date is read from each file's OWN page (a minutes heading, a
+# handwritten "PASSED this __ day of __" line read off the page image), never from the URL.
+#
+# evidence: native_text = PDF text layer confirms identity + date; ocr_image = scanned pages,
+#           identity + date read off the rendered page image.
+meta:
+  subject: >-
+    City of Springfield, Ohio — Ordinance No. 24-341 (the 15-year, 100% Enterprise Zone
+    abatement for CMH01 Holdings at 601 Benjamin Dr, signed, with the agreement and the
+    company's signed application attached), Ordinance No. 26-189 (the six-month moratorium on
+    High-Density Computing Facilities over 25 MW, signed), and the approved minutes of the three
+    meetings that passed or discussed them
+  collection: springfield/city-commission/
+  captured_by: issues #1413 and #1417 (readiness(springfield)), epic #1270
+  generated_at: '2026-12-20'
+  policy: non-destructive — as-served bytes, as-served (header) filename.
+  portal: https://springfieldohio.primegov.com/public/portal
+
+documents:
+  - filename: 2024-12-17/Ordinance No.pdf
+    canonical: springfield-ord-24-341-cmh01-enterprise-zone-signed-2024-12-17.pdf
+    title: >-
+      Ordinance No. 24-341, "Authorizing the City Manager to enter into an Enterprise Zone
+      Agreement with CMH01 Holdings Inc." — signed, with the Enterprise Zone Agreement (unexecuted
+      form) and Exhibit A, the Ohio Enterprise Zone Program proposed-agreement application signed
+      for CMH01 Holdings Inc. on 10/25/2024
+    issuer: City of Springfield City Commission
+    source_url: https://springfieldohio.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5587aa82-b8d4-42d2-801c-a6ea60a49dd0
+    served_as: 'attachment; filename="Ordinance No.pdf"'
+    sha256: 631a346dd49467626c25b7b5184cfb1377fd8461da2ec6d098cb42b769f19b82
+    bytes: 416355
+    pages: 17
+    fetched_at: '2026-12-20'
+    content_verified: '2024-12-17'   # p. 2 image: "PASSED this 17th day of December, A.D., 2024", signed
+    evidence: ocr_image
+    status: downloaded
+    note: >-
+      A scan with NO text layer (all 17 pages return zero characters); every figure is read off
+      the rendered page image. The ordinance (pp. 0-2) is signed by the President and the Clerk of
+      the City Commission. The attached agreement (pp. 3-10) is the FORM — its execution block and
+      both notary blocks are blank. Exhibit A (pp. 11-16) is signed for the company.
+
+  - filename: 2024-12-17/Meetings683Approved Minutes_2024123014402282.pdf
+    canonical: springfield-cc-minutes-2024-12-17.pdf
+    title: City Commission Regular Meeting Minutes, December 17, 2024 (approved)
+    issuer: City of Springfield City Commission
+    source_url: https://springfieldohio.primegov.com/Public/CompiledDocument?meetingTemplateId=0&compileOutputType=1&id=7177
+    served_as: 'attachment; filename="Meetings683Approved%20Minutes_2024123014402282.pdf"'
+    sha256: 2733a5d4e1640828916c8ebecf29aa42db31ca996df10bb46402c9881a79ffcc
+    bytes: 2207223
+    pages: 10
+    fetched_at: '2026-12-20'
+    content_verified: '2024-12-17'
+    evidence: native_text
+    status: downloaded
+
+  - filename: 2025-11-18/Meetings792Approved Minutes_20251202172439093.pdf
+    canonical: springfield-cc-minutes-2025-11-18.pdf
+    title: City Commission Regular Meeting Minutes, November 18, 2025 (approved)
+    issuer: City of Springfield City Commission
+    source_url: https://springfieldohio.primegov.com/Public/CompiledDocument?meetingTemplateId=0&compileOutputType=1&id=9669
+    served_as: 'attachment; filename="Meetings792Approved%20Minutes_20251202172439093.pdf"'
+    sha256: e7038b9ca93b58713c04e12f58387567b1b09b8b616dc34d7bd63731a1d986ae
+    bytes: 241874
+    pages: 9
+    fetched_at: '2026-12-20'
+    content_verified: '2025-11-18'
+    evidence: native_text
+    status: downloaded
+    note: >-
+      Kept for one passage: the Service Director's statement of the data center's water use
+      (~300,000 gal/day, closed loop) against the system's pumpage and capacity (#1415).
+
+  - filename: 2026-07-14/Ordinance No.pdf
+    canonical: springfield-ord-26-189-hdcf-moratorium-signed-2026-07-14.pdf
+    title: >-
+      Ordinance No. 26-189 — "Imposing a temporary moratorium on the establishment, development,
+      processing, review, and approval of High-Density Computing Facilities within the City of
+      Springfield, Ohio for a period of six (6) months …" — signed
+    issuer: City of Springfield City Commission
+    source_url: https://springfieldohio.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fab219a9-9e17-4479-af87-200a0f7e1a28
+    served_as: 'attachment; filename="Ordinance No.pdf"'
+    sha256: 5b44f504a978e2d6a2c215d95d1489e505d68565e84570d08a777e02dba09373
+    bytes: 3637729
+    pages: 3
+    fetched_at: '2026-12-20'
+    content_verified: '2026-07-14'   # p. 2 image: "PASSED this 14 day of July, A.D., 2026", signed
+    evidence: ocr_image
+    status: downloaded
+    note: >-
+      A scan with an OCR layer that garbles the handwritten number ("Iip-1 ^"); "26-189" is read
+      off the page-0 image. The publication certificate on p. 2 is blank.
+
+  - filename: 2026-07-14/Meetings888Approved Minutes_20260727175427812.pdf
+    canonical: springfield-cc-minutes-2026-07-14.pdf
+    title: City Commission Regular Meeting Minutes, July 14, 2026 (approved, signed)
+    issuer: City of Springfield City Commission
+    source_url: https://springfieldohio.primegov.com/Public/CompiledDocument?meetingTemplateId=0&compileOutputType=1&id=11482
+    served_as: 'attachment; filename="Meetings888Approved%20Minutes_20260727175427812.pdf"'
+    sha256: 29f62b5460ac992d122db05917fe02db3bac9cd9f171c2ec788889ef56f98f4a
+    bytes: 118964
+    pages: 8
+    fetched_at: '2026-12-20'
+    content_verified: '2026-07-14'   # p. 0 heading "Tuesday, July 14, 2026 - 7:00 PM"
+    evidence: native_text
+    status: downloaded
+
+not_shelved:
+  - what: >-
+      The UNSIGNED agenda copies of the same two ordinances and the agreement (historyIds
+      3ccccffb-95fa-4f37-9c05-bbf10ed93573 = the moratorium draft, sha256 f9861e9a…a21c4;
+      040a6dc0-ea77-49f5-a726-259b318ab394 / 4d0d57d8-3304-4b2f-8591-2e47e267af21 = the 24-341
+      ordinance draft as of 12/17 and 12/3, sha256 57baa3a5…ffc64 / 3578b71a…33205;
+      439a985c-0a38-4548-95f8-7c17661ee7ca / 8138243e-c80a-4712-bed7-8451f923c875 = the
+      agreement, sha256 9e4bfb28…412521 / ed996a35…7d59ca1)
+    why: >-
+      Superseded as evidence by the signed instruments above, which carry the same text. The
+      agreement copies are born-digital and searchable where the signed scan is not; they are
+      recorded here so a reader can re-fetch them, and are not needed to establish any fact.

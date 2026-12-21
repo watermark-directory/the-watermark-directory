@@ -169,8 +169,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "03dbf4198500149c0ca2bad9c6978be01d12a170b4e62020fea19db1e87ab746",
-      "size_bytes": 20082,
+      "sha256": "89b512a62a38fa89c049898c77328d6a29b885e306caf6f79fb35a632d4c5c1d",
+      "size_bytes": 27367,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -698,6 +698,133 @@
     "observed_network": null,
     "citation": {
       "source": "The Ohio EPA DAPC permit-to-install-and-operate chain for facility 0812105048 / permit P0137676, processed by RAPCA: the draft noticed for comment (2025-06-03, with Ohio EPA's Permit Strategy Write-Up bound in) and the FINAL permit (2025-07-09, with Response to Comments) — retrieved 2026-12-20 from Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com, searched by Package/Permit Number) after Ohio EPA's own public-notice index returned the application, draft and final notices for CMH01 Holdings LP (data/documents/oepa/springfield/air/filename-map.yaml). The final is a scan with an OCR layer; every figure in the extraction was read off the rendered page image. No vision extraction pass was run.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "springfield-grid",
+    "title": "Springfield — the ATSI 138 kV tap to 5C's Benjamin Substation, OPSB 24-0809-EL-BNR (Extraction)",
+    "scope": "extracted",
+    "collection": "grid",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "ATSI's construction notice for OPSB Case No. 24-0809-EL-BNR (2024-09-30, with the PJM SRRTEP supplemental-project slides for need ATSI-2024-044 bound in as Exhibit 4), the applicant's own copy from FirstEnergy's transmission-projects page, retrieved 2026-12-20 (data/documents/grid/springfield/filename-map.yaml). Born digital; read from its text layer. The PUCO DIS docket copy was not reachable (F5 bot challenge) and is recorded as an open gap.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:springfield",
+    "cadence": "static",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "grid",
+      "opsb",
+      "transmission",
+      "atsi",
+      "firstenergy",
+      "data-center",
+      "springfield"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/grid/springfield/24-0809-el-bnr-benjamin-substation-tap.project.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "6ea7b91745d22cadb9ee585065ea048a2b4bc1e700f2059d7348a810bfda4127",
+      "size_bytes": 7947,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "ATSI's construction notice for OPSB Case No. 24-0809-EL-BNR (2024-09-30, with the PJM SRRTEP supplemental-project slides for need ATSI-2024-044 bound in as Exhibit 4), the applicant's own copy from FirstEnergy's transmission-projects page, retrieved 2026-12-20 (data/documents/grid/springfield/filename-map.yaml). Born digital; read from its text layer. The PUCO DIS docket copy was not reachable (F5 bot challenge) and is recorded as an open gap.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "springfield-record",
+    "title": "Springfield — the governance record (Ord. 24-341 Enterprise Zone, Ord. 26-189 moratorium, the county I-2 data-center regime, the five airport/JEDD rezonings)",
+    "scope": "extracted",
+    "collection": "springfield",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "City of Springfield City Commission instruments from the city's PrimeGov portal (the SIGNED Ordinances 24-341 and 26-189, both scans read off their page images, and three approved minutes) and Clark County journal minutes from the county's AgendaCenter (BOCC 2026-07-08, 2026-08-12, 2026-09-09; RZC 2026-07-09, 2026-08-06), all retrieved 2026-12-20 and re-fetched to confirm the sha256 (data/documents/springfield/{city-commission,clark-county}/filename-map.yaml). No vision extraction pass was run.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:springfield",
+    "cadence": "static",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "local-legislation",
+      "enterprise-zone",
+      "tax-abatement",
+      "moratorium",
+      "zoning",
+      "data-center",
+      "springfield",
+      "clark-county"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/springfield/city-commission/2024-12-17-ord-24-341-cmh01-enterprise-zone.resolution.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/springfield/city-commission/2026-07-14-ord-26-189-hdcf-moratorium.resolution.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/springfield/clark-county/2026-07-08-res-2026-0546-za-2026-01-data-centers.resolution.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/springfield/clark-county/2026-08-12-res-2026-0645-z-2026-03-07-airport-rezonings.resolution.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/springfield/clark-county/2026-09-09-res-2026-0705-z-2026-04-05-06-airport-rezonings.resolution.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "84259651485719c3ff5f3b781aa3bb2c64244d0310aa2db9e44ac47a590b34c5",
+      "size_bytes": 33218,
+      "lfs_materialized": true,
+      "file_count": 5,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "City of Springfield City Commission instruments from the city's PrimeGov portal (the SIGNED Ordinances 24-341 and 26-189, both scans read off their page images, and three approved minutes) and Clark County journal minutes from the county's AgendaCenter (BOCC 2026-07-08, 2026-08-12, 2026-09-09; RZC 2026-07-09, 2026-08-06), all retrieved 2026-12-20 and re-fetched to confirm the sha256 (data/documents/springfield/{city-commission,clark-county}/filename-map.yaml). No vision extraction pass was run.",
       "source_kind": "reference",
       "page": null,
       "pages": null,
@@ -1346,8 +1473,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "9b2700a7fe00f609f4f21a3858358c2ef7ea30a9ad53f935a3663b84530554e2",
-      "size_bytes": 5901,
+      "sha256": "7e679044ac0d9adcf412762825cbad4ced2bf6b7a45a2660bbe4fc4051711b29",
+      "size_bytes": 6488,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,

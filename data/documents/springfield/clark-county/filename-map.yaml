@@ -1,0 +1,122 @@
+# Capture / alias manifest — Clark County (Ohio) journal minutes for the county data-center
+# zoning regime and the five airport-JEDD rezonings, issue #1417 (governance watch), under the
+# Springfield readiness epic #1270.
+#
+# Five documents: the Board of County Commissioners' (BOCC) journal for three hearings and the
+# Rural Zoning Commission's (RZC) minutes for two meetings. Raw bytes are never edited.
+#
+# SERVED-FILENAME EXCEPTION: the county's CivicPlus AgendaCenter serves every document with
+# `Content-Disposition: inline;filename=` — an EMPTY filename — from a path of the form
+# /AgendaCenter/ViewFile/Minutes/_MMDDYYYY-NNNN. There is no as-served name to keep. Each file is
+# named `M_` + that path's final segment, so the server's own document identity (meeting date +
+# AgendaCenter item number) is the filename, and the URL is recorded beside it. Every URL was
+# re-fetched on 2026-12-20 and returned bytes whose sha256 matches the shelved file.
+#
+# The `content_verified` date is read from each file's OWN page header ("Journal 109 July 8,
+# 2026 Page 73", "RZC Meeting July 9, 2026 Page 1 of 13"), never from the URL.
+#
+# evidence: native_text = PDF text layer (pypdf) confirms identity + date.
+meta:
+  subject: >-
+    Clark County, Ohio — the BOCC adoption of zoning text amendment ZA-2026-01 (the county's
+    data-center regime, new Section 749, Resolution 2026-0546), and the City of Springfield's five
+    A-1 -> I-1 rezoning cases around Springfield-Beckley Airport / the JEDD (Z-2026-03 through
+    Z-2026-07), from the RZC recommendations through the BOCC decisions (Resolutions 2026-0645 and
+    2026-0705) — issue #1417
+  collection: springfield/clark-county/
+  captured_by: issue #1417 (readiness(springfield) — governance watch), epic #1270
+  generated_at: '2026-12-20'
+  policy: >-
+    non-destructive — as-served bytes; the server serves no filename, so the AgendaCenter path
+    segment is used as the name (see the header).
+
+  ai_disclaimer_warning: >-
+    EVERY BOCC JOURNAL PAGE PRINTS "This journal may have been prepared in part with the
+    assistance of AI tools." The journals are the county's official record, but they are
+    summaries, not transcripts: a remark attributed to a speaker is the clerk's (or a tool's)
+    paraphrase. Quote them as what the journal records, never as what the speaker said verbatim.
+    The posted copies are also UNSIGNED (the President / Commissioner signature lines are blank).
+
+documents:
+  - filename: M_07082026-1270.pdf
+    canonical: clark-bocc-journal-109-pp73-80-2026-07-08-za-2026-01-hearing.pdf
+    title: >-
+      Board of County Commissioners, Clark County — Journal 109, July 8, 2026, pp. 73-80: public
+      hearing on Zoning Text Amendment ZA-2026-01 (Resolution 2026-0546)
+    issuer: Clark County Board of Commissioners
+    source_url: https://www.clarkcountyohio.gov/AgendaCenter/ViewFile/Minutes/_07082026-1270
+    sha256: 4c1b71c41ab58cabea5b7d18256ae2f93d7fcbabf13026f919fdf4b916b09def
+    bytes: 208555
+    pages: 8
+    fetched_at: '2026-12-20'
+    content_verified: '2026-07-08'   # page header "Journal 109 July 8, 2026 Page 73"
+    evidence: native_text
+    status: downloaded
+
+  - filename: M_07092026-1268.pdf
+    canonical: clark-rzc-minutes-2026-07-09-z-2026-03-to-07.pdf
+    title: >-
+      Clark County Rural Zoning Commission — minutes, July 9, 2026 (13 pp.): recommendations on
+      rezoning cases Z-2026-03 through Z-2026-07
+    issuer: Clark County Rural Zoning Commission
+    source_url: https://www.clarkcountyohio.gov/AgendaCenter/ViewFile/Minutes/_07092026-1268
+    sha256: 7217ab512e961ac0e318db303f4cb933bc4d9a283c65ed5fca55a8ba12d354cc
+    bytes: 226523
+    pages: 13
+    fetched_at: '2026-12-20'
+    content_verified: '2026-07-09'   # page header "RZC Meeting July 9, 2026 Page 13 of 13"
+    evidence: native_text
+    status: downloaded
+
+  - filename: M_08062026-1301.pdf
+    canonical: clark-rzc-minutes-2026-08-06-z-2026-04-05-06.pdf
+    title: >-
+      Clark County Rural Zoning Commission — minutes, August 6, 2026 (4 pp.): renewed
+      recommendations on Z-2026-04, Z-2026-05, Z-2026-06
+    issuer: Clark County Rural Zoning Commission
+    source_url: https://www.clarkcountyohio.gov/AgendaCenter/ViewFile/Minutes/_08062026-1301
+    sha256: 1074f0efed21b35540b7cdee4c0fb62a9350a2a97dbb83d9b012bc1bb7b32b58
+    bytes: 146835
+    pages: 4
+    fetched_at: '2026-12-20'
+    content_verified: '2026-08-06'   # page header "RZC Meeting August 6, 2026 Page 1 of 4"
+    evidence: native_text
+    status: downloaded
+
+  - filename: M_08122026-1308.pdf
+    canonical: clark-bocc-journal-2026-08-12-z-2026-03-07-hearing.pdf
+    title: >-
+      Board of County Commissioners, Clark County — journal, August 12, 2026: public hearing on
+      rezoning cases Z-2026-03 and Z-2026-07 (Resolution 2026-0645)
+    issuer: Clark County Board of Commissioners
+    source_url: https://www.clarkcountyohio.gov/AgendaCenter/ViewFile/Minutes/_08122026-1308
+    sha256: 7592170ccb0e7170ede28e4c6bd084a344ee80618fa05923936caeb674e296f5
+    bytes: 217345
+    pages: 5
+    fetched_at: '2026-12-20'
+    content_verified: '2026-08-12'   # page header "Journal 109 August 12, 2026 Page 174"
+    evidence: native_text
+    status: downloaded
+
+  - filename: M_09092026-1321.pdf
+    canonical: clark-bocc-journal-109-2026-09-09-z-2026-04-05-06-hearing.pdf
+    title: >-
+      Board of County Commissioners, Clark County — Journal 109, September 9, 2026: public
+      hearing on rezoning cases Z-2026-04, Z-2026-05 and Z-2026-06 (Resolution 2026-0705)
+    issuer: Clark County Board of Commissioners
+    source_url: https://www.clarkcountyohio.gov/AgendaCenter/ViewFile/Minutes/_09092026-1321
+    sha256: 24a59d82d16daf29b1fd65bc13d82f740704b487afe7918457aaf3985a8e9eaa
+    bytes: 206981
+    pages: 7
+    fetched_at: '2026-12-20'
+    content_verified: '2026-09-09'   # page header "Journal 109 September 9, 2026 Page 262" (p. 6)
+    evidence: native_text
+    status: downloaded
+
+not_shelved:
+  - what: Section 749 "Data Centers" and the amended Section 215 / Chapter 10 — the adopted TEXT
+    why: >-
+      Not posted as a standalone document as of 2026-12-20; the journal summarizes the staff
+      presentation of it. The regime's content below is what the journal records, not the
+      codified text. [open] — a records request or the next codification of the county zoning
+      resolution.
