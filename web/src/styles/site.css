@@ -991,6 +991,21 @@ a { color: var(--bosc-link); }
     max-width: 14rem;
   }
 }
+/* The fold marker (Breadcrumb.astro) only exists on phones; desktop shows every crumb. */
+.trail-fold { display: none; color: var(--bosc-faint); }
+@media (max-width: 640px) {
+  .trail-fold { display: list-item; }
+  /* Clipped rather than display:none so assistive tech still reads the full ancestry. */
+  .trail-mid {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .prose { max-width: 52rem; }
 /* The measure. Running text is capped near 80 characters a line; the containers stay wide so
    tables, charts and figures keep their room. `ch` is the width of "0", wider than the average
@@ -1278,7 +1293,12 @@ html:root :is(.trail-link, .nav-mega-spine-head) { display: inline-block; }
 .lead-tag { font-size: var(--fs-nano); font-weight: 700; font-family: var(--bosc-mono); }
 .lead-tag.is-open { color: var(--bosc-open); }
 .lead-tag.is-inference { color: var(--bosc-inference); }
-.lead-source { margin-left: auto; min-width: 0; font-size: var(--fs-micro); color: var(--bosc-faint); font-family: var(--bosc-mono); overflow-wrap: anywhere; }
+/* A lead's source list can run to several repo paths. Above the title that pushed the headline
+   three lines down, so it sits on one line (full list in the title tooltip) until the lead is
+   opened, by its "Show full lead" toggle or a #<id> deep link. */
+.lead-source { margin-left: auto; min-width: 0; max-width: 100%; font-size: var(--fs-micro); color: var(--bosc-faint); font-family: var(--bosc-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lead:target .lead-source,
+.lead-more-toggle:checked ~ .lead-meta .lead-source { white-space: normal; overflow-wrap: anywhere; }
 .lead-title { font-size: var(--fs-body); font-weight: 700; line-height: 1.3; margin: 0.55rem 0 0.25rem; }
 .lead-detail { font-size: var(--fs-meta); color: var(--bosc-muted); line-height: 1.5; margin: 0; }
 .lead-foot { display: flex; align-items: center; gap: var(--sp-3); margin-top: 0.7rem; flex-wrap: wrap; }
@@ -2781,6 +2801,9 @@ a.walk-dot:hover { opacity: 0.82; }
 /* A section heading within a hub (e.g. People / Places, or a docs section). */
 .hub-subhead { font-size: var(--fs-caption); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bosc-muted); margin: 2rem 0 0; padding-bottom: var(--sp-2); border-bottom: 1px solid var(--bosc-rule); }
 .hub-subhead + .hub-grid { margin-top: 1rem; }
+/* The one-line intro under a hub band's heading (the record hub's three bands). */
+.hub-band-blurb { font-size: var(--fs-sm); color: var(--bosc-muted); margin: var(--sp-2) 0 0; max-width: var(--measure); }
+.hub-band-blurb + .hub-grid { margin-top: 1rem; }
 .hub-door {
   display: flex;
   flex-direction: column;

@@ -295,7 +295,8 @@ const facilityName = facility?.name ?? "the proposed facility";
         if (s.receiving_7q10) stats.push(toStat(`${river} 7Q10`, s.receiving_7q10));
         return (
           <section class="wsup-scenario">
-            <h2>{s.scenario.name}</h2>
+            {/* The scenario name is a feed key ("baseline", "buildout"); as a heading it reads in sentence case. */}
+            <h2>{s.scenario.name.charAt(0).toUpperCase() + s.scenario.name.slice(1).replace(/[-_]+/g, " ")}</h2>
             {s.scenario.description && <p class="wsup-scenario-dek">{s.scenario.description}</p>}
             <div class="wsup-stats">
               {stats.map((st) => (
