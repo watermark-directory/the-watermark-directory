@@ -7,7 +7,7 @@ Living record for the Van Wert watershed point (basin: maumee), scaffolded by `w
 - [x] **Hydrology** — onboard reach connectors (low-flows, corridor DDF, SSURGO HSG, climatology)
 - [x] **Economics** — county baseline, RSEI toxics, consumer energy, grid profile
 - [x] **OEPA permit ingest** — NPDES permit `2PD00006` (OH0027910) + fact sheet `2PD00006.fs` fetched and extracted (`data/documents/oepa/van-wert/`, `data/extracted/oepa/van-wert/2PD00006*.npdes.yaml`). Town Creek 7Q10 = 0.16 cfs (annual; summer/winter = 0 — intermittent). Design flow confirmed 4.0 MGD. See `data/reference/hydrology/low-flow-7q10.yaml`. Resolves #837.
-- [~] **Data-center activity** — QTS/Thor confirmed same project (Phase 6 research, 2026-07-02). The Van Wert-jurisdiction instruments Phase 6 listed as "not yet ingested" have since been ingested (City ordinances and minutes #1401, the stormwater NOI #1402, the CAMA land layer #1403, the NPDES modification #1406, the incentive/water sweep #1407), and the pre-construction watch (#1408) last ran **2026-12-21**. Still open: the air PTI (none exists), the recorder deeds and SOS registrations behind the LLC chain (#1404), and the CRA agreement. See `data-centers.md` and `regulatory-watch.yaml`.
+- [~] **Data-center activity** — QTS/Thor confirmed same project (Phase 6 research, 2026-07-02). The Van Wert-jurisdiction instruments Phase 6 listed as "not yet ingested" have since been ingested (City ordinances and minutes #1401, the stormwater NOI #1402, the CAMA land layer #1403, the NPDES modification #1406, the incentive/water sweep #1407), and the pre-construction watch (#1408) last ran **2026-12-21**. Still open: the air PTI (none found in Ohio EPA's published record as of 2026-12-21, subject to the portal's ~4-week publication lag), the recorder deeds and SOS registrations behind the LLC chain (#1404), and the CRA agreement. See `data-centers.md` and `regulatory-watch.yaml`.
 - [x] **Per-jurisdiction GIS** — parcels **wired** (`VAN_WERT_PARCEL_SCHEMA`, #421 — the county's ArcGIS Online auditor-CAMA join `parcel_joinedVWOH`; the bhamaps PAT MapServer died with its expired cert and was retired, never re-wired) and flood = shared national NFHL (wired). Zoning stays `[open]` (no REST anywhere — townships map-only, city zoning static PDFs + amlegal). See GIS discovery below.
 
 ## Last onboard run
@@ -254,10 +254,13 @@ approximately what 4 households use a month." These claims are in direct tension
 cooling-withdrawal screen models evaporative draw, which the closed-loop design would eliminate.
 Verification: Ohio EPA air permit application (submitted per QTS FAQ; no permit number found).
 `[open]` — resolving this changes the site's effluent-dominance framing.
-**Correction (2026-12-21):** no air permit application has been submitted. The campus's
-construction-stormwater NOI certifies `PTI: YET_TO_APPLY` (2026-07-21, `edoc-4209395.pdf` p. 0),
-and Ohio EPA's eDocument portal still shows no Van Wert air document for QTS as of 2026-12-21
-(`regulatory-watch.yaml` `pass_2026_12_21`). The FAQ describes a permit QTS *will* seek.
+**Correction (2026-12-21):** the record does not support "submitted". The campus's
+construction-stormwater NOI certifies `PTI: YET_TO_APPLY` as of 2026-07-21 (`edoc-4209395.pdf`
+p. 0), and a search of Ohio EPA's eDocument portal on 2026-12-21 found no Van Wert air document
+for QTS (`regulatory-watch.yaml` `pass_2026_12_21`). Because the portal publishes about four weeks
+after filing, that search covers filings made before roughly 2026-11-23. An application filed
+after that could exist unpublished, so whether one has been submitted since is `[open]`. The FAQ
+describes a permit QTS *will* seek.
 
 ## Readiness re-baseline (2026-12-21)
 
