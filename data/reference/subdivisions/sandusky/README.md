@@ -56,8 +56,8 @@ consolidated directory of officials, so the set is:
   websites refused or blocked the fetch on 2026-12-21 (Vermilion city 403, Berlin Heights
   connection refused, Kelleys Island schools 403) and one timed out (Vermilion schools).
 - The audit's cadence parser reads singular weekday names, so the City Commission's "2nd and 4th
-  Mondays" parses to no cadence; the ERPC's "4th Thursday ... (as needed)" parses, and will
-  overcount.
+  Mondays" parses to no cadence. The ERPC's "4th Thursday ... (as needed)" is a conditional
+  schedule, so it also parses to no cadence and the audit expects no dates for it.
 - A seeded registry does **not** flip the `record` readiness domain live (#1220). It rises only
   when meetings are actually ingested and summarized.
 
