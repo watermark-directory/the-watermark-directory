@@ -7,7 +7,7 @@ Living record for the Van Wert watershed point (basin: maumee), scaffolded by `w
 - [x] **Hydrology** — onboard reach connectors (low-flows, corridor DDF, SSURGO HSG, climatology)
 - [x] **Economics** — county baseline, RSEI toxics, consumer energy, grid profile
 - [x] **OEPA permit ingest** — NPDES permit `2PD00006` (OH0027910) + fact sheet `2PD00006.fs` fetched and extracted (`data/documents/oepa/van-wert/`, `data/extracted/oepa/van-wert/2PD00006*.npdes.yaml`). Town Creek 7Q10 = 0.16 cfs (annual; summer/winter = 0 — intermittent). Design flow confirmed 4.0 MGD. See `data/reference/hydrology/low-flow-7q10.yaml`. Resolves #837.
-- [~] **Data-center activity** — QTS/Thor confirmed same project (Phase 6 research, 2026-07-02); Van Wert-jurisdiction instruments exist but **not yet ingested** — see Phase 6 below. Closes #378/#840; #377 tracks ingest.
+- [~] **Data-center activity** — QTS/Thor confirmed same project (Phase 6 research, 2026-07-02). The Van Wert-jurisdiction instruments Phase 6 listed as "not yet ingested" have since been ingested (City ordinances and minutes #1401, the stormwater NOI #1402, the CAMA land layer #1403, the NPDES modification #1406, the incentive/water sweep #1407), and the pre-construction watch (#1408) last ran **2026-12-21**. Still open: the air PTI (none exists), the recorder deeds and SOS registrations behind the LLC chain (#1404), and the CRA agreement. See `data-centers.md` and `regulatory-watch.yaml`.
 - [x] **Per-jurisdiction GIS** — parcels **wired** (`VAN_WERT_PARCEL_SCHEMA`, #421 — the county's ArcGIS Online auditor-CAMA join `parcel_joinedVWOH`; the bhamaps PAT MapServer died with its expired cert and was retired, never re-wired) and flood = shared national NFHL (wired). Zoning stays `[open]` (no REST anywhere — townships map-only, city zoning static PDFs + amlegal). See GIS discovery below.
 
 ## Last onboard run
@@ -254,6 +254,34 @@ approximately what 4 households use a month." These claims are in direct tension
 cooling-withdrawal screen models evaporative draw, which the closed-loop design would eliminate.
 Verification: Ohio EPA air permit application (submitted per QTS FAQ; no permit number found).
 `[open]` — resolving this changes the site's effluent-dominance framing.
+**Correction (2026-12-21):** no air permit application has been submitted. The campus's
+construction-stormwater NOI certifies `PTI: YET_TO_APPLY` (2026-07-21, `edoc-4209395.pdf` p. 0),
+and Ohio EPA's eDocument portal still shows no Van Wert air document for QTS as of 2026-12-21
+(`regulatory-watch.yaml` `pass_2026_12_21`). The FAQ describes a permit QTS *will* seek.
+
+## Readiness re-baseline (2026-12-21)
+
+`web/sites/van-wert/manifest.json`: tier **case**. backdrop, places, record and inquiry are
+`live`; **facility is `seeded`**, unchanged by this pass.
+
+- **What `live` needs.** `watermark.site.readiness._facility_state` reads
+  `SiteFacility.is_instrument_grounded`. That is true only when the IT load is grounded by a wired
+  air permit (`air_permit_citation`) or a filed disclosure (`it_load_source` = disclosure), **or**
+  the cooling model is sourced from a document or connector. Van Wert's load is the announced
+  "up to 500 MW" `[reference]` bracket, and its cooling is the operator's `[reference]` claim.
+- **What was searched (2026-12-21, #1408):** Ohio EPA eDoc by entity (QTS, SUFFOLK, THOR), by
+  county × program (Van Wert air, NPDES, 401), and by permit (2GC08872, 2PD00006); EPA ECHO
+  (throttled, unrun); the AEP Van Wert–Haviland project page; and the City's agenda and minutes.
+  No air PTI, no draft, no load disclosure, no cooling design. The applicant's `YET_TO_APPLY`
+  stands. **Facility stays `seeded`, as a dated absence and not a value to fake.**
+- **Leads (#1409):** already seeded. `data/site/van-wert/leads.yaml` carries 20 cited leads,
+  shipped as the bundle's `leads` feed, covering every thread #1409 named: water contradiction,
+  shared Town Creek reach, referendum foreclosure, the Marsh/Thor/QTS chain, and the incentive
+  vacuum.
+- **LLC graph (#1404):** blocked on two human-only routes, and recorded as unsearched rather than
+  absent. On 2026-12-21, `businesssearch.ohiosos.gov` served the built-in browser a 403
+  human-verification page. The Recorder's CountyFusion search needs a session login. The pull
+  list is in the #1404 issue.
 
 ## Review gate (blocking)
 

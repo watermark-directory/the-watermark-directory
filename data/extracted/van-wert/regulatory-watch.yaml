@@ -23,8 +23,8 @@ meta:
   site: van-wert
   captured_for: issue 1408 (epic 1267, readiness(van-wert))
   extracted_at: '2026-08-05'
-  checked_on: '2026-10-27'
-  previous_check: '2026-09-16'      # before it 2026-08-05 (the pass that wrote this file) and the #1402 pass of 2026-08-03
+  checked_on: '2026-12-21'
+  previous_check: '2026-10-27'      # before it 2026-09-16, 2026-08-05 (the pass that wrote this file) and the #1402 pass of 2026-08-03
   method: >-
     Seven routes, run independently and recorded separately. (1) Ohio EPA's eDocument public
     portal, scripted — by Entity Name, by County × Program, and by Secondary ID. (2) EPA ECHO's
@@ -99,6 +99,247 @@ delta_since_the_issue:
     The EIT began accepting requests 2026-07-31 — and it cannot take this campus. It is a
     GENERATION track. The issue was watching the wrong instrument; the load-side rule is BYONG.
     See the structural finding below.
+
+# ── The 2026-12-21 pass ──────────────────────────────────────────────────────
+# Routine pass due 2026-11-24, run 27 days late, with five dated triggers lapsed (2026-11-01,
+# 2026-11-15, 2026-11-23, 2026-11-24, 2026-12-01) and one current (2026-12-15). Run for the
+# facility re-baseline of epic #1267 (is there now a permit to ground the campus on?). The answer
+# is NO, and the reason is the same instrument-grade negative as before, now 153 days old.
+# Newest pass first; the 2026-10-27 pass follows unchanged.
+pass_2026_12_21:
+  ran_on: '2026-12-21'
+  previous_pass: '2026-10-27'
+  cadence_kept: false
+  cadence_gap_days: 55
+  honesty_note: >-
+    The routine pass named for 2026-11-24 ran 27 days late, and the triggers of 2026-11-01,
+    2026-11-15, 2026-11-23 and 2026-11-24 are 20 to 50 days late. Lateness lengthened the window
+    each negative below covers rather than shortening it, so no finding is lost to it; but two
+    triggers (2026-11-15 CSO event 3099 and 2026-12-01 ECHO) are answered only in part, and say so.
+  readiness_question:
+    asked: >-
+      Does any primary instrument now exist that grounds the campus's IT load (an air PTI or a filed
+      load disclosure) or documents its cooling — the two things `SiteFacility.is_instrument_grounded`
+      reads, and the only way the facility domain may rise from `seeded` to `live` (#1630)?
+    answer: NO — facility stays `seeded`
+    tag: '[verified negative]'
+    statement: >-
+      No air PTI, application, draft or public notice for the campus on Ohio EPA's record; no
+      campus row in Van Wert County's air stream under any name; no Construction Notice on the AEP
+      transmission page; and the only City record since the last pass that touches the campus
+      (the 2026-11-09 and 2026-11-23 minutes) states no load, no cooling design and no generator
+      count. The applicant's own `PTI: YET_TO_APPLY` (2026-07-21) is still the newest word on the
+      air permit, now 153 days old. Nothing was re-graded to change the answer.
+  route_status_this_pass:
+    tag: '[verified]'
+    statement: >-
+      eDoc is UP and current: the Van Wert County air stream's newest row is dated 2026-12-04, the
+      NPDES stream's 2026-12-18. Scripted with watermark.oepa.portal._live_search (httpx +
+      BROWSER_HEADERS), no result truncated. ECHO's REST services THROTTLED this pass (an
+      "exceed 300 per hour" error body on both air_rest_services and echo_rest_services on the
+      first retry) — recorded as an unrun route, not a negative.
+
+  queries_rerun:
+  - query: eDoc — Entity Name "QTS", statewide, all programs
+    route: watermark.oepa.portal._live_search(entity="QTS", program="")
+    count_at_last_check: 35
+    count_now: 36
+    delta: 1
+    tag: '[verified negative]'
+    finding: >-
+      The count moved by one and the answer did not. The new row is docid 4400527, 2026-12-03,
+      "QTS NAL 1", Licking County, coverage 4GC09223 (NPDES, Permit - Short Term) — the New Albany
+      fleet, not Van Wert. The newest Van Wert row is still the 2026-07-30 2GC08872 approval. No air
+      document anywhere in Ohio for the Van Wert campus, for a fourth consecutive pass.
+  - query: eDoc — County = VAN WERT, Program = AIR PERMIT, all entities
+    route: watermark.oepa.portal._live_search(county="VAN WERT", program="AIR PERMIT")
+    count_at_last_check: 344
+    count_now: 348
+    delta: 4
+    newest_document: '2026-12-04'
+    tag: '[verified negative]'
+    finding: >-
+      ZERO rows for QTS / DATA CENTER / MEGA / THOR / SUFFOLK / MENDON / FORM8 in entity or
+      description across all 348. New rows since 2026-10-27 are county traffic: National Lime &
+      Stone, permit P0141578 (CORRESPONDENCE 4299640, 2026-10-27, then APPROVAL OR ACKNOWLEDGEMENT
+      4376352, 2026-11-25) and the Robert P. Mone Plant (CORRESPONDENCE 4412538, 2026-12-04).
+    positive_control: >-
+      P0141578 is a NEW permit action that went correspondence → approval in this county's air
+      stream inside the window, and a row posted 2026-12-04. The route surfaces new air permits
+      here; its silence on the campus covers filings published through early December, i.e. made
+      before ~2026-11-23 under the observed 4-week lag.
+  - query: eDoc — Secondary ID "2GC08872"
+    route: watermark.oepa.portal._live_search(permit_id="2GC08872", program="")
+    count_at_last_check: 3
+    count_now: 3
+    delta: 0
+    tag: '[verified negative]'
+    finding: >-
+      STILL NO CO-PERMITTEE NOI, now ~8 weeks after the press report naming Suffolk Construction
+      ([reference], 2026-10-25) and four weeks after the City's own record that "excavation has
+      started on the QTS worksite" (11.23.26.pdf p. 2). The 2026-11-24 trigger's lag window has
+      passed, so this is a negative on the record for filings through ~late November. It remains
+      NOT a finding of non-compliance: whether Suffolk is an "operator" under OHC000006 is [open].
+  - query: eDoc — Entity Name "SUFFOLK", statewide
+    route: watermark.oepa.portal._live_search(entity="SUFFOLK", program="")
+    count_at_last_check: null
+    count_now: 4
+    tag: '[verified negative]'
+    finding: >-
+      BASELINE (first run). Four rows, all "SUFFOLK ROAD", Delaware County, coverage 4GC08078
+      (2022-07-01, 2023-10-25) — a road project, not the contractor. No Suffolk Construction filing
+      anywhere in Ohio under that entity name.
+  - query: eDoc — Secondary ID "2PD00006"
+    route: watermark.oepa.portal._live_search(permit_id="2PD00006", program="")
+    count_at_last_check: 169
+    count_now: 170
+    delta: 1
+    newest_document: '2026-11-05'
+    tag: '[verified] (index row) / [open] (content)'
+    finding: >-
+      One new row: docid 4325481, 2026-11-05, Report, "COMPLIANCE SCHEDULE UPDATE". NOT read or
+      ingested this pass — which schedule event it reports (PCCM event 1299, CSO event 3099, or
+      another) is [open], and so are both CSO triggers below. Its existence is the finding: the
+      City filed a schedule update 35 days after the PCCM due date.
+  - query: eDoc — County = VAN WERT, Program = NPDES
+    route: watermark.oepa.portal._live_search(county="VAN WERT", program="NPDES")
+    count_at_last_check: 1578
+    count_now: 1592
+    delta: 14
+    newest_document: '2026-12-18'
+    tag: '[verified]'
+    finding: >-
+      Fourteen new rows, none the campus's: ODOT VAN-FOX RD 2GC08528, VAN-30-372/452/505 2GC09056,
+      YWCA of Van Wert County 2GC09033, VAN-LEESON AVE PHASE 2 2GC09006 (construction-stormwater
+      coverages), Middle Point WWTP reports, a Federal Mogul 2IR00025 approval, and the 2PD00006
+      row above. A QTS / DATA CENTER / MEGA / SUFFOLK / THOR scan of all 1,592 rows returns only
+      the three known 2GC08872 documents.
+  - query: eDoc — County = VAN WERT, Program = 401 WETLANDS
+    route: watermark.oepa.portal._live_search(county="VAN WERT", program="401 WETLANDS")
+    count_at_last_check: 4
+    count_now: 4
+    delta: 0
+    tag: '[verified negative]'
+    finding: UNCHANGED. The standing caveat applies (an NWP verification is never public-noticed).
+  - query: eDoc — Entity Name "THOR", statewide
+    route: watermark.oepa.portal._live_search(entity="THOR", program="")
+    count_now: 535
+    tag: '[verified negative]'
+    finding: >-
+      BASELINE (first run, for #1404). 535 rows, none in Van Wert County and none naming Van Wert,
+      QTS or Form8tion. Thor Equities' Van Wert entities hold no Ohio EPA instrument under that name.
+  - query: EPA ECHO air_rest_services / echo_rest_services, p_st=OH p_cty=VAN WERT p_fn=QTS
+    read_on: '2026-12-21'
+    tag: '[open — route throttled]'
+    finding: >-
+      The first call returned a query summary (2 rows) and every follow-up (get_qid, then
+      get_facility_info after a pause) returned ECHO's rate-limit error body. The two rows were
+      never served, so what they are is UNREAD, not known. ECHO lags the state portal by weeks on
+      Ohio coverages (route_hazards), so eDoc remains the controlling route for the air question.
+      The OH0027910 compliance-window read (the 2026-12-01 trigger) is carried forward unrun.
+  - query: aeptransmission.com/ohio/VanWert-Haviland/ by direct URL
+    read_on: '2026-12-21'
+    tag: '[verified negative]'
+    finding: >-
+      HTTP 200 (browser UA + Referer). The Project Updates block is unchanged — the SUMMER 2026
+      entry still reads "If approved, construction is planned to begin in fall 2026 and conclude
+      early 2028" — and the Project Releases list is the same four LON / public-notice PDFs. NO
+      Construction Notice for either case.
+  - query: City of Van Wert council agenda and minutes (vanwert.org/agenda/, /meeting-minutes/)
+    read_on: '2026-12-21'
+    tag: '[verified]'
+    finding: >-
+      Newest posted minutes are 2026-11-23 (approved 2026-12-14); both November minutes are now in
+      the corpus (data/documents/van-wert/council/11.9.26.pdf, 11.23.26.pdf). The current agenda
+      is 2026-12-14: an Economic Development committee item "Brent Stevens – Community Benefits
+      Package", a Judiciary & Annexation item "Scrivener's Errors for Annexation and Zoning
+      Ordinances passed 11/23/26", and NO incentive, CRA or PILOT ordinance at any reading. The
+      2026-12-14 minutes are not yet posted (unsearched, not empty).
+
+  triggers_answered:
+  - trigger_date: '2026-11-01'
+    checked_on: '2026-12-21'
+    days_late: 50
+    what_it_asked: The revised 2020 PCCM Plan (CSO schedule event 1299) leaves the lag window.
+    answer: A SCHEDULE UPDATE EXISTS; WHICH EVENT IT REPORTS IS UNREAD
+    tag: '[open]'
+    statement: >-
+      2PD00006 carries a 2026-11-05 COMPLIANCE SCHEDULE UPDATE (docid 4325481) not present on
+      2026-10-27. It may be the PCCM submission or the CSO 3099 recovery; it was not read this
+      pass. Not a negative and not a positive. Pull and read it next pass.
+  - trigger_date: '2026-11-15'
+    checked_on: '2026-12-21'
+    days_late: 36
+    what_it_asked: CSO event 3099 (Begin Construction, missed 2026-08-01) — any commencement notice or NOV.
+    answer: SEE 2026-11-01 — the one new row is unread
+    tag: '[open]'
+  - trigger_date: '2026-11-23'
+    checked_on: '2026-12-21'
+    days_late: 28
+    what_it_asked: >-
+      The third reading of Ords. 26-10-058..061; record the vote and whether any community
+      benefits / PILOT instrument rides with them.
+    answer: ALL FOUR PASSED; NO INCENTIVE INSTRUMENT RODE WITH THEM
+    tag: '[verified]'
+    sources:
+    - data/documents/van-wert/council/11.23.26.pdf p. 4 (approved 2026-12-14)
+    - data/documents/van-wert/council/11.9.26.pdf p. 3 (second readings)
+    statement: >-
+      Ords. 26-10-058 (expedited Type 1 annexation, 684.165 +/- ac, Ridge Twp), 26-10-059 (I-2
+      conditional rezoning of the same), 26-10-060 (expedited Type 1 annexation, 156.052 +/- ac,
+      Pleasant Twp) and 26-10-061 (I-2 conditional rezoning upon annexation) each passed on third
+      and final reading 2026-11-23, "All concurred", with no numeric tally — the same form as the
+      May ordinances. Roberts, who abstained in May as a Marsh Foundation employee, is recorded
+      present and is not recorded abstaining on these four. Ord. 26-10-063 (Chapter 102 Noise),
+      which reaches "emergency or standby generator" testing, passed the same night 6-1, Roberts
+      voting no. No incentive, CRA, PILOT or community-benefits instrument was on that agenda.
+      The 2026-12-14 agenda then lists "Scrivener's Errors" for the annexation and zoning
+      ordinances passed 11/23/26 — so the as-passed texts carry corrections not yet seen.
+    what_it_does_not_establish: >-
+      Who the 684.165-ac buyer is (Koch spoke for unnamed "property owners"; the buyer stays
+      [open] under NDA, [reference]), that this land is the campus's, or the conditions of either
+      conditional rezoning (the ordinance bodies are unread). The noise ordinance's enacted text
+      is NOT in the corpus: the "Exhibit A" in 11.9.26.pdf is the Ohio Chamber of Commerce's
+      MARKED-UP proposal, which Council declined to adopt as drafted (p. 2).
+  - trigger_date: '2026-11-24'
+    checked_on: '2026-12-21'
+    days_late: 27
+    what_it_asked: The co-permittee NOI under 2GC08872; eDoc "SUFFOLK"; the posted October minutes.
+    answer: NO CO-PERMITTEE NOI; SUFFOLK BASELINED AT ZERO RELEVANT ROWS
+    tag: '[verified negative]'
+    statement: See queries_rerun. Ground disturbance is now on the City's record, not only the press's.
+  - trigger_date: '2026-12-01'
+    checked_on: '2026-12-21'
+    days_late: 20
+    what_it_asked: Whether Q3 2026 is scored in ECHO's OH0027910 compliance window.
+    answer: NOT RUN — ECHO throttled
+    tag: '[open]'
+  - trigger_date: '2026-12-15'
+    checked_on: '2026-12-21'
+    days_late: 6
+    what_it_asked: The community benefits agreement / PILOT instrument; AEP's 800 MW load study; an AEP Construction Notice.
+    answer: THE INSTRUMENT IS NOW NAMED AS A CRA, AND IT IS NOT YET BEFORE COUNCIL
+    tag: '[verified] (minutes) / [open] (the instrument)'
+    sources:
+    - data/documents/van-wert/council/11.23.26.pdf pp. 1-2
+    - https://vanwert.org/agenda/ (2026-12-14 agenda, read 2026-12-21)
+    statement: >-
+      On 2026-11-23 the VWAED director gave "an update on the CRA regarding QTS": the term sheets
+      for the benefits package are complete and with Lincolnview (the school district) for review,
+      with no set approval date; what will come to Council "will be the CRA document and any
+      supporting documents. No term sheet will be provided at this time." This RETIRES the
+      2026-10-27 re-targeting to a CBA/PILOT on press reports of "zero incentives": the City's own
+      record now names a Community Reinvestment Area agreement as the instrument. It is not
+      enacted and not public. No AEP Construction Notice; no 800 MW study found.
+
+  secondary_since_last_pass:
+    tag: '[reference]'
+    caution: >-
+      Site activity from a City record is still not a permit. "Excavation has started on the QTS
+      worksite" (11.23.26.pdf p. 2) is a report to Council by the VWAED director, a [verified]
+      statement that the report was made; it is NOT a grading or building permit and does NOT move
+      the SiteFacility lifecycle from `confirmed` to `construction`, whose trigger stays the City
+      grading permit (the Sidney precedent). It also does not ground any load.
 
 # ── The 2026-10-27 pass ──────────────────────────────────────────────────────
 # Routine pass due 2026-10-16 (11 days late) and three dated triggers lapsed (2026-09-30,
@@ -846,7 +1087,13 @@ threads:
     subject: Ohio EPA air Permit-to-Install for the campus's emergency-generator bank
     outcome: negative
     tag: '[verified negative]'
-    checked_on: '2026-10-27'
+    checked_on: '2026-12-21'
+    latest: >-
+      2026-12-21 (pass_2026_12_21): QTS statewide 36 rows, none a Van Wert air document; Van Wert
+      County AIR PERMIT 348 rows, zero campus rows, newest 2026-12-04, positive control National
+      Lime & Stone P0141578 (correspondence 2026-10-27 → approval 2026-11-25). Still no PTI,
+      application, draft or notice; the applicant's `PTI: YET_TO_APPLY` (2026-07-21) stands. The
+      detail below is the 2026-08-05 reading and is kept as written.
     why_it_is_the_most_valuable_thread: >-
       This is the single instrument that would lift the facility readiness domain from `seeded` to
       `live` (#1630) — it is the document that states generator count and ratings, and therefore
@@ -1316,73 +1563,52 @@ route_hazards:
 
 # ── What the next check should do ────────────────────────────────────────────
 next_check:
-  set_on: '2026-10-27'
-  supersedes: the next_check written 2026-09-16, whose 2026-10-16 routine pass ran 11 days late
+  set_on: '2026-12-21'
+  supersedes: the next_check written 2026-10-27, whose 2026-11-24 routine pass ran 27 days late
   cadence: >-
     MONTHLY, with dated triggers set roughly four weeks AFTER the event they ask about (the eDoc
-    publication-lag rule, unchanged). Next routine pass: 2026-11-24, which deliberately coincides
-    with the day after the annexation third reading and ~4 weeks after the Suffolk groundbreaking
-    report.
+    publication-lag rule, unchanged). Next routine pass: 2027-01-20.
   dated_triggers:
-  - date: '2026-11-01'
+  - date: '2027-01-05'
     what: >-
-      The revised 2020 PCCM Plan (CSO schedule event 1299, due 2026-10-01) leaves the 4-week lag
-      window. Re-query eDoc Secondary ID 2PD00006; from this date a silence is a negative.
-    route: eDoc Secondary ID 2PD00006 (169 rows as of 2026-10-27), keyword COMPLIANCE SCHEDULE UPDATE
-  - date: '2026-11-15'
+      Read eDoc docid 4325481 (2PD00006, 2026-11-05, COMPLIANCE SCHEDULE UPDATE) and say which
+      event it reports — the PCCM revision (event 1299) or the CSO 3099 construction start. It
+      answers the two CSO triggers this pass could not.
+    route: https://edocpub.epa.ohio.gov/publicportal/ViewDocument.aspx?docid=4325481 (httpx + BROWSER_HEADERS)
+  - date: '2027-01-05'
     what: >-
-      CSO event 3099 (Begin Construction, missed 2026-08-01). The last recorded recovery date was
-      2026-09-15; by 2026-10-27 the report silence was already 42 days past it and 87 days past the
-      milestone. The eDoc side is a [verified negative] only for filings made before ~2026-09-29
-      (the 28-day publication lag back from the 2026-10-27 query); a filing after that could exist
-      unpublished. This trigger asks whether ANY commencement notice or revised schedule has
-      appeared, and whether Ohio EPA has issued an NOV.
-    route: eDoc Secondary ID 2PD00006
-  - date: '2026-11-23'
+      Retry ECHO, which throttled on 2026-12-21: the two "QTS" rows ECHO counted in Van Wert, and
+      the OH0027910 compliance-window END (must pass 2026-09-30 for Q3 2026 to be scored).
+    route: ECHO dfr_rest_services.get_dfr p_id OH0027910; air_rest_services.get_facility_info p_st=OH p_fn=QTS
+  - date: '2027-01-11'
     what: >-
-      Expected third reading of annexation/rezoning Ords. 26-10-058 / 26-10-059 (684.165 ac from
-      Ridge Twp, I-2 conditional rezoning) and 26-10-060 / 26-10-061 (156.052 ac, Pleasant Twp).
-      Record the vote, and whether any community benefits / PILOT instrument rides with them.
-    route: vanwert.org/agenda/ and posted minutes; the annexation then goes to the Van Wert County commissioners' record
-    why: >-
-      If enacted, the first local instruments since the 2026-06 deeds on land the agenda and press
-      describe as adjoining the Mega Site [reference] — they are NOT yet enacted (first reading
-      2026-10-26). Third-reading date is [reference] (press), so check the agenda, not the date.
-  - date: '2026-11-24'
+      The 2026-12-14 minutes (Community Benefits Package report; the "Scrivener's Errors" for the
+      annexation and zoning ordinances passed 2026-11-23). Then the CRA agreement itself, when it
+      reaches Council — the document named on 2026-11-23 — and Lincolnview's approval of its portion.
+    route: vanwert.org/meeting-minutes/ and /agenda/; Lincolnview Local Schools board minutes
+  - date: '2027-01-20'
     what: >-
-      ~4 weeks after the 2026-10-25 press report naming Suffolk Construction and a Phase I
-      groundbreaking — the point at which a co-permittee NOI under 2GC08872, if one was filed when
-      ground broke, should be past the publication lag. Also: the routine monthly pass, and the
-      2026-10-12 / 2026-10-26 council minutes should be posted.
-    route: eDoc Secondary ID 2GC08872 (3 rows); eDoc Entity Name "SUFFOLK" statewide; vanwert.org minutes
-  - date: '2026-12-01'
-    what: >-
-      Earliest plausible appearance of Q3 2026 in ECHO's compliance window for OH0027910. Read the
-      window END (must pass 2026-09-30), never the extract date. (2026-10-27: extract 2026-10-23,
-      window end still 2026-06-30.)
-    route: ECHO dfr_rest_services.get_dfr, p_id OH0027910
-  - date: '2026-12-15'
-    what: >-
-      The community benefits agreement / PILOT instrument and AEP's 800 MW load study — neither has
-      a dated path; this is a standing look, not a deadline. Also re-read the AEP project page for a
-      Construction Notice (the page's own text says "fall 2026", conditional on approval).
-    route: City council + county commissioners agendas; Van Wert County Foundation; aeptransmission.com/ohio/VanWert-Haviland/ direct URL
+      Routine pass. The air PTI (County = VAN WERT, Program = AIR PERMIT) and the co-permittee NOI
+      (2GC08872) are the two that matter; by now any filing made when excavation started (reported
+      to Council 2026-11-23) is past the publication lag.
+    route: the queries below
   - date: '2027-02-01'
     what: >-
       Annual review of the statewide ballot thread — the 2027 filing deadline, any Ohio Attorney
       General certification of summary language, any Ohio Ballot Board determination.
     route: the AG's and Ballot Board's own records — the upgrade path from [reference] to [verified]
   queries:
-  - eDoc — Entity Name "QTS", statewide (35 as of 2026-10-27, unchanged since 2026-08-05; the count IS the signal)
-  - eDoc — County = VAN WERT, Program = AIR PERMIT (344 as of 2026-10-27, was 337) — scan ALL rows for QTS/DATA CENTER/MEGA; Mone P0140139 is the positive control
-  - eDoc — Secondary ID "2GC08872" (3 as of 2026-10-27, unchanged) — the co-permittee NOI would land here
-  - eDoc — Entity Name "SUFFOLK", statewide — NEW 2026-10-27; no baseline yet, record one
-  - eDoc — Secondary ID "2PD00006" (169 as of 2026-10-27, unchanged) — the CSO schedule
-  - eDoc — County = VAN WERT, Program = NPDES (1578 as of 2026-10-27, was 1571)
-  - eDoc — County = VAN WERT, Program = 401 WETLANDS (4 as of 2026-10-27, unchanged)
+  - eDoc — Entity Name "QTS", statewide (36 as of 2026-12-21; the new row was Licking County, not Van Wert)
+  - eDoc — County = VAN WERT, Program = AIR PERMIT (348 as of 2026-12-21) — scan ALL rows for QTS/DATA CENTER/MEGA; National Lime & Stone P0141578 and Mone P0140139 are positive controls
+  - eDoc — Secondary ID "2GC08872" (3 as of 2026-12-21, unchanged) — the co-permittee NOI would land here
+  - eDoc — Entity Name "SUFFOLK", statewide (4 as of 2026-12-21, all "SUFFOLK ROAD", Delaware County)
+  - eDoc — Entity Name "THOR", statewide (535 as of 2026-12-21, none in Van Wert County)
+  - eDoc — Secondary ID "2PD00006" (170 as of 2026-12-21) — the CSO schedule
+  - eDoc — County = VAN WERT, Program = NPDES (1592 as of 2026-12-21)
+  - eDoc — County = VAN WERT, Program = 401 WETLANDS (4 as of 2026-12-21, unchanged)
   - ECHO dfr_rest_services.get_dfr, OH0027910 — read the WINDOW END, not the extract date; note WHICH quarter rolled off the front
-  - aeptransmission.com/ohio/VanWert-Haviland/ by direct URL — a Construction Notice is what would appear; the Project Updates block now carries entries, read it too
-  - City of Van Wert council agenda + minutes — Ords. 26-10-058..061 third reading; any CBA / PILOT / CRA instrument
+  - aeptransmission.com/ohio/VanWert-Haviland/ by direct URL — a Construction Notice is what would appear; read the Project Updates block too
+  - City of Van Wert council agenda + minutes — the CRA agreement; the as-corrected annexation ordinances
   - Van Wert County Board of Elections — R.C. 149.43 for the 2026-07-27 certification and part petitions (never sent)
   - FERC eLibrary — an AEP Ohio service agreement naming the campus (route not established)
   do_not:
@@ -1415,6 +1641,13 @@ next_check:
     NEW 2026-10-27 — Read the AEP page's "construction is planned to begin in fall 2026" as
     construction started. It is conditional ("If approved") on a ruling the blocked docket cannot
     show.
+  - >-
+    NEW 2026-12-21 — Read "excavation has started on the QTS worksite" (11.23.26.pdf p. 2) as a
+    grading permit or as construction-stage evidence for the SiteFacility lifecycle. It is a report
+    to Council; the lifecycle trigger is the City grading permit.
+  - >-
+    NEW 2026-12-21 — Cite the "Exhibit A" in 11.9.26.pdf as the enacted noise ordinance. It is the
+    Ohio Chamber of Commerce's marked-up proposal; the enacted Chapter 102 text is not in the corpus.
   - >-
     NEW 2026-10-27 — Name QTS as the buyer of the 684.165-acre annexation tract. The letter of
     intent's buyer is under NDA per counsel [reference]; the identity is [open].
@@ -1468,7 +1701,13 @@ instruments_to_pull:
     minutes speak of PILOT payments moved "if the CRA would approve". The instrument to pull is
     therefore the executed community benefits agreement and/or PILOT agreement, plus the
     governance-board charters — and a CRA agreement only if one is in fact enacted.
-  priority: 1
+  revised_2026_12_21: >-
+    Re-targeted back. The City's own record (11.23.26.pdf pp. 1-2) now names the instrument: the
+    VWAED director's "update on the CRA regarding QTS" says the benefits-package term sheets are
+    with Lincolnview for review and that Council will receive "the CRA document and any supporting
+    documents. No term sheet will be provided at this time." Pull the CRA agreement as presented
+    to Council; the term sheets themselves are stated NOT to be coming to Council, so they are an
+    R.C. 149.43 request (to the City or VWAED) if they are wanted.
 - id: vanwert-annexation-ordinances-2026-10
   what: >-
     City of Van Wert Ords. 26-10-058 (expedited Type 1 annexation, 684.165 ac from Ridge Twp
@@ -1487,6 +1726,10 @@ instruments_to_pull:
     third reading (expected 2026-11-23, [reference]) as well as these first-reading copies.
   route: vanwert.org (public, no header tricks needed); county commissioners' annexation record.
   priority: 1
+  status_2026_12_21: >-
+    ALL FOUR PASSED 2026-11-23 on third and final reading, "All concurred" (11.23.26.pdf p. 4).
+    The 2026-12-14 agenda carries "Scrivener's Errors" for them, so the text to pull is the
+    as-corrected, signed version — not the first-reading copies above.
 - id: aep-qts-800mw-load-study
   what: >-
     The AEP Ohio load study / service request for QTS's reported additional 800 MW at Van Wert.
