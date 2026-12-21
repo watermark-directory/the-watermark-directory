@@ -347,10 +347,38 @@ export interface MegaMenu {
   };
 }
 
+/**
+ * A header-bar tab. `shortLabel` is the optional compact form the bar swaps in at the
+ * chrome-folds rung (<1280px, `site.css`'s breakpoint ladder), where the full labels no longer
+ * fit beside the platform cluster. Same destination, same tab count — only the words shorten;
+ * the mobile sheet always reads the full `label`.
+ */
 export type NavItem =
-  | { kind: "link"; label: string; section: SectionId; href: string; match?: SectionId[]; locked?: boolean }
-  | { kind: "dropdown"; label: string; section: SectionId; children: NavChild[]; match?: SectionId[] }
-  | { kind: "mega"; label: string; section: SectionId; mega: MegaMenu; match?: SectionId[] };
+  | {
+      kind: "link";
+      label: string;
+      shortLabel?: string;
+      section: SectionId;
+      href: string;
+      match?: SectionId[];
+      locked?: boolean;
+    }
+  | {
+      kind: "dropdown";
+      label: string;
+      shortLabel?: string;
+      section: SectionId;
+      children: NavChild[];
+      match?: SectionId[];
+    }
+  | {
+      kind: "mega";
+      label: string;
+      shortLabel?: string;
+      section: SectionId;
+      mega: MegaMenu;
+      match?: SectionId[];
+    };
 
 /** Network-tier left tabs — shown at the directory and on cross-cutting globals.
  *  Submit is NOT here — it's a right-cluster affordance (see SUBMIT_LINK / the Header).
@@ -553,6 +581,7 @@ export function siteTabs(): NavItem[] {
       // (the gap-as-finding register), not a lock.
       kind: "dropdown",
       label: "The impact study",
+      shortLabel: "Study",
       section: "study",
       children: [
         {
@@ -581,7 +610,14 @@ export function siteTabs(): NavItem[] {
       match: ["environment", "economy"],
       children: lensChildren,
     },
-    { kind: "link", label: "The record", section: "site", href: `${base}/site/`, match: ["timeline"] },
+    {
+      kind: "link",
+      label: "The record",
+      shortLabel: "Record",
+      section: "site",
+      href: `${base}/site/`,
+      match: ["timeline"],
+    },
   ];
 }
 
@@ -598,7 +634,7 @@ export function comingSoonSiteTabs(site: NetworkSite): NavItem[] {
   return [
     { kind: "link", label: "The site", section: "home", href: base },
     { kind: "link", label: "The story", section: "story", href: base, locked: true },
-    { kind: "link", label: "The record", section: "site", href: base, locked: true },
+    { kind: "link", label: "The record", shortLabel: "Record", section: "site", href: base, locked: true },
   ];
 }
 
