@@ -8491,8 +8491,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "2497beff1395bc51e03b4a92aa95a107a4993a85344e763518159481317f6a44",
-      "size_bytes": 18127,
+      "sha256": "56cf897500843827bdc27209e9942077db1351072f077174978515cfd998a8fc",
+      "size_bytes": 19019,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -11287,7 +11287,7 @@
       "asof": null
     },
     "observed_network": {
-      "sites_present": 5,
+      "sites_present": 6,
       "sites_total": 39
     },
     "citation": {
