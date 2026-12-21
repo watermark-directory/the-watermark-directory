@@ -938,8 +938,9 @@ pass, with every query, count and positive control, is `regulatory-watch.yaml` `
   2026-10-27 is Licking County (QTS NAL 1, 2026-12-03). County = VAN WERT × Program = AIR PERMIT
   returns 348 documents, newest 2026-12-04, with zero campus rows under any name. The positive
   control is a new permit for National Lime & Stone, P0141578, which went from correspondence
-  (2026-10-27) to approval (2026-11-25) through the same query. That covers filings made before
-  about 2026-11-23, given the portal's observed four-week lag.
+  (2026-10-27) to approval (2026-11-25) through the same query. This is a negative on the published
+  record only: the watch has observed posting delays of 1 to 28 days and no established maximum, so
+  a filing of any date could still be unpublished.
 - `[verified negative]` **No co-permittee NOI** under `2GC08872` (still 3 documents), and an eDoc
   search for "SUFFOLK" statewide finds only a Delaware County road project. The general contractor
   stays `[open]` on the state record.

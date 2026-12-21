@@ -166,8 +166,9 @@ pass_2026_12_21:
     positive_control: >-
       P0141578 is a NEW permit action that went correspondence → approval in this county's air
       stream inside the window, and a row posted 2026-12-04. The route surfaces new air permits
-      here; its silence on the campus covers filings published through early December, i.e. made
-      before ~2026-11-23 under the observed 4-week lag.
+      here, and its silence on the campus is a negative on the PUBLISHED record through 2026-12-21.
+      The observed posting delay (1 to 28 days so far) is not a cutoff: no maximum is established,
+      so a filing of any date could still be unpublished.
   - query: eDoc — Secondary ID "2GC08872"
     route: watermark.oepa.portal._live_search(permit_id="2GC08872", program="")
     count_at_last_check: 3
@@ -177,8 +178,9 @@ pass_2026_12_21:
     finding: >-
       STILL NO CO-PERMITTEE NOI, now ~8 weeks after the press report naming Suffolk Construction
       ([reference], 2026-10-25) and four weeks after the City's own record that "excavation has
-      started on the QTS worksite" (11.23.26.pdf p. 2). The 2026-11-24 trigger's lag window has
-      passed, so this is a negative on the record for filings through ~late November. It remains
+      started on the QTS worksite" (11.23.26.pdf p. 2). The 2026-11-24 trigger's observed-lag window
+      has passed, so this is a negative on the PUBLISHED record; the lag is observed, not a
+      guaranteed cutoff, so an earlier filing could still be unpublished. It remains
       NOT a finding of non-compliance: whether Suffolk is an "operator" under OHC000006 is [open].
   - query: eDoc — Entity Name "SUFFOLK", statewide
     route: watermark.oepa.portal._live_search(entity="SUFFOLK", program="")
