@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T21:20:48.068804+00:00'
+reconciled_at: '2026-12-21T21:54:35.561504+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1493,8 +1493,8 @@ entries:
     site_scope: basin-shared
   eia-consumer-energy:
     exists: true
-    sha256: b18cd03d3ae706397bd0a1b82752f6f34ec162e515221d12ebc2bc95c53b8613
-    size_bytes: 113953
+    sha256: fc2eb234d8aa2de1aac4dad91a9409e9018060d344b0e1efd7a45864041b0af1
+    size_bytes: 118102
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -1736,8 +1736,8 @@ entries:
         stale: false
       wpafb:
         exists: true
-        sha256: 27e447a04909a5c9c4652a1432cc273efb858ebddc130173d1a490de9fb0a081
-        size_bytes: 1232
+        sha256: 2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3
+        size_bytes: 5381
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2659,8 +2659,8 @@ entries:
     site_scope: lima-legacy
   hydrology-nasa-power-climatology:
     exists: true
-    sha256: 7be7fab78455fc16823ae9d1e52164c3994ae58d9a6c8cee9d3f519096e7976f
-    size_bytes: 84744
+    sha256: b45ab1180b6d53c114acc9119148a0c2ca8b4764cb5a18e1675342fa0555cd2d
+    size_bytes: 84739
     lfs_materialized: true
     file_count: 32
     missing: []
@@ -2902,8 +2902,8 @@ entries:
         stale: false
       wpafb:
         exists: true
-        sha256: 9e0f293e5c2f4f547525e89e70c2f9a67953dbcb02229f4cc008387624884aa1
-        size_bytes: 2653
+        sha256: f31a80b29c1fe2349bf955e5f24596972bdabc8720a9f46987838edcea1a612f
+        size_bytes: 2648
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -5012,8 +5012,8 @@ entries:
     site_scope: site:wilmington
   wpafb:
     exists: true
-    sha256: 6816388325238200e0ad2f1120bc3aa85795a6bd2a08abd7aa0b39c93b67e024
-    size_bytes: 34581
+    sha256: 8d3c6bd227bc3136127a739fc7714146d3a337a0733e641c38248291854735ba
+    size_bytes: 35932
     lfs_materialized: true
     file_count: 6
     missing: []
