@@ -3385,47 +3385,107 @@
   },
   {
     "id": "subdivisions-sandusky",
-    "title": "Erie County Political-Subdivision Meeting-Records Registry (Sandusky)",
+    "title": "Erie County OH political subdivisions — meeting-records registry (Sandusky)",
     "scope": "reference",
     "collection": "subdivisions",
-    "status": "needs-review",
+    "status": "reviewed",
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "Hand-curated registry, scaffolded empty by `watermark onboard sandusky` (2026-12-17). No Erie County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site sandusky subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "source": "Eleven as-served HTML captures committed under data/documents/sandusky/reference/ — the Erie County Board of Elections elected-officials roster, the county's Board of Commissioners, Commission Meeting Dates/Agenda and Erie Regional Planning Commission pages, Perkins Township's About Administration, Meetings & Minutes, Zoning Commission and Board of Zoning Appeals pages, and the City of Sandusky's City Commission, Planning Commission and BZA pages; publishing blocks from a read-only discovery pass (`watermark --site sandusky subdivisions discover`, 2026-12-21) folded in by hand",
     "external_url": null,
-    "license": "Public records (local government open data)",
+    "license": "public record / public domain",
     "access_tier": "public",
     "site_scope": "site:sandusky",
     "cadence": "on-demand",
     "ttl_days": null,
-    "last_refreshed": null,
+    "last_refreshed": "2026-12-21",
     "tags": [
       "subdivisions",
       "civic",
+      "meetings",
       "erie-county",
-      "sandusky",
-      "meeting-records"
+      "sandusky"
     ],
     "storage": [
       {
         "relpath": "reference/subdivisions/sandusky/subdivisions.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/filename-map.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/erie-county-elected-officials.boe-ohio-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/erie-county-commissioners.eriecounty-oh-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/erie-county-commission-meetings.eriecounty-oh-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/erie-regional-planning-commission.eriecounty-oh-gov.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/perkins-township-administration.perkinstownship-com.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/perkins-township-meetings-minutes.perkinstownship-com.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/perkins-township-zoning-commission.perkinstownship-com.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/perkins-township-board-of-zoning-appeals.perkinstownship-com.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/sandusky-city-commission.cityofsandusky-com.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/sandusky-planning-commission.cityofsandusky-com.html",
+        "media_type": "text/html",
+        "lfs": false
+      },
+      {
+        "relpath": "documents/sandusky/reference/sandusky-board-of-zoning-appeals.cityofsandusky-com.html",
+        "media_type": "text/html",
+        "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "ad3ca1aa84db56b7a1e60f4647dcd889788c54cfccf47db9f8afd5a997617867",
-      "size_bytes": 1248,
+      "sha256": "63873830e6aef8d5aca1b0f2e3d4cd35ff3f175507d828faf2f8b6a767e57c71",
+      "size_bytes": 3078625,
       "lfs_materialized": true,
-      "file_count": 1,
+      "file_count": 13,
       "stale": false,
       "asof": null
     },
     "observed_network": null,
     "citation": {
-      "source": "Hand-curated registry, scaffolded empty by `watermark onboard sandusky` (2026-12-17). No Erie County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site sandusky subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source": "Eleven as-served HTML captures committed under data/documents/sandusky/reference/ — the Erie County Board of Elections elected-officials roster, the county's Board of Commissioners, Commission Meeting Dates/Agenda and Erie Regional Planning Commission pages, Perkins Township's About Administration, Meetings & Minutes, Zoning Commission and Board of Zoning Appeals pages, and the City of Sandusky's City Commission, Planning Commission and BZA pages; publishing blocks from a read-only discovery pass (`watermark --site sandusky subdivisions discover`, 2026-12-21) folded in by hand",
       "source_kind": "reference",
       "page": null,
       "pages": null,
