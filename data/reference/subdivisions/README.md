@@ -254,6 +254,36 @@ Source: Nine as-served HTML captures committed under data/documents/wilmington/r
 | `documents/wilmington/reference/wilmington-planning-commission.wilmingtonohio-gov.html` | text/html | no |
 | `documents/wilmington/reference/wilmington-board-of-zoning-appeals.wilmingtonohio-gov.html` | text/html | no |
 
+### `subdivisions-wpafb` — Montgomery + Greene County OH political subdivisions — meeting-records registry (Dayton · WPAFB)
+
+Source: As-served captures committed under data/documents/wpafb/reference/ (filename-map.yaml): the Montgomery County Board of Elections elected-officials roster (four form POSTs — all, cities, villages, townships), the Greene County BOE 2026 elected-officials list (PDF, vaulted), the Montgomery County boards-and-commissions pages, and the meeting pages of Dayton, Huber Heights, Riverside, Fairborn, Beavercreek, MVRPC, the Miami Conservancy District and the Montgomery SWCD. A read-only discovery pass (2026-12-21) has run; its platforms are not yet folded in. · License: public record / public domain · Access: public · Site scope: site:wpafb · Refresh: on-demand, last 2026-12-21
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/wpafb/subdivisions.yaml` | application/x-yaml | no |
+| `documents/wpafb/reference/filename-map.yaml` | application/x-yaml | no |
+| `documents/wpafb/reference/beavercreek-planning-commission.beavercreekohio-gov.html` | text/html | no |
+| `documents/wpafb/reference/beavercreek-public-meetings.beavercreekohio-gov.html` | text/html | no |
+| `documents/wpafb/reference/dayton-city-commission-office.daytonohio-gov.html` | text/html | no |
+| `documents/wpafb/reference/fairborn-city-council.fairbornoh-gov.html` | text/html | no |
+| `documents/wpafb/reference/fairborn-planning-board.fairbornoh-gov.html` | text/html | no |
+| `documents/wpafb/reference/huber-heights-council.hhoh-org.html` | text/html | no |
+| `documents/wpafb/reference/mcd-meetings-and-minutes.mcdwater-org.html` | text/html | no |
+| `documents/wpafb/reference/montgomery-county-boards-directory.go-mcohio-org.html` | text/html | no |
+| `documents/wpafb/reference/montgomery-county-elected-officials-cities.boe-ohio-gov.html` | text/html | no |
+| `documents/wpafb/reference/montgomery-county-elected-officials-townships.boe-ohio-gov.html` | text/html | no |
+| `documents/wpafb/reference/montgomery-county-elected-officials-villages.boe-ohio-gov.html` | text/html | no |
+| `documents/wpafb/reference/montgomery-county-elected-officials.boe-ohio-gov.html` | text/html | no |
+| `documents/wpafb/reference/montgomery-county-planning-commission-board.go-mcohio-org.html` | text/html | no |
+| `documents/wpafb/reference/montgomery-county-planning.selectmcohio-com.html` | text/html | no |
+| `documents/wpafb/reference/montgomery-swcd-home.montgomeryswcd-org.html` | text/html | no |
+| `documents/wpafb/reference/mvrpc-board-of-directors.mvrpc-org.html` | text/html | no |
+| `documents/wpafb/reference/mvrpc-board.go-mcohio-org.html` | text/html | no |
+| `documents/wpafb/reference/port-authority-board.go-mcohio-org.html` | text/html | no |
+| `documents/wpafb/reference/riverside-city-council.riversideoh-gov.html` | text/html | no |
+| `documents/wpafb/reference/riverside-planning-commission.riversideoh-gov.html` | text/html | no |
+| `documents/wpafb/reference/wpafb-airport-zoning-board.go-mcohio-org.html` | text/html | no |
+
 ### `subdivisions-youngstown` — Mahoning County Political-Subdivision Meeting-Records Registry (Youngstown)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard youngstown` (2026-12-17). No Mahoning County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site youngstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:youngstown · Refresh: on-demand

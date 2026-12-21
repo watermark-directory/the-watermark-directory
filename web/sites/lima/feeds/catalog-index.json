@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "17f7ec863f48add527fe574195783111aaafff2275850df63a3272a1d3667678",
+  "catalog_version": "90791d77f88f11c3a4a6d9027655f72c5376a6380788f1f5093613d62efca1f7",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -2561,6 +2561,14 @@
       "site": "lima",
       "local_id": "subdivisions-wilmington",
       "title": "Clinton County OH political subdivisions — meeting-records registry (Wilmington)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-wpafb",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-wpafb",
+      "title": "Montgomery + Greene County OH political subdivisions — meeting-records registry (Dayton · WPAFB)",
       "feed": "catalog"
     },
     {

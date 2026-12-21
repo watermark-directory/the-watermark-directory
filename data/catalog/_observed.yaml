@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T22:11:26.207573+00:00'
+reconciled_at: '2026-12-21T22:18:00.924978+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4731,6 +4731,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:wilmington
+  subdivisions-wpafb:
+    exists: true
+    sha256: caa8e410cf91fadbc007aa31d52bdc1f065e7be0b0dc5ba3a8089d859bd8810a
+    size_bytes: 2952250
+    lfs_materialized: true
+    file_count: 23
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wpafb
   subdivisions-youngstown:
     exists: true
     sha256: f0e85402536796211383a5945c5c5c22d4d1cd4a12501aeee43809771afb484b
