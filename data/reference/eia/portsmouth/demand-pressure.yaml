@@ -4,7 +4,9 @@ facility_draw_mw:
   unit: MW
   source: derived
   citation: 'PowerBasis.facility_draw central (#87): 227.5 MW IT (central) x PUE 1.3
-    — total facility draw; band = 206.8-248.2 MW IT x PUE 1.1-1.5 (efficient .. cooling-dominated)'
+    — total facility draw; band = 206.8-248.2 MW IT x PUE 1.1-1.5 (efficient .. cooling-dominated);
+    scope: planned DC1/DC2 only (P001-P094); not current demand and not the four-building
+    permitted build-out (DC3/DC4 "entirely speculative", Response 15)'
   confidence: medium
   asof: null
   low: 227.5

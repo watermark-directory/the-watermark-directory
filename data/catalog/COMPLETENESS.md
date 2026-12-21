@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-21T18:28:34.384775+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-21T18:44:33.817749+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **273** catalogued datasets — **234** reviewed.
-- **264** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **274** catalogued datasets — **235** reviewed.
+- **265** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -49,7 +49,7 @@ Snapshot reconciled: **2026-12-21T18:28:34.384775+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 1 | 0 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 35 | 35 | 0 | 0 |
+| extracted | oepa | 36 | 36 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 1 | 0 | 0 |
@@ -143,7 +143,7 @@ Snapshot reconciled: **2026-12-21T18:28:34.384775+00:00**. Regenerate with `wate
 | new-albany | 63 | 50 | 13 |
 | ottawa | 66 | 55 | 11 |
 | piketon | 65 | 52 | 13 |
-| portsmouth | 65 | 52 | 13 |
+| portsmouth | 66 | 55 | 11 |
 | sandusky | 67 | 58 | 9 |
 | shalersville | 63 | 50 | 13 |
 | sidney | 71 | 64 | 7 |

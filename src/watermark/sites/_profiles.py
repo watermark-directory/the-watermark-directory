@@ -4945,8 +4945,9 @@ _PORTSMOUTH = SiteProfile(
                 "party. The deed owner of the campus land is [open]."
             ),
             facility_type="data center campus (Tilted Gate LLC; four buildings permitted, two planned)",  # [verified] P0140356 permit description + Response 15
-            # [verified] P0140356 Section C.1 (p. 60, read off the image): P001-P047 = DC1-G001..G047
-            # and P048-P094 = DC2-G001..G047, each "2,750 eKW diesel fired emergency generator".
+            # [verified] P0140356 Section C.1 (p. 60) and the authorization list (pp. 17, 23, 28),
+            # read off the images: P001-P047 = DC1_G001..G047 and P048-P094 = DC2_G001..G047,
+            # each "2,750 eKW diesel fired emergency generator".
             genset_count=94,
             genset_mw=2.75,
             genset_rating_basis=GensetRatingBasis.DISCLOSED,
@@ -4955,6 +4956,10 @@ _PORTSMOUTH = SiteProfile(
             it_load_mw=227.5,  # [inference] N+1 convention IT ~= 0.88 x backup (258.5 MW) — the Fort Wayne ratio
             it_load_low_mw=206.8,  # [inference] 0.80 x 258.5 (Lima's 250/313 low ratio)
             it_load_high_mw=248.2,  # [inference] 0.96 x 258.5 (Lima's 300/313 high ratio)
+            load_scope=(
+                "planned DC1/DC2 only (P001-P094); not current demand and not the four-building "
+                'permitted build-out (DC3/DC4 "entirely speculative", Response 15)'
+            ),  # [verified] P0140356 authorization list + Response 15
             air_permit_citation=(
                 "Ohio EPA Air PTI P0140356 (Facility 0773000253), FINAL, issued 2026-11-17 by the "
                 "Director, administered by the Portsmouth Local Air Agency; committed "
