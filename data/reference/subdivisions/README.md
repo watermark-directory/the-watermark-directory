@@ -162,13 +162,25 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard portsmouth
 | --- | --- | --- |
 | `reference/subdivisions/portsmouth/subdivisions.yaml` | application/x-yaml | no |
 
-### `subdivisions-sandusky` — Erie County Political-Subdivision Meeting-Records Registry (Sandusky)
+### `subdivisions-sandusky` — Erie County OH political subdivisions — meeting-records registry (Sandusky)
 
-Source: Hand-curated registry, scaffolded empty by `watermark onboard sandusky` (2026-12-17). No Erie County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site sandusky subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:sandusky · Refresh: on-demand
+Source: Eleven as-served HTML captures committed under data/documents/sandusky/reference/ — the Erie County Board of Elections elected-officials roster, the county's Board of Commissioners, Commission Meeting Dates/Agenda and Erie Regional Planning Commission pages, Perkins Township's About Administration, Meetings & Minutes, Zoning Commission and Board of Zoning Appeals pages, and the City of Sandusky's City Commission, Planning Commission and BZA pages; publishing blocks from a read-only discovery pass (`watermark --site sandusky subdivisions discover`, 2026-12-21) folded in by hand · License: public record / public domain · Access: public · Site scope: site:sandusky · Refresh: on-demand, last 2026-12-21
 
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/subdivisions/sandusky/subdivisions.yaml` | application/x-yaml | no |
+| `documents/sandusky/reference/filename-map.yaml` | application/x-yaml | no |
+| `documents/sandusky/reference/erie-county-elected-officials.boe-ohio-gov.html` | text/html | no |
+| `documents/sandusky/reference/erie-county-commissioners.eriecounty-oh-gov.html` | text/html | no |
+| `documents/sandusky/reference/erie-county-commission-meetings.eriecounty-oh-gov.html` | text/html | no |
+| `documents/sandusky/reference/erie-regional-planning-commission.eriecounty-oh-gov.html` | text/html | no |
+| `documents/sandusky/reference/perkins-township-administration.perkinstownship-com.html` | text/html | no |
+| `documents/sandusky/reference/perkins-township-meetings-minutes.perkinstownship-com.html` | text/html | no |
+| `documents/sandusky/reference/perkins-township-zoning-commission.perkinstownship-com.html` | text/html | no |
+| `documents/sandusky/reference/perkins-township-board-of-zoning-appeals.perkinstownship-com.html` | text/html | no |
+| `documents/sandusky/reference/sandusky-city-commission.cityofsandusky-com.html` | text/html | no |
+| `documents/sandusky/reference/sandusky-planning-commission.cityofsandusky-com.html` | text/html | no |
+| `documents/sandusky/reference/sandusky-board-of-zoning-appeals.cityofsandusky-com.html` | text/html | no |
 
 ### `subdivisions-shalersville` — Portage County Political-Subdivision Meeting-Records Registry (Shalersville)
 
