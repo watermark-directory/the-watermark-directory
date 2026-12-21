@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T21:18:51.005548+00:00'
+reconciled_at: '2026-12-21T21:20:48.068804+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -5012,10 +5012,10 @@ entries:
     site_scope: site:wilmington
   wpafb:
     exists: true
-    sha256: 20083b6476535c0546744c0e5a580f9bad6f329a446526c765ef54600c728006
-    size_bytes: 25968
+    sha256: 6816388325238200e0ad2f1120bc3aa85795a6bd2a08abd7aa0b39c93b67e024
+    size_bytes: 34581
     lfs_materialized: true
-    file_count: 5
+    file_count: 6
     missing: []
     asof: null
     stale: false

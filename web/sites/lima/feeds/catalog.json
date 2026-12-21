@@ -10778,14 +10778,19 @@
         "relpath": "extracted/wpafb/groundwater-screen.md",
         "media_type": "text/markdown",
         "lfs": false
+      },
+      {
+        "relpath": "extracted/wpafb/regulatory-watch.md",
+        "media_type": "text/markdown",
+        "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "20083b6476535c0546744c0e5a580f9bad6f329a446526c765ef54600c728006",
-      "size_bytes": 25968,
+      "sha256": "6816388325238200e0ad2f1120bc3aa85795a6bd2a08abd7aa0b39c93b67e024",
+      "size_bytes": 34581,
       "lfs_materialized": true,
-      "file_count": 5,
+      "file_count": 6,
       "stale": false,
       "asof": null
     },
