@@ -48,3 +48,9 @@ notes: >-
   to derive the block once the spread passes `grid_vintage_max_spread_years`. The utility
   `avg_price_cents_kwh` is a bundled-SSO COHORT price, NOT an all-sector or industrial rate —
   the qualification rides on the value's own citation.
+  COUNTY BENCHMARK (#1270): where `SiteProfile.serving_utility_is_county_benchmark` is set, the
+  EIA-861 utility is the county's benchmark, not the campus's own retail utility. The utility value
+  is suffixed `(county benchmark)`, `serving_utility.county_benchmark` is true, and the campus
+  `share_of_utility_pct` citation and profile note call it a share of the benchmark. Springfield
+  is the only such site (DP&L #4922 in Clark County; the 5C CMH01 campus taps ATSI's Benjamin
+  Substation, retail utility Ohio Edison [inference]). The key is omitted when false.

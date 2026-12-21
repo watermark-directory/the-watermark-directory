@@ -1125,9 +1125,12 @@ def _compose_power(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
         and (share.get("annual_consumption_gwh") or {}).get("value") is not None
     ):
         campus_load = share["campus_load_mw"]["value"]
+    # A county-benchmark utility is a denominator, not the campus's supplier
+    # (`SiteProfile.serving_utility_is_county_benchmark`): both stats say so (`study.ts`).
+    benchmark = bool((gp.get("serving_utility") or {}).get("county_benchmark"))
     stats: list[StudyStat] = [
         StudyStat(
-            label="Serving utility",
+            label="County-benchmark utility" if benchmark else "Serving utility",
             value=str(utility_profile.get("utility")),
             evidence="verified",
             basis="grounded",
@@ -1137,7 +1140,11 @@ def _compose_power(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
     if campus_load is not None and utility_share is not None:
         stats.append(
             StudyStat(
-                label="Campus share of utility load",
+                label=(
+                    "Campus share of county-benchmark utility load"
+                    if benchmark
+                    else "Campus share of utility load"
+                ),
                 value=f"{_js_to_fixed(utility_share, 2)}%",
                 evidence="inference",
                 basis="modeled",

@@ -1,7 +1,7 @@
 {
   "site": "new-albany",
   "catalog_version": "9b0afe0bba568e8f37e02aef7e4cdf3c35fdf4216eb048c5c7e74a4e48fd9211",
-  "contract_version": "2.13.0",
+  "contract_version": "2.14.0",
   "atoms": [
     {
       "handle": "concept:new-albany:7q10",

@@ -1324,6 +1324,16 @@ class SiteProfile(BaseModel):
     serving_utility_source: Literal["document", "connector", "reference", "assumption"] = (
         "reference"
     )
+    # True when ``eia861_utility_number`` names a COUNTY BENCHMARK utility, not the disclosed
+    # campus's own retail utility / load-serving entity. The EIA-861 service-territory file is
+    # county-grained, so the county's dominant IOU is a sound denominator for "how big is the
+    # local grid" but not a statement of who serves the campus: Springfield's 5C CMH01 connects
+    # through ATSI's Benjamin Substation tap while DP&L (#4922) is the Clark County benchmark.
+    # When set, ``watermark.grid.utility`` labels the utility value, its citation trail and the
+    # campus ``share_of_utility_pct`` as a share of the benchmark, and every reader says so. The
+    # ``serving_utility_citation`` must carry the WHY (which utility actually serves the campus,
+    # at what evidence register) — this flag only stops the label from contradicting it.
+    serving_utility_is_county_benchmark: bool = False
 
     # --- Air-quality met stations (watermark.air.connectors, #1179 → #1180 seam) ----------
     # The AERMET surface + upper-air observing stations a Tier-1 AERMOD run for this site draws

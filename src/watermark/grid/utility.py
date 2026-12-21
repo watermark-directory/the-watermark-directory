@@ -159,6 +159,16 @@ def _serving_utility(
         if prof.serving_utility_source == "document"
         else "identified from the EIA-861 service-territory file"
     )
+    benchmark = prof.serving_utility_is_county_benchmark
+    # A county benchmark is a denominator, not an identification of who serves the campus: the
+    # value says so where it is read, and the note says what every downstream share is against.
+    subject = (
+        f"The county-benchmark utility ({utility_name}) is {grounding} — it is NOT the "
+        "campus's retail utility (see the utility citation), so every figure struck against it "
+        "is a share of the county benchmark"
+        if benchmark
+        else f"Serving utility is {grounding}"
+    )
     rto_clause = (
         f"RTO={ba.rto_name} is authoritative"
         if ba.confirmed
@@ -166,7 +176,7 @@ def _serving_utility(
     )
     return ServingUtility(
         utility=CitedFact(
-            value=utility_name,
+            value=f"{utility_name} (county benchmark)" if benchmark else utility_name,
             source=prof.serving_utility_source,
             citation=prof.serving_utility_citation,
             confidence="high",
@@ -197,17 +207,24 @@ def _serving_utility(
         ),
         note=(
             (
-                f"Serving utility is {grounding}; {rto_clause}. The retail "
+                f"{subject}; {rto_clause}. The retail "
                 f"service area is the utility's own ({reg_short}), not a PUC-certified IOU "
                 f"territory; it is confirmed against the EIA-861 service-territory file (#94)."
             )
             if is_public
             else (
-                f"Serving utility is {grounding}; {rto_clause}. The retail "
+                f"{subject}; {rto_clause}. The campus's own retail utility can be confirmed only "
+                f"against the {reg_short} service-territory map (#94), not this county-grained "
+                f"EIA-861 file."
+            )
+            if benchmark
+            else (
+                f"{subject}; {rto_clause}. The retail "
                 f"service-territory boundary is formally confirmed against the EIA-861 territory "
                 f"file / {reg_short} map (#94)."
             )
         ),
+        county_benchmark=benchmark,
     )
 
 
@@ -396,8 +413,16 @@ def derive_grid_profile(*, settings: Settings | None = None) -> GridProfile:
             share_of_utility_pct=ProvenancedValue.derived(
                 round(_share(utility_retail.value, of="utility retail (EIA-861)"), 2),
                 "percent",
-                citation=f"campus {consumption_gwh:.0f} GWh / {utility_profile.utility} "
-                f"{utility_retail.value:,.0f} GWh (EIA-861 {vintages.utility} per-utility)",
+                citation=(
+                    f"campus {consumption_gwh:.0f} GWh / {utility_profile.utility} "
+                    f"{utility_retail.value:,.0f} GWh (EIA-861 {vintages.utility} per-utility)"
+                    + (
+                        " — share of the county-benchmark utility's retail sales, not of the "
+                        "campus's own retail utility"
+                        if prof.serving_utility_is_county_benchmark
+                        else ""
+                    )
+                ),
             ),
             share_of_ba_pct=ProvenancedValue.derived(
                 round(_share(ba_load.value, of="BA annual load (EIA-930)"), 3),
@@ -435,8 +460,15 @@ def derive_grid_profile(*, settings: Settings | None = None) -> GridProfile:
         f"Grid foundation layer (#94). The state, {utility_profile.utility}, and {ba_code} "
         f"denominators are now all connector-sourced — {state_label} retail from EIA (shared with "
         f"#91), per-utility retail from the EIA-861 file, and {ba_code} annual demand from EIA-930. "
-        "The campus is a single load equal to a material fraction of its serving utility's entire "
-        f"retail sales.{vintage_note}"
+        + (
+            "The campus is expressed against the county-benchmark utility's entire retail sales: "
+            f"{utility_profile.utility} is the county's EIA-861 benchmark, not the campus's own "
+            "retail utility, so the utility share is a sense of scale, not a share of the "
+            f"campus's supplier.{vintage_note}"
+            if prof.serving_utility_is_county_benchmark
+            else "The campus is a single load equal to a material fraction of its serving "
+            f"utility's entire retail sales.{vintage_note}"
+        )
         if load_share is not None
         else (
             "Grid foundation layer (#94): per-site grid backdrop only. This site has no "

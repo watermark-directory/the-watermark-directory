@@ -440,3 +440,33 @@ def test_the_eia930_vintage_is_a_config_knob_not_a_call_site_literal() -> None:
     with pytest.raises(OfflineError) as exc:  # no fixture for 1999 — the key names the year
         fetch_ba_annual_load(ba="PJM", settings=settings)
     assert "1999" in str(exc.value)
+
+
+def test_a_county_benchmark_utility_is_labelled_as_one() -> None:
+    """Springfield's EIA-861 utility (DP&L #4922) is the Clark County benchmark, not the 5C
+    CMH01 campus's retail utility (ATSI's Benjamin Substation tap; Ohio Edison [inference]).
+    The value, the flag and the campus share's citation must all say so — the citation alone
+    saying it while the value and share line read as the campus's supplier was the defect
+    (CodeRabbit on PR #2336, ``grid-profile.yaml:152``)."""
+    assert SITES["springfield"].serving_utility_is_county_benchmark
+    gp = load_grid_profile(_committed_grid_settings("springfield"))
+    assert gp is not None
+    su = gp.serving_utility
+    assert su.county_benchmark
+    assert su.utility.value.endswith("(county benchmark)")
+    assert "NOT the campus's retail utility" in su.note
+    assert gp.load_share is not None
+    assert "county-benchmark utility's retail sales" in gp.load_share.share_of_utility_pct.citation
+    assert "county-benchmark" in gp.note
+
+
+def test_only_springfield_is_a_county_benchmark_and_the_flag_is_silent_elsewhere() -> None:
+    """The flag is opt-in per site, and a site without it serializes exactly as it did before
+    the field existed — no ``county_benchmark: false`` key in any other committed profile."""
+    flagged = sorted(s for s, p in SITES.items() if p.serving_utility_is_county_benchmark)
+    assert flagged == ["springfield"]
+    for slug in _GRID_PROFILE_SITES:
+        if slug in flagged:
+            continue
+        text = (REPO_ROOT / "data" / SITES[slug].grid_relpath).read_text(encoding="utf-8")
+        assert "county_benchmark" not in text, slug
