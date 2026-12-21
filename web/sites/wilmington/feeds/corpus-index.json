@@ -1114,11 +1114,11 @@
     "id": "question/lead-wil-ardent-identity",
     "node_class": "question",
     "kind": "lead",
-    "label": "Who is \"Ardent/TAC\"? The second corridor was rezoned for a developer that holds no Clinton County land",
+    "label": "Who is \"Ardent/TAC\"? The second corridor was rezoned for a developer that does not hold the four rezoned tracts",
     "scope": "site",
     "links_out": 3,
     "links_in": 0,
-    "lines": 25,
+    "lines": 26,
     "updated": null
   },
   {
@@ -1129,7 +1129,7 @@
     "scope": "site",
     "links_out": 2,
     "links_in": 0,
-    "lines": 22,
+    "lines": 23,
     "updated": null
   },
   {
