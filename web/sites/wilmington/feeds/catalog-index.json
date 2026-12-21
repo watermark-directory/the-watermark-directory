@@ -1,6 +1,6 @@
 {
   "site": "wilmington",
-  "catalog_version": "dfc502e15ce597748f40899529b635524a488567f6ec443fd821ac5bcb04c275",
+  "catalog_version": "09f52619c598dca5e4f0f361d0378c0debf4b68fd4873e6b1ba24809bed75140",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -1057,6 +1057,14 @@
       "site": "wilmington",
       "local_id": "sos",
       "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:subdivisions-wilmington",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "subdivisions-wilmington",
+      "title": "Clinton County OH political subdivisions — meeting-records registry (Wilmington)",
       "feed": "catalog"
     },
     {

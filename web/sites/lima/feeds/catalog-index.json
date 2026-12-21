@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "81d0fe5c3e2b38f2ffda1ed23ee5f5aeb70c6437dd09691711575e7a907ce1ae",
+  "catalog_version": "1952664f0a569e8301efd5f4411d5d4250a20d7727077cfbb9942bf86039af6c",
   "contract_version": "2.13.0",
   "atoms": [
     {
@@ -2521,6 +2521,14 @@
       "site": "lima",
       "local_id": "subdivisions-wapakoneta",
       "title": "Auglaize County Political-Subdivision Meeting-Records Registry (Wapakoneta)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-wilmington",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-wilmington",
+      "title": "Clinton County OH political subdivisions — meeting-records registry (Wilmington)",
       "feed": "catalog"
     },
     {
