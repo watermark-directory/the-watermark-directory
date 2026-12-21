@@ -147,6 +147,7 @@ a { color: var(--bosc-link); }
   text-decoration: none;
   color: var(--bosc-bg);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .topbar .brand-mark { display: none; } /* the "w." mark — phones only (beats .bosc-mark) */
 .brand-word { font-weight: 800; font-size: var(--fs-body); letter-spacing: -0.2px; }
@@ -167,7 +168,12 @@ a { color: var(--bosc-link); }
 }
 .site-chip::-webkit-details-marker { display: none; }
 .chip-grid { color: #bcd2c4; }
-.chip-place { color: var(--bosc-bg); font-size: var(--fs-sm); font-weight: 700; }
+/* The chip is the one element of the bar that gives when it runs short: a long place name
+   ("Bowling Green · Middleton Twp") ellipsizes rather than pushing the tabs under the platform
+   cluster. The full name stays in the summary's aria-label and in the switcher panel. */
+.site-chip { min-width: 0; max-width: 100%; }
+.chip-place { color: var(--bosc-bg); font-size: var(--fs-sm); font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chip-codename, .chip-caret, .chip-grid { flex-shrink: 0; }
 .chip-codename {
   font-family: var(--bosc-mono);
   font-size: var(--fs-nano);
@@ -202,7 +208,9 @@ a { color: var(--bosc-link); }
   align-self: stretch;
   gap: var(--sp-1);
   margin-left: 0.2rem;
-  min-width: 0;
+  /* Never narrower than its tabs: a shrunk .sections let nowrap tabs spill out of their box and
+     paint under the platform cluster (the 1024px overlap). The chip absorbs the squeeze instead. */
+  flex-shrink: 0;
 }
 .section-tab {
   display: inline-flex;
@@ -223,6 +231,9 @@ a { color: var(--bosc-link); }
 .section-tab.is-locked { color: #6f8377; cursor: default; gap: 0.3rem; }
 .section-tab.is-locked:hover { color: #6f8377; }
 .section-tab-lock { color: #6f8377; flex: 0 0 auto; }
+/* A tab's compact label (`NavItem.shortLabel`) — rendered beside the full one, shown only at the
+   chrome-folds rung (<1280px, see the ladder) where the full labels stop fitting. */
+.tab-label-short { display: none; }
 
 /* ---- About dropdown (no-JS: native <details>); a bone menu with two-line items ---- */
 .nav-dd { position: relative; display: inline-flex; align-items: stretch; }
@@ -304,7 +315,10 @@ a { color: var(--bosc-link); }
 .nav-sheet { display: none; }
 
 /* ---- Topbar right cluster: Docs · Wiki · | · Ask · Search (constant across tiers) ---- */
-.topbar-right { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
+/* Stretched to the bar's height (children stay centered) so the compact "More ▾" menu hangs
+   flush under the bar like the left tabs' dropdowns. `flex-shrink: 0` keeps the cluster whole:
+   when the bar runs short it is the left tabs that must give, never the search box. */
+.topbar-right { margin-left: auto; display: flex; align-items: center; align-self: stretch; flex-shrink: 0; gap: var(--sp-3); }
 .platform-links { display: inline-flex; align-items: center; gap: var(--sp-1); }
 .platform-link {
   color: #bcd2c4;
@@ -314,6 +328,11 @@ a { color: var(--bosc-link); }
   white-space: nowrap;
 }
 .platform-link:hover, .platform-link.active { color: var(--bosc-bg); }
+/* Chrome folds: the "More ▾" — the platform links folded into one dropdown (<1280px only). */
+.nav-more { display: none; }
+.nav-more .nav-dd-summary { display: inline-flex; align-items: center; }
+.nav-more.active .nav-dd-summary { color: var(--bosc-bg); font-weight: 600; }
+.nav-more-menu { left: auto; right: 0; width: 10rem; }
 .topbar-div { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); }
 
 /* Ask — the conversational front door, a chip affordance (not a tab). */
@@ -416,6 +435,7 @@ a { color: var(--bosc-link); }
    (building = full bone, queued/tracking dimmer) since ink would vanish on ink. */
 .phase-pill {
   align-self: center;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
@@ -452,7 +472,7 @@ a { color: var(--bosc-link); }
  */
 /* `static` (not relative) so the panel anchors to the .topbar (sticky = positioned), dropping
    full-width from the whole chrome rather than hanging off the chip. */
-.site-switcher { position: static; display: inline-flex; align-items: stretch; }
+.site-switcher { position: static; display: inline-flex; align-items: stretch; min-width: 0; }
 .switcher-menu {
   position: absolute;
   top: 100%;
@@ -1767,8 +1787,13 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
    CSS variables can't be used inside @media, so these are documented constants,
    not tokens. New components should reuse a rung rather than invent a width:
 
+     1279px  chrome folds          topbar platform links (Docs · Wiki) → "More ▾";
+                                   tabs swap to their `shortLabel` (Study, Record);
+                                   Ask drops its label; search narrows
+     1100px  chrome trims          wordmark → "w." mark, chip codename + Submit label hide
      1000px  rail collapses        two-column shell (.layout) → single column
-      900px  chrome trims          topbar Ask drops its label
+      900px  chrome trims          site phase pill hides; search narrows again,
+                                   tab padding tightens
       800px  nav collapses         topbar tabs → burger menu
       640px  grids stack           fixed 2-col grids (.rb-grid, .ph-attrs) → 1col
       560px  compact chrome        brand tagline / search keycap hide
@@ -1780,6 +1805,28 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
    (overflow-wrap). No horizontal overflow at 360px. The dead .facts/.fields
    rules (the only uncollapsed 2-col grids) were removed.
    ============================================================================ */
+/* Chrome folds — below this the full bar (site tier: chip + four tabs + Docs · Wiki + Submit +
+   Ask + search) no longer fits, and the left tabs ran under the platform cluster at 1024px.
+   Measured, not guessed: with full labels Lima's (short) chip starts to ellipsize at ~1235px. */
+@media (max-width: 1279px) {
+  .platform-links { display: none; }
+  .nav-more { display: inline-flex; }
+  .tab-label.has-short { display: none; }
+  .tab-label-short { display: inline; }
+  .topbar-ask-label { display: none; }
+  .search { width: 9rem; }
+}
+/* Chrome trims — the bar keeps its tabs down to the burger (800px) only by shedding what repeats
+   elsewhere: the wordmark → the "w." mark (still the home link), the codename (the switcher panel
+   names it), Submit's label (the + pill keeps "Submit" as its aria-label and title). */
+@media (max-width: 1100px) {
+  .brand-word, .chip-codename, .topbar-submit-label { display: none; }
+  .topbar .brand-mark { display: inline-block; }
+}
+@media (max-width: 900px) {
+  .search { width: 7rem; }
+  .section-tab { padding: 0 var(--sp-2); }
+}
 @media (max-width: 1000px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .section-toc {
@@ -1814,7 +1861,7 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
   }
   /* Desktop tabs/links are replaced by the sheet on phones; the brand collapses to "w.". */
   .sections { display: none; }
-  .platform-links, .topbar-div, .topbar-ask, .topbar-submit, .brand-sep { display: none; }
+  .platform-links, .nav-more, .topbar-div, .topbar-ask, .topbar-submit, .brand-sep { display: none; }
   .brand-word { display: none; }
   .topbar .brand-mark { display: inline-block; }
   .sheet-platform { display: flex; gap: var(--sp-2); padding: 0 var(--sp-1); }
@@ -1908,9 +1955,6 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
   .switcher-row { padding: var(--sp-3) var(--sp-2); }
   .switcher-foot { flex-direction: column; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-3); }
   .switcher-foot-index { margin-left: 0; align-self: stretch; text-align: center; }
-}
-@media (max-width: 900px) {
-  .topbar-ask-label { display: none; }
 }
 @media (max-width: 640px) { .footer-nav { grid-template-columns: 1fr; gap: var(--sp-5) 0; } }
 @media (max-width: 560px) {

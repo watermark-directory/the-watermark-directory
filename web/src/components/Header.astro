@@ -52,6 +52,8 @@ const tier: "network" | "site" = current ? "site" : "network";
 const hypItems = getHypotheses();
 const networkTabsList = networkTabs(hypItems);
 const platformList = platformLinks();
+// Lights the chrome-folds "More ▾" when the page is one of the platform links it folds.
+const platformActive = platformList.some((p) => p.section === active);
 // The site-tier tab set for the current site: a coming-soon peer gets the registry-only locked bar;
 // a built site (or the global-default) gets the real bundle-backed tabs. The desktop left tabs use
 // it on a site page (network tabs off-network); the mobile sheet's "This site" group always does.
@@ -221,7 +223,8 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
           return (
             <details class:list={["nav-dd", "nav-mega", { active: isActive }]}>
               <summary class="section-tab nav-dd-summary" aria-current={isActive ? "page" : undefined}>
-                {item.label}
+                <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
+                {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
                 <span class="nav-dd-caret" aria-hidden="true">▾</span>
               </summary>
               <div class="nav-mega-menu">
@@ -264,7 +267,8 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
           return (
             <details class:list={["nav-dd", { active: isActive }]}>
               <summary class="section-tab nav-dd-summary" aria-current={isActive ? "page" : undefined}>
-                {item.label}
+                <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
+                {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
                 <span class="nav-dd-caret" aria-hidden="true">▾</span>
               </summary>
               <div class="nav-dd-menu">
@@ -287,7 +291,8 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
           // (the page doesn't exist) — the watch page itself lists what will land there.
           return (
             <span class="section-tab is-locked" aria-disabled="true" title={`${item.label} — coming soon`}>
-              {item.label}
+              <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
+              {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
               <Icon name="locked" size={11} class="section-tab-lock" />
             </span>
           );
@@ -298,7 +303,8 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
             href={withBase(item.href)}
             aria-current={isActive ? "page" : undefined}
           >
-            {item.label}
+            <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
+            {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
           </a>
         );
       })
@@ -396,7 +402,7 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
     </div>
   </nav>
 
-  <!-- Platform cluster (right) — Docs · Wiki · | · Submit · Ask · Search. Constant across tiers. -->
+  <!-- Platform cluster (right) — Docs · Wiki (More ▾ at <1280px) · | · Submit · Ask · Search. Constant across tiers. -->
   <div class="topbar-right">
     <!-- display:contents keeps children as direct flex items of .topbar-right -->
     <nav aria-label="Global navigation" style="display: contents">
@@ -413,10 +419,34 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
           ))
         }
       </span>
+      {/* Chrome folds (<1280px, site.css's ladder): the same platform links folded into one
+          "More ▾" dropdown, so the left tabs never run under them. Hidden above that rung and
+          below the burger rung (800px), where the sheet's Platform group carries them. */}
+      <details class:list={["nav-dd", "nav-more", { active: platformActive }]}>
+        <summary class="platform-link nav-dd-summary" aria-current={platformActive ? "page" : undefined}>
+          More
+          <span class="nav-dd-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="nav-dd-menu nav-more-menu">
+          {
+            platformList.map((item) => (
+              <a
+                class="nav-dd-item"
+                href={withBase(item.href)}
+                aria-current={active === item.section ? "page" : undefined}
+              >
+                <span class="nav-dd-item-label">{item.label}</span>
+              </a>
+            ))
+          }
+        </div>
+      </details>
       <span class="topbar-div" aria-hidden="true"></span>
       <a
         class:list={["topbar-submit", { active: active === SUBMIT_LINK.section }]}
         href={withBase(SUBMIT_LINK.href)}
+        aria-label={SUBMIT_LINK.label}
+        title={SUBMIT_LINK.label}
         aria-current={active === SUBMIT_LINK.section ? "page" : undefined}
       >
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -428,6 +458,8 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
       <a
         class:list={["topbar-ask", { active: active === "ask" }]}
         href={withBase("/ask")}
+        aria-label="Ask the corpus"
+        title="Ask the corpus"
         aria-current={active === "ask" ? "page" : undefined}
       >
         <Icon name="ask" size={15} /> <span class="topbar-ask-label">Ask</span>
