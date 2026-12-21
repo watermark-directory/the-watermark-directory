@@ -32,6 +32,7 @@ from watermark.sites._gis_schemas import (
     PIQUA_ZONING_SCHEMA,
     PUTNAM_PARCEL_SCHEMA,
     RICHLAND_PARCEL_SCHEMA,
+    SCIOTO_PARCEL_SCHEMA,
     SHELBY_PARCEL_SCHEMA,
     SIDNEY_ZONING_SCHEMA,
     VAN_WERT_PARCEL_SCHEMA,
@@ -4838,7 +4839,8 @@ _BOWLING_GREEN = SiteProfile(
 # as Troy/Piqua's #1484 relocation. Backdrop onboarded 2026-12-17 (`watermark onboard portsmouth`:
 # Atlas-14, NASA POWER, QCEW + ACS, RSEI, EIA consumer-energy + grid on AEP Ohio), so backdrop and
 # record are live. Facility is live on Ohio EPA's final air PTI P0140356 (2026-11-17, #2256);
-# places stays absent until the campus parcels are committed.
+# places is live on the TILTED GATE LLC holding from Scioto County's own CAMA layer (26 parcels,
+# 712.9 ac planar, data/reference/portsmouth/parcel-assemblage.geojson, #2256).
 _PORTSMOUTH = SiteProfile(
     slug="portsmouth",
     # The footprint's own drainage (#2256). The Dazzler filings place it in HUC8 05090103 (Little
@@ -4870,9 +4872,9 @@ _PORTSMOUTH = SiteProfile(
     econ_fips="39145",
     eia861_utility_number=14006,  # [verified] Ohio Power Co (AEP Ohio) — PUCO Electric Service Areas layer at the footprint
     eia_state="OH",
-    parcels_url=(  # [reference] OGRIP Ohio statewide parcels public view, scoped to County='Scioto'
-        "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/"
-        "OhioStatewidePacels_full_view/FeatureServer/0"
+    parcels_url=(  # [verified] Scioto County's own auditor-CAMA layer (county engineer OneView, #2256)
+        "https://www.sciotocountyengineer.org/arcgis/rest/services/OneView/"
+        "ParcelDocuments/MapServer/0"
     ),
     zoning_url="TODO",  # [open] pending a Scioto County / Green Township zoning REST endpoint
     floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28)
@@ -4881,27 +4883,31 @@ _PORTSMOUTH = SiteProfile(
     gnis_default_state="OH",
     hydro_utm_epsg=32617,  # [verified] UTM 17N (Portsmouth area ~82.84 degW; zone 17 spans 84-78 degW)
     lsc_default_ga="136",
-    gis_parcel=OHIO_STATEWIDE_PARCEL_SCHEMA.model_copy(
-        update={
-            "reference_dir": "portsmouth-gis",
-            "query_scope": "County='Scioto'",
-            # Scioto's LocalParcelIDs are alphanumeric (e.g. '23ROW'); the inherited "dashless"
-            # rule strips letters, so a lookup would query '23' and miss the stored parcel.
-            "id_normalize": "verbatim",
-        }
-    ),  # [reference] OGRIP scoped to Scioto
+    # [verified] owner + CAMA + deed locator on one county layer (#2256). Replaces the OGRIP
+    # statewide view, which carries no owner and served a stale 2023 snapshot at the footprint.
+    gis_parcel=SCIOTO_PARCEL_SCHEMA,
     gis_zoning=None,
     gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "portsmouth-gis"}),
     design_lat=38.606686,  # [verified] Dazzler footprint = NOAA Atlas-14 point
     design_lon=-82.839197,
     corridor_name="TODO",  # [open] pending the receiving-water design corridor
-    dominant_hsg="TODO",  # [open] pending an SSURGO pull over the campus footprint
-    hsg_citation="TODO",
+    dominant_hsg="C",  # [verified] SSURGO over the committed TILTED GATE LLC holding (#2256) — majority
+    hsg_citation=(
+        "USDA NRCS SSURGO via Soil Data Access, 24x24 grid over the committed TILTED GATE LLC "
+        "holding (data/reference/portsmouth/parcel-assemblage.geojson, 2026-12-21): of 310 "
+        "points, 297 rated - C 166 (56%), B 82 (28%), C/D 35 (12%), A 14 (5%). C is the "
+        "majority on either drainage basis (drained C + C/D = 68%; undrained C 56% against D "
+        "12%). A 16x16 grid agrees (C 58% of 124). The onboard default 8x8 grid is too coarse "
+        "for a 713 ac holding: it ties B 8 / C 8 of 21 and its alphabetical tie-break reports B, "
+        "so `watermark onboard portsmouth` flags a difference that the denser grids resolve. "
+        "Both responses are recorded under tests/fixtures/hydrology/ssurgo/ "
+        "(5e460bd61f33d9d7, 992d057a4cf58e8d)."
+    ),
     pre_cover="TODO",
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/portsmouth/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/portsmouth/parcel-assemblage.geojson",  # [verified] TILTED GATE LLC holding, Scioto CAMA
     footprint_relpath="extracted/portsmouth/bosc-site-footprint.yaml",  # [open] pending the campus footprint
     climatology_relpath="reference/hydrology/portsmouth/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/portsmouth/atlas14-corridor-ddf.yaml",

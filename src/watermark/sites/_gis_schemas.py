@@ -1861,3 +1861,115 @@ CLARK_PARCEL_SCHEMA = GisParcelSchema(
         ),
     ),
 )
+
+
+# Scioto County, Ohio (Portsmouth / Project Dazzler, #2256) — the county's OWN auditor-CAMA join, on
+# the Scioto County Engineer's ArcGIS Server ("OneView" — the map the Auditor's site links to),
+# ``OneView/ParcelDocuments`` MapServer layer 0 ``SciotoParcels``. It replaces the OGRIP statewide
+# view for this site: that layer carries no owner at all and, at the Dazzler footprint, still
+# served a 2023 snapshot (06-1044.000, mailed to Norfolk VA) of a parcel the county has since
+# renumbered. Two server limits shape the schema: ArcGIS Server 10.3 cannot emit ``f=geojson``
+# (``geometry_format="esri_json"``) and the layer reports ``supportsPagination: false``.
+SCIOTO_PARCEL_SCHEMA = GisParcelSchema(
+    connector="scioto_gis",
+    reference_dir="portsmouth-gis",
+    page_size=1000,  # the layer's maxRecordCount; it cannot page past it
+    out_fields=(
+        "SciotoParcels.PinAnno",
+        "SciotoParcels.OwnerName",
+        "SciotoParcels.DeededOwner",
+        "SciotoParcels.StreetAddressFull",
+        "SciotoParcels.LocCity",
+        "SciotoParcels.LocZipCode",
+        "SciotoParcels.OwnerStreetNumber",
+        "SciotoParcels.OwnerStreetName",
+        "SciotoParcels.OwnerStreetSuffix",
+        "SciotoParcels.OwnerCity",
+        "SciotoParcels.OwnerState",
+        "SciotoParcels.OwnerZipcode",
+        "SciotoParcels.ClassificationId",
+        "SciotoParcels.Acres",
+        "SciotoParcels.MktLandValue",
+        "SciotoParcels.MktImprValue",
+        "SciotoParcels.MktTotalValue",
+        "SciotoParcels.CAUVValue",
+        "SciotoParcels.District",
+        "SciotoParcels.SchDist",
+        "SciotoParcels.NeighborhoodCode",
+        "SciotoParcels.SaleDate",
+        "SciotoParcels.SaleAmount",
+        "SciotoParcels.ValidSale",
+        # Not mapped onto ``Parcel`` — requested so the recorded response carries the deed
+        # locator, the sale's parcel count and the legal text verbatim for citation.
+        "SciotoParcels.NumberOfPropertiesInSale",
+        "SciotoParcels.DeedVolume",
+        "SciotoParcels.DeedPage",
+        "SciotoParcels.Conveyance",
+        "SciotoParcels.InstumentDate",
+        "SciotoParcels.LegalDescription",
+        "SciotoParcels.TaxPayerName",
+        "SciotoParcels.ActiveYear",
+    ),
+    id_field="SciotoParcels.PinAnno",  # dashed auditor form, e.g. "06-1041.000"
+    owner_field="SciotoParcels.OwnerName",
+    owner_2_field="",
+    deeded_owner_field="SciotoParcels.DeededOwner",
+    situs_fields=(
+        "SciotoParcels.StreetAddressFull",
+        "SciotoParcels.LocCity",
+        "SciotoParcels.LocZipCode",
+    ),
+    owner_addr_fields=(
+        "SciotoParcels.OwnerStreetNumber",
+        "SciotoParcels.OwnerStreetName",
+        "SciotoParcels.OwnerStreetSuffix",
+        "SciotoParcels.OwnerCity",
+        "SciotoParcels.OwnerState",
+        "SciotoParcels.OwnerZipcode",
+    ),
+    land_use_field="SciotoParcels.ClassificationId",
+    acres_field="SciotoParcels.Acres",
+    market_land_field="SciotoParcels.MktLandValue",
+    market_improvement_field="SciotoParcels.MktImprValue",
+    market_total_field="SciotoParcels.MktTotalValue",
+    cauv_field="SciotoParcels.CAUVValue",
+    tax_district_field="SciotoParcels.District",  # "06" = Green Township
+    school_field="SciotoParcels.SchDist",
+    neighborhood_field="SciotoParcels.NeighborhoodCode",
+    sale_date_field="SciotoParcels.SaleDate",  # esriFieldTypeDate (epoch-millis)
+    sale_amount_field="SciotoParcels.SaleAmount",
+    valid_sale_field="SciotoParcels.ValidSale",  # "Y"/"N", stored verbatim
+    id_normalize="verbatim",
+    date_decode="epoch_millis",
+    land_use_decode="int",
+    geometry_format="esri_json",
+    supports_pagination=False,
+    deed_id_regex=r"\b\d{2}-\d{4}\.\d{3}\b",  # dashed Scioto auditor form, e.g. 06-1041.000
+    meta=GisMeta(
+        subject="Scioto County, Ohio parcels (county engineer OneView — auditor CAMA join)",
+        source="Scioto County Engineer ArcGIS Server (sciotocountyengineer.org, OneView) — "
+        "OneView/ParcelDocuments MapServer layer 0 SciotoParcels (auditor CAMA + geometry)",
+        source_url=(
+            "https://www.sciotocountyengineer.org/arcgis/rest/services/OneView/"
+            "ParcelDocuments/MapServer/0"
+        ),
+        caveats=(
+            "Values are verbatim from the county CAMA join; null means the service had no value.",
+            "Acres reads 0 for many town lots (the Franklin Furnace village parcels on Poplar / "
+            "Pine / Maple / Walnut St and Ironton Ave): 'not carried', not zero acres. Measure "
+            "planar acreage from the geometry and report it separately; never sum a 0 in.",
+            "SaleDate / SaleAmount / NumberOfPropertiesInSale / DeedVolume / DeedPage / "
+            "Conveyance are the CAMA's LAST-SALE fields. A multi-parcel sale repeats its TOTAL "
+            "price on every parcel in it — never sum SaleAmount across parcels. The parcel count "
+            "is the count at the time of sale and need not match today's parcel set (splits and "
+            "combinations follow).",
+            "The grantor is NOT on this layer. A parcel's last sale says who bought, not from whom.",
+            "ArcGIS Server 10.3: no f=geojson (geometry arrives as Esri rings in WKID 4326 on "
+            "request and is converted client-side) and no pagination (maxRecordCount 1000).",
+            "Right-county guard: Scioto County OHIO (FIPS 39145), Green Township = district 06, "
+            "native WKID 3857. Not Scioto Township (Pickaway / Delaware / Jackson / Pike).",
+            "Field names + samples confirmed from the live layer-0 metadata + queries "
+            "(2026-12-21).",
+        ),
+    ),
+)

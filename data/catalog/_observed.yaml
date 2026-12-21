@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-21T17:22:18.422485+00:00'
+reconciled_at: '2026-12-21T17:38:07.995138+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -61,10 +61,10 @@ entries:
     site_scope: basin-shared
   air-met-stations:
     exists: true
-    sha256: 62b8f2ea76e2aa961b5ca3c7322ba9c89e5a3873c4ccafb33eeb327815d8d0ce
-    size_bytes: 7614
+    sha256: 6ca061123f22dcae691777ef172963e235de203ff6d4a6d8d00807f3557c8779
+    size_bytes: 9096
     lfs_materialized: true
-    file_count: 5
+    file_count: 6
     missing: []
     asof: null
     stale: false
@@ -82,6 +82,14 @@ entries:
         exists: true
         sha256: 8815e144a081374d59d50ab86b37fc411d63aa85106b33367103e4cdb28dc915
         size_bytes: 1420
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: a7b055a5e80a55172a177f5b5baaba3b52f3cfe56f7858d3e92c99a2da3b35df
+        size_bytes: 1482
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3916,10 +3924,10 @@ entries:
     site_scope: site:ottawa
   parcel-assemblage:
     exists: true
-    sha256: 45278c991514b0b0af43b259b19e47db819d399082c7840e0ed4b1d67f70b98a
-    size_bytes: 592997
+    sha256: c96154603dc94321a5d7d5c6384a13d1b0242013531b27b3ee5baef8eab5b4bb
+    size_bytes: 673769
     lfs_materialized: true
-    file_count: 13
+    file_count: 14
     missing: []
     asof: null
     stale: false
@@ -3961,6 +3969,14 @@ entries:
         exists: true
         sha256: 59eb992d0bca9c46765eb369b175e2978716c409ecb2d6de977309f936883816
         size_bytes: 14657
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: 7234b09112dc02599e060db3ec0ac7827fd4196e77a239c321178435720331fb
+        size_bytes: 80772
         lfs_materialized: true
         file_count: 1
         asof: null

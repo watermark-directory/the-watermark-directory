@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import itertools
 from pathlib import Path
 
 import pytest
 
+from watermark import sites
 from watermark.config import Settings
 from watermark.hydrology.connectors import allen_gis
 from watermark.hydrology.connectors._cache import HydroOfflineError
@@ -425,3 +427,65 @@ def test_bowling_green_two_operators_are_invisible_to_an_owner_search() -> None:
     assert clop[0].acres == pytest.approx(11.8)
     assert clop[0].last_sale_date == "2025-02-03"
     assert clop[0].last_sale_amount == 1_105_000
+
+
+# --- Scioto County (Portsmouth): a pre-10.4 ArcGIS server (#2256) ---------------------------
+def _portsmouth_offline() -> Settings:
+    return Settings(
+        site="portsmouth",
+        data_dir=REPO_ROOT / "data",
+        hydro_offline=True,
+        hydro_fixtures_dir=FIXTURES / "hydrology",
+    )
+
+
+def _ring_area(ring: list[list[float]]) -> float:
+    return sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in itertools.pairwise(ring)) / 2
+
+
+def test_esri_polygon_to_geojson_rewinds_and_keeps_holes() -> None:
+    # Esri: exterior clockwise, hole counter-clockwise. RFC 7946 wants the opposite.
+    outer = [[0.0, 0.0], [0.0, 10.0], [10.0, 10.0], [10.0, 0.0], [0.0, 0.0]]  # clockwise
+    hole = [[2.0, 2.0], [4.0, 2.0], [4.0, 4.0], [2.0, 4.0], [2.0, 2.0]]  # counter-clockwise
+    geom = allen_gis.esri_polygon_to_geojson({"rings": [outer, hole]})
+    assert geom is not None
+    assert geom["type"] == "Polygon"
+    ext, inner = geom["coordinates"]
+    assert _ring_area(ext) > 0  # exterior now counter-clockwise
+    assert _ring_area(inner) < 0  # hole now clockwise
+
+
+def test_esri_polygon_to_geojson_two_exteriors_is_a_multipolygon() -> None:
+    a = [[0.0, 0.0], [0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]]
+    b = [[5.0, 5.0], [5.0, 6.0], [6.0, 6.0], [6.0, 5.0], [5.0, 5.0]]
+    geom = allen_gis.esri_polygon_to_geojson({"rings": [a, b]})
+    assert geom is not None
+    assert geom["type"] == "MultiPolygon"
+    assert len(geom["coordinates"]) == 2
+    assert allen_gis.esri_polygon_to_geojson(None) is None
+
+
+def test_unpageable_layer_refuses_a_truncated_result() -> None:
+    schema = sites.get_profile("portsmouth").gis_parcel
+    assert schema is not None
+    assert schema.supports_pagination is False
+    assert allen_gis._page_params(schema, 0) == {}  # the server rejects resultOffset outright
+    allen_gis._refuse_truncation({"features": []}, schema)  # a complete page passes
+    with pytest.raises(allen_gis.AllenGisError, match="cannot page"):
+        allen_gis._refuse_truncation({"exceededTransferLimit": True}, schema)
+
+
+def test_portsmouth_tilted_gate_holding_offline() -> None:
+    fc = allen_gis.parcels_geojson_by_owner("TILTED GATE", settings=_portsmouth_offline())
+    feats = fc["features"]
+    assert len(feats) == 26  # the holding as of the committed fixture
+    by_id = {f["properties"]["parcel_id"]: f for f in feats}
+    anchor = by_id["06-1041.000"]  # 3640 Gallia Pike, the 480.7 ac parcel
+    assert anchor["properties"]["owner"] == "TILTED GATE LLC"
+    assert anchor["properties"]["transfer_date"] == "2026-01-28"
+    assert all(f["geometry"]["type"] in ("Polygon", "MultiPolygon") for f in feats)
+    assert all(
+        _ring_area(f["geometry"]["coordinates"][0]) > 0
+        for f in feats
+        if f["geometry"]["type"] == "Polygon"
+    )
