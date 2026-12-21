@@ -19,7 +19,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": "2026-08-26"
+    "updated": "2026-12-21"
   },
   {
     "id": "artifact/eric-benson",
@@ -41,7 +41,7 @@
     "links_out": 1,
     "links_in": 2,
     "lines": 13,
-    "updated": "2026-08-26"
+    "updated": "2026-12-21"
   },
   {
     "id": "artifact/sandusky-bay",
@@ -52,7 +52,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": "2026-08-26"
+    "updated": "2026-12-21"
   },
   {
     "id": "artifact/site-sandusky",
@@ -1042,7 +1042,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 21,
-    "updated": "2026-08-26"
+    "updated": "2026-12-21"
   },
   {
     "id": "record/oepa-sandusky-p0137086-pti",
@@ -1130,7 +1130,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 16,
-    "updated": "2026-08-26"
+    "updated": "2026-12-21"
   },
   {
     "id": "relation/npdes-2pf00001-discharges-to-sandusky-bay",
@@ -1141,6 +1141,6 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 16,
-    "updated": "2026-08-26"
+    "updated": "2026-12-21"
   }
 ]
