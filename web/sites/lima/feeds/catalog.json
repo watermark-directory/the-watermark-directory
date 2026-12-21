@@ -15617,7 +15617,7 @@
     "site_scope": "slug-scoped",
     "cadence": "on-demand",
     "ttl_days": null,
-    "last_refreshed": "2026-12-21",
+    "last_refreshed": "2026-07-13",
     "tags": [
       "parcels",
       "gis",
