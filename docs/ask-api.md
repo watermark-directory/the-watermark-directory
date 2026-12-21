@@ -88,7 +88,7 @@ apply. This is the surface described by the discovery files
       "title": "Roundabouts OPC — summary",
       // Root-absolute deep link (pre-deploy-base) to the page the unit lives on. Site-rooted:
       // the index stamps it with `siteUrl()`. Wiki units are `/wiki/…` and name no site.
-      "url": "/network/american-sugar-creek-allen-co/site/records/opc/",
+      "url": "/network/lima/record/records/opc/",
       "source": "aedg/roundabouts.summary.opc.yaml",  // the artifact read — often extracted YAML
       "doc_rel": "aedg/PRR-01-bundle.ocr.pdf",        // the source document, when one joins
       "page": 318,

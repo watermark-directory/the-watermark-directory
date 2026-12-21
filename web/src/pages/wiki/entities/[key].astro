@@ -373,7 +373,7 @@ const roleLine = (roles: Record<string, number>): string =>
                     The href is the CURATING site's, not the ambient one: a profile is one site's
                     record of an individual, and this page is network-global. */}
                 Profile ({placeOf(site)} record):{" "}
-                <a href={`${siteHref(site, "/site/people/")}${person.slug}/`}>{person.name}</a>
+                <a href={`${siteHref(site, "/record/people/")}${person.slug}/`}>{person.name}</a>
               </li>
             ))}
           </ul>

@@ -26,7 +26,7 @@
  *
  * DOM-free and `import.meta.env`-free. Hrefs come back **pre-deploy-base** (`/network/…`), the
  * same convention as `nav.ts`; the template applies `withBase`. The one impure-looking import is
- * `currentSiteForPath`, which resolves `/network/american-sugar-creek-allen-co` to "Lima, OH"
+ * `currentSiteForPath`, which resolves `/network/lima` to "Lima, OH"
  * from the registry — the issue's requirement that a deep Lima page and a deep Fort Wayne page be
  * distinguishable at a glance.
  */
@@ -52,7 +52,7 @@ interface TrailNode {
   label: string | ((segment: string) => string);
   /** This node addresses no page — its crumb renders as plain text rather than a link. */
   unlinked?: boolean;
-  /** The node's canonical href ends in `/` (a directory-style landing, e.g. `/site/records/`). */
+  /** The node's canonical href ends in `/` (a directory-style landing, e.g. `/record/records/`). */
   slash?: boolean;
   /**
    * Contributes a crumb only when it IS the current page, never as an ancestor.
@@ -99,7 +99,7 @@ function humanize(segment: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-/** The record facets under `<site>/site/` — leaf pages of The Record, each an index + detail pair. */
+/** The record facets under `<site>/record/` — leaf pages of The Record, each an index + detail pair. */
 const RECORD_CHILDREN: Record<string, TrailNode> = {
   documents: {
     label: "Documents",
@@ -208,7 +208,7 @@ const SITE_CHILDREN: Record<string, TrailNode> = {
       "toxics-and-the-corridor": { label: "Toxics and the corridor" },
     },
   },
-  site: { label: "The record", slash: true, children: RECORD_CHILDREN },
+  record: { label: "The record", slash: true, children: RECORD_CHILDREN },
   // The reader-composed **Walk** (#1090). Since #1972 this namespace is the UGC subsystem's
   // alone — the editorial walk moved to `/walk/` below, so a breadcrumb no longer has to mean two
   // unrelated things depending on which child it lands in.

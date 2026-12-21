@@ -37,7 +37,7 @@ export function compareDocs(a: DocData, b: DocData, key: string, numeric: boolea
 // `matchesDoc` above filters the rows a page happens to have SSR'd. That is the fallback: once
 // the per-site `catalog.json` loads, the toolbar filters the whole listing instead, and it is
 // this pair that decides what a facet means on a 1,619-file production. Both the endpoint that
-// writes the asset (`pages/network/[site]/site/documents/catalog.json.ts`) and the glue that
+// writes the asset (`pages/network/[site]/record/documents/catalog.json.ts`) and the glue that
 // reads it (`scripts/doc-catalog.ts`) import the row type and these predicates from here, so the
 // compact field encoding is declared once and the two halves cannot drift.
 

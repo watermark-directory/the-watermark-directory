@@ -42,7 +42,7 @@ const GRID_MARKERS = ['class="hub-grid"', 'class="doors"'];
 const NAMED_HUBS = [
   "src/pages/docs/index.astro",
   "src/pages/wiki/index.astro",
-  "src/pages/network/[site]/site/index.astro",
+  "src/pages/network/[site]/record/index.astro",
   "src/pages/network/[site]/lens/[lens].astro",
   "src/pages/network/[site]/reports/index.astro",
 ];

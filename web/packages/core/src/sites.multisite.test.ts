@@ -79,9 +79,7 @@ describe("multi-site chrome parity (#746)", () => {
     expect(siteForPathIn(SITES, "/network/defiance/environment")).toBeNull();
     expect(siteForPathIn(WITH_DEFIANCE, "/network/defiance/environment")?.slug).toBe("defiance");
     // Lima still routes to Lima, unaffected by any other site's presence.
-    expect(siteForPathIn(WITH_DEFIANCE, "/network/american-sugar-creek-allen-co/timeline")?.slug).toBe(
-      "lima",
-    );
+    expect(siteForPathIn(WITH_DEFIANCE, "/network/lima/timeline")?.slug).toBe("lima");
     expect(siteForPathIn(SITES, "/network/fort-wayne")?.slug).toBe("fort-wayne");
   });
 
@@ -113,7 +111,7 @@ describe("multi-site chrome parity (#746)", () => {
     // Fort Wayne is selectable — both resolvers return it.
     expect(siteForPathIn(SITES, "/network/fort-wayne")?.slug).toBe("fort-wayne");
     expect(currentSiteForPath("/network/fort-wayne")?.slug).toBe("fort-wayne");
-    expect(currentSiteForPath("/network/american-sugar-creek-allen-co/timeline")?.slug).toBe("lima");
+    expect(currentSiteForPath("/network/lima/timeline")?.slug).toBe("lima");
     // Off the network (the directory + cross-cutting globals) → no current site.
     expect(currentSiteForPath("/")).toBeNull();
     expect(currentSiteForPath("/about")).toBeNull();

@@ -1,5 +1,5 @@
 ---
-// One level below a collection (#1887) — `…/site/documents/<collection>/<sub>/`.
+// One level below a collection (#1887) — `…/record/documents/<collection>/<sub>/`.
 //
 // `<sub>` is one of two things, and they share a route file because Astro resolves routes by
 // pattern: two files at `[collection]/[x]` would be a duplicate-pattern conflict, so the branch
@@ -81,8 +81,8 @@ const { collectionTitle, collectionSlug, containerSlug, page, entries } = Astro.
 
 const isContainer = containerSlug !== null;
 const base = isContainer
-  ? `/site/documents/${collectionSlug}/${containerSlug}`
-  : `/site/documents/${collectionSlug}`;
+  ? `/record/documents/${collectionSlug}/${containerSlug}`
+  : `/record/documents/${collectionSlug}`;
 const pages = pageCount(entries.length, DOCS_PER_PAGE);
 const rows = pageSlice(entries, page, DOCS_PER_PAGE);
 const folders = folderFacets(entries);

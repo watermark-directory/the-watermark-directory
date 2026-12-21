@@ -532,8 +532,8 @@ describe("siteRouteOffered (#1894)", () => {
   it("answers for a record facet the way the facet gate does, trailing slash or not", () => {
     for (const { props } of selectableSitePaths()) {
       const want = facetAvailable(props.slug, "people");
-      expect(siteRouteOffered(props.slug, "/site/people/"), props.slug).toBe(want);
-      expect(siteRouteOffered(props.slug, "/site/people"), props.slug).toBe(want);
+      expect(siteRouteOffered(props.slug, "/record/people/"), props.slug).toBe(want);
+      expect(siteRouteOffered(props.slug, "/record/people"), props.slug).toBe(want);
     }
   });
 
@@ -541,7 +541,7 @@ describe("siteRouteOffered (#1894)", () => {
     // A study reference may point at `/methodology`; a caller must be able to ask about any path
     // without special-casing. This is the ONE place that defaults open.
     expect(siteRouteOffered("fort-wayne", "/methodology")).toBe(true);
-    expect(siteRouteOffered("fort-wayne", "/site/")).toBe(true);
+    expect(siteRouteOffered("fort-wayne", "/record/")).toBe(true);
   });
 
   it("ignores a fragment or query on the way in", () => {
@@ -553,9 +553,9 @@ describe("siteRouteOffered (#1894)", () => {
       .find((slug) => !isAvailable(slug, "reports") && !facetAvailable(slug, "people"));
     expect(shut, "no site locks both reports and people — this asserts nothing").toBeDefined();
     expect(siteRouteOffered(shut as string, "/reports/the-load-and-the-grid#chain")).toBe(false);
-    expect(siteRouteOffered(shut as string, "/site/people/?q=x")).toBe(false);
+    expect(siteRouteOffered(shut as string, "/record/people/?q=x")).toBe(false);
     // …and the open answers still come back open, so the strip isn't over-matching.
     expect(siteRouteOffered("lima", "/reports/the-load-and-the-grid#chain")).toBe(true);
-    expect(siteRouteOffered("lima", "/site/people/?q=x")).toBe(true);
+    expect(siteRouteOffered("lima", "/record/people/?q=x")).toBe(true);
   });
 });

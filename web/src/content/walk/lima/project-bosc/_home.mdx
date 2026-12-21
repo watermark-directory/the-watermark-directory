@@ -52,7 +52,7 @@ export const nDocuments = docCollections.reduce((acc, c) => acc + c.entries.leng
 </div>
 
 <p class="walk-corpus">
-  The story draws on <a href={`${withSite("/site/")}#documents`}><strong>{num(nDocuments)}</strong> primary
+  The story draws on <a href={`${withSite("/record/")}#documents`}><strong>{num(nDocuments)}</strong> primary
   documents</a>, <strong>{num(count("records"))}</strong> structured records,
   <strong>{num(count("entities"))}</strong> resolved entities, and
   <strong>{num(count("timeline"))}</strong> dated events — the same feeds the
@@ -66,7 +66,7 @@ export const nDocuments = docCollections.reduce((acc, c) => acc + c.entries.leng
 <div class="walk-cta">
   <a class="btn" href={chapterHref(story, story.chapters[0].slug)}>Begin the story →</a>
   <a class="walk-cta-secondary" href={walkContentsHref(story)}>or see the table of contents</a>
-  <a class="walk-cta-secondary" href={withSite("/site/")}>or browse the archive</a>
+  <a class="walk-cta-secondary" href={withSite("/record/")}>or browse the archive</a>
 </div>
 
 <article class="prose walk-orientation">

@@ -65,7 +65,7 @@ function staticRoutes(): string[] {
 const DYNAMIC_ROUTES = [
   // One search shard per selectable site (#1890). `/network/:site/docs` and
   // `/network/:site/watershed` are real rules one segment away from this one.
-  "/network/american-sugar-creek-allen-co/search-index.json",
+  "/network/lima/search-index.json",
   "/network/fort-wayne/search-index.json",
 ];
 
@@ -133,6 +133,32 @@ describe("public/_redirects", () => {
       "301",
     ]);
     expect(RULES).toContainEqual(["/network/findlay/walk/flagpole", "/network/findlay/study", "301"]);
+  });
+
+  it("sends Lima's retired URL id and the old `/site/` segment to the short URLs, in one hop", () => {
+    expect(RULES).toContainEqual(["/network/american-sugar-creek-allen-co/*", "/network/lima/:splat", "301"]);
+    expect(RULES).toContainEqual([
+      "/network/american-sugar-creek-allen-co/site/*",
+      "/network/lima/record/:splat",
+      "301",
+    ]);
+    expect(RULES).toContainEqual(["/network/:site/site/*", "/network/:site/record/:splat", "301"]);
+    // No rule may still TARGET a retired shape — that would be a chain, not a redirect.
+    const stale = RULES.filter(
+      ([, to]) => to.includes("american-sugar-creek-allen-co") || /\/site(\/|$)/.test(to),
+    );
+    expect(stale).toEqual([]);
+    // The glossary and old-id rules are more specific than the generic `/site/*` one, so they
+    // must come first or the generic rule swallows them.
+    const at = (from: string): number => RULES.findIndex(([f]) => f === from);
+    expect(at("/network/:site/site/concepts/*")).toBeLessThan(at("/network/:site/site/*"));
+    expect(at("/network/american-sugar-creek-allen-co/site/*")).toBeLessThan(
+      at("/network/american-sugar-creek-allen-co/*"),
+    );
+  });
+
+  it("stays well inside Cloudflare's 100 dynamic-rule cap", () => {
+    expect(RULES.filter(([from]) => from.includes(":") || from.includes("*")).length).toBeLessThan(100);
   });
 
   it("chains the older watershed rule onto the baseline's new home, in that order", () => {

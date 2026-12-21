@@ -124,7 +124,7 @@ const isEmptyState = (region) => region.includes('class="stub-note"');
  * leak from anyone else's. Named here because the script cannot import the TS registry; the guard
  * below refuses to run if the directory is missing, so a renamed id cannot quietly exempt nobody.
  */
-const REFERENCE_SITE_ID = "american-sugar-creek-allen-co";
+const REFERENCE_SITE_ID = "lima";
 
 /**
  * Root feeds a peer site's page may fetch because they carry NO site's data — the network-global

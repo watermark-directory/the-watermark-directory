@@ -101,7 +101,7 @@ id already used inside the content bundle** — no new id space is invented:
 | `document` | the document's repo-relative path under `data/documents` | the documents feed |
 | `entity` | the canonical entity `key` | `EntityNode.key` |
 | `concept` | the concept `slug` | `ConceptItem.slug` |
-| `page` | a site path (`/site/records/opc`, …) | the site itself |
+| `page` | a site path (`/network/lima/record/records/opc`, …) | the site itself |
 | `general` | *(empty)* | — |
 
 The form fills `target` automatically when a "suggest a correction" affordance is placed
@@ -120,7 +120,7 @@ on a record/entity/concept page (it already knows the id it rendered); the stand
   },
   "body": "The ROADWAY subtotal on sheet 3 reads $1.2M but the detail pages sum to $1.18M.",
   "evidence_url": "https://example.gov/some-public-record.pdf",
-  "page_url": "https://<host>/site/records/opc",
+  "page_url": "https://<host>/network/lima/record/records/opc",
   "turnstile_token": "<verified server-side, then dropped>"
 }
 ```

@@ -1,7 +1,7 @@
 // Highlight the per-section TOC entry whose section is currently in view.
 // Dependency-free: an IntersectionObserver over the headings the rail links to.
 // Adapted from the legacy site's toc.js; the rail links carry full hrefs
-// (e.g. /site/#records), so we key by each link's URL hash.
+// (e.g. /record/#records), so we key by each link's URL hash.
 const rail = document.querySelector(".section-toc");
 
 if (rail && "IntersectionObserver" in window) {

@@ -10,11 +10,11 @@
  * Three things a figure can cite, and exactly three:
  *
  *  - a **record** — a reviewed structured extraction, addressed by its `data/extracted/` rel and
- *    routed at `/site/records/<group>/<id>` (the same `slugify(rel)` the record screens mint);
+ *    routed at `/record/records/<group>/<id>` (the same `slugify(rel)` the record screens mint);
  *  - a **document** — a source file in the immutable corpus, addressed by its `data/documents/`
  *    rel and routed at `/doc/<handle>/` (`documentId`, #1887);
  *  - a **reference dataset** — an outside authoritative publication, addressed by its published
- *    slug and routed at `/site/reference/<slug>`.
+ *    slug and routed at `/record/reference/<slug>`.
  *
  * **Resolution is per site and never optimistic.** Every resolver reads the *active site's own*
  * bundle and returns `null` when the target is not on that site's record: a rel absent from the
@@ -121,7 +121,7 @@ export function citeRecord(rel: string, slug?: string): CitedSource | null {
   return {
     kind: "record",
     key: rel,
-    href: `/site/records/${record.group}/${slugify(record.rel)}`,
+    href: `/record/records/${record.group}/${slugify(record.rel)}`,
     label: record.title,
     detail: groupLabel(record.group).replace(/ —.*$/, ""),
     evidence: evidenceKind(record.citation),
@@ -163,7 +163,7 @@ export function citeDataset(datasetSlug: string, slug?: string): CitedSource | n
   return {
     kind: "reference",
     key: dataset.slug,
-    href: `/site/reference/${dataset.slug}`,
+    href: `/record/reference/${dataset.slug}`,
     label: dataset.title,
     detail: "Reference dataset",
     evidence: "reference",
@@ -299,7 +299,7 @@ export function citeGroups(groups: readonly string[], slug?: string): CitedGroup
     .map((group) => ({
       group,
       label: groupLabel(group).replace(/ —.*$/, ""),
-      href: `/site/records/${group}/`,
+      href: `/record/records/${group}/`,
       count: records.filter((r) => r.group === group).length,
     }))
     .filter((g) => g.count > 0);

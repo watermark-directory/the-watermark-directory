@@ -83,7 +83,7 @@ export function wikiIndex(): Map<string, WikiTarget> {
   if (hasFeed("people")) {
     for (const p of loadFeed<PersonItem[]>("people")) {
       add([p.slug, p.name, ...p.aliases], {
-        url: `${withSite("/site/people/")}${p.slug}/`,
+        url: `${withSite("/record/people/")}${p.slug}/`,
         label: p.name,
         kind: "person",
       });

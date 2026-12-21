@@ -259,10 +259,10 @@ describe("directory hypotheses — one network, read three ways (#308)", () => {
     const v = buildHypothesisView("water", ROLLUP, DATA, FAC_STATUS);
     const rows = v.groups.flatMap((g) => g.rows);
     const href = (slug: string) => rows.find((r) => r.slug === slug)?.href;
-    // Lima is the one site whose URL id isn't its slug — it must land on the re-rooted base,
-    // never a fabricated /network/lima (which no route serves).
+    // Lima routes through SITE_BASE like any site; its URL id is its slug now, and the retired
+    // re-root id must never be minted.
     expect(href("lima")).toBe(SITE_BASE);
-    expect(href("lima")).not.toBe("/network/lima");
+    expect(href("lima")).toBe("/network/lima");
     // Every other site routes to its own /network/<slug> page, including the unbuilt ones:
     // a queued/tracking row lands on its watch page rather than a dead end.
     expect(href("bowling-green")).toBe("/network/bowling-green");

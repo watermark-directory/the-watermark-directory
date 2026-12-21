@@ -1,7 +1,7 @@
 ---
 // A source document's permanent address (#1887, epic #1884 phase 3) — `/network/<site>/doc/<id>/`.
 //
-// Replaces `…/site/documents/<rel>/`, which mirrored the corpus directory tree one-to-one and
+// Replaces `…/record/documents/<rel>/`, which mirrored the corpus directory tree one-to-one and
 // reached sixteen URL segments. The handle is derived from the rel (`@watermark/core/documentId`)
 // and is the ONLY thing in the URL: flat and collection-free, so the address survives any
 // re-shelving of the corpus. Where the file actually sits — collection, container, and the full
@@ -109,11 +109,11 @@ const sitePath = (path: string): string => `${siteBase(activeSite())}${path}`;
 // broken links. Either way the folder trail below still records where the file sits.
 const containerHref =
   containerSlug && containerRouted
-    ? sitePath(`/site/documents/${collectionSlug}/${containerSlug}/`)
+    ? sitePath(`/record/documents/${collectionSlug}/${containerSlug}/`)
     : undefined;
 const trailInsert = [
-  { label: "Documents", href: sitePath("/site/documents/") },
-  { label: collectionTitle, href: sitePath(`/site/documents/${collectionSlug}/`) },
+  { label: "Documents", href: sitePath("/record/documents/") },
+  { label: collectionTitle, href: sitePath(`/record/documents/${collectionSlug}/`) },
   ...(containerSlug ? [{ label: containerSlug, href: containerHref }] : []),
 ];
 
@@ -123,7 +123,7 @@ const trailInsert = [
 const docPath = (id: string): string => sitePath(`/doc/${id}/`);
 const prevSib = prev ? { label: prev.name, href: docPath(prev.id) } : undefined;
 const nextSib = next ? { label: next.name, href: docPath(next.id) } : undefined;
-const listingHref = containerHref ?? sitePath(`/site/documents/${collectionSlug}/`);
+const listingHref = containerHref ?? sitePath(`/record/documents/${collectionSlug}/`);
 const listingLabel = containerHref ? (containerSlug as string) : collectionTitle;
 ---
 

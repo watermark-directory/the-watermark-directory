@@ -2,7 +2,7 @@
 import { withSitePaths } from "@watermark/core/sites";
 /**
  * The Record Screen (design "Record Screen", #193): the per-record leaf at
- * /site/records/<group>/<id>. It opens with the reference Record Block (the
+ * /record/records/<group>/<id>. It opens with the reference Record Block (the
  * library's packed unit) and, when the record is a curated walk anchor, runs the
  * Record Teardown on the same id below it (the walk's teaching flow) — one feed,
  * never a fork. A `verify` link, a group-index row, or a walk chip all land here,
@@ -45,7 +45,7 @@ interface Props {
 const { record, prev, next } = Astro.props as Props;
 // Trail + sibling hrefs are pre-deploy-base — the components apply it.
 const sitePath = (path: string): string => `${siteBase(activeSite())}${path}`;
-const recordPath = (r: RecordItem): string => sitePath(`/site/records/${r.group}/${slugify(r.rel)}/`);
+const recordPath = (r: RecordItem): string => sitePath(`/record/records/${r.group}/${slugify(r.rel)}/`);
 const prevSib = prev ? { label: prev.title, href: recordPath(prev) } : undefined;
 const nextSib = next ? { label: next.title, href: recordPath(next) } : undefined;
 const block = recordToBlock(record);
@@ -142,7 +142,7 @@ const toc = teardown
     <SiblingNav
       prev={prevSib}
       next={nextSib}
-      within={{ label: groupName, href: sitePath(`/site/records/${record.group}/`) }}
+      within={{ label: groupName, href: sitePath(`/record/records/${record.group}/`) }}
     />
   </div>
 </Base>

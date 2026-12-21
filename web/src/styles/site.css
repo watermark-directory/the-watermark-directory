@@ -2690,7 +2690,7 @@ a.td-chip:hover { background: var(--td-tint); }
 .td-annot-foot { margin-top: 18px; background: var(--td-panel); border: 1px solid var(--td-line); border-radius: 10px; padding: var(--sp-4); display: grid; grid-template-columns: 1.7fr 1fr; gap: var(--sp-4); }
 .td-annot-check { border-left: 1px solid var(--td-card-line); padding-left: var(--sp-4); }
 
-/* ---- Showcase / preview page (pages/site/teardown-showcase.astro) ---- */
+/* ---- Showcase / preview page (pages/record/teardown-showcase.astro) ---- */
 .td-showcase { max-width: 64rem; }
 .td-showcase code { font-family: var(--td-mono); font-size: 0.9em; background: var(--td-panel); border: 1px solid var(--td-line); border-radius: 4px; padding: var(--sp-1) var(--sp-1); }
 .td-showcase-kicker { font-size: var(--fs-caption); letter-spacing: 1.6px; text-transform: uppercase; color: var(--bosc-forest); font-weight: 700; }
@@ -3105,7 +3105,7 @@ a.hublede-chip:hover { border-color: var(--bosc-forest); color: var(--bosc-fores
 .docpager-step--off { color: var(--td-faint); border-color: var(--td-line); }
 
 /* ===========================================================================
-   Document viewer (/site/documents/<rel>, epic #274 D1–D2): the tiered renderer
+   Document viewer (/record/documents/<rel>, epic #274 D1–D2): the tiered renderer
    over /api/doc, plus the per-document page chrome.
    =========================================================================== */
 .docpage { max-width: 60rem; }
@@ -3233,7 +3233,7 @@ a.hublede-chip:hover { border-color: var(--bosc-forest); color: var(--bosc-fores
 .door--capstone { border-color: var(--bosc-forest); background: linear-gradient(180deg, var(--td-tint, var(--td-tint)), transparent); }
 
 /* ===========================================================================
-   Record Screen (/site/records/<group>/<id>, #193): the record (full block) → the
+   Record Screen (/record/records/<group>/<id>, #193): the record (full block) → the
    teardown flow, with a no-JS CSS layout toggle. The trail above it is Base's (#1889).
    =========================================================================== */
 .rec { max-width: 62rem; }

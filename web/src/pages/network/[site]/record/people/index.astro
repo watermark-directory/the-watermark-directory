@@ -15,7 +15,7 @@ const { slug } = Astro.props as { slug: string };
 const people = hasFeed("people") ? loadFeed<PersonItem[]>("people") : [];
 // People and places are separate facets and a site can open one without the other, so the sibling
 // pointer is offered only where that page exists (#1894).
-const placesHref = facetAvailable(slug, "places") ? withSite("/site/places/") : null;
+const placesHref = facetAvailable(slug, "places") ? withSite("/record/places/") : null;
 // The lede (#1891): a wall of name cards says who is profiled but not what this bench IS. The
 // roles are already on every profile — tallied, they answer "whose record is this?" before the
 // reader has to read 40 names. Curated profiles only; the tally never exceeds what's on screen.
@@ -67,7 +67,7 @@ const rolesAbsent =
     <div class="hub-grid">
       {
         people.map((p) => (
-          <a class="hub-door" href={`${withSite("/site/people/")}${p.slug}/`}>
+          <a class="hub-door" href={`${withSite("/record/people/")}${p.slug}/`}>
             <div class="hub-door-top">
               <span class="hub-door-kind">Person</span>
             </div>

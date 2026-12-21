@@ -199,9 +199,13 @@ TOC rail, and the search index).
   quietly disappears from the grouping
   ([#1863](https://github.com/watermark-directory/the-watermark-directory/issues/1863)).
 
-- **Lima's record content is physically re-rooted under `/bosc`** so future sites are clean
-  siblings (`/gcp`, …). `/` redirects there (`public/_redirects`, a *temporary* 302 — the
-  root will host network content once a second site lands). The topbar **project switcher**
+- **Every site lives at `/network/<slug>`**, so sites are clean siblings; a site's URL id IS
+  its registry slug. Lima, the reference build, is `/network/lima`. It was re-rooted under
+  `/bosc` first, then `/network/american-sugar-creek-allen-co`; both 301 to the current shape
+  (`public/_redirects`, `LEGACY_SITE_URL_IDS` in `routes.ts`). A site's record is
+  `/network/<slug>/record/` (it was `…/site/`, also 301'd; the legacy document Function at
+  `functions/network/[site]/site/documents/` moves that prefix's landings itself, because
+  `_redirects` never reaches a route a Function serves). The topbar **project switcher**
   (a no-JS `<details>` on the brand mark) hops between sites, rendering each site's real
   `status`/`selectable` from the registry and the *current* site from the route
   (`siteForPath`). Four sites are selectable today — Lima, Urbana, Fort Wayne and
@@ -226,7 +230,7 @@ TOC rail, and the search index).
   (one build; the retired per-site `/site/concepts/*` routes 301 there, and a record's
   `[[wiki links]]` resolve there), and `/wiki/hypotheses/<id>/` (the `/research/hypotheses`
   scorecard is its declared *projection*, linked both ways). **People are per-site** —
-  `/network/<site>/site/people/`, profiles curated from that site's own record, with the wiki
+  `/network/<site>/record/people/`, profiles curated from that site's own record, with the wiki
   entity as the canonical spine; there is deliberately no `/wiki/people/`.
   The **entity** pages are the one wiki noun that reads more than the reference bundle
   ([#1906](https://github.com/watermark-directory/the-watermark-directory/issues/1906)): they are

@@ -183,7 +183,7 @@ describe("sites registry — the Watermark network (#304)", () => {
 
   it("routes every site under /network/<slug>; Lima uses its canonical watershed name", () => {
     for (const s of SITES) {
-      if (s.slug === ACTIVE_SITE_SLUG) expect(s.href).toBe("/network/american-sugar-creek-allen-co");
+      if (s.slug === ACTIVE_SITE_SLUG) expect(s.href).toBe("/network/lima");
       else expect(s.href).toBe(`/network/${s.slug}`);
     }
   });
@@ -506,13 +506,13 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
 });
 
 describe("siteForPath — the switcher's current-site resolution (#316)", () => {
-  it("resolves the live Lima build for /network/american-sugar-creek-allen-co and any page beneath it", () => {
+  it("resolves the live Lima build for /network/lima and any page beneath it", () => {
     for (const p of [
-      "/network/american-sugar-creek-allen-co",
-      "/network/american-sugar-creek-allen-co/",
-      "/network/american-sugar-creek-allen-co/site/",
-      "/network/american-sugar-creek-allen-co/environment/map",
-      "/network/american-sugar-creek-allen-co/timeline",
+      "/network/lima",
+      "/network/lima/",
+      "/network/lima/record/",
+      "/network/lima/environment/map",
+      "/network/lima/timeline",
     ]) {
       expect(siteForPath(p)?.slug).toBe("lima");
     }
@@ -521,7 +521,7 @@ describe("siteForPath — the switcher's current-site resolution (#316)", () => 
   it("resolves Urbana as a selectable site for /network/urbana and pages beneath it", () => {
     expect(siteForPath("/network/urbana")?.slug).toBe("urbana");
     expect(siteForPath("/network/urbana/")?.slug).toBe("urbana");
-    expect(siteForPath("/network/urbana/site/")?.slug).toBe("urbana");
+    expect(siteForPath("/network/urbana/record/")?.slug).toBe("urbana");
   });
 
   it("keeps coming-soon sites on the neutral network tier (only selectable sites resolve)", () => {
@@ -550,8 +550,8 @@ describe("siteForPath — the switcher's current-site resolution (#316)", () => 
   });
 
   it("strips a non-root Astro base before matching", () => {
-    expect(siteForPath("/app/network/american-sugar-creek-allen-co/site/", "/app")?.slug).toBe("lima");
+    expect(siteForPath("/app/network/lima/record/", "/app")?.slug).toBe("lima");
     expect(siteForPath("/app/network/bryan", "/app")).toBeNull(); // coming-soon → neutral, even with a base
-    expect(siteForPath("/network/american-sugar-creek-allen-co/site/", "/")?.slug).toBe("lima"); // base "/" is a no-op
+    expect(siteForPath("/network/lima/record/", "/")?.slug).toBe("lima"); // base "/" is a no-op
   });
 });

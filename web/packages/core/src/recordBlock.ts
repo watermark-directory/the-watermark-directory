@@ -110,7 +110,7 @@ export function recordToBlock(r: RecordItem): LibraryRecord {
     {
       kind: "records",
       label: groupName,
-      href: withSite(`/site/records/${r.group}/`),
+      href: withSite(`/record/records/${r.group}/`),
     },
   ];
   if (anchor) {
@@ -142,9 +142,9 @@ export function recordToBlock(r: RecordItem): LibraryRecord {
       pages: c.page ? `p.${c.page}` : "—",
       collection: relCollection(r.rel),
     },
-    // The record's own screen (/network/american-sugar-creek-allen-co/site/records/<group>/<id>) — the compact row links
+    // The record's own screen (/network/lima/record/records/<group>/<id>) — the compact row links
     // here; the full block ignores it (it IS the screen).
-    href: withSite(`/site/records/${r.group}/${slugify(r.rel)}`),
+    href: withSite(`/record/records/${r.group}/${slugify(r.rel)}`),
     correctHref: withSite(
       `/submit?ref_kind=record&ref_id=${encodeURIComponent(r.rel)}&ref_label=${encodeURIComponent(r.title)}`,
     ),

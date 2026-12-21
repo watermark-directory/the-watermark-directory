@@ -350,7 +350,7 @@ export interface FacetDeclaration {
 
 export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
   documents: {
-    route: "/site/documents/",
+    route: "/record/documents/",
     label: "Documents",
     section: "record",
     domain: "record",
@@ -358,7 +358,7 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
     note: "The source-document catalog, from the site's own scoped `documents` feed.",
   },
   records: {
-    route: "/site/records/",
+    route: "/record/records/",
     label: "Records",
     section: "record",
     domain: "record",
@@ -374,7 +374,7 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
     note: "Events reconstructed from the site's own record (`timeline` feed).",
   },
   exhibits: {
-    route: "/site/exhibits",
+    route: "/record/exhibits",
     label: "Exhibits",
     section: "exhibits",
     domain: "record",
@@ -382,7 +382,7 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
     note: "Curated slices of the site's own source documents (`exhibits` feed).",
   },
   people: {
-    route: "/site/people/",
+    route: "/record/people/",
     label: "People",
     section: "people",
     domain: "record",
@@ -390,7 +390,7 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
     note: "Actors named in the site's own record (`people` feed).",
   },
   places: {
-    route: "/site/places/",
+    route: "/record/places/",
     label: "Places & parcels",
     section: "places",
     domain: "places",
@@ -401,7 +401,7 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
       "— that geometry is the map's, not a profile page's, so the facet locks while the section stays open.",
   },
   legal: {
-    route: "/site/legal/",
+    route: "/record/legal/",
     label: "Legal history",
     section: "legal",
     domain: "record",
@@ -416,10 +416,10 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
   // rendered inside every site build so `[[wiki links]]` resolved without leaving the site — and
   // that render was the duplication. The glossary now builds ONCE at `/wiki/concepts/` (the noun's
   // canonical page, `taxonomy.ts`); a record's `[[wiki links]]` resolve there, the retired
-  // `/site/concepts/*` routes 301 there, and the record hub's Glossary door is a plain
+  // `/record/concepts/*` routes 301 there, and the record hub's Glossary door is a plain
   // cross-reference, not a gated facet.
   reference: {
-    route: "/site/reference/",
+    route: "/record/reference/",
     label: "Reference data",
     section: "record",
     domain: "record",

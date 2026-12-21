@@ -24,7 +24,7 @@ interface Props {
 }
 const { title, dek, slug } = Astro.props as Props;
 // The escape hatch has to point at a page that BUILDS, and has to promise only what that page
-// actually delivers. Every site-interior route (`/site/`, `/timeline`, …) comes from
+// actually delivers. Every site-interior route (`/record/`, `/timeline`, …) comes from
 // `selectableSitePaths`, so a non-selectable peer has none of them; its only front door is the flat
 // `/network/<slug>` peer page (`[site].astro`), which is a BUILD-STATUS page — stages, locked
 // doors, a notify CTA — not a browsable record. (The record inventory lives in `PartialSiteHome`,
@@ -32,7 +32,7 @@ const { title, dek, slug } = Astro.props as Props;
 // record" there would send a reader to a wall of locks. Findlay is the first site to hit this — it
 // registers a held walk (#1466) while awaiting the manual, parity-gated promotion to `selectable`.
 const selectable = siteForSlug(slug)?.selectable ?? false;
-const recordHref = selectable ? siteHref(slug, "/site/") : siteHref(slug, "");
+const recordHref = selectable ? siteHref(slug, "/record/") : siteHref(slug, "");
 ---
 
 <div class="walk-onramp story-soon">

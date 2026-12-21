@@ -50,7 +50,7 @@ const groups = LEGAL_GROUPS.filter((g) => docs.some((d) => d.group === g));
             {docs
               .filter((d) => d.group === group)
               .map((d) => (
-                <a class="card" href={`${withSite("/site/legal/")}${d.slug}`}>
+                <a class="card" href={`${withSite("/record/legal/")}${d.slug}`}>
                   <span class="card-title">{d.title}</span>
                   <span class="card-meta">{d.blurb}</span>
                 </a>

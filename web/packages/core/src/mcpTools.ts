@@ -343,7 +343,7 @@ const CITATION: JsonSchema = {
 const SEARCH_CORPUS_HIT: JsonSchema = {
   type: "object",
   description:
-    "A ranked evidence card. The field set depends on response_mode: ids_only = {id, site, score}; compact/snippets add the card fields (title/site/collection/snippet/tier/…); full replaces the card with the whole record (feed/text/url/source/page/…). `id`, `site` and `score` are present in every mode.",
+    "A ranked evidence card. The field set depends on response_mode: ids_only = {id, site, score}; compact/snippets add the card fields (title/record/collection/snippet/tier/…); full replaces the card with the whole record (feed/text/url/source/page/…). `id`, `site` and `score` are present in every mode.",
   properties: {
     id: str(
       "Item id, unique within its site — pass it to get_document with the hit's `site` to fetch its projected fields + citation.",

@@ -39,7 +39,7 @@ describe("extractionIndex", () => {
         rel: "permits/4132514.epa.yaml",
         group: "permits-epa",
         title: "PTI 4132514",
-        href: "/site/records/permits-epa/permits-4132514-epa-yaml/",
+        href: "/record/records/permits-epa/permits-4132514-epa-yaml/",
       },
     ]);
   });
@@ -92,7 +92,7 @@ describe("extractionMark", () => {
     expect(extractionMark("permits/4132514.pdf", refs)).toEqual({
       status: "extracted",
       label: "extracted",
-      href: "/site/records/permits-epa/permits-4132514-epa-yaml/",
+      href: "/record/records/permits-epa/permits-4132514-epa-yaml/",
     });
   });
 

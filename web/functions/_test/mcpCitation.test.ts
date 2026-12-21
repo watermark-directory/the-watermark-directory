@@ -108,8 +108,8 @@ describe("buildCitation — quote and url", () => {
   });
 
   it("resolves a root-absolute source_url against the request so a client can follow it", () => {
-    const c = buildCitation({ source_url: "/network/lima/site/records/opc/" }, "https://ex.test/api/mcp");
-    expect(c.source_url).toBe("https://ex.test/network/lima/site/records/opc/");
+    const c = buildCitation({ source_url: "/network/lima/record/records/opc/" }, "https://ex.test/api/mcp");
+    expect(c.source_url).toBe("https://ex.test/network/lima/record/records/opc/");
   });
 
   it("leaves an already-absolute url alone and drops an unresolvable one", () => {

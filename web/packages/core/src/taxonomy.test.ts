@@ -24,7 +24,7 @@ describe("the noun taxonomy (#1892)", () => {
 
   it("builds concepts ONCE — the per-site glossary render is retired, and the note says why", () => {
     // 75 of 77 glossary entries were byte-identical in every committed bundle; the duplication
-    // (#1567's per-site render) is what #1892 removed. `/network/<site>/site/concepts/*` 301s
+    // (#1567's per-site render) is what #1892 removed. `/network/<site>/record/concepts/*` 301s
     // to the wiki (public/_redirects) — no page template may bring the route back.
     expect(TAXONOMY.concept.scope).toBe("network-global");
     expect(TAXONOMY.concept.note).toContain("#1892");
@@ -33,8 +33,8 @@ describe("the noun taxonomy (#1892)", () => {
 
   it("keeps people per-site — the site profile is canonical, the wiki entity is the spine", () => {
     expect(TAXONOMY.person.scope).toBe("per-site");
-    expect(canonicalIndex("person", "fort-wayne")).toBe("/network/fort-wayne/site/people/");
-    expect(canonicalIndex("person", "lima")).toBe("/network/american-sugar-creek-allen-co/site/people/");
+    expect(canonicalIndex("person", "fort-wayne")).toBe("/network/fort-wayne/record/people/");
+    expect(canonicalIndex("person", "lima")).toBe("/network/lima/record/people/");
     // A per-site noun has no siteless canonical — asking for one is a caller bug, not a default.
     expect(() => canonicalIndex("person")).toThrow(/per-site/);
   });

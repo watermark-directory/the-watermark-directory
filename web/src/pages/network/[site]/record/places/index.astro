@@ -19,13 +19,13 @@ const places = hasFeed("places") ? loadFeed<PlaceItem[]>("places") : [];
 const sorted = [...places].sort((a, b) => a.name.localeCompare(b.name));
 // Places and people are separate facets and a site can open one without the other — Fort Wayne
 // has parcels and no curated profiles. The sibling link is offered only where that page exists.
-const peopleHref = facetAvailable(slug, "people") ? withSite("/site/people/") : null;
+const peopleHref = facetAvailable(slug, "people") ? withSite("/record/people/") : null;
 ---
 
 <Base title="Places & parcels" section="site">
   <article class="prose">
     <p>
-      <a href={withSite("/site/")}>← The record</a>
+      <a href={withSite("/record/")}>← The record</a>
       {peopleHref && (
         <Fragment> · <a href={peopleHref}>People</a></Fragment>
       )}
@@ -43,7 +43,7 @@ const peopleHref = facetAvailable(slug, "people") ? withSite("/site/people/") : 
         {sorted.map((p) => (
           <tr>
             <td>
-              <a href={`${withSite("/site/places/")}${p.slug}/`}>{p.name}</a>
+              <a href={`${withSite("/record/places/")}${p.slug}/`}>{p.name}</a>
             </td>
             <td>{p.kind}</td>
             <td>{p.parcels.length || "—"}</td>

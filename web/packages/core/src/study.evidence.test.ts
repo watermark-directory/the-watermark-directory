@@ -111,8 +111,8 @@ describe(`study chapter evidence — every committed bundle (${bundled.length} s
       facetAvailable(slug, "records") && hasFeed("records", slug)
         ? loadFeed<RecordItem[]>("records", slug)
         : [];
-    const recordHrefs = new Set(records.map((r) => `/site/records/${r.group}/${slugify(r.rel)}`));
-    const groupHrefs = new Set(records.map((r) => `/site/records/${r.group}/`));
+    const recordHrefs = new Set(records.map((r) => `/record/records/${r.group}/${slugify(r.rel)}`));
+    const groupHrefs = new Set(records.map((r) => `/record/records/${r.group}/`));
     const documents =
       facetAvailable(slug, "documents") && hasFeed("documents", slug)
         ? loadFeed<DocumentCollectionItem[]>("documents", slug).flatMap((c) =>
@@ -125,7 +125,7 @@ describe(`study chapter evidence — every committed bundle (${bundled.length} s
     const documentHrefs = new Set(documents.map((d) => docPermalink(documentId(d.rel))));
     const datasetHrefs = new Set(
       (facetAvailable(slug, "reference") ? scopedReference(slug) : []).map(
-        (d) => `/site/reference/${d.slug}`,
+        (d) => `/record/reference/${d.slug}`,
       ),
     );
 

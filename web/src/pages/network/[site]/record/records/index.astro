@@ -67,14 +67,14 @@ const biggest = [...byGroup].sort((a, b) => b.value - a.value)[0] ?? null;
       {/* how-to-read is Lima-only (its example teardowns use Lima records), so this stays
           Lima-pinned — but via `siteHref` so it carries the deploy base, not the base-free
           `SITE_BASE` it used before (#1217). */}
-      New to the record? <a href={siteHref(LIMA_SLUG, "/site/records/how-to-read")}>How to read any record</a> —
+      New to the record? <a href={siteHref(LIMA_SLUG, "/record/records/how-to-read")}>How to read any record</a> —
       the five-beat grammar behind every figure here, shown across a cost estimate, an air permit, and a
       water screen.
     </p>
     <div class="hub-grid">
       {
         groups.map((g) => (
-          <a class="hub-door" href={`${withSite("/site/records/")}${g}/`}>
+          <a class="hub-door" href={`${withSite("/record/records/")}${g}/`}>
             <div class="hub-door-top">
               <span class="hub-door-kind">Record group</span>
               <span class="hub-door-count">{countOf(g)}</span>
