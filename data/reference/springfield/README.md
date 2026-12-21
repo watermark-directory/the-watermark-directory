@@ -65,8 +65,10 @@ not. The county org is `VYdZ1CPI3COqRVej` (the "Clark County Ohio GeoHub").
 
 ## Known gaps & caveats
 
-- Onboarding seed — every value was reviewed against a cited source before promotion
-  (2026-12-21; `data/extracted/springfield/ONBOARDING.md`, "Reference-value review").
+- Onboarding seed — every value except the PJM ATSI LMP ($45.84/MWh) was reviewed against a
+  cited source before promotion (2026-12-21; `data/extracted/springfield/ONBOARDING.md`,
+  "Reference-value review"). The LMP matches only its recorded fixture: PJM's live pull returned
+  HTTP 401 (#2343).
 - **Zoning:** the City's districts are wired (`SPRINGFIELD_ZONING_SCHEMA`, City limits only).
   The six township parcels are zoned on the county layer, which is not wired. The **parcel**
   GIS is wired (`CLARK_PARCEL_SCHEMA`, #1411).

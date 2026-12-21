@@ -145,7 +145,10 @@ meta:
       the parser."
     - "⚠️ The RZC's schedule names two weekdays ('2nd Thursday (following the 2nd Wednesday)'); the
       parenthetical is a rule for WHICH Thursday, not a second meeting day. `parse_cadence` reads it
-      as the 2nd Thursday (measured), which matches. The CEDA's '1st Thursday of the month (after
+      as the 2nd Thursday (measured) and drops the 'following the 2nd Wednesday' clause. The two
+      readings name different dates in some months (October 2026: the 2nd Thursday is Oct 8, the
+      Thursday after the 2nd Wednesday is Oct 15), and no committed source settles which the
+      Commission means, so neither reading is certified here `[open]`. The CEDA's '1st Thursday of the month (after
       the 1st Wednesday)' has the same shape but parses to NO cadence (measured), so the audit
       expects no dates for it. The Planning Commission's and the county BZA's parse as the 1st
       Wednesday and the 4th Thursday."

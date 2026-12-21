@@ -4,7 +4,7 @@ scope: reference
 status: reviewed
 producer:
   kind: connector
-  command: zoning --districts
+  command: --site springfield zoning --districts
   connector_ref: watermark.hydrology.connectors.lima_gis
   source: Clark County, Ohio ArcGIS Enterprise — WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning'
   external_url: https://ago.clarkcountyohio.gov/ccoarcgis/rest/services/WMAS/City_Zoning/MapServer/0
