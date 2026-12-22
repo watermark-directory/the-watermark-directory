@@ -31,6 +31,13 @@
       },
       "model": {
         "$ref": "#/$defs/StudyChapterModel"
+      },
+      "modules": {
+        "items": {
+          "$ref": "#/$defs/StudyModule"
+        },
+        "title": "Modules",
+        "type": "array"
       }
     },
     "required": [
@@ -152,6 +159,97 @@
         "missingRecord"
       ],
       "title": "StudyGap",
+      "type": "object"
+    },
+    "StudyModule": {
+      "additionalProperties": false,
+      "description": "One local assessment attached to a study chapter (`watermark.site.study_modules`).\n\nThe chapter grammar, scoped to a question only some sites can ask. There is deliberately\nno ``na``: a site the question does not arise at carries no module at all, so the three\nstates are *absent* (no row), ``gap`` (the subject is on the record and the screen is\nnot), and ``data`` / ``partial`` (screened). ``title`` and ``dek`` ride the feed because\nthe frontend keeps no registry of modules — it is a thin reader of this row.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "dek": {
+          "title": "Dek",
+          "type": "string"
+        },
+        "trigger": {
+          "$ref": "#/$defs/StudyModuleTrigger"
+        },
+        "status": {
+          "enum": [
+            "data",
+            "partial",
+            "gap"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "statusReasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Statusreasons",
+          "type": "array"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/$defs/StudyStat"
+          },
+          "title": "Stats",
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/StudyGap"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "dek",
+        "trigger",
+        "status"
+      ],
+      "title": "StudyModule",
+      "type": "object"
+    },
+    "StudyModuleTrigger": {
+      "additionalProperties": false,
+      "description": "The committed record that puts a local assessment's subject at this site.\n\nA module is evidence-triggered, never scaffolded: ``basis`` says in one sentence what is\non the record here (the reservoir system, the protected receptor), and ``sources`` cites\nit. A trigger with no source is not a trigger — the model refuses it.",
+      "properties": {
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "basis",
+        "sources"
+      ],
+      "title": "StudyModuleTrigger",
       "type": "object"
     },
     "StudyStat": {

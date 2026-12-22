@@ -1,7 +1,7 @@
 {
   "site": "hamilton-middletown",
   "catalog_version": "80322bad7a574f8192a720590d3e170104c3513fe10b3e0e9c8a239d9f72f4d9",
-  "contract_version": "2.14.0",
+  "contract_version": "2.15.0",
   "atoms": [
     {
       "handle": "concept:hamilton-middletown:7q10",

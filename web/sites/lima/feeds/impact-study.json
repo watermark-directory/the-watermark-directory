@@ -114,7 +114,78 @@
       "caveats": [
         "The draw is set against the receiving water's cited design low flow as a worst-case, basin-scale bound — a screening comparison, not a withdrawal claim."
       ]
-    }
+    },
+    "modules": [
+      {
+        "id": "reservoir-drawdown",
+        "title": "Reservoir drawdown",
+        "dek": "This site's water is stored before it is treated, so the campus draws on that storage rather than on the river's flow on the day. This reads the draw against it.",
+        "trigger": {
+          "basis": "The water system that serves this site stores its supply in 5 reservoirs holding 14,413 MG.",
+          "sources": [
+            "City of Lima, Dept. of Utilities — Water Supply & Treatment (https://www.limaohio.gov/249/Water-Supply-Treatment), accessed 2026-06-09: reservoir names, build years, capacities, river sourcing, pump-station counts, ~15 MGD treated.",
+            "City of Lima Vision 2040 Plan (LACRPC), Infrastructure section — '30 million gallons per day' plant capacity (data/documents/lacrpc/City of Lima Vision 2040 Plan (PDF).pdf).",
+            "USGS NWIS gages: 04185750 Auglaize River near Lima OH (Auglaize refill); 04187100 Ottawa River at Lima OH (Ottawa refill + the receiving reach).",
+            "ODNR Division of Wildlife reservoir fishing maps (ohiodnr.gov, accessed 2026-07-04) — 'Acres of Water' surface areas: Lost Creek 130, Metzger 157, Ferguson 308, Williams 426, Bresler 582 (used for the first-order reservoir-evaporation sink).",
+            "Ottawa River (Auglaize tributary) geography: rises in N. Hardin County ('Hog Creek'), flows W-SW through Lima, joins the Auglaize NW of Lima in W. Putnam County (USGS NHD; Ottawa River (Lima Area) TMDL)."
+          ]
+        },
+        "status": "data",
+        "statusReasons": [],
+        "stats": [
+          {
+            "label": "Campus share of water production",
+            "value": "20.7",
+            "unit": "%",
+            "evidence": "inference",
+            "basis": "modeled",
+            "sub": "3.92 MGD of cooling makeup on top of 15 MGD of municipal production",
+            "source": null,
+            "warn": null
+          },
+          {
+            "label": "Stored reserve at buildout",
+            "value": "762",
+            "unit": "days",
+            "evidence": "inference",
+            "basis": "modeled",
+            "sub": "down from 961 days at the city's own draw — 199 days of storage given up, counted with no refill",
+            "source": null,
+            "warn": null
+          },
+          {
+            "label": "Added refill each year",
+            "value": "1,431",
+            "unit": "MG",
+            "evidence": "inference",
+            "basis": "modeled",
+            "sub": "the extra volume pumped from the source rivers to hold storage level",
+            "source": null,
+            "warn": null
+          },
+          {
+            "label": "Storage the worst gauged drought calls on",
+            "value": "43.3",
+            "unit": "% of capacity",
+            "evidence": "inference",
+            "basis": "modeled",
+            "sub": "a 340-day spell beginning 1999-06-22; the city alone calls on 33.5%",
+            "source": null,
+            "warn": false
+          }
+        ],
+        "gaps": [],
+        "caveats": [
+          "Every figure here is a screening inference from the modelled cooling draw. The storage, sourcing, and production figures it is read against are the water utility's own published numbers.",
+          "Upground reservoirs are OFF-STREAM: filled by pumping at HIGH flow, drawn down at low flow — withdrawal is decoupled from the instantaneous 7Q10.",
+          "Reservoir capacities/sourcing are from the City utility page (reference, not a corpus document); the 30 MGD plant capacity is corpus-sourced (Vision 2040). 'About 15 MGD treated' is current production, distinct from the 30 MGD rated capacity.",
+          "Storage figures sum to ~14.4 BG; the City states 'approximately 15 billion gallons' (rounding / freeboard).",
+          "The campus is modeled as a TREATED-supply customer (its makeup adds to plant production and reservoir drawdown); a dedicated raw-water allocation is not documented and is held as an open question.",
+          "central power x WUE basis (consumptive 3.136 MGD); the cooling upper bound is ~4.18 MGD consumptive (~1.3x higher). cooling upper bound capped at the WUE ceiling: 300 MW (high IT) x 2.2 L/kWh = 4.18 MGD. Taken as blowdown, the 2.5 MGD basis x (CoC-1) = 10 MGD would imply ~5.3 L/kWh cooling WUE, above the ~2.2 L/kWh ceiling, so cooling alone cannot reach that basis and the bound is capped. evaporative-hyperscale WUE ceiling ~2.2 L/kWh (top of the ~1.8-2.2 L/kWh real-world evaporative range; Google fleet avg ~1.1) — a blowdown-implied cooling WUE above this indicates the blowdown basis cannot be all cooling-tower blowdown; BOSC pump station 2.5 MGD firm capacity at full build-out (County CMAR RFQ §A.6, Res #137-26) — a procured ceiling on the campus's total wastewater, taken as cooling blowdown upper bound",
+          "The drought screen is the worst spell in the gauged record (1988-09-30 to 2024-12-31). A drought worse than that record is outside it."
+        ]
+      }
+    ]
   },
   {
     "chapter": "discharge",

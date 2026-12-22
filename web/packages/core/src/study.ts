@@ -257,6 +257,57 @@ export interface ImpactStudyFeedRow {
   facility_key: string | null;
   lead_ids?: string[];
   model: StudyChapterModel;
+  /** The local assessments this chapter hosts — omitted when the site carries none. */
+  modules?: StudyModuleModel[];
+}
+
+/**
+ * A LOCAL ASSESSMENT — a class of screen only some sites can carry (Lima's reservoir
+ * drawdown), attached to a host chapter. Composed once, in Python
+ * (`watermark.site.study_modules`); there is deliberately no TS composer and no registry
+ * here, so `title` / `dek` ride the row and this module is a thin reader of it.
+ *
+ * It has no `na`. A site the question does not arise at ships no module, and the study says
+ * nothing — so a reader of an absent module must render NOTHING, never a placeholder.
+ */
+export interface StudyModuleModel {
+  id: string;
+  title: string;
+  dek: string;
+  /** The committed record that puts this assessment's subject at the site. */
+  trigger: { basis: string; sources: string[] };
+  status: Exclude<ChapterStatus, "na">;
+  statusReasons: string[];
+  stats: FigureStatData[];
+  gaps: StudyGapFinding[];
+  caveats: string[];
+}
+
+/** The in-page anchor of a module on its host chapter's page. */
+export function studyModuleAnchor(moduleId: string): string {
+  return `local-${moduleId}`;
+}
+
+/** The local assessments hosted by a chapter at a site, as the READER sees them (prose
+ *  through `readerText`, like `readerChapterModel`). `[]` for a site that carries none, for a
+ *  bundle predating the field, and for a chapter in the `na` watch state. */
+export function studyModules(slug: string, chapterId: string, facilityKey?: string): StudyModuleModel[] {
+  if (!hasFeed(IMPACT_STUDY_FEED, slug)) return [];
+  const key = facilityKey ?? resolveStudyFacility(slug)?.key ?? null;
+  const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
+  const row = rows.find((r) => r.chapter === chapterId && r.facility_key === key);
+  return (row?.modules ?? []).map((m) => ({
+    ...m,
+    statusReasons: m.statusReasons.map((r) => readerText(r)),
+    stats: m.stats.map((s) => ({ ...s, sub: s.sub ? readerText(s.sub) : undefined })),
+    gaps: m.gaps.map((g) => ({
+      ...g,
+      wouldScreen: readerText(g.wouldScreen),
+      missingRecord: readerText(g.missingRecord),
+      producer: g.producer ? readerText(g.producer) : undefined,
+    })),
+    caveats: m.caveats.map((c) => readerText(c)),
+  }));
 }
 
 // --- small shared reads ------------------------------------------------------------------
@@ -1433,6 +1484,16 @@ export interface StudyTocChapter {
   status: ChapterStatus;
   reasons: string[];
   href: string;
+  /** The local assessments this chapter hosts at this site (usually none). */
+  modules: StudyTocModule[];
+}
+
+export interface StudyTocModule {
+  id: string;
+  title: string;
+  status: StudyModuleModel["status"];
+  reasons: string[];
+  href: string;
 }
 
 export interface StudyTocPart {
@@ -1457,6 +1518,13 @@ export function studyToc(slug: string, facilityKey?: string): StudyTocPart[] {
         status,
         reasons: statusReasons,
         href: studyHref(slug, def.id),
+        modules: studyModules(slug, def.id, facilityKey).map((m) => ({
+          id: m.id,
+          title: m.title,
+          status: m.status,
+          reasons: m.statusReasons,
+          href: `${studyHref(slug, def.id)}#${studyModuleAnchor(m.id)}`,
+        })),
       };
     }),
   }));
@@ -1553,6 +1621,9 @@ export function studyPreview(slug: string): StudyPreview | null {
         status: row.model.status,
         reasons: row.model.statusReasons.map((r) => readerText(r)),
         href: studyHref(slug, def.id),
+        // A preview lists chapter verdicts only: the chapter pages a module would anchor
+        // into are not built for a site that is not selectable.
+        modules: [],
       });
     }
     toc.push({ part, chapters });

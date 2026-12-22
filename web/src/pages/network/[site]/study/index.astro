@@ -166,6 +166,15 @@ const pad = (n: number): string => String(n).padStart(2, "0");
                       <StudyStatusChip status={ch.status} reasons={ch.reasons} compact />
                     </span>
                   </a>
+                  {ch.modules.map((m) => (
+                    <a class="studytoc-module" href={withBase(m.href)}>
+                      <span class="studytoc-module-kind">Local assessment</span>
+                      <span class="studytoc-module-title">{m.title}</span>
+                      <span class="studytoc-chip">
+                        <StudyStatusChip status={m.status} reasons={m.reasons} compact />
+                      </span>
+                    </a>
+                  ))}
                 </li>
               ))}
             </ol>
@@ -340,6 +349,34 @@ const pad = (n: number): string => String(n).padStart(2, "0");
     color: inherit;
   }
   .studytoc-link:hover .studytoc-title {
+    color: var(--bosc-forest);
+    text-decoration: underline;
+  }
+  /* A local assessment hangs off its host chapter's row: indented past the number, one line. */
+  .studytoc-module {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 0 6px 12px 46px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .studytoc-module-kind {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--bosc-muted);
+    flex: 0 0 auto;
+  }
+  .studytoc-module-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--fs-sm-rel);
+    font-weight: 700;
+  }
+  .studytoc-module:hover .studytoc-module-title {
     color: var(--bosc-forest);
     text-decoration: underline;
   }
