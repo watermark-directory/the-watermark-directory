@@ -60,7 +60,9 @@ Middletown Works is the #2 discharger by Score), so the **Great Miami 7Q10** is 
 
 **Proposals — all 5 manifest drafts + the named DC sweep filed** as sub-issues of #443 (none moot — the run
 knew the site was registered; the missing-artifacts work is done by this PR): the Great Miami 7Q10 + WWTP/
-Middletown Works NPDES (receiving-water inputs); ~~run the RSEI toxics inventory + corridor bbox (the
+Middletown Works NPDES (receiving-water inputs) **— Middletown Works DONE (#2372): permit 1ID00001*ND +
+fact sheet committed; outfall 011 to the Great Miami at RM 51.45, the rest to Dicks Creek; no design
+flow stated**; ~~run the RSEI toxics inventory + corridor bbox (the
 differentiator)~~ **DONE — RSEI pulled, AK Steel / Middletown Works confirmed as the #2 discharger**;
 verify the sole-source-aquifer designation; ~~resolve the split utility + pin the DEOK zone~~ **DONE —
 grid-profile pinned to Duke Energy Ohio #3542, PJM DEOK (Hamilton-muni #7977 split `[inference]`)**;

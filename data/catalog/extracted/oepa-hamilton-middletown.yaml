@@ -1,12 +1,13 @@
 id: oepa-hamilton-middletown
-title: Ohio EPA NPDES Permit Extractions (Hamilton and Middletown WWTPs)
+title: Ohio EPA NPDES Permit Extractions (Hamilton and Middletown WWTPs, Middletown Works)
 scope: extracted
 status: reviewed
 producer:
   kind: extracted
   source: Ohio EPA — issued NPDES permits 1PE00002*OD (application OH0025445, City of Hamilton)
-    and 1PE00003*RD (application OH0026522, City of Middletown), Butler County; retrieved from
-    the Ohio EPA DAM permit slots
+    and 1PE00003*RD (application OH0026522, City of Middletown), and industrial permit
+    1ID00001*ND (application OH0009997, Cleveland-Cliffs Steel Middletown Works), Butler County;
+    retrieved from the Ohio EPA DAM permit slots
 license: Public record (Ohio R.C. 149.43)
 access_tier: public
 site_scope: site:hamilton-middletown
@@ -15,6 +16,9 @@ storage:
   media_type: application/x-yaml
   lfs: false
 - relpath: extracted/oepa/hamilton-middletown/1PE00003.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml
   media_type: application/x-yaml
   lfs: false
 refresh:
@@ -62,3 +66,13 @@ notes: >-
   the missing item is offered as `[inference]` and explicitly not asserted.
   Both permits' compliance milestones and both renewal deadlines had passed as of 2026-08-26;
   whether anything was filed is `[open]` throughout.
+  **1ID00001*ND — Cleveland-Cliffs Steel Middletown Works** (#2372), 1801 Crawford Street, a
+  MODIFICATION effective 2025-02-01, expiring 2027-02-28, with its fact sheet (public notice
+  207821) bound behind the 73 permit pages. It settles the permittee's 2022 ERAC appeal of
+  1ID00001*MD: fictitious outfall 099 removed, total filterable residue triggers at 002/003/015
+  and biocriteria-based limits at 004, and non-existent outfall 012 dropped. Three receivers:
+  outfall 011 to the Great Miami at RM 51.45 (9.64 MGD average), six outfalls to Dicks Creek, 004
+  to its North Branch at RM 0.22. No design flow and no stream low flow are stated anywhere; the
+  27.7 MGD Great Miami cooling-water intake is. The fact sheet's outfall lists disagree with each
+  other (seven vs eight outfalls, 006 and 012), transcribed as printed. Part I limit tables are
+  indexed, not transcribed.

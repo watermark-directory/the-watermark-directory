@@ -860,6 +860,14 @@ Regenerate: `watermark npdes --basin cuyahoga`
 | `reference/echo/cuyahoga-wwtp.huc-counts.yaml` | application/x-yaml | no |
 | `reference/echo/cuyahoga-wwtp.potw.yaml` | application/x-yaml | no |
 
+### `echo-great-miami-receiving-water` — Curated receiving-water overlay for the Great Miami ECHO NPDES inventory
+
+Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works) · License: U.S. Government work (public domain) — the cited permit and fact sheet are Ohio EPA records · Access: public · Site scope: basin:great-miami · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/echo/curation/great-miami-wwtp.receiving-water.yaml` | application/x-yaml | no |
+
 ### `echo-great-miami-wwtp` — Great Miami-basin NPDES discharger inventory (EPA ECHO)
 
 Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:great-miami · Refresh: quarterly (ttl 180d), last 2026-12-11

@@ -462,3 +462,48 @@ def test_one_facility_may_carry_one_correction_of_each_kind(tmp_path: Path) -> N
     settings = _settings_with(tmp_path, doc)
     with pytest.raises(echo_curation.CurationError, match="duplicate design-flow"):
         echo_curation.load_overlay(echo.MAUMEE, settings=settings)
+
+
+def test_middletown_works_receivers_are_documented_not_written(tmp_path: Path) -> None:
+    """#2372: an industrial discharger to three waters keeps ECHO's null beside its receivers.
+
+    Writing "Great Miami River" into the field would let a screen read the six Dicks Creek
+    outfalls as mainstem discharges, and the permit states no design flow to correct, so the
+    entry is `caveat` mode and the inventory's `design_flow_mgd` stays null.
+    """
+    settings = Settings(data_dir=REPO_ROOT / "data")
+    works = _facility(
+        name="AK STEEL CORPORATION MIDDLETOWN WORKS",
+        frs_registry_id="110000392557",
+        npdes_id="OH0009997",
+        npdes_ids_all="OH0009997,OH0141038",
+        facility_type="NON-POTW",
+        design_flow_mgd=None,
+        county="BUTLER",
+        huc8="05080002",
+        queried_huc8="05080002",
+    )
+    curation = echo_curation.curate(
+        [works], echo.GREAT_MIAMI, queried_huc8s=frozenset({"05080002"}), settings=settings
+    )
+    assert works.receiving_water is None
+    (entry,) = curation.applied
+    assert entry.outcome == "documented"
+    fields = echo_curation.record_fields(entry)
+    assert fields["receiving_water_documented"] == (
+        "Great Miami River, Dicks Creek, North Branch Dicks Creek"
+    )
+    assert "1ID00001" in fields["receiving_water_citation"]
+    assert curation.design_flows == []
+
+    # The committed inventory carries exactly that, and nothing invented beside it.
+    inventory = yaml.safe_load(
+        (REPO_ROOT / "data/reference/echo/great-miami-wwtp.all-npdes.yaml").read_text("utf-8")
+    )
+    row = next(r for r in inventory["facilities"] if r["npdes_id"] == "OH0009997")
+    assert row["receiving_water"] is None and row["design_flow_mgd"] is None
+    assert row["receiving_water_documented"] == fields["receiving_water_documented"]
+    extraction = (
+        REPO_ROOT / "data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml"
+    ).read_text(encoding="utf-8")
+    assert f"receiving_water: {row['receiving_water_documented']}" in extraction

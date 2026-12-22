@@ -229,6 +229,7 @@
     "oepa/findlay/2PD00008.pdf",
     "oepa/findlay/edoc-4232502.pdf",
     "oepa/greenville/1PD00005.pdf",
+    "oepa/hamilton-middletown/1ID00001.pdf",
     "oepa/hamilton-middletown/1PE00002.pdf",
     "oepa/hamilton-middletown/1PE00003.pdf",
     "oepa/lima/edoc-1048228.pdf",
@@ -643,6 +644,6 @@
     "west-union/acrwd/minutes/Minutes-July 26.pdf",
     "west-union/county/development-agreement.pdf"
   ],
-  "documents_with_passages": 511,
-  "passage_count": 12107
+  "documents_with_passages": 512,
+  "passage_count": 12199
 }

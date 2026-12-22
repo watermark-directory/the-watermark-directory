@@ -1,0 +1,168 @@
+# Cleveland-Cliffs Steel Corporation, Middletown Works: Ohio EPA NPDES permit 1ID00001*ND
+# (application OH0009997), a MODIFICATION issued 2025-01-22, effective 2025-02-01, expiring
+# 2027-02-28, with its fact sheet (public notice 207821) bound behind it.
+#
+# Hand-read from the committed PDF's embedded text layer, not machine-extracted. The document
+# is digitally generated (Creator "Acrobat PDFMaker 24 for Word", Producer "Adobe PDF Library
+# 24.5.96"); only the two flow schematics (PDF pages 82-83, "Attachment 2") are scanned images
+# with a garbled text layer, and nothing is transcribed from them. Fact-sheet tables were read
+# with pypdf extraction_mode="layout" to keep their columns in order. No page was rendered and
+# sent to a vision model, so this file carries no render receipt (see
+# watermark.models.TranscribedExtraction).
+#
+# PAGE CITATIONS ARE 0-BASED PDF PAGE INDEXES. The permit's own sheets are printed "Page N"
+# where N = index + 1 (indexes 0-72; the face page says "Total Pages: 73"). The fact sheet
+# (indexes 73-91) prints no page numbers at all.
+#
+# Scope (#2372): what ECHO lacks for OH0009997 (receiving water, design flow) and what the
+# basin and corridor screens would need. The Part I effluent-limit tables are NOT transcribed
+# here; they are indexed in data_tables_present for a later read.
+source_path: data/documents/oepa/hamilton-middletown/1ID00001.pdf
+meta:
+  subject: Cleveland-Cliffs Steel Middletown Works — modified NPDES permit 1ID00001*ND + fact sheet
+  site: hamilton-middletown
+  captured_for: '#2372 — ECHO carries a null receiving water and design flow for OH0009997'
+  extracted_at: '2026-12-22'
+  method: >-
+    pypdf text-layer read over the committed source PDF; values transcribed and page-cited.
+    Fact-sheet Table 1 and Table 5 re-read with extraction_mode="layout".
+  sources:
+    permit:
+      path: data/documents/oepa/hamilton-middletown/1ID00001.pdf
+      sha256: b5645b7f473e5a52d6917567bb0b077623d1987c757f08c6a7713930aefaf97e
+      url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/1ID00001.pdf
+  crosswalk: >-
+    The state permit number was resolved through the Ohio EPA eDocument portal (`watermark
+    oepa portal --county BUTLER --entity "Cleveland-Cliffs"`, 2026-12-22): entity
+    CLEVELAND-CLIFFS STEEL CORPORATION -> 1ID00001 (also listed under AK STEEL CORP). The
+    face page confirms it: "Ohio EPA Permit No.: 1ID00001*ND / Application No. OH0009997".
+  not_in_this_corpus:
+    prior_permit: >-
+      This instrument modifies 1ID00001*MD, issued 2022-01-25 and appealed to ERAC on
+      2022-02-22 (fact sheet, PDF page 78). That renewal, and any fact sheet written for it,
+      is not committed. The modification's fact sheet carries no stream low-flow table (no
+      7Q10 or harmonic mean for the Great Miami or Dicks Creek), so nothing here is a
+      design low flow.
+permit:
+  tag: '[verified]'
+  confidence: high
+  warnings:
+  - >-
+    The fact sheet disagrees with itself about the outfalls. "Location of Discharge" (PDF
+    page 75) names Outfalls 011 AND 012 at Great Miami RM 51.45 and six Dicks Creek outfalls
+    (002, 003, 006, 008, 009, 015); "Description of Existing Discharge" (PDF page 76) says
+    "seven outfalls" and lists only five to Dicks Creek, omitting 006; and the "Summary of
+    Changes" (PDF page 78) removes 012 because "the outfall does not exist". Table 1 (PDF
+    pages 84-85) lists 006 as a storm-water outfall to Dicks Creek. Transcribed as printed;
+    not reconciled.
+  - >-
+    The 4.87 MGD at outfall 004 is NOT a design flow. It is "an expected discharge flow
+    provided by Cleveland-Cliffs", used only to size the total-filterable-residue loading
+    limit (PDF pages 78, 91); every other outfall-004 loading uses 2.92 MGD (Table 5 note a).
+  facility_name: Cleveland-Cliffs Steel Middletown Works
+  permit_no: 1ID00001*ND
+  application_no: OH0009997
+  permit_action: modification
+  permit_action_source: >-
+    Face page "Modification Issue Date: January 22, 2025 / Modification Effective Date:
+    February 1, 2025"; fact sheet title "Regarding a Modification to an NPDES Permit" (PDF
+    pages 0, 73).
+  permittee: Cleveland-Cliffs Steel Corporation
+  facility_address: 1801 Crawford Street, Middletown, Ohio, Butler County
+  public_notice_no: '207821'
+  public_notice_date: '2024-11-21'
+  comment_period_end: '2024-12-21'
+  receiving_water: Great Miami River, Dicks Creek, North Branch Dicks Creek
+  receiving_water_source: >-
+    Fact sheet header, "Receiving Water:" line, verbatim (PDF page 73). The face page reads
+    "discharging to the Great Miami River, North Branch of Dicks Creek and Dicks Creek"
+    (PDF page 0).
+  stream_network: Great Miami River, Dicks Creek
+  stream_network_source: Fact sheet header, "Subsequent Stream Network:" line (PDF page 73).
+  issue_date: '2025-01-22'
+  effective_date: '2025-02-01'
+  expiration_date: '2027-02-28'
+  signed_by: Anne M. Vogel, Director
+  total_pages: 73
+  sic: '3312'  # "Steel Works, Blast Furnace, Rolling" (PDF page 76)
+  effluent_guidelines: >-
+    40 CFR Part 420 (Iron and Steel Manufacturing: iron making, steel making, hot forming,
+    cold forming, acid pickling, alkaline cleaning, hot dip galvanizing) and Part 433 (Metal
+    Finishing, electrogalvanizing) (PDF page 76).
+  design_flow_mgd: null
+  design_flow_note: >-
+    The permit states no design flow. Unlike a POTW permit it sizes loadings per outfall,
+    and the fact sheet gives only per-outfall AVERAGE flows (Table 1, below). Their sum is
+    not a design flow and is not computed here.
+  receiving_waters:
+    great_miami_river:
+      river_code: 14-001
+      assessment_unit: 05080002-90-01
+      outfalls: ['011']
+      river_mile: 51.45
+      uses: Warmwater Habitat, General High Quality Water, Agricultural Water Supply, Industrial Water Supply, Primary Contact Recreation
+      source: PDF page 75
+    dicks_creek:
+      river_code: 14-018
+      huc: 05080002-07-04
+      outfalls: ['002', '003', '006', '008', '009', '015']
+      river_miles: {'002': 2.92, '003': 3.80, '006': 3.6, '008': 3.9, '009': 3.6, '015': 4.15}
+      mouth: enters the Great Miami River at RM 47.61
+      uses: >-
+        Modified Warmwater Habitat from RM 5.4 (Cincinnati-Dayton Road) to RM 2.4 (Yankee
+        Road), Warmwater Habitat elsewhere; AWS, IWS and PCR throughout (AWS irrigation-only
+        from RM 4.15 to the mouth, fluoride criterion 15 mg/L)
+      source: PDF page 75
+    north_branch_dicks_creek:
+      river_code: 14-019
+      outfalls: ['004']
+      river_mile: 0.22
+      mouth: enters Dicks Creek at RM 5.11
+      uses: Warmwater Habitat from the headwaters to RM 1.0 (Breiel Boulevard), Modified Warmwater Habitat from RM 1.0 to the mouth; AWS, IWS, PCR
+      source: PDF page 75
+  final_outfalls:
+    # Fact sheet Table 1, "Monitoring Stations" (PDF pages 84-85): average flow rate, MGD.
+    - {station: '011', receiving_stream: Great Miami River, average_flow_mgd: 9.64, internal_stations: ['001', '613', '614']}
+    - {station: '002', receiving_stream: Dicks Creek, average_flow_mgd: 1.01}
+    - {station: '003', receiving_stream: Dicks Creek, average_flow_mgd: 2.48, internal_stations: ['631', '803']}
+    - {station: '004', receiving_stream: North Branch Dicks Creek, average_flow_mgd: 2.58, internal_stations: ['641', '642']}
+    - {station: '015', receiving_stream: Dicks Creek, average_flow_mgd: 0.74, internal_stations: ['005']}
+    - {station: '006', receiving_stream: Dicks Creek, average_flow: varies with rainfall, wastewater: storm water runoff}
+    - {station: '008', receiving_stream: Dicks Creek, average_flow: varies with rainfall, wastewater: storm water runoff}
+    - {station: '009', receiving_stream: Dicks Creek, average_flow_mgd: 0.72, average_flow_qualifier: when discharging, wastewater: storm water runoff from the Cleveland-Cliffs landfill}
+  internal_stations:
+    # Table 1: in-plant compliance points, measured before mixing with non-process water.
+    - {station: '001', to: '011', average_flow_mgd: 0.995, note: calculated sum of stations 613 and 614}
+    - {station: '613', to: '011', average_flow_mgd: 0.89, source: blast furnace, boiler and water softening process water}
+    - {station: '614', to: '011', average_flow_mgd: 0.105, source: cold temper mills, pickling, cleaning, coating lines, oxygen/nitrogen production}
+    - {station: '631', to: '003', average_flow_mgd: 0.187, source: basic oxygen furnace (steel making)}
+    - {station: '803', to: '003', average_flow_mgd: 0.38, source: storm water run-on from the City of Middletown}
+    - {station: '641', to: '004', average_flow_mgd: 1.90, source: cold temper mill, acid pickling, alkaline cleaning, fume scrubbers}
+    - {station: '642', to: '004', average_flow_mgd: 0.23, source: electrogalvanizing line}
+    - {station: '005', to: '015', average_flow_mgd: 0.36, source: hot strip mill, continuous caster and vacuum degassing}
+  water_supply:
+    sources: >-
+      "Water for process and cooling waters is drawn from the Great Miami River and from
+      on-site wells; potable water is from the City of Middletown" (PDF page 76).
+    cooling_water_intake_mgd: 27.7
+    cooling_water_intake_source: >-
+      Part II, P: "The permittee withdraws water from the Great Miami River. The actual
+      flow of the intakes is approximately 27.7 MGD." (printed Page 37, PDF page 36)
+  modification:
+    basis: >-
+      Settlement of the permittee's 2022-02-22 ERAC appeal of 1ID00001*MD (issued
+      2022-01-25), whose primary subject was fictitious outfall 099 and its limits (PDF page 78).
+    changes:
+    - Removes fictitious monitoring station 1ID00001099 and its Part I, C.1 compliance schedule.
+    - Adds total filterable residue trigger concentrations at outfalls 002, 003 and 015 (Table 3).
+    - >-
+      Adds biocriteria-based total filterable residue limits at outfall 004: 2,126 mg/L and
+      39,188 kg/day, 30-day average, the loading computed on a permittee-supplied 4.87 MGD
+      (Table 5, PDF page 91).
+    - Removes outfall 1ID00001012, which "does not exist" (PDF page 78).
+  data_tables_present:
+  - Part I, A — final effluent limitations per outfall and internal station (PDF pages 1-27)
+  - Fact sheet Table 2 — Outfall 004 biocriteria support data, total filterable residue
+  - Fact sheet Table 3 — Dicks Creek total filterable residue trigger calculations
+  - Fact sheet Table 4 — use attainment, Lower Great Miami and Dicks Creek, June-September 2021 (PDF pages 89-90)
+  - Fact sheet Table 5 — final modified effluent limits for outfall 004 (PDF page 91)
