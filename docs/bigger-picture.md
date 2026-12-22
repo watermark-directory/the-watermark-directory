@@ -57,8 +57,8 @@ holds **130 POTWs**. Ranked by design flow: `[verified: data/reference/echo/maum
 ¹ From the plant's own Ohio EPA permit, not ECHO: ECHO carries no design flow for Bay View and
 12.0 MGD for Defiance. Both are corrected in the inventory by a cited curation overlay (#2371).
 
-**Does Fort Wayne mirror Lima?** Partly, and instructively. Fort Wayne is the
-basin's **largest** discharger (74 MGD, ~4× Lima) and ECHO flags it on an **effluent
+**Does Fort Wayne mirror Lima?** Partly, and instructively. Fort Wayne is the basin's
+**second-largest** discharger after Toledo Bay View (74 MGD, ~4× Lima) and ECHO flags it on an **effluent
 monthly-average limit** — so even the big mainstem plant runs against its permit.
 `[verified: ECHO compliance_status]` But Fort Wayne discharges to **Baldwin Ditch →
 the Maumee mainstem**, which carries far more dilution than Lima's under-flow

@@ -21,7 +21,7 @@ violations:
     detail: '`candidates.md` does not resolve from this file''s directory'
   - node: docs/ECONOMICS.md:13
     detail: '`../economics-baseline.md` does not resolve from this file''s directory'
-  - node: docs/bigger-picture.md:114
+  - node: docs/bigger-picture.md:118
     detail: '`../economics-baseline.md` does not resolve from this file''s directory'
   - node: docs/toxics-and-the-corridor.md:178
     detail: '`gis-map.md` does not resolve from this file''s directory'

@@ -63,13 +63,15 @@ inventory corrects it by a cited curation overlay (#2371). It read "tight 6.15:1
    Van Wert **0.03:1** (4.0 MGD into Town Creek's 0.16 cfs), Findlay **0.009:1** (15.0 MGD into the
    0.21 cfs Ohio EPA states at its outfall). Set against **Defiance's 10.14:1** — a 6.0 MGD plant that clears,
    because it discharges to the Maumee mainstem, where Ohio EPA states a 94.1 cfs 7Q10 at its
-   outfall — the ranking is by receiver, not by plant: Findlay's 15 MGD violates where
-   Defiance's 6 MGD clears with room to spare. Size is not the variable; the water
+   outfall — the ranking is by receiver, not by plant:
+   Van Wert's 4 MGD violates where Defiance's 6 MGD does not. Size is not the variable; the water
    is.
 
-   The two **largest** dischargers in the basin — Fort Wayne (74 MGD) and Toledo (22.5 MGD) — are
-   **unscreened**, not passing: ECHO carries no receiving water for either, so neither can be read
-   either way. That is a gap in the record, not a clean result.
+   The basin's two **largest** dischargers are **unscreened**, not passing. Toledo Bay View
+   (130 MGD, a separate plant from the 22.5 MGD Lucas County WRRF this network's Toledo node
+   screens) is sized by Ohio EPA on a mixing-zone study at the lake-affected river mouth, not a
+   stream low flow (#2371). For Fort Wayne (74 MGD), ECHO carries no receiving water. Neither can
+   be read either way. That is a gap in the record, not a clean result.
 
 2. **Only 4 of 8 nodes are cleanly low-flow-screenable** — the rest discharge to ungaged
    tributaries or carry no receiving water in ECHO. The data gap is itself a finding: the basin is
