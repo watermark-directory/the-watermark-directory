@@ -139,3 +139,67 @@ def test_pulled_and_deferred_carry_their_evidence() -> None:
     with pytest.raises(ValidationError, match="blocked_by"):
         _row(status="deferred", reason="Indiana")
     assert _row(status="deferred", reason="Indiana", blocked_by=1452, sources=[]).blocked_by == 1452
+
+
+def test_coverage_is_per_line_not_per_file(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "Ohio SOS for X LLC [open]\nOhio SOS for Y LLC [open]\nohio_sos_agent: null\n",
+    )
+    findings = check(PullManifest(entities=[_row()]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == [
+        "extracted/lima/register.md:2",
+        "extracted/lima/register.md:3",
+    ]
+
+
+def test_a_row_covers_a_line_that_names_its_entity_after_it_moves(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "new intro\nOhio SOS for Xenon Holdings, LLC [open]\n",
+    )
+    row = _row(name="Xenon Holdings LLC")
+    assert check(PullManifest(entities=[row]), tmp_path, SLUGS) == []
+
+
+def test_citations_compare_as_normalized_paths(tmp_path: Path) -> None:
+    _write(tmp_path, "extracted/lima/register.md", "ohio_sos_agent: null\n")
+    row = _row(sources=["./extracted/lima/register.md:1"])
+    assert check(PullManifest(entities=[row]), tmp_path, SLUGS) == []
+
+
+def test_a_shared_extraction_must_be_in_every_sites_scope(tmp_path: Path) -> None:
+    _write(tmp_path, "extracted/lima/register.md", "one line\n")
+    _write(tmp_path, "extracted/sos/sidney/1.sos.yaml", "filing: {}\n")
+    _write(tmp_path, "documents/sos/sidney/filename-map.yaml", "documents: []\n")
+    row = _row(
+        sites=["sidney", "wilmington"],
+        status="pulled",
+        shelf="documents/sos/sidney/filename-map.yaml",
+        extractions=["sos/sidney/1.sos.yaml"],
+    )
+    assert check(PullManifest(entities=[row]), tmp_path, SLUGS) == [
+        "x: extraction sos/sidney/1.sos.yaml is outside wilmington's corpus scope — add it to "
+        "that site's corpus_relpaths"
+    ]
+
+
+@pytest.mark.parametrize(
+    "kw",
+    [
+        {"searched_by": "  ", "searched_names": ["X LLC"]},
+        {"searched_by": "requester", "searched_names": ["X LLC", " "]},
+    ],
+)
+def test_no_record_rejects_blank_search_evidence(kw: dict[str, object]) -> None:
+    with pytest.raises(ValidationError, match="searched_names"):
+        _row(status="no-record", searched="2026-12-20", **kw)
+
+
+def test_an_exemption_needs_a_reason() -> None:
+    with pytest.raises(ValidationError, match="reason"):
+        PullManifest.model_validate(
+            {"entities": [], "exempt": [{"path": "extracted/lima/x.md", "reason": " "}]}
+        )

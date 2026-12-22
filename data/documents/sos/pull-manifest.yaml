@@ -90,6 +90,7 @@ entities:
   issue:
   - 1955
   sources:
+  - extracted/ottawa/bosc-site-footprint.yaml:31
   - extracted/ottawa/bosc-site-footprint.yaml:29
   - extracted/ottawa/README.md:68
   question: 'Who holds the remediation parcel at 700 N Pratt St (c/o APTM INC, Long Beach CA): jurisdiction,
@@ -171,6 +172,7 @@ entities:
   - 1956
   - 1960
   sources:
+  - extracted/wilmington/data-centers.md:48
   - extracted/wilmington/data-centers.md:193
   - extracted/sidney/data-centers.md:532
   - extracted/sidney/incentive-instruments.yaml:26
@@ -361,6 +363,7 @@ entities:
   issue:
   - 1959
   sources:
+  - site/bowling-green/leads.yaml:154
   - extracted/bowling-green/land-assembly.yaml:411
   - extracted/bowling-green/data-centers.md:49
   - extracted/bowling-green/bosc-site-footprint.yaml:33
@@ -570,6 +573,8 @@ entities:
 - id: urbana-thor-spes
   name: Urbana Owner I LLC
   variants:
+  - Urbana Owner LLC
+  - Form8tion
   - Urbana Owner II LLC
   - Urbana0624C, LLC
   - Thor Equities / Form8tion operating units
@@ -578,6 +583,13 @@ entities:
   issue:
   - 1328
   sources:
+  - extracted/urbana/land-assembly.yaml:170
+  - extracted/urbana/land-assembly.yaml:175
+  - extracted/urbana/land-assembly.yaml:183
+  - extracted/urbana/land-assembly.yaml:189
+  - extracted/urbana/land-assembly.yaml:195
+  - extracted/urbana/land-assembly.yaml:260
+  - extracted/urbana/incentive-instruments.md:244
   - extracted/urbana/bosc-site-footprint.yaml:94
   - extracted/urbana/land-assembly.yaml:169
   - extracted/urbana/data-centers.md:111
@@ -600,6 +612,8 @@ entities:
   issue:
   - 1328
   sources:
+  - extracted/urbana/land-assembly.yaml:205
+  - extracted/urbana/land-assembly.yaml:214
   - extracted/urbana/land-assembly.yaml:5
   question: 'Grantee on the 85.6 ac parcel: agent, formation date; Thor relation is [inference] until
     a filing says otherwise.'
@@ -613,6 +627,8 @@ entities:
   issue:
   - 1328
   sources:
+  - extracted/urbana/land-assembly.yaml:229
+  - extracted/urbana/land-assembly.yaml:234
   - extracted/urbana/land-assembly.yaml:65
   - extracted/urbana/land-assembly.yaml:107
   question: 'Seller-side entities: agent and formation date.'
@@ -682,6 +698,8 @@ entities:
   issue:
   - 2184
   sources:
+  - extracted/wapakoneta/data-centers.md:31
+  - extracted/wapakoneta/data-centers.md:754
   - extracted/wapakoneta/data-centers.md:238
   question: 'Has the developer registered in Ohio? A project company under another name would not appear:
     re-search once a development agreement names its parties.'
@@ -725,7 +743,28 @@ entities:
   question: 'The entity Valor Energy acquired to hold 1911 Logan Ave: formation, members, agent history.'
   status: pulled
   shelf: documents/sos/youngstown/filename-map.yaml
+  extractions:
+  - sos/youngstown/202212300322.sos.yaml
+  - sos/youngstown/202520504058.sos.yaml
+  - sos/youngstown/202526701982.sos.yaml
+  - sos/youngstown/202529704946.sos.yaml
   fetched: '2026-12-17'
+- id: glorious-sky
+  name: GLORIOUS SKY LLC
+  variants:
+  - Glorious Sky, LLC
+  sites:
+  - youngstown
+  issue:
+  - 1292
+  sources:
+  - extracted/youngstown/data-centers.md:115
+  question: 'The member Glorious Star''s 2025 amendments name: a Texas LLC with an Ohio foreign
+    registration (5155302).'
+  status: pulled
+  shelf: documents/sos/youngstown/filename-map.yaml
+  extractions:
+  - sos/youngstown/202335403300.sos.yaml
 - id: fort-wayne-hatchworks
   name: Hatchworks LLC
   sites:

@@ -20,17 +20,25 @@ pulled``, an ``ohio_sos_agent: null``, a ``sos_registrations_pulled: false`` —
 file carrying one that no manifest row cites and no exemption explains. The match is per line, so
 a sentence that names the SOS on one line and its ``[open]`` on the next is not seen; the gate
 catches the common shape, not every shape.
+
+A flagged line is covered when a row cites **that line** (``path:line``), or when a row citing
+**its file** names the entity on it (its ``name`` or a ``variant``, compared without case,
+punctuation or a corporate suffix). Coverage is per line, not per file, so a second entity's
+``[open]`` in an already-cited file still fails; the name match keeps that from turning every
+edit above a cited line into a failure. A line naming no entity (``ohio_sos_agent: null``)
+needs its own ``path:line`` citation, or a file-level exemption.
 """
 
 from __future__ import annotations
 
+import posixpath
 import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from watermark.yamlio import safe_load
 
@@ -72,6 +80,12 @@ class ManifestRow(BaseModel):
     # pulled
     shelf: str | None = None
     fetched: date | None = None
+    extractions: list[str] = Field(
+        default_factory=list,
+        description="The pulled filings' extractions, relative to data/extracted. Each must be in "
+        "the corpus scope of every site in `sites`: a filing shelved under one site reaches "
+        "another only through that site's `corpus_relpaths`.",
+    )
     # deferred
     reason: str | None = None
     blocked_by: int | None = None
@@ -80,7 +94,12 @@ class ManifestRow(BaseModel):
     @model_validator(mode="after")
     def _status_carries_its_evidence(self) -> ManifestRow:
         if self.status == "no-record":
-            if self.searched is None or not self.searched_by or not self.searched_names:
+            if (
+                self.searched is None
+                or not (self.searched_by or "").strip()
+                or not self.searched_names
+                or any(not n.strip() for n in self.searched_names)
+            ):
                 raise ValueError(
                     f"{self.id}: a no-record row needs searched, searched_by and searched_names "
                     "(a miss on one spelling is not a miss on another)"
@@ -105,6 +124,13 @@ class Exemption(BaseModel):
 
     path: str
     reason: str
+
+    @field_validator("reason")
+    @classmethod
+    def _reason_is_said(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("an exemption needs a reason")
+        return value
 
 
 class PullManifest(BaseModel):
@@ -159,18 +185,45 @@ def scan(data_dir: Path) -> list[UnresolvedLine]:
     return found
 
 
+def _norm(rel: str) -> str:
+    """One data-dir-relative spelling of a path, so citations and scan results compare equal."""
+    return posixpath.normpath(rel.replace("\\", "/"))
+
+
 def _source_path(source: str) -> tuple[str, int | None]:
     path, sep, line = source.rpartition(":")
     if sep and line.isdigit():
-        return path, int(line)
-    return source, None
+        return _norm(path), int(line)
+    return _norm(source), None
+
+
+_SUFFIX = re.compile(r"\s+(llc|inc|ltd|co|corp|company|corporation|limited)$")
+
+
+def _key(name: str) -> str:
+    """An entity name reduced for matching: lower case, words only, no trailing corporate form."""
+    words = re.sub(r"[^a-z0-9]+", " ", name.lower()).strip()
+    return _SUFFIX.sub("", words)
+
+
+def _names_entity(text: str, row: ManifestRow) -> bool:
+    line = f" {_key(text)} "
+    for name in (row.name, *row.variants):
+        key = _key(re.sub(r"\(.*?\)", "", name))
+        if len(key) >= 4 and f" {key} " in line:
+            return True
+    return False
 
 
 def check(manifest: PullManifest, data_dir: Path, site_slugs: frozenset[str]) -> list[str]:
     """Findings that make the manifest untrustworthy; empty means it is complete and consistent."""
+    from watermark.pipeline.corpus import relpath_in_scope
+    from watermark.sites import SITES, effective_corpus_scope
+
     findings: list[str] = []
     seen: set[str] = set()
-    cited: set[str] = set()
+    cited_lines: set[tuple[str, int]] = set()
+    rows_citing: dict[str, list[ManifestRow]] = {}
     for row in manifest.entities:
         if row.id in seen:
             findings.append(f"{row.id}: duplicate id")
@@ -184,20 +237,36 @@ def check(manifest: PullManifest, data_dir: Path, site_slugs: frozenset[str]) ->
             if not path.is_file():
                 findings.append(f"{row.id}: source {source} does not exist")
                 continue
-            cited.add(rel)
-            if line is not None and line > len(path.read_text(errors="replace").splitlines()):
-                findings.append(f"{row.id}: source {source} is past the end of the file")
+            rows_citing.setdefault(rel, []).append(row)
+            if line is not None:
+                cited_lines.add((rel, line))
+                if line > len(path.read_text(errors="replace").splitlines()):
+                    findings.append(f"{row.id}: source {source} is past the end of the file")
         if row.shelf and not (data_dir / row.shelf).is_file():
             findings.append(f"{row.id}: shelf {row.shelf} does not exist")
+        for extraction in row.extractions:
+            rel = _norm(extraction)
+            if not (data_dir / "extracted" / rel).is_file():
+                findings.append(f"{row.id}: extraction {extraction} does not exist")
+                continue
+            findings.extend(
+                f"{row.id}: extraction {extraction} is outside {site}'s corpus scope — add it to "
+                f"that site's corpus_relpaths"
+                for site in row.sites
+                if site in SITES and not relpath_in_scope(rel, effective_corpus_scope(SITES[site]))
+            )
 
-    exempt = {e.path for e in manifest.exempt}
+    exempt = {_norm(e.path) for e in manifest.exempt}
     unresolved = scan(data_dir)
     flagged = {u.path for u in unresolved}
     findings.extend(
-        f"{u.path}:{u.line}: unresolved SOS line that no manifest row cites — add the entity to "
-        f"{MANIFEST_RELPATH} (or exempt the file, with a reason): {u.text[:120]}"
+        f"{u.path}:{u.line}: unresolved SOS line that no manifest row covers — cite the line, or "
+        f"name its entity in a row citing the file (or exempt the file, with a reason), in "
+        f"{MANIFEST_RELPATH}: {u.text[:120]}"
         for u in unresolved
-        if u.path not in cited and u.path not in exempt
+        if u.path not in exempt
+        and (u.path, u.line) not in cited_lines
+        and not any(_names_entity(u.text, row) for row in rows_citing.get(u.path, ()))
     )
     # The exemption list ratchets: an exemption whose file no longer trips the scan is deleted.
     findings.extend(

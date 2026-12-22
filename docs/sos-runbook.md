@@ -76,8 +76,17 @@ for. Keep the portal's file names.
 ### 2. Shelve
 
 Put the files under `data/documents/sos/<site-slug>/`, where the slug is the site whose record
-first cites the entity. One filing that serves two sites (Amazon Data Services: Wilmington and
-Sidney) is shelved once and cited from both. Don't rename files: the as-received DOC ID name stays.
+first cites the entity. Don't rename files: the as-received DOC ID name stays.
+
+**A filing that serves two sites is shelved once, and citing it does not share it.** A site's
+corpus is derived from its slug, so an extraction under `sos/wilmington/` is in Wilmington's
+record and nobody else's. Amazon Data Services is the case in hand: Wilmington and Sidney both
+need it. Shelve it under one site, then add the extraction's exact path
+(`sos/wilmington/<doc_id>.sos.yaml`) to the other site's `corpus_relpaths` in
+`src/watermark/sites/_profiles.py`. Don't use `data/corpus-attribution.yaml` for this: it moves an
+artifact from one site to another, so it would take the filing away from the first site. The
+manifest row lists the extraction under `extractions` with both sites in `sites`, and the check
+fails until each site's corpus actually reads it.
 
 Add a row per filing to that shelf's `filename-map.yaml`. Copy the shape of
 `data/documents/sos/youngstown/filename-map.yaml`:
@@ -137,7 +146,8 @@ For each entity, gather the facts read off the filings. Each is `[verified]`:
 
 Then, in the same commit:
 
-- **The manifest row.** For `pulled`, set `shelf` and `fetched`. For `no-record`, set `searched`,
+- **The manifest row.** For `pulled`, set `shelf`, `fetched` and `extractions` (paths relative to
+  `data/extracted`). For `no-record`, set `searched`,
   `searched_by` and every name in `searched_names`. Never move a row to `no-record` without the
   names searched.
 - **The site's register.** Replace each `[open]` SOS line the row cites with the result, dated.
@@ -169,11 +179,20 @@ files under `data/documents/**` for an **unresolved SOS line**:
 - `ohio_sos_agent: null`
 - `sos_registrations_pulled: false`
 
-It fails on any file carrying such a line that no manifest row cites in `sources`. A new `[open]`
-SOS line therefore fails the check until its entity is in the manifest. A file whose SOS lines are
-not a pull goes in the manifest's `exempt` list with its reason, and an exemption whose file stops
-tripping the scan must be deleted. The match is per line: a sentence that splits "SOS" and
+Coverage is per line. A flagged line is covered when a manifest row cites that exact
+`path:line`, or when a row citing its file names the entity on that line (its `name` or a
+`variant`, ignoring case, punctuation and a trailing LLC/Inc/Ltd). So a second entity's `[open]`
+in a file that is already cited still fails, while editing above a cited line does not break a
+line that names its entity. A line that names no entity, like `ohio_sos_agent: null`, needs its
+own `path:line`; if an edit moves it, the check says so and the citation is updated.
+
+A new `[open]` SOS line therefore fails the check until its entity is in the manifest. A file
+whose SOS lines are not a pull goes in the manifest's `exempt` list with a reason, and an
+exemption whose file stops tripping the scan must be deleted. A sentence that splits "SOS" and
 "`[open]`" across two lines is not seen.
+
+The check also confirms that every extraction a `pulled` row lists is in the corpus scope of every
+site the row names.
 
 ## Out of scope
 
