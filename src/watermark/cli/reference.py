@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import typer
 from rich.table import Table
@@ -15,6 +17,10 @@ from watermark.cli._base import (
     wrote,
 )
 from watermark.hydrology.connectors.echo import BASINS as _ECHO_BASINS
+
+if TYPE_CHECKING:
+    from watermark.hydrology.connectors.echo import Basin, Facility, HucResult
+    from watermark.hydrology.connectors.echo_curation import Curation
 
 # Rendered from the registry, not retyped: `resolve_basin` already reports `sorted(BASINS)` on
 # an unknown slug, and a help text that drifts from it advertises a basin the CLI will reject
@@ -44,6 +50,12 @@ def npdes(
         "them weekly). Without it a cached pair is reused, and one past the cache window "
         "is recorded as replayed.",
     ),
+    all_bulk_basins: bool = typer.Option(
+        False,
+        "--all-bulk-basins",
+        help="With --bulk: regenerate EVERY basin whose catalog command is built with --bulk, "
+        "reading each archive member once for all of them instead of once per basin.",
+    ),
 ) -> None:
     """Pull a basin's NPDES inventory from EPA ECHO -> deduplicated YAML.
 
@@ -56,13 +68,17 @@ def npdes(
     fresh pull, so a re-pull never clobbers reviewed data. A correction that now *disagrees*
     with live ECHO (``conflict``) or whose facility has vanished (``stale``) aborts the run
     with nothing written; one ECHO has caught up with (``superseded``) just gets reported.
+    With ``--all-bulk-basins`` every basin is reconciled before any is written, so one
+    basin's conflict leaves every inventory untouched.
     """
-    from watermark.hydrology.connectors import echo, echo_curation
+    from watermark.hydrology.connectors import echo
 
-    try:
-        b = echo.resolve_basin(basin)
-    except echo.EchoError as exc:
-        raise typer.BadParameter(str(exc), param_hint="--basin") from exc
+    if refresh_bulk and not bulk:
+        console.print("[red]--refresh-bulk applies only with --bulk.[/]")
+        raise typer.Exit(code=2)
+    if all_bulk_basins and not bulk:
+        console.print("[red]--all-bulk-basins applies only with --bulk.[/]")
+        raise typer.Exit(code=2)
 
     from watermark.catalog import output_dir_for_command
 
@@ -75,27 +91,88 @@ def npdes(
         else (output_dir_for_command("npdes", settings=settings) or settings.reference_dir / "echo")
     )
 
-    if refresh_bulk and not bulk:
-        console.print("[red]--refresh-bulk applies only with --bulk.[/]")
-        raise typer.Exit(code=2)
-    source: str = echo.INVENTORY_SOURCE
+    if all_bulk_basins:
+        slugs = _bulk_basin_slugs(settings)
+        if not slugs:
+            console.print("[red]No catalog entry builds an npdes inventory with --bulk.[/]")
+            raise typer.Exit(code=2)
+        basins = [echo.resolve_basin(slug) for slug in slugs]
+    else:
+        try:
+            basins = [echo.resolve_basin(basin)]
+        except echo.EchoError as exc:
+            raise typer.BadParameter(str(exc), param_hint="--basin") from exc
+
+    plans: list[_NpdesPlan] = []
+    if bulk:
+        from watermark.hydrology.connectors import echo_bulk
+
+        pulls = echo_bulk.fetch_basins_bulk(basins, settings=settings, refresh=refresh_bulk)
+        for b, bulk_pull in zip(basins, pulls, strict=True):
+            plans.append(
+                _NpdesPlan(
+                    basin=b,
+                    results=bulk_pull.results,
+                    source=echo_bulk.SOURCE,
+                    extra_caveats=echo_bulk.CAVEATS,
+                    pull_extra=bulk_pull.pull_extra,
+                    scopes=(echo_bulk.SCOPE_ALL, echo_bulk.SCOPE_POTW),
+                    generic_caveats=echo_bulk.GENERIC_CAVEATS,
+                )
+            )
+    else:
+        [b] = basins
+        plans.append(_NpdesPlan(basin=b, results=echo.fetch_basin(b, settings=settings)))
+
+    # Reconcile every curated overlay against its fresh pull BEFORE writing anything: a
+    # conflict or a stale entry must abort with the committed inventories untouched.
+    curated = [_curate_npdes(plan, settings) for plan in plans]
+    for plan, cur in zip(plans, curated, strict=True):
+        _write_npdes(plan, cur, target)
+    console.print(
+        "[dim]Gaps: ECHO CWA search has no CWNS column; not every NPDES ID geocodes to a "
+        "HUC (WATERS); cross-check the state discharger list for completeness.[/]"
+    )
+
+
+@dataclass(frozen=True)
+class _NpdesPlan:
+    """One basin's pulled rows and how its files describe the path they came from."""
+
+    basin: Basin
+    results: list[HucResult]
+    source: str | None = None
     extra_caveats: tuple[str, ...] = ()
     pull_extra: dict[str, object] | None = None
     scopes: tuple[str, str] | None = None
     generic_caveats: tuple[str, ...] | None = None
-    if bulk:
-        from watermark.hydrology.connectors import echo_bulk
 
-        bulk_pull = echo_bulk.fetch_basin_bulk(b, settings=settings, refresh=refresh_bulk)
-        results = bulk_pull.results
-        source, extra_caveats = echo_bulk.SOURCE, echo_bulk.CAVEATS
-        pull_extra = bulk_pull.pull_extra
-        scopes = (echo_bulk.SCOPE_ALL, echo_bulk.SCOPE_POTW)
-        generic_caveats = echo_bulk.GENERIC_CAVEATS
-    else:
-        results = echo.fetch_basin(b, settings=settings)
 
-    table = Table("HUC-8", "subbasin", "reported", "pulled", "POTWs")
+def _bulk_basin_slugs(settings: Settings) -> list[str]:
+    """The basins whose catalogued ``npdes`` command is built with ``--bulk``, in slug order.
+
+    Read from the catalog's producer commands rather than kept as a list here, so opening a
+    basin on the bulk path is the one catalog edit that already records how it is built.
+    """
+    from watermark.catalog import load_entries
+
+    slugs: set[str] = set()
+    for entry in load_entries(settings=settings):
+        argv = (entry.producer.command or "").split()
+        if argv[:1] != ["npdes"] or "--bulk" not in argv or "--basin" not in argv:
+            continue
+        i = argv.index("--basin")
+        if i + 1 < len(argv):
+            slugs.add(argv[i + 1])
+    return sorted(slugs)
+
+
+def _curate_npdes(plan: _NpdesPlan, settings: Settings) -> tuple[list[Facility], Curation]:
+    """Print one basin's pull and reconcile its curated overlay; exit 1 if it does not."""
+    from watermark.hydrology.connectors import echo, echo_curation
+
+    b, results = plan.basin, plan.results
+    table = Table("HUC-8", "subbasin", "reported", "pulled", "POTWs", title=b.slug)
     for res in results:
         n_potw = sum(1 for f in res.facilities if f.is_potw)
         table.add_row(
@@ -103,12 +180,12 @@ def npdes(
         )
     console.print(table)
 
-    # Reconcile the curated overlay against the fresh pull BEFORE writing: a conflict or a
-    # stale entry must abort with the committed inventory untouched, not half-rewritten.
     try:
         deduped, curation = echo.curate_inventory(results, basin=b, settings=settings)
     except echo_curation.CurationError as exc:
-        console.print(f"[red]Curated receiving-water overlay does not reconcile.[/]\n{exc}")
+        console.print(
+            f"[red]{b.slug}: curated receiving-water overlay does not reconcile.[/]\n{exc}"
+        )
         raise typer.Exit(code=1) from exc
 
     n_potw = sum(1 for f in deduped if f.is_potw)
@@ -134,24 +211,26 @@ def npdes(
                     f"[yellow]ECHO now supplies {entry.correction.npdes_id}'s receiving water "
                     f"({entry.echo_now!r}); retire that overlay entry.[/]"
                 )
+    return deduped, curation
+
+
+def _write_npdes(plan: _NpdesPlan, curated: tuple[list[Facility], Curation], target: Path) -> None:
+    """Write one basin's inventory files from its reconciled pull."""
+    from watermark.hydrology.connectors import echo
 
     paths = echo.write_inventory(
-        results,
+        plan.results,
         target,
-        basin=b,
-        curated=(deduped, curation),
-        source=source,
-        extra_caveats=extra_caveats,
-        pull_extra=pull_extra,
-        scopes=scopes,
-        generic_caveats=generic_caveats,
+        basin=plan.basin,
+        curated=curated,
+        source=plan.source or echo.INVENTORY_SOURCE,
+        extra_caveats=plan.extra_caveats,
+        pull_extra=plan.pull_extra,
+        scopes=plan.scopes,
+        generic_caveats=plan.generic_caveats,
     )
     for label, path in paths.items():
         console.print(f"[green]Wrote[/] {label}: {path}")
-    console.print(
-        "[dim]Gaps: ECHO CWA search has no CWNS column; not every NPDES ID geocodes to a "
-        "HUC (WATERS); cross-check the state discharger list for completeness.[/]"
-    )
 
 
 @app.command(name="dmr")

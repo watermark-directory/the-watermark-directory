@@ -38,6 +38,7 @@ from pyproj import Transformer
 from shapely.geometry import shape
 from shapely.ops import transform as shapely_transform
 
+from watermark.connectors import _echo_http
 from watermark.connectors._cache import OfflineError, cached_get
 from watermark.logging import get_logger
 
@@ -152,6 +153,10 @@ _ECHO_COLUMNS: tuple[str, ...] = (
 )
 
 
+# The cache namespace of every ECHO CWA request; the one connector here ECHO throttles.
+_ECHO_CONNECTOR = "echo_cwa"
+
+
 # --- Shared plumbing --------------------------------------------------------------------
 
 
@@ -163,12 +168,25 @@ def _get(
     settings: Settings,
     request_params: dict[str, Any] | None = None,
 ) -> Any:
-    """One cached GET against a federal register (JSON in, JSON out)."""
+    """One cached GET against a federal register (JSON in, JSON out).
+
+    An ECHO request (``connector == "echo_cwa"``) goes live through the one loop every ECHO
+    caller shares (:mod:`watermark.connectors._echo_http`): it draws from the same cross-process
+    hourly budget as the basin and DMR pulls, and waits out a 429's ``Retry-After``. MIRTA and
+    SDWIS have no such throttle and keep a single plain GET. Either way the live call sits inside
+    ``cached_get``'s fetch, so a cached or fixture-served key never reaches the network.
+    """
+    query = request_params if request_params is not None else params
 
     def _live() -> Any:
+        if connector == _ECHO_CONNECTOR:
+            policy = _echo_http.EchoPolicy.from_settings(
+                settings, timeout_s=settings.federal_request_timeout_s, follow_redirects=True
+            )
+            return _echo_http.get_json(policy, url, query, label=f"federal.{connector}")
         resp = httpx.get(
             url,
-            params=request_params if request_params is not None else params,
+            params=query,
             timeout=settings.federal_request_timeout_s,
             follow_redirects=True,
         )
@@ -335,7 +353,7 @@ def _resolve_qcolumns(settings: Settings) -> str:
     """
     url = settings.echo_cwa_url.rsplit(".", 1)[0] + ".metadata"
     payload = _get(
-        "echo_cwa",
+        _ECHO_CONNECTOR,
         {"register": "echo_cwa", "service": "metadata"},
         url,
         settings=settings,
@@ -372,7 +390,7 @@ def fetch_discharges(
             "qcolumns": qcolumns,
         }
         payload = _get(
-            "echo_cwa",
+            _ECHO_CONNECTOR,
             {"register": "echo_cwa", "npdes_id": npdes_id},
             settings.echo_cwa_url,
             settings=settings,

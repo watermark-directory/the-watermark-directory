@@ -14,7 +14,8 @@ import pytest
 import yaml
 
 from watermark.config import Settings
-from watermark.hydrology.connectors import _echo_http, echo
+from watermark.connectors import _echo_http
+from watermark.hydrology.connectors import echo
 from watermark.hydrology.connectors._cache import CacheTrace, HydroOfflineError
 
 

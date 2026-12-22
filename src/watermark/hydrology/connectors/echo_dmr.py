@@ -37,8 +37,7 @@ from typing import Any, cast
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
-from watermark.connectors import to_float, to_str
-from watermark.hydrology.connectors import _echo_http
+from watermark.connectors import _echo_http, to_float, to_str
 from watermark.hydrology.connectors._cache import cached_get
 from watermark.hydrology.units import CFS_TO_MGD, f_to_c, mgd_to_cfs
 from watermark.logging import get_logger
@@ -498,7 +497,10 @@ def _get(settings: Settings, service: str, params: dict[str, Any]) -> dict[str, 
     def fetch() -> Any:
         url = f"{settings.echo_base_url}/{_EFF_SERVICE}.{service}"
         # One shared ECHO budget + 429 backoff with the basin connector (`_echo_http`).
-        return _echo_http.get_json(settings, url, query, label=f"{_EFF_SERVICE}.{service}")
+        policy = _echo_http.EchoPolicy.from_settings(
+            settings, timeout_s=settings.hydro_request_timeout_s
+        )
+        return _echo_http.get_json(policy, url, query, label=f"{_EFF_SERVICE}.{service}")
 
     # Namespace the cache key by service so distinct eff services never collide.
     payload = cached_get("echo_dmr", {"_service": service, **query}, fetch, settings=settings)

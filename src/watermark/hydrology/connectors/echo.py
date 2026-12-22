@@ -55,8 +55,8 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.config import Settings, get_settings
-from watermark.connectors import to_float, to_int, to_str
-from watermark.hydrology.connectors import _echo_http, echo_curation
+from watermark.connectors import _echo_http, to_float, to_int, to_str
+from watermark.hydrology.connectors import echo_curation
 from watermark.hydrology.connectors._cache import CacheTrace, cached_get_traced
 from watermark.hydrology.connectors.echo_curation import Curation
 from watermark.logging import get_logger
@@ -753,7 +753,9 @@ def _get_traced(
         # 2026-12-15, wrote 0 of 461 that way). So it is retried on the same backoff, and an
         # answer still "Working" after the last attempt raises — nothing reaches the cache.
         return _echo_http.get_json(
-            settings,
+            _echo_http.EchoPolicy.from_settings(
+                settings, timeout_s=settings.hydro_request_timeout_s
+            ),
             url,
             query,
             label=service,
