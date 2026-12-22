@@ -1,6 +1,6 @@
 {
   "site": "mansfield",
-  "catalog_version": "b01a8c5613e63793170393884fad8371b5f578a62e2e5c0ab7ae56ac37aeb2b5",
+  "catalog_version": "718325b44d9af277ca4c3249fbe02f9166d03ff7804fca3c833392ddf06bc500",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "mansfield",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

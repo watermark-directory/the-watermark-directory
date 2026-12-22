@@ -201,6 +201,7 @@ def test_disclosed_method_exceedance_is_critical_but_unknown_method_caps_at_elev
         3.9,
         flows,
         blowdown_exempt=False,
+        blowdown_disclosed=True,
     )
     undisclosed = thermal._facility_flag(
         reject, "Ottawa River", CoolingModelType.UNKNOWN, 0.0, flows, blowdown_exempt=None
@@ -483,3 +484,96 @@ def test_a_permit_whose_record_cannot_be_read_still_gets_a_row(
     assert s.dmr is not None and s.dmr.note is not None
     assert "could not be read" in s.dmr.note
     assert "NOT a finding about the permit" in s.dmr.note
+
+
+# --- #2376: the screen beyond Lima ------------------------------------------------------------
+def test_an_ohio_river_basin_reach_reads_zone_a_not_limas_lake_erie_zone() -> None:
+    """Springfield's Mad River drains to the Ohio River: Table 35-11 (A), never Lima's (G)."""
+    inv = thermal.build_screen(_offline("springfield"), dmr=False)
+    assert inv.meta["temperature_criteria"] == "ohio"
+    assert inv.meta["zone_id"] == "ohio_river_basin_general"
+    assert inv.meta["zone_rule"] == "OAC 3745-1-35 Table 35-11 (A)"
+
+
+def test_fort_wayne_is_read_against_indiana_and_offered_no_ohio_off_ramp() -> None:
+    """The Maumee at Fort Wayne is an Indiana water: 327 IAC 2-1.5-8 Table 8-5, June 90 degF.
+
+    Indiana prints no seasonal average, so with no observed rung there is no design ambient, and
+    OAC 3745-1-06 (O)(5)'s blowdown exemption is Ohio's and is never offered on this reach.
+    """
+    inv = thermal.build_screen(_offline("fort-wayne"), dmr=False)
+    assert inv.meta["temperature_criteria"] == "indiana"
+    assert "327 IAC 2-1.5-8" in inv.meta["zone_rule"]
+    assert inv.meta["daily_max_c"] == 32.2
+    assert inv.meta["design_period"] == "June"
+    assert inv.meta["reference_ambient_c"] is None
+    assert "indiana-temperature-criteria.yaml" in inv.meta["source"]
+    for s in inv.screens:
+        assert s.blowdown_exempt is None and s.blowdown_exempt_note is None
+
+
+def test_an_unscreened_reach_is_never_reported_as_zero_capacity() -> None:
+    """No cited design low flow means no screen — the detail must not claim the reach has no
+    capacity (it read "no thermal assimilative capacity" for the 166 cfs Mad River before #2376)."""
+    inv = thermal.build_screen(_offline("springfield"), dmr=False)
+    (row,) = inv.modelled
+    assert not row.flow_screens
+    assert "not screened" in row.detail
+    assert "no thermal assimilative capacity" not in row.detail
+
+
+def test_the_reach_is_looked_up_on_the_profiles_low_flow_key() -> None:
+    """Sidney's outfall reach is cited under `receiving_low_flow_key` (24.0 cfs), not the bare
+    "Great Miami River" name; the screen must screen against it and report the display name."""
+    inv = thermal.build_screen(_offline("sidney"), dmr=False)
+    (row,) = inv.modelled
+    assert row.receiving_water == "Great Miami River"
+    assert _flow(row, "7Q10").design_flow.value == 24.0
+
+
+def test_a_peer_screen_is_written_and_read_under_its_own_slug(tmp_path: Path) -> None:
+    """Lima keeps the flat path; a peer writes `hydrology/<slug>/` and never clobbers Lima's."""
+    assert thermal.screen_path(tmp_path, "lima") == (
+        tmp_path / "hydrology" / "thermal-discharge-screen.yaml"
+    )
+    inv = thermal.build_screen(_offline("van-wert"), dmr=False)
+    path = thermal.write_screen(inv, tmp_path)
+    assert path == tmp_path / "hydrology" / "van-wert" / "thermal-discharge-screen.yaml"
+    assert thermal.load_screen(tmp_path, "lima") is None
+    reloaded = thermal.load_screen(tmp_path, "van-wert")
+    assert reloaded is not None and reloaded.meta["site"] == "van-wert"
+
+
+def test_a_derived_reach_keeps_derived_provenance_on_every_design_flow() -> None:
+    """Wilmington's Lytle Creek flows are derived: the 1Q10 must not be promoted to `document`."""
+    inv = thermal.build_screen(_offline("wilmington"), dmr=False)
+    row = next(s for s in inv.modelled if s.flow_screens)
+    assert {fs.design_flow.source for fs in row.flow_screens} == {"derived"}
+    lima = thermal.build_screen(_offline("lima"), dmr=False)
+    assert {fs.design_flow.source for fs in lima.modelled[0].flow_screens} == {"document"}
+
+
+def test_an_undisclosed_blowdown_is_never_dry() -> None:
+    """A hybrid/tower with no blowdown on record has an undisclosed heat path: not `dry`, and capped
+    at `elevated` like an `unknown` method; a DISCLOSED zero blowdown is still `dry`."""
+    reject = ProvenancedValue.derived(300.0, "MW", "test")
+    flows = [_exceeding_flow()]
+    hybrid = CoolingModelType.HYBRID_ADIABATIC
+    assert thermal._facility_flag(reject, "R", hybrid, 0.0, flows, None) == "elevated"
+    assert (
+        thermal._facility_flag(reject, "R", hybrid, 0.0, flows, None, blowdown_disclosed=True)
+        == "dry"
+    )
+    tower = CoolingModelType.EVAPORATIVE_TOWER
+    assert (
+        thermal._facility_flag(reject, "R", tower, 3.9, flows, False, blowdown_disclosed=True)
+        == "critical"
+    )
+
+
+def test_only_a_document_cited_7q10_publishes() -> None:
+    """The write/export gate: Lima and Van Wert publish; Wilmington (derived) does not."""
+    for site in ("lima", "van-wert"):
+        assert thermal.unpublishable_reason(thermal.build_screen(_offline(site), dmr=False)) is None
+    reason = thermal.unpublishable_reason(thermal.build_screen(_offline("wilmington"), dmr=False))
+    assert reason is not None and "document-cited" in reason

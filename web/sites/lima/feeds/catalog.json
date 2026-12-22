@@ -14009,11 +14009,6 @@
         "lfs": false
       },
       {
-        "relpath": "reference/hydrology/thermal-discharge-screen.yaml",
-        "media_type": "application/x-yaml",
-        "lfs": false
-      },
-      {
         "relpath": "reference/hydrology/tier0-parameters.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
@@ -14036,10 +14031,10 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "99c31c88ec14e8b4499ff4889f3cdba8155271ab80fdfa8cb0b9c5113e62dff0",
-      "size_bytes": 188214,
+      "sha256": "b3f8e113687c5c16141c06b131bb099e7bb82cac7c873dd8d832dac77574095f",
+      "size_bytes": 128252,
       "lfs_materialized": true,
-      "file_count": 20,
+      "file_count": 19,
       "stale": false,
       "asof": null
     },
@@ -14547,6 +14542,66 @@
       "pages": null,
       "confidence": "medium",
       "note": "watermark tier1 --write",
+      "verified": false
+    }
+  },
+  {
+    "id": "hydrology-thermal-discharge-screen",
+    "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
+    "scope": "reference",
+    "collection": "hydrology",
+    "status": "reviewed",
+    "producer_kind": "derived",
+    "command": "thermal --offline --write",
+    "connector_ref": null,
+    "source": "watermark.hydrology.thermal — modelled condenser heat rejection (cooling_models) and, on a site with a corridor cohort, the permittees' own EPA ECHO DMR effluent temperatures, carried into the site's receiving reach at its cited design low flows and read against that reach's STATE temperature criteria (Ohio OAC 3745-1-35, or Indiana 327 IAC 2-1.5-8) plus the Great Lakes RIS tolerances",
+    "external_url": null,
+    "license": "Derived screening output (BOSC); inputs carry their own provenance per quantity",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "thermal",
+      "cooling",
+      "cwa-316a",
+      "temperature",
+      "echo-dmr",
+      "screening"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/hydrology/thermal-discharge-screen.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/hydrology/{site}/thermal-discharge-screen.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "a309942b3dd1354c8196aa935a08c052a675d66f3de9747e207fc2685b2f7f30",
+      "size_bytes": 59991,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": {
+      "sites_present": 2,
+      "sites_total": 39
+    },
+    "citation": {
+      "source": "watermark.hydrology.thermal — modelled condenser heat rejection (cooling_models) and, on a site with a corridor cohort, the permittees' own EPA ECHO DMR effluent temperatures, carried into the site's receiving reach at its cited design low flows and read against that reach's STATE temperature criteria (Ohio OAC 3745-1-35, or Indiana 327 IAC 2-1.5-8) plus the Great Lakes RIS tolerances",
+      "source_kind": "derived",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark thermal --offline --write",
       "verified": false
     }
   },
@@ -17873,6 +17928,60 @@
     "observed_network": null,
     "citation": {
       "source": "OAC 3745-1-35 Table 35-11 (inland streams/rivers, by geographic zone) + 3745-1-31 Table 31-1 (Lake Erie) + 3745-1-06 (O) Table 1 (thermal mixing zones) — verbatim transcription of the numeric temperature criteria (degF primary, degC derived)",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "wqs-temperature-indiana",
+    "title": "Indiana Water Quality Standards — Great Lakes system temperature criteria (327 IAC 2-1.5-8)",
+    "scope": "reference",
+    "collection": "wqs",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "327 IAC 2-1.5-8(c)(4)(C) Table 8-5 \"Maximum Instream Water Temperatures\" — verbatim transcription of both columns (degF primary, degC derived), read from the Indiana Administrative Code at iar.iga.in.gov on 2026-12-22",
+    "external_url": "https://iar.iga.in.gov/code/current/327/2",
+    "license": "Public record (Indiana Administrative Code publication)",
+    "access_tier": "public",
+    "site_scope": "site:fort-wayne",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "wqs",
+      "water",
+      "temperature",
+      "thermal",
+      "cwa-316a",
+      "criteria",
+      "reference",
+      "indiana"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/wqs/indiana-temperature-criteria.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "27c9fc3650b3443e9fdf5dd9a14a9add73c459295268dbbedcdb00e9dbf15fc6",
+      "size_bytes": 6749,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "327 IAC 2-1.5-8(c)(4)(C) Table 8-5 \"Maximum Instream Water Temperatures\" — verbatim transcription of both columns (degF primary, degC derived), read from the Indiana Administrative Code at iar.iga.in.gov on 2026-12-22",
       "source_kind": "reference",
       "page": null,
       "pages": null,

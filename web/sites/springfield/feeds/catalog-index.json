@@ -1,6 +1,6 @@
 {
   "site": "springfield",
-  "catalog_version": "a355048ef71bffa60aefb94d320bf4ec2b9019afe20d7fc971377e6cabdc6ded",
+  "catalog_version": "8e88363afe6258276dbd7f3a66f45d1804fb8772e535aee0912cbb4f42adf9c9",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "springfield",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

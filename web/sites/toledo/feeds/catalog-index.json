@@ -1,6 +1,6 @@
 {
   "site": "toledo",
-  "catalog_version": "aeed68858612257225f4c8de85207cd230a9727cde484f4740ab2976bf9bc815",
+  "catalog_version": "97944e2651e947544bd396fcc332eb49960681f7d19db6975e852aaca96dcfbb",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -881,6 +881,14 @@
       "site": "toledo",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

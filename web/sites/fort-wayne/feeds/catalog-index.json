@@ -1,6 +1,6 @@
 {
   "site": "fort-wayne",
-  "catalog_version": "0a9b88658d9dbd23bbefba08ea6159bc959fa85d37cbb06b2baa133964c17093",
+  "catalog_version": "9e7bd5bcc7a57dab7f1b621b0bf04876b3ddb419054d329f61b8c3e329224ef6",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -892,6 +892,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:fort-wayne:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:fort-wayne:idem",
       "kind": "dataset",
       "site": "fort-wayne",
@@ -1017,6 +1025,14 @@
       "site": "fort-wayne",
       "local_id": "wqs-temperature",
       "title": "Ohio Water Quality Standards — numeric temperature criteria (OAC 3745-1)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:wqs-temperature-indiana",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "wqs-temperature-indiana",
+      "title": "Indiana Water Quality Standards — Great Lakes system temperature criteria (327 IAC 2-1.5-8)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "coshocton",
-  "catalog_version": "8e11869ef2621c8d0a3f45567984162e55c65299ac135b725ab83a3112bdaf59",
+  "catalog_version": "00fb3c3cab766de15c2065915afacc4bce50895ac4d2a227e3b7766b68858d4c",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "coshocton",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:coshocton:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "coshocton",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

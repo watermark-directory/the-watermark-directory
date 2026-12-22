@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "d5de10cd7a88e513769977f63aa42b32a80a7414c4758bea187e726f9316daa4",
+  "catalog_version": "e3dea2a319830876f7eba3f5d8758d52e1d6947098413e54bee6979da8ee3e31",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "youngstown",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:youngstown:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

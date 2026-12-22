@@ -1,6 +1,6 @@
 {
   "site": "athens",
-  "catalog_version": "4eb8bf08d1b6e0d20761eeb883dcb153dd4cb7041ebc8552ec46a9ff47961a00",
+  "catalog_version": "71925565174f045d0e628a5cd43dec5e3bf9b6e55708608e990d61527548f4fd",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "athens",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:athens:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "athens",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

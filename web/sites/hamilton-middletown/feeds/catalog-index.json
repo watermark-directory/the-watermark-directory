@@ -1,6 +1,6 @@
 {
   "site": "hamilton-middletown",
-  "catalog_version": "c812ce632e6105656ce4a81cf4ed79bc8b2184a4151701ddf986eaf459ecddc4",
+  "catalog_version": "810f30beddbce1e736f1fb892484ac7cc40024f5a1d11693da6cc1e176f4bf54",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -873,6 +873,14 @@
       "site": "hamilton-middletown",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:hamilton-middletown:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "hamilton-middletown",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

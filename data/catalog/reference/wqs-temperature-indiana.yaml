@@ -1,0 +1,43 @@
+id: wqs-temperature-indiana
+title: Indiana Water Quality Standards — Great Lakes system temperature criteria (327 IAC 2-1.5-8)
+scope: reference
+status: reviewed
+producer:
+  kind: manual
+  source: 327 IAC 2-1.5-8(c)(4)(C) Table 8-5 "Maximum Instream Water Temperatures" — verbatim
+    transcription of both columns (degF primary, degC derived), read from the Indiana
+    Administrative Code at iar.iga.in.gov on 2026-12-22
+  external_url: https://iar.iga.in.gov/code/current/327/2
+license: Public record (Indiana Administrative Code publication)
+access_tier: public
+site_scope: site:fort-wayne
+storage:
+- relpath: reference/wqs/indiana-temperature-criteria.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: reference
+schema_ref: watermark.hydrology.thermal_criteria.TemperatureCriteriaTable
+tags:
+- wqs
+- water
+- temperature
+- thermal
+- cwa-316a
+- criteria
+- reference
+- indiana
+notes: >-
+  The Indiana peer of wqs-temperature, selected by SiteProfile.temperature_criteria = "indiana"
+  (issue 2376) — Fort Wayne's Maumee is an Indiana water draining to Lake Erie, so it takes the
+  "All Other Indiana Streams in the Great Lakes System" column, not Ohio's 3745-1-35 (Ohio's own
+  Maumee zone begins at the state line). MONTHLY maxima only: Indiana prints no seasonal average,
+  so no reference design ambient exists on an Indiana reach and none is borrowed from Ohio. The
+  rule allows an exceedance in at most 1% of hours over a rolling 12 months and never by more than
+  3 degF; the screen reads the table value itself (the conservative reading). Indiana has no
+  analogue of Ohio's OAC 3745-1-06 (O)(5) closed-cycle-blowdown exemption in this subsection, so
+  the screen offers none. Three parenthetical-vs-derived degC mismatches are recorded in the file's
+  transcription_notes (the rule's own rounding, plus a printed "84 (29.4)" in the St. Joseph
+  column). Rule readopted 2024-10-18 (20241113-IR-327230810RFA). Static published standard —
+  re-transcribe on a revision.

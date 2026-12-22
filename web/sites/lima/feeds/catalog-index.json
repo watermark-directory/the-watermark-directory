@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "c957145b143871c69429ec4a5b2a6d6a55e5c3be887e0844659edd4cf3e84192",
+  "catalog_version": "02fb9eb1a1613d4f3445682ab4b4fde83e277a5fd4145938c43c8d5638549245",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1556,6 +1556,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:hydrology-toledo-waterville-spill-monitor-read",
       "kind": "dataset",
       "site": "lima",
@@ -2833,6 +2841,14 @@
       "site": "lima",
       "local_id": "wqs-temperature",
       "title": "Ohio Water Quality Standards — numeric temperature criteria (OAC 3745-1)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:wqs-temperature-indiana",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "wqs-temperature-indiana",
+      "title": "Indiana Water Quality Standards — Great Lakes system temperature criteria (327 IAC 2-1.5-8)",
       "feed": "catalog"
     },
     {

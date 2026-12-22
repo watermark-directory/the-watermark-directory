@@ -1,6 +1,6 @@
 {
   "site": "shalersville",
-  "catalog_version": "0c8bcf93663e3839601b02c37a9e6952bf992d76e1d8fd83a13277f2cbd738a3",
+  "catalog_version": "39043354a8501ad6666b585f93be6bde68ed0ee173b715f7fce7cdfcb01e1e3f",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "shalersville",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

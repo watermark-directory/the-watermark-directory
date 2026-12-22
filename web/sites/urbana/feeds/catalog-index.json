@@ -1,6 +1,6 @@
 {
   "site": "urbana",
-  "catalog_version": "6bbccd9127ebd686b42d77ddd3183bb2afd47678c807feeaa268ae42a8614662",
+  "catalog_version": "6d1f5d09f4dff33a24fc88e4d18fb5512677aaffe8bcd2b6adc369f438bf712c",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -873,6 +873,14 @@
       "site": "urbana",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

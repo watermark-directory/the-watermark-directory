@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "5eb988339864780e79b29bdeb50f21a26c0967dc338c28064bbebae441ad8d18",
+  "catalog_version": "66ac5eff23acac3f6366255dbe594edbc227ac3c52e826d2e757fefe610cdf7b",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "portsmouth",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

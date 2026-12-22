@@ -1,6 +1,6 @@
 {
   "site": "lordstown",
-  "catalog_version": "e2e60ed3e33b6a363315ed4e794d07a418f8a2061977e9f12b8a654640323f12",
+  "catalog_version": "169d720e95672488a04b4bec621294264ad705b95ca7fa79242dc7d4379de706",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "lordstown",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

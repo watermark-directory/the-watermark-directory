@@ -1,6 +1,6 @@
 {
   "site": "lancaster",
-  "catalog_version": "314f0b3585e0d9de0be87a4343d9afd4a6efa436f91cb856be40f97a9fa5df6f",
+  "catalog_version": "5acbed47b551cd5fa2da3f180155068e7ec1a8b7c3bc4fec8b0c50d7e871be5c",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "lancaster",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lancaster:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "lancaster",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

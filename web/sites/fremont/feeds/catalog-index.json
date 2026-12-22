@@ -1,6 +1,6 @@
 {
   "site": "fremont",
-  "catalog_version": "27268c86b5e3017b176befd279f13ca6790f33970bf2a8a083e6d47ce662a630",
+  "catalog_version": "e8ced1da7f29e4b478b58bf458a9aca5ca39e4d6f36cd431d5ee0fd78abffd83",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "fremont",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

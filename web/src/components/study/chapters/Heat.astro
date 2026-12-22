@@ -10,6 +10,7 @@
  * screened identically and never conflated — and the rows that resolve NO mixed temperature
  * (an unbounded rise, a dry 1Q10) are counted out loud, never silently filtered.
  */
+import { statDecimals } from "@watermark/core/format";
 import { withSite } from "@watermark/core/site";
 import type { StudyChapterDef, StudyChapterModel } from "@watermark/core/study";
 import { buildThermal } from "@watermark/core/thermal";
@@ -62,7 +63,8 @@ if (t?.headroomC != null) {
 if (t?.capacityMw != null) {
   stats.push({
     label: "Reach thermal capacity",
-    value: t.capacityMw.toFixed(1),
+    // Two significant figures below 1 MW (#2376): toFixed(1) showed Van Wert's 0.03 MW as "0.0".
+    value: t.capacityMw.toFixed(statDecimals(t.capacityMw)),
     unit: "MW",
     evidence: "inference",
     basis: "modeled",

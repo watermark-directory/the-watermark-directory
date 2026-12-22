@@ -1,0 +1,51 @@
+id: hydrology-thermal-discharge-screen
+title: Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))
+scope: reference
+status: reviewed
+producer:
+  kind: derived
+  command: thermal --offline --write
+  source: watermark.hydrology.thermal — modelled condenser heat rejection (cooling_models) and, on a
+    site with a corridor cohort, the permittees' own EPA ECHO DMR effluent temperatures, carried
+    into the site's receiving reach at its cited design low flows and read against that reach's
+    STATE temperature criteria (Ohio OAC 3745-1-35, or Indiana 327 IAC 2-1.5-8) plus the Great
+    Lakes RIS tolerances
+depends_on:
+- wqs-temperature
+- wqs-temperature-indiana
+license: Derived screening output (BOSC); inputs carry their own provenance per quantity
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: reference/hydrology/thermal-discharge-screen.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: reference/hydrology/{site}/thermal-discharge-screen.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: derived
+schema_ref: watermark.hydrology.thermal.ThermalDischargeInventory
+tags:
+- thermal
+- cooling
+- cwa-316a
+- temperature
+- echo-dmr
+- screening
+notes: >-
+  One screen per site: Lima's at the flat path (epic 1715), a peer's under its own slug (issue
+  2376). Committed for the sites whose cooling METHOD is disclosed and whose receiving reach has a
+  DOCUMENT-cited 7Q10 — Lima and Van Wert. `watermark thermal --write` refuses otherwise and the
+  export withholds such a file (`thermal.unpublishable_reason`). Wilmington is refused: its Lytle
+  Creek 7Q10 is derived, not cited (and its hybrid campus discloses no blowdown, so it reads
+  `elevated`, never `dry`). Springfield and Bowling Green disclose a
+  method but their reaches (Mad River, North Branch Portage River) have no cited low flow, so
+  nothing is screened and no file is committed; Fort Wayne reads Indiana's criteria but its Maumee
+  reach has no cited low flow and Indiana prints no seasonal average to stand in as a design
+  ambient. Undisclosed-method sites (Findlay, Sidney, ...) screen but cap at `elevated` and are not
+  committed. A `data_center` row's heat is MODELLED, a `permitted_discharger` row's is OBSERVED
+  (DMR) — read `kind` before quoting. Fully mixed at the design low flow, no plume credit: a mixed
+  temperature over the criterion flags a §316(a) / mixing-zone analysis, not a violation.
+  Regenerate with `watermark --site <slug> thermal --offline --write`.

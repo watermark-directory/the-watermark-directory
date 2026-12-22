@@ -1,6 +1,6 @@
 {
   "site": "wapakoneta",
-  "catalog_version": "2d88a706ed20d4f6189e75e20235439a7f9b4c74451b270664ce318830cf4bf6",
+  "catalog_version": "6497d1be51ff9388d17d4de406e52eec209904e3cb1c6fb5b7fdf091e54148cd",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -881,6 +881,14 @@
       "site": "wapakoneta",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

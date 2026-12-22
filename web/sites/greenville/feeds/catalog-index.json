@@ -1,6 +1,6 @@
 {
   "site": "greenville",
-  "catalog_version": "5f250382888ec934f24d77687438764bdd9e65b99586df9cad734bcd3fc1d752",
+  "catalog_version": "44004f2af1bfaf2537ed874cf7db0b7c83c8d503b1d12acced93990d1adae32a",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -873,6 +873,14 @@
       "site": "greenville",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:greenville:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "greenville",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

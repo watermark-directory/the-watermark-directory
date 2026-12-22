@@ -1,6 +1,6 @@
 {
   "site": "van-wert",
-  "catalog_version": "51622e4e3880ba6d6109e3985a277e370188a02ec972f6eddb68b41ea66d0dbd",
+  "catalog_version": "66b6537eecfebf6fad6fb0ad1550a5ac9e6fdd5cfb4229932ce0c13b31cfbfbb",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -881,6 +881,14 @@
       "site": "van-wert",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:van-wert:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "van-wert",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

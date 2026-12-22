@@ -1,6 +1,6 @@
 {
   "site": "fort-recovery",
-  "catalog_version": "d37410ba2b00929653e63099d1194901817a6f3e19f72099630525472f02bab3",
+  "catalog_version": "71f0ca210d7dedae1acc4aeff5890ebbd46577b8754b7ce5a2d3a2a17134b7be",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "fort-recovery",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-recovery:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "fort-recovery",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

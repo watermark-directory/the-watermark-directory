@@ -1,6 +1,6 @@
 {
   "site": "defiance",
-  "catalog_version": "a644e59e916b3077c39a9159d6edcfe5a7fd7b9c75b9e47c17e44a46cd3d2cf7",
+  "catalog_version": "f5841f32ebe791426a6c0910bd0e3f39922f7360fa7394888556ba2390ce2534",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -889,6 +889,14 @@
       "site": "defiance",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

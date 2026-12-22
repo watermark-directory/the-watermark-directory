@@ -32,6 +32,9 @@ import { CHRONIC_FLOW_LABEL, buildThermal, flowAt, warmestMixedC } from "@waterm
 const { slug } = Astro.props as { slug: string };
 const t = buildThermal();
 const meta = t?.meta ?? null;
+// The groundwater page is built only where its lens offers it (#2376: Van Wert and Wilmington were
+// the first thermal pages on sites without one, and linked a route that does not exist).
+const groundwaterOffered = siteRouteOffered(slug, "/environment/groundwater");
 // The chemistry companion is a `reports`-section page; a peer whose section is locked no longer
 // builds it (#1894), so the clause pointing at it is offered on the same terms the page is.
 const toxicsReport = siteRouteOffered(slug, "/reports/toxics-and-the-corridor")
@@ -138,7 +141,7 @@ const pctOf = (f: number | null | undefined): string =>
   <article class="prose">
     <nav class="topic-switch" aria-label="Hydrology topics">
       <a href={withSite("/environment/hydrology")}>← Surface water balance</a>
-      <a href={withSite("/environment/groundwater")}>Groundwater</a>
+      {groundwaterOffered && <a href={withSite("/environment/groundwater")}>Groundwater</a>}
       <span class="topic-current">Thermal · §316(a)</span>
     </nav>
 

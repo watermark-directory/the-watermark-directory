@@ -28,6 +28,7 @@ depends_on:
 - hydrology-low-flow-7q10
 - hydrology-reaches
 - hydrology-routing
+- hydrology-thermal-discharge-screen
 - hydrology-wbd
 - lima-campus-dewatering
 - oepa-cooling-reconciliation
@@ -214,18 +215,20 @@ notes: >-
   The `thermal` object feed (issue 1719, epic 1715 Phase 4, contract 1.41.0) is the receiving-water
   temperature-rise / CWA section 316(a) screen — the third cooling axis, after volume
   (`hydrology-scenarios`) and chemistry (the chemical-criteria toxics screen). It lifts the
-  committed `thermal-discharge-screen.yaml` (part of the `hydrology` entry already declared above,
-  written by `watermark thermal --offline --write`) into the bundle, so the export stays offline and
+  site's own committed `thermal-discharge-screen.yaml` (the slug-scoped
+  `hydrology-thermal-discharge-screen` entry, issue 2376; written by `watermark --site <slug>
+  thermal --offline --write`) into the bundle, so the export stays offline and
   makes no ECHO/NWIS call and adds no new committed reference upstream. Each row reads one facility's
-  heat load against the reach's Ohio numeric temperature criterion (OAC 3745-1-35 Table 35-11, by
-  geographic zone) at the cited design low flows, carrying the fully-mixed temperature, the reach's
+  heat load against the reach's STATE numeric temperature criterion — Ohio OAC 3745-1-35 Table
+  35-11 by drainage zone, or Indiana 327 IAC 2-1.5-8 Table 8-5 for an Indiana reach — at the cited
+  design low flows, carrying the fully-mixed temperature, the reach's
   thermal assimilative capacity, the Great Lakes RIS tolerances crossed, and the OAC 3745-1-06 (O)(5)
-  closed-cycle-blowdown exemption. Rows carry `kind` — a `data_center` row's load is MODELLED from
+  closed-cycle-blowdown exemption (Ohio reaches only). Rows carry `kind` — a `data_center` row's load is MODELLED from
   the disclosed IT load (with its heat-partition scenarios and a derived-vs-observed calibration), a
   `permitted_discharger` row's is the permittee's own ECHO-DMR reported effluent temperature times
-  reported flow — and the two are never conflated. Site-gated on the artifact's own `meta.site`
-  rather than the reference-site role, because the screen file is basin-shared and un-slugged: a peer
-  would otherwise inherit the reference site's river, zone criterion and permittees as its own. A
+  reported flow — and the two are never conflated. Site-gated twice: each site reads only its own
+  path (Lima the flat file, a peer `hydrology/<slug>/`), and the artifact's own `meta.site` must
+  match, so a peer never inherits the reference site's river, zone criterion and permittees. A
   site-matched screen with no facility rows is dropped rather than shipped as a `count == 1` shell
   (the issue-1364 present-but-empty rule the sibling object feeds carry).
   The `water-budget` object feed (issue 1363, contract 2.13.0) is the reservoir-drawdown budget —
