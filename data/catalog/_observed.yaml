@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-22T15:47:57.056237+00:00'
+reconciled_at: '2026-12-22T16:01:09.429954+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1989,15 +1989,23 @@ entries:
         stale: false
   eia-grid-profile:
     exists: true
-    sha256: 202b0684faf7f0d2953d67ab4fc191ba616319a18b252f0a92fcf5bb0e449d88
-    size_bytes: 157306
+    sha256: 180a61e9fe06daddce2dd404c31d65282c6dc58f535283e6392497e5ce4e035c
+    size_bytes: 164903
     lfs_materialized: true
-    file_count: 34
+    file_count: 36
     missing: []
     asof: null
     stale: false
     site_scope: slug-scoped
     sites:
+      akron:
+        exists: true
+        sha256: cebe7d781dc0599da60b1d97df061f5d8c3367a00412860e4af1cb102cef68ec
+        size_bytes: 3853
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
       ashville:
         exists: true
         sha256: 136fb00894a12c161c38d9a6e8fa77344755241010fb31f6862b26ff8f639efc
@@ -2090,6 +2098,14 @@ entries:
         exists: true
         sha256: a5c84eec7645bbf6b398c46dbca4e2add13efa2f7beae1379b3a25b05d344449
         size_bytes: 3661
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      lancaster:
+        exists: true
+        sha256: 37e9a2c68e2552eb47b7a6dd0c32ec1a996cd57f6752bf7ee73bc33be11f68aa
+        size_bytes: 3744
         lfs_materialized: true
         file_count: 1
         asof: null

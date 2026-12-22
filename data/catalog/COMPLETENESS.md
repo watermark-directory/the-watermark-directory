@@ -4,7 +4,7 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-22T15:47:57.056237+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-22T16:01:09.429954+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
@@ -121,7 +121,7 @@ Snapshot reconciled: **2026-12-22T15:47:57.056237+00:00**. Regenerate with `wate
 
 | site | relevant | present | missing |
 | --- | --- | --- | --- |
-| akron | 64 | 48 | 16 |
+| akron | 64 | 49 | 15 |
 | ashville | 64 | 50 | 14 |
 | athens | 64 | 48 | 16 |
 | bowling-green | 68 | 58 | 10 |
@@ -137,7 +137,7 @@ Snapshot reconciled: **2026-12-22T15:47:57.056237+00:00**. Regenerate with `wate
 | fremont | 64 | 48 | 16 |
 | greenville | 65 | 51 | 14 |
 | hamilton-middletown | 65 | 52 | 13 |
-| lancaster | 64 | 48 | 16 |
+| lancaster | 64 | 49 | 15 |
 | lima | 126 | 120 | 6 |
 | lordstown | 64 | 50 | 14 |
 | mansfield | 64 | 50 | 14 |

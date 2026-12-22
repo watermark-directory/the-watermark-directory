@@ -225,7 +225,6 @@ describe("lensStatus (#1913)", () => {
       disclosure: "locked",
     });
   });
-  });
 
   it("opens the lenses a partial peer has the domains for, and only those", () => {
     // Mansfield is the clean mid-tier read: places live (a committed footprint) and the backdrop
