@@ -1946,7 +1946,7 @@
     "collection": "hydrology",
     "status": "reviewed",
     "producer_kind": "connector",
-    "command": "floodzone",
+    "command": null,
     "connector_ref": "watermark.hydrology.floodplain",
     "source": "FEMA flood-hazard polygons (Lima — City of Lima GIS floodzone layer, DFIRM 39003C; every other site — FEMA NFHL MapServer layer 28) intersected with the site's committed parcel footprint",
     "external_url": "https://hazards.fema.gov/gis/nfhl/rest/services/public/NFHL/MapServer",
@@ -1991,7 +1991,7 @@
       "page": null,
       "pages": null,
       "confidence": "medium",
-      "note": "watermark floodzone",
+      "note": null,
       "verified": true
     }
   },
