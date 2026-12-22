@@ -189,6 +189,16 @@ invalidate the old, so the overlap window is free and there is no excuse for ski
 # 5. Delete the old key in the Console.
 ```
 
+> **First rotation (2026 Q4, #2182): the live key is not in the committed stack file.**
+> `anthropicApiKey` has never been committed to [`Pulumi.prod.yaml`](Pulumi.prod.yaml), yet
+> production serves `ANTHROPIC_API_KEY` (`/api/ask` answers `400`, not the misconfigured `500`,
+> on 2026-12-22). So it was set by a path nobody recorded: an operator's uncommitted config, or the
+> dashboard. Until it is committed, `pulumi up` from a clean checkout throws on the `ask=true` guard
+> in [`index.ts`](index.ts). `./rotate.sh set anthropicApiKey` writes the new value into
+> `Pulumi.prod.yaml` (awskms-encrypted, safe to commit), so this rotation is also the fix:
+> **commit that file afterwards.** If `pulumi up` reports other drift in the preview, such as a
+> project env var it wants to delete, stop and reconcile before you confirm.
+
 `verify` without `--deep` only proves the variable is *present* — a syntactically valid but wrong
 key passes it. `--deep` needs `ASK_PLUGIN_TOKEN` (the Turnstile bypass) to make a scripted call;
 without it, do step 4 by hand in a browser on [/ask](https://the.watermark.directory/ask) and
@@ -364,6 +374,13 @@ issue or a log, a laptop lost, an operator offboarded.
 Tier 1 green and tier 2 red is the signature of "the value is on the project but the deployment has
 not picked it up" — cut a fresh deployment with [`pages.yml`](../.github/workflows/pages.yml)
 (`deploy: true`) and re-verify.
+
+**Every Pages deploy runs this too (#1540).** [`pages.yml`](../.github/workflows/pages.yml) runs
+`./rotate.sh verify` after `wrangler pages deploy`. It probes the new deployment's URL and then
+the canonical domain, and fails the run on the misconfigured `500`. It also fails on a redirect,
+because a redirected probe never reached the Function. The job passes `CLOUDFLARE_ACCOUNT_ID`,
+so tier 1 runs there whenever the token can read the project, and is skipped (not failed) when
+it can't.
 
 **A green `verify` is necessary, not sufficient — it is not the gate for revoking.** Neither tier
 proves a value is *correct*, only that it is *present*: the probes deliberately send an empty

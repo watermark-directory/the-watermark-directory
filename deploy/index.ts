@@ -88,8 +88,12 @@ const features = validateFeatures(
 // Secrets — set out of band via `pulumi config set --secret watermark-deploy:<key>`
 // ---------------------------------------------------------------------------
 // These are written as secret_text env vars to the Pages project by `pulumi up`,
-// replacing manual dashboard steps. Each is optional so `pulumi up` doesn't fail
-// before the secret is provisioned; missing vars are simply omitted from Pages.
+// replacing manual dashboard steps. A secret is optional ONLY while the feature that
+// consumes it is off: the guards below throw when an enabled feature lacks its secret
+// (ask ⇒ anthropicApiKey, submissions ⇒ tipsAppId + tipsAppPrivateKey, stories/contacts ⇒
+// storiesLakebaseUrl). Otherwise an absent var is omitted from Pages, and the endpoint
+// answers `500 endpoint is misconfigured` — which the post-deploy probe in pages.yml
+// (`rotate.sh verify`) turns into a red deploy (#1540).
 //
 // The namespace is the Pulumi PROJECT name — `watermark-deploy` (Pulumi.yaml) — not the
 // `bosc-deploy` S3 state prefix. `pulumi config set` accepts any namespace without
@@ -102,10 +106,13 @@ const features = validateFeatures(
 //   pulumi config set --secret watermark-deploy:tipsAppId         <github-app-id>
 //   pulumi config set --secret watermark-deploy:tipsAppPrivateKey <pkcs8-pem>
 //   pulumi config set --secret watermark-deploy:earlyAccessSecret <random-32-bytes-hex>
-const anthropicApiKey = config.getSecret("anthropicApiKey");
+// An empty string is a truthy Output, so the feature guards below would pass it through to
+// Pages; minLength makes `pulumi up` refuse an empty value outright.
+const NON_EMPTY = { minLength: 1 };
+const anthropicApiKey = config.getSecret("anthropicApiKey", NON_EMPTY);
 const honeycombApiKey = config.getSecret("honeycombApiKey");
-const tipsAppId = config.getSecret("tipsAppId");
-const tipsAppPrivateKey = config.getSecret("tipsAppPrivateKey");
+const tipsAppId = config.getSecret("tipsAppId", NON_EMPTY);
+const tipsAppPrivateKey = config.getSecret("tipsAppPrivateKey", NON_EMPTY);
 const earlyAccessSecret = config.getSecret("earlyAccessSecret");
 const notifyGithubUsers = config.get("notifyGithubUsers") ?? "";
 
@@ -663,7 +670,14 @@ void notifyDigestPermission;
 if (features.ask && !anthropicApiKey) {
     throw new Error(
         "features.yaml: ask=true but watermark-deploy:anthropicApiKey is not set in Pulumi config. " +
-        "Run: pulumi config set --secret watermark-deploy:anthropicApiKey <key>",
+        "Run (from deploy/): ./rotate.sh set anthropicApiKey (reads the key on stdin, so it stays out of shell history and ps)",
+    );
+}
+if (features.submissions && (!tipsAppId || !tipsAppPrivateKey)) {
+    throw new Error(
+        "features.yaml: submissions=true but watermark-deploy:tipsAppId / tipsAppPrivateKey is not set in Pulumi config. " +
+        "Run (from deploy/): ./rotate.sh set tipsAppId, then ./rotate.sh set tipsAppPrivateKey " +
+        "(each reads its value on stdin, so the private key stays out of shell history and ps)",
     );
 }
 if (features.auth && !authEnabled) {
