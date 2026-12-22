@@ -1,0 +1,116 @@
+import { describe, expect, it } from "vitest";
+import { hasFeed, loadFeed, manifestOrNull } from "./bundle";
+import { hasInternalWording, readerText } from "./readerText";
+import { SITES } from "./sites";
+import { readerChapterModel, STUDY_CHAPTERS, studyChapterModel } from "./study";
+
+describe("readerText — analyst notes become reader prose", () => {
+  it("drops a tracker reference and leaves the sentence standing", () => {
+    expect(readerText("Grid foundation layer (#94). The state, AEP Ohio, and PJM denominators.")).toBe(
+      "Grid foundation layer. The state, AEP Ohio, and PJM denominators.",
+    );
+    expect(readerText("sharpen the water lead (→ C2 records request #1688).")).toBe(
+      "sharpen the water lead (→ records request).",
+    );
+    expect(readerText("the Urbana Technology Hub precedent, #1327): 52.5 MW low")).toBe(
+      "the Urbana Technology Hub precedent): 52.5 MW low",
+    );
+  });
+
+  it("says what a work-package code stands for", () => {
+    expect(readerText("Pulling A1/A2 harder cannot resolve it")).toBe(
+      "Pulling the withdrawal registry and the discharge record harder cannot resolve it",
+    );
+    expect(readerText("B4 (#1684) reviewed it against the record")).toBe(
+      "A later review checked it against the record",
+    );
+  });
+
+  it("swaps a model field name for its words", () => {
+    expect(readerText("for the closed_loop_dry archetype")).toBe("for the closed-loop dry archetype");
+    expect(readerText("Outcome route_blind, NOT 'confirmed dry'")).toBe(
+      "Outcome out-of-reach, NOT 'confirmed dry'",
+    );
+    expect(readerText("carried as it_load central per #1435; it is a ceiling")).toBe(
+      "carried as IT load central; it is a ceiling",
+    );
+  });
+
+  it("never touches a figure, a date, a permit number, a filing number, a path or an evidence tag", () => {
+    for (const kept of [
+      "Ohio EPA PTI P0139272 issued 2026-06-02 [verified]",
+      "adopted 2022-10-10 (ODOD #149-72424-06), and EXPANDED by Resolution 69-25",
+      "See data/extracted/bowling-green/water-watch.yaml for the 0.6 MGD ceiling",
+      "R.C. 1521.16 registration 03498; OPSB 25-0871-EL-BLN",
+      "blowdown = makeup 1.86 - evaporation 1.488 MGD",
+      "between Unit #2 and Unit #3",
+    ]) {
+      expect(readerText(kept)).toBe(kept);
+    }
+  });
+
+  it("is total: empty and missing text pass through", () => {
+    expect(readerText("")).toBe("");
+    expect(readerText(null)).toBeNull();
+    expect(readerText(undefined)).toBeUndefined();
+  });
+});
+
+/** The sites that ship a committed bundle — the same set the parity harness walks. */
+const BUNDLED = SITES.map((s) => s.slug).filter((slug) => manifestOrNull(slug) !== null);
+
+/** Every string under `value`, skipping the keys the study never prints as prose. */
+function strings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === "string") out.push(value);
+  else if (Array.isArray(value)) for (const v of value) strings(v, out);
+  else if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) if (k !== "epic_ref" && k !== "source") strings(v, out);
+  }
+  return out;
+}
+
+describe("no committed study text reaches a reader in workspace wording", () => {
+  // The sweep is the point: a new note in a new site's feed that the projection does not cover
+  // fails HERE, with the offending fragment, instead of shipping `#1688` to the page.
+  it.each(["cooling-reconciliation", "facility"])("%s — every note is clean once projected", (feed) => {
+    const left: string[] = [];
+    let projected = 0;
+    for (const slug of BUNDLED) {
+      if (!hasFeed(feed, slug)) continue;
+      for (const s of strings(loadFeed<unknown>(feed, slug))) {
+        const out = readerText(s);
+        if (out !== s) projected++;
+        const hit = s.length >= 30 ? hasInternalWording(out) : null;
+        if (hit) left.push(`${slug}: [${hit}] ${out.slice(0, 140)}`);
+      }
+    }
+    expect(left).toEqual([]);
+    expect(projected).toBeGreaterThan(0); // the sweep is looking at real notes, not nothing
+  });
+
+  it("every chapter model, on every site, is clean once projected", () => {
+    const left: string[] = [];
+    for (const slug of BUNDLED) {
+      if (!hasFeed("impact-study", slug)) continue;
+      for (const def of STUDY_CHAPTERS) {
+        const raw = studyChapterModel(def.id, slug);
+        const model = readerChapterModel(raw);
+        // words change; the finding does not
+        expect(model.status).toBe(raw.status);
+        expect(model.stats.map((s) => s.value)).toEqual(raw.stats.map((s) => s.value));
+        expect(model.gaps.map((g) => g.leadIds)).toEqual(raw.gaps.map((g) => g.leadIds));
+        const prose = [
+          ...model.statusReasons,
+          ...model.caveats,
+          ...model.stats.map((s) => s.sub ?? ""),
+          ...model.gaps.flatMap((g) => [g.wouldScreen, g.missingRecord, g.producer ?? ""]),
+        ];
+        for (const s of prose) {
+          const hit = hasInternalWording(s);
+          if (hit) left.push(`${slug}/${def.id}: [${hit}] ${s.slice(0, 140)}`);
+        }
+      }
+    }
+    expect(left).toEqual([]);
+  });
+});

@@ -23,6 +23,7 @@ import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { buildCoolingReconciliation, RECONCILE_OUTCOME_META } from "@watermark/core/coolingReconciliation";
 import type { CoolingModel, ProvenancedValue, ScenarioResult } from "@watermark/core/feeds";
 import { fmtRanged } from "@watermark/core/format";
+import { readerText } from "@watermark/core/readerText";
 import { withSite } from "@watermark/core/site";
 import {
   COOLING_MODEL_LABELS,
@@ -61,7 +62,8 @@ const toStat = (label: string, v: ProvenancedValue): FigureStatData => ({
   value: fmtRanged(v, 2),
   evidence: grounded(v) ? "verified" : "inference",
   basis: grounded(v) ? "grounded" : "modeled",
-  sub: v.citation ?? v.source ?? undefined,
+  // The citation is an analyst note written for the corpus; the reader gets it in plain words.
+  sub: readerText(v.citation) ?? v.source ?? undefined,
 });
 
 const coolingOf = (s: ScenarioResult): CoolingModel | null =>
@@ -180,21 +182,21 @@ const facilityName = facility?.name ?? "the proposed facility";
                   </span>
                   {r.kept_archetype && (
                     <span class="wsrec-kept">
-                      pin kept: {COOLING_MODEL_LABELS[r.kept_archetype]}
+                      the model keeps: {COOLING_MODEL_LABELS[r.kept_archetype]}
                     </span>
                   )}
                 </p>
-                <p class="wsrec-finding">{r.finding}</p>
+                <p class="wsrec-finding">{readerText(r.finding)}</p>
                 {r.account.route && (
                   <p class="wsrec-route">
                     <span class="wsrec-route-label">Instrument reach</span>
-                    <span class="wsrec-route-body">{r.account.route.citation}</span>
+                    <span class="wsrec-route-body">{readerText(r.account.route.citation)}</span>
                   </p>
                 )}
                 {r.account.prediction_refused && (
                   <p class="wsrec-refused">
                     <span class="wsrec-refused-label">Prediction refused <EvidenceTag kind="open" /></span>
-                    <span class="wsrec-refused-body">{r.account.prediction_refused}</span>
+                    <span class="wsrec-refused-body">{readerText(r.account.prediction_refused)}</span>
                   </p>
                 )}
                 <div class="wsrec-stats">
@@ -212,10 +214,10 @@ const facilityName = facility?.name ?? "the proposed facility";
                     </p>
                     <ul class="wsrec-lead-list">
                       {r.lead.records_sought.map((rec) => (
-                        <li>{rec}</li>
+                        <li>{readerText(rec)}</li>
                       ))}
                     </ul>
-                    <p class="wsrec-lead-holder">Holder: {r.lead.holder}</p>
+                    <p class="wsrec-lead-holder">Holder: {readerText(r.lead.holder)}</p>
                   </div>
                 )}
                 {r.corroborators && (
@@ -225,16 +227,16 @@ const facilityName = facility?.name ?? "the proposed facility";
                       air permit · {r.corroborators.air_permit.stance} &middot; Tier II chemistry ·{" "}
                       {r.corroborators.tier2_chemistry.stance}
                     </span>
-                    <span class="wsrec-corr-sum">{r.corroborators.summary}</span>
+                    <span class="wsrec-corr-sum">{readerText(r.corroborators.summary)}</span>
                   </p>
                 )}
-                <p class="wsrec-cite">{r.claim_citation}</p>
+                <p class="wsrec-cite">{readerText(r.claim_citation)}</p>
               </article>
             );
           })}
           <ul class="wsrec-caveats">
             {recon.caveats.map((c) => (
-              <li>{c}</li>
+              <li>{readerText(c)}</li>
             ))}
           </ul>
           <p class="wsrec-src">
@@ -255,13 +257,13 @@ const facilityName = facility?.name ?? "the proposed facility";
               value: drawV.value as number,
               fill: "#855a0e",
               evidence: grounded(drawV) ? "verified" : "inference",
-              evidenceNote: drawV.citation ?? drawV.source ?? undefined,
+              evidenceNote: readerText(drawV.citation) ?? drawV.source ?? undefined,
             },
             {
               label: `${riverLabel} 7Q10 design low flow`,
               value: lowV.value as number,
               evidence: grounded(lowV) ? "verified" : "inference",
-              evidenceNote: lowV.citation ?? lowV.source ?? undefined,
+              evidenceNote: readerText(lowV.citation) ?? lowV.source ?? undefined,
             },
           ]}
           note={`The modeled ${worst.scenario.name} draw (${fmt(drawV)}) against the cited 7Q10 (${fmt(lowV)}) is a basin-scale worst-case bound, not a withdrawal claim — the full derivation, the site's supply arrangement, and the live gauge sit in the hydrology annex below.`}
@@ -301,7 +303,7 @@ const facilityName = facility?.name ?? "the proposed facility";
           <section class="wsup-scenario">
             {/* The scenario name is a feed key ("baseline", "buildout"); as a heading it reads in sentence case. */}
             <h2>{s.scenario.name.charAt(0).toUpperCase() + s.scenario.name.slice(1).replace(/[-_]+/g, " ")}</h2>
-            {s.scenario.description && <p class="wsup-scenario-dek">{s.scenario.description}</p>}
+            {s.scenario.description && <p class="wsup-scenario-dek">{readerText(s.scenario.description)}</p>}
             <div class="wsup-stats">
               {stats.map((st) => (
                 <FigureStat stat={st} size="sm" />

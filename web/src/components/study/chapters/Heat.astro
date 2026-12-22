@@ -10,6 +10,7 @@
  * screened identically and never conflated — and the rows that resolve NO mixed temperature
  * (an unbounded rise, a dry 1Q10) are counted out loud, never silently filtered.
  */
+import { readerText } from "@watermark/core/readerText";
 import { statDecimals } from "@watermark/core/format";
 import { withSite } from "@watermark/core/site";
 import type { StudyChapterDef, StudyChapterModel } from "@watermark/core/study";
@@ -73,7 +74,7 @@ if (t?.capacityMw != null) {
 }
 
 // Merge the composer's must-render caveats with the screen's own carried ones, first-seen order.
-const caveats = [...new Set([...model.caveats, ...(t?.caveats ?? [])])];
+const caveats = [...new Set([...model.caveats, ...(t?.caveats ?? []).map((c) => readerText(c))])];
 const overCriterion = meta?.permits_over_daily_max_criterion ?? [];
 ---
 

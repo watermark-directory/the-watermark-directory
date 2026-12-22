@@ -13,6 +13,7 @@ import {
   STUDY_PARTS,
   statDecimals,
   studyChapter,
+  studyCoverSummary,
   studyChapterModel,
   studyGapLeads,
   studyHref,
@@ -242,6 +243,30 @@ describe("studyToc / studyStatusSummary — the cover strip's model", () => {
     expect(lima.data).toBeGreaterThan(lima.gap); // the reference build reads data-dominant
     const defiance = studyStatusSummary("defiance");
     expect(defiance.na).toBeGreaterThan(0); // watch states, not scolding gaps
+  });
+});
+
+describe("studyCoverSummary — the cover's fallback standfirst", () => {
+  it("restates the verdicts: one line per verdict in use, every chapter named once", () => {
+    const toc = studyToc("urbana");
+    const lines = studyCoverSummary(toc);
+    const flat = toc.flatMap((p) => p.chapters);
+    // every chapter appears under exactly its own verdict — nothing added, nothing dropped
+    expect(lines.flatMap((l) => l.chapters.map((c) => c.def.id)).sort()).toEqual(
+      flat.map((c) => c.def.id).sort(),
+    );
+    for (const line of lines) {
+      expect(line.chapters.length).toBeGreaterThan(0);
+      for (const ch of line.chapters) expect(ch.status).toBe(line.status);
+      expect(line.text).toContain(String(line.chapters.length));
+    }
+    expect(new Set(lines.map((l) => l.status)).size).toBe(lines.length);
+  });
+
+  it("omits a verdict no chapter carries", () => {
+    const lines = studyCoverSummary(studyToc("defiance"));
+    const used = new Set(studyToc("defiance").flatMap((p) => p.chapters.map((c) => c.status)));
+    expect(lines.map((l) => l.status).sort()).toEqual([...used].sort());
   });
 });
 

@@ -28,7 +28,13 @@ import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
 // would ship all 11 chapter components' CSS to a cover that renders none of it.
 import { STUDY_COMPONENTS } from "~/components/study/components";
 import { FACILITY_STATUS_META, facilityStatus } from "@watermark/core/sites";
-import { resolveStudyFacility, STUDY_STATUS_META, studyStatusSummary, studyToc } from "@watermark/core/study";
+import {
+  resolveStudyFacility,
+  STUDY_STATUS_META,
+  studyCoverSummary,
+  studyStatusSummary,
+  studyToc,
+} from "@watermark/core/study";
 import { withBase, withSite } from "@watermark/core/site";
 
 const { slug } = Astro.props as { slug: string };
@@ -65,6 +71,9 @@ const abstract =
   (facility?.key ? await getEntry("study", `${slug}/${facility.key}/_cover`) : undefined) ??
   (await getEntry("study", `${slug}/_cover`));
 const AbstractContent = abstract?.data.live === true ? (await render(abstract)).Content : null;
+// No authored abstract ⇒ the cover still opens with a summary, assembled from the verdicts
+// (`studyCoverSummary`) and labelled as assembled. It restates the contents; it claims nothing.
+const coverSummary = AbstractContent ? [] : studyCoverSummary(toc);
 
 // The contents, split per part: chapters with a verdict keep a full row; Watch chapters
 // (project-dependent, no project disclosed) share one reason, stated once on their group.
@@ -149,6 +158,26 @@ const pad = (n: number): string => String(n).padStart(2, "0");
       AbstractContent && (
         <StudyNoteFrame label="Abstract" updated={abstract?.data.updated}>
           <AbstractContent components={STUDY_COMPONENTS} />
+        </StudyNoteFrame>
+      )
+    }
+
+    {
+      coverSummary.length > 0 && (
+        <StudyNoteFrame label="Summary · assembled from the chapter verdicts">
+          {coverSummary.map((line) => (
+            <p class="studysum-line">
+              <strong>{line.lead}.</strong> {line.text}{" "}
+              {line.chapters.map((ch, i) => (
+                // one expression per chapter: a line break here would print a space before the comma
+                <><a href={withBase(ch.href)}>{ch.def.title}</a>{i < line.chapters.length - 1 ? ", " : "."}</>
+              ))}
+            </p>
+          ))}
+          <p class="studysum-note">
+            No abstract has been written for {place} yet. This summary restates the verdicts below;
+            it adds no reading of its own.
+          </p>
         </StudyNoteFrame>
       )
     }
@@ -396,6 +425,18 @@ const pad = (n: number): string => String(n).padStart(2, "0");
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  /* The fallback summary — plain sentences in the abstract's frame, one per verdict. */
+  .studysum-line {
+    margin: 0.55rem 0 0;
+    line-height: 1.55;
+  }
+  .studysum-note {
+    margin: 0.9rem 0 0;
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    color: var(--bosc-muted);
+  }
+
   /* The abstract's frame lives in `StudyNoteFrame.astro` — one owner, shared with the
      chapter note. */
   .studycover-legend {
