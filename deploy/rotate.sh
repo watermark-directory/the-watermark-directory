@@ -256,7 +256,9 @@ cmd_verify() {
     out="$(curl -sS -m 30 -o - -w '\n%{http_code}' -X POST "${url}${path}" \
       -H 'Content-Type: application/json' -d '{}' 2>/dev/null || true)"
     code="$(tail -n1 <<<"$out")"
-    if [[ -z "$code" ]]; then
+    # curl prints 000 when it never got a response (DNS, refused, timeout): unreachable, and
+    # never a pass, or a runner that cannot reach the site would certify the deploy.
+    if [[ -z "$code" || "$code" == "000" ]]; then
       note "FAIL  ${path} unreachable"
       failures=$((failures + 1))
     elif [[ "$code" == 3?? ]]; then
