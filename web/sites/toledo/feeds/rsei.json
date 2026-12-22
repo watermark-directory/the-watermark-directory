@@ -3382,16 +3382,16 @@
           "pounds": 14266.9
         },
         {
-          "chemical": "Nickel compounds",
-          "cas": "N495",
-          "toxicity_category": "Mixed",
+          "chemical": "Chromium compounds (except for chromite ore mined in the Transvaal Region of South Africa and the unreacted ore component of the chromite ore processing residue (COPR).  COPR is the solid waste remaining after aqueous extraction of oxidized chromite ore that has been combined with soda ash and kiln roasted at approximately 2,000 F.)",
+          "cas": "N090",
+          "toxicity_category": "Carcinogen",
           "score": 0.0,
           "pounds": 2000.0
         },
         {
-          "chemical": "Chromium compounds (except for chromite ore mined in the Transvaal Region of South Africa and the unreacted ore component of the chromite ore processing residue (COPR).  COPR is the solid waste remaining after aqueous extraction of oxidized chromite ore that has been combined with soda ash and kiln roasted at approximately 2,000 F.)",
-          "cas": "N090",
-          "toxicity_category": "Carcinogen",
+          "chemical": "Nickel compounds",
+          "cas": "N495",
+          "toxicity_category": "Mixed",
           "score": 0.0,
           "pounds": 2000.0
         }

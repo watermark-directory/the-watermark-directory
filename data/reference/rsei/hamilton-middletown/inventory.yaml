@@ -13228,12 +13228,6 @@ facilities:
     hazard: 148107500.0
     pounds: 15.0
   top_chemicals:
-  - chemical: Copper compounds (this category does not include copper phthalocyanine compounds that are
-      substituted with only hydrogen, and/or chlorine, and/or bromine.)
-    cas: N100
-    toxicity_category: Non-carcinogen
-    score: 0.0
-    pounds: 5.0
   - chemical: Arsenic compounds
     cas: N020
     toxicity_category: Carcinogen
@@ -13245,6 +13239,12 @@ facilities:
       ash and kiln roasted at approximately 2,000 F.)
     cas: N090
     toxicity_category: Carcinogen
+    score: 0.0
+    pounds: 5.0
+  - chemical: Copper compounds (this category does not include copper phthalocyanine compounds that are
+      substituted with only hydrogen, and/or chlorine, and/or bromine.)
+    cas: N100
+    toxicity_category: Non-carcinogen
     score: 0.0
     pounds: 5.0
   top_water_chemicals: []

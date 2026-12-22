@@ -14,7 +14,7 @@ import pytest
 import yaml
 
 from watermark.config import Settings
-from watermark.hydrology.connectors import echo
+from watermark.hydrology.connectors import _echo_http, echo
 from watermark.hydrology.connectors._cache import CacheTrace, HydroOfflineError
 
 
@@ -445,7 +445,7 @@ def test_a_still_building_qid_is_retried_not_cached_as_empty(
     # ECHO answers a QID it is still building with HTTP 200 and an empty page. Read as data, that
     # wrote the first Upper Wabash pull as 0 of 461 facilities (2026-12-15).
     replies = iter([_Resp(_WORKING), _Resp(_DONE)])
-    monkeypatch.setattr(echo.httpx, "get", lambda *a, **k: next(replies))
+    monkeypatch.setattr(_echo_http.httpx, "get", lambda *a, **k: next(replies))
     res = echo._get(_live_settings(tmp_path), "get_qid", {"qid": "9", "pageno": 1})
     assert res["Facilities"] == [{"x": "1"}]
 
@@ -453,7 +453,7 @@ def test_a_still_building_qid_is_retried_not_cached_as_empty(
 def test_a_qid_that_never_finishes_raises_and_caches_nothing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(echo.httpx, "get", lambda *a, **k: _Resp(_WORKING))
+    monkeypatch.setattr(_echo_http.httpx, "get", lambda *a, **k: _Resp(_WORKING))
     settings = _live_settings(tmp_path)
     with pytest.raises(echo.EchoError, match="still building"):
         echo._get(settings, "get_qid", {"qid": "9", "pageno": 1})

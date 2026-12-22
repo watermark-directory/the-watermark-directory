@@ -43,6 +43,32 @@ def repo_committed_bundles_dir() -> Path:
     return _REPO_ROOT / "web" / "sites"
 
 
+def _shared_checkout_root(repo_root: Path = _REPO_ROOT) -> Path:
+    """The MAIN checkout of this repository, even when running from a linked git worktree.
+
+    A worktree's ``.git`` is a file (``gitdir: <main>/.git/worktrees/<name>``) whose target
+    holds a ``commondir`` pointing back at the main ``.git``. Its parent is the checkout every
+    worktree shares, which is where caches too large to keep per-worktree belong. Read from the
+    files git itself writes, so no subprocess runs at settings time; any surprise falls back
+    to ``repo_root`` (correct for a plain clone, merely unshared for an odd layout).
+    """
+    marker = repo_root / ".git"
+    if not marker.is_file():
+        return repo_root
+    try:
+        text = marker.read_text(encoding="utf-8").strip()
+        if not text.startswith("gitdir:"):
+            return repo_root
+        gitdir = Path(text.removeprefix("gitdir:").strip())
+        if not gitdir.is_absolute():
+            gitdir = (repo_root / gitdir).resolve()
+        common = (gitdir / (gitdir / "commondir").read_text(encoding="utf-8").strip()).resolve()
+    except OSError:
+        return repo_root
+    root = common.parent
+    return root if (root / "data").is_dir() else repo_root
+
+
 class Settings(BaseSettings):
     """Application settings, populated from the environment and ``.env``."""
 
@@ -156,6 +182,12 @@ class Settings(BaseSettings):
     echo_base_url: str = "https://echodata.epa.gov/echo"
     echo_max_retries: int = 5  # backoff retries on a 429 throttle
     echo_retry_base_s: float = 5.0  # first backoff wait; doubles each attempt
+    # ECHO's published throttle is ~300 requests/hour per client. Every live ECHO request
+    # (basin inventory, DMR charts) draws from ONE rolling-hour budget recorded under
+    # `shared_cache_dir`, so parallel commands and worktrees pace themselves instead of
+    # tripping 429s together. 0 disables pacing (429 backoff still applies).
+    echo_hourly_budget: int = 300
+    echo_retry_max_s: float = 900.0  # ceiling on one 429 backoff / Retry-After wait
     # Ohio LSC Status Report of Legislation (per-GA bill status; not hydrology, but
     # served through the same connector cache/offline/fixture machinery).
     lsc_base_url: str = "https://statusreport.lsc.ohio.gov"
@@ -534,6 +566,12 @@ class Settings(BaseSettings):
 
     # --- Paths -------------------------------------------------------------
     data_dir: Path = _REPO_ROOT / "data"
+    # Caches shared by every worktree and every site: national bulk archives (RSEI, ECHO
+    # Exporter / ICIS-NPDES — ~1.3 GB together) and the ECHO request budget. Unset, it is the
+    # MAIN checkout's git-ignored `data/cache/` when `data_dir` is the repo default, so a new
+    # worktree reuses the archives already downloaded instead of fetching its own copy; a
+    # relocated `data_dir` (tests, scratch corpora) keeps its own, so nothing leaks across.
+    shared_cache_root: Path | None = None
 
     @property
     def documents_dir(self) -> Path:
@@ -554,6 +592,20 @@ class Settings(BaseSettings):
     def hydro_cache_dir(self) -> Path:
         """Cached live-connector responses (NWIS, etc.). Regenerable, not committed."""
         return self.cache_dir / "hydrology"
+
+    @property
+    def shared_cache_dir(self) -> Path:
+        """The cross-worktree, cross-site cache root (see ``shared_cache_root``)."""
+        if self.shared_cache_root is not None:
+            return self.shared_cache_root
+        if self.data_dir == _REPO_ROOT / "data":
+            return _shared_checkout_root() / "data" / "cache"
+        return self.cache_dir
+
+    @property
+    def bulk_cache_dir(self) -> Path:
+        """National bulk archives, one copy per machine checkout (``watermark.connectors.bulk``)."""
+        return self.shared_cache_dir / "bulk"
 
     @property
     def rsei_cache_dir(self) -> Path:

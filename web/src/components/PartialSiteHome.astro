@@ -127,7 +127,7 @@ const study = studyStatusSummary(slug);
     <p class="psite-lead">
       {heroStory
         ? heroStory.dek
-        : `The ${site.place} record, assembled in the open from public documents — every figure checkable, every gap labeled.`}
+        : `Public records about land, water, and power in ${site.place}, gathered in one place. Every number links to its source, and we say plainly what's still missing.`}
     </p>
     <div class="psite-hero-meta">
       <span class="psite-fac" style={`--fac:${fac.color};--fac-bg:${fac.bg}`}>
@@ -144,8 +144,8 @@ const study = studyStatusSummary(slug);
       }
     </div>
     <p class="psite-partial-note">
-      This is an <strong>early build</strong> — the record here is partial. What's assembled is
-      below; what's missing is named, not hidden, and you can help close it.
+      We're <strong>still gathering records</strong> for this place. What we have is below. What
+      we don't have yet is listed too, and you can help us find it.
     </p>
   </header>
 
@@ -155,7 +155,7 @@ const study = studyStatusSummary(slug);
   <a class="psite-study" href={withSite("/study/")}>
     <span class="psite-study-eyebrow">The impact study</span>
     <span class="psite-study-title">
-      The study this community never received — assembled from its own public record.
+      The study this town would want before deciding — built from its own public records.
     </span>
     <span class="psite-study-count">
       {study.data} of {study.total} chapters on the record · {study.partial} partial ·{" "}
@@ -164,8 +164,7 @@ const study = studyStatusSummary(slug);
       }
     </span>
     <span class="psite-study-desc">
-      Where the record is silent, the silence is the finding — every gap names the public
-      record that would close it.
+      Where a record is missing, the study says so and names the document that would fill the gap.
     </span>
     <span class="psite-study-go">Open the study →</span>
   </a>
@@ -230,8 +229,8 @@ const study = studyStatusSummary(slug);
   <a class="psite-ask" href={withBase("/ask")}>
     <span class="psite-ask-mark" aria-hidden="true">✦</span>
     <span class="psite-ask-text">
-      <strong>Or ask the record what it already holds.</strong> Answers are drawn only from this
-      site's corpus, every claim cited — and where the record is thin, it says so.
+      <strong>Or just ask a question.</strong> Answers come only from the records we've gathered,
+      with a source for each one. If the records don't say, the answer tells you.
     </span>
     <span class="psite-ask-go">Ask the corpus →</span>
   </a>

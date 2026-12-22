@@ -141,25 +141,25 @@ const doors = [
     nn: "01",
     title: "The reference build",
     meta: "LIMA (BOSC) · LIVE",
-    desc: "The one fully-assembled site — and the best place to start. New here? Its story teaches you to read the record.",
+    desc: "Our most complete site, and the best place to start. Its story walks you through the records one document at a time.",
     href: siteUrl(),
-    cta: "Enter the site",
+    cta: "Start with Lima",
   },
   {
     nn: "02",
-    title: "How the record is built",
-    meta: "PROVENANCE-FIRST",
-    desc: "Sources, labeled inference, and the two-clock model — what Watermark is, and how to read it.",
+    title: "How we work",
+    meta: "EVERY FACT SOURCED",
+    desc: "Where every fact comes from, how we mark what we haven't confirmed, and how to check our work.",
     href: "/about",
-    cta: "Read the method",
+    cta: "See how it works",
   },
   {
     nn: "03",
     title: "Contribute a lead",
     meta: "NO ACCOUNT NEEDED",
-    desc: "A document, a name, a correction — every confirmed figure started as a lead.",
+    desc: "Know something, or spotted a mistake? Send us a document, a name, or a correction.",
     href: "/submit",
-    cta: "Submit a lead",
+    cta: "Send a tip",
   },
 ];
 
@@ -193,22 +193,22 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   title="The directory"
   section="directory"
   rail={false}
-  description={`The Watermark network — the public record behind the hyperscale data-center build-out, watershed point by point. ${totalSites} sites across ${basins} basins; Lima is the live reference build. Read the network three ways.`}
+  description={`Very large data centers are being planned in towns across Ohio and beyond. Watermark gathers the public records behind them, town by town: ${totalSites} places so far, with a source for every fact.`}
 >
   <div class="dirh">
     <!-- hero -->
     <section class="dirh-hero">
       <div class="dirh-hero-l">
         <div class="dirh-eyebrow">The Watermark network</div>
-        <h1 class="dirh-h1">The build-out, on the public record.</h1>
+        <h1 class="dirh-h1">Data centers, on the public record.</h1>
         <p class="dirh-lead">
-          Watermark assembles the public record behind the hyperscale data-center build-out —
-          <b>{totalSites} sites across {basins} basins</b>, each a point where compute meets ground,
-          water, and power. Provenance-first, and built in the open.
+          Very large data centers are being planned in towns across Ohio and beyond. Each one needs land, water,
+          and power, and the decisions show up in public records most people never see. We gather
+          those records for <b>{totalSites} places</b> and show you where every fact comes from.
         </p>
         <div class="dirh-cta">
-          <a class="dirh-btn dirh-btn--solid" href={withBase("/lens/")}>Read a buildout five ways →</a>
-          <a class="dirh-btn dirh-btn--ghost" href={withSite()}>See the reference build →</a>
+          <a class="dirh-btn dirh-btn--solid" href={withBase("/lens/")}>Explore by topic →</a>
+          <a class="dirh-btn dirh-btn--ghost" href={withSite()}>Start with Lima →</a>
         </div>
       </div>
 
@@ -236,9 +236,9 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     <!-- the five lenses — the front door (#1916) -->
     <section class="dirh-sec">
       <div class="dirh-sec-head">
-        <h2 class="dirh-sec-title">Five ways to read a buildout</h2>
+        <h2 class="dirh-sec-title">Five ways to look at a data center</h2>
         <span class="dirh-sec-sub">— what it takes, what it costs, and who decided.</span>
-        <a class="dirh-sec-link" href={withBase("/lens/")}>All five lenses →</a>
+        <a class="dirh-sec-link" href={withBase("/lens/")}>All five topics →</a>
       </div>
       <div class="dirh-lenses">
         {
@@ -258,7 +258,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     <section class="dirh-sec">
       <div class="dirh-sec-head">
         <h2 class="dirh-sec-title">The open questions</h2>
-        <span class="dirh-sec-sub">— why the build-out is happening here at all.</span>
+        <span class="dirh-sec-sub">— why so many data centers are coming here at all.</span>
         <a class="dirh-sec-link" href={withBase("/research/hypotheses")}>Open the scorecard →</a>
       </div>
       <div class="dirh-hyps">
@@ -279,8 +279,8 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
         }
       </div>
       <p class="dirh-hyps-note">
-        Unlike a lens, a hypothesis has a verdict to reach — each is under test, scored against every
-        site, and none is settled. A lens describes; these argue.
+        A topic describes what's there. These questions are different: each one has an answer we're
+        still testing, site by site, and none is settled yet.
       </p>
     </section>
 
@@ -306,7 +306,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     <section class="dirh-sec">
       <div class="dirh-sec-head">
         <div class="dirh-kicker">Across the network</div>
-        <span class="dirh-sec-sub">— the {featured.length} deepest-assembled sites, by readiness tier.</span>
+        <span class="dirh-sec-sub">— the {featured.length} places where we've gathered the most so far.</span>
         {/* The canonical index, not the scorecard (#1888): "see all" asks *which sites are there*,
             and /research/hypotheses answers a different question — which boom-origin thesis each
             site bears on. That view keeps its own two entries above. */}
