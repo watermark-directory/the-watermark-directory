@@ -1816,10 +1816,22 @@ def test_lima_bundle_carries_its_curated_leads(bundle: Path) -> None:
     assert all(r["source"] for r in rows), "every lead must name where the gap is recorded"
 
 
-def test_sibling_bundle_has_no_leads_feed(fort_wayne_bundle: Path) -> None:
+def test_sibling_bundle_has_no_leads_feed(site_bundle: Callable[[str], Path]) -> None:
     """A site with no committed leads store carries no `leads` feed — so the frontend falls back
-    to the readiness-derived needs board, never Lima's leads (#796/#762)."""
-    assert "leads" not in _feeds_by_name(fort_wayne_bundle)
+    to the readiness-derived needs board, never Lima's leads (#796/#762). Toledo has no board;
+    Fort Wayne, which this test used to read, got its own in #1457."""
+    assert not (REPO_ROOT / "data" / "site" / "toledo" / "leads.yaml").exists()
+    assert "leads" not in _feeds_by_name(site_bundle("toledo"))
+
+
+def test_sibling_bundle_ships_its_own_leads_not_limas(fort_wayne_bundle: Path) -> None:
+    """A peer that commits a board ships exactly that board (#1457) — every row is one of its own
+    `FW-` leads with a named source, and none of Lima's ids leaks into it."""
+    feeds = _feeds_by_name(fort_wayne_bundle)
+    assert "leads" in feeds
+    rows = _rows(fort_wayne_bundle, feeds["leads"])
+    assert rows and all(r["id"].startswith("FW-") for r in rows)
+    assert all(r["source"] for r in rows)
 
 
 def test_export_leads_is_empty_for_an_absent_store(tmp_path: Path) -> None:

@@ -76,10 +76,12 @@ describe("a partial peer (Fort Wayne)", () => {
     expect(sectionStatus("fort-wayne", "story")).toBe("locked");
   });
 
-  it("locks the network-global sections (reports/leads) for any peer", () => {
-    // reports + leads read the Lima-global narrative/audit — reference-only until a per-site feed.
+  it("locks reports for any peer, and opens leads once the site ships its own board", () => {
+    // reports reads the Lima-global narrative/audit — reference-only until a per-site feed.
     expect(sectionStatus("fort-wayne", "reports")).toBe("locked");
-    expect(sectionStatus("fort-wayne", "leads")).toBe("locked");
+    // leads was the same until a per-site feed existed; #1457 committed Fort Wayne's own board
+    // (data/site/fort-wayne/leads.yaml), so the section opens on that site's feed, not Lima's.
+    expect(sectionStatus("fort-wayne", "leads")).toBe("available");
   });
 
   it("locks the legal record it does not own (#1886)", () => {
@@ -97,7 +99,7 @@ describe("a partial peer (Fort Wayne)", () => {
     // retired the per-site walk, so it must never surface as a need. This is the assertion that
     // catches that expectation creeping back in through the needs UI.
     expect(lockedSections("fort-wayne").sort()).toEqual(
-      ["contacts", "exhibits", "leads", "legal", "people", "reports", "timeline"].sort(),
+      ["contacts", "exhibits", "legal", "people", "reports", "timeline"].sort(),
     );
     expect(sectionStatus("fort-wayne", "story")).toBe("locked");
     expect(lockedSections("fort-wayne")).not.toContain("story");
