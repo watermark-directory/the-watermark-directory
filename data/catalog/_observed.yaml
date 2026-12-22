@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-22T12:26:12.985595+00:00'
+reconciled_at: '2026-12-22T13:03:05.142234+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -3612,8 +3612,8 @@ entries:
     site_scope: site:greenville
   oepa-hamilton-middletown:
     exists: true
-    sha256: 4a4ebd10292d8f0b50aaffbdc493daf5af8f333b01f6d35df2ffd03eb02875bf
-    size_bytes: 110014
+    sha256: 91189b59c0e034a391b9b9c3c91c069f435be803b86ff80ca6502d03ce3322db
+    size_bytes: 110053
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -3672,9 +3672,9 @@ entries:
     site_scope: state:OH
   oepa-ohd000001-gp:
     exists: true
-    sha256: null
+    sha256: ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44
     size_bytes: 677894
-    lfs_materialized: false
+    lfs_materialized: true
     file_count: 3
     missing: []
     asof: null

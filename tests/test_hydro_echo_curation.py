@@ -17,6 +17,7 @@ import yaml
 
 from watermark.config import Settings
 from watermark.hydrology.connectors import echo, echo_curation
+from watermark.yamlio import safe_load
 
 from .conftest import REPO_ROOT
 
@@ -497,7 +498,7 @@ def test_middletown_works_receivers_are_documented_not_written(tmp_path: Path) -
     assert curation.design_flows == []
 
     # The committed inventory carries exactly that, and nothing invented beside it.
-    inventory = yaml.safe_load(
+    inventory = safe_load(
         (REPO_ROOT / "data/reference/echo/great-miami-wwtp.all-npdes.yaml").read_text("utf-8")
     )
     row = next(r for r in inventory["facilities"] if r["npdes_id"] == "OH0009997")

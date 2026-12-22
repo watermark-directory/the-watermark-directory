@@ -133,18 +133,18 @@ permit:
   internal_stations:
     # Table 1: in-plant compliance points, measured before mixing with non-process water.
     - {station: '001', to: '011', average_flow_mgd: 0.995, note: calculated sum of stations 613 and 614}
-    - {station: '613', to: '011', average_flow_mgd: 0.89, source: blast furnace, boiler and water softening process water}
-    - {station: '614', to: '011', average_flow_mgd: 0.105, source: cold temper mills, pickling, cleaning, coating lines, oxygen/nitrogen production}
+    - {station: '613', to: '011', average_flow_mgd: 0.89, source: 'blast furnace, boiler and water softening process water'}
+    - {station: '614', to: '011', average_flow_mgd: 0.105, source: 'cold temper mills, pickling, cleaning, coating lines, oxygen/nitrogen production'}
     - {station: '631', to: '003', average_flow_mgd: 0.187, source: basic oxygen furnace (steel making)}
     - {station: '803', to: '003', average_flow_mgd: 0.38, source: storm water run-on from the City of Middletown}
-    - {station: '641', to: '004', average_flow_mgd: 1.90, source: cold temper mill, acid pickling, alkaline cleaning, fume scrubbers}
+    - {station: '641', to: '004', average_flow_mgd: 1.90, source: 'cold temper mill, acid pickling, alkaline cleaning, fume scrubbers'}
     - {station: '642', to: '004', average_flow_mgd: 0.23, source: electrogalvanizing line}
-    - {station: '005', to: '015', average_flow_mgd: 0.36, source: hot strip mill, continuous caster and vacuum degassing}
+    - {station: '005', to: '015', average_flow_mgd: 0.36, source: 'hot strip mill, continuous caster and vacuum degassing'}
   water_supply:
     sources: >-
       "Water for process and cooling waters is drawn from the Great Miami River and from
       on-site wells; potable water is from the City of Middletown" (PDF page 76).
-    cooling_water_intake_mgd: 27.7
+    cooling_water_intake_mgd: '~27.7'  # "approximately 27.7 MGD"
     cooling_water_intake_source: >-
       Part II, P: "The permittee withdraws water from the Great Miami River. The actual
       flow of the intakes is approximately 27.7 MGD." (printed Page 37, PDF page 36)
