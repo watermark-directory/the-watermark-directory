@@ -69,7 +69,9 @@
   {
     "chapter": "water-supply",
     "facility_key": "cosler-farm-campus",
-    "lead_ids": [],
+    "lead_ids": [
+      "WIL-WATER-RESERVATION"
+    ],
     "model": {
       "id": "water-supply",
       "facilityKey": "cosler-farm-campus",
@@ -83,7 +85,9 @@
           "wouldScreen": "how much water this project consumes at buildout — monthly, against the receiving water's cited design low flows.",
           "missingRecord": "a metered, contracted or permit-grounded water quantity — the cooling method is disclosed here, but no quantity is.",
           "producer": "the water utility's contract, a wastewater permit application, or the operator's cooling-plant spec",
-          "leadIds": null
+          "leadIds": [
+            "WIL-WATER-RESERVATION"
+          ]
         }
       ],
       "caveats": []
@@ -179,7 +183,9 @@
   {
     "chapter": "air",
     "facility_key": "cosler-farm-campus",
-    "lead_ids": [],
+    "lead_ids": [
+      "WIL-AIR-PTI"
+    ],
     "model": {
       "id": "air",
       "facilityKey": "cosler-farm-campus",
@@ -193,7 +199,9 @@
           "wouldScreen": "the dispersion footprint of the campus's permitted backup-generator fleet.",
           "missingRecord": "an air-permit application for this project — none is on the record.",
           "producer": "the state air permit application (PTI/Title V) and its emissions tables",
-          "leadIds": null
+          "leadIds": [
+            "WIL-AIR-PTI"
+          ]
         }
       ],
       "caveats": []
@@ -229,7 +237,10 @@
   {
     "chapter": "power",
     "facility_key": "cosler-farm-campus",
-    "lead_ids": [],
+    "lead_ids": [
+      "WIL-AIR-PTI",
+      "WIL-PJM-500MW"
+    ],
     "model": {
       "id": "power",
       "facilityKey": "cosler-farm-campus",
@@ -264,7 +275,10 @@
           "wouldScreen": "the campus's share of the serving utility's, balancing authority's, and state's annual load, from a grounded load figure.",
           "missingRecord": "an instrument that grounds the IT load — an air permit or an interconnection filing; the load on the record is a screening bracket.",
           "producer": "the state air-permit file or the RTO interconnection queue",
-          "leadIds": null
+          "leadIds": [
+            "WIL-AIR-PTI",
+            "WIL-PJM-500MW"
+          ]
         }
       ],
       "caveats": [

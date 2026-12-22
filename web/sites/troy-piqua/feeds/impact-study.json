@@ -69,7 +69,9 @@
   {
     "chapter": "water-supply",
     "facility_key": "project-klondike",
-    "lead_ids": [],
+    "lead_ids": [
+      "WATER-AGREEMENT"
+    ],
     "model": {
       "id": "water-supply",
       "facilityKey": "project-klondike",
@@ -83,7 +85,9 @@
           "wouldScreen": "how much water this project consumes at buildout — monthly, against the receiving water's cited design low flows.",
           "missingRecord": "a disclosed cooling method and a metered or contracted water quantity; neither is on the record here.",
           "producer": "the water utility's contract, a wastewater permit application, or the operator's cooling-plant spec",
-          "leadIds": null
+          "leadIds": [
+            "WATER-AGREEMENT"
+          ]
         }
       ],
       "caveats": []
@@ -156,7 +160,9 @@
   {
     "chapter": "stormwater",
     "facility_key": "project-klondike",
-    "lead_ids": [],
+    "lead_ids": [
+      "CONSTRUCTION-SWPPP"
+    ],
     "model": {
       "id": "stormwater",
       "facilityKey": "project-klondike",
@@ -170,7 +176,9 @@
           "wouldScreen": "the runoff a campus-scale impervious surface adds to the design storm, routed down the reach.",
           "missingRecord": "the site grading and drainage plan — requested, not produced.",
           "producer": "the site plan's grading/drainage sheets and the construction stormwater permit (NOI)",
-          "leadIds": null
+          "leadIds": [
+            "CONSTRUCTION-SWPPP"
+          ]
         }
       ],
       "caveats": []
@@ -179,7 +187,9 @@
   {
     "chapter": "air",
     "facility_key": "project-klondike",
-    "lead_ids": [],
+    "lead_ids": [
+      "AIR-PTI"
+    ],
     "model": {
       "id": "air",
       "facilityKey": "project-klondike",
@@ -193,7 +203,9 @@
           "wouldScreen": "the dispersion footprint of the campus's permitted backup-generator fleet.",
           "missingRecord": "an air-permit application for this project — none is on the record.",
           "producer": "the state air permit application (PTI/Title V) and its emissions tables",
-          "leadIds": null
+          "leadIds": [
+            "AIR-PTI"
+          ]
         }
       ],
       "caveats": []
@@ -229,7 +241,9 @@
   {
     "chapter": "power",
     "facility_key": "project-klondike",
-    "lead_ids": [],
+    "lead_ids": [
+      "AIR-PTI"
+    ],
     "model": {
       "id": "power",
       "facilityKey": "project-klondike",
@@ -264,7 +278,9 @@
           "wouldScreen": "the campus's share of the serving utility's, balancing authority's, and state's annual load, from a grounded load figure.",
           "missingRecord": "an instrument that grounds the IT load — an air permit or an interconnection filing; the load on the record is a screening bracket.",
           "producer": "the state air-permit file or the RTO interconnection queue",
-          "leadIds": null
+          "leadIds": [
+            "AIR-PTI"
+          ]
         }
       ],
       "caveats": [
