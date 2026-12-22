@@ -19,6 +19,17 @@ WS-07 / #1607). Two committed reference datasets, both ``reference`` when surfac
   a CWA §316(a) balanced-indigenous-community read. Temperature values are the verbatim strings the
   table prints (ranges kept, e.g. ``"32-35.6"``); :meth:`ThermalMetric.upper_span` parses a span.
 
+**Per-site jurisdiction (#2376).** A temperature criterion is a STATE standard, so the table a
+reach is read against follows the state the reach is in, not the network's home state:
+``SiteProfile.temperature_criteria`` names it (:data:`CRITERIA_TABLES` — ``ohio`` by default,
+``indiana`` for Fort Wayne's Maumee, ``data/reference/wqs/indiana-temperature-criteria.yaml``,
+327 IAC 2-1.5-8 Table 8-5). Within Ohio the zone follows the **drainage**: an Ohio-River-basin site
+reads Table 35-11 (A) and a Lake Erie basin site (G) (:data:`OHIO_BASIN_ZONES`), unless the profile
+pins a more specific mainstem zone in ``SiteProfile.temperature_zone_id``
+(:func:`resolve_zone_id`). Before #2376 every site fell through to the table's single
+``default_zone_hint`` — Lima's Lake Erie zone — which put the Mad River and Lytle Creek on the
+wrong side of the Ohio/Lake Erie divide.
+
 Both loaders degrade to an empty table (a warning, no crash) when their file is absent, mirroring
 :func:`watermark.hydrology.criteria.load_criteria`.
 """
@@ -42,6 +53,33 @@ log = get_logger(__name__)
 
 # The committed reference datasets, relative to ``settings.reference_dir``.
 _TEMP_CRITERIA_RELPATH = "wqs/ohio-temperature-criteria.yaml"
+# jurisdiction -> committed temperature-criteria table (#2376). The key is what
+# `SiteProfile.temperature_criteria` holds; add a state by committing its table and naming it here.
+CRITERIA_TABLES: dict[str, str] = {
+    "ohio": _TEMP_CRITERIA_RELPATH,
+    "indiana": "wqs/indiana-temperature-criteria.yaml",
+}
+# Ohio zone by the site's ECHO basin (`SiteProfile.basin`): which side of the Ohio River / Lake
+# Erie divide the reach drains to. These are the GENERAL zones, Table 35-11 (A) and (G); a reach on
+# one of the specifically tabulated mainstems ((B)-(F), (I)-(L)) is a reviewed profile pin, never
+# inferred from the basin. A basin missing here falls back to the table's `default_zone_hint`.
+OHIO_BASIN_ZONES: dict[str, str] = {
+    # Lake Erie drainage
+    "maumee": "lake_erie_basin_general",
+    "portage": "lake_erie_basin_general",
+    "sandusky": "lake_erie_basin_general",
+    "cuyahoga": "lake_erie_basin_general",
+    # Ohio River drainage (the Mahoning via the Beaver, the Wabash in Mercer County directly)
+    "great-miami": "ohio_river_basin_general",
+    "little-miami": "ohio_river_basin_general",
+    "scioto": "ohio_river_basin_general",
+    "muskingum": "ohio_river_basin_general",
+    "hocking": "ohio_river_basin_general",
+    "mahoning": "ohio_river_basin_general",
+    "ohio-brush-creek": "ohio_river_basin_general",
+    "little-scioto-tygarts": "ohio_river_basin_general",
+    "wabash": "ohio_river_basin_general",
+}
 _RIS_TOLERANCES_RELPATH = "thermal/great-lakes-ris-thermal-tolerances.yaml"
 
 
@@ -241,19 +279,52 @@ class TemperatureCriteriaTable(BaseModel):
         return None if i is None else self.periods[i]
 
 
-def load_temperature_criteria(*, settings: Settings | None = None) -> TemperatureCriteriaTable:
-    """The committed Ohio temperature-criteria table, or an empty table if the dataset is absent.
+def load_temperature_criteria(
+    *, settings: Settings | None = None, jurisdiction: str = "ohio"
+) -> TemperatureCriteriaTable:
+    """A committed temperature-criteria table (Ohio unless ``jurisdiction`` names another state).
 
-    Degrades (empty table + a warning) rather than raising, mirroring
-    :func:`watermark.hydrology.criteria.load_criteria` — a partial checkout must not crash the screen.
+    Degrades (empty table + a warning) rather than raising when the file is absent, mirroring
+    :func:`watermark.hydrology.criteria.load_criteria` — a partial checkout must not crash the
+    screen. An UNREGISTERED jurisdiction does raise: that is a profile typo, and degrading it would
+    silently screen a reach against no criterion at all.
     """
     settings = settings or get_settings()
-    path = settings.reference_dir / _TEMP_CRITERIA_RELPATH
+    relpath = CRITERIA_TABLES.get(jurisdiction)
+    if relpath is None:
+        raise ValueError(
+            f"no temperature-criteria table for jurisdiction {jurisdiction!r}; "
+            f"registered: {sorted(CRITERIA_TABLES)}"
+        )
+    path = settings.reference_dir / relpath
     if not path.is_file():
         log.warning("thermal.temperature_criteria_missing", path=str(path))
         return TemperatureCriteriaTable()
     data = cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")) or {})
     return TemperatureCriteriaTable.model_validate(data)
+
+
+def resolve_zone_id(
+    table: TemperatureCriteriaTable,
+    *,
+    jurisdiction: str,
+    basin: str | None,
+    pin: str | None = None,
+) -> str | None:
+    """The zone a site's reach is read against: its profile pin, else its drainage, else the hint.
+
+    A pin that the table does not carry raises rather than falling through — a zone id is a
+    reviewed, cited choice, and a typo'd one would otherwise quietly read the default instead.
+    """
+    if pin:
+        if table.zone(pin) is None:
+            raise ValueError(
+                f"temperature_zone_id {pin!r} is not a zone of the {jurisdiction} table"
+            )
+        return pin
+    if jurisdiction == "ohio" and basin in OHIO_BASIN_ZONES:
+        return OHIO_BASIN_ZONES[basin]
+    return table.default_zone_hint
 
 
 # ---------------------------------------------------------------------------------------------

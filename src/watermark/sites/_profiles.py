@@ -664,6 +664,10 @@ _FINDLAY = SiteProfile(
 _FORT_WAYNE = SiteProfile(
     slug="fort-wayne",
     basin="maumee",  # [verified] St. Joseph + St. Marys form the Maumee at Fort Wayne; HUC-8 04100005
+    # The Maumee at Fort Wayne is an INDIANA water draining to Lake Erie: its temperature criterion
+    # is 327 IAC 2-1.5-8 Table 8-5 ("All Other Indiana Streams in the Great Lakes System"), not
+    # Ohio's 3745-1-35 — Ohio's own Maumee zone (I) begins at the state line (#2376).
+    temperature_criteria="indiana",
     # config knobs
     nwis_sites=[
         "04182900",  # [verified] Maumee River at Fort Wayne IN (mainstem, the receiving reach)

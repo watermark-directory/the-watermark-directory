@@ -1,0 +1,852 @@
+meta:
+  subject: Cooling + industrial heat load vs receiving-water temperature WQS / CWA
+    §316(a), validated against the reported (ECHO DMR) effluent-temperature record
+  source: watermark.hydrology.cooling_models (condenser heat rejection) x EPA ECHO
+    DMR effluent temperature (parameters 00010/00011) + flow (50050) x Ohio EPA cited
+    design low flows (data/reference/hydrology/low-flow-7q10.yaml) x Ohio temperature
+    criteria (data/reference/wqs/ohio-temperature-criteria.yaml) x Great Lakes RIS
+    tolerances (data/reference/thermal/great-lakes-ris-thermal-tolerances.yaml, EPA-833-F-23-007)
+  site: wilmington
+  receiving_water: Lytle Creek
+  temperature_criteria: ohio
+  zone_id: ohio_river_basin_general
+  zone_rule: OAC 3745-1-35 Table 35-11 (A)
+  design_period: Jun 16-30
+  daily_max_c: 29.4
+  ambient_c: 27.8
+  ambient_source: reference
+  reference_ambient_c: 27.8
+  facility_count: 2
+  modelled_count: 2
+  industrial_count: 0
+  critical_count: 0
+  dmr_window: 2024-05-01..2024-10-31
+  corridor_permits: 0
+  corridor_permits_with_thermal_record: 0
+  observed_instream_station: null
+  observed_instream_c: null
+  observed_effluent_analog: null
+  observed_effluent_analog_c: null
+  monitor_only_permits: []
+  permits_over_daily_max_criterion: []
+  caveats:
+  - A MODELLED (data-center) row's heat load is the CONDENSER heat rejection (IT x
+    cooling overhead) — an inference about a facility that is not yet discharging.
+    An INDUSTRIAL row's is the permittee's own reported effluent temperature x reported
+    flow — a measurement. They are screened identically from there on but never conflated;
+    read `kind` before quoting a number.
+  - 'Fully-mixed, design-low-flow, order-of-magnitude: no CORMIX plume model, no mixing-zone
+    credit, no decay. T_mixed above the daily-max criterion flags the need for a permit-level
+    thermal / CWA §316(a) analysis, NOT an automatic violation.'
+  - The thermal assimilative capacity is rho*cp*Q*(daily_max - ambient). At a 0 cfs
+    design flow (the Ottawa 1Q10) or an ambient already at the criterion the capacity
+    is 0 — any heat load exceeds by construction (no Inf ΔT, mirroring the toxics
+    screen).
+  - The design ambient is a live NWIS 00010 reading where the gage carries one, else
+    the reach's own reported in-stream (upstream/downstream) DMR monitoring, else
+    the zone's seasonal-average temperature criterion as a stated design ambient.
+    An in-stream station sits downstream of that plant's own outfall, so it is a measured
+    in-stream temperature, not an undisturbed upstream background.
+  - 'Cooling scenarios span the heat PARTITION, not uncertainty in the load: `once_through`
+    sends the whole rejection to the stream by definition, `evaporative_blowdown`
+    sends only the blowdown''s sensible heat (the rest leaves as latent heat to the
+    air) at a temperature CALIBRATED to an observed corridor analog — an [inference]
+    by analogy, never this facility''s own figure. `conservative_bound` is the Phase-2
+    ceiling.'
+  - Reported DMR values are verbatim from the permittee's submissions via ECHO and
+    reduced to degC by their REPORTED unit (00011 is Fahrenheit, 00010 Celsius); an
+    exceedance count is ECHO's own determination, never computed here by comparing
+    a value to a limit. A permit with no numeric thermal limit is recorded as monitor-only
+    — a cited absence, not a clean bill of health.
+  - The OAC 3745-1-06 (O)(5) closed-cycle-blowdown exemption (blowdown < 5% of the
+    7Q10) is evaluated and surfaced whether or not it applies. RIS tolerances are
+    the Great Lakes biological limits for a §316(a) balanced-indigenous-community
+    read, [reference] (federal guidance, not law).
+screens:
+- facility: Cosler Farm campus
+  facility_key: cosler-farm-campus
+  kind: data_center
+  npdes_id: null
+  facility_type: null
+  cooling_model: hybrid_adiabatic
+  method_disclosed: true
+  reject_heat_mw:
+    value: 358.9
+    unit: MW
+    source: derived
+    citation: 'condenser heat rejection = 312.1 MW IT x 1.15 cooling overhead; [inference]
+      SCREENING bracket — NOT a disclosure. A DISCLOSED LOAD FIGURE NOW EXISTS AND
+      IS DELIBERATELY NOT ADOPTED HERE (#1469): PJM''s TEAC Dayton Supplemental filing
+      of 2026-07-07 carries M-3 Need Dayton-2025-002, ''AES Ohio has a customer request
+      for service in the vicinity of its Clinton Substation near Wilmington, OH'',
+      ramping 35 MW (1/2028) -> 100 MW (4/2028) -> 300 MW (1/2029) -> 500 MW (1/2030).
+      It is not adopted for three reasons, each sufficient: (a) it is TOTAL REQUESTED
+      NEW LOAD at a delivery point — facility demand, not IT load (read back through
+      this repo''s own PUE band 1.13-1.45 it implies ~345-442 MW of IT, which lands
+      inside the bracket below and under its 480.1 high, so the two methods AGREE
+      rather than conflict); (b) it is a request with a 2030 terminal year, not installed
+      capacity; and (c) decisively, THE FILING NAMES A SUBSTATION AND A CITY, NEVER
+      A CUSTOMER — the Clinton Substation parcel is 53 m from the nearest Ardent/TAC
+      petitioned-rezoning tract and 1.03 mi from the nearest AWS-owned Cosler Farm
+      holding, so the 500 MW cannot be assigned to this campus on the present record
+      (the Van Wert #1408 shape: an instrument that documents the load but not the
+      customer does not lift the facility). Records: data/extracted/grid/wilmington/clinton-delivery-point.interconnection.yaml,
+      data/extracted/wilmington/power-watch.yaml. Primary basis = the network floor-area
+      screen (cf. Urbana #1327 / Troy-Piqua): the disclosed 9-building site plan''s
+      1,920,299 sq ft gross floor area (Nov/Dec 2025) x a whole-building IT power-density
+      band of 75-250 W/sq ft (stated screening assumption) -> 144.0 MW low, ~312 MW
+      central (MW-midpoint; watermark.facility.screening — #1641 D2), 480.1 MW high.
+      Corroborated (not a second source) by the investment screen (cf. Sidney): the
+      [reported] $4B campus / a hyperscale ~$8.5-20M-per-MW-IT construction-cost band
+      -> ~200 MW ($20M/MW) .. ~470 MW ($8.5M/MW) — the two independent screens agree
+      at an order-of-magnitude ~150-480 MW, so the bracket is set there (central ~312
+      MW). Signals that point HIGHER but are NOT adopted into the bracket: (a) the
+      9->12-building revision tabled 2026-03-27 is unreconciled [open] and would scale
+      the floor area up; (b) the [reported] 252 Tier-4 diesel gensets, at a typical
+      hyperscale per-unit rating (undisclosed), imply a larger N+1 backup envelope.
+      RETIRED signal: the widely repeated ''1.5 GW'' is NOT this campus''s figure
+      at all and must not be carried as one — #1469 traced it to the SAME PJM deck''s
+      PREVIOUS slide, Need Dayton-2025-001, ''in the vicinity of its Fayette Substation
+      in Jeffersonville, OH'' (Fayette County, ~27 mi away), 35 MW (9/2026) -> 480
+      MW (9/2028) -> 1.5 GW (1/2031); AES Ohio''s own project pages for the two Fayette
+      customer feeds (OPSB 25-0742/25-0743-EL-BLN) attach it to ''the Jeffersonville,
+      Ohio area'' in its own words. A Dayton-market press ranking mislabelled it ''Wilmington''
+      and this repo repeated the mislabel. Replace this bracket with the disclosed
+      load the moment an instrument names THE CAMPUS''s MW — the highest-value candidate
+      is the OPSB filing for PJM''s ''Customer Service Lines from Clinton 1 & 2''
+      ($20M, two ~2-mile 345 kV feeds to an as-yet-unnamed customer substation, ISD
+      2028-12-31), whose affected-property table would name the served parcels. Full
+      record: data/extracted/wilmington/data-centers.md. Discipline: this Clinton-County
+      thread is SELF-CONTAINED — do NOT bridge the Lima/Allen Bistrozzi land-assembly
+      graph.; condenser heat rejection = IT load x ~1.15 cooling overhead (heat rejected
+      is server load + cooling-system work — pumps/chillers/fans; ~1.1-1.4 typical,
+      chiller-heavy higher; per PUE/mechanical-load screening convention, e.g. ASHRAE
+      Datacom / DOE DC energy guides)'
+    confidence: medium
+    asof: null
+    low: 165.6
+    high: 552.1
+  instream_heat_mw:
+    value: 358.9
+    unit: MW
+    source: derived
+    citation: 'condenser heat rejection = 312.1 MW IT x 1.15 cooling overhead; [inference]
+      SCREENING bracket — NOT a disclosure. A DISCLOSED LOAD FIGURE NOW EXISTS AND
+      IS DELIBERATELY NOT ADOPTED HERE (#1469): PJM''s TEAC Dayton Supplemental filing
+      of 2026-07-07 carries M-3 Need Dayton-2025-002, ''AES Ohio has a customer request
+      for service in the vicinity of its Clinton Substation near Wilmington, OH'',
+      ramping 35 MW (1/2028) -> 100 MW (4/2028) -> 300 MW (1/2029) -> 500 MW (1/2030).
+      It is not adopted for three reasons, each sufficient: (a) it is TOTAL REQUESTED
+      NEW LOAD at a delivery point — facility demand, not IT load (read back through
+      this repo''s own PUE band 1.13-1.45 it implies ~345-442 MW of IT, which lands
+      inside the bracket below and under its 480.1 high, so the two methods AGREE
+      rather than conflict); (b) it is a request with a 2030 terminal year, not installed
+      capacity; and (c) decisively, THE FILING NAMES A SUBSTATION AND A CITY, NEVER
+      A CUSTOMER — the Clinton Substation parcel is 53 m from the nearest Ardent/TAC
+      petitioned-rezoning tract and 1.03 mi from the nearest AWS-owned Cosler Farm
+      holding, so the 500 MW cannot be assigned to this campus on the present record
+      (the Van Wert #1408 shape: an instrument that documents the load but not the
+      customer does not lift the facility). Records: data/extracted/grid/wilmington/clinton-delivery-point.interconnection.yaml,
+      data/extracted/wilmington/power-watch.yaml. Primary basis = the network floor-area
+      screen (cf. Urbana #1327 / Troy-Piqua): the disclosed 9-building site plan''s
+      1,920,299 sq ft gross floor area (Nov/Dec 2025) x a whole-building IT power-density
+      band of 75-250 W/sq ft (stated screening assumption) -> 144.0 MW low, ~312 MW
+      central (MW-midpoint; watermark.facility.screening — #1641 D2), 480.1 MW high.
+      Corroborated (not a second source) by the investment screen (cf. Sidney): the
+      [reported] $4B campus / a hyperscale ~$8.5-20M-per-MW-IT construction-cost band
+      -> ~200 MW ($20M/MW) .. ~470 MW ($8.5M/MW) — the two independent screens agree
+      at an order-of-magnitude ~150-480 MW, so the bracket is set there (central ~312
+      MW). Signals that point HIGHER but are NOT adopted into the bracket: (a) the
+      9->12-building revision tabled 2026-03-27 is unreconciled [open] and would scale
+      the floor area up; (b) the [reported] 252 Tier-4 diesel gensets, at a typical
+      hyperscale per-unit rating (undisclosed), imply a larger N+1 backup envelope.
+      RETIRED signal: the widely repeated ''1.5 GW'' is NOT this campus''s figure
+      at all and must not be carried as one — #1469 traced it to the SAME PJM deck''s
+      PREVIOUS slide, Need Dayton-2025-001, ''in the vicinity of its Fayette Substation
+      in Jeffersonville, OH'' (Fayette County, ~27 mi away), 35 MW (9/2026) -> 480
+      MW (9/2028) -> 1.5 GW (1/2031); AES Ohio''s own project pages for the two Fayette
+      customer feeds (OPSB 25-0742/25-0743-EL-BLN) attach it to ''the Jeffersonville,
+      Ohio area'' in its own words. A Dayton-market press ranking mislabelled it ''Wilmington''
+      and this repo repeated the mislabel. Replace this bracket with the disclosed
+      load the moment an instrument names THE CAMPUS''s MW — the highest-value candidate
+      is the OPSB filing for PJM''s ''Customer Service Lines from Clinton 1 & 2''
+      ($20M, two ~2-mile 345 kV feeds to an as-yet-unnamed customer substation, ISD
+      2028-12-31), whose affected-property table would name the served parcels. Full
+      record: data/extracted/wilmington/data-centers.md. Discipline: this Clinton-County
+      thread is SELF-CONTAINED — do NOT bridge the Lima/Allen Bistrozzi land-assembly
+      graph.; condenser heat rejection = IT load x ~1.15 cooling overhead (heat rejected
+      is server load + cooling-system work — pumps/chillers/fans; ~1.1-1.4 typical,
+      chiller-heavy higher; per PUE/mechanical-load screening convention, e.g. ASHRAE
+      Datacom / DOE DC energy guides)'
+    confidence: medium
+    asof: null
+    low: 165.6
+    high: 552.1
+  receiving_water: Lytle Creek
+  receiving_water_source: document
+  zone_id: ohio_river_basin_general
+  zone_rule: OAC 3745-1-35 Table 35-11 (A)
+  design_period: Jun 16-30
+  daily_max_c:
+    value: 29.4
+    unit: degC
+    source: reference
+    citation: OAC 3745-1-35 Table 35-11 (A) daily-maximum temperature criterion, Jun
+      16-30
+    confidence: high
+    asof: null
+    low: null
+    high: null
+  ambient_c:
+    value: 27.8
+    unit: degC
+    source: reference
+    citation: design ambient = the OAC 3745-1-35 Table 35-11 (A) seasonal-average
+      temperature criterion at the design period (no live NWIS 00010 at the receiving
+      gage) — a stated design ambient
+    confidence: low
+    asof: null
+    low: null
+    high: null
+  headroom_c: 1.6
+  discharge_flow: null
+  flow_screens:
+  - flow_label: 1Q10
+    design_flow:
+      value: 0.0045
+      unit: cfs
+      source: document
+      citation: 'driest-day 1Q10 — DERIVED, not cited — Ohio EPA fact sheet 1PD00013.fs
+        (2023-05-19) for the City of Wilmington WWTP states NO design low flow, no
+        dilution ratio and no 7Q10 anywhere in its 11 pages [verified — exhaustive
+        read, 2026-08-01]; it discusses assimilative capacity only qualitatively and
+        then sets limits on BADCT plus the 2011 Lower Little Miami TMDL. So this value
+        is a drainage-area-ratio transfer (b = 1.0, same stream system) of a log-Pearson
+        III fit on the ONLY discharge record that exists on this stream: USGS 03244000
+        (Todd Fork near Roachester OH, DA 219 mi²), 21 complete climatic years, 8,094
+        days, 1952-09-01..1974-10-29, LP3 7Q10 0.1654 cfs (90% band 0.0809-0.3385)
+        — transferred to Lytle Creek at WWTP outfall 001, DA 9.0 mi² (USGS NLDI upstream-basin
+        polygon, NHDPlus comid 3932402), ratio 9.0/219 = 0.0411. VINTAGE: the record
+        ends in 1974 and no gage on Todd Fork, Lytle Creek or Caesar Creek below the
+        dam has reported discharge since — this is the most recent measurement of
+        this stream that exists, not a current one. Method and re-derivation: watermark.hydrology.lowflow_frequency;
+        full write-up data/extracted/wilmington/low-flow-screen.md §2.3-2.6 (#1472/#886).'
+      confidence: low
+      asof: null
+      low: null
+      high: null
+    thermal_capacity_mw: 0.0009
+    delta_t_c: null
+    mixed_c: null
+    exceedance_factor: 420529.87
+    capacity_fraction: 2.0e-06
+    headroom_fraction: null
+    mixed_over_criterion: null
+    flag: exceedance
+    note: in-stream rise exceeds the liquid-water range at 1Q10 = 0.0045 cfs — the
+      reach cannot carry 358.9 MW; effectively no assimilative capacity (see the capacity
+      ratio)
+  - flow_label: 7Q10
+    design_flow:
+      value: 0.0068
+      unit: cfs
+      source: derived
+      citation: 'DERIVED, not cited — Ohio EPA fact sheet 1PD00013.fs (2023-05-19)
+        for the City of Wilmington WWTP states NO design low flow, no dilution ratio
+        and no 7Q10 anywhere in its 11 pages [verified — exhaustive read, 2026-08-01];
+        it discusses assimilative capacity only qualitatively and then sets limits
+        on BADCT plus the 2011 Lower Little Miami TMDL. So this value is a drainage-area-ratio
+        transfer (b = 1.0, same stream system) of a log-Pearson III fit on the ONLY
+        discharge record that exists on this stream: USGS 03244000 (Todd Fork near
+        Roachester OH, DA 219 mi²), 21 complete climatic years, 8,094 days, 1952-09-01..1974-10-29,
+        LP3 7Q10 0.1654 cfs (90% band 0.0809-0.3385) — transferred to Lytle Creek
+        at WWTP outfall 001, DA 9.0 mi² (USGS NLDI upstream-basin polygon, NHDPlus
+        comid 3932402), ratio 9.0/219 = 0.0411. VINTAGE: the record ends in 1974 and
+        no gage on Todd Fork, Lytle Creek or Caesar Creek below the dam has reported
+        discharge since — this is the most recent measurement of this stream that
+        exists, not a current one. Method and re-derivation: watermark.hydrology.lowflow_frequency;
+        full write-up data/extracted/wilmington/low-flow-screen.md §2.3-2.6 (#1472/#886).'
+      confidence: low
+      asof: null
+      low: null
+      high: null
+    thermal_capacity_mw: 0.0013
+    delta_t_c: null
+    mixed_c: null
+    exceedance_factor: 278291.83
+    capacity_fraction: 4.0e-06
+    headroom_fraction: null
+    mixed_over_criterion: null
+    flag: exceedance
+    note: in-stream rise exceeds the liquid-water range at 7Q10 = 0.0068 cfs — the
+      reach cannot carry 358.9 MW; effectively no assimilative capacity (see the capacity
+      ratio)
+  ris_checks:
+  - common_name: Opossum Shrimp
+    scientific_name: Mysis relicta
+    life_stage: NA
+    metric: acute_upper
+    limit_c: 22.0
+    exceeded: null
+  - common_name: Bloater
+    scientific_name: Coregonus hoyi
+    life_stage: Juvenile
+    metric: acute_upper
+    limit_c: 27.0
+    exceeded: null
+  - common_name: Alewife
+    scientific_name: Alosa pseudoharengus
+    life_stage: Adult
+    metric: acute_upper
+    limit_c: 28.6
+    exceeded: null
+  - common_name: Mottled Sculpin
+    scientific_name: Cottus bairdi
+    life_stage: Adult
+    metric: acute_upper
+    limit_c: 30.4
+    exceeded: null
+  - common_name: American Gizzard Shad
+    scientific_name: Dorosoma cepedianum
+    life_stage: Juvenile
+    metric: acute_upper
+    limit_c: 31.0
+    exceeded: null
+  - common_name: Spottail Shiner
+    scientific_name: Notropis hudsonius
+    life_stage: Adult
+    metric: acute_upper
+    limit_c: 32.8
+    exceeded: null
+  - common_name: Walleye
+    scientific_name: Sander vitreus
+    life_stage: Juvenile
+    metric: acute_upper
+    limit_c: 33.0
+    exceeded: null
+  - common_name: Zebra Mussel
+    scientific_name: Dreissena polymorpha
+    life_stage: Adult
+    metric: acute_upper
+    limit_c: 33.0
+    exceeded: null
+  scenarios:
+  - scenario: conservative_bound
+    basis: 'Upper bound: the entire condenser heat rejection reaches the receiving
+      water at the pinned hybrid_adiabatic archetype''s discharge flow. Physically
+      generous for any closed-cycle archetype (a tower rejects most of it to the air)
+      — carried so the other scenarios are read against a stated ceiling, not against
+      nothing.'
+    reject_heat_mw:
+      value: 358.9
+      unit: MW
+      source: derived
+      citation: 'condenser heat rejection = 312.1 MW IT x 1.15 cooling overhead; [inference]
+        SCREENING bracket — NOT a disclosure. A DISCLOSED LOAD FIGURE NOW EXISTS AND
+        IS DELIBERATELY NOT ADOPTED HERE (#1469): PJM''s TEAC Dayton Supplemental
+        filing of 2026-07-07 carries M-3 Need Dayton-2025-002, ''AES Ohio has a customer
+        request for service in the vicinity of its Clinton Substation near Wilmington,
+        OH'', ramping 35 MW (1/2028) -> 100 MW (4/2028) -> 300 MW (1/2029) -> 500
+        MW (1/2030). It is not adopted for three reasons, each sufficient: (a) it
+        is TOTAL REQUESTED NEW LOAD at a delivery point — facility demand, not IT
+        load (read back through this repo''s own PUE band 1.13-1.45 it implies ~345-442
+        MW of IT, which lands inside the bracket below and under its 480.1 high, so
+        the two methods AGREE rather than conflict); (b) it is a request with a 2030
+        terminal year, not installed capacity; and (c) decisively, THE FILING NAMES
+        A SUBSTATION AND A CITY, NEVER A CUSTOMER — the Clinton Substation parcel
+        is 53 m from the nearest Ardent/TAC petitioned-rezoning tract and 1.03 mi
+        from the nearest AWS-owned Cosler Farm holding, so the 500 MW cannot be assigned
+        to this campus on the present record (the Van Wert #1408 shape: an instrument
+        that documents the load but not the customer does not lift the facility).
+        Records: data/extracted/grid/wilmington/clinton-delivery-point.interconnection.yaml,
+        data/extracted/wilmington/power-watch.yaml. Primary basis = the network floor-area
+        screen (cf. Urbana #1327 / Troy-Piqua): the disclosed 9-building site plan''s
+        1,920,299 sq ft gross floor area (Nov/Dec 2025) x a whole-building IT power-density
+        band of 75-250 W/sq ft (stated screening assumption) -> 144.0 MW low, ~312
+        MW central (MW-midpoint; watermark.facility.screening — #1641 D2), 480.1 MW
+        high. Corroborated (not a second source) by the investment screen (cf. Sidney):
+        the [reported] $4B campus / a hyperscale ~$8.5-20M-per-MW-IT construction-cost
+        band -> ~200 MW ($20M/MW) .. ~470 MW ($8.5M/MW) — the two independent screens
+        agree at an order-of-magnitude ~150-480 MW, so the bracket is set there (central
+        ~312 MW). Signals that point HIGHER but are NOT adopted into the bracket:
+        (a) the 9->12-building revision tabled 2026-03-27 is unreconciled [open] and
+        would scale the floor area up; (b) the [reported] 252 Tier-4 diesel gensets,
+        at a typical hyperscale per-unit rating (undisclosed), imply a larger N+1
+        backup envelope. RETIRED signal: the widely repeated ''1.5 GW'' is NOT this
+        campus''s figure at all and must not be carried as one — #1469 traced it to
+        the SAME PJM deck''s PREVIOUS slide, Need Dayton-2025-001, ''in the vicinity
+        of its Fayette Substation in Jeffersonville, OH'' (Fayette County, ~27 mi
+        away), 35 MW (9/2026) -> 480 MW (9/2028) -> 1.5 GW (1/2031); AES Ohio''s own
+        project pages for the two Fayette customer feeds (OPSB 25-0742/25-0743-EL-BLN)
+        attach it to ''the Jeffersonville, Ohio area'' in its own words. A Dayton-market
+        press ranking mislabelled it ''Wilmington'' and this repo repeated the mislabel.
+        Replace this bracket with the disclosed load the moment an instrument names
+        THE CAMPUS''s MW — the highest-value candidate is the OPSB filing for PJM''s
+        ''Customer Service Lines from Clinton 1 & 2'' ($20M, two ~2-mile 345 kV feeds
+        to an as-yet-unnamed customer substation, ISD 2028-12-31), whose affected-property
+        table would name the served parcels. Full record: data/extracted/wilmington/data-centers.md.
+        Discipline: this Clinton-County thread is SELF-CONTAINED — do NOT bridge the
+        Lima/Allen Bistrozzi land-assembly graph.; condenser heat rejection = IT load
+        x ~1.15 cooling overhead (heat rejected is server load + cooling-system work
+        — pumps/chillers/fans; ~1.1-1.4 typical, chiller-heavy higher; per PUE/mechanical-load
+        screening convention, e.g. ASHRAE Datacom / DOE DC energy guides)'
+      confidence: medium
+      asof: null
+      low: 165.6
+      high: 552.1
+    instream_heat_mw:
+      value: 358.9
+      unit: MW
+      source: derived
+      citation: 'condenser heat rejection = 312.1 MW IT x 1.15 cooling overhead; [inference]
+        SCREENING bracket — NOT a disclosure. A DISCLOSED LOAD FIGURE NOW EXISTS AND
+        IS DELIBERATELY NOT ADOPTED HERE (#1469): PJM''s TEAC Dayton Supplemental
+        filing of 2026-07-07 carries M-3 Need Dayton-2025-002, ''AES Ohio has a customer
+        request for service in the vicinity of its Clinton Substation near Wilmington,
+        OH'', ramping 35 MW (1/2028) -> 100 MW (4/2028) -> 300 MW (1/2029) -> 500
+        MW (1/2030). It is not adopted for three reasons, each sufficient: (a) it
+        is TOTAL REQUESTED NEW LOAD at a delivery point — facility demand, not IT
+        load (read back through this repo''s own PUE band 1.13-1.45 it implies ~345-442
+        MW of IT, which lands inside the bracket below and under its 480.1 high, so
+        the two methods AGREE rather than conflict); (b) it is a request with a 2030
+        terminal year, not installed capacity; and (c) decisively, THE FILING NAMES
+        A SUBSTATION AND A CITY, NEVER A CUSTOMER — the Clinton Substation parcel
+        is 53 m from the nearest Ardent/TAC petitioned-rezoning tract and 1.03 mi
+        from the nearest AWS-owned Cosler Farm holding, so the 500 MW cannot be assigned
+        to this campus on the present record (the Van Wert #1408 shape: an instrument
+        that documents the load but not the customer does not lift the facility).
+        Records: data/extracted/grid/wilmington/clinton-delivery-point.interconnection.yaml,
+        data/extracted/wilmington/power-watch.yaml. Primary basis = the network floor-area
+        screen (cf. Urbana #1327 / Troy-Piqua): the disclosed 9-building site plan''s
+        1,920,299 sq ft gross floor area (Nov/Dec 2025) x a whole-building IT power-density
+        band of 75-250 W/sq ft (stated screening assumption) -> 144.0 MW low, ~312
+        MW central (MW-midpoint; watermark.facility.screening — #1641 D2), 480.1 MW
+        high. Corroborated (not a second source) by the investment screen (cf. Sidney):
+        the [reported] $4B campus / a hyperscale ~$8.5-20M-per-MW-IT construction-cost
+        band -> ~200 MW ($20M/MW) .. ~470 MW ($8.5M/MW) — the two independent screens
+        agree at an order-of-magnitude ~150-480 MW, so the bracket is set there (central
+        ~312 MW). Signals that point HIGHER but are NOT adopted into the bracket:
+        (a) the 9->12-building revision tabled 2026-03-27 is unreconciled [open] and
+        would scale the floor area up; (b) the [reported] 252 Tier-4 diesel gensets,
+        at a typical hyperscale per-unit rating (undisclosed), imply a larger N+1
+        backup envelope. RETIRED signal: the widely repeated ''1.5 GW'' is NOT this
+        campus''s figure at all and must not be carried as one — #1469 traced it to
+        the SAME PJM deck''s PREVIOUS slide, Need Dayton-2025-001, ''in the vicinity
+        of its Fayette Substation in Jeffersonville, OH'' (Fayette County, ~27 mi
+        away), 35 MW (9/2026) -> 480 MW (9/2028) -> 1.5 GW (1/2031); AES Ohio''s own
+        project pages for the two Fayette customer feeds (OPSB 25-0742/25-0743-EL-BLN)
+        attach it to ''the Jeffersonville, Ohio area'' in its own words. A Dayton-market
+        press ranking mislabelled it ''Wilmington'' and this repo repeated the mislabel.
+        Replace this bracket with the disclosed load the moment an instrument names
+        THE CAMPUS''s MW — the highest-value candidate is the OPSB filing for PJM''s
+        ''Customer Service Lines from Clinton 1 & 2'' ($20M, two ~2-mile 345 kV feeds
+        to an as-yet-unnamed customer substation, ISD 2028-12-31), whose affected-property
+        table would name the served parcels. Full record: data/extracted/wilmington/data-centers.md.
+        Discipline: this Clinton-County thread is SELF-CONTAINED — do NOT bridge the
+        Lima/Allen Bistrozzi land-assembly graph.; condenser heat rejection = IT load
+        x ~1.15 cooling overhead (heat rejected is server load + cooling-system work
+        — pumps/chillers/fans; ~1.1-1.4 typical, chiller-heavy higher; per PUE/mechanical-load
+        screening convention, e.g. ASHRAE Datacom / DOE DC energy guides)'
+      confidence: medium
+      asof: null
+      low: 165.6
+      high: 552.1
+    instream_fraction: 1.0
+    discharge_flow: null
+    effluent_c: null
+    flow_screens:
+    - flow_label: 1Q10
+      design_flow:
+        value: 0.0045
+        unit: cfs
+        source: document
+        citation: 'driest-day 1Q10 — DERIVED, not cited — Ohio EPA fact sheet 1PD00013.fs
+          (2023-05-19) for the City of Wilmington WWTP states NO design low flow,
+          no dilution ratio and no 7Q10 anywhere in its 11 pages [verified — exhaustive
+          read, 2026-08-01]; it discusses assimilative capacity only qualitatively
+          and then sets limits on BADCT plus the 2011 Lower Little Miami TMDL. So
+          this value is a drainage-area-ratio transfer (b = 1.0, same stream system)
+          of a log-Pearson III fit on the ONLY discharge record that exists on this
+          stream: USGS 03244000 (Todd Fork near Roachester OH, DA 219 mi²), 21 complete
+          climatic years, 8,094 days, 1952-09-01..1974-10-29, LP3 7Q10 0.1654 cfs
+          (90% band 0.0809-0.3385) — transferred to Lytle Creek at WWTP outfall 001,
+          DA 9.0 mi² (USGS NLDI upstream-basin polygon, NHDPlus comid 3932402), ratio
+          9.0/219 = 0.0411. VINTAGE: the record ends in 1974 and no gage on Todd Fork,
+          Lytle Creek or Caesar Creek below the dam has reported discharge since —
+          this is the most recent measurement of this stream that exists, not a current
+          one. Method and re-derivation: watermark.hydrology.lowflow_frequency; full
+          write-up data/extracted/wilmington/low-flow-screen.md §2.3-2.6 (#1472/#886).'
+        confidence: low
+        asof: null
+        low: null
+        high: null
+      thermal_capacity_mw: 0.0009
+      delta_t_c: null
+      mixed_c: null
+      exceedance_factor: 420529.87
+      capacity_fraction: 2.0e-06
+      headroom_fraction: null
+      mixed_over_criterion: null
+      flag: exceedance
+      note: in-stream rise exceeds the liquid-water range at 1Q10 = 0.0045 cfs — the
+        reach cannot carry 358.9 MW; effectively no assimilative capacity (see the
+        capacity ratio)
+    - flow_label: 7Q10
+      design_flow:
+        value: 0.0068
+        unit: cfs
+        source: derived
+        citation: 'DERIVED, not cited — Ohio EPA fact sheet 1PD00013.fs (2023-05-19)
+          for the City of Wilmington WWTP states NO design low flow, no dilution ratio
+          and no 7Q10 anywhere in its 11 pages [verified — exhaustive read, 2026-08-01];
+          it discusses assimilative capacity only qualitatively and then sets limits
+          on BADCT plus the 2011 Lower Little Miami TMDL. So this value is a drainage-area-ratio
+          transfer (b = 1.0, same stream system) of a log-Pearson III fit on the ONLY
+          discharge record that exists on this stream: USGS 03244000 (Todd Fork near
+          Roachester OH, DA 219 mi²), 21 complete climatic years, 8,094 days, 1952-09-01..1974-10-29,
+          LP3 7Q10 0.1654 cfs (90% band 0.0809-0.3385) — transferred to Lytle Creek
+          at WWTP outfall 001, DA 9.0 mi² (USGS NLDI upstream-basin polygon, NHDPlus
+          comid 3932402), ratio 9.0/219 = 0.0411. VINTAGE: the record ends in 1974
+          and no gage on Todd Fork, Lytle Creek or Caesar Creek below the dam has
+          reported discharge since — this is the most recent measurement of this stream
+          that exists, not a current one. Method and re-derivation: watermark.hydrology.lowflow_frequency;
+          full write-up data/extracted/wilmington/low-flow-screen.md §2.3-2.6 (#1472/#886).'
+        confidence: low
+        asof: null
+        low: null
+        high: null
+      thermal_capacity_mw: 0.0013
+      delta_t_c: null
+      mixed_c: null
+      exceedance_factor: 278291.83
+      capacity_fraction: 4.0e-06
+      headroom_fraction: null
+      mixed_over_criterion: null
+      flag: exceedance
+      note: in-stream rise exceeds the liquid-water range at 7Q10 = 0.0068 cfs — the
+        reach cannot carry 358.9 MW; effectively no assimilative capacity (see the
+        capacity ratio)
+    flag: critical
+    note: null
+  - scenario: once_through
+    basis: 'Once-through: the cooling water passes the condenser once and returns
+      to the stream warmed, so the whole rejection reaches the receiving water by
+      definition — but it arrives diluted in the whole withdrawal, which itself dwarfs
+      the design low flow. The reach below the outfall is then effectively the discharge.'
+    reject_heat_mw:
+      value: 358.9
+      unit: MW
+      source: derived
+      citation: 'condenser heat rejection = 312.1 MW IT x 1.15 cooling overhead; [inference]
+        SCREENING bracket — NOT a disclosure. A DISCLOSED LOAD FIGURE NOW EXISTS AND
+        IS DELIBERATELY NOT ADOPTED HERE (#1469): PJM''s TEAC Dayton Supplemental
+        filing of 2026-07-07 carries M-3 Need Dayton-2025-002, ''AES Ohio has a customer
+        request for service in the vicinity of its Clinton Substation near Wilmington,
+        OH'', ramping 35 MW (1/2028) -> 100 MW (4/2028) -> 300 MW (1/2029) -> 500
+        MW (1/2030). It is not adopted for three reasons, each sufficient: (a) it
+        is TOTAL REQUESTED NEW LOAD at a delivery point — facility demand, not IT
+        load (read back through this repo''s own PUE band 1.13-1.45 it implies ~345-442
+        MW of IT, which lands inside the bracket below and under its 480.1 high, so
+        the two methods AGREE rather than conflict); (b) it is a request with a 2030
+        terminal year, not installed capacity; and (c) decisively, THE FILING NAMES
+        A SUBSTATION AND A CITY, NEVER A CUSTOMER — the Clinton Substation parcel
+        is 53 m from the nearest Ardent/TAC petitioned-rezoning tract and 1.03 mi
+        from the nearest AWS-owned Cosler Farm holding, so the 500 MW cannot be assigned
+        to this campus on the present record (the Van Wert #1408 shape: an instrument
+        that documents the load but not the customer does not lift the facility).
+        Records: data/extracted/grid/wilmington/clinton-delivery-point.interconnection.yaml,
+        data/extracted/wilmington/power-watch.yaml. Primary basis = the network floor-area
+        screen (cf. Urbana #1327 / Troy-Piqua): the disclosed 9-building site plan''s
+        1,920,299 sq ft gross floor area (Nov/Dec 2025) x a whole-building IT power-density
+        band of 75-250 W/sq ft (stated screening assumption) -> 144.0 MW low, ~312
+        MW central (MW-midpoint; watermark.facility.screening — #1641 D2), 480.1 MW
+        high. Corroborated (not a second source) by the investment screen (cf. Sidney):
+        the [reported] $4B campus / a hyperscale ~$8.5-20M-per-MW-IT construction-cost
+        band -> ~200 MW ($20M/MW) .. ~470 MW ($8.5M/MW) — the two independent screens
+        agree at an order-of-magnitude ~150-480 MW, so the bracket is set there (central
+        ~312 MW). Signals that point HIGHER but are NOT adopted into the bracket:
+        (a) the 9->12-building revision tabled 2026-03-27 is unreconciled [open] and
+        would scale the floor area up; (b) the [reported] 252 Tier-4 diesel gensets,
+        at a typical hyperscale per-unit rating (undisclosed), imply a larger N+1
+        backup envelope. RETIRED signal: the widely repeated ''1.5 GW'' is NOT this
+        campus''s figure at all and must not be carried as one — #1469 traced it to
+        the SAME PJM deck''s PREVIOUS slide, Need Dayton-2025-001, ''in the vicinity
+        of its Fayette Substation in Jeffersonville, OH'' (Fayette County, ~27 mi
+        away), 35 MW (9/2026) -> 480 MW (9/2028) -> 1.5 GW (1/2031); AES Ohio''s own
+        project pages for the two Fayette customer feeds (OPSB 25-0742/25-0743-EL-BLN)
+        attach it to ''the Jeffersonville, Ohio area'' in its own words. A Dayton-market
+        press ranking mislabelled it ''Wilmington'' and this repo repeated the mislabel.
+        Replace this bracket with the disclosed load the moment an instrument names
+        THE CAMPUS''s MW — the highest-value candidate is the OPSB filing for PJM''s
+        ''Customer Service Lines from Clinton 1 & 2'' ($20M, two ~2-mile 345 kV feeds
+        to an as-yet-unnamed customer substation, ISD 2028-12-31), whose affected-property
+        table would name the served parcels. Full record: data/extracted/wilmington/data-centers.md.
+        Discipline: this Clinton-County thread is SELF-CONTAINED — do NOT bridge the
+        Lima/Allen Bistrozzi land-assembly graph.; condenser heat rejection = IT load
+        x ~1.15 cooling overhead (heat rejected is server load + cooling-system work
+        — pumps/chillers/fans; ~1.1-1.4 typical, chiller-heavy higher; per PUE/mechanical-load
+        screening convention, e.g. ASHRAE Datacom / DOE DC energy guides)'
+      confidence: medium
+      asof: null
+      low: 165.6
+      high: 552.1
+    instream_heat_mw:
+      value: 358.9
+      unit: MW
+      source: derived
+      citation: 'condenser heat rejection = 312.1 MW IT x 1.15 cooling overhead; [inference]
+        SCREENING bracket — NOT a disclosure. A DISCLOSED LOAD FIGURE NOW EXISTS AND
+        IS DELIBERATELY NOT ADOPTED HERE (#1469): PJM''s TEAC Dayton Supplemental
+        filing of 2026-07-07 carries M-3 Need Dayton-2025-002, ''AES Ohio has a customer
+        request for service in the vicinity of its Clinton Substation near Wilmington,
+        OH'', ramping 35 MW (1/2028) -> 100 MW (4/2028) -> 300 MW (1/2029) -> 500
+        MW (1/2030). It is not adopted for three reasons, each sufficient: (a) it
+        is TOTAL REQUESTED NEW LOAD at a delivery point — facility demand, not IT
+        load (read back through this repo''s own PUE band 1.13-1.45 it implies ~345-442
+        MW of IT, which lands inside the bracket below and under its 480.1 high, so
+        the two methods AGREE rather than conflict); (b) it is a request with a 2030
+        terminal year, not installed capacity; and (c) decisively, THE FILING NAMES
+        A SUBSTATION AND A CITY, NEVER A CUSTOMER — the Clinton Substation parcel
+        is 53 m from the nearest Ardent/TAC petitioned-rezoning tract and 1.03 mi
+        from the nearest AWS-owned Cosler Farm holding, so the 500 MW cannot be assigned
+        to this campus on the present record (the Van Wert #1408 shape: an instrument
+        that documents the load but not the customer does not lift the facility).
+        Records: data/extracted/grid/wilmington/clinton-delivery-point.interconnection.yaml,
+        data/extracted/wilmington/power-watch.yaml. Primary basis = the network floor-area
+        screen (cf. Urbana #1327 / Troy-Piqua): the disclosed 9-building site plan''s
+        1,920,299 sq ft gross floor area (Nov/Dec 2025) x a whole-building IT power-density
+        band of 75-250 W/sq ft (stated screening assumption) -> 144.0 MW low, ~312
+        MW central (MW-midpoint; watermark.facility.screening — #1641 D2), 480.1 MW
+        high. Corroborated (not a second source) by the investment screen (cf. Sidney):
+        the [reported] $4B campus / a hyperscale ~$8.5-20M-per-MW-IT construction-cost
+        band -> ~200 MW ($20M/MW) .. ~470 MW ($8.5M/MW) — the two independent screens
+        agree at an order-of-magnitude ~150-480 MW, so the bracket is set there (central
+        ~312 MW). Signals that point HIGHER but are NOT adopted into the bracket:
+        (a) the 9->12-building revision tabled 2026-03-27 is unreconciled [open] and
+        would scale the floor area up; (b) the [reported] 252 Tier-4 diesel gensets,
+        at a typical hyperscale per-unit rating (undisclosed), imply a larger N+1
+        backup envelope. RETIRED signal: the widely repeated ''1.5 GW'' is NOT this
+        campus''s figure at all and must not be carried as one — #1469 traced it to
+        the SAME PJM deck''s PREVIOUS slide, Need Dayton-2025-001, ''in the vicinity
+        of its Fayette Substation in Jeffersonville, OH'' (Fayette County, ~27 mi
+        away), 35 MW (9/2026) -> 480 MW (9/2028) -> 1.5 GW (1/2031); AES Ohio''s own
+        project pages for the two Fayette customer feeds (OPSB 25-0742/25-0743-EL-BLN)
+        attach it to ''the Jeffersonville, Ohio area'' in its own words. A Dayton-market
+        press ranking mislabelled it ''Wilmington'' and this repo repeated the mislabel.
+        Replace this bracket with the disclosed load the moment an instrument names
+        THE CAMPUS''s MW — the highest-value candidate is the OPSB filing for PJM''s
+        ''Customer Service Lines from Clinton 1 & 2'' ($20M, two ~2-mile 345 kV feeds
+        to an as-yet-unnamed customer substation, ISD 2028-12-31), whose affected-property
+        table would name the served parcels. Full record: data/extracted/wilmington/data-centers.md.
+        Discipline: this Clinton-County thread is SELF-CONTAINED — do NOT bridge the
+        Lima/Allen Bistrozzi land-assembly graph.; condenser heat rejection = IT load
+        x ~1.15 cooling overhead (heat rejected is server load + cooling-system work
+        — pumps/chillers/fans; ~1.1-1.4 typical, chiller-heavy higher; per PUE/mechanical-load
+        screening convention, e.g. ASHRAE Datacom / DOE DC energy guides)'
+      confidence: medium
+      asof: null
+      low: 165.6
+      high: 552.1
+    instream_fraction: 1.0
+    discharge_flow:
+      value: 195.7
+      unit: MGD
+      source: derived
+      citation: 312.1 MW IT x 1.15 heat-rejection overhead = 358.915 MW rejected /
+        (rho x c x dT); once-through condenser temperature rise dT ~10 degC (typical
+        8-12 design); condenser heat rejection = IT load x ~1.15 cooling overhead
+        (heat rejected is server load + cooling-system work — pumps/chillers/fans;
+        ~1.1-1.4 typical, chiller-heavy higher; per PUE/mechanical-load screening
+        convention, e.g. ASHRAE Datacom / DOE DC energy guides) — once-through withdrawal,
+        nearly all returned
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    effluent_c:
+      value: 37.8
+      unit: degC
+      source: derived
+      citation: design ambient 27.8 + the condenser rise of 358.9 MW over the 196
+        MGD once-through withdrawal
+      confidence: low
+      asof: null
+      low: null
+      high: null
+    flow_screens:
+    - flow_label: 1Q10
+      design_flow:
+        value: 0.0045
+        unit: cfs
+        source: document
+        citation: 'driest-day 1Q10 — DERIVED, not cited — Ohio EPA fact sheet 1PD00013.fs
+          (2023-05-19) for the City of Wilmington WWTP states NO design low flow,
+          no dilution ratio and no 7Q10 anywhere in its 11 pages [verified — exhaustive
+          read, 2026-08-01]; it discusses assimilative capacity only qualitatively
+          and then sets limits on BADCT plus the 2011 Lower Little Miami TMDL. So
+          this value is a drainage-area-ratio transfer (b = 1.0, same stream system)
+          of a log-Pearson III fit on the ONLY discharge record that exists on this
+          stream: USGS 03244000 (Todd Fork near Roachester OH, DA 219 mi²), 21 complete
+          climatic years, 8,094 days, 1952-09-01..1974-10-29, LP3 7Q10 0.1654 cfs
+          (90% band 0.0809-0.3385) — transferred to Lytle Creek at WWTP outfall 001,
+          DA 9.0 mi² (USGS NLDI upstream-basin polygon, NHDPlus comid 3932402), ratio
+          9.0/219 = 0.0411. VINTAGE: the record ends in 1974 and no gage on Todd Fork,
+          Lytle Creek or Caesar Creek below the dam has reported discharge since —
+          this is the most recent measurement of this stream that exists, not a current
+          one. Method and re-derivation: watermark.hydrology.lowflow_frequency; full
+          write-up data/extracted/wilmington/low-flow-screen.md §2.3-2.6 (#1472/#886).'
+        confidence: low
+        asof: null
+        low: null
+        high: null
+      thermal_capacity_mw: 0.0009
+      delta_t_c:
+        value: 10.0
+        unit: degC
+        source: derived
+        citation: '358.9 MW to water / (rho*cp*(0.0045 + 3e+02 cfs)) fully mixed —
+          once-through: the condenser water IS the discharge (no plume/mixing-zone
+          credit)'
+        confidence: low
+        asof: null
+        low: null
+        high: null
+      mixed_c:
+        value: 37.8
+        unit: degC
+        source: derived
+        citation: design ambient 27.8 + 10 degC in-stream rise
+        confidence: low
+        asof: null
+        low: null
+        high: null
+      exceedance_factor: 420529.87
+      capacity_fraction: 2.0e-06
+      headroom_fraction: 6.25
+      mixed_over_criterion: true
+      flag: exceedance
+      note: null
+    - flow_label: 7Q10
+      design_flow:
+        value: 0.0068
+        unit: cfs
+        source: derived
+        citation: 'DERIVED, not cited — Ohio EPA fact sheet 1PD00013.fs (2023-05-19)
+          for the City of Wilmington WWTP states NO design low flow, no dilution ratio
+          and no 7Q10 anywhere in its 11 pages [verified — exhaustive read, 2026-08-01];
+          it discusses assimilative capacity only qualitatively and then sets limits
+          on BADCT plus the 2011 Lower Little Miami TMDL. So this value is a drainage-area-ratio
+          transfer (b = 1.0, same stream system) of a log-Pearson III fit on the ONLY
+          discharge record that exists on this stream: USGS 03244000 (Todd Fork near
+          Roachester OH, DA 219 mi²), 21 complete climatic years, 8,094 days, 1952-09-01..1974-10-29,
+          LP3 7Q10 0.1654 cfs (90% band 0.0809-0.3385) — transferred to Lytle Creek
+          at WWTP outfall 001, DA 9.0 mi² (USGS NLDI upstream-basin polygon, NHDPlus
+          comid 3932402), ratio 9.0/219 = 0.0411. VINTAGE: the record ends in 1974
+          and no gage on Todd Fork, Lytle Creek or Caesar Creek below the dam has
+          reported discharge since — this is the most recent measurement of this stream
+          that exists, not a current one. Method and re-derivation: watermark.hydrology.lowflow_frequency;
+          full write-up data/extracted/wilmington/low-flow-screen.md §2.3-2.6 (#1472/#886).'
+        confidence: low
+        asof: null
+        low: null
+        high: null
+      thermal_capacity_mw: 0.0013
+      delta_t_c:
+        value: 10.0
+        unit: degC
+        source: derived
+        citation: '358.9 MW to water / (rho*cp*(0.0068 + 3e+02 cfs)) fully mixed —
+          once-through: the condenser water IS the discharge (no plume/mixing-zone
+          credit)'
+        confidence: low
+        asof: null
+        low: null
+        high: null
+      mixed_c:
+        value: 37.8
+        unit: degC
+        source: derived
+        citation: design ambient 27.8 + 10 degC in-stream rise
+        confidence: low
+        asof: null
+        low: null
+        high: null
+      exceedance_factor: 278291.83
+      capacity_fraction: 4.0e-06
+      headroom_fraction: 6.25
+      mixed_over_criterion: true
+      flag: exceedance
+      note: null
+    flag: critical
+    note: null
+  dmr: null
+  calibration:
+    basis: Derived once-through effluent temperature vs the warmest reported effluent
+      temperature among the permitted dischargers on the same reach (EPA ECHO DMR).
+      The campus holds no discharge permit, so the corridor analog is the closest
+      observation on the record; a `conservative` verdict means the SCREEN runs hotter
+      than the record.
+    modeled_effluent_c: 37.8
+    observed_effluent_c: null
+    observed_source: null
+    delta_c: null
+    verdict: unvalidated
+    design_ambient_c: 27.8
+    observed_instream_c: null
+    ambient_delta_c: null
+    note: No permitted discharger on this reach reports an effluent temperature in
+      the window, so the derived effluent temperature has no observed analog to be
+      read against — the screen stands on the criteria alone and the cross-check is
+      an [open] gap.
+  blowdown_exempt: null
+  blowdown_exempt_note: null
+  flag: dry
+  detail: 'Cosler Farm campus: ~358.9 MW condenser rejection vs Lytle Creek thermal
+    capacity — 420,530x over at 1Q10 (only 0.0002% of the rejection exhausts the capacity)
+    [dry].'
+- facility: Ardent/TAC corridor
+  facility_key: ardent-tac-corridor
+  kind: data_center
+  npdes_id: null
+  facility_type: null
+  cooling_model: unknown
+  method_disclosed: false
+  reject_heat_mw: null
+  instream_heat_mw: null
+  receiving_water: Lytle Creek
+  receiving_water_source: document
+  zone_id: ohio_river_basin_general
+  zone_rule: OAC 3745-1-35 Table 35-11 (A)
+  design_period: Jun 16-30
+  daily_max_c:
+    value: 29.4
+    unit: degC
+    source: reference
+    citation: OAC 3745-1-35 Table 35-11 (A) daily-maximum temperature criterion, Jun
+      16-30
+    confidence: high
+    asof: null
+    low: null
+    high: null
+  ambient_c:
+    value: 27.8
+    unit: degC
+    source: reference
+    citation: design ambient = the OAC 3745-1-35 Table 35-11 (A) seasonal-average
+      temperature criterion at the design period (no live NWIS 00010 at the receiving
+      gage) — a stated design ambient
+    confidence: low
+    asof: null
+    low: null
+    high: null
+  headroom_c: 1.6
+  discharge_flow: null
+  flow_screens: []
+  ris_checks: []
+  scenarios: []
+  dmr: null
+  calibration: null
+  blowdown_exempt: null
+  blowdown_exempt_note: null
+  flag: uncharacterized
+  detail: 'Ardent/TAC corridor: no resolvable IT/heat load — thermal impact uncharacterized.'

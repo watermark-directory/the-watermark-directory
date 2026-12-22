@@ -1254,6 +1254,14 @@ class SiteProfile(BaseModel):
     # reach; folding the qualifier into the name instead would put "Great Miami River (Sidney
     # WWTP outfall, RM 128.68)" into every sentence that names the river.
     receiving_low_flow_key: str | None = None
+    # Which state's temperature criteria the receiving reach is read against (#2376) — a key of
+    # `thermal_criteria.CRITERIA_TABLES`. A criterion is a state standard, so this follows the
+    # REACH's state: Fort Wayne's Maumee is an Indiana water (327 IAC 2-1.5-8), not an Ohio one.
+    temperature_criteria: str = "ohio"
+    # An optional pin to one zone of that table, for a reach on a specifically tabulated mainstem
+    # (Ohio Table 35-11 (B)-(F), (I)-(L)). Unset, an Ohio reach takes its basin's general zone
+    # (`thermal_criteria.OHIO_BASIN_ZONES`), which is right for every tributary.
+    temperature_zone_id: str | None = None
 
     # --- Water-balance routing fallback (hydrology/balance.py) ---------------------------
     plant_receiving: dict[str, tuple[str, str]]  # fid -> (receiving water, citation)

@@ -243,10 +243,20 @@ Water-balance / stormwater modeling of the Lima municipal loop. Defers to the ro
   claim. The cohort is per-site by construction (`SiteProfile.basin` → the ECHO basin inventory,
   `toxic_corridor_bbox` → the corridor), resolved on the *same* receiving-water ladder as
   `toxics.py`; a permit ECHO cites to a different water body is excluded, never re-pointed.
-  Committed to `data/reference/hydrology/thermal-discharge-screen.yaml`
-  by `watermark thermal --offline --write`, where `--offline` serves the committed **fixtures**
-  so the artifact regenerates byte-stable on a clean checkout — a bare `hydro_offline=True` with
-  an empty `data/cache/` silently writes a screen with no reported record in it.
+  Committed per site (#2376) — Lima at `data/reference/hydrology/thermal-discharge-screen.yaml`, a
+  peer at `hydrology/<slug>/` — by `watermark --site <slug> thermal --offline --write`, where
+  `--offline` serves the committed **fixtures** so the artifact regenerates byte-stable on a clean
+  checkout — a bare `hydro_offline=True` with an empty `data/cache/` silently writes a screen with
+  no reported record in it. **The criterion follows the reach's state and drainage** (#2376):
+  `SiteProfile.temperature_criteria` names the table (`ohio`, or `indiana` for Fort Wayne's
+  Maumee — 327 IAC 2-1.5-8 Table 8-5, monthly maxima, **no seasonal average**, so no reference
+  design ambient exists there and Ohio's is never borrowed), and an Ohio reach takes its basin's
+  general zone (`thermal_criteria.OHIO_BASIN_ZONES`: Ohio-River drainage → 35-11 (A), Lake Erie →
+  (G)) unless `temperature_zone_id` pins a tabulated mainstem. Before #2376 every site read Lima's
+  (G). The reach is looked up on `receiving_low_flow_key` where set, and a facility with **no flow
+  screened** says "not screened" — never "no thermal assimilative capacity", which is a finding.
+  Commit a site's screen only where its cooling method is disclosed **and** its reach has a cited
+  design low flow; the derived basin-screen proxies are not read here.
 - **A campus route feeds the balance only when it is `confirmed`** (`routing.py`, #2090
   follow-up). `bosc_routing` statuses are `confirmed` (drawn or authorized on a primary record),
   `planned` (a primary record procures or designs the pipe, but no approved plan draws it, nothing

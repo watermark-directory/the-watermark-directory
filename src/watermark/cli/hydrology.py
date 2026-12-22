@@ -167,7 +167,7 @@ def thermal_cmd(
     write: bool = typer.Option(
         False,
         "--write",
-        help="Persist data/reference/hydrology/thermal-discharge-screen.yaml (else print only).",
+        help="Persist the site's data/reference/hydrology/[<slug>/]thermal-discharge-screen.yaml (else print only).",
     ),
 ) -> None:
     """Screen the reach's heat load against its temperature WQS / CWA §316(a), vs the DMR record.
@@ -269,7 +269,7 @@ def thermal_cmd(
             f"criterion: {escape(', '.join(m['permits_over_daily_max_criterion']) or 'none')}.[/]"
         )
     if write:
-        path = thermal.write_screen(inv, settings.reference_dir / "hydrology")
+        path = thermal.write_screen(inv, settings.reference_dir)
         wrote(path)
 
 

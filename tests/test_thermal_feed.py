@@ -97,7 +97,19 @@ def test_the_published_screen_carries_the_316a_trigger_and_its_caveats(lima_bund
 def test_a_peer_site_does_not_inherit_the_reference_corridor(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    """The screen file lives in the basin-shared `reference/hydrology/` tree under one un-slugged
-    name, so an ungated export would hand Fort Wayne the Ottawa River, Ohio's zone G criterion, and
-    Lima's permittees as its own. The feed is gated on the artifact's own `meta.site`."""
+    """Lima's screen lives at the flat `reference/hydrology/` path, so an ungated export would hand
+    Fort Wayne the Ottawa River, Ohio's zone G criterion, and Lima's permittees as its own. Since
+    #2376 each peer reads only its own `hydrology/<slug>/` file, and Fort Wayne commits none (its
+    Maumee reach has no cited design low flow), so it ships no thermal feed at all."""
     assert _thermal(site_bundle("fort-wayne")) is None
+
+
+def test_a_peer_with_its_own_committed_screen_ships_it(site_bundle: Callable[[str], Path]) -> None:
+    """#2376: Van Wert's own screen — its own reach, Ohio's Lake Erie zone (G), its own campus."""
+    feed = _thermal(site_bundle("van-wert"))
+    assert feed is not None, "a peer with a committed, screened artifact publishes it"
+    assert feed["meta"]["site"] == "van-wert"
+    assert feed["meta"]["receiving_water"] == "Town Creek"
+    assert feed["meta"]["temperature_criteria"] == "ohio"
+    assert feed["meta"]["zone_id"] == "lake_erie_basin_general"
+    assert all(row["flow_screens"] for row in feed["screens"] if row["kind"] == "data_center")

@@ -35,8 +35,11 @@ the fraction of the rejection that would exhaust the whole capacity.
   whose flow is < 5% of the receiving 7Q10 is exempt from the thermal-mixing-zone rule) is wired
   directly as a regulatory off-ramp — surfaced whether or not it applies.
 
-Zone selection (Lima's Ottawa River → ``lake_erie_basin_general``) reads the table's
-``default_zone_hint`` unless a profile pins one.
+Criteria selection is per site (#2376): ``SiteProfile.temperature_criteria`` names the state's
+table (Ohio, or Indiana for Fort Wayne's Maumee) and :func:`.thermal_criteria.resolve_zone_id`
+picks the zone — a profile pin, else the basin's general zone (Lima's Ottawa River →
+``lake_erie_basin_general``; an Ohio-River-basin tributary → ``ohio_river_basin_general``), else the
+table's ``default_zone_hint``.
 
 **Phase 3 (#1718) — facility wiring + ECHO-DMR validation.** The screen no longer models only the
 site's own cooling facilities against a stated design ambient. Three additions, all grounded in the
@@ -83,15 +86,17 @@ from watermark.hydrology.cooling_models import CoolingParams
 from watermark.hydrology.lowflow import _normalize, low_flow_context, low_flow_for
 from watermark.hydrology.model import ProvenancedValue, SourceKind
 from watermark.hydrology.thermal_criteria import (
+    CRITERIA_TABLES,
     RisSpecies,
     TemperatureCriteriaTable,
     TemperatureZone,
     ThermalToleranceTable,
     load_temperature_criteria,
     load_thermal_tolerances,
+    resolve_zone_id,
 )
 from watermark.logging import get_logger
-from watermark.sites import CoolingModelType, SiteFacility, active_profile
+from watermark.sites import CoolingModelType, SiteFacility, active_profile, site_scoped_path
 from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
@@ -1090,6 +1095,14 @@ def _facility_detail(
         key=lambda fs: fs.exceedance_factor or 0.0,
         default=None,
     )
+    if not flow_screens:
+        # Nothing was screened — no cited design low flow for the reach, or no design ambient to
+        # measure headroom from. That is an absence of a screen, never a finding of zero capacity
+        # (#2376: this sentence used to read "no thermal assimilative capacity" for a 166 cfs river).
+        return (
+            f"{fac.name}: ~{reject.value:g} MW rejected toward {receiving} — not screened: no "
+            f"cited design low flow or no design ambient for the reach [{flag}]."
+        )
     if worst is not None and worst.exceedance_factor is not None:
         frac_pct = (worst.capacity_fraction or 0.0) * 100.0
         return (
@@ -1601,13 +1614,17 @@ def build_screen(
     """
     settings = settings or get_settings()
     prof = active_profile(settings)
-    table = load_temperature_criteria(settings=settings)
+    # The criteria follow the REACH's state and drainage (#2376): the profile names the table
+    # (Ohio unless set), and the zone is a profile pin, else the basin's general zone, else the
+    # table's hint. Lima's Ottawa River -> Ohio, lake_erie_basin_general.
+    jurisdiction = prof.temperature_criteria
+    table = load_temperature_criteria(settings=settings, jurisdiction=jurisdiction)
     tolerances = load_thermal_tolerances(settings=settings)
 
     receiving = prof.receiving_water_name or None
-    # Zone selection reads a profile pin when a site sets one, else the table's hint (Lima's
-    # Ottawa River -> lake_erie_basin_general).
-    zone_id = getattr(prof, "temperature_zone_id", None) or table.default_zone_hint
+    zone_id = resolve_zone_id(
+        table, jurisdiction=jurisdiction, basin=prof.basin, pin=prof.temperature_zone_id
+    )
     zone = table.zone(zone_id)
     period_index = _peak_summer_period(zone, table) if zone else None
     daily_max = zone.daily_max_c(period_index) if (zone and period_index is not None) else None
@@ -1648,8 +1665,12 @@ def build_screen(
         if ambient is not None:
             headroom = round(daily_max - ambient.value, 2)
 
-    q7 = low_flow_for(receiving, settings=settings) if receiving else None
-    flows = _design_flows(receiving, q7, settings=settings) if receiving else []
+    # The cited reach is looked up on `receiving_low_flow_key` where the profile sets one (#1995:
+    # Findlay's and Sidney's outfalls sit on reaches whose key is not the river's display name);
+    # reported under the display name, exactly as the scenario screen does (#2376).
+    low_flow_key = prof.receiving_low_flow_key or receiving
+    q7 = low_flow_for(low_flow_key, settings=settings) if low_flow_key else None
+    flows = _design_flows(low_flow_key, q7, settings=settings) if low_flow_key else []
 
     screens: list[ThermalDischargeScreen] = []
     for fac in prof.facilities:
@@ -1688,7 +1709,10 @@ def build_screen(
             binding = flow_screens[0] if flow_screens else None
             mixed = binding.mixed_c.value if (binding and binding.mixed_c) else None
             ris_checks = _ris_checks(tolerances, mixed)
-            blowdown_exempt, blowdown_note = _blowdown_exemption(fac, model, q7)
+            # OAC 3745-1-06 (O)(5) is an OHIO off-ramp; an Indiana reach has no analogue of it in
+            # 327 IAC 2-1.5-8(c), so it is never offered there (#2376).
+            if jurisdiction == "ohio":
+                blowdown_exempt, blowdown_note = _blowdown_exemption(fac, model, q7)
             # The heat-partition scenarios + the derived-vs-observed cross-check (#1718). A dry /
             # no-discharge archetype rejects its heat to the air, so there is no partition to
             # explore and no effluent temperature to calibrate — scenarios are omitted.
@@ -1811,12 +1835,14 @@ def build_screen(
         "source": (
             "watermark.hydrology.cooling_models (condenser heat rejection) x EPA ECHO DMR "
             "effluent temperature (parameters 00010/00011) + flow (50050) x Ohio EPA cited design "
-            "low flows (data/reference/hydrology/low-flow-7q10.yaml) x Ohio temperature criteria "
-            "(data/reference/wqs/ohio-temperature-criteria.yaml) x Great Lakes RIS tolerances "
+            "low flows (data/reference/hydrology/low-flow-7q10.yaml) x "
+            f"{jurisdiction.title()} temperature criteria "
+            f"(data/reference/{CRITERIA_TABLES[jurisdiction]}) x Great Lakes RIS tolerances "
             "(data/reference/thermal/great-lakes-ris-thermal-tolerances.yaml, EPA-833-F-23-007)"
         ),
         "site": settings.site,
         "receiving_water": receiving,
+        "temperature_criteria": jurisdiction,
         "zone_id": zone_id if zone else None,
         "zone_rule": zone.rule if zone else None,
         "design_period": design_period,
@@ -1878,10 +1904,22 @@ def build_screen(
 
 
 # --- Persistence -----------------------------------------------------------
-def write_screen(inv: ThermalDischargeInventory, out_dir: Path) -> Path:
-    """Write the screen to ``<out_dir>/thermal-discharge-screen.yaml``."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / "thermal-discharge-screen.yaml"
+def screen_path(reference_dir: Path, site: str) -> Path:
+    """Where ``site``'s committed screen lives (#2376).
+
+    Lima keeps the flat ``hydrology/thermal-discharge-screen.yaml`` it has always had; every other
+    site reads ``hydrology/<slug>/thermal-discharge-screen.yaml`` (:func:`site_scoped_path`), so a
+    second site's screen can never overwrite the first's in the basin-shared tree.
+    """
+    return site_scoped_path(
+        reference_dir / "hydrology" / "thermal-discharge-screen.yaml", site, is_dir=False
+    )
+
+
+def write_screen(inv: ThermalDischargeInventory, reference_dir: Path) -> Path:
+    """Write the screen to its site's path under ``reference_dir`` (:func:`screen_path`)."""
+    path = screen_path(reference_dir, str(inv.meta["site"]))
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         yaml.safe_dump(inv.model_dump(mode="json"), sort_keys=False, allow_unicode=True),
         encoding="utf-8",
@@ -1889,9 +1927,9 @@ def write_screen(inv: ThermalDischargeInventory, out_dir: Path) -> Path:
     return path
 
 
-def load_screen(reference_dir: Path) -> ThermalDischargeInventory | None:
-    """Load a committed thermal screen, or ``None`` if it hasn't been generated."""
-    path = reference_dir / "hydrology" / "thermal-discharge-screen.yaml"
+def load_screen(reference_dir: Path, site: str) -> ThermalDischargeInventory | None:
+    """Load ``site``'s committed thermal screen, or ``None`` if it hasn't been generated."""
+    path = screen_path(reference_dir, site)
     if not path.is_file():
         return None
     data = safe_load(path.read_text(encoding="utf-8"))

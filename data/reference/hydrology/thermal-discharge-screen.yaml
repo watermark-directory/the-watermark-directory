@@ -8,6 +8,7 @@ meta:
     tolerances (data/reference/thermal/great-lakes-ris-thermal-tolerances.yaml, EPA-833-F-23-007)
   site: lima
   receiving_water: Ottawa River
+  temperature_criteria: ohio
   zone_id: lake_erie_basin_general
   zone_rule: OAC 3745-1-35 Table 35-11 (G)
   design_period: Jun 16-30

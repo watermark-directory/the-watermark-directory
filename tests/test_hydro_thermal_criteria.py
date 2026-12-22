@@ -173,3 +173,55 @@ def test_committed_yaml_is_wellformed() -> None:
     ):
         data = yaml.safe_load((ref / rel).read_text(encoding="utf-8"))
         assert isinstance(data, dict) and data
+
+
+# --- #2376: per-site jurisdiction ---------------------------------------------------------------
+def test_indiana_table_is_table_8_5_other_great_lakes_streams() -> None:
+    table = tc.load_temperature_criteria(settings=Settings(), jurisdiction="indiana")
+    zone = table.zone(table.default_zone_hint)
+    assert zone is not None and "Table 8-5" in zone.rule
+    assert len(table.periods) == 12
+    by_month = {p.key: zone.daily_max_c(i) for i, p in enumerate(table.periods)}
+    assert by_month["jun"] == by_month["sep"] == 32.2  # 90 degF
+    assert by_month["jan"] == 10.0 and by_month["oct"] == 25.6
+    # Indiana prints a maximum only — no average is invented.
+    assert all(zone.average_c(i) is None for i in range(12))
+
+
+def test_an_unregistered_jurisdiction_raises_rather_than_screening_against_nothing() -> None:
+    with pytest.raises(ValueError, match="no temperature-criteria table"):
+        tc.load_temperature_criteria(settings=Settings(), jurisdiction="michigan")
+
+
+def test_zone_resolution_follows_pin_then_drainage_then_hint() -> None:
+    ohio = tc.load_temperature_criteria(settings=Settings())
+    resolve = tc.resolve_zone_id
+    assert resolve(ohio, jurisdiction="ohio", basin="great-miami") == "ohio_river_basin_general"
+    assert resolve(ohio, jurisdiction="ohio", basin="maumee") == "lake_erie_basin_general"
+    assert resolve(ohio, jurisdiction="ohio", basin=None) == ohio.default_zone_hint
+    assert (
+        resolve(ohio, jurisdiction="ohio", basin="great-miami", pin="lower_great_miami")
+        == "lower_great_miami"
+    )
+    with pytest.raises(ValueError, match="not a zone"):
+        resolve(ohio, jurisdiction="ohio", basin="maumee", pin="lower_great_mami")
+
+
+def test_every_registered_basin_has_an_ohio_zone_and_every_zone_exists() -> None:
+    """A new basin must declare which side of the Ohio River / Lake Erie divide it drains to."""
+    from watermark.sites import SITES
+
+    ohio = tc.load_temperature_criteria(settings=Settings())
+    ohio_basins = {p.basin for p in SITES.values() if p.temperature_criteria == "ohio"}
+    assert ohio_basins <= set(tc.OHIO_BASIN_ZONES), sorted(ohio_basins - set(tc.OHIO_BASIN_ZONES))
+    assert all(ohio.zone(z) is not None for z in tc.OHIO_BASIN_ZONES.values())
+
+
+def test_every_site_outside_ohio_names_its_own_states_criteria() -> None:
+    """A criterion is a state standard: a profile in another state must not default to Ohio's."""
+    from watermark.sites import SITES
+
+    for slug, prof in SITES.items():
+        if prof.eia_state != "OH":
+            assert prof.temperature_criteria != "ohio", slug
+        assert prof.temperature_criteria in tc.CRITERIA_TABLES, slug

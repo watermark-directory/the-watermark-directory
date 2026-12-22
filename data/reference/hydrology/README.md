@@ -92,7 +92,6 @@ Source: Mixed-provenance hydrology working set — USGS NWIS, Ohio EPA TMDL docu
 | `reference/hydrology/routed-hydrograph.yaml` | application/x-yaml | no |
 | `reference/hydrology/lima/sanitary-basis.yaml` | application/x-yaml | no |
 | `reference/hydrology/theories.yaml` | application/x-yaml | no |
-| `reference/hydrology/thermal-discharge-screen.yaml` | application/x-yaml | no |
 | `reference/hydrology/tier0-parameters.yaml` | application/x-yaml | no |
 | `reference/hydrology/tier1-swmm.yaml` | application/x-yaml | no |
 | `reference/hydrology/water-supply.yaml` | application/x-yaml | no |
@@ -185,6 +184,17 @@ Regenerate: `watermark tier1 --write`
 | `reference/hydrology/swmm/tier1-post.inp` | application/octet-stream | no |
 | `reference/hydrology/swmm/tier1-pre.inp` | application/octet-stream | no |
 | `reference/hydrology/swmm/tier1-sanitary.inp` | application/octet-stream | no |
+
+### `hydrology-thermal-discharge-screen` — Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))
+
+Source: watermark.hydrology.thermal — modelled condenser heat rejection (cooling_models) and, on a site with a corridor cohort, the permittees' own EPA ECHO DMR effluent temperatures, carried into the site's receiving reach at its cited design low flows and read against that reach's STATE temperature criteria (Ohio OAC 3745-1-35, or Indiana 327 IAC 2-1.5-8) plus the Great Lakes RIS tolerances · License: Derived screening output (BOSC); inputs carry their own provenance per quantity · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark thermal --offline --write`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/hydrology/thermal-discharge-screen.yaml` | application/x-yaml | no |
+| `reference/hydrology/{site}/thermal-discharge-screen.yaml` | application/x-yaml | no |
 
 ### `hydrology-toledo-waterville-spill-monitor-read` — Maumee-at-Waterville (04193500) Continuous-Monitor Read — Napoleon Spill
 
