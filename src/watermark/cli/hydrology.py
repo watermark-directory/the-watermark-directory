@@ -269,6 +269,10 @@ def thermal_cmd(
             f"criterion: {escape(', '.join(m['permits_over_daily_max_criterion']) or 'none')}.[/]"
         )
     if write:
+        reason = thermal.unpublishable_reason(inv)
+        if reason is not None:
+            console.print(f"[red]Not written:[/red] {reason}.")
+            raise typer.Exit(code=1)
         path = thermal.write_screen(inv, settings.reference_dir)
         wrote(path)
 

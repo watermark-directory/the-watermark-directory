@@ -75,7 +75,7 @@ from watermark.hydrology.dewatering import DATASET_ASOF, load_dewatering_impact
 from watermark.hydrology.drawdown import load_drawdown
 from watermark.hydrology.hydrograph_routing import build_routed_hydrograph
 from watermark.hydrology.model import ScenarioResult
-from watermark.hydrology.thermal import ThermalDischargeInventory
+from watermark.hydrology.thermal import ThermalDischargeInventory, unpublishable_reason
 from watermark.hydrology.thermal import load_screen as load_thermal_screen
 from watermark.hypotheses import HYPOTHESES, Hypothesis, HypothesisAssessment, load_assessments
 from watermark.logging import get_logger
@@ -680,6 +680,10 @@ def _thermal_screen(settings: Settings) -> ThermalDischargeInventory | None:
     """
     inv = load_thermal_screen(settings.reference_dir, settings.site)
     if inv is None or inv.meta.get("site") != settings.site or not inv.screens:
+        return None
+    # The same rule `watermark thermal --write` refuses on (#2376), held at export too, so a file
+    # committed before the rule cannot ship a §316(a) headline off a derived low flow.
+    if unpublishable_reason(inv) is not None:
         return None
     return inv
 

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-22T14:36:23.815723+00:00'
+reconciled_at: '2026-12-22T15:10:03.163345+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -3093,10 +3093,10 @@ entries:
     site_scope: lima-legacy
   hydrology-thermal-discharge-screen:
     exists: true
-    sha256: f3660c7a9ceb86ea4184e51794c2ae40518c507b44d8343ddd91327633b6a7bd
-    size_bytes: 123449
+    sha256: 2f94619edc3c6599363749c6dcf2f5c4a6816bd18dbfb0cdcf059c27bad7bc89
+    size_bytes: 74694
     lfs_materialized: true
-    file_count: 3
+    file_count: 2
     missing: []
     asof: null
     stale: false
@@ -3114,14 +3114,6 @@ entries:
         exists: true
         sha256: 314c7e74531329944f77a0b7345562ff9df71a431f882a4c750ef865d437f83f
         size_bytes: 14703
-        lfs_materialized: true
-        file_count: 1
-        asof: null
-        stale: false
-      wilmington:
-        exists: true
-        sha256: 2d1d59a6b61eb4eea24c2ad55fe7b89b401bca42b507cca21c197a1afa2b7820
-        size_bytes: 48755
         lfs_materialized: true
         file_count: 1
         asof: null

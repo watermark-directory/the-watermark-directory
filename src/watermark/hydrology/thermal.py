@@ -489,8 +489,21 @@ def _resolve_ambient(
 
 
 def _design_flow_pv(raw: float, label: str, base: ProvenancedValue | None) -> ProvenancedValue:
-    """One design low flow (cfs) as a document value carrying the 7Q10 table's citation."""
+    """One design low flow (cfs), carrying the reach's 7Q10 citation **and its provenance**.
+
+    A reach's 1Q10 / summer 30Q10 come from the same table entry as its 7Q10, so they inherit that
+    entry's source: a `document`-cited reach stays `document`, a `derived` one stays `derived`
+    (#2376 — Wilmington's derived Lytle Creek flows were being promoted to `document`).
+    """
     cite = f"{label} — {base.citation}" if base and base.citation else f"{label} design flow"
+    if base is not None and base.source != "document":
+        return ProvenancedValue(
+            value=float(raw),
+            unit="cfs",
+            source=base.source,
+            citation=cite,
+            confidence=base.confidence,
+        )
     return ProvenancedValue.from_document(
         float(raw), "cfs", cite, confidence=(base.confidence if base else "high")
     )
@@ -1042,6 +1055,8 @@ def _facility_flag(
     discharge_cfs: float,
     flow_screens: list[ThermalFlowScreen],
     blowdown_exempt: bool | None,
+    *,
+    blowdown_disclosed: bool = False,
 ) -> str:
     """Roll the per-flow screens up to a facility flag (preserving the toxics screen vocabulary).
 
@@ -1054,17 +1069,25 @@ def _facility_flag(
     exceedance is not asserted as a §316(a) trigger (never fake certainty a partial site lacks). A
     closed-cycle blowdown under the 5%-of-7Q10 exemption is ``exempt``; a dry/no-discharge
     archetype is ``dry`` (~no in-stream heat).
+
+    A tower or hybrid is ``dry`` only on a **disclosed** zero blowdown (``blowdown_disclosed``). An
+    undisclosed blowdown is not a zero: how much heat reaches the water is then unknown, exactly as
+    for an ``unknown`` method, so it takes the same ``elevated`` cap (#2376 — Wilmington's hybrid
+    campus, with no blowdown on record, was published as ``dry``).
     """
     if reject is None or receiving is None:
         return "uncharacterized"
-    if model in _DRY or (model in _CLOSED_CYCLE and discharge_cfs <= 0.0):
+    if model in _DRY or (model in _CLOSED_CYCLE and discharge_cfs <= 0.0 and blowdown_disclosed):
         return "dry"
     if blowdown_exempt:
         return "exempt"
     computed_exceedance = any(
         fs.flag == "exceedance" and fs.exceedance_factor is not None for fs in flow_screens
     )
-    if computed_exceedance and model != CoolingModelType.UNKNOWN:
+    heat_path_disclosed = model != CoolingModelType.UNKNOWN and (
+        model not in _CLOSED_CYCLE or blowdown_disclosed
+    )
+    if computed_exceedance and heat_path_disclosed:
         return "critical"
     if computed_exceedance or any(fs.flag in ("approach", "no_capacity") for fs in flow_screens):
         return "elevated"
@@ -1731,7 +1754,13 @@ def build_screen(
                 calibration = _calibration(scenarios, ambient, analog, instream, reference_ambient)
 
         flag = _facility_flag(
-            reject, receiving, model, discharge_cfs, flow_screens, blowdown_exempt
+            reject,
+            receiving,
+            model,
+            discharge_cfs,
+            flow_screens,
+            blowdown_exempt,
+            blowdown_disclosed=fac.blowdown_mgd is not None,
         )
         detail = _facility_detail(fac, reject, receiving, flow_screens, flag)
 
@@ -1904,6 +1933,24 @@ def build_screen(
 
 
 # --- Persistence -----------------------------------------------------------
+def unpublishable_reason(inv: ThermalDischargeInventory) -> str | None:
+    """Why ``inv`` must not be committed or shipped, or ``None`` when it may be (#2376).
+
+    A screen is published only where a modelled facility was screened against its reach's
+    **document-cited** 7Q10. A derived reach value is a defensible screening proxy for the basin
+    screen, but this screen's headline is a §316(a) trigger, and that rests on the regulatory low
+    flow. Lima and Van Wert pass; Wilmington's Lytle Creek 7Q10 is derived and does not.
+    """
+    for s in inv.modelled:
+        chronic = next((fs for fs in s.flow_screens if fs.flow_label == "7Q10"), None)
+        if chronic is not None and chronic.design_flow.source == "document":
+            return None
+    return (
+        f"no modelled facility at {inv.meta.get('site')} was screened against a document-cited "
+        "7Q10 for its reach; a derived or absent design low flow does not publish"
+    )
+
+
 def screen_path(reference_dir: Path, site: str) -> Path:
     """Where ``site``'s committed screen lives (#2376).
 

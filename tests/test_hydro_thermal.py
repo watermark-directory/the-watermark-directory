@@ -201,6 +201,7 @@ def test_disclosed_method_exceedance_is_critical_but_unknown_method_caps_at_elev
         3.9,
         flows,
         blowdown_exempt=False,
+        blowdown_disclosed=True,
     )
     undisclosed = thermal._facility_flag(
         reject, "Ottawa River", CoolingModelType.UNKNOWN, 0.0, flows, blowdown_exempt=None
@@ -541,3 +542,38 @@ def test_a_peer_screen_is_written_and_read_under_its_own_slug(tmp_path: Path) ->
     assert thermal.load_screen(tmp_path, "lima") is None
     reloaded = thermal.load_screen(tmp_path, "van-wert")
     assert reloaded is not None and reloaded.meta["site"] == "van-wert"
+
+
+def test_a_derived_reach_keeps_derived_provenance_on_every_design_flow() -> None:
+    """Wilmington's Lytle Creek flows are derived: the 1Q10 must not be promoted to `document`."""
+    inv = thermal.build_screen(_offline("wilmington"), dmr=False)
+    row = next(s for s in inv.modelled if s.flow_screens)
+    assert {fs.design_flow.source for fs in row.flow_screens} == {"derived"}
+    lima = thermal.build_screen(_offline("lima"), dmr=False)
+    assert {fs.design_flow.source for fs in lima.modelled[0].flow_screens} == {"document"}
+
+
+def test_an_undisclosed_blowdown_is_never_dry() -> None:
+    """A hybrid/tower with no blowdown on record has an undisclosed heat path: not `dry`, and capped
+    at `elevated` like an `unknown` method; a DISCLOSED zero blowdown is still `dry`."""
+    reject = ProvenancedValue.derived(300.0, "MW", "test")
+    flows = [_exceeding_flow()]
+    hybrid = CoolingModelType.HYBRID_ADIABATIC
+    assert thermal._facility_flag(reject, "R", hybrid, 0.0, flows, None) == "elevated"
+    assert (
+        thermal._facility_flag(reject, "R", hybrid, 0.0, flows, None, blowdown_disclosed=True)
+        == "dry"
+    )
+    tower = CoolingModelType.EVAPORATIVE_TOWER
+    assert (
+        thermal._facility_flag(reject, "R", tower, 3.9, flows, False, blowdown_disclosed=True)
+        == "critical"
+    )
+
+
+def test_only_a_document_cited_7q10_publishes() -> None:
+    """The write/export gate: Lima and Van Wert publish; Wilmington (derived) does not."""
+    for site in ("lima", "van-wert"):
+        assert thermal.unpublishable_reason(thermal.build_screen(_offline(site), dmr=False)) is None
+    reason = thermal.unpublishable_reason(thermal.build_screen(_offline("wilmington"), dmr=False))
+    assert reason is not None and "document-cited" in reason

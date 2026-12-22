@@ -37,7 +37,10 @@ tags:
 notes: >-
   One screen per site: Lima's at the flat path (epic 1715), a peer's under its own slug (issue
   2376). Committed for the sites whose cooling METHOD is disclosed and whose receiving reach has a
-  cited design low flow — Lima, Van Wert and Wilmington. Springfield and Bowling Green disclose a
+  DOCUMENT-cited 7Q10 — Lima and Van Wert. `watermark thermal --write` refuses otherwise and the
+  export withholds such a file (`thermal.unpublishable_reason`). Wilmington is refused: its Lytle
+  Creek 7Q10 is derived, not cited (and its hybrid campus discloses no blowdown, so it reads
+  `elevated`, never `dry`). Springfield and Bowling Green disclose a
   method but their reaches (Mad River, North Branch Portage River) have no cited low flow, so
   nothing is screened and no file is committed; Fort Wayne reads Indiana's criteria but its Maumee
   reach has no cited low flow and Indiana prints no seasonal average to stand in as a design

@@ -255,8 +255,12 @@ Water-balance / stormwater modeling of the Lima municipal loop. Defers to the ro
   (G)) unless `temperature_zone_id` pins a tabulated mainstem. Before #2376 every site read Lima's
   (G). The reach is looked up on `receiving_low_flow_key` where set, and a facility with **no flow
   screened** says "not screened" — never "no thermal assimilative capacity", which is a finding.
-  Commit a site's screen only where its cooling method is disclosed **and** its reach has a cited
-  design low flow; the derived basin-screen proxies are not read here.
+  Commit a site's screen only where its cooling method is disclosed **and** its reach has a
+  **document-cited** 7Q10: `--write` refuses otherwise, and the export withholds such a file
+  (`unpublishable_reason`). A derived table value (Wilmington's Lytle Creek) keeps `derived`
+  provenance on all three design flows and does not publish. A tower or hybrid with **no disclosed
+  blowdown** is never `dry` — the heat path is undisclosed, so it caps at `elevated` like an
+  `unknown` method.
 - **A campus route feeds the balance only when it is `confirmed`** (`routing.py`, #2090
   follow-up). `bosc_routing` statuses are `confirmed` (drawn or authorized on a primary record),
   `planned` (a primary record procures or designs the pipe, but no approved plan draws it, nothing
