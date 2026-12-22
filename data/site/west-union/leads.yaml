@@ -342,3 +342,74 @@ leads:
     "FOIA-released" until the request record is in hand.
   source: data/documents/usace/west-union/filename-map.yaml (meta.gap, meta.route)
   note: OWED RECORD — FOIA to USACE Huntington District, Regulatory Division.
+
+# The Village WWTP under the 1993 injunction (#1984; seeded from the consent order's open_targets) ----
+- id: WWTP-89-CIV-228-DOCKET
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'Was the 1993 injunction on the Village''s sewage plant ever lifted? Only the Adams County court docket can say'
+  detail: >-
+    State ex rel. Fisher v. Village of West Union, Adams County C.P. 89-CIV-228, entered
+    1993-06-29, put the Village WWTP and sewer system under a state water-pollution injunction:
+    interim effluent limits, a court-ordered duty to eliminate every sanitary-sewer overflow and
+    bypass, and a construction schedule ending 1995-05-01, with stipulated penalties on each
+    milestone. The court retained jurisdiction, and unlike the Allen County peer decree the order
+    has no termination test, so it does not end by its own terms. The Ohio AG publishes only the
+    entered order. OPEN — request from the Adams County Clerk of Courts the full docket of
+    89-CIV-228: the 1989 Complaint (the only place the alleged violations are itemized), the
+    Art. VII milestone reports, any stipulated-penalty demand, and any motion or entry to
+    terminate or modify the order.
+  source: 'data/extracted/regulatory/west-union/west-union-consent-order-1993.order.yaml (open_targets 1 and 4)'
+  issue: 1984
+  note: The order never names a receiving water; Beasley Fork comes from the Ohio EPA NPDES service.
+- id: WWTP-1992-FACILITIES-PLAN
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'What did the court order built? The 1992 Facilities Plan and the 1993 permit''s final limits sit with Ohio EPA'
+  detail: >-
+    Art. V of the 1993 order requires the Village to build what its Facilities Plan, submitted to
+    Ohio EPA on 1992-05-26, describes, and binds the plant to permit 0PC00019*CD's final effluent
+    limits after 1994-10-03 without reproducing them. Neither is in the corpus, so the interim
+    Appendix "A" table cannot be compared to the final standard, and nothing states the plant's
+    capacity before or after the work. (The 0.6 MGD interim loading basis and today's 0.7 MGD
+    design flow are different quantities 30 years apart, not evidence of an expansion.) OPEN —
+    request from the Ohio EPA Southeast District the 1992 Facilities Plan, its approval, and
+    permit 0PC00019*CD as issued in force in 1993.
+  source: 'data/extracted/regulatory/west-union/west-union-consent-order-1993.order.yaml (open_targets 2 and 3) · data/extracted/oepa/west-union/0PC00019.npdes.yaml'
+  issue: 1984
+- id: OHIO-AG-CONSENT-ORDER-LIBRARY
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'The Ohio AG''s published consent orders have no index, so nobody knows which other sites have one'
+  detail: >-
+    The 1993 West Union order came from the Ohio Attorney General's Environmental Enforcement
+    Section, which serves its consent orders as flat files with no index or listing endpoint.
+    Enumerating them needs a discovery step, and several registered sites likely have
+    instruments there. OPEN — ask the AG's Environmental Enforcement Section for an index of its
+    published consent orders, or build the discovery step.
+  source: 'data/extracted/regulatory/west-union/west-union-consent-order-1993.order.yaml (open_targets 6)'
+  issue: 1984
+- id: WWTP-2024-EXCEEDANCES
+  kind: signal
+  status: unanswered
+  tag: open
+  title: 'The Village plant reported 21 permit-limit exceedances in 2024 and reads as in significant noncompliance'
+  detail: >-
+    The first ECHO pull for the West Union WWTP (OH0028088) shows, for 2024, 21 ECHO-flagged
+    effluent exceedances across carbonaceous BOD, total suspended solids, ammonia, E. coli and
+    peracetic acid, and an
+    ECHO significant-noncompliance status ("Effluent - Non-monthly Average Limit"). Flow averaged
+    0.483 MGD, 69% of the 0.7 MGD design; the monthly-average flow reached 0.724 MGD in
+    January, and the highest reported daily maximum was 1.57 MGD in September. These are the
+    permittee's own reported values. They do not show whether the 1993 injunction was satisfied
+    or is still in force, and they are not evidence about the Buck Canyon campus, whose discharge
+    the County draft agreement routes to a County-owned plant (COUNTY-AS-NPDES-APPLICANT). OPEN —
+    request from the Ohio EPA Southeast District the plant's notices of violation, any compliance
+    schedule or Director's Final Findings and Orders since 2020, and its sanitary-sewer-overflow
+    reports; pull ECHO's formal enforcement history for OH0028088.
+  source: 'data/extracted/west-union/wwtp-oh0028088.dmr.yaml · data/extracted/regulatory/west-union/west-union-consent-order-1993.order.yaml (open_targets 5)'
+  issue: 1984
+  note: 'The 2024 window only; earlier years are not pulled.'

@@ -8,12 +8,14 @@ prices:
   period: '2025'
   area: OH
   value:
-    value: 16.96
+    value: 16.9
     unit: cents/kWh
     source: connector
     citation: EIA API v2 seriesid ELEC.PRICE.OH-RES.A (2025)
     confidence: high
-    asof: null
+    asof: '2025'
+    low: null
+    high: null
   points:
   - period: '2001'
     value: 8.37
@@ -64,7 +66,7 @@ prices:
   - period: '2024'
     value: 15.99
   - period: '2025'
-    value: 16.96
+    value: 16.9
 - series_id: ELEC.SALES.OH-ALL.A
   label: Ohio electricity retail sales (all sectors)
   fuel: electricity
@@ -72,12 +74,14 @@ prices:
   period: '2025'
   area: OH
   value:
-    value: 161933.97969
+    value: 161909.38403
     unit: million kWh
     source: connector
     citation: EIA API v2 seriesid ELEC.SALES.OH-ALL.A (2025)
     confidence: high
-    asof: null
+    asof: '2025'
+    low: null
+    high: null
   points:
   - period: '2001'
     value: 155797.714
@@ -128,7 +132,7 @@ prices:
   - period: '2024'
     value: 153707.37597
   - period: '2025'
-    value: 161933.97969
+    value: 161909.38403
 - series_id: NG.N3010OH3.A
   label: Ohio residential natural-gas price
   fuel: natural_gas
@@ -136,12 +140,14 @@ prices:
   period: '2025'
   area: OH
   value:
-    value: 13.85
+    value: 13.93
     unit: $/Mcf
     source: connector
     citation: EIA API v2 seriesid NG.N3010OH3.A (2025)
     confidence: high
-    asof: null
+    asof: '2025'
+    low: null
+    high: null
   points:
   - period: '1967'
     value: 0.86
@@ -260,7 +266,7 @@ prices:
   - period: '2024'
     value: 13.77
   - period: '2025'
-    value: 13.85
+    value: 13.93
 source: 'US EIA API v2 (seriesid route): residential prices + retail sales'
 note: 'EIA API v2 (seriesid route): residential electricity + natural-gas prices and
   total electricity retail sales for Ohio. Annual averages; regenerable via `watermark

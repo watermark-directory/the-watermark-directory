@@ -886,6 +886,9 @@ def test_west_union_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> 
         # Canyon wetland permit above and unrelated to the data-center project, which its text
         # never mentions. It reaches the site by the same `oepa/west-union` agency-nesting prefix.
         "oepa/west-union/0PC00019.npdes.yaml",
+        # #1984: the same plant's 2024 ECHO DMR record (OH0028088), a connector pull that joins
+        # to no single source document.
+        "west-union/wwtp-oh0028088.dmr.yaml",
     }, f"committed west-union records feed drifted, got {sorted(rels)}"
 
 
