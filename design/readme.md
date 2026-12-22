@@ -67,6 +67,10 @@ spins, never gets cute. It earns trust by showing its work.
 - **Tone words it owns:** record, source, lead, corroborate, provenance, the walk, the file,
   open case, draft, gap, the build-out. Words it avoids: dashboard, insights, AI-powered, users,
   seamless, leverage.
+  The owned words belong **one click in**. The front door (the homepage, a site home's
+  Start-here path, the Ask / Submit leads, every meta description) speaks to someone who has
+  not learned them yet: it says "the records" for *corpus* and "where every fact comes from"
+  for *provenance*. See `docs/investigative-method/STYLE-FRONT-DOOR.md`.
 - **Emoji:** essentially none. The one exception in the product is a 🔒 on locked sections and a
   ⚠ before a "Gaps in the record" warning — functional glyphs, not decoration. Arrows (→, ›, ↗, ↩)
   and the green period are the punctuation that carries personality.
