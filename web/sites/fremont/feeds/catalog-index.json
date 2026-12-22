@@ -1,7 +1,7 @@
 {
   "site": "fremont",
   "catalog_version": "9e868dff4e48d63acf5d9130c8f172fb48569e9e62350bc6267338aae38b878b",
-  "contract_version": "2.14.0",
+  "contract_version": "2.15.0",
   "atoms": [
     {
       "handle": "concept:fremont:7q10",

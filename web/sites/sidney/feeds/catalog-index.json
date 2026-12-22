@@ -1,7 +1,7 @@
 {
   "site": "sidney",
   "catalog_version": "89c911633f11a265b5a09feb3f5ddbdd9b85728f30308ac4b3862ed115783b72",
-  "contract_version": "2.14.0",
+  "contract_version": "2.15.0",
   "atoms": [
     {
       "handle": "concept:sidney:7q10",

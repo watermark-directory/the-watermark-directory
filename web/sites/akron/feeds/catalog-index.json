@@ -1,7 +1,7 @@
 {
   "site": "akron",
   "catalog_version": "3222f11d089d00c3ac51bc18b1241dcef2f6aa4737cad7c25b536a9d46f5a9b7",
-  "contract_version": "2.14.0",
+  "contract_version": "2.15.0",
   "atoms": [
     {
       "handle": "concept:akron:7q10",

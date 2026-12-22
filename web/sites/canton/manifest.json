@@ -1,8 +1,8 @@
 {
   "site": "canton",
   "bundle_version": "1.0.0",
-  "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T19:44:14+00:00",
+  "contract_version": "2.15.0",
+  "generated_at": "2026-12-22T20:16:14+00:00",
   "feed_count": 29,
   "row_total": 465,
   "readiness": {

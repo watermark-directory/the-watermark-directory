@@ -1,7 +1,7 @@
 {
   "site": "wapakoneta",
   "catalog_version": "6497d1be51ff9388d17d4de406e52eec209904e3cb1c6fb5b7fdf091e54148cd",
-  "contract_version": "2.14.0",
+  "contract_version": "2.15.0",
   "atoms": [
     {
       "handle": "concept:wapakoneta:7q10",

@@ -1,7 +1,7 @@
 {
   "site": "wilmington",
   "catalog_version": "f5424a1651f9496447a99d6b82d25b9556e73b19aa84298e36c144b2262e2721",
-  "contract_version": "2.14.0",
+  "contract_version": "2.15.0",
   "atoms": [
     {
       "handle": "concept:wilmington:7q10",

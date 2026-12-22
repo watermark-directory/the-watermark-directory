@@ -1,7 +1,7 @@
 {
   "site": "canton",
   "catalog_version": "0979a46de73447983fc793c384a073bad2dac4706b6f23f55591d04512321dba",
-  "contract_version": "2.14.0",
+  "contract_version": "2.15.0",
   "atoms": [
     {
       "handle": "concept:canton:7q10",

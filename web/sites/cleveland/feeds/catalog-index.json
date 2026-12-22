@@ -1,7 +1,7 @@
 {
   "site": "cleveland",
   "catalog_version": "6a3cd0675bfc583d0982aeebc550cfd0ca420cb882356ac6066ab8896d9311cd",
-  "contract_version": "2.14.0",
+  "contract_version": "2.15.0",
   "atoms": [
     {
       "handle": "concept:cleveland:7q10",

@@ -1,7 +1,7 @@
 {
   "site": "youngstown",
   "catalog_version": "e3dea2a319830876f7eba3f5d8758d52e1d6947098413e54bee6979da8ee3e31",
-  "contract_version": "2.14.0",
+  "contract_version": "2.15.0",
   "atoms": [
     {
       "handle": "concept:youngstown:7q10",

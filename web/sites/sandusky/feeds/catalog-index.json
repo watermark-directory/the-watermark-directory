@@ -1,7 +1,7 @@
 {
   "site": "sandusky",
   "catalog_version": "c229c3992acd716c7fbd5007e2d93c4469d8236a2d66b1e9a424b6f3599dbcf0",
-  "contract_version": "2.14.0",
+  "contract_version": "2.15.0",
   "atoms": [
     {
       "handle": "concept:sandusky:7q10",
