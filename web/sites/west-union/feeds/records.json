@@ -1260,5 +1260,34 @@
     "source_doc_rel": "oepa/west-union/0PC00019.pdf",
     "source_doc_render_class": "pdf",
     "source_doc_published": true
+  },
+  {
+    "rel": "west-union/wwtp-oh0028088.dmr.yaml",
+    "group": "permits-npdes",
+    "title": "WEST UNION WWTP",
+    "confidence": null,
+    "warnings": [],
+    "fields": {
+      "npdes_id": "OH0028088",
+      "name": "WEST UNION WWTP",
+      "permit_type": "NPDES Individual Permit",
+      "permit_status": "Effective",
+      "major_minor": "N",
+      "snc_status": "Effluent - Non-monthly Average Limit",
+      "window": "2024-01-01..2024-12-31"
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "west-union/wwtp-oh0028088.dmr.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": null,
+    "source_doc_render_class": null,
+    "source_doc_published": false
   }
 ]

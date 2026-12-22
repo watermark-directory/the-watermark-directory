@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-22T17:35:11.041892+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-22T19:23:15.468790+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **289** catalogued datasets — **244** reviewed.
-- **281** present and fresh · **1** stale · **7** LFS pointer (not materialized in this checkout).
+- **290** catalogued datasets — **245** reviewed.
+- **282** present and fresh · **1** stale · **7** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -71,7 +71,7 @@ Snapshot reconciled: **2026-12-22T17:35:11.041892+00:00**. Regenerate with `wate
 | extracted | van-wert | 4 | 4 | 0 | 0 |
 | extracted | wapakoneta | 6 | 6 | 0 | 0 |
 | extracted | watershed | 1 | 1 | 0 | 0 |
-| extracted | west-union | 3 | 3 | 0 | 0 |
+| extracted | west-union | 4 | 4 | 0 | 0 |
 | extracted | wilmington | 2 | 2 | 0 | 0 |
 | extracted | wpafb | 2 | 2 | 0 | 0 |
 | extracted | xenia | 1 | 1 | 0 | 0 |
@@ -155,7 +155,7 @@ Snapshot reconciled: **2026-12-22T17:35:11.041892+00:00**. Regenerate with `wate
 | urbana | 67 | 56 | 11 |
 | van-wert | 72 | 63 | 9 |
 | wapakoneta | 72 | 58 | 14 |
-| west-union | 68 | 55 | 13 |
+| west-union | 69 | 56 | 13 |
 | wilmington | 70 | 60 | 10 |
 | wpafb | 68 | 57 | 11 |
 | xenia | 64 | 51 | 13 |

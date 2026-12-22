@@ -11077,6 +11077,58 @@
     }
   },
   {
+    "id": "wwtp-oh0028088-west-union",
+    "title": "West Union WWTP (NPDES OH0028088) Effluent Record — DMR",
+    "scope": "extracted",
+    "collection": "west-union",
+    "status": "reviewed",
+    "producer_kind": "connector",
+    "command": "dmr OH0028088 --start 2024-01-01 --end 2024-12-31 --design-flow 0.7",
+    "connector_ref": "watermark.hydrology.connectors.echo_dmr",
+    "source": "EPA ECHO eff_rest_services DMR for NPDES OH0028088 (Village of West Union WWTP), Adams County OH",
+    "external_url": "https://echo.epa.gov/tools/web-services",
+    "license": "U.S. Government work (public domain)",
+    "access_tier": "public",
+    "site_scope": "site:west-union",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "wwtp",
+      "npdes",
+      "dmr",
+      "echo",
+      "receiving-water",
+      "west-union"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/west-union/wwtp-oh0028088.dmr.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "5b7f09f5c951688c35095cf326d49f2f74f1f325bf41732d4ce00a2bc1ec189f",
+      "size_bytes": 11390,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "EPA ECHO eff_rest_services DMR for NPDES OH0028088 (Village of West Union WWTP), Adams County OH",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark dmr OH0028088 --start 2024-01-01 --end 2024-12-31 --design-flow 0.7",
+      "verified": true
+    }
+  },
+  {
     "id": "youngstown-recorder-deeds",
     "title": "Youngstown — Mahoning County Recorder deeds, leases, easements and mortgages for the 1775 Logan Ave parcels",
     "scope": "extracted",
