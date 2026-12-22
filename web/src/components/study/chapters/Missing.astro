@@ -18,6 +18,7 @@ import {
   STUDY_STATUS_META,
   studyChapterModel,
   studyGapLeads,
+  studyModules,
   studyToc,
 } from "@watermark/core/study";
 import EvidenceTag from "~/components/EvidenceTag.astro";
@@ -54,7 +55,8 @@ const rows: InventoryRow[] = studyToc(slug)
       href: ch.href,
       status: ch.status,
       reasons: ch.reasons,
-      gaps: m.gaps,
+      // A local assessment's asks are inventoried under the chapter that hosts it.
+      gaps: [...m.gaps, ...studyModules(slug, ch.def.id).flatMap((mod) => mod.gaps)],
       leadIds: studyGapLeads(slug, ch.def.id),
     };
   })

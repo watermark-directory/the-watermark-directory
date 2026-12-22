@@ -6,7 +6,9 @@ import {
   resolveStudyFacility,
   STUDY_CHAPTERS,
   studyChapterModel,
+  studyModules,
   studyStatusSummary,
+  studyToc,
 } from "./study";
 
 /**
@@ -62,6 +64,52 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
       // sneaks a function or undefined-holed object in breaks the seam.
       expect(JSON.parse(JSON.stringify(m))).toEqual(m);
     }
+  });
+
+  // Local assessments (`watermark.site.study_modules`) — the same grammar as a chapter, plus
+  // the one thing a chapter does not have: the cited record that puts the question HERE.
+  it.each(bundled)("%s — every local assessment is triggered, coherent, and serializable", (slug) => {
+    for (const def of STUDY_CHAPTERS) {
+      const host = studyChapterModel(def.id, slug);
+      const modules = studyModules(slug, def.id);
+      // A watch-state host screens nothing, so it hosts nothing.
+      if (host.status === "na") expect(modules).toEqual([]);
+      for (const m of modules) {
+        const where = `${slug}/${def.id}/${m.id}`;
+        // No `na`: a module that does not apply is absent, never a placeholder.
+        expect(["data", "partial", "gap"], where).toContain(m.status);
+        expect(m.title.length, where).toBeGreaterThan(0);
+        expect(m.trigger.basis.length, where).toBeGreaterThan(0);
+        expect(m.trigger.sources.length, `${where}: an uncited trigger`).toBeGreaterThan(0);
+        if (m.status === "gap") {
+          expect(m.gaps.length, where).toBeGreaterThan(0);
+          expect(m.stats, where).toEqual([]);
+        }
+        if (m.status === "partial") expect(m.statusReasons.length, where).toBeGreaterThan(0);
+        for (const g of m.gaps) {
+          expect(g.wouldScreen.length).toBeGreaterThan(0);
+          expect(g.missingRecord, `${where}: gap copy must be a noun phrase`).not.toMatch(/^no /i);
+        }
+        for (const s of m.stats) {
+          expect(["verified", "inference", "open"]).toContain(s.evidence);
+          expect(s.value.length).toBeGreaterThan(0);
+        }
+        expect(JSON.parse(JSON.stringify(m))).toEqual(m);
+      }
+    }
+  });
+
+  it("local assessments appear only where their record does — Lima's reservoirs, nowhere else", () => {
+    const hosting = bundled.flatMap((slug) =>
+      studyToc(slug)
+        .flatMap((p) => p.chapters)
+        .flatMap((ch) => ch.modules.map((m) => `${slug}/${ch.def.id}/${m.id}`)),
+    );
+    expect(hosting).toEqual(["lima/water-supply/reservoir-drawdown"]);
+    const [row] = studyToc("lima")
+      .flatMap((p) => p.chapters)
+      .filter((ch) => ch.def.id === "water-supply");
+    expect(row?.modules[0]?.href).toMatch(/\/study\/water-supply#local-reservoir-drawdown$/);
   });
 
   it.each(bundled)("%s — the verdict rollup accounts for every chapter", (slug) => {

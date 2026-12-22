@@ -16,6 +16,7 @@ import Base from "~/layouts/Base.astro";
 import ChapterRecord from "~/components/study/ChapterRecord.astro";
 import ReferenceAnnex from "~/components/study/ReferenceAnnex.astro";
 import StudyGap from "~/components/study/StudyGap.astro";
+import StudyModuleSection from "~/components/study/StudyModuleSection.astro";
 import StudyNoteFrame from "~/components/study/StudyNoteFrame.astro";
 import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
 import StudyWayfinding from "~/components/study/StudyWayfinding.astro";
@@ -30,6 +31,7 @@ import {
   studyChapterEvidence,
   readerChapterModel,
   studyChapterModel,
+  studyModules,
 } from "@watermark/core/study";
 import { withSite } from "@watermark/core/site";
 import { activeWalk, chapterHref } from "@watermark/core/walk";
@@ -43,6 +45,8 @@ export function getStaticPaths() {
 const { slug, chapterId } = Astro.props as { slug: string; chapterId: string };
 const def = studyChapter(chapterId);
 const model = readerChapterModel(studyChapterModel(chapterId, slug));
+// The local assessments this chapter hosts HERE — usually none, and then nothing renders.
+const modules = studyModules(slug, chapterId);
 const part = STUDY_PARTS.find((p) => p.id === def.part)!;
 const num = chapterNumber(chapterId);
 const total = STUDY_CHAPTERS.length;
@@ -112,6 +116,8 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
     </header>
 
     <Section def={def} model={model} slug={slug} />
+
+    {modules.map((m) => <StudyModuleSection module={m} />)}
 
     {
       NoteContent && (

@@ -19,7 +19,7 @@ a TypeScript constant no export could validate.
 
 A **post-pass projection** — like `open-questions` (#1568) and `facts` (#1587), it re-loads no
 corpus and mints no claims. After `export_bundle` assembles the base feeds, the projector
-re-derives each of the 13 study chapters from those same payloads and emits one row per
+re-derives each of the 15 study chapters from those same payloads and emits one row per
 chapter, keyed `(chapter, facility_key)`:
 
 ```text
@@ -68,7 +68,37 @@ drift-test discipline, moved to the producer), and the frontend's `studyGapLeads
 thin reader of the shipped row's `lead_ids`. A bundle predating the feed simply has no joins;
 its gap panels degrade to the submit CTA alone.
 
-## 5. What deliberately did not change
+## 5. Local assessments (contract 2.15.0)
+
+The fifteen chapters are the questions every site can be asked. Some questions only arise in
+some places: Lima's water is stored in off-stream reservoirs, so the governing frame for its
+draw is the storage, not the river's flow on the day. A chapter for that would print a gap at
+every site with no reservoir.
+
+A **local assessment** is a module (`watermark.site.study_modules`) that attaches to a host
+chapter and exists at a site only when a committed, cited record puts its subject there. It
+rides the host's row as `modules`, which is omitted when empty.
+
+| state | when | what ships |
+|---|---|---|
+| absent | no record places the subject at the site | nothing — the study is silent |
+| `gap` | the subject is on the record, the screen is not | the three-line ask |
+| `data` / `partial` | screened | stats and caveats; `partial` names what was withheld |
+
+There is no `na`. Rules the build enforces:
+
+- **The trigger is an artifact, never a profile flag.** `reservoir-drawdown` triggers on the
+  supply file's own `meta.site`. A trigger with no source refuses the write.
+- **A screen never ships without its trigger**, and a host chapter in the `na` watch state
+  carries no module.
+- **A module never moves its host's verdict**, the balance chapter, or readiness.
+- **One composer, in Python.** The frontend keeps no module registry and no fallback
+  derivation, because no bundle that predates the feed can carry a module. The parity suite
+  does not apply; the guardrail sweep does.
+
+Add a class by appending a `ModuleDef` to `MODULES`. Never special-case a site.
+
+## 6. What deliberately did not change
 
 - **No readiness coupling.** The study never locks; the projector consults the facility
   domain state only for the probes the frontend already ran (`facilityState`,

@@ -39,6 +39,12 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   without its registry has dangling citations and fails the projection's own edge invariant.
   A citation is a **link resolving to the catalog file**, never a mention; see the root
   `CLAUDE.md` for why `rests-on` stays undeclared in every `.ont.yml`.
+- **`study_modules.py`** holds the impact study's **local assessments** — screens only some sites
+  can carry (Lima's reservoir drawdown), attached to a host chapter and riding its
+  `impact-study` row as `modules`. A module exists only where a **committed, cited artifact**
+  triggers it; a site without one ships no row, and that silence is the claim — never add an
+  `na` state, a profile flag, or a per-site branch. Composed in Python only: there is no
+  `study.ts` mirror, so the parity suite does not cover it. See `docs/impact-study-feed.md` §5.
 - **`committed.py`** owns the committed `web/sites/<slug>/` bundles: `export --check` (gated per
   PR by CI's `bundles` job) and `export --committed`. **Commit data before exporting** — an
   uncommitted source exports `corpus-index.updated: null`. `updated` is a merge-time git date, so
