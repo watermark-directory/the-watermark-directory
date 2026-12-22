@@ -135,20 +135,34 @@
     "model": {
       "id": "heat",
       "facilityKey": "van-wert-mega-site",
-      "status": "gap",
-      "statusReasons": [
-        "a thermal characterization for this project — none exists on the record."
-      ],
-      "stats": [],
-      "gaps": [
+      "status": "data",
+      "statusReasons": [],
+      "stats": [
         {
-          "wouldScreen": "how much heat the discharge adds to a reach screened against Ohio's numeric temperature criterion at its design low flows.",
-          "missingRecord": "a thermal characterization for this project — none exists on the record.",
-          "producer": "the NPDES application's thermal load sheet, or the permit's §316(a) demonstration",
-          "leadIds": null
+          "label": "Thermal headroom at design low flow",
+          "value": "1.6",
+          "unit": "°C",
+          "evidence": "inference",
+          "basis": "modeled",
+          "sub": "Town Creek",
+          "source": null,
+          "warn": false
+        },
+        {
+          "label": "Reach thermal capacity",
+          "value": "0.03",
+          "unit": "MW",
+          "evidence": "inference",
+          "basis": "modeled",
+          "sub": null,
+          "source": null,
+          "warn": null
         }
       ],
-      "caveats": []
+      "gaps": [],
+      "caveats": [
+        "The design ambient is the zone's seasonal criterion standing in, not a measured in-stream temperature — the capacity moves with that choice."
+      ]
     }
   },
   {
@@ -354,7 +368,7 @@
       "facilityKey": "van-wert-mega-site",
       "status": "partial",
       "statusReasons": [
-        "synthesizes the screened chapters — 3 on the record, 1 partial, 4 gap"
+        "synthesizes the screened chapters — 4 on the record, 1 partial, 3 gap"
       ],
       "stats": [],
       "gaps": [],

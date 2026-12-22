@@ -1,6 +1,6 @@
 {
   "site": "new-albany",
-  "catalog_version": "9b0afe0bba568e8f37e02aef7e4cdf3c35fdf4216eb048c5c7e74a4e48fd9211",
+  "catalog_version": "23b775e1f6232d4bf21d657dd21f9fb7850ebe7e71f13ce29fa68c7d40490ec8",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -857,6 +857,14 @@
       "site": "new-albany",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

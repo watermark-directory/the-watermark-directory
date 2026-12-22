@@ -2,9 +2,9 @@
   "site": "wpafb",
   "bundle_version": "1.0.0",
   "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T14:05:26+00:00",
+  "generated_at": "2026-12-22T14:46:30+00:00",
   "feed_count": 34,
-  "row_total": 584,
+  "row_total": 585,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -229,7 +229,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 67
+      "count": 68
     },
     {
       "name": "geo/enclave",

@@ -2390,6 +2390,63 @@
     }
   },
   {
+    "id": "hydrology-thermal-discharge-screen",
+    "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
+    "scope": "reference",
+    "collection": "hydrology",
+    "status": "reviewed",
+    "producer_kind": "derived",
+    "command": "thermal --offline --write",
+    "connector_ref": null,
+    "source": "watermark.hydrology.thermal — modelled condenser heat rejection (cooling_models) and, on a site with a corridor cohort, the permittees' own EPA ECHO DMR effluent temperatures, carried into the site's receiving reach at its cited design low flows and read against that reach's STATE temperature criteria (Ohio OAC 3745-1-35, or Indiana 327 IAC 2-1.5-8) plus the Great Lakes RIS tolerances",
+    "external_url": null,
+    "license": "Derived screening output (BOSC); inputs carry their own provenance per quantity",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "thermal",
+      "cooling",
+      "cwa-316a",
+      "temperature",
+      "echo-dmr",
+      "screening"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/hydrology/thermal-discharge-screen.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/hydrology/{site}/thermal-discharge-screen.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": false,
+      "sha256": null,
+      "size_bytes": 0,
+      "lfs_materialized": true,
+      "file_count": 0,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "watermark.hydrology.thermal — modelled condenser heat rejection (cooling_models) and, on a site with a corridor cohort, the permittees' own EPA ECHO DMR effluent temperatures, carried into the site's receiving reach at its cited design low flows and read against that reach's STATE temperature criteria (Ohio OAC 3745-1-35, or Indiana 327 IAC 2-1.5-8) plus the Great Lakes RIS tolerances",
+      "source_kind": "derived",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark thermal --offline --write",
+      "verified": false
+    }
+  },
+  {
     "id": "lsc-status-report",
     "title": "Ohio LSC Status Report of Legislation",
     "scope": "reference",

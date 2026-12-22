@@ -1,6 +1,6 @@
 {
   "site": "findlay",
-  "catalog_version": "52bbff9f701324d5383552ac7f940ca13bcdbf0ea9b6582c13719025139dcb19",
+  "catalog_version": "b148e33417e4020d0158c81c0f266b01a6b8fc0f9c6e0f4cff87745c2902ab48",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -961,6 +961,14 @@
       "site": "findlay",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

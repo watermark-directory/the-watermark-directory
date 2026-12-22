@@ -1169,7 +1169,9 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
     if (model.capacityMw != null) {
       stats.push({
         label: "Reach thermal capacity",
-        value: String(round(model.capacityMw, 1)),
+        // Sub-1 MW takes two significant figures (#2376) — the `_stat_decimals` peer in
+        // impact_study.py; one decimal rendered Van Wert's 0.03 MW as "0".
+        value: String(round(model.capacityMw, statDecimals(model.capacityMw))),
         unit: "MW",
         evidence: "inference",
         basis: "modeled",

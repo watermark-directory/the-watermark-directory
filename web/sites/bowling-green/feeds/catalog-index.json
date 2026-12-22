@@ -1,6 +1,6 @@
 {
   "site": "bowling-green",
-  "catalog_version": "fab9029c011c17fd11ac0c11fac38610892957ec7016c181a0932c53d7d1249b",
+  "catalog_version": "35bae650af2ada2c54679fda21377d69f31e07eef2ad5d84a7692a3a49b56928",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -897,6 +897,14 @@
       "site": "bowling-green",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

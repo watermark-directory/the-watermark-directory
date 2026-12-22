@@ -1,6 +1,6 @@
 {
   "site": "ottawa",
-  "catalog_version": "38e61904df8eca9ec90ae90910593defa6475a8f8f524b80d4fbf0fae8436455",
+  "catalog_version": "f09b8c7626db2f1add533617b812a7207b32eb8db7544631b6bfe36187bc1573",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -881,6 +881,14 @@
       "site": "ottawa",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

@@ -168,7 +168,7 @@
         },
         {
           "label": "Reach thermal capacity",
-          "value": "0.1",
+          "value": "0.13",
           "unit": "MW",
           "evidence": "inference",
           "basis": "modeled",

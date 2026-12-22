@@ -1,6 +1,6 @@
 {
   "site": "wilmington",
-  "catalog_version": "09f52619c598dca5e4f0f361d0378c0debf4b68fd4873e6b1ba24809bed75140",
+  "catalog_version": "f5424a1651f9496447a99d6b82d25b9556e73b19aa84298e36c144b2262e2721",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -865,6 +865,14 @@
       "site": "wilmington",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

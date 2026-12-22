@@ -1,6 +1,6 @@
 {
   "site": "troy-piqua",
-  "catalog_version": "00a062acee2468deacdd32cb860ec8b0bcef8d5e5cc060efe51a417c693eae23",
+  "catalog_version": "a0c80cb8a2bef5752d0073e9a6eaca74545e8fb3dd86025da76f460b6e9287a2",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -873,6 +873,14 @@
       "site": "troy-piqua",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

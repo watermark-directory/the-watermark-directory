@@ -1,6 +1,6 @@
 {
   "site": "west-union",
-  "catalog_version": "96e9fc5a4359d0aee05deda654342a2ba2d52dd126df9fda53bb8ba82b1dc905",
+  "catalog_version": "375972ba40df51272a62e48461ceac5451ae864bc7492833a104b67511e5e16f",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -873,6 +873,14 @@
       "site": "west-union",
       "local_id": "hydrology-site-gauge-low-flows",
       "title": "Derived 7Q10 at Each Site's Registered USGS Gauges",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:hydrology-thermal-discharge-screen",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "hydrology-thermal-discharge-screen",
+      "title": "Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))",
       "feed": "catalog"
     },
     {

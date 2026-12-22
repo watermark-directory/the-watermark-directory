@@ -1062,7 +1062,9 @@ def _compose_heat(ctx: _Ctx, _facility: dict[str, Any] | None) -> _Composition:
         stats.append(
             StudyStat(
                 label="Reach thermal capacity",
-                value=_js_num(_js_round(capacity, 1)),
+                # Sub-1 MW takes two significant figures (#2376): Van Wert's 0.03 MW and
+                # Wilmington's 0.0013 MW both rendered "0", which reads as no capacity at all.
+                value=_js_num(_js_round(capacity, _stat_decimals(capacity))),
                 unit="MW",
                 evidence="inference",
                 basis="modeled",
