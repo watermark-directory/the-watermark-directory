@@ -19,9 +19,6 @@ storage:
 - relpath: reference/hydrology/bosc-stormwater-discharge.yaml
   media_type: application/x-yaml
   lfs: false
-- relpath: reference/hydrology/campus-floodzone.yaml
-  media_type: application/x-yaml
-  lfs: false
 - relpath: reference/hydrology/cn-lookup.yaml
   media_type: application/x-yaml
   lfs: false

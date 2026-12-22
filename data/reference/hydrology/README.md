@@ -79,7 +79,6 @@ Source: Mixed-provenance hydrology working set — USGS NWIS, Ohio EPA TMDL docu
 | --- | --- | --- |
 | `reference/hydrology/aquifer-properties.yaml` | application/x-yaml | no |
 | `reference/hydrology/bosc-stormwater-discharge.yaml` | application/x-yaml | no |
-| `reference/hydrology/campus-floodzone.yaml` | application/x-yaml | no |
 | `reference/hydrology/cn-lookup.yaml` | application/x-yaml | no |
 | `reference/hydrology/low-flow-frequency.yaml` | application/x-yaml | no |
 | `reference/hydrology/maumee-tmdl-budget.yaml` | application/x-yaml | no |
@@ -105,6 +104,17 @@ Source: NOAA NWS HDSC Atlas-14 — precipitation-frequency point query (Partial-
 | --- | --- | --- |
 | `reference/hydrology/atlas14-corridor-ddf.yaml` | application/x-yaml | no |
 | `reference/hydrology/{site}/atlas14-corridor-ddf.yaml` | application/x-yaml | no |
+
+### `hydrology-campus-floodzone` — Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)
+
+Source: FEMA flood-hazard polygons (Lima — City of Lima GIS floodzone layer, DFIRM 39003C; every other site — FEMA NFHL MapServer layer 28) intersected with the site's committed parcel footprint · License: U.S. Government work (public domain) · City of Lima GIS · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark floodzone`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/hydrology/campus-floodzone.yaml` | application/x-yaml | no |
+| `reference/hydrology/{site}/campus-floodzone.yaml` | application/x-yaml | no |
 
 ### `hydrology-low-flow-7q10` — Receiving-Stream Design Low Flows (7Q10) — Cited + Derived
 
