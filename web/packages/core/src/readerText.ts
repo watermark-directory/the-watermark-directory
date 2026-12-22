@@ -28,6 +28,7 @@ const FIELD_WORDS: Record<string, string> = {
   evaporative_tower: "evaporative-tower",
   evaporative_blowdown: "evaporative blowdown",
   once_through: "once-through",
+  daily_max: "daily maximum",
   reservation_conflict: "reservation conflict",
   route_blind: "out-of-reach",
   conservative_bound: "conservative bound",
@@ -68,13 +69,40 @@ const REF = String.raw`#\d{2,4}(?![\w-])(?:\s*/\s*#\d{2,4}(?![\w-]))*`;
 /** A work-package code: `A3`, `B5`, `C2`, `D2`. */
 const PKG = String.raw`[ABCD][1-6]`;
 
+/** Stands in for the `#` of a number that is NOT a tracker reference while the rules run. */
+const HELD = "\u0001";
+
+/**
+ * A register number that only LOOKS like a tracker reference: the EIA-861 utility id printed
+ * beside a utility's name (`Dayton Power & Light Co (#4922)`, `AES Ohio, #4922`, `utility #2054`,
+ * `EIA-861 #118`). It is the key a reader looks the utility up by, so it is held out of every
+ * rule below. Recognised only in a note that cites EIA, and only where the number follows a
+ * name (a capitalised token), `utility`, `co-op` or `the` — a tracker reference in these notes
+ * always trails ordinary lower-case prose ("foundation layer (#94)", "shared with #91").
+ */
+const UTILITY_ID = /(?<=(?:[A-Z][\w&.'-]*\)?'?|\butility|\bco-op|\bmunicipal|\bthe),? \(?)#(?=\d{2,5}\b)/g;
+/** A number in an as-received name or address — `WALMART DAIRY #7390`, `COUNTY ROAD #593`. */
+const NAME_NUMBER = /(?<=\b[A-Z]{2,} )#(?=\d{2,5}\b)/g;
+function holdRegisterIds(input: string): string {
+  const text = input.replace(NAME_NUMBER, HELD);
+  if (!text.includes("EIA")) return text;
+  // Once a number is established as a utility's id, every later bare mention of it is the same id.
+  const ids = new Set<string>();
+  for (const m of text.matchAll(new RegExp(`${UTILITY_ID.source}\\d{2,5}`, "g"))) ids.add(m[0].slice(1));
+  let out = text.replace(UTILITY_ID, HELD);
+  for (const id of ids) out = out.replaceAll(new RegExp(`#(?=${id}\\b)`, "g"), HELD);
+  return out;
+}
+
 type Rule = readonly [RegExp, string];
 
 const RULES: readonly Rule[] = [
   // ── the module that computed a figure ───────────────────────────────────────────────────
   [new RegExp(String.raw`,?\s*watermark\.[\w.]+\s*[—-]\s*${REF}(?:\s+${PKG})?`, "g"), ""],
   [/\s*\(via `?watermark\.[\w.]+`?\)/g, ""],
+  [/\bPowerBasis\.facility_draw\b/g, "Facility draw"],
   [/\bvia `?watermark\.[\w.]+`?/g, "by the cooling model"],
+  [/`?\bwatermark\.hydrology\.cooling_models?\b`?/g, "the cooling model"],
   [/`?\bwatermark\.[\w.]+`?/g, "the screening model"],
   [new RegExp(String.raw`\s*\(\`?watermark cooling-reconcile\`?(?:, epic ${REF})?\)`, "g"), ""],
   [/`?watermark cooling-reconcile`?/g, "the reconciliation"],
@@ -118,6 +146,8 @@ const RULES: readonly Rule[] = [
   [/\blater review reviewed\b/g, "later review checked"],
 
   // ── tracker references ──────────────────────────────────────────────────────────────────
+  [new RegExp(String.raw`\s*\((?:cf\.|see) ${REF}\)`, "g"), ""], //      (cf. #91)
+  [new RegExp(String.raw`[;,]\s*(?:cf\.|shared with) ${REF}`, "g"), ""], // …(2025); shared with #91
   [new RegExp(String.raw`\s*\(${REF}\)`, "g"), ""], //                (#1439)
   [new RegExp(String.raw`\(${REF}\s*[:,/;]\s*`, "g"), "("], //         (#1469: OPSB …  (#1684 / lead X)
   [new RegExp(String.raw`\(${REF} (?=sub-lead)`, "g"), "("], //       (#1263 sub-lead: …)
@@ -137,6 +167,8 @@ const RULES: readonly Rule[] = [
   [new RegExp(String.raw`[—-]\s*${REF} traced`, "g"), "— a later review traced"],
   [new RegExp(String.raw`(?<=[A-Za-z]) ${REF}(?=\s*[/,;.)]|\s|$)`, "g"), ""], // Urbana #1327 / …
 
+  [new RegExp(String.raw`(?<=[.;])\s*${REF}(?=\))`, "g"), ""], //      …this outfall. #1992)
+  [new RegExp(String.raw`,\s*${REF}(?=\))`, "g"), ""], //      (PUE-adjusted, #87)
   // ── tidy what a removal leaves behind ───────────────────────────────────────────────────
   [/\(\s*\)/g, ""],
   [/\(\s*[;,]\s*/g, "("],
@@ -148,6 +180,7 @@ const RULES: readonly Rule[] = [
 /** True when `text` still carries workspace wording a reader cannot follow. The oracle the
  *  sweep test holds every committed feed to — widen `readerText`, never this. */
 export function hasInternalWording(text: string): string | null {
+  text = holdRegisterIds(text);
   const m =
     new RegExp(REF).exec(text) ??
     new RegExp(String.raw`\b${PKG}\b`).exec(text) ??
@@ -164,7 +197,7 @@ export function readerText(text: string): string;
 export function readerText(text: string | null | undefined): string | null | undefined;
 export function readerText(text: string | null | undefined): string | null | undefined {
   if (!text) return text;
-  let out = text.replace(FIELD_RE, (_m, key: string) => FIELD_WORDS[key] ?? key);
+  let out = holdRegisterIds(text).replace(FIELD_RE, (_m, key: string) => FIELD_WORDS[key] ?? key);
   for (const [re, to] of RULES) out = out.replace(re, to);
-  return out.trim();
+  return out.replaceAll(HELD, "#").trim();
 }
