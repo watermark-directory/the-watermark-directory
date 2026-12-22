@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-22T12:24:50+00:00'
+  generated_at: '2026-12-22T13:44:25+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 326
-    bytes: 1669182001
-    distinct_addresses: 318
+    artifacts: 328
+    bytes: 1671760251
+    distinct_addresses: 320
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -1630,6 +1630,16 @@ artifacts:
 - rel: documents/oepa/wilmington/stormwater/edoc-4293673.pdf
   sha256: 26b98d84d479d1cf407ca1fb47817200e8ea8eba74c82665261197cb9123e72f
   bytes: 139227
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wpafb/1PD00020.pdf
+  sha256: b99246dd589ba99c8ecea19a11ecd848ae64552f73e4c0ef360d594864b0919e
+  bytes: 1731020
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/wpafb/1PF00000.pdf
+  sha256: 1de63886150dff4fffbf7467f32e4b85d8351938c9e9d6bb8535f49703b0e431
+  bytes: 847230
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/wpafb/edoc-2090290.pdf

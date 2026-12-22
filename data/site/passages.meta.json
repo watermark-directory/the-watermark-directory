@@ -522,6 +522,8 @@
     "oepa/wilmington/stormwater/edoc-4293671.pdf",
     "oepa/wilmington/stormwater/edoc-4293672.pdf",
     "oepa/wilmington/stormwater/edoc-4293673.pdf",
+    "oepa/wpafb/1PD00020.pdf",
+    "oepa/wpafb/1PF00000.pdf",
     "oepa/wpafb/edoc-2090290.pdf",
     "oepa/xenia/1PD00015.pdf",
     "permits/bistrozzi-permits/4132514.pdf",
@@ -644,6 +646,6 @@
     "west-union/acrwd/minutes/Minutes-July 26.pdf",
     "west-union/county/development-agreement.pdf"
   ],
-  "documents_with_passages": 512,
-  "passage_count": 12199
+  "documents_with_passages": 514,
+  "passage_count": 12305
 }

@@ -18,6 +18,44 @@ meta:
   - design_flow_mgd is null where ECHO returned no value; it is never estimated.
   - Whitewater (05080003) is predominantly Indiana drainage and is excluded; cross-check
     Ohio EPA / IDEM near the basin mouth for completeness.
+  - 'receiving_water was null for OH0024881 (City of Dayton WRF) in ECHO; corrected
+    to Great Miami River (River Mile 76.11) per Ohio EPA NPDES permit 1PF00000*RD
+    face page and its bound fact sheet (data/documents/oepa/wpafb/1PF00000.pdf; data/extracted/oepa/wpafb/1PF00000.npdes.yaml),
+    issue #464. The permit''s 72 MGD average design flow agrees with ECHO''s. Re-applied
+    on every pull from reference/echo/curation/great-miami-wwtp.receiving-water.yaml
+    (#1698).'
+  - 'receiving_water was null for OH0049646 (Tri-Cities North Regional Wastewater
+    Authority) in ECHO; corrected to Great Miami River (River Mile 86.45) per Ohio
+    EPA NPDES permit 1PD00020*OD face page and its bound fact sheet (data/documents/oepa/wpafb/1PD00020.pdf;
+    data/extracted/oepa/wpafb/1PD00020.npdes.yaml), issue #464. The permit''s 11.2
+    MGD average design flow agrees with ECHO''s; the 17.3 MGD expansion it authorizes
+    is not expected online until 2032. Re-applied on every pull from reference/echo/curation/great-miami-wwtp.receiving-water.yaml
+    (#1698).'
+  receiving_water_curation:
+    overlay: reference/echo/curation/great-miami-wwtp.receiving-water.yaml
+    corrections:
+    - npdes_id: OH0024881
+      frs_registry_id: '110002321069'
+      mode: field
+      outcome: applied
+      receiving_water: Great Miami River
+      echo_value: null
+      citation: Ohio EPA NPDES permit 1PF00000*RD (as modified, effective 2024-02-01)
+        face page and the bound modification fact sheet — outfall to the Great Miami
+        River at River Mile 76.11 (PDF pages 1, 46, 49) (data/documents/oepa/wpafb/1PF00000.pdf;
+        data/extracted/oepa/wpafb/1PF00000.npdes.yaml)
+      issue: 464
+    - npdes_id: OH0049646
+      frs_registry_id: '110000570757'
+      mode: field
+      outcome: applied
+      receiving_water: Great Miami River
+      echo_value: null
+      citation: Ohio EPA NPDES permit 1PD00020*OD (as modified, effective 2026-11-01)
+        face page and the bound modification fact sheet — outfall to the Great Miami
+        River at River Mile 86.45 (PDF pages 1, 41, 43) (data/documents/oepa/wpafb/1PD00020.pdf;
+        data/extracted/oepa/wpafb/1PD00020.npdes.yaml)
+      issue: 464
 facilities:
 - frs_registry_id: '110006206541'
   name: ADVENTURE TRAILS OHIO LLC
@@ -628,7 +666,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 11.2
   design_flow_missing: false
-  receiving_water: null
+  receiving_water: Great Miami River
+  receiving_water_source: curated
+  receiving_water_echo: null
+  receiving_water_citation: Ohio EPA NPDES permit 1PD00020*OD (as modified, effective
+    2026-11-01) face page and the bound modification fact sheet — outfall to the Great
+    Miami River at River Mile 86.45 (PDF pages 1, 41, 43) (data/documents/oepa/wpafb/1PD00020.pdf;
+    data/extracted/oepa/wpafb/1PD00020.npdes.yaml)
   huc8: 05080001
   huc8_name: Upper Great Miami
   huc12: 050800012005
@@ -868,7 +912,13 @@ facilities:
   permit_type: NPDES Individual Permit
   design_flow_mgd: 72.0
   design_flow_missing: false
-  receiving_water: null
+  receiving_water: Great Miami River
+  receiving_water_source: curated
+  receiving_water_echo: null
+  receiving_water_citation: Ohio EPA NPDES permit 1PF00000*RD (as modified, effective
+    2024-02-01) face page and the bound modification fact sheet — outfall to the Great
+    Miami River at River Mile 76.11 (PDF pages 1, 46, 49) (data/documents/oepa/wpafb/1PF00000.pdf;
+    data/extracted/oepa/wpafb/1PF00000.npdes.yaml)
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020105

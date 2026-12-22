@@ -2369,10 +2369,24 @@ _WPAFB = SiteProfile(
             "NPDES OH0026638 (Western Regional WRF, Montgomery Co.); → Great Miami River; design "
             "flow 20.0 MGD [connector — EPA ECHO CWA, great-miami-wwtp.potw.yaml]",
         ),
-    },  # [connector] Fairborn WRC (at-base Mad River) + Western Regional WRF (Great Miami); the
-    # City of Dayton WRF (OH0024881, 72 MGD) and Tri-Cities North Regional WWA (OH0049646, 11.2
-    # MGD) are the larger metro dischargers but ECHO returned no receiving_water — [open] pending
-    # their OEPA permit fact sheets. Regulatory passby minimums also pending the fact sheets.
+        "dayton-wrf": (
+            "Great Miami River",
+            # NPDES OH0024881 = Ohio EPA 1PF00000*RD (City of Dayton WRF), 72 MGD, outfall at Great
+            # Miami RM 76.11. ECHO carries no receiving water; the great-miami overlay supplies it.
+            "NPDES 1PF00000*RD / OH0024881 (City of Dayton WRF); → Great Miami River at RM 76.11; "
+            "design flow 72 MGD [verified — data/extracted/oepa/wpafb/1PF00000.npdes.yaml] (#464)",
+        ),
+        "tri-cities-north": (
+            "Great Miami River",
+            # NPDES OH0049646 = Ohio EPA 1PD00020*OD (Tri-Cities North Regional WWA), 11.2 MGD
+            # (17.3 MGD authorized, not online before 2032), outfall at Great Miami RM 86.45.
+            "NPDES 1PD00020*OD / OH0049646 (Tri-Cities North Regional WWA); → Great Miami River at "
+            "RM 86.45; design flow 11.2 MGD [verified — data/extracted/oepa/wpafb/1PD00020.npdes.yaml] (#464)",
+        ),
+    },  # [connector] Fairborn WRC (at-base Mad River) + Western Regional WRF (Great Miami);
+    # [verified] Dayton WRF + Tri-Cities North from their own permits (#464). [open] Neither
+    # modification fact sheet states a stream low flow, so no cited 7Q10 exists at any of the four
+    # outfalls; the screen uses the derived mainstem proxies. Regulatory passby minimums [open].
     abstraction_gage="03270000",  # [verified] Mad River near Dayton OH
     supply_gage_primary="03270000",  # [verified] Mad River near Dayton (the buried-valley supply reach)
     supply_gage_secondary="03270500",  # [verified] Great Miami River at Dayton (the well-field mainstem)
