@@ -1327,6 +1327,13 @@ class SiteProfile(BaseModel):
     # EIA-861/PUCO service-territory record for a site without corpus coverage.
     facilities: tuple[SiteFacility, ...] = ()
     serving_utility_citation: str
+    # The serving-utility BOUNDARY check this site's record actually holds — the instrument that
+    # places the site inside the utility's certified territory (a PUCO/IURC certified-territory
+    # map read, a PUCO Electric Service Areas point query, a filed tariff territory sheet). Empty
+    # = none recorded: the utility is identified (the county-grained EIA-861 file, a Census
+    # centroid, a city page) but not boundary-checked, and the grid note must say so rather than
+    # claim a formal confirmation (#2387 review). Set it only from what the citation records.
+    serving_utility_territory_check: str = ""
     # Default "reference" (EIA-861/PUCO service-territory record); only a corpus-grounded site
     # (Lima, from its air permit) overrides to "document".
     serving_utility_source: Literal["document", "connector", "reference", "assumption"] = (

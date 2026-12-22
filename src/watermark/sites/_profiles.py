@@ -297,6 +297,7 @@ _LIMA = SiteProfile(
         ),
     ),
     serving_utility_source="document",
+    serving_utility_territory_check="PUCO map named as the formal confirmation in the cited relator appendix, with AEP Ohio's tariff threshold and Allen County minutes",
     serving_utility_citation=(
         "relator data appendix (data/extracted/legal/select-committee-2026/relator-testimony/"
         "bosc-data-appendix-2026-06-01.md): the 25 MW threshold 'matches the AEP Ohio tariff'; "
@@ -589,6 +590,7 @@ _FINDLAY = SiteProfile(
     # +300 MW — is NOT inlined there: `GridProfile` is an `extra="forbid"` model of connector-
     # pulled denominators that the next run rewrites, so the posture lives as cited corpus
     # records under data/extracted/grid/findlay/ and this citation points at them (#1464).
+    serving_utility_territory_check="PUCO certified-territory map (cited)",
     serving_utility_citation=(  # [reference] not Lima's corpus
         "EIA-861 service-territory file (Ohio Power Co #14006) + PUCO certified-territory map; "
         "AEP Ohio serving Findlay corroborated by the City of Findlay (AEP smart-meter notice); "
@@ -824,6 +826,7 @@ _FORT_WAYNE = SiteProfile(
             ),
         ),
     ),
+    serving_utility_territory_check="Indiana IURC certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (Indiana Michigan Power Co #9324, an AEP subsidiary) + "
         "Indiana IURC certified-territory; I&M serves the Fort Wayne area (Google Project Zodiac campus)"
@@ -1151,6 +1154,7 @@ _VAN_WERT = SiteProfile(
             ),
         ),
     ),
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (Ohio Power Co #14006) + PUCO certified-territory; AEP Ohio "
         "serving the City of Van Wert corroborated by the Van Wert County AEP Ohio electric-aggregation program"
@@ -1262,6 +1266,7 @@ _TOLEDO = SiteProfile(
     passby_secondary_cfs=0.0,
     # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
     facilities=(),  # [open] the data-center dimension onboarding doesn't capture (no disclosed facility)
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (The Toledo Edison Co #18997, a FirstEnergy operating "
         "company) + PUCO certified-territory; Toledo Edison serves the Toledo metro"
@@ -1390,6 +1395,7 @@ _DEFIANCE = SiteProfile(
     passby_secondary_cfs=0.0,
     # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
     facilities=(),  # [open] the data-center dimension onboarding doesn't capture (no disclosed facility)
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (The Toledo Edison Co #18997, a FirstEnergy operating "
         "company; the largest IOU in Defiance County) + PUCO certified-territory; the City of "
@@ -1715,6 +1721,7 @@ _OTTAWA = SiteProfile(
     # (~1,700 ac at Buffalo, announced March 2026) and owns the obvious search terms — it is not
     # this county. One check stays [open]: the paywalled Toledo Blade article of 2025-12-13.
     facilities=(),  # [verified] no disclosed facility — see data/extracted/ottawa/data-centers.md
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (Ohio Power Co #14006) + PUCO certified-territory: AEP Ohio "
         "serves the incorporated Village of Ottawa; rural Putnam County is served by cooperatives "
@@ -5033,6 +5040,7 @@ _PORTSMOUTH = SiteProfile(
             ),
         ),
     ),
+    serving_utility_territory_check="PUCO Electric Service Areas layer queried at the Dazzler footprint, 2026-12-17",
     serving_utility_citation=(
         "AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PUCO Electric Service Areas layer "
         "returns AEP Ohio, and no co-op, at the Dazzler footprint 38.6067,-82.8392 (queried "
@@ -5207,7 +5215,7 @@ _AKRON = SiteProfile(
     nasa_power_lon=-81.519,  # the watershed point, NOT a facility location
     rsei_fips="39153",  # [verified] Summit County, OH
     econ_fips="39153",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=13998,  # [reference] Ohio Edison Co (FirstEnergy) — #2375; see serving_utility_citation
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5245,7 +5253,14 @@ _AKRON = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    serving_utility_citation=(
+        "[reference] Ohio Edison Co (EIA-861 #13998, FirstEnergy, PJM ATSI zone): FirstEnergy's own "
+        "release on East Akron upgrades for 'about 12,000 Ohio Edison customers, including Summa "
+        "Akron City Hospital' (firstenergycorp.com, 2025-07-24) and the City of Akron's aggregation "
+        "notice pricing against 'the Ohio Edison price to compare' (2021-03-04). EIA-861 2024 Service "
+        "Territory lists five other utilities in Summit County (incl. the Cuyahoga Falls, Hudson and "
+        "Wadsworth munis); no source read says Ohio Edison serves the whole city (#2375)"
+    ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Summit County, OH",  # [verified] FIPS 39153
@@ -5398,7 +5413,7 @@ _LANCASTER = SiteProfile(
     nasa_power_lon=-82.5993,  # the watershed point, NOT a facility location
     rsei_fips="39045",  # [verified] Fairfield County, OH
     econ_fips="39045",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=14006,  # [reference] Ohio Power Co (AEP Ohio) — #2375; see serving_utility_citation
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5436,7 +5451,13 @@ _LANCASTER = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    serving_utility_citation=(
+        "[reference] Ohio Power Co (AEP Ohio, EIA-861 #14006, PJM AEP zone): City of Lancaster "
+        "Temporary Ordinance No. 4-26 (2026-02-20) grants easements for 'Ohio Power Company to "
+        "construct additional electric infrastructure to serve the City and its residents'. South "
+        "Central Power Co (#18085) also serves part of the city — the City directs street-light "
+        "reports to AEP, South Central Power or the City — and how much is [open] (#2375)"
+    ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Fairfield County, OH",  # [verified] FIPS 39045

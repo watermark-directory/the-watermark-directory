@@ -52,8 +52,8 @@ def onboard_cmd(
     """Onboard a watershed-point site: scaffold per-site data + run the reach connectors.
 
     Builds its own Settings for SLUG (the global --site is not needed). Proposes; never
-    promotes — flipping the site live in web/packages/core/src/sites.ts stays a manual,
-    parity-gated edit. See docs/onboarding.md.
+    promotes — flipping the site live in data/sites.yaml (then `watermark sites sync`) stays a
+    manual, parity-gated edit. See docs/onboarding.md.
     """
     from watermark.onboard import onboard_site
     from watermark.sites import profile_readiness
@@ -125,7 +125,7 @@ def onboard_cmd(
         console.print(f"  [dim]still needed (catalog per-site axis):[/] {', '.join(r.missing)}")
     console.print(
         "\n[dim]onboard never promotes. When parity is reached, flip status/selectable in "
-        "web/packages/core/src/sites.ts by hand (one reviewed edit).[/]"
+        "data/sites.yaml, then run `watermark sites sync` (one reviewed edit).[/]"
     )
 
 

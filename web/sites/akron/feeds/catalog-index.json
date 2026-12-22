@@ -1,6 +1,6 @@
 {
   "site": "akron",
-  "catalog_version": "0eae75080bbc0d9d28dcc0ad424da142cc196085e71a333ffd73246a84a69e64",
+  "catalog_version": "3222f11d089d00c3ac51bc18b1241dcef2f6aa4737cad7c25b536a9d46f5a9b7",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1057,6 +1057,14 @@
       "site": "akron",
       "local_id": "sos",
       "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:subdivisions-akron",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "subdivisions-akron",
+      "title": "Summit County Political-Subdivision Meeting-Records Registry (Akron)",
       "feed": "catalog"
     },
     {

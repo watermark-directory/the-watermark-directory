@@ -1639,8 +1639,11 @@ def test_ottawa_places_activates_on_a_brownfield_not_a_campus_siting(
     assert sum(f["properties"]["acres"] for f in campus) == pytest.approx(38.234)
 
 
-# sandusky left this list at its 2026-12-17 backdrop onboard (backdrop live, tier backdrop).
-@pytest.mark.parametrize("slug", ["coshocton"])
+# sandusky left this list at its 2026-12-17 backdrop onboard (backdrop live, tier backdrop);
+# coshocton at its 2026-12-22 one (#2375). fremont, cleveland and athens pulled their county
+# floor in the same pass but have no grid feed (no cited serving utility), so backdrop is
+# only ``seeded`` and they stay stub until a citation lands.
+@pytest.mark.parametrize("slug", ["fremont", "cleveland", "athens"])
 def test_stub_site_exports_at_stub_tier(slug: str, site_bundle: Callable[[str], Path]) -> None:
     readiness = _manifest(site_bundle(slug))["readiness"]
     assert readiness["tier"] == "stub", f"{slug} is profile-only, expected stub, got {readiness}"

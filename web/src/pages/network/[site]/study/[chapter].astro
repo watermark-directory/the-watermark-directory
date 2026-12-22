@@ -61,6 +61,16 @@ const noteLive = note?.data.live === true;
 const NoteContent = noteLive ? (await render(note!)).Content : null;
 const place = siteForSlug(slug)?.place ?? slug;
 
+// Say the verdict's reason ONCE. Two panels further down already state it in full: a Watch
+// chapter's own panel (the section renders it directly under this header), and a gap panel,
+// whose "Computing it requires …" line is the reason verbatim whenever the chapter IS the
+// finding. The header keeps only what those panels do not say, and points at the gap panel
+// instead of repeating it. A probe-level reason (a partial chapter's qualifier) is not in
+// any panel, so it stays.
+const gapRecords = new Set(model.gaps.map((g) => g.missingRecord));
+const headerReasons = model.status === "na" ? [] : model.statusReasons.filter((r) => !gapRecords.has(r));
+const reasonInGapPanel = model.status !== "na" && headerReasons.length < model.statusReasons.length;
+
 // The chapter's evidence annex (#1885) — the records, documents, and reference datasets its
 // figures were read from, resolved against THIS site's own feeds. The live note's raw source
 // rides along so the annex also lists what the prose cites by hand; a held note contributes
@@ -90,7 +100,14 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
     <header class="studych-head">
       <h1 class="studych-h1">{def.title}</h1>
       <p class="studych-dek">{def.dek}</p>
-      <StudyStatusChip status={model.status} reasons={model.statusReasons} />
+      <StudyStatusChip status={model.status} reasons={headerReasons} />
+      {
+        reasonInGapPanel && (
+          <p class="studych-gaplink">
+            <a href="#missing-record">The record this chapter is missing ↓</a>
+          </p>
+        )
+      }
     </header>
 
     <Section def={def} model={model} slug={slug} />
@@ -103,7 +120,7 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
       )
     }
 
-    {model.gaps.map((gap) => <StudyGap gap={gap} />)}
+    <div id="missing-record">{model.gaps.map((gap) => <StudyGap gap={gap} />)}</div>
 
     {
       walkCh && story && (
@@ -169,8 +186,23 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
     max-width: 640px;
     margin: 0.7rem 0 0.4rem;
   }
+  .studych-gaplink {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-caption-rel);
+    margin: 0.5rem 0 0;
+  }
+  .studych-gaplink a {
+    color: var(--bosc-muted);
+  }
+  .studych-gaplink a:hover {
+    color: var(--bosc-forest);
+  }
+  #missing-record {
+    scroll-margin-top: 5rem;
+  }
   .studych-nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
@@ -201,6 +233,19 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
   }
   .studych-nav-toc:hover {
     text-decoration: underline;
+  }
+  /* Narrow columns: prev / next each take a full line, "All chapters" sits between. */
+  @media (max-width: 560px) {
+    .studych-nav {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .studych-nav-link {
+      max-width: none;
+    }
+    .studych-nav-next {
+      text-align: left;
+    }
   }
   /* The per-site note's frame lives in `StudyNoteFrame.astro` — one owner, shared with the
      cover's abstract. */

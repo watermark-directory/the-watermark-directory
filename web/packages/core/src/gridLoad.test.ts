@@ -62,8 +62,9 @@ describe("gridLoad — the load baseline is feed-sourced, not a second copy (#16
   });
 
   it("a site with no grid feed yields no baseline — it never inherits Lima's utility", () => {
-    // Coshocton is a registered stub with no committed floor data at all.
-    expect(buildGridBaseline("coshocton")).toBeNull();
+    // Fremont's county floor landed (#2375) but not its grid feed: two utilities serve the city
+    // and the profile names neither, so there is no baseline to borrow.
+    expect(buildGridBaseline("fremont")).toBeNull();
   });
 });
 

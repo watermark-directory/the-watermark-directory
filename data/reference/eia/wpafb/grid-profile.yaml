@@ -29,9 +29,11 @@ serving_utility:
     source: reference
     citation: Ohio retail electric service is PUCO-regulated (intrastate)
     confidence: high
-  note: Serving utility is identified from the EIA-861 service-territory file; RTO=PJM
-    Interconnection is authoritative. The retail service-territory boundary is formally
-    confirmed against the EIA-861 territory file / PUCO map (#94).
+  note: 'Serving utility is identified from the EIA-861 service-territory file; RTO=PJM
+    Interconnection is authoritative. The retail service-territory boundary is NOT
+    yet confirmed: no boundary check is recorded for this site (the utility is identified,
+    not checked), so the site''s place in the territory remains to be confirmed against
+    the EIA-861 territory file / PUCO map (#94).'
 utility_profile:
   utility: Dayton Power & Light Co
   ownership: Investor Owned

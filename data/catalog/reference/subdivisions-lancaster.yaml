@@ -1,0 +1,37 @@
+id: subdivisions-lancaster
+title: Fairfield County Political-Subdivision Meeting-Records Registry (Lancaster)
+scope: reference
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Hand-curated registry, scaffolded empty by `watermark onboard lancaster` (2026-12-22). No
+    Fairfield County roster is committed yet, so no body is enumerated and no discovery sweep
+    has run. When one lands, publishing blocks come from a read-only discovery pass
+    (`watermark --site lancaster subdivisions discover`) folded in by hand — discovery never
+    rewrites this file, so it is not a regenerator.
+license: Public records (local government open data)
+access_tier: public
+# A peer registry, slug-scoped like subdivisions-canton and deliberately not a `{site}`-templated
+# entry: each is grounded in its own county's roster and reviewed body by body. Empty is the
+# honest state until a roster lands, and it does not make `record` live.
+site_scope: site:lancaster
+storage:
+- relpath: reference/subdivisions/lancaster/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- fairfield-county
+- lancaster
+- meeting-records
+notes: >-
+  EMPTY SCAFFOLD (#2375). Next step: commit a Fairfield County directory of officials under
+  data/documents/lancaster/reference/, enumerate the meeting-holding bodies from it (the
+  City of Lancaster's council at minimum, plus the townships around the watershed point and the county
+  commissioners), then run discovery and fold confirmed publishing blocks in by hand.

@@ -1,6 +1,6 @@
 {
   "site": "coshocton",
-  "catalog_version": "00fb3c3cab766de15c2065915afacc4bce50895ac4d2a227e3b7766b68858d4c",
+  "catalog_version": "f83bf2a66cb83706d298fd0535623c733c19ce0957ec0cb9b93d15b2e5d66d48",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1065,6 +1065,14 @@
       "site": "coshocton",
       "local_id": "sos",
       "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:coshocton:subdivisions-coshocton",
+      "kind": "dataset",
+      "site": "coshocton",
+      "local_id": "subdivisions-coshocton",
+      "title": "Coshocton County Political-Subdivision Meeting-Records Registry (Coshocton)",
       "feed": "catalog"
     },
     {

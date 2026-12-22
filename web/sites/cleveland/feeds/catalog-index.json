@@ -1,6 +1,6 @@
 {
   "site": "cleveland",
-  "catalog_version": "ddc474f3ca5cd2e4d0907cc2c4b3ee7ebdfa0dfb506c59c9a09572808450a484",
+  "catalog_version": "6a3cd0675bfc583d0982aeebc550cfd0ca420cb882356ac6066ab8896d9311cd",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1060,6 +1060,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:cleveland:subdivisions-cleveland",
+      "kind": "dataset",
+      "site": "cleveland",
+      "local_id": "subdivisions-cleveland",
+      "title": "Cuyahoga County Political-Subdivision Meeting-Records Registry (Cleveland)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:cleveland:thermal",
       "kind": "dataset",
       "site": "cleveland",
@@ -1108,6 +1116,38 @@
       "feed": "catalog"
     },
     {
+      "handle": "entity:cleveland:EQUILON CLEVELAND TERMINAL",
+      "kind": "entity",
+      "site": "cleveland",
+      "local_id": "EQUILON CLEVELAND TERMINAL",
+      "title": "EQUILON CLEVELAND TERMINAL",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:cleveland:FORD MOTOR",
+      "kind": "entity",
+      "site": "cleveland",
+      "local_id": "FORD MOTOR",
+      "title": "FORD MOTOR COMPANY",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:cleveland:FORD MOTOR CO CLEVELAND ENGINE PLANTS",
+      "kind": "entity",
+      "site": "cleveland",
+      "local_id": "FORD MOTOR CO CLEVELAND ENGINE PLANTS",
+      "title": "FORD MOTOR CO CLEVELAND ENGINE PLANTS",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:cleveland:FORD MOTOR CO WALTON HILLS STAMPING PLANT",
+      "kind": "entity",
+      "site": "cleveland",
+      "local_id": "FORD MOTOR CO WALTON HILLS STAMPING PLANT",
+      "title": "FORD MOTOR CO-WALTON HILLS STAMPING PLANT",
+      "feed": "entities"
+    },
+    {
       "handle": "entity:cleveland:GENERAL DYNAMICS",
       "kind": "entity",
       "site": "cleveland",
@@ -1121,6 +1161,38 @@
       "site": "cleveland",
       "local_id": "GENERAL DYNAMICS LAND SYSTEMS",
       "title": "General Dynamics Land Systems Inc.",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:cleveland:MARATHON PETROLEUM",
+      "kind": "entity",
+      "site": "cleveland",
+      "local_id": "MARATHON PETROLEUM",
+      "title": "MARATHON PETROLEUM CORPORATION",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:cleveland:MARATHON PETROLEUM CO CLEVELAND ASP TERMINAL",
+      "kind": "entity",
+      "site": "cleveland",
+      "local_id": "MARATHON PETROLEUM CO CLEVELAND ASP TERMINAL",
+      "title": "MARATHON PETROLEUM CO - CLEVELAND ASP TERMINAL",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:cleveland:MPLX TERMINALS LLC BRECKSVILLE OH TERMINAL",
+      "kind": "entity",
+      "site": "cleveland",
+      "local_id": "MPLX TERMINALS LLC BRECKSVILLE OH TERMINAL",
+      "title": "MPLX TERMINALS LLC - BRECKSVILLE OH TERMINAL",
+      "feed": "entities"
+    },
+    {
+      "handle": "entity:cleveland:SHELL PLC",
+      "kind": "entity",
+      "site": "cleveland",
+      "local_id": "SHELL PLC",
+      "title": "SHELL PLC",
       "feed": "entities"
     }
   ]
