@@ -297,6 +297,7 @@ _LIMA = SiteProfile(
         ),
     ),
     serving_utility_source="document",
+    serving_utility_territory_check="PUCO map named as the formal confirmation in the cited relator appendix, with AEP Ohio's tariff threshold and Allen County minutes",
     serving_utility_citation=(
         "relator data appendix (data/extracted/legal/select-committee-2026/relator-testimony/"
         "bosc-data-appendix-2026-06-01.md): the 25 MW threshold 'matches the AEP Ohio tariff'; "
@@ -589,6 +590,7 @@ _FINDLAY = SiteProfile(
     # +300 MW — is NOT inlined there: `GridProfile` is an `extra="forbid"` model of connector-
     # pulled denominators that the next run rewrites, so the posture lives as cited corpus
     # records under data/extracted/grid/findlay/ and this citation points at them (#1464).
+    serving_utility_territory_check="PUCO certified-territory map (cited)",
     serving_utility_citation=(  # [reference] not Lima's corpus
         "EIA-861 service-territory file (Ohio Power Co #14006) + PUCO certified-territory map; "
         "AEP Ohio serving Findlay corroborated by the City of Findlay (AEP smart-meter notice); "
@@ -824,6 +826,7 @@ _FORT_WAYNE = SiteProfile(
             ),
         ),
     ),
+    serving_utility_territory_check="Indiana IURC certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (Indiana Michigan Power Co #9324, an AEP subsidiary) + "
         "Indiana IURC certified-territory; I&M serves the Fort Wayne area (Google Project Zodiac campus)"
@@ -1151,6 +1154,7 @@ _VAN_WERT = SiteProfile(
             ),
         ),
     ),
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (Ohio Power Co #14006) + PUCO certified-territory; AEP Ohio "
         "serving the City of Van Wert corroborated by the Van Wert County AEP Ohio electric-aggregation program"
@@ -1262,6 +1266,7 @@ _TOLEDO = SiteProfile(
     passby_secondary_cfs=0.0,
     # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
     facilities=(),  # [open] the data-center dimension onboarding doesn't capture (no disclosed facility)
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (The Toledo Edison Co #18997, a FirstEnergy operating "
         "company) + PUCO certified-territory; Toledo Edison serves the Toledo metro"
@@ -1390,6 +1395,7 @@ _DEFIANCE = SiteProfile(
     passby_secondary_cfs=0.0,
     # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
     facilities=(),  # [open] the data-center dimension onboarding doesn't capture (no disclosed facility)
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (The Toledo Edison Co #18997, a FirstEnergy operating "
         "company; the largest IOU in Defiance County) + PUCO certified-territory; the City of "
@@ -1715,6 +1721,7 @@ _OTTAWA = SiteProfile(
     # (~1,700 ac at Buffalo, announced March 2026) and owns the obvious search terms — it is not
     # this county. One check stays [open]: the paywalled Toledo Blade article of 2025-12-13.
     facilities=(),  # [verified] no disclosed facility — see data/extracted/ottawa/data-centers.md
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (Ohio Power Co #14006) + PUCO certified-territory: AEP Ohio "
         "serves the incorporated Village of Ottawa; rural Putnam County is served by cooperatives "
@@ -5033,6 +5040,7 @@ _PORTSMOUTH = SiteProfile(
             ),
         ),
     ),
+    serving_utility_territory_check="PUCO Electric Service Areas layer queried at the Dazzler footprint, 2026-12-17",
     serving_utility_citation=(
         "AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PUCO Electric Service Areas layer "
         "returns AEP Ohio, and no co-op, at the Dazzler footprint 38.6067,-82.8392 (queried "

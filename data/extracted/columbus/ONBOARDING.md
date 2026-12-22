@@ -39,4 +39,4 @@ Columbus / Franklin County is the **Scioto mainstem metro core** (Scioto epic #4
 - [ ] basin-screen coverage is sane for this site's receiving waters. (**Pending the Scioto ECHO inventory pull — `watermark npdes --basin scioto`.**)
 - [ ] A per-jurisdiction County/City GIS connector exists. (Parcels = OGRIP-Franklin; zoning = City of Columbus REST, schema-wiring deferred.)
 - [x] Self-research first pass reviewed (`--research` run 2026-06-22 + a web discover-and-pin sweep; register in `data-centers.md`). Primary-instrument ingestion (PUCO docket / air PTIs / abatement / deeds) is the open residual.
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'columbus' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
+- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'columbus' in data/sites.yaml, then run `watermark sites sync`; parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.

@@ -39,4 +39,4 @@ New Albany / Licking County is the network's **third-basin branch** (Scioto epic
 - [ ] basin-screen coverage is sane for this site's receiving waters. (**Pending the Scioto ECHO inventory pull — `watermark npdes --basin scioto`.**)
 - [ ] A per-jurisdiction County/City GIS connector exists. (Parcels = OGRIP-Licking substitute; zoning `[open]`; Licking's own REST is down.)
 - [x] Self-research first pass reviewed (`--research` run 2026-06-22 + a web discover-and-pin sweep; register in `data-centers.md`). Primary-instrument ingestion (air PTI / deeds / SOS / abatements) is the open residual.
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'new-albany' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
+- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'new-albany' in data/sites.yaml, then run `watermark sites sync`; parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.

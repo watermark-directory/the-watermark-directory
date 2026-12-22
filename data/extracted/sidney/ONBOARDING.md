@@ -48,7 +48,7 @@ Living record for the Sidney watershed point (basin: great-miami), scaffolded by
   Follow-up, deliberately **not** taken here: the neighbouring `upper great miami river` entry carries the same 24.0 cfs from Piqua's own fact sheet (1PD00008) and is likewise unbound, so the PIQUA WWTP still screens at 30.29:1 against the proxy rather than ~1.78:1. That is Troy·Piqua's call to make deliberately (#1274), not a side effect of Sidney's promotion.
 - [x] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md). **(#1379 — `shelby_gis` parcels + `sidney_gis` zoning.)**
 - [x] Self-research first pass reviewed (run with --research; triage data/research/<slug>-<date>/). **(Satisfied 2026-06-22 — this box was simply never ticked; see the Self-research section below, which records the run, its cost, and all five proposals filed as sub-issues of #481. Reconciled in #1992.)**
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'sidney' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
+- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'sidney' in data/sites.yaml, then run `watermark sites sync`; parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
 
 ## Self-research (Phase 5; #247) — 2026-06-22
 

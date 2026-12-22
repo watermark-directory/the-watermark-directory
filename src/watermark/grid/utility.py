@@ -160,11 +160,6 @@ def _serving_utility(
         else "identified from the EIA-861 service-territory file"
     )
     benchmark = prof.serving_utility_is_county_benchmark
-    # A ``[reference]``-tagged citation records a utility IDENTIFIED (a Census-centroid read, a
-    # city document naming its utility) but never checked against the service-territory boundary.
-    # The note must not then claim that check was made (#2387 review): it says the boundary is
-    # still to be confirmed. Untagged citations keep the confirmed wording they carried before.
-    boundary_open = prof.serving_utility_citation.lstrip().startswith("[reference]")
     # A county benchmark is a denominator, not an identification of who serves the campus: the
     # value says so where it is read, and the note says what every downstream share is against.
     subject = (
@@ -210,37 +205,42 @@ def _serving_utility(
             citation=reg_citation,
             confidence="high",
         ),
-        note=(
-            (
-                f"{subject}; {rto_clause}. The retail service-territory boundary is NOT yet "
-                f"confirmed: the utility citation is [reference] (identified, not checked), so "
-                f"the site's place in the territory remains to be confirmed against "
-                + (
-                    "the EIA-861 service-territory file (#94)."
-                    if is_public
-                    else f"the EIA-861 territory file / {reg_short} map (#94)."
-                )
-            )
-            if boundary_open and not benchmark
-            else (
-                f"{subject}; {rto_clause}. The retail "
-                f"service area is the utility's own ({reg_short}), not a PUC-certified IOU "
-                f"territory; it is confirmed against the EIA-861 service-territory file (#94)."
-            )
-            if is_public
-            else (
-                f"{subject}; {rto_clause}. The campus's own retail utility can be confirmed only "
-                f"against the {reg_short} service-territory map (#94), not this county-grained "
-                f"EIA-861 file."
-            )
-            if benchmark
-            else (
-                f"{subject}; {rto_clause}. The retail "
-                f"service-territory boundary is formally confirmed against the EIA-861 territory "
-                f"file / {reg_short} map (#94)."
-            )
-        ),
+        note=f"{subject}; {rto_clause}. {_boundary_clause(prof, reg_short, is_public, benchmark)}",
         county_benchmark=benchmark,
+    )
+
+
+def _boundary_clause(prof: SiteProfile, reg_short: str, is_public: bool, benchmark: bool) -> str:
+    """What the record says about WHERE the utility's boundary runs (#94, #2387 review).
+
+    A formal confirmation is claimed only when the profile records the check
+    (``serving_utility_territory_check``); otherwise the utility is identified — from the
+    county-grained EIA-861 file, a Census centroid or a city page — and the boundary is stated as
+    still to be confirmed. A county benchmark is never the campus's utility, so it says that.
+    """
+    check = prof.serving_utility_territory_check.strip()
+    if benchmark:
+        return (
+            f"The campus's own retail utility can be confirmed only against the {reg_short} "
+            f"service-territory map (#94), not this county-grained EIA-861 file."
+        )
+    area = (
+        f"The retail service area is the utility's own ({reg_short}), not a PUC-certified IOU "
+        f"territory; "
+        if is_public
+        else "The retail service-territory boundary "
+    )
+    if check:
+        return f"{area}{'it ' if is_public else ''}is formally confirmed: {check} (#94)."
+    against = (
+        "the EIA-861 service-territory file"
+        if is_public
+        else f"the EIA-861 territory file / {reg_short} map"
+    )
+    return (
+        f"{area}{'its boundary ' if is_public else ''}is NOT yet confirmed: no boundary check is "
+        f"recorded for this site (the utility is identified, not checked), so the site's place "
+        f"in the territory remains to be confirmed against {against} (#94)."
     )
 
 

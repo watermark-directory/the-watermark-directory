@@ -89,4 +89,4 @@ inventory is run (Greene Co, 20 facilities / 17 scored).
 - [ ] basin-screen coverage is sane for this site's receiving waters. (**Currently the Maumee inventory — a Little Miami 7Q10 + the Scenic-River overlay are required.**)
 - [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md).
 - [x] Self-research first pass reviewed (Phase 5, 2026-06-21; receiving-water screen empty + Scenic-River overlay unquantified, data-center economics argue against a cluster; proposals triaged — 4 filed as sub-issues of #444, 1 resolved recorded above).
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'xenia' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
+- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'xenia' in data/sites.yaml, then run `watermark sites sync`; parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.

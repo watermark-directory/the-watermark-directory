@@ -472,35 +472,32 @@ def test_only_springfield_is_a_county_benchmark_and_the_flag_is_silent_elsewhere
         assert "county_benchmark" not in text, slug
 
 
-def test_a_reference_tagged_utility_never_claims_a_confirmed_boundary() -> None:
-    """A ``[reference]`` citation records a utility identified, not boundary-checked. Lancaster's
-    names AEP Ohio from a city ordinance while South Central Power serves part of the city, so
-    its note must not say the territory boundary "is formally confirmed" (CodeRabbit on PR
-    #2387). An untagged IOU citation keeps the confirmed wording, and a municipal one names the
-    EIA-861 file rather than a regulator's map."""
-    assert SITES["lancaster"].serving_utility_citation.startswith("[reference]")
-    su = _serving_utility(
-        Settings(site="lancaster", data_dir=REPO_ROOT / "data"),
-        "Ohio Power Co",
-        ownership="Investor Owned",
-    )
-    assert "NOT yet confirmed" in su.note
-    assert "formally confirmed" not in su.note
-    assert "PUCO map (#94)" in su.note
+def test_only_a_recorded_territory_check_claims_a_confirmed_boundary() -> None:
+    """The note says the boundary "is formally confirmed" only where the profile records the check
+    (``serving_utility_territory_check``) and names it (CodeRabbit on PR #2387). A utility
+    identified from the county-grained EIA-861 file, a Census centroid or a city page is
+    identified, not boundary-checked: Lancaster (a city ordinance; South Central Power also in the
+    city), Piketon (an untagged citation naming the PORTS interconnect, no boundary read) and
+    Troy-Piqua (whose own citation calls its muni/IOU split [inference]) all say it is NOT yet
+    confirmed. A municipal names the EIA-861 file rather than a regulator's map."""
 
-    assert not SITES["findlay"].serving_utility_citation.startswith("[reference]")
-    iou = _serving_utility(
-        Settings(site="findlay", data_dir=REPO_ROOT / "data"),
-        "Ohio Power Co",
-        ownership="Investor Owned",
-    )
-    assert "formally confirmed" in iou.note
+    def note(site: str, name: str, ownership: str = "Investor Owned") -> str:
+        settings = Settings(site=site, data_dir=REPO_ROOT / "data")
+        return _serving_utility(settings, name, ownership=ownership).note
 
-    muni = _serving_utility(
-        Settings(site="wapakoneta", data_dir=REPO_ROOT / "data"),
-        "City of Wapakoneta - (OH)",
-        ownership="Municipal",
-    )
-    assert "NOT yet confirmed" in muni.note
-    assert "EIA-861 service-territory file (#94)" in muni.note
-    assert "home rule, OH map" not in muni.note
+    for site in ("lancaster", "piketon", "troy-piqua"):
+        assert not SITES[site].serving_utility_territory_check, site
+        n = note(site, "Ohio Power Co")
+        assert "NOT yet confirmed" in n and "formally confirmed" not in n, site
+    assert "PUCO map (#94)" in note("lancaster", "Ohio Power Co")
+
+    assert SITES["findlay"].serving_utility_territory_check
+    checked = note("findlay", "Ohio Power Co")
+    assert "formally confirmed: PUCO certified-territory map" in checked
+    assert "NOT yet confirmed" not in checked
+
+    muni = note("wapakoneta", "City of Wapakoneta - (OH)", ownership="Municipal")
+    assert "PUC-certified IOU territory" in muni
+    assert "NOT yet confirmed" in muni
+    assert "EIA-861 service-territory file (#94)" in muni
+    assert "home rule, OH map" not in muni
