@@ -152,6 +152,10 @@ cmd_set() {
 
 Rotation applied and verified.
 
+  Commit deploy/Pulumi.prod.yaml (the value is awskms-encrypted, so it is safe to commit).
+  A key that only lives in one operator's working tree is drift: the next pulumi up from a
+  clean checkout throws on it (#2182).
+
   Next: revoke the OLD value at its provider — that step closes the overlap window and is
   the one nothing here can do for you. ${env_var} · see SECRETS.md for the per-secret
   correctness check to run before revoking.
@@ -161,7 +165,8 @@ EOF
 # --- turnstile --------------------------------------------------------------------------
 cmd_turnstile() {
   local account sitekey
-  account="$(pulumi config get "${NAMESPACE}:cloudflareAccountId" </dev/null 2>/dev/null || true)"
+  # CLOUDFLARE_ACCOUNT_ID wins, so CI (pages.yml has no Pulumi login) can reach the API too.
+  account="${CLOUDFLARE_ACCOUNT_ID:-$(pulumi config get "${NAMESPACE}:cloudflareAccountId" </dev/null 2>/dev/null || true)}"
   [[ -n "$account" ]] || die "could not read ${NAMESPACE}:cloudflareAccountId from the stack config"
   [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]] || die "CLOUDFLARE_API_TOKEN is not set (needs Turnstile Sites: Write)"
   # `|| true` so a pulumi failure doesn't trip `set -e` before the check below can print the
@@ -208,7 +213,8 @@ cmd_verify() {
   # Tier 1 — project config. Best-effort: skipped, not failed, without a token or jq, so
   # `verify` still works for anyone who can reach the site but not the Cloudflare account.
   local account project
-  account="$(pulumi config get "${NAMESPACE}:cloudflareAccountId" </dev/null 2>/dev/null || true)"
+  # CLOUDFLARE_ACCOUNT_ID wins, so CI (pages.yml has no Pulumi login) can reach the API too.
+  account="${CLOUDFLARE_ACCOUNT_ID:-$(pulumi config get "${NAMESPACE}:cloudflareAccountId" </dev/null 2>/dev/null || true)}"
   project="$(pulumi config get "${NAMESPACE}:pagesProject" </dev/null 2>/dev/null || echo "the-watermark-directory")"
   if [[ -n "${CLOUDFLARE_API_TOKEN:-}" && -n "$account" ]] && command -v jq >/dev/null; then
     echo "-- Pages project env vars (${project})"
@@ -252,6 +258,11 @@ cmd_verify() {
     code="$(tail -n1 <<<"$out")"
     if [[ -z "$code" ]]; then
       note "FAIL  ${path} unreachable"
+      failures=$((failures + 1))
+    elif [[ "$code" == 3?? ]]; then
+      # Not followed on purpose: a redirect means the probe never reached the Function, so
+      # passing it would certify a secret nobody checked.
+      note "FAIL  ${path} HTTP ${code} — redirected; the probe never reached the Function"
       failures=$((failures + 1))
     elif [[ "$code" == "500" ]] && grep -q 'endpoint is misconfigured' <<<"$out"; then
       note "FAIL  ${path} 500 endpoint is misconfigured — a required secret is absent"

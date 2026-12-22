@@ -88,8 +88,12 @@ const features = validateFeatures(
 // Secrets — set out of band via `pulumi config set --secret watermark-deploy:<key>`
 // ---------------------------------------------------------------------------
 // These are written as secret_text env vars to the Pages project by `pulumi up`,
-// replacing manual dashboard steps. Each is optional so `pulumi up` doesn't fail
-// before the secret is provisioned; missing vars are simply omitted from Pages.
+// replacing manual dashboard steps. A secret is optional ONLY while the feature that
+// consumes it is off: the guards below throw when an enabled feature lacks its secret
+// (ask ⇒ anthropicApiKey, submissions ⇒ tipsAppId + tipsAppPrivateKey, stories/contacts ⇒
+// storiesLakebaseUrl). Otherwise an absent var is omitted from Pages, and the endpoint
+// answers `500 endpoint is misconfigured` — which the post-deploy probe in pages.yml
+// (`rotate.sh verify`) turns into a red deploy (#1540).
 //
 // The namespace is the Pulumi PROJECT name — `watermark-deploy` (Pulumi.yaml) — not the
 // `bosc-deploy` S3 state prefix. `pulumi config set` accepts any namespace without
@@ -664,6 +668,12 @@ if (features.ask && !anthropicApiKey) {
     throw new Error(
         "features.yaml: ask=true but watermark-deploy:anthropicApiKey is not set in Pulumi config. " +
         "Run: pulumi config set --secret watermark-deploy:anthropicApiKey <key>",
+    );
+}
+if (features.submissions && (!tipsAppId || !tipsAppPrivateKey)) {
+    throw new Error(
+        "features.yaml: submissions=true but watermark-deploy:tipsAppId / tipsAppPrivateKey is not set in Pulumi config. " +
+        "Run: pulumi config set --secret watermark-deploy:tipsAppId <id> (and tipsAppPrivateKey <pkcs8-pem>)",
     );
 }
 if (features.auth && !authEnabled) {

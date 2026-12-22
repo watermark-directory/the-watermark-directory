@@ -177,3 +177,30 @@ jobs:
           mise exec -- wrangler pages deploy --branch=main 2>&1 | tee deploy.log
           url="$(grep -oiE 'https://[a-z0-9._-]+\.pages\.dev' deploy.log | tail -n 1)"
           echo "deployment-url=$url" >> "$GITHUB_OUTPUT"
+      # Post-deploy secret-presence check (#1540). /api/ask and /api/submit check their
+      # secrets BEFORE parsing the body, so an empty POST tells "secrets present" (400/401/403)
+      # apart from "a secret is missing" (500 {"error":"endpoint is misconfigured"}). This
+      # turns the 2026-07-14 failure mode — a green deploy that 500s at runtime — into a red
+      # run. It is the same probe the rotation runbook uses (deploy/rotate.sh verify), so the
+      # two cannot drift. With the account id + token it also reads the Pages project's env
+      # vars and fails if a required secret is absent or not secret_text.
+      #
+      # Probes the deployment just cut (its pages.dev URL) first, then the canonical domain.
+      # Retries briefly: a fresh deployment can take a few seconds to answer.
+      - name: Verify the deployed endpoints have their secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the.watermark.directory' }}
+        run: |
+          set -euo pipefail
+          for url in ${DEPLOYMENT_URL:+"$DEPLOYMENT_URL"} "$SITE_URL"; do
+            ok=""
+            for attempt in 1 2 3; do
+              if ./deploy/rotate.sh verify --url "$url"; then ok=1; break; fi
+              echo "verify against ${url} failed (attempt ${attempt}/3); retrying in 15s" >&2
+              sleep 15
+            done
+            [[ -n "$ok" ]] || { echo "::error::${url} is missing a Function secret — see deploy/SECRETS.md" >&2; exit 1; }
+          done
