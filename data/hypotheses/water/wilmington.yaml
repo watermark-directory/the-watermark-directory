@@ -1,0 +1,28 @@
+site: wilmington
+hypothesis: water
+signal: watch
+tag: open
+sub_thesis: coercion
+group: coercion
+fields:
+  wwtp: "City of Wilmington WWTP (NPDES OH0028134, 3.0 MGD design, to Lytle Creek) — the likely route [inference]: Ohio EPA coverage 1GC11129 records two force mains toward the WWTP"
+  gap: "Not yet measured: no DMR for OH0028134 is committed. The low-flow screen finds the WWTP's own design discharge already gets 0.0015:1 chronic dilution at Lytle Creek's 7Q10, before any campus flow."
+citations:
+  - source: data/extracted/oepa/wilmington/1GC11129.cgp.epa.yaml
+    source_kind: document
+    confidence: medium
+    note: >-
+      Construction coverage approved 2026-10-20: a 12-inch water main and two force mains (10-inch
+      and 6-inch) toward the WWTP, to be City-owned. A pipe diameter is not a flow.
+  - source: data/reference/echo/little-miami-wwtp.potw.yaml
+    source_kind: connector
+    confidence: high
+    note: OH0028134 design flow 3.0 MGD (EPA ECHO).
+  - source: data/reference/oepa/cooling-reconciliation.yaml
+    source_kind: derived
+    confidence: low
+    note: >-
+      Cohort row outcome gap: no documented makeup or blowdown for the hybrid_adiabatic claim;
+      predicted makeup 1.86 MGD at the screening IT load. Open leads: the water reservation and the
+      industrial-user permit (WIL-WATER-RESERVATION, WIL-DISCHARGE-ROUTE; #1688).
+# open — the receiving plant is likely, not established, and its actual flow is not pulled.

@@ -1,0 +1,26 @@
+site: springfield
+hypothesis: water
+signal: watch
+tag: open
+sub_thesis: coercion
+group: coercion
+fields:
+  wwtp: "Not established for the campus — the Service Director's statement limits its wastewater to \"restrooms and sinks\"; the City's plant is the Springfield WRF (Ohio EPA 1PE00007)"
+  gap: "Not assessable: no cooling discharge to the City sewer is on the record, and no DMR for the WRF is committed."
+citations:
+  - source: data/extracted/springfield/data-centers.md
+    source_kind: document
+    confidence: medium
+    note: >-
+      Approved City Commission minutes, 2025-11-18: the data center "is expected to use
+      approximately 300,000 gallons of water per day", closed-loop, wastewater "limited to
+      restrooms and sinks"; ~9 MGD pumped against 18 MGD capacity.
+  - source: data/reference/oepa/cooling-reconciliation.yaml
+    source_kind: derived
+    confidence: low
+    note: >-
+      B3 (#1683) outcome gap: no metered makeup or blowdown. The 0.3 MGD is a ceiling disclosed by
+      the claim's own source, so it can neither corroborate "not evaporative" nor re-archetype.
+      Open lead: the City water-service agreement, metered use and any pretreatment record
+      (WATER-300K; #1688).
+# open — the operator's statement puts no cooling flow in the sewer; that is a claim, not a record.
