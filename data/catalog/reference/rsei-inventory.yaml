@@ -41,4 +41,6 @@ notes: Per-facility RSEI Score/Hazard/pounds for Allen County, OH (FIPS 39003), 
   individually, so a score spread thinly across years no longer floors to 0.0. `top_chemicals` ties (equal
   Score and pounds) break on chemical name, CAS and number, so the order no longer depends on the hash seed.
   `watermark rsei --all-sites` regenerates every registered site's inventory in one pass over the archive,
-  which is cached once in the shared bulk store rather than per worktree.
+  which is cached once in the shared bulk store rather than per worktree. Each facility carries `scored`,
+  taken from its UNROUNDED modeled total - a positive total below 0.05 displays as a 0.0 Score but is still
+  modeled, so it counts toward `scored_facility_count` and the GIS layer does not label it "no modeled Score".

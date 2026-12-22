@@ -1009,6 +1009,9 @@ export interface RseiFacility {
   city?: string | null;
   pounds?: number | null;
   score?: number | null;
+  /** True when EPA's UNROUNDED modeled total is positive. `score` is rounded to 0.1, so a
+   *  modeled facility can show 0.0 — read "was it modeled?" from this, never `score > 0`. */
+  scored?: boolean;
   [k: string]: unknown;
 }
 

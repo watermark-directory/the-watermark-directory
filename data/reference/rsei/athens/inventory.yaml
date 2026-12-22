@@ -11,8 +11,10 @@ meta:
     rows. Nothing is estimated by BOSC.
   - Score is EPA's modeled, population-weighted Risk-Screening Score (unitless, comparative only — NOT
     a risk or a concentration). Hazard = pounds x toxicity weight (no exposure/population term).
-  - A facility with reported pounds but a zero Score released only non-modeled media/chemicals in the
-    modeled years — faithful to the data, not a gap.
+  - 'A facility with reported pounds but no modeled total (`scored: false`) released only non-modeled
+    media/chemicals in the modeled years — faithful to the data, not a gap.'
+  - 'Scores are rounded to 0.1, so a facility with a positive modeled total below 0.05 displays a Score
+    of 0.0 while carrying `scored: true` — it is modeled, and counted in `scored_facility_count`.'
   - RSEI tracks TRI reporters; small/unpermitted sources and non-TRI chemicals are out of scope by construction.
 county_fips: '39009'
 county_name: Athens County, OH
@@ -30,6 +32,7 @@ facilities:
   fips: '39009'
   naics: '336360'
   water_releases: false
+  scored: true
   score: 120.8
   cancer_score: 119.3
   noncancer_score: 2.5
@@ -121,6 +124,7 @@ facilities:
   fips: '39009'
   naics: '326199'
   water_releases: false
+  scored: true
   score: 1.5
   cancer_score: 0.0
   noncancer_score: 1.5
