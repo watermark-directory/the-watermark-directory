@@ -59,8 +59,21 @@ _UNRESOLVED_KEY = re.compile(r"\bohio_sos_agent:\s*null\b|\bsos_registrations_pu
 # The same fields standing alone on their line (a YAML comment may follow): the only lines a
 # `path:line` citation can cover, because nothing else on them can name an entity.
 _STANDALONE_KEY = re.compile(
-    r"^\s*(?:-\s+)?(?:ohio_sos_agent:\s*null|sos_registrations_pulled:\s*false)\s*(?:#.*)?$"
+    r"^\s*(?:-\s+)?(?:ohio_sos_agent:\s*null|sos_registrations_pulled:\s*false)\s*(?:#(?P<c>.*))?$"
 )
+# A word in that comment that could be part of a name; the registry's own name and the evidence
+# tags are not.
+_COMMENT_NAME_WORD = re.compile(r"\b(?!SOS\b|SoS\b)[A-Z][A-Za-z0-9]*")
+
+
+def _standalone_field(text: str) -> bool:
+    """A structured field alone on its line, with at most a comment that names nothing."""
+    m = _STANDALONE_KEY.match(text)
+    if m is None:
+        return False
+    comment = re.sub(r"\[[a-z]+\]", "", m.group("c") or "")
+    return _COMMENT_NAME_WORD.search(comment) is None
+
 
 _SCAN_SUFFIXES = frozenset({".md", ".yaml", ".yml"})
 
@@ -240,8 +253,6 @@ def _key(name: str) -> str:
     return _SUFFIX.sub("", words)
 
 
-# A token that, following a name, makes it a different entity: "Urbana Owner II", "OEE XX".
-_IDENTITY_TOKEN = re.compile(r"^(?:[ivxl]+|\d+[a-z]?)$", re.IGNORECASE)
 # Tokens that end a name rather than extend it.
 _CORPORATE_TOKENS = frozenset(
     {"llc", "l", "inc", "ltd", "co", "corp", "corporation", "company", "limited", "lp", "llp"}
@@ -249,24 +260,27 @@ _CORPORATE_TOKENS = frozenset(
 # Punctuation between a name and the next word ends the name: "… Liames. The filing …".
 _NAME_BREAK = re.compile(r"[.,;:()\[\]|`'\"/\u2013\u2014]")
 _WORD = re.compile(r"[A-Za-z0-9]+")
+# Words that end a name when they follow it: verbs and connectives, never a noun a name could
+# carry. Closed on purpose: a word missing here only means that line needs a `covers` pin.
+_NAME_ENDERS = frozenset(
+    {
+        "is", "was", "are", "were", "be", "been", "has", "have", "had", "stays", "stayed",
+        "remains", "remained", "holds", "held", "owns", "owned", "filed", "registered",
+        "and", "or", "nor", "but", "as", "in", "on", "at", "to", "for", "by", "with", "from",
+        "which", "who", "whose", "that", "still", "not", "also", "its", "s",
+    }
+)  # fmt: skip
 
 
 def _ends_the_name(text: str, end: int, nxt: re.Match[str] | None) -> bool:
     """Whether the name matched up to ``end`` is complete, not the start of a longer name."""
     if nxt is None or _NAME_BREAK.search(text, end, nxt.start()):
         return True
-    word = nxt.group()
-    if word.lower() in _CORPORATE_TOKENS:
-        return True
-    # "Xenon Holdings II LLC", "Xenon Holdings Services LLC": the name goes on.
-    if _IDENTITY_TOKEN.match(word) or word[0].isupper():
-        return False
-    # "Xenon Holdings services LLC": a corporate form later in the same clause means the words in
-    # between belong to the name. Conservative: "Xenon and Yttrium LLC" also fails, and is
-    # covered by a `covers` pin instead.
-    brk = _NAME_BREAK.search(text, nxt.start())
-    clause = text[nxt.start() : brk.start() if brk else len(text)]
-    return not any(w.group().lower() in _CORPORATE_TOKENS for w in _WORD.finditer(clause))
+    word = nxt.group().lower()
+    # Only a closed set of words can follow a complete name. Anything else ("Xenon Holdings
+    # Services", "… II", "… services [open]") may be more of the name, and an ambiguous boundary
+    # is not evidence: that line is pinned with `covers` instead.
+    return word in _CORPORATE_TOKENS or word in _NAME_ENDERS
 
 
 def _phrase_at(text: str, words: list[re.Match[str]], key: list[str]) -> bool:
@@ -314,7 +328,7 @@ def _covered(
         _norm(c.path) == u.path and c.text.strip() in u.text for row in rows for c in row.covers
     ):
         return True
-    return (u.path, u.line) in cited_lines and bool(_STANDALONE_KEY.match(u.text))
+    return (u.path, u.line) in cited_lines and _standalone_field(u.text)
 
 
 def check(manifest: PullManifest, data_dir: Path, site_slugs: frozenset[str]) -> list[str]:

@@ -298,3 +298,29 @@ def test_a_structured_field_inside_prose_is_still_prose(tmp_path: Path) -> None:
     )
     findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
     assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]
+
+
+def test_an_ambiguous_name_boundary_needs_a_pin(tmp_path: Path) -> None:
+    line = "Ohio SOS for Xenon Holdings services [open]"
+    _write(tmp_path, "extracted/lima/register.md", line + "\n")
+    row = _row(name="Xenon Holdings LLC")
+    assert len(check(PullManifest(entities=[row]), tmp_path, SLUGS)) == 1
+    pinned = _row(
+        name="Xenon Holdings LLC", covers=[{"path": "extracted/lima/register.md", "text": line}]
+    )
+    assert check(PullManifest(entities=[pinned]), tmp_path, SLUGS) == []
+
+
+def test_a_comment_naming_an_entity_takes_the_field_out_of_line_coverage(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "ohio_sos_agent: null # Ohio SOS for Yttrium Partners LP [open]\n"
+        "    ohio_sos_agent: null           # [open] — SoS registered agent not pulled\n",
+    )
+    row = _row(
+        name="Xenon Holdings LLC",
+        sources=["extracted/lima/register.md:1", "extracted/lima/register.md:2"],
+    )
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]

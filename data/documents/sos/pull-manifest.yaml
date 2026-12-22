@@ -237,6 +237,8 @@ entities:
   covers:
   - path: extracted/wilmington/ONBOARDING.md
     text: "- [~] **Data-center activity** — self-research first pass run (#247, 2026-06-22). `[verified]` **zero** Wilmin"
+  - path: extracted/wilmington/data-centers.md
+    text: "- SOS pull for the Ardent entity `[open]`; site water/power figures `[open]` — apply the §1.3"
   question: 'The second campus (545.893 ac, O-26-04..07). Establish the registered legal name before searching:
     a trade-name miss is not a negative.'
   status: unsearched
