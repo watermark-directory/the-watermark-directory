@@ -22,7 +22,7 @@ A county is not a parcel: the tariff sheet establishes Toledo Edison's territory
 
 ## Known gaps & caveats
 
-- Onboarding seed — **review every value against a cited source before promotion** (`web/src/lib/sites.ts` `status`/`selectable`, parity-gated).
+- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
 - County/City parcel & zoning GIS is jurisdiction-specific and is **not** populated by the portable reach connectors — it needs a per-jurisdiction connector (see `docs/onboarding.md`).
 - `grid-profile.yaml` is **connector-generated and `extra="forbid"`** — never hand-edit it. The only hand-authored input that reaches it is `SiteProfile.serving_utility_citation`; edit that and regenerate.
 - `load_share.share_of_utility_pct` is struck against the **muni's** retail sales and is a **magnitude comparison**, not the campus's serving-utility ratio — the campus is on a different grid. A per-facility serving-utility denominator is an open model follow-up.

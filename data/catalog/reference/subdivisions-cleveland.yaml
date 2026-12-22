@@ -33,5 +33,6 @@ tags:
 notes: >-
   EMPTY SCAFFOLD (#2375). Next step: commit a Cuyahoga County directory of officials under
   data/documents/cleveland/reference/, enumerate the meeting-holding bodies from it (the
-  Cleveland City Council at minimum, plus the townships around the watershed point and the county
-  commissioners), then run discovery and fold confirmed publishing blocks in by hand.
+  Cleveland City Council at minimum, plus the townships around the watershed point and the Cuyahoga County Council), then run discovery and fold confirmed publishing blocks in by hand.
+  Cuyahoga County is a charter county with an elected executive and council
+  (since 2011), not a board of commissioners.

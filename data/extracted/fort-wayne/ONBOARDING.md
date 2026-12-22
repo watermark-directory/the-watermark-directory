@@ -1,6 +1,6 @@
 # Onboarding — Fort Wayne (fort-wayne)
 
-Living record for the Fort Wayne watershed point (basin: maumee), scaffolded by `watermark onboard fort-wayne`. Check items as you complete them; the site is **not** promoted (`web/src/lib/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Fort Wayne watershed point (basin: maumee), scaffolded by `watermark onboard fort-wayne`. Check items as you complete them; the site is **not** promoted (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`) until the gate is clear.
 
 ## Dimension coverage
 

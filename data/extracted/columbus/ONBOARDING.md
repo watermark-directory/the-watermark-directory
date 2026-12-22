@@ -1,6 +1,6 @@
 # Onboarding — Columbus (columbus)
 
-Living record for the Columbus watershed point (basin: scioto), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/src/lib/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Columbus watershed point (basin: scioto), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`) until the gate is clear.
 
 Columbus / Franklin County is the **Scioto mainstem metro core** (Scioto epic #484, onboarding #486) — the largest municipal water user in the basin and **AEP's HQ city**. Receiving water = the **Scioto River** (the Olentangy joins downtown; Big Walnut + the Darby Creeks nearby); supply is a **managed metro** system — the **O'Shaughnessy / Hoover / Griggs upground reservoirs + well fields**, *not* a sole-source headwater (the inverse of the Miami buried valleys). Sink = the Ohio River at Portsmouth. Grid is the **PJM AEP** zone (AEP Ohio / Ohio Power #14006), AEP HQ being Columbus — the load that drives the contested **AEP Ohio data-center tariff** (PUCO).
 

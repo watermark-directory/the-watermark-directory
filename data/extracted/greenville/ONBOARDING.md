@@ -1,6 +1,6 @@
 # Onboarding — Greenville · Darke Co (greenville)
 
-Living record for the Greenville · Darke Co watershed point (basin: great-miami), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/src/lib/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Greenville · Darke Co watershed point (basin: great-miami), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`) until the gate is clear.
 
 ## Dimension coverage
 

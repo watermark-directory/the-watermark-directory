@@ -1,6 +1,6 @@
 # Onboarding — West Union · Adams Co (west-union)
 
-Living record for the West Union · Adams Co watershed point (basin: ohio-brush-creek), scaffolded by `bosc onboard`. Check items as you complete them; the site is **not** promoted (`web/src/lib/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the West Union · Adams Co watershed point (basin: ohio-brush-creek), scaffolded by `bosc onboard`. Check items as you complete them; the site is **not** promoted (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`) until the gate is clear.
 
 ## Dimension coverage
 

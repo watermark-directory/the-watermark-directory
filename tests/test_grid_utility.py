@@ -470,3 +470,37 @@ def test_only_springfield_is_a_county_benchmark_and_the_flag_is_silent_elsewhere
             continue
         text = (REPO_ROOT / "data" / SITES[slug].grid_relpath).read_text(encoding="utf-8")
         assert "county_benchmark" not in text, slug
+
+
+def test_a_reference_tagged_utility_never_claims_a_confirmed_boundary() -> None:
+    """A ``[reference]`` citation records a utility identified, not boundary-checked. Lancaster's
+    names AEP Ohio from a city ordinance while South Central Power serves part of the city, so
+    its note must not say the territory boundary "is formally confirmed" (CodeRabbit on PR
+    #2387). An untagged IOU citation keeps the confirmed wording, and a municipal one names the
+    EIA-861 file rather than a regulator's map."""
+    assert SITES["lancaster"].serving_utility_citation.startswith("[reference]")
+    su = _serving_utility(
+        Settings(site="lancaster", data_dir=REPO_ROOT / "data"),
+        "Ohio Power Co",
+        ownership="Investor Owned",
+    )
+    assert "NOT yet confirmed" in su.note
+    assert "formally confirmed" not in su.note
+    assert "PUCO map (#94)" in su.note
+
+    assert not SITES["findlay"].serving_utility_citation.startswith("[reference]")
+    iou = _serving_utility(
+        Settings(site="findlay", data_dir=REPO_ROOT / "data"),
+        "Ohio Power Co",
+        ownership="Investor Owned",
+    )
+    assert "formally confirmed" in iou.note
+
+    muni = _serving_utility(
+        Settings(site="wapakoneta", data_dir=REPO_ROOT / "data"),
+        "City of Wapakoneta - (OH)",
+        ownership="Municipal",
+    )
+    assert "NOT yet confirmed" in muni.note
+    assert "EIA-861 service-territory file (#94)" in muni.note
+    assert "home rule, OH map" not in muni.note

@@ -160,6 +160,11 @@ def _serving_utility(
         else "identified from the EIA-861 service-territory file"
     )
     benchmark = prof.serving_utility_is_county_benchmark
+    # A ``[reference]``-tagged citation records a utility IDENTIFIED (a Census-centroid read, a
+    # city document naming its utility) but never checked against the service-territory boundary.
+    # The note must not then claim that check was made (#2387 review): it says the boundary is
+    # still to be confirmed. Untagged citations keep the confirmed wording they carried before.
+    boundary_open = prof.serving_utility_citation.lstrip().startswith("[reference]")
     # A county benchmark is a denominator, not an identification of who serves the campus: the
     # value says so where it is read, and the note says what every downstream share is against.
     subject = (
@@ -207,6 +212,17 @@ def _serving_utility(
         ),
         note=(
             (
+                f"{subject}; {rto_clause}. The retail service-territory boundary is NOT yet "
+                f"confirmed: the utility citation is [reference] (identified, not checked), so "
+                f"the site's place in the territory remains to be confirmed against "
+                + (
+                    "the EIA-861 service-territory file (#94)."
+                    if is_public
+                    else f"the EIA-861 territory file / {reg_short} map (#94)."
+                )
+            )
+            if boundary_open and not benchmark
+            else (
                 f"{subject}; {rto_clause}. The retail "
                 f"service area is the utility's own ({reg_short}), not a PUC-certified IOU "
                 f"territory; it is confirmed against the EIA-861 service-territory file (#94)."

@@ -1,6 +1,6 @@
 # Onboarding — Coshocton (coshocton)
 
-Living record for the Coshocton watershed point (basin: muskingum), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/packages/core/src/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Coshocton watershed point (basin: muskingum), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`) until the gate is clear.
 
 ## Dimension coverage
 
