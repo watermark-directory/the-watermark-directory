@@ -224,8 +224,16 @@ cmd_verify() {
     if [[ -z "$body" ]]; then
       note "SKIP  could not read the project (token scope?)"
     else
+      # Require a feature's secrets only while the feature is on: the project's own
+      # ASK_ENABLED / SUBMISSIONS_ENABLED (plain_text, written by pulumi up) say which are.
       local name vartype
-      for name in TURNSTILE_SECRET_KEY ANTHROPIC_API_KEY TIPS_APP_ID TIPS_APP_PRIVATE_KEY; do
+      local -a required=(TURNSTILE_SECRET_KEY)
+      _project_flag() { jq -r --arg n "$1" '.result.deployment_configs.production.env_vars[$n].value // ""' <<<"$body"; }
+      if [[ "$(_project_flag ASK_ENABLED)" == "true" ]]; then required+=(ANTHROPIC_API_KEY)
+      else note "skip  ANTHROPIC_API_KEY (ASK_ENABLED is not true)"; fi
+      if [[ "$(_project_flag SUBMISSIONS_ENABLED)" == "true" ]]; then required+=(TIPS_APP_ID TIPS_APP_PRIVATE_KEY)
+      else note "skip  TIPS_APP_ID / TIPS_APP_PRIVATE_KEY (SUBMISSIONS_ENABLED is not true)"; fi
+      for name in "${required[@]}"; do
         vartype="$(jq -r --arg n "$name" \
           '.result.deployment_configs.production.env_vars[$n].type // "absent"' <<<"$body")"
         if [[ "$vartype" == "secret_text" ]]; then

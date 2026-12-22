@@ -667,13 +667,13 @@ void notifyDigestPermission;
 if (features.ask && !anthropicApiKey) {
     throw new Error(
         "features.yaml: ask=true but watermark-deploy:anthropicApiKey is not set in Pulumi config. " +
-        "Run: deploy/rotate.sh set anthropicApiKey (reads the key on stdin, so it stays out of shell history and ps)",
+        "Run (from deploy/): ./rotate.sh set anthropicApiKey (reads the key on stdin, so it stays out of shell history and ps)",
     );
 }
 if (features.submissions && (!tipsAppId || !tipsAppPrivateKey)) {
     throw new Error(
         "features.yaml: submissions=true but watermark-deploy:tipsAppId / tipsAppPrivateKey is not set in Pulumi config. " +
-        "Run: deploy/rotate.sh set tipsAppId, then deploy/rotate.sh set tipsAppPrivateKey " +
+        "Run (from deploy/): ./rotate.sh set tipsAppId, then ./rotate.sh set tipsAppPrivateKey " +
         "(each reads its value on stdin, so the private key stays out of shell history and ps)",
     );
 }
