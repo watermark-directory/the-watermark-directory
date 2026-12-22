@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-22T15:10:03.163345+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-22T16:56:26.627925+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **282** catalogued datasets — **244** reviewed.
-- **274** present and fresh · **1** stale · **7** LFS pointer (not materialized in this checkout).
+- **289** catalogued datasets — **244** reviewed.
+- **281** present and fresh · **1** stale · **7** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -107,7 +107,7 @@ Snapshot reconciled: **2026-12-22T15:10:03.163345+00:00**. Regenerate with `wate
 | reference | rsei | 2 | 2 | 0 | 0 |
 | reference | sidney | 2 | 2 | 0 | 0 |
 | reference | springfield-gis | 1 | 1 | 0 | 0 |
-| reference | subdivisions | 16 | 16 | 0 | 0 |
+| reference | subdivisions | 23 | 23 | 0 | 0 |
 | reference | thermal | 2 | 2 | 0 | 0 |
 | reference | troy-piqua | 1 | 1 | 0 | 0 |
 | reference | troy-piqua-gis | 1 | 1 | 0 | 0 |
@@ -121,23 +121,23 @@ Snapshot reconciled: **2026-12-22T15:10:03.163345+00:00**. Regenerate with `wate
 
 | site | relevant | present | missing |
 | --- | --- | --- | --- |
-| akron | 63 | 43 | 20 |
+| akron | 64 | 49 | 15 |
 | ashville | 64 | 50 | 14 |
-| athens | 63 | 43 | 20 |
+| athens | 64 | 48 | 16 |
 | bowling-green | 68 | 58 | 10 |
 | bryan | 65 | 50 | 15 |
 | canton | 64 | 50 | 14 |
-| cleveland | 63 | 43 | 20 |
+| cleveland | 64 | 48 | 16 |
 | columbus | 63 | 49 | 14 |
-| coshocton | 64 | 44 | 20 |
+| coshocton | 65 | 50 | 15 |
 | defiance | 66 | 52 | 14 |
 | findlay | 76 | 66 | 10 |
-| fort-recovery | 63 | 43 | 20 |
+| fort-recovery | 64 | 49 | 15 |
 | fort-wayne | 54 | 45 | 9 |
-| fremont | 63 | 43 | 20 |
+| fremont | 64 | 48 | 16 |
 | greenville | 65 | 51 | 14 |
 | hamilton-middletown | 65 | 52 | 13 |
-| lancaster | 63 | 43 | 20 |
+| lancaster | 64 | 49 | 15 |
 | lima | 126 | 120 | 6 |
 | lordstown | 64 | 50 | 14 |
 | mansfield | 64 | 50 | 14 |

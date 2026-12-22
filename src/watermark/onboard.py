@@ -7,7 +7,7 @@ NOAA Atlas-14 corridor DDF, SSURGO dominant HSG, NASA-POWER climatology), valida
 basin assimilative screen, and returns a report carrying a **blocking review checklist**.
 
 It *proposes*; it never promotes. Flipping a site to `live`/`selectable` in
-`web/packages/core/src/sites.ts` stays a separate, human, parity-gated edit.
+`data/sites.yaml` (then `watermark sites sync`) stays a separate, human, parity-gated edit.
 
 Preconditions: the site's `SiteProfile` is already registered in `watermark.sites.SITES`
 (authoring it is the first step — a code edit). Per-site point outputs (climatology, corridor
@@ -92,7 +92,7 @@ def _readme_body(
         f"`watermark onboard {slug}` over the {place} `SiteProfile` — {source}.\n\n"
         "## Known gaps & caveats\n\n"
         "- Onboarding seed — **review every value against a cited source before promotion** "
-        "(`web/packages/core/src/sites.ts` `status`/`selectable`, parity-gated).\n"
+        "(`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).\n"
         "- County/City parcel & zoning GIS is jurisdiction-specific and is **not** populated "
         "by the portable reach connectors — it needs a per-jurisdiction connector "
         "(see `docs/onboarding.md`).\n\n"
@@ -411,7 +411,8 @@ def render_onboarding_doc(report: OnboardReport) -> str:
         f"# Onboarding — {report.place} ({report.slug})\n\n"
         f"Living record for the {report.place} watershed point (basin: {report.basin}), "
         "scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** "
-        "promoted (`web/packages/core/src/sites.ts` `status`/`selectable`) until the gate is clear.\n\n"
+        "promoted (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`) until the gate "
+        "is clear.\n\n"
         "## Dimension coverage\n\n"
         f"- [{hydro}] **Hydrology** — onboard reach connectors (low-flows, corridor DDF, SSURGO HSG, climatology)\n"
         f"- [{econ}] **Economics** — county baseline, RSEI toxics, consumer energy, grid profile\n"

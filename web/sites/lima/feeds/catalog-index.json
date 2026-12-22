@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "02fb9eb1a1613d4f3445682ab4b4fde83e277a5fd4145938c43c8d5638549245",
+  "catalog_version": "763cd78b61e59fc87c44230df0aa27d30332eb3a6ee51e6bd4241baaf68ac28c",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -2484,11 +2484,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:subdivisions-akron",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-akron",
+      "title": "Summit County Political-Subdivision Meeting-Records Registry (Akron)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:subdivisions-ashville",
       "kind": "dataset",
       "site": "lima",
       "local_id": "subdivisions-ashville",
       "title": "Pickaway County Political-Subdivision Meeting-Records Registry (Ashville)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-athens",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-athens",
+      "title": "Athens County Political-Subdivision Meeting-Records Registry (Athens)",
       "feed": "catalog"
     },
     {
@@ -2500,11 +2516,51 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:subdivisions-cleveland",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-cleveland",
+      "title": "Cuyahoga County Political-Subdivision Meeting-Records Registry (Cleveland)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-coshocton",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-coshocton",
+      "title": "Coshocton County Political-Subdivision Meeting-Records Registry (Coshocton)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:subdivisions-findlay",
       "kind": "dataset",
       "site": "lima",
       "local_id": "subdivisions-findlay",
       "title": "Hancock County Political-Subdivision Meeting-Records Registry (Findlay)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-fort-recovery",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-fort-recovery",
+      "title": "Mercer County Political-Subdivision Meeting-Records Registry (Fort Recovery)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-fremont",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-fremont",
+      "title": "Sandusky County Political-Subdivision Meeting-Records Registry (Fremont)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:subdivisions-lancaster",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "subdivisions-lancaster",
+      "title": "Fairfield County Political-Subdivision Meeting-Records Registry (Lancaster)",
       "feed": "catalog"
     },
     {

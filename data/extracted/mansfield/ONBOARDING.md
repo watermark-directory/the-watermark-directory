@@ -1,6 +1,6 @@
 # Onboarding — Mansfield (mansfield)
 
-Living record for the Mansfield watershed point (basin: muskingum), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/src/lib/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Mansfield watershed point (basin: muskingum), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`) until the gate is clear.
 
 ## Dimension coverage
 
@@ -46,4 +46,4 @@ serving-utility citation (Ohio Edison #13998), and `county_name`.
 - [x] basin-screen coverage is sane for this site's receiving waters — 0/0 is expected (no committed Muskingum POTW inventory; the Rocky Fork/Mohican reach is a #1429 water-domain lift).
 - [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md).
 - [ ] Self-research first pass reviewed (run with --research; triage data/research/<slug>-<date>/).
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'mansfield' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
+- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'mansfield' in data/sites.yaml, then run `watermark sites sync`; parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.

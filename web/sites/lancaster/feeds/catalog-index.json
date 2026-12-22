@@ -1,6 +1,6 @@
 {
   "site": "lancaster",
-  "catalog_version": "5acbed47b551cd5fa2da3f180155068e7ec1a8b7c3bc4fec8b0c50d7e871be5c",
+  "catalog_version": "60a46ec965352de630f7d8f19a67b4a8a41929dfd9e1b744881e57ce8ed6c1a0",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1057,6 +1057,14 @@
       "site": "lancaster",
       "local_id": "sos",
       "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lancaster:subdivisions-lancaster",
+      "kind": "dataset",
+      "site": "lancaster",
+      "local_id": "subdivisions-lancaster",
+      "title": "Fairfield County Political-Subdivision Meeting-Records Registry (Lancaster)",
       "feed": "catalog"
     },
     {
