@@ -1,0 +1,13 @@
+{
+  "footprint": "parcel-assemblage.geojson",
+  "in_parcels_zones": [
+    "AE"
+  ],
+  "nearby_buffer_m": 50,
+  "nearby_zones": [
+    "AE"
+  ],
+  "firm": "39043C_FIS1",
+  "citation": "FEMA NFHL — ArcGIS REST, public/NFHL/MapServer/28 'Flood Hazard Zones' intersected with the recorded parcel footprints (reference/sandusky/parcel-assemblage.geojson). source: connector.",
+  "source_path": "data/reference/hydrology/sandusky/campus-floodzone.yaml"
+}

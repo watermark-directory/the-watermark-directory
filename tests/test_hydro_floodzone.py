@@ -91,6 +91,16 @@ def _invoke_floodzone(monkeypatch, settings: Settings, *args: str):  # type: ign
     return CliRunner().invoke(gis_cli.app, ["floodzone", *args])
 
 
+def _recorded_footprint(settings: Settings):  # type: ignore[no-untyped-def]
+    """An empty FeatureCollection at the active site's own `parcels_relpath`."""
+    from watermark.sites import active_profile
+
+    fp = settings.data_dir / active_profile(settings).parcels_relpath
+    fp.parent.mkdir(parents=True, exist_ok=True)
+    fp.write_text('{"type": "FeatureCollection", "features": []}', encoding="utf-8")
+    return fp
+
+
 def test_floodzone_default_footprint_is_the_active_sites_own(monkeypatch, tmp_path) -> None:  # type: ignore[no-untyped-def]
     """A peer run with no --footprint looks for ITS parcels, never Lima's Bistrozzi file (#2254)."""
     settings = Settings(data_dir=tmp_path, site="portsmouth", hydro_offline=True)
@@ -106,11 +116,10 @@ def test_floodzone_peer_finding_is_stored_under_its_own_slug(monkeypatch, tmp_pa
     Before #2373 the file was unscoped, so a peer run was reported and refused; the guarantee that
     a peer never overwrites Lima's finding now comes from the path instead of the refusal.
     """
-    fp = tmp_path / "footprint.geojson"
-    fp.write_text('{"type": "FeatureCollection", "features": []}', encoding="utf-8")
     monkeypatch.setattr(lima_gis, "footprint_floodzones", lambda *a, **k: [])
     settings = Settings(data_dir=tmp_path, site="portsmouth", hydro_offline=True)
-    result = _invoke_floodzone(monkeypatch, settings, "--footprint", str(fp))
+    _recorded_footprint(settings)
+    result = _invoke_floodzone(monkeypatch, settings)
     assert result.exit_code == 0, result.output
     hydro = tmp_path / "reference" / "hydrology"
     assert not (hydro / "campus-floodzone.yaml").exists()
@@ -153,8 +162,6 @@ def test_every_declared_flood_dir_is_committed_or_declined() -> None:
 
 def test_floodzone_counts_only_sfha_polygons(monkeypatch, tmp_path) -> None:  # type: ignore[no-untyped-def]
     """Zone X is outside the floodplain: a campus touching only X is not "in floodplain" (#2373)."""
-    fp = tmp_path / "footprint.geojson"
-    fp.write_text('{"type": "FeatureCollection", "features": []}', encoding="utf-8")
     x = lima_gis.FloodZone.model_construct(
         fld_zone="X",
         zone_subtype="AREA OF MINIMAL FLOOD HAZARD",
@@ -167,10 +174,59 @@ def test_floodzone_counts_only_sfha_polygons(monkeypatch, tmp_path) -> None:  # 
     calls = iter([[x], [x, ae]])  # in-parcels query, then the buffered one
     monkeypatch.setattr(lima_gis, "footprint_floodzones", lambda *a, **k: next(calls))
     settings = Settings(data_dir=tmp_path, site="findlay", hydro_offline=True)
-    result = _invoke_floodzone(monkeypatch, settings, "--footprint", str(fp))
+    _recorded_footprint(settings)
+    result = _invoke_floodzone(monkeypatch, settings)
     assert result.exit_code == 0, result.output
     assert "Not in floodplain" in " ".join(result.output.split())
     cf = load_campus_floodzone(settings=settings)
     assert cf is not None
     assert cf.in_parcels_zones == [] and cf.nearby_zones == ["AE"]
     assert not cf.in_floodplain
+
+
+def test_floodzone_feed_cites_the_sites_own_file(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    """The `campus-floodzone` feed carries the committed path; no file ⇒ no feed (#2373)."""
+    from watermark.hydrology.floodplain import export_campus_floodzone
+
+    peer = Settings(data_dir=tmp_path, site="portsmouth", hydro_offline=True)
+    assert export_campus_floodzone(peer) is None
+    written = tmp_path / "reference" / "hydrology" / "portsmouth" / "campus-floodzone.yaml"
+    written.parent.mkdir(parents=True)
+    written.write_text(
+        "footprint: parcel-assemblage.geojson\nin_parcels_zones: [AE]\nnearby_buffer_m: 50\n"
+        "nearby_zones: [AE]\nfirm: F\ncitation: C\n",
+        encoding="utf-8",
+    )
+    feed = export_campus_floodzone(peer)
+    assert feed is not None and feed.in_parcels_zones == ["AE"]
+    assert feed.source_path == "data/reference/hydrology/portsmouth/campus-floodzone.yaml"
+    lima = Settings(data_dir=tmp_path, site="lima", hydro_offline=True)
+    assert export_campus_floodzone(lima) is None  # Lima's flat file is its own, not a peer's
+
+
+def test_floodzone_override_footprint_is_reported_never_written(monkeypatch, tmp_path) -> None:  # type: ignore[no-untyped-def]
+    """A `--footprint` override is not the recorded parcels, so it never becomes their finding."""
+    other = tmp_path / "other.geojson"
+    other.write_text('{"type": "FeatureCollection", "features": []}', encoding="utf-8")
+    monkeypatch.setattr(lima_gis, "footprint_floodzones", lambda *a, **k: [])
+    settings = Settings(data_dir=tmp_path, site="portsmouth", hydro_offline=True)
+    _recorded_footprint(settings)
+    result = _invoke_floodzone(monkeypatch, settings, "--footprint", str(other))
+    assert result.exit_code == 0, result.output
+    assert "Not written" in " ".join(result.output.split())
+    assert load_campus_floodzone(settings=settings) is None
+
+
+def test_floodzone_nearby_zones_include_the_intersected_ones(monkeypatch, tmp_path) -> None:  # type: ignore[no-untyped-def]
+    """The NFHL buffered query can drop a polygon the exact one returns (Sandusky's AE at 50 m)."""
+    ae = lima_gis.FloodZone.model_construct(
+        fld_zone="AE", zone_subtype=None, sfha=True, source_cit="39043C_FIS1"
+    )
+    calls = iter([[ae], []])  # in-parcels query, then a buffered one that lost it
+    monkeypatch.setattr(lima_gis, "footprint_floodzones", lambda *a, **k: next(calls))
+    settings = Settings(data_dir=tmp_path, site="sandusky", hydro_offline=True)
+    _recorded_footprint(settings)
+    result = _invoke_floodzone(monkeypatch, settings)
+    assert result.exit_code == 0, result.output
+    cf = load_campus_floodzone(settings=settings)
+    assert cf is not None and cf.in_parcels_zones == ["AE"] and cf.nearby_zones == ["AE"]

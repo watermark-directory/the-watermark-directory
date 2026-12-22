@@ -153,7 +153,9 @@
       "statusReasons": [],
       "stats": [],
       "gaps": [],
-      "caveats": []
+      "caveats": [
+        "Floodplain [reference]: the recorded campus parcels intersect no FEMA Special Flood Hazard Area, and none lies within 50 m of them. This is a parcel overlay, not a building footprint — the parcels are the whole recorded assemblage, and no site plan on the record places a structure on them. Source: FEMA NFHL — ArcGIS REST, public/NFHL/MapServer/28 'Flood Hazard Zones'; finding committed at data/reference/hydrology/fort-wayne/campus-floodzone.yaml."
+      ]
     }
   },
   {
