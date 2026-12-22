@@ -52,5 +52,97 @@
       "note": null,
       "verified": true
     }
+  },
+  {
+    "date": "2023-12-05",
+    "category": "npdes_public_notice",
+    "title": "NPDES 1PF00000*RD (City of Dayton Water Reclamation Facility) — public notice",
+    "ref": "1PF00000*RD",
+    "parties": [
+      "City of Dayton",
+      "City of Dayton Water Reclamation Facility"
+    ],
+    "detail": "action modification; receiving Great Miami River",
+    "source": "oepa/wpafb/1PF00000.npdes.yaml",
+    "also_sources": [],
+    "source_doc_rel": "oepa/wpafb/1PF00000.pdf",
+    "citation": {
+      "source": "oepa/wpafb/1PF00000.npdes.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2024-01-04",
+    "category": "npdes_comment_deadline",
+    "title": "NPDES 1PF00000*RD (City of Dayton Water Reclamation Facility) — comment period ends",
+    "ref": "1PF00000*RD",
+    "parties": [
+      "City of Dayton",
+      "City of Dayton Water Reclamation Facility"
+    ],
+    "detail": "",
+    "source": "oepa/wpafb/1PF00000.npdes.yaml",
+    "also_sources": [],
+    "source_doc_rel": "oepa/wpafb/1PF00000.pdf",
+    "citation": {
+      "source": "oepa/wpafb/1PF00000.npdes.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2026-09-01",
+    "category": "npdes_public_notice",
+    "title": "NPDES 1PD00020*OD (Tri-Cities North Regional Wastewater Authority wastewater treatment works) — public notice",
+    "ref": "1PD00020*OD",
+    "parties": [
+      "Tri-Cities North Regional Wastewater Authority",
+      "Tri-Cities North Regional Wastewater Authority wastewater treatment works"
+    ],
+    "detail": "action modification; receiving Great Miami River",
+    "source": "oepa/wpafb/1PD00020.npdes.yaml",
+    "also_sources": [],
+    "source_doc_rel": "oepa/wpafb/1PD00020.pdf",
+    "citation": {
+      "source": "oepa/wpafb/1PD00020.npdes.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2026-10-01",
+    "category": "npdes_comment_deadline",
+    "title": "NPDES 1PD00020*OD (Tri-Cities North Regional Wastewater Authority wastewater treatment works) — comment period ends",
+    "ref": "1PD00020*OD",
+    "parties": [
+      "Tri-Cities North Regional Wastewater Authority",
+      "Tri-Cities North Regional Wastewater Authority wastewater treatment works"
+    ],
+    "detail": "",
+    "source": "oepa/wpafb/1PD00020.npdes.yaml",
+    "also_sources": [],
+    "source_doc_rel": "oepa/wpafb/1PD00020.pdf",
+    "citation": {
+      "source": "oepa/wpafb/1PD00020.npdes.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
   }
 ]

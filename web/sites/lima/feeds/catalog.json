@@ -7772,6 +7772,64 @@
     }
   },
   {
+    "id": "oepa-wpafb-metro-wwtp",
+    "title": "Ohio EPA NPDES Permit Extractions (Dayton WRF and Tri-Cities North, WPAFB reach)",
+    "scope": "extracted",
+    "collection": "oepa",
+    "status": "reviewed",
+    "producer_kind": "extracted",
+    "command": null,
+    "connector_ref": null,
+    "source": "Ohio EPA — NPDES permits 1PF00000*RD (application OH0024881, City of Dayton Water Reclamation Facility) and 1PD00020*OD (application OH0049646, Tri-Cities North Regional Wastewater Authority), Montgomery County, each with its modification fact sheet bound; retrieved from the Ohio EPA DAM permit slots",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:wpafb",
+    "cadence": "static",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "oepa",
+      "npdes",
+      "permits",
+      "wastewater",
+      "wpafb",
+      "montgomery-county",
+      "great-miami"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/oepa/wpafb/1PF00000.npdes.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "extracted/oepa/wpafb/1PD00020.npdes.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "1a12b7d32304853a38a838b3e48c7bea9b809f4781209e7c81f275dc75dfe07d",
+      "size_bytes": 10008,
+      "lfs_materialized": true,
+      "file_count": 2,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Ohio EPA — NPDES permits 1PF00000*RD (application OH0024881, City of Dayton Water Reclamation Facility) and 1PD00020*OD (application OH0049646, Tri-Cities North Regional Wastewater Authority), Montgomery County, each with its modification fact sheet bound; retrieved from the Ohio EPA DAM permit slots",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
     "id": "oepa-xenia",
     "title": "Ohio EPA NPDES Permit Extractions (Xenia Ford Road WWTP)",
     "scope": "extracted",
@@ -10792,8 +10850,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "8d3c6bd227bc3136127a739fc7714146d3a337a0733e641c38248291854735ba",
-      "size_bytes": 35932,
+      "sha256": "f32c7943b4154c020a8b8a3f5350fe4a61a6a1a33bf5563cadb114ac779f9d10",
+      "size_bytes": 36028,
       "lfs_materialized": true,
       "file_count": 6,
       "stale": false,
@@ -12047,7 +12105,7 @@
     "producer_kind": "manual",
     "command": null,
     "connector_ref": null,
-    "source": "Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works)",
+    "source": "Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works), and permits 1PF00000*RD (City of Dayton WRF) and 1PD00020*OD (Tri-Cities North Regional WWA)",
     "external_url": null,
     "license": "Public record (Ohio R.C. 149.43) — the cited permit and fact sheet are Ohio EPA records",
     "access_tier": "public",
@@ -12072,8 +12130,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "df5e05323bcc039ba124fbe87cb5bb82620bee90d2a575cf8fdb3809202fb097",
-      "size_bytes": 2793,
+      "sha256": "357a77d0ac6fc3badecca80876d768205ad7a9e3ee18e315522553aaeae4589d",
+      "size_bytes": 5450,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,
@@ -12081,7 +12139,7 @@
     },
     "observed_network": null,
     "citation": {
-      "source": "Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works)",
+      "source": "Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works), and permits 1PF00000*RD (City of Dayton WRF) and 1PD00020*OD (Tri-Cities North Regional WWA)",
       "source_kind": "reference",
       "page": null,
       "pages": null,
@@ -12132,8 +12190,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "cf5c411883339647f0996eee2f42246ddfba60753a31afca51e98981b43ea8b0",
-      "size_bytes": 221830,
+      "sha256": "3313c64fc33d2c239621929d106785c6ee83529fcb7e8ed69866638dc81a214d",
+      "size_bytes": 227738,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,

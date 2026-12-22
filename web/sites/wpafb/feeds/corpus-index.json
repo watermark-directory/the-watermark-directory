@@ -1,5 +1,27 @@
 [
   {
+    "id": "artifact/city-of-dayton",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "City of Dayton",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": "2026-12-22"
+  },
+  {
+    "id": "artifact/great-miami-river",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Great Miami River",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 2,
+    "lines": 14,
+    "updated": "2026-12-22"
+  },
+  {
     "id": "artifact/miami-valley-regional-planning-commission-dayton",
     "node_class": "artifact",
     "kind": "entity",
@@ -11,15 +33,48 @@
     "updated": "2026-07-14"
   },
   {
+    "id": "artifact/npdes-1pd00020",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Tri-Cities North Regional Wastewater Authority wastewater treatment works",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 2,
+    "lines": 13,
+    "updated": "2026-12-22"
+  },
+  {
+    "id": "artifact/npdes-1pf00000",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "City of Dayton Water Reclamation Facility",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 2,
+    "lines": 13,
+    "updated": "2026-12-22"
+  },
+  {
     "id": "artifact/site-wpafb",
     "node_class": "artifact",
     "kind": "site",
     "label": "Dayton · WPAFB",
     "scope": "site",
     "links_out": 3,
-    "links_in": 25,
+    "links_in": 32,
     "lines": 14,
     "updated": null
+  },
+  {
+    "id": "artifact/tri-cities-north-regional-wastewater-authority",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Tri-Cities North Regional Wastewater Authority",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": "2026-12-22"
   },
   {
     "id": "artifact/united-states-department-of-the-air-force-wright",
@@ -1023,6 +1078,28 @@
     "updated": null
   },
   {
+    "id": "record/oepa-wpafb-1pd00020-npdes",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Tri-Cities North Regional Wastewater Authority — Ohio EPA NPDES permit 1PD00020*OD (application",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 18,
+    "updated": "2026-12-22"
+  },
+  {
+    "id": "record/oepa-wpafb-1pf00000-npdes",
+    "node_class": "record",
+    "kind": "record",
+    "label": "City of Dayton Water Reclamation Facility — Ohio EPA NPDES permit 1PF00000*RD (application",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 18,
+    "updated": "2026-12-22"
+  },
+  {
     "id": "record/oepa-wpafb-edoc-2090290-npdes",
     "node_class": "record",
     "kind": "record",
@@ -1075,7 +1152,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 15,
-    "updated": "2026-07-14"
+    "updated": "2026-12-22"
   },
   {
     "id": "record/wpafb-groundwater-screen",
@@ -1109,5 +1186,49 @@
     "links_in": 0,
     "lines": 19,
     "updated": "2026-07-14"
+  },
+  {
+    "id": "relation/city-of-dayton-operates-npdes-1pf00000",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "CITY OF DAYTON operates npdes:1PF00000",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 16,
+    "updated": "2026-12-22"
+  },
+  {
+    "id": "relation/npdes-1pd00020-discharges-to-great-miami-river",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "npdes:1PD00020 discharges_to GREAT MIAMI RIVER",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 16,
+    "updated": "2026-12-22"
+  },
+  {
+    "id": "relation/npdes-1pf00000-discharges-to-great-miami-river",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "npdes:1PF00000 discharges_to GREAT MIAMI RIVER",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 16,
+    "updated": "2026-12-22"
+  },
+  {
+    "id": "relation/tri-cities-north-regional-wastewater-authority-operates-npdes-1pd00020",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "TRI CITIES NORTH REGIONAL WASTEWATER AUTHORITY operates npdes:1PD00020",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 16,
+    "updated": "2026-12-22"
   }
 ]

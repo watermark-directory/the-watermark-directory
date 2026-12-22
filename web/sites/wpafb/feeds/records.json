@@ -81,6 +81,123 @@
     "source_doc_published": false
   },
   {
+    "rel": "oepa/wpafb/1PD00020.npdes.yaml",
+    "group": "permits-npdes",
+    "title": "Tri-Cities North Regional Wastewater Authority wastewater treatment works",
+    "confidence": "high",
+    "warnings": [
+      "The face page's issue and effective dates are unreadable in the text layer, which a substituted font has enciphered (\"Modification Issue Date: 2FWREHU , 2026 / Modification Effective Date: 1RYHPEHU\", PDF page 1). The effective date below is the cover letter's (\"Effective Date: November 1, 2026\", PDF page 0, a letter dated October 2, 2026); the issue date is not transcribed.",
+      "The cover letter names \"Ohio EPA permit No. 1PD00020*ND\" (PDF page 0) while the permit and fact sheet print 1PD00020*OD (PDF pages 1, 41). Transcribed as printed."
+    ],
+    "fields": {
+      "tag": "[verified]",
+      "facility_name": "Tri-Cities North Regional Wastewater Authority wastewater treatment works",
+      "permit_no": "1PD00020*OD",
+      "application_no": "OH0049646",
+      "permit_action": "modification",
+      "permit_action_source": "Cover letter, \"the above referenced NPDES Permit is hereby modified as follows\" (PDF page 0).",
+      "permittee": "Tri-Cities North Regional Wastewater Authority",
+      "facility_address": "3777 Old Needmore Road, Dayton, Ohio, Montgomery County",
+      "public_notice_no": "224197",
+      "public_notice_date": "2026-09-01",
+      "comment_period_end": "2026-10-01",
+      "receiving_water": "Great Miami River",
+      "receiving_water_source": "Face page: \"to discharge from the Tri-Cities North Regional Wastewater Authority wastewater treatment works located at 3777 Old Needmore Road ... to the Great Miami River\" (PDF page 1); fact sheet \"Receiving Water: Great Miami River\" (PDF page 41).",
+      "river_mile": 86.45,
+      "river_mile_source": "\"which discharges to the Great Miami River at River Mile 86.45\" (PDF page 43).",
+      "river_code": "14-001",
+      "assessment_unit": "05080001-90-01",
+      "uses": "Exceptional Warmwater Habitat, Agricultural Water Supply, Industrial Water Supply, Primary Contact Recreation (PDF page 43)",
+      "stream_network": "Ohio River",
+      "stream_network_source": "Fact sheet \"Subsequent Stream Network:\" line (PDF page 41).",
+      "effective_date": "2026-11-01",
+      "expiration_date": "2027-02-28",
+      "total_pages": 40,
+      "design_flow_mgd": 11.2,
+      "design_flow_source": "\"Effluent loadings based on average design flow of 11.2 MGD\" (Part I.A station 001 notes, PDF page 4); \"The average design flow is 11.2 million gallons per day (MGD) and the peak hydraulic capacity is 32 MGD\" (fact sheet, PDF page 43). Agrees with ECHO's CWPTotalDesignFlowNmbr.",
+      "authorized_expansion": "Part II item BB authorizes an increase in the average daily design flow from 11.2 to 17.3 MGD, with expansion limits held in that item because the expanded plant \"is not expected to be online until 2032\" (printed Page 27, PDF page 27; fact sheet Table 2 at 17.3 MGD, PDF page 50). The operative design flow is still 11.2 MGD.",
+      "data_tables_present": [
+        "Part I, A — final effluent limitations, outfall 001 (from PDF page 2)",
+        "Fact sheet Table 1 — existing final effluent limits for outfall 001 at 11.2 MGD (PDF page 49)",
+        "Fact sheet Table 2 — proposed final effluent limits for outfall 001 at 17.3 MGD (PDF page 50)"
+      ]
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "oepa/wpafb/1PD00020.npdes.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "oepa/wpafb/1PD00020.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": true
+  },
+  {
+    "rel": "oepa/wpafb/1PF00000.npdes.yaml",
+    "group": "permits-npdes",
+    "title": "City of Dayton Water Reclamation Facility",
+    "confidence": "high",
+    "warnings": [
+      "The modification letter names the \"Existing Permit No.: 1PF00000*QD\" (PDF page 0) while the permit it attaches and the fact sheet both print 1PF00000*RD (PDF pages 1, 46). Transcribed as printed; the suffix letters are Ohio EPA's own revision markers."
+    ],
+    "fields": {
+      "tag": "[verified]",
+      "facility_name": "City of Dayton Water Reclamation Facility",
+      "permit_no": "1PF00000*RD",
+      "application_no": "OH0024881",
+      "permit_action": "modification",
+      "permit_action_source": "Form EPA 4429 \"Modification of National Pollutant Discharge Elimination System (NPDES) Permit\" (PDF page 0).",
+      "permittee": "City of Dayton",
+      "facility_address": "2800 Guthrie Road, Dayton, Ohio, Montgomery County",
+      "public_notice_no": "192689",
+      "public_notice_date": "2023-12-05",
+      "comment_period_end": "2024-01-04",
+      "receiving_water": "Great Miami River",
+      "receiving_water_source": "Face page: \"to discharge from the City of Dayton Water Reclamation Facility located at 2800 Guthrie Road ... to the Great Miami River\" (PDF page 1); fact sheet \"Receiving Water: Great Miami River\" (PDF page 46).",
+      "river_mile": 76.11,
+      "river_mile_source": "\"The Dayton WRF discharges to the Great Miami River at River Mile 76.11\" (PDF page 49).",
+      "river_code": "14-001",
+      "huc": "05080002 01 05",
+      "uses": "Warmwater Habitat, Agricultural Water Supply, Industrial Water Supply, Primary Contact Recreation (PDF page 49)",
+      "stream_network": "Ohio River",
+      "stream_network_source": "Fact sheet \"Subsequent Stream Network:\" line (PDF page 46).",
+      "issue_date": "2023-11-28",
+      "effective_date": "2024-02-01",
+      "expiration_date": "2027-04-30",
+      "total_pages": 45,
+      "design_flow_mgd": 72,
+      "design_flow_source": "\"Effluent loadings based on average design flow of 72 MGD\" (Part I.A station 001 notes, PDF page 4); \"The average design flow is 72 million gallons per day (MGD)\" (fact sheet, PDF page 50). Agrees with ECHO's CWPTotalDesignFlowNmbr for OH0024881.",
+      "service_area": "Dayton, Trotwood, Northridge, Clayton, Moraine and Oakwood; service population approximately 257,850 (PDF page 50)",
+      "modification_changes": [
+        "Pentachlorophenol effluent limits removed from Part I.A items 1 and 2 and Part II item J.",
+        "Pentachlorophenol measuring frequency reduced from 1/month to 1/quarter.",
+        "Monitoring station 1PF00000399 added, for SSO occurrences from satellite collection systems.",
+        "Compliance schedule updated; sludge footnote, No Exposure Certification date and mercury units corrected."
+      ],
+      "data_tables_present": [
+        "Part I, A — final effluent limitations, outfall 001 (from PDF page 2)",
+        "Fact sheet Table 1 — pentachlorophenol monitoring results at outfall 001 (PDF page 54)"
+      ]
+    },
+    "approximate_paths": [],
+    "citation": {
+      "source": "oepa/wpafb/1PF00000.npdes.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "high",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "oepa/wpafb/1PF00000.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": true
+  },
+  {
     "rel": "oepa/wpafb/edoc-2090290.npdes.yaml",
     "group": "permits-npdes",
     "title": "Wright-Patterson AFB (88 ABW/CEVO) letter requesting Ohio EPA revoke NPDES permit 1IN00274*AD (Bioslurper unit) — not a permit instrument",
