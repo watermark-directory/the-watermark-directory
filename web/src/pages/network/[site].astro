@@ -9,10 +9,13 @@ import FacilityStatusRail from "~/components/FacilityStatusRail.astro";
 import Icon from "~/components/Icon.astro";
 import SiteLocked from "~/components/SiteLocked.astro";
 import StoryTeaser from "~/components/story/StoryTeaser.astro";
+import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
+import StudyVerdictStrip from "~/components/study/StudyVerdictStrip.astro";
 import Base from "~/layouts/Base.astro";
 import { siteHref, walkUrl } from "@watermark/core/base";
 import { LIMA_SLUG } from "@watermark/core/routes";
 import { type NetworkSite, comingSoonSites, comingSoonWalks } from "@watermark/core/sites";
+import { studyPreview } from "@watermark/core/study";
 
 export function getStaticPaths() {
   return comingSoonSites().map((site) => ({ params: { site: site.slug }, props: { site } }));
@@ -33,6 +36,16 @@ const issueUrl = site.issue
 // Slug-parameterized `walkUrl`, not the ambient `withStory`, because this route renders one
 // arbitrary peer rather than the active site.
 const heldStory = comingSoonWalks(site.slug)[0];
+
+// The impact study's verdicts, where this build carries the site's bundle (the committed
+// fixtures; production once the site is exported). The chapter PAGES stay behind promotion — this
+// is the cover's strip and contents with no doors in it. `null` (no bundle, a sealed site) keeps
+// the registry-only tease below, so the section degrades to exactly what it was.
+const study = site.locked ? null : studyPreview(site.slug);
+const studyChapters = study?.toc.flatMap((p) => p.chapters) ?? [];
+const studyRows = studyChapters.filter((ch) => ch.status !== "na");
+const studyWatching = studyChapters.filter((ch) => ch.status === "na");
+const pad = (n: number): string => String(n).padStart(2, "0");
 
 // The build phase, in this page's vocabulary. A `tracking` site is the earliest phase — a
 // GitHub-tracked candidate with no scaffold yet, so this is a "watch" page rather than a build gauge.
@@ -171,17 +184,70 @@ const doors = [
       ) : null
     }
 
+    {
+      study && (
+        <section class="netsite-study" aria-labelledby="netsite-study-h">
+          <div class="netsite-kicker">The impact study — where the record stands today</div>
+          <h2 class="netsite-study-h" id="netsite-study-h">
+            {study.hasFacility
+              ? `What the public record can already answer about ${site.place}`
+              : `The baseline an impact study of ${site.place} would start from`}
+          </h2>
+          <p class="netsite-study-dek">
+            {study.hasFacility
+              ? `The environmental and economic study that should precede any abatement or rezoning has ${study.summary.total} chapters. These are their verdicts from the record assembled so far.`
+              : `No project is disclosed here yet. An impact study has ${study.summary.total} chapters; these are the ones the public record can already fill in, and the ones that wait on a project.`}
+          </p>
+          <p class="netsite-study-count">
+            {study.summary.data} of {study.summary.total} chapters on the record · {study.summary.partial} partial ·{" "}
+            {study.summary.gap} {study.summary.gap === 1 ? "gap" : "gaps"} named{
+              study.summary.na > 0 && ` · ${study.summary.na} watching`
+            }
+          </p>
+          <StudyVerdictStrip toc={study.toc} linked={false} />
+          <ol class="netsite-study-rows">
+            {studyRows.map((ch) => (
+              <li class="netsite-study-row">
+                <span class="netsite-study-num">{pad(ch.num)}</span>
+                <span class="netsite-study-body">
+                  <span class="netsite-study-title">{ch.def.title}</span>
+                  {ch.reasons.length > 0 && <span class="netsite-study-why">{ch.reasons.join(" · ")}</span>}
+                </span>
+                <StudyStatusChip status={ch.status} compact />
+              </li>
+            ))}
+          </ol>
+          {
+            studyWatching.length > 0 && (
+              <p class="netsite-study-watch">
+                <strong>Watching — {studyWatching.length} chapters.</strong> Computed the day a project is
+                on the record here: {studyWatching.map((ch) => ch.def.title).join(", ")}.
+              </p>
+            )
+          }
+          <p class="netsite-study-note">
+            The chapters themselves — figures, sources and the records still to be requested — open
+            when {site.place} is published. Nothing above is a verdict on a project; it is a count of
+            what the record holds.
+          </p>
+        </section>
+      )
+    }
+
     <section class="netsite-doors-wrap" aria-label="What will land here">
       <div class="netsite-kicker netsite-doors-kicker">
         What will land here <span class="netsite-faint">— the same record grammar as Lima</span>
       </div>
-      {/* The primary artifact, teased registry-only (the missing-impact-study epic): a watch
-          site has no bundle, so no study routes — copy only, never a door that 404s. */}
-      <p class="netsite-study-tease">
-        The impact study — the environmental and economic study this community should receive
-        before any abatement or rezoning — opens with this site's record, chapter by chapter,
-        the day its bundle does.
-      </p>
+      {/* The primary artifact. Without a bundle: copy only, never a door that 404s. */}
+      {
+        !study && (
+          <p class="netsite-study-tease">
+            The impact study — the environmental and economic study this community should receive
+            before any abatement or rezoning — opens with this site's record, chapter by chapter,
+            the day its bundle does.
+          </p>
+        )
+      }
       <div class="netsite-doors">
         {
           doors.map((d) => (
@@ -237,6 +303,72 @@ const doors = [
 </Base>
 
 <style>
+  /* The study preview — the cover's strip and contents, with no doors in it. */
+  .netsite-study {
+    border-top: 1px solid var(--bosc-rule);
+    margin: 2rem 0 0;
+    padding: 1.4rem 0 0.4rem;
+  }
+  .netsite-study-h {
+    font-size: var(--fs-h3-rel);
+    line-height: 1.25;
+    margin: 0.5rem 0 0;
+    max-width: 30ch;
+  }
+  .netsite-study-dek {
+    color: var(--bosc-muted);
+    line-height: 1.55;
+    max-width: 640px;
+    margin: 0.6rem 0 0;
+  }
+  .netsite-study-count {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-muted);
+    margin: 0.8rem 0 0;
+  }
+  .netsite-study-rows {
+    list-style: none;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--bosc-rule);
+  }
+  .netsite-study-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--bosc-rule);
+  }
+  .netsite-study-num {
+    flex: 0 0 auto;
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-faint);
+  }
+  .netsite-study-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .netsite-study-title {
+    font-weight: 600;
+  }
+  .netsite-study-why {
+    font-size: var(--fs-caption-rel);
+    line-height: 1.45;
+    color: var(--bosc-muted);
+  }
+  .netsite-study-watch,
+  .netsite-study-note {
+    font-size: var(--fs-sm-rel);
+    line-height: 1.55;
+    color: var(--bosc-muted);
+    max-width: 640px;
+    margin: 0.9rem 0 0;
+  }
   /* The impact-study tease (registry-only; the missing-impact-study epic) — quiet, one line. */
   .netsite-study-tease {
     font-size: var(--fs-sm-rel);
