@@ -48,7 +48,7 @@ from watermark.hydrology.model import (
 from watermark.hydrology.supply import campus_budget_from_cooling, load_supply
 from watermark.hydrology.units import cfs_to_mgd, mgd_to_cfs
 from watermark.logging import get_logger
-from watermark.sites import active_profile
+from watermark.sites import active_profile, site_scoped_path
 from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
@@ -268,6 +268,15 @@ def compute_refill_adequacy(
     supply = load_supply(settings=settings)
     if supply is None:
         raise ValueError("water-supply.yaml absent — cannot scale refill against storage")
+    # The supply system is ONE un-slugged file naming its owner in `meta.site`. A peer with real
+    # supply gauges would otherwise run its own rivers against the reference site's reservoirs and
+    # plant production, and publish the result as its own refill screen. Refuse instead.
+    if supply.site != settings.site:
+        raise ValueError(
+            f"refill model has no supply system for site {settings.site!r}: the committed "
+            f"water-supply.yaml is {supply.site!r}'s reservoirs, and another site's storage is "
+            "never substituted. Commit the site's own supply system first."
+        )
 
     budget = campus_budget_from_cooling(supply)
     basis = derive_cooling_basis(settings)
@@ -531,7 +540,13 @@ def refill_findings(ra: RefillAdequacy) -> list[HydroFinding]:
 
 
 def _reference_path(settings: Settings) -> Path:
-    return settings.data_dir / "reference" / "hydrology" / _FILENAME
+    """The active site's refill artifact: flat for the reference site, ``<slug>/`` for a peer.
+
+    Un-slugged, a peer's ``watermark refill --write`` overwrote the reference site's committed
+    analysis (and the reference export then dropped it, its gauges no longer matching).
+    """
+    flat = settings.data_dir / "reference" / "hydrology" / _FILENAME
+    return site_scoped_path(flat, settings.site, is_dir=False)
 
 
 def write_refill_adequacy(ra: RefillAdequacy, *, settings: Settings | None = None) -> Path:
@@ -542,10 +557,13 @@ def write_refill_adequacy(ra: RefillAdequacy, *, settings: Settings | None = Non
     path.parent.mkdir(parents=True, exist_ok=True)
     doc: dict[str, Any] = {
         "meta": {
-            "subject": "Refill adequacy / drought storage requirement — Lima reservoir system",
+            "subject": (
+                f"Refill adequacy / drought storage requirement — {prof.place} reservoir system"
+            ),
             "source": (
-                f"USGS NWIS daily discharge: Auglaize {prof.supply_gage_primary} (Fort Jennings) + "
-                f"Ottawa {prof.supply_gage_secondary} (Lima); storage from water-supply.yaml"
+                f"USGS NWIS daily discharge: {prof.supply_river_primary} "
+                f"{prof.supply_gage_primary} + {prof.supply_river_secondary} "
+                f"{prof.supply_gage_secondary}; storage from water-supply.yaml"
             ),
             "method": ra.method,
             "discipline": (
