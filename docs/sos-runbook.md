@@ -179,12 +179,13 @@ files under `data/documents/**` for an **unresolved SOS line**:
 - `ohio_sos_agent: null`
 - `sos_registrations_pulled: false`
 
-Coverage is per line. A flagged line is covered when a manifest row cites that exact
-`path:line`, or when a row citing its file names the entity on that line (its `name` or a
-`variant`, ignoring case, punctuation and a trailing LLC/Inc/Ltd). So a second entity's `[open]`
-in a file that is already cited still fails, while editing above a cited line does not break a
-line that names its entity. A line that names no entity, like `ohio_sos_agent: null`, needs its
-own `path:line`; if an edit moves it, the check says so and the citation is updated.
+Coverage is per line. A line that names an entity is covered only by a row, citing its file,
+that names that entity in full (its `name` or a `variant`, ignoring case, punctuation and a
+trailing LLC/Inc/Ltd, but not as the prefix of a longer name such as `Urbana Owner II`). A line
+that names no entity, like `ohio_sos_agent: null`, is covered by a row citing that exact
+`path:line`, and if an edit moves it the check says so and the citation is updated. A line
+citation never covers a line naming an entity, so a new entity inserted above a cited line still
+fails.
 
 A new `[open]` SOS line therefore fails the check until its entity is in the manifest. A file
 whose SOS lines are not a pull goes in the manifest's `exempt` list with a reason, and an

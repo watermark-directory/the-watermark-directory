@@ -34,7 +34,7 @@ def _write(root: Path, rel: str, text: str) -> None:
 def _row(**kw: object) -> ManifestRow:
     base: dict[str, object] = {
         "id": "x",
-        "name": "X LLC",
+        "name": "Xenon Holdings LLC",
         "sites": ["lima"],
         "sources": ["extracted/lima/register.md:1"],
         "question": "agent?",
@@ -82,7 +82,7 @@ def test_scan_skips_the_collection_and_source_records(tmp_path: Path) -> None:
 
 
 def test_an_uncited_unresolved_line_fails_the_check(tmp_path: Path) -> None:
-    _write(tmp_path, "extracted/lima/register.md", "Ohio SOS for X LLC [open]\n")
+    _write(tmp_path, "extracted/lima/register.md", "Ohio SOS for Xenon Holdings LLC [open]\n")
     _write(tmp_path, "extracted/lima/other.md", "Ohio SOS for Y LLC [open]\n")
     findings = check(PullManifest(entities=[_row()]), tmp_path, SLUGS)
     assert len(findings) == 1
@@ -90,7 +90,7 @@ def test_an_uncited_unresolved_line_fails_the_check(tmp_path: Path) -> None:
 
 
 def test_an_exemption_covers_a_file_and_ratchets(tmp_path: Path) -> None:
-    _write(tmp_path, "extracted/lima/register.md", "Ohio SOS for X LLC [open]\n")
+    _write(tmp_path, "extracted/lima/register.md", "Ohio SOS for Xenon Holdings LLC [open]\n")
     _write(tmp_path, "extracted/lima/legend.md", "nothing here\n")
     manifest = PullManifest.model_validate(
         {
@@ -145,9 +145,11 @@ def test_coverage_is_per_line_not_per_file(tmp_path: Path) -> None:
     _write(
         tmp_path,
         "extracted/lima/register.md",
-        "Ohio SOS for X LLC [open]\nOhio SOS for Y LLC [open]\nohio_sos_agent: null\n",
+        "Ohio SOS for Xenon Holdings LLC [open]\nOhio SOS for Yttrium LLC [open]\n"
+        "ohio_sos_agent: null\n",
     )
-    findings = check(PullManifest(entities=[_row()]), tmp_path, SLUGS)
+    row = _row(name="Xenon Holdings LLC")
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
     assert [f.split(": unresolved")[0] for f in findings] == [
         "extracted/lima/register.md:2",
         "extracted/lima/register.md:3",
@@ -203,3 +205,25 @@ def test_an_exemption_needs_a_reason() -> None:
         PullManifest.model_validate(
             {"entities": [], "exempt": [{"path": "extracted/lima/x.md", "reason": " "}]}
         )
+
+
+def test_a_name_prefix_is_not_the_entity(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "Ohio SOS for Xenon Holdings LLC [open]\nOhio SOS for Xenon Holdings II LLC [open]\n",
+    )
+    row = _row(name="Xenon Holdings LLC")
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:2"]
+
+
+def test_a_line_citation_does_not_pass_to_a_new_entity_above_it(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "Ohio SOS for Yttrium LLC [open]\nOhio SOS for Xenon Holdings LLC [open]\n",
+    )
+    row = _row(name="Xenon Holdings LLC")  # cites register.md:1, where Xenon used to be
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]

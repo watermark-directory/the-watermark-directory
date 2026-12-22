@@ -21,9 +21,11 @@ file carrying one that no manifest row cites and no exemption explains. The matc
 a sentence that names the SOS on one line and its ``[open]`` on the next is not seen; the gate
 catches the common shape, not every shape.
 
-A flagged line is covered when a row cites **that line** (``path:line``), or when a row citing
-**its file** names the entity on it (its ``name`` or a ``variant``, compared without case,
-punctuation or a corporate suffix). Coverage is per line, not per file, so a second entity's
+A flagged line is covered when a row citing **its file** names the entity on it in full (its
+``name`` or a ``variant``, compared without case, punctuation or a corporate suffix, and not as a
+prefix of a longer name like ``… II``). A line that names **no** entity is covered by a row citing
+**that line** (``path:line``); a line naming an entity never is, or a new entity inserted above a
+cited line would inherit the citation. Coverage is per line, not per file, so a second entity's
 ``[open]`` in an already-cited file still fails; the name match keeps that from turning every
 edit above a cited line into a failure. A line naming no entity (``ohio_sos_agent: null``)
 needs its own ``path:line`` citation, or a file-level exemption.
@@ -206,13 +208,48 @@ def _key(name: str) -> str:
     return _SUFFIX.sub("", words)
 
 
+# A token that, following a name, makes it a different entity: "Urbana Owner II", "OEE XX".
+_IDENTITY_TOKEN = re.compile(r"^(?:[ivxl]+|\d+[a-z]?)$")
+# A corporate form on a line means the line names some entity, whether or not a row knows it.
+_CORPORATE_FORM = re.compile(
+    r"\b(?:LLC|L\.L\.C\.|Inc\.?|Ltd\.?|Corp\.?|Corporation|Company)(?![A-Za-z])", re.IGNORECASE
+)
+
+
 def _names_entity(text: str, row: ManifestRow) -> bool:
-    line = f" {_key(text)} "
+    """Whether ``text`` names ``row``'s entity in full — a prefix of a longer name does not count."""
+    tokens = _key(text).split()
     for name in (row.name, *row.variants):
-        key = _key(re.sub(r"\(.*?\)", "", name))
-        if len(key) >= 4 and f" {key} " in line:
-            return True
+        key = _key(re.sub(r"\(.*?\)", "", name)).split()
+        if len(" ".join(key)) < 4:
+            continue
+        for i in range(len(tokens) - len(key) + 1):
+            if tokens[i : i + len(key)] != key:
+                continue
+            after = tokens[i + len(key)] if i + len(key) < len(tokens) else ""
+            if not _IDENTITY_TOKEN.match(after):
+                return True
     return False
+
+
+def _names_some_entity(text: str, rows: list[ManifestRow]) -> bool:
+    return bool(_CORPORATE_FORM.search(text)) or any(_names_entity(text, r) for r in rows)
+
+
+def _covered(
+    u: UnresolvedLine,
+    cited_lines: set[tuple[str, int]],
+    rows_citing: dict[str, list[ManifestRow]],
+    rows: list[ManifestRow],
+) -> bool:
+    """A line naming an entity is covered only by a row, citing its file, that names that entity.
+
+    A ``path:line`` citation covers only a line that names **no** entity (``ohio_sos_agent:
+    null``). Otherwise a new entity inserted above a cited line would inherit the citation.
+    """
+    if any(_names_entity(u.text, row) for row in rows_citing.get(u.path, ())):
+        return True
+    return (u.path, u.line) in cited_lines and not _names_some_entity(u.text, rows)
 
 
 def check(manifest: PullManifest, data_dir: Path, site_slugs: frozenset[str]) -> list[str]:
@@ -264,9 +301,7 @@ def check(manifest: PullManifest, data_dir: Path, site_slugs: frozenset[str]) ->
         f"name its entity in a row citing the file (or exempt the file, with a reason), in "
         f"{MANIFEST_RELPATH}: {u.text[:120]}"
         for u in unresolved
-        if u.path not in exempt
-        and (u.path, u.line) not in cited_lines
-        and not any(_names_entity(u.text, row) for row in rows_citing.get(u.path, ()))
+        if u.path not in exempt and not _covered(u, cited_lines, rows_citing, manifest.entities)
     )
     # The exemption list ratchets: an exemption whose file no longer trips the scan is deleted.
     findings.extend(
