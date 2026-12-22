@@ -1,0 +1,844 @@
+# The Ohio SOS pull manifest (#1953, epic #1950): every entity in the network awaiting an Ohio
+# Secretary of State business filing, in one place.
+#
+# How many filings do we still need? Count the `unsearched` rows, or run
+# `watermark documents sos-manifest`. The runbook for a pull session is docs/sos-runbook.md.
+#
+# Statuses (never collapse two of them):
+#   unsearched  nobody has run the search. Not evidence of absence.
+#   pulled      filings shelved under data/documents/sos/<slug>/; `shelf` names the filename-map.
+#   no-record   a search ran and found nothing: `searched` (date), `searched_by`, and every name in
+#               `searched_names`. A miss on one spelling is not a miss on another.
+#   deferred    deliberately not pulled: `reason` and `blocked_by` say why, in the row.
+#
+# `variants` are every spelling the corpus records the entity under; search all of them before
+# recording a no-record. `sources` are data-dir-relative `path[:line]`. An unresolved prose line in a
+# cited file is covered by content: the row names its entity (`name`, `variants`, `mentions`), or
+# pins the line's own text in `covers`. A `path:line` covers only a structured field such as
+# `ohio_sos_agent: null`. The runbook's "The coverage check" section has the rules. A row may group
+# an entity set that one session covers; when it lands, record an outcome per name.
+#
+# `watermark documents sos-manifest --check` (and tests/test_sos_manifest.py, in `mise run check`)
+# fails on any committed line carrying an unresolved SOS pull in a file no row cites. `exempt`
+# lists files whose SOS lines are not a pull this manifest owns, each with its reason; an exemption
+# whose file stops tripping the scan must be deleted.
+meta:
+  updated: '2026-12-22'
+  epic: 1950
+  runbook: docs/sos-runbook.md
+entities:
+- id: 5c-data-centers-usa
+  name: 5C Data Centers USA, Inc.
+  variants:
+  - 5C Data Centers USA Inc
+  - Data Centers USA, Inc
+  - 5C Data Center USA, Inc.
+  sites:
+  - springfield
+  issue:
+  - 1954
+  sources:
+  - extracted/springfield/ONBOARDING.md:30
+  - extracted/springfield/data-centers.md:27
+  - extracted/springfield/bosc-site-footprint.yaml:20
+  covers:
+  - path: extracted/springfield/ONBOARDING.md
+    text: "`[open]`:** the SOS filing chain (#1954), the deed / auditor transfers, the TCA agreement, the"
+  question: Is the SOS-registered entity the same legal person OPSB 24-0809-EL-BNR names as the Benjamin
+    Substation owner-operator? Domestic or foreign, agent, registration date.
+  status: unsearched
+- id: 5c-group
+  name: 5C Group Inc
+  variants:
+  - 5C Group, Inc.
+  sites:
+  - springfield
+  issue:
+  - 1954
+  sources:
+  - extracted/springfield/data-centers.md:29
+  question: 'Parent recital: domestic or foreign qualification, and under which agent.'
+  status: unsearched
+- id: the-constant-company
+  name: The Constant Company LLC
+  variants:
+  - Constant Company, LLC
+  - Vultr
+  sites:
+  - springfield
+  issue:
+  - 1954
+  sources:
+  - extracted/springfield/data-centers.md:30
+  question: 'Ohio TCA award recipient (Oct 2025): registration, agent, jurisdiction.'
+  status: unsearched
+- id: crusoe-energy-systems
+  name: Crusoe Energy Systems LLC
+  variants:
+  - Crusoe Energy Systems, LLC
+  - Crusoe
+  sites:
+  - springfield
+  issue:
+  - 1954
+  sources:
+  - extracted/springfield/data-centers.md:53
+  question: 'Second operator, parcel undisclosed: the earliest corporate handle (registration date, agent).'
+  status: unsearched
+- id: ottawa-oh-llc
+  name: OTTAWA OH LLC
+  variants:
+  - Ottawa OH, LLC
+  - Ottawa Ohio LLC
+  sites:
+  - ottawa
+  issue:
+  - 1955
+  sources:
+  - extracted/ottawa/bosc-site-footprint.yaml:31
+  - extracted/ottawa/bosc-site-footprint.yaml:29
+  - extracted/ottawa/README.md:68
+  covers:
+  - path: extracted/ottawa/bosc-site-footprint.yaml
+    text: "holder whose identity is [open] (Ohio SoS + the Putnam County Recorder deed are the pull,"
+  question: 'Who holds the remediation parcel at 700 N Pratt St (c/o APTM INC, Long Beach CA): jurisdiction,
+    agent, formation date.'
+  status: unsearched
+- id: aptm-inc
+  name: APTM INC
+  variants:
+  - APTM, Inc.
+  sites:
+  - ottawa
+  issue:
+  - 1955
+  sources:
+  - extracted/ottawa/bosc-site-footprint.yaml:30
+  question: 'The care-of party on OTTAWA OH LLC''s mailing: agent, manager or parent? Likely foreign;
+    an Ohio no-record is plausible and must be recorded as searched.'
+  status: unsearched
+- id: verhoff-properties
+  name: VERHOFF PROPERTIES LLC
+  variants:
+  - Verhoff Properties, LLC
+  sites:
+  - ottawa
+  issue:
+  - 1955
+  sources:
+  - extracted/ottawa/bosc-site-footprint.yaml:32
+  question: 'Owner of record at 804 N Pratt St (Endera plant): agent, formation date.'
+  status: unsearched
+- id: melisa-way
+  name: MELISA WAY LLC
+  variants:
+  - Melisa Way, LLC
+  - Melissa Way LLC
+  sites:
+  - ottawa
+  issue:
+  - 1955
+  sources:
+  - extracted/ottawa/bosc-site-footprint.yaml:160
+  question: One of two owners the parcel services give for IL 1542; record whether the SOS record resolves
+    which, and say so if it does not.
+  status: unsearched
+- id: meyer-properties
+  name: MEYER PROPERTIES LLC
+  variants:
+  - Meyer Properties, LLC
+  sites:
+  - ottawa
+  issue:
+  - 1955
+  sources:
+  - extracted/ottawa/bosc-site-footprint.yaml:160
+  question: The other IL 1542 owner of record.
+  status: unsearched
+- id: agner-road-investments
+  name: AGNER ROAD INVESTMENTS LLC
+  variants:
+  - Agner Road Investments, LLC
+  sites:
+  - ottawa
+  issue:
+  - 1955
+  sources:
+  - extracted/ottawa/bosc-site-footprint.yaml:157
+  question: Present in the parcel record; confirm relevance before pulling.
+  status: unsearched
+- id: amazon-data-services
+  name: Amazon Data Services, Inc.
+  variants:
+  - Amazon Data Services Inc
+  - Amazon DATA Services, Inc
+  - Vadata Inc (former name)
+  sites:
+  - wilmington
+  - sidney
+  issue:
+  - 1956
+  - 1960
+  sources:
+  - extracted/wilmington/data-centers.md:48
+  - extracted/wilmington/data-centers.md:193
+  - extracted/sidney/data-centers.md:532
+  - extracted/sidney/incentive-instruments.yaml:26
+  - site/sidney/leads.yaml:252
+  covers:
+  - path: extracted/sidney/incentive-instruments.yaml
+    text: "#   [open]      — not in corpus (the recorded deeds; the Ohio SOS"
+  - path: extracted/wilmington/data-centers.md
+    text: "80416, Seattle WA\"). SOS foreign-qualification pull `[open]`."
+  question: Ohio foreign-registration date, statutory agent and agent address (Delaware incorporation
+    is already [verified] from Sidney's executed instruments). Pull once; Wilmington and Sidney both cite
+    the one filing. Reconcile the agent against the Sharp v. Wilmington intervenor.
+  status: unsearched
+- id: amazon-web-services
+  name: Amazon Web Services, Inc.
+  variants:
+  - Amazon Web Services Inc
+  sites:
+  - sidney
+  issue:
+  - 1960
+  sources:
+  - extracted/sidney/data-centers.md:47
+  question: Ohio foreign-registration date, statutory agent, agent address.
+  status: unsearched
+- id: amazon-com-services
+  name: Amazon.com Services LLC
+  variants:
+  - Amazon.com Services, LLC
+  sites:
+  - wilmington
+  - sidney
+  issue:
+  - 1956
+  - 1960
+  sources:
+  - extracted/wilmington/data-centers.md:25
+  - extracted/sidney/regulatory-watch.yaml:258
+  question: 'A distinct legal person from Amazon Data Services: record which of the two the instruments
+    actually name before pulling.'
+  status: unsearched
+- id: ardent-technologies
+  name: Ardent Technologies
+  variants:
+  - Ardent
+  - TAC
+  sites:
+  - wilmington
+  issue:
+  - 1956
+  sources:
+  - extracted/wilmington/ONBOARDING.md:9
+  - extracted/wilmington/data-centers.md:225
+  covers:
+  - path: extracted/wilmington/ONBOARDING.md
+    text: "- [~] **Data-center activity** — self-research first pass run (#247, 2026-06-22). `[verified]` **zero** Wilmin"
+  - path: extracted/wilmington/data-centers.md
+    text: "- SOS pull for the Ardent entity `[open]`; site water/power figures `[open]` — apply the §1.3"
+  question: 'The second campus (545.893 ac, O-26-04..07). Establish the registered legal name before searching:
+    a trade-name miss is not a negative.'
+  status: unsearched
+- id: l-t-land-development
+  name: L T Land Development LLC
+  variants:
+  - LT Land Development LLC
+  - L.T. Land Development, LLC
+  sites:
+  - wilmington
+  issue:
+  - 1956
+  sources:
+  - extracted/wilmington/data-centers.md:204
+  question: Establish its role in the assembly, then agent and formation date.
+  status: unsearched
+- id: energiacres
+  name: EnergiAcres LLC
+  variants:
+  - EnergiAcres
+  - Energi Acres LLC
+  - Energiacres, LLC
+  sites:
+  - mansfield
+  issue:
+  - 1957
+  sources:
+  - site/mansfield/leads.yaml:2
+  - extracted/mansfield/README.md:20
+  question: Florida-based or Ohio-based? Home jurisdiction, Ohio qualification date if foreign, agent,
+    principals as filed. A searched-and-absent result is a publishable finding.
+  status: unsearched
+- id: mara-holdings
+  name: MARA Holdings, Inc.
+  variants:
+  - MARA Holdings Inc
+  - Marathon Digital Holdings, Inc. (former name)
+  sites:
+  - findlay
+  issue:
+  - 1958
+  sources:
+  - extracted/findlay/data-centers.md:145
+  - site/findlay/leads.yaml:256
+  question: 'Ohio foreign qualification and agent. NOT Marathon Petroleum Corporation: never match the
+    two.'
+  status: unsearched
+- id: one-power
+  name: One Power Co
+  variants:
+  - One Power Company
+  - One Energy Enterprises Inc
+  - One Energy Enterprises LLC
+  sites:
+  - findlay
+  issue:
+  - 1958
+  sources:
+  - extracted/findlay/data-centers.md:145
+  - extracted/findlay/data-centers.md:81
+  question: Which of the Inc/LLC forms is which; agent; does it share an agent with MARA or Interstate
+    Capital?
+  status: unsearched
+- id: interstate-capital
+  name: Interstate Capital, LLC
+  variants:
+  - Interstate Capital LLC
+  sites:
+  - findlay
+  issue:
+  - 1958
+  sources:
+  - extracted/findlay/governance/allen-twp-rezoning-interstate-capital-2026.yaml:168
+  - site/findlay/leads.yaml:446
+  question: 'The Allen Twp rezoning applicant: registration and agent; test the shared-agent question
+    against MARA and One Power, and record the answer either way.'
+  status: unsearched
+- id: bishop-farms
+  name: Bishop Farms LLC
+  variants:
+  - Bishop Farms, LLC
+  sites:
+  - findlay
+  issue:
+  - 1958
+  sources:
+  - extracted/findlay/governance/allen-twp-rezoning-interstate-capital-2026.yaml:141
+  question: 'Landowner side of the rezoning: agent, formation date.'
+  status: unsearched
+- id: oee-land-entities
+  name: OEE XX LLC
+  variants:
+  - OEE XXX LAND LLC
+  - OEE XX, LLC
+  sites:
+  - findlay
+  issue:
+  - 1958
+  sources:
+  - extracted/findlay/data-centers.md:82
+  question: 'One Energy''s numbered land-holding entities: record the pattern (formation dates, shared
+    agent).'
+  status: unsearched
+- id: clop-bowling-green-oh
+  name: CLOP BOWLING GREEN OH LLC
+  variants:
+  - CLOP Bowling Green OH, LLC
+  sites:
+  - bowling-green
+  issue:
+  - 1959
+  sources:
+  - extracted/bowling-green/land-assembly.yaml:386
+  - extracted/bowling-green/power-watch.yaml:227
+  question: 'Land-holding entity in the Middleton Twp assembly: agent, formation date, jurisdiction.'
+  status: unsearched
+- id: will-power-oh
+  name: Will-Power OH, LLC
+  variants:
+  - Will Power OH LLC
+  - WillPower OH LLC
+  sites:
+  - bowling-green
+  issue:
+  - 1959
+  sources:
+  - extracted/bowling-green/land-assembly.yaml:382
+  - extracted/grid/bowling-green/apollo-power-generation-facility.yaml:801
+  question: Second holding entity; confirm or discard the power nexus the name suggests.
+  status: unsearched
+- id: liames
+  name: LIAMES LLC
+  variants:
+  - LIAMES, LLC
+  - Liames, LLC
+  - That Liames, LLC
+  - Limes (see the Limes rows)
+  sites:
+  - bowling-green
+  issue:
+  - 1959
+  sources:
+  - site/bowling-green/leads.yaml:154
+  - extracted/bowling-green/land-assembly.yaml:411
+  - extracted/bowling-green/data-centers.md:49
+  - extracted/bowling-green/bosc-site-footprint.yaml:33
+  - extracted/bowling-green/record-watch.yaml:550
+  - extracted/bowling-green/power-watch.yaml:263
+  - site/bowling-green/leads.yaml:52
+  covers:
+  - path: extracted/bowling-green/data-centers.md
+    text: "ownership of the LLC, and the Ohio SOS registration for Liames stays `[open]`. **Do not sum"
+  - path: site/bowling-green/leads.yaml
+    text: "note: ACCESS-BLOCKED — businesssearch.ohiosos.gov refuses scripted retrieval."
+  question: The CRA agreement counterparty. Liames or Limes, one family or two? Search every spelling;
+    a single-spelling miss is worthless as a negative.
+  status: unsearched
+- id: limes-real-estate-holdings
+  name: Limes Real Estate Holdings LLC
+  variants:
+  - Limes Real Estate Holdings, LLC
+  sites:
+  - bowling-green
+  issue:
+  - 1959
+  sources:
+  - extracted/bowling-green/land-assembly.yaml:358
+  question: The Limes cluster, set against Liames.
+  status: unsearched
+- id: dale-limes
+  name: Dale Limes LLC
+  variants:
+  - Dale Limes, LLC
+  sites:
+  - bowling-green
+  issue:
+  - 1959
+  sources:
+  - extracted/bowling-green/land-assembly.yaml:358
+  question: The Limes cluster, set against Liames.
+  status: unsearched
+- id: sdt1-properties
+  name: SDT1 Properties LLC
+  variants:
+  - STD1 Properties LLC
+  - SDT1 Properties, LLC
+  sites:
+  - bowling-green
+  issue:
+  - 1959
+  sources:
+  - extracted/bowling-green/middleton-township/2024-2025-adjacent-rezonings.resolution.yaml:88
+  covers:
+  - path: extracted/bowling-green/middleton-township/2024-2025-adjacent-rezonings.resolution.yaml
+    text: "says STD1. The registered name is [open] and the Ohio Secretary of State search that"
+  question: Parcel holder; the rezoning record says SDT1 and STD1 — the registered name settles it.
+  status: unsearched
+- id: jjj-family-properties
+  name: JJJ FAMILY PROPERTIES LLC
+  variants:
+  - JJJ Family Properties, LLC
+  sites:
+  - bowling-green
+  issue:
+  - 1959
+  sources:
+  - extracted/bowling-green/land-assembly.yaml:377
+  question: 'Seller-side holder: agent, formation date.'
+  status: unsearched
+- id: p-and-j-thayer-family
+  name: P&J THAYER FAMILY LTD
+  variants:
+  - P & J Thayer Family Ltd
+  - P&J Thayer Family, Ltd.
+  sites:
+  - bowling-green
+  issue:
+  - 1959
+  sources:
+  - extracted/bowling-green/land-assembly.yaml:316
+  question: 'Seller-side holder: agent, formation date.'
+  status: unsearched
+- id: pine-apartments
+  name: PINE APARTMENTS LTD
+  variants:
+  - Pine Apartments, Ltd.
+  sites:
+  - bowling-green
+  issue:
+  - 1959
+  sources:
+  - extracted/bowling-green/land-assembly.yaml:303
+  question: 'Adjacent holder: agent, formation date.'
+  status: unsearched
+- id: meta-platforms
+  name: Meta Platforms, Inc.
+  variants:
+  - Meta Platforms Inc
+  - Facebook, Inc. (former name)
+  sites:
+  - bowling-green
+  issue:
+  - 1959
+  sources:
+  - extracted/bowling-green/record-watch.yaml:19
+  question: 'The disclosed end user (Apollo, 350 MW BTM): Ohio foreign qualification and agent.'
+  status: unsearched
+- id: j5
+  name: J5 LLC
+  variants:
+  - J5, LLC
+  - J-5 LLC
+  sites:
+  - troy-piqua
+  issue:
+  - 1961
+  sources:
+  - extracted/troy-piqua/data-centers.md:14
+  - site/troy-piqua/leads.yaml:3
+  question: 'Owner of record on the ~607 ac campus: agent, organizer, formation date. Common control with
+    J3 Development decides the 93 ac.'
+  status: unsearched
+- id: j3-development
+  name: J3 Development LLC
+  variants:
+  - J3 Development, LLC
+  sites:
+  - troy-piqua
+  issue:
+  - 1961
+  sources:
+  - extracted/troy-piqua/data-centers.md:64
+  question: 'Adjacent 93.105 ac: does it share an agent or organizer with J5? Record the answer either
+    way.'
+  status: unsearched
+- id: klondike-entity-set
+  name: Shaytura LLC
+  variants:
+  - Orla LLC
+  - Laidley LLC
+  - Pelican Leap LLC
+  - Wurldwide LLC
+  sites:
+  - troy-piqua
+  issue:
+  - 1961
+  sources:
+  - extracted/troy-piqua/data-centers.md:14
+  - extracted/troy-piqua/data-centers.md:42
+  question: 'The rest of the Project Klondike entity set: agent, formation date and organizer for each.
+    One row because one search session covers them; record an outcome per name.'
+  status: unsearched
+- id: sidecat
+  name: Sidecat LLC
+  variants:
+  - Sidecat, LLC
+  sites:
+  - new-albany
+  issue:
+  - 1962
+  sources:
+  - extracted/new-albany/ONBOARDING.md:11
+  - extracted/new-albany/data-centers.md:61
+  question: 'Meta''s 1500 Beech Rd holding entity: qualification date, agent.'
+  status: unsearched
+- id: vadata
+  name: Vadata Inc
+  variants:
+  - Vadata, Inc.
+  sites:
+  - new-albany
+  issue:
+  - 1962
+  sources:
+  - extracted/new-albany/data-centers.md:72
+  question: 'Amazon''s holding entity (2570 Beech + Beech-Miller): qualification date, agent; relation
+    to Amazon Data Services.'
+  status: unsearched
+- id: google
+  name: Google LLC
+  variants:
+  - Google Inc. (former form)
+  - DBT-Data
+  sites:
+  - new-albany
+  issue:
+  - 1962
+  sources:
+  - extracted/new-albany/data-centers.md:81
+  question: Qualification date and agent; whether DBT-Data is a separate registered entity.
+  status: unsearched
+- id: new-albany-qts-williams
+  name: QTS (New Albany Beech Rd entity)
+  variants:
+  - Williams Socrates gas-plant entities
+  sites:
+  - new-albany
+  issue:
+  - 1962
+  sources:
+  - extracted/new-albany/data-centers.md:61
+  question: Resolve the registered names from the parcel record before searching; a guessed name is not
+    a search.
+  status: unsearched
+- id: aligned-neo-propco
+  name: ALIGNED DATA CENTERS NEO PROPCO LLC
+  variants:
+  - Aligned Data Centers (NEO) Propco, LLC
+  - Aligned Data Centers NEO Propco, LLC
+  sites:
+  - sandusky
+  issue:
+  - 2365
+  sources:
+  - extracted/sandusky/data-centers.md:316
+  question: 'Grantee of parcel 32-01325.000 (Erie County CAMA): registration and statutory agent.'
+  status: unsearched
+- id: urbana-thor-spes
+  name: Urbana Owner I LLC
+  variants:
+  - Urbana Owner LLC
+  - Form8tion
+  - Urbana Owner II LLC
+  - Urbana0624C, LLC
+  - Thor Equities / Form8tion operating units
+  sites:
+  - urbana
+  issue:
+  - 1328
+  sources:
+  - extracted/urbana/land-assembly.yaml:170
+  - extracted/urbana/land-assembly.yaml:175
+  - extracted/urbana/land-assembly.yaml:183
+  - extracted/urbana/land-assembly.yaml:189
+  - extracted/urbana/land-assembly.yaml:195
+  - extracted/urbana/land-assembly.yaml:260
+  - extracted/urbana/incentive-instruments.md:244
+  - extracted/urbana/bosc-site-footprint.yaml:94
+  - extracted/urbana/land-assembly.yaml:169
+  - extracted/urbana/data-centers.md:111
+  - extracted/urbana/incentive-instruments.yaml:102
+  - extracted/urbana/incentive-instruments.md:63
+  - extracted/urbana/litigation-thor-v-urbana.yaml:101
+  - site/urbana/leads.yaml:34
+  - documents/urbana/council/README.md:60
+  covers:
+  - path: extracted/urbana/data-centers.md
+    text: "| Ohio SOS: Thor SPEs + registered agents | not pulled (403 from this environment) | `[open]` |"
+  - path: extracted/urbana/incentive-instruments.md
+    text: "- **Ohio SoS** → 403; **Champaign County Auditor** → DNS failure. `[open]`"
+  - path: extracted/urbana/incentive-instruments.yaml
+    text: "registered_agent: null                   # [open] — Ohio SoS unreachable (403)"
+  - path: extracted/urbana/land-assembly.yaml
+    text: "notes: \"Reported Thor operating unit; no in-corpus filing yet. Ohio SoS registration [open].\""
+  - path: extracted/urbana/land-assembly.yaml
+    text: "NY line is a Thor-parent c/o, is [inference]/[open] pending the Ohio SoS registered-agent pull."
+  - path: extracted/urbana/land-assembly.yaml
+    text: "- \"Ohio Secretary of State (businesssearch.ohiosos.gov) is not reachable from the build/agent environment (403"
+  - path: extracted/urbana/litigation-thor-v-urbana.yaml
+    text: "those two is NOT resolved; it stays [inference]/[open] pending the Ohio SoS agent pull."
+  question: 'Agent and formation date for each Thor single-purpose entity, and the Urbana0624C, LLC <->
+    Highland identity at 720 E Broad. One row per session; each ohio_sos_agent: null in land-assembly.yaml
+    flips individually.'
+  status: unsearched
+- id: highland55-investments
+  name: Highland55 Investments LLC
+  variants:
+  - Highland 55 Investments LLC
+  - Highland55 Investments, LLC
+  sites:
+  - urbana
+  issue:
+  - 1328
+  sources:
+  - extracted/urbana/land-assembly.yaml:205
+  - extracted/urbana/land-assembly.yaml:214
+  - extracted/urbana/land-assembly.yaml:5
+  covers:
+  - path: extracted/urbana/land-assembly.yaml
+    text: "is [inference]/[open] pending the Ohio SoS registered-agent pull. The complaint caption lists"
+  question: 'Grantee on the 85.6 ac parcel: agent, formation date; Thor relation is [inference] until
+    a filing says otherwise.'
+  status: unsearched
+- id: urbana-sellers
+  name: Brand Investments LTD
+  variants:
+  - Organ Farms LLC
+  sites:
+  - urbana
+  issue:
+  - 1328
+  sources:
+  - extracted/urbana/land-assembly.yaml:229
+  - extracted/urbana/land-assembly.yaml:234
+  - extracted/urbana/land-assembly.yaml:65
+  - extracted/urbana/land-assembly.yaml:107
+  question: 'Seller-side entities: agent and formation date.'
+  status: unsearched
+- id: van-wert-thor-qts-chain
+  name: QTS Van Wert LLC
+  variants:
+  - Thor Van Wert LLC
+  - Thor Van Wert Investment LLC
+  - Thor Van Wert Promote LLC
+  - Van Wert East Owner LLC
+  - RGA Americas Real Estate Investments LLC
+  sites:
+  - van-wert
+  issue:
+  - 1404
+  sources:
+  - extracted/van-wert/ONBOARDING.md:286
+  - extracted/van-wert/mega-site-instruments.yaml:714
+  question: 'The six entities of the Marsh -> Thor -> QTS chain (names from the recorder transfer list
+    on #1404, [reference]): agent, formation date, address. The promote/investment split and the RGA position
+    stay [inference] unless a filing says otherwise.'
+  status: unsearched
+- id: west-union-buck-canyon-set
+  name: Buck Canyon LLC
+  variants:
+  - 68 Yards LLC
+  - Buck Canyon Properties LLC
+  - Energy Strike LLC
+  - High Table LLC
+  sites:
+  - west-union
+  sources:
+  - extracted/west-union/data-centers.md:259
+  question: 'The Buck Canyon campus entity set: agent, formation date, organizer for each.'
+  status: unsearched
+- id: oregon-economic-development-foundation
+  name: OREGON ON THE BAY REGIONAL ECONOMIC DEVELOPMENT FOUNDATION
+  variants:
+  - OREGON ECONOMIC DEVELOPMENT FOUNDATION
+  sites:
+  - toledo
+  sources:
+  - extracted/toledo/oregon/2024-11-14-capacity-psa.parties.yaml:62
+  covers:
+  - path: extracted/toledo/oregon/2024-11-14-capacity-psa.parties.yaml
+    text: "are one entity is [open]: the Ohio SOS record is not held."
+  question: 'The PSA preamble and the signature pages name the seller two ways: one nonprofit corporation
+    or two?'
+  status: unsearched
+- id: neff-farms
+  name: NEFF FARMS, INC.
+  variants:
+  - NEFF FARMS LLC
+  - Neff Farms, Inc.
+  sites:
+  - lima
+  sources:
+  - extracted/american-township/zoning/2018-03-16-churchill-neff.deed.yaml:106
+  covers:
+  - path: extracted/american-township/zoning/2018-03-16-churchill-neff.deed.yaml
+    text: "[open] and is settled by an Ohio Secretary of State business-filing pull. The two strings are"
+  question: The 2018 deed conveys to an Inc.; the 2025 BZA record names an LLC. One entity across a conversion,
+    two entities, or a drafting slip? Not merged in the graph until a filing says.
+  status: unsearched
+- id: colocation-technology-services
+  name: Colocation Technology Services LLC
+  variants:
+  - CTS Infrastructure
+  - Colocation Technology Services
+  sites:
+  - wapakoneta
+  issue:
+  - 2184
+  sources:
+  - extracted/wapakoneta/data-centers.md:31
+  - extracted/wapakoneta/data-centers.md:754
+  - extracted/wapakoneta/data-centers.md:238
+  covers:
+  - path: extracted/wapakoneta/data-centers.md
+    text: "acronym**: the entity's formation, agent and principals stay `[open]` until the SOS record is"
+  - path: extracted/wapakoneta/data-centers.md
+    text: "location for that facility `[open]`. First CTS principal named anywhere in the record; the SOS"
+  question: 'Has the developer registered in Ohio? A project company under another name would not appear:
+    re-search once a development agreement names its parties.'
+  status: no-record
+  searched: '2026-12-20'
+  searched_by: requester (browser)
+  searched_names:
+  - Colocation Technology Services
+  - CTS Infrastructure
+  note: Recorded in data/extracted/wapakoneta/data-centers.md §Update 2026-12-20 (public checks), tagged
+    [reference] as the requester's search, not a captured record.
+- id: duos-technologies
+  name: Duos Technologies
+  variants:
+  - Duos Edge AI
+  - Duos Technologies Group, Inc.
+  sites:
+  - wapakoneta
+  issue:
+  - 2184
+  sources:
+  - extracted/wapakoneta/data-centers.md:310
+  question: Has Duos registered to do business in Ohio?
+  status: no-record
+  searched: '2026-12-20'
+  searched_by: requester (browser)
+  searched_names:
+  - Duos Technologies
+  - Duos Edge AI
+  note: Same search session as the CTS row.
+- id: glorious-star
+  name: GLORIOUS STAR, LLC
+  variants:
+  - Glorios Star LLC (as filed, 2025 amendment)
+  sites:
+  - youngstown
+  issue:
+  - 1292
+  sources:
+  - extracted/youngstown/data-centers.md:223
+  question: 'The entity Valor Energy acquired to hold 1911 Logan Ave: formation, members, agent history.'
+  status: pulled
+  shelf: documents/sos/youngstown/filename-map.yaml
+  extractions:
+  - sos/youngstown/202212300322.sos.yaml
+  - sos/youngstown/202520504058.sos.yaml
+  - sos/youngstown/202526701982.sos.yaml
+  - sos/youngstown/202529704946.sos.yaml
+  fetched: '2026-12-17'
+- id: glorious-sky
+  name: GLORIOUS SKY LLC
+  variants:
+  - Glorious Sky, LLC
+  sites:
+  - youngstown
+  issue:
+  - 1292
+  sources:
+  - extracted/youngstown/data-centers.md:115
+  question: 'The member Glorious Star''s 2025 amendments name: a Texas LLC with an Ohio foreign
+    registration (5155302).'
+  status: pulled
+  shelf: documents/sos/youngstown/filename-map.yaml
+  extractions:
+  - sos/youngstown/202335403300.sos.yaml
+- id: fort-wayne-hatchworks
+  name: Hatchworks LLC
+  sites:
+  - fort-wayne
+  issue:
+  - 1452
+  status: deferred
+  reason: 'Indiana, not Ohio: the record is INBiz, outside this registry''s scope.'
+  blocked_by: 1452
+- id: columbus-land-holders
+  name: (unnamed) AWS and Google land-holding LLCs; the AEP/Bloom array entity
+  sites:
+  - columbus
+  issue:
+  - 1962
+  status: deferred
+  sources:
+  - extracted/columbus/data-centers.md:115
+  reason: The register does not name these entities. Resolve the names from the Franklin County Auditor
+    owner layer first; a search against a guessed name is not a search.
+  blocked_by: 1962
+exempt: []

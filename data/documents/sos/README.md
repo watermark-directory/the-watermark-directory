@@ -15,11 +15,15 @@ into the entity graph and the `entities` / `relationships` feeds.
 
 ## Route
 
-The pinned acquisition route and the operator runbook are #1951. Scripted clients get
-**HTTP 403** from `businesssearch.ohiosos.gov`, and `businesssearch.ohiosos.com` no longer
-resolves. That makes the search a verified negative **route**, not a verified absence. A
-registration nobody could search for is *unsearched*, never *missing*. The network-wide list
-of entities awaiting a pull is #1953.
+The route and the operator runbook are [`docs/sos-runbook.md`](../../../docs/sos-runbook.md)
+(#1951). Scripted clients get **HTTP 403** from `businesssearch.ohiosos.gov`, and
+`businesssearch.ohiosos.com` no longer resolves. That makes the search a verified negative
+**route**, not a verified absence. A registration nobody could search for is *unsearched*, never
+*missing*. A person in a browser gets through, so every pull is a hand session.
+
+Every entity awaiting a pull is listed in [`pull-manifest.yaml`](pull-manifest.yaml) (#1953);
+`watermark documents sos-manifest` counts them, and `--check` fails on an unresolved SOS line
+anywhere in the record that the manifest does not cite.
 
 ## Layout — the site subdirectory is the attribution
 
