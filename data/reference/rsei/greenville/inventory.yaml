@@ -11,8 +11,10 @@ meta:
     rows. Nothing is estimated by BOSC.
   - Score is EPA's modeled, population-weighted Risk-Screening Score (unitless, comparative only — NOT
     a risk or a concentration). Hazard = pounds x toxicity weight (no exposure/population term).
-  - A facility with reported pounds but a zero Score released only non-modeled media/chemicals in the
-    modeled years — faithful to the data, not a gap.
+  - 'A facility with reported pounds but no modeled total (`scored: false`) released only non-modeled
+    media/chemicals in the modeled years — faithful to the data, not a gap.'
+  - 'Scores are rounded to 0.1, so a facility with a positive modeled total below 0.05 displays a Score
+    of 0.0 while carrying `scored: true` — it is modeled, and counted in `scored_facility_count`.'
   - RSEI tracks TRI reporters; small/unpermitted sources and non-TRI chemicals are out of scope by construction.
 county_fips: '39037'
 county_name: Darke County, OH
@@ -30,6 +32,7 @@ facilities:
   fips: '39037'
   naics: '325193'
   water_releases: false
+  scored: true
   score: 62861.7
   cancer_score: 11300.7
   noncancer_score: 51837.1
@@ -185,6 +188,7 @@ facilities:
   fips: '39037'
   naics: '336390'
   water_releases: false
+  scored: true
   score: 56948.6
   cancer_score: 56939.3
   noncancer_score: 454.9
@@ -340,6 +344,7 @@ facilities:
   fips: '39037'
   naics: '325211'
   water_releases: true
+  scored: true
   score: 42281.0
   cancer_score: 29200.0
   noncancer_score: 14382.9
@@ -694,6 +699,7 @@ facilities:
   fips: '39037'
   naics: '331528'
   water_releases: false
+  scored: true
   score: 36843.4
   cancer_score: 36699.3
   noncancer_score: 1683.2
@@ -860,6 +866,7 @@ facilities:
   fips: '39037'
   naics: '326199'
   water_releases: false
+  scored: true
   score: 29705.3
   cancer_score: 29704.9
   noncancer_score: 0.4
@@ -907,6 +914,7 @@ facilities:
   fips: '39037'
   naics: '332812'
   water_releases: false
+  scored: true
   score: 21115.5
   cancer_score: 21009.0
   noncancer_score: 124.4
@@ -1145,6 +1153,7 @@ facilities:
   fips: '39037'
   naics: '332439'
   water_releases: false
+  scored: true
   score: 5924.1
   cancer_score: 0.0
   noncancer_score: 5924.1
@@ -1312,6 +1321,7 @@ facilities:
   fips: '39037'
   naics: '339112'
   water_releases: false
+  scored: true
   score: 3166.2
   cancer_score: 3163.6
   noncancer_score: 5.2
@@ -1383,6 +1393,7 @@ facilities:
   fips: '39037'
   naics: '332999'
   water_releases: false
+  scored: true
   score: 3081.4
   cancer_score: 3059.3
   noncancer_score: 24.6
@@ -1626,6 +1637,7 @@ facilities:
   fips: '39037'
   naics: '336390'
   water_releases: false
+  scored: true
   score: 1849.8
   cancer_score: 54.8
   noncancer_score: 1795.1
@@ -1865,6 +1877,7 @@ facilities:
   fips: '39037'
   naics: '335210'
   water_releases: false
+  scored: true
   score: 1083.7
   cancer_score: 1075.0
   noncancer_score: 53.7
@@ -1983,6 +1996,7 @@ facilities:
   fips: '39037'
   naics: '326113'
   water_releases: false
+  scored: true
   score: 832.7
   cancer_score: 739.8
   noncancer_score: 93.7
@@ -2115,6 +2129,7 @@ facilities:
   fips: '39037'
   naics: '326199'
   water_releases: false
+  scored: true
   score: 391.8
   cancer_score: 318.8
   noncancer_score: 74.2
@@ -2324,6 +2339,7 @@ facilities:
   fips: '39037'
   naics: '326211'
   water_releases: false
+  scored: true
   score: 6.0
   cancer_score: 0.0
   noncancer_score: 6.0
@@ -2372,6 +2388,7 @@ facilities:
   fips: '39037'
   naics: '336992'
   water_releases: false
+  scored: true
   score: 3.6
   cancer_score: 0.0
   noncancer_score: 3.6
@@ -2425,6 +2442,7 @@ facilities:
   fips: '39037'
   naics: '327212'
   water_releases: true
+  scored: true
   score: 0.8
   cancer_score: 0.0
   noncancer_score: 0.8
@@ -2500,6 +2518,7 @@ facilities:
   fips: '39037'
   naics: '326299'
   water_releases: false
+  scored: true
   score: 0.7
   cancer_score: 0.0
   noncancer_score: 0.7
@@ -2536,6 +2555,7 @@ facilities:
   fips: '39037'
   naics: '326113'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0

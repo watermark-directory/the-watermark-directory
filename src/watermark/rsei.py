@@ -29,7 +29,8 @@ Nothing here is fabricated. Pounds are summed from the reported ``release`` rows
 Score / Cancer / Non-cancer / Hazard are summed from EPA's modeled ``elements``
 rows — they are EPA's modeled output, **not** a BOSC estimate. A facility with
 reported pounds but no modeled element (non-modeled media/chemical) shows pounds
-with a zero Score, which is faithful to the data.
+with ``scored: false``, which is faithful to the data. ``scored`` is taken from the unrounded
+total, so a modeled facility whose Score rounds to 0.0 still reads as scored.
 """
 
 from __future__ import annotations
@@ -46,7 +47,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import yaml
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from watermark.config import Settings, get_settings
 from watermark.connectors import bulk
@@ -92,8 +93,11 @@ _CAVEATS = [
     "Score is EPA's modeled, population-weighted Risk-Screening Score (unitless, "
     "comparative only — NOT a risk or a concentration). Hazard = pounds x toxicity "
     "weight (no exposure/population term).",
-    "A facility with reported pounds but a zero Score released only non-modeled "
-    "media/chemicals in the modeled years — faithful to the data, not a gap.",
+    "A facility with reported pounds but no modeled total (`scored: false`) released only "
+    "non-modeled media/chemicals in the modeled years — faithful to the data, not a gap.",
+    "Scores are rounded to 0.1, so a facility with a positive modeled total below 0.05 "
+    "displays a Score of 0.0 while carrying `scored: true` — it is modeled, and counted in "
+    "`scored_facility_count`.",
     "RSEI tracks TRI reporters; small/unpermitted sources and non-TRI chemicals are "
     "out of scope by construction.",
 ]
@@ -159,6 +163,10 @@ class RseiFacility(BaseModel):
     sic: str | None = None
     water_releases: bool = False
     # Modeled results, cumulative across the reporting record.
+    # ``scored`` is the rollup's UNROUNDED signal: True when EPA's modeled Score total is
+    # positive. ``score`` is rounded to 0.1, so a thin positive total (< 0.05) reads 0.0 —
+    # never re-derive "was this facility modeled?" from ``score > 0``.
+    scored: bool = False
     score: float = 0.0
     cancer_score: float = 0.0
     noncancer_score: float = 0.0
@@ -172,6 +180,18 @@ class RseiFacility(BaseModel):
     # Per-chemical *water* breakdown (media bucket 3), ranked by water pounds — the input the
     # chemical-specific toxic-dilution screen reads (#1607). Sums to pounds_by_media["water"].
     top_water_chemicals: list[RseiWaterChemical] = []
+
+    @model_validator(mode="before")
+    @classmethod
+    def _legacy_scored(cls, data: Any) -> Any:
+        """An inventory written before ``scored`` existed carries only the rounded ``score``.
+
+        That is the best reading such a file allows; every regenerated inventory writes the
+        unrounded signal explicitly, so this fallback never decides a committed artifact.
+        """
+        if isinstance(data, dict) and "scored" not in data:
+            data = {**data, "scored": float(data.get("score") or 0.0) > 0}
+        return data
 
 
 class RseiInventory(BaseModel):
@@ -548,7 +568,8 @@ def _inventory(
 ) -> RseiInventory:
     """Rank one target's rolled-up roster and wrap it with its provenance meta."""
     ranked = sorted(facilities.values(), key=lambda f: (-f.score, -f.pounds, f.name))
-    n_scored = sum(1 for f in ranked if f.score > 0)
+    # The rollup's unrounded signal, not `score > 0`: a positive total below 0.05 rounds to 0.0.
+    n_scored = sum(1 for f in ranked if f.scored)
     subject = f"RSEI toxic-release inventory — {target.county_name}"
     inv_meta: dict[str, Any] = {
         "subject": subject,
@@ -630,7 +651,9 @@ def _rollup(
         # GIS layer then mislabels the facility "no modeled Score".
         fac_years = sorted(years_by_fac.get(fn, set()))
         raw = [score_fy.get((fn, yr), [0.0, 0.0, 0.0, 0.0]) for yr in fac_years]
-        fac.score = round(sum(r[0] for r in raw), 1)
+        raw_score = sum(r[0] for r in raw)
+        fac.scored = raw_score > 0
+        fac.score = round(raw_score, 1)
         fac.cancer_score = round(sum(r[1] for r in raw), 1)
         fac.noncancer_score = round(sum(r[2] for r in raw), 1)
         fac.hazard = round(sum(r[3] for r in raw), 1)

@@ -4,15 +4,17 @@ meta:
   version: v2312
   county_fips: '39155'
   facility_count: 69
-  scored_facility_count: 57
+  scored_facility_count: 59
   join: elements -> release -> submission -> facility (+ chemical, media)
   caveats:
   - Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements`
     rows. Nothing is estimated by BOSC.
   - Score is EPA's modeled, population-weighted Risk-Screening Score (unitless, comparative only — NOT
     a risk or a concentration). Hazard = pounds x toxicity weight (no exposure/population term).
-  - A facility with reported pounds but a zero Score released only non-modeled media/chemicals in the
-    modeled years — faithful to the data, not a gap.
+  - 'A facility with reported pounds but no modeled total (`scored: false`) released only non-modeled
+    media/chemicals in the modeled years — faithful to the data, not a gap.'
+  - 'Scores are rounded to 0.1, so a facility with a positive modeled total below 0.05 displays a Score
+    of 0.0 while carrying `scored: true` — it is modeled, and counted in `scored_facility_count`.'
   - RSEI tracks TRI reporters; small/unpermitted sources and non-TRI chemicals are out of scope by construction.
 county_fips: '39155'
 county_name: Trumbull County, OH
@@ -30,6 +32,7 @@ facilities:
   fips: '39155'
   naics: '335110'
   water_releases: false
+  scored: true
   score: 9001845.3
   cancer_score: 8989732.9
   noncancer_score: 19715.9
@@ -263,6 +266,7 @@ facilities:
   fips: '39155'
   naics: '327120'
   water_releases: false
+  scored: true
   score: 4902294.2
   cancer_score: 4902294.2
   noncancer_score: 3990.2
@@ -431,6 +435,7 @@ facilities:
   fips: '39155'
   naics: '336412'
   water_releases: false
+  scored: true
   score: 2162372.6
   cancer_score: 2162370.4
   noncancer_score: 5729.2
@@ -505,6 +510,7 @@ facilities:
   fips: '39155'
   naics: '331110'
   water_releases: true
+  scored: true
   score: 1777162.5
   cancer_score: 1625394.8
   noncancer_score: 174819.0
@@ -804,6 +810,7 @@ facilities:
   fips: '39155'
   naics: '324199'
   water_releases: true
+  scored: true
   score: 1522668.4
   cancer_score: 1417671.4
   noncancer_score: 147273.4
@@ -1117,6 +1124,7 @@ facilities:
   fips: '39155'
   naics: '333994'
   water_releases: true
+  scored: true
   score: 1042061.6
   cancer_score: 1041858.2
   noncancer_score: 1016.8
@@ -1294,6 +1302,7 @@ facilities:
   fips: '39155'
   naics: '327992'
   water_releases: false
+  scored: true
   score: 934164.0
   cancer_score: 924661.1
   noncancer_score: 11144.1
@@ -1491,6 +1500,7 @@ facilities:
   fips: '39155'
   naics: '331491'
   water_releases: true
+  scored: true
   score: 687858.4
   cancer_score: 684518.3
   noncancer_score: 6868.7
@@ -1779,6 +1789,7 @@ facilities:
   fips: '39155'
   naics: '331511'
   water_releases: true
+  scored: true
   score: 384883.8
   cancer_score: 343075.3
   noncancer_score: 49421.0
@@ -2062,6 +2073,7 @@ facilities:
   fips: '39155'
   naics: '332813'
   water_releases: true
+  scored: true
   score: 382989.4
   cancer_score: 354606.2
   noncancer_score: 25181.2
@@ -2377,6 +2389,7 @@ facilities:
   fips: '39155'
   naics: '331221'
   water_releases: false
+  scored: true
   score: 367861.9
   cancer_score: 358146.5
   noncancer_score: 11137.1
@@ -2470,6 +2483,7 @@ facilities:
   fips: '39155'
   naics: '331111'
   water_releases: true
+  scored: true
   score: 295904.7
   cancer_score: 227500.2
   noncancer_score: 72932.1
@@ -2713,6 +2727,7 @@ facilities:
   fips: '39155'
   naics: '336111'
   water_releases: false
+  scored: true
   score: 182291.0
   cancer_score: 123031.3
   noncancer_score: 86921.5
@@ -2973,6 +2988,7 @@ facilities:
   fips: '39155'
   naics: '332812'
   water_releases: false
+  scored: true
   score: 173760.7
   cancer_score: 167283.0
   noncancer_score: 6618.3
@@ -3253,6 +3269,7 @@ facilities:
   fips: '39155'
   naics: '325188'
   water_releases: false
+  scored: true
   score: 110332.2
   cancer_score: 0.0
   noncancer_score: 110332.2
@@ -3337,6 +3354,7 @@ facilities:
   fips: '39155'
   naics: '336320'
   water_releases: true
+  scored: true
   score: 72584.1
   cancer_score: 2714.1
   noncancer_score: 68078.3
@@ -3642,6 +3660,7 @@ facilities:
   fips: '39155'
   naics: '335312'
   water_releases: false
+  scored: true
   score: 66829.3
   cancer_score: 66328.1
   noncancer_score: 8460.6
@@ -3719,6 +3738,7 @@ facilities:
   fips: '39155'
   naics: '221112'
   water_releases: true
+  scored: true
   score: 63479.5
   cancer_score: 252.7
   noncancer_score: 63264.4
@@ -3916,6 +3936,7 @@ facilities:
   fips: '39155'
   naics: '331316'
   water_releases: false
+  scored: true
   score: 43373.5
   cancer_score: 34622.8
   noncancer_score: 11386.5
@@ -4109,6 +4130,7 @@ facilities:
   fips: '39155'
   naics: '331221'
   water_releases: false
+  scored: true
   score: 37117.4
   cancer_score: 35911.8
   noncancer_score: 1413.1
@@ -4229,6 +4251,7 @@ facilities:
   fips: '39155'
   naics: '562211'
   water_releases: true
+  scored: true
   score: 30811.8
   cancer_score: 21285.3
   noncancer_score: 16930.8
@@ -4337,6 +4360,7 @@ facilities:
   fips: '39155'
   naics: '327212'
   water_releases: true
+  scored: true
   score: 15617.2
   cancer_score: 75.6
   noncancer_score: 15617.2
@@ -4505,6 +4529,7 @@ facilities:
   fips: '39155'
   naics: '332111'
   water_releases: true
+  scored: true
   score: 14899.7
   cancer_score: 0.0
   noncancer_score: 14899.7
@@ -4721,6 +4746,7 @@ facilities:
   fips: '39155'
   naics: '327992'
   water_releases: true
+  scored: true
   score: 14639.2
   cancer_score: 5755.8
   noncancer_score: 9124.8
@@ -4953,6 +4979,7 @@ facilities:
   fips: '39155'
   naics: '562920'
   water_releases: false
+  scored: true
   score: 7250.4
   cancer_score: 7050.9
   noncancer_score: 225.2
@@ -5113,6 +5140,7 @@ facilities:
   fips: '39155'
   naics: '332812'
   water_releases: false
+  scored: true
   score: 4786.8
   cancer_score: 1075.8
   noncancer_score: 3683.9
@@ -5376,6 +5404,7 @@ facilities:
   fips: '39155'
   naics: '331316'
   water_releases: true
+  scored: true
   score: 3617.0
   cancer_score: 788.1
   noncancer_score: 2829.9
@@ -5498,6 +5527,7 @@ facilities:
   fips: '39155'
   naics: '331111'
   water_releases: false
+  scored: true
   score: 3413.7
   cancer_score: 3377.4
   noncancer_score: 97.2
@@ -5578,6 +5608,7 @@ facilities:
   fips: '39155'
   naics: '332431'
   water_releases: false
+  scored: true
   score: 2978.4
   cancer_score: 50.4
   noncancer_score: 2921.3
@@ -5714,6 +5745,7 @@ facilities:
   fips: '39155'
   naics: '331525'
   water_releases: false
+  scored: true
   score: 2431.2
   cancer_score: 0.0
   noncancer_score: 2431.2
@@ -5832,6 +5864,7 @@ facilities:
   fips: '39155'
   naics: '332439'
   water_releases: true
+  scored: true
   score: 2194.9
   cancer_score: 0.0
   noncancer_score: 2194.9
@@ -5975,6 +6008,7 @@ facilities:
   fips: '39155'
   naics: '332439'
   water_releases: false
+  scored: true
   score: 1639.5
   cancer_score: 4.0
   noncancer_score: 1607.8
@@ -6240,6 +6274,7 @@ facilities:
   fips: '39155'
   naics: '332313'
   water_releases: false
+  scored: true
   score: 1560.6
   cancer_score: 1558.9
   noncancer_score: 11.1
@@ -6333,6 +6368,7 @@ facilities:
   fips: '39155'
   naics: '335929'
   water_releases: true
+  scored: true
   score: 1278.2
   cancer_score: 222.2
   noncancer_score: 1278.2
@@ -6382,6 +6418,7 @@ facilities:
   fips: '39155'
   naics: '424710'
   water_releases: false
+  scored: true
   score: 1201.9
   cancer_score: 1192.1
   noncancer_score: 15.9
@@ -6503,6 +6540,7 @@ facilities:
   fips: '39155'
   naics: '332322'
   water_releases: false
+  scored: true
   score: 1190.6
   cancer_score: 0.0
   noncancer_score: 1190.6
@@ -6711,6 +6749,7 @@ facilities:
   fips: '39155'
   naics: '326211'
   water_releases: true
+  scored: true
   score: 1176.8
   cancer_score: 187.5
   noncancer_score: 1176.8
@@ -6898,6 +6937,7 @@ facilities:
   fips: '39155'
   naics: '327124'
   water_releases: true
+  scored: true
   score: 695.7
   cancer_score: 0.0
   noncancer_score: 695.7
@@ -6994,6 +7034,7 @@ facilities:
   fips: '39155'
   naics: '331210'
   water_releases: false
+  scored: true
   score: 628.4
   cancer_score: 0.0
   noncancer_score: 628.4
@@ -7095,6 +7136,7 @@ facilities:
   fips: '39155'
   naics: '326113'
   water_releases: false
+  scored: true
   score: 436.1
   cancer_score: 436.1
   noncancer_score: 70.3
@@ -7172,6 +7214,7 @@ facilities:
   fips: '39155'
   naics: '331314'
   water_releases: false
+  scored: true
   score: 311.7
   cancer_score: 2.1
   noncancer_score: 292.8
@@ -7274,6 +7317,7 @@ facilities:
   fips: '39155'
   naics: '331511'
   water_releases: false
+  scored: true
   score: 222.6
   cancer_score: 0.0
   noncancer_score: 222.6
@@ -7344,6 +7388,7 @@ facilities:
   fips: '39155'
   naics: '331210'
   water_releases: true
+  scored: true
   score: 194.3
   cancer_score: 57.5
   noncancer_score: 194.3
@@ -7503,6 +7548,7 @@ facilities:
   fips: '39155'
   naics: '332420'
   water_releases: false
+  scored: true
   score: 185.4
   cancer_score: 0.0
   noncancer_score: 185.4
@@ -7646,6 +7692,7 @@ facilities:
   fips: '39155'
   naics: '331314'
   water_releases: false
+  scored: true
   score: 145.7
   cancer_score: 0.7
   noncancer_score: 145.6
@@ -7736,6 +7783,7 @@ facilities:
   fips: '39155'
   naics: '311513'
   water_releases: true
+  scored: true
   score: 51.3
   cancer_score: 0.0
   noncancer_score: 51.3
@@ -7824,6 +7872,7 @@ facilities:
   fips: '39155'
   naics: '336322'
   water_releases: true
+  scored: true
   score: 42.8
   cancer_score: 27.2
   noncancer_score: 20.0
@@ -7912,6 +7961,7 @@ facilities:
   fips: '39155'
   naics: '332999'
   water_releases: false
+  scored: true
   score: 35.0
   cancer_score: 0.0
   noncancer_score: 35.0
@@ -7955,6 +8005,7 @@ facilities:
   fips: '39155'
   naics: '331210'
   water_releases: true
+  scored: true
   score: 34.1
   cancer_score: 0.0
   noncancer_score: 34.1
@@ -8066,6 +8117,7 @@ facilities:
   fips: '39155'
   naics: '335910'
   water_releases: false
+  scored: true
   score: 22.1
   cancer_score: 16.4
   noncancer_score: 5.3
@@ -8118,6 +8170,7 @@ facilities:
   fips: '39155'
   naics: '335311'
   water_releases: false
+  scored: true
   score: 15.5
   cancer_score: 0.0
   noncancer_score: 15.5
@@ -8267,6 +8320,7 @@ facilities:
   fips: '39155'
   naics: '332116'
   water_releases: false
+  scored: true
   score: 5.7
   cancer_score: 0.0
   noncancer_score: 5.7
@@ -8304,6 +8358,7 @@ facilities:
   fips: '39155'
   naics: '332322'
   water_releases: false
+  scored: true
   score: 4.0
   cancer_score: 0.0
   noncancer_score: 4.0
@@ -8359,6 +8414,7 @@ facilities:
   fips: '39155'
   naics: '325510'
   water_releases: false
+  scored: true
   score: 2.1
   cancer_score: 1.5
   noncancer_score: 0.5
@@ -8509,6 +8565,7 @@ facilities:
   fips: '39155'
   naics: '333513'
   water_releases: false
+  scored: true
   score: 2.0
   cancer_score: 0.0
   noncancer_score: 2.0
@@ -8573,6 +8630,7 @@ facilities:
   fips: '39155'
   naics: '324191'
   water_releases: false
+  scored: true
   score: 1.2
   cancer_score: 0.0
   noncancer_score: 1.2
@@ -8632,6 +8690,7 @@ facilities:
   fips: '39155'
   naics: '325120'
   water_releases: false
+  scored: true
   score: 1.0
   cancer_score: 0.0
   noncancer_score: 1.0
@@ -8711,6 +8770,7 @@ facilities:
   fips: '39155'
   naics: '332111'
   water_releases: true
+  scored: true
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -8863,6 +8923,7 @@ facilities:
   fips: '39155'
   naics: '332116'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -8914,6 +8975,7 @@ facilities:
   fips: '39155'
   naics: '332722'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -8991,6 +9053,7 @@ facilities:
   fips: '39155'
   naics: '928110'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -9088,6 +9151,7 @@ facilities:
   fips: '39155'
   naics: '331315'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -9170,6 +9234,7 @@ facilities:
   fips: '39155'
   naics: '327125'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -9221,6 +9286,7 @@ facilities:
   fips: '39155'
   naics: '334418'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -9387,6 +9453,7 @@ facilities:
   fips: '39155'
   naics: '332321'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -9441,6 +9508,7 @@ facilities:
   fips: '39155'
   naics: '332312'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -9501,6 +9569,7 @@ facilities:
   fips: '39155'
   naics: '332322'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -9553,6 +9622,7 @@ facilities:
   state: OH
   fips: '39155'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -9575,6 +9645,7 @@ facilities:
   fips: '39155'
   naics: '921190'
   water_releases: false
+  scored: true
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0

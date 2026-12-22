@@ -3604,8 +3604,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "1565feb0ffd9cd03dee32b93d367b511074f68aba6f344d51532190f7a7704da",
-      "size_bytes": 23359,
+      "sha256": "264a13fb12d3214ded310e7b6aa2e5796df13c497263ac078347b554ca6ae0ec",
+      "size_bytes": 23725,
       "lfs_materialized": true,
       "file_count": 1,
       "stale": false,

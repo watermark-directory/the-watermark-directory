@@ -108,9 +108,13 @@ RSEI.
 
 ## Caveats / gaps
 
-- A facility with reported **pounds but a zero Score** released only non-modeled
-  media/chemicals in the modeled years — that is faithful to the data, not a gap, and
-  every county inventory carries some.
+- A facility with reported **pounds but no modeled total** (`scored: false`) released
+  only non-modeled media/chemicals in the modeled years — that is faithful to the data,
+  not a gap, and every county inventory carries some.
+- `scored` is taken from the **unrounded** modeled total. Scores are rounded to 0.1, so a
+  facility whose positive total is below 0.05 displays `score: 0.0` with `scored: true`:
+  it *was* modeled and counts toward `scored_facility_count`. Never read "modeled or
+  not" off `score > 0`.
 - RSEI covers **TRI reporters only**. Small/unpermitted sources and non-TRI chemicals
   are out of scope by construction.
 - The Score reflects the *modeling vintage* and population layer of `v2.3.12`; absolute
