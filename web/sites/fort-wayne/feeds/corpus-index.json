@@ -6,7 +6,7 @@
     "label": "Fort Wayne",
     "scope": "site",
     "links_out": 3,
-    "links_in": 10,
+    "links_in": 17,
     "lines": 14,
     "updated": null
   },
@@ -866,6 +866,83 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 11,
+    "updated": null
+  },
+  {
+    "id": "question/lead-fw-air-final-permits",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The issued air permits, and the reported 228-generator application, are not in the corpus",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": null
+  },
+  {
+    "id": "question/lead-fw-campus-water-draw",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The campus's water draw is undisclosed, so the 120% replenishment pledge has no denominator",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 25,
+    "updated": null
+  },
+  {
+    "id": "question/lead-fw-cca-mw-redacted",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The megawatts in the Google / I&M Clean Capacity Arrangement are redacted",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 18,
+    "updated": null
+  },
+  {
+    "id": "question/lead-fw-council-moratorium",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "How did Council vote on the Booker moratorium and review-commission ordinances?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
+  },
+  {
+    "id": "question/lead-fw-im-rate-case",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "I&M's base rate case is where data-center cost allocation gets litigated",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "question/lead-fw-non-remonstrance",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The land sale's reported non-remonstrance clause is unconfirmed from the agreement itself",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 18,
+    "updated": null
+  },
+  {
+    "id": "question/lead-fw-oea-appeal",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Was an OEA appeal filed against the generator-expansion air permits?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 21,
     "updated": null
   },
   {

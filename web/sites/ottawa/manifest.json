@@ -2,9 +2,9 @@
   "site": "ottawa",
   "bundle_version": "1.0.0",
   "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T20:33:46+00:00",
-  "feed_count": 30,
-  "row_total": 499,
+  "generated_at": "2026-12-22T20:52:45+00:00",
+  "feed_count": 32,
+  "row_total": 543,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -104,6 +104,14 @@
       "schema": "schemas/exhibits.schema.json",
       "kind": "collection",
       "count": 0
+    },
+    {
+      "name": "leads",
+      "path": "feeds/leads.json",
+      "media_type": "application/json",
+      "schema": "schemas/leads.schema.json",
+      "kind": "collection",
+      "count": 11
     },
     {
       "name": "rsei",
@@ -218,6 +226,14 @@
       "count": 128
     },
     {
+      "name": "open-questions",
+      "path": "feeds/open-questions.json",
+      "media_type": "application/json",
+      "schema": "schemas/open-questions.schema.json",
+      "kind": "collection",
+      "count": 11
+    },
+    {
       "name": "impact-study",
       "path": "feeds/impact-study.json",
       "media_type": "application/json",
@@ -239,7 +255,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 91
+      "count": 102
     },
     {
       "name": "corpus-nodes",
@@ -247,7 +263,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 91
+      "count": 102
     },
     {
       "name": "ask-embeddings",
