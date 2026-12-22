@@ -106,10 +106,13 @@ const features = validateFeatures(
 //   pulumi config set --secret watermark-deploy:tipsAppId         <github-app-id>
 //   pulumi config set --secret watermark-deploy:tipsAppPrivateKey <pkcs8-pem>
 //   pulumi config set --secret watermark-deploy:earlyAccessSecret <random-32-bytes-hex>
-const anthropicApiKey = config.getSecret("anthropicApiKey");
+// An empty string is a truthy Output, so the feature guards below would pass it through to
+// Pages; minLength makes `pulumi up` refuse an empty value outright.
+const NON_EMPTY = { minLength: 1 };
+const anthropicApiKey = config.getSecret("anthropicApiKey", NON_EMPTY);
 const honeycombApiKey = config.getSecret("honeycombApiKey");
-const tipsAppId = config.getSecret("tipsAppId");
-const tipsAppPrivateKey = config.getSecret("tipsAppPrivateKey");
+const tipsAppId = config.getSecret("tipsAppId", NON_EMPTY);
+const tipsAppPrivateKey = config.getSecret("tipsAppPrivateKey", NON_EMPTY);
 const earlyAccessSecret = config.getSecret("earlyAccessSecret");
 const notifyGithubUsers = config.get("notifyGithubUsers") ?? "";
 
