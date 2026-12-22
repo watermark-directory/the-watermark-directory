@@ -305,7 +305,8 @@ def _campus_node(
                 mgd_to_cfs(fm2_mgd),
                 "cfs",
                 citation=_design_flow_citation(
-                    f"bosc-fm2 ({marker}{fm2_mgd} MGD industrial discharge to Lima)",
+                    f"bosc-fm2 ({marker}{fm2_mgd} MGD industrial discharge to "
+                    f"{', '.join(fm2_route.to) or 'its receiving sewer'})",
                     structured_fm2_cite,
                 ),
             )

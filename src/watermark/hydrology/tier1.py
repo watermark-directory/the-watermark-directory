@@ -746,7 +746,7 @@ def tier1_findings(result: Tier1Result) -> list[HydroFinding]:
     if b is not None and b.decree_note:
         findings.append(
             HydroFinding(
-                "Allen County collection system",
+                b.collection_system or "the collection system",
                 "sso-mandate",
                 False,
                 f"already under an SSO-elimination mandate (eliminate all bypassing by 2015) "

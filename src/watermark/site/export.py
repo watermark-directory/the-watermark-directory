@@ -1061,9 +1061,9 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
     # and Lima's corridor/flood/RSEI points. A non-Lima site emits the per-site geo it can derive
     # — today the campus, from its own parcel assemblage (active_profile().parcels_relpath).
     findings = settings.data_dir / "site" / "gis-findings.geojson"
-    if settings.site == "lima" and findings.is_file():
+    if is_reference_site(settings.site) and findings.is_file():
         feeds.extend(_geo_feed(fc) for fc in gismap_mod.export_geo(findings))
-    elif settings.site != "lima":
+    elif not is_reference_site(settings.site):
         campus = gismap_mod.campus_from_parcels(settings)
         if campus is not None:
             feeds.append(_geo_feed(campus))
