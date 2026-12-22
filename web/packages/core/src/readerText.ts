@@ -1,0 +1,170 @@
+/**
+ * `readerText` — the one place analyst working notes become reader prose.
+ *
+ * The feeds ship their notes VERBATIM (a `ProvenancedValue.citation`, a reconciliation
+ * `finding`) and those notes are written by and for the people working the record: they cite
+ * the tracker (`#1688`), the work package that produced a figure (`B5`, `the A3 harness`,
+ * `a C2 records request`), the model's own field names (`closed_loop_dry`, `it_load`) and the
+ * module that computed it. None of that is wrong and none of it is removed from the record —
+ * the committed artifacts and feeds are untouched. A reader, though, can follow none of it,
+ * so the study renders these notes through this projection.
+ *
+ * The discipline is narrow on purpose:
+ *
+ * - It only ever REMOVES a pointer into the project's own workspace or swaps a field name for
+ *   the words it stands for. It never touches a figure, a date, a permit number, a statute, a
+ *   docket, a URL, a file under `data/`, or an evidence tag (`[verified]`).
+ * - It is total: text with nothing to project comes back unchanged, so it is safe on any feed
+ *   string. `hasInternalWording` is the test's oracle for "nothing was missed".
+ *
+ * Pure and DOM-free — safe to import anywhere.
+ */
+
+/** A model field / enum name → the words it stands for. Longest keys first (see `FIELD_RE`). */
+const FIELD_WORDS: Record<string, string> = {
+  "cooling_model=UNKNOWN": "the cooling method as undisclosed",
+  closed_loop_dry: "closed-loop dry",
+  hybrid_adiabatic: "hybrid adiabatic",
+  evaporative_tower: "evaporative-tower",
+  evaporative_blowdown: "evaporative blowdown",
+  once_through: "once-through",
+  reservation_conflict: "reservation conflict",
+  route_blind: "out-of-reach",
+  conservative_bound: "conservative bound",
+  reserved_makeup: "reserved makeup",
+  reserved_blowdown: "reserved blowdown",
+  disclosed_makeup: "disclosed makeup",
+  disclosed_ceiling: "disclosed ceiling",
+  nonprocess_makeup: "non-process makeup",
+  supplier_withdrawal: "supplier withdrawal",
+  sanitary_sewer: "sanitary sewer",
+  surface_npdes: "surface outfall",
+  self_supplied: "self-supplied",
+  not_on_record: "not on record",
+  pm_source_listed: "listed as a particulate source",
+  air_permit_relpath: "air-permit file",
+  disclosure_citation: "disclosure citation",
+  genset_rating_basis: "generator rating basis",
+  genset_count: "generator count",
+  genset_mw: "generator rating",
+  cooling_models: "cooling models",
+  cooling_model: "cooling method",
+  facility_draw: "facility draw",
+  it_load: "IT load",
+};
+
+const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const FIELD_RE = new RegExp(
+  `\`?(?<![\\w./-])(${Object.keys(FIELD_WORDS)
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRe)
+    .join("|")})(?![\\w/]|\\.[a-z])\`?`,
+  "g",
+);
+
+/** One tracker reference, or a `/`-joined run of them: `#1688`, `#1688/#1415`. Two to four
+ *  digits and nothing after, so a real filing number (`ODOD #149-72424-06`) is never one. */
+const REF = String.raw`#\d{2,4}(?![\w-])(?:\s*/\s*#\d{2,4}(?![\w-]))*`;
+/** A work-package code: `A3`, `B5`, `C2`, `D2`. */
+const PKG = String.raw`[ABCD][1-6]`;
+
+type Rule = readonly [RegExp, string];
+
+const RULES: readonly Rule[] = [
+  // ── the module that computed a figure ───────────────────────────────────────────────────
+  [new RegExp(String.raw`,?\s*watermark\.[\w.]+\s*[—-]\s*${REF}(?:\s+${PKG})?`, "g"), ""],
+  [/\s*\(via `?watermark\.[\w.]+`?\)/g, ""],
+  [/\bvia `?watermark\.[\w.]+`?/g, "by the cooling model"],
+  [/`?\bwatermark\.[\w.]+`?/g, "the screening model"],
+  [new RegExp(String.raw`\s*\(\`?watermark cooling-reconcile\`?(?:, epic ${REF})?\)`, "g"), ""],
+  [/`?watermark cooling-reconcile`?/g, "the reconciliation"],
+  [/\(source=(\w+)\)/g, "(source: $1)"],
+  [/\bthe disclosed_\* /g, "the disclosed "],
+  [/\bdocumented_\*/g, "a documented figure"],
+  [/\b([a-z]+)_\*/g, "$1"],
+
+  // ── the records-request queue (work package C2) ─────────────────────────────────────────
+  [new RegExp(String.raw`→ C2 records request(?:\s+${REF})?`, "g"), "→ records request"],
+  [/\bC2 records[- ]request/g, "records-request"],
+  [/\bC2 pull target/g, "records-request target"],
+  [/\bthe C2 ask\b/g, "the records request"],
+  [/\bC2 (?=targets?\b|items?\b)/g, "records-request "],
+  [new RegExp(String.raw`\s*\(C2(?:,\s*${REF})?\)`, "g"), ""],
+  [new RegExp(String.raw`${REF} \(C2\)(?:;\s*)?`, "g"), ""],
+
+  // ── the two instruments (A1 the withdrawal registry, A2 the discharge record) ───────────
+  [/\bA1\/A2\b/g, "the withdrawal registry and the discharge record"],
+  [/\bthe A1 withdrawal registry\b/g, "the state withdrawal registry"],
+  [/\bthe A2 NPDES\/DMR record\b/g, "the NPDES/DMR record"],
+  [/\bA1\b/g, "the withdrawal registry"],
+  [/\bA2\b/g, "the discharge record"],
+  [/\b(the|The) A3 /g, "$1 "],
+  [/\bA3 /g, ""],
+
+  // ── a review named by its work package ──────────────────────────────────────────────────
+  [new RegExp(String.raw`\s*\(${PKG},\s*${REF}\)`, "g"), ""],
+  [new RegExp(String.raw`(^|[.!?]\s+)${PKG}(?: \(${REF}\))?(?= [a-zA-Z])`, "g"), "$1A later review"],
+  [
+    new RegExp(
+      String.raw`\b${PKG}(?: \(${REF}\))?(?= (?:does|did|ran|RAN|reviewed|tested|added|sharpens))`,
+      "g",
+    ),
+    "a later review",
+  ],
+  [new RegExp(String.raw`\b${PKG}'s\b`, "g"), "the earlier review's"],
+  [new RegExp(String.raw`\b${PKG} (?=finding\b)`, "g"), ""],
+  [new RegExp(String.raw`(?<=[A-Za-z]) ${PKG}(?=[),.;])`, "g"), ""], //   (unlike Troy-Piqua B1)
+  [new RegExp(String.raw`(?<=[a-z] )${PKG}(?= [a-z])`, "g"), "the review"], // the reason B6 expected
+  [/\blater review reviewed\b/g, "later review checked"],
+
+  // ── tracker references ──────────────────────────────────────────────────────────────────
+  [new RegExp(String.raw`\s*\(${REF}\)`, "g"), ""], //                (#1439)
+  [new RegExp(String.raw`\(${REF}\s*[:,/;]\s*`, "g"), "("], //         (#1469: OPSB …  (#1684 / lead X)
+  [new RegExp(String.raw`\(${REF} (?=sub-lead)`, "g"), "("], //       (#1263 sub-lead: …)
+  [new RegExp(String.raw`\s*[—,-]\s*${REF}(?=\))`, "g"), ""], //      (… — #1437)  (…, #1435)
+  [new RegExp(String.raw`,\s*${REF}(?=[);.])`, "g"), ""],
+  [new RegExp(String.raw`\b(sub-issue|lead|leads) ${REF}`, "g"), "$1"],
+  [new RegExp(String.raw`\bpending ${REF}`, "g"), "pending an open question"],
+  [new RegExp(String.raw`\ba lead tracked on ${REF}`, "g"), "an open lead"],
+  [new RegExp(String.raw`\b([Tt])racked (?:on|at) ${REF}`, "g"), "$1racked as an open lead"],
+  [new RegExp(String.raw`\s+per ${REF}`, "g"), ""],
+  [new RegExp(String.raw`\bthe unresolved ${REF} `, "g"), "the unresolved "],
+  [new RegExp(String.raw`\bthe ${REF} `, "g"), "the open "],
+  [new RegExp(String.raw`\(${REF}\s*[—-]\s*`, "g"), "("], //            (#1380 — the permit's own …)
+  [new RegExp(String.raw`\s*->\s*${REF}`, "g"), " pending"], //           (SOS pull -> #1413)
+  [new RegExp(String.raw`,\s*${REF}(?=\])`, "g"), ""], //                …the site-plan PDFs, #1470]
+  [new RegExp(String.raw`;\s*${REF}(?=[.)])`, "g"), ""], //              …does not appear in it; #1438.)
+  [new RegExp(String.raw`[—-]\s*${REF} traced`, "g"), "— a later review traced"],
+  [new RegExp(String.raw`(?<=[A-Za-z]) ${REF}(?=\s*[/,;.)]|\s|$)`, "g"), ""], // Urbana #1327 / …
+
+  // ── tidy what a removal leaves behind ───────────────────────────────────────────────────
+  [/\(\s*\)/g, ""],
+  [/\(\s*[;,]\s*/g, "("],
+  [/[;,]\s*\)/g, ")"],
+  [/\s+(\.(?!\.)|[,;)])/g, "$1"],
+  [/[ \t]{2,}/g, " "],
+];
+
+/** True when `text` still carries workspace wording a reader cannot follow. The oracle the
+ *  sweep test holds every committed feed to — widen `readerText`, never this. */
+export function hasInternalWording(text: string): string | null {
+  const m =
+    new RegExp(REF).exec(text) ??
+    new RegExp(String.raw`\b${PKG}\b`).exec(text) ??
+    /\bwatermark\.[a-z]/.exec(text) ??
+    /\b[a-z]+_\*/.exec(text) ??
+    new RegExp(FIELD_RE.source).exec(text) ??
+    // any other bare field name: snake_case outside a path, a URL or a backticked citation
+    /(?<![\w./`-])[a-z]+(?:_[a-z0-9]+)+(?![\w/`]|\.[a-z])/.exec(text);
+  return m ? m[0] : null;
+}
+
+/** Project an analyst note into reader prose. See the module doc for what it may and may not do. */
+export function readerText(text: string): string;
+export function readerText(text: string | null | undefined): string | null | undefined;
+export function readerText(text: string | null | undefined): string | null | undefined {
+  if (!text) return text;
+  let out = text.replace(FIELD_RE, (_m, key: string) => FIELD_WORDS[key] ?? key);
+  for (const [re, to] of RULES) out = out.replace(re, to);
+  return out.trim();
+}

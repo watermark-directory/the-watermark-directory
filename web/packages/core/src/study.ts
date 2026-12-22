@@ -55,6 +55,7 @@ import type {
 import { fmtMult, fmtRanged, round, statDecimals } from "./format";
 import { buildDemandPressure, buildGridBackdrop } from "./gridBackdrop";
 import { coolingMethodUndisclosed, facilityLoadAvailable, facilityState } from "./readiness";
+import { readerText } from "./readerText";
 import { siteBase } from "./routes";
 import { buildThermal } from "./thermal";
 import type { FigureStatData } from "./viz";
@@ -220,6 +221,26 @@ export interface StudyChapterModel {
   gaps: StudyGapFinding[];
   /** MUST-render caveats (the `gridBackdrop.ts` discipline: callers render, never drop). */
   caveats: string[];
+}
+
+/** A chapter model as the READER sees it: every prose field projected through `readerText`,
+ *  so a caveat or a stat note written for the people working the record ("Grid foundation
+ *  layer (#94)") never reaches the page in workspace wording. Verdict, figures, evidence tags
+ *  and the gap → lead joins pass through untouched — this changes words, never findings. The
+ *  chapter page applies it once, so no chapter component has to remember to. */
+export function readerChapterModel(model: StudyChapterModel): StudyChapterModel {
+  return {
+    ...model,
+    statusReasons: model.statusReasons.map((r) => readerText(r)),
+    stats: model.stats.map((s) => ({ ...s, sub: s.sub ? readerText(s.sub) : undefined })),
+    gaps: model.gaps.map((g) => ({
+      ...g,
+      wouldScreen: readerText(g.wouldScreen),
+      missingRecord: readerText(g.missingRecord),
+      producer: g.producer ? readerText(g.producer) : undefined,
+    })),
+    caveats: model.caveats.map((c) => readerText(c)),
+  };
 }
 
 /** The bundle feed the Python export ships (#1804) — the frontend prefers its rows
@@ -1439,6 +1460,51 @@ export function studyToc(slug: string, facilityKey?: string): StudyTocPart[] {
       };
     }),
   }));
+}
+
+/** One sentence of the cover's fallback summary: a verdict, its lead-in, and the chapters under it. */
+export interface StudyCoverLine {
+  status: ChapterStatus;
+  /** Bold lead-in ("On the record"). */
+  lead: string;
+  /** What the verdict means for the reader, written for a list of chapters to follow. */
+  text: string;
+  chapters: StudyTocChapter[];
+}
+
+const COVER_LINE_COPY: Record<ChapterStatus, (n: number) => { lead: string; text: string }> = {
+  data: (n) => ({
+    lead: "On the record",
+    text: `${n} ${n === 1 ? "chapter stands" : "chapters stand"} on the public record as it is:`,
+  }),
+  partial: (n) => ({
+    lead: "In part",
+    text: `${n} ${n === 1 ? "chapter is" : "chapters are"} answered only in part, and each says which part:`,
+  }),
+  gap: (n) => ({
+    lead: "Open",
+    text: `${n} ${n === 1 ? "chapter is" : "chapters are"} held open by a record that has not been produced, and each names that record:`,
+  }),
+  na: (n) => ({
+    lead: "Watching",
+    text: `${n} ${n === 1 ? "chapter waits" : "chapters wait"} on a disclosed project and will be computed the day one is on the record:`,
+  }),
+};
+
+/**
+ * The cover's FALLBACK summary, for a site whose abstract (`_cover.mdx`) nobody has written.
+ *
+ * It is assembled, not authored: one line per verdict the study actually uses, each listing
+ * its chapters in reading order. It restates the verdicts `studyToc` already carries and adds
+ * no claim of its own, so it can never say more than the chapters do. An authored abstract
+ * always wins; the cover renders this only in its absence.
+ */
+export function studyCoverSummary(toc: readonly StudyTocPart[]): StudyCoverLine[] {
+  const all = toc.flatMap((p) => p.chapters);
+  return (["data", "partial", "gap", "na"] as const)
+    .map((status) => ({ status, chapters: all.filter((ch) => ch.status === status) }))
+    .filter((g) => g.chapters.length > 0)
+    .map((g) => ({ ...g, ...COVER_LINE_COPY[g.status](g.chapters.length) }));
 }
 
 /** The verdict rollup for home cards: "N on the record · n partial · n gaps named". */
