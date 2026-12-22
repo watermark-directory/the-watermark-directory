@@ -1088,7 +1088,7 @@
     "connector_ref": null,
     "source": "Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works)",
     "external_url": null,
-    "license": "U.S. Government work (public domain) — the cited permit and fact sheet are Ohio EPA records",
+    "license": "Public record (Ohio R.C. 149.43) — the cited permit and fact sheet are Ohio EPA records",
     "access_tier": "public",
     "site_scope": "basin:great-miami",
     "cadence": "on-demand",
@@ -2857,9 +2857,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": null,
+      "sha256": "ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44",
       "size_bytes": 677894,
-      "lfs_materialized": false,
+      "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
       "asof": null

@@ -151,18 +151,13 @@
           "station": "613",
           "to": "011",
           "average_flow_mgd": 0.89,
-          "source": "blast furnace",
-          "boiler and water softening process water": null
+          "source": "blast furnace, boiler and water softening process water"
         },
         {
           "station": "614",
           "to": "011",
           "average_flow_mgd": 0.105,
-          "source": "cold temper mills",
-          "pickling": null,
-          "cleaning": null,
-          "coating lines": null,
-          "oxygen/nitrogen production": null
+          "source": "cold temper mills, pickling, cleaning, coating lines, oxygen/nitrogen production"
         },
         {
           "station": "631",
@@ -180,10 +175,7 @@
           "station": "641",
           "to": "004",
           "average_flow_mgd": 1.9,
-          "source": "cold temper mill",
-          "acid pickling": null,
-          "alkaline cleaning": null,
-          "fume scrubbers": null
+          "source": "cold temper mill, acid pickling, alkaline cleaning, fume scrubbers"
         },
         {
           "station": "642",
@@ -195,13 +187,12 @@
           "station": "005",
           "to": "015",
           "average_flow_mgd": 0.36,
-          "source": "hot strip mill",
-          "continuous caster and vacuum degassing": null
+          "source": "hot strip mill, continuous caster and vacuum degassing"
         }
       ],
       "water_supply": {
         "sources": "\"Water for process and cooling waters is drawn from the Great Miami River and from on-site wells; potable water is from the City of Middletown\" (PDF page 76).",
-        "cooling_water_intake_mgd": 27.7,
+        "cooling_water_intake_mgd": "~27.7",
         "cooling_water_intake_source": "Part II, P: \"The permittee withdraws water from the Great Miami River. The actual flow of the intakes is approximately 27.7 MGD.\" (printed Page 37, PDF page 36)"
       },
       "modification": {
@@ -221,7 +212,9 @@
         "Fact sheet Table 5 — final modified effluent limits for outfall 004 (PDF page 91)"
       ]
     },
-    "approximate_paths": [],
+    "approximate_paths": [
+      "water_supply.cooling_water_intake_mgd"
+    ],
     "citation": {
       "source": "oepa/hamilton-middletown/1ID00001.npdes.yaml",
       "source_kind": "document",
