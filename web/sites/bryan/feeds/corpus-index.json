@@ -8,7 +8,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": "2026-08-26"
+    "updated": "2026-12-22"
   },
   {
     "id": "artifact/npdes-2pd00018",
@@ -19,7 +19,7 @@
     "links_out": 1,
     "links_in": 2,
     "lines": 13,
-    "updated": "2026-08-26"
+    "updated": "2026-12-22"
   },
   {
     "id": "artifact/pigeon-run-prairie-creek",
@@ -30,7 +30,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": "2026-08-26"
+    "updated": "2026-12-22"
   },
   {
     "id": "artifact/site-bryan",
@@ -910,7 +910,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 22,
-    "updated": "2026-08-26"
+    "updated": "2026-12-22"
   },
   {
     "id": "relation/city-of-bryan-operates-npdes-2pd00018",
@@ -921,7 +921,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 16,
-    "updated": "2026-08-26"
+    "updated": "2026-12-22"
   },
   {
     "id": "relation/npdes-2pd00018-discharges-to-pigeon-run-prairie-creek",
@@ -932,6 +932,6 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 16,
-    "updated": "2026-08-26"
+    "updated": "2026-12-22"
   }
 ]

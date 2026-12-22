@@ -35,7 +35,7 @@ Bryan (Tiffin), or Fort Wayne (upper Maumee) passes through Defiance → Toledo 
 | Van Wert | Auglaize → Defiance | effluent-dominated tributary | **violation 0.03:1** | AEP Ohio (18.6¢) | +3.7% | 3.14 / 0.09 | 15 | **✔ disclosed** (500 MW) |
 | Findlay | Auglaize → Defiance | gaged tributary river | **violation 0.009:1**³ | AEP Ohio (18.6¢) | −2.9% | 2.92 / 0.28 | 29 | **✔ disclosed** (150 MW) |
 | Ottawa | Auglaize → Defiance | gaged tributary river | unscreened²’³ | AEP Ohio (18.6¢) | +4.1% | 3.72 / 0.21 | 15 | — |
-| Bryan | Tiffin → Defiance | effluent-dominated tributary | unscreened¹ | **City of Bryan (muni, 10.8¢)** | −5.1% | 4.54 / 0.19 | 40 | — |
+| Bryan | Tiffin → Defiance | effluent-dominated tributary | **violation 0.035:1**⁵ | **City of Bryan (muni, 10.8¢)** | −5.1% | 4.54 / 0.19 | 40 | — |
 | Fort Wayne | upper Maumee → Defiance | diluted mainstem | unscreened¹ | I&M / AEP (11.6¢) | +4.6% | 1.78 / 0.44 | 140 | **✔ disclosed** (90 MW) |
 | Defiance | Maumee mainstem → Toledo | diluted mainstem | ok 10.14:1⁴ | FirstEnergy / ATSI (16.8¢) | −2.8% | 2.32 / 0.55 | 19 | — |
 | Toledo | Maumee mainstem → Lake Erie | tidal / lake outlet | unscreened² | FirstEnergy / ATSI (16.8¢) | −6.4% | 1.50 / 0.49 | 124 | — |
@@ -55,13 +55,16 @@ SSO-cohort price. Dilution ratios are screening-grade; every screened node runs 
 ⁴ **Defiance** screens on the 94.1 cfs 7Q10 its fact sheet states at RM 62.05, over the permit's
 6.0 MGD design flow. ECHO carries 12.0 MGD, which matches none of the permit's figures, so the
 inventory corrects it by a cited curation overlay (#2371). It read "tight 6.15:1" before.
+⁵ **Bryan** screens on the 0.17 cfs 7Q10 its fact sheet (Table 11, printed p. 31) states for Prairie
+Creek at RM 11.01, transferred from USGS 04185000 (Tiffin River at Stryker), over the 3.1 MGD design
+flow (#408). It was unscreened before, and its effluent-dominated label was an inference.
 
 ## What the network shows
 
-1. **Receiving-water *choice* is the variable, not plant size.** Three of the four screenable
+1. **Receiving-water *choice* is the variable, not plant size.** Four of the five screenable
    nodes compute a **violation**: Lima **0.01:1** (18.5 MGD into an Ottawa River 7Q10 of 0.20 cfs),
    Van Wert **0.03:1** (4.0 MGD into Town Creek's 0.16 cfs), Findlay **0.009:1** (15.0 MGD into the
-   0.21 cfs Ohio EPA states at its outfall). Set against **Defiance's 10.14:1** — a 6.0 MGD plant that clears,
+   0.21 cfs Ohio EPA states at its outfall), Bryan **0.035:1** (3.1 MGD into Prairie Creek's 0.17 cfs). Set against **Defiance's 10.14:1** — a 6.0 MGD plant that clears,
    because it discharges to the Maumee mainstem, where Ohio EPA states a 94.1 cfs 7Q10 at its
    outfall — the ranking is by receiver, not by plant:
    Van Wert's 4 MGD violates where Defiance's 6 MGD does not. Size is not the variable; the water
@@ -73,7 +76,7 @@ inventory corrects it by a cited curation overlay (#2371). It read "tight 6.15:1
    stream low flow (#2371). For Fort Wayne (74 MGD), ECHO carries no receiving water. Neither can
    be read either way. That is a gap in the record, not a clean result.
 
-2. **Only 4 of 8 nodes are cleanly low-flow-screenable** — the rest discharge to ungaged
+2. **Only 5 of 8 nodes are cleanly low-flow-screenable** — the rest discharge to ungaged
    tributaries or carry no receiving water in ECHO. The data gap is itself a finding: the basin is
    under-monitored, and a defensible basin-wide answer needs each tributary's own cited/gaged 7Q10
    (tracked in the per-site onboarding sub-issues).

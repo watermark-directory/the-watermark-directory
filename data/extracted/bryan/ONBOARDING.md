@@ -79,11 +79,16 @@ First automated-research pass (`watermark research run`, 24 turns, $1.27, read-o
 screen is unrun.** Bryan's distinction is the **grid**: Bryan Municipal Utilities (City of Bryan,
 EIA #2439, an AMP member scheduled into PJM) is the network's first municipal / short-form /
 home-rule electric point, exercising the EIA-861S fallback + ownership-aware regulator paths no IOU
-site does (cf. PR #388). But the assimilative screen **cannot yet be computed**: Bryan WWTP
-(OH0020532, 3.1 MGD ≈ 4.8 cfs — *larger* than Lima's Shawnee II) discharges to **Prairie Creek**
-(Tiffin subbasin), which has **no 7Q10** in the corpus, so `watermark basin-network` records `no_7q10`,
-dilution `null`. The pre-applied `effluent_dominated_tributary` label is an **`[inference]`**, not a
-finding (proposals #408/#409).
+site does (cf. PR #388). **The assimilative screen — RESOLVED (#408, 2026-12-22).** Bryan WWTP
+(OH0020532, 3.1 MGD ≈ 4.8 cfs — *larger* than Lima's Shawnee II) discharges to Pigeon Run just above
+its confluence with **Prairie Creek** at RM 11.01 (Tiffin subbasin). The renewal fact sheet bound into
+permit 2PD00018 (Table 11, printed p. 31) states a Prairie Creek **7Q10 of 0.17 cfs** (1Q10 0.15,
+harmonic mean 1.28; USGS 04185000, 1990-2023), now committed to `low-flow-7q10.yaml` bound to the
+permit. Against the 4.7964 cfs design flow that is **0.035:1 — a violation**, about 97% effluent at
+design low flow `[verified: OEPA 2PD00018 fact sheet]`. The `effluent_dominated_tributary` label,
+until now an `[inference]`, is confirmed. One caution: the basis gage is the Tiffin at Stryker, well
+downstream on a larger drainage, so 0.17 cfs is a value Ohio EPA transferred to the outfall, not one
+gaged there. It is still the regulator's own denominator, the one the permit's limits rest on.
 
 **Data-center activity — no documented facility, scoped honestly.** No disclosed facility
 (`facility=None`); information-sector LQ 0.19 corroborates the absence. **But scope it honestly:**
