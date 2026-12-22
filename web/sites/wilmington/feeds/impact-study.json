@@ -114,34 +114,20 @@
     "model": {
       "id": "heat",
       "facilityKey": "cosler-farm-campus",
-      "status": "data",
-      "statusReasons": [],
-      "stats": [
+      "status": "gap",
+      "statusReasons": [
+        "a thermal characterization for this project — none exists on the record."
+      ],
+      "stats": [],
+      "gaps": [
         {
-          "label": "Thermal headroom at design low flow",
-          "value": "1.6",
-          "unit": "°C",
-          "evidence": "inference",
-          "basis": "modeled",
-          "sub": "Lytle Creek",
-          "source": null,
-          "warn": false
-        },
-        {
-          "label": "Reach thermal capacity",
-          "value": "0.0013",
-          "unit": "MW",
-          "evidence": "inference",
-          "basis": "modeled",
-          "sub": null,
-          "source": null,
-          "warn": null
+          "wouldScreen": "how much heat the discharge adds to a reach screened against Ohio's numeric temperature criterion at its design low flows.",
+          "missingRecord": "a thermal characterization for this project — none exists on the record.",
+          "producer": "the NPDES application's thermal load sheet, or the permit's §316(a) demonstration",
+          "leadIds": null
         }
       ],
-      "gaps": [],
-      "caveats": [
-        "The design ambient is the zone's seasonal criterion standing in, not a measured in-stream temperature — the capacity moves with that choice."
-      ]
+      "caveats": []
     }
   },
   {
@@ -347,7 +333,7 @@
       "facilityKey": "cosler-farm-campus",
       "status": "partial",
       "statusReasons": [
-        "synthesizes the screened chapters — 2 on the record, 2 partial, 4 gap"
+        "synthesizes the screened chapters — 1 on the record, 2 partial, 5 gap"
       ],
       "stats": [],
       "gaps": [],

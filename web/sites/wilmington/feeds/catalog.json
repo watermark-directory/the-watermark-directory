@@ -2556,11 +2556,11 @@
       }
     ],
     "observed": {
-      "exists": true,
-      "sha256": "2d1d59a6b61eb4eea24c2ad55fe7b89b401bca42b507cca21c197a1afa2b7820",
-      "size_bytes": 48755,
+      "exists": false,
+      "sha256": null,
+      "size_bytes": 0,
       "lfs_materialized": true,
-      "file_count": 1,
+      "file_count": 0,
       "stale": false,
       "asof": null
     },
