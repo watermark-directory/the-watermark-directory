@@ -67,7 +67,9 @@
   {
     "chapter": "water-supply",
     "facility_key": "5c-data-centers-cmh01",
-    "lead_ids": [],
+    "lead_ids": [
+      "WATER-300K"
+    ],
     "model": {
       "id": "water-supply",
       "facilityKey": "5c-data-centers-cmh01",
@@ -81,7 +83,9 @@
           "wouldScreen": "how much water this project consumes at buildout — monthly, against the receiving water's cited design low flows.",
           "missingRecord": "a metered, contracted or permit-grounded water quantity — the cooling method is disclosed here, but no quantity is.",
           "producer": "the water utility's contract, a wastewater permit application, or the operator's cooling-plant spec",
-          "leadIds": null
+          "leadIds": [
+            "WATER-300K"
+          ]
         }
       ],
       "caveats": []

@@ -214,7 +214,9 @@
   {
     "chapter": "air",
     "facility_key": "van-wert-mega-site",
-    "lead_ids": [],
+    "lead_ids": [
+      "AIR-PTI-YET-TO-APPLY"
+    ],
     "model": {
       "id": "air",
       "facilityKey": "van-wert-mega-site",
@@ -228,7 +230,9 @@
           "wouldScreen": "the dispersion footprint of the campus's permitted backup-generator fleet.",
           "missingRecord": "an air-permit application for this project — none is on the record.",
           "producer": "the state air permit application (PTI/Title V) and its emissions tables",
-          "leadIds": null
+          "leadIds": [
+            "AIR-PTI-YET-TO-APPLY"
+          ]
         }
       ],
       "caveats": []
@@ -264,7 +268,10 @@
   {
     "chapter": "power",
     "facility_key": "van-wert-mega-site",
-    "lead_ids": [],
+    "lead_ids": [
+      "AIR-PTI-YET-TO-APPLY",
+      "AEP-LOAD-FIGURE"
+    ],
     "model": {
       "id": "power",
       "facilityKey": "van-wert-mega-site",
@@ -299,7 +306,10 @@
           "wouldScreen": "the campus's share of the serving utility's, balancing authority's, and state's annual load, from a grounded load figure.",
           "missingRecord": "an instrument that grounds the IT load — an air permit or an interconnection filing; the load on the record is a screening bracket.",
           "producer": "the state air-permit file or the RTO interconnection queue",
-          "leadIds": null
+          "leadIds": [
+            "AIR-PTI-YET-TO-APPLY",
+            "AEP-LOAD-FIGURE"
+          ]
         }
       ],
       "caveats": [
@@ -310,7 +320,9 @@
   {
     "chapter": "fiscal",
     "facility_key": "van-wert-mega-site",
-    "lead_ids": [],
+    "lead_ids": [
+      "DEVELOPMENT-AGREEMENT"
+    ],
     "model": {
       "id": "fiscal",
       "facilityKey": "van-wert-mega-site",
@@ -324,7 +336,9 @@
           "wouldScreen": "what tax revenue is being traded away and for how long, before the trade is approved.",
           "missingRecord": "the county auditor's abatement report and the year-by-year exemption ledger — public records, none produced into this record. Where the agreement itself is on the record it states the TERMS of the trade, never its cost to the taxing bodies.",
           "producer": "the county auditor, the school board, and the enterprise-zone/CRA agreement itself",
-          "leadIds": null
+          "leadIds": [
+            "DEVELOPMENT-AGREEMENT"
+          ]
         }
       ],
       "caveats": [

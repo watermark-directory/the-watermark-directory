@@ -67,7 +67,9 @@
   {
     "chapter": "water-supply",
     "facility_key": "aligned-neo-01-perkins-township",
-    "lead_ids": [],
+    "lead_ids": [
+      "WATER-DRAW"
+    ],
     "model": {
       "id": "water-supply",
       "facilityKey": "aligned-neo-01-perkins-township",
@@ -81,7 +83,9 @@
           "wouldScreen": "how much water this project consumes at buildout — monthly, against the receiving water's cited design low flows.",
           "missingRecord": "a disclosed cooling method and a metered or contracted water quantity; neither is on the record here.",
           "producer": "the water utility's contract, a wastewater permit application, or the operator's cooling-plant spec",
-          "leadIds": null
+          "leadIds": [
+            "WATER-DRAW"
+          ]
         }
       ],
       "caveats": []
@@ -267,7 +271,9 @@
   {
     "chapter": "fiscal",
     "facility_key": "aligned-neo-01-perkins-township",
-    "lead_ids": [],
+    "lead_ids": [
+      "TIF-AGREEMENT"
+    ],
     "model": {
       "id": "fiscal",
       "facilityKey": "aligned-neo-01-perkins-township",
@@ -281,7 +287,9 @@
           "wouldScreen": "what tax revenue is being traded away and for how long, before the trade is approved.",
           "missingRecord": "the county auditor's abatement report and the year-by-year exemption ledger — public records, none produced into this record. Where the agreement itself is on the record it states the TERMS of the trade, never its cost to the taxing bodies.",
           "producer": "the county auditor, the school board, and the enterprise-zone/CRA agreement itself",
-          "leadIds": null
+          "leadIds": [
+            "TIF-AGREEMENT"
+          ]
         }
       ],
       "caveats": []

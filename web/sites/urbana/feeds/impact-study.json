@@ -80,7 +80,9 @@
   {
     "chapter": "water-supply",
     "facility_key": "urbana-technology-hub",
-    "lead_ids": [],
+    "lead_ids": [
+      "URB-WATER-METER"
+    ],
     "model": {
       "id": "water-supply",
       "facilityKey": "urbana-technology-hub",
@@ -94,7 +96,9 @@
           "wouldScreen": "how much water this project consumes at buildout — monthly, against the receiving water's cited design low flows.",
           "missingRecord": "a metered, contracted or permit-grounded water quantity — the cooling method is disclosed here, but no quantity is.",
           "producer": "the water utility's contract, a wastewater permit application, or the operator's cooling-plant spec",
-          "leadIds": null
+          "leadIds": [
+            "URB-WATER-METER"
+          ]
         }
       ],
       "caveats": []

@@ -78,7 +78,10 @@
   {
     "chapter": "water-supply",
     "facility_key": "tilted-gate-llc-project-dazzler-green-township",
-    "lead_ids": [],
+    "lead_ids": [
+      "COOLING",
+      "WATER-SOURCE"
+    ],
     "model": {
       "id": "water-supply",
       "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
@@ -92,7 +95,10 @@
           "wouldScreen": "how much water this project consumes at buildout — monthly, against the receiving water's cited design low flows.",
           "missingRecord": "a disclosed cooling method and a metered or contracted water quantity; neither is on the record here.",
           "producer": "the water utility's contract, a wastewater permit application, or the operator's cooling-plant spec",
-          "leadIds": null
+          "leadIds": [
+            "COOLING",
+            "WATER-SOURCE"
+          ]
         }
       ],
       "caveats": []
@@ -278,7 +284,9 @@
   {
     "chapter": "fiscal",
     "facility_key": "tilted-gate-llc-project-dazzler-green-township",
-    "lead_ids": [],
+    "lead_ids": [
+      "CRA-TERMS"
+    ],
     "model": {
       "id": "fiscal",
       "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
@@ -292,7 +300,9 @@
           "wouldScreen": "what tax revenue is being traded away and for how long, before the trade is approved.",
           "missingRecord": "the county auditor's abatement report and the year-by-year exemption ledger — public records, none produced into this record. Where the agreement itself is on the record it states the TERMS of the trade, never its cost to the taxing bodies.",
           "producer": "the county auditor, the school board, and the enterprise-zone/CRA agreement itself",
-          "leadIds": null
+          "leadIds": [
+            "CRA-TERMS"
+          ]
         }
       ],
       "caveats": []

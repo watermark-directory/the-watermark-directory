@@ -396,7 +396,13 @@ _CHAPTER_IDS = frozenset(c.id for c in _CHAPTERS)
 # the study's gap panels and the annex inventory deep-link the board's own anchors, so the
 # study and the leads board present ONE set of asks. Strictly curated, never a fuzzy
 # keyword match (misattributing a gap is an evidentiary-discipline violation) — which is
-# why a site whose leads don't correspond to a study ask (urbana today) is simply absent.
+# why a site whose leads don't correspond to a study ask (findlay, mansfield, wapakoneta,
+# wpafb today) is simply absent, and why most chapters at a listed site carry no join.
+#
+# The test for an entry: the lead asks for the SAME instrument the chapter's gap names (its
+# `missing_record` or `producer`) — the water agreement, the air PTI, the construction NOI,
+# the CRA/TIF agreement. A lead that merely concerns the same subject (a permit lapse date,
+# a zoning clause about cooling, a discharge route for the heat chapter) is not one.
 STUDY_GAP_LEADS: Mapping[str, Mapping[str, tuple[str, ...]]] = {
     "lima": {
         "water-supply": ("FORCEMAIN-MGD", "LIMA-WWTP-SHARE", "H1-DRAW"),
@@ -407,6 +413,50 @@ STUDY_GAP_LEADS: Mapping[str, Mapping[str, tuple[str, ...]]] = {
         "air": ("PTI-313MW", "GH-160"),
         "power": ("PTI-313MW", "AEP-LYKA-OPSB"),
         "fiscal": ("PRR-04", "GH-35"),
+    },
+    "bowling-green": {
+        "groundwater": ("CONSTRUCTION-DEWATERING",),
+        "air": ("CAMPUS-BACKUP-GENSETS",),
+        "power": ("CAMPUS-BACKUP-GENSETS",),
+        "fiscal": ("CRA-AGREEMENT-COVENANTS",),
+    },
+    "portsmouth": {
+        "water-supply": ("COOLING", "WATER-SOURCE"),
+        "fiscal": ("CRA-TERMS",),
+    },
+    "sandusky": {
+        "water-supply": ("WATER-DRAW",),
+        "fiscal": ("TIF-AGREEMENT",),
+    },
+    "sidney": {
+        "water-supply": ("SIU-PERMIT", "COOLING-MODEL"),
+        "air": ("AIR-PTI",),
+    },
+    "springfield": {
+        "water-supply": ("WATER-300K",),
+    },
+    "troy-piqua": {
+        "water-supply": ("WATER-AGREEMENT",),
+        "stormwater": ("CONSTRUCTION-SWPPP",),
+        "air": ("AIR-PTI",),
+        "power": ("AIR-PTI",),
+    },
+    "urbana": {
+        "water-supply": ("URB-WATER-METER",),
+    },
+    "van-wert": {
+        "air": ("AIR-PTI-YET-TO-APPLY",),
+        "power": ("AIR-PTI-YET-TO-APPLY", "AEP-LOAD-FIGURE"),
+        "fiscal": ("DEVELOPMENT-AGREEMENT",),
+    },
+    "west-union": {
+        "water-supply": ("ACRWD-SERVICE-AGREEMENT",),
+        "fiscal": ("COUNTY-CRA-JEDD-INSTRUMENTS",),
+    },
+    "wilmington": {
+        "water-supply": ("WIL-WATER-RESERVATION",),
+        "air": ("WIL-AIR-PTI",),
+        "power": ("WIL-AIR-PTI", "WIL-PJM-500MW"),
     },
 }
 
