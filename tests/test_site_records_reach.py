@@ -231,7 +231,8 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
     # reason: its 134-page Letter of Notification is vaulted, not catalogued as a single downloadable source.
     # `portsmouth/land-assembly.yaml` (#2256) is a compiled register over the Recorder's index and the
     # CAMA roll, like Bowling Green's and Urbana's: it cites many instruments and joins to none.
-    assert len(unjoined) <= 17, unjoined
+    # `west-union/wwtp-oh0028088.dmr.yaml` (#1984) is an ECHO DMR pull, the same shape as its peers.
+    assert len(unjoined) <= 18, unjoined
     assert "grid/van-wert/van-wert-haviland-138kv.project.yaml" in unjoined
     assert "grid/piketon/opsb-26-0746-el-bgn.docket.yaml" in unjoined
 
