@@ -184,16 +184,15 @@ Coverage is per line, and prose is covered by its content, never by its line num
 - **A line that names an entity** is covered by a row citing its file that names that entity in
   full: its `name`, a `variant`, or a `mention` (an acronym or role, like `CTS`), ignoring case
   and punctuation. The name must end where the line says it does: at a company suffix,
-  punctuation, the end of the line, or a connecting word such as `is`, `and` or `for` with no
-  company suffix after it in the same clause. Anything
-  else may be more of the name (`Urbana Owner II`, `Xenon Holdings Services`, `Xenon Holdings
+  punctuation or the end of the line. Any following word
+  may be more of the name (`Urbana Owner II`, `Xenon Holdings and Services`, `Xenon Holdings
   services`), so the line doesn't match, and an ambiguous line is pinned with `covers`.
 - **A wrapped prose line that names nothing** (its entity is on the line above) goes in the row's
   `covers`, pinned by at least 20 characters of its own text. The pin moves with the line.
 - **A structured field standing alone on its line** (`ohio_sos_agent: null`,
-  `sos_registrations_pulled: false`, optionally followed by a YAML comment whose words all come
-  from a short allowlist such as `[open]`, `SoS registered agent not pulled` or `access-blocked`)
-  names no entity, so
+  `sos_registrations_pulled: false`, with no YAML comment or one of the exact comments the
+  records use: `[open]`, `[open] — SoS registered agent not pulled`, `access-blocked; recorded
+  above with its lead`) names no entity, so
   the row cites its exact `path:line`. The same text inside a prose sentence is still prose. If an edit moves it, the check says so and the
   citation is updated.
 

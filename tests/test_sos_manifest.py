@@ -235,7 +235,7 @@ def test_a_name_followed_by_another_name_word_is_a_different_entity(tmp_path: Pa
         "extracted/lima/register.md",
         "Ohio SOS for Xenon Holdings Services LLC [open]\n"
         "Ohio SOS for Xenon Holdings, the applicant, is [open]\n"
-        "Ohio SOS: Xenon Holdings is still [open]\n",
+        "Ohio SOS: Xenon Holdings LLC is still [open]\n",
     )
     row = _row(name="Xenon Holdings LLC")
     findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
@@ -278,7 +278,7 @@ def test_a_lowercase_word_before_a_corporate_form_continues_the_name(tmp_path: P
     _write(
         tmp_path,
         "extracted/lima/register.md",
-        "Ohio SOS for Xenon Holdings services LLC [open]\nOhio SOS: Xenon Holdings is still [open]\n",
+        "Ohio SOS for Xenon Holdings services LLC [open]\nOhio SOS: Xenon Holdings. Still [open]\n",
     )
     row = _row(name="Xenon Holdings LLC")
     findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
@@ -348,8 +348,39 @@ def test_a_connecting_word_inside_a_name_is_ambiguous(tmp_path: Path) -> None:
         tmp_path,
         "extracted/lima/register.md",
         "Ohio SOS for Xenon Holdings and Services LLC [open]\n"
-        "Ohio SOS for Xenon Holdings and its agent is [open]\n",
+        "Ohio SOS for Xenon Holdings, and its agent, is [open]\n",
     )
     row = _row(name="Xenon Holdings LLC")
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]
+
+
+def test_any_word_after_a_name_makes_the_boundary_ambiguous(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "Ohio SOS for Xenon Holdings and Services [open]\n"
+        "Ohio SOS for Xenon Holdings is still [open]\n"
+        "Ohio SOS for Xenon Holdings LLC is still [open]\n",
+    )
+    row = _row(name="Xenon Holdings LLC")
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == [
+        "extracted/lima/register.md:1",
+        "extracted/lima/register.md:2",
+    ]
+
+
+def test_only_the_exact_field_comments_keep_line_coverage(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "ohio_sos_agent: null # SOS: Open Access [open]\n"
+        "    ohio_sos_agent: null           # [open]\n",
+    )
+    row = _row(
+        name="Xenon Holdings LLC",
+        sources=["extracted/lima/register.md:1", "extracted/lima/register.md:2"],
+    )
     findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
     assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]

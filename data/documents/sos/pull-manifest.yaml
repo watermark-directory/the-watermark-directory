@@ -389,6 +389,8 @@ entities:
   - extracted/bowling-green/power-watch.yaml:263
   - site/bowling-green/leads.yaml:52
   covers:
+  - path: extracted/bowling-green/data-centers.md
+    text: "ownership of the LLC, and the Ohio SOS registration for Liames stays `[open]`. **Do not sum"
   - path: site/bowling-green/leads.yaml
     text: "note: ACCESS-BLOCKED — businesssearch.ohiosos.gov refuses scripted retrieval."
   question: The CRA agreement counterparty. Liames or Limes, one family or two? Search every spelling;

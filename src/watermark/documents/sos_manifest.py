@@ -61,11 +61,11 @@ _UNRESOLVED_KEY = re.compile(r"\bohio_sos_agent:\s*null\b|\bsos_registrations_pu
 _STANDALONE_KEY = re.compile(
     r"^\s*(?:-\s+)?(?:ohio_sos_agent:\s*null|sos_registrations_pulled:\s*false)\s*(?:#(?P<c>.*))?$"
 )
-# The only words such a comment may carry and still name nothing. An allowlist, not a guess at
-# what a name looks like: any other word (``# SOS for yttrium partners``) means the line is prose.
-_COMMENT_WORDS = frozenset(
-    {"open", "sos", "registered", "agent", "not", "pulled", "yet", "pending", "access",
-     "blocked", "recorded", "above", "with", "its", "lead", "unread"}
+# The only comments such a field may carry and still name nothing: the exact shapes the corpus
+# uses, whole. Not a word list, since allowed words can spell a name ("# SOS: Open Access").
+_FIELD_COMMENTS = frozenset(
+    {"", "[open]", "[open] — SoS registered agent not pulled",
+     "access-blocked; recorded above with its lead"}
 )  # fmt: skip
 
 
@@ -74,8 +74,7 @@ def _standalone_field(text: str) -> bool:
     m = _STANDALONE_KEY.match(text)
     if m is None:
         return False
-    words = _WORD.findall(m.group("c") or "")
-    return all(w.lower() in _COMMENT_WORDS for w in words)
+    return (m.group("c") or "").strip() in _FIELD_COMMENTS
 
 
 _SCAN_SUFFIXES = frozenset({".md", ".yaml", ".yml"})
@@ -263,35 +262,16 @@ _CORPORATE_TOKENS = frozenset(
 # Punctuation between a name and the next word ends the name: "… Liames. The filing …".
 _NAME_BREAK = re.compile(r"[.,;:()\[\]|`'\"/\u2013\u2014]")
 _WORD = re.compile(r"[A-Za-z0-9]+")
-# Words that end a name when they follow it: verbs and connectives, never a noun a name could
-# carry. Closed on purpose: a word missing here only means that line needs a `covers` pin.
-_NAME_ENDERS = frozenset(
-    {
-        "is", "was", "are", "were", "be", "been", "has", "have", "had", "stays", "stayed",
-        "remains", "remained", "holds", "held", "owns", "owned", "filed", "registered",
-        "and", "or", "nor", "but", "as", "in", "on", "at", "to", "for", "by", "with", "from",
-        "which", "who", "whose", "that", "still", "not", "also", "its", "s",
-    }
-)  # fmt: skip
 
 
 def _ends_the_name(text: str, end: int, nxt: re.Match[str] | None) -> bool:
     """Whether the name matched up to ``end`` is complete, not the start of a longer name."""
     if nxt is None or _NAME_BREAK.search(text, end, nxt.start()):
         return True
-    word = nxt.group().lower()
-    if word in _CORPORATE_TOKENS:
-        return True
-    # Only a closed set of words can follow a complete name. Anything else ("Xenon Holdings
-    # Services", "… II", "… services [open]") may be more of the name, and an ambiguous boundary
-    # is not evidence: that line is pinned with `covers` instead.
-    if word not in _NAME_ENDERS:
-        return False
-    # Even a connecting word can sit inside a name ("Xenon Holdings and Services LLC"): if a
-    # corporate form follows it within the same clause, the boundary is ambiguous too.
-    brk = _NAME_BREAK.search(text, nxt.start())
-    clause = text[nxt.end() : brk.start() if brk else len(text)]
-    return not any(w.lower() in _CORPORATE_TOKENS for w in _WORD.findall(clause))
+    # A name ends at a corporate form, punctuation or the end of the line, and nowhere else.
+    # Any other next word, connectives included ("Xenon Holdings and Services"), may be more of
+    # the name; an ambiguous boundary is not evidence, so that line is pinned with `covers`.
+    return nxt.group().lower() in _CORPORATE_TOKENS
 
 
 def _phrase_at(text: str, words: list[re.Match[str]], key: list[str]) -> bool:
