@@ -800,7 +800,12 @@ def storm_discharge(
         False, "--offline", help="Use cached/fixture rainfall only; no NOAA fetch."
     ),
     write: bool = typer.Option(
-        False, "--write", help="Regenerate data/reference/hydrology/bosc-stormwater-discharge.yaml."
+        False,
+        "--write",
+        help=(
+            "Regenerate the site's discharge screen (bosc-stormwater-discharge.yaml under "
+            "data/reference/hydrology/, in a <slug>/ subdir for a peer)."
+        ),
     ),
 ) -> None:
     """ASWCD-calibrated campus storm discharge: composite CN, 60-in outfall, Dug Run.
@@ -1334,8 +1339,17 @@ def hydro_report(
 ) -> None:
     """Render (or write) the evidence-tagged hydrology dossier section."""
     from watermark.hydrology import report
+    from watermark.sites import is_reference_site
 
     settings = offline_settings("hydro", not live)
+    if not is_reference_site(settings.site):
+        # The dossier is the reference site's narrative (its loop, its WWTPs, its reservoirs);
+        # a peer's nodes spliced into it would read as the reference site's findings.
+        console.print(
+            f"[yellow]No hydrology dossier for site {settings.site!r}[/] — docs/HYDROLOGY.md is "
+            "the reference site's; a peer's hydrology is published through its own bundle."
+        )
+        raise typer.Exit(1)
     if write:
         path = report.write_report(settings=settings, live=live)
         wrote(path)
@@ -1578,7 +1592,11 @@ def supply_cmd() -> None:
     settings = get_settings()
     supply, budget, findings = hydro_stage.run_water_budget(settings=settings)
     if supply is None or budget is None:
-        console.print("[yellow]No supply system[/] (data/reference/hydrology/water-supply.yaml).")
+        console.print(
+            f"[yellow]No supply system for site {settings.site!r}[/] — the committed "
+            "data/reference/hydrology/water-supply.yaml is the reference site's reservoirs, "
+            "never another site's."
+        )
         raise typer.Exit(1)
 
     by_river = supply.storage_by_river()

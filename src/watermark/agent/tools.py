@@ -37,6 +37,7 @@ from watermark.github import (
 )
 from watermark.models import Estimate, OPCSummary
 from watermark.pipeline import analyze, ingest
+from watermark.sites import REFERENCE_SITE, is_reference_site
 from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
@@ -58,11 +59,11 @@ def _text(payload: str) -> dict[str, Any]:
 # per-site for any site with a committed watch-items.geojson (else the reference-only notice,
 # #829). The rest of the hydrology suite (stormwater_runoff, hydrology_scenario, tier1_swmm,
 # storm_plan_inventory, sanitary_basis) remains Lima-specific off-home (#900/#901).
-_CORPUS_HOME = "lima"
+_CORPUS_HOME = REFERENCE_SITE
 
 
 def _is_corpus_home(settings: Any) -> bool:
-    return bool(settings.site == _CORPUS_HOME)
+    return is_reference_site(settings.site)
 
 
 def _site_extracted_scope(settings: Any) -> CorpusScope:

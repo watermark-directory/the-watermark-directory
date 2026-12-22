@@ -21,7 +21,7 @@ from watermark.hydrology.model import (
     StormRunoff,
 )
 from watermark.pipeline import hydrology as hydro_stage
-from watermark.sites import active_profile
+from watermark.sites import active_profile, is_reference_site
 from watermark.yamlio import safe_load
 
 _TAG = {
@@ -936,8 +936,16 @@ def _render_sanitary_context(emit: Callable[[str], None], settings: Settings) ->
 
 
 def render_report(*, settings: Settings | None = None, live: bool = False) -> str:
-    """Build the full hydrology markdown dossier (offline-deterministic by default)."""
+    """Build the full hydrology markdown dossier (offline-deterministic by default).
+
+    Reference-site only: the prose is the reference site's loop, and a peer's balance spliced
+    into it would publish the peer's nodes under the reference site's narrative.
+    """
     settings = settings or get_settings()
+    if not is_reference_site(settings.site):
+        raise ValueError(
+            f"the hydrology dossier is the reference site's; no dossier for {settings.site!r}"
+        )
     balance, assim, _findings = hydro_stage.run_baseline(settings=settings, live=live)
     runoff, storm_findings = hydro_stage.run_storm(settings=settings, live=live)
     base, build, delta = hydro_stage.run_scenarios(settings=settings, live=live)

@@ -16,7 +16,14 @@ import {
 import { getHypotheses } from "@watermark/core/bundle";
 import { searchShardRefs } from "@watermark/core/search";
 import { withBase } from "@watermark/core/site";
-import { currentSiteForPath, groupSites, SITE_STATUS_META, SITES, siteForPath } from "@watermark/core/sites";
+import {
+  activeSite,
+  currentSiteForPath,
+  groupSites,
+  SITE_STATUS_META,
+  SITES,
+  siteForPath,
+} from "@watermark/core/sites";
 
 interface Props {
   active: SectionId;
@@ -314,7 +321,7 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
   <!-- Mobile sheet (#400): This site / Network / Platform, toggled by the burger checkbox. -->
   <nav class="nav-sheet" id="bosc-nav-sheet" aria-label="Site menu">
     <div class="sheet-group">
-      <div class="sheet-grouphead">This site · {current ? current.place : "Lima"}</div>
+      <div class="sheet-grouphead">This site · {(current ?? activeSite()).place}</div>
       {
         siteTabsList.map((item) =>
           item.kind === "link" ? (

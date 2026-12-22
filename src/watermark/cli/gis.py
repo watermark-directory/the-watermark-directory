@@ -273,7 +273,9 @@ def floodzone(
         False, "--offline", help="Use cached GIS responses only; never touch the network."
     ),
     out_dir: str | None = typer.Option(
-        None, "--out", help="Output directory for --catalog (default: data/reference/lima-gis)."
+        None,
+        "--out",
+        help="Output directory for --catalog (default: the site's flood-layer reference dir).",
     ),
 ) -> None:
     """Query the FEMA floodzone layer: zone catalog, or a footprint's flood risk."""
