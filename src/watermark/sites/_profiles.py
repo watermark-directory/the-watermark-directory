@@ -4341,7 +4341,8 @@ _WEST_UNION = SiteProfile(
             "US EPA NPDES OH0028088 / Ohio EPA permit 0PC00019 (West Union WWTP); design 0.7 MGD "
             "(Municipality 0.5-1.0 MGD class); immediate receptor Beasley Fork (warmwater habitat), "
             "a tributary within the Ohio Brush Creek system — data/reference (Ohio EPA NPDES service) "
-            "[verified]",
+            "[verified]; actual mean 0.483 MGD, 69% of design (2024 DMR) — "
+            "data/extracted/west-union/wwtp-oh0028088.dmr.yaml [verified — ECHO DMR]",
         ),
     },
     abstraction_gage="03237500",  # [inference] the Ohio Brush Creek near West Union receiving-reach gage

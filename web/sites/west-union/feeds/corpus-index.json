@@ -28,7 +28,7 @@
     "label": "West Union · Adams Co",
     "scope": "site",
     "links_out": 3,
-    "links_in": 34,
+    "links_in": 39,
     "lines": 14,
     "updated": null
   },
@@ -1078,6 +1078,17 @@
     "updated": null
   },
   {
+    "id": "question/lead-ohio-ag-consent-order-library",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The Ohio AG's published consent orders have no index, so nobody knows which other sites have one",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": null
+  },
+  {
     "id": "question/lead-usace-lrh-2025-00457-attachments",
     "node_class": "question",
     "kind": "lead",
@@ -1086,6 +1097,39 @@
     "links_out": 1,
     "links_in": 0,
     "lines": 22,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wwtp-1992-facilities-plan",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "What did the court order built? The 1992 Facilities Plan and the 1993 permit's final limits sit with Ohio EPA",
+    "scope": "site",
+    "links_out": 3,
+    "links_in": 0,
+    "lines": 27,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wwtp-2024-exceedances",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The Village plant reported 21 permit-limit exceedances in 2024 and reads as in significant noncompliance",
+    "scope": "site",
+    "links_out": 3,
+    "links_in": 0,
+    "lines": 28,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wwtp-89-civ-228-docket",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Was the 1993 injunction on the Village's sewage plant ever lifted? Only the Adams County court docket can say",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 27,
     "updated": null
   },
   {
@@ -1208,6 +1252,17 @@
     "links_in": 0,
     "lines": 22,
     "updated": "2026-11-03"
+  },
+  {
+    "id": "record/west-union-wwtp-oh0028088-dmr",
+    "node_class": "record",
+    "kind": "record",
+    "label": "wwtp oh0028088 · dmr",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
   },
   {
     "id": "relation/npdes-0pc00019-discharges-to-beasley-creek",

@@ -1,0 +1,38 @@
+id: wwtp-oh0028088-west-union
+title: West Union WWTP (NPDES OH0028088) Effluent Record — DMR
+scope: extracted
+status: reviewed
+producer:
+  kind: connector
+  command: dmr OH0028088 --start 2024-01-01 --end 2024-12-31 --design-flow 0.7
+  connector_ref: watermark.hydrology.connectors.echo_dmr
+  source: EPA ECHO eff_rest_services DMR for NPDES OH0028088 (Village of West Union WWTP), Adams County OH
+  external_url: https://echo.epa.gov/tools/web-services
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:west-union
+storage:
+- relpath: extracted/west-union/wwtp-oh0028088.dmr.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+tags:
+- wwtp
+- npdes
+- dmr
+- echo
+- receiving-water
+- west-union
+notes: 'Verbatim ECHO effluent-chart data for the Village of West Union WWTP (OH0028088 / Ohio EPA
+  0PC00019), outfall 001. Design 0.7 MGD (permit Part I.A); 2024 actual mean 0.483 MGD (69.0%), min
+  0.300, max 0.724 MGD (January, above design); overflow (CSO/SSO) outfalls: 0; 21 ECHO-flagged
+  effluent exceedances (CBOD5, ammonia, E. coli, peracetic acid); ECHO SNC status "Effluent -
+  Non-monthly Average Limit" at pull time. The cool-season flow peak (warm/cool ratio 0.63) is
+  recorded as data only; reading it as inflow/infiltration would be an inference. This is the
+  first ECHO record pulled for the plant under the 1993 state injunction (89-CIV-228, #1984); it
+  does not say whether that order was satisfied or terminated. Regenerable via `watermark dmr
+  OH0028088 --start 2024-01-01 --end 2024-12-31 --design-flow 0.7 --out
+  data/extracted/west-union/wwtp-oh0028088.dmr.yaml`. The first two attempts (2026-12-22) hit ECHO
+  HTTP 429; the pull succeeded on retry.'

@@ -1,6 +1,6 @@
 {
   "site": "west-union",
-  "catalog_version": "375972ba40df51272a62e48461ceac5451ae864bc7492833a104b67511e5e16f",
+  "catalog_version": "908bf0860433c945f562a0156b24757054e5a97b59eda85626fa357ed87fae60",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1148,6 +1148,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:west-union:wwtp-oh0028088-west-union",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "wwtp-oh0028088-west-union",
+      "title": "West Union WWTP (NPDES OH0028088) Effluent Record — DMR",
+      "feed": "catalog"
+    },
+    {
       "handle": "entity:west-union:BEASLEY CREEK",
       "kind": "entity",
       "site": "west-union",
@@ -1316,11 +1324,43 @@
       "feed": "leads"
     },
     {
+      "handle": "lead:west-union:OHIO-AG-CONSENT-ORDER-LIBRARY",
+      "kind": "lead",
+      "site": "west-union",
+      "local_id": "OHIO-AG-CONSENT-ORDER-LIBRARY",
+      "title": "The Ohio AG's published consent orders have no index, so nobody knows which other sites have one",
+      "feed": "leads"
+    },
+    {
       "handle": "lead:west-union:USACE-LRH-2025-00457-ATTACHMENTS",
       "kind": "lead",
       "site": "west-union",
       "local_id": "USACE-LRH-2025-00457-ATTACHMENTS",
       "title": "Every attachment to the federal §404 file is named in the emails and none was produced",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:west-union:WWTP-1992-FACILITIES-PLAN",
+      "kind": "lead",
+      "site": "west-union",
+      "local_id": "WWTP-1992-FACILITIES-PLAN",
+      "title": "What did the court order built? The 1992 Facilities Plan and the 1993 permit's final limits sit with Ohio EPA",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:west-union:WWTP-2024-EXCEEDANCES",
+      "kind": "lead",
+      "site": "west-union",
+      "local_id": "WWTP-2024-EXCEEDANCES",
+      "title": "The Village plant reported 21 permit-limit exceedances in 2024 and reads as in significant noncompliance",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:west-union:WWTP-89-CIV-228-DOCKET",
+      "kind": "lead",
+      "site": "west-union",
+      "local_id": "WWTP-89-CIV-228-DOCKET",
+      "title": "Was the 1993 injunction on the Village's sewage plant ever lifted? Only the Adams County court docket can say",
       "feed": "leads"
     },
     {
@@ -1385,6 +1425,14 @@
       "site": "west-union",
       "local_id": "west-union/county/2026-10-30-amazon-data-services-development-agreement.parties.yaml",
       "title": "Development Agreement — Adams County, Ohio and Amazon Data Services, Inc., for a data center campus on Adams County Auditor parcel 183-00-00-079.000 (DRAFT, unsigned, Effective Date blank)",
+      "feed": "records"
+    },
+    {
+      "handle": "record:west-union:west-union/wwtp-oh0028088.dmr.yaml",
+      "kind": "record",
+      "site": "west-union",
+      "local_id": "west-union/wwtp-oh0028088.dmr.yaml",
+      "title": "WEST UNION WWTP",
       "feed": "records"
     },
     {
