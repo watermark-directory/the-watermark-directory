@@ -826,7 +826,15 @@ from watermark.sites import (
 #   Omitted from the dump when false, so no other site's feed bytes change. Additive for feed
 #   READERS; a pre-2.14 grid.schema.json (additionalProperties: false) rejects the key — MINOR,
 #   schema refresh required.
-CONTRACT_VERSION = "2.14.0"
+# 2.15.0: adds the `campus-floodzone` object feed (#2373 follow-up) — the site's OWN committed
+#   FEMA finding (`watermark.hydrology.floodplain.CampusFloodzoneFeed`): the Special Flood Hazard
+#   Area zones that intersect the recorded campus PARCELS (`in_parcels_zones`), those within
+#   `nearby_buffer_m` of them, the FIRM and citation, plus `source_path`, the committed file it
+#   was read from. A parcel intersection, never a building-footprint one. The impact study's
+#   `stormwater` chapter reads it as an optional feed (baseline context, the rule `discharge`
+#   already applies to `rsei`) and carries it as a cited caveat. MINOR — one additive feed; a
+#   pre-2.15 bundle simply has no finding to render.
+CONTRACT_VERSION = "2.15.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

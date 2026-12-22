@@ -30,7 +30,7 @@ from watermark.site.impact_study import (
 )
 from watermark.site.readiness import State
 
-_CV = "2.14.0"
+_CV = "2.15.0"
 
 _CHAPTER_IDS = [
     "method",
@@ -393,3 +393,77 @@ def test_a_real_figure_never_renders_as_zero() -> None:
     assert _stat_decimals(0.00061) == 5
     assert _fmt_ranged(0.0146, None, None, _stat_decimals(0.0146), "cfs") == "0.015 cfs"
     assert _fmt_ranged(4.85, None, None, _stat_decimals(4.85), "cfs") == "4.9 cfs"
+
+
+# --- the campus floodplain finding in `stormwater` (#2373) ---------------------------------
+def _floodzone(inside: list[str], nearby: list[str]) -> dict[str, Any]:
+    """A serialized `campus-floodzone` feed payload."""
+    return {
+        "footprint": "parcel-assemblage.geojson",
+        "in_parcels_zones": inside,
+        "nearby_buffer_m": 50,
+        "nearby_zones": nearby,
+        "firm": "39001C_STUDY1",
+        "citation": "FEMA NFHL intersected with the recorded parcel footprints.",
+        "source_path": "data/reference/hydrology/testsite/campus-floodzone.yaml",
+    }
+
+
+def test_stormwater_carries_an_sfha_parcel_intersection_as_a_cited_caveat() -> None:
+    payloads = {"facility": [_facility()], "campus-floodzone": _floodzone(["AE"], ["AE"])}
+    by = _build(payloads, {"facility": 1, "campus-floodzone": 1})
+    m = by["stormwater"].model
+    # Baseline context alone: the `discharge` rule, never `data` — it screens no runoff.
+    assert m.status == "partial"
+    assert m.status_reasons == [
+        "baseline context only — the project-side record has not been produced"
+    ]
+    assert m.stats == []  # reference-register context rides in caveats, never a stat
+    finding = m.caveats[0]
+    assert "recorded campus parcels intersect the FEMA Special Flood Hazard Area (Zone AE)" in (
+        finding
+    )
+    # A PARCEL overlay — never a building-footprint claim.
+    assert "parcel overlay, not a building footprint" in finding
+    assert "data/reference/hydrology/testsite/campus-floodzone.yaml" in finding
+    assert "39001C_STUDY1" in finding
+    assert m.caveats[1].startswith("Only the floodplain overlay of the campus parcels")
+
+
+def test_stormwater_states_a_clean_parcel_screen_and_keeps_its_data_verdict() -> None:
+    payloads = {
+        "facility": [_facility()],
+        "reach-network": [{"id": "r1"}],
+        "campus-floodzone": _floodzone([], []),
+    }
+    by = _build(payloads, {"facility": 1, "reach-network": 1, "campus-floodzone": 1})
+    m = by["stormwater"].model
+    assert m.status == "data"  # the finding never demotes a screened chapter
+    assert m.caveats == [
+        "Floodplain [reference]: the recorded campus parcels intersect no FEMA Special Flood "
+        "Hazard Area, and none lies within 50 m of them. This is a parcel overlay, not a "
+        "building footprint — the parcels are the whole recorded assemblage, and no site plan on "
+        "the record places a structure on them. Source: 39001C_STUDY1; finding committed at "
+        "data/reference/hydrology/testsite/campus-floodzone.yaml."
+    ]
+
+
+def test_stormwater_names_a_nearby_zone_without_claiming_an_intersection() -> None:
+    payloads = {"facility": [_facility()], "campus-floodzone": _floodzone([], ["AE (FLOODWAY)"])}
+    by = _build(payloads, {"facility": 1, "campus-floodzone": 1})
+    finding = by["stormwater"].model.caveats[0]
+    assert (
+        "intersect no FEMA Special Flood Hazard Area, but Zone AE (FLOODWAY) lies within 50 m"
+        in (finding)
+    )
+
+
+def test_stormwater_without_a_finding_is_unchanged() -> None:
+    by = _build({"facility": [_facility()]}, {"facility": 1})
+    m = by["stormwater"].model
+    assert m.status == "gap"
+    assert m.caveats == [] and m.stats == []
+    # ... and a facility-less site stays a watch state even with a finding on file.
+    by = _build({"campus-floodzone": _floodzone(["AE"], [])}, {"campus-floodzone": 1})
+    assert by["stormwater"].model.status == "na"
+    assert by["stormwater"].model.caveats == []

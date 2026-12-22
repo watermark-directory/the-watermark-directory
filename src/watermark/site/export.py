@@ -73,6 +73,7 @@ from watermark.gleif import load_inventory as load_lei_inventory
 from watermark.grid.utility import load_grid_profile
 from watermark.hydrology.dewatering import DATASET_ASOF, load_dewatering_impact
 from watermark.hydrology.drawdown import load_drawdown
+from watermark.hydrology.floodplain import export_campus_floodzone
 from watermark.hydrology.hydrograph_routing import build_routed_hydrograph
 from watermark.hydrology.model import ScenarioResult
 from watermark.hydrology.thermal import ThermalDischargeInventory, unpublishable_reason
@@ -1035,6 +1036,10 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
         # the volume axis is actually governed by (the 7Q10 multiple in `hydrology-scenarios` is
         # the worst-case bound). Gated on the supply file's own `meta.site`; skipped for a peer.
         ("water-budget", None, lambda: load_supply_budget(settings=settings)),
+        # The campus parcels vs the FEMA Special Flood Hazard Area (#2373): the site's OWN
+        # committed finding (Lima's flat file, a peer's `<slug>/` copy), SFHA zones only. A
+        # PARCEL intersection, never a building footprint. Self-skips for a site with no file.
+        ("campus-floodzone", None, lambda: export_campus_floodzone(settings)),
         # The claim-vs-record cooling-cycling reconciliation (#1805, epic #1803 P2) — the site's
         # OWN candidate row(s) of the committed cross-site account (epic #1676: A3 harness + A4
         # corroborators + B1-B3 provenance slots), with the harness's discipline riding as

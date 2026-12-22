@@ -25,6 +25,7 @@ depends_on:
 - gleif
 - greenops-footprint
 - hydrology
+- hydrology-campus-floodzone
 - hydrology-low-flow-7q10
 - hydrology-reaches
 - hydrology-routing
@@ -242,6 +243,12 @@ notes: >-
   are reference (the utility's published figures); every budget figure is an inference modelled on
   them. Site-gated on the supply artifact's own `meta.site`, and skipped while the cooling method
   is undisclosed and the makeup is only a bracket.
+  The `campus-floodzone` object feed (issue 2373, contract 2.15.0) publishes the site's own
+  committed FEMA finding — the Special Flood Hazard Area zones intersecting the recorded campus
+  parcels and those within the nearby buffer, with the FIRM, citation and the committed file's
+  path. It is a parcel overlay, never a building footprint. The impact study's stormwater chapter
+  reads it as baseline context and carries it as a cited caveat; a site with no committed finding
+  ships no feed.
   The `enclave` object feed and the `geo/enclave` layer (issue 1664, epic 1659 ME-E, contract 1.42.0)
   publish a FEDERAL INSTALLATION's own land / water / wastewater / power / toxics — the dimensions the
   county-scoped instruments the rest of the bundle rests on structurally cannot see. Both lift committed

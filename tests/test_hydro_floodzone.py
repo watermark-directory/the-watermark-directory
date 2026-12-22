@@ -174,3 +174,23 @@ def test_floodzone_counts_only_sfha_polygons(monkeypatch, tmp_path) -> None:  # 
     assert cf is not None
     assert cf.in_parcels_zones == [] and cf.nearby_zones == ["AE"]
     assert not cf.in_floodplain
+
+
+def test_floodzone_feed_cites_the_sites_own_file(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    """The `campus-floodzone` feed carries the committed path; no file ⇒ no feed (#2373)."""
+    from watermark.hydrology.floodplain import export_campus_floodzone
+
+    peer = Settings(data_dir=tmp_path, site="portsmouth", hydro_offline=True)
+    assert export_campus_floodzone(peer) is None
+    written = tmp_path / "reference" / "hydrology" / "portsmouth" / "campus-floodzone.yaml"
+    written.parent.mkdir(parents=True)
+    written.write_text(
+        "footprint: parcel-assemblage.geojson\nin_parcels_zones: [AE]\nnearby_buffer_m: 50\n"
+        "nearby_zones: [AE]\nfirm: F\ncitation: C\n",
+        encoding="utf-8",
+    )
+    feed = export_campus_floodzone(peer)
+    assert feed is not None and feed.in_parcels_zones == ["AE"]
+    assert feed.source_path == "data/reference/hydrology/portsmouth/campus-floodzone.yaml"
+    lima = Settings(data_dir=tmp_path, site="lima", hydro_offline=True)
+    assert export_campus_floodzone(lima) is None  # Lima's flat file is its own, not a peer's

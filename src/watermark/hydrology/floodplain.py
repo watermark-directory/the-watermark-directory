@@ -72,6 +72,27 @@ def load_campus_floodzone(*, settings: Settings | None = None) -> CampusFloodzon
     return CampusFloodzone.model_validate(data)
 
 
+class CampusFloodzoneFeed(CampusFloodzone):
+    """The finding as the bundle's ``campus-floodzone`` object feed (contract 2.15.0).
+
+    The finding plus the repo-relative path of the committed file it was read from, so the study
+    chapter that carries it can cite the file without re-deriving the Lima-flat / peer-slugged
+    path rule on the TypeScript side.
+    """
+
+    source_path: str
+
+
+def export_campus_floodzone(settings: Settings | None = None) -> CampusFloodzoneFeed | None:
+    """The active site's committed finding as a feed, or ``None`` when it has none (#2373)."""
+    settings = settings or get_settings()
+    finding = load_campus_floodzone(settings=settings)
+    if finding is None:
+        return None
+    rel = _reference_path(settings).relative_to(settings.data_dir).as_posix()
+    return CampusFloodzoneFeed(**finding.model_dump(), source_path=f"data/{rel}")
+
+
 class WwtpFloodzone(BaseModel):
     """A WWTP discharge point's FEMA flood exposure (point-in-polygon + buffered)."""
 
