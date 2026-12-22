@@ -31,9 +31,9 @@ absent, so a human's checkmarks survive a re-run). The two EIA `error` rows both
 2026-08-05 re-run. Their rows above now record that: the first run's `403 Forbidden` was an
 unkeyed request, and the keyed re-run (#1119) cleared both. `consumer-energy` was re-pulled on
 2026-12-22 (#1980) so its rows carry `asof: '2025'`. The committed file predated the connector's
-`asof` stamp, which is why it read `asof: null`; it now matches every other Ohio site's pull of the
-same state series byte for byte as the 17 other sites whose consumer-energy files carry the
-same content (Coshocton among them); sites pulled before EIA's latest revision still differ. Both are **EIA API v2** pulls — `consumer-energy` via
+`asof` stamp, which is why it read `asof: null`. It now matches the consumer-energy files of 17
+other sites byte for byte, including Coshocton. Earlier pulls may differ. Both are **EIA API v2**
+pulls — `consumer-energy` via
 `watermark.economics.connectors.eia`, `grid-profile` via `watermark.grid.interchange` (EIA-930)
 — not BLS QCEW: QCEW is the series behind `econ-baseline`, which ran clean here, and an earlier
 version of this note misattributed the deferral to a QCEW vintage move.
