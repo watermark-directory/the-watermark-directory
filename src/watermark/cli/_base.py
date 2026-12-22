@@ -116,7 +116,7 @@ app.add_typer(objectstore_app, name="objectstore")
 
 subdivisions_app = typer.Typer(
     name="subdivisions",
-    help="Allen County subdivisions — meeting-records registry + publishing discovery.",
+    help="Per-site political subdivisions — meeting-records registry + publishing discovery.",
     no_args_is_help=True,
     add_completion=False,
 )

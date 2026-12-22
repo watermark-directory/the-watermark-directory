@@ -192,7 +192,10 @@ def active_profile(settings: Settings) -> SiteProfile:
 # The reference build (Lima) keeps the flat / un-slugged committed layout for its curated stores;
 # every other site's copy lives under a ``<slug>/`` subdir — the same convention the catalog's
 # ``site_scope`` axis encodes (:data:`watermark.catalog.sites._LEGACY_SITE`).
-_REFERENCE_LAYOUT_SITE = "lima"
+# The ONE spelling of the reference site's slug: modules that need it import ``REFERENCE_SITE``
+# or call :func:`is_reference_site`, never a local ``"lima"`` constant of their own.
+REFERENCE_SITE = "lima"
+_REFERENCE_LAYOUT_SITE = REFERENCE_SITE
 
 
 def is_reference_site(slug: str) -> bool:

@@ -74,7 +74,7 @@ from watermark.hydrology.solver.routing import (
 )
 from watermark.hydrology.solver.runoff import simulate_runoff
 from watermark.logging import get_logger
-from watermark.sites import active_profile
+from watermark.sites import active_profile, site_scoped_path
 from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
@@ -453,7 +453,13 @@ def manning_full_pipe_cfs(
 
 
 def _discharge_path(settings: Settings) -> Path:
-    return settings.data_dir / "reference" / "hydrology" / "bosc-stormwater-discharge.yaml"
+    """The active site's discharge screen: flat for the reference site, ``<slug>/`` for a peer.
+
+    Un-slugged, the first peer to commit a permit-kind footprint would have written its screen
+    over the reference site's on ``watermark --site <peer> stormwater-discharge --write``.
+    """
+    flat = settings.data_dir / "reference" / "hydrology" / "bosc-stormwater-discharge.yaml"
+    return site_scoped_path(flat, settings.site, is_dir=False)
 
 
 # Extra zero-padded tail (hr) so a routed reach's lag never clips the peak off the horizon

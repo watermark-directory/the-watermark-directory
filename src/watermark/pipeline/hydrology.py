@@ -58,10 +58,14 @@ def run_water_budget(
     (``data/reference/hydrology/water-supply.yaml``) and screens the campus's treated-water
     draw against the ~15 BG reservoir storage — drought-reserve drawdown, share of plant
     production, net basin loss. Returns ``(None, None, [])`` if the supply file is absent.
+
+    **Site-gated by the supply file's own ``meta.site``**, like :func:`load_supply_budget`: the
+    file is one un-slugged reference-site artifact, so a peer gets ``(None, None, [])`` rather
+    than the reference site's reservoirs screened against its own cooling basis.
     """
     settings = settings or get_settings()
     supply = supply_stage.load_supply(settings=settings)
-    if supply is None:
+    if supply is None or supply.site != settings.site:
         return None, None, []
     budget = supply_stage.campus_budget_from_cooling(supply)
     findings = supply_stage.water_budget_findings(budget, supply)
