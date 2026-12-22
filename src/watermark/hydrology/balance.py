@@ -58,20 +58,35 @@ def _site_watch_items_path(settings: Settings) -> Path:
 def has_site_watch_items(settings: Settings) -> bool:
     """True iff the active site has committed its own WWTP graph (``watch-items.geojson``).
 
-    The balance falls back to Lima's periplus graph when a site has none
-    (:func:`_default_watch_items`); the agent tool consults this to refuse rather than
-    silently serve Lima's WWTPs for a site that hasn't committed its own (#829).
+    Only the reference site falls back to the periplus graph (:func:`_default_watch_items`);
+    any other site without its own is refused. The agent tool consults this to answer with a
+    notice instead of an error (#829).
     """
     return _site_watch_items_path(settings).is_file()
 
 
+class NoSiteWatchItemsError(ValueError):
+    """A non-reference site has no committed WWTP graph, and the reference site's is not lent."""
+
+
 def _default_watch_items(settings: Settings) -> Path:
-    # Per-site override: data/reference/<slug>/watch-items.geojson takes precedence so
-    # non-Lima sites can carry their own WWTP/infrastructure geometry without touching
-    # the frozen Lima periplus import.
+    """The active site's WWTP graph: its own ``reference/<slug>/watch-items.geojson``.
+
+    The periplus ``watch-items.geojson`` is the reference site's frozen import (its WWTPs, its
+    BOSC forcemains), so only the reference site falls back to it. A peer without its own graph
+    used to fall back too, and ``watermark --site <peer> hydro`` / ``scenario --write`` then built
+    the reference site's municipal loop and its campus discharge under the peer's name, ready
+    to be published as the peer's ``hydrology-scenarios`` feed. Refuse instead.
+    """
     site_path = _site_watch_items_path(settings)
     if site_path.exists():
         return site_path
+    if not is_reference_site(settings.site):
+        raise NoSiteWatchItemsError(
+            f"no WWTP graph for site {settings.site!r}: commit "
+            f"data/reference/{settings.site}/watch-items.geojson. The reference site's "
+            "periplus graph is never substituted for another site's."
+        )
     return settings.data_dir / "reference" / "periplus" / "watch-items.geojson"
 
 
