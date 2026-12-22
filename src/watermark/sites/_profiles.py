@@ -4303,15 +4303,18 @@ _WEST_UNION = SiteProfile(
     design_lat=38.7945,  # [reference] village centroid = NOAA Atlas-14 point
     design_lon=-83.5452,
     corridor_name="Ohio Brush Creek corridor",  # [inference] the receiving-water design corridor
-    dominant_hsg="C",  # [inference] unglaciated Appalachian shale residuum (Latham/Rarden/Gilpin) → HSG C/D
+    dominant_hsg="D",  # [verified] SSURGO over the campus parcel, 17 of 23 grid points (#2374)
     hsg_citation=(
-        "Adams County, OH dominant hydrologic soil group C (grading to D) — [inference] far-southern "
-        "UNGLACIATED Appalachian uplands (Western Allegheny Plateau, MLRA 124): silt loams over slowly-"
-        "permeable acid-shale residuum with a perched seasonal water table (Latham/Rarden/Gilpin series; "
-        "NRCS OSDs), the classic HSG C/D signature — the INVERSE of the glacial-outwash HSG B valleys "
-        "(Urbana) and distinct from the Maumee lake-plain HSG D clays. Ohio Brush Creek floodplain "
-        "alluvium is better-drained (B/C). Pending an SSURGO area-weighted confirmation (Web Soil "
-        "Survey area OH001; onboard SSURGO step needs a footprint)."
+        "Buck Canyon campus parcel 1830000079000, Sprigg Township — SSURGO dominant hydrologic soil "
+        "group D at 17 of 23 grid points (B 3, C 3) over "
+        "data/reference/west-union/parcel-assemblage.geojson "
+        "(watermark.hydrology.connectors.ssurgo.dominant_hsg, grid_n=8, USDA NRCS Soil Data Access, "
+        "read 2026-12-22, #2374). No dual (A/D, B/D, C/D) rating at the dominant group. This "
+        "replaces the pre-geometry [inference] of HSG C (unglaciated Western Allegheny Plateau "
+        "shale residuum, MLRA 124): the survey reads the parcel one group wetter, the third peer "
+        "where the area-weighted pull has inverted the inferred group (Findlay, Sidney). The "
+        "parcel is the former DP&L landfill north of the retired J.M. Stuart Station, so the "
+        "surveyed group describes the mapped soil units, not any fill or cap placed since."
     ),
     pre_cover="TODO",  # [open] development land-cover scenario — pending an identified site
     post_cover="TODO",
