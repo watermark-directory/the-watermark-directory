@@ -5207,7 +5207,7 @@ _AKRON = SiteProfile(
     nasa_power_lon=-81.519,  # the watershed point, NOT a facility location
     rsei_fips="39153",  # [verified] Summit County, OH
     econ_fips="39153",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=13998,  # [reference] Ohio Edison Co (FirstEnergy) — #2375; see serving_utility_citation
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5245,7 +5245,14 @@ _AKRON = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    serving_utility_citation=(
+        "[reference] Ohio Edison Co (EIA-861 #13998, FirstEnergy, PJM ATSI zone): FirstEnergy's own "
+        "release on East Akron upgrades for 'about 12,000 Ohio Edison customers, including Summa "
+        "Akron City Hospital' (firstenergycorp.com, 2025-07-24) and the City of Akron's aggregation "
+        "notice pricing against 'the Ohio Edison price to compare' (2021-03-04). EIA-861 2024 Service "
+        "Territory lists five other utilities in Summit County (incl. the Cuyahoga Falls, Hudson and "
+        "Wadsworth munis); no source read says Ohio Edison serves the whole city (#2375)"
+    ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Summit County, OH",  # [verified] FIPS 39153
@@ -5398,7 +5405,7 @@ _LANCASTER = SiteProfile(
     nasa_power_lon=-82.5993,  # the watershed point, NOT a facility location
     rsei_fips="39045",  # [verified] Fairfield County, OH
     econ_fips="39045",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=14006,  # [reference] Ohio Power Co (AEP Ohio) — #2375; see serving_utility_citation
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5436,7 +5443,13 @@ _LANCASTER = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    serving_utility_citation=(
+        "[reference] Ohio Power Co (AEP Ohio, EIA-861 #14006, PJM AEP zone): City of Lancaster "
+        "Temporary Ordinance No. 4-26 (2026-02-20) grants easements for 'Ohio Power Company to "
+        "construct additional electric infrastructure to serve the City and its residents'. South "
+        "Central Power Co (#18085) also serves part of the city — the City directs street-light "
+        "reports to AEP, South Central Power or the City — and how much is [open] (#2375)"
+    ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Fairfield County, OH",  # [verified] FIPS 39045

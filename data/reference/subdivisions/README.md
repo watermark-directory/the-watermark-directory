@@ -114,6 +114,14 @@ Source: Allen County county-published rosters (Township Trustees & Fiscal Office
 | --- | --- | --- |
 | `reference/subdivisions/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-akron` — Summit County Political-Subdivision Meeting-Records Registry (Akron)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard akron` (2026-12-22). No Summit County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site akron subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:akron · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/akron/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-ashville` — Pickaway County Political-Subdivision Meeting-Records Registry (Ashville)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard ashville` (2026-11-17). No Pickaway County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site ashville subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:ashville · Refresh: on-demand
@@ -121,6 +129,14 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard ashville` 
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/subdivisions/ashville/subdivisions.yaml` | application/x-yaml | no |
+
+### `subdivisions-athens` — Athens County Political-Subdivision Meeting-Records Registry (Athens)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard athens` (2026-12-22). No Athens County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site athens subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:athens · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/athens/subdivisions.yaml` | application/x-yaml | no |
 
 ### `subdivisions-canton` — Stark County Political-Subdivision Meeting-Records Registry (Canton)
 
@@ -130,6 +146,22 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard canton` (2
 | --- | --- | --- |
 | `reference/subdivisions/canton/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-cleveland` — Cuyahoga County Political-Subdivision Meeting-Records Registry (Cleveland)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard cleveland` (2026-12-22). No Cuyahoga County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site cleveland subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:cleveland · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/cleveland/subdivisions.yaml` | application/x-yaml | no |
+
+### `subdivisions-coshocton` — Coshocton County Political-Subdivision Meeting-Records Registry (Coshocton)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard coshocton` (2026-12-22). No Coshocton County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site coshocton subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:coshocton · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/coshocton/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-findlay` — Hancock County Political-Subdivision Meeting-Records Registry (Findlay)
 
 Source: Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay/reference/) for every grounded fact, plus a read-only live-web discovery sweep of all 32 bodies (`watermark --site findlay subdivisions discover`, 2026-08-01) whose publishing blocks were folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:findlay · Refresh: on-demand, last 2026-08-01
@@ -137,6 +169,30 @@ Source: Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/subdivisions/findlay/subdivisions.yaml` | application/x-yaml | no |
+
+### `subdivisions-fort-recovery` — Mercer County Political-Subdivision Meeting-Records Registry (Fort Recovery)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard fort-recovery` (2026-12-22). No Mercer County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site fort-recovery subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:fort-recovery · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/fort-recovery/subdivisions.yaml` | application/x-yaml | no |
+
+### `subdivisions-fremont` — Sandusky County Political-Subdivision Meeting-Records Registry (Fremont)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard fremont` (2026-12-22). No Sandusky County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site fremont subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:fremont · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/fremont/subdivisions.yaml` | application/x-yaml | no |
+
+### `subdivisions-lancaster` — Fairfield County Political-Subdivision Meeting-Records Registry (Lancaster)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard lancaster` (2026-12-22). No Fairfield County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site lancaster subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:lancaster · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/lancaster/subdivisions.yaml` | application/x-yaml | no |
 
 ### `subdivisions-lordstown` — Trumbull County Political-Subdivision Meeting-Records Registry (Lordstown)
 
