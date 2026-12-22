@@ -1286,11 +1286,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "37e9a2c68e2552eb47b7a6dd0c32ec1a996cd57f6752bf7ee73bc33be11f68aa",
+      "size_bytes": 3744,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
