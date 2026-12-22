@@ -717,6 +717,21 @@
         "supersedes": []
       },
       {
+        "rel": "wapakoneta/governance/12-21-2026-Agenda.pdf",
+        "name": "12-21-2026-Agenda.pdf",
+        "size_bytes": 186539,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": true,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
         "rel": "wapakoneta/governance/2-19-2024-MInutes.pdf",
         "name": "2-19-2024-MInutes.pdf",
         "size_bytes": 76283,

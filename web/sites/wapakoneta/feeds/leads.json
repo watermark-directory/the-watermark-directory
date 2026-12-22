@@ -59,9 +59,9 @@
     "kind": "signal",
     "status": "low",
     "tag": "open",
-    "title": "The City's statement exists in no archive",
-    "detail": "The City Administration's Facebook statement is the only source for the City's no-negotiation, no-commitment position and for the AEP feasibility result. Facebook serves no dated page to a script, and the Wayback Machine has no snapshot. Today the register holds only a pasted transcription. Capture the post with its date before it can be edited or removed.\n",
-    "source": "https://www.facebook.com/cityofwapakoneta/posts/pfbid0uaLu5N75YRUZjhXZ1rGwkqYX7FL1fTTaB69UKmz2kZ8JJR1v3PoqZ4aNnuPaiyCCl",
+    "title": "The City's statement is archived only through a news reprint",
+    "detail": "The City Administration's Facebook statement is the only source for the City's no-negotiation, no-commitment position and for the AEP feasibility result. Facebook serves no dated page to a script, and the Wayback Machine has no snapshot of the post. WLIO reprinted the statement on 2026-10-14 and the Wayback Machine captured that page the same evening; its wording matches the register's pasted copy except for the closing sign-off. So the wording is preserved. The exact date of the post, and whether it has been edited since, are still open. A dated capture of the post itself would settle both.\n",
+    "source": "https://www.facebook.com/cityofwapakoneta/posts/pfbid0uaLu5N75YRUZjhXZ1rGwkqYX7FL1fTTaB69UKmz2kZ8JJR1v3PoqZ4aNnuPaiyCCl; WLIO 2026-10-14, archived at http://web.archive.org/web/20261014235053/https://www.hometownstations.com/2026/10/14/wapakoneta-shares-information-about-potential-data-center-development/ · data/extracted/wapakoneta/data-centers.md §1.1, §Update 2026-12-22",
     "issue": 2184,
     "note": null
   },
