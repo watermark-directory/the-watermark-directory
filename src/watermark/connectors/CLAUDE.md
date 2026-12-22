@@ -35,9 +35,17 @@ Neutral, subsystem-agnostic connector plumbing. Defers to the root
   write (download, adoption copy, sidecar) atomic, and an archive at a source's old per-worktree
   path is adopted rather than re-downloaded. **Read an archive through `Archive.handle`, never
   by reopening its path**: a refresh replaces the file, and only the handle opened under the lock
-  is guaranteed to be the generation whose record you will publish. It does its own streaming download —
-  the one HTTP call this package makes. `_ratelimit.py` is the cross-process rolling-window
+  is guaranteed to be the generation whose record you will publish. It does its own streaming download
+  of the archive. `_ratelimit.py` is the cross-process rolling-window
   request budget (the ECHO pacer's machinery). Both take paths/limits as arguments.
+- **`_echo_http.py` is the one live-request loop for EPA ECHO, in every subsystem** — the second
+  HTTP call this package makes, and it is here, not under `hydrology/`, because ECHO throttles
+  the *client* (~300 requests/hour): `hydrology/connectors/echo.py`, `echo_dmr.py` and
+  `federal.py` must draw from one budget, and the neutral package cannot import hydrology. Each
+  attempt takes a `_ratelimit` slot from `shared_cache_dir/ratelimit/echo.budget`; a 429 waits
+  `Retry-After` (else doubling backoff), capped at `echo_retry_max_s`. It imports no config: the
+  caller builds an `EchoPolicy` from the settings it already holds, keeping its own timeout. It
+  runs only inside a `cached_get` fetch. Don't write a second ECHO retry loop.
 - **`federal.py` is the exception that proves the "neutral plumbing" rule** — it *is* a
   connector, and it lives here rather than under `hydrology/connectors/` because a federal
   enclave is not a hydrology subject (#1664). It wraps three keyless, public-domain registers
@@ -50,5 +58,6 @@ Neutral, subsystem-agnostic connector plumbing. Defers to the root
   `cwa_rest_services.metadata` **on every pull**, never by index and never from a fixed table —
   the same repo-wide ECHO rule as `hydrology/connectors/echo.py`. The IDs shift under an
   unchanged version string (by two after column 18, by 2026-11-02), and a stale ID returns
-  `None`, not an error; a name the metadata no longer lists refuses the pull. Acreage is the one derived value and is measured from the
+  `None`, not an error; a name the metadata no longer lists refuses the pull. Its ECHO requests
+  (metadata + per-permit) go live through `_echo_http`; MIRTA and SDWIS keep a plain GET. Acreage is the one derived value and is measured from the
   published geometry in the **site's own UTM zone**, never transcribed.

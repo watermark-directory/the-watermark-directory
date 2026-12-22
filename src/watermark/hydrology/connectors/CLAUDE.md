@@ -35,8 +35,15 @@ GIS, FEMA NFHL, ORC, LSC). Defers to the root [`CLAUDE.md`](../../../../CLAUDE.m
   no cached archive raises `HydroOfflineError`; a cached archive is used only if it still hashes to its sidecar (so the published provenance is the consumed archive's);
   a reuse past `hydro_cache_ttl_hours` marks the pull `replayed`; and `--refresh-bulk` forces a
   fresh download. Tests build tiny stand-in zips in `tmp_path` instead of replaying a recording.
+  **Many basins read the archives ONCE** (`echo_bulk.fetch_basins_bulk`, `watermark npdes --bulk
+  --all-bulk-basins`, the peer of `rsei.build_inventories`): membership is kept per basin, so each
+  basin's rows are exactly its lone `fetch_basin_bulk` pull (which is now a one-basin call of it);
+  only the cost changes. `--all-bulk-basins` takes its basin list from the catalog entries whose
+  `npdes` command carries `--bulk`, and reconciles every curation overlay before writing any file.
   Don't extend this exception to an ordinary JSON/CSV endpoint.
-- **Every live ECHO request goes through `_echo_http.get_json`** (inside the connector's `fetch`).
+- **Every live ECHO request goes through `watermark.connectors._echo_http.get_json`** (inside the
+  connector's `fetch`, with an `EchoPolicy.from_settings(settings, timeout_s=...)`). It lives in the
+  neutral package because `connectors/federal.py` spends the same budget.
   ECHO throttles at ~300 requests/hour, a window no short backoff outlasts, so each request first
   takes a slot from one rolling-hour budget file under `settings.shared_cache_dir`
   (`echo_hourly_budget`; shared by every process and worktree) and a 429 that still gets through

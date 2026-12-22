@@ -34,7 +34,7 @@ from __future__ import annotations
 import csv
 import io
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -307,30 +307,60 @@ def fetch_basin_bulk(
     ``hydro_cache_ttl_hours`` marks every row ``replayed`` (``meta.pull.replayed``), so a
     successful rebuild over old inputs never reads as a fresh acquisition.
     """
+    [pull] = fetch_basins_bulk([basin], settings=settings, refresh=refresh, now=now)
+    return pull
+
+
+def fetch_basins_bulk(
+    basins: Sequence[Basin | str],
+    *,
+    settings: Settings | None = None,
+    refresh: bool = False,
+    now: datetime | None = None,
+) -> list[BulkPull]:
+    """Every basin's :class:`BulkPull` from ONE pass over each CSV member; results in order.
+
+    Each pull is exactly what :func:`fetch_basin_bulk` gives for that basin alone: membership
+    is decided per basin (its own FRS rows, its own ICIS facility rows, in the same
+    last-row-wins order), and a permit's latest version does not depend on which basin asked,
+    so reading the ~810 MB once for many basins changes the cost, never a row. Two basins that
+    share a HUC-8 each get it. Every pull carries the same two archives, read through their
+    pinned handles, so all of them publish the generation their rows came from.
+    """
     settings = settings or get_settings()
     now = now or datetime.now(UTC)
-    b = resolve_basin(basin)
+    bs = [resolve_basin(b) for b in basins]
+    by_huc8: dict[str, list[int]] = {}
+    for i, b in enumerate(bs):
+        for huc8 in b.huc8s:
+            by_huc8.setdefault(huc8, []).append(i)
+
     archives: dict[str, Archive] = {}
+    frs: list[dict[str, dict[str, str]]] = [{} for _ in bs]
+    icis: list[dict[str, dict[str, str]]] = [{} for _ in bs]
+    latest: dict[str, dict[str, str]] = {}
     try:
         for name in (EXPORTER, NPDES):
             archives[name] = ensure(settings, name, refresh=refresh)
         exporter, npdes = archives[EXPORTER], archives[NPDES]
 
-        frs: dict[str, dict[str, str]] = {}
+        # FRS registry id -> the basins it sits in (a union for the later, bigger tables).
+        frs_basins: dict[str, set[int]] = {}
         for row in _rows(exporter, _EXPORTER_CSV, EXPORTER_COLUMNS):
-            if row["NPDES_FLAG"] == "Y" and (row["FAC_DERIVED_HUC"] or "")[:8] in b.huc8s:
-                frs[row["REGISTRY_ID"]] = row
+            if row["NPDES_FLAG"] != "Y":
+                continue
+            for i in by_huc8.get((row["FAC_DERIVED_HUC"] or "")[:8], ()):
+                frs[i][row["REGISTRY_ID"]] = row
+                frs_basins.setdefault(row["REGISTRY_ID"], set()).add(i)
 
-        icis = {
-            row["NPDES_ID"]: row
-            for row in _rows(npdes, _FACILITIES_CSV, FACILITY_COLUMNS)
-            if row["FACILITY_UIN"] in frs
-        }
+        for row in _rows(npdes, _FACILITIES_CSV, FACILITY_COLUMNS):
+            for i in frs_basins.get(row["FACILITY_UIN"], ()):
+                icis[i][row["NPDES_ID"]] = row
+        wanted = {nid for rows in icis for nid in rows}
 
-        latest: dict[str, dict[str, str]] = {}
         for row in _rows(npdes, _PERMITS_CSV, PERMIT_COLUMNS):
             key = row["EXTERNAL_PERMIT_NMBR"]
-            if key in icis and (key not in latest or _version(row) > _version(latest[key])):
+            if key in wanted and (key not in latest or _version(row) > _version(latest[key])):
                 latest[key] = row
     finally:
         for a in archives.values():
@@ -338,10 +368,28 @@ def fetch_basin_bulk(
 
     stamps = [str(a.record["retrieved_at"]) for a in archives.values()]
     replayed = any(_replayed(a, settings, now) for a in archives.values())
+    return [
+        BulkPull(
+            results=_basin_results(b, frs[i], icis[i], latest, stamps, replayed),
+            archives=dict(archives),
+        )
+        for i, b in enumerate(bs)
+    ]
+
+
+def _basin_results(
+    b: Basin,
+    frs: dict[str, dict[str, str]],
+    icis: dict[str, dict[str, str]],
+    latest: dict[str, dict[str, str]],
+    stamps: list[str],
+    replayed: bool,
+) -> list[HucResult]:
+    """One basin's :class:`HucResult` per HUC-8, from its own membership and shared versions."""
     by_huc: dict[str, list[Facility]] = {h: [] for h in b.huc8s}
-    for npdes_id in sorted(latest):
-        permit = latest[npdes_id]
-        if permit["PERMIT_STATUS_CODE"] not in ACTIVE_STATUSES:
+    for npdes_id in sorted(icis):
+        permit = latest.get(npdes_id)
+        if permit is None or permit["PERMIT_STATUS_CODE"] not in ACTIVE_STATUSES:
             continue
         fac = frs[icis[npdes_id]["FACILITY_UIN"]]
         huc8 = fac["FAC_DERIVED_HUC"][:8]
@@ -349,7 +397,7 @@ def fetch_basin_bulk(
 
     results = []
     for huc8, name in b.huc8s.items():
-        log.info("echo_bulk.huc", huc8=huc8, name=name, rows=len(by_huc[huc8]))
+        log.info("echo_bulk.huc", basin=b.slug, huc8=huc8, name=name, rows=len(by_huc[huc8]))
         results.append(
             HucResult(
                 huc8=huc8,
@@ -362,4 +410,4 @@ def fetch_basin_bulk(
                 replayed=replayed,
             )
         )
-    return BulkPull(results=results, archives=archives)
+    return results

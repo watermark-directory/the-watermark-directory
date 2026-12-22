@@ -670,6 +670,9 @@ so the published dates are the consumed archive's. A cached pair is reused unles
 `--refresh-bulk` is passed; one reused past the hydro cache window is recorded as
 `meta.pull.replayed: true`. To refresh, run
 `watermark npdes --basin wabash --bulk --refresh-bulk` (EPA republishes the files weekly).
+To rebuild every bulk-built basin at once (each whose catalog command carries `--bulk`), run
+`watermark npdes --bulk --all-bulk-basins`: it reads each archive member once for all of them
+and writes per-basin files identical to the one-basin runs.
 
 A row is a **selected ICIS permit record**, not a confirmed active surface-water discharge:
 the selection also admits Individual IU permits (non-NPDES, discharging to a POTW, e.g.
