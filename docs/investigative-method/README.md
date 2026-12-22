@@ -26,7 +26,26 @@ docs/investigative-method/
   SYSTEM_PROMPT.md   # candidate standing instructions for the in-app research agent
   ENRICHMENT.md      # binds the abstract skills to this repo's facts, formats, and identifiers
   STYLE-STE.md       # the impact study's writing register (Simplified Technical English)
+  STYLE-FRONT-DOOR.md  # the shallow entrypoints' register (plain, colloquial, claim-free)
 ```
+
+## Writing registers
+
+The platform writes in three registers. Each surface takes exactly one, and this table is the
+one place that says which. A reader moves from the front door inward, and the register gets
+denser as the reader goes deeper.
+
+| Register | Owned by | Surfaces |
+|---|---|---|
+| **Front door** — plain, colloquial, makes no tagged claim | [STYLE-FRONT-DOOR.md](STYLE-FRONT-DOOR.md) | the homepage, the network hub hero, a site home's Start-here path, the opening of About, the Ask / Submit leads, not-found and coming-soon copy, every meta `description` |
+| **STE** — short declarative sentences, fixed vocabulary | [STYLE-STE.md](STYLE-STE.md) | `web/src/content/study/**/*.mdx`; the lead paragraph in `web/src/components/study/chapters/*.astro` |
+| **Documentary** — the house voice; cadence, asides, accumulated qualification | `design/readme.md` (CONTENT FUNDAMENTALS) and the [investigative-writing-and-editorial](../../.claude/skills/investigative-writing-and-editorial/SKILL.md) skill | a site home's hero, the walk (`web/src/content/stories/**`), the reports, `docs/**`, and every page not listed above |
+| *(none — parity-pinned)* | `study.ts` / `impact_study.py` | the study's gap findings and caveats, which are pinned in both languages and change only with their parity tests |
+
+All three are subordinate to
+[evidentiary-discipline](../../.claude/skills/evidentiary-discipline/SKILL.md). The front
+door satisfies it by making no finding; STE and the documentary register satisfy it by
+tagging every one they make.
 
 ## How the pieces relate
 

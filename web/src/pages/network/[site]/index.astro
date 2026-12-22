@@ -100,7 +100,12 @@ const stats: FigureStatData[] = [
 ];
 ---
 
-<Base title="Watermark" section="home" rail={false} description="Watermark — the public record, by watershed.">
+<Base
+  title="Watermark"
+  section="home"
+  rail={false}
+  description={`Public records about land, water, and power in ${site.place}, gathered by Watermark with a source for every fact.`}
+>
   {datasetLd && <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(datasetLd)} />}
   {isReferenceSite(slug) ? (
   <div class="home home--live">
@@ -144,7 +149,7 @@ const stats: FigureStatData[] = [
       {story && (
         <a class="home-door home-door--walk" href={withStory("")}>
           <div class="home-door-top">
-            <span class="home-door-eyebrow">Step 1 · learn to read the record</span>
+            <span class="home-door-eyebrow">Step 1 · learn how to read the records</span>
             <span class="home-door-count">{nChapters} chapters · ~18 min</span>
           </div>
           <span class="home-door-title">Take the story</span>
@@ -158,12 +163,12 @@ const stats: FigureStatData[] = [
       <a class="home-study" href={withBase(studyDoor.href)}>
         <div class="home-study-main">
           <span class="home-study-eyebrow">
-            {story ? "Step 2 · " : ""}The primary artifact · for the resident &amp; the official
+            {story ? "Step 2 · " : ""}For residents &amp; local officials
           </span>
           <span class="home-study-title">{studyDoor.label}</span>
           <span class="home-study-desc">
-            The environmental and economic study that should precede any abatement or rezoning —
-            assembled from the public record. Where the record is silent, the silence is the finding.
+            The study of water, land, power, and money that a town would want before it grants a tax
+            break or a rezoning. We built it from public records. Where a record is missing, we say so.
           </span>
         </div>
         <div class="home-study-side">
@@ -185,7 +190,7 @@ const stats: FigureStatData[] = [
     <nav class="home-research" aria-label="For researchers">
       <span class="home-research-k">Already know what you're after?</span>
       <a href={withSite("/record/")}>Browse the record <span class="home-research-n">{num(nDocuments)} files</span> →</a>
-      <a href={withBase("/ask")}>Ask the corpus a question →</a>
+      <a href={withBase("/ask")}>Ask a question about the records →</a>
     </nav>
 
     {/* The story · six chapters (design "Site Home" Live) — the narrative spine, one project

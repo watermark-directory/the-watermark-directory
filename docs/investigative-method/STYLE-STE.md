@@ -12,7 +12,7 @@ sentence, and a named actor for every verb.
 
 ## Why a separate register
 
-The rest of the platform writes in a documentary register — long sentences, stacked em-dash
+Most of the platform writes in a documentary register — long sentences, stacked em-dash
 asides, a deliberate accumulation of qualification. That register is right for the walk, the
 reports, and the long-form under `docs/`, and the
 [investigative-writing-and-editorial](../../.claude/skills/investigative-writing-and-editorial/SKILL.md)
@@ -125,12 +125,9 @@ For a site note, the rules are:
 
 ## Where the register applies
 
-| Surface | Register |
-|---|---|
-| `web/src/content/study/**/*.mdx` | STE |
-| the lead paragraph in `web/src/components/study/chapters/*.astro` | STE |
-| gap findings and caveats (`study.ts` / `impact_study.py`) | **unchanged** — parity-pinned in both languages |
-| the walk (`web/src/content/stories/**`), `docs/**`, the reports | the documentary register |
+The [register map](README.md#writing-registers) lists every surface and its register. This
+one covers the study's MDX notes and its chapter lead paragraphs. The study's gap findings
+and caveats are **not** in it: they are parity-pinned in both languages.
 
 ## Checking a draft
 

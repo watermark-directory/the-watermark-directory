@@ -78,9 +78,8 @@ const orderStyle = (row: (typeof rows)[number]): string =>
 
 const title = "The network";
 const description =
-  `Every watershed point Watermark tracks — ${counts.total} sites across ${counts.basins} basins, ` +
-  `${counts.open} open to read and ${counts.watch} tracked. Filter by state, basin, record assembled, ` +
-  `build phase, and facility status.`;
+  `Every place Watermark follows: ${counts.total} towns and sites, ${counts.open} ready to read today. ` +
+  `Filter by state, river basin, how much we've gathered, and where each data center stands.`;
 ---
 
 <Base title={title} section="directory" rail={false} description={description}>
@@ -94,11 +93,9 @@ const description =
       <div class="nx-eyebrow">The Watermark network</div>
       <h1 class="nx-h1">Every site on the record.</h1>
       <p class="nx-lead">
-        The network is <b>{counts.total} watershed points</b> across {counts.basins} basins in {
-          counts.states
-        } states. <b>{counts.open} open to read today</b>; the other {counts.watch} are registered and
-        tracked, and each one has a page saying what we have and what we're still missing. Nothing here
-        is a verdict.
+        We follow <b>{counts.total} places</b> in {counts.states} states, grouped by the river basin
+        they drain to. <b>{counts.open} are ready to read today.</b> We're still gathering records for
+        the other {counts.watch}, and each one has a page that says what we have and what's missing.
       </p>
     </section>
 

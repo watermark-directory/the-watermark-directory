@@ -21,9 +21,8 @@ export { SITE_BASE, WALK_BASE, siteBase, siteUrl, walkBase, storyUrl } from "./r
 export const SITE_NAME = "Watermark";
 export const SITE_TAGLINE = "the public record, by watershed";
 export const SITE_DESCRIPTION =
-  "Watermark — a browsable, citable view of the public record, by watershed: primary " +
-  "documents read from scans into structured data, the cross-document analysis, and the " +
-  "Maumee-watershed hydrology.";
+  "Watermark gathers the public records behind large data-center projects, place by place: " +
+  "deeds, permits, meeting minutes, and water data, with a source for every fact.";
 
 /** The active site's default story codename (its first registered story), for `withStory`. */
 function activeWalkCodename(): string {
