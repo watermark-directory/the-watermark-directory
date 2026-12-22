@@ -34,4 +34,9 @@ notes: 'Whether a site''s committed campus parcels intersect, or lie within a bu
   before that the finding was one unscoped file, so a peer run was reported and never stored. Split
   out of the `hydrology` working set, whose Maumee basin scope never fit a per-site finding. The
   national NFHL zone CATALOG (`floodzone --catalog`) is declined for every site on that layer: its
-  query has no site filter and would publish nationwide counts as one site''s.'
+  query has no site filter and would publish nationwide counts as one site''s. `nearby_zones` is
+  a superset of `in_parcels_zones`: the national layer''s buffered query is not monotone (live,
+  Sandusky''s AE polygon is returned at 0 m and 10 m and dropped at 50 m), so the writer takes the
+  union. Only the site''s recorded `parcels_relpath` writes the finding; a `--footprint` override
+  is reported and never stored under that citation. Published as the `campus-floodzone` bundle
+  feed (contract 2.15.0) and quoted in the impact study''s stormwater chapter.'
