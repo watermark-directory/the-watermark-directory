@@ -605,3 +605,48 @@ def test_plant_receiving_waters_are_grounded_on_committed_permits() -> None:
         assert relpath in citation
         extraction = (REPO_ROOT / "data/extracted" / relpath).read_text(encoding="utf-8")
         assert f"receiving_water: {water}" in extraction
+
+
+# ── Outfalls the regulator does not size by a stream low flow (#2371) ───────────────────────
+
+
+def test_a_mixing_zone_outfall_is_not_screened_on_an_upstream_proxy(
+    data_settings: Settings,
+) -> None:
+    """Toledo Bay View: no name-keyed 7Q10 may stand in for a mixing-zone study.
+
+    Once its 130 MGD design flow is on the record, the bare "Maumee River" receiving water would
+    match the Waterville gage proxy and score the plant 0.57:1 — a violation by a measure Ohio
+    EPA does not apply at RM 1.0. It must report ``no_7q10`` instead, while Defiance, on the
+    same river name, screens on its own permit-bound value.
+    """
+    lookup = basin.build_screen_lookup(settings=data_settings)
+    assert "oh0027740" in lookup.no_stream_low_flow
+    bay_view = {"npdes_id": "OH0027740", "receiving_water": "MAUMEE RIVER", "design_flow_mgd": 130}
+    assert basin.screen_facility(bay_view, lookup) == (None, "no_7q10")
+
+    defiance = {"npdes_id": "OH0024899", "receiving_water": "MAUMEE RIVER", "design_flow_mgd": 6.0}
+    check, status = basin.screen_facility(defiance, lookup)
+    assert status == "screened" and check is not None
+    assert check.dilution_ratio == pytest.approx(10.136, abs=1e-3)
+    assert "cited AT THIS OUTFALL" in check.detail
+
+
+def test_a_permit_cannot_be_bound_and_declared_without_a_low_flow(tmp_path: Path) -> None:
+    import yaml
+
+    ref = tmp_path / "reference" / "hydrology"
+    ref.mkdir(parents=True)
+    (ref / "low-flow-7q10.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "streams": {"a reach": {"seven_q10_cfs": 1.0, "permits": ["OH0000001"]}},
+                "no_stream_low_flow": {
+                    "a mouth": {"permits": ["OH0000001*UD"], "citation": "fact sheet"}
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="both bound"):
+        basin.build_screen_lookup(settings=Settings(data_dir=tmp_path))

@@ -30,7 +30,12 @@ from pydantic import BaseModel, ConfigDict, Field
 from watermark.config import Settings, get_settings
 from watermark.hydrology.assimilative import dilution_flag
 from watermark.hydrology.connectors import HydroOfflineError
-from watermark.hydrology.lowflow import load_low_flows, load_permit_low_flows, normalize_permit
+from watermark.hydrology.lowflow import (
+    load_low_flows,
+    load_permit_low_flows,
+    load_permits_without_low_flow,
+    normalize_permit,
+)
 from watermark.hydrology.lowflow_frequency import compute_low_flow_frequency
 from watermark.hydrology.model import AssimilativeCheck, ProvenancedValue
 from watermark.hydrology.units import mgd_to_cfs
@@ -805,6 +810,9 @@ class ScreenLowFlows(BaseModel):
 
     by_name: dict[str, ProvenancedValue] = Field(default_factory=dict)
     by_permit: dict[str, ProvenancedValue] = Field(default_factory=dict)
+    # Permits whose regulator states no stream design low flow at the outfall (#2371): no
+    # name-keyed value may stand in for one, so the screen reports them `no_7q10`.
+    no_stream_low_flow: dict[str, str] = Field(default_factory=dict)
 
 
 def build_screen_lookup(*, settings: Settings | None = None) -> ScreenLowFlows:
@@ -813,7 +821,16 @@ def build_screen_lookup(*, settings: Settings | None = None) -> ScreenLowFlows:
     return ScreenLowFlows(
         by_name=build_low_flow_lookup(settings=settings),
         by_permit=load_permit_low_flows(settings=settings),
+        no_stream_low_flow=load_permits_without_low_flow(settings=settings),
     )
+
+
+def _permit_keys(fac: dict[str, Any]) -> list[str]:
+    return [
+        normalize_permit(str(raw))
+        for key in ("npdes_id", "permit_no", "permit_id", "source_id")
+        if (raw := fac.get(key))
+    ]
 
 
 def _match_permit_low_flow(
@@ -856,6 +873,8 @@ def screen_facility(
     water = fac.get("receiving_water")
     if not water or not str(water).strip():
         return None, "no_receiving_water"
+    if any(k in lookup.no_stream_low_flow for k in _permit_keys(fac)):
+        return None, "no_7q10"
     at_outfall = _match_permit_low_flow(fac, lookup.by_permit)
     q7 = at_outfall or _match_low_flow(str(water), lookup.by_name)
     if q7 is None:

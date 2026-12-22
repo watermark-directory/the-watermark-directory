@@ -126,7 +126,10 @@ Lima's 0.01–0.42:1. Two cautions travel with the number, both from the fact sh
 
 *Where the value lives, and why the screen did not move.* The cited reach is committed to
 `data/reference/hydrology/low-flow-7q10.yaml` as `maumee river (defiance wpc outfall, rm 62.05)` and
-to the profile's `plant_receiving`. It is **deliberately not `permits:`-bound**: `screen_facility`
+to the profile's `plant_receiving`. **Update (#2371, 2026-12-22):** the curation overlay now carries
+design-flow corrections, ECHO's 12 MGD is corrected to the permit's 6.0, and the entry is
+`permits:`-bound, so `watermark basin-screen` reports **10.14:1 / cited at this outfall**. What
+follows is the record of why the binding waited. It was **deliberately not `permits:`-bound**: `screen_facility`
 takes its numerator from a `permits:` entry but its denominator from ECHO regardless, so binding it
 today would print "94.10 cfs (cited AT THIS OUTFALL) vs discharge 18.57 cfs → 5.07:1" — a
 permit-cited numerator over a denominator that same permit contradicts, under a label asserting the

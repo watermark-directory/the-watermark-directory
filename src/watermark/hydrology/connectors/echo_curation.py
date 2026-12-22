@@ -30,6 +30,15 @@ Discipline (the point of the overlay, not decoration):
 
 The emitted record keeps both values, so nothing is lost either way: ``receiving_water``
 carries the curated value, ``receiving_water_echo`` the verbatim ECHO one.
+
+The same overlay carries **design-flow** corrections (``design_flow_corrections``, #2371) under
+the same discipline. ECHO's ``CWPTotalDesignFlowNmbr`` is wrong for some plants in a way that
+matters downstream — Defiance reads 12 MGD where its permit and fact sheet say 6.0, and Toledo
+Bay View reads null where its permit says 130 — and a design flow is the numerator of every
+dilution ratio, so a wrong one mis-screens the plant. Each entry pins the FRS id, the ECHO value
+seen at review time, and the permit that states the figure; the record keeps
+``design_flow_echo`` beside the curated ``design_flow_mgd``. There is no ``caveat`` mode for a
+design flow: a figure the permit states is either the one the screens use or not worth an entry.
 """
 
 from __future__ import annotations
@@ -50,9 +59,11 @@ log = get_logger(__name__)
 
 __all__ = [
     "AppliedCorrection",
+    "AppliedDesignFlow",
     "Curation",
     "CurationError",
     "CurationOverlay",
+    "DesignFlowCorrection",
     "ReceivingWaterCorrection",
     "curate",
     "load_overlay",
@@ -121,6 +132,26 @@ class ReceivingWaterCorrection(BaseModel):
     caveat: str = Field(min_length=1)  # reviewed prose emitted into the file's meta.caveats
 
 
+class DesignFlowCorrection(BaseModel):
+    """One cited design-flow correction to an ECHO row (#2371).
+
+    Identity works as for :class:`ReceivingWaterCorrection`: ``frs_registry_id`` is the hard
+    assertion and ``facility`` is only logged on a mismatch.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    npdes_id: str
+    frs_registry_id: str
+    facility: str
+    huc8: str  # the subbasin the facility is pulled under — scopes the stale check
+    design_flow_mgd: float = Field(gt=0)  # the average design flow, as the cited permit states it
+    echo_value: float | None = None  # CWPTotalDesignFlowNmbr observed when this was reviewed
+    citation: str  # the document that states the design flow
+    issue: int | None = None
+    caveat: str = Field(min_length=1)
+
+
 class OverlayMeta(BaseModel):
     """Provenance header of an overlay file."""
 
@@ -138,6 +169,7 @@ class CurationOverlay(BaseModel):
 
     meta: OverlayMeta
     corrections: list[ReceivingWaterCorrection] = Field(default_factory=list)
+    design_flow_corrections: list[DesignFlowCorrection] = Field(default_factory=list)
 
 
 class AppliedCorrection(BaseModel):
@@ -155,6 +187,16 @@ class AppliedCorrection(BaseModel):
         return self.outcome == "applied"
 
 
+class AppliedDesignFlow(BaseModel):
+    """One design-flow correction reconciled against the live pull."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    correction: DesignFlowCorrection
+    outcome: CorrectionOutcome  # never "documented": a design flow has no caveat mode
+    echo_now: float | None = None  # CWPTotalDesignFlowNmbr in *this* pull
+
+
 class Curation(BaseModel):
     """The overlay as merged into one pull: what was applied, and where it came from."""
 
@@ -162,6 +204,13 @@ class Curation(BaseModel):
 
     relpath: str | None = None  # overlay path relative to settings.data_dir (None = no overlay)
     applied: list[AppliedCorrection] = Field(default_factory=list)
+    design_flows: list[AppliedDesignFlow] = Field(default_factory=list)
+
+    def design_flow_by_frs(self) -> dict[str, AppliedDesignFlow]:
+        """``{FRS Registry ID -> design-flow correction}`` for the ones written into a record."""
+        return {
+            a.correction.frs_registry_id: a for a in self.design_flows if a.outcome == "applied"
+        }
 
     def by_frs(self) -> dict[str, AppliedCorrection]:
         """``{FRS Registry ID -> correction}`` for the corrections that reach a record.
@@ -211,14 +260,18 @@ def load_overlay(basin: Basin, *, settings: Settings | None = None) -> CurationO
     # Two entries for one facility would race: both reconcile against the same row, the last
     # `field` write silently wins, and only one survives the FRS-keyed record lookup. Refuse
     # at load rather than emit an inventory that reflects an arbitrary one of them.
-    seen: set[str] = set()
-    for correction in overlay.corrections:
-        if correction.frs_registry_id in seen:
-            raise CurationError(
-                f"{path} has duplicate corrections for FRS {correction.frs_registry_id} "
-                f"(at {correction.npdes_id}); one facility takes at most one correction"
-            )
-        seen.add(correction.frs_registry_id)
+    for kind, entries in (
+        ("receiving-water", overlay.corrections),
+        ("design-flow", overlay.design_flow_corrections),
+    ):
+        seen: set[str] = set()
+        for entry in entries:
+            if entry.frs_registry_id in seen:
+                raise CurationError(
+                    f"{path} has duplicate {kind} corrections for FRS {entry.frs_registry_id} "
+                    f"(at {entry.npdes_id}); one facility takes at most one of each"
+                )
+            seen.add(entry.frs_registry_id)
     return overlay
 
 
@@ -235,9 +288,35 @@ def _reconcile_one(
     path) every subbasin is in scope, so a missing facility is always ``stale``.
     """
     if fac is None:
-        missing: CorrectionOutcome = "stale" if correction.huc8 in queried_huc8s else "out_of_scope"
-        return AppliedCorrection(correction=correction, outcome=missing)
+        return AppliedCorrection(
+            correction=correction, outcome=_missing_outcome(correction.huc8, queried_huc8s)
+        )
+    _log_identity_drift(correction, fac)
 
+    now = fac.receiving_water
+    if _norm(now) != _norm(correction.echo_value):
+        # ECHO moved off the value this correction was reviewed against.
+        outcome: CorrectionOutcome = (
+            "superseded" if _norm(now) == _norm(correction.receiving_water) else "conflict"
+        )
+        return AppliedCorrection(correction=correction, outcome=outcome, echo_now=now)
+
+    return AppliedCorrection(
+        correction=correction,
+        outcome="applied" if correction.mode == "field" else "documented",
+        echo_now=now,
+    )
+
+
+def _missing_outcome(huc8: str, queried_huc8s: frozenset[str]) -> CorrectionOutcome:
+    """A correction with no row in the pull: ``stale`` if its subbasin was queried."""
+    return "stale" if huc8 in queried_huc8s else "out_of_scope"
+
+
+def _log_identity_drift(
+    correction: ReceivingWaterCorrection | DesignFlowCorrection, fac: Facility
+) -> None:
+    """Record a re-HUC or a rename; neither is fatal, since the FRS id pinned identity."""
     if fac.queried_huc8 != correction.huc8:
         # The FRS match is authoritative (ECHO re-derives HUCs); the declared huc8 only
         # scopes the stale check above, so a drift here is recorded, not fatal.
@@ -257,26 +336,55 @@ def _reconcile_one(
             now=fac.name,
         )
 
-    now = fac.receiving_water
-    if _norm(now) != _norm(correction.echo_value):
-        # ECHO moved off the value this correction was reviewed against.
-        outcome: CorrectionOutcome = (
-            "superseded" if _norm(now) == _norm(correction.receiving_water) else "conflict"
+
+def _same_flow(a: float | None, b: float | None) -> bool:
+    if a is None or b is None:
+        return a is b
+    return abs(a - b) < 1e-6
+
+
+def _reconcile_design_flow(
+    correction: DesignFlowCorrection,
+    fac: Facility | None,
+    queried_huc8s: frozenset[str],
+) -> AppliedDesignFlow:
+    """Classify one design-flow correction against the live pull, as :func:`_reconcile_one`."""
+    if fac is None:
+        return AppliedDesignFlow(
+            correction=correction, outcome=_missing_outcome(correction.huc8, queried_huc8s)
         )
-        return AppliedCorrection(correction=correction, outcome=outcome, echo_now=now)
+    _log_identity_drift(correction, fac)
+    now = fac.design_flow_mgd
+    if not _same_flow(now, correction.echo_value):
+        outcome: CorrectionOutcome = (
+            "superseded" if _same_flow(now, correction.design_flow_mgd) else "conflict"
+        )
+        return AppliedDesignFlow(correction=correction, outcome=outcome, echo_now=now)
+    return AppliedDesignFlow(correction=correction, outcome="applied", echo_now=now)
 
-    return AppliedCorrection(
-        correction=correction,
-        outcome="applied" if correction.mode == "field" else "documented",
-        echo_now=now,
-    )
 
-
-def _blocking_message(blocked: list[AppliedCorrection], relpath: str) -> str:
+def _blocking_message(
+    blocked: list[AppliedCorrection], relpath: str, flows: list[AppliedDesignFlow] | None = None
+) -> str:
+    flows = flows or []
     lines = [
-        f"{len(blocked)} curated receiving-water correction(s) in {relpath} no longer "
+        f"{len(blocked) + len(flows)} curated correction(s) in {relpath} no longer "
         "reconcile against live ECHO; review them before rewriting the inventory:"
     ]
+    for f in flows:
+        d = f.correction
+        if f.outcome == "stale":
+            lines.append(
+                f"  - {d.npdes_id} ({d.facility}, FRS {d.frs_registry_id}): stale design flow "
+                "— no such facility in this pull; confirm and retire or re-point the entry."
+            )
+        else:
+            lines.append(
+                f"  - {d.npdes_id} ({d.facility}): design-flow conflict — ECHO now returns "
+                f"{f.echo_now!r} MGD, but the entry was reviewed against {d.echo_value!r} and "
+                f"corrects to {d.design_flow_mgd!r} per {d.citation}. Reconcile, then update "
+                "or retire the entry."
+            )
     for a in blocked:
         c = a.correction
         if a.outcome == "stale":
@@ -327,9 +435,28 @@ def curate(
         _reconcile_one(c, by_frs.get(c.frs_registry_id), queried_huc8s) for c in overlay.corrections
     ]
 
+    flows = [
+        _reconcile_design_flow(c, by_frs.get(c.frs_registry_id), queried_huc8s)
+        for c in overlay.design_flow_corrections
+    ]
+
     blocked = [a for a in applied if a.outcome in _BLOCKING_OUTCOMES]
-    if blocked:
-        raise CurationError(_blocking_message(blocked, overlay_relpath(basin)))
+    blocked_flows = [f for f in flows if f.outcome in _BLOCKING_OUTCOMES]
+    if blocked or blocked_flows:
+        raise CurationError(_blocking_message(blocked, overlay_relpath(basin), blocked_flows))
+
+    for flow in flows:
+        if flow.outcome == "superseded":
+            log.warning(
+                "echo.curation.superseded",
+                npdes_id=flow.correction.npdes_id,
+                value=flow.echo_now,
+                hint="ECHO now supplies this design flow; retire the overlay entry",
+            )
+        elif flow.outcome == "applied":
+            by_frs[
+                flow.correction.frs_registry_id
+            ].design_flow_mgd = flow.correction.design_flow_mgd
 
     for entry in applied:
         if entry.outcome == "out_of_scope":
@@ -346,7 +473,7 @@ def curate(
             fac = by_frs[entry.correction.frs_registry_id]
             fac.receiving_water = entry.correction.receiving_water
 
-    return Curation(relpath=overlay_relpath(basin), applied=applied)
+    return Curation(relpath=overlay_relpath(basin), applied=applied, design_flows=flows)
 
 
 def record_fields(entry: AppliedCorrection) -> dict[str, Any]:
@@ -372,6 +499,39 @@ def record_fields(entry: AppliedCorrection) -> dict[str, Any]:
             "receiving_water_citation": c.citation,
         }
     return {}
+
+
+def design_flow_record_fields(entry: AppliedDesignFlow) -> dict[str, Any]:
+    """The provenance keys a record with a curated design flow carries beside the field."""
+    if entry.outcome != "applied":
+        return {}
+    return {
+        "design_flow_source": "curated",
+        "design_flow_echo": entry.echo_now,
+        "design_flow_citation": entry.correction.citation,
+    }
+
+
+def design_flow_meta_block(curation: Curation, present_frs: set[str]) -> dict[str, Any] | None:
+    """The ``meta.design_flow_curation`` block for one emitted file, scoped to its rows."""
+    entries = [a for a in curation.design_flows if a.correction.frs_registry_id in present_frs]
+    if not entries or curation.relpath is None:
+        return None
+    return {
+        "overlay": curation.relpath,
+        "corrections": [
+            {
+                "npdes_id": a.correction.npdes_id,
+                "frs_registry_id": a.correction.frs_registry_id,
+                "outcome": a.outcome,
+                "design_flow_mgd": a.correction.design_flow_mgd,
+                "echo_value": a.correction.echo_value,
+                "citation": a.correction.citation,
+                "issue": a.correction.issue,
+            }
+            for a in entries
+        ],
+    }
 
 
 def meta_block(curation: Curation, present_frs: set[str]) -> dict[str, Any] | None:
@@ -403,8 +563,12 @@ def meta_block(curation: Curation, present_frs: set[str]) -> dict[str, Any] | No
 
 def caveats(curation: Curation, present_frs: set[str]) -> list[str]:
     """The reviewed caveat prose for the corrections present in one emitted file."""
+    entries: list[AppliedCorrection | AppliedDesignFlow] = [
+        *curation.applied,
+        *curation.design_flows,
+    ]
     return [
         a.correction.caveat
-        for a in curation.applied
+        for a in entries
         if a.correction.frs_registry_id in present_frs and a.outcome != "superseded"
     ]

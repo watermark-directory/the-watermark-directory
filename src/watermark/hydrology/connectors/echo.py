@@ -988,6 +988,7 @@ def facility_record(
     *,
     basin: Basin = MAUMEE,
     correction: echo_curation.AppliedCorrection | None = None,
+    design_flow: echo_curation.AppliedDesignFlow | None = None,
 ) -> dict[str, Any]:
     """One facility as a YAML-ready mapping. ``None`` is a genuine ECHO null.
 
@@ -1011,6 +1012,7 @@ def facility_record(
         **({"permit_status": fac.permit_status} if fac.permit_status is not None else {}),
         "design_flow_mgd": fac.design_flow_mgd,
         "design_flow_missing": fac.design_flow_mgd is None,
+        **(echo_curation.design_flow_record_fields(design_flow) if design_flow else {}),
         "receiving_water": fac.receiving_water,
         **(echo_curation.record_fields(correction) if correction else {}),
         "huc8": fac.huc8,
@@ -1080,6 +1082,7 @@ def _facilities_doc(
     ordered = sorted(facilities, key=lambda f: (f.huc8 or "", (f.name or "").upper()))
     curation = curation or Curation()
     by_frs = curation.by_frs()
+    flows = curation.design_flow_by_frs()
     present = {f.frs_registry_id for f in ordered if f.frs_registry_id}
 
     meta: dict[str, Any] = {
@@ -1101,11 +1104,19 @@ def _facilities_doc(
     block = echo_curation.meta_block(curation, present)
     if block is not None:
         meta["receiving_water_curation"] = block
+    flow_block = echo_curation.design_flow_meta_block(curation, present)
+    if flow_block is not None:
+        meta["design_flow_curation"] = flow_block
 
     return {
         "meta": meta,
         "facilities": [
-            facility_record(f, basin=basin, correction=by_frs.get(f.frs_registry_id or ""))
+            facility_record(
+                f,
+                basin=basin,
+                correction=by_frs.get(f.frs_registry_id or ""),
+                design_flow=flows.get(f.frs_registry_id or ""),
+            )
             for f in ordered
         ],
     }

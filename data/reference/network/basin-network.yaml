@@ -301,12 +301,12 @@ nodes:
     npdes: OH0024899
     discharger: DEFIANCE WWTP
     receiving_water: Maumee River
-    design_flow_mgd: 12.0
-    dilution_ratio: 6.148
-    flag: tight
+    design_flow_mgd: 6.0
+    dilution_ratio: 10.136
+    flag: ok
     status: screened
-    detail: Maumee River 7Q10 114.15 cfs (derived) vs discharge 18.57 cfs -> 6.15:1
-      dilution (tight)
+    detail: Maumee River 7Q10 94.10 cfs (cited AT THIS OUTFALL) vs discharge 9.28
+      cfs -> 10.14:1 dilution (ok)
   grid:
     utility: The Toledo Edison Co
     ownership: Investor Owned

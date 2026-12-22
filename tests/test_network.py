@@ -88,13 +88,16 @@ def test_subtree_generalizes_across_basins() -> None:
 
 
 def test_screen_is_one_dimension_honestly_sparse(net: BasinNetwork) -> None:
-    # Lima (violation), Defiance (tight), Van Wert (violation) and — since #1460 — Findlay
+    # Lima (violation), Defiance (ok), Van Wert (violation) and — since #1460 — Findlay
     # (violation) are cleanly screenable.
     lima = _node(net, "lima").screen
     assert lima.status == "screened" and lima.flag == "violation" and lima.dilution_ratio < 0.1
+    # Defiance screens on Ohio EPA's at-outfall 94.1 cfs over the permit's 6.0 MGD (#2371): it read
+    # "tight" 6.15:1 while ECHO's 12 MGD and the Waterville proxy stood in for both.
     defiance = _node(net, "defiance").screen
-    assert defiance.status == "screened" and defiance.flag == "tight"
-    assert 4.0 < (defiance.dilution_ratio or 0) < 9.0
+    assert defiance.status == "screened" and defiance.flag == "ok"
+    assert (defiance.dilution_ratio or 0) == pytest.approx(10.136, abs=0.001)  # 94.1 / 9.2834
+    assert "cited AT THIS OUTFALL" in defiance.detail
     van_wert = _node(net, "van-wert").screen
     assert van_wert.status == "screened" and van_wert.flag == "violation"
     assert (van_wert.dilution_ratio or 0) < 0.05  # 0.026:1 — 39x effluent dominance
