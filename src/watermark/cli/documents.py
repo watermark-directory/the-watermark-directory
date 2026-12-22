@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING, Annotated
 
 import typer
 
-from watermark.cli._base import console, documents_app, get_settings
+from watermark.cli._base import SITES, console, documents_app, get_settings
 
 if TYPE_CHECKING:
     from watermark.config import Settings
@@ -338,3 +338,40 @@ def documents_hydrate_cmd(
     # read. Both must fail a gate. An uncached artifact is merely absent from THIS machine.
     if counts.get("conflict") or counts.get("pointer"):
         raise typer.Exit(1)
+
+
+@documents_app.command("sos-manifest")
+def documents_sos_manifest_cmd(
+    check: Annotated[
+        bool,
+        typer.Option(
+            "--check",
+            help="Fail on an unresolved SOS line the manifest does not cite, or an inconsistent row.",
+        ),
+    ] = False,
+) -> None:
+    """Count the Ohio SOS pulls still owed (#1953), by status and by site."""
+    from collections import Counter
+
+    from watermark.documents.sos_manifest import MANIFEST_RELPATH, counts, load
+    from watermark.documents.sos_manifest import check as check_manifest
+
+    settings = get_settings()
+    manifest = load(settings.data_dir)
+    tally = counts(manifest)
+    console.print(
+        f"{len(manifest.entities)} row(s): "
+        + " · ".join(f"{status} {n}" for status, n in tally.items())
+    )
+    owed = Counter(s for row in manifest.entities if row.status == "unsearched" for s in row.sites)
+    for site, n in sorted(owed.items(), key=lambda kv: (-kv[1], kv[0])):
+        console.print(f"  {site}: {n} unsearched")
+    if not check:
+        return
+    findings = check_manifest(manifest, settings.data_dir, frozenset(SITES))
+    for finding in findings:
+        console.print(f"[red]✗[/] {finding}", soft_wrap=True)
+    if findings:
+        console.print(f"[red]{len(findings)} finding(s) against {MANIFEST_RELPATH}[/]")
+        raise typer.Exit(1)
+    console.print("[green]SOS pull manifest covers every unresolved SOS line[/]")
