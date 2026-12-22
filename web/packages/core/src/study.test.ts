@@ -17,6 +17,7 @@ import {
   studyChapterModel,
   studyGapLeads,
   studyHref,
+  studyPreview,
   studyStatusSummary,
   studyToc,
 } from "./study";
@@ -270,6 +271,41 @@ describe("studyCoverSummary — the cover's fallback standfirst", () => {
   });
 });
 
+describe("studyPreview — a not-yet-promoted site's study, from the shipped rows only", () => {
+  it("reads defiance's shipped verdicts: the same counts the cover would show", () => {
+    const preview = studyPreview("defiance");
+    expect(preview).not.toBeNull();
+    expect(preview?.summary).toEqual(studyStatusSummary("defiance"));
+    expect(preview?.toc.flatMap((p) => p.chapters)).toHaveLength(STUDY_CHAPTERS.length);
+    expect(preview?.hasFacility).toBe(false);
+  });
+
+  it("agrees with the shipped feed chapter by chapter, for every non-selectable bundle", () => {
+    for (const slug of ["defiance", "toledo", "west-union", "fremont", "youngstown"]) {
+      const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
+      const chapters = studyPreview(slug)?.toc.flatMap((p) => p.chapters) ?? [];
+      expect(chapters.length, slug).toBe(STUDY_CHAPTERS.length);
+      for (const ch of chapters) {
+        const shipped = rows.filter((r) => r.chapter === ch.def.id).map((r) => r.model.status);
+        expect(shipped, `${slug}/${ch.def.id}`).toContain(ch.status);
+      }
+    }
+  });
+
+  it("carries reasons in reader wording — no tracker reference reaches the landing page", () => {
+    for (const slug of ["defiance", "west-union", "piketon", "youngstown"]) {
+      for (const ch of studyPreview(slug)?.toc.flatMap((p) => p.chapters) ?? []) {
+        for (const reason of ch.reasons) expect(reason, `${slug}/${ch.def.id}`).not.toMatch(/#\d{2,4}\b/);
+      }
+    }
+  });
+
+  it("is null for a registered site with no bundle — nothing shipped, nothing shown", () => {
+    expect(studyPreview("newark")).toBeNull();
+    expect(studyPreview("no-such-site")).toBeNull();
+  });
+});
+
 describe("the impact-study feed seam — a shipped feed is preferred wholesale", () => {
   // A synthetic bundle whose ONLY content is an `impact-study` feed row: when a future Python
   // export ships per-chapter models, the frontend must render them instead of composing.
@@ -341,6 +377,12 @@ describe("the impact-study feed seam — a shipped feed is preferred wholesale",
     const m = studyChapterModel("power", "seamtest");
     expect(m.statusReasons).toEqual(["from the shipped feed"]);
     expect(m.status).toBe("data");
+  });
+
+  it("voids the preview when a chapter has no shipped row — it never composes one", () => {
+    // This bundle ships ONE chapter. `studyToc` would compose the other fourteen; a preview,
+    // which no parity gate covers, shows nothing instead.
+    expect(studyPreview("seamtest")).toBeNull();
   });
 });
 

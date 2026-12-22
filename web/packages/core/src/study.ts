@@ -35,7 +35,7 @@
  *
  * NOT client-safe (imports the node bundle loader) — pages render these plain objects.
  */
-import { hasFeed, loadFeed, loadManifest } from "./bundle";
+import { hasFeed, loadFeed, loadManifest, manifestOrNull } from "./bundle";
 import {
   citeDataset,
   citedSourcesIn,
@@ -1505,6 +1505,59 @@ export function studyCoverSummary(toc: readonly StudyTocPart[]): StudyCoverLine[
     .map((status) => ({ status, chapters: all.filter((ch) => ch.status === status) }))
     .filter((g) => g.chapters.length > 0)
     .map((g) => ({ ...g, ...COVER_LINE_COPY[g.status](g.chapters.length) }));
+}
+
+/** What a not-yet-promoted site's landing page can show of its study: the shipped verdicts. */
+export interface StudyPreview {
+  toc: StudyTocPart[];
+  summary: { data: number; partial: number; gap: number; na: number; total: number };
+  /** Whether a project is on the record here — the preview's framing turns on it, as the cover's does. */
+  hasFacility: boolean;
+}
+
+/**
+ * The study's verdicts for a site whose chapter pages are NOT built — or `null` when there is
+ * nothing shipped to show.
+ *
+ * A non-selectable site publishes only its landing page, but its bundle (where one is exported)
+ * already carries the `impact-study` rows. This reads those rows and nothing else. Two limits,
+ * both deliberate:
+ *
+ * - **No bundle, or no `impact-study` feed ⇒ `null`**, through the same `manifestOrNull` seam the
+ *   cross-site directory uses. A build that did not export this site says nothing about its
+ *   study rather than guessing.
+ * - **Shipped rows only — never the TS composer.** `studyToc` falls back to composing a verdict
+ *   from raw feeds; on a selectable site the parity gate holds that fallback to the shipped row.
+ *   No such gate covers a preview, so a chapter with no shipped row voids the whole preview
+ *   instead of being filled in.
+ *
+ * The reasons are projected to reader wording here, since no chapter page will do it later.
+ */
+export function studyPreview(slug: string): StudyPreview | null {
+  const manifest = manifestOrNull(slug);
+  if (!manifest?.feeds.some((f) => f.name === IMPACT_STUDY_FEED)) return null;
+  const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
+  const facility = resolveStudyFacility(slug);
+  const key = facility?.key ?? null;
+  const summary = { data: 0, partial: 0, gap: 0, na: 0, total: STUDY_CHAPTERS.length };
+  const toc: StudyTocPart[] = [];
+  for (const part of STUDY_PARTS) {
+    const chapters: StudyTocChapter[] = [];
+    for (const def of STUDY_CHAPTERS.filter((c) => c.part === part.id)) {
+      const row = rows.find((r) => r.chapter === def.id && r.facility_key === key);
+      if (!row) return null;
+      summary[row.model.status] += 1;
+      chapters.push({
+        def,
+        num: chapterNumber(def.id),
+        status: row.model.status,
+        reasons: row.model.statusReasons.map((r) => readerText(r)),
+        href: studyHref(slug, def.id),
+      });
+    }
+    toc.push({ part, chapters });
+  }
+  return { toc, summary, hasFacility: facility !== null };
 }
 
 /** The verdict rollup for home cards: "N on the record · n partial · n gaps named". */
