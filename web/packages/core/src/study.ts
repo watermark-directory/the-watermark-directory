@@ -1420,13 +1420,23 @@ export interface StudyTocPart {
 }
 
 /** The whole study's table of contents for a site — parts, chapters, verdicts, hrefs. The
- *  cover's verdict strip and the annex rollup read this (never raw feeds). */
+ *  cover's verdict strip and the annex rollup read this (never raw feeds).
+ *
+ *  Verdicts come from `studyChapterModel` — the SAME read a chapter page makes (the shipped
+ *  `impact-study` row, the composer only as fallback) — so the cover and the chapter it links
+ *  to are one fact read once, not two derivations a parity test holds together. */
 export function studyToc(slug: string, facilityKey?: string): StudyTocPart[] {
   return STUDY_PARTS.map((part) => ({
     part,
     chapters: STUDY_CHAPTERS.filter((c) => c.part === part.id).map((def) => {
-      const { status, reasons } = chapterAvailability(def, slug, facilityKey);
-      return { def, num: chapterNumber(def.id), status, reasons, href: studyHref(slug, def.id) };
+      const { status, statusReasons } = studyChapterModel(def.id, slug, facilityKey);
+      return {
+        def,
+        num: chapterNumber(def.id),
+        status,
+        reasons: statusReasons,
+        href: studyHref(slug, def.id),
+      };
     }),
   }));
 }
@@ -1438,7 +1448,7 @@ export function studyStatusSummary(
 ): { data: number; partial: number; gap: number; na: number; total: number } {
   const out = { data: 0, partial: 0, gap: 0, na: 0, total: STUDY_CHAPTERS.length };
   for (const def of STUDY_CHAPTERS) {
-    out[chapterAvailability(def, slug, facilityKey).status] += 1;
+    out[studyChapterModel(def.id, slug, facilityKey).status] += 1;
   }
   return out;
 }
