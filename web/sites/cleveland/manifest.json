@@ -2,9 +2,9 @@
   "site": "cleveland",
   "bundle_version": "1.0.0",
   "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T19:44:15+00:00",
+  "generated_at": "2026-12-22T20:08:43+00:00",
   "feed_count": 28,
-  "row_total": 474,
+  "row_total": 475,
   "readiness": {
     "tier": "stub",
     "domains": {
@@ -191,7 +191,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 64
+      "count": 65
     },
     {
       "name": "facts",
