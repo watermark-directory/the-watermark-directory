@@ -272,3 +272,29 @@ def test_a_cover_pins_a_prose_line_by_its_text_wherever_it_moves(tmp_path: Path)
 def test_a_cover_needs_enough_text_to_identify_its_line() -> None:
     with pytest.raises(ValidationError, match="20 characters"):
         _row(covers=[{"path": "extracted/lima/register.md", "text": "[open]"}])
+
+
+def test_a_lowercase_word_before_a_corporate_form_continues_the_name(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "Ohio SOS for Xenon Holdings services LLC [open]\nOhio SOS: Xenon Holdings is still [open]\n",
+    )
+    row = _row(name="Xenon Holdings LLC")
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]
+
+
+def test_a_structured_field_inside_prose_is_still_prose(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "Ohio SOS for Yttrium Partners LP [open] (ohio_sos_agent: null)\n"
+        "  ohio_sos_agent: null           # [open]\n",
+    )
+    row = _row(
+        name="Xenon Holdings LLC",
+        sources=["extracted/lima/register.md:1", "extracted/lima/register.md:2"],
+    )
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]

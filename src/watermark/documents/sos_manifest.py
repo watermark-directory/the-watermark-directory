@@ -56,6 +56,11 @@ _SOS_TERM = re.compile(r"\bSOS\b|\bSoS\b|Secretary of State|ohiosos")
 _UNRESOLVED = re.compile(r"\[open\]|ACCESS-BLOCKED|\bunsearched\b|\bnot pulled\b")
 # Structured fields that mean the same thing without saying "SOS" and "[open]" on one line.
 _UNRESOLVED_KEY = re.compile(r"\bohio_sos_agent:\s*null\b|\bsos_registrations_pulled:\s*false\b")
+# The same fields standing alone on their line (a YAML comment may follow): the only lines a
+# `path:line` citation can cover, because nothing else on them can name an entity.
+_STANDALONE_KEY = re.compile(
+    r"^\s*(?:-\s+)?(?:ohio_sos_agent:\s*null|sos_registrations_pulled:\s*false)\s*(?:#.*)?$"
+)
 
 _SCAN_SUFFIXES = frozenset({".md", ".yaml", ".yml"})
 
@@ -254,7 +259,14 @@ def _ends_the_name(text: str, end: int, nxt: re.Match[str] | None) -> bool:
     if word.lower() in _CORPORATE_TOKENS:
         return True
     # "Xenon Holdings II LLC", "Xenon Holdings Services LLC": the name goes on.
-    return not (_IDENTITY_TOKEN.match(word) or word[0].isupper())
+    if _IDENTITY_TOKEN.match(word) or word[0].isupper():
+        return False
+    # "Xenon Holdings services LLC": a corporate form later in the same clause means the words in
+    # between belong to the name. Conservative: "Xenon and Yttrium LLC" also fails, and is
+    # covered by a `covers` pin instead.
+    brk = _NAME_BREAK.search(text, nxt.start())
+    clause = text[nxt.start() : brk.start() if brk else len(text)]
+    return not any(w.group().lower() in _CORPORATE_TOKENS for w in _WORD.finditer(clause))
 
 
 def _phrase_at(text: str, words: list[re.Match[str]], key: list[str]) -> bool:
@@ -302,7 +314,7 @@ def _covered(
         _norm(c.path) == u.path and c.text.strip() in u.text for row in rows for c in row.covers
     ):
         return True
-    return (u.path, u.line) in cited_lines and bool(_UNRESOLVED_KEY.search(u.text))
+    return (u.path, u.line) in cited_lines and bool(_STANDALONE_KEY.match(u.text))
 
 
 def check(manifest: PullManifest, data_dir: Path, site_slugs: frozenset[str]) -> list[str]:

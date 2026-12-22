@@ -183,12 +183,13 @@ Coverage is per line, and prose is covered by its content, never by its line num
 
 - **A line that names an entity** is covered by a row citing its file that names that entity in
   full: its `name`, a `variant`, or a `mention` (an acronym or role, like `CTS`), ignoring case
-  and punctuation. A longer name doesn't count: `Urbana Owner II` and `Xenon Holdings Services LLC`
-  do not match `Urbana Owner I` or `Xenon Holdings LLC`.
+  and punctuation. A longer name doesn't count: `Urbana Owner II`, `Xenon Holdings Services LLC`
+  and `Xenon Holdings services LLC` do not match `Urbana Owner I` or `Xenon Holdings LLC`.
 - **A wrapped prose line that names nothing** (its entity is on the line above) goes in the row's
   `covers`, pinned by at least 20 characters of its own text. The pin moves with the line.
-- **A structured field** (`ohio_sos_agent: null`, `sos_registrations_pulled: false`) names no
-  entity, so the row cites its exact `path:line`. If an edit moves it, the check says so and the
+- **A structured field standing alone on its line** (`ohio_sos_agent: null`,
+  `sos_registrations_pulled: false`, optionally followed by a YAML comment) names no entity, so
+  the row cites its exact `path:line`. The same text inside a prose sentence is still prose. If an edit moves it, the check says so and the
   citation is updated.
 
 So a new entity inserted above a cited line never inherits that citation.
