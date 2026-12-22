@@ -16,7 +16,7 @@ Living record for the West Union · Adams Co watershed point (basin: ohio-brush-
 | scaffold | ok | created 6 dir(s); 6 README(s) |
 | derive-low-flows | ok | reference/hydrology/low-flow-7q10.derived.yaml |
 | corridor-ddf | ok | reference/hydrology/west-union/atlas14-corridor-ddf.yaml |
-| ssurgo-hsg | skipped | parcel geometry missing: reference/west-union/parcel-assemblage.geojson |
+| ssurgo-hsg | ok | HSG D (17 of 23 points); profile updated from the inferred C (re-run 2026-12-22, #2374) |
 | climatology | ok | reference/hydrology/west-union/nasa-power-climatology.yaml |
 | basin-screen | ok | 5/23 dischargers screened (0 violations, 0 tight) |
 | econ-baseline | ok | reference/economics/west-union/baseline.yaml |
