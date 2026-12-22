@@ -36,7 +36,7 @@ than shipping a dangling join (the drift-test discipline, moved to the producer)
 from __future__ import annotations
 
 import math
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
@@ -48,6 +48,7 @@ from watermark.site.feeds import (
     StudyChapterStatus,
     StudyEvidence,
     StudyGap,
+    StudyModule,
     StudyStat,
 )
 from watermark.site.readiness import State
@@ -1359,6 +1360,7 @@ def build_impact_study(
     site: str,
     feed_counts: Mapping[str, int],
     facility_domain: State,
+    modules: Mapping[str, Sequence[StudyModule]] | None = None,
 ) -> list[ImpactStudyItem]:
     """Project the assembled feeds into the ``impact-study`` rows — 15 chapters, always.
 
@@ -1367,7 +1369,15 @@ def build_impact_study(
     never presence); ``facility_domain`` is the readiness facility state
     (:func:`watermark.site.readiness.domain_states` — profile-graded, so it equals what the
     manifest will carry and what the frontend probe reads back out of it).
+
+    ``modules`` maps a host chapter id → the local assessments built for it
+    (:func:`watermark.site.study_modules.build_study_modules`). They ride their host's row and
+    never touch its verdict. A host in the ``na`` watch state carries none: nothing is screened
+    there, and a module's ask would scold a site that has no project to ask about.
     """
+    unknown = set(modules or {}) - _CHAPTER_IDS
+    if unknown:
+        raise ValueError(f"impact-study: modules hosted by unknown chapter(s) {sorted(unknown)}")
     _validate_curation(site, payloads_by_feed)
     ctx = _Ctx(
         site=site, payloads=payloads_by_feed, counts=feed_counts, facility_domain=facility_domain
@@ -1406,6 +1416,7 @@ def build_impact_study(
                     gaps=gaps,
                     caveats=list(composed.caveats),
                 ),
+                modules=[] if status == "na" else list((modules or {}).get(d.id, ())),
             )
         )
     return items

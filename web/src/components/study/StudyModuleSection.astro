@@ -1,0 +1,146 @@
+---
+/**
+ * A LOCAL ASSESSMENT rendered inside its host chapter — a screen only some sites can carry
+ * (Lima's reservoir drawdown). The page that hosts it renders one of these per shipped
+ * module and nothing at all when the site ships none: absence is silence, never a
+ * "not applicable" panel.
+ *
+ * Generic by construction, like `DefaultChapterSection`: the title, dek, trigger, verdict,
+ * figures, caveats and asks all come off the feed row (`@watermark/core/study`
+ * `studyModules`). The trigger line is the part a chapter does not have — it states which
+ * record puts this question at THIS site, so a reader can see why the section is here.
+ */
+import { type StudyModuleModel, studyModuleAnchor } from "@watermark/core/study";
+import FigureStat from "~/components/FigureStat.astro";
+import StudyGap from "./StudyGap.astro";
+import StudyStatusChip from "./StudyStatusChip.astro";
+
+interface Props {
+  module: StudyModuleModel;
+}
+const { module: m } = Astro.props as Props;
+---
+
+<section class="studymod" id={studyModuleAnchor(m.id)}>
+  <header class="studymod-head">
+    <div class="studymod-eyebrow">Local assessment</div>
+    <h2 class="studymod-title">{m.title}</h2>
+    <p class="studymod-dek">{m.dek}</p>
+    <StudyStatusChip status={m.status} reasons={m.statusReasons} />
+  </header>
+
+  <div class="studymod-trigger">
+    <p class="studymod-why"><span class="studymod-whylabel">Why this applies here.</span> {m.trigger.basis}</p>
+    <details class="studymod-sources">
+      <summary>
+        {m.trigger.sources.length}
+        {m.trigger.sources.length === 1 ? "source" : "sources"} for that record
+      </summary>
+      <ul>
+        {m.trigger.sources.map((s) => <li>{s}</li>)}
+      </ul>
+    </details>
+  </div>
+
+  {
+    m.stats.length > 0 && (
+      <div class="studymod-stats">
+        {m.stats.map((s) => (
+          <FigureStat stat={s} />
+        ))}
+      </div>
+    )
+  }
+
+  {m.gaps.map((gap) => <StudyGap gap={gap} />)}
+
+  {
+    m.caveats.length > 0 && (
+      <ul class="studymod-caveats">
+        {m.caveats.map((c) => (
+          <li>{c}</li>
+        ))}
+      </ul>
+    )
+  }
+</section>
+
+<style>
+  /* A section of its host chapter, set off by a rule: square, flat, no evidence color. */
+  .studymod {
+    border-top: 2px solid var(--bosc-ink);
+    margin-top: 2.4rem;
+    padding-top: 1.2rem;
+    scroll-margin-top: 5rem;
+  }
+  .studymod-eyebrow {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--bosc-muted);
+  }
+  .studymod-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin: 0.2rem 0 0;
+  }
+  .studymod-dek {
+    font-size: var(--fs-body-rel);
+    line-height: 1.6;
+    color: #3a4036;
+    max-width: 640px;
+    margin: 0.6rem 0 0.4rem;
+  }
+  .studymod-trigger {
+    border: 1px solid var(--bosc-rule);
+    background: var(--bosc-bg);
+    padding: 14px 18px;
+    margin: 1.2rem 0;
+    max-width: 660px;
+  }
+  .studymod-why {
+    font-size: var(--fs-sm-rel);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .studymod-whylabel {
+    font-weight: 700;
+  }
+  .studymod-sources {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-muted);
+    margin-top: 0.6rem;
+  }
+  .studymod-sources summary {
+    cursor: pointer;
+  }
+  .studymod-sources ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+  }
+  .studymod-sources li {
+    line-height: 1.5;
+    margin-bottom: 0.35rem;
+  }
+  .studymod-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 1.4rem 0;
+  }
+  /* Carried caveats are data, not decoration: always render. */
+  .studymod-caveats {
+    margin: 1.2rem 0 0;
+    padding-left: 1.1rem;
+  }
+  .studymod-caveats li {
+    font-size: var(--fs-sm-rel);
+    line-height: 1.55;
+    color: var(--bosc-muted);
+    margin-bottom: 0.4rem;
+  }
+</style>

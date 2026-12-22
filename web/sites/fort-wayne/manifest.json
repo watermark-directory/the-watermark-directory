@@ -1,10 +1,10 @@
 {
   "site": "fort-wayne",
   "bundle_version": "1.0.0",
-  "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T20:52:36+00:00",
-  "feed_count": 37,
-  "row_total": 536,
+  "contract_version": "2.15.0",
+  "generated_at": "2026-12-22T20:51:55+00:00",
+  "feed_count": 35,
+  "row_total": 508,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -110,14 +110,6 @@
       "schema": "schemas/exhibits.schema.json",
       "kind": "collection",
       "count": 0
-    },
-    {
-      "name": "leads",
-      "path": "feeds/leads.json",
-      "media_type": "application/json",
-      "schema": "schemas/leads.schema.json",
-      "kind": "collection",
-      "count": 7
     },
     {
       "name": "rsei",
@@ -272,14 +264,6 @@
       "count": 150
     },
     {
-      "name": "open-questions",
-      "path": "feeds/open-questions.json",
-      "media_type": "application/json",
-      "schema": "schemas/open-questions.schema.json",
-      "kind": "collection",
-      "count": 7
-    },
-    {
       "name": "impact-study",
       "path": "feeds/impact-study.json",
       "media_type": "application/json",
@@ -301,7 +285,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 93
+      "count": 86
     },
     {
       "name": "corpus-nodes",
@@ -309,7 +293,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 93
+      "count": 86
     },
     {
       "name": "ask-embeddings",
