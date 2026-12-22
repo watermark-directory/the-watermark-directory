@@ -21,15 +21,18 @@ Living record for the West Union · Adams Co watershed point (basin: ohio-brush-
 | basin-screen | ok | 5/23 dischargers screened (0 violations, 0 tight) |
 | econ-baseline | ok | reference/economics/west-union/baseline.yaml |
 | rsei | ok | reference/rsei/west-union/inventory.yaml |
-| consumer-energy | error | Client error '403 Forbidden' for url '<https://api.eia.gov/v2/seriesid/ELEC.PRICE.OH-RES.A>' |
-| grid-profile | error | Client error '403 Forbidden' for url '<https://api.eia.gov/v2/electricity/rto/daily-region-data/data?frequency=daily&data%5B0%5D=value&facets%5Brespondent%5D%5B%5D=PJM&facets%5Btype%5D%5B%5D=D&facets%5Btimezone%5D%5B%5D=Eastern&start=2024-01-01&end=2024-12-31&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=asc&length=5000>' |
+| consumer-energy | ok | reference/eia/west-union/consumer-energy.yaml (re-pulled 2026-12-22, #1980) |
+| grid-profile | ok | reference/eia/west-union/grid-profile.yaml (keyed re-run, #1119) |
 
 The **basin-screen** row was re-verified on 2026-08-05 after #1120 registered the
 `ohio-brush-creek` basin and committed its ECHO inventory; it moved `skipped 0/0` → `ok 5/23`.
 Every other row is from the last full onboard run (`onboard` writes this file only when it is
 absent, so a human's checkmarks survive a re-run). The two EIA `error` rows both succeeded on the
-2026-08-05 re-run — refreshing their committed outputs is a separate change, so it was
-deliberately not folded in here. Both are **EIA API v2** pulls — `consumer-energy` via
+2026-08-05 re-run. Their rows above now record that: the first run's `403 Forbidden` was an
+unkeyed request, and the keyed re-run (#1119) cleared both. `consumer-energy` was re-pulled on
+2026-12-22 (#1980) so its rows carry `asof: '2025'`. The committed file predated the connector's
+`asof` stamp, which is why it read `asof: null`; it now matches every other Ohio site's pull of the
+same state series byte for byte. Both are **EIA API v2** pulls — `consumer-energy` via
 `watermark.economics.connectors.eia`, `grid-profile` via `watermark.grid.interchange` (EIA-930)
 — not BLS QCEW: QCEW is the series behind `econ-baseline`, which ran clean here, and an earlier
 version of this note misattributed the deferral to a QCEW vintage move.
@@ -42,6 +45,23 @@ credited with the river's denominator. The West Union WWTP itself is still unscr
 independent reasons that are both `[open]`: ECHO carries no receiving water for it, and its
 documented receiver (Beasley Fork) is ungaged. See `data/reference/echo/README.md` § Ohio Brush
 Creek basin.
+
+## Flood zone (deferred, #1980)
+
+The profile names `data/reference/west-union-gis/` as its NFHL reference directory, and the
+directory does not exist. That is deliberate, not a missed pull, and every national-NFHL peer is in
+the same state:
+
+- The zone catalog (`watermark floodzone --catalog`) queries the national NFHL layer with
+  `where 1=1`. It is a nationwide catalog, not a West Union one, so committing it here would
+  attribute national counts to this site.
+- The site-scoped check (`watermark --site west-union floodzone`) intersects the Buck Canyon
+  parcels with the NFHL, but it stores nothing for a non-reference site. Its output file,
+  `data/reference/hydrology/campus-floodzone.yaml`, is a single unscoped file that Lima's
+  hydrology report reads, and a peer write would overwrite Lima's finding.
+
+So the flood exposure of the campus stays `[open]` until that finding is site-scoped. A
+2026-12-22 attempt to at least report it failed (FEMA's NFHL service reset the connection).
 
 ## Review gate (blocking)
 
