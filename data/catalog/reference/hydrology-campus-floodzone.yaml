@@ -39,4 +39,4 @@ notes: 'Whether a site''s committed campus parcels intersect, or lie within a bu
   Sandusky''s AE polygon is returned at 0 m and 10 m and dropped at 50 m), so the writer takes the
   union. Only the site''s recorded `parcels_relpath` writes the finding; a `--footprint` override
   is reported and never stored under that citation. Published as the `campus-floodzone` bundle
-  feed (contract 2.15.0) and quoted in the impact study''s stormwater chapter.'
+  feed (contract 2.16.0) and quoted in the impact study''s stormwater chapter.'

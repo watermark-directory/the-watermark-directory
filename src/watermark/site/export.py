@@ -171,6 +171,7 @@ from watermark.site.readiness import (
     compute_readiness,
     domain_states,
 )
+from watermark.site.study_modules import build_study_modules, module_triggers
 from watermark.sites import (
     active_profile,
     effective_corpus_scope,
@@ -1183,11 +1184,17 @@ def _impact_study_feed(feeds: Sequence[_Feed], settings: Settings) -> _Feed:
     # the profile alone, so this does not close a cycle against `inquiry` (#1971 — see
     # `readiness.domain_states`). The manifest block is computed later with the rows below in hand.
     states = domain_states(active_profile(settings), feed_counts)
+    # The local assessments (`study_modules`): each rides its host chapter's row, and exists
+    # only where a committed, cited record triggers it — so most sites ship none.
+    modules = build_study_modules(
+        payloads_by_feed, site=settings.site, triggers=module_triggers(settings)
+    )
     rows = build_impact_study(
         payloads_by_feed,
         site=settings.site,
         feed_counts=feed_counts,
         facility_domain=states["facility"],
+        modules=modules,
     )
     return _collection_feed("impact-study", ImpactStudyItem, rows)
 

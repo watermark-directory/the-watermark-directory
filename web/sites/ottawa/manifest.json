@@ -2,9 +2,9 @@
   "site": "ottawa",
   "bundle_version": "1.0.0",
   "contract_version": "2.15.0",
-  "generated_at": "2026-12-22T21:16:13+00:00",
-  "feed_count": 31,
-  "row_total": 500,
+  "generated_at": "2026-12-22T20:52:06+00:00",
+  "feed_count": 30,
+  "row_total": 499,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -192,14 +192,6 @@
       "schema": "schemas/air-scenarios.schema.json",
       "kind": "collection",
       "count": 0
-    },
-    {
-      "name": "campus-floodzone",
-      "path": "feeds/campus-floodzone.json",
-      "media_type": "application/json",
-      "schema": "schemas/campus-floodzone.schema.json",
-      "kind": "object",
-      "count": 1
     },
     {
       "name": "catalog",

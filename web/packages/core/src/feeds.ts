@@ -770,7 +770,7 @@ export interface WaterBudgetFeed {
   refill?: RefillAdequacy | null;
 }
 
-// --- the campus floodplain finding (`campus-floodzone` feed, contract 2.15.0, #2373) ------------
+// --- the campus floodplain finding (`campus-floodzone` feed, contract 2.16.0, #2373) ------------
 
 /** The `campus-floodzone` object feed (`CampusFloodzoneFeed`): the FEMA Special Flood Hazard
  *  Area zones that intersect the recorded campus PARCELS, and those within `nearby_buffer_m` of

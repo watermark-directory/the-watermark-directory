@@ -1,6 +1,6 @@
 {
   "additionalProperties": false,
-  "description": "The finding as the bundle's ``campus-floodzone`` object feed (contract 2.15.0).\n\nThe finding plus the repo-relative path of the committed file it was read from, so the study\nchapter that carries it can cite the file without re-deriving the Lima-flat / peer-slugged\npath rule on the TypeScript side.",
+  "description": "The finding as the bundle's ``campus-floodzone`` object feed (contract 2.16.0).\n\nThe finding plus the repo-relative path of the committed file it was read from, so the study\nchapter that carries it can cite the file without re-deriving the Lima-flat / peer-slugged\npath rule on the TypeScript side.",
   "properties": {
     "footprint": {
       "title": "Footprint",

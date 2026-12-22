@@ -73,7 +73,7 @@ def load_campus_floodzone(*, settings: Settings | None = None) -> CampusFloodzon
 
 
 class CampusFloodzoneFeed(CampusFloodzone):
-    """The finding as the bundle's ``campus-floodzone`` object feed (contract 2.15.0).
+    """The finding as the bundle's ``campus-floodzone`` object feed (contract 2.16.0).
 
     The finding plus the repo-relative path of the committed file it was read from, so the study
     chapter that carries it can cite the file without re-deriving the Lima-flat / peer-slugged

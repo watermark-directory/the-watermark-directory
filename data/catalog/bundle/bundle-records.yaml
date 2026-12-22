@@ -243,7 +243,7 @@ notes: >-
   are reference (the utility's published figures); every budget figure is an inference modelled on
   them. Site-gated on the supply artifact's own `meta.site`, and skipped while the cooling method
   is undisclosed and the makeup is only a bracket.
-  The `campus-floodzone` object feed (issue 2373, contract 2.15.0) publishes the site's own
+  The `campus-floodzone` object feed (issue 2373, contract 2.16.0) publishes the site's own
   committed FEMA finding — the Special Flood Hazard Area zones intersecting the recorded campus
   parcels and those within the nearby buffer, with the FIRM, citation and the committed file's
   path. It is a parcel overlay, never a building footprint. The impact study's stormwater chapter
@@ -382,6 +382,16 @@ notes: >-
   record-bearing domains only; `inquiry` is reported and never gates, which promotes fort-wayne and
   wpafb to `reference` and demotes nothing. Adds no new committed upstream — it is a projection
   over feeds this export already assembled.
+  An `impact-study` row gains `modules` (contract 2.15.0): the LOCAL assessments its chapter
+  hosts (`watermark.site.study_modules`) — screens only some sites can carry, the first being
+  Lima's reservoir drawdown on `water-supply`, composed from the `water-budget` feed. A module
+  is emitted only where a committed, cited artifact puts its subject at the site (the supply
+  file's own `meta.site`), so a site without one ships rows byte-identical to before and that
+  absence is the statement that none applies; where the subject is on the record and the screen
+  is not, the module ships as a `gap` carrying its ask. The export refuses an uncited trigger
+  and a screen feed with no trigger behind it. A module never moves its host chapter's verdict.
+  Adds no new committed upstream — it reads feeds this export already assembled plus the
+  supply system `water-budget` is itself built from.
   `watermark export` pre-flights this chain and warns when an upstream is downstream-stale;
   regenerate with `watermark catalog run bundle-records --site <slug>`.
   This dataset now has a SECOND, committed form (issue 2025): `web/sites/<slug>/`, the lean

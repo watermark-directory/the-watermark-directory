@@ -826,15 +826,25 @@ from watermark.sites import (
 #   Omitted from the dump when false, so no other site's feed bytes change. Additive for feed
 #   READERS; a pre-2.14 grid.schema.json (additionalProperties: false) rejects the key — MINOR,
 #   schema refresh required.
-# 2.15.0: adds the `campus-floodzone` object feed (#2373 follow-up) — the site's OWN committed
+# 2.15.0: an `impact-study` row gains `modules` — the LOCAL assessments attached to its chapter
+#   (`watermark.site.study_modules`). A local assessment is a class of screen that only some
+#   sites can carry (Lima's reservoir drawdown is the first), so it exists at a site only when
+#   a committed, cited record puts its subject there: no such record, no module, and the study
+#   stays silent instead of printing a gap for a question that does not arise. Each module
+#   carries its own verdict (`data | partial | gap`), the record that triggers it, and the same
+#   stats / gaps / caveats grammar a chapter uses; it never moves its host chapter's verdict.
+#   Omitted from the dump when empty, so no other site's feed bytes change. Additive for feed
+#   READERS; a pre-2.15 impact-study.schema.json (additionalProperties: false) rejects the key
+#   — MINOR, schema refresh required.
+# 2.16.0: adds the `campus-floodzone` object feed (#2373 follow-up) — the site's OWN committed
 #   FEMA finding (`watermark.hydrology.floodplain.CampusFloodzoneFeed`): the Special Flood Hazard
 #   Area zones that intersect the recorded campus PARCELS (`in_parcels_zones`), those within
 #   `nearby_buffer_m` of them, the FIRM and citation, plus `source_path`, the committed file it
 #   was read from. A parcel intersection, never a building-footprint one. The impact study's
 #   `stormwater` chapter reads it as an optional feed (baseline context, the rule `discharge`
 #   already applies to `rsei`) and carries it as a cited caveat. MINOR — one additive feed; a
-#   pre-2.15 bundle simply has no finding to render.
-CONTRACT_VERSION = "2.15.0"
+#   pre-2.16 bundle simply has no finding to render.
+CONTRACT_VERSION = "2.16.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1577,6 +1587,46 @@ class StudyChapterModel(BaseModel):
     caveats: list[str] = Field(default_factory=list)
 
 
+StudyModuleStatus = Literal["data", "partial", "gap"]
+
+
+class StudyModuleTrigger(BaseModel):
+    """The committed record that puts a local assessment's subject at this site.
+
+    A module is evidence-triggered, never scaffolded: ``basis`` says in one sentence what is
+    on the record here (the reservoir system, the protected receptor), and ``sources`` cites
+    it. A trigger with no source is not a trigger — the model refuses it.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    basis: str
+    sources: list[str] = Field(min_length=1)
+
+
+class StudyModule(BaseModel):
+    """One local assessment attached to a study chapter (`watermark.site.study_modules`).
+
+    The chapter grammar, scoped to a question only some sites can ask. There is deliberately
+    no ``na``: a site the question does not arise at carries no module at all, so the three
+    states are *absent* (no row), ``gap`` (the subject is on the record and the screen is
+    not), and ``data`` / ``partial`` (screened). ``title`` and ``dek`` ride the feed because
+    the frontend keeps no registry of modules — it is a thin reader of this row.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    title: str
+    dek: str
+    trigger: StudyModuleTrigger
+    status: StudyModuleStatus
+    status_reasons: list[str] = Field(default_factory=list, serialization_alias="statusReasons")
+    stats: list[StudyStat] = Field(default_factory=list)
+    gaps: list[StudyGap] = Field(default_factory=list)
+    caveats: list[str] = Field(default_factory=list)
+
+
 class ImpactStudyItem(BaseModel):
     """One `impact-study` feed row — a chapter's model, keyed ``(chapter, facility_key)``.
 
@@ -1594,6 +1644,9 @@ class ImpactStudyItem(BaseModel):
     facility_key: str | None = None
     lead_ids: list[str] = Field(default_factory=list)
     model: StudyChapterModel
+    # The local assessments hosted by this chapter. Omitted when empty: a site with none
+    # ships byte-identical rows, and absence is the statement that none applies.
+    modules: list[StudyModule] = Field(default_factory=list, exclude_if=lambda v: not v)
 
 
 # --- corpus-index feed (issue #1573, epic #1560 workstream C) ------------------
