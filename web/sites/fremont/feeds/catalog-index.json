@@ -1,6 +1,6 @@
 {
   "site": "fremont",
-  "catalog_version": "e8ced1da7f29e4b478b58bf458a9aca5ca39e4d6f36cd431d5ee0fd78abffd83",
+  "catalog_version": "9e868dff4e48d63acf5d9130c8f172fb48569e9e62350bc6267338aae38b878b",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1057,6 +1057,14 @@
       "site": "fremont",
       "local_id": "sos",
       "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:subdivisions-fremont",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "subdivisions-fremont",
+      "title": "Sandusky County Political-Subdivision Meeting-Records Registry (Fremont)",
       "feed": "catalog"
     },
     {

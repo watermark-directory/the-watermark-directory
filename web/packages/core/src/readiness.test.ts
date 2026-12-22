@@ -208,24 +208,23 @@ describe("lensStatus (#1913)", () => {
   });
 
   it("opens only what a stub-tier peer's record earns, and nothing else", () => {
-    // Coshocton: registered, committed bundle, still Stub tier. Backdrop, places and facility are
-    // all absent, so Land, Power, Environment and Economy stay shut — nothing is scaffolded for it.
+    // Fremont: registered, committed bundle, still Stub tier. Its floor is only `seeded` — the
+    // county feeds landed but the grid feed cannot, because two utilities serve the city and the
+    // profile names neither (#2375) — and it has no record, facility or places.
     //
-    // This asserted all FIVE locked until the City of Coshocton WWTP's NPDES permit `0PD00004`
-    // landed and lifted `record` absent → seeded, which is the one domain Disclosure gates on.
-    // The site is not swapped out because there is nowhere to swap to: after that ingest NO
-    // registered site has `record: absent`, so "every lens locked" is no longer a state the
-    // network can produce. What the test is really for survives, and is what is asserted here —
-    // a lens opens on its OWN domain's evidence and on nothing else, so one permit opens exactly
-    // one lens and leaves the other four shut.
-    expect(siteTier("coshocton")).toBe("stub");
-    expect(statuses("coshocton")).toEqual({
+    // Coshocton held this slot until its floor landed and lifted it to Backdrop. What the test is
+    // for is unchanged: a lens opens on its OWN domain's evidence and on nothing else. A seeded
+    // backdrop opens Economy and Environment; the absent record keeps Disclosure shut; Land and
+    // Power stay shut with nothing behind them. Nothing is scaffolded or borrowed from Lima.
+    expect(siteTier("fremont")).toBe("stub");
+    expect(statuses("fremont")).toEqual({
       land: "locked",
       power: "locked",
-      environment: "locked",
-      economy: "locked",
-      disclosure: "available",
+      environment: "available",
+      economy: "available",
+      disclosure: "locked",
     });
+  });
   });
 
   it("opens the lenses a partial peer has the domains for, and only those", () => {

@@ -1,6 +1,6 @@
 {
   "site": "athens",
-  "catalog_version": "71925565174f045d0e628a5cd43dec5e3bf9b6e55708608e990d61527548f4fd",
+  "catalog_version": "6bfc8df1305015c7ad11f8a3b9503032e6611673c50f5f5458b2ca236a195bdb",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1057,6 +1057,14 @@
       "site": "athens",
       "local_id": "sos",
       "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:athens:subdivisions-athens",
+      "kind": "dataset",
+      "site": "athens",
+      "local_id": "subdivisions-athens",
+      "title": "Athens County Political-Subdivision Meeting-Records Registry (Athens)",
       "feed": "catalog"
     },
     {

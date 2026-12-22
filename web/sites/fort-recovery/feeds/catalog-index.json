@@ -1,6 +1,6 @@
 {
   "site": "fort-recovery",
-  "catalog_version": "71f0ca210d7dedae1acc4aeff5890ebbd46577b8754b7ce5a2d3a2a17134b7be",
+  "catalog_version": "17dd8bd867962bb4ff3b89431a001bda7ef803f72dfbb0fdb88d11bb89cdc760",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1057,6 +1057,14 @@
       "site": "fort-recovery",
       "local_id": "sos",
       "title": "Ohio Secretary of State business filings (extracted, by site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-recovery:subdivisions-fort-recovery",
+      "kind": "dataset",
+      "site": "fort-recovery",
+      "local_id": "subdivisions-fort-recovery",
+      "title": "Mercer County Political-Subdivision Meeting-Records Registry (Fort Recovery)",
       "feed": "catalog"
     },
     {

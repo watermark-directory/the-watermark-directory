@@ -72,7 +72,9 @@ describe("gridBackdrop — the backdrop describes the place, not the campus (#16
   });
 
   it("a site with no grid feed returns null — the caller locks, never borrows", () => {
-    expect(buildGridBackdrop("coshocton")).toBeNull();
+    // Fremont: two utilities serve the city (Toledo Edison + AEP Ohio), so its profile names
+    // none and no grid feed is pulled (#2375). Coshocton held this slot until its floor landed.
+    expect(buildGridBackdrop("fremont")).toBeNull();
   });
 });
 
@@ -152,10 +154,10 @@ describe("gridBackdrop — the backup record is feed-sourced, not a second copy 
 
   it("a facility with no disclosed gensets is null — it never inherits Lima's fleet", () => {
     // Urbana's facility is site-plan-grounded (floor area, no air permit); WPAFB is a federal
-    // enclave, which is forbidden genset fields at the type level; Coshocton has no feed at all.
+    // enclave, which is forbidden genset fields at the type level; Fremont has no feed at all.
     expect(buildBackupRecord("urbana")).toBeNull();
     expect(buildBackupRecord("wpafb")).toBeNull();
-    expect(buildBackupRecord("coshocton")).toBeNull();
+    expect(buildBackupRecord("fremont")).toBeNull();
   });
 });
 
