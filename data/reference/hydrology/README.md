@@ -109,8 +109,6 @@ Source: NOAA NWS HDSC Atlas-14 — precipitation-frequency point query (Partial-
 
 Source: FEMA flood-hazard polygons (Lima — City of Lima GIS floodzone layer, DFIRM 39003C; every other site — FEMA NFHL MapServer layer 28) intersected with the site's committed parcel footprint · License: U.S. Government work (public domain) · City of Lima GIS · Access: public · Site scope: slug-scoped · Refresh: on-demand
 
-Regenerate: `watermark floodzone`
-
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/hydrology/campus-floodzone.yaml` | application/x-yaml | no |
