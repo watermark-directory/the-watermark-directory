@@ -75,14 +75,14 @@ enters a *fully-allocated* basin regardless of which plant takes it.
 full ECHO POTW inventory (`watermark basin-screen`), not just Lima's plants. The
 denominators are the cited fact-sheet 7Q10s plus a **derived** LP3 7Q10 for the four
 major USGS-gaged mainstems (Maumee, Auglaize, St. Marys, St. Joseph;
-`data/reference/hydrology/low-flow-7q10.derived.yaml`). The honest result: only **10 of
-130** POTWs are screenable — **80** have no receiving water in ECHO and **40** have no
-matchable 7Q10: they discharge to ungaged tributaries or ditches (reported "no 7Q10" rather
-than screened against a downstream river's larger flow), or, like Toledo Bay View, their
-permit is written against a mixing-zone study rather than a stream low flow. Of the
-screenable, four are violations — the **Lima WWTP → Ottawa River (0.01:1)**, **Findlay →
-Blanchard River (0.009:1)**, Lima's **American Bath → Pike Run (0.01:1)**, and **Van Wert →
-Town Creek (0.03:1)** — while **Decatur → St. Marys (3.1:1)** screens "tight" and **Defiance →
+`data/reference/hydrology/low-flow-7q10.derived.yaml`). The honest result: only **11 of
+130** POTWs are screenable — **80** have no receiving water in ECHO and **39** have no matchable
+7Q10: ungaged tributaries or ditches (reported "no 7Q10", not screened against a downstream
+river's flow), or, like Toledo Bay View, a permit written against a mixing-zone study. Five of
+the screenable are violations — **Lima WWTP → Ottawa River (0.01:1)**, **Findlay → Blanchard
+(0.009:1)**, Lima's **American Bath → Pike Run (0.01:1)**, **Van Wert → Town Creek (0.03:1)** and
+**Bryan → Prairie Creek (0.035:1**, #408) — while **Decatur → St. Marys (3.1:1)** screens
+"tight" and **Defiance →
 Maumee (10.1:1)** clears. (Defiance now screens on the 94.1 cfs 7Q10 Ohio EPA states at its
 outfall, over the permit's 6.0 MGD. It used to read 6.2:1, the Waterville proxy over ECHO's
 12.0 MGD, a design flow the permit contradicts; #392, #2371.) The wide

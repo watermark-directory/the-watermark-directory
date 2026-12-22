@@ -210,12 +210,13 @@ nodes:
   screen:
     npdes: OH0020532
     discharger: BRYAN WWTP
-    receiving_water: PRAIRIE CREEK
+    receiving_water: Prairie Creek
     design_flow_mgd: 3.1
-    dilution_ratio: null
-    flag: null
-    status: no_7q10
-    detail: unscreened (no_7q10)
+    dilution_ratio: 0.035
+    flag: violation
+    status: screened
+    detail: Prairie Creek 7Q10 0.17 cfs (cited AT THIS OUTFALL) vs discharge 4.80
+      cfs -> 0.035:1 dilution (violation)
   grid:
     utility: City of Bryan - (OH)
     ownership: Municipal

@@ -1497,7 +1497,18 @@ _BRYAN = SiteProfile(
     # discharge to Prairie Creek (tagged `assumption`). (lat_min, lat_max, lon_min, lon_max)
     toxic_corridor_bbox=(41.46, 41.49, -84.57, -84.52),
     # balance (per-WWTP receiving waters pending the site's NPDES fact sheets)
-    plant_receiving={},  # [open] pending Bryan-area WWTP NPDES fact sheets
+    plant_receiving={
+        "bryan-wwtp": (
+            "Pigeon Run at its confluence with Prairie Creek, River Mile 11.01",
+            "Ohio EPA NPDES fact sheet bound in permit 2PD00018 (data/documents/oepa/bryan/"
+            "2PD00018.pdf), printed p. 7 — outfall 2PD00018002 to Pigeon Run right before its "
+            "confluence with Prairie Creek at RM 11.01, Ohio EPA river code 04-633, HUC "
+            "04100006-04-03, Prairie Creek Warmwater Habitat; Table 11 (printed p. 31) annual "
+            "7Q10 0.17 cfs / 1Q10 0.15 cfs / harmonic mean 1.28 cfs (USGS 04185000, 1990-2023), "
+            "average design flow 3.1 MGD (4.7964 cfs) — 0.035:1 at the outfall. Structured read "
+            "data/extracted/oepa/bryan/2PD00018.npdes.yaml (fact_sheet.stream_design_flows)",
+        ),
+    },  # [verified: OEPA 2PD00018 fact sheet] (#408)
     abstraction_gage="04185000",  # [inference] the Tiffin-at-Stryker mainstem gage (receiving reach below Bryan)
     # refill (the water-balance supply model is not yet designed for Bryan)
     supply_gage_primary="TODO",  # [open] refill supply gage — pending the site's water-balance model

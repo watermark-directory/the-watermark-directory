@@ -52,7 +52,9 @@ def test_basin_screen_coverage(data_settings: Settings) -> None:
     # 10 since #1460 (closing #352): the Findlay WPCC (OH0025135, the Blanchard's 15 MGD
     # anchor POTW) gains its own overlay correction from NPDES fact sheet 2PD00008, so it
     # too leaves no_receiving_water and screens — a fourth violation.
-    assert c.screened == len(screen.checks) == 10
+    # 11 since #408: Bryan WWTP (OH0020532) screens on its fact sheet's Prairie Creek 7Q10
+    # (0.17 cfs, permit-bound), leaving no_7q10 — a fifth violation (0.035:1).
+    assert c.screened == len(screen.checks) == 11
     # Honest coverage: most of the basin is unscreenable, surfaced explicitly. 77 after the
     # #1698 refresh — ECHO dropped the receiving water it used to carry for Harrison Lake
     # State Park (re-keyed to a general permit) and Miller City HS, and the new Toledo row
@@ -66,7 +68,8 @@ def test_basin_screen_coverage(data_settings: Settings) -> None:
     cited = [ch for ch in screen.checks if ch.design_low_flow.source == "document"]
     assert any("PIKE RUN" in ch.receiving_water.upper() for ch in cited)
     assert c.violations >= 1
-    # Major mainstem dischargers now screen via derived 7Q10 (e.g. Defiance -> Maumee).
+    # Mainstem dischargers screen via derived 7Q10 (e.g. Decatur -> St. Marys); Defiance left
+    # this set for its permit-bound value in #2371.
     derived = [ch for ch in screen.checks if ch.design_low_flow.source == "derived"]
     assert len(derived) >= 5
     assert all(ch.discharge.source == "reference" for ch in screen.checks)
@@ -592,6 +595,25 @@ def test_xenia_ford_road_low_flow_is_permit_bound_and_cited(data_settings: Setti
     # Permit-scoped: the river-wide Little Miami key stays the derived mainstem proxy.
     river = basin.build_low_flow_lookup(settings=data_settings)[basin._norm("little miami river")]
     assert river.source == "derived"
+
+
+def test_bryan_prairie_creek_low_flow_is_its_fact_sheets_own(data_settings: Settings) -> None:
+    """#408: the bound 7Q10 is the value transcribed from the fact sheet, not a second copy."""
+    by_permit = basin.load_permit_low_flows(settings=data_settings)
+    prairie = by_permit[basin.normalize_permit("OH0020532")]
+    assert prairie == by_permit[basin.normalize_permit("2PD00018")]
+    extraction = safe_load(
+        (REPO_ROOT / "data/extracted/oepa/bryan/2PD00018.npdes.yaml").read_text(encoding="utf-8")
+    )
+    flows = extraction["fact_sheet"]["stream_design_flows"]
+    assert prairie.value == flows["seven_q10_cfs"] == 0.17
+    assert "Table 11" in (prairie.citation or "")
+    # ECHO's design flow agrees with the fact sheet's, which is what makes the binding safe.
+    potw = basin.load_dischargers(settings=Settings(data_dir=REPO_ROOT / "data", site="bryan"))
+    row = next(f for f in potw if f["npdes_id"] == "OH0020532")
+    assert row["design_flow_mgd"] == flows["discharger_flows"]["bryan_wwtp_mgd"]
+    check, status = basin.screen_facility(row, basin.build_screen_lookup(settings=data_settings))
+    assert status == "screened" and check is not None and check.flag == "violation"
 
 
 def test_plant_receiving_waters_are_grounded_on_committed_permits() -> None:

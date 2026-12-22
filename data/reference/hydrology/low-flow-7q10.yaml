@@ -353,6 +353,28 @@ streams:
       design_flow_cfs: 0.9283
       note: "A navigation-regulated mainstem: Greenup is a Corps lock and dam, and the 1980-2024 low-flow regime is the regulated one. SUPERSEDED regulator figures exist and disagree, so they are recorded and NOT bound: the Sciotoville backfile (docid 3520343, data/documents/oepa/portsmouth/edoc-3520343.pdf) states an Ohio River 'Critical Flow' of 9500 cfs on the *DX worksheet (0-based p.348), 6600 cfs on the *CX worksheet (p.407), and '9900 MGD; 6600 cfs' on an undated briefing memo (p.459), none of them labelled a 7Q10 and none of them the current permit's [open]. The derived value sits between them; every one of them gives this 0.6 MGD plant a dilution ratio in the thousands, so no screening outcome turns on which is right."
 
+  # ── Prairie Creek at the Bryan WWTP outfall (#408) ───────────────────────────────────────────
+  # Keyed by reach so it can never become the bare "prairie creek" for another discharger. Bound
+  # by `permits:` because the fact sheet's design flow (3.1 MGD, 4.7964 cfs) agrees with the 3.1 MGD
+  # ECHO carries for OH0020532 — the check the Defiance entry above had to wait on.
+  prairie creek (bryan wwtp outfall, rm 11.01):
+    seven_q10_cfs: 0.17
+    source: document
+    permits: ["OH0020532", "2PD00018"]
+    citation: "Ohio EPA \"Fact Sheet for NPDES Permit Renewal, City of Bryan WWTP, 2024\" (bound in permit 2PD00018, application OH0020532), Table 11 \"Instream Conditions and Discharger Flow\", printed p. 31 (0-based PDF page 77) — 7Q10 annual 0.17 cfs, basis \"USGS gage 04185000; 1990 to 2023\". Discharge to Pigeon Run immediately above its confluence with Prairie Creek at RM 11.01 (printed p. 7). Source: data/documents/oepa/bryan/2PD00018.pdf; structured read data/extracted/oepa/bryan/2PD00018.npdes.yaml (fact_sheet.stream_design_flows)."
+    confidence: high
+    context:
+      one_q10_cfs: 0.15
+      thirty_q10_summer_cfs: 0.23
+      thirty_q10_winter_cfs: 0.71
+      ninety_q10_cfs: 0.36
+      harmonic_mean_cfs: 1.28
+      mixing_pct_avg: 25
+      mixing_pct_max: 100
+      design_flow_cfs: 4.7964
+      designated_use: "Warmwater Habitat; Agricultural + Industrial Water Supply; Primary Contact Recreation (Prairie Creek, OAC 3745-1-11). The discharge enters Pigeon Run, Modified Warmwater Habitat, just above the confluence"
+      note: "0.17 cfs against the 4.7964 cfs design flow is 0.035:1 — about 97% effluent at design low flow, the Lima pattern (Pike Run 0.01:1, Dug Run 0.42:1) on a Tiffin headwater. The fact sheet's own acute ratio is 1.03:1 ((1Q10 0.15 + 4.7964) / 4.7964, printed p. 12). The basis gage, Tiffin River at Stryker, sits ~20 mi downstream on a much larger drainage, so this is a value Ohio EPA transferred to the outfall, not one gaged there; it is still the regulator's own number at this outfall and the one the permit's limits rest on."
+
 # ── `no_stream_low_flow:` — outfalls the regulator does not size by a stream low flow (#2371) ──
 # A permit listed here is screened `no_7q10`: no name-keyed value (cited or derived) may stand in
 # for a design low flow the regulator says does not govern that outfall. Each entry cites where
