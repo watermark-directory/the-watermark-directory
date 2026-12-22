@@ -232,15 +232,29 @@ def test_portsmouth_screens_its_own_unit_and_borrows_no_ohio_river_denominator()
     # #2256: portsmouth drains to HUC-8 05090103 above the Scioto confluence, not to the Scioto.
     # Its unit's frontage runs ACROSS the Greenup Dam gage, so the dam's 7Q10 (scoped to
     # ohio-brush-creek, whose frontage lies wholly below it) would overstate dilution for the
-    # plants upstream of it. The honest screen is 0 of 30 until an at-reach gage is registered;
-    # pinned so a widened `basins:` scope, or a slug typo reverting to an empty 0/0, fails here.
+    # plants upstream of it. Only PERMIT-bound values screen here: West Portsmouth on the
+    # regulator's own Q7,10 of 0.0 cfs for Hygean Run, and Sciotoville on the #886 derived
+    # path (its 2022 fact sheet states no low flow; the outfall is below the gage). Pinned so
+    # a widened `basins:` scope, or a slug typo reverting to an empty 0/0, fails here.
     portsmouth = Settings(data_dir=REPO_ROOT / "data", site="portsmouth")
     screen = basin.check_basin_assimilative(settings=portsmouth)
     c = screen.coverage
     assert c.total == 30  # the committed little-scioto-tygarts POTW inventory
-    assert c.screened == len(screen.checks) == 0
-    assert c.no_7q10 == 27
+    assert c.screened == len(screen.checks) == 2
+    assert c.no_7q10 == 25
     assert c.no_receiving_water == 3
+    by_plant = {ch.discharger: ch for ch in screen.checks}
+    assert set(by_plant) == {"WEST PORTSMOUTH WWTP", "SCIOTOVILLE WWTP"}
+    west = by_plant["WEST PORTSMOUTH WWTP"]
+    assert west.design_low_flow.source == "document"
+    assert west.design_low_flow.value == 0.0
+    assert west.flag == "violation"
+    scioto = by_plant["SCIOTOVILLE WWTP"]
+    assert scioto.design_low_flow.source == "derived"
+    assert scioto.design_low_flow.confidence == "low"
+    assert scioto.flag == "ok"
+    # The permit binding never leaks to the river: no other Ohio River plant in the unit
+    # (Coal Grove, New Boston, South Point, the Kentucky permits) borrows Sciotoville's value.
     assert basin._norm("ohio river") not in basin.load_derived_low_flows(settings=portsmouth)
 
 
