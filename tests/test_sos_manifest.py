@@ -384,3 +384,16 @@ def test_only_the_exact_field_comments_keep_line_coverage(tmp_path: Path) -> Non
     )
     findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
     assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]
+
+
+def test_punctuation_before_more_of_a_name_is_ambiguous(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "Ohio SOS for Xenon Holdings, II LLC [open]\n"
+        "Ohio SOS for Xenon Holdings, LLC [open]\n"
+        "Ohio SOS for Xenon Holdings, the applicant, is [open]\n",
+    )
+    row = _row(name="Xenon Holdings LLC")
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]

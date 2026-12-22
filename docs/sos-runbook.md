@@ -184,8 +184,9 @@ Coverage is per line, and prose is covered by its content, never by its line num
 - **A line that names an entity** is covered by a row citing its file that names that entity in
   full: its `name`, a `variant`, or a `mention` (an acronym or role, like `CTS`), ignoring case
   and punctuation. The name must end where the line says it does: at a company suffix,
-  punctuation or the end of the line. Any following word
-  may be more of the name (`Urbana Owner II`, `Xenon Holdings and Services`, `Xenon Holdings
+  punctuation with no company suffix later in that clause, or the end of the line. Any following
+  word
+  may be more of the name (`Urbana Owner II`, `Xenon Holdings and Services`, `Xenon Holdings, II LLC`, `Xenon Holdings
   services`), so the line doesn't match, and an ambiguous line is pinned with `covers`.
 - **A wrapped prose line that names nothing** (its entity is on the line above) goes in the row's
   `covers`, pinned by at least 20 characters of its own text. The pin moves with the line.

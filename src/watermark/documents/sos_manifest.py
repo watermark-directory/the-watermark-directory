@@ -266,12 +266,19 @@ _WORD = re.compile(r"[A-Za-z0-9]+")
 
 def _ends_the_name(text: str, end: int, nxt: re.Match[str] | None) -> bool:
     """Whether the name matched up to ``end`` is complete, not the start of a longer name."""
-    if nxt is None or _NAME_BREAK.search(text, end, nxt.start()):
+    if nxt is None or nxt.group().lower() in _CORPORATE_TOKENS:
         return True
-    # A name ends at a corporate form, punctuation or the end of the line, and nowhere else.
-    # Any other next word, connectives included ("Xenon Holdings and Services"), may be more of
-    # the name; an ambiguous boundary is not evidence, so that line is pinned with `covers`.
-    return nxt.group().lower() in _CORPORATE_TOKENS
+    if not _NAME_BREAK.search(text, end, nxt.start()):
+        # A name ends at a corporate form, punctuation or the end of the line, and nowhere else.
+        # Any other next word, connectives included ("Xenon Holdings and Services"), may be more
+        # of the name; an ambiguous boundary is not evidence, so that line is pinned with `covers`.
+        return False
+    # Punctuation ends the name ("Xenon Holdings, the applicant, is …") unless a corporate form
+    # follows later in that clause ("Xenon Holdings, II LLC"); a form right after the break is
+    # the name's own ("Liames, LLC") and was accepted above.
+    brk = _NAME_BREAK.search(text, nxt.start())
+    clause = text[nxt.start() : brk.start() if brk else len(text)]
+    return not any(w.lower() in _CORPORATE_TOKENS for w in _WORD.findall(clause))
 
 
 def _phrase_at(text: str, words: list[re.Match[str]], key: list[str]) -> bool:
