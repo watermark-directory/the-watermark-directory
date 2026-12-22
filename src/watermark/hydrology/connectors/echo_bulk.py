@@ -158,9 +158,11 @@ def cache_dir(settings: Settings) -> Path:
     return settings.bulk_cache_dir / _SOURCE_DIR
 
 
-def _legacy_path(settings: Settings, name: str) -> Path:
-    """Where this module cached ``name`` before the shared store (per-worktree, #2245)."""
-    return settings.hydro_cache_dir / "echo-bulk" / name
+def _legacy_paths(settings: Settings, name: str) -> tuple[Path, ...]:
+    """Where ``name`` was cached before the shared store (#2245): ``data/cache/hydrology/
+    echo-bulk/`` of THIS checkout, then of the main one. One path for a relocated ``data_dir``."""
+    rel = Path("hydrology") / "echo-bulk" / name
+    return tuple(dict.fromkeys((settings.cache_dir / rel, settings.shared_cache_dir / rel)))
 
 
 Archive = bulk.Archive
@@ -184,7 +186,7 @@ def ensure(settings: Settings, name: str, *, refresh: bool = False) -> Archive:
             offline=settings.hydro_offline,
             timeout_s=settings.hydro_request_timeout_s,
             refresh=refresh,
-            legacy_paths=(_legacy_path(settings, name),),
+            legacy_paths=_legacy_paths(settings, name),
             offline_error=HydroOfflineError,
         )
     except bulk.BulkArchiveError as exc:
@@ -196,16 +198,21 @@ def file_record(path: Path) -> dict[str, Any]:
     return bulk.file_record(path)
 
 
-def _rows(path: Path, member: str, needed: tuple[str, ...]) -> Iterator[dict[str, str]]:
-    """Rows of one CSV member, streamed out of the zip; columns checked by NAME first."""
-    with zipfile.ZipFile(path) as zf:
+def _rows(archive: Archive, member: str, needed: tuple[str, ...]) -> Iterator[dict[str, str]]:
+    """Rows of one CSV member, streamed out of the zip; columns checked by NAME first.
+
+    Read through the archive's pinned handle, never by reopening its path: a concurrent
+    refresh would otherwise feed this pull bytes its recorded provenance does not describe.
+    """
+    name = archive.path.name
+    with zipfile.ZipFile(archive.handle) as zf:
         if member not in zf.namelist():
-            raise EchoBulkError(f"{path.name} has no member {member}")
+            raise EchoBulkError(f"{name} has no member {member}")
         with zf.open(member) as raw:
             reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8", errors="replace"))
             missing = [c for c in needed if c not in (reader.fieldnames or [])]
             if missing:
-                raise EchoBulkError(f"{path.name}/{member} lacks columns {missing}")
+                raise EchoBulkError(f"{name}/{member} lacks columns {missing}")
             yield from reader
 
 
@@ -303,25 +310,31 @@ def fetch_basin_bulk(
     settings = settings or get_settings()
     now = now or datetime.now(UTC)
     b = resolve_basin(basin)
-    archives = {name: ensure(settings, name, refresh=refresh) for name in (EXPORTER, NPDES)}
-    exporter, npdes = archives[EXPORTER].path, archives[NPDES].path
+    archives: dict[str, Archive] = {}
+    try:
+        for name in (EXPORTER, NPDES):
+            archives[name] = ensure(settings, name, refresh=refresh)
+        exporter, npdes = archives[EXPORTER], archives[NPDES]
 
-    frs: dict[str, dict[str, str]] = {}
-    for row in _rows(exporter, _EXPORTER_CSV, EXPORTER_COLUMNS):
-        if row["NPDES_FLAG"] == "Y" and (row["FAC_DERIVED_HUC"] or "")[:8] in b.huc8s:
-            frs[row["REGISTRY_ID"]] = row
+        frs: dict[str, dict[str, str]] = {}
+        for row in _rows(exporter, _EXPORTER_CSV, EXPORTER_COLUMNS):
+            if row["NPDES_FLAG"] == "Y" and (row["FAC_DERIVED_HUC"] or "")[:8] in b.huc8s:
+                frs[row["REGISTRY_ID"]] = row
 
-    icis = {
-        row["NPDES_ID"]: row
-        for row in _rows(npdes, _FACILITIES_CSV, FACILITY_COLUMNS)
-        if row["FACILITY_UIN"] in frs
-    }
+        icis = {
+            row["NPDES_ID"]: row
+            for row in _rows(npdes, _FACILITIES_CSV, FACILITY_COLUMNS)
+            if row["FACILITY_UIN"] in frs
+        }
 
-    latest: dict[str, dict[str, str]] = {}
-    for row in _rows(npdes, _PERMITS_CSV, PERMIT_COLUMNS):
-        key = row["EXTERNAL_PERMIT_NMBR"]
-        if key in icis and (key not in latest or _version(row) > _version(latest[key])):
-            latest[key] = row
+        latest: dict[str, dict[str, str]] = {}
+        for row in _rows(npdes, _PERMITS_CSV, PERMIT_COLUMNS):
+            key = row["EXTERNAL_PERMIT_NMBR"]
+            if key in icis and (key not in latest or _version(row) > _version(latest[key])):
+                latest[key] = row
+    finally:
+        for a in archives.values():
+            a.close()
 
     stamps = [str(a.record["retrieved_at"]) for a in archives.values()]
     replayed = any(_replayed(a, settings, now) for a in archives.values())

@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -61,7 +64,9 @@ def test_a_legacy_per_worktree_copy_is_adopted_not_downloaded(tmp_path: Path) ->
     legacy = tmp_path / "old" / "a.zip"
     legacy.parent.mkdir()
     legacy.write_bytes(b"archive-bytes")
-    arc = _ensure(tmp_path / "store", legacy_paths=(legacy,), adopt_unrecorded=True)
+    with _ensure(tmp_path / "store", legacy_paths=(legacy,), adopt_unrecorded=True) as arc:
+        assert arc.handle.read() == b"archive-bytes"
+    assert arc.handle.closed
     assert arc.path == tmp_path / "store" / "src" / "a.zip"
     assert arc.path.read_bytes() == b"archive-bytes"
     assert not arc.downloaded
@@ -84,11 +89,46 @@ def test_a_tampered_archive_is_refused(tmp_path: Path) -> None:
     path = bulk.archive_path(tmp_path, "src", "a.zip")
     path.parent.mkdir(parents=True)
     path.write_bytes(b"x")
-    _ensure(tmp_path, adopt_unrecorded=True)
+    _ensure(tmp_path, adopt_unrecorded=True).close()
     time.sleep(0.01)  # a new mtime, so the memoized hash cannot be reused
     path.write_bytes(b"y")
     with pytest.raises(bulk.BulkArchiveError, match="sha256"):
         _ensure(tmp_path, adopt_unrecorded=True)
+
+
+def test_the_handle_keeps_the_verified_generation_through_a_refresh(tmp_path: Path) -> None:
+    """A refresh elsewhere installs a NEW file; a reader keeps the bytes whose record it holds."""
+    path = bulk.archive_path(tmp_path, "src", "a.zip")
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"generation-0")
+    with _ensure(tmp_path, adopt_unrecorded=True) as arc:
+        recorded = arc.record["sha256"]
+        # What `download` does on a refresh: a sibling temp file `os.replace`d over the name.
+        newer = path.with_name("a.zip.new")
+        newer.write_bytes(b"generation-1")
+        os.replace(newer, path)
+        assert arc.handle.read() == b"generation-0"
+    assert recorded == hashlib.sha256(b"generation-0").hexdigest()
+
+
+def test_a_main_checkout_legacy_copy_is_found_from_a_fresh_worktree(tmp_path: Path) -> None:
+    """A fresh worktree's shared store is the main checkout's, so is its legacy cache."""
+    worktree = Settings(data_dir=tmp_path / "wt" / "data", shared_cache_root=tmp_path / "main")
+    legacy = tmp_path / "main" / "rsei" / worktree.rsei_version / worktree.rsei_archive_name
+    legacy.parent.mkdir(parents=True)
+    legacy.write_bytes(FIXTURE.read_bytes())
+    with rsei.ensure_archive(worktree.model_copy(update={"rsei_offline": True})) as arc:
+        assert not arc.downloaded
+        assert arc.path == (
+            tmp_path / "main" / "bulk" / "rsei" / worktree.rsei_version / legacy.name
+        )
+
+
+def test_a_relocated_data_dir_has_one_legacy_path(tmp_path: Path) -> None:
+    settings = Settings(data_dir=tmp_path / "data")
+    assert rsei._legacy_archive_paths(settings) == (
+        tmp_path / "data" / "cache" / "rsei" / settings.rsei_version / settings.rsei_archive_name,
+    )
 
 
 def test_refresh_is_refused_offline(tmp_path: Path) -> None:
@@ -131,6 +171,15 @@ def test_retry_after_is_honoured_and_capped() -> None:
     assert _ratelimit.retry_after_s({"retry-after": "7200"}, 5.0, ceiling=900) == 900.0
     assert _ratelimit.retry_after_s({}, 5.0, ceiling=900) == 5.0
     assert _ratelimit.retry_after_s(None, 5.0, ceiling=900) == 5.0
+    assert _ratelimit.retry_after_s({"retry-after": "soon"}, 5.0, ceiling=900) == 5.0
+
+
+def test_retry_after_accepts_an_http_date() -> None:
+    now = datetime(2026, 12, 22, 12, 0, 0, tzinfo=UTC)
+    header = {"retry-after": "Tue, 22 Dec 2026 12:02:00 GMT"}
+    assert _ratelimit.retry_after_s(header, 5.0, ceiling=900, now=now) == 120.0
+    past = {"retry-after": "Tue, 22 Dec 2026 11:00:00 GMT"}
+    assert _ratelimit.retry_after_s(past, 5.0, ceiling=900, now=now) == 0.0
 
 
 # --- RSEI one pass --------------------------------------------------------------------------

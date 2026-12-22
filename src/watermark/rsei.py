@@ -262,9 +262,12 @@ def archive_path(settings: Settings) -> Path:
     )
 
 
-def _legacy_archive_path(settings: Settings) -> Path:
-    """Where the zip was cached before the shared store: per worktree, under ``data/cache/rsei``."""
-    return settings.rsei_cache_dir / settings.rsei_version / settings.rsei_archive_name
+def _legacy_archive_paths(settings: Settings) -> tuple[Path, ...]:
+    """Where the zip was cached before the shared store: ``data/cache/rsei/`` of THIS checkout,
+    then of the main one (which a fresh worktree's shared store points at). For a relocated
+    ``data_dir`` the two are the same path, so its cache stays isolated."""
+    rel = Path("rsei") / settings.rsei_version / settings.rsei_archive_name
+    return tuple(dict.fromkeys((settings.cache_dir / rel, settings.shared_cache_dir / rel)))
 
 
 def ensure_archive(settings: Settings, *, refresh: bool = False) -> bulk.Archive:
@@ -274,7 +277,8 @@ def ensure_archive(settings: Settings, *, refresh: bool = False) -> bulk.Archive
     site, so it lives once in the shared bulk store (:mod:`watermark.connectors.bulk`) and a
     copy left in a worktree's old ``data/cache/rsei/`` is adopted rather than re-fetched. A zip
     cached before sidecars existed gets one now (hashed, ``adopted: true``). Members
-    (``elements`` is ~1.2 GB unzipped) are streamed, never extracted.
+    (``elements`` is ~1.2 GB unzipped) are streamed, never extracted. Read the tables through
+    the returned archive's handle and close it when done (it is a context manager).
     """
     return bulk.ensure(
         settings.bulk_cache_dir,
@@ -284,13 +288,9 @@ def ensure_archive(settings: Settings, *, refresh: bool = False) -> bulk.Archive
         offline=settings.rsei_offline,
         timeout_s=settings.rsei_request_timeout_s,
         refresh=refresh,
-        legacy_paths=(_legacy_archive_path(settings),),
+        legacy_paths=_legacy_archive_paths(settings),
         adopt_unrecorded=True,
     )
-
-
-def _ensure_archive(settings: Settings) -> Path:
-    return ensure_archive(settings).path
 
 
 def _ensure_gz_table(settings: Settings, name: str) -> Path:
@@ -308,26 +308,32 @@ def _ensure_gz_table(settings: Settings, name: str) -> Path:
     return path
 
 
-def _ensure_source(settings: Settings) -> None:
-    """Ensure the configured RSEI source is present locally (one download if online)."""
-    if settings.rsei_distribution == "archive":
-        _ensure_archive(settings)
-    else:
-        for name in _TABLES:
-            _ensure_gz_table(settings, name)
+def _ensure_source(settings: Settings) -> bulk.Archive | None:
+    """Ensure the configured RSEI source is present locally (one download if online).
 
-
-def _iter_table(settings: Settings, name: str) -> Iterator[dict[str, str]]:
-    """Yield the rows of one RSEI table from whichever distribution is configured.
-
-    ``archive`` reads the member straight out of the cached zip (streamed, so the
-    ~1.2 GB ``elements`` table is never extracted to disk); ``s3_gz`` reads the legacy
-    per-table gzip.
+    Returns the open, verified archive in ``archive`` mode (the caller closes it); the legacy
+    ``s3_gz`` tables are plain cached files and return ``None``.
     """
     if settings.rsei_distribution == "archive":
+        return ensure_archive(settings)
+    for name in _TABLES:
+        _ensure_gz_table(settings, name)
+    return None
+
+
+def _iter_table(
+    settings: Settings, name: str, archive: bulk.Archive | None
+) -> Iterator[dict[str, str]]:
+    """Yield the rows of one RSEI table from whichever distribution is configured.
+
+    ``archive`` reads the member straight out of the verified zip's pinned handle (streamed,
+    so the ~1.2 GB ``elements`` table is never extracted to disk, and every table comes from
+    the one generation that was hashed); ``s3_gz`` reads the legacy per-table gzip.
+    """
+    if archive is not None:
         member = f"{_ARCHIVE_TABLE[name]}_data_rsei_{settings.rsei_version}.csv"
         with (
-            zipfile.ZipFile(_ensure_archive(settings)) as zf,
+            zipfile.ZipFile(archive.handle) as zf,
             zf.open(member) as raw,
         ):
             yield from csv.DictReader(io.TextIOWrapper(raw, encoding=_ENC, newline=""))
@@ -386,12 +392,23 @@ def build_inventories(
     into each independently.
     """
     settings = settings or get_settings()
-    _ensure_source(settings)
+    archive = _ensure_source(settings)
+    try:
+        return _reduce(settings, targets, archive)
+    finally:
+        if archive is not None:
+            archive.close()
+
+
+def _reduce(
+    settings: Settings, targets: Sequence[CountyTarget], archive: bulk.Archive | None
+) -> list[RseiInventory]:
+    """The body of :func:`build_inventories`, reading every table from ``archive``."""
     wanted = [t.facility_ids for t in targets]
 
     # media code -> reporting bucket (air/water/land/...)
     media_group: dict[str, str] = {}
-    for row in _iter_table(settings, "media"):
+    for row in _iter_table(settings, "media", archive):
         try:
             media_group[row["Media"]] = _MEDIA_GROUP.get(int(row["MediaCode"]), "other")
         except (ValueError, KeyError):
@@ -399,7 +416,7 @@ def build_inventories(
 
     # chemical lookup
     chem: dict[str, dict[str, str | None]] = {}
-    for row in _iter_table(settings, "chemical"):
+    for row in _iter_table(settings, "chemical", archive):
         chem[row["ChemicalNumber"]] = {
             "name": _clean(row.get("Chemical")),
             "cas": _clean(row.get("CASStandard")),
@@ -412,7 +429,7 @@ def build_inventories(
     for i, t in enumerate(targets):
         by_fips[t.fips].append(i)
     rosters: list[dict[str, RseiFacility]] = [{} for _ in targets]
-    for row in _iter_table(settings, "facility"):
+    for row in _iter_table(settings, "facility", archive):
         hits = by_fips.get(row.get("FIPS") or "")
         if not hits:
             continue
@@ -427,7 +444,7 @@ def build_inventories(
 
     # submission -> (FacilityNumber, year, ChemicalNumber), target facilities only
     sub: dict[str, tuple[str, int, str]] = {}
-    for row in _iter_table(settings, "submission"):
+    for row in _iter_table(settings, "submission", archive):
         fn = row["FacilityNumber"]
         if fn not in live:
             continue
@@ -447,7 +464,7 @@ def build_inventories(
     # media-split the flat pounds_chem can't give, needed for the chemical-specific screen.
     pounds_chem_water: dict[tuple[str, str], float] = defaultdict(float)
     years_chem_water: dict[tuple[str, str], set[int]] = defaultdict(set)
-    for row in _iter_table(settings, "release"):
+    for row in _iter_table(settings, "release", archive):
         meta = sub.get(row["SubmissionNumber"])
         if meta is None:
             continue
@@ -466,7 +483,7 @@ def build_inventories(
     score_fy: dict[tuple[str, int], list[float]] = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])
     score_chem: dict[tuple[str, str], float] = defaultdict(float)
     n_elem = 0
-    for row in _iter_table(settings, "elements"):
+    for row in _iter_table(settings, "elements", archive):
         meta = rel.get(row["ReleaseNumber"])
         if meta is None:
             continue

@@ -24,12 +24,12 @@ import json
 import os
 import shutil
 import tempfile
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 
 from watermark.logging import get_logger
 
@@ -42,11 +42,28 @@ class BulkArchiveError(RuntimeError):
 
 @dataclass(frozen=True)
 class Archive:
-    """One bulk archive as consumed: its path and the sidecar VERIFIED against its bytes."""
+    """One bulk archive as consumed: an open handle on the bytes its sidecar VERIFIED.
+
+    Read through ``handle``, never by reopening ``path``. A refresh in another process replaces
+    the file at ``path`` (``os.replace`` installs a new file), but this handle keeps reading
+    the generation that was hashed, so the rows consumed and the provenance published from
+    ``record`` always describe the same bytes. Close it (or use the archive as a context
+    manager) when the reads are done.
+    """
 
     path: Path
     record: dict[str, Any]
     downloaded: bool  # fetched in this run, not reused from the cache
+    handle: BinaryIO
+
+    def close(self) -> None:
+        self.handle.close()
+
+    def __enter__(self) -> Archive:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.close()
 
 
 def archive_path(root: Path, source: str, name: str) -> Path:
@@ -67,21 +84,32 @@ def file_record(path: Path) -> dict[str, Any]:
     return data
 
 
-# (path, size, mtime_ns) -> sha256. Hashing 800 MB costs seconds; a process that reads the same
-# untouched archive for 30 sites should pay it once. Any write changes size or mtime.
-_VERIFIED: dict[tuple[str, int, int], str] = {}
+# (device, inode, size, mtime_ns) -> sha256. Hashing 800 MB costs seconds; a process that reads
+# the same untouched archive for 30 sites should pay it once. A replaced file is a new inode and
+# any in-place write changes size or mtime, so a stale entry can never vouch for new bytes.
+_VERIFIED: dict[tuple[int, int, int, int], str] = {}
+
+
+def _identity(st: os.stat_result) -> tuple[int, int, int, int]:
+    return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+
+
+def _hash_handle(fh: BinaryIO) -> str:
+    """The sha256 of the open file's bytes (memoized on its identity); leaves it at offset 0."""
+    key = _identity(os.fstat(fh.fileno()))
+    if key not in _VERIFIED:
+        digest = hashlib.sha256()
+        fh.seek(0)
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            digest.update(chunk)
+        _VERIFIED[key] = digest.hexdigest()
+    fh.seek(0)
+    return _VERIFIED[key]
 
 
 def sha256(path: Path) -> str:
-    st = path.stat()
-    key = (str(path), st.st_size, st.st_mtime_ns)
-    if key not in _VERIFIED:
-        digest = hashlib.sha256()
-        with path.open("rb") as fh:
-            for chunk in iter(lambda: fh.read(1 << 20), b""):
-                digest.update(chunk)
-        _VERIFIED[key] = digest.hexdigest()
-    return _VERIFIED[key]
+    with path.open("rb") as fh:
+        return _hash_handle(fh)
 
 
 @contextmanager
@@ -96,8 +124,30 @@ def _locked(path: Path) -> Iterator[None]:
             fcntl.flock(fh, fcntl.LOCK_UN)
 
 
+def _replace_atomic(dst: Path, fill: Callable[[Path], object]) -> None:
+    """Write ``dst`` through a sibling temp file and ``os.replace`` it into place.
+
+    ``fill(tmp_path)`` writes the content. An interruption leaves the old ``dst`` (or none),
+    never a partial file a later run would take for a complete one.
+    """
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=dst.parent, prefix=f"{dst.name}.", suffix=".part")
+    os.close(fd)
+    tmp = Path(tmp_name)
+    try:
+        fill(tmp)
+        os.replace(tmp, dst)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _copy_atomic(src: Path, dst: Path) -> None:
+    _replace_atomic(dst, lambda tmp: shutil.copy2(src, tmp))
+
+
 def _write_sidecar(path: Path, meta: dict[str, Any]) -> None:
-    sidecar(path).write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    text = json.dumps(meta, indent=2) + "\n"
+    _replace_atomic(sidecar(path), lambda tmp: tmp.write_text(text, encoding="utf-8"))
 
 
 def download(url: str, path: Path, *, timeout_s: float) -> None:
@@ -123,7 +173,7 @@ def download(url: str, path: Path, *, timeout_s: float) -> None:
     finally:
         tmp.unlink(missing_ok=True)
     st = path.stat()
-    _VERIFIED[(str(path), st.st_size, st.st_mtime_ns)] = digest.hexdigest()
+    _VERIFIED[_identity(st)] = digest.hexdigest()
     _write_sidecar(
         path,
         {
@@ -141,12 +191,14 @@ def _adopt_legacy(path: Path, legacy: Sequence[Path]) -> bool:
     for old in legacy:
         if not (old.is_file() and old.stat().st_size > 0):
             continue
-        try:
-            os.link(old, path)
-        except OSError:
-            shutil.copy2(old, path)
+        # Sidecar first: an archive that lands without its record would be re-recorded (or
+        # re-downloaded); a record without its archive is simply ignored by `ensure`.
         if sidecar(old).is_file():
-            shutil.copy2(sidecar(old), sidecar(path))
+            _copy_atomic(sidecar(old), sidecar(path))
+        try:
+            os.link(old, path)  # atomic: the name appears with all of its bytes
+        except OSError:
+            _copy_atomic(old, path)
         log.info("bulk.adopted_legacy", src=str(old), dest=str(path))
         return True
     return False
@@ -214,10 +266,18 @@ def ensure(
                 )
             download(url, path, timeout_s=timeout_s)
             downloaded = True
-    record = file_record(path)
-    if sha256(path) != record.get("sha256"):
-        raise BulkArchiveError(
-            f"{path} does not match its sidecar sha256; the cache pair is inconsistent. "
-            "Delete it (or refresh) to download it again."
-        )
-    return Archive(path=path, record=record, downloaded=downloaded)
+        # Read the record and hash the bytes while still holding the lock, so a concurrent
+        # refresh can't hand this reader one generation's sidecar and another's archive; the
+        # handle opened here then keeps that generation after the lock is released.
+        record = file_record(path)
+        fh = path.open("rb")
+        try:
+            if _hash_handle(fh) != record.get("sha256"):
+                raise BulkArchiveError(
+                    f"{path} does not match its sidecar sha256; the cache pair is inconsistent. "
+                    "Delete it (or refresh) to download it again."
+                )
+        except BaseException:
+            fh.close()
+            raise
+    return Archive(path=path, record=record, downloaded=downloaded, handle=fh)

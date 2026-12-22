@@ -31,9 +31,11 @@ Neutral, subsystem-agnostic connector plumbing. Defers to the root
   about caching and the offline contract only.
 - **`bulk.py` is the store for national bulk ARCHIVES** (RSEI, ECHO Exporter, ICIS-NPDES), not
   a `cached_get` cache: one copy per machine checkout under the caller's
-  `settings.bulk_cache_dir`, sidecar-verified (sha256) on every use, downloads atomic and
-  serialized by a `flock` so parallel worktrees fetch once, and an archive at a source's old
-  per-worktree path is adopted rather than re-downloaded. It does its own streaming download —
+  `settings.bulk_cache_dir`, sidecar-verified (sha256) under a `flock` on every use, every
+  write (download, adoption copy, sidecar) atomic, and an archive at a source's old per-worktree
+  path is adopted rather than re-downloaded. **Read an archive through `Archive.handle`, never
+  by reopening its path**: a refresh replaces the file, and only the handle opened under the lock
+  is guaranteed to be the generation whose record you will publish. It does its own streaming download —
   the one HTTP call this package makes. `_ratelimit.py` is the cross-process rolling-window
   request budget (the ECHO pacer's machinery). Both take paths/limits as arguments.
 - **`federal.py` is the exception that proves the "neutral plumbing" rule** — it *is* a

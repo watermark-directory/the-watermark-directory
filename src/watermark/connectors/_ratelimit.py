@@ -15,6 +15,8 @@ from __future__ import annotations
 import fcntl
 import json
 import time
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from watermark.logging import get_logger
@@ -48,6 +50,7 @@ def acquire(path: Path, *, limit: int, window_s: float = 3600.0, label: str = ""
                     fh.seek(0)
                     fh.truncate()
                     fh.write(json.dumps(stamps))
+                    fh.flush()  # visible to the next lock holder before this one lets go
                     return waited
                 wait = stamps[len(stamps) - limit] + window_s - now + 0.5
             finally:
@@ -57,14 +60,30 @@ def acquire(path: Path, *, limit: int, window_s: float = 3600.0, label: str = ""
         waited += wait
 
 
-def retry_after_s(headers: object, fallback: float, *, ceiling: float) -> float:
-    """The server's ``Retry-After`` (in seconds) where it sent one, else ``fallback``; capped."""
+def retry_after_s(
+    headers: object, fallback: float, *, ceiling: float, now: datetime | None = None
+) -> float:
+    """The server's ``Retry-After`` where it sent one, else ``fallback``; capped at ``ceiling``.
+
+    RFC 9110 allows either delay-seconds or an HTTP-date; a date is read relative to ``now``
+    (receipt time). A missing or unparseable header falls back rather than guessing.
+    """
     raw = None
     get = getattr(headers, "get", None)
     if callable(get):
         raw = get("retry-after") or get("Retry-After")
-    try:
-        wait = float(raw) if raw is not None else fallback
-    except (TypeError, ValueError):
-        wait = fallback
+    wait = fallback
+    if raw is not None:
+        text = str(raw).strip()
+        try:
+            wait = float(text)
+        except ValueError:
+            try:
+                when = parsedate_to_datetime(text)
+            except (TypeError, ValueError):
+                when = None
+            if when is not None:
+                if when.tzinfo is None:
+                    when = when.replace(tzinfo=UTC)
+                wait = (when - (now or datetime.now(UTC))).total_seconds()
     return max(0.0, min(wait, ceiling))
