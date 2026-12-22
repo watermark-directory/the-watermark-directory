@@ -1,4 +1,5 @@
 ---
+import { readerText } from "@watermark/core/readerText";
 import { selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
 /**
@@ -87,7 +88,7 @@ const kappaBand =
                 <td>{row.label}</td>
                 <td>
                   <strong>{row.value}</strong>
-                  <span class="gb-cite">{row.cite}</span>
+                  <span class="gb-cite">{readerText(row.cite)}</span>
                 </td>
                 <td><EvidenceTag kind={row.verified ? "verified" : "reference"} /></td>
               </tr>
@@ -132,7 +133,7 @@ const kappaBand =
               <tr>
                 <td>
                   {d.label}
-                  <span class="gb-cite">{d.cite}</span>
+                  <span class="gb-cite">{readerText(d.cite)}</span>
                 </td>
                 <td>{gwh(d.gwh)} GWh/yr</td>
                 {backdrop.campus && (
@@ -164,7 +165,7 @@ const kappaBand =
             {backdrop.avgPriceCentsKwh.toFixed(2)}¢/kWh. That is a cohort price — the customers who
             never shopped for a competitive supplier, which skews residential — not the utility's
             all-sector average, and not the rate a large industrial or data-center load pays.
-            {backdrop.avgPriceCite && <span class="gb-cite">{backdrop.avgPriceCite}</span>}
+            {backdrop.avgPriceCite && <span class="gb-cite">{readerText(backdrop.avgPriceCite)}</span>}
           </p>
         )}
 
@@ -192,7 +193,7 @@ const kappaBand =
           </p>
         )}
 
-        {backdrop.note && <p class="gb-note">{backdrop.note}</p>}
+        {backdrop.note && <p class="gb-note">{readerText(backdrop.note)}</p>}
 
         <h2 id="demand-pressure">The campus against consumer prices</h2>
         {pressure === null ? (
@@ -256,10 +257,10 @@ const kappaBand =
             {pressure.caveats && pressure.caveats.length > 0 && (
               <>
                 <h3>Carried caveats</h3>
-                <ul>{pressure.caveats.map((c) => <li>{c}</li>)}</ul>
+                <ul>{pressure.caveats.map((c) => <li>{readerText(c)}</li>)}</ul>
               </>
             )}
-            {pressure.method && <p class="gb-note">Method: {pressure.method}</p>}
+            {pressure.method && <p class="gb-note">Method: {readerText(pressure.method)}</p>}
           </>
         )}
       </>

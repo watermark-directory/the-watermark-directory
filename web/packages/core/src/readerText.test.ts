@@ -49,6 +49,42 @@ describe("readerText — analyst notes become reader prose", () => {
     }
   });
 
+  it("keeps a utility's EIA number, which only looks like a tracker reference", () => {
+    const cite =
+      "EIA-861 2024 Sales to Ultimate Customers, Dayton Power & Light Co (#4922), OH; shared with #91";
+    expect(readerText(cite)).toBe(
+      "EIA-861 2024 Sales to Ultimate Customers, Dayton Power & Light Co (#4922), OH",
+    );
+    for (const kept of [
+      "EIA-861: Dayton Power & Light Co (AES Ohio, #4922, Investor Owned)",
+      "EIA-861 2024 utility #2054, municipal",
+      "Adams Rural Electric Cooperative, Inc. — EIA-861 #118 [verified]. #118 is a distribution co-op",
+      "EIA-861: City of Hamilton municipal (#7977) serves Hamilton; Darke Rural Electric co-op #4796",
+    ]) {
+      expect(readerText(kept)).toBe(kept);
+      expect(hasInternalWording(kept)).toBeNull();
+    }
+    // …while the tracker references in the same kind of note still go
+    expect(readerText("Grid foundation layer (#94). Identified from the EIA-861 file (#94).")).toBe(
+      "Grid foundation layer. Identified from the EIA-861 file.",
+    );
+  });
+
+  it("drops a reference that trails a parenthetical, and names the cooling model", () => {
+    expect(readerText("facility draw (PUE-adjusted, #87) -> annual GWh")).toBe(
+      "facility draw (PUE-adjusted) -> annual GWh",
+    );
+    expect(readerText("watermark.hydrology.cooling_models (condenser heat rejection) x EPA ECHO DMR")).toBe(
+      "the cooling model (condenser heat rejection) x EPA ECHO DMR",
+    );
+  });
+
+  it("keeps a number that is part of an as-received name or address", () => {
+    for (const kept of ["WALMART DAIRY #7390", "1988 COUNTY ROAD #593"]) {
+      expect(readerText(kept)).toBe(kept);
+    }
+  });
+
   it("is total: empty and missing text pass through", () => {
     expect(readerText("")).toBe("");
     expect(readerText(null)).toBeNull();
@@ -72,7 +108,13 @@ function strings(value: unknown, out: string[] = []): string[] {
 describe("no committed study text reaches a reader in workspace wording", () => {
   // The sweep is the point: a new note in a new site's feed that the projection does not cover
   // fails HERE, with the offending fragment, instead of shipping `#1688` to the page.
-  it.each(["cooling-reconciliation", "facility"])("%s — every note is clean once projected", (feed) => {
+  it.each([
+    "cooling-reconciliation",
+    "facility",
+    "grid",
+    "thermal",
+    "hydrology-scenarios",
+  ])("%s — every note is clean once projected", (feed) => {
     const left: string[] = [];
     let projected = 0;
     for (const slug of BUNDLED) {

@@ -1,4 +1,5 @@
 ---
+import { readerText } from "@watermark/core/readerText";
 import { selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
 import Base from "~/layouts/Base.astro";
@@ -60,7 +61,7 @@ const toStat = (label: string, v: ProvenancedValue, neg?: boolean): FigureStatDa
   unit: v.unit ?? undefined,
   evidence: grounded(v) ? "verified" : "inference",
   basis: grounded(v) ? "grounded" : "modeled",
-  sub: v.citation ?? v.source ?? undefined,
+  sub: readerText(v.citation ?? v.source ?? "") || undefined,
   warn: neg,
 });
 
@@ -135,7 +136,7 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
       waterBudget && (
         <DrawdownBudget
           budget={waterBudget}
-          returnRoute={routedReturn?.citation ?? null}
+          returnRoute={readerText(routedReturn?.citation) ?? null}
           dischargeHref={siteRouteOffered(slug, "/study/discharge") ? withSite("/study/discharge") : null}
         />
       )
@@ -167,13 +168,13 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
               value: drawV.value as number,
               fill: "#855a0e",
               evidence: grounded(drawV) ? "verified" : "inference",
-              evidenceNote: drawV.citation ?? drawV.source ?? undefined,
+              evidenceNote: (readerText(drawV.citation ?? drawV.source ?? "") || undefined),
             },
             {
               label: `${riverName} 7Q10 design low flow`,
               value: lowV.value as number,
               evidence: grounded(lowV) ? "verified" : "inference",
-              evidenceNote: lowV.citation ?? lowV.source ?? undefined,
+              evidenceNote: (readerText(lowV.citation ?? lowV.source ?? "") || undefined),
             },
           ]}
           note={`The modeled ${worst.scenario.name} cooling draw (${fmt(drawV)}) is about ${drawRatio}× the ${riverName}'s 7Q10 design low flow (${fmt(lowV)}) — the drought flow Ohio writes discharge permits at. This is a basin-scale worst-case bound.${waterBudget ? ` It is not a river withdrawal: the supply is ${waterBudget.reservoirCount} off-stream reservoirs (${waterBudget.totalStorageBg.toFixed(1)} BG) filled from the ${waterBudget.rivers.map((r) => r.river.replace(/ River$/, "")).join(" and ")} at high flow, so the operating constraint is the reservoir drawdown above, not instantaneous river depletion.` : ""}${liveV?.value != null ? ` Live flow today (${fmt(liveV)}) is far higher, but the screen is written for the dry floor.` : ""}`}
@@ -283,7 +284,7 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
         return (
           <div class="scenario">
             <h2>{s.scenario.name}</h2>
-            {s.scenario.description && <p class="card-meta">{s.scenario.description}</p>}
+            {s.scenario.description && <p class="card-meta">{readerText(s.scenario.description)}</p>}
             {
               // Which cooling world these numbers assume (epic #1060) + its key assumptions.
               coolingOf(s) && (
@@ -369,7 +370,7 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
                 </p>
                 <ul class="hydro-caveats">
                   {s.balance.warnings.map((w) => (
-                    <li>{w}</li>
+                    <li>{readerText(w)}</li>
                   ))}
                 </ul>
               </>

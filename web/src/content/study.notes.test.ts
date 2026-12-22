@@ -125,6 +125,20 @@ describe(`study notes — wiring (${notes.length} notes)`, () => {
  * enough that "this chapter cites nothing" is always a defect rather than a gap. A peer's
  * thinner note is covered by the resolution gate above and by `study.evidence.test.ts`.
  */
+/** Numbers the record itself prints with a `#` — the only ones a note may carry. */
+const RECORD_NUMBERS: Record<string, string> = {
+  "#7658": "the lot number the Sidney replat creates (council minutes + auditor's CAMA)",
+};
+
+describe("study notes — no workspace references in authored prose", () => {
+  // A note is published as written: nothing projects it. An issue number in it reads to the
+  // public as a citation they cannot follow, so it is caught here, at the source.
+  it.each(notes.map((n) => n.id))("%s — names no tracker issue", (id) => {
+    const refs = [...note(id).body.matchAll(/#\d{2,4}(?![\w-])/g)].map((m) => m[0]);
+    expect(refs.filter((r) => !(r in RECORD_NUMBERS))).toEqual([]);
+  });
+});
+
 describe("study notes — authored citations resolve", () => {
   it.each(notes.map((n) => n.id))("%s — every <Cite> names a source this site holds", (id) => {
     const n = note(id);

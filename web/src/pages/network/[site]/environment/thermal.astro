@@ -1,4 +1,5 @@
 ---
+import { readerText } from "@watermark/core/readerText";
 import { offeredFacetPaths, siteRouteOffered } from "@watermark/core/readiness";
 // Built only where the Environment/Land landing offers this door (#1908): the leaf route,
 // the door and the search row share ONE gate (`lenses.ts` declares it, `facetOffered` reads
@@ -422,7 +423,7 @@ const pctOf = (f: number | null | undefined): string =>
                 <h3>Grading the model against the record</h3>
                 <div class={`screen-verdict verdict-${cal.verdict}`}>
                   <span class="verdict-tag">{VERDICT_LABELS[cal.verdict] ?? cal.verdict}</span>
-                  <p>{cal.note}</p>
+                  <p>{readerText(cal.note)}</p>
                 </div>
                 <p class="card-meta">
                   The verdict is about the <strong>model</strong>, not the facility. The derived
@@ -510,7 +511,7 @@ const pctOf = (f: number | null | undefined): string =>
           <h2>How to read these numbers</h2>
           <ul class="caveats">
             {meta.caveats.map((c) => (
-              <li>{c}</li>
+              <li>{readerText(c)}</li>
             ))}
           </ul>
         </Fragment>
@@ -527,7 +528,7 @@ const pctOf = (f: number | null | undefined): string =>
               ; the chemistry side is in <a href={toxicsReport}>toxics and the corridor</a>
             </Fragment>
           ) : null}.
-          Source: <code>{meta?.source}</code>
+          Source: <code>{readerText(meta?.source)}</code>
         </p>
       )
     }
