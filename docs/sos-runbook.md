@@ -179,13 +179,19 @@ files under `data/documents/**` for an **unresolved SOS line**:
 - `ohio_sos_agent: null`
 - `sos_registrations_pulled: false`
 
-Coverage is per line. A line that names an entity is covered only by a row, citing its file,
-that names that entity in full (its `name` or a `variant`, ignoring case, punctuation and a
-trailing LLC/Inc/Ltd, but not as the prefix of a longer name such as `Urbana Owner II`). A line
-that names no entity, like `ohio_sos_agent: null`, is covered by a row citing that exact
-`path:line`, and if an edit moves it the check says so and the citation is updated. A line
-citation never covers a line naming an entity, so a new entity inserted above a cited line still
-fails.
+Coverage is per line, and prose is covered by its content, never by its line number:
+
+- **A line that names an entity** is covered by a row citing its file that names that entity in
+  full: its `name`, a `variant`, or a `mention` (an acronym or role, like `CTS`), ignoring case
+  and punctuation. A longer name doesn't count: `Urbana Owner II` and `Xenon Holdings Services LLC`
+  do not match `Urbana Owner I` or `Xenon Holdings LLC`.
+- **A wrapped prose line that names nothing** (its entity is on the line above) goes in the row's
+  `covers`, pinned by at least 20 characters of its own text. The pin moves with the line.
+- **A structured field** (`ohio_sos_agent: null`, `sos_registrations_pulled: false`) names no
+  entity, so the row cites its exact `path:line`. If an edit moves it, the check says so and the
+  citation is updated.
+
+So a new entity inserted above a cited line never inherits that citation.
 
 A new `[open]` SOS line therefore fails the check until its entity is in the manifest. A file
 whose SOS lines are not a pull goes in the manifest's `exempt` list with a reason, and an

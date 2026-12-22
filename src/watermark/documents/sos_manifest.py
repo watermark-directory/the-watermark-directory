@@ -21,11 +21,12 @@ file carrying one that no manifest row cites and no exemption explains. The matc
 a sentence that names the SOS on one line and its ``[open]`` on the next is not seen; the gate
 catches the common shape, not every shape.
 
-A flagged line is covered when a row citing **its file** names the entity on it in full (its
-``name`` or a ``variant``, compared without case, punctuation or a corporate suffix, and not as a
-prefix of a longer name like ``… II``). A line that names **no** entity is covered by a row citing
-**that line** (``path:line``); a line naming an entity never is, or a new entity inserted above a
-cited line would inherit the citation. Coverage is per line, not per file, so a second entity's
+A prose line is covered only by content: a row citing **its file** names the entity on it in
+full (its ``name``, a ``variant`` or a ``mention``, compared without case or punctuation, and not
+as the prefix of a longer name like ``… II`` or ``… Services``), or pins the line by its own text
+in ``covers`` (a wrapped sentence whose entity is on the line above). A ``path:line`` citation covers
+only a structured field (``ohio_sos_agent: null``), which names no entity, so a new entity
+inserted above a cited line never inherits the citation. Coverage is per line, not per file, so a second entity's
 ``[open]`` in an already-cited file still fails; the name match keeps that from turning every
 edit above a cited line into a failure. A line naming no entity (``ohio_sos_agent: null``)
 needs its own ``path:line`` citation, or a file-level exemption.
@@ -59,6 +60,22 @@ _UNRESOLVED_KEY = re.compile(r"\bohio_sos_agent:\s*null\b|\bsos_registrations_pu
 _SCAN_SUFFIXES = frozenset({".md", ".yaml", ".yml"})
 
 
+class Cover(BaseModel):
+    """One unresolved prose line a row accounts for, pinned by its text rather than its number."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    path: str
+    text: str
+
+    @field_validator("text")
+    @classmethod
+    def _text_is_said(cls, value: str) -> str:
+        if len(value.strip()) < 20:
+            raise ValueError("a cover needs at least 20 characters of the line's text")
+        return value
+
+
 class ManifestRow(BaseModel):
     """One entity awaiting (or past) an Ohio SOS pull."""
 
@@ -67,6 +84,16 @@ class ManifestRow(BaseModel):
     id: str
     name: str = Field(description="The entity as an instrument or register names it.")
     variants: list[str] = Field(default_factory=list)
+    mentions: list[str] = Field(
+        default_factory=list,
+        description="How a line refers to the entity without naming it (an acronym, a role); "
+        "matched like a name.",
+    )
+    covers: list[Cover] = Field(
+        default_factory=list,
+        description="Prose lines about this entity that name nothing (wrapped sentences), pinned "
+        "by their text so the coverage moves with the line and passes to no other line.",
+    )
     sites: list[str]
     issue: list[int] = Field(default_factory=list)
     sources: list[str] = Field(
@@ -209,47 +236,73 @@ def _key(name: str) -> str:
 
 
 # A token that, following a name, makes it a different entity: "Urbana Owner II", "OEE XX".
-_IDENTITY_TOKEN = re.compile(r"^(?:[ivxl]+|\d+[a-z]?)$")
-# A corporate form on a line means the line names some entity, whether or not a row knows it.
-_CORPORATE_FORM = re.compile(
-    r"\b(?:LLC|L\.L\.C\.|Inc\.?|Ltd\.?|Corp\.?|Corporation|Company)(?![A-Za-z])", re.IGNORECASE
+_IDENTITY_TOKEN = re.compile(r"^(?:[ivxl]+|\d+[a-z]?)$", re.IGNORECASE)
+# Tokens that end a name rather than extend it.
+_CORPORATE_TOKENS = frozenset(
+    {"llc", "l", "inc", "ltd", "co", "corp", "corporation", "company", "limited", "lp", "llp"}
 )
+# Punctuation between a name and the next word ends the name: "… Liames. The filing …".
+_NAME_BREAK = re.compile(r"[.,;:()\[\]|`'\"/\u2013\u2014]")
+_WORD = re.compile(r"[A-Za-z0-9]+")
 
 
-def _names_entity(text: str, row: ManifestRow) -> bool:
-    """Whether ``text`` names ``row``'s entity in full — a prefix of a longer name does not count."""
-    tokens = _key(text).split()
-    for name in (row.name, *row.variants):
-        key = _key(re.sub(r"\(.*?\)", "", name)).split()
-        if len(" ".join(key)) < 4:
-            continue
-        for i in range(len(tokens) - len(key) + 1):
-            if tokens[i : i + len(key)] != key:
-                continue
-            after = tokens[i + len(key)] if i + len(key) < len(tokens) else ""
-            if not _IDENTITY_TOKEN.match(after):
+def _ends_the_name(text: str, end: int, nxt: re.Match[str] | None) -> bool:
+    """Whether the name matched up to ``end`` is complete, not the start of a longer name."""
+    if nxt is None or _NAME_BREAK.search(text, end, nxt.start()):
+        return True
+    word = nxt.group()
+    if word.lower() in _CORPORATE_TOKENS:
+        return True
+    # "Xenon Holdings II LLC", "Xenon Holdings Services LLC": the name goes on.
+    return not (_IDENTITY_TOKEN.match(word) or word[0].isupper())
+
+
+def _phrase_at(text: str, words: list[re.Match[str]], key: list[str]) -> bool:
+    for i in range(len(words) - len(key) + 1):
+        if [w.group().lower() for w in words[i : i + len(key)]] == key:
+            nxt = words[i + len(key)] if i + len(key) < len(words) else None
+            if _ends_the_name(text, words[i + len(key) - 1].end(), nxt):
                 return True
     return False
 
 
-def _names_some_entity(text: str, rows: list[ManifestRow]) -> bool:
-    return bool(_CORPORATE_FORM.search(text)) or any(_names_entity(text, r) for r in rows)
+def _names_entity(text: str, row: ManifestRow) -> bool:
+    """Whether ``text`` names ``row``'s entity in full — a prefix of a longer name does not count.
+
+    A name or variant matches without case, punctuation or a trailing corporate form, and only if
+    the next word ends it: a corporate form, punctuation, or a lower-case word. A capitalized word
+    or a numeral after it continues the name into a different entity. A ``mention`` (an acronym,
+    a role) matches the same way.
+    """
+    words = list(_WORD.finditer(text))
+    for name in (row.name, *row.variants, *row.mentions):
+        key = _key(re.sub(r"\(.*?\)", "", name)).split()
+        if len(" ".join(key)) >= 3 and _phrase_at(text, words, key):
+            return True
+    return False
 
 
 def _covered(
     u: UnresolvedLine,
     cited_lines: set[tuple[str, int]],
     rows_citing: dict[str, list[ManifestRow]],
-    rows: list[ManifestRow],
 ) -> bool:
-    """A line naming an entity is covered only by a row, citing its file, that names that entity.
+    """Whether a manifest row accounts for an unresolved line.
 
-    A ``path:line`` citation covers only a line that names **no** entity (``ohio_sos_agent:
-    null``). Otherwise a new entity inserted above a cited line would inherit the citation.
+    Prose is covered only by **content**: a row citing the file names the line's entity (name,
+    variant or mention), or pins the line's own text in ``covers``. A ``path:line`` citation covers only a structured field
+    (``ohio_sos_agent: null``), which cannot name an entity; a citation to prose could otherwise
+    pass to a new entity inserted above it, and no rule reliably tells a prose line that names no
+    entity from one naming an entity nobody has listed.
     """
-    if any(_names_entity(u.text, row) for row in rows_citing.get(u.path, ())):
+    rows = rows_citing.get(u.path, ())
+    if any(_names_entity(u.text, row) for row in rows):
         return True
-    return (u.path, u.line) in cited_lines and not _names_some_entity(u.text, rows)
+    if any(
+        _norm(c.path) == u.path and c.text.strip() in u.text for row in rows for c in row.covers
+    ):
+        return True
+    return (u.path, u.line) in cited_lines and bool(_UNRESOLVED_KEY.search(u.text))
 
 
 def check(manifest: PullManifest, data_dir: Path, site_slugs: frozenset[str]) -> list[str]:
@@ -301,7 +354,7 @@ def check(manifest: PullManifest, data_dir: Path, site_slugs: frozenset[str]) ->
         f"name its entity in a row citing the file (or exempt the file, with a reason), in "
         f"{MANIFEST_RELPATH}: {u.text[:120]}"
         for u in unresolved
-        if u.path not in exempt and not _covered(u, cited_lines, rows_citing, manifest.entities)
+        if u.path not in exempt and not _covered(u, cited_lines, rows_citing)
     )
     # The exemption list ratchets: an exemption whose file no longer trips the scan is deleted.
     findings.extend(

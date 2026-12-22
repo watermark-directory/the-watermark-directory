@@ -12,9 +12,11 @@
 #   deferred    deliberately not pulled: `reason` and `blocked_by` say why, in the row.
 #
 # `variants` are every spelling the corpus records the entity under; search all of them before
-# recording a no-record. `sources` are data-dir-relative `path:line` (lines drift; the path is what
-# the coverage check reads). A row may group an entity set that one session covers; when it lands,
-# record an outcome per name.
+# recording a no-record. `sources` are data-dir-relative `path[:line]`. An unresolved prose line in a
+# cited file is covered by content: the row names its entity (`name`, `variants`, `mentions`), or
+# pins the line's own text in `covers`. A `path:line` covers only a structured field such as
+# `ohio_sos_agent: null`. The runbook's "The coverage check" section has the rules. A row may group
+# an entity set that one session covers; when it lands, record an outcome per name.
 #
 # `watermark documents sos-manifest --check` (and tests/test_sos_manifest.py, in `mise run check`)
 # fails on any committed line carrying an unresolved SOS pull in a file no row cites. `exempt`
@@ -39,6 +41,9 @@ entities:
   - extracted/springfield/ONBOARDING.md:30
   - extracted/springfield/data-centers.md:27
   - extracted/springfield/bosc-site-footprint.yaml:20
+  covers:
+  - path: extracted/springfield/ONBOARDING.md
+    text: "`[open]`:** the SOS filing chain (#1954), the deed / auditor transfers, the TCA agreement, the"
   question: Is the SOS-registered entity the same legal person OPSB 24-0809-EL-BNR names as the Benjamin
     Substation owner-operator? Domestic or foreign, agent, registration date.
   status: unsearched
@@ -93,6 +98,9 @@ entities:
   - extracted/ottawa/bosc-site-footprint.yaml:31
   - extracted/ottawa/bosc-site-footprint.yaml:29
   - extracted/ottawa/README.md:68
+  covers:
+  - path: extracted/ottawa/bosc-site-footprint.yaml
+    text: "holder whose identity is [open] (Ohio SoS + the Putnam County Recorder deed are the pull,"
   question: 'Who holds the remediation parcel at 700 N Pratt St (c/o APTM INC, Long Beach CA): jurisdiction,
     agent, formation date.'
   status: unsearched
@@ -177,6 +185,11 @@ entities:
   - extracted/sidney/data-centers.md:532
   - extracted/sidney/incentive-instruments.yaml:26
   - site/sidney/leads.yaml:252
+  covers:
+  - path: extracted/sidney/incentive-instruments.yaml
+    text: "#   [open]      — not in corpus (the recorded deeds; the Ohio SOS"
+  - path: extracted/wilmington/data-centers.md
+    text: "80416, Seattle WA\"). SOS foreign-qualification pull `[open]`."
   question: Ohio foreign-registration date, statutory agent and agent address (Delaware incorporation
     is already [verified] from Sidney's executed instruments). Pull once; Wilmington and Sidney both cite
     the one filing. Reconcile the agent against the Sharp v. Wilmington intervenor.
@@ -221,6 +234,9 @@ entities:
   sources:
   - extracted/wilmington/ONBOARDING.md:9
   - extracted/wilmington/data-centers.md:225
+  covers:
+  - path: extracted/wilmington/ONBOARDING.md
+    text: "- [~] **Data-center activity** — self-research first pass run (#247, 2026-06-22). `[verified]` **zero** Wilmin"
   question: 'The second campus (545.893 ac, O-26-04..07). Establish the registered legal name before searching:
     a trade-name miss is not a negative.'
   status: unsearched
@@ -370,6 +386,9 @@ entities:
   - extracted/bowling-green/record-watch.yaml:550
   - extracted/bowling-green/power-watch.yaml:263
   - site/bowling-green/leads.yaml:52
+  covers:
+  - path: site/bowling-green/leads.yaml
+    text: "note: ACCESS-BLOCKED — businesssearch.ohiosos.gov refuses scripted retrieval."
   question: The CRA agreement counterparty. Liames or Limes, one family or two? Search every spelling;
     a single-spelling miss is worthless as a negative.
   status: unsearched
@@ -408,6 +427,9 @@ entities:
   - 1959
   sources:
   - extracted/bowling-green/middleton-township/2024-2025-adjacent-rezonings.resolution.yaml:88
+  covers:
+  - path: extracted/bowling-green/middleton-township/2024-2025-adjacent-rezonings.resolution.yaml
+    text: "says STD1. The registered name is [open] and the Ohio Secretary of State search that"
   question: Parcel holder; the rezoning record says SDT1 and STD1 — the registered name settles it.
   status: unsearched
 - id: jjj-family-properties
@@ -598,6 +620,21 @@ entities:
   - extracted/urbana/litigation-thor-v-urbana.yaml:101
   - site/urbana/leads.yaml:34
   - documents/urbana/council/README.md:60
+  covers:
+  - path: extracted/urbana/data-centers.md
+    text: "| Ohio SOS: Thor SPEs + registered agents | not pulled (403 from this environment) | `[open]` |"
+  - path: extracted/urbana/incentive-instruments.md
+    text: "- **Ohio SoS** → 403; **Champaign County Auditor** → DNS failure. `[open]`"
+  - path: extracted/urbana/incentive-instruments.yaml
+    text: "registered_agent: null                   # [open] — Ohio SoS unreachable (403)"
+  - path: extracted/urbana/land-assembly.yaml
+    text: "notes: \"Reported Thor operating unit; no in-corpus filing yet. Ohio SoS registration [open].\""
+  - path: extracted/urbana/land-assembly.yaml
+    text: "NY line is a Thor-parent c/o, is [inference]/[open] pending the Ohio SoS registered-agent pull."
+  - path: extracted/urbana/land-assembly.yaml
+    text: "- \"Ohio Secretary of State (businesssearch.ohiosos.gov) is not reachable from the build/agent environment (403"
+  - path: extracted/urbana/litigation-thor-v-urbana.yaml
+    text: "those two is NOT resolved; it stays [inference]/[open] pending the Ohio SoS agent pull."
   question: 'Agent and formation date for each Thor single-purpose entity, and the Urbana0624C, LLC <->
     Highland identity at 720 E Broad. One row per session; each ohio_sos_agent: null in land-assembly.yaml
     flips individually.'
@@ -615,6 +652,9 @@ entities:
   - extracted/urbana/land-assembly.yaml:205
   - extracted/urbana/land-assembly.yaml:214
   - extracted/urbana/land-assembly.yaml:5
+  covers:
+  - path: extracted/urbana/land-assembly.yaml
+    text: "is [inference]/[open] pending the Ohio SoS registered-agent pull. The complaint caption lists"
   question: 'Grantee on the 85.6 ac parcel: agent, formation date; Thor relation is [inference] until
     a filing says otherwise.'
   status: unsearched
@@ -673,6 +713,9 @@ entities:
   - toledo
   sources:
   - extracted/toledo/oregon/2024-11-14-capacity-psa.parties.yaml:62
+  covers:
+  - path: extracted/toledo/oregon/2024-11-14-capacity-psa.parties.yaml
+    text: "are one entity is [open]: the Ohio SOS record is not held."
   question: 'The PSA preamble and the signature pages name the seller two ways: one nonprofit corporation
     or two?'
   status: unsearched
@@ -685,6 +728,9 @@ entities:
   - lima
   sources:
   - extracted/american-township/zoning/2018-03-16-churchill-neff.deed.yaml:106
+  covers:
+  - path: extracted/american-township/zoning/2018-03-16-churchill-neff.deed.yaml
+    text: "[open] and is settled by an Ohio Secretary of State business-filing pull. The two strings are"
   question: The 2018 deed conveys to an Inc.; the 2025 BZA record names an LLC. One entity across a conversion,
     two entities, or a drafting slip? Not merged in the graph until a filing says.
   status: unsearched
@@ -701,6 +747,11 @@ entities:
   - extracted/wapakoneta/data-centers.md:31
   - extracted/wapakoneta/data-centers.md:754
   - extracted/wapakoneta/data-centers.md:238
+  covers:
+  - path: extracted/wapakoneta/data-centers.md
+    text: "acronym**: the entity's formation, agent and principals stay `[open]` until the SOS record is"
+  - path: extracted/wapakoneta/data-centers.md
+    text: "location for that facility `[open]`. First CTS principal named anywhere in the record; the SOS"
   question: 'Has the developer registered in Ohio? A project company under another name would not appear:
     re-search once a development agreement names its parties.'
   status: no-record

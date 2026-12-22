@@ -227,3 +227,48 @@ def test_a_line_citation_does_not_pass_to_a_new_entity_above_it(tmp_path: Path) 
     row = _row(name="Xenon Holdings LLC")  # cites register.md:1, where Xenon used to be
     findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
     assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]
+
+
+def test_a_name_followed_by_another_name_word_is_a_different_entity(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "Ohio SOS for Xenon Holdings Services LLC [open]\n"
+        "Ohio SOS for Xenon Holdings, the applicant, is [open]\n"
+        "Ohio SOS: Xenon Holdings is still [open]\n",
+    )
+    row = _row(name="Xenon Holdings LLC")
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]
+
+
+def test_a_line_number_never_covers_prose(tmp_path: Path) -> None:
+    # Yttrium Partners LP carries no recognised corporate form; it still may not inherit line 1.
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "Ohio SOS for Yttrium Partners LP [open]\nOhio SOS for Xenon Holdings LLC [open]\n",
+    )
+    row = _row(name="Xenon Holdings LLC")
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]
+
+
+def test_a_cover_pins_a_prose_line_by_its_text_wherever_it_moves(tmp_path: Path) -> None:
+    wrapped = "are one entity is [open]: the Ohio SOS record is not held."
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        f"inserted\nOhio SOS for Yttrium Partners LP [open]\n{wrapped}\n",
+    )
+    row = _row(
+        name="Xenon Holdings LLC",
+        covers=[{"path": "extracted/lima/register.md", "text": wrapped}],
+    )
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:2"]
+
+
+def test_a_cover_needs_enough_text_to_identify_its_line() -> None:
+    with pytest.raises(ValidationError, match="20 characters"):
+        _row(covers=[{"path": "extracted/lima/register.md", "text": "[open]"}])
