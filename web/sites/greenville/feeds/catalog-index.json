@@ -1,6 +1,6 @@
 {
   "site": "greenville",
-  "catalog_version": "44004f2af1bfaf2537ed874cf7db0b7c83c8d503b1d12acced93990d1adae32a",
+  "catalog_version": "8c5ac68c7c24deb53aef9fc6d6c9d91c0a00e1cde7b7ea31154d21244b41abce",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -833,6 +833,14 @@
       "site": "greenville",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:greenville:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "greenville",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

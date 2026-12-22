@@ -190,7 +190,11 @@ class GisFloodSchema(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     connector: str  # Lima = "lima_gis_flood"
-    reference_dir: str  # committed reference subfolder for the catalog (Lima = "lima-gis")
+    # Committed reference subfolder for the zone CATALOG only (Lima = "lima-gis"). A site on the
+    # national NFHL layer declines its catalog (the query is nationwide, #2373), so its declared
+    # dir legitimately never materializes; the site's flood answer is the slug-scoped
+    # reference/hydrology/<slug>/campus-floodzone.yaml finding instead.
+    reference_dir: str
     page_size: int
     object_id_field: str
     fld_zone_field: str

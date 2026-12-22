@@ -2,9 +2,9 @@
   "site": "bowling-green",
   "bundle_version": "1.0.0",
   "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T19:44:14+00:00",
+  "generated_at": "2026-12-22T20:08:43+00:00",
   "feed_count": 37,
-  "row_total": 1209,
+  "row_total": 1210,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -237,7 +237,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 68
+      "count": 69
     },
     {
       "name": "geo/campus",

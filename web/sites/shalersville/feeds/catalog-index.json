@@ -1,6 +1,6 @@
 {
   "site": "shalersville",
-  "catalog_version": "39043354a8501ad6666b585f93be6bde68ed0ee173b715f7fce7cdfcb01e1e3f",
+  "catalog_version": "c788e6b1807674966cd0d533490f3e299378d5dcdbcf346d9a0c4513920835b4",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "shalersville",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {
