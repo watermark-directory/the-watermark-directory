@@ -1,5 +1,28 @@
 [
   {
+    "key": "CLEVELAND CLIFFS STEEL",
+    "display": "Cleveland-Cliffs Steel Corporation",
+    "kind": "corporate",
+    "classification": "corporate_domestic",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Cleveland-Cliffs Steel Corporation"
+    ],
+    "signals": [],
+    "roles": {
+      "applicant": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/hamilton-middletown/1ID00001.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "GENERAL DYNAMICS",
     "display": "GENERAL DYNAMICS CORPORATION",
     "kind": "corporate",
@@ -40,6 +63,29 @@
       "data/reference/gleif/lei-records.yaml"
     ],
     "lei": "875500ULXB4CYQSJVA03",
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "npdes:1ID00001",
+    "display": "Cleveland-Cliffs Steel Middletown Works",
+    "kind": "facility",
+    "classification": "facility",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Cleveland-Cliffs Steel Middletown Works"
+    ],
+    "signals": [],
+    "roles": {
+      "facility": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/hamilton-middletown/1ID00001.npdes.yaml"
+    ],
+    "lei": null,
     "uei": null,
     "federal_obligations": null
   },
@@ -143,15 +189,17 @@
     "relation_class": null,
     "relation_basis": null,
     "variants": [
-      "Great Miami River"
+      "Great Miami River",
+      "Great Miami River, Dicks Creek, North Branch Dicks Creek"
     ],
     "signals": [],
     "roles": {
-      "receiving_water": 2
+      "receiving_water": 3
     },
     "parcels": [],
     "addresses": [],
     "sources": [
+      "oepa/hamilton-middletown/1ID00001.npdes.yaml",
       "oepa/hamilton-middletown/1PE00002.npdes.yaml",
       "oepa/hamilton-middletown/1PE00003.npdes.yaml"
     ],

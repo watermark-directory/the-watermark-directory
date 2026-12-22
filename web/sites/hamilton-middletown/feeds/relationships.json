@@ -1,5 +1,25 @@
 [
   {
+    "src": "CLEVELAND CLIFFS STEEL",
+    "rel": "operates",
+    "dst": "npdes:1ID00001",
+    "date": "",
+    "ref": "1ID00001*ND",
+    "source": "oepa/hamilton-middletown/1ID00001.npdes.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
+    "src": "npdes:1ID00001",
+    "rel": "discharges_to",
+    "dst": "GREAT MIAMI RIVER",
+    "date": "",
+    "ref": "1ID00001*ND",
+    "source": "oepa/hamilton-middletown/1ID00001.npdes.yaml",
+    "relation_class": null,
+    "relation_basis": null
+  },
+  {
     "src": "CITY OF HAMILTON",
     "rel": "operates",
     "dst": "npdes:1PE00002",

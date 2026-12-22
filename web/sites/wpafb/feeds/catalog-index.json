@@ -1,6 +1,6 @@
 {
   "site": "wpafb",
-  "catalog_version": "24575299945020acd75c72b50b4da84206ee762021f36f85055acbeaf77fcaaf",
+  "catalog_version": "abd63dd374c4a8352f9354d94ecfd889464192e820b85f3d89ea6c4189ca9b81",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -681,6 +681,14 @@
       "site": "wpafb",
       "local_id": "datacenter-industry",
       "title": "Data-Center Industry Reference Priors (Uncertainty Bands)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wpafb:echo-great-miami-receiving-water",
+      "kind": "dataset",
+      "site": "wpafb",
+      "local_id": "echo-great-miami-receiving-water",
+      "title": "Curated receiving-water overlay for the Great Miami ECHO NPDES inventory",
       "feed": "catalog"
     },
     {

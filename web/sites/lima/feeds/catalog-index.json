@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "90791d77f88f11c3a4a6d9027655f72c5376a6380788f1f5093613d62efca1f7",
+  "catalog_version": "ebcd625cc418ae5ee878c00bb3fe74b7b3c57b23e73ffd359c54c26b53f29085",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1156,6 +1156,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:echo-great-miami-receiving-water",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "echo-great-miami-receiving-water",
+      "title": "Curated receiving-water overlay for the Great Miami ECHO NPDES inventory",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:echo-great-miami-wwtp",
       "kind": "dataset",
       "site": "lima",
@@ -1960,7 +1968,7 @@
       "kind": "dataset",
       "site": "lima",
       "local_id": "oepa-hamilton-middletown",
-      "title": "Ohio EPA NPDES Permit Extractions (Hamilton and Middletown WWTPs)",
+      "title": "Ohio EPA NPDES Permit Extractions (Hamilton and Middletown WWTPs, Middletown Works)",
       "feed": "catalog"
     },
     {

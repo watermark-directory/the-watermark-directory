@@ -1,1 +1,48 @@
-[]
+[
+  {
+    "date": "2024-11-21",
+    "category": "npdes_public_notice",
+    "title": "NPDES 1ID00001*ND (Cleveland-Cliffs Steel Middletown Works) — public notice",
+    "ref": "1ID00001*ND",
+    "parties": [
+      "Cleveland-Cliffs Steel Corporation",
+      "Cleveland-Cliffs Steel Middletown Works"
+    ],
+    "detail": "action modification; receiving Great Miami River, Dicks Creek, North Branch Dicks Creek",
+    "source": "oepa/hamilton-middletown/1ID00001.npdes.yaml",
+    "also_sources": [],
+    "source_doc_rel": "oepa/hamilton-middletown/1ID00001.pdf",
+    "citation": {
+      "source": "oepa/hamilton-middletown/1ID00001.npdes.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  },
+  {
+    "date": "2024-12-21",
+    "category": "npdes_comment_deadline",
+    "title": "NPDES 1ID00001*ND (Cleveland-Cliffs Steel Middletown Works) — comment period ends",
+    "ref": "1ID00001*ND",
+    "parties": [
+      "Cleveland-Cliffs Steel Corporation",
+      "Cleveland-Cliffs Steel Middletown Works"
+    ],
+    "detail": "",
+    "source": "oepa/hamilton-middletown/1ID00001.npdes.yaml",
+    "also_sources": [],
+    "source_doc_rel": "oepa/hamilton-middletown/1ID00001.pdf",
+    "citation": {
+      "source": "oepa/hamilton-middletown/1ID00001.npdes.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    }
+  }
+]

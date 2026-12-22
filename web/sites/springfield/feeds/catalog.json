@@ -1152,6 +1152,58 @@
     }
   },
   {
+    "id": "echo-great-miami-receiving-water",
+    "title": "Curated receiving-water overlay for the Great Miami ECHO NPDES inventory",
+    "scope": "reference",
+    "collection": "echo",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works)",
+    "external_url": null,
+    "license": "U.S. Government work (public domain) — the cited permit and fact sheet are Ohio EPA records",
+    "access_tier": "public",
+    "site_scope": "basin:great-miami",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "npdes",
+      "cwa",
+      "great-miami",
+      "receiving-water",
+      "curation",
+      "reference"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/echo/curation/great-miami-wwtp.receiving-water.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "df5e05323bcc039ba124fbe87cb5bb82620bee90d2a575cf8fdb3809202fb097",
+      "size_bytes": 2793,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works)",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "echo-great-miami-wwtp",
     "title": "Great Miami-basin NPDES discharger inventory (EPA ECHO)",
     "scope": "reference",
@@ -1193,8 +1245,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "e4628317bb49ba33d5bbafc0c43f9250deb2e980692522ca8555e82e84db9d91",
-      "size_bytes": 219828,
+      "sha256": "cf5c411883339647f0996eee2f42246ddfba60753a31afca51e98981b43ea8b0",
+      "size_bytes": 221830,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,

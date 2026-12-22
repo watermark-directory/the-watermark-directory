@@ -1,6 +1,6 @@
 {
   "site": "urbana",
-  "catalog_version": "8b6cf833e3904ff72108989c51fd5deb8c182115fb43b689d42d951c32436546",
+  "catalog_version": "6bbccd9127ebd686b42d77ddd3183bb2afd47678c807feeaa268ae42a8614662",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -681,6 +681,14 @@
       "site": "urbana",
       "local_id": "datacenter-industry",
       "title": "Data-Center Industry Reference Priors (Uncertainty Bands)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:echo-great-miami-receiving-water",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "echo-great-miami-receiving-water",
+      "title": "Curated receiving-water overlay for the Great Miami ECHO NPDES inventory",
       "feed": "catalog"
     },
     {
