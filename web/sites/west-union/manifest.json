@@ -1,10 +1,10 @@
 {
   "site": "west-union",
   "bundle_version": "1.0.0",
-  "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T20:33:50+00:00",
-  "feed_count": 33,
-  "row_total": 600,
+  "contract_version": "2.15.0",
+  "generated_at": "2026-12-22T20:56:46+00:00",
+  "feed_count": 34,
+  "row_total": 601,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -214,6 +214,14 @@
       "schema": "schemas/air-scenarios.schema.json",
       "kind": "collection",
       "count": 0
+    },
+    {
+      "name": "campus-floodzone",
+      "path": "feeds/campus-floodzone.json",
+      "media_type": "application/json",
+      "schema": "schemas/campus-floodzone.schema.json",
+      "kind": "object",
+      "count": 1
     },
     {
       "name": "catalog",

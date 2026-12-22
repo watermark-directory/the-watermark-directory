@@ -1,8 +1,8 @@
 {
   "site": "greenville",
   "bundle_version": "1.0.0",
-  "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T20:33:44+00:00",
+  "contract_version": "2.15.0",
+  "generated_at": "2026-12-22T20:56:35+00:00",
   "feed_count": 29,
   "row_total": 481,
   "readiness": {

@@ -1,10 +1,10 @@
 {
   "site": "lima",
   "bundle_version": "1.0.0",
-  "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T20:33:48+00:00",
-  "feed_count": 57,
-  "row_total": 5152,
+  "contract_version": "2.15.0",
+  "generated_at": "2026-12-22T20:56:42+00:00",
+  "feed_count": 58,
+  "row_total": 5153,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -324,6 +324,14 @@
       "path": "feeds/water-budget.json",
       "media_type": "application/json",
       "schema": "schemas/water-budget.schema.json",
+      "kind": "object",
+      "count": 1
+    },
+    {
+      "name": "campus-floodzone",
+      "path": "feeds/campus-floodzone.json",
+      "media_type": "application/json",
+      "schema": "schemas/campus-floodzone.schema.json",
       "kind": "object",
       "count": 1
     },
