@@ -46,19 +46,17 @@ overriding it silently.
 
 from __future__ import annotations
 
-import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
 
-import httpx
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.config import Settings, get_settings
 from watermark.connectors import to_float, to_int, to_str
-from watermark.hydrology.connectors import echo_curation
+from watermark.hydrology.connectors import _echo_http, echo_curation
 from watermark.hydrology.connectors._cache import CacheTrace, cached_get_traced
 from watermark.hydrology.connectors.echo_curation import Curation
 from watermark.logging import get_logger
@@ -745,32 +743,25 @@ def _get_traced(
 
     def fetch() -> Any:
         url = f"{settings.echo_base_url}/cwa_rest_services.{service}"
-        # ECHO throttles at 300 req/hr; back off and retry on 429 so a transient
-        # throttle mid-pull doesn't lose the (already-cached) earlier HUCs.
+        # ECHO throttles at ~300 req/hr: `_echo_http` paces every live request under one shared
+        # budget and backs off a 429 that gets through anyway, so a throttle mid-pull doesn't
+        # lose the (already-cached) earlier HUCs.
         #
         # A QID ECHO is still building answers HTTP 200 with `Message: "Working"` and an EMPTY
         # `Facilities` page. That is "not ready", not "no rows": returned from here it would be
         # cached and replayed as a finished, zero-row inventory (the first Upper Wabash pull,
         # 2026-12-15, wrote 0 of 461 that way). So it is retried on the same backoff, and an
         # answer still "Working" after the last attempt raises — nothing reaches the cache.
-        for attempt in range(settings.echo_max_retries):
-            last = attempt == settings.echo_max_retries - 1
-            wait = settings.echo_retry_base_s * (2**attempt)
-            resp = httpx.get(url, params=query, timeout=settings.hydro_request_timeout_s)
-            if resp.status_code == 429 and not last:
-                log.info("echo.throttled", service=service, attempt=attempt, wait_s=wait)
-                time.sleep(wait)
-                continue
-            resp.raise_for_status()
-            body = resp.json()
-            if _still_working(body):
-                if last:
-                    raise EchoError(f"ECHO {service} query still building after every retry")
-                log.info("echo.working", service=service, attempt=attempt, wait_s=wait)
-                time.sleep(wait)
-                continue
-            return body
-        return None  # unreachable: loop either returns or raises
+        return _echo_http.get_json(
+            settings,
+            url,
+            query,
+            label=service,
+            not_ready=_still_working,
+            on_never_ready=lambda: EchoError(
+                f"ECHO {service} query still building after every retry"
+            ),
+        )
 
     # Namespace the cache key by service so get_facilities and get_qid don't collide.
     payload, trace = cached_get_traced(

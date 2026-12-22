@@ -7235,15 +7235,15 @@
           "pounds": 52697.0
         },
         {
-          "chemical": "Trichloroethylene",
-          "cas": "79-01-6",
+          "chemical": "Chromium",
+          "cas": "7440-47-3",
           "toxicity_category": "Carcinogen",
           "score": 0.0,
           "pounds": 5.0
         },
         {
-          "chemical": "Chromium",
-          "cas": "7440-47-3",
+          "chemical": "Trichloroethylene",
+          "cas": "79-01-6",
           "toxicity_category": "Carcinogen",
           "score": 0.0,
           "pounds": 5.0

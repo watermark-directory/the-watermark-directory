@@ -12,9 +12,10 @@ same records as two national files, and this module reads them:
   name) and ``ICIS_PERMITS.csv`` (one row per permit *version*: status, POTW indicator,
   permit type, design flow, receiving water).
 
-Both are cached under the git-ignored ``data/cache/hydrology/echo-bulk/`` with a sidecar
-recording the URL, the server's ``Last-Modified``, the retrieval time and the sha256, and are
-streamed out of the zip, never extracted. The output is :class:`echo.HucResult` rows, so
+Both are cached once per machine checkout in the shared bulk store
+(:mod:`watermark.connectors.bulk`, ``data/cache/bulk/echo/``) with a sidecar recording the URL,
+the server's ``Last-Modified``, the retrieval time and the sha256, and are streamed out of the
+zip, never extracted. The output is :class:`echo.HucResult` rows, so
 deduplication, the curated overlay and the YAML writer are the live path's own.
 
 **What this is not.** It does not reproduce ECHO's ``p_act=Y`` "active" set, and does not
@@ -31,11 +32,7 @@ silently equated with the live one.
 from __future__ import annotations
 
 import csv
-import hashlib
 import io
-import json
-import os
-import tempfile
 import zipfile
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -44,7 +41,7 @@ from pathlib import Path
 from typing import Any
 
 from watermark.config import Settings, get_settings
-from watermark.connectors import to_float, to_int, to_str
+from watermark.connectors import bulk, to_float, to_int, to_str
 from watermark.hydrology.connectors._cache import HydroOfflineError
 from watermark.hydrology.connectors.echo import Basin, Facility, HucResult, resolve_basin
 from watermark.logging import get_logger
@@ -149,68 +146,26 @@ CAVEATS: tuple[str, ...] = (
 )
 
 
+_SOURCE_DIR = "echo"
+
+
 class EchoBulkError(RuntimeError):
     """A bulk file is missing a member or column this module reads."""
 
 
 def cache_dir(settings: Settings) -> Path:
-    return settings.hydro_cache_dir / "echo-bulk"
+    """The shared bulk store's ECHO folder — one copy per machine checkout, not per worktree."""
+    return settings.bulk_cache_dir / _SOURCE_DIR
 
 
-def _sidecar(path: Path) -> Path:
-    return path.with_name(path.name + ".json")
+def _legacy_paths(settings: Settings, name: str) -> tuple[Path, ...]:
+    """Where ``name`` was cached before the shared store (#2245): ``data/cache/hydrology/
+    echo-bulk/`` of THIS checkout, then of the main one. One path for a relocated ``data_dir``."""
+    rel = Path("hydrology") / "echo-bulk" / name
+    return tuple(dict.fromkeys((settings.cache_dir / rel, settings.shared_cache_dir / rel)))
 
 
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def _download(settings: Settings, name: str, path: Path) -> None:
-    """Stream ``name`` to ``path`` atomically and record its sidecar (mirrors ``rsei._download``)."""
-    import httpx
-
-    url = f"{BASE_URL}/{name}"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    log.info("echo_bulk.download", url=url, dest=str(path))
-    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f"{path.name}.", suffix=".part")
-    tmp = Path(tmp_name)
-    digest = hashlib.sha256()
-    try:
-        with (
-            os.fdopen(fd, "wb") as out,
-            httpx.stream(
-                "GET", url, timeout=settings.hydro_request_timeout_s, follow_redirects=True
-            ) as resp,
-        ):
-            resp.raise_for_status()
-            last_modified = resp.headers.get("last-modified")
-            for chunk in resp.iter_bytes():
-                out.write(chunk)
-                digest.update(chunk)
-        os.replace(tmp, path)
-    finally:
-        tmp.unlink(missing_ok=True)
-    meta = {
-        "url": url,
-        "last_modified": last_modified,
-        "retrieved_at": datetime.now(UTC).isoformat(),
-        "sha256": digest.hexdigest(),
-        "bytes": path.stat().st_size,
-    }
-    _sidecar(path).write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-
-
-@dataclass(frozen=True)
-class Archive:
-    """One bulk archive as consumed: its path and the sidecar VERIFIED against its bytes."""
-
-    path: Path
-    record: dict[str, Any]
-    downloaded: bool  # fetched in this run, not reused from the cache
+Archive = bulk.Archive
 
 
 def ensure(settings: Settings, name: str, *, refresh: bool = False) -> Archive:
@@ -218,46 +173,46 @@ def ensure(settings: Settings, name: str, *, refresh: bool = False) -> Archive:
 
     A cached archive is reused (offline included) only when its bytes still hash to the
     sidecar's ``sha256``, so the provenance published with an inventory is bound to the
-    archive the rows were read from; a mismatched pair is refused, never trusted.
+    archive the rows were read from; a mismatched pair is refused, never trusted. One copy
+    serves every site and worktree (:mod:`watermark.connectors.bulk`); a copy left at the
+    old per-worktree path is adopted rather than downloaded again.
     """
-    path = cache_dir(settings) / name
-    cached = path.is_file() and _sidecar(path).is_file()
-    if refresh and settings.hydro_offline:
-        raise HydroOfflineError(f"cannot refresh ECHO bulk file {name}: hydro_offline is set")
-    downloaded = False
-    if refresh or not cached:
-        if settings.hydro_offline:
-            raise HydroOfflineError(
-                f"ECHO bulk file {name} is not cached at {path} and hydro_offline is set; "
-                "run online once to download it."
-            )
-        _download(settings, name, path)
-        downloaded = True
-    record = file_record(path)
-    if _sha256(path) != record.get("sha256"):
-        raise EchoBulkError(
-            f"{path} does not match its sidecar sha256; the cache pair is inconsistent. "
-            "Re-run with --refresh-bulk to download it again."
+    try:
+        return bulk.ensure(
+            settings.bulk_cache_dir,
+            source=_SOURCE_DIR,
+            name=name,
+            url=f"{BASE_URL}/{name}",
+            offline=settings.hydro_offline,
+            timeout_s=settings.hydro_request_timeout_s,
+            refresh=refresh,
+            legacy_paths=_legacy_paths(settings, name),
+            offline_error=HydroOfflineError,
         )
-    return Archive(path=path, record=record, downloaded=downloaded)
+    except bulk.BulkArchiveError as exc:
+        raise EchoBulkError(f"{exc} Re-run with --refresh-bulk to download it again.") from exc
 
 
 def file_record(path: Path) -> dict[str, Any]:
     """The sidecar recorded when ``path`` was downloaded."""
-    data: dict[str, Any] = json.loads(_sidecar(path).read_text(encoding="utf-8"))
-    return data
+    return bulk.file_record(path)
 
 
-def _rows(path: Path, member: str, needed: tuple[str, ...]) -> Iterator[dict[str, str]]:
-    """Rows of one CSV member, streamed out of the zip; columns checked by NAME first."""
-    with zipfile.ZipFile(path) as zf:
+def _rows(archive: Archive, member: str, needed: tuple[str, ...]) -> Iterator[dict[str, str]]:
+    """Rows of one CSV member, streamed out of the zip; columns checked by NAME first.
+
+    Read through the archive's pinned handle, never by reopening its path: a concurrent
+    refresh would otherwise feed this pull bytes its recorded provenance does not describe.
+    """
+    name = archive.path.name
+    with zipfile.ZipFile(archive.handle) as zf:
         if member not in zf.namelist():
-            raise EchoBulkError(f"{path.name} has no member {member}")
+            raise EchoBulkError(f"{name} has no member {member}")
         with zf.open(member) as raw:
             reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8", errors="replace"))
             missing = [c for c in needed if c not in (reader.fieldnames or [])]
             if missing:
-                raise EchoBulkError(f"{path.name}/{member} lacks columns {missing}")
+                raise EchoBulkError(f"{name}/{member} lacks columns {missing}")
             yield from reader
 
 
@@ -355,25 +310,31 @@ def fetch_basin_bulk(
     settings = settings or get_settings()
     now = now or datetime.now(UTC)
     b = resolve_basin(basin)
-    archives = {name: ensure(settings, name, refresh=refresh) for name in (EXPORTER, NPDES)}
-    exporter, npdes = archives[EXPORTER].path, archives[NPDES].path
+    archives: dict[str, Archive] = {}
+    try:
+        for name in (EXPORTER, NPDES):
+            archives[name] = ensure(settings, name, refresh=refresh)
+        exporter, npdes = archives[EXPORTER], archives[NPDES]
 
-    frs: dict[str, dict[str, str]] = {}
-    for row in _rows(exporter, _EXPORTER_CSV, EXPORTER_COLUMNS):
-        if row["NPDES_FLAG"] == "Y" and (row["FAC_DERIVED_HUC"] or "")[:8] in b.huc8s:
-            frs[row["REGISTRY_ID"]] = row
+        frs: dict[str, dict[str, str]] = {}
+        for row in _rows(exporter, _EXPORTER_CSV, EXPORTER_COLUMNS):
+            if row["NPDES_FLAG"] == "Y" and (row["FAC_DERIVED_HUC"] or "")[:8] in b.huc8s:
+                frs[row["REGISTRY_ID"]] = row
 
-    icis = {
-        row["NPDES_ID"]: row
-        for row in _rows(npdes, _FACILITIES_CSV, FACILITY_COLUMNS)
-        if row["FACILITY_UIN"] in frs
-    }
+        icis = {
+            row["NPDES_ID"]: row
+            for row in _rows(npdes, _FACILITIES_CSV, FACILITY_COLUMNS)
+            if row["FACILITY_UIN"] in frs
+        }
 
-    latest: dict[str, dict[str, str]] = {}
-    for row in _rows(npdes, _PERMITS_CSV, PERMIT_COLUMNS):
-        key = row["EXTERNAL_PERMIT_NMBR"]
-        if key in icis and (key not in latest or _version(row) > _version(latest[key])):
-            latest[key] = row
+        latest: dict[str, dict[str, str]] = {}
+        for row in _rows(npdes, _PERMITS_CSV, PERMIT_COLUMNS):
+            key = row["EXTERNAL_PERMIT_NMBR"]
+            if key in icis and (key not in latest or _version(row) > _version(latest[key])):
+                latest[key] = row
+    finally:
+        for a in archives.values():
+            a.close()
 
     stamps = [str(a.record["retrieved_at"]) for a in archives.values()]
     replayed = any(_replayed(a, settings, now) for a in archives.values())

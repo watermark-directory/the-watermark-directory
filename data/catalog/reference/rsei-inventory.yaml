@@ -38,4 +38,7 @@ notes: Per-facility RSEI Score/Hazard/pounds for Allen County, OH (FIPS 39003), 
   `rsei_fips`, which for a straddling base is a different county. It never replaces `inventory.yaml`; the
   county backdrop stays the readiness floor signal. A facility's cumulative Score/Cancer/Non-cancer/Hazard/pounds
   total its UNROUNDED per-year values and round once; only the per-year `years` entries are rounded
-  individually, so a score spread thinly across years no longer floors to 0.0.
+  individually, so a score spread thinly across years no longer floors to 0.0. `top_chemicals` ties (equal
+  Score and pounds) break on chemical name, CAS and number, so the order no longer depends on the hash seed.
+  `watermark rsei --all-sites` regenerates every registered site's inventory in one pass over the archive,
+  which is cached once in the shared bulk store rather than per worktree.
