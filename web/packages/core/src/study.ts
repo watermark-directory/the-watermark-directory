@@ -1050,11 +1050,12 @@ function pvStat(
 function floodzoneCaveat(fz: CampusFloodzoneFeed): string {
   const inside = fz.in_parcels_zones ?? [];
   const nearby = fz.nearby_zones ?? [];
+  const zones = (labels: string[]): string => `Zone${labels.length > 1 ? "s" : ""} ${labels.join(", ")}`;
   const finding =
     inside.length > 0
-      ? `the recorded campus parcels intersect the FEMA Special Flood Hazard Area (Zone ${inside.join(", ")})`
+      ? `the recorded campus parcels intersect the FEMA Special Flood Hazard Area (${zones(inside)})`
       : nearby.length > 0
-        ? `the recorded campus parcels intersect no FEMA Special Flood Hazard Area, but Zone ${nearby.join(", ")} lies within ${fz.nearby_buffer_m} m of them`
+        ? `the recorded campus parcels intersect no FEMA Special Flood Hazard Area, but ${zones(nearby)} ${nearby.length > 1 ? "lie" : "lies"} within ${fz.nearby_buffer_m} m of them`
         : `the recorded campus parcels intersect no FEMA Special Flood Hazard Area, and none lies within ${fz.nearby_buffer_m} m of them`;
   return (
     `Floodplain [reference]: ${finding}. This is a parcel overlay, not a building footprint — the ` +

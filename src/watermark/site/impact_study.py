@@ -1070,15 +1070,19 @@ def _floodzone_caveat(fz: Mapping[str, Any]) -> str:
     inside = list(fz.get("in_parcels_zones") or [])
     nearby = list(fz.get("nearby_zones") or [])
     buffer_m = fz.get("nearby_buffer_m")
+
+    def zones(labels: list[str]) -> str:
+        return f"Zone{'s' if len(labels) > 1 else ''} {', '.join(labels)}"
+
     if inside:
         finding = (
             f"the recorded campus parcels intersect the FEMA Special Flood Hazard Area "
-            f"(Zone {', '.join(inside)})"
+            f"({zones(inside)})"
         )
     elif nearby:
         finding = (
             "the recorded campus parcels intersect no FEMA Special Flood Hazard Area, but "
-            f"Zone {', '.join(nearby)} lies within {buffer_m} m of them"
+            f"{zones(nearby)} lie{'' if len(nearby) > 1 else 's'} within {buffer_m} m of them"
         )
     else:
         finding = (
