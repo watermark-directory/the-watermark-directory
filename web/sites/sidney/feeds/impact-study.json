@@ -189,7 +189,9 @@
       "statusReasons": [],
       "stats": [],
       "gaps": [],
-      "caveats": []
+      "caveats": [
+        "Floodplain [reference]: the recorded campus parcels intersect the FEMA Special Flood Hazard Area (Zone AE). This is a parcel overlay, not a building footprint — the parcels are the whole recorded assemblage, and no site plan on the record places a structure on them. Source: 39149C_FIS1; finding committed at data/reference/hydrology/sidney/campus-floodzone.yaml."
+      ]
     }
   },
   {

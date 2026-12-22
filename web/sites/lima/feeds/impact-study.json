@@ -211,7 +211,9 @@
       "statusReasons": [],
       "stats": [],
       "gaps": [],
-      "caveats": []
+      "caveats": [
+        "Floodplain [reference]: the recorded campus parcels intersect no FEMA Special Flood Hazard Area, but Zones AE, AE (FLOODWAY) lie within 50 m of them. This is a parcel overlay, not a building footprint — the parcels are the whole recorded assemblage, and no site plan on the record places a structure on them. Source: 39003C_FIS5; finding committed at data/reference/hydrology/campus-floodzone.yaml."
+      ]
     }
   },
   {
