@@ -1,10 +1,10 @@
 {
   "site": "van-wert",
   "bundle_version": "1.0.0",
-  "contract_version": "2.15.0",
-  "generated_at": "2026-12-22T20:52:33+00:00",
-  "feed_count": 38,
-  "row_total": 951,
+  "contract_version": "2.16.0",
+  "generated_at": "2026-12-22T21:41:17+00:00",
+  "feed_count": 39,
+  "row_total": 952,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -228,6 +228,14 @@
       "path": "feeds/thermal.json",
       "media_type": "application/json",
       "schema": "schemas/thermal.schema.json",
+      "kind": "object",
+      "count": 1
+    },
+    {
+      "name": "campus-floodzone",
+      "path": "feeds/campus-floodzone.json",
+      "media_type": "application/json",
+      "schema": "schemas/campus-floodzone.schema.json",
       "kind": "object",
       "count": 1
     },
