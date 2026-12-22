@@ -250,7 +250,7 @@ def test_curated_leads_ride_the_gaps_and_validate_against_the_board() -> None:
     assert fiscal.model.status == "na"  # facility-less: fiscal watches; the joins still ship
     assert fiscal.lead_ids == ["PRR-04", "GH-35"]
     # An uncurated site ships clean rows — never a borrowed or fuzzy-matched join.
-    assert _build({}, {}, site="urbana", facility_domain="absent")["fiscal"].lead_ids == []
+    assert _build({}, {}, site="findlay", facility_domain="absent")["fiscal"].lead_ids == []
 
 
 def test_unknown_curated_lead_fails_the_export() -> None:

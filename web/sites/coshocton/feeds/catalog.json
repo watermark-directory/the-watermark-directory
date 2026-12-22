@@ -1119,11 +1119,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "ab821232cded3858d996f350231fb71ae950735acc654f50b486d271038fd06d",
+      "size_bytes": 32082,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1226,11 +1226,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3",
+      "size_bytes": 5381,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1340,11 +1340,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "c462f8951c05c825bdad18a1ad6a5f45747cfa84ff7dffee22fa328ec36b4396",
+      "size_bytes": 3721,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1978,11 +1978,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "3900bdaffb5584601ada2112fdf0f8554511ee8965a1a7df6dd2a1df99cb31cb",
+      "size_bytes": 2644,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3243,11 +3243,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "3ec33b932207e3c4b3a94d874bb056a9d7275f2ddd3428eaaf3a87f615cdcaa7",
+      "size_bytes": 73949,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3260,6 +3260,57 @@
       "confidence": "medium",
       "note": "watermark rsei",
       "verified": true
+    }
+  },
+  {
+    "id": "subdivisions-coshocton",
+    "title": "Coshocton County Political-Subdivision Meeting-Records Registry (Coshocton)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard coshocton` (2026-12-22). No Coshocton County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site coshocton subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:coshocton",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "coshocton-county",
+      "coshocton",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/coshocton/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "21c8a0b5370f3cdbd88aaf9da80f9c528a4f6cf0a4837d35e8784a2c5ff1838e",
+      "size_bytes": 1210,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard coshocton` (2026-12-22). No Coshocton County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site coshocton subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {

@@ -1065,11 +1065,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "272e07b6c0170a0497a09a4533e63ce1fa4a49ab727e667316283997d46a90aa",
+      "size_bytes": 33613,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1172,11 +1172,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3",
+      "size_bytes": 5381,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -1924,11 +1924,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "108013cc9a381088e7304d691498c41ed3a0647439efa284a41766c212e3fa1d",
+      "size_bytes": 2646,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3189,11 +3189,11 @@
       }
     ],
     "observed": {
-      "exists": false,
-      "sha256": null,
-      "size_bytes": 0,
+      "exists": true,
+      "sha256": "2c973c891152a9754c1804fb1143e0c5b7291f816806cc014f41d4f1892b30d6",
+      "size_bytes": 4140,
       "lfs_materialized": true,
-      "file_count": 0,
+      "file_count": 1,
       "stale": false,
       "asof": null
     },
@@ -3206,6 +3206,57 @@
       "confidence": "medium",
       "note": "watermark rsei",
       "verified": true
+    }
+  },
+  {
+    "id": "subdivisions-athens",
+    "title": "Athens County Political-Subdivision Meeting-Records Registry (Athens)",
+    "scope": "reference",
+    "collection": "subdivisions",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-curated registry, scaffolded empty by `watermark onboard athens` (2026-12-22). No Athens County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site athens subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+    "external_url": null,
+    "license": "Public records (local government open data)",
+    "access_tier": "public",
+    "site_scope": "site:athens",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "subdivisions",
+      "civic",
+      "athens-county",
+      "athens",
+      "meeting-records"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/subdivisions/athens/subdivisions.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "16df9d8f21ab037ecee7e6caf5db5d9c4efb2d184efe9dbff5dacc811cb62341",
+      "size_bytes": 1189,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-curated registry, scaffolded empty by `watermark onboard athens` (2026-12-22). No Athens County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site athens subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
     }
   },
   {

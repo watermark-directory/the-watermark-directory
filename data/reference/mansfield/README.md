@@ -41,7 +41,7 @@ values are pulled from cited public sources; regenerate, don't hand-edit.
 - **Right-state guard:** Richland County **OHIO** (FIPS 39139), owner city Mansfield OH 449xx,
   WKID 3734 (NAD83 Ohio North ftUS) reprojected to WGS84. Not the same-named Richland Co WI/SC/IL.
 - Onboarding/first-footprint seed — **review every value against a cited source before promotion**
-  (`web/src/lib/sites.ts` `status`/`selectable` is parity-gated).
+  (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`, is parity-gated).
 
 ## Regenerate
 

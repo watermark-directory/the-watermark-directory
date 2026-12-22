@@ -212,14 +212,14 @@ describe("the curated gap→lead joins never drift off the board", () => {
     }
     // `studyGapLeads` is the thin reader of those rows (the annex's residual-asks register).
     expect(studyGapLeads("lima", "fiscal")).toEqual(["PRR-04", "GH-35"]);
-    expect(studyGapLeads("urbana", "fiscal")).toEqual([]);
+    expect(studyGapLeads("findlay", "fiscal")).toEqual([]);
   });
 
   it("a chapter's rendered gaps carry the curated joins (lima fiscal → the withheld CBA)", () => {
     const m = studyChapterModel("fiscal", "lima");
     expect(m.gaps[0]?.leadIds).toEqual(["PRR-04", "GH-35"]);
     // Uncurated sites keep clean panels — never a borrowed or fuzzy-matched join.
-    const u = studyChapterModel("fiscal", "urbana");
+    const u = studyChapterModel("fiscal", "findlay");
     expect(u.gaps[0]?.leadIds ?? []).toEqual([]);
   });
 });

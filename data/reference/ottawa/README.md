@@ -65,7 +65,7 @@ Per-site onboarding tree for the Ottawa watershed point (basin: maumee), scaffol
 
 ## Known gaps & caveats
 
-- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` + `web/packages/core/src/sites.ts` `status`/`selectable`, parity-gated).
+- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
 - **Parcel** GIS is wired (`PUTNAM_PARCEL_SCHEMA` — the county's self-hosted `Parcels/Parcels` layer 0, owner + auditor CAMA values on one layer). Two traps on it, both found while committing the assemblage:
   - The **`District` and `Class` columns are unreliable**. Both read `0` on *both* campus parcels while the neighbouring IL 1536 reads `District 32` / `Class 3`, so a `District = 32` filter **silently drops the campus**. Filter on `PIN` or on the populated `CLASS_1` column — never on `District` or `Class`.
   - The wired layer **lags its own sibling on ownership**. `Parcels/ParcelsJoined` carries conveyances layer 0 has not picked up (237 N Pratt St: `HEEBSH`/2021-06-30 on layer 0 vs `FAWCETT`/2026-06-02 on ParcelsJoined; IL 1542: `MELISA WAY LLC` vs `MEYER PROPERTIES LLC`). For **both** campus parcels the two services **agree**, so the committed record is corroborated across both and unaffected. ParcelsJoined is not the wired source because it is thinner where it matters — no appraised values, no sale date/amount, acreage rounded to 2 dp — and it keys on `Parcel2` (dashless) / `Parcel` (dashed), so a PIN-shaped query against `Parcel` returns **zero rows rather than an error**. Re-checking the two owners against ParcelsJoined on each re-pull is the standing follow-up.

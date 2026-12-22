@@ -103,7 +103,7 @@ The three **civic/flood** holdings the Blanchard story walks: 26 parcels, **1,92
 ## Known gaps & caveats
 
 - Onboarding seed — **review every value against a cited source before promotion**
-  (`data/sites.yaml` + `web/packages/core/src/sites.ts` `status`/`selectable`, parity-gated).
+  (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
 - **There is no owner field here, and the property names say so.** The OGRIP public view is
   owner-redacted (`OHIO_STATEWIDE_PARCEL_SCHEMA` sets `owner_field=""`, and the connector's `owner`
   decodes to `null`). Both files therefore carry **`owner_mailing_name`** — the recipient line of

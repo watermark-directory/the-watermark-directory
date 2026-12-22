@@ -470,3 +470,34 @@ def test_only_springfield_is_a_county_benchmark_and_the_flag_is_silent_elsewhere
             continue
         text = (REPO_ROOT / "data" / SITES[slug].grid_relpath).read_text(encoding="utf-8")
         assert "county_benchmark" not in text, slug
+
+
+def test_only_a_recorded_territory_check_claims_a_confirmed_boundary() -> None:
+    """The note says the boundary "is formally confirmed" only where the profile records the check
+    (``serving_utility_territory_check``) and names it (CodeRabbit on PR #2387). A utility
+    identified from the county-grained EIA-861 file, a Census centroid or a city page is
+    identified, not boundary-checked: Lancaster (a city ordinance; South Central Power also in the
+    city), Piketon (an untagged citation naming the PORTS interconnect, no boundary read) and
+    Troy-Piqua (whose own citation calls its muni/IOU split [inference]) all say it is NOT yet
+    confirmed. A municipal names the EIA-861 file rather than a regulator's map."""
+
+    def note(site: str, name: str, ownership: str = "Investor Owned") -> str:
+        settings = Settings(site=site, data_dir=REPO_ROOT / "data")
+        return _serving_utility(settings, name, ownership=ownership).note
+
+    for site in ("lancaster", "piketon", "troy-piqua"):
+        assert not SITES[site].serving_utility_territory_check, site
+        n = note(site, "Ohio Power Co")
+        assert "NOT yet confirmed" in n and "formally confirmed" not in n, site
+    assert "PUCO map (#94)" in note("lancaster", "Ohio Power Co")
+
+    assert SITES["findlay"].serving_utility_territory_check
+    checked = note("findlay", "Ohio Power Co")
+    assert "formally confirmed: PUCO certified-territory map" in checked
+    assert "NOT yet confirmed" not in checked
+
+    muni = note("wapakoneta", "City of Wapakoneta - (OH)", ownership="Municipal")
+    assert "PUC-certified IOU territory" in muni
+    assert "NOT yet confirmed" in muni
+    assert "EIA-861 service-territory file (#94)" in muni
+    assert "home rule, OH map" not in muni

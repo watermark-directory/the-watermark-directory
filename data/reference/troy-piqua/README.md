@@ -31,7 +31,7 @@ Per-site onboarding tree for the Troy · Piqua watershed point (basin: great-mia
 
 ## Known gaps & caveats
 
-- Onboarding seed — **review every value against a cited source before promotion** (`web/src/lib/sites.ts` `status`/`selectable`, parity-gated).
+- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
 - **Parcel** GIS is now wired (`MIAMI_PARCEL_SCHEMA` — county AGOL `parcel_joined`); City of Troy / Piqua **zoning** GIS is still `[open]` and is **not** populated by the portable reach connectors (it needs a per-jurisdiction connector — see `docs/onboarding.md`).
 - The recorder **deed instrument numbers** (OR book/page) for the J5 conveyances remain `[open]` — the auditor CAMA gives sale date/amount but not the instrument locator.
 
