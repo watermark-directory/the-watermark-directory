@@ -535,3 +535,23 @@ def test_wilmington_reach_is_screened_end_to_end(
     # 47% and the ratio to a flat "0.00:1", which reads as no measurement at all.
     assert "0.0068 cfs" in check.detail
     assert "0.0015:1" in check.detail
+
+
+def test_peer_without_its_own_watch_items_is_refused_not_given_limas(
+    hydro_settings_for: Callable[[str], Settings],
+) -> None:
+    # The periplus watch-items are Lima's WWTP graph + BOSC forcemains. A peer that has not
+    # committed its own used to fall back to them, so `--site toledo hydro` printed Lima's loop
+    # and `scenario --write` stored it as Toledo's hydrology-scenarios feed. It is refused now.
+    toledo = hydro_settings_for("toledo")
+    assert not bal.has_site_watch_items(toledo)
+    with pytest.raises(bal.NoSiteWatchItemsError, match="toledo"):
+        build_water_balance(settings=toledo, live=False)
+    with pytest.raises(bal.NoSiteWatchItemsError):
+        run_baseline(settings=toledo, live=False)
+
+
+def test_reference_site_still_reads_the_periplus_graph(hydro_settings: Settings) -> None:
+    assert not bal.has_site_watch_items(hydro_settings)  # Lima's graph is the periplus import
+    path = bal._default_watch_items(hydro_settings)
+    assert path.parts[-2:] == ("periplus", "watch-items.geojson")

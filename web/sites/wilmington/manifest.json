@@ -1,10 +1,10 @@
 {
   "site": "wilmington",
   "bundle_version": "1.0.0",
-  "contract_version": "2.15.0",
-  "generated_at": "2026-12-22T20:13:22+00:00",
-  "feed_count": 36,
-  "row_total": 706,
+  "contract_version": "2.14.0",
+  "generated_at": "2026-12-22T20:33:50+00:00",
+  "feed_count": 35,
+  "row_total": 705,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -222,14 +222,6 @@
       "schema": "schemas/air-scenarios.schema.json",
       "kind": "collection",
       "count": 0
-    },
-    {
-      "name": "campus-floodzone",
-      "path": "feeds/campus-floodzone.json",
-      "media_type": "application/json",
-      "schema": "schemas/campus-floodzone.schema.json",
-      "kind": "object",
-      "count": 1
     },
     {
       "name": "cooling-reconciliation",
