@@ -15,6 +15,35 @@ Provisioning a secret for the *first* time is the easy case and lives in
 > "succeeds", writes a key nothing reads, and the rotation lands nowhere. The commands below
 > are the correct ones.
 
+## Before you start
+
+Rotation runs from an operator's machine. [`deploy-infra.yml`](../.github/workflows/deploy-infra.yml)
+is skipped until the `DEPLOY_PULUMI_STACK` repo variable is set, so today no CI job applies this
+stack for you. Clear all four of these **before touching a provider console**:
+
+1. **State backend.** From `deploy/`, after `npm ci`: `pulumi stack select prod` succeeds (needs the
+   AWS profile named in the backend URL).
+2. **Secrets provider.** `pulumi config get watermark-deploy:tipsAppId > /dev/null` exits 0. Don't use
+   a bare `pulumi config` for this: it masks secrets without decrypting them, so it passes with a
+   wrong passphrase or none. The committed
+   `Pulumi.prod.yaml` carries an `encryptionsalt` and no `secretsprovider: awskms://…`, which is
+   Pulumi's **passphrase** provider: expect to need `PULUMI_CONFIG_PASSPHRASE`, whatever
+   [`README.md`](README.md) says about awskms. This repo is public, so the committed ciphertext is
+   only as strong as that passphrase. Moving to KMS is
+   `pulumi stack change-secrets-provider "awskms://<key-arn>"`; it does not protect ciphertext
+   already in git history, so rotate those values after the move.
+3. **Cloudflare token.** `CLOUDFLARE_API_TOKEN` is exported, with **Turnstile Sites: Write**.
+4. **A clean plan.** `pulumi preview --refresh` succeeds and shows no change you can't explain. Stop on
+   any **secret** it wants to delete: `ASK_PLUGIN_TOKEN` and `COGNITO_CLIENT_SECRET` are set outside
+   Pulumi, so either could show up here. `GITHUB_OWNER` / `GITHUB_REPO` may too; those live in
+   [`web/wrangler.toml`](../web/wrangler.toml) and have defaults in code. One expected failure: until
+   `anthropicApiKey` is in the stack config, the preview throws on the `ask=true` guard. Follow the
+   first-rotation note under [`ANTHROPIC_API_KEY`](#anthropic_api_key--operator-supplied-two-copies).
+
+**Rotate `ANTHROPIC_API_KEY` first, `TURNSTILE_SECRET_KEY` second.** `./rotate.sh turnstile` rotates
+at Cloudflare *before* it runs `pulumi up`. If the stack can't apply, the two-hour clock is already
+running with no way to push the new secret. Never start Turnstile until step 4 passes.
+
 ## The three classes
 
 Which class a secret belongs to determines the whole procedure, so start here.
@@ -32,7 +61,7 @@ Every secret that reaches production, its class, and what breaks if the rotation
 | Secret (env var) | Config key | Class | Consumers | Blast radius |
 | --- | --- | --- | --- | --- |
 | `TURNSTILE_SECRET_KEY` | *(none — `turnstile.secret`)* | Pulumi-provisioned | [`ask.ts`](../web/functions/api/ask.ts), [`submit.ts`](../web/functions/api/submit.ts) | **both** public forms at once |
-| `ANTHROPIC_API_KEY` | `anthropicApiKey` | operator-supplied | [`ask.ts`](../web/functions/api/ask.ts) | `/api/ask` |
+| `ANTHROPIC_API_KEY` | `anthropicApiKey` | operator-supplied | [`ask.ts`](../web/functions/api/ask.ts); a separate GitHub Actions copy (see below) | `/api/ask`; the research workflows |
 | `HONEYCOMB_API_KEY` | `honeycombApiKey` | operator-supplied | edge OTel, [`rum.ts`](../web/functions/api/rum.ts) | telemetry only — **never user-facing** |
 | `TIPS_APP_ID` | `tipsAppId` | operator-supplied | [`submit.ts`](../web/functions/api/submit.ts) | `/api/submit` |
 | `TIPS_APP_PRIVATE_KEY` | `tipsAppPrivateKey` | operator-supplied | [`submit.ts`](../web/functions/api/submit.ts) | `/api/submit` |
@@ -59,7 +88,8 @@ Three hops. A rotation that "didn't work" has almost always stalled at one of th
 fail in different, non-obvious ways:
 
 1. **`pulumi config set --secret`** writes the encrypted value into
-   [`Pulumi.prod.yaml`](Pulumi.prod.yaml) (awskms-encrypted; safe to commit).
+   [`Pulumi.prod.yaml`](Pulumi.prod.yaml) (encrypted by the stack's secrets
+   provider; see [Before you start](#before-you-start) for which one that is).
 2. **`pulumi up`** writes it to the Pages **project** as a `secret_text` env var
    ([`index.ts`](index.ts) `pageEnvVars`). At this point it exists on the project.
 3. The **deployment** serves it. Cloudflare's docs are inconsistent about whether a project-level
@@ -173,19 +203,38 @@ Three things to hold onto:
   ([`deploy-infra.yml`](../.github/workflows/deploy-infra.yml)), so an apply through the workflow
   refreshes on its own; a *local* `pulumi up` does not, hence the explicit `--refresh` above.
 
-### `ANTHROPIC_API_KEY` — operator-supplied
+### `ANTHROPIC_API_KEY` — operator-supplied, two copies
 
 Issued in the Anthropic Console. Anthropic keys are independent — creating a new one does not
 invalidate the old, so the overlap window is free and there is no excuse for skipping it.
 
+The name exists in **two** places, and Pulumi owns only the first:
+
+1. the Pages Function secret (`watermark-deploy:anthropicApiKey` → `pulumi up`);
+2. the **`ANTHROPIC_API_KEY` GitHub Actions secret**, read by
+   [`research.yml`](../.github/workflows/research.yml),
+   [`agent-worker.yml`](../.github/workflows/agent-worker.yml) and
+   [`ask-eval.yml`](../.github/workflows/ask-eval.yml).
+
+Nothing records whether they hold the same key. Check in the Console before deleting the old one,
+or the workflows lose their credential. Local `.env` files may hold it too.
+
 ```bash
 # 1. Create the new key in the Anthropic Console (console.anthropic.com → API keys).
 #    Leave the old one active.
+#    Test it directly, before it goes anywhere (a one-token call). Expect HTTP 200.
+bash -c 'read -rsp "New key: " k; echo
+  printf "header = \"x-api-key: %s\"\n" "$k" | curl --config - -sS -w "\nHTTP %{http_code}\n" \
+    https://api.anthropic.com/v1/messages \
+    -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
+    -d "{\"model\":\"claude-opus-4-8\",\"max_tokens\":1,\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}]}"'
 # 2-3. Set + apply. The value is prompted for without echo and handed to Pulumi on stdin,
 #      so it never lands in shell history or in `ps`.
 ./rotate.sh set anthropicApiKey        # prompts, then runs `pulumi up`
 # 4. Verify.
-./rotate.sh verify --deep              # --deep makes a real /api/ask call, exercising the key
+./rotate.sh verify --deep              # SKIPs the key check while /api/ask is gated (see below)
+#    If the Actions secret held the old key, update it too (prompts for the value):
+gh secret set ANTHROPIC_API_KEY
 # 5. Delete the old key in the Console.
 ```
 
@@ -195,14 +244,20 @@ invalidate the old, so the overlap window is free and there is no excuse for ski
 > on 2026-12-22). So it was set by a path nobody recorded: an operator's uncommitted config, or the
 > dashboard. Until it is committed, `pulumi up` from a clean checkout throws on the `ask=true` guard
 > in [`index.ts`](index.ts). `./rotate.sh set anthropicApiKey` writes the new value into
-> `Pulumi.prod.yaml` (awskms-encrypted, safe to commit), so this rotation is also the fix:
-> **commit that file afterwards.** If `pulumi up` reports other drift in the preview, such as a
-> project env var it wants to delete, stop and reconcile before you confirm.
+> `Pulumi.prod.yaml` (encrypted), so this rotation is also the fix:
+> **commit that file afterwards.** But `set` runs `pulumi up` *without* `--refresh`, so its plan
+> can't show drift on the live project. This first time, replace steps 2-4 with
+> `pulumi config set --secret watermark-deploy:anthropicApiKey` (prompts for the value),
+> `pulumi preview --refresh`, `pulumi up --refresh`, then `./rotate.sh verify`. If the preview wants to
+> delete a project secret, stop and reconcile before you apply.
 
 `verify` without `--deep` only proves the variable is *present* — a syntactically valid but wrong
-key passes it. `--deep` needs `ASK_PLUGIN_TOKEN` (the Turnstile bypass) to make a scripted call;
-without it, do step 4 by hand in a browser on [/ask](https://the.watermark.directory/ask) and
-confirm you get an answer or a grounded refusal rather than a 500.
+key passes it. **`--deep` can't close that gap today**: production `/api/ask` answers `503` to every
+valid question because no `ASK_BUDGET` / `ASK_RATE_LIMIT` KV is bound (checked 2026-12-22), and the
+browser check on [/ask](https://the.watermark.directory/ask) hits the same gate. Until a namespace is
+bound in [`web/wrangler.toml`](../web/wrangler.toml), the direct call in step 1 plus a green `verify`
+is the evidence for revoking. Once it is bound, use `--deep` (needs `ASK_PLUGIN_TOKEN`, the Turnstile
+bypass) or ask a question in the browser and confirm an answer or a grounded refusal.
 
 ### `TIPS_APP_ID` / `TIPS_APP_PRIVATE_KEY` — operator-supplied
 
@@ -400,7 +455,8 @@ unsubscribe link.
 
 | Secret | Manual correctness check |
 | --- | --- |
-| `TURNSTILE_SECRET_KEY` | submit the [/submit](https://the.watermark.directory/submit) form; a wrong secret gives `403 verification failed`, not a 500 |
+| `ANTHROPIC_API_KEY` | the direct API call in its procedure returns `200`; once `/api/ask` is ungated, `verify --deep` too |
+| `TURNSTILE_SECRET_KEY` | submit the [/submit](https://the.watermark.directory/submit) form (needs a sign-in, and files a public issue to close afterwards); a wrong secret gives `403 verification failed`, not a 500 |
 | `TIPS_APP_PRIVATE_KEY` | the same submission actually opens a GitHub issue |
 | `HONEYCOMB_API_KEY` | a span from the last few minutes appears in the Honeycomb dataset |
 | `storiesLakebaseUrl` | `/api/stories` returns rows rather than 503 |
