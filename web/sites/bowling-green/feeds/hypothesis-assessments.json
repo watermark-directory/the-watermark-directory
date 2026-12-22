@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "site": "bowling-green",
+    "hypothesis": "water",
+    "signal": "watch",
+    "tag": "open",
+    "sub_thesis": "coercion",
+    "group": "coercion",
+    "fields": {
+      "wwtp": "Not established — the campus's discharge route is unknown on the record (no facility NPDES outfall; no sewer-use or pretreatment instrument in hand). Water is bought from the Northwestern Water & Sewer District, which buys from the City of Bowling Green.",
+      "gap": "Not assessable until a receiving plant is established for the campus."
+    },
+    "citations": [
+      {
+        "source": "data/reference/oepa/cooling-reconciliation.yaml",
+        "source_kind": "derived",
+        "page": null,
+        "confidence": "medium",
+        "note": "B5 (#1685) outcome reservation_conflict: the reserved 0.6 MGD makeup contradicts the closed_loop_dry claim and is 12x the operator's own disclosed 0.05 MGD; neither is a metered instrument, so the pin stays closed_loop_dry. An ECHO CWA sweep of Wood County (2026-08-01) finds every campus-linked record under the construction stormwater general permit only.",
+        "verified": false
+      },
+      {
+        "source": "data/extracted/bowling-green/water-watch.yaml",
+        "source_kind": "document",
+        "page": null,
+        "confidence": "medium",
+        "note": "The water-service chain and the 50k-vs-600k gpd conflict (lead WATER-50K-VS-600K;",
+        "verified": true
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 {
   "site": "new-albany",
-  "catalog_version": "23b775e1f6232d4bf21d657dd21f9fb7850ebe7e71f13ce29fa68c7d40490ec8",
+  "catalog_version": "50050d3535fff484873a6d399c07227f31dd04baeb7f67b803e0b41b0d4d28e1",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -1170,6 +1170,14 @@
       "local_id": "npdes:4PC00001",
       "title": "City of Johnstown WWTP",
       "feed": "entities"
+    },
+    {
+      "handle": "lead:new-albany:INTEL-WATER-METER",
+      "kind": "lead",
+      "site": "new-albany",
+      "local_id": "INTEL-WATER-METER",
+      "title": "Intel Ohio One's cooling water is outside both state instruments — the City of Columbus holds the meter and the pretreatment record",
+      "feed": "leads"
     },
     {
       "handle": "record:new-albany:oepa/new-albany/4PC00001.npdes.yaml",

@@ -72,9 +72,9 @@
     "tag": "open",
     "title": "300,000 gallons a day of City water — under what agreement, and for which tenant?",
     "detail": "The approved City Commission minutes of 2025-11-18 record the Service Director saying the data center \"is expected to use approximately 300,000 gallons of water per day\", closed-loop, wastewater \"limited to restrooms and sinks\", the \"fourth-largest water user on the system\", against ~9 MGD pumped and 18 MGD capacity. The same minutes say a \"newly announced data center will be located within this expanded facility\". No water-service agreement or tap record is in the corpus, and the county regime's no-wells rule does not reach the City. Owed: the City water service agreement / tap application for 601 Benjamin Dr and any pretreatment (SIU) record at the WRF (NPDES 1PE00007*VD).",
-    "source": "data/documents/springfield/city-commission/filename-map.yaml · data/extracted/springfield/data-centers.md",
+    "source": "data/documents/springfield/city-commission/filename-map.yaml · data/extracted/springfield/data-centers.md · data/reference/oepa/cooling-reconciliation.yaml (springfield gap row)",
     "issue": 1415,
-    "note": null
+    "note": "B3 reconciliation (#1683) outcome gap: no metered makeup or blowdown, and the 0.3 MGD is a ceiling disclosed by the claim's own source, so it neither corroborates \"not evaporative\" nor re-archetypes. The records request is queued under #1688."
   },
   {
     "id": "CONSTANT-TCA-AWARD",

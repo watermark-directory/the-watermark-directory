@@ -1,0 +1,28 @@
+[
+  {
+    "id": "INTEL-WATER-METER",
+    "origin": "lead",
+    "question": "Intel Ohio One's cooling water is outside both state instruments — the City of Columbus holds the meter and the pretreatment record",
+    "detail": "The B6 reconciliation (issue 1686) is the cohort's positive control: Intel openly describes evaporative cooling, yet the harness reads its account as route_blind, not corroborated. The operating supply is purchased City of Columbus water, and the Ohio DNR withdrawal registry records withdrawals from waters of the state, not purchases. Process wastewater goes to the Columbus sanitary sewer, so there is no NPDES outfall and no DMR. Intel's whole CWA record in ECHO is three construction-phase general-permit coverages (OHGC00904, OHGC18520, OHGH00789), with no individual industrial permit and no cooling-water outfall. The ~0 the instruments return is an absence of jurisdiction, not a documented ~0. The one withdrawal on record (0.0435 MGD, registration 03498) is the campus's construction wells, not cooling makeup. OPEN — request from the City of Columbus Department of Public Utilities, under R.C. 149.43, the metered water-service consumption for the campus, the industrial pretreatment (IU) permit and its reported flow, the sewer-use agreement or capacity reservation, and the water-service agreement or will-serve letter.",
+    "source": "data/reference/oepa/cooling-reconciliation.yaml (new-albany route_blind row) · data/extracted/new-albany/data-centers.md",
+    "kind": "question",
+    "status": "unanswered",
+    "issue": 1686,
+    "hypothesis": null,
+    "hypothesis_label": null,
+    "signal": null
+  },
+  {
+    "id": "hyp:water:new-albany",
+    "origin": "hypothesis",
+    "question": "Open thread — H1 Water & Coercion @ new-albany",
+    "detail": "No documented nexus yet for new-albany under H1 Water & Coercion. The hypothesis asks: Is a town's acceptance compelled by its own Clean Water Act exposure? Fields: wwtp=City of Columbus Division of Sewerage and Drainage (Jackson Pike / Southerly) — the POTW receiving Intel Ohio One's process wastewater, gap=Not assessed: the receiving system is the regional Columbus POTW, not a small municipal plant, so the lean-flow mechanism this sub-thesis tests is not the plausible one here. No DMR for either plant is committed..",
+    "source": "data/hypotheses/water/new-albany.yaml",
+    "kind": null,
+    "status": null,
+    "issue": null,
+    "hypothesis": "water",
+    "hypothesis_label": "H1 Water & Coercion",
+    "signal": "watch"
+  }
+]

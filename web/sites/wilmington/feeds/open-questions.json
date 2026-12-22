@@ -56,7 +56,7 @@
     "origin": "lead",
     "question": "What is the water reservation behind the campus? The first utility instrument gives pipe sizes, not flows",
     "detail": "The register's ~6M gal/yr is a [reported] annual cooling-consumption figure, not peak draw, and the reserved capacity (MGD) is undisclosed. Ohio EPA coverage 1GC11129 (approved 2026-10-20) now puts the connection on the record: a 12-inch water main replacing the City's 8-inch main and two force mains (10-inch and 6-inch) toward the WWTP, which the City will own. A diameter is not a flow, and none may be derived from it. The City draws from Caesar Creek Lake under a USACE storage contract it has disputed charges on. Close with the City-Amazon water and sewer service agreement and the reservation terms (R.C. 149.43).",
-    "source": "data/extracted/oepa/wilmington/1GC11129.cgp.epa.yaml · data/extracted/wilmington/data-centers.md §1.3 · data/extracted/wilmington/low-flow-screen.md",
+    "source": "data/extracted/oepa/wilmington/1GC11129.cgp.epa.yaml · data/extracted/wilmington/data-centers.md §1.3 · data/extracted/wilmington/low-flow-screen.md · data/reference/oepa/cooling-reconciliation.yaml (wilmington gap row)",
     "kind": "question",
     "status": "unanswered",
     "issue": 1472,
@@ -115,5 +115,18 @@
     "hypothesis": null,
     "hypothesis_label": null,
     "signal": null
+  },
+  {
+    "id": "hyp:water:wilmington",
+    "origin": "hypothesis",
+    "question": "Open thread — H1 Water & Coercion @ wilmington",
+    "detail": "No documented nexus yet for wilmington under H1 Water & Coercion. The hypothesis asks: Is a town's acceptance compelled by its own Clean Water Act exposure? Fields: wwtp=City of Wilmington WWTP (NPDES OH0028134, 3.0 MGD design, to Lytle Creek) — the likely route [inference]: Ohio EPA coverage 1GC11129 records two force mains toward the WWTP, gap=Not yet measured: no DMR for OH0028134 is committed. The low-flow screen finds the WWTP's own design discharge already gets 0.0015:1 chronic dilution at Lytle Creek's 7Q10, before any campus flow..",
+    "source": "data/hypotheses/water/wilmington.yaml",
+    "kind": null,
+    "status": null,
+    "issue": null,
+    "hypothesis": "water",
+    "hypothesis_label": "H1 Water & Coercion",
+    "signal": "watch"
   }
 ]

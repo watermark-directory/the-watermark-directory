@@ -39,7 +39,7 @@
     "label": "New Albany · Licking",
     "scope": "site",
     "links_out": 3,
-    "links_in": 8,
+    "links_in": 9,
     "lines": 14,
     "updated": null
   },
@@ -896,9 +896,31 @@
     "kind": "hypothesis",
     "label": "H1 · Water & Coercion",
     "scope": "network",
+    "links_out": 2,
+    "links_in": 2,
+    "lines": 13,
+    "updated": null
+  },
+  {
+    "id": "question/lead-intel-water-meter",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Intel Ohio One's cooling water is outside both state instruments — the City of Columbus holds the meter and the pretreatment record",
+    "scope": "site",
+    "links_out": 3,
+    "links_in": 0,
+    "lines": 28,
+    "updated": null
+  },
+  {
+    "id": "question/open-water",
+    "node_class": "question",
+    "kind": "open-question",
+    "label": "Open thread — H1 Water & Coercion @ new-albany",
+    "scope": "site",
     "links_out": 1,
     "links_in": 1,
-    "lines": 11,
+    "lines": 25,
     "updated": null
   },
   {
