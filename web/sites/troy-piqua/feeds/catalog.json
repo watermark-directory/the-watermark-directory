@@ -2052,6 +2052,62 @@
     }
   },
   {
+    "id": "hydrology-campus-floodzone",
+    "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
+    "scope": "reference",
+    "collection": "hydrology",
+    "status": "reviewed",
+    "producer_kind": "connector",
+    "command": "floodzone",
+    "connector_ref": "watermark.hydrology.floodplain",
+    "source": "FEMA flood-hazard polygons (Lima — City of Lima GIS floodzone layer, DFIRM 39003C; every other site — FEMA NFHL MapServer layer 28) intersected with the site's committed parcel footprint",
+    "external_url": "https://hazards.fema.gov/gis/nfhl/rest/services/public/NFHL/MapServer",
+    "license": "U.S. Government work (public domain) · City of Lima GIS",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "fema",
+      "nfhl",
+      "floodplain",
+      "sfha",
+      "stormwater"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/hydrology/campus-floodzone.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/hydrology/{site}/campus-floodzone.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "c7057d35f6bc347a707d7cfaf3f421e83aa5f730208fb60ea79961b201ce1431",
+      "size_bytes": 325,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "FEMA flood-hazard polygons (Lima — City of Lima GIS floodzone layer, DFIRM 39003C; every other site — FEMA NFHL MapServer layer 28) intersected with the site's committed parcel footprint",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark floodzone",
+      "verified": true
+    }
+  },
+  {
     "id": "hydrology-nasa-power-climatology",
     "title": "NASA POWER Climate Normals — site climatology",
     "scope": "reference",

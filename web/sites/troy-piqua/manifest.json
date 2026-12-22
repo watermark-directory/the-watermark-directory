@@ -2,9 +2,9 @@
   "site": "troy-piqua",
   "bundle_version": "1.0.0",
   "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T19:23:12+00:00",
+  "generated_at": "2026-12-22T20:00:18+00:00",
   "feed_count": 35,
-  "row_total": 564,
+  "row_total": 565,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -237,7 +237,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 68
+      "count": 69
     },
     {
       "name": "geo/campus",

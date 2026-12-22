@@ -1,6 +1,6 @@
 {
   "site": "new-albany",
-  "catalog_version": "50050d3535fff484873a6d399c07227f31dd04baeb7f67b803e0b41b0d4d28e1",
+  "catalog_version": "8e58c57274d952ab4b26566130d961cd52658ddce424ac2e9e2b74e89497a67d",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -817,6 +817,14 @@
       "site": "new-albany",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

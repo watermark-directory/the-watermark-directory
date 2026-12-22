@@ -1,6 +1,6 @@
 {
   "site": "ashville",
-  "catalog_version": "ff5710d957a5bf40531f00cb9c83e972a1dc29c4d58f0f97109dec5acbc9cb61",
+  "catalog_version": "35c2cea45eda871ad03796f70402530754ae5f4a5ea73848bef3bacad669b254",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "ashville",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ashville:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "ashville",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

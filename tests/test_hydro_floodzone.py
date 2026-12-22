@@ -156,7 +156,10 @@ def test_floodzone_counts_only_sfha_polygons(monkeypatch, tmp_path) -> None:  # 
     fp = tmp_path / "footprint.geojson"
     fp.write_text('{"type": "FeatureCollection", "features": []}', encoding="utf-8")
     x = lima_gis.FloodZone.model_construct(
-        fld_zone="X", zone_subtype="AREA OF MINIMAL FLOOD HAZARD", sfha=False, source_cit="39063C_FIS1"
+        fld_zone="X",
+        zone_subtype="AREA OF MINIMAL FLOOD HAZARD",
+        sfha=False,
+        source_cit="39063C_FIS1",
     )
     ae = lima_gis.FloodZone.model_construct(
         fld_zone="AE", zone_subtype=None, sfha=True, source_cit="39063C_FIS1"

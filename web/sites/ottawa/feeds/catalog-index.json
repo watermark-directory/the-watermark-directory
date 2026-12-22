@@ -1,6 +1,6 @@
 {
   "site": "ottawa",
-  "catalog_version": "f09b8c7626db2f1add533617b812a7207b32eb8db7544631b6bfe36187bc1573",
+  "catalog_version": "77a6c9ed92e937aa455310cba04ee8dfff0e64f14537cb15b2885fc44163cd37",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -841,6 +841,14 @@
       "site": "ottawa",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "toledo",
-  "catalog_version": "97944e2651e947544bd396fcc332eb49960681f7d19db6975e852aaca96dcfbb",
+  "catalog_version": "d22d4f717522c43fb96a462664c191f7dbf1ffc4c38581927b5873989065756f",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -841,6 +841,14 @@
       "site": "toledo",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

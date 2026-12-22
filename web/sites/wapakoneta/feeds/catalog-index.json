@@ -1,6 +1,6 @@
 {
   "site": "wapakoneta",
-  "catalog_version": "6497d1be51ff9388d17d4de406e52eec209904e3cb1c6fb5b7fdf091e54148cd",
+  "catalog_version": "848611f747e2bf7fad4ca7b792e06d0fb245ed476fbf0ca012653201368e7fd4",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -841,6 +841,14 @@
       "site": "wapakoneta",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {
