@@ -183,7 +183,11 @@ def write_campus_floodzone(
         "footprint": footprint,
         "in_parcels_zones": zones(in_parcels),
         "nearby_buffer_m": buffer_m,
-        "nearby_zones": zones(nearby),
+        # A polygon that intersects the parcels is, trivially, within any buffer of them. The
+        # national NFHL's buffered query is not monotone (Sandusky: 10 m returns its AE polygon,
+        # 50 m and 200 m drop it), so the union keeps `nearby_zones` a superset of the
+        # intersection instead of contradicting it.
+        "nearby_zones": zones([*in_parcels, *nearby]),
         "firm": str(firm),
         "citation": (
             f"{gis_source} intersected with the recorded parcel footprints "
