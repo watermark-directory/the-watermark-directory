@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-20T12:58:35+00:00'
+  generated_at: '2026-12-22T08:40:43+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 55
-    bytes: 29100898
-    distinct_addresses: 55
+    artifacts: 56
+    bytes: 29287437
+    distinct_addresses: 56
 artifacts:
 - rel: documents/wapakoneta/auglaize-commissioners/April 2, 2026_0.pdf
   sha256: f67b97945a919d4dafd3e33edc36bb5f85a0c231c5bb4642b26dd154a52f4fc0
@@ -180,6 +180,11 @@ artifacts:
 - rel: documents/wapakoneta/governance/12-15-2025-Minutes.pdf
   sha256: 2300b36613b323c2e9e38aae9a83d6727452d8b80467cec596a830bc35d42339
   bytes: 278524
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/12-21-2026-Agenda.pdf
+  sha256: 16797b8d37cdab535cf96afcf4795ac47c5dba6be0623e49bf1cd943d3c23f9c
+  bytes: 186539
   media_type: application/pdf
   redistributable: true
 - rel: documents/wapakoneta/governance/2-19-2024-MInutes.pdf
