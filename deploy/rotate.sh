@@ -152,7 +152,7 @@ cmd_set() {
 
 Rotation applied and verified.
 
-  Commit deploy/Pulumi.prod.yaml (the value is awskms-encrypted, so it is safe to commit).
+  Commit deploy/Pulumi.prod.yaml (the value is encrypted by the stack's secrets provider).
   A key that only lives in one operator's working tree is drift: the next pulumi up from a
   clean checkout throws on it (#2182).
 
