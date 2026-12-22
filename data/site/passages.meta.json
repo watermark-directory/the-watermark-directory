@@ -358,6 +358,10 @@
     "oepa/portsmouth/air/edoc-4087153.pdf",
     "oepa/portsmouth/air/edoc-4229883.pdf",
     "oepa/portsmouth/air/edoc-4358565.pdf",
+    "oepa/portsmouth/edoc-2171159.pdf",
+    "oepa/portsmouth/edoc-3520297.pdf",
+    "oepa/portsmouth/edoc-3520343.pdf",
+    "oepa/portsmouth/edoc-3779422.pdf",
     "oepa/sandusky/2PF00001.pdf",
     "oepa/sandusky/air/edoc-3252475.pdf",
     "oepa/sandusky/air/edoc-3298300.pdf",
@@ -638,6 +642,6 @@
     "west-union/acrwd/minutes/Minutes-July 26.pdf",
     "west-union/county/development-agreement.pdf"
   ],
-  "documents_with_passages": 507,
-  "passage_count": 10445
+  "documents_with_passages": 511,
+  "passage_count": 12107
 }
