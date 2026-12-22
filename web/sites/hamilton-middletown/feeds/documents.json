@@ -5,6 +5,21 @@
     "description": "**Collection:** `oepa/` · immutable source evidence",
     "entries": [
       {
+        "rel": "oepa/hamilton-middletown/1ID00001.pdf",
+        "name": "1ID00001.pdf",
+        "size_bytes": 1584265,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": true,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
         "rel": "oepa/hamilton-middletown/1PE00002.pdf",
         "name": "1PE00002.pdf",
         "size_bytes": 331775,

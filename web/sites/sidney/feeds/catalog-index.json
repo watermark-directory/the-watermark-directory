@@ -1,6 +1,6 @@
 {
   "site": "sidney",
-  "catalog_version": "789232aced09aa0eedb3d2ee1d7fc4735685f8116668f279cd29bc320f56cedc",
+  "catalog_version": "12c642b247b81a7ce413ae2dd32f94b30a87bc8dc53be1d35748bf742cca45e1",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -681,6 +681,14 @@
       "site": "sidney",
       "local_id": "datacenter-industry",
       "title": "Data-Center Industry Reference Priors (Uncertainty Bands)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:echo-great-miami-receiving-water",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "echo-great-miami-receiving-water",
+      "title": "Curated receiving-water overlay for the Great Miami ECHO NPDES inventory",
       "feed": "catalog"
     },
     {

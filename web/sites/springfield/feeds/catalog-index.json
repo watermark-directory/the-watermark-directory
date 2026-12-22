@@ -1,6 +1,6 @@
 {
   "site": "springfield",
-  "catalog_version": "c266ae27122dd30100a5d84330bbc2aef5e54414c41b2f5baec82d4a015c9aca",
+  "catalog_version": "a355048ef71bffa60aefb94d320bf4ec2b9019afe20d7fc971377e6cabdc6ded",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -673,6 +673,14 @@
       "site": "springfield",
       "local_id": "datacenter-industry",
       "title": "Data-Center Industry Reference Priors (Uncertainty Bands)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:echo-great-miami-receiving-water",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "echo-great-miami-receiving-water",
+      "title": "Curated receiving-water overlay for the Great Miami ECHO NPDES inventory",
       "feed": "catalog"
     },
     {

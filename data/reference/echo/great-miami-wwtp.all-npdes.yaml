@@ -18,6 +18,29 @@ meta:
   - design_flow_mgd is null where ECHO returned no value; it is never estimated.
   - Whitewater (05080003) is predominantly Indiana drainage and is excluded; cross-check
     Ohio EPA / IDEM near the basin mouth for completeness.
+  - 'receiving_water is null in ECHO for OH0009997 (AK STEEL CORPORATION MIDDLETOWN
+    WORKS, now Cleveland-Cliffs Steel Middletown Works, NON-POTW) and is left null;
+    the fact sheet''s receivers ride on receiving_water_documented. Per Ohio EPA permit
+    1ID00001*ND and its fact sheet, outfall 011 discharges to the Great Miami River
+    at River Mile 51.45 (average 9.64 MGD); outfalls 002, 003, 006, 008, 009 and 015
+    to Dicks Creek; outfall 004 to the North Branch of Dicks Creek at RM 0.22 (average
+    2.58 MGD). Dicks Creek enters the Great Miami at RM 47.61. design_flow_mgd stays
+    null: the permit states no design flow, only per-outfall averages (fact sheet
+    Table 1). See data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml (#2372).'
+  receiving_water_curation:
+    overlay: reference/echo/curation/great-miami-wwtp.receiving-water.yaml
+    corrections:
+    - npdes_id: OH0009997
+      frs_registry_id: '110000392557'
+      mode: caveat
+      outcome: documented
+      receiving_water: Great Miami River, Dicks Creek, North Branch Dicks Creek
+      echo_value: null
+      citation: 'Ohio EPA NPDES permit 1ID00001*ND (modification effective 2025-02-01)
+        and its bound fact sheet (public notice 207821): face page; fact sheet "Receiving
+        Water" line and "Location of Discharge" (PDF pages 73 and 75); Table 1 (PDF
+        pages 84-85) (data/documents/oepa/hamilton-middletown/1ID00001.pdf; data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml)'
+      issue: 2372
 facilities:
 - frs_registry_id: '110072311939'
   name: 20  Z50 PIPELINE - MEMORIAL TO HOWELL
@@ -3236,6 +3259,11 @@ facilities:
   design_flow_mgd: null
   design_flow_missing: true
   receiving_water: null
+  receiving_water_documented: Great Miami River, Dicks Creek, North Branch Dicks Creek
+  receiving_water_citation: 'Ohio EPA NPDES permit 1ID00001*ND (modification effective
+    2025-02-01) and its bound fact sheet (public notice 207821): face page; fact sheet
+    "Receiving Water" line and "Location of Discharge" (PDF pages 73 and 75); Table
+    1 (PDF pages 84-85) (data/documents/oepa/hamilton-middletown/1ID00001.pdf; data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml)'
   huc8: 05080002
   huc8_name: Lower Great Miami
   huc12: 050800020704

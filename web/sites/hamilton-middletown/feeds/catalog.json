@@ -588,14 +588,14 @@
   },
   {
     "id": "oepa-hamilton-middletown",
-    "title": "Ohio EPA NPDES Permit Extractions (Hamilton and Middletown WWTPs)",
+    "title": "Ohio EPA NPDES Permit Extractions (Hamilton and Middletown WWTPs, Middletown Works)",
     "scope": "extracted",
     "collection": "oepa",
     "status": "reviewed",
     "producer_kind": "extracted",
     "command": null,
     "connector_ref": null,
-    "source": "Ohio EPA — issued NPDES permits 1PE00002*OD (application OH0025445, City of Hamilton) and 1PE00003*RD (application OH0026522, City of Middletown), Butler County; retrieved from the Ohio EPA DAM permit slots",
+    "source": "Ohio EPA — issued NPDES permits 1PE00002*OD (application OH0025445, City of Hamilton) and 1PE00003*RD (application OH0026522, City of Middletown), and industrial permit 1ID00001*ND (application OH0009997, Cleveland-Cliffs Steel Middletown Works), Butler County; retrieved from the Ohio EPA DAM permit slots",
     "external_url": null,
     "license": "Public record (Ohio R.C. 149.43)",
     "access_tier": "public",
@@ -622,20 +622,25 @@
         "relpath": "extracted/oepa/hamilton-middletown/1PE00003.npdes.yaml",
         "media_type": "application/x-yaml",
         "lfs": false
+      },
+      {
+        "relpath": "extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
       }
     ],
     "observed": {
       "exists": true,
-      "sha256": "e252a07afae9d34feabcae6a0eadd1bb728a551ae02eb58f09271cc345a68c8f",
-      "size_bytes": 99428,
+      "sha256": "91189b59c0e034a391b9b9c3c91c069f435be803b86ff80ca6502d03ce3322db",
+      "size_bytes": 110053,
       "lfs_materialized": true,
-      "file_count": 2,
+      "file_count": 3,
       "stale": false,
       "asof": null
     },
     "observed_network": null,
     "citation": {
-      "source": "Ohio EPA — issued NPDES permits 1PE00002*OD (application OH0025445, City of Hamilton) and 1PE00003*RD (application OH0026522, City of Middletown), Butler County; retrieved from the Ohio EPA DAM permit slots",
+      "source": "Ohio EPA — issued NPDES permits 1PE00002*OD (application OH0025445, City of Hamilton) and 1PE00003*RD (application OH0026522, City of Middletown), and industrial permit 1ID00001*ND (application OH0009997, Cleveland-Cliffs Steel Middletown Works), Butler County; retrieved from the Ohio EPA DAM permit slots",
       "source_kind": "document",
       "page": null,
       "pages": null,
@@ -1032,6 +1037,58 @@
     }
   },
   {
+    "id": "echo-great-miami-receiving-water",
+    "title": "Curated receiving-water overlay for the Great Miami ECHO NPDES inventory",
+    "scope": "reference",
+    "collection": "echo",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works)",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43) — the cited permit and fact sheet are Ohio EPA records",
+    "access_tier": "public",
+    "site_scope": "basin:great-miami",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "npdes",
+      "cwa",
+      "great-miami",
+      "receiving-water",
+      "curation",
+      "reference"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/echo/curation/great-miami-wwtp.receiving-water.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "df5e05323bcc039ba124fbe87cb5bb82620bee90d2a575cf8fdb3809202fb097",
+      "size_bytes": 2793,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works)",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "echo-great-miami-wwtp",
     "title": "Great Miami-basin NPDES discharger inventory (EPA ECHO)",
     "scope": "reference",
@@ -1073,8 +1130,8 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": "e4628317bb49ba33d5bbafc0c43f9250deb2e980692522ca8555e82e84db9d91",
-      "size_bytes": 219828,
+      "sha256": "cf5c411883339647f0996eee2f42246ddfba60753a31afca51e98981b43ea8b0",
+      "size_bytes": 221830,
       "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
@@ -2759,9 +2816,9 @@
     ],
     "observed": {
       "exists": true,
-      "sha256": null,
+      "sha256": "ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44",
       "size_bytes": 677894,
-      "lfs_materialized": false,
+      "lfs_materialized": true,
       "file_count": 3,
       "stale": false,
       "asof": null

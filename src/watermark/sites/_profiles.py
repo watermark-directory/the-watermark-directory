@@ -2576,9 +2576,11 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
             "flow 26 MGD [verified — data/extracted/oepa/hamilton-middletown/1PE00003.npdes.yaml]",
         ),
         # [open] Neither permit binds a fact sheet, so there is no CITED 7Q10 at either outfall —
-        # only the derived at-gauge values (03274000 Hamilton, 03272100 Middletown). [open] The
-        # Middletown Works industrial permit (OH0009997, ECHO name AK STEEL CORPORATION MIDDLETOWN
-        # WORKS; receiving water and design flow both null in ECHO) is not in the corpus (#469).
+        # only the derived at-gauge values (03274000 Hamilton, 03272100 Middletown). [verified] The
+        # Middletown Works industrial permit (OH0009997 = Ohio EPA 1ID00001*ND, #2372) discharges to
+        # three waters — outfall 011 to the Great Miami at RM 51.45, the rest to Dicks Creek and
+        # its North Branch — and states no design flow, so it is not a plant_receiving entry
+        # (data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml).
     },
     abstraction_gage="03274000",  # [verified] Great Miami River at Hamilton OH
     supply_gage_primary="03274000",  # [verified] Great Miami River at Hamilton

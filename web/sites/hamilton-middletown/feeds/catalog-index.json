@@ -1,6 +1,6 @@
 {
   "site": "hamilton-middletown",
-  "catalog_version": "da96ff5b8535435055d53d19714a9655cb79ab25817c98992c1145f7c35380d0",
+  "catalog_version": "c812ce632e6105656ce4a81cf4ed79bc8b2184a4151701ddf986eaf459ecddc4",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -684,6 +684,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:hamilton-middletown:echo-great-miami-receiving-water",
+      "kind": "dataset",
+      "site": "hamilton-middletown",
+      "local_id": "echo-great-miami-receiving-water",
+      "title": "Curated receiving-water overlay for the Great Miami ECHO NPDES inventory",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:hamilton-middletown:echo-great-miami-wwtp",
       "kind": "dataset",
       "site": "hamilton-middletown",
@@ -968,7 +976,7 @@
       "kind": "dataset",
       "site": "hamilton-middletown",
       "local_id": "oepa-hamilton-middletown",
-      "title": "Ohio EPA NPDES Permit Extractions (Hamilton and Middletown WWTPs)",
+      "title": "Ohio EPA NPDES Permit Extractions (Hamilton and Middletown WWTPs, Middletown Works)",
       "feed": "catalog"
     },
     {
@@ -1124,6 +1132,14 @@
       "feed": "entities"
     },
     {
+      "handle": "entity:hamilton-middletown:CLEVELAND CLIFFS STEEL",
+      "kind": "entity",
+      "site": "hamilton-middletown",
+      "local_id": "CLEVELAND CLIFFS STEEL",
+      "title": "Cleveland-Cliffs Steel Corporation",
+      "feed": "entities"
+    },
+    {
       "handle": "entity:hamilton-middletown:GENERAL DYNAMICS",
       "kind": "entity",
       "site": "hamilton-middletown",
@@ -1148,6 +1164,14 @@
       "feed": "entities"
     },
     {
+      "handle": "entity:hamilton-middletown:npdes:1ID00001",
+      "kind": "entity",
+      "site": "hamilton-middletown",
+      "local_id": "npdes:1ID00001",
+      "title": "Cleveland-Cliffs Steel Middletown Works",
+      "feed": "entities"
+    },
+    {
       "handle": "entity:hamilton-middletown:npdes:1PE00002",
       "kind": "entity",
       "site": "hamilton-middletown",
@@ -1164,6 +1188,14 @@
       "feed": "entities"
     },
     {
+      "handle": "record:hamilton-middletown:oepa/hamilton-middletown/1ID00001.npdes.yaml",
+      "kind": "record",
+      "site": "hamilton-middletown",
+      "local_id": "oepa/hamilton-middletown/1ID00001.npdes.yaml",
+      "title": "Cleveland-Cliffs Steel Middletown Works",
+      "feed": "records"
+    },
+    {
       "handle": "record:hamilton-middletown:oepa/hamilton-middletown/1PE00002.npdes.yaml",
       "kind": "record",
       "site": "hamilton-middletown",
@@ -1178,6 +1210,14 @@
       "local_id": "oepa/hamilton-middletown/1PE00003.npdes.yaml",
       "title": "City of Middletown Wastewater Treatment Works",
       "feed": "records"
+    },
+    {
+      "handle": "timeline:hamilton-middletown:1ID00001*ND",
+      "kind": "timeline",
+      "site": "hamilton-middletown",
+      "local_id": "1ID00001*ND",
+      "title": "NPDES 1ID00001*ND (Cleveland-Cliffs Steel Middletown Works) — public notice",
+      "feed": "timeline"
     }
   ]
 }

@@ -1,0 +1,43 @@
+meta:
+  subject: Curated receiving-water corrections for the Great Miami ECHO NPDES inventory
+  basin: great-miami
+  rationale: >-
+    ECHO's CWPStateWaterBodyName is null for most Great Miami rows, including the basin's
+    largest industrial discharger. Each correction below is re-applied by
+    `watermark npdes --basin great-miami` on every pull, so refreshing the inventory never
+    clobbers reviewed data (#1698). Corrections are declared HERE and nowhere else: a hand
+    edit inside the regenerated `great-miami-wwtp.*.yaml` is overwritten by the next pull.
+    Every entry carries the document that names the receiving water and the ECHO value
+    observed at review time, and the pull refuses to write if ECHO has since moved off it.
+
+corrections:
+  # `mode: caveat`, not `field`: Middletown Works discharges to THREE waters through ten
+  # outfalls, so no one name is its receiving water, and writing the mainstem into the field
+  # would let a screen read Dicks Creek's discharges as the Great Miami's. The fact sheet's
+  # own Receiving Water line is recorded verbatim beside the null instead. ECHO's null design
+  # flow is NOT corrected: an industrial permit states no design flow, only per-outfall
+  # average flows (fact sheet Table 1), and summing those into one would invent a figure.
+  - npdes_id: OH0009997
+    frs_registry_id: '110000392557'
+    facility: AK STEEL CORPORATION MIDDLETOWN WORKS
+    huc8: '05080002'  # Lower Great Miami
+    receiving_water: Great Miami River, Dicks Creek, North Branch Dicks Creek
+    echo_value: null
+    mode: caveat
+    issue: 2372
+    citation: >-
+      Ohio EPA NPDES permit 1ID00001*ND (modification effective 2025-02-01) and its bound
+      fact sheet (public notice 207821): face page; fact sheet "Receiving Water" line and
+      "Location of Discharge" (PDF pages 73 and 75); Table 1 (PDF pages 84-85)
+      (data/documents/oepa/hamilton-middletown/1ID00001.pdf;
+      data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml)
+    caveat: >-
+      receiving_water is null in ECHO for OH0009997 (AK STEEL CORPORATION MIDDLETOWN WORKS,
+      now Cleveland-Cliffs Steel Middletown Works, NON-POTW) and is left null; the fact
+      sheet's receivers ride on receiving_water_documented. Per Ohio EPA permit 1ID00001*ND
+      and its fact sheet, outfall 011 discharges to the Great Miami River at River Mile 51.45
+      (average 9.64 MGD); outfalls 002, 003, 006, 008, 009 and 015 to Dicks Creek; outfall
+      004 to the North Branch of Dicks Creek at RM 0.22 (average 2.58 MGD). Dicks Creek
+      enters the Great Miami at RM 47.61. design_flow_mgd stays null: the permit states no
+      design flow, only per-outfall averages (fact sheet Table 1). See
+      data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml (#2372).

@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-22T00:15:33+00:00'
+  generated_at: '2026-12-22T12:24:50+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 325
-    bytes: 1667597736
-    distinct_addresses: 317
+    artifacts: 326
+    bytes: 1669182001
+    distinct_addresses: 318
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -155,6 +155,11 @@ artifacts:
 - rel: documents/oepa/greenville/1PD00005.pdf
   sha256: e094bf1db3640724dff56c646acf52129a9178297d33001816d6427d55082c23
   bytes: 2194550
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/hamilton-middletown/1ID00001.pdf
+  sha256: b5645b7f473e5a52d6917567bb0b077623d1987c757f08c6a7713930aefaf97e
+  bytes: 1584265
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/hamilton-middletown/1PE00002.pdf

@@ -21,8 +21,11 @@ Per-site onboarding tree for the Hamilton · Middletown watershed point (basin: 
 
 No **cited** design low flow exists at either municipal outfall. Still open (#469): the
 committed Hamilton WRF (1PE00002) and Middletown WWTP (1PE00003) permits bind no fact sheet, so
-neither states a 7Q10; and the Middletown Works industrial permit (OH0009997) is not in the
-corpus, with ECHO carrying neither its receiving water nor a design flow.
+neither states a 7Q10. The Middletown Works industrial permit (OH0009997, Ohio EPA 1ID00001*ND)
+and its fact sheet are now committed (#2372): outfall 011 discharges to the Great Miami at RM 51.45
+(9.64 MGD average), the rest to Dicks Creek and its North Branch. Its fact sheet states no stream
+low flow either, and as an industrial permit it states no design flow, so ECHO's nulls stand; the
+receivers are recorded beside them by `echo/curation/great-miami-wwtp.receiving-water.yaml`.
 
 Regenerate: `watermark --site hamilton-middletown derive-low-flows --site-gauges`.
 

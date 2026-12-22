@@ -22,15 +22,37 @@
     "updated": "2026-08-26"
   },
   {
+    "id": "artifact/cleveland-cliffs-steel",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Cleveland-Cliffs Steel Corporation",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 13,
+    "updated": "2026-12-22"
+  },
+  {
     "id": "artifact/great-miami-river",
     "node_class": "artifact",
     "kind": "entity",
     "label": "Great Miami River",
     "scope": "site",
     "links_out": 1,
+    "links_in": 3,
+    "lines": 15,
+    "updated": "2026-12-22"
+  },
+  {
+    "id": "artifact/npdes-1id00001",
+    "node_class": "artifact",
+    "kind": "entity",
+    "label": "Cleveland-Cliffs Steel Middletown Works",
+    "scope": "site",
+    "links_out": 1,
     "links_in": 2,
-    "lines": 14,
-    "updated": "2026-08-26"
+    "lines": 13,
+    "updated": "2026-12-22"
   },
   {
     "id": "artifact/npdes-1pe00002",
@@ -61,7 +83,7 @@
     "label": "Hamilton · Middletown",
     "scope": "site",
     "links_out": 3,
-    "links_in": 12,
+    "links_in": 15,
     "lines": 14,
     "updated": null
   },
@@ -957,6 +979,17 @@
     "updated": "2026-07-20"
   },
   {
+    "id": "record/oepa-hamilton-middletown-1id00001-npdes",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Cleveland-Cliffs Steel Corporation, Middletown Works: Ohio EPA NPDES permit 1ID00001*ND",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 18,
+    "updated": "2026-12-22"
+  },
+  {
     "id": "record/oepa-hamilton-middletown-1pe00002-npdes",
     "node_class": "record",
     "kind": "record",
@@ -999,6 +1032,28 @@
     "links_in": 0,
     "lines": 16,
     "updated": "2026-08-26"
+  },
+  {
+    "id": "relation/cleveland-cliffs-steel-operates-npdes-1id00001",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "CLEVELAND CLIFFS STEEL operates npdes:1ID00001",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 16,
+    "updated": "2026-12-22"
+  },
+  {
+    "id": "relation/npdes-1id00001-discharges-to-great-miami-river",
+    "node_class": "relation",
+    "kind": "relation",
+    "label": "npdes:1ID00001 discharges_to GREAT MIAMI RIVER",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 16,
+    "updated": "2026-12-22"
   },
   {
     "id": "relation/npdes-1pe00002-discharges-to-great-miami-river",

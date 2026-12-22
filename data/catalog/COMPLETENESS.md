@@ -4,12 +4,12 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-22T12:09:53.430900+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-22T13:03:05.142234+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **278** catalogued datasets — **240** reviewed.
-- **269** present and fresh · **1** stale · **8** LFS pointer (not materialized in this checkout).
+- **279** catalogued datasets — **241** reviewed.
+- **271** present and fresh · **1** stale · **7** LFS pointer (not materialized in this checkout).
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -82,7 +82,7 @@ Snapshot reconciled: **2026-12-22T12:09:53.430900+00:00**. Regenerate with `wate
 | reference | bowling-green | 1 | 1 | 0 | 0 |
 | reference | compute | 1 | 1 | 0 | 0 |
 | reference | datacenter-industry | 1 | 1 | 0 | 0 |
-| reference | echo | 14 | 14 | 0 | 0 |
+| reference | echo | 15 | 15 | 0 | 0 |
 | reference | economics | 2 | 2 | 0 | 0 |
 | reference | eia | 4 | 4 | 0 | 0 |
 | reference | federal | 1 | 1 | 0 | 0 |
@@ -135,8 +135,8 @@ Snapshot reconciled: **2026-12-22T12:09:53.430900+00:00**. Regenerate with `wate
 | fort-recovery | 62 | 43 | 19 |
 | fort-wayne | 52 | 44 | 8 |
 | fremont | 62 | 43 | 19 |
-| greenville | 63 | 50 | 13 |
-| hamilton-middletown | 63 | 51 | 12 |
+| greenville | 64 | 51 | 13 |
+| hamilton-middletown | 64 | 52 | 12 |
 | lancaster | 62 | 43 | 19 |
 | lima | 125 | 119 | 6 |
 | lordstown | 63 | 50 | 13 |
@@ -147,17 +147,17 @@ Snapshot reconciled: **2026-12-22T12:09:53.430900+00:00**. Regenerate with `wate
 | portsmouth | 67 | 58 | 9 |
 | sandusky | 67 | 58 | 9 |
 | shalersville | 63 | 50 | 13 |
-| sidney | 71 | 64 | 7 |
-| springfield | 67 | 58 | 9 |
+| sidney | 72 | 65 | 7 |
+| springfield | 68 | 59 | 9 |
 | tiffin | 64 | 51 | 13 |
 | toledo | 68 | 55 | 13 |
-| troy-piqua | 66 | 56 | 10 |
-| urbana | 65 | 55 | 10 |
+| troy-piqua | 67 | 57 | 10 |
+| urbana | 66 | 56 | 10 |
 | van-wert | 71 | 62 | 9 |
 | wapakoneta | 71 | 58 | 13 |
 | west-union | 67 | 55 | 12 |
 | wilmington | 69 | 60 | 9 |
-| wpafb | 65 | 55 | 10 |
+| wpafb | 66 | 56 | 10 |
 | xenia | 63 | 51 | 12 |
 | youngstown | 65 | 53 | 12 |
 

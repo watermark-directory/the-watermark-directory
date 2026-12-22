@@ -1,0 +1,35 @@
+id: echo-great-miami-receiving-water
+title: Curated receiving-water overlay for the Great Miami ECHO NPDES inventory
+scope: reference
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES
+    permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works)
+license: Public record (Ohio R.C. 149.43) — the cited permit and fact sheet are Ohio EPA records
+access_tier: public
+site_scope: basin:great-miami
+storage:
+  - relpath: reference/echo/curation/great-miami-wwtp.receiving-water.yaml
+    media_type: application/x-yaml
+    lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+schema_ref: watermark.hydrology.connectors.echo_curation.CurationOverlay
+tags:
+  - npdes
+  - cwa
+  - great-miami
+  - receiving-water
+  - curation
+  - reference
+notes: >-
+  The Great Miami peer of echo-maumee-receiving-water: the reviewed corrections that `watermark
+  npdes --basin great-miami` re-applies to every fresh ECHO pull, under the same reconcile rules
+  (#1698). Its one entry (#2372) is `mode: caveat`. ECHO carries a null receiving water for
+  OH0009997, Cleveland-Cliffs Steel Middletown Works, whose permit discharges to three waters
+  (outfall 011 to the Great Miami at RM 51.45, the rest to Dicks Creek and its North Branch), so
+  the fact sheet's receivers ride beside the null as receiving_water_documented rather than one of
+  them being written into the field. No design-flow correction: the industrial permit states none.
