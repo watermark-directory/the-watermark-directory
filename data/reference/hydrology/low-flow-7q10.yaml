@@ -322,3 +322,38 @@ streams:
       mixing_pct_max: 100
       design_flow_cfs: 5.57
       note: "Chronic dilution at this outfall is 11.50 / 5.57 = 2.06:1 — `tight` under the 1.0/10.0 screening bands [derived from the two cited figures]. The fact sheet's own acute dilution ratio is 2.77 to 1 ((9.86 + 5.57) / 5.57, printed p.12). Five dischargers are allocated together as interactive in this study (Xenia Ford Road, Xenia Glady Run, Montgomery Co. Eastern Regional, Greene Co. Beavercreek, Greene Co. Sugarcreek; printed p.11), so this is the flow upstream of the FIRST of them, not the flow available to the group. #458"
+
+  # ── Portsmouth's two screenable Ohio plants (#2256 item 3) ──────────────────────────────────────
+  # The Ohio EPA eDocument portal was swept for all five Ohio POTW permits the Portsmouth unit
+  # carries (Sciotoville 0PC00018, New Boston 0PD00011, Coal Grove 0PB00060, South Webster
+  # 0PA00085, West Portsmouth 0PH00010). Only these two yield a bindable value. Coal Grove's
+  # superseded worksheets state an Ohio River "critical flow" of 6400 MGD that is NOT labelled a
+  # 7Q10, and no current Coal Grove fact sheet was found, so Coal Grove stays OMITTED [open]; the
+  # other two have no regulator low flow on file at all. Full account: the Promotion review in
+  # data/extracted/portsmouth/ONBOARDING.md.
+  #
+  # Cited, not derived: the regulator's own at-outfall 7Q10 for West Portsmouth. It is from the
+  # 2001 (*ED) issuance — the current 2025 renewal was not read for a restated figure — hence
+  # `confidence: medium`, not high.
+  hygean run (west portsmouth wwtp outfall 001):
+    seven_q10_cfs: 0.0
+    source: document
+    permits: ["OH0076309", "0PH00010"]
+    citation: "Ohio EPA \"Facility Report\" for permit 0PH00010*ED (application OH0076309), Outfall Information 001 (Final Outfall, lat 38°44'55\", long 83°2'1\"), Receiving Water Name \"Hygean Run\", \"Critical flow: Q 7,10 0.0 cfs\" — eDocument backfile docid 3779422 (data/documents/oepa/portsmouth/edoc-3779422.pdf), 0-based page 384, in the *ED issuance package whose public notice OEPA-01-02-013 is dated February 6, 2001 (0-based p.366). Read from the page IMAGE, not the OCR layer. Corroborated by the permit worksheets of two earlier issuances in the same backfile, each \"Receiving Stream Hygean Run / Critical Flow 0.0 CFS\": *CX (0-based p.478) and *B (p.540). [verified]"
+    confidence: medium
+    context:
+      design_flow_cfs: 0.6962
+      designated_use: "Warmwater Habitat (WWH) and Secondary Contact Recreation (SCR), per the same Facility Report"
+      note: "A stated 7Q10 of ZERO: at design low flow Hygean Run carries no water but this plant's effluent, and Ohio EPA set the permit on that basis. The screen's dilution ratio is therefore 0, i.e. `violation` by construction — that is the regulator's own denominator, not a finding of ours that the plant is out of compliance. ECHO spells the stream \"HYGEN RUN\"; the regulator's documents spell it Hygean Run (Hygean Creek on the *ED cover page). The 0.6962 cfs design flow is ECHO's 0.45 MGD, which matches the 0.450 MGD plant size on the *CX worksheet; the *B worksheet's older plant was 0.135 MGD."
+
+  # The #886 verified-negative exception, applied to the Ohio River at Sciotoville — on its OWN
+  # stream, from the gauge directly above it, ratio 1.0. No cross-stream transfer.
+  ohio river (sciotoville wwtp outfall 001, below greenup dam):
+    seven_q10_cfs: 9463.62
+    source: derived
+    permits: ["OH0027201", "0PC00018"]
+    citation: "DERIVED, not cited — the governing Ohio EPA NPDES fact sheet for the current Sciotoville WWTP permit 0PC00018 (Public Notice No. 167723, 2022-12-20; eDocument docid 2171159, data/documents/oepa/portsmouth/edoc-2171159.pdf) states NO design low flow, 7Q10, critical flow or dilution ratio in any of its 6 pages [verified — exhaustive read of the page images, 2026-12-21]; it sets limits on BPT, WQS and BTJ for a 0.600 MGD design flow (Attachment II, p.5). So this is the LP3 7Q10 of USGS 03216600 (Ohio River at Greenup Dam near Greenup KY, DA 62,000 mi²), 44 complete climatic years 1980-2024, transferred at ratio 1.0: outfall 001 (38.7558 N, 82.8882 W, ECHO outfall layer) is on the same river below the gauge, and the Ohio only gains drainage area downstream, so the gauge value UNDER-states the outfall reach and the screen cannot overstate dilution. Gauge derivation: data/reference/hydrology/low-flow-7q10.derived.yaml (Greenup entry). [inference]"
+    confidence: low
+    context:
+      design_flow_cfs: 0.9283
+      note: "A navigation-regulated mainstem: Greenup is a Corps lock and dam, and the 1980-2024 low-flow regime is the regulated one. SUPERSEDED regulator figures exist and disagree, so they are recorded and NOT bound: the Sciotoville backfile (docid 3520343, data/documents/oepa/portsmouth/edoc-3520343.pdf) states an Ohio River 'Critical Flow' of 9500 cfs on the *DX worksheet (0-based p.348), 6600 cfs on the *CX worksheet (p.407), and '9900 MGD; 6600 cfs' on an undated briefing memo (p.459), none of them labelled a 7Q10 and none of them the current permit's [open]. The derived value sits between them; every one of them gives this 0.6 MGD plant a dilution ratio in the thousands, so no screening outcome turns on which is right."

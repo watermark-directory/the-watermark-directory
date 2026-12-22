@@ -27,7 +27,7 @@ Living record for the Portsmouth · Green Twp watershed point (basin: little-sci
 | corridor-ddf | ok | reference/hydrology/portsmouth/atlas14-corridor-ddf.yaml |
 | ssurgo-hsg | ok | re-run 2026-12-21 over the committed holding (#2256). The default 8x8 grid ties B 8 / C 8 of 21 and reports B; a 24x24 grid gives C 56% of 297, and the profile records **C** with that citation. Expect this step to report "DIFFERS" at the default grid |
 | climatology | ok | reference/hydrology/portsmouth/nasa-power-climatology.yaml |
-| basin-screen | ok | 0/30 dischargers screened — re-run 2026-12-18 on the site's own unit, **Little Scioto–Tygarts** (HUC8 05090103, #2256), replacing the Scioto inventory. 27 no_7q10 + 3 no_receiving_water: no gage is registered for the unit, so its plants are unscreenable, never unaffected; gate item 3 stays open until one is |
+| basin-screen | ok | 2/30 dischargers screened — re-run 2026-12-21 on the site's own unit, **Little Scioto–Tygarts** (HUC8 05090103, #2256), after binding Ohio EPA's own low flows by permit: West Portsmouth `violation` (regulator Q7,10 0.0 cfs), Sciotoville `ok` (#886 derived, `[inference]`). 25 no_7q10 + 3 no_receiving_water; gate item 3 stays open |
 | econ-baseline | ok | reference/economics/portsmouth/baseline.yaml |
 | rsei | ok | reference/rsei/portsmouth/inventory.yaml |
 | consumer-energy | ok | reference/eia/portsmouth/consumer-energy.yaml |
@@ -96,9 +96,9 @@ Findings:
 `data/research/onboard-portsmouth-portsmouth-green-twp-data-cen-2026-12-21/`). Five proposals:
 
 1. **A screening denominator for the unit**: the Lawson Run WWTP fact sheet's regulatory 7Q10 (10,600 cfs, Ohio
-   River at MP 353.9). Valid and the open half of item 3, but it is one outfall's permit-scoped value below the dam,
-   and the README explains why a below-dam figure would overstate dilution for the six plants upstream. Not adopted
-   here; a follow-up.
+   River at MP 353.9). Not adopted. It is permit-scoped to Lawson Run, and ECHO gives that plant no receiving water,
+   so binding it would screen nothing. It is never transferred to another outfall. Item 3 was instead worked plant by
+   plant from each Ohio permit's own record; see item 3.
 2. **The General Dynamics "leak"**: declined, see Findings.
 3. **The campus wastewater pathway** (Lawson Run vs an on-site plant): already lead `WATER-SOURCE`; the air permit's
    `WWTPGEN1/2` IDs are a new angle, now added to that lead's detail.
@@ -112,7 +112,20 @@ Walked 2026-12-21 against `docs/onboarding.md` §4 (#2256).
 
 - [ ] Every written reference value is reviewed against a cited source (no fabricated values). **Reviewed 2026-12-21, attested except one value; see Reference-value review.** Every connector output was re-pulled live into a clean checkout with an empty cache: all are identical except the met-stations anchor (now the holding's centroid), the new site-gauge file and EPA's ECHO revision, whose regenerated files are committed. The parcel geometry, the CAMA properties, the profile constants and the derived demand and grid values were checked against their sources by hand. **Not attested:** the PJM AEP-zone LMP, $45.81/MWh (key rejected, HTTP 401, #2343; matches its recorded fixture only). **Also open, and not a defect of any value:** the parcel geometry is the roll's reading, and seven parcels the Recorder shows deeded to Tilted Gate are not on it, cause `[open]` (`ROLL-MISMATCH`). The box stays unticked until the LMP is re-pulled live.
 - [x] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation. (C over the Tilted Gate holding on a 24x24 grid, 2026-12-21, #2256; the default grid's B/C tie is recorded in the citation. The 2026-12-21 re-pull reports "B; DIFFERS" at the default grid, as recorded.)
-- [ ] basin-screen coverage is sane for this site's receiving waters. **Not met, and recorded.** 0 of 30 POTWs screened (re-run 2026-12-21 on the refreshed inventory): 27 `no_7q10`, 3 `no_receiving_water`. No gauge is registered for the Little Scioto–Tygarts unit, because the one Ohio-mainstem 7Q10 the platform derives (Greenup Dam) is scoped below the dam and six of the unit's nine Ohio River plants, and the campus, sit above it. Unscreenable, never unaffected. The campus's own receiving water is `[open]` (leads `WATER-SOURCE`, `COOLING`).
+- [ ] basin-screen coverage is sane for this site's receiving waters. **Not met: 2 of 30 screened, 1 violation (re-run 2026-12-21).** Each value is bound to its own permit (`permits:` in `data/reference/hydrology/low-flow-7q10.yaml`). Neither is a river-wide figure, and there is no cross-stream transfer.
+  - **West Portsmouth WWTP** (OH0076309 / 0PH00010, Hygean Run): `violation`, 0.000:1. Ohio EPA's own "Facility Report" for the `*ED` issuance states "Critical flow: Q 7,10 0.0 cfs" (`edoc-3779422.pdf`, 0-based p.384, public notice 2001-02-06). The `*CX` (p.478) and `*B` (p.540) worksheets say the same. Read from the page images `[verified]`. Zero is the regulator's own denominator: the effluent *is* the stream at design low flow. It is not a compliance finding.
+  - **Sciotoville WWTP** (OH0027201 / 0PC00018, Ohio River): `ok`, 10,194:1. Its governing 2022 fact sheet (`edoc-2171159.pdf`, PN 167723) states no low flow on any of its six pages `[verified]`. So the #886 derived path applies: Greenup Dam (03216600) LP3 7Q10 9,463.62 cfs, 1980–2024, ratio 1.0. The outfall is on the same river below the gauge `[inference]`, `confidence: low`. Superseded worksheets state Ohio River "critical flows" of 9,500 and 6,600 cfs, not labelled 7Q10. These are recorded and not bound `[open]`.
+  - **Unscreened Ohio permits, with reasons.**
+    - Coal Grove (OH0029432): no current fact sheet was found on the portal or the DAM. Superseded worksheets state a "critical flow" of 6,400 MGD that is not labelled a 7Q10 (`edoc-3520297.pdf` pp.406/492/533). It stays unbound `[open]`.
+    - New Boston (OH0020613): no fact sheet was found, and ECHO carries no design flow for it.
+    - South Webster (OH0041416, Skull Creek): no fact sheet was found, and no critical flow appears anywhere in its record.
+    - South Point, Wheelersburg, Tanglewood and Purtee Acres: the portal did not resolve their permits, so there is no record to read.
+    - Portsmouth Regional Airport, Deering Elementary, Rock Hill LSD and Minford HS: small permits whose low flows were not sought.
+  - **Unscreened Kentucky permits.**
+    - Ashland, Worthington, Olive Hill, South Shore, Greenup JSA, Berrytown and Greenup County: these are KPDES permits, and this repo has no acquisition tooling for them.
+    - The six KYP collection-system permits and Raceland's KYG general permit discharge to another plant, not to a stream.
+  - **No receiving water in ECHO:** Ironton, Lawson Run and French Landing.
+  - None of these is unaffected; each is unscreened. The campus's own receiving water is `[open]` (leads `WATER-SOURCE`, `COOLING`). The box stays unticked because 28 of 30 remain unscreened.
 - [~] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md). Parcels: `SCIOTO_PARCEL_SCHEMA` (#2346), live-verified 2026-12-21. Flood: national FEMA NFHL. Zoning: `gis_zoning=None`. No Green Township or Scioto County zoning layer has been found, and whether the township zones at all is not grounded by a committed source `[open]`; the box stays partial until one is.
 - [x] The civic registry is enumerated (`data/reference/subdivisions/portsmouth/subdivisions.yaml`, 2026-12-21). 38 bodies, each `grounded_from` one of two committed captures (`data/documents/portsmouth/reference/filename-map.yaml`): the Scioto County BOE roster anchors every city, village, township and school board (no cadence); the county site's JavaScript bundle (the site renders client-side) grounds the commissioners, Land Bank, Health Department, Planning Commission and Southern Ohio Port Authority with cadences. Roster-only rows carry null cadence and office; the roster's local-office lines are officeholders' home addresses and are not transcribed. Green Township has no website that a search found. `subdivisions discover` ran read-only; only the county board had a homepage to probe (platform `unknown`, folded in).
 - [x] Self-research first pass reviewed (2026-12-21; five proposals triaged above).
