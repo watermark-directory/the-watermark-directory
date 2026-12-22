@@ -971,11 +971,11 @@
     "id": "question/lead-post-capture",
     "node_class": "question",
     "kind": "lead",
-    "label": "The City's statement exists in no archive",
+    "label": "The City's statement is archived only through a news reprint",
     "scope": "site",
-    "links_out": 1,
+    "links_out": 2,
     "links_in": 0,
-    "lines": 18,
+    "lines": 25,
     "updated": null
   },
   {

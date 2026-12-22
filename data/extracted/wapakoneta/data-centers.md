@@ -44,10 +44,12 @@ review for this class of use **before** any developer asked.
 
 Source: City of Wapakoneta, "City Administration" statement, Facebook,
 <https://www.facebook.com/cityofwapakoneta/posts/pfbid0uaLu5N75YRUZjhXZ1rGwkqYX7FL1fTTaB69UKmz2kZ8JJR1v3PoqZ4aNnuPaiyCCl>.
-**The post date is `[open]`.** Facebook serves no dated page to a script, and the Wayback Machine has
-no snapshot. The text in hand is a paste supplied 2026-10-12 (§Appendix), not a capture. The post is
-the City's official channel, so *that the City said these things* is `[verified]` once the post is
-captured. Everything the City relays from CTS remains CTS's self-report, so it is `[reference]`.
+**The exact post date is `[open]`; the post was up by 2026-10-12.** Facebook serves no dated page to a
+script, and the Wayback Machine has no snapshot of the post. The text in hand is a paste supplied
+2026-10-12 (§Appendix). WLIO reprinted the statement in full on 2026-10-14, and that page is archived,
+so the wording has an independent dated copy (§Update 2026-12-22). It is a republication, not a
+capture of the post, so *that the City said these things* is `[reference]` until the post itself is
+captured. Everything the City relays from CTS remains CTS's self-report, so it is `[reference]` too.
 
 - **Status, as the City states it.** "The City has not entered into negotiations with the developer,
   Colocation Technology Services (CTS), approved any part of the project, or made any commitments to
@@ -526,9 +528,9 @@ This is **not** a data-center entry. It is recorded because it concerns the same
 
 ## Instruments to pull (priority order)
 
-1. **The City's Facebook post.** Capture it with a date before it can be edited or deleted. It is
-   the one source that states the City's no-commitment position, and today it exists here only as
-   a paste.
+1. **The City's Facebook post.** The wording is now archived through WLIO's 2026-10-14 reprint
+   (§Update 2026-12-22). A dated capture of the post itself is still wanted, for its exact date and
+   for any later edit.
 2. **Ord. 2024-48 and Ord. 2024-46 as enacted.** The codified sections are now read (§2). American
    Legal (`codelibrary.amlegal.com/codes/wapakoneta`) answers 403 over HTTP/2 but 200 over HTTP/1.1.
    The signed ordinances still need the Clerk. Ask for the zoning map covering WCOIC at the same
@@ -1312,7 +1314,9 @@ this site.
 - **Lima News, 2026-12-08 (Deesarine Ballayan).** Council met "Monday night". Recker "was listed as
   a guest petitioner … but did not appear", and Patel spoke for him.
   - The text names "Chris Talowsky" as "lawyer for both companies"; the same article's photo caption
-    and the minutes name Mike Burton. Talowsky appears nowhere else in the record.
+    and the minutes name Mike Burton. *Corrected 2026-12-22:* this line used to say Talowsky
+    appears nowhere else in the record. The December minutes (p. 3) record "Ms. Chris Talowsky"
+    speaking **against** the project (§Update 2026-12-22).
   - **She is not the companies' lawyer `[reference]`.** The requester reports learning this from
     her directly, at a community meeting on 2026-12-19. That is a first-hand account, not a
     document. With the photo caption and the minutes both naming Burton, the article's attribution
@@ -1489,11 +1493,76 @@ were read by OCR at 300 DPI. Residents' addresses in them are not repeated here.
   the Ohio SOS search again once an agreement names its parties; an Ohio EPA air permit, once one
   is filed.
 
+## Update 2026-12-22 — the 12-21 agenda, and an archived copy of the City's statement
+
+### Council's 2026-12-21 agenda: nothing on the project to vote on
+
+The City's document library now holds the 12-21 agenda (`governance/12-21-2026-Agenda.pdf`,
+image-only, read from the rendered page). No minutes were posted on 2026-12-22, and a web search
+found no press on the meeting. An agenda shows what was scheduled, not what was said or done.
+
+- **No data-center legislation was scheduled `[verified]` as to the agenda.** Its six items are
+  temporary appropriations (Ord. 2026-61, third reading), a park trust fund closure (Ord. 2026-63,
+  second), and four first readings: pay ranges (Ord. 2026-64), an additional half-percent income tax
+  and its submission to the voters (Res. 2026-65 and Ord. 2026-66) and street-fund transfers
+  (Res. 2026-67). None names a data center, a development agreement, a rezoning or an annexation.
+  - That agrees with President Doll's "probably not", to the Lima News, on whether Council would
+    request an agreement by this meeting. A motion from the floor would not show on an agenda
+    `[open]`.
+  - `[inference]` By Doll's account an agreement ordinance is read three times before a vote. None
+    appears in the Council records read here through 12-21. So unless Council suspends the readings,
+    the earliest vote is at the third meeting after this one.
+- **Ten guest petitions are listed.** They include Mike Burton, who spoke in December as counsel for
+  CTS and Duos, and Josh Bloomfield of WAEDC. Alan Davis is also listed; WAEDC's president has that
+  name, and the agenda gives no affiliation `[inference]`. No one is listed under CTS's or Duos's
+  name. The agenda does not give anyone's subject.
+- **The income-tax items are not tied to the project.** Neither title mentions it, and nothing in
+  hand links them. Do not present the tax as caused by, or an alternative to, the developer's offered
+  payments.
+- **The December meeting's date is still `[open]`.** The agenda says only "APPROVAL OF PRIOR MINUTES",
+  with no date. The 12-21 minutes are the instrument.
+
+### Chris Talowsky spoke against the project
+
+The December minutes (p. 3) record: "Ms. Chris Talowsky … voiced her opposition to Project Apollo",
+citing electricity rates, water supply and the City's means to enforce violations, and asking for a
+public vote `[verified]` as to the minutes. So the City's own record contradicts the Lima News's
+"lawyer for both companies", and no longer only the requester's account of 2026-12-19. The minutes
+name Burton as the companies' counsel. The 12-21 agenda lists Talowsky again as a guest petitioner. Who
+told the paper that "the next step is a written agreement" stays `[open]`.
+
+### The City's statement has an archived, dated copy
+
+- **WLIO, 2026-10-14 (Todd Cummins)** reprints the City Administration statement. The page's own
+  `datePublished` is 2026-10-14T20:41:54Z, and the Wayback Machine captured it the same evening
+  (2026-10-14T23:50:53Z). Compared word by word, the live page, the archived page and this
+  register's paste agree; WLIO leaves out only the closing "Thank you, City Administration".
+  - This settles that the paste is faithful, and that the wording was public by 10-14. The paste
+    itself shows it was up by 10-12. The exact post date, and any later edit, stay `[open]`.
+- **SSD Tyler Price to WLIO `[reference]`.** On the AEP result: "we have that information, which makes
+  it somewhat possible from that standpoint." The City was still "in the process of gathering"
+  information. That is the City's description of the study; the study is still not in hand.
+
+### What this changes in the open list
+
+- **Done:** the 12-21 agenda; an archived copy of the City's statement.
+- **To pull:** the 12-21 minutes, for the December date and for anything said or moved on the
+  project; Council's January agendas, for an agreement on first reading. The rest of the
+  2026-12-20 list stands.
+
+### Sources
+
+- <https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/f599e703-9b6e-4178-97cb-8280bd19c0aa/12-21-2026-Agenda.pdf>
+- <https://www.hometownstations.com/2026/10/14/wapakoneta-shares-information-about-potential-data-center-development/>
+- <http://web.archive.org/web/20261014235053/https://www.hometownstations.com/2026/10/14/wapakoneta-shares-information-about-potential-data-center-development/>
+
 ## Appendix — the City's statement, as pasted (2026-10-12)
 
 This is a transcription supplied by the requester, **not a capture**. Facebook's obfuscated
 timestamp header is omitted, the body is otherwise verbatim, and paragraph breaks are condensed. It
-is kept here only because no archived copy exists. Cite the post, never this appendix.
+was kept here because no archived copy existed. WLIO's archived 2026-10-14 reprint now matches it word
+for word, except the closing sign-off, which WLIO leaves out (§Update 2026-12-22). Cite the post or
+that reprint, never this appendix.
 
 > City Administration would like to provide an update about the potential development of a data
 > center in our community and where it currently stands.
