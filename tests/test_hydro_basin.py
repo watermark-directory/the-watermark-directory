@@ -109,7 +109,9 @@ def test_basin_screen_follows_active_basin(data_settings: Settings) -> None:
     # 17 since #1120: the Hamilton WRF (OH0025445, 32 MGD) reads "GREAT MIAMI RIVER, TWO MILE
     # CREEK" in ECHO — two different waters, and nothing in ECHO says which carries the design
     # flow — so `_match_low_flow` refuses it instead of crediting the larger of the two.
-    assert c.screened == len(screen.checks) == 17
+    # 19 since #464: the Dayton WRF (OH0024881) and Tri-Cities North (OH0049646) take "Great Miami
+    # River" from their own permits through the great-miami curation overlay (ECHO: null).
+    assert c.screened == len(screen.checks) == 19
     assert c.screened + c.no_receiving_water + c.no_7q10 + c.no_design_flow == c.total
     # Screened denominators are Great Miami basin streams only — no Maumee stream leaks in.
     # Greenville Creek + Stillwater River added when Darke County gages (03264000/03265000)
@@ -621,6 +623,8 @@ def test_plant_receiving_waters_are_grounded_on_committed_permits() -> None:
         ("xenia", "xenia-ford-road-wwtp", "oepa/xenia/1PD00015.npdes.yaml"),
         ("hamilton-middletown", "hamilton-wrf", "oepa/hamilton-middletown/1PE00002.npdes.yaml"),
         ("hamilton-middletown", "middletown-wwtp", "oepa/hamilton-middletown/1PE00003.npdes.yaml"),
+        ("wpafb", "dayton-wrf", "oepa/wpafb/1PF00000.npdes.yaml"),
+        ("wpafb", "tri-cities-north", "oepa/wpafb/1PD00020.npdes.yaml"),
     ]:
         settings = Settings(data_dir=REPO_ROOT / "data", site=slug)
         water, citation = active_profile(settings).plant_receiving[fid]

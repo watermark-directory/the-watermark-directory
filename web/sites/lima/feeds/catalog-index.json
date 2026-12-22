@@ -1,6 +1,6 @@
 {
   "site": "lima",
-  "catalog_version": "ebcd625cc418ae5ee878c00bb3fe74b7b3c57b23e73ffd359c54c26b53f29085",
+  "catalog_version": "c957145b143871c69429ec4a5b2a6d6a55e5c3be887e0844659edd4cf3e84192",
   "contract_version": "2.14.0",
   "atoms": [
     {
@@ -2129,6 +2129,14 @@
       "site": "lima",
       "local_id": "oepa-wpafb",
       "title": "Ohio EPA NPDES Correspondence Extractions (WPAFB — 1IN00274 revocation request)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:oepa-wpafb-metro-wwtp",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "oepa-wpafb-metro-wwtp",
+      "title": "Ohio EPA NPDES Permit Extractions (Dayton WRF and Tri-Cities North, WPAFB reach)",
       "feed": "catalog"
     },
     {

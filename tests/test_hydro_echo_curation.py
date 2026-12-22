@@ -484,11 +484,22 @@ def test_middletown_works_receivers_are_documented_not_written(tmp_path: Path) -
         huc8="05080002",
         queried_huc8="05080002",
     )
+    # Every 05080002 correction needs its row in the pull, or it reads as stale (#464 added Dayton).
+    dayton = _facility(
+        name="DAYTON WWTP",
+        frs_registry_id="110002321069",
+        npdes_id="OH0024881",
+        npdes_ids_all="OH0024881",
+        design_flow_mgd=72.0,
+        county="MONTGOMERY",
+        huc8="05080002",
+        queried_huc8="05080002",
+    )
     curation = echo_curation.curate(
-        [works], echo.GREAT_MIAMI, queried_huc8s=frozenset({"05080002"}), settings=settings
+        [works, dayton], echo.GREAT_MIAMI, queried_huc8s=frozenset({"05080002"}), settings=settings
     )
     assert works.receiving_water is None
-    (entry,) = curation.applied
+    (entry,) = [a for a in curation.applied if a.correction.npdes_id == "OH0009997"]
     assert entry.outcome == "documented"
     fields = echo_curation.record_fields(entry)
     assert fields["receiving_water_documented"] == (
@@ -508,3 +519,66 @@ def test_middletown_works_receivers_are_documented_not_written(tmp_path: Path) -
         REPO_ROOT / "data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml"
     ).read_text(encoding="utf-8")
     assert f"receiving_water: {row['receiving_water_documented']}" in extraction
+
+
+def test_dayton_metro_plants_take_their_receiving_water_from_their_permits() -> None:
+    """#464: ECHO's nulls for the Dayton WRF and Tri-Cities North are filled from their permits.
+
+    Both are `field` corrections (each permit names one water), so both leave no_receiving_water
+    and screen; ECHO's null stays on the record as receiving_water_echo.
+    """
+    settings = Settings(data_dir=REPO_ROOT / "data")
+    plants = {
+        "OH0024881": ("110002321069", "DAYTON WWTP", 72.0, "05080002", "1PF00000"),
+        "OH0049646": (
+            "110000570757",
+            "TRI-CITIES NORTH REGIONAL WW AUTHORITY",
+            11.2,
+            "05080001",
+            "1PD00020",
+        ),
+    }
+    facilities = [
+        _facility(
+            name=name,
+            frs_registry_id=frs,
+            npdes_id=npdes,
+            npdes_ids_all=npdes,
+            design_flow_mgd=flow,
+            county="MONTGOMERY",
+            huc8=huc,
+            queried_huc8=huc,
+        )
+        for npdes, (frs, name, flow, huc, _) in plants.items()
+    ]
+    # A pull covering 05080002 must also carry Middletown Works, or its entry reads as stale.
+    middletown_works = _facility(
+        name="AK STEEL CORPORATION MIDDLETOWN WORKS",
+        frs_registry_id="110000392557",
+        npdes_id="OH0009997",
+        npdes_ids_all="OH0009997",
+        facility_type="NON-POTW",
+        design_flow_mgd=None,
+        county="BUTLER",
+        huc8="05080002",
+        queried_huc8="05080002",
+    )
+    curation = echo_curation.curate(
+        [*facilities, middletown_works],
+        echo.GREAT_MIAMI,
+        queried_huc8s=frozenset({"05080001", "05080002"}),
+        settings=settings,
+    )
+    by_npdes = {a.correction.npdes_id: a for a in curation.applied}
+    assert {f.receiving_water for f in facilities} == {"Great Miami River"}
+    inventory = safe_load(
+        (REPO_ROOT / "data/reference/echo/great-miami-wwtp.potw.yaml").read_text("utf-8")
+    )
+    rows = {r["npdes_id"]: r for r in inventory["facilities"]}
+    for npdes, (_, _, flow, _, permit) in plants.items():
+        assert by_npdes[npdes].outcome == "applied"
+        assert permit in by_npdes[npdes].correction.citation
+        row = rows[npdes]
+        assert row["receiving_water"] == "Great Miami River"
+        assert row["receiving_water_echo"] is None and row["receiving_water_source"] == "curated"
+        assert row["design_flow_mgd"] == flow  # the permit's design flow agrees with ECHO's

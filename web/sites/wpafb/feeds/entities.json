@@ -88,6 +88,98 @@
     "federal_obligations": null
   },
   {
+    "key": "TRI CITIES NORTH REGIONAL WASTEWATER AUTHORITY",
+    "display": "Tri-Cities North Regional Wastewater Authority",
+    "kind": "facility",
+    "classification": "facility",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Tri-Cities North Regional Wastewater Authority"
+    ],
+    "signals": [],
+    "roles": {
+      "applicant": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/wpafb/1PD00020.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "npdes:1PD00020",
+    "display": "Tri-Cities North Regional Wastewater Authority wastewater treatment works",
+    "kind": "facility",
+    "classification": "facility",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Tri-Cities North Regional Wastewater Authority wastewater treatment works"
+    ],
+    "signals": [],
+    "roles": {
+      "facility": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/wpafb/1PD00020.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "npdes:1PF00000",
+    "display": "City of Dayton Water Reclamation Facility",
+    "kind": "facility",
+    "classification": "government_local",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "City of Dayton Water Reclamation Facility"
+    ],
+    "signals": [],
+    "roles": {
+      "facility": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/wpafb/1PF00000.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "CITY OF DAYTON",
+    "display": "City of Dayton",
+    "kind": "government",
+    "classification": "government_local",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "City of Dayton"
+    ],
+    "signals": [],
+    "roles": {
+      "applicant": 1
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/wpafb/1PF00000.npdes.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
     "key": "MIAMI VALLEY REGIONAL PLANNING COMMISSION DAYTON",
     "display": "Miami Valley Regional Planning Commission (Dayton, Ohio)",
     "kind": "government",
@@ -128,6 +220,30 @@
     "addresses": [],
     "sources": [
       "wpafb/cercla-ffa-1991.epa.yaml"
+    ],
+    "lei": null,
+    "uei": null,
+    "federal_obligations": null
+  },
+  {
+    "key": "GREAT MIAMI RIVER",
+    "display": "Great Miami River",
+    "kind": "water",
+    "classification": "receiving_water",
+    "relation_class": null,
+    "relation_basis": null,
+    "variants": [
+      "Great Miami River"
+    ],
+    "signals": [],
+    "roles": {
+      "receiving_water": 2
+    },
+    "parcels": [],
+    "addresses": [],
+    "sources": [
+      "oepa/wpafb/1PD00020.npdes.yaml",
+      "oepa/wpafb/1PF00000.npdes.yaml"
     ],
     "lei": null,
     "uei": null,

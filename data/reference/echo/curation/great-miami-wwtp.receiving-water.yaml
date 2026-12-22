@@ -3,7 +3,7 @@ meta:
   basin: great-miami
   rationale: >-
     ECHO's CWPStateWaterBodyName is null for most Great Miami rows, including the basin's
-    largest industrial discharger. Each correction below is re-applied by
+    largest POTW (Dayton) and its largest industrial discharger (Middletown Works). Each correction below is re-applied by
     `watermark npdes --basin great-miami` on every pull, so refreshing the inventory never
     clobbers reviewed data (#1698). Corrections are declared HERE and nowhere else: a hand
     edit inside the regenerated `great-miami-wwtp.*.yaml` is overwritten by the next pull.
@@ -41,3 +41,50 @@ corrections:
       enters the Great Miami at RM 47.61. design_flow_mgd stays null: the permit states no
       design flow, only per-outfall averages (fact sheet Table 1). See
       data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml (#2372).
+
+  # The basin's largest POTW, and the metro discharger on WPAFB's well-field mainstem. ECHO carries
+  # no receiving water for it, so it sat in no_receiving_water and was never screened (#464). The
+  # permit face page and its fact sheet both name the Great Miami River outright.
+  - npdes_id: OH0024881
+    frs_registry_id: '110002321069'
+    facility: DAYTON WWTP
+    huc8: '05080002'  # Lower Great Miami
+    receiving_water: Great Miami River
+    echo_value: null
+    mode: field
+    issue: 464
+    citation: >-
+      Ohio EPA NPDES permit 1PF00000*RD (as modified, effective 2024-02-01) face page and the
+      bound modification fact sheet — outfall to the Great Miami River at River Mile 76.11 (PDF
+      pages 1, 46, 49) (data/documents/oepa/wpafb/1PF00000.pdf;
+      data/extracted/oepa/wpafb/1PF00000.npdes.yaml)
+    caveat: >-
+      receiving_water was null for OH0024881 (City of Dayton WRF) in ECHO; corrected to Great
+      Miami River (River Mile 76.11) per Ohio EPA NPDES permit 1PF00000*RD face page and its
+      bound fact sheet (data/documents/oepa/wpafb/1PF00000.pdf;
+      data/extracted/oepa/wpafb/1PF00000.npdes.yaml), issue #464. The permit's 72 MGD average
+      design flow agrees with ECHO's. Re-applied on every pull from
+      reference/echo/curation/great-miami-wwtp.receiving-water.yaml (#1698).
+
+  # Upstream of Dayton on the same mainstem (RM 86.45), in the Upper Great Miami subbasin.
+  - npdes_id: OH0049646
+    frs_registry_id: '110000570757'
+    facility: TRI-CITIES NORTH REGIONAL WW AUTHORITY
+    huc8: '05080001'  # Upper Great Miami
+    receiving_water: Great Miami River
+    echo_value: null
+    mode: field
+    issue: 464
+    citation: >-
+      Ohio EPA NPDES permit 1PD00020*OD (as modified, effective 2026-11-01) face page and the
+      bound modification fact sheet — outfall to the Great Miami River at River Mile 86.45 (PDF
+      pages 1, 41, 43) (data/documents/oepa/wpafb/1PD00020.pdf;
+      data/extracted/oepa/wpafb/1PD00020.npdes.yaml)
+    caveat: >-
+      receiving_water was null for OH0049646 (Tri-Cities North Regional Wastewater Authority) in
+      ECHO; corrected to Great Miami River (River Mile 86.45) per Ohio EPA NPDES permit
+      1PD00020*OD face page and its bound fact sheet (data/documents/oepa/wpafb/1PD00020.pdf;
+      data/extracted/oepa/wpafb/1PD00020.npdes.yaml), issue #464. The permit's 11.2 MGD average
+      design flow agrees with ECHO's; the 17.3 MGD expansion it authorizes is not expected online
+      until 2032. Re-applied on every pull from
+      reference/echo/curation/great-miami-wwtp.receiving-water.yaml (#1698).

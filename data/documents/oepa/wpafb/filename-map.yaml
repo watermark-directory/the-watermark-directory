@@ -1,7 +1,7 @@
 meta:
   subject: OEPA/DAM permit download manifest
   policy: non-destructive — originals keep as-received names
-  generated_at: '2026-08-21'
+  generated_at: '2026-12-22'
 documents:
 - filename: edoc-2090290.pdf
   permit_id: 1IN00274
@@ -10,5 +10,23 @@ documents:
   bytes: 19979
   content_type: application/pdf
   fetched_at: '2026-08-21T05:48:55.968703+00:00'
+  status: downloaded
+  note: null
+- filename: 1PF00000.pdf
+  permit_id: 1PF00000
+  source_url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/1PF00000.pdf
+  sha256: 1de63886150dff4fffbf7467f32e4b85d8351938c9e9d6bb8535f49703b0e431
+  bytes: 847230
+  content_type: application/pdf
+  fetched_at: '2026-12-22T13:38:53.139557+00:00'
+  status: downloaded
+  note: null
+- filename: 1PD00020.pdf
+  permit_id: 1PD00020
+  source_url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/1PD00020.pdf
+  sha256: b99246dd589ba99c8ecea19a11ecd848ae64552f73e4c0ef360d594864b0919e
+  bytes: 1731020
+  content_type: application/pdf
+  fetched_at: '2026-12-22T13:38:53.524188+00:00'
   status: downloaded
   note: null

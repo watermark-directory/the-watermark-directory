@@ -681,8 +681,12 @@ def test_wpafb_committed_bundle_is_fresh(wpafb_bundle: Path) -> None:
         # (a bioslurper groundwater-remediation permit, not a POTW); the corpus holds the REQUEST
         # and no copy of the permit, and whether the agency acted is `[open]`. It publishes as
         # `permits-npdes` because its subject is that permit's lifecycle. A federal enclave has no
-        # city sewage-plant permit, which is why nothing else NPDES-shaped lands here.
+        # city sewage-plant permit of its own.
         "oepa/wpafb/edoc-2090290.npdes.yaml",
+        # #464: the Dayton-metro POTWs on the site's reach, NOT the base's permits (see
+        # test_wpafb_exports_at_reference_tier).
+        "oepa/wpafb/1PF00000.npdes.yaml",
+        "oepa/wpafb/1PD00020.npdes.yaml",
     }, f"committed wpafb records feed drifted, got {sorted(committed_records)}"
 
 
@@ -1192,12 +1196,18 @@ def test_wpafb_exports_at_reference_tier(wpafb_bundle: Path) -> None:
         # (a bioslurper groundwater-remediation permit, not a POTW); the corpus holds the REQUEST
         # and no copy of the permit, and whether the agency acted is `[open]`. It publishes as
         # `permits-npdes` because its subject is that permit's lifecycle. A federal enclave has no
-        # city sewage-plant permit, which is why nothing else NPDES-shaped lands here.
+        # city sewage-plant permit of its own.
         "oepa/wpafb/edoc-2090290.npdes.yaml",
+        # #464: the two Dayton-metro POTWs on the site's Great Miami reach. They are NOT the base's
+        # permits (nothing here says the base's sanitary flow reaches either plant, which stays
+        # `[open]`); they are filed under the site because its basin screen reads them, as every
+        # other network site carries the permits of the plants on its own reach.
+        "oepa/wpafb/1PF00000.npdes.yaml",  # City of Dayton WRF, OH0024881
+        "oepa/wpafb/1PD00020.npdes.yaml",  # Tri-Cities North Regional WWA, OH0049646
     }, (
         f"records feed should hold exactly the in-scope agency records, got {sorted(r['rel'] for r in records)}"
     )
-    assert len(records) == 3
+    assert len(records) == 5
 
 
 def test_troy_piqua_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None:

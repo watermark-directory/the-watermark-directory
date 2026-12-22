@@ -862,7 +862,7 @@ Regenerate: `watermark npdes --basin cuyahoga`
 
 ### `echo-great-miami-receiving-water` — Curated receiving-water overlay for the Great Miami ECHO NPDES inventory
 
-Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works) · License: Public record (Ohio R.C. 149.43) — the cited permit and fact sheet are Ohio EPA records · Access: public · Site scope: basin:great-miami · Refresh: on-demand
+Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works), and permits 1PF00000*RD (City of Dayton WRF) and 1PD00020*OD (Tri-Cities North Regional WWA) · License: Public record (Ohio R.C. 149.43) — the cited permit and fact sheet are Ohio EPA records · Access: public · Site scope: basin:great-miami · Refresh: on-demand
 
 | file | type | lfs |
 | --- | --- | --- |
