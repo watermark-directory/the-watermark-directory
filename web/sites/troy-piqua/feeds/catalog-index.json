@@ -1,6 +1,6 @@
 {
   "site": "troy-piqua",
-  "catalog_version": "a0c80cb8a2bef5752d0073e9a6eaca74545e8fb3dd86025da76f460b6e9287a2",
+  "catalog_version": "23a481e0b6fbfe4544afbbd065d3fe5b7a912a803abd264713952feb83f3380d",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -833,6 +833,14 @@
       "site": "troy-piqua",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

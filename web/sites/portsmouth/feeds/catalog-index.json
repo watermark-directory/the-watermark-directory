@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "66ac5eff23acac3f6366255dbe594edbc227ac3c52e826d2e757fefe610cdf7b",
+  "catalog_version": "c06fab4734f5b6de9d30199d218d5d14ec6020dc8cd23b94f0661138e088bdfc",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "portsmouth",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

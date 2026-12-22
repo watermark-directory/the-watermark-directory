@@ -1,6 +1,6 @@
 {
   "site": "wilmington",
-  "catalog_version": "f5424a1651f9496447a99d6b82d25b9556e73b19aa84298e36c144b2262e2721",
+  "catalog_version": "a3146b420ed429b14588cfa8f934f3ab381a3739ee475e46be8489a761af0770",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "wilmington",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

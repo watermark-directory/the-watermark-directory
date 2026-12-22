@@ -1,6 +1,6 @@
 {
   "site": "hamilton-middletown",
-  "catalog_version": "810f30beddbce1e736f1fb892484ac7cc40024f5a1d11693da6cc1e176f4bf54",
+  "catalog_version": "80322bad7a574f8192a720590d3e170104c3513fe10b3e0e9c8a239d9f72f4d9",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -833,6 +833,14 @@
       "site": "hamilton-middletown",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:hamilton-middletown:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "hamilton-middletown",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

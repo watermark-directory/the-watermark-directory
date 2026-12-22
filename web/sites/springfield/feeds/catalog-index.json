@@ -1,6 +1,6 @@
 {
   "site": "springfield",
-  "catalog_version": "8e88363afe6258276dbd7f3a66f45d1804fb8772e535aee0912cbb4f42adf9c9",
+  "catalog_version": "02154a52db6a8aada385984a5f068ab136462693611cb3e5492cfeb938f5fef7",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "springfield",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

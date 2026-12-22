@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "c229c3992acd716c7fbd5007e2d93c4469d8236a2d66b1e9a424b6f3599dbcf0",
+  "catalog_version": "e1865d16889267e2791f4963b24d8b6d12838bf642152157024e8974b257fbc2",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "sandusky",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sandusky:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "columbus",
-  "catalog_version": "3e44234791078e2ea14d187355a2a8649180d3f58016888ca35f856b4dbe699d",
+  "catalog_version": "39bf95fca6b6d8c9c22e9c9b65b0793278fd647eed8d686aa16c6f53924810d5",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -817,6 +817,14 @@
       "site": "columbus",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

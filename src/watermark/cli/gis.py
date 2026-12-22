@@ -279,7 +279,7 @@ def floodzone(
     """Query the FEMA floodzone layer: zone catalog, or a footprint's flood risk."""
     from watermark.hydrology.connectors import lima_gis
     from watermark.hydrology.floodplain import write_campus_floodzone
-    from watermark.sites import active_profile, is_reference_site
+    from watermark.sites import active_profile
 
     settings = get_settings()
     if offline:
@@ -296,6 +296,17 @@ def floodzone(
     ref_dir = settings.reference_dir / schema.reference_dir
 
     if catalog:
+        # The national NFHL layer has no site filter: the catalog query is `where 1=1`, i.e. every
+        # flood polygon in the US. Committed under a site's reference_dir it would publish national
+        # counts as that site's. Declined, not deferred (#2373); the site-scoped answer is the
+        # footprint check below.
+        if schema.connector == "nfhl_flood":
+            console.print(
+                f"[yellow]Declined[/]: {settings.site!r} reads the national NFHL layer, whose zone "
+                "catalog is nationwide, not this site's. Run without --catalog for the "
+                "site-scoped footprint finding."
+            )
+            raise typer.Exit(1)
         target = Path(out_dir) if out_dir else ref_dir
         classes = lima_gis.floodzone_catalog(settings=settings)
         table = Table("Zone", "Subtype", "SFHA", "Polygons")
@@ -315,8 +326,17 @@ def floodzone(
     if not fp.is_file():
         console.print(f"[yellow]No footprint GeoJSON[/] at {fp}.")
         raise typer.Exit(1)
-    in_parcels = lima_gis.footprint_floodzones(fp, distance_m=0, settings=settings)
-    nearby = lima_gis.footprint_floodzones(fp, distance_m=buffer_m, settings=settings)
+    # Only Special Flood Hazard Area polygons answer "in the floodplain". Lima's county layer
+    # carries nothing else, so this never mattered there; the national NFHL layer also returns
+    # Zone X (minimal hazard), which reported "In floodplain" for a campus outside it (#2373).
+    in_parcels = [
+        f for f in lima_gis.footprint_floodzones(fp, distance_m=0, settings=settings) if f.sfha
+    ]
+    nearby = [
+        f
+        for f in lima_gis.footprint_floodzones(fp, distance_m=buffer_m, settings=settings)
+        if f.sfha
+    ]
     in_zones = sorted({f.fld_zone or "?" for f in in_parcels})
     near_zones = sorted(
         {f"{f.fld_zone}{' (' + f.zone_subtype + ')' if f.zone_subtype else ''}" for f in nearby}
@@ -328,16 +348,8 @@ def floodzone(
             f"[green]Not in floodplain[/]: parcels intersect no SFHA; "
             f"within {buffer_m} m: {', '.join(near_zones) or 'none'}."
         )
-    # campus-floodzone.yaml is ONE file, carries no site owner, and the reference build's
-    # hydrology report reads it — a peer write would overwrite Lima's finding and be read back as
-    # Lima's. Until the finding is site-scoped, a peer assessment is reported, never stored.
-    if not is_reference_site(settings.site):
-        console.print(
-            f"[yellow]Not written[/]: the campus floodzone finding is the reference site's "
-            f"(data/reference/hydrology/campus-floodzone.yaml) and is not site-scoped, so "
-            f"{settings.site!r}'s assessment is reported above but not stored."
-        )
-        return
+    # The finding is site-scoped (#2373): Lima keeps its flat file, a peer writes its own
+    # reference/hydrology/<slug>/campus-floodzone.yaml, so a peer can no longer clobber Lima's.
     path = write_campus_floodzone(
         in_parcels, nearby, buffer_m=buffer_m, footprint=fp.name, settings=settings
     )

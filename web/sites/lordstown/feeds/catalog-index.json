@@ -1,6 +1,6 @@
 {
   "site": "lordstown",
-  "catalog_version": "169d720e95672488a04b4bec621294264ad705b95ca7fa79242dc7d4379de706",
+  "catalog_version": "9960c14b2c811df0a329162cd9f63718f7e6c2382c2e494e1ace356c635ae82f",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "lordstown",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

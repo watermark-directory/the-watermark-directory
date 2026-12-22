@@ -1,6 +1,6 @@
 {
   "site": "fremont",
-  "catalog_version": "9e868dff4e48d63acf5d9130c8f172fb48569e9e62350bc6267338aae38b878b",
+  "catalog_version": "901d9477bbb9587a09bde0da3b239266d248685705625f0b94a690d16597926e",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "fremont",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

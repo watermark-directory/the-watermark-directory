@@ -1,6 +1,6 @@
 {
   "site": "cleveland",
-  "catalog_version": "6a3cd0675bfc583d0982aeebc550cfd0ca420cb882356ac6066ab8896d9311cd",
+  "catalog_version": "f29036f67cc8ae4cae77973f46b2bc3c1d3819d5c18afbeafc33724337eff34b",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "cleveland",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:cleveland:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "cleveland",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

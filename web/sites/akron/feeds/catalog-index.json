@@ -1,6 +1,6 @@
 {
   "site": "akron",
-  "catalog_version": "3222f11d089d00c3ac51bc18b1241dcef2f6aa4737cad7c25b536a9d46f5a9b7",
+  "catalog_version": "f5dcbb86854b077be93ec5a3b161a64f51ad4e8577cf480685217dc8e2d1e2f4",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "akron",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

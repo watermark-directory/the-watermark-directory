@@ -1,6 +1,6 @@
 {
   "site": "xenia",
-  "catalog_version": "fb9afec339d46186df757bcb2ac989fbc3a30b207af1b93bdb2a7d9e5145ca07",
+  "catalog_version": "a40bb3c76fe9bedd46ae50bf9acf47a51a111c2660b2e02aa428fb0f24b98273",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "xenia",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:xenia:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "xenia",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

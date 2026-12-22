@@ -1,6 +1,6 @@
 {
   "site": "west-union",
-  "catalog_version": "908bf0860433c945f562a0156b24757054e5a97b59eda85626fa357ed87fae60",
+  "catalog_version": "ea180d5518be6826b3dd3f11914bfdfaf35a29cbe0b19bd54b92fea72411b66f",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -833,6 +833,14 @@
       "site": "west-union",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

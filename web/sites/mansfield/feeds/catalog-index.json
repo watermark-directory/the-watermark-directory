@@ -1,6 +1,6 @@
 {
   "site": "mansfield",
-  "catalog_version": "718325b44d9af277ca4c3249fbe02f9166d03ff7804fca3c833392ddf06bc500",
+  "catalog_version": "6a564f7ad0b6e3a805454bbbc8c2c7ba4caaf022476635cec5111aba19903d95",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -817,6 +817,14 @@
       "site": "mansfield",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

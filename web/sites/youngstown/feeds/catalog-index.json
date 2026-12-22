@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "e3dea2a319830876f7eba3f5d8758d52e1d6947098413e54bee6979da8ee3e31",
+  "catalog_version": "0b611333a2d5db351cbf47c5035fd66e7c08e83e65560c325142bf956f4d1815",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "youngstown",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:youngstown:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

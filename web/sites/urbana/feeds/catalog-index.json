@@ -1,6 +1,6 @@
 {
   "site": "urbana",
-  "catalog_version": "6d1f5d09f4dff33a24fc88e4d18fb5512677aaffe8bcd2b6adc369f438bf712c",
+  "catalog_version": "ca7b20634536b7e603f4c06893844e06d99dc13c5725c12441c8910216d8450b",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -833,6 +833,14 @@
       "site": "urbana",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

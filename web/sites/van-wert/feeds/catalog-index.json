@@ -1,6 +1,6 @@
 {
   "site": "van-wert",
-  "catalog_version": "66b6537eecfebf6fad6fb0ad1550a5ac9e6fdd5cfb4229932ce0c13b31cfbfbb",
+  "catalog_version": "041311a2cbf6650a35ef0b349fb60bd93072ae4cd955cc50667d250bbee399bf",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -841,6 +841,14 @@
       "site": "van-wert",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:van-wert:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "van-wert",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

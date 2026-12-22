@@ -1,6 +1,6 @@
 {
   "site": "athens",
-  "catalog_version": "6bfc8df1305015c7ad11f8a3b9503032e6611673c50f5f5458b2ca236a195bdb",
+  "catalog_version": "e0142b06e50423765dbdd4faca2fddf3f938521968b87bc6006e830e4d08365c",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "athens",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:athens:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "athens",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {

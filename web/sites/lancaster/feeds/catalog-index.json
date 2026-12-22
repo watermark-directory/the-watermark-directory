@@ -1,6 +1,6 @@
 {
   "site": "lancaster",
-  "catalog_version": "60a46ec965352de630f7d8f19a67b4a8a41929dfd9e1b744881e57ce8ed6c1a0",
+  "catalog_version": "3f7eff75ad14f0f04519f8541469498fa330f4fda123662065571f236de70182",
   "contract_version": "2.15.0",
   "atoms": [
     {
@@ -825,6 +825,14 @@
       "site": "lancaster",
       "local_id": "hydrology-atlas14-corridor-ddf",
       "title": "NOAA Atlas-14 Corridor Design-Storm Depths (Depth-Duration-Frequency)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lancaster:hydrology-campus-floodzone",
+      "kind": "dataset",
+      "site": "lancaster",
+      "local_id": "hydrology-campus-floodzone",
+      "title": "Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)",
       "feed": "catalog"
     },
     {
