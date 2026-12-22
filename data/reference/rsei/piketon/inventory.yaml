@@ -4,15 +4,17 @@ meta:
   version: v2312
   county_fips: '39131'
   facility_count: 10
-  scored_facility_count: 4
+  scored_facility_count: 5
   join: elements -> release -> submission -> facility (+ chemical, media)
   caveats:
   - Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements`
     rows. Nothing is estimated by BOSC.
   - Score is EPA's modeled, population-weighted Risk-Screening Score (unitless, comparative only — NOT
     a risk or a concentration). Hazard = pounds x toxicity weight (no exposure/population term).
-  - A facility with reported pounds but a zero Score released only non-modeled media/chemicals in the
-    modeled years — faithful to the data, not a gap.
+  - 'A facility with reported pounds but no modeled total (`scored: false`) released only non-modeled
+    media/chemicals in the modeled years — faithful to the data, not a gap.'
+  - 'Scores are rounded to 0.1, so a facility with a positive modeled total below 0.05 displays a Score
+    of 0.0 while carrying `scored: true` — it is modeled, and counted in `scored_facility_count`.'
   - RSEI tracks TRI reporters; small/unpermitted sources and non-TRI chemicals are out of scope by construction.
 county_fips: '39131'
 county_name: Pike County, OH
@@ -30,6 +32,7 @@ facilities:
   fips: '39131'
   naics: '325180'
   water_releases: true
+  scored: true
   score: 417837.3
   cancer_score: 417174.4
   noncancer_score: 990.2
@@ -347,6 +350,7 @@ facilities:
   fips: '39131'
   naics: '337110'
   water_releases: false
+  scored: true
   score: 157575.4
   cancer_score: 157329.8
   noncancer_score: 1476.1
@@ -545,6 +549,7 @@ facilities:
   fips: '39131'
   naics: '332999'
   water_releases: false
+  scored: true
   score: 109456.3
   cancer_score: 109067.0
   noncancer_score: 4963.1
@@ -623,6 +628,7 @@ facilities:
   fips: '39131'
   naics: '325188'
   water_releases: true
+  scored: true
   score: 10412.9
   cancer_score: 0.0
   noncancer_score: 10412.1
@@ -817,6 +823,7 @@ facilities:
   fips: '39131'
   naics: '325188'
   water_releases: false
+  scored: true
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -864,6 +871,7 @@ facilities:
   state: OH
   fips: '39131'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -886,6 +894,7 @@ facilities:
   fips: '39131'
   naics: '321114'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -906,6 +915,7 @@ facilities:
   state: OH
   fips: '39131'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -927,6 +937,7 @@ facilities:
   state: OH
   fips: '39131'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
@@ -948,6 +959,7 @@ facilities:
   state: OH
   fips: '39131'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0
