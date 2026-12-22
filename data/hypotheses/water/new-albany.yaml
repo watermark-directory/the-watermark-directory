@@ -1,0 +1,20 @@
+site: new-albany
+hypothesis: water
+signal: watch
+tag: open
+sub_thesis: coercion
+group: coercion
+fields:
+  wwtp: "City of Columbus Division of Sewerage and Drainage (Jackson Pike / Southerly) — the POTW receiving Intel Ohio One's process wastewater"
+  gap: "Not assessed: the receiving system is the regional Columbus POTW, not a small municipal plant, so the lean-flow mechanism this sub-thesis tests is not the plausible one here. No DMR for either plant is committed."
+citations:
+  - source: data/reference/oepa/cooling-reconciliation.yaml
+    source_kind: derived
+    confidence: high
+    note: >-
+      B6 (#1686) outcome route_blind: Intel's operating supply is purchased City of Columbus water
+      and its process wastewater goes to the Columbus sanitary sewer, so no NPDES outfall or DMR
+      exists for the campus (its ECHO record is three construction-phase general-permit
+      coverages). The metered municipal record and the industrial pretreatment permit are the open
+      lead (INTEL-WATER-METER; #1688).
+# open — included because it is a cohort site, not because the coercion reading fits a regional POTW.

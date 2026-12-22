@@ -128,5 +128,18 @@
     "hypothesis": null,
     "hypothesis_label": null,
     "signal": null
+  },
+  {
+    "id": "hyp:water:troy-piqua",
+    "origin": "hypothesis",
+    "question": "Open thread — H1 Water & Coercion @ troy-piqua",
+    "detail": "No documented nexus yet for troy-piqua under H1 Water & Coercion. The hypothesis asks: Is a town's acceptance compelled by its own Clean Water Act exposure? Fields: wwtp=Piqua WWTP (Ohio EPA 1PD00008 / NPDES OH0027049, 8.7 MGD design) — the campus's wastewater routes to the Piqua sewer, gap=Not a deficit on the record: the 2023 DMR mean is 3.224 MGD, 37.1% of the 8.7 MGD design, so the plant has headroom (~5.5 MGD) rather than a confirmed lean-flow shortfall. The ~1.0 MGD reserved campus wastewater is ~11.5% of design. No biological-treatment minimum is on record to test 37.1% against, and DMR flow is effluent, not influent..",
+    "source": "data/hypotheses/water/troy-piqua.yaml",
+    "kind": null,
+    "status": null,
+    "issue": null,
+    "hypothesis": "water",
+    "hypothesis_label": "H1 Water & Coercion",
+    "signal": "watch"
   }
 ]

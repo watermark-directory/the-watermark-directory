@@ -140,9 +140,10 @@ def test_hypothesis_fields_and_groups() -> None:
 
 
 def test_committed_store_loads_and_matches_ported_cells() -> None:
-    """Port-parity: the committed cells reproduce the ported directory.ts table exactly."""
+    """Port-parity: the committed cells reproduce the ported directory.ts table exactly. Cells
+    authored after the port (the H1 cooling cohort, #1687) are pinned by their own test below."""
     cells = {(c.hypothesis, c.site): c for c in load_assessments()}
-    assert set(cells) == set(_EXPECTED)
+    assert set(cells) - set(_EXPECTED) == {("water", s) for s in _H1_COOLING_COHORT}
     for key, (signal, group, fields) in _EXPECTED.items():
         cell = cells[key]
         assert cell.signal == signal, key
@@ -166,7 +167,35 @@ def test_assessments_for_filters_by_hypothesis() -> None:
         "columbus",
         "fort-wayne",
     }
-    assert {c.site for c in assessments_for("water")} == {"lima"}
+    assert {c.site for c in assessments_for("water")} == {"lima", *_H1_COOLING_COHORT}
+
+
+# The seven sites the closed-loop cooling reconciliation ran on (epic #1676, C1 #1687).
+_H1_COOLING_COHORT = (
+    "bowling-green",
+    "new-albany",
+    "springfield",
+    "troy-piqua",
+    "urbana",
+    "van-wert",
+    "wilmington",
+)
+
+
+def test_the_cooling_cohort_cells_stay_watch_until_an_instrument_moves_them() -> None:
+    """No reconciliation outcome is a metered discharge or withdrawal instrument (two reservation
+    ceilings, three gaps, two route-blind accounts), so #1687's rule keeps every cohort cell at
+    ``watch`` / ``open``. Each restates its ``gap`` (the field Lima still defers) and cites the
+    reconciliation dataset it was wired from."""
+    cells = {c.site: c for c in assessments_for("water")}
+    for site in _H1_COOLING_COHORT:
+        c = cells[site]
+        assert (c.signal, c.tag, c.sub_thesis, c.group) == ("watch", "open", "coercion", "coercion")
+        assert set(c.fields) == {"wwtp", "gap"}, site
+        assert c.fields["gap"].strip(), site
+        assert any(
+            x.source == "data/reference/oepa/cooling-reconciliation.yaml" for x in c.citations
+        ), site
 
 
 # --- the question a hypothesis exists to answer (#1917, epic #1911 phase 5) -----------------

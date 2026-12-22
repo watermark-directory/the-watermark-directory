@@ -102,5 +102,18 @@
     "hypothesis": null,
     "hypothesis_label": null,
     "signal": null
+  },
+  {
+    "id": "hyp:water:urbana",
+    "origin": "hypothesis",
+    "question": "Open thread — H1 Water & Coercion @ urbana",
+    "detail": "No documented nexus yet for urbana under H1 Water & Coercion. The hypothesis asks: Is a town's acceptance compelled by its own Clean Water Act exposure? Fields: wwtp=City of Urbana Water Reclamation Facility (NPDES OH0027880 / Ohio EPA 1PD00011, 4.5 MGD design, outfall 001 to the Mad River), gap=Not yet measured: no DMR for OH0027880 is committed. A 2026-12-22 pull from ECHO's effluent-chart service failed (HTTP 500, twice), so actual flow against the 4.5 MGD design is open. The campus is also unbuilt (site plan denied, moratorium Res. 2727-26 in force)..",
+    "source": "data/hypotheses/water/urbana.yaml",
+    "kind": null,
+    "status": null,
+    "issue": null,
+    "hypothesis": "water",
+    "hypothesis_label": "H1 Water & Coercion",
+    "signal": "watch"
   }
 ]

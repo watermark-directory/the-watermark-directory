@@ -232,5 +232,18 @@
     "hypothesis": null,
     "hypothesis_label": null,
     "signal": null
+  },
+  {
+    "id": "hyp:water:bowling-green",
+    "origin": "hypothesis",
+    "question": "Open thread — H1 Water & Coercion @ bowling-green",
+    "detail": "No documented nexus yet for bowling-green under H1 Water & Coercion. The hypothesis asks: Is a town's acceptance compelled by its own Clean Water Act exposure? Fields: wwtp=Not established — the campus's discharge route is unknown on the record (no facility NPDES outfall; no sewer-use or pretreatment instrument in hand). Water is bought from the Northwestern Water & Sewer District, which buys from the City of Bowling Green., gap=Not assessable until a receiving plant is established for the campus..",
+    "source": "data/hypotheses/water/bowling-green.yaml",
+    "kind": null,
+    "status": null,
+    "issue": null,
+    "hypothesis": "water",
+    "hypothesis_label": "H1 Water & Coercion",
+    "signal": "watch"
   }
 ]

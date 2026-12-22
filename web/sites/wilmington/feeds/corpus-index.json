@@ -1094,9 +1094,9 @@
     "kind": "hypothesis",
     "label": "H1 · Water & Coercion",
     "scope": "network",
-    "links_out": 1,
-    "links_in": 1,
-    "lines": 11,
+    "links_out": 2,
+    "links_in": 2,
+    "lines": 13,
     "updated": null
   },
   {
@@ -1193,9 +1193,20 @@
     "kind": "lead",
     "label": "What is the water reservation behind the campus? The first utility instrument gives pipe sizes, not flows",
     "scope": "site",
-    "links_out": 4,
+    "links_out": 5,
     "links_in": 0,
-    "lines": 29,
+    "lines": 35,
+    "updated": null
+  },
+  {
+    "id": "question/open-water",
+    "node_class": "question",
+    "kind": "open-question",
+    "label": "Open thread — H1 Water & Coercion @ wilmington",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 26,
     "updated": null
   },
   {

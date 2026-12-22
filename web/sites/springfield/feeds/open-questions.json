@@ -82,7 +82,7 @@
     "origin": "lead",
     "question": "300,000 gallons a day of City water — under what agreement, and for which tenant?",
     "detail": "The approved City Commission minutes of 2025-11-18 record the Service Director saying the data center \"is expected to use approximately 300,000 gallons of water per day\", closed-loop, wastewater \"limited to restrooms and sinks\", the \"fourth-largest water user on the system\", against ~9 MGD pumped and 18 MGD capacity. The same minutes say a \"newly announced data center will be located within this expanded facility\". No water-service agreement or tap record is in the corpus, and the county regime's no-wells rule does not reach the City. Owed: the City water service agreement / tap application for 601 Benjamin Dr and any pretreatment (SIU) record at the WRF (NPDES 1PE00007*VD).",
-    "source": "data/documents/springfield/city-commission/filename-map.yaml · data/extracted/springfield/data-centers.md",
+    "source": "data/documents/springfield/city-commission/filename-map.yaml · data/extracted/springfield/data-centers.md · data/reference/oepa/cooling-reconciliation.yaml (springfield gap row)",
     "kind": "question",
     "status": "unanswered",
     "issue": 1415,
@@ -128,5 +128,18 @@
     "hypothesis": null,
     "hypothesis_label": null,
     "signal": null
+  },
+  {
+    "id": "hyp:water:springfield",
+    "origin": "hypothesis",
+    "question": "Open thread — H1 Water & Coercion @ springfield",
+    "detail": "No documented nexus yet for springfield under H1 Water & Coercion. The hypothesis asks: Is a town's acceptance compelled by its own Clean Water Act exposure? Fields: wwtp=Not established for the campus — the Service Director's statement limits its wastewater to \"restrooms and sinks\"; the City's plant is the Springfield WRF (Ohio EPA 1PE00007), gap=Not assessable: no cooling discharge to the City sewer is on the record, and no DMR for the WRF is committed..",
+    "source": "data/hypotheses/water/springfield.yaml",
+    "kind": null,
+    "status": null,
+    "issue": null,
+    "hypothesis": "water",
+    "hypothesis_label": "H1 Water & Coercion",
+    "signal": "watch"
   }
 ]

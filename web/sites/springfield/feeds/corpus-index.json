@@ -918,9 +918,9 @@
     "kind": "hypothesis",
     "label": "H1 · Water & Coercion",
     "scope": "network",
-    "links_out": 1,
-    "links_in": 1,
-    "lines": 11,
+    "links_out": 2,
+    "links_in": 2,
+    "lines": 13,
     "updated": null
   },
   {
@@ -1028,9 +1028,20 @@
     "kind": "lead",
     "label": "300,000 gallons a day of City water — under what agreement, and for which tenant?",
     "scope": "site",
-    "links_out": 2,
+    "links_out": 3,
     "links_in": 0,
-    "lines": 23,
+    "lines": 29,
+    "updated": null
+  },
+  {
+    "id": "question/open-water",
+    "node_class": "question",
+    "kind": "open-question",
+    "label": "Open thread — H1 Water & Coercion @ springfield",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 1,
+    "lines": 24,
     "updated": null
   },
   {

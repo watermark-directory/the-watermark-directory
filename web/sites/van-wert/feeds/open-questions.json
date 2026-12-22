@@ -219,5 +219,18 @@
     "hypothesis": null,
     "hypothesis_label": null,
     "signal": null
+  },
+  {
+    "id": "hyp:water:van-wert",
+    "origin": "hypothesis",
+    "question": "Open thread — H1 Water & Coercion @ van-wert",
+    "detail": "No documented nexus yet for van-wert under H1 Water & Coercion. The hypothesis asks: Is a town's acceptance compelled by its own Clean Water Act exposure? Fields: wwtp=Not established — no sewer-use, pretreatment or NPDES instrument for the campus is on the record, gap=Not assessable until a receiving plant and a campus discharge figure are established..",
+    "source": "data/hypotheses/water/van-wert.yaml",
+    "kind": null,
+    "status": null,
+    "issue": null,
+    "hypothesis": "water",
+    "hypothesis_label": "H1 Water & Coercion",
+    "signal": "watch"
   }
 ]

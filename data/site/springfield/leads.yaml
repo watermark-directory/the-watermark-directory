@@ -129,8 +129,12 @@ leads:
     agreement or tap record is in the corpus, and the county regime''s no-wells rule does not reach the City. Owed:
     the City water service agreement / tap application for 601 Benjamin Dr and any pretreatment (SIU) record at
     the WRF (NPDES 1PE00007*VD).'
-  source: data/documents/springfield/city-commission/filename-map.yaml · data/extracted/springfield/data-centers.md
+  source: data/documents/springfield/city-commission/filename-map.yaml · data/extracted/springfield/data-centers.md · data/reference/oepa/cooling-reconciliation.yaml (springfield gap row)
   issue: 1415
+  note: >-
+    B3 reconciliation (#1683) outcome gap: no metered makeup or blowdown, and the 0.3 MGD is a
+    ceiling disclosed by the claim's own source, so it neither corroborates "not evaporative" nor
+    re-archetypes. The records request is queued under #1688.
 - id: CONSTANT-TCA-AWARD
   kind: question
   status: unanswered
