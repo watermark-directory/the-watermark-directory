@@ -12,9 +12,10 @@ same records as two national files, and this module reads them:
   name) and ``ICIS_PERMITS.csv`` (one row per permit *version*: status, POTW indicator,
   permit type, design flow, receiving water).
 
-Both are cached under the git-ignored ``data/cache/hydrology/echo-bulk/`` with a sidecar
-recording the URL, the server's ``Last-Modified``, the retrieval time and the sha256, and are
-streamed out of the zip, never extracted. The output is :class:`echo.HucResult` rows, so
+Both are cached once per machine checkout in the shared bulk store
+(:mod:`watermark.connectors.bulk`, ``data/cache/bulk/echo/``) with a sidecar recording the URL,
+the server's ``Last-Modified``, the retrieval time and the sha256, and are streamed out of the
+zip, never extracted. The output is :class:`echo.HucResult` rows, so
 deduplication, the curated overlay and the YAML writer are the live path's own.
 
 **What this is not.** It does not reproduce ECHO's ``p_act=Y`` "active" set, and does not
@@ -31,11 +32,7 @@ silently equated with the live one.
 from __future__ import annotations
 
 import csv
-import hashlib
 import io
-import json
-import os
-import tempfile
 import zipfile
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -44,7 +41,7 @@ from pathlib import Path
 from typing import Any
 
 from watermark.config import Settings, get_settings
-from watermark.connectors import to_float, to_int, to_str
+from watermark.connectors import bulk, to_float, to_int, to_str
 from watermark.hydrology.connectors._cache import HydroOfflineError
 from watermark.hydrology.connectors.echo import Basin, Facility, HucResult, resolve_basin
 from watermark.logging import get_logger
@@ -149,68 +146,24 @@ CAVEATS: tuple[str, ...] = (
 )
 
 
+_SOURCE_DIR = "echo"
+
+
 class EchoBulkError(RuntimeError):
     """A bulk file is missing a member or column this module reads."""
 
 
 def cache_dir(settings: Settings) -> Path:
-    return settings.hydro_cache_dir / "echo-bulk"
+    """The shared bulk store's ECHO folder — one copy per machine checkout, not per worktree."""
+    return settings.bulk_cache_dir / _SOURCE_DIR
 
 
-def _sidecar(path: Path) -> Path:
-    return path.with_name(path.name + ".json")
+def _legacy_path(settings: Settings, name: str) -> Path:
+    """Where this module cached ``name`` before the shared store (per-worktree, #2245)."""
+    return settings.hydro_cache_dir / "echo-bulk" / name
 
 
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def _download(settings: Settings, name: str, path: Path) -> None:
-    """Stream ``name`` to ``path`` atomically and record its sidecar (mirrors ``rsei._download``)."""
-    import httpx
-
-    url = f"{BASE_URL}/{name}"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    log.info("echo_bulk.download", url=url, dest=str(path))
-    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f"{path.name}.", suffix=".part")
-    tmp = Path(tmp_name)
-    digest = hashlib.sha256()
-    try:
-        with (
-            os.fdopen(fd, "wb") as out,
-            httpx.stream(
-                "GET", url, timeout=settings.hydro_request_timeout_s, follow_redirects=True
-            ) as resp,
-        ):
-            resp.raise_for_status()
-            last_modified = resp.headers.get("last-modified")
-            for chunk in resp.iter_bytes():
-                out.write(chunk)
-                digest.update(chunk)
-        os.replace(tmp, path)
-    finally:
-        tmp.unlink(missing_ok=True)
-    meta = {
-        "url": url,
-        "last_modified": last_modified,
-        "retrieved_at": datetime.now(UTC).isoformat(),
-        "sha256": digest.hexdigest(),
-        "bytes": path.stat().st_size,
-    }
-    _sidecar(path).write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-
-
-@dataclass(frozen=True)
-class Archive:
-    """One bulk archive as consumed: its path and the sidecar VERIFIED against its bytes."""
-
-    path: Path
-    record: dict[str, Any]
-    downloaded: bool  # fetched in this run, not reused from the cache
+Archive = bulk.Archive
 
 
 def ensure(settings: Settings, name: str, *, refresh: bool = False) -> Archive:
@@ -218,34 +171,29 @@ def ensure(settings: Settings, name: str, *, refresh: bool = False) -> Archive:
 
     A cached archive is reused (offline included) only when its bytes still hash to the
     sidecar's ``sha256``, so the provenance published with an inventory is bound to the
-    archive the rows were read from; a mismatched pair is refused, never trusted.
+    archive the rows were read from; a mismatched pair is refused, never trusted. One copy
+    serves every site and worktree (:mod:`watermark.connectors.bulk`); a copy left at the
+    old per-worktree path is adopted rather than downloaded again.
     """
-    path = cache_dir(settings) / name
-    cached = path.is_file() and _sidecar(path).is_file()
-    if refresh and settings.hydro_offline:
-        raise HydroOfflineError(f"cannot refresh ECHO bulk file {name}: hydro_offline is set")
-    downloaded = False
-    if refresh or not cached:
-        if settings.hydro_offline:
-            raise HydroOfflineError(
-                f"ECHO bulk file {name} is not cached at {path} and hydro_offline is set; "
-                "run online once to download it."
-            )
-        _download(settings, name, path)
-        downloaded = True
-    record = file_record(path)
-    if _sha256(path) != record.get("sha256"):
-        raise EchoBulkError(
-            f"{path} does not match its sidecar sha256; the cache pair is inconsistent. "
-            "Re-run with --refresh-bulk to download it again."
+    try:
+        return bulk.ensure(
+            settings.bulk_cache_dir,
+            source=_SOURCE_DIR,
+            name=name,
+            url=f"{BASE_URL}/{name}",
+            offline=settings.hydro_offline,
+            timeout_s=settings.hydro_request_timeout_s,
+            refresh=refresh,
+            legacy_paths=(_legacy_path(settings, name),),
+            offline_error=HydroOfflineError,
         )
-    return Archive(path=path, record=record, downloaded=downloaded)
+    except bulk.BulkArchiveError as exc:
+        raise EchoBulkError(f"{exc} Re-run with --refresh-bulk to download it again.") from exc
 
 
 def file_record(path: Path) -> dict[str, Any]:
     """The sidecar recorded when ``path`` was downloaded."""
-    data: dict[str, Any] = json.loads(_sidecar(path).read_text(encoding="utf-8"))
-    return data
+    return bulk.file_record(path)
 
 
 def _rows(path: Path, member: str, needed: tuple[str, ...]) -> Iterator[dict[str, str]]:

@@ -29,6 +29,13 @@ Neutral, subsystem-agnostic connector plumbing. Defers to the root
   configuration arrives as explicit arguments from the calling subsystem.
 - Don't put a `fetch`'s HTTP call here — that lives in the connector. Keep this layer
   about caching and the offline contract only.
+- **`bulk.py` is the store for national bulk ARCHIVES** (RSEI, ECHO Exporter, ICIS-NPDES), not
+  a `cached_get` cache: one copy per machine checkout under the caller's
+  `settings.bulk_cache_dir`, sidecar-verified (sha256) on every use, downloads atomic and
+  serialized by a `flock` so parallel worktrees fetch once, and an archive at a source's old
+  per-worktree path is adopted rather than re-downloaded. It does its own streaming download —
+  the one HTTP call this package makes. `_ratelimit.py` is the cross-process rolling-window
+  request budget (the ECHO pacer's machinery). Both take paths/limits as arguments.
 - **`federal.py` is the exception that proves the "neutral plumbing" rule** — it *is* a
   connector, and it lives here rather than under `hydrology/connectors/` because a federal
   enclave is not a hydrology subject (#1664). It wraps three keyless, public-domain registers

@@ -28,13 +28,19 @@ GIS, FEMA NFHL, ORC, LSC). Defers to the root [`CLAUDE.md`](../../../../CLAUDE.m
 - **The one exception: a national bulk ARCHIVE is not a `cached_get` response** (`echo_bulk.py`,
   #2245, as `watermark.rsei` before it). EPA's ECHO Exporter and ICIS-NPDES zips are ~810 MB
   together: no committed fixture can stand in for them, and `cached_get`'s JSON-payload cache
-  cannot hold them. They stream to `data/cache/hydrology/echo-bulk/` with a sidecar (URL,
-  `Last-Modified`, `retrieved_at`, sha256), and the discipline `cached_get` gives is kept by
-  hand: offline with no cached archive raises `HydroOfflineError`; a cached archive is used only
-  if it still hashes to its sidecar (so the published provenance is the consumed archive's);
+  cannot hold them. They live in the **shared bulk store** (`watermark.connectors.bulk`, under
+  `settings.bulk_cache_dir` = the MAIN checkout's `data/cache/bulk/`, so every worktree and every
+  site reuses one copy; RSEI's ~447 MB zip shares it) with a sidecar (URL, `Last-Modified`,
+  `retrieved_at`, sha256), and the discipline `cached_get` gives is kept by hand: offline with
+  no cached archive raises `HydroOfflineError`; a cached archive is used only if it still hashes to its sidecar (so the published provenance is the consumed archive's);
   a reuse past `hydro_cache_ttl_hours` marks the pull `replayed`; and `--refresh-bulk` forces a
   fresh download. Tests build tiny stand-in zips in `tmp_path` instead of replaying a recording.
   Don't extend this exception to an ordinary JSON/CSV endpoint.
+- **Every live ECHO request goes through `_echo_http.get_json`** (inside the connector's `fetch`).
+  ECHO throttles at ~300 requests/hour, a window no short backoff outlasts, so each request first
+  takes a slot from one rolling-hour budget file under `settings.shared_cache_dir`
+  (`echo_hourly_budget`; shared by every process and worktree) and a 429 that still gets through
+  waits `Retry-After`, capped at `echo_retry_max_s`. Don't write a second retry loop.
 - **A replayed fixture is a *dated* reading, not a current one** (WS-21, #1621). A connector
   that mints a `ProvenancedValue` calls `_cache.cached_get_traced` (not `cached_get`) and uses
   the returned `CacheTrace` twice: `asof` gets the payload's own **observation** timestamp where

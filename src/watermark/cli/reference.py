@@ -316,13 +316,20 @@ def rsei_cmd(
     update_map: bool = typer.Option(
         False, "--map", help="Also merge RSEI facility points into the GIS findings GeoJSON."
     ),
+    all_sites: bool = typer.Option(
+        False,
+        "--all-sites",
+        help="Regenerate EVERY registered site's county inventory in one pass over the archive.",
+    ),
 ) -> None:
     """Reduce the EPA RSEI Public Data Set to one county's toxic-release inventory.
 
     Joins elements -> release -> submission -> facility (+ chemical, media) and rolls
     up each facility's population-weighted RSEI Score (cancer/non-cancer split),
-    Hazard, and pounds released. The v2.3.12 archive caches under data/cache/rsei
-    (~447 MB zip on first run); the committed artifact is a small per-county YAML.
+    Hazard, and pounds released. The v2.3.12 archive (~447 MB) downloads once into the
+    shared bulk store (the main checkout's data/cache/bulk/, reused by every worktree);
+    the committed artifact is a small per-county YAML. --all-sites reads the national
+    tables once for every site instead of once per site.
     """
     import json
 
@@ -331,6 +338,14 @@ def rsei_cmd(
     settings = get_settings()
     if offline:
         settings = Settings(rsei_offline=True)
+    if all_sites:
+        if fips or out_dir or update_map:
+            console.print(
+                "[red]--all-sites writes each site's own path; drop --fips/--out/--map.[/]"
+            )
+            raise typer.Exit(code=2)
+        _rsei_all_sites(settings)
+        return
     # Default to the active site's per-site inventory dir (Lima = reference/rsei).
     target = Path(out_dir) if out_dir else rsei.inventory_path(settings).parent
 
@@ -369,6 +384,28 @@ def rsei_cmd(
             console.print(f"[green]Merged[/] {n} RSEI points into {geojson}")
         else:
             console.print(f"[yellow]No GIS findings GeoJSON at {geojson}; skipped --map.[/]")
+
+
+def _rsei_all_sites(settings: Settings) -> None:
+    """Write every registered site's RSEI county inventory from one pass over the archive."""
+    from watermark import rsei
+    from watermark.sites import SITES
+
+    sites = [(slug, prof) for slug, prof in SITES.items() if prof.rsei_fips]
+    targets = [rsei.CountyTarget(prof.rsei_fips, prof.county_name) for _, prof in sites]
+    inventories = rsei.build_inventories(settings, targets)
+    table = Table("site", "county", "facilities", "scored")
+    for (slug, prof), inv in zip(sites, inventories, strict=True):
+        dest = settings.data_dir / prof.rsei_relpath
+        path = rsei.write_inventory(inv, dest.parent, filename=dest.name)
+        table.add_row(
+            slug,
+            inv.county_name,
+            str(inv.meta["facility_count"]),
+            str(inv.meta["scored_facility_count"]),
+        )
+        wrote(path)
+    console.print(table)
 
 
 @app.command(name="toxics")

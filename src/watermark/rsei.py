@@ -20,7 +20,8 @@ RSEI is a relational dump; the reduction joins five tables (keys in parentheses)
       via chemical   (ChemicalNumber -> name, CAS, toxicity category)
 
 The bulk archive (~447 MB; ``elements`` alone is ~1.2 GB unzipped) is **not** committed:
-it caches under the git-ignored ``data/cache/rsei/`` and tables are streamed straight out
+it caches once in the shared bulk store (:mod:`watermark.connectors.bulk`, the main
+checkout's git-ignored ``data/cache/bulk/``) and tables are streamed straight out
 of the zip, never extracted. The committed artifact is the small per-county YAML under
 ``data/reference/rsei/``. Regenerate with ``watermark rsei``.
 
@@ -40,6 +41,7 @@ import os
 import tempfile
 import zipfile
 from collections import defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -47,6 +49,7 @@ import yaml
 from pydantic import BaseModel
 
 from watermark.config import Settings, get_settings
+from watermark.connectors import bulk
 from watermark.logging import get_logger
 from watermark.sites import active_profile
 from watermark.yamlio import safe_load
@@ -253,27 +256,41 @@ def table_path(settings: Settings, name: str) -> Path:
 
 
 def archive_path(settings: Settings) -> Path:
-    """Cache path for the RSEI distribution zip (git-ignored; ``archive`` distribution)."""
+    """The RSEI distribution zip in the shared bulk store (one copy per machine checkout)."""
+    return bulk.archive_path(
+        settings.bulk_cache_dir, f"rsei/{settings.rsei_version}", settings.rsei_archive_name
+    )
+
+
+def _legacy_archive_path(settings: Settings) -> Path:
+    """Where the zip was cached before the shared store: per worktree, under ``data/cache/rsei``."""
     return settings.rsei_cache_dir / settings.rsei_version / settings.rsei_archive_name
 
 
-def _ensure_archive(settings: Settings) -> Path:
-    """Return the local RSEI zip, downloading it once to cache if absent.
+def ensure_archive(settings: Settings, *, refresh: bool = False) -> bulk.Archive:
+    """The local RSEI zip with its verified sidecar, downloaded once if absent.
 
-    The v2312 distribution is a single ~447 MB zip of per-table CSVs. It lives only in
-    the git-ignored cache, never committed; a pre-warmed cache makes regeneration fully
-    offline. Members (``elements`` is ~1.2 GB unzipped) are streamed, never extracted.
+    The v2312 distribution is a single ~447 MB zip of per-table CSVs, identical for every
+    site, so it lives once in the shared bulk store (:mod:`watermark.connectors.bulk`) and a
+    copy left in a worktree's old ``data/cache/rsei/`` is adopted rather than re-fetched. A zip
+    cached before sidecars existed gets one now (hashed, ``adopted: true``). Members
+    (``elements`` is ~1.2 GB unzipped) are streamed, never extracted.
     """
-    path = archive_path(settings)
-    if path.is_file() and path.stat().st_size > 0:
-        return path
-    if settings.rsei_offline:
-        raise FileNotFoundError(
-            f"RSEI archive not in cache ({path}) and rsei_offline is set. "
-            f"Pre-warm the cache or run online."
-        )
-    _download(settings, f"{settings.rsei_base_url}/{settings.rsei_archive_name}", path)
-    return path
+    return bulk.ensure(
+        settings.bulk_cache_dir,
+        source=f"rsei/{settings.rsei_version}",
+        name=settings.rsei_archive_name,
+        url=f"{settings.rsei_base_url}/{settings.rsei_archive_name}",
+        offline=settings.rsei_offline,
+        timeout_s=settings.rsei_request_timeout_s,
+        refresh=refresh,
+        legacy_paths=(_legacy_archive_path(settings),),
+        adopt_unrecorded=True,
+    )
+
+
+def _ensure_archive(settings: Settings) -> Path:
+    return ensure_archive(settings).path
 
 
 def _ensure_gz_table(settings: Settings, name: str) -> Path:
@@ -320,6 +337,15 @@ def _iter_table(settings: Settings, name: str) -> Iterator[dict[str, str]]:
 
 
 # --- Build -----------------------------------------------------------------
+@dataclass(frozen=True)
+class CountyTarget:
+    """One reduction to run in a :func:`build_inventories` pass: a county, optionally a subset."""
+
+    fips: str
+    county_name: str
+    facility_ids: frozenset[str] | None = None
+
+
 def build_inventory(
     settings: Settings | None = None,
     *,
@@ -336,12 +362,32 @@ def build_inventory(
     reports TRI from Greene County (39057) while its site profile's economic/RSEI unit is
     Montgomery (39113), so its own row is unreachable from the county inventory and needs a
     second, one-facility reduction rather than a widened county scope.
+
+    Several counties at once? Use :func:`build_inventories`: it reads each national table once
+    for all of them, where calling this per county re-reads the ~1.2 GB ``elements`` each time.
     """
     settings = settings or get_settings()
-    fips = fips or settings.rsei_fips
-    county_name = county_name or active_profile(settings).county_name
-    wanted = {str(i).strip() for i in facility_ids} if facility_ids else None
+    target = CountyTarget(
+        fips=fips or settings.rsei_fips,
+        county_name=county_name or active_profile(settings).county_name,
+        facility_ids=frozenset(str(i).strip() for i in facility_ids) if facility_ids else None,
+    )
+    return build_inventories(settings, [target])[0]
+
+
+def build_inventories(
+    settings: Settings | None, targets: Sequence[CountyTarget]
+) -> list[RseiInventory]:
+    """Reduce RSEI to every target in ONE pass over the national tables; results in target order.
+
+    Each target's inventory is exactly what :func:`build_inventory` gives for it alone — the
+    join is per facility, so reading the tables once for many counties changes the cost, never
+    a number. A facility in two targets (a county and an enclave subset of it) is rolled up
+    into each independently.
+    """
+    settings = settings or get_settings()
     _ensure_source(settings)
+    wanted = [t.facility_ids for t in targets]
 
     # media code -> reporting bucket (air/water/land/...)
     media_group: dict[str, str] = {}
@@ -360,44 +406,30 @@ def build_inventory(
             "category": _clean(row.get("ToxicityCategory")),
         }
 
-    # facility roster for the county, keyed by FacilityNumber
-    facilities: dict[str, RseiFacility] = {}
+    # Each target's facility roster, keyed by FacilityNumber. `live` is the union every later
+    # table is filtered against, so the big tables are read once for all targets.
+    by_fips: dict[str, list[int]] = defaultdict(list)
+    for i, t in enumerate(targets):
+        by_fips[t.fips].append(i)
+    rosters: list[dict[str, RseiFacility]] = [{} for _ in targets]
     for row in _iter_table(settings, "facility"):
-        if row.get("FIPS") != fips:
+        hits = by_fips.get(row.get("FIPS") or "")
+        if not hits:
             continue
-        if wanted is not None and row.get("FacilityID") not in wanted:
-            continue
-        facilities[row["FacilityNumber"]] = RseiFacility(
-            facility_id=row["FacilityID"],
-            facility_number=row["FacilityNumber"],
-            name=row.get("FacilityName") or row["FacilityID"],
-            parent_name=_clean(row.get("ParentName")),
-            # FederalFacilityFlag codes federal status (EO 12856). v2312 uses "C"
-            # (commercial), "F" (federal), "G" (government-owned) — so "C"/blank is NOT
-            # federal; v234 wrote an agency letter (e.g. "D" = DoD). Excluding "C" too
-            # keeps both readings correct.
-            federal_facility=(row.get("FederalFacilityFlag") or "").strip().upper()
-            not in ("", "N", "NA", "C"),
-            latitude=_f(row.get("Latitude")) or None,
-            longitude=_f(row.get("Longitude")) or None,
-            street=_clean(row.get("Street")),
-            city=_clean(row.get("City")),
-            state=_clean(row.get("State")),
-            fips=fips,
-            npdes_permit=_clean(row.get("NPDESPermit")),
-            # DerivedNAICS/DerivedSIC are "0" (unassigned) in this set; the primary
-            # reported code lives in NAICS1/SIC1.
-            naics=_code(row.get("NAICS1")),
-            sic=_code(row.get("SIC1")),
-            water_releases=_truthy(row.get("WaterReleases")),
-        )
-    log.info("rsei.facilities", county=county_name, n=len(facilities))
+        for i in hits:
+            ids = wanted[i]
+            if ids is not None and row.get("FacilityID") not in ids:
+                continue
+            rosters[i][row["FacilityNumber"]] = _facility_from_row(row, targets[i].fips)
+    live = {fn for roster in rosters for fn in roster}
+    for t, roster in zip(targets, rosters, strict=True):
+        log.info("rsei.facilities", county=t.county_name, n=len(roster))
 
-    # submission -> (FacilityNumber, year, ChemicalNumber), county only
+    # submission -> (FacilityNumber, year, ChemicalNumber), target facilities only
     sub: dict[str, tuple[str, int, str]] = {}
     for row in _iter_table(settings, "submission"):
         fn = row["FacilityNumber"]
-        if fn not in facilities:
+        if fn not in live:
             continue
         try:
             yr = int(row["SubmissionYear"])
@@ -405,7 +437,7 @@ def build_inventory(
             continue
         sub[row["SubmissionNumber"]] = (fn, yr, row["ChemicalNumber"])
 
-    # release -> (FacilityNumber, year, ChemicalNumber, media-bucket, pounds), county only.
+    # release -> (FacilityNumber, year, ChemicalNumber, media-bucket, pounds), target only.
     # Pounds accumulate here (reported); ReleaseNumber bridges to the modeled elements.
     rel: dict[str, tuple[str, int, str]] = {}
     pounds_fy: dict[tuple[str, int], float] = defaultdict(float)
@@ -449,42 +481,79 @@ def build_inventory(
         score_chem[(fn, cn)] += s
     log.info("rsei.elements_matched", n=n_elem)
 
-    _rollup(
-        facilities,
-        pounds_fy,
-        pounds_media,
-        pounds_chem,
-        pounds_chem_water,
-        years_chem_water,
-        score_fy,
-        score_chem,
-        chem,
+    out: list[RseiInventory] = []
+    for t, roster in zip(targets, rosters, strict=True):
+        _rollup(
+            roster,
+            pounds_fy,
+            pounds_media,
+            pounds_chem,
+            pounds_chem_water,
+            years_chem_water,
+            score_fy,
+            score_chem,
+            chem,
+        )
+        out.append(_inventory(settings, t, roster))
+    return out
+
+
+def _facility_from_row(row: dict[str, str], fips: str) -> RseiFacility:
+    """One ``facility`` table row as an :class:`RseiFacility` (results not yet rolled up)."""
+    return RseiFacility(
+        facility_id=row["FacilityID"],
+        facility_number=row["FacilityNumber"],
+        name=row.get("FacilityName") or row["FacilityID"],
+        parent_name=_clean(row.get("ParentName")),
+        # FederalFacilityFlag codes federal status (EO 12856). v2312 uses "C"
+        # (commercial), "F" (federal), "G" (government-owned) — so "C"/blank is NOT
+        # federal; v234 wrote an agency letter (e.g. "D" = DoD). Excluding "C" too
+        # keeps both readings correct.
+        federal_facility=(row.get("FederalFacilityFlag") or "").strip().upper()
+        not in ("", "N", "NA", "C"),
+        latitude=_f(row.get("Latitude")) or None,
+        longitude=_f(row.get("Longitude")) or None,
+        street=_clean(row.get("Street")),
+        city=_clean(row.get("City")),
+        state=_clean(row.get("State")),
+        fips=fips,
+        npdes_permit=_clean(row.get("NPDESPermit")),
+        # DerivedNAICS/DerivedSIC are "0" (unassigned) in this set; the primary
+        # reported code lives in NAICS1/SIC1.
+        naics=_code(row.get("NAICS1")),
+        sic=_code(row.get("SIC1")),
+        water_releases=_truthy(row.get("WaterReleases")),
     )
 
+
+def _inventory(
+    settings: Settings, target: CountyTarget, facilities: dict[str, RseiFacility]
+) -> RseiInventory:
+    """Rank one target's rolled-up roster and wrap it with its provenance meta."""
     ranked = sorted(facilities.values(), key=lambda f: (-f.score, -f.pounds, f.name))
     n_scored = sum(1 for f in ranked if f.score > 0)
-    subject = f"RSEI toxic-release inventory — {county_name}"
+    subject = f"RSEI toxic-release inventory — {target.county_name}"
     inv_meta: dict[str, Any] = {
         "subject": subject,
         "source": _SOURCE,
         "version": settings.rsei_version,
-        "county_fips": fips,
+        "county_fips": target.fips,
         "facility_count": len(ranked),
         "scored_facility_count": n_scored,
         "join": "elements -> release -> submission -> facility (+ chemical, media)",
         "caveats": _CAVEATS,
     }
-    if wanted is not None:
+    if target.facility_ids is not None:
         # Record the selector, and which of its ids the release actually carries — a requested id
         # RSEI does not know must show as a miss, not vanish into a short list.
         found = {f.facility_id for f in ranked}
         inv_meta["subject"] = f"{subject} — facility subset"
-        inv_meta["facility_id_filter"] = sorted(wanted)
-        inv_meta["facility_ids_not_found"] = sorted(wanted - found)
+        inv_meta["facility_id_filter"] = sorted(target.facility_ids)
+        inv_meta["facility_ids_not_found"] = sorted(target.facility_ids - found)
     return RseiInventory(
         meta=inv_meta,
-        county_fips=fips,
-        county_name=county_name,
+        county_fips=target.fips,
+        county_name=target.county_name,
         facilities=ranked,
     )
 
@@ -500,12 +569,28 @@ def _rollup(
     score_chem: dict[tuple[str, str], float],
     chem: dict[str, dict[str, str | None]],
 ) -> None:
-    """Fold the per-year / per-chemical accumulators onto each facility in place."""
+    """Fold the per-year / per-chemical accumulators onto each facility in place.
+
+    The accumulators may span many counties (:func:`build_inventories`), so they are indexed by
+    facility once up front — a per-facility scan of every key would be quadratic in the state.
+    """
     years_by_fac: dict[str, set[int]] = defaultdict(set)
     for fn, yr in pounds_fy:
         years_by_fac[fn].add(yr)
     for (fn, yr), _ in score_fy.items():
         years_by_fac[fn].add(yr)
+    scores_by_fac: dict[str, dict[str, float]] = defaultdict(dict)
+    for (fn, cn), sc in score_chem.items():
+        if fn in facilities:
+            scores_by_fac[fn][cn] = sc
+    pounds_by_fac: dict[str, dict[str, float]] = defaultdict(dict)
+    for (fn, cn), lb in pounds_chem.items():
+        if fn in facilities:
+            pounds_by_fac[fn][cn] = lb
+    water_by_fac: dict[str, dict[str, float]] = defaultdict(dict)
+    for (fn, cn), lb in pounds_chem_water.items():
+        if fn in facilities and lb > 0:
+            water_by_fac[fn][cn] = lb
 
     for fn, fac in facilities.items():
         years: list[RseiYearScore] = []
@@ -545,10 +630,22 @@ def _rollup(
         }
 
         # Top chemicals by modeled score, falling back to pounds when nothing scored.
-        cn_scores = {cn: sc for (f2, cn), sc in score_chem.items() if f2 == fn}
-        cn_pounds = {cn: lb for (f2, cn), lb in pounds_chem.items() if f2 == fn}
+        cn_scores = scores_by_fac.get(fn, {})
+        cn_pounds = pounds_by_fac.get(fn, {})
         all_cn = set(cn_scores) | set(cn_pounds)
-        top = sorted(all_cn, key=lambda cn: (-cn_scores.get(cn, 0.0), -cn_pounds.get(cn, 0.0)))
+        # Ties (equal score AND pounds — common among the zero-score tail) break on the
+        # chemical's name, CAS and number. Without that the order fell to `set` iteration,
+        # which varies with the hash seed, so a regen could reorder the committed artifact.
+        top = sorted(
+            all_cn,
+            key=lambda cn: (
+                -cn_scores.get(cn, 0.0),
+                -cn_pounds.get(cn, 0.0),
+                chem.get(cn, {}).get("name") or "",
+                chem.get(cn, {}).get("cas") or "",
+                cn,
+            ),
+        )
         fac.top_chemicals = [
             RseiChemicalScore(
                 chemical=(chem.get(cn, {}).get("name") or f"chem#{cn}"),
@@ -564,7 +661,7 @@ def _rollup(
         # with a positive load is kept (bounded — a facility reports ≤ a couple dozen); this is
         # the input the chemical-specific dilution screen reads, and it sums to the "water"
         # bucket of pounds_by_media.
-        water_cn = {cn: lb for (f2, cn), lb in pounds_chem_water.items() if f2 == fn and lb > 0}
+        water_cn = water_by_fac.get(fn, {})
         # Rank by water pounds desc, with a deterministic (cas, name) tiebreak so equal-pounds
         # chemicals never flip order across RSEI releases (the committed artifact stays stable
         # and `top_water_chemicals[0]` — the screen's headline water chemical — is well-defined).

@@ -116,8 +116,11 @@ RSEI.
 - The Score reflects the *modeling vintage* and population layer of `v2.3.12`; absolute
   values are comparable **within** this version, not across RSEI versions.
 - The bulk archive (`RSEIv2312_Public_Release_Data.zip` ~447 MB; `elements` ~1.2 GB
-  unzipped) is **not** committed — it caches under the git-ignored `data/cache/rsei/`
-  and tables are streamed straight out of the zip. Only this curated YAML is committed.
+  unzipped) is **not** committed — it downloads once into the shared, git-ignored bulk store
+  (the main checkout's `data/cache/bulk/rsei/`, reused by every worktree) and tables are
+  streamed straight out of the zip. Only this curated YAML is committed.
+- `watermark rsei --all-sites` regenerates every registered site's inventory in **one** pass
+  over the archive (each per-site file is identical to a single-county run).
 - v2.3.12 no longer carries a facility `NPDESPermit`, so receiving-water joins to an
   [ECHO NPDES inventory](../echo/README.md) go through coordinate matches rather than a
   permit key.
