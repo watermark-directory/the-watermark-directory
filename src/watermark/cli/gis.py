@@ -350,6 +350,16 @@ def floodzone(
             f"[green]Not in floodplain[/]: parcels intersect no SFHA; "
             f"within {buffer_m} m: {', '.join(near_zones) or 'none'}."
         )
+    # The committed finding cites the site's RECORDED parcels (`parcels_relpath`), and the study
+    # quotes it as theirs. A `--footprint` override queried some other geometry, so its answer is
+    # reported above and never written under that citation.
+    recorded = settings.data_dir / profile.parcels_relpath
+    if not recorded.is_file() or fp.resolve() != recorded.resolve():
+        console.print(
+            f"[yellow]Not written[/]: {fp} is not {settings.site!r}'s recorded parcels "
+            f"({profile.parcels_relpath}); the committed finding is computed from those only."
+        )
+        return
     # The finding is site-scoped (#2373): Lima keeps its flat file, a peer writes its own
     # reference/hydrology/<slug>/campus-floodzone.yaml, so a peer can no longer clobber Lima's.
     path = write_campus_floodzone(

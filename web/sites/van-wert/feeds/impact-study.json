@@ -195,20 +195,16 @@
     "model": {
       "id": "stormwater",
       "facilityKey": "van-wert-mega-site",
-      "status": "gap",
+      "status": "partial",
       "statusReasons": [
-        "the site grading and drainage plan — requested, not produced."
+        "baseline context only — the project-side record has not been produced"
       ],
       "stats": [],
-      "gaps": [
-        {
-          "wouldScreen": "the runoff a campus-scale impervious surface adds to the design storm, routed down the reach.",
-          "missingRecord": "the site grading and drainage plan — requested, not produced.",
-          "producer": "the site plan's grading/drainage sheets and the construction stormwater permit (NOI)",
-          "leadIds": null
-        }
-      ],
-      "caveats": []
+      "gaps": [],
+      "caveats": [
+        "Floodplain [reference]: the recorded campus parcels intersect the FEMA Special Flood Hazard Area (Zone A). This is a parcel overlay, not a building footprint — the parcels are the whole recorded assemblage, and no site plan on the record places a structure on them. Source: 39161C_STUDY8; finding committed at data/reference/hydrology/van-wert/campus-floodzone.yaml.",
+        "Only the floodplain overlay of the campus parcels is on the record here — the runoff screen renders the day the site's grading and drainage plan is produced."
+      ]
     }
   },
   {
@@ -382,7 +378,7 @@
       "facilityKey": "van-wert-mega-site",
       "status": "partial",
       "statusReasons": [
-        "synthesizes the screened chapters — 4 on the record, 1 partial, 3 gap"
+        "synthesizes the screened chapters — 4 on the record, 2 partial, 2 gap"
       ],
       "stats": [],
       "gaps": [],

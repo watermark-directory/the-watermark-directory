@@ -45,6 +45,7 @@ import {
   type CitedSource,
 } from "./cite";
 import type {
+  CampusFloodzoneFeed,
   CoolingModel,
   EconomicBaseline,
   FacilityItem,
@@ -687,7 +688,10 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     title: "Stormwater & the built surface",
     dek: "The runoff a campus-scale impervious surface adds to the design storm.",
     requiredFeeds: ["reach-network"],
-    optionalFeeds: ["routed-hydrograph"],
+    // `campus-floodzone` is BASELINE context (#2373): the FEMA SFHA overlay of the campus parcels.
+    // Alone it reads "baseline context only" — the rule `discharge` applies to `rsei` — never
+    // `data`, because it screens no runoff.
+    optionalFeeds: ["routed-hydrograph", "campus-floodzone"],
     gap: {
       wouldScreen:
         "the runoff a campus-scale impervious surface adds to the design storm, routed down the reach.",
@@ -1089,6 +1093,29 @@ function pvStat(
 }
 
 /**
+ * The committed FEMA finding as a caveat, worded as a PARCEL overlay (#2373) — the Python peer is
+ * `watermark.site.impact_study._floodzone_caveat`. The campus footprints on the record are whole
+ * recorded parcels (West Union's assemblage is 1,016 acres), not building pads, so an
+ * intersection says the parcels touch the Special Flood Hazard Area, never that a structure does.
+ */
+function floodzoneCaveat(fz: CampusFloodzoneFeed): string {
+  const inside = fz.in_parcels_zones ?? [];
+  const nearby = fz.nearby_zones ?? [];
+  const zones = (labels: string[]): string => `Zone${labels.length > 1 ? "s" : ""} ${labels.join(", ")}`;
+  const finding =
+    inside.length > 0
+      ? `the recorded campus parcels intersect the FEMA Special Flood Hazard Area (${zones(inside)})`
+      : nearby.length > 0
+        ? `the recorded campus parcels intersect no FEMA Special Flood Hazard Area, but ${zones(nearby)} ${nearby.length > 1 ? "lie" : "lies"} within ${fz.nearby_buffer_m} m of them`
+        : `the recorded campus parcels intersect no FEMA Special Flood Hazard Area, and none lies within ${fz.nearby_buffer_m} m of them`;
+  return (
+    `Floodplain [reference]: ${finding}. This is a parcel overlay, not a building footprint — the ` +
+    "parcels are the whole recorded assemblage, and no site plan on the record places a structure on " +
+    `them. Source: ${fz.firm}; finding committed at ${fz.source_path}.`
+  );
+}
+
+/**
  * The per-chapter composers — each a thin read over the existing builders/feeds, producing
  * only headline stats + probe-level gaps + must-render caveats. Bespoke chapter sections
  * (landing in later PRs) render the full screens; the future `impact-study` feed replaces
@@ -1221,6 +1248,19 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
       gaps: [],
       caveats: [],
     };
+  },
+
+  stormwater(slug) {
+    // Reference-register context, so a caveat and never a stat (the FigureStat contract admits no
+    // `reference` tag). Absent ⇒ the chapter is exactly what it was before the finding existed.
+    if (feedRows(slug, "campus-floodzone") === 0) return EMPTY_COMPOSITION;
+    const caveats = [floodzoneCaveat(loadFeed<CampusFloodzoneFeed>("campus-floodzone", slug))];
+    if (feedRows(slug, "reach-network") === 0) {
+      caveats.push(
+        "Only the floodplain overlay of the campus parcels is on the record here — the runoff screen renders the day the site's grading and drainage plan is produced.",
+      );
+    }
+    return { stats: [], gaps: [], caveats };
   },
 
   heat(slug) {
