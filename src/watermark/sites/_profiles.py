@@ -3643,8 +3643,8 @@ _WILMINGTON = SiteProfile(
                 "PJM's 'Customer Service Lines from Clinton 1 & 2' ($20M, two ~2-mile 345 kV feeds to an "
                 "as-yet-unnamed customer substation, ISD 2028-12-31), whose affected-property table would "
                 "name the served parcels. "
-                "Full record: data/extracted/wilmington/data-centers.md. Discipline: this Clinton-County "
-                "thread is SELF-CONTAINED — do NOT bridge the Lima/Allen Bistrozzi land-assembly graph."
+                "Full record: data/extracted/wilmington/data-centers.md. This is a Clinton County "
+                "record, assembled on its own; it is not linked to any other site's land assembly."
             ),
             # 252 Tier-4 gensets are disclosed by COUNT only (no per-unit rating on the record), so no
             # backup figure can be formed without inventing the rating: genset_count/genset_mw stay None

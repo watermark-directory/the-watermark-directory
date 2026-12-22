@@ -34,7 +34,7 @@ from pydantic import BaseModel
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
-from watermark.sites import site_scoped_path
+from watermark.sites import REFERENCE_SITE, site_scoped_path
 from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
@@ -44,8 +44,8 @@ log = get_logger(__name__)
 
 _SOURCE = "USASpending.gov API (api.usaspending.gov), U.S. Treasury; public domain"
 _WATCHLIST_REL = ("profiles", "usaspending-watchlist.yaml")
-# The reference build (Lima) keeps the flat committed layout; `site_scoped_path` slug-scopes peers.
-_REFERENCE_SITE = "lima"
+# The reference build keeps the flat committed layout; `site_scoped_path` slug-scopes peers.
+_REFERENCE_SITE = REFERENCE_SITE
 # USASpending's transaction data begins in federal FY2008 (starts 2007-10-01); the breakdown
 # searches span from there through the resolution date.
 _EPOCH_START = "2007-10-01"

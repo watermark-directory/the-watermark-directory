@@ -90,4 +90,16 @@ def load_sanitary_basis(*, settings: Settings | None = None) -> SanitaryBasis | 
         ),
         decree_note=str(data.get("decree_note", "")).strip(),
         source_note=str(data.get("source_note", "")).strip(),
+        collection_system=_collection_system(data, settings),
     )
+
+
+def _collection_system(data: dict[str, Any], settings: Settings) -> str:
+    """The collection system's display name: the file's own, else the active site's county."""
+    from watermark.sites import active_profile
+
+    named = str(data.get("collection_system") or "").strip()
+    if named:
+        return named
+    county = (active_profile(settings).county_name or "").split(",")[0].strip()
+    return f"{county} collection system" if county else "the collection system"

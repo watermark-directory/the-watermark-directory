@@ -26,18 +26,18 @@ from watermark.hydrology.connectors.allen_gis import normalize_site_parcel_id
 from watermark.poi.model import POICandidate
 from watermark.poi.store import load_pois
 
-# Deed-format Allen County parcel id (2-4-2-3.3) — the fallback for a site with no parcel schema.
-_PARCEL_RE = re.compile(r"\b\d{2}-\d{4}-\d{2}-\d{3}\.\d{3}\b")
 
-
-def _parcel_re(settings: Settings) -> re.Pattern[str]:
+def _parcel_re(settings: Settings) -> re.Pattern[str] | None:
     """The ACTIVE site's ``GisParcelSchema.deed_id_regex`` (as ``allen_gis.scan_parcel_ids``
-    compiles it), so a non-Allen site's ids (Clark's 16-digit PINs, #1411) are discovered;
-    Allen's pattern only when the site has no parcel schema wired."""
+    compiles it), so a non-Allen site's ids (Clark's 16-digit PINs, #1411) are discovered.
+
+    ``None`` when the site has no parcel schema wired: no parcel-id pass runs. This used to fall
+    back to Allen County's deed format, which would have read another county's ids as Allen's.
+    """
     from watermark.sites import active_profile
 
     schema = active_profile(settings).gis_parcel
-    return re.compile(schema.deed_id_regex) if schema else _PARCEL_RE
+    return re.compile(schema.deed_id_regex) if schema else None
 
 
 # Conservative US street address: number + optional direction + 1-3 capitalized name
@@ -210,7 +210,7 @@ def discover_candidates(
                 text = path.read_text(encoding="utf-8", errors="ignore")
             except OSError:
                 continue
-            for m in parcel_re.finditer(text):
+            for m in parcel_re.finditer(text) if parcel_re is not None else ():
                 add(
                     "parcel-id",
                     m.group(0),
