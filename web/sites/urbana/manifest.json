@@ -2,9 +2,9 @@
   "site": "urbana",
   "bundle_version": "1.0.0",
   "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T17:19:33+00:00",
+  "generated_at": "2026-12-22T17:18:56+00:00",
   "feed_count": 35,
-  "row_total": 567,
+  "row_total": 563,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -205,7 +205,7 @@
       "media_type": "application/json",
       "schema": "schemas/hypothesis-assessments.schema.json",
       "kind": "collection",
-      "count": 1
+      "count": 0
     },
     {
       "name": "hydrology-scenarios",
@@ -261,7 +261,7 @@
       "media_type": "application/json",
       "schema": "schemas/open-questions.schema.json",
       "kind": "collection",
-      "count": 9
+      "count": 8
     },
     {
       "name": "impact-study",
@@ -285,7 +285,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 106
+      "count": 105
     },
     {
       "name": "corpus-nodes",
@@ -293,7 +293,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 106
+      "count": 105
     },
     {
       "name": "ask-embeddings",

@@ -2,9 +2,9 @@
   "site": "bowling-green",
   "bundle_version": "1.0.0",
   "contract_version": "2.14.0",
-  "generated_at": "2026-12-22T17:19:15+00:00",
+  "generated_at": "2026-12-22T17:17:06+00:00",
   "feed_count": 37,
-  "row_total": 1209,
+  "row_total": 1205,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -205,7 +205,7 @@
       "media_type": "application/json",
       "schema": "schemas/hypothesis-assessments.schema.json",
       "kind": "collection",
-      "count": 1
+      "count": 0
     },
     {
       "name": "hydrology-scenarios",
@@ -261,7 +261,7 @@
       "media_type": "application/json",
       "schema": "schemas/open-questions.schema.json",
       "kind": "collection",
-      "count": 19
+      "count": 18
     },
     {
       "name": "impact-study",
@@ -293,7 +293,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 130
+      "count": 129
     },
     {
       "name": "corpus-nodes",
@@ -301,7 +301,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 130
+      "count": 129
     },
     {
       "name": "ask-embeddings",

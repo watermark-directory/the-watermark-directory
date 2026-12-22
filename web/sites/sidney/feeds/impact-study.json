@@ -67,7 +67,10 @@
   {
     "chapter": "water-supply",
     "facility_key": "cmh-232",
-    "lead_ids": [],
+    "lead_ids": [
+      "SIU-PERMIT",
+      "COOLING-MODEL"
+    ],
     "model": {
       "id": "water-supply",
       "facilityKey": "cmh-232",
@@ -102,7 +105,10 @@
           "wouldScreen": "a single consumptive-draw figure against the receiving water's low-flow floor.",
           "missingRecord": "any record of how the facility rejects heat — a water contract, a wastewater permit, or a cooling-plant spec; until one surfaces, the water figures stay a bracketed range across candidate archetypes.",
           "producer": "the water utility, the wastewater permit file, or the operator's own engineering disclosure",
-          "leadIds": null
+          "leadIds": [
+            "SIU-PERMIT",
+            "COOLING-MODEL"
+          ]
         }
       ],
       "caveats": [
@@ -189,7 +195,9 @@
   {
     "chapter": "air",
     "facility_key": "cmh-232",
-    "lead_ids": [],
+    "lead_ids": [
+      "AIR-PTI"
+    ],
     "model": {
       "id": "air",
       "facilityKey": "cmh-232",
@@ -203,7 +211,9 @@
           "wouldScreen": "the dispersion footprint of the campus's permitted backup-generator fleet.",
           "missingRecord": "a DRAFT permit or public notice — an air-permit application is on the record here, but the document that names the generator fleet has not issued.",
           "producer": "the Ohio EPA draft permit or public notice for the pending application, and its emission-unit inventory",
-          "leadIds": null
+          "leadIds": [
+            "AIR-PTI"
+          ]
         }
       ],
       "caveats": []
