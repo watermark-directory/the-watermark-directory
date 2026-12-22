@@ -1,0 +1,204 @@
+---
+/**
+ * The Watch state's baseline rung (the missing-impact-study epic). A project-dependent chapter
+ * at a site with no disclosed project used to be two sentences and a nav — a dead end. It stays
+ * a Watch (nothing is screened, the verdict does not move), and below the panel it now carries
+ * what the record ALREADY holds:
+ *
+ *  1. **The baseline**, where a committed feed speaks to the chapter's subject without a
+ *     project. Today that is one chapter: `air`, from the county's TRI air releases (`rsei`) —
+ *     the same inventory the discharge chapter reads for its own baseline half. A chapter with
+ *     no such feed gets NO baseline block; nothing is borrowed from a neighbouring subject to
+ *     fill it.
+ *  2. **The onward path** — the chapters in the same part this site can already answer — so the
+ *     page leads somewhere.
+ *
+ * Everything here is read from feeds at render time. It is deliberately NOT in the chapter
+ * model: a Watch row carries no stats (`study.guardrails.test.ts`), and the shipped
+ * `impact-study` row stays byte-for-byte what the Python projector wrote.
+ */
+import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import type { RseiInventory } from "@watermark/core/feeds";
+import { withBase, withSite } from "@watermark/core/site";
+import { type StudyChapterDef, studyToc } from "@watermark/core/study";
+import EvidenceTag from "~/components/EvidenceTag.astro";
+import StudyStatusChip from "./StudyStatusChip.astro";
+
+interface Props {
+  def: StudyChapterDef;
+  slug: string;
+}
+const { def, slug } = Astro.props as Props;
+
+// --- the air baseline: what the county's TRI reporters already release to air ---------------
+const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+const airPounds = (f: { [k: string]: unknown }): number =>
+  num((f.pounds_by_media as Record<string, unknown> | null | undefined)?.air);
+
+const rsei = def.id === "air" && hasFeed("rsei", slug) ? loadFeed<RseiInventory>("rsei", slug) : null;
+const airReporters = (rsei?.facilities ?? []).filter((f) => airPounds(f) > 0);
+const airTop = [...airReporters].sort((a, b) => airPounds(b) - airPounds(a)).slice(0, 5);
+const airTotal = airReporters.reduce((sum, f) => sum + airPounds(f), 0);
+const years = airReporters.flatMap((f) => [num(f.first_year), num(f.last_year)]).filter((y) => y > 0);
+const span = years.length > 0 ? `${Math.min(...years)}–${Math.max(...years)}` : null;
+const lb = (n: number): string => Math.round(n).toLocaleString("en-US");
+// Hoisted, not inlined: Astro keeps a template expression's surrounding whitespace verbatim.
+const spanClause = span ? `, summed over reporting years ${span}` : "";
+
+// --- the onward path: same-part chapters this site can already answer -----------------------
+const answered = studyToc(slug)
+  .filter((p) => p.part.id === def.part)
+  .flatMap((p) => p.chapters)
+  .filter((ch) => ch.def.id !== def.id && (ch.status === "data" || ch.status === "partial"));
+---
+
+<p class="watch-action">
+  <a href={withSite("/submit")}>Know of a project proposed here? Submit the record →</a>
+</p>
+
+{
+  airTop.length > 0 && rsei && (
+    <section class="watch-block">
+      <h2 class="watch-h2">Already on the record: what is released to air here</h2>
+      <p class="watch-meta">
+        {rsei.meta.source ?? "EPA RSEI"}
+        {rsei.county_name ? ` · ${rsei.county_name}` : ""} · {airReporters.length} TRI{" "}
+        {airReporters.length === 1 ? "facility reports" : "facilities report"} air releases totalling{" "}
+        {lb(airTotal)} lb{spanClause}. <EvidenceTag kind="verified" />
+      </p>
+      <table class="watch-table">
+        <thead>
+          <tr>
+            <th>Facility</th>
+            <th>City</th>
+            <th class="watch-numcol">Air releases (lb)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {airTop.map((f) => (
+            <tr>
+              <td>{f.name ?? "—"}</td>
+              <td>{f.city ?? "—"}</td>
+              <td class="watch-numcol">{lb(airPounds(f))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="watch-note">
+        These are reported pounds, the baseline a new source would land on. They are not a
+        concentration, and they are not the dispersion screen this chapter would run for a
+        project's generators. Only facilities that report to the Toxics Release Inventory are
+        counted. The full inventory and its reading caveats are in the{" "}
+        <a href={withSite("/environment/rsei")}>RSEI annex</a>.
+      </p>
+    </section>
+  )
+}
+
+{
+  answered.length > 0 && (
+    <section class="watch-block">
+      <h2 class="watch-h2">What this study can already answer here</h2>
+      <ul class="watch-onward">
+        {answered.map((ch) => (
+          <li>
+            <a class="watch-onward-link" href={withBase(ch.href)}>
+              <span class="watch-onward-num">{String(ch.num).padStart(2, "0")}</span>
+              <span class="watch-onward-title">{ch.def.title}</span>
+              <StudyStatusChip status={ch.status} reasons={ch.reasons} compact />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .watch-action {
+    font-size: var(--fs-sm-rel);
+    margin: 0.9rem 0 0;
+  }
+  .watch-action a {
+    color: var(--bosc-forest);
+    font-weight: 600;
+  }
+  .watch-block {
+    border-top: 1px solid var(--bosc-rule);
+    margin-top: 1.8rem;
+    padding-top: 0.9rem;
+  }
+  .watch-h2 {
+    font-size: var(--fs-lg-rel);
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    margin: 0 0 0.6rem;
+  }
+  .watch-meta,
+  .watch-note {
+    font-size: var(--fs-sm-rel);
+    line-height: 1.55;
+    color: var(--bosc-muted);
+    max-width: 660px;
+    margin: 0 0 0.6rem;
+  }
+  .watch-note {
+    margin: 0.7rem 0 0;
+  }
+  .watch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-sm-rel);
+  }
+  .watch-table th {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--bosc-muted);
+    text-align: left;
+    border-bottom: 1px solid var(--bosc-ink);
+    padding: 6px 10px 6px 0;
+  }
+  .watch-table td {
+    border-bottom: 1px solid var(--bosc-rule);
+    padding: 8px 10px 8px 0;
+    vertical-align: top;
+  }
+  .watch-table .watch-numcol {
+    text-align: right;
+    padding-right: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .watch-onward {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .watch-onward li {
+    border-bottom: 1px solid var(--bosc-rule);
+  }
+  .watch-onward-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    padding: 10px 0;
+    text-decoration: none;
+    color: inherit;
+  }
+  .watch-onward-num {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-faint);
+  }
+  .watch-onward-title {
+    flex: 1 1 12rem;
+    font-weight: 600;
+  }
+  .watch-onward-link:hover .watch-onward-title {
+    color: var(--bosc-forest);
+    text-decoration: underline;
+  }
+</style>
