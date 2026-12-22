@@ -61,9 +61,12 @@ _UNRESOLVED_KEY = re.compile(r"\bohio_sos_agent:\s*null\b|\bsos_registrations_pu
 _STANDALONE_KEY = re.compile(
     r"^\s*(?:-\s+)?(?:ohio_sos_agent:\s*null|sos_registrations_pulled:\s*false)\s*(?:#(?P<c>.*))?$"
 )
-# A word in that comment that could be part of a name; the registry's own name and the evidence
-# tags are not.
-_COMMENT_NAME_WORD = re.compile(r"\b(?!SOS\b|SoS\b)[A-Z][A-Za-z0-9]*")
+# The only words such a comment may carry and still name nothing. An allowlist, not a guess at
+# what a name looks like: any other word (``# SOS for yttrium partners``) means the line is prose.
+_COMMENT_WORDS = frozenset(
+    {"open", "sos", "registered", "agent", "not", "pulled", "yet", "pending", "access",
+     "blocked", "recorded", "above", "with", "its", "lead", "unread"}
+)  # fmt: skip
 
 
 def _standalone_field(text: str) -> bool:
@@ -71,8 +74,8 @@ def _standalone_field(text: str) -> bool:
     m = _STANDALONE_KEY.match(text)
     if m is None:
         return False
-    comment = re.sub(r"\[[a-z]+\]", "", m.group("c") or "")
-    return _COMMENT_NAME_WORD.search(comment) is None
+    words = _WORD.findall(m.group("c") or "")
+    return all(w.lower() in _COMMENT_WORDS for w in words)
 
 
 _SCAN_SUFFIXES = frozenset({".md", ".yaml", ".yml"})
@@ -277,10 +280,18 @@ def _ends_the_name(text: str, end: int, nxt: re.Match[str] | None) -> bool:
     if nxt is None or _NAME_BREAK.search(text, end, nxt.start()):
         return True
     word = nxt.group().lower()
+    if word in _CORPORATE_TOKENS:
+        return True
     # Only a closed set of words can follow a complete name. Anything else ("Xenon Holdings
     # Services", "… II", "… services [open]") may be more of the name, and an ambiguous boundary
     # is not evidence: that line is pinned with `covers` instead.
-    return word in _CORPORATE_TOKENS or word in _NAME_ENDERS
+    if word not in _NAME_ENDERS:
+        return False
+    # Even a connecting word can sit inside a name ("Xenon Holdings and Services LLC"): if a
+    # corporate form follows it within the same clause, the boundary is ambiguous too.
+    brk = _NAME_BREAK.search(text, nxt.start())
+    clause = text[nxt.end() : brk.start() if brk else len(text)]
+    return not any(w.lower() in _CORPORATE_TOKENS for w in _WORD.findall(clause))
 
 
 def _phrase_at(text: str, words: list[re.Match[str]], key: list[str]) -> bool:

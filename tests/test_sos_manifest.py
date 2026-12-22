@@ -324,3 +324,32 @@ def test_a_comment_naming_an_entity_takes_the_field_out_of_line_coverage(tmp_pat
     )
     findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
     assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]
+
+
+def test_a_comment_outside_the_allowlist_takes_the_field_out_of_line_coverage(
+    tmp_path: Path,
+) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "ohio_sos_agent: null # SOS for yttrium partners [open]\n"
+        "  sos_registrations_pulled: false  # access-blocked; recorded above with its lead\n",
+    )
+    row = _row(
+        name="Xenon Holdings LLC",
+        sources=["extracted/lima/register.md:1", "extracted/lima/register.md:2"],
+    )
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]
+
+
+def test_a_connecting_word_inside_a_name_is_ambiguous(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "extracted/lima/register.md",
+        "Ohio SOS for Xenon Holdings and Services LLC [open]\n"
+        "Ohio SOS for Xenon Holdings and its agent is [open]\n",
+    )
+    row = _row(name="Xenon Holdings LLC")
+    findings = check(PullManifest(entities=[row]), tmp_path, SLUGS)
+    assert [f.split(": unresolved")[0] for f in findings] == ["extracted/lima/register.md:1"]
