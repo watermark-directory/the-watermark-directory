@@ -7,7 +7,9 @@ producer:
   source: >-
     Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA
     NPDES permit 2PE00000*OD (Lima WWTP), Ohio EPA NPDES fact sheet 2PD00006 Table 12
-    (Van Wert WWTP), and the EPA ECHO detailed facility report for OH0135569
+    (Van Wert WWTP), and the EPA ECHO detailed facility report for OH0135569; and to ECHO's
+    CWPTotalDesignFlowNmbr — Ohio EPA fact sheet 2PD00013*VD (Defiance WWTP) and permit
+    2PF00000*OD (Toledo Bay View)
 license: U.S. Government work (public domain) — the cited permits and fact sheets are Ohio EPA records
 access_tier: public
 site_scope: basin:maumee
@@ -37,5 +39,7 @@ notes: >-
   observed at review time, and the pull REFUSES to write if ECHO has since moved off that value
   (`superseded` when ECHO caught up, `conflict` when it disagrees, `stale` when the facility is
   gone). `mode: caveat` records a correction without touching the field, preserving the #379
-  decision that OH0135569's `receiving_water` keeps mirroring ECHO verbatim. Consumed by
+  decision that OH0135569's `receiving_water` keeps mirroring ECHO verbatim. Since #2371 the same
+  file also carries `design_flow_corrections` under the same reconcile rules (no caveat mode):
+  Defiance's ECHO 12 MGD to the permit's 6.0, and Bay View's null to 130. Consumed by
   `watermark.hydrology.connectors.echo_curation`; see data/reference/echo/README.md.

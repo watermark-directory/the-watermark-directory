@@ -138,6 +138,41 @@ def load_permit_low_flows(*, settings: Settings | None = None) -> dict[str, Prov
     return out
 
 
+def load_permits_without_low_flow(*, settings: Settings | None = None) -> dict[str, str]:
+    """Return ``{normalized permit id -> citation}`` for outfalls with no stream design low flow.
+
+    Read from the table's ``no_stream_low_flow:`` section (#2371). Some permits are written
+    against a **mixing-zone study**, not a stream 7Q10 — Toledo Bay View discharges into the
+    lake-affected Maumee at River Mile 1.0, and its fact sheet's "7Q10" is a placeholder chosen
+    to reproduce the study's 2.5:1 dilution, not a flow. For such a permit the name-keyed
+    lookup would hand the screen an upstream gage's 7Q10, which the regulator does not use at
+    that outfall, so the screen reports it ``no_7q10`` instead. A permit may not appear here
+    and in a ``permits:`` binding at once.
+    """
+    settings = settings or get_settings()
+    path = _reference_path(settings)
+    if not path.is_file():
+        return {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
+    bound = load_permit_low_flows(settings=settings)
+    out: dict[str, str] = {}
+    for name, entry in (data.get("no_stream_low_flow") or {}).items():
+        if not isinstance(entry, dict) or not str(entry.get("citation") or "").strip():
+            raise ValueError(f"no_stream_low_flow entry {name!r} needs a citation")
+        permits = entry.get("permits") or []
+        if not isinstance(permits, list) or not permits:
+            raise ValueError(f"no_stream_low_flow entry {name!r} needs a `permits` list")
+        for permit in permits:
+            key = normalize_permit(str(permit))
+            if key in bound or key in out:
+                raise ValueError(
+                    f"permit {permit!r} is both bound to a low flow and declared to have none, "
+                    "or is declared twice; fix data/reference/hydrology/low-flow-7q10.yaml"
+                )
+            out[key] = str(entry["citation"])
+    return out
+
+
 def load_acute_low_flows(*, settings: Settings | None = None) -> dict[str, ProvenancedValue]:
     """Return ``{normalized receiving water -> cited 1Q10 ProvenancedValue}``.
 

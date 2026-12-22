@@ -83,7 +83,9 @@ GIS, FEMA NFHL, ORC, LSC). Defers to the root [`CLAUDE.md`](../../../../CLAUDE.m
   or `stale` (the record is gone from a pull that covered it) — rather than paper over it.
   `superseded` (upstream caught up and now says the same thing) is **not** a refusal: the
   write proceeds on upstream's own value and the run reports the entry as retirable.
-  `mode: caveat` records a correction without touching the field. Reuse this
+  `mode: caveat` records a correction without touching the field. The same overlay carries
+  `design_flow_corrections` (#2371) under the same rules, for a design flow the plant's own
+  permit contradicts; the record keeps ECHO's figure as `design_flow_echo`. Reuse this
   shape for any other connector that needs a reviewed correction; don't invent a second one.
 - **Water temperature lives under TWO NPDES parameter codes, and a permit uses one or the
   other** (`echo_dmr.py`, #1718): **00010** is degrees Celsius, **00011** degrees Fahrenheit.

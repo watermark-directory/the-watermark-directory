@@ -147,6 +147,17 @@ moved:
 Each pull prints an outcome table and records the applied set in every emitted file's
 `meta.receiving_water_curation`.
 
+**Design flows (#2371).** The same file carries `design_flow_corrections`, reconciled under the
+same rules, for a plant whose own permit states a design flow ECHO's `CWPTotalDesignFlowNmbr`
+contradicts. There is no caveat mode: the cited figure is written into `design_flow_mgd`, the row
+carries `design_flow_source: curated`, `design_flow_echo` (ECHO's figure in that pull) and
+`design_flow_citation`, and each file records the set in `meta.design_flow_curation`. Two entries
+today: **Defiance WWTP** (OH0024899), ECHO 12.0 MGD corrected to the permit's 6.0, and **Toledo
+Bay View** (OH0027740), ECHO null corrected to the permit's 130. The 2026-12-11 Maumee files were
+re-rendered with these two corrections rather than re-pulled, because ECHO's REST service
+answered 403 on 2026-12-22; their `meta.pull` date is unchanged for that reason, and the next
+pull re-applies the same values.
+
 Adding a basin's overlay is a new `curation/<basin>-wwtp.receiving-water.yaml` plus a
 catalog entry — no code change. A basin with no overlay pulls exactly as before.
 
@@ -923,7 +934,7 @@ Regenerate: `watermark npdes --basin maumee`
 
 ### `echo-maumee-receiving-water` — Curated receiving-water overlay for the Maumee ECHO NPDES inventory
 
-Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 2PE00000*OD (Lima WWTP), Ohio EPA NPDES fact sheet 2PD00006 Table 12 (Van Wert WWTP), and the EPA ECHO detailed facility report for OH0135569 · License: U.S. Government work (public domain) — the cited permits and fact sheets are Ohio EPA records · Access: public · Site scope: basin:maumee · Refresh: on-demand
+Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 2PE00000*OD (Lima WWTP), Ohio EPA NPDES fact sheet 2PD00006 Table 12 (Van Wert WWTP), and the EPA ECHO detailed facility report for OH0135569; and to ECHO's CWPTotalDesignFlowNmbr — Ohio EPA fact sheet 2PD00013*VD (Defiance WWTP) and permit 2PF00000*OD (Toledo Bay View) · License: U.S. Government work (public domain) — the cited permits and fact sheets are Ohio EPA records · Access: public · Site scope: basin:maumee · Refresh: on-demand
 
 | file | type | lfs |
 | --- | --- | --- |

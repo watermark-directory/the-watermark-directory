@@ -338,3 +338,127 @@ def test_caveat_mode_records_without_touching_the_field(tmp_path: Path) -> None:
     assert row["receiving_water"] is None  # ECHO's value, verbatim
     assert row["receiving_water_documented"] == "Ottawa River"
     assert row["ottawa_discharge"] is False  # the derived flag follows ECHO, not the note
+
+
+# --- design-flow corrections (#2371) --------------------------------------------------
+
+
+def _flow_doc(**over: Any) -> dict[str, Any]:
+    correction: dict[str, Any] = {
+        "npdes_id": "OH0026069",
+        "frs_registry_id": "110000760659",
+        "facility": "LIMA WWTP",
+        "huc8": _HUC,
+        "design_flow_mgd": 9.0,
+        "echo_value": 18.5,
+        "issue": 2371,
+        "citation": "permit cover page",
+        "caveat": "design_flow_mgd is 18.5 in ECHO; corrected to 9.0 per permit.",
+    }
+    doc = _overlay_doc()
+    doc["corrections"] = []
+    doc["design_flow_corrections"] = [{**correction, **over}]
+    return doc
+
+
+def test_committed_design_flow_corrections_survive_a_repull() -> None:
+    settings = Settings(data_dir=REPO_ROOT / "data")
+    huc = "04100009"
+    facilities = [
+        _facility(
+            name="DEFIANCE WWTP",
+            frs_registry_id="110000544082",
+            npdes_id="OH0024899",
+            npdes_ids_all="OH0024899",
+            design_flow_mgd=12.0,
+            receiving_water="MAUMEE RIVER",
+            huc8=huc,
+            queried_huc8=huc,
+        ),
+        _facility(
+            name="TOLEDO BAY VIEW PARK WWTP",
+            frs_registry_id="110000556577",
+            npdes_id="OH0027740",
+            npdes_ids_all="OH0027740",
+            design_flow_mgd=None,
+            receiving_water="MAUMEE RIVER",
+            huc8=huc,
+            queried_huc8=huc,
+        ),
+    ]
+    curation = echo_curation.curate(
+        facilities, echo.MAUMEE, queried_huc8s=frozenset({huc}), settings=settings
+    )
+    assert {f.correction.npdes_id: f.outcome for f in curation.design_flows} == {
+        "OH0024899": "applied",
+        "OH0027740": "applied",
+    }
+    assert [f.design_flow_mgd for f in facilities] == [6.0, 130.0]
+
+
+def test_committed_inventory_carries_the_curated_design_flows() -> None:
+    potw = yaml.safe_load(
+        (REPO_ROOT / "data" / "reference" / "echo" / "maumee-wwtp.potw.yaml").read_text()
+    )
+    rows = {r["npdes_id"]: r for r in potw["facilities"]}
+    assert rows["OH0024899"]["design_flow_mgd"] == 6.0
+    assert rows["OH0024899"]["design_flow_echo"] == 12.0
+    assert rows["OH0027740"]["design_flow_mgd"] == 130.0
+    assert rows["OH0027740"]["design_flow_echo"] is None
+    assert rows["OH0027740"]["design_flow_source"] == "curated"
+    block = potw["meta"]["design_flow_curation"]["corrections"]
+    assert {c["npdes_id"] for c in block} == {"OH0024899", "OH0027740"}
+
+
+def test_write_inventory_emits_the_design_flow(tmp_path: Path) -> None:
+    settings = _settings_with(tmp_path, _flow_doc())
+    paths = echo.write_inventory(
+        [_huc_result([_facility()])], tmp_path / "out", basin=echo.MAUMEE, settings=settings
+    )
+    doc = yaml.safe_load(paths["potw"].read_text())
+    row = doc["facilities"][0]
+    assert row["design_flow_mgd"] == 9.0
+    assert row["design_flow_missing"] is False
+    assert row["design_flow_echo"] == 18.5
+    assert row["design_flow_citation"] == "permit cover page"
+    assert doc["meta"]["design_flow_curation"]["corrections"][0]["outcome"] == "applied"
+    assert _flow_doc()["design_flow_corrections"][0]["caveat"] in doc["meta"]["caveats"]
+
+
+def test_a_moved_design_flow_refuses_the_write(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    settings = _settings_with(tmp_path, _flow_doc())
+    results = [_huc_result([_facility(design_flow_mgd=20.0)])]
+    with pytest.raises(echo_curation.CurationError, match="design-flow conflict"):
+        echo.write_inventory(results, out, basin=echo.MAUMEE, settings=settings)
+    assert not out.exists()
+
+
+def test_a_caught_up_design_flow_is_superseded(tmp_path: Path) -> None:
+    settings = _settings_with(tmp_path, _flow_doc())
+    fac = _facility(design_flow_mgd=9.0)
+    curation = echo_curation.curate([fac], echo.MAUMEE, queried_huc8s=_SCOPE, settings=settings)
+    assert curation.design_flows[0].outcome == "superseded"
+    assert curation.design_flow_by_frs() == {}
+    assert fac.design_flow_mgd == 9.0
+
+
+def test_a_vanished_design_flow_facility_is_stale(tmp_path: Path) -> None:
+    settings = _settings_with(tmp_path, _flow_doc())
+    with pytest.raises(echo_curation.CurationError, match="stale design flow"):
+        echo_curation.curate([], echo.MAUMEE, queried_huc8s=_SCOPE, settings=settings)
+
+
+def test_one_facility_may_carry_one_correction_of_each_kind(tmp_path: Path) -> None:
+    doc = _flow_doc()
+    doc["corrections"] = _overlay_doc()["corrections"]
+    settings = _settings_with(tmp_path, doc)
+    fac = _facility()
+    curation = echo_curation.curate([fac], echo.MAUMEE, queried_huc8s=_SCOPE, settings=settings)
+    assert (fac.receiving_water, fac.design_flow_mgd) == ("Ottawa River", 9.0)
+    assert len(curation.by_frs()) == len(curation.design_flow_by_frs()) == 1
+
+    doc["design_flow_corrections"] *= 2
+    settings = _settings_with(tmp_path, doc)
+    with pytest.raises(echo_curation.CurationError, match="duplicate design-flow"):
+        echo_curation.load_overlay(echo.MAUMEE, settings=settings)
