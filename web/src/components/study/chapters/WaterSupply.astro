@@ -78,7 +78,11 @@ const worst =
     : null;
 const drawV = worst?.consumptive_loss ?? null;
 const lowV = worst?.receiving_7q10 ?? null;
-const riverName = scenarios.map((s) => s.receiving_water_name).find(Boolean) ?? "the receiving water";
+// No article in the fallback: every use below supplies its own ("the {riverName}'s …"), and a
+// named reach never carries one, so "the receiving water" here rendered as "the the receiving water".
+const riverName = scenarios.map((s) => s.receiving_water_name).find(Boolean) ?? "receiving water";
+// A label opens with the name, so the fallback is capitalized there (a named reach already is).
+const riverLabel = riverName.charAt(0).toUpperCase() + riverName.slice(1);
 const showScreen = worst != null && (drawV?.value ?? 0) > 0 && (lowV?.value ?? 0) > 0;
 const drawRatio = showScreen ? Math.round((drawV!.value as number) / (lowV!.value as number)) : 0;
 
@@ -254,7 +258,7 @@ const facilityName = facility?.name ?? "the proposed facility";
               evidenceNote: drawV.citation ?? drawV.source ?? undefined,
             },
             {
-              label: `${riverName} 7Q10 design low flow`,
+              label: `${riverLabel} 7Q10 design low flow`,
               value: lowV.value as number,
               evidence: grounded(lowV) ? "verified" : "inference",
               evidenceNote: lowV.citation ?? lowV.source ?? undefined,
@@ -287,7 +291,7 @@ const facilityName = facility?.name ?? "the proposed facility";
       }
 
       {candidates.map((s) => {
-        const river = s.receiving_water_name ?? riverName;
+        const river = s.receiving_water_name ?? riverLabel;
         const stats: FigureStatData[] = [
           toStat("Cooling demand", s.scenario.cooling_demand),
           toStat("Consumptive loss", s.consumptive_loss),
