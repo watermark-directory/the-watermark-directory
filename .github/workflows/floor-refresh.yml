@@ -1,0 +1,154 @@
+# Floor refresh (scheduled) — #2420.
+#
+# Pulls the always-pull floor for every registered site and opens a pull request with whatever
+# changed. The floor is the four datasets keyed only by a site's county, state or utility
+# number (economics baseline, consumer energy, grid profile, toxics inventory): no curation,
+# no overlay, no fabrication risk, which is what makes them the ones safe to regenerate with
+# nobody watching. Everything curated stays human-triggered (data-refresh.yml).
+#
+# What it will and will not do:
+#   - It opens a PR. It never pushes to main, and nothing auto-merges.
+#   - Writes are asserted to land under data/reference/** plus the two catalog files a data
+#     change regenerates (_observed.yaml, COMPLETENESS.md). Anything else aborts the run.
+#   - data/documents/** is never touched; the run aborts if it is.
+#   - A dataset whose API key is not configured is SKIPPED and named in the PR and the run
+#     summary. It is never pulled keyless: the economics baseline, run without its Census key,
+#     carries old figures forward and marks them possibly stale, which would arrive here
+#     looking like a refresh.
+#   - A failed pull does not stop the other sites. The PR is opened with what succeeded, the
+#     failures are listed in it, and then THE RUN FAILS, so an upstream that changed shape is
+#     a red run with its cause in the summary and not a quiet week.
+#
+# Keys. Three of the four datasets need one, as a repository secret of the same name as the
+# setting: WATERMARK_CENSUS_API_KEY (economics baseline) and WATERMARK_EIA_API_KEY (consumer
+# energy, grid profile). Until those exist this job pulls only what is keyless and says so.
+#
+# NOTE: a PR opened with GITHUB_TOKEN does not trigger the `check` workflow (a GitHub
+# anti-recursion rule). Reopen the PR or push a commit to run it. See data-refresh.yml.
+
+name: Floor refresh (scheduled)
+
+on:
+  schedule:
+    # 10:00 UTC on the 2nd of each month. Every floor publisher is on a yearly vintage; a
+    # monthly look is enough to catch a revision and cheap enough to keep.
+    - cron: "0 10 2 * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ignore the clock and pull every floor dataset that has its key"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: floor-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up uv + Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Pull the floor
+        id: pull
+        env:
+          WATERMARK_CENSUS_API_KEY: ${{ secrets.WATERMARK_CENSUS_API_KEY }}
+          WATERMARK_EIA_API_KEY: ${{ secrets.WATERMARK_EIA_API_KEY }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          args=(catalog floor --markdown "$RUNNER_TEMP/floor.md")
+          if [ "${FORCE:-false}" = "true" ]; then args+=(--force); fi
+          # A failed pull must still reach the PR step with what did succeed, so its exit
+          # code is caught here and carried to the last step, which fails the run.
+          rc=0
+          uv run watermark "${args[@]}" || rc=$?
+          echo "rc=${rc}" >> "$GITHUB_OUTPUT"
+          if [ -s "$RUNNER_TEMP/floor.md" ]; then
+            cat "$RUNNER_TEMP/floor.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::the floor pull wrote no report"
+            exit 1
+          fi
+
+      - name: Chain-of-custody check (no source bytes touched)
+        run: |
+          set -euo pipefail
+          if [ -n "$(git status --porcelain -- data/documents)" ]; then
+            echo "::error::the pull modified data/documents/** — aborting"
+            git status --porcelain -- data/documents
+            exit 1
+          fi
+
+      - name: Regenerate the catalog snapshot if data changed
+        id: diff
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- data/reference)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No reference data changed — nothing to open."
+            exit 0
+          fi
+          # The snapshot records each dataset's hash, so new data without a new snapshot is a
+          # PR that fails `catalog check`. Only when data changed: a reconcile alone rewrites
+          # its own timestamp, and would open a PR about nothing every month.
+          uv run watermark catalog reconcile
+          uv run watermark catalog audit --apply
+          git add -A
+          outside=$(git diff --cached --name-only \
+            | grep -vE '^(data/reference/|data/catalog/_observed\.yaml$|data/catalog/COMPLETENESS\.md$)' \
+            || true)
+          if [ -n "$outside" ]; then
+            echo "::error::Refusing — changes outside the floor's own files:"
+            echo "$outside"
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git diff --cached --stat
+
+      - name: Open a PR with the regenerated data
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # The default branch, whatever branch a manual dispatch was started from.
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          branch="floor-refresh/${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "data(refresh): scheduled floor pull" \
+            -m "Regenerated the always-pull floor from a GitHub Actions runner (watermark catalog floor). Writes confined to data/reference/ and the catalog snapshot; inert until reviewed."
+          git push -u origin "$branch"
+          {
+            cat "$RUNNER_TEMP/floor.md"
+            echo
+            echo "> The required \`check\` status does not auto-run on a \`GITHUB_TOKEN\`-opened PR (GitHub anti-recursion). Reopen this PR or push a commit to trigger it."
+          } > "$RUNNER_TEMP/pr-body.md"
+          gh pr create --base "$BASE" --head "$branch" \
+            --title "data(refresh): scheduled floor pull" \
+            --body-file "$RUNNER_TEMP/pr-body.md"
+
+      - name: Fail the run if any pull failed
+        if: steps.pull.outputs.rc != '0'
+        env:
+          RC: ${{ steps.pull.outputs.rc }}
+        run: |
+          echo "::error::watermark catalog floor exited ${RC}: at least one pull failed. The run summary lists each."
+          exit 1

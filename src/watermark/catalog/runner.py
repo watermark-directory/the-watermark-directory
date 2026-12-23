@@ -16,14 +16,14 @@ from __future__ import annotations
 import shlex
 import subprocess
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
 from watermark.catalog import load_entries
 from watermark.catalog.dag import subgraph_order
-from watermark.catalog.reconcile import reconcile
+from watermark.catalog.reconcile import ObservedEntry, ObservedSite, reconcile
 from watermark.config import Settings, get_settings
 
 # Why a node is in (or out of) the run: ``run`` = stale/missing/forced, ``skip-fresh`` =
@@ -71,18 +71,41 @@ class RunReport(BaseModel):
         return sum(1 for r in self.results if r.status == status)
 
 
+def _for_site(obs: ObservedEntry | None, site: str) -> ObservedEntry | ObservedSite | None:
+    """The observation that answers for ``site``: its own copy of a per-site dataset.
+
+    A ``slug-scoped`` entry's top-level record is the network-wide aggregate (#2066), which
+    exists as soon as *any* site holds a copy. Planning from it called a dataset this site had
+    never pulled "fresh". A slug with no copy is absent from ``sites``, and that is ``None``.
+    """
+    if obs is None:
+        return None
+    if obs.site_scope == "slug-scoped":
+        return obs.sites.get(site)
+    return obs
+
+
 def plan(
     entry_id: str,
     *,
     site: str | None = None,
     force: bool = False,
     settings: Settings | None = None,
+    observed: Mapping[str, ObservedEntry] | None = None,
 ) -> list[PlanStep]:
     """Resolve the upstream-first run plan for ``entry_id`` (pure observation, no execution).
 
-    A node is planned ``run`` when its observed storage is missing or past its
-    ``refresh.ttl_days`` (or ``force`` is set); ``skip-fresh`` otherwise. A node without a
-    ``producer.command`` is ``virtual`` — it orders the graph but executes nothing.
+    A node is planned ``run`` when this site holds no copy, when its clock standing
+    (:func:`watermark.catalog.reconcile.clock_standing`) is ``overdue`` or ``undated``, or when
+    ``force`` is set. It is ``skip-fresh`` when the standing is ``current``, and also when the
+    entry is on no clock at all, where only ``force`` or a missing file can cause a run.
+    ``undated`` runs because a schedule with no date gives nothing to call fresh (#2420); the
+    plan used to skip it under the word "fresh". A node without a ``producer.command`` is
+    ``virtual`` — it orders the graph but executes nothing.
+
+    ``observed`` is a live reconcile's entries. Pass it when planning many entries or sites, so
+    the corpus is observed once and not once per call.
+
     Raises ``KeyError`` for an unknown entry/dependency id and ``ValueError`` on a cycle
     (both are `watermark catalog check` failures — fix the graph first).
     """
@@ -90,7 +113,8 @@ def plan(
     site = site or settings.site
     entries = load_entries(settings=settings)
     order = subgraph_order(entries, entry_id)
-    observed = reconcile(settings=settings).entries
+    if observed is None:
+        observed = reconcile(settings=settings).entries
 
     steps: list[PlanStep] = []
     for entry in order:
@@ -106,7 +130,7 @@ def plan(
             )
             continue
         command = command.replace("{site}", site)
-        obs = observed.get(entry.id)
+        obs = _for_site(observed.get(entry.id), site)
         last = (obs.asof if obs else None) or entry.refresh.last_refreshed or "unknown"
         if force:
             steps.append(
@@ -121,13 +145,31 @@ def plan(
                     reason="missing — never produced",
                 )
             )
-        elif obs.stale:
+        elif obs.stale or obs.standing == "overdue":
             steps.append(
                 PlanStep(
                     entry_id=entry.id,
                     command=command,
                     action="run",
                     reason=f"stale — last {last}",
+                )
+            )
+        elif obs.standing == "undated":
+            steps.append(
+                PlanStep(
+                    entry_id=entry.id,
+                    command=command,
+                    action="run",
+                    reason="undated — on a schedule with no date, so nothing says it is fresh",
+                )
+            )
+        elif obs.standing == "uncheckable":
+            steps.append(
+                PlanStep(
+                    entry_id=entry.id,
+                    command=command,
+                    action="skip-fresh",
+                    reason=f"on no clock — last {last}; only --force re-runs it",
                 )
             )
         else:

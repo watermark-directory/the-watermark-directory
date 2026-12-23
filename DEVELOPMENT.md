@@ -77,6 +77,32 @@ watermark catalog audit --apply  # apply inferred fields
 watermark catalog check          # gate — must pass before committing
 ```
 
+### The floor pull — unattended, into a pull request
+
+```bash
+watermark catalog floor --dry-run          # what would be pulled, for every site
+watermark catalog floor --site sidney      # pull one site's floor now
+watermark catalog floor                    # pull every site's
+```
+
+The floor is the four datasets keyed only by a site's county, state or utility number
+(`readiness.BACKDROP_FLOOR_FEEDS`): the economics baseline, consumer energy, the grid profile
+and the toxics inventory. They carry no curation and no overlay, so they are the ones safe to
+regenerate with nobody watching. [`floor-refresh.yml`](.github/workflows/floor-refresh.yml)
+runs the command on the 2nd of each month and opens a pull request with whatever changed
+(#2420). It never pushes to `main`.
+
+- **By the clock.** A dataset is pulled when the catalog says it is overdue, undated, or was
+  never pulled for that site. `--force` ignores the clock.
+- **A missing key is a skip, said out loud.** The economics baseline without
+  `WATERMARK_CENSUS_API_KEY` does not fail; it carries old figures forward and marks them
+  possibly stale. So a dataset whose key is absent is not run, and the report names it. The
+  workflow reads `WATERMARK_CENSUS_API_KEY` and `WATERMARK_EIA_API_KEY` from repository
+  secrets of the same names.
+- **A failure is loud.** Every site is attempted, the report lists each failure, and the
+  command exits 1. The workflow opens its pull request with what succeeded and then fails.
+- **It does not advance a clock.** A pull rewrites data. It writes no `last_refreshed`.
+
 ### Staleness — a report, never a gate
 
 ```bash
