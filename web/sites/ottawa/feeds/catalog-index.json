@@ -1,7 +1,7 @@
 {
   "site": "ottawa",
   "catalog_version": "b99b1eff20072677a5dab7b3ce801742d3bc8ea4e182a6e7f95a61cfaf05ed82",
-  "contract_version": "2.17.0",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:ottawa:7q10",

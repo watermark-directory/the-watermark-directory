@@ -1,7 +1,7 @@
 {
   "site": "findlay",
   "catalog_version": "69f149cc41cfb318e55f917507f83c41d705d31233b126cd09797bf2e1eee420",
-  "contract_version": "2.17.0",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:findlay:7q10",

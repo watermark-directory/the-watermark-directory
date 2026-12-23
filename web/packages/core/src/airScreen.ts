@@ -33,7 +33,8 @@ export interface AirScreenRow {
   atDomainEdge: boolean;
 }
 
-export const periodLabel = (ave: string): string => (ave.toUpperCase() === "ANNUAL" ? "Annual" : `${ave}-hour`);
+export const periodLabel = (ave: string): string =>
+  ave.toUpperCase() === "ANNUAL" ? "Annual" : `${ave}-hour`;
 
 export function screenVerdict(peak: number | null, exceeds: boolean | null): AirScreenVerdict {
   if (peak == null) return "not-modeled";
@@ -49,7 +50,10 @@ export const VERDICT_LABEL: Record<AirScreenVerdict, string> = {
   "not-modeled": "—",
 };
 
-export function airScreenRows(results: readonly DispersionResult[], fields: readonly DispersionField[]): AirScreenRow[] {
+export function airScreenRows(
+  results: readonly DispersionResult[],
+  fields: readonly DispersionField[],
+): AirScreenRow[] {
   const screened = new Set<string>();
   const rows: AirScreenRow[] = [];
   for (const r of results) {

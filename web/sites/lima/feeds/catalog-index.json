@@ -1,7 +1,7 @@
 {
   "site": "lima",
   "catalog_version": "7e13536598d6a607bfc6c36605984d929146fca5e183a69d6ac12f3017db7d05",
-  "contract_version": "2.17.0",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:lima:7q10",

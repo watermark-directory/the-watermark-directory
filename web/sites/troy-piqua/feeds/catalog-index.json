@@ -1,7 +1,7 @@
 {
   "site": "troy-piqua",
   "catalog_version": "29283db970534d21aef2a24ba7ced59f67572c550c2f64095cbf0c79335c29a6",
-  "contract_version": "2.17.0",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:troy-piqua:7q10",

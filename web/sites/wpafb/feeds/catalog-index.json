@@ -1,7 +1,7 @@
 {
   "site": "wpafb",
   "catalog_version": "ee7bfe9ea796e90e4f4acf67535e17432ded12096f159c7637e21f1b488bf56a",
-  "contract_version": "2.17.0",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:wpafb:7q10",

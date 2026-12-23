@@ -1,7 +1,7 @@
 {
   "site": "coshocton",
   "catalog_version": "d37a1a0e65a1782a75a33e24dc88923238a67ae5b56597cd0b9c7e4a246ec79e",
-  "contract_version": "2.17.0",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:coshocton:7q10",

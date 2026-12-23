@@ -29,7 +29,12 @@ const run: DispersionRun = {
     surface_wban: "04850",
     upperair_wmo: "72426",
     aermet_version: "26135",
-    surface_characteristics: { method: "a stated method", standing: "[inference]", citation: "c", detail: "" },
+    surface_characteristics: {
+      method: "a stated method",
+      standing: "[inference]",
+      citation: "c",
+      detail: "",
+    },
   },
   warnings: 2,
   synthetic: false,
@@ -54,7 +59,9 @@ const result = (over: Partial<DispersionResult>): DispersionResult => ({
 const field = (pollutant: string, peak: number | null): DispersionField =>
   ({
     pollutant,
-    periods: [{ averaging_period: "1", values: [], max_conc_ug_m3: peak, naaqs_ug_m3: 40000, exceeds_naaqs: null }],
+    periods: [
+      { averaging_period: "1", values: [], max_conc_ug_m3: peak, naaqs_ug_m3: 40000, exceeds_naaqs: null },
+    ],
   }) as unknown as DispersionField;
 
 describe("screenVerdict", () => {
@@ -69,7 +76,8 @@ describe("screenVerdict", () => {
   it("never labels a below-standard peak as a pass", () => {
     const below = VERDICT_LABEL["below-before-background"];
     expect(below).toContain("before background");
-    for (const clearance of ["pass", "complies", "meets", "under NAAQS"]) expect(below).not.toContain(clearance);
+    for (const clearance of ["pass", "complies", "meets", "under NAAQS"])
+      expect(below).not.toContain(clearance);
   });
 });
 
@@ -106,12 +114,16 @@ describe("airScreenRows", () => {
   });
 
   it("publishes nothing from a row that is not a run (no committed run, or a stale one)", () => {
-    const stale = result({ available: false, screens: [], run: { ...run, state: "stale", reasons: ["deck moved"] } });
+    const stale = result({
+      available: false,
+      screens: [],
+      run: { ...run, state: "stale", reasons: ["deck moved"] },
+    });
     expect(airScreenRows([stale], [])).toEqual([]);
     expect(publishedRun([stale])).toBeNull();
-    expect(airScreenRows([result({ available: false, screens: [], run: null })], [field("NOx", null)])[0]).toMatchObject(
-      { peak: null, verdict: "not-modeled" },
-    );
+    expect(
+      airScreenRows([result({ available: false, screens: [], run: null })], [field("NOx", null)])[0],
+    ).toMatchObject({ peak: null, verdict: "not-modeled" });
   });
 });
 

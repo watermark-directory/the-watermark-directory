@@ -1,7 +1,7 @@
 {
   "site": "portsmouth",
   "catalog_version": "c00f8690ddb64043fba61b46af3418786288c082bb48266259ad654ee23ff0a9",
-  "contract_version": "2.17.0",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:portsmouth:7q10",

@@ -1,7 +1,7 @@
 {
   "site": "lordstown",
   "catalog_version": "45a65acec5374f9d160dafacad99ce75fb79c3ffbe846f8a1cf3aa8e8b530cf1",
-  "contract_version": "2.17.0",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:lordstown:7q10",
