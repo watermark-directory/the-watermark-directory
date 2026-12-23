@@ -770,6 +770,22 @@ export interface WaterBudgetFeed {
   refill?: RefillAdequacy | null;
 }
 
+// --- the campus floodplain finding (`campus-floodzone` feed, contract 2.16.0, #2373) ------------
+
+/** The `campus-floodzone` object feed (`CampusFloodzoneFeed`): the FEMA Special Flood Hazard
+ *  Area zones that intersect the recorded campus PARCELS, and those within `nearby_buffer_m` of
+ *  them — a parcel intersection, never a building-footprint one. `source_path` is the committed
+ *  file the finding was read from. */
+export interface CampusFloodzoneFeed {
+  footprint: string;
+  in_parcels_zones: string[];
+  nearby_buffer_m: number;
+  nearby_zones: string[];
+  firm: string;
+  citation: string;
+  source_path: string;
+}
+
 // --- the thermal / CWA §316(a) screen (`thermal` feed, contract 1.41.0) ------------------------
 // The third cooling axis: the platform publishes cooling VOLUME (`hydrology-scenarios`) and
 // discharge CHEMISTRY (the toxics screen); these carry the discharge's HEAT

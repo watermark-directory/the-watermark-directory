@@ -1,7 +1,7 @@
 {
   "site": "defiance",
-  "catalog_version": "4143db3855d44a654cde98e90b2f255986f9b8badb5bf8bac437986b8f54d060",
-  "contract_version": "2.15.0",
+  "catalog_version": "6ee2703f5c3b9d0cc71a2640db4cccd73625cf3510ccacfb259d586a6689032e",
+  "contract_version": "2.16.0",
   "atoms": [
     {
       "handle": "concept:defiance:7q10",
@@ -1178,6 +1178,70 @@
       "local_id": "npdes:2PD00013",
       "title": "Defiance Water Pollution Control WWTP",
       "feed": "entities"
+    },
+    {
+      "handle": "lead:defiance:DEF-AOC-TEXT",
+      "kind": "lead",
+      "site": "defiance",
+      "local_id": "DEF-AOC-TEXT",
+      "title": "The text of the federal order against the WWTP is not in the corpus",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:defiance:DEF-COUNCIL-ORDINANCES",
+      "kind": "lead",
+      "site": "defiance",
+      "local_id": "DEF-COUNCIL-ORDINANCES",
+      "title": "Were the moratorium and conditional-use ordinances finally passed?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:defiance:DEF-FIRST-QUALITY-PERMITS",
+      "kind": "lead",
+      "site": "defiance",
+      "local_id": "DEF-FIRST-QUALITY-PERMITS",
+      "title": "The tissue mill's water and emission promises have no permit behind them yet",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:defiance:DEF-JOHNS-MANVILLE-NOVS",
+      "kind": "lead",
+      "site": "defiance",
+      "local_id": "DEF-JOHNS-MANVILLE-NOVS",
+      "title": "Johns Manville's two 2025 air notices of violation are unresolved and unread",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:defiance:DEF-MENARDS-ANNEXATION",
+      "kind": "lead",
+      "site": "defiance",
+      "local_id": "DEF-MENARDS-ANNEXATION",
+      "title": "Who petitioned the 2025 annexation of the land behind Menards, and for what?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:defiance:DEF-METALX-SITE",
+      "kind": "lead",
+      "site": "defiance",
+      "local_id": "DEF-METALX-SITE",
+      "title": "Who buys MetalX's 190 acres, and are any committed incentives clawed back?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:defiance:DEF-SHARED-WLA-SEGMENT",
+      "kind": "lead",
+      "site": "defiance",
+      "local_id": "DEF-SHARED-WLA-SEGMENT",
+      "title": "The mainstem's headroom at the WWTP is already allocated three ways",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:defiance:DEF-SSO-VOLUME-2026",
+      "kind": "lead",
+      "site": "defiance",
+      "local_id": "DEF-SSO-VOLUME-2026",
+      "title": "How much sewage reached Preston Run, the Maumee and the Auglaize in the force-main break?",
+      "feed": "leads"
     },
     {
       "handle": "record:defiance:oepa/defiance/2PD00013.fs.npdes.yaml",

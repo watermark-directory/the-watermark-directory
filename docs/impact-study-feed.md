@@ -102,12 +102,15 @@ The registered classes:
 |---|---|---|---|
 | `reservoir-drawdown` | `water-supply` | the supply file's `meta.site` | the `water-budget` feed |
 | `enclave-water-supply` | `water-supply` | the committed enclave profile | the `enclave` feed |
-| `campus-floodplain` | `stormwater` | a hazard zone in the campus flood overlay | the overlay itself |
 | `waters-fill` | `stormwater` | a certification extraction stating impacts | the extraction itself |
 
 A module screened from its own trigger record declares no feed and no ask: its trigger is
-its screen, so it is either `data` or absent. An overlay that found no hazard zone triggers
-nothing — "nothing mapped here" is not a local finding.
+its screen, so it is either `data` or absent. A triggered module that composes no figure and
+no ask refuses the export. `feed` names a feed only when that feed is dedicated to the
+screen; `enclave` is not, because an enclave with no water systems still publishes it.
+
+The campus flood overlay is deliberately **not** a module. It is reference-register context
+the stormwater chapter already carries as a caveat at every site with a finding (#2373).
 
 Add a class by appending a `ModuleDef` to `MODULES`. Never special-case a site.
 

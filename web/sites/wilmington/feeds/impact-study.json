@@ -164,20 +164,16 @@
     "model": {
       "id": "stormwater",
       "facilityKey": "cosler-farm-campus",
-      "status": "gap",
+      "status": "partial",
       "statusReasons": [
-        "the site grading and drainage plan — requested, not produced."
+        "baseline context only — the project-side record has not been produced"
       ],
       "stats": [],
-      "gaps": [
-        {
-          "wouldScreen": "the runoff a campus-scale impervious surface adds to the design storm, routed down the reach.",
-          "missingRecord": "the site grading and drainage plan — requested, not produced.",
-          "producer": "the site plan's grading/drainage sheets and the construction stormwater permit (NOI)",
-          "leadIds": null
-        }
-      ],
-      "caveats": []
+      "gaps": [],
+      "caveats": [
+        "Floodplain [reference]: the recorded campus parcels intersect no FEMA Special Flood Hazard Area, and none lies within 50 m of them. This is a parcel overlay, not a building footprint — the parcels are the whole recorded assemblage, and no site plan on the record places a structure on them. Source: FEMA NFHL — ArcGIS REST, public/NFHL/MapServer/28 'Flood Hazard Zones'; finding committed at data/reference/hydrology/wilmington/campus-floodzone.yaml.",
+        "Only the floodplain overlay of the campus parcels is on the record here — the runoff screen renders the day the site's grading and drainage plan is produced."
+      ]
     }
   },
   {
@@ -347,7 +343,7 @@
       "facilityKey": "cosler-farm-campus",
       "status": "partial",
       "statusReasons": [
-        "synthesizes the screened chapters — 1 on the record, 2 partial, 5 gap"
+        "synthesizes the screened chapters — 1 on the record, 3 partial, 4 gap"
       ],
       "stats": [],
       "gaps": [],

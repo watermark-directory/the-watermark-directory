@@ -76,8 +76,9 @@ class ModuleDef:
     #: Composes the screen from the assembled feed payloads and the trigger's own record;
     #: ``None`` ⇒ not screened (gap).
     compose: Callable[[Mapping[str, Any], ModuleTrigger], ModuleScreen | None]
-    #: The bundle feed that IS the screen, when there is one. Present without a trigger ⇒ the
-    #: export refuses. ``None`` for a module screened from its trigger's own record.
+    #: The bundle feed DEDICATED to this screen, when there is one. Present without a trigger ⇒
+    #: the export refuses. ``None`` for a module screened from its trigger's own record, and
+    #: for one that reads a broader feed which can exist without the module's subject.
     feed: str | None = None
     #: The ask when the subject is on the record and the screen is not. ``None`` only for a
     #: module whose trigger IS its screen, which therefore can never be a gap.
@@ -260,81 +261,6 @@ RESERVOIR_DRAWDOWN = ModuleDef(
 )
 
 
-# --- campus floodplain ----------------------------------------------------------------------
-
-
-def _floodplain_trigger(settings: Settings) -> ModuleTrigger | None:
-    """The site's committed FEMA overlay, when a flood hazard zone is on or beside the campus.
-
-    A site whose overlay found nothing has no module: the finding "no mapped hazard" stays in
-    the stormwater chapter's own reach, and this section is for the places the map does mark.
-    """
-    from watermark.hydrology.floodplain import load_campus_floodzone
-
-    fz = load_campus_floodzone(settings=settings)
-    if fz is None or not (fz.in_parcels_zones or fz.nearby_zones):
-        return None
-    if fz.in_parcels_zones:
-        basis = (
-            "FEMA's flood map places a Special Flood Hazard Area on the recorded campus "
-            f"parcels (zone {', '.join(fz.in_parcels_zones)})."
-        )
-    else:
-        basis = (
-            "FEMA's flood map places a Special Flood Hazard Area within "
-            f"{fz.nearby_buffer_m} m of the recorded campus parcels (zone "
-            f"{', '.join(fz.nearby_zones)}), though none on them."
-        )
-    return ModuleTrigger(basis=basis, sources=(fz.citation,), record=fz.model_dump())
-
-
-def _compose_campus_floodplain(
-    _payloads: Mapping[str, Any], trigger: ModuleTrigger
-) -> ModuleScreen | None:
-    r = trigger.record
-    on = [str(z) for z in r.get("in_parcels_zones") or []]
-    near = [str(z) for z in r.get("nearby_zones") or []]
-    firm = str(r.get("firm") or "") or None
-    stats = [
-        StudyStat(
-            label="Flood zones on the campus parcels",
-            value=", ".join(on) if on else "None",
-            evidence="verified",
-            basis="grounded",
-            sub=firm,
-        ),
-        StudyStat(
-            label=f"Flood zones within {r.get('nearby_buffer_m')} m",
-            value=", ".join(near) if near else "None",
-            evidence="verified",
-            basis="grounded",
-            sub=firm,
-        ),
-    ]
-    return ModuleScreen(
-        stats=tuple(stats),
-        caveats=(
-            "This reads the recorded parcel footprints against FEMA's effective flood map. It "
-            "says where the mapped hazard lies, not where a building stands or whether fill "
-            "was placed in it.",
-            "Only Special Flood Hazard Area zones are counted. Shaded-X and unmapped land are not.",
-        ),
-    )
-
-
-CAMPUS_FLOODPLAIN = ModuleDef(
-    id="campus-floodplain",
-    host="stormwater",
-    title="The campus and the mapped floodplain",
-    dek=(
-        "FEMA's flood map marks a hazard zone on or beside this campus's recorded land. "
-        "This reads which zones, from the map itself."
-    ),
-    trigger=_floodplain_trigger,
-    compose=_compose_campus_floodplain,
-)
-
-
 # --- regulated waters filled (a §401 / §404 certification) ------------------------------------
 
 #: The collections a water-quality certification is shelved under. Site attribution is the
@@ -359,7 +285,9 @@ def _waters_fill_trigger(settings: Settings) -> ModuleTrigger | None:
             data = safe_load(path.read_text(encoding="utf-8")) or {}
             project = data.get("project") if isinstance(data, dict) else None
             impacts = (project or {}).get("jurisdictional_impacts")
-            if not isinstance(impacts, dict) or not impacts:
+            # A block that states no measure this module reports (#2405 review) is not a
+            # subject it can speak to: the module is absent, never an empty "data" section.
+            if not isinstance(impacts, dict) or not _has_waters_figure(impacts):
                 continue
             meta = data.get("meta") or {}
             sources = tuple(str(s) for s in meta.get("source_documents") or [])
@@ -384,10 +312,25 @@ def _waters_fill_trigger(settings: Settings) -> ModuleTrigger | None:
     return None
 
 
+#: The impact measures a certification states that this module reports, as
+#: ``(label, extraction key, unit)``. An extraction stating none of them has nothing this
+#: module can say, so it does not trigger it.
+_WATERS_MEASURES: tuple[tuple[str, str, str], ...] = (
+    ("Wetland filled", "fill_acres", "acres"),
+    ("Stream permanently relocated", "permanent_relocation_lf", "linear ft"),
+    ("Stream temporarily disturbed", "temporary_impact_lf", "linear ft"),
+    ("Fill placed in regulated waters", "fill_cubic_yards", "cubic yd"),
+)
+
+
 def _sum_key(impacts: Mapping[str, Any], key: str) -> float:
     return sum(
         v for i in impacts.values() if isinstance(i, dict) and (v := _num(i.get(key))) is not None
     )
+
+
+def _has_waters_figure(impacts: Mapping[str, Any]) -> bool:
+    return any(_sum_key(impacts, key) > 0 for _label, key, _unit in _WATERS_MEASURES)
 
 
 def _compose_waters_fill(_payloads: Mapping[str, Any], trigger: ModuleTrigger) -> ModuleScreen:
@@ -395,11 +338,7 @@ def _compose_waters_fill(_payloads: Mapping[str, Any], trigger: ModuleTrigger) -
     impacts: Mapping[str, Any] = r.get("impacts") or {}
     permit = r.get("permit")
     stats: list[StudyStat] = []
-    for label, key, unit in (
-        ("Wetland filled", "fill_acres", "acres"),
-        ("Stream permanently relocated", "permanent_relocation_lf", "linear ft"),
-        ("Stream temporarily disturbed", "temporary_impact_lf", "linear ft"),
-    ):
+    for label, key, unit in _WATERS_MEASURES:
         total = _sum_key(impacts, key)
         if total > 0:
             stats.append(
@@ -544,7 +483,9 @@ ENCLAVE_WATER = ModuleDef(
         "This site is a federal installation that pumps and treats its own water. This "
         "reads what the federal registers say about those systems."
     ),
-    feed="enclave",
+    # No `feed`: the `enclave` feed is the whole installation profile and ships for an enclave
+    # with no water systems of its own, so its presence alone is not this module's screen and
+    # must not trip the screen-without-trigger refusal (#2405 review). The trigger decides.
     gap=_ENCLAVE_WITHDRAWAL_GAP,
     trigger=_enclave_trigger,
     compose=_compose_enclave_water,
@@ -554,7 +495,6 @@ ENCLAVE_WATER = ModuleDef(
 MODULES: tuple[ModuleDef, ...] = (
     RESERVOIR_DRAWDOWN,
     ENCLAVE_WATER,
-    CAMPUS_FLOODPLAIN,
     WATERS_FILL,
 )
 
@@ -635,6 +575,11 @@ def build_study_modules(
             stats: list[StudyStat] = []
             caveats: list[str] = []
         else:
+            if not screen.stats and not screen.gaps:
+                raise ValueError(
+                    f"impact-study: module {d.id!r} composed a screen with no figure and no "
+                    f"ask at {site!r} — a module must say something or be absent"
+                )
             gaps = list(screen.gaps)
             status = "partial" if screen.reasons else "data"
             reasons = list(screen.reasons)

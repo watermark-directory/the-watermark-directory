@@ -175,63 +175,17 @@
     "model": {
       "id": "stormwater",
       "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
-      "status": "gap",
+      "status": "partial",
       "statusReasons": [
-        "the site grading and drainage plan — requested, not produced."
+        "baseline context only — the project-side record has not been produced"
       ],
       "stats": [],
-      "gaps": [
-        {
-          "wouldScreen": "the runoff a campus-scale impervious surface adds to the design storm, routed down the reach.",
-          "missingRecord": "the site grading and drainage plan — requested, not produced.",
-          "producer": "the site plan's grading/drainage sheets and the construction stormwater permit (NOI)",
-          "leadIds": null
-        }
-      ],
-      "caveats": []
-    },
-    "modules": [
-      {
-        "id": "campus-floodplain",
-        "title": "The campus and the mapped floodplain",
-        "dek": "FEMA's flood map marks a hazard zone on or beside this campus's recorded land. This reads which zones, from the map itself.",
-        "trigger": {
-          "basis": "FEMA's flood map places a Special Flood Hazard Area on the recorded campus parcels (zone AE, AE (FLOODWAY)).",
-          "sources": [
-            "FEMA NFHL — ArcGIS REST, public/NFHL/MapServer/28 'Flood Hazard Zones' intersected with the recorded parcel footprints (reference/portsmouth/parcel-assemblage.geojson). source: connector."
-          ]
-        },
-        "status": "data",
-        "statusReasons": [],
-        "stats": [
-          {
-            "label": "Flood zones on the campus parcels",
-            "value": "AE, AE (FLOODWAY)",
-            "unit": null,
-            "evidence": "verified",
-            "basis": "grounded",
-            "sub": "39145C_FIS1",
-            "source": null,
-            "warn": null
-          },
-          {
-            "label": "Flood zones within 50 m",
-            "value": "AE, AE (FLOODWAY)",
-            "unit": null,
-            "evidence": "verified",
-            "basis": "grounded",
-            "sub": "39145C_FIS1",
-            "source": null,
-            "warn": null
-          }
-        ],
-        "gaps": [],
-        "caveats": [
-          "This reads the recorded parcel footprints against FEMA's effective flood map. It says where the mapped hazard lies, not where a building stands or whether fill was placed in it.",
-          "Only Special Flood Hazard Area zones are counted. Shaded-X and unmapped land are not."
-        ]
-      }
-    ]
+      "gaps": [],
+      "caveats": [
+        "Floodplain [reference]: the recorded campus parcels intersect the FEMA Special Flood Hazard Area (Zones AE, AE (FLOODWAY)). This is a parcel overlay, not a building footprint — the parcels are the whole recorded assemblage, and no site plan on the record places a structure on them. Source: 39145C_FIS1; finding committed at data/reference/hydrology/portsmouth/campus-floodzone.yaml.",
+        "Only the floodplain overlay of the campus parcels is on the record here — the runoff screen renders the day the site's grading and drainage plan is produced."
+      ]
+    }
   },
   {
     "chapter": "air",
@@ -375,7 +329,7 @@
       "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
       "status": "partial",
       "statusReasons": [
-        "synthesizes the screened chapters — 2 on the record, 1 partial, 5 gap"
+        "synthesizes the screened chapters — 2 on the record, 2 partial, 4 gap"
       ],
       "stats": [],
       "gaps": [],

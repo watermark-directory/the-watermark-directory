@@ -282,50 +282,10 @@
       "statusReasons": [],
       "stats": [],
       "gaps": [],
-      "caveats": []
-    },
-    "modules": [
-      {
-        "id": "campus-floodplain",
-        "title": "The campus and the mapped floodplain",
-        "dek": "FEMA's flood map marks a hazard zone on or beside this campus's recorded land. This reads which zones, from the map itself.",
-        "trigger": {
-          "basis": "FEMA's flood map places a Special Flood Hazard Area within 50 m of the recorded campus parcels (zone AE, AE (FLOODWAY)), though none on them.",
-          "sources": [
-            "City of Lima GIS Floodzone layer (FEMA DFIRM panel 39003C) intersected with the recorded Bistrozzi parcel footprints (data/reference/periplus/bosc-parcels.geojson). source: connector."
-          ]
-        },
-        "status": "data",
-        "statusReasons": [],
-        "stats": [
-          {
-            "label": "Flood zones on the campus parcels",
-            "value": "None",
-            "unit": null,
-            "evidence": "verified",
-            "basis": "grounded",
-            "sub": "39003C_FIS5",
-            "source": null,
-            "warn": null
-          },
-          {
-            "label": "Flood zones within 50 m",
-            "value": "AE, AE (FLOODWAY)",
-            "unit": null,
-            "evidence": "verified",
-            "basis": "grounded",
-            "sub": "39003C_FIS5",
-            "source": null,
-            "warn": null
-          }
-        ],
-        "gaps": [],
-        "caveats": [
-          "This reads the recorded parcel footprints against FEMA's effective flood map. It says where the mapped hazard lies, not where a building stands or whether fill was placed in it.",
-          "Only Special Flood Hazard Area zones are counted. Shaded-X and unmapped land are not."
-        ]
-      }
-    ]
+      "caveats": [
+        "Floodplain [reference]: the recorded campus parcels intersect no FEMA Special Flood Hazard Area, but Zones AE, AE (FLOODWAY) lie within 50 m of them. This is a parcel overlay, not a building footprint — the parcels are the whole recorded assemblage, and no site plan on the record places a structure on them. Source: 39003C_FIS5; finding committed at data/reference/hydrology/campus-floodzone.yaml."
+      ]
+    }
   },
   {
     "chapter": "air",

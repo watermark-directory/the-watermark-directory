@@ -196,6 +196,44 @@ describe("study verdicts — defiance (facility-less backdrop: the study still e
   });
 });
 
+describe("stormwater — the campus floodplain finding (#2373)", () => {
+  // Three committed cases: West Union's parcels intersect a Special Flood Hazard Area, Urbana's
+  // touch none within 50 m, and WPAFB has a facility but no committed finding at all. The
+  // composer runs through `chapterAvailability` (the TS derivation the parity gate referees).
+  it("an SFHA parcel intersection rides as a cited caveat on a baseline-only partial", () => {
+    const { status, reasons } = chapterAvailability(studyChapter("stormwater"), "west-union");
+    expect(status).toBe("partial");
+    expect(reasons).toEqual(["baseline context only — the project-side record has not been produced"]);
+    const m = studyChapterModel("stormwater", "west-union");
+    expect(m.stats).toEqual([]); // reference-register context: a caveat, never a stat
+    expect(m.caveats[0]).toMatch(
+      /recorded campus parcels intersect the FEMA Special Flood Hazard Area \(Zone /,
+    );
+    expect(m.caveats[0]).toMatch(/parcel overlay, not a building footprint/);
+    expect(m.caveats[0]).toContain("data/reference/hydrology/west-union/campus-floodzone.yaml");
+  });
+
+  it("a clean parcel screen is stated as one, never as an intersection", () => {
+    expect(statusOf("stormwater", "urbana")).toBe("partial");
+    const caveat = studyChapterModel("stormwater", "urbana").caveats[0];
+    expect(caveat).toMatch(/intersect no FEMA Special Flood Hazard Area, and none lies within 50 m/);
+    expect(caveat).toContain("data/reference/hydrology/urbana/campus-floodzone.yaml");
+  });
+
+  it("a site with no committed finding is unchanged — the designed gap, no caveat", () => {
+    const m = studyChapterModel("stormwater", "wpafb");
+    expect(m.status).toBe("gap");
+    expect(m.caveats).toEqual([]);
+  });
+
+  it("the finding never demotes a screened chapter (lima keeps its data verdict)", () => {
+    expect(statusOf("stormwater", "lima")).toBe("data");
+    expect(studyChapterModel("stormwater", "lima").caveats[0]).toContain(
+      "data/reference/hydrology/campus-floodzone.yaml",
+    );
+  });
+});
+
 describe("the curated gap→lead joins never drift off the board", () => {
   // The curation's ONE owner is the Python projector (#1804), which refuses a dangling
   // join at export — this pins the SHIPPED rows to the committed board from the consumer

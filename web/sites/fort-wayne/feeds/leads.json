@@ -1,0 +1,79 @@
+[
+  {
+    "id": "FW-CAMPUS-WATER-DRAW",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "The campus's water draw is undisclosed, so the 120% replenishment pledge has no denominator",
+    "detail": "Google has pledged to replenish 120% of the water it consumes, and funded a land-trust grant claimed to recharge the St. Joseph watershed. A percentage of an undisclosed figure is not a quantity. The IDEM air draft for the Phase expansion lists fifteen cooling towers (CT1-15), which implies evaporative cooling for that unit set [inference]; the make-up water source and volume appear in no instrument the corpus holds. The City Utilities service agreement, or the City's own capacity analysis for the campus, would state what was planned for.",
+    "source": "data/extracted/fort-wayne/data-centers.md §1.3 (cooling towers from data/documents/idem/fort-wayne/48739d.pdf) · pledge per readiness(fort-wayne) research sweep 2026-07-10, recorded in #1454",
+    "issue": 1454,
+    "note": "The single largest gap in this site's water account."
+  },
+  {
+    "id": "FW-OEA-APPEAL",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "Was an OEA appeal filed against the generator-expansion air permits?",
+    "detail": "IDEM's approval of SSM 003-48739-00530 / SPM 003-48840-00530 (140 added emergency generators) was appealable to the Indiana Office of Environmental Adjudication within 18 days. A residents' coalition was reported to be preparing a petition; no filing is confirmed. Filed or not is the finding, and only the OEA docket settles it.",
+    "source": "#1455 permit watch (research sweep 2026-07-10) · data/extracted/fort-wayne/data-centers.md §1.2",
+    "issue": 1455,
+    "note": null
+  },
+  {
+    "id": "FW-AIR-FINAL-PERMITS",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "The issued air permits, and the reported 228-generator application, are not in the corpus",
+    "detail": "The corpus holds the public-hearing DRAFT of the expansion permit (48739d.pdf), whose 140 generators at 3,019.30 kW each imply ~423 MW of added backup nameplate [inference] — a draft rating, not a grounded one. The final permits, recorded as issued 2026-04-10 and 2026-06-01, are not held. A further application for 228 more generators was reported in September 2026; no IDEM permit number for it has been read.",
+    "source": "data/extracted/fort-wayne/data-centers.md §1.2 and \"Instruments to pull\" 1-2",
+    "issue": 1455,
+    "note": null
+  },
+  {
+    "id": "FW-CCA-MW-REDACTED",
+    "kind": "redaction",
+    "status": "withheld",
+    "tag": "open",
+    "title": "The megawatts in the Google / I&M Clean Capacity Arrangement are redacted",
+    "detail": "IURC Cause No. 46276, the Google / Indiana Michigan Power special contract approved 2026-04-29, carries a Clean Capacity Arrangement and a custom demand-response program for the Fort Wayne campus. It is the direct load-share and curtailment instrument for this site, and its MW figure is redacted in the public filing. The final order is not yet in the corpus.",
+    "source": "readiness(fort-wayne) research sweep 2026-07-10, recorded in",
+    "issue": 1451,
+    "note": null
+  },
+  {
+    "id": "FW-IM-RATE-CASE",
+    "kind": "signal",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "I&M's base rate case is where data-center cost allocation gets litigated",
+    "detail": "The IURC's FAC-96 order (2026-06-03) required I&M to file its base rate case between 2026-07-01 and 2026-10-31, and the Cause 46097 large-load settlement already directs a 12 CP cost-of-service study into its workpapers. Whether the case was filed, and under what cause number, is not established in the corpus.",
+    "source": "readiness(fort-wayne) research sweep 2026-07-10, recorded in",
+    "issue": 1451,
+    "note": null
+  },
+  {
+    "id": "FW-COUNCIL-MORATORIUM",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "How did Council vote on the Booker moratorium and review-commission ordinances?",
+    "detail": "Councilwoman Rohli Booker introduced a one-year moratorium on new data-center development (reported as not reaching the existing Google campus) and an ordinance creating a Community Infrastructure and Environmental Review Commission on 2026-09-08. No Council journal has been read, so the outcome is unknown.",
+    "source": "data/extracted/fort-wayne/data-centers.md §2 (WBOI 2026-09-09, [reference])",
+    "issue": 1262,
+    "note": null
+  },
+  {
+    "id": "FW-NON-REMONSTRANCE",
+    "kind": "claim",
+    "status": "review",
+    "tag": "open",
+    "title": "The land sale's reported non-remonstrance clause is unconfirmed from the agreement itself",
+    "detail": "Press coverage of the City's Adams Center Road land sale quotes a non-remonstrance clause running \"in Purchaser's sole and absolute discretion\". That is a secondary quotation. The clause is publication-significant and stays unpublished as fact until the executed sale agreement is read. An APRA request to the City Clerk is the route.",
+    "source": "readiness(fort-wayne) research sweep, recorded in",
+    "issue": 1452,
+    "note": null
+  }
+]

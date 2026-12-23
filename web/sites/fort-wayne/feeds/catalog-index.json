@@ -1,7 +1,7 @@
 {
   "site": "fort-wayne",
-  "catalog_version": "aa5877da8f6ea34478924f3d486ed2117165333dd3e6197041fc14e4a22c24e3",
-  "contract_version": "2.15.0",
+  "catalog_version": "08593098a8eda22562ad2fc6bf082394bbe2659998a4fcc66e53a2987a5004be",
+  "contract_version": "2.16.0",
   "atoms": [
     {
       "handle": "concept:fort-wayne:7q10",
@@ -1082,6 +1082,62 @@
       "local_id": "project-zodiac-campus",
       "title": "Hatchworks campus",
       "feed": "entities"
+    },
+    {
+      "handle": "lead:fort-wayne:FW-AIR-FINAL-PERMITS",
+      "kind": "lead",
+      "site": "fort-wayne",
+      "local_id": "FW-AIR-FINAL-PERMITS",
+      "title": "The issued air permits, and the reported 228-generator application, are not in the corpus",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:fort-wayne:FW-CAMPUS-WATER-DRAW",
+      "kind": "lead",
+      "site": "fort-wayne",
+      "local_id": "FW-CAMPUS-WATER-DRAW",
+      "title": "The campus's water draw is undisclosed, so the 120% replenishment pledge has no denominator",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:fort-wayne:FW-CCA-MW-REDACTED",
+      "kind": "lead",
+      "site": "fort-wayne",
+      "local_id": "FW-CCA-MW-REDACTED",
+      "title": "The megawatts in the Google / I&M Clean Capacity Arrangement are redacted",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:fort-wayne:FW-COUNCIL-MORATORIUM",
+      "kind": "lead",
+      "site": "fort-wayne",
+      "local_id": "FW-COUNCIL-MORATORIUM",
+      "title": "How did Council vote on the Booker moratorium and review-commission ordinances?",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:fort-wayne:FW-IM-RATE-CASE",
+      "kind": "lead",
+      "site": "fort-wayne",
+      "local_id": "FW-IM-RATE-CASE",
+      "title": "I&M's base rate case is where data-center cost allocation gets litigated",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:fort-wayne:FW-NON-REMONSTRANCE",
+      "kind": "lead",
+      "site": "fort-wayne",
+      "local_id": "FW-NON-REMONSTRANCE",
+      "title": "The land sale's reported non-remonstrance clause is unconfirmed from the agreement itself",
+      "feed": "leads"
+    },
+    {
+      "handle": "lead:fort-wayne:FW-OEA-APPEAL",
+      "kind": "lead",
+      "site": "fort-wayne",
+      "local_id": "FW-OEA-APPEAL",
+      "title": "Was an OEA appeal filed against the generator-expansion air permits?",
+      "feed": "leads"
     },
     {
       "handle": "place:fort-wayne:project-zodiac-campus",

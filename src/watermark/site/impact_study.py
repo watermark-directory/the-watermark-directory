@@ -277,7 +277,10 @@ _CHAPTERS: tuple[_ChapterDef, ...] = (
     _ChapterDef(
         id="stormwater",
         required_feeds=("reach-network",),
-        optional_feeds=("routed-hydrograph",),
+        # `campus-floodzone` is BASELINE context (#2373): the FEMA SFHA overlay of the campus
+        # parcels. Alone it reads "baseline context only" — the rule `discharge` applies to
+        # `rsei` — never `data`, because it screens no runoff.
+        optional_feeds=("routed-hydrograph", "campus-floodzone"),
         gap=StudyGap(
             would_screen=(
                 "the runoff a campus-scale impervious surface adds to the design storm, "
@@ -1058,6 +1061,61 @@ def _compose_discharge(ctx: _Ctx, _facility: dict[str, Any] | None) -> _Composit
     )
 
 
+def _floodzone_caveat(fz: Mapping[str, Any]) -> str:
+    """`study.ts` `floodzoneCaveat` — the committed FEMA finding, worded as a PARCEL overlay.
+
+    The campus footprints on the record are whole recorded parcels (West Union's assemblage is
+    1,016 acres), not building pads, so an intersection says the parcels touch the Special Flood
+    Hazard Area — never that a structure sits in it. No site plan on the record places one.
+    """
+    inside = list(fz.get("in_parcels_zones") or [])
+    nearby = list(fz.get("nearby_zones") or [])
+    buffer_m = fz.get("nearby_buffer_m")
+
+    def zones(labels: list[str]) -> str:
+        return f"Zone{'s' if len(labels) > 1 else ''} {', '.join(labels)}"
+
+    if inside:
+        finding = (
+            f"the recorded campus parcels intersect the FEMA Special Flood Hazard Area "
+            f"({zones(inside)})"
+        )
+    elif nearby:
+        finding = (
+            "the recorded campus parcels intersect no FEMA Special Flood Hazard Area, but "
+            f"{zones(nearby)} lie{'' if len(nearby) > 1 else 's'} within {buffer_m} m of them"
+        )
+    else:
+        finding = (
+            "the recorded campus parcels intersect no FEMA Special Flood Hazard Area, and none "
+            f"lies within {buffer_m} m of them"
+        )
+    return (
+        f"Floodplain [reference]: {finding}. This is a parcel overlay, not a building "
+        "footprint — the parcels are the whole recorded assemblage, and no site plan on the "
+        f"record places a structure on them. Source: {fz.get('firm')}; finding committed at "
+        f"{fz.get('source_path')}."
+    )
+
+
+def _compose_stormwater(ctx: _Ctx, _facility: dict[str, Any] | None) -> _Composition:
+    """The campus-floodplain caveat (`study.ts` `COMPOSERS.stormwater`, #2373).
+
+    Reference-register context, so a caveat and never a stat (the stat contract admits no
+    `reference` tag). Absent ⇒ the chapter is exactly what it was before the finding existed.
+    """
+    fz = _obj(ctx, "campus-floodzone")
+    if fz is None:
+        return _EMPTY
+    caveats = [_floodzone_caveat(fz)]
+    if _feed_rows(ctx, "reach-network") == 0:
+        caveats.append(
+            "Only the floodplain overlay of the campus parcels is on the record here — the "
+            "runoff screen renders the day the site's grading and drainage plan is produced."
+        )
+    return _Composition(caveats=tuple(caveats))
+
+
 def _thermal_chronic(screens: list[dict[str, Any]]) -> dict[str, Any] | None:
     """`thermal.ts` `buildThermal`'s chronic-screen read — the reach's 7Q10 row, consistency-
     checked across every screen (they screen the same water; disagreement is a defect)."""
@@ -1324,6 +1382,7 @@ _COMPOSERS: Mapping[str, Callable[[_Ctx, dict[str, Any] | None], _Composition]] 
     "water-supply": _compose_water_supply,
     "discharge": _compose_discharge,
     "heat": _compose_heat,
+    "stormwater": _compose_stormwater,
     "labor": _compose_labor,
     "power": _compose_power,
     "fiscal": _compose_fiscal,

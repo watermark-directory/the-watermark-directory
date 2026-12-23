@@ -39,7 +39,7 @@
     "label": "Defiance",
     "scope": "site",
     "links_out": 3,
-    "links_in": 10,
+    "links_in": 18,
     "lines": 14,
     "updated": null
   },
@@ -899,6 +899,94 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 11,
+    "updated": null
+  },
+  {
+    "id": "question/lead-def-aoc-text",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The text of the federal order against the WWTP is not in the corpus",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 20,
+    "updated": null
+  },
+  {
+    "id": "question/lead-def-council-ordinances",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Were the moratorium and conditional-use ordinances finally passed?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 20,
+    "updated": null
+  },
+  {
+    "id": "question/lead-def-first-quality-permits",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The tissue mill's water and emission promises have no permit behind them yet",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 20,
+    "updated": null
+  },
+  {
+    "id": "question/lead-def-johns-manville-novs",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Johns Manville's two 2025 air notices of violation are unresolved and unread",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 16,
+    "updated": null
+  },
+  {
+    "id": "question/lead-def-menards-annexation",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Who petitioned the 2025 annexation of the land behind Menards, and for what?",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "question/lead-def-metalx-site",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Who buys MetalX's 190 acres, and are any committed incentives clawed back?",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "question/lead-def-shared-wla-segment",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "The mainstem's headroom at the WWTP is already allocated three ways",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 24,
+    "updated": null
+  },
+  {
+    "id": "question/lead-def-sso-volume-2026",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "How much sewage reached Preston Run, the Maumee and the Auglaize in the force-main break?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 20,
     "updated": null
   },
   {
