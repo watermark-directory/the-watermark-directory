@@ -11,9 +11,12 @@ preserved.
 
 | File | Date | Notes |
 |---|---|---|
+| `09252023-TCA-Meeting-Minutes.pdf` | September 25, 2023 | **Aligned Data Centers (NEO) Propco, LLC** (Perkins Twp, Erie Co.) tax exemption, 75% / 15 yrs |
 | `Meeting_Minutes_1.27.25.pdf` | January 27, 2025 | Anduril / Arsenal-1 (Pickaway Co.) 30-yr JCTC, 4,008 jobs |
 | `Meeting_Minutes_6.2.2025.pdf` | June 2, 2025 | ark data centers JCTC terminated (no credits issued); Cologix + Lambada |
+| `Meeting_Minutes_10.27.2025.pdf` | October 27, 2025 | **The Constant Company, LLC** (City of Springfield, Clark Co.) data-center tax exemption, 50% / 10 yrs; EdgeConneX (New Albany) |
 | `Meeting_Minutes_TCA_1.28.2026_gyzb8y.pdf` | January 28, 2026 | Chair: Eric Lindner; Bath & Body Works restructuring; WAF set 21.286% |
+| `Meeting_Minutes_TCA_3.2.2026_pn7x3l.pdf` | March 2, 2026 | ark data centers, LLC exemption, 50% / 10 yrs; no item for any network site |
 | `Meeting_Minutes_TCA_3.30.2026.pdf` | March 30, 2026 | Vantage Data Centers OH21 grantees added; Vertiv Ironton + Westerville extension |
 | `TCA_Meeting_Minutes_6.1.2026.pdf` | June 1, 2026 | **Cologix data center tax exemption, 50% / 10 yrs** — the last one granted |
 | `Meeting_Minutes_TCA_6.29.2026.pdf` | June 29, 2026 | First meeting wholly under the pause: 7 projects, **zero** data-center exemptions |
@@ -43,6 +46,35 @@ preserved.
   "Van Wert Forward II" under Transformational Mixed-Use Development, for which the Authority
   engaged the University of Cincinnati Economics Center as third-party analyst. The committed ODD
   export carries the same name as an Ohio Historic Preservation Tax Credit approved 2022-06-22.
+
+## The three minutes added 2026-12-23 (network incentive registers)
+
+Fetched from the DAM on 2026-12-23 to put two state awards on the record and to date one negative.
+Each keeps the basename of the URL it was served under; every meeting date is read from the
+minutes' own header. All three are born-digital with a full text layer.
+
+- **2023-09-25** (`09252023-TCA-Meeting-Minutes.pdf`, 4 pp.,
+  `…/development.ohio.gov/about/taxcreditminutes/`): on printed page 1 the Authority approves "a tax
+  exemption of 75% for 15 years for Aligned Data Centers (NEO) Propco, LLC" for a project in
+  Perkins Township, Erie County, against 18 full-time equivalent employees and $1,650,000 in new
+  annual payroll, 1/1/2024 to 12/31/2038, vote 5-0. The entry sits under "NEW JOB CREATION TAX
+  CREDIT PROJECTS" and **names neither the tax nor a statute**; it states no investment figure. Read
+  in [`data/extracted/sandusky/incentive-instruments.yaml`](../../../extracted/sandusky/incentive-instruments.yaml).
+- **2025-10-27** (`Meeting_Minutes_10.27.2025.pdf`, 4 pp., `…/business/stateincentives/`): on
+  printed pages 3-4 the Authority approves "a tax exemption of 50% for 10 years for The Constant
+  Company, LLC" for a project in the City of Springfield, Clark County, against 20 full-time
+  equivalent employees, $1,500,000 in new annual payroll and a $901,311,378 fixed asset investment,
+  on "sales and use taxes associated with data center equipment purchases", 1/1/2026 to 12/31/2035,
+  vote 4-0. The minutes give **no address** and do not name 5C or CMH01. Read in
+  [`data/extracted/springfield/incentive-instruments.yaml`](../../../extracted/springfield/incentive-instruments.yaml).
+- **2026-03-02** (`Meeting_Minutes_TCA_3.2.2026_pn7x3l.pdf`, 5 pp., `…/business/stateincentives/`):
+  one data-center item, `ark data centers, LLC`, 50% for 10 years. **A dated negative for the
+  network:** no entry names Amazon, Google, Meta, Liames, QTS, Bistrozzi, J5, Aligned or Crusoe, or
+  Allen, Wood, Clinton, Adams, Miami, Hancock, Van Wert or Scioto County.
+
+A third filename pattern is in use besides the two under "Route" below:
+`.../about/taxcreditminutes/<MMDDYYYY>-TCA-Meeting-Minutes.pdf` (the 2023 file), and the
+`stateincentives` names can carry a random suffix (`_pn7x3l`).
 
 ## The Van Wert / QTS negative (#1407)
 

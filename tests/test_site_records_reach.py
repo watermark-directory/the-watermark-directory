@@ -74,6 +74,11 @@ def test_no_committed_extraction_changes_group() -> None:
         ("bill", "state-legislation", 2),
         ("retention_policy", "agency-policy", 1),
         ("development_agreement", "incentive-package", 2),
+        # The neutral register key: seven promoted sites whose package is not a development
+        # agreement (a CRA agreement held only as its authorizing resolution, an enterprise-zone
+        # ordinance, an Indiana ERA designation, a TIF). Bowling Green, Fort Wayne, Lima,
+        # Sandusky, Springfield, Troy-Piqua, Wilmington.
+        ("incentive_instruments", "incentive-package", 7),
         # 8th (#1983): the County's DRAFT development agreement with Amazon Data Services.
         # 9th-10th (#1266): the City of Oregon's executed PSA with Capacity, LLC and the
         # non-binding Vantage / City EDA term sheets (the latter carries a top-level `status:`).

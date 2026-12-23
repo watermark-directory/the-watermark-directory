@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-23T15:09:06.366668+00:00'
+reconciled_at: '2026-12-23T17:37:43.889170+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -323,6 +323,16 @@ entries:
     size_bytes: 95223
     lfs_materialized: true
     file_count: 4
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:bowling-green
+  bowling-green-incentive-instruments:
+    exists: true
+    sha256: 06c2b635e20cf2905e208676b84b48148bc9b18a7d1bc344f9aff0374c6df1c3
+    size_bytes: 9425
+    lfs_materialized: true
+    file_count: 1
     missing: []
     asof: null
     stale: false
@@ -2434,6 +2444,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:findlay
+  fort-wayne-incentive-instruments:
+    exists: true
+    sha256: 8fa3714fb646646e5394a7f1609114bbd2379bc54ccfc61610643d7505899f87
+    size_bytes: 62726
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:fort-wayne
   gleif:
     exists: true
     sha256: f2ce4ea8de0d36a7c1d51601fac8bdd77c4bdb81e205dedd4177d18753d22bfd
@@ -3781,6 +3801,16 @@ entries:
     asof: null
     stale: false
     site_scope: lima-legacy
+  lima-incentive-instruments:
+    exists: true
+    sha256: d54606887ba3da725c3d88178ecd201f65551d830e25fa405364ced5363c6be8
+    size_bytes: 11565
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:lima
   limaohio:
     exists: true
     sha256: 018248b2212296462846f96335b2de13abb476fe5d82dc089d92ca7e9f90c476
@@ -4925,6 +4955,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:sandusky
+  sandusky-incentive-instruments:
+    exists: true
+    sha256: e5e3d228d990c57794164b35c37d7d0186d3c0ecb0d40b1217a9faf33c067508
+    size_bytes: 13656
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:sandusky
   sandusky-record:
     exists: true
     sha256: abf49ad29a36bb778948a99bd84776c808d00951bd126568644913546af4bd48
@@ -5038,6 +5078,16 @@ entries:
     exists: true
     sha256: 6ea7b91745d22cadb9ee585065ea048a2b4bc1e700f2059d7348a810bfda4127
     size_bytes: 7947
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:springfield
+  springfield-incentive-instruments:
+    exists: true
+    sha256: 0a623442e30b95f99c0061e554735cbadcb905bdbe662e029f1476a4913273cb
+    size_bytes: 10402
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -5344,6 +5394,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:troy-piqua
+  troy-piqua-incentive-instruments:
+    exists: true
+    sha256: 5c2f734ac3e534ad6479db4f04f5cc7d87191ba4cddd362e341fc10fa6bb7ba3
+    size_bytes: 66636
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:troy-piqua
   troy-piqua-watch-items:
     exists: true
     sha256: 09cc4f193c36c1be97979b4e91cea278fe4337047ccb92499c2594f8961d9cdf
@@ -5529,6 +5589,16 @@ entries:
     size_bytes: 15658
     lfs_materialized: true
     file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wilmington
+  wilmington-incentive-instruments:
+    exists: true
+    sha256: 2cd02cb89bce4ddef96d38403ee4f13f018cd4a62642a0f35e0fff9e90a69b02
+    size_bytes: 77166
+    lfs_materialized: true
+    file_count: 1
     missing: []
     asof: null
     stale: false

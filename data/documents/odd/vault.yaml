@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-09-03T12:25:50+00:00'
+  generated_at: '2026-12-23T17:26:32+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 8
-    bytes: 10047682
-    distinct_addresses: 8
+    artifacts: 11
+    bytes: 10517602
+    distinct_addresses: 11
 artifacts:
 - rel: documents/odd/11062023-PIA-Decade.pdf
   sha256: b050627877cd1bc190e315a3ea1711f79fce2b5b39066a68d75e23f56825da4e
@@ -22,9 +22,19 @@ artifacts:
   bytes: 7293392
   media_type: application/pdf
   redistributable: true
+- rel: documents/odd/tca/09252023-TCA-Meeting-Minutes.pdf
+  sha256: 4989d546fbb4481f94a22d0f07f2c7b2b3a8101d68a502af3ddeeea65b4c8faa
+  bytes: 131537
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/odd/tca/Meeting_Minutes_1.27.25.pdf
   sha256: d41641dea81f9641aa07887f52d0c12e36cdc2cf90697f2e380b0ac758392b44
   bytes: 177771
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/odd/tca/Meeting_Minutes_10.27.2025.pdf
+  sha256: bcf2c7bc30361d46191e216693e4a0b39e50fe20bbb21b520475a22874247fdb
+  bytes: 151420
   media_type: application/pdf
   redistributable: true
 - rel: documents/odd/tca/Meeting_Minutes_6.2.2025.pdf
@@ -35,6 +45,11 @@ artifacts:
 - rel: documents/odd/tca/Meeting_Minutes_TCA_1.28.2026_gyzb8y.pdf
   sha256: a02769b4668dcaa84a42cdaa149988087b2a1a64ebe19a52c94a5269a4dfcb9b
   bytes: 209310
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/odd/tca/Meeting_Minutes_TCA_3.2.2026_pn7x3l.pdf
+  sha256: bf00c585bb59b9c67d2442eeacb0609653985cadde70c635dc9bd488114e77c6
+  bytes: 186963
   media_type: application/pdf
   redistributable: true
 - rel: documents/odd/tca/Meeting_Minutes_TCA_3.30.2026.pdf

@@ -1,0 +1,1229 @@
+# Amazon Data Services, Inc. "Cosler Farm" campus / CMH165 (City of Wilmington, Clinton County) —
+# the incentive and development instruments (structured record)
+#
+# What the City of Wilmington has ENACTED and what it has only been ASKED to enact for the campus
+# at 1488 S. U.S. 68, read from the City's own legislation files: two signed ordinances, the
+# packet texts of a third ordinance and of a 2026 resolution, a County Auditor's letter, and two
+# sets of council minutes. Post-promotion pulls issue #2368.
+#
+# THE HEADLINE, so it is not mis-read downstream:
+#
+#   ENACTED (signed copies held, passage dates read off the instruments):
+#     · O-25-57, passed and approved 2025-09-18 — creates the Southwest Connector Community
+#       Reinvestment AREA over the one campus parcel. It grants no exemption by itself: it sets
+#       ceilings (up to 30 years / 100% for a megaproject) and requires a council-approved
+#       agreement for each.
+#     · O-25-78, passed and approved 2025-12-18 as an emergency — the "Southwest Connector TIF
+#       No. 1": 100% of the increase in assessed value of the same parcel, 30 years from tax year
+#       2026, service payments equal to the taxes otherwise due, schools paid their full share
+#       out of them, the rest to a City fund. It is subordinate to any CRA exemption.
+#
+#   ONLY PROPOSED (packet texts, unsigned, blanks unfilled; no signed copy held):
+#     · O-25-73 and its two exhibits — the CRA AGREEMENT (100% for 30 years on each building, a
+#       30% payment in lieu of taxes, a one-time $1,850,000 payment) and the SCHOOL COMPENSATION
+#       AGREEMENT (how the 30% is divided). The 2025-12-04 minutes record a FIRST READING, carried
+#       5-1-1. No held document shows a second or third reading, passage, or execution.
+#     · R-26-57 and its exhibit — the DEVELOPMENT AND WATER SERVICES AGREEMENT (a $39,500,000 cap
+#       on Amazon's off-site road, water and sewer work; 613,500 gallons a day of reserved water).
+#       The 2026-12-03 minutes record it TABLED 7-0.
+#
+#   So the "30% PILOT", the $1.85M payment, the school shares, the megaproject condition and the
+#   reserved water capacity are all terms of PROPOSED texts. Every `[verified]` inside an entry
+#   whose `held:` is `proposed-text` means "verified as what the proposed text says" — never
+#   that the term is in force.
+#
+# HOW THE SOURCES WERE READ. The two signed ordinances and the 2025-12-04 minutes are image-only
+# scans: every number, date, name and section cited from them was read off the rendered page
+# image (150 DPI renders of every page, enlarged crops for the exhibit pages), with 300 DPI
+# tesseract OCR used only to find the place and as a cross-check. The packet PDFs carry a born-digital text layer. The .docx/.DOC files were read from
+# their own text; a .docx has no fixed pages, so those cites are to SECTION, and the section
+# numbers of the R-26-57 agreement are Word auto-numbers recomputed from the file's numbering
+# definitions and corroborated by the text's own cross-references (4.4, 4.5, 4.7, 4.9, 4.12, 5.4,
+# 5.9, 6.2, 10.3, 10.14, 10.16, 10.20). All PDF page cites are 0-BASED.
+#
+# FOLDER STATUS is not something these files print. Which Drive folder each file sat in, and what
+# was absent from the signed / failed-tabled-withdrawn / approved-minutes folders, is per the
+# City's Drive folder index, read 2026-12-23 by the fetch that filed these bytes — see
+# data/documents/wilmington/council/filename-map.yaml.
+#
+# TAG VOCABULARY (per CLAUDE.md / evidentiary-discipline):
+#   [verified]          — read on the instrument itself. For a PROPOSED text: verified as what the
+#                         proposed text says (the entry's `held:` says which).
+#   [verified: recital] — the instrument's own recital about ANOTHER instrument or act that the
+#                         corpus does not hold. Verified as recited, not as the other act.
+#   [reference]         — a party's own account, or press.
+#   [inference]         — arithmetic or reasoning derived here from [verified] facts, labelled.
+#   [open]              — not established by any source the corpus holds.
+
+as_of: "2026-12-23"
+site: wilmington
+subject: >-
+  Amazon Data Services, Inc. (Cosler Farm / CMH165) — the City of Wilmington's tax-incentive and
+  development instruments: the enacted CRA area and TIF ordinances, and the proposed CRA,
+  school-compensation and development-and-water-services agreements
+strengthens: [record]
+issue: "watermark-directory/the-watermark-directory#2368"
+
+sources:
+  - instrument: signed-ordinance
+    ref: "Ord. O-25-78"
+    file: "data/documents/wilmington/council/signed-ordinances-2025/O-25-78 TIF- US 68 Property.pdf"
+    sha256: "8c06372531ac01a38c000fa4e42f0aeee2a2e0535c9f8033c71f9ac371c73eef"
+    content_verified: page-image (all 7 pages; image-only scan, no text layer)
+    carries: >-
+      The TIF ordinance as signed (pp. 0-3) with its Exhibit A, the parcel and map (p. 4), and
+      Exhibit B, the public infrastructure improvements (pp. 5-6)
+  - instrument: packet-exhibit
+    ref: "Ord. O-25-78, Exhibits A and B (packet copy)"
+    file: "data/documents/wilmington/council/packet-2025-12-18/O-25-78 Exhibits A & B to TIF Ordinance.pdf"
+    sha256: "0ef2baabe339bc6013b62e261d4ee3e3289e1cf5b42a9cc33946865b1aede4f5"
+    content_verified: text-layer
+    carries: >-
+      The same two exhibits as circulated before passage; same wording as pp. 4-6 of the signed
+      copy, without the handwritten exhibit stamps
+  - instrument: county-auditor-letter
+    ref: "Clinton County Auditor to Mayor, Council President and Council, 2025-12-11"
+    file: "data/documents/wilmington/council/packet-2025-12-18/Letter to City Council Regarding Amazon TIF Final.DOC"
+    sha256: "6ca899df75464268d20f2e5f768b0d46a0a92570c403478dc20c8571677519cb"
+    content_verified: document-text (.DOC body text; two independent extractions agree on every figure)
+    carries: >-
+      The Auditor's account of the land value before and after the 2025 sale, and of why a TIF
+      enacted after 2025-12-31 would capture no land-value growth
+  - instrument: signed-ordinance
+    ref: "Ord. O-25-57"
+    file: "data/documents/wilmington/council/signed-ordinances-2025/O-25-57 CRA Southwest Connnector Community Reinvestment Area.pdf"
+    sha256: "2567ee2fdb6dcb0c0d923183722ee76ec4b81525cf8fc750839bca72867d43fc"
+    content_verified: page-image (all 18 pages; image-only scan, no text layer)
+    carries: >-
+      The CRA-area ordinance as signed (pp. 0-2), Exhibit A the area (pp. 3-6), Exhibit B the
+      housing survey (pp. 7-14), Exhibit C the Housing Council and TIRC (pp. 15-17)
+  - instrument: proposed-ordinance
+    ref: "Ord. O-25-73 (ordinance text)"
+    file: "data/documents/wilmington/council/packet-2025-12-04/O-25-73 CRA Agreement & Compensation Agreement.docx"
+    sha256: "86ccf94be1db9c36708a0e6ae492371eca81d376a6779975bcd449fc66b76a9c"
+    content_verified: document-text (.docx; no tracked changes in the file)
+    carries: >-
+      The ordinance that would approve both agreements, passage and approval dates blank; the
+      recital of the state CRA number
+  - instrument: proposed-agreement
+    ref: "Ord. O-25-73, Exhibit A — CRA Agreement (file in the 2025-12-04 packet)"
+    file: "data/documents/wilmington/council/packet-2025-12-04/O-25-73 Exhibit A - CRA Agreement.pdf"
+    sha256: "48f9084b22321b5575a6fdf619a512c45dd2a02843bb217f3be058a46f259e46"
+    content_verified: text-layer
+    carries: >-
+      The form of Community Reinvestment Area Agreement, 35 sections (pp. 0-12), unsigned
+      signature page (p. 13), Exhibits A-E (pp. 14-25)
+  - instrument: proposed-agreement
+    ref: "Ord. O-25-73, Exhibit A — CRA Agreement (file in the 2025-11-25 packet)"
+    file: "data/documents/wilmington/council/packet-2025-11-25/O-25-73 Exhibit A - CRA Agreement.pdf"
+    sha256: "06d25cd816a095f43579544d241f46edff08ac83d0bee4cb49d4914d390bad22"
+    content_verified: text-layer
+    carries: >-
+      A different file under the same name. Sections 1-35 are word-for-word the same; three
+      exhibit pages differ (see discrepancies → TWO-EXHIBIT-A-FILES)
+  - instrument: proposed-agreement
+    ref: "Ord. O-25-73, Exhibit B — Compensation Agreement (Project Apollo)"
+    file: "data/documents/wilmington/council/packet-2025-11-20/O-25-73 Exhibit B - School Compensation Agreement.pdf"
+    sha256: "3358db146601bbcf1dbad6eff64c8031179f2573fec8d59d4ab28ed369eafec6"
+    content_verified: text-layer
+    carries: >-
+      The form of Compensation Agreement (pp. 0-7), its Exhibit A (pp. 8-11), and a draft Board
+      of Education resolution (pp. 13-17), all unsigned with blanks
+  - instrument: proposed-resolution
+    ref: "Res. R-26-57 (resolution text)"
+    file: "data/documents/wilmington/council/packet-2026-12-03/R-26-57 Resolution -AWS Development Agreement.docx"
+    sha256: "d59e0b81b95512b9d25dffbc444fb932781f50c30ca33b23763ff5ea486aee2e"
+    content_verified: document-text (.docx; no tracked changes in the file)
+    carries: "The resolution that would authorize the Mayor to sign; passage and approval dates blank"
+  - instrument: proposed-agreement
+    ref: "Res. R-26-57, Exhibit A — Development and Water Services Agreement"
+    file: "data/documents/wilmington/council/packet-2026-12-03/R-26-57 Exhibit A- CMH165 - Development and Water Services Agreement (Rev. 26 Oct. 2026).docx"
+    sha256: "ad8fb3c0fb2edd24ea638e8a8d39bd5a7ccfb95cf1b7734fd81cb0a4c2765573"
+    content_verified: >-
+      document-text (.docx; no tracked changes in the file); the Exhibit A legal description is
+      an embedded image, read as an image
+    carries: >-
+      The form of agreement, Articles 1-10, unsigned; Exhibits A-G including the improvement
+      lists (C-2, C-3) and the water and sewer service specifications (G and its Schedule 1)
+  - instrument: council-minutes
+    ref: "Wilmington City Council, regular session of 2025-12-04"
+    file: "data/documents/wilmington/council/approved-minutes-2025/2025-12-04 Council Minutes.pdf"
+    sha256: "720433e28405593efe025ae57802776b81487f27b835cae21ed368e5c2585eae"
+    content_verified: page-image (all 5 pages; image-only scan, no text layer)
+    carries: "The first reading of O-25-73 and the roll call on it; signed by the President of Council and the Clerk"
+  - instrument: council-minutes
+    ref: "Wilmington City Council, regular session of 2026-12-03 (as placed in the 2026-12-17 packet)"
+    file: "data/documents/wilmington/council/packet-2026-12-17/2026-12-03 Regular Council Minutes.docx"
+    sha256: "b6c1101749c55d1fab860d2de57f08a4b7ebf8e03aeade32f2b4645e13d662ea"
+    content_verified: document-text (.docx)
+    carries: >-
+      The tabling of R-26-57, 7-0. Signature lines blank: these are the minutes as presented for
+      approval, and whether they were approved is not known
+
+# =============================================================================================
+# WHAT THE COUNCIL RECORD SHOWS — only the two meetings whose minutes are held.
+# =============================================================================================
+legislative_record:
+  - meeting: "2025-12-04"                      # [verified] — header, p. 0: "Thursday, December 4, 2025"
+    source: "2025-12-04 Council Minutes.pdf, pp. 0, 1, 3, 4"
+    status_of_minutes: >-
+      [verified] Signed by the President of Council and the Clerk (p. 4). Filed in the City's
+      "Approved Minutes > Regular Council 2025" folder, per the Drive folder index.
+    presiding: "President Matt Purkey"         # [verified] p. 0
+    roll: "J Schlabach, M Snarr, D Wells, B Osborn, J Knowles, D Nanstad, K Tolliver — all present"   # [verified] p. 0
+    mayor: "Mayor Haley was absent"            # [verified] p. 1
+    on_o_25_73:
+      - tag: "[verified]"
+        page: 3
+        what: >-
+          Josh Roth of the Clinton County Port Authority "gave a presentation regarding Ordinance
+          O-25-73 and an overview of the Community Reinvestment Area"; general discussion among
+          council members, Mr. Roth and Mr. Beres on "the Community Reinvestment Area
+          (CRA)Agreement, a Tax Increment Financing (TIF) Agreement, and a proposed Development
+          Agreement", and on "outside counsel and oversight on agreements going forward".
+      - tag: "[verified]"
+        page: 3
+        what: "J Schlabach moved for the first reading of Ordinance O-25-73; K Tolliver seconded."
+        roll_call: "Wells, aye; Osborn, abstain; Knowles, no; Nanstad, aye; Tolliver, aye; Schlabach, aye; Snarr, aye"
+        tally: "5 aye, 1 no, and 1 abstention. Motion passed."
+        then: "The Deputy Law Director read Ordinance O-25-73."
+        reading: >-
+          This is a vote on the motion to give the ordinance its FIRST READING. It is not a vote
+          on passage. No suspension of the rules, second reading or third reading is recorded.
+      - tag: "[verified]"
+        page: 3
+        what: >-
+          "J Knowles stated he wanted to let council know he was disrespected by the vote and
+          thought Council had moved this forward too quickly."
+    other: >-
+      [verified] p. 0: Port Authority Executive Director Alex Beres "spoke regarding the Data
+      Center and provided updates to questions from citizens". pp. 0-1: eleven of the fourteen
+      public commenters spoke regarding the proposed data center. p. 1: J Knowles "asked questions regarding
+      the Non Disclosure Agreements (NDAs) that Council signed regarding the data project";
+      Service Director Crowe "spoke regarding data centers and water resources that they use".
+      Nothing in these minutes acts on a TIF ordinance; O-25-78 is not mentioned.
+
+  - meeting: "2026-12-03"                      # [verified] — header: "Thursday, December 3, 2026"
+    source: "2026-12-03 Regular Council Minutes.docx"
+    status_of_minutes: >-
+      [verified] Unsigned draft: the President's and Clerk's signature lines are blank, and the
+      file sat in the 2026-12-17 meeting packet (Drive folder index). Approval is [open].
+    presiding: "Council President Bob Osborn"  # [verified]
+    roll: "J Schlabach, M Snarr, D Wells, J Earley, J Knowles, D Gherman, K Tolliver — all present"   # [verified]
+    on_r_26_57:
+      - tag: "[verified]"
+        section: "PUBLIC COMMENT"
+        what: >-
+          John Romer (1040 Hickory Trail Drive) "urged Council to ensure explicit contractual
+          protections prior to signing, pointing out that Section 4.5 lacks clear exit provisions
+          if cost overruns exceed the $39.5M cap, and noting that early termination rights for
+          convenience belong solely to AWS while binding the city for 20+ years."
+        reading: >-
+          Verified as a public comment the minutes record. The three terms he names are in the
+          proposed text: Section 4.5 (the cap), Section 5.4 (Developer's termination right) and
+          Section 5.2 (the 20-year initial services term).
+      - tag: "[verified]"
+        section: "OLD BUSINESS — City Services Committee (Mr. Wells)"
+        what: >-
+          "D Wells moved to table Resolution R-26-57 for further administrative and legal review;
+          J Earley seconded the motion."
+        roll_call: "Schlabach, aye; Snarr, aye; Wells, aye; Earley, aye; Knowles, aye; Gherman, aye; Tolliver, aye"
+        tally: "Motion passed 7-0. Resolution R-26-57 is tabled."
+      - tag: "[inference]"
+        what: >-
+          The resolution is taken up under OLD BUSINESS, so it was before Council at an earlier
+          meeting. Which meeting, and what reading it had reached, is [open]: no earlier 2026
+          minutes are held.
+
+  - meeting: "2025-09-18"
+    status_of_minutes: "[open] — not held. The date is the passage date on the signed O-25-57."
+  - meeting: "2025-12-18"
+    status_of_minutes: >-
+      [open] — not held. The date is the passage date on the signed O-25-78. No approved minutes
+      for this meeting were in the City's Approved Minutes folder (Drive folder index, read
+      2026-12-23).
+
+# =============================================================================================
+# THE INSTRUMENTS — one entry per instrument, each saying exactly what the corpus holds of it.
+# =============================================================================================
+incentive_instruments:
+  - id: SOUTHWEST-CONNECTOR-TIF-NO-1
+    kind: tax_increment_financing_ordinance
+    granting_body: Council of the City of Wilmington, Clinton County, Ohio
+    counterparty: >-
+      None named. The ordinance never names Amazon: it binds "the current and future owner(s) of
+      each Parcel". That the one parcel is Amazon Data Services, Inc.'s is the Auditor's record
+      (data/extracted/wilmington/data-centers.md §1) and the proposed CRA Agreement's Exhibit A.
+    adopting_act: "Ord. O-25-78"
+    adopted: "2025-12-18"                      # [verified] — p. 3, "Passed this 18th day of December, 2025" (handwritten fill)
+    approved_by_mayor: "2025-12-18"            # [verified] — p. 3, "Approved this 18th day of December, 2025"
+    vote: "[open] — the instrument carries no roll call; the 2025-12-18 minutes are not held"
+    readings: "[open] — not stated on the instrument"
+    emergency: true                            # [verified] — title, p. 0; Section 10, p. 3
+    held: signed-ordinance
+    execution: >-
+      [verified] p. 3: three ink signatures, over "President of Council", "Clerk of Council"
+      (under ATTEST) and "Mayor". No names are printed under them and no seal or certificate of
+      publication is on the scan.
+    statute: "R.C. 5709.40(B), 5709.42, 5709.43, 5709.82, 5709.83 and 5709.85 (title, p. 0)"   # [verified]
+    district_name: "Southwest Connector TIF No. 1"   # [verified] — Exhibit A, p. 4
+    property:
+      tag: "[verified]"
+      page: 4
+      verbatim: >-
+        The Southwest Connector TIF No. 1 consists of the entirety of Parcel ID: 285130201000000
+        (Previously Parcel ID: 270130201000000 prior to annexation pursuant to City of Wilmington
+        Ordinance O-25-47), including any subsequent combinations and/or subdivisions of the
+        current parcel numbers, and depicted on the map attached hereto:
+      note: >-
+        One parcel. No acreage is printed. The map's legend reads "Approximate TIF Boundary".
+        The page is hand-marked "O-25-78 EXHIBIT A".
+    terms:
+      - id: EXEMPT-SHARE
+        tag: "[verified]"
+        value: "100% of the increase in assessed value of the Property after the ordinance's effective date"
+        cite: "Section 1, p. 1"
+      - id: TERM
+        tag: "[verified]"
+        value: "30 years"
+        begins: "the first day of tax year 2026"
+        ends: >-
+          the earlier of (a) thirty (30) years after such commencement, or (b) the date on which
+          the City can no longer require service payments in lieu of taxes
+        cite: "Section 1, p. 1"
+      - id: SUBORDINATE-TO-CRA
+        tag: "[verified]"
+        value: >-
+          The TIF exemption and the service-payment obligation are "subject and subordinate to any
+          tax exemption applicable to the Improvement pursuant to Sections 3735.65 through 3735.70
+          or 5709.61 through 5709.69 of the Ohio Revised Code".
+        cite: "third recital, p. 0; Section 1 second paragraph and Section 2, p. 1"
+        reading: >-
+          [inference] Whatever a CRA agreement exempts comes out first, and pays no TIF service
+          payment. On this record no CRA agreement is shown to exist, so nothing is shown to sit
+          ahead of the TIF.
+      - id: SERVICE-PAYMENTS
+        tag: "[verified]"
+        value: >-
+          The Owner of each Parcel pays annual service payments in lieu of taxes to the Clinton
+          County Treasurer, "charged and collected in the same manner and in the same amount as
+          the real property taxes that would have been charged and payable against the
+          Improvement if it were not exempt from taxation".
+        cite: "Section 2, p. 1"
+        note: "That is 100% of the tax on the increase. This ordinance contains no 30% figure anywhere."
+      - id: DISTRIBUTION
+        tag: "[verified]"
+        cite: "Section 4, p. 2"
+        to_school_district: >-
+          (a) Wilmington City School District — "an amount equal to the amount that the School
+          District would otherwise have received as real property tax payments derived from the
+          Improvement"
+        to_career_center: "(b) Great Oaks Career Campuses — the same measure"
+        to_city: >-
+          (c) "all remaining amounts for further deposit into the TIF Fund, to be utilized at the
+          City's discretion for any purpose permitted by applicable law"
+        note: >-
+          The County, Union Township and the library district are not named as recipients. The
+          County Treasurer "is requested" to distribute this way.
+      - id: FUND
+        tag: "[verified]"
+        value: "City of Wilmington Southwest Connector No. 1 Municipal Public Improvement Tax Increment Equivalent Fund"
+        cite: "Section 2, p. 1 (the name is printed with a stray closing bracket); Section 3, pp. 1-2"
+        permitted_uses: >-
+          (a) the school payments if the Treasurer does not make them, (b) costs of the Public
+          Infrastructure Improvements, (c) "as security for and to pay the costs of issuance and
+          interest on and principal of any bonds or notes issued in order to finance the Public
+          Infrastructure Improvements", (d) R.C. 133.15(B) costs, (e) "to the City to be utilized
+          at its discretion for any purpose permitted by the TIF Statutes and applicable law".
+          Surplus on dissolution goes to the City's general fund.
+      - id: PUBLIC-INFRASTRUCTURE-IMPROVEMENTS
+        tag: "[verified]"
+        cite: "Section 5, p. 2; Exhibit B, pp. 5-6"
+        value: >-
+          Eleven categories, "but are not limited to": Roadways, Parking, Water/Sewer,
+          Environmental/Health, Utilities, Stormwater, Demolition, Parks, Streetscape/Landscape,
+          Real Estate, Professional Services.
+        note: >-
+          Exhibit B is a list of eligible categories. It names no project, no cost and no dollar
+          amount. The Utilities item reaches "facilities owned by nongovernmental entities when
+          such improvements are determined to be necessary for economic development purposes".
+      - id: REPORTING
+        tag: "[verified]"
+        cite: "Sections 6, 7 and 8, p. 2"
+        value: >-
+          Exemption applications under R.C. 5709.911 (§6); a copy to the Ohio Department of
+          Development within 15 days of the effective date and a status report to its Director
+          "on or before March 31 of each year" (§7); annual review by "The County's Tax Incentive
+          Review Council" under R.C. 5709.85 (§8).
+      - id: SCHOOL-NOTICE
+        tag: "[verified: recital]"
+        cite: "recital at the top of p. 1"
+        value: >-
+          Notice "has been delivered to the Wilmington City School District ... and the Great
+          Oaks Career Campuses ... or such notice has been waived", under R.C. 5709.40(D) and
+          5709.83. The notices and any waiver are not held.
+    verbatim: >-
+      Section 10. That this Ordinance is hereby declared to be an emergency measure necessary to
+      the immediate preservation of the public health, safety and welfare of the City and its
+      inhabitants, specifically, that the Ordinance must be effective in 2025 in order to maximize
+      the value of the Improvement, and accordingly, shall be in full force and effect immediately
+      upon passage.
+    verbatim_cite: "p. 3"
+    corroboration: >-
+      The County Auditor's parcel record for the campus tract carries the note "TY26 TIF 100%
+      30YRS -FINAL" (data/extracted/wilmington/data-centers.md §1, [verified] there from CAMA).
+      That is this ordinance's rate, term and first tax year.
+
+  - id: SOUTHWEST-CONNECTOR-CRA
+    kind: community_reinvestment_area_designation
+    granting_body: Council of the City of Wilmington, Clinton County, Ohio
+    counterparty: "None — it designates an area. The area is the one campus parcel."
+    adopting_act: "Ord. O-25-57"
+    adopted: "2025-09-18"                      # [verified] — p. 2, "Passed this 18th day of September, 2025" (handwritten fill)
+    approved_by_mayor: "2025-09-18"            # [verified] — p. 2
+    vote: "[open] — the instrument carries no roll call; the 2025-09-18 minutes are not held"
+    readings: "[open] — not stated on the instrument"
+    emergency: false                           # [verified] — Section 10, p. 2: "from and after the earliest period allowed by law"
+    held: signed-ordinance
+    execution: >-
+      [verified] p. 2: three ink signatures over "President of Council", "Clerk of Council" and
+      "Mayor"; no printed names. Exhibit covers are hand-marked "O-25-57 Exhibit A / B / C".
+    statute: "R.C. 3735.65 through 3735.70 (title, p. 0)"   # [verified]
+    area_name: "Southwest Connector Community Reinvestment Area"   # [verified] — title and Section 2, p. 0
+    state_cra_number:
+      on_this_ordinance: >-
+        [verified] NOT PRINTED. All 18 pages were read; no state number appears, and Section 8
+        (p. 2) only directs the Mayor to send a certified copy and map to the Director of the
+        Ohio Department of Development.
+      as_recited_elsewhere: "027-85792-404"
+      tag: "[verified: recital]"
+      cite: >-
+        O-25-73 ordinance text, third recital; proposed CRA Agreement, recital on p. 0 — "the
+        Director ... has reviewed the CRA Legislation and assigned the designation of Community
+        Reinvestment Area Number 027-85792-404 to the CRA pursuant to R.C. 3735.66"
+      state_certification: "[open] — the Department of Development's own confirmation is not held"
+    area:
+      tag: "[verified]"
+      cite: "Exhibit A-2, p. 5; Exhibit A-3, p. 6; housing survey, p. 8"
+      verbatim: >-
+        The Southwest Connector CRA consists of the entirety of Parcel ID 270130201000000 as
+        annexed pursuant to City of Wilmington Ordinance O-25-47, with a new Parcel ID to be
+        determined.
+      acres: 471.609                           # [verified] — p. 8: "a single parcel of approximately 471.609 acres"
+      annexation: "Ordinance O-25-47, passed by City Council on August 7, 2025"       # [verified: recital] — p. 8
+      rezoning: "rezoned to Light Industrial pursuant to Ordinance O-25-48, passed by City Council on August 7th, 2025"   # [verified: recital] — p. 8
+    terms:
+      - id: ELIGIBILITY
+        tag: "[verified]"
+        value: >-
+          Only commercial or industrial properties consistent with zoning; residential properties
+          are not eligible.
+        cite: "Section 2, p. 0"
+      - id: CASE-BY-CASE
+        tag: "[verified]"
+        value: >-
+          Percentage and term "shall be negotiated on a case-by-case basis in advance of
+          construction or remodeling", set out in a written CRA Agreement under R.C. 3735.671,
+          "which agreement shall be approved by this Council".
+        cite: "Section 3, pp. 0-1"
+      - id: CEILINGS
+        tag: "[verified]"
+        cite: "Section 3(a)-(c), p. 1"
+        remodeling: "up to 15 years, up to 100%, where the cost of remodeling is at least $5,000"
+        new_construction: "up to 15 years, up to 100%"
+        megaproject: >-
+          up to 30 years, up to 100%, for a new commercial or industrial structure on the site of
+          a megaproject owned and occupied by a megaproject operator (R.C. 122.17(A)(12)), or
+          owned and occupied by a megaproject supplier (R.C. 122.17(A)(13)(b)), "provided that
+          the property owner has satisfied all the requirements in the CRA Act and R.C. 122.17 to
+          designate the project as a 'megaproject'"
+      - id: HOUSING-OFFICER
+        tag: "[verified]"
+        value: "the Public Service Director for the City of Wilmington"
+        cite: "Section 4, p. 1"
+        note: >-
+          The housing survey's finding (p. 11) is signed "Mike Crowe, CRA Housing Officer &
+          Director of Public Service, City of Wilmington". The survey is dated September 1, 2025
+          (p. 8).
+      - id: TIRC
+        tag: "[verified]"
+        cite: "Section 6, p. 2; Exhibit C-2, p. 17"
+        value: >-
+          A Tax Incentive Review Council under R.C. 5709.85: the Clinton County Auditor or
+          designee as voting member and statutory chair; three members appointed by the County
+          Commissioners; two appointed by the Mayor with Council concurrence; one for each
+          affected local school district; one for each affected joint vocational school district;
+          "if applicable", two appointed by the Union Township trustees.
+      - id: HOUSING-COUNCIL
+        tag: "[verified]"
+        cite: "Section 5, pp. 1-2; Exhibit C-1, p. 16"
+        value: "Seven members; appointments to follow 'in separate legislation passed at a later date'."
+    stated_reason:
+      tag: "[verified]"
+      cite: "housing survey, p. 8"
+      verbatim: >-
+        construction of new facilities is discouraged primarily due to the lack of adequate water
+        and sanitary sewer service, the primary motivation for the owners seeking annexation.
+        Public-private partnership will be required to build new trunk lines necessary to service
+        the Area, one reason why the City is interested in establishing a CRA for the Area.
+    what_it_does_not_do: >-
+      It exempts nothing. An exemption needs a CRA Agreement approved by Council (Section 3), and
+      the only one in the record is the PROPOSED agreement below.
+
+  - id: PROPOSED-CRA-AGREEMENT
+    kind: community_reinvestment_area_agreement
+    granting_body: City of Wilmington, Ohio, through its Council
+    counterparty: "Amazon Data Services, Inc., a Delaware corporation"      # [verified] — preamble, p. 0
+    other_party: "Clinton County Port Authority (receives every payment)"   # [verified] — preamble, p. 0; §§7-8
+    adopting_act: "Ord. O-25-73 — NOT shown adopted"
+    adopted: null
+    vote: >-
+      First reading only: 2025-12-04, motion for first reading carried 5 aye, 1 no (Knowles),
+      1 abstention (Osborn) — [verified], minutes p. 3. Passage: [open].
+    held: proposed-text
+    status: >-
+      Form of agreement attached to a pending ordinance. The effective date is blank, the
+      signature page (p. 13) is unsigned for all three parties, and the Board of Education's
+      resolution date is blank (p. 1). O-25-73 was not in the City's signed-ordinances folder nor
+      in its failed/tabled/withdrawn folders (Drive folder index, read 2026-12-23); it appears
+      only in meeting packets. Press reported the CRA "paused" on 2025-12-18 [reference]; the
+      minutes of that meeting are not held.
+    text_basis: >-
+      Cites are to the 26-page PDF; pages and wording of Sections 1-35 are identical in the
+      2025-11-25 and 2025-12-04 packet files.
+    terms:
+      - id: EXEMPTION
+        tag: "[verified]"
+        rate_pct: 100
+        term_years: 30
+        unit: "each Building constructed at the Project Site"
+        cite: "§4, p. 3"
+        verbatim: >-
+          The City hereby grants a thirty (30) year real property tax exemption pursuant to R.C.
+          3735.67 for one hundred percent (100%) of the assessed value of each Building
+          constructed at the Project Site, meaning that each Building constructed at the Project
+          Site is one hundred percent (100%) exempt from real property taxation for years 1
+          through 30 of each exemption.
+      - id: COMMENCEMENT-AND-EXPIRY-LIMITS
+        tag: "[verified]"
+        commences: "the first year each separately identifiable improvement would first be taxable"
+        no_exemption_commences_after_tax_year: 2035
+        no_exemption_extends_beyond_tax_year: 2064
+        cite: "§4, p. 3"
+        verbatim: >-
+          Unless subsequently extended by the City, no exemption will commence after tax year
+          2035 (i.e., tax lien date January 1, 2035) or extend beyond tax year 2064 (i.e., tax
+          lien date January 1, 2064). Although a tax exemption under this Agreement for each
+          Building lasts for a thirty (30)-year exemption period the Project may benefit from
+          real property exemptions for an aggregate period that is longer than thirty (30) years.
+        note: >-
+          2035 and 2064 are outer limits, not the exemption's dates. The text's own worked example
+          (§7, p. 4) supposes a first exempt tax year of 2028.
+      - id: PILOT
+        tag: "[verified]"
+        rate_pct: 30
+        base: >-
+          the real property taxes that would have been charged and payable that year upon real
+          property exempted under this Agreement had such real property not been exempted
+        payee: Clinton County Port Authority
+        for: "each year an exemption from real property taxes is in effect pursuant to Section 4"
+        due: "March 31 of the calendar year following the tax year, on an invoice from the Port Authority at least 60 days earlier"
+        cite: "§7, p. 4"
+        note: >-
+          The 30% is of the taxes forgone on exempt BUILDINGS, paid to the Port Authority alone.
+          The Port Authority's invoices "will include an accounting for calculation of the
+          PILOT". The Company "will not be responsible or liable for any use, distribution, or
+          failure to use or distribute the proceeds".
+      - id: ONE-TIME-PAYMENT
+        tag: "[verified]"
+        name: "CCPA Payment"
+        amount_usd: 1850000
+        payee: Clinton County Port Authority
+        due: "on or before March 31, 2026"
+        cite: "§8, p. 5"
+        note: >-
+          No held document shows the payment was made, and the agreement that would require it
+          is not shown executed. How the Port Authority would apply or share it is not stated:
+          the Compensation Agreement divides only the PILOT Fund.
+      - id: ESTIMATES
+        tag: "[verified]"
+        investment_usd: 4000000000
+        first_building_operations_by: "2028-12-31"
+        jobs_count: 100
+        annual_payroll_usd: 8000000
+        jobs_by: "2030-12-31"
+        baseline_jobs_at_site: 0
+        binding: false
+        cite: "§1 and §2, p. 2"
+        note: >-
+          "good faith estimates" that "will not limit the amount or term of the tax exemptions
+          ... or allow the City to compel the Company" to invest or to create positions. §1: "costs
+          do not necessarily equate to taxable value". §2: positions "may be filled by individuals
+          employed by the Company or its Affiliates, or by contractors". Exhibit B (the
+          application, pp. 18-19) says "more than 100" positions and "more than $8,000,000".
+      - id: MEGAPROJECT-CONDITION
+        tag: "[verified]"
+        cite: "§3(b)-(c), pp. 2-3; §12 second paragraph, p. 6"
+        value: >-
+          Each year the Company certifies either that it holds a megaproject operator certificate
+          under R.C. 122.17 or that neither the Director nor the Tax Credit Authority has told it
+          the Project fails to qualify. The City "may terminate or suspend any tax exemption ...
+          for current and subsequent tax years beginning in any of the years 16 through 30 of
+          that exemption" if the Company has neither the certificate nor the certification, and
+          only "to the extent that termination is permitted by statute at the time".
+        reading: >-
+          [inference] The megaproject test bites only on years 16-30 of each exemption — the half
+          of the term that the area ordinance allows to megaprojects alone (O-25-57 §3(b) v. (c)).
+      - id: STATE-MEGAPROJECT-ACT
+        tag: "[verified: recital]"
+        cite: "recital, p. 1"
+        verbatim: >-
+          on October 8, 2025, the Ohio Tax Credit Authority (the "TCA") authorized the Sixth
+          Amendment to the Tax Credit Agreement with the Company (the "Tax Credit Agreement") by
+          which the Company agrees that its investment and operations in Ohio including the
+          Project does or will meet the requirements for a "megaproject" as defined in R.C.
+          122.17(A)(11) and that its Project Sites may be situated in Clinton County and the City
+          of Wilmington, Ohio
+      - id: REMEDIES
+        tag: "[verified]"
+        cite: "§12, pp. 5-6; §13, pp. 6-7; §31, p. 11"
+        value: >-
+          For a material failure uncured after 90 days' notice the City may terminate, suspend or
+          modify the exemptions; that "is the City's sole remedy for a material breach". Missing
+          a §7 or §8 payment is a material failure. Cessation of all operations for more than one
+          continuous year "ending on or before December 31, 2033" lets the City require 100% of
+          the taxes for that year and the two before it, less PILOTs and the one-time payment
+          already paid; "The City may not seek any payment or other remedy under this Section 13
+          for any Cessation which reaches one year of duration on or after January 1, 2034".
+      - id: COMPANY-EXIT
+        tag: "[verified]"
+        cite: "§29, p. 11"
+        verbatim: >-
+          The Company has the right to terminate this Agreement for any reason or no reason by
+          delivering written notice to the City at least thirty (30) days prior to the desired
+          termination date.
+      - id: CONDITION-ON-DEVELOPMENT-AGREEMENT
+        tag: "[verified]"
+        cite: "§35, p. 12; recital, p. 1"
+        verbatim: >-
+          The Parties further agree that the provision of real property tax exemptions under this
+          Agreement will be conditioned upon the prior execution of that Development Agreement by
+          the Parties.
+        note: >-
+          The recital describes a development agreement among "the City, the Company and the Port
+          Authority". The only development agreement text held (R-26-57, below) is between the
+          City and the Company; the Port Authority is not a party to it.
+      - id: TRANSFER
+        tag: "[verified]"
+        cite: "§4 last sentence, p. 3; §18, p. 8"
+        value: >-
+          The exemptions apply whether the property is owned by the Company, an Affiliate, or
+          another entity under §18, which pre-approves transfer to "Permitted Transferees",
+          including a new owner that leases the property back to the Company.
+      - id: CONFIDENTIALITY
+        tag: "[verified]"
+        cite: "§33, pp. 11-12"
+        value: >-
+          "this Agreement is a public record". The City and the Port Authority "have each entered
+          into non-disclosure agreements with the Company dated January 30, 2024, and January 4,
+          2025, respectively", whose obligations "survive indefinitely" as to information the
+          Company supplied.
+      - id: PROJECT-SITE
+        tag: "[verified]"
+        acres: 471.61
+        parcel: "285-13-02-01-0000-00"
+        cite: "Exhibit A, pp. 14 and 16"
+        note: >-
+          The application (Exhibit B, p. 18) gives the site as 1488 S. U.S. 68, Parcel ID
+          270130201000000 (the pre-annexation number), NAICS 518210, the project "estimated to
+          begin January 2026 and estimated to be completed by December 2035", and requests "100%
+          for 30 years". Applicant contact: John Werkman, Economic Development Mgr.
+      - id: PORT-AUTHORITY-AUTHORIZATION
+        tag: "[verified: recital]"
+        cite: "recital, p. 1"
+        value: >-
+          "by resolution No. 2025-10-09, adopted by the Board of Directors of the Port Authority
+          on October 9, 2025, the Port Authority is authorized to execute and deliver this
+          Agreement". The resolution is not held.
+    executed_agreement: "[open] — no executed CRA Agreement is in the corpus, and none is shown to exist."
+
+  - id: PROPOSED-SCHOOL-COMPENSATION-AGREEMENT
+    kind: school_compensation_agreement
+    granting_body: >-
+      Not a grant. A three-party agreement dividing the PILOT: Wilmington City School District,
+      City of Wilmington, Clinton County Port Authority (preamble, p. 0)
+    counterparty: >-
+      Amazon is NOT a party; it appears only as "the Company" that pays the PILOT. Great Oaks
+      Career Campuses is not a party either: it takes its share as a third-party beneficiary
+      (§14, p. 5).
+    title_as_printed: "COMPENSATION AGREEMENT (Project Apollo)"   # [verified] — p. 0
+    adopting_act: >-
+      Ord. O-25-73 for the City — NOT shown adopted. A Board of Education resolution for the
+      School District (number and date blank) and a Port Authority resolution (number and date
+      blank), pp. 1 and 7.
+    adopted: null
+    vote: "See PROPOSED-CRA-AGREEMENT: one ordinance carries both agreements."
+    held: proposed-text
+    status: >-
+      Form of agreement from the 2025-11-20 council packet. The date is "this ______ day of
+      _____, 2025"; every signature line on p. 7 is blank; Exhibit A's map is "(To be attached)"
+      and Exhibit B is "(To be attached)". By its own recital the City's execution is
+      "conditioned upon the Company's execution and delivery of the CRA Agreement" (p. 1).
+    terms:
+      - id: PILOT-AS-RECITED
+        tag: "[verified]"
+        cite: "§1, p. 1"
+        value: >-
+          Annual PILOT payments to the Port Authority "equal to thirty percent (30%) of the real
+          property taxes that would have been charged and payable that year upon any real
+          property subject to an Exemption under the CRA Agreement".
+      - id: PILOT-FUND
+        tag: "[verified]"
+        cite: "§2, pp. 1-2"
+        value: >-
+          The Port Authority deposits the PILOT in a "PILOT Fund"; it "may, but is not required
+          to" hold it at interest, and any interest goes to the Port Authority's share.
+      - id: DISTRIBUTION-SHARES
+        tag: "[verified]"
+        cite: "§3, p. 2"
+        school_district_portion_pct: 48.276
+        city_share_pct: 46.724
+        port_authority_share_pct: 5.000
+        sum_pct: "100.000 [inference — 48.276 + 46.724 + 5.000]"
+        school_split: >-
+          The School District Portion is divided between Wilmington City School District and
+          Great Oaks Career Campuses "in proportion to their relative commercial effective
+          millage rate for the applicable tax year".
+        timing: "within forty-five (45) days after receiving the annual PILOT payment from the Company"
+        limit: >-
+          The Port Authority's obligation is "limited to the extent of the PILOT payments that
+          are actually received" and is not "a debt or obligation of the Port Authority".
+        effective_share_of_forgone_tax: >-
+          [inference] 30% x 48.276% = 14.48% of the forgone building tax to the two school
+          districts together; 30% x 46.724% = 14.02% to the City; 30% x 5% = 1.5% to the Port
+          Authority; 70% unpaid. These are shares of the whole forgone tax bill, not of the
+          schools' own levy share.
+      - id: ONLY-COMPENSATION
+        tag: "[verified]"
+        cite: "§4 and §5, p. 3"
+        value: >-
+          "this Agreement provides for the only compensation to be received by the School
+          District from the City in connection with the Exemptions"; the School District "hereby
+          waives its right to receive any other compensation ... including any that may otherwise
+          be provided for under R.C. Section 5709.82", and "irrevocably approves all Exemptions
+          that may be granted pursuant to the CRA Agreement".
+      - id: TERM
+        tag: "[verified]"
+        cite: "§10, p. 4"
+        value: >-
+          To December 31 of the first calendar year after the earlier of the CRA Agreement's
+          expiry or termination.
+      - id: ILLUSTRATION-ONLY
+        tag: "[verified]"
+        cite: "§3(i), p. 2"
+        value: >-
+          "By way of example only": if GOCC's millage were 5% of the School District's and the
+          School District Portion were $250,000, GOCC would get $11,904.76 and the School
+          District $238,095.24.
+        note: "An arithmetic illustration of the split formula. It is not an estimate of any payment."
+    attached_draft_school_resolution:
+      tag: "[verified]"
+      cite: "pp. 13-17"
+      value: >-
+        A draft resolution of the Board of Education of the Wilmington City School District,
+        number blank, dated "November __, 2025", ayes, nays and passage date blank; signature
+        lines for Bill Davis, President, and Kimberly DeWeese, Treasurer. It would approve the
+        CRA Agreement and the Compensation Agreement and waive the notice periods of R.C.
+        3735.671, 5709.40 and 5709.83.
+      tif_recital: >-
+        p. 13-14: "the City intends to approve an ordinance for tax increment financing ... that
+        will provide for a 30-year, 100% 'non-school' real property tax exemption pursuant to
+        R.C. Section 5709.40(D)(1) (the 'TIF Exemption'), with such TIF Exemption to be
+        subordinate to the CRA Exemption, and that will provide that the School District (and
+        the joint vocational school district) shall be paid from any service payments the amount
+        of taxes that they each would have received but for the TIF Exemption".
+      adopted_resolution: "[open] — the Board's adopted resolution, and whether it adopted one, are not held."
+    executed_agreement: "[open] — no executed Compensation Agreement is in the corpus."
+
+  - id: PROPOSED-DEVELOPMENT-AND-WATER-SERVICES-AGREEMENT
+    kind: development_and_water_services_agreement
+    granting_body: City of Wilmington, Ohio
+    counterparty: "Amazon Data Services, Inc., a Delaware corporation ('Developer')"   # [verified] — Project Summary; preamble
+    adopting_act: "Res. R-26-57 — TABLED"
+    adopted: null
+    vote: "Tabled 7-0 on 2026-12-03 'for further administrative and legal review' — [verified], draft minutes"
+    held: proposed-text
+    status: >-
+      Form of agreement attached to a resolution that Council tabled. Effective date
+      "__________________, 2026"; all signature blocks blank. The resolution's own passage and
+      approval lines are blank and name Robert S. Osborn Jr., President of Council; Taylor Lewis,
+      Clerk of Council-pro tem; and Patrick Haley, Mayor. The file name says "(Rev. 26 Oct.
+      2026)"; the text prints no revision date. §10.9 says the exhibits "are not final and are
+      attached for illustrative purposes only".
+    relation_to_the_tax_instruments: >-
+      [verified] The text never mentions the TIF, the CRA, a PILOT, an abatement or the Port
+      Authority. It is the "Development Agreement" on whose execution the proposed CRA Agreement
+      conditions its exemptions (CRA Agreement §35) only by [inference]: no held document says
+      this text is that agreement.
+    project_site:
+      tag: "[verified]"
+      cite: "Project Summary; first recital; Exhibit A"
+      value: >-
+        "approximately 480.20 acres of real property ... being all of Parcel ID No.
+        270130201000000". Exhibit A's metes-and-bounds description (an embedded image) reads
+        "containing 484.21 acres of land, more or less", saves and excepts tracts of 2.569 and
+        1.438 acres, and closes "PPN: 270 13 02 01 0000 00 being known as 1488 US Route 68,
+        Wilmington / Prior Instrument Reference: Volume 946, at Page 279, Official Records of
+        Clinton County, Ohio".
+      arithmetic: "[inference] 484.21 - 2.569 - 1.438 = 480.203 acres, which is the text's 480.20."
+    fiscal_terms:
+      - id: DEVELOPER-CAP
+        tag: "[verified]"
+        total_usd: 39500000
+        roadway_sub_cap_usd: 3000000
+        water_and_sewer_sub_cap_usd: 36500000
+        cite: "Article 1 'Developer Cap'; §4.5; Project Summary"
+        verbatim: >-
+          In no event will this Agreement be interpreted to require Developer to pay and/or incur
+          costs and expenses in excess of the Developer Cap for the design and construction of
+          the Developer Roadway Improvements, the Developer Water Improvements and the Developer
+          Sewer Improvements, except to the extent such excess costs results directly from a
+          Developer Change Order.
+        over_the_cap: >-
+          If a City Change Order causes the overrun, the City pays the excess. For any other
+          cause the parties "meet and confer" on (a) reducing scope, (b) "additional sources of
+          available funding for the costs in excess of the Developer Cap", or (c) suspending the
+          Developer's obligation to build "until such alternative funding is identified and made
+          available to Developer" (§4.5). The text names no source for that funding.
+        arithmetic: "[inference] 3,000,000 + 36,500,000 = 39,500,000."
+      - id: DEVELOPERS-CONTRIBUTION
+        tag: "[verified]"
+        amount_usd: 50000
+        cite: "Article 1 'Developer's Contribution'; §2.2; §2.3"
+        value: >-
+          A one-time payment to the City within 180 days of the Effective Date, toward the "City
+          Improvements" — offsite improvements to the Xenia/Lorish intersection (ODOT PID 119755)
+          — or other public infrastructure. The City "will be responsible for all City
+          Improvement Costs" beyond it, "and no additional contribution will be required from
+          Developer". The City is not obliged to build them.
+      - id: UPSIZING-AT-CITY-COST
+        tag: "[verified]"
+        cite: "§4.4"
+        value: >-
+          The water and sewer improvements "have been designed and constructed to provide
+          capacity in excess of the Service Specifications". If the City later asks for more
+          capacity, the City pays the incremental cost within 30 days of request.
+      - id: TURNOVER-AND-CITY-UPKEEP
+        tag: "[verified]"
+        cite: "§3.2; §4.7; Article 1 'Maintenance Security' and 'Warranty Period'"
+        value: >-
+          After acceptance testing the Developer conveys the water and sewer improvements to the
+          City, which is then "solely responsible for the maintenance, repair, replacement,
+          and/or any upgrades". The Developer's warranty runs 12 months and its liability for
+          defects is "capped at an amount equal to the Maintenance Security", which "shall in no
+          case be more than 10%" of the cost of the improvements.
+      - id: NO-EXTRA-CHARGES
+        tag: "[verified]"
+        cite: "§6.2; §7.4; §4.1"
+        value: >-
+          The City "will not impose any charges, fees or taxes against Developer or the Project,
+          which are in excess of such charges, fees or taxes imposed on similarly situated
+          projects" (§6.2); only standard permitting fees (§7.4); and no other off-site public
+          infrastructure may be required of the Developer (§4.1).
+      - id: FREE-FIBER-EASEMENTS
+        tag: "[verified]"
+        cite: "§4.10"
+        value: >-
+          The City grants "(free of any charge from the City)" easements on City property or
+          right-of-way for a fiber pathway to the site.
+      - id: TAXES-ON-UTILITY-BILLS
+        tag: "[verified]"
+        cite: "§5.10"
+        value: >-
+          The Developer pays applicable sales, use or value-added taxes stated on City invoices,
+          and "may provide the City with an exemption certificate", in which case the City will
+          not charge them. This is the only place any held instrument mentions sales or use tax,
+          and it concerns tax on the City's own utility invoices.
+    water_and_sewer_terms:
+      note: >-
+        Brief, with section cites, for the water chapters. All [verified] as the tabled draft.
+        Exhibit G's Schedule 1 is headed "Table B: Service Specifications (Confidential)" yet is
+        in the file the City posted.
+      reserved_capacity:
+        water_gpd: 613500                      # Exhibit G, Table A — "Based on 613,500 GPD capacity."
+        sewer_gpd: 305000                      # Exhibit G, Table A — "Based on 305,000 GPD capacity"
+        cite: "Exhibit G, Table A"
+      service_specifications:
+        cite: "Schedule 1 to Exhibit G, Table B; note 1 — 'Based on maximum daily demand.'"
+        permanent_cooling_water: {gpm: 416.6, gpd: 600000, psi: "35-80"}
+        potable_water: {gpm: 9.5, gpd: 13500, psi: "35-80"}
+        sewer_service: {gpm: 211.8, gpd: 305000}
+        delivery_date: "April 19, 2027 (all three services)"
+        arithmetic: "[inference] 600,000 + 13,500 = 613,500 GPD, the Table A water reservation."
+      rates: >-
+        Exhibit G, Table A: water — "Refer attached Ordinance sections: Amendment Section 927.25
+        and Section 929.01"; sewer — "Section 923.04 and Section 923.06". No ordinance section is
+        attached in the file. §5.6(a): "all standard fees and charges". §5.7: rates may be changed
+        by Council through its rate-setting procedures.
+      capacity_reservation_fee: >-
+        §5.6(b), §5.8; Exhibit G note 1. When metered use in a billing period is below the
+        reserved capacity the Developer pays a fee for the unused capacity; above it, standard
+        rates on the excess and no fee. "The rate will apply and be charged for the invoice
+        period regardless of actual usage." No fee amount is stated anywhere in the text. §10.16:
+        consumption data are Confidential Information, but "the Capacity Reservation Fee and its
+        components shall not be".
+      term_and_exit: >-
+        §5.2: 20 years from the Effective Date. §5.3: automatic 12-month renewals unless the
+        Developer gives 90 days' notice. §5.4: the Developer may terminate at any time on 90 days'
+        notice once the improvements are built, owing only for services already provided; the City
+        may then resell the capacity. §5.5: the City may terminate only if data center operations
+        cease for 12 consecutive months after the third anniversary.
+      no_sewer_meter: "§5.6(c): separate sewer meters 'are not currently contemplated or required'."
+      redundancy: >-
+        §5.9: 10 days' notice of planned interruptions; a secondary metered connection through "a
+        redundant water supply line located on SR-730"; failing both, access to "the Bulk Fill
+        tank at the Wilmington Water Treatment Plant". §3.1: no alternate City service exists as
+        of the Effective Date.
+      remedies: >-
+        §5.13: the Developer may seek specific performance, injunction or mandamus to compel
+        water and sewer service, and "The City agrees not to oppose any request for such equitable
+        relief solely on the grounds that monetary damages may constitute an adequate remedy".
+        §8.1: the City gets no specific performance to make the Developer build.
+      improvements_to_be_built:
+        sewer: >-
+          Exhibit C-2: ~7,200 LF of 24-inch gravity PVC SDR-26 and ~2,100 LF of 24-inch gravity
+          PVC SDR-35 with ~19 manholes; ~6,650 LF of dual 10-inch and 6-inch HDPE force main;
+          ~2,250 LF of the same inside the site fenceline; a lift station sized for "up to 1.0
+          million gallons of peak flow per day".
+        water: >-
+          Exhibit C-3: ~4,350 LF of 12-inch main on Truesdell Avenue (SR 730); ~8,600 LF of
+          12-inch main along the northern site boundary to an existing 14-inch main on US Route
+          68; ~1,550 LF of 14-inch main relocation; ~320 LF of 8-inch pipe; bored-crossing
+          casings; and a "1.0 million-gallon composite water tower located on the Project Site".
+        roads: >-
+          Article 1: S South Street (Exhibit C-1), part of a "Praxair Drive Right of Way
+          Extension" along the site's southwestern boundary (§4.11, Exhibit F), and any
+          construction-traffic improvements (§4.12).
+    executed_agreement: "[open] — not executed on this record; the authorizing resolution is tabled."
+
+# =============================================================================================
+# WHAT THE RECORD SAYS ABOUT COST — no instrument puts a dollar value on the exemption, the
+# service payments or the PILOT. What each document does state is below, and nothing more.
+# =============================================================================================
+accounting:
+  on_the_record: >-
+    None. No held document states the annual or cumulative dollar value of the TIF exemption, of
+    the proposed CRA exemption, of the TIF service payments, or of the proposed PILOT, and none
+    states a tax rate from which one could be derived.
+  county_auditor_letter:
+    tag: "[reference]"
+    date: "2025-12-11"                         # read from the letter's own dateline
+    author: "Terry Habermehl, Clinton County Auditor (signature block: Terence G. Habermehl)"
+    addressed_to: "Mayor Haley, President Purkey, and Members of Wilmington City Council"
+    standing: >-
+      The county tax officer's own account, written before the TIF passed and expressly "not to
+      advocate for or against a TIF". Verified as what the letter says; the valuations themselves
+      are his statements, not a certified duplicate.
+    states:
+      - "The current taxable land value as of January 1, 2025 is slightly more than $12,000 per acre."
+      - >-
+        "Based on the 2025 sale and the County's scheduled triennial update for Tax Year 2026,
+        the value is expected to increase to a little over $183,000 per acre once updated."
+      - >-
+        "If the TIF is enacted on or before December 31, 2025, the base value remains at $12,000
+        per acre, and the growth up to approximately $183,000 per acre can be captured for TIF
+        purposes."
+      - >-
+        "If the TIF is enacted in 2026, the base value becomes the January 1, 2026 reappraised
+        value (around $183,000 per acre), leaving no land-value growth to capture."
+      - >-
+        "The CRA applies only to new buildings or improvements constructed on the site. It does
+        not apply to land value". "Only a TIF captures the significant increase in land value
+        created by the 2025 sale."
+      - >-
+        "Without a 2025 TIF, the increase in land value is shared proportionally among all taxing
+        jurisdictions: Clinton County, Union Township, City of Wilmington, the Wilmington Library
+        District, Wilmington City Schools, and the Great Oaks Vocational School District." "With
+        a timely 2025 TIF, the increase in land value is directed to the City of Wilmington".
+      - >-
+        "The Ohio Department of Taxation is currently evaluating whether to move Clinton County's
+        next revaluation cycle to Tax Year 2027. If that occurs, the land value would remain at
+        $12,000 per acre through 2026."
+    does_not_state: >-
+      Any total value, any tax amount, any rate, or any projection of service payments. It gives
+      two per-acre figures and no acreage.
+    reading:
+      - >-
+        [inference] On the letter's own rounded figures the per-acre growth is about $171,000
+        (183,000 - 12,000). Across the 471.609 acres the CRA survey prints, that is about
+        $80.6 million of land value (171,000 x 471.609 = 80,645,139). It is a value, not a tax,
+        and both inputs are the letter's approximations.
+      - >-
+        [inference] The letter says "taxable" value, but its figures match the corpus's
+        APPRAISED figures for the campus tract, not a 35% assessed value: $86,436,000 of deed
+        consideration / 471.609 ac = $183,279 per acre, and the TY2025 appraised total of
+        $6,092,700 / 471.609 ac = $12,919 per acre (both inputs [verified] from the Auditor's
+        CAMA in data-centers.md §1). The deed covered three parcels, 478.885 ac, so per deeded
+        acre it is $180,494.
+      - >-
+        [inference] The letter's deadline is the emergency clause's reason. O-25-78 §10: "the
+        Ordinance must be effective in 2025 in order to maximize the value of the Improvement".
+        The letter is dated one week before passage.
+      - >-
+        The enacted ordinance sends the schools' share of the growth to the schools (O-25-78 §4),
+        so of the jurisdictions the letter lists, the ones whose share of the land-value growth
+        is redirected to the City are the County, Union Township and the library district
+        [inference from §4 read against the letter's list].
+  tif_ordinance:
+    tag: "[verified]"
+    states: >-
+      Service payments equal the taxes that would have been due on 100% of the increase in
+      assessed value (O-25-78 §§1-2). No dollar figure, no estimate, no base value and no bond
+      amount is printed in the ordinance or its exhibits.
+  proposed_cra_agreement:
+    tag: "[verified]"
+    held: proposed-text
+    states: >-
+      An investment "estimated to equal or exceed approximately $4,000,000,000" with the caveat
+      that "costs do not necessarily equate to taxable value" (§1); a PILOT of 30% of forgone
+      taxes (§7); a one-time $1,850,000 (§8). No annual PILOT amount and no forgone-tax amount.
+      The annual report form (Exhibit C, p. 21, line 12) is where "the total amount of taxes
+      exempted at the Project Site" would be reported each year.
+  proposed_compensation_agreement:
+    tag: "[verified]"
+    held: proposed-text
+    states: >-
+      Percentage shares only (§3). Its one dollar figure, $250,000, is "By way of example only".
+  proposed_development_agreement:
+    tag: "[verified]"
+    held: proposed-text
+    states: >-
+      A $39,500,000 ceiling on what the Developer must spend on road, water and sewer
+      improvements and a $50,000 contribution. No estimate of the improvements' actual cost and
+      no statement of what the City would spend.
+  where_it_would_be:
+    - "The County Tax Incentive Review Council's annual review of the TIF (O-25-78 §8)."
+    - "The City's annual TIF status report to the Ohio Department of Development, due each March 31 (O-25-78 §7)."
+    - "The R.C. 5709.911 exemption application and the Tax Commissioner's determination on it (O-25-78 §6)."
+    - "The County Auditor's and Treasurer's records for parcel 285-13-02-01-0000-00: the base value, the exempt value and the service payments charged."
+    - >-
+      Only if O-25-73 is ever passed and the agreement executed: the Port Authority's PILOT
+      invoices (which must "include an accounting for calculation of the PILOT"), its PILOT Fund,
+      and the Company's annual report to the CRA's TIRC.
+
+# =============================================================================================
+# WHERE THE INSTRUMENTS DIFFER FROM THE COMMITTED NOTES, AND FROM EACH OTHER.
+# data-centers.md is not edited here; these are the corrections it needs.
+# =============================================================================================
+discrepancies:
+  against_committed_notes:
+    - id: PILOT-ATTRIBUTION
+      note_says: >-
+        data/extracted/wilmington/data-centers.md §1.1: "[verified] PILOT: 30 years at 30% of
+        what full property taxes would have been, paid to the City of Wilmington, Wilmington City
+        Schools, Laurel Oaks Career Campus, and the Clinton County Port Authority (FAQ)".
+      instruments_say: >-
+        The 30% PILOT is a term of the PROPOSED CRA Agreement (§7), which rides on O-25-73 — an
+        ordinance shown only at first reading. It is not a term of anything enacted. The enacted
+        TIF (O-25-78) contains no 30%: its service payments are 100% of the tax on the increase
+        in value. In the proposed text the 30% is paid to the Port Authority alone, for each year
+        a building's exemption is in effect; "30 years" is each building's exemption term, not a
+        term stated for the PILOT. The division is the proposed Compensation Agreement's (§3):
+        48.276% to the two school districts, 46.724% to the City, 5.000% to the Port Authority.
+      consequence: >-
+        The note's tag should be [reference] (a party's FAQ), and the line should say the term is
+        proposed. The instruments name "Great Oaks Career Campuses"; no held instrument uses the
+        name "Laurel Oaks".
+    - id: TAX-YEARS-2035-2064
+      note_says: "§1.1: \"[reported] Tax years 2035-2064 (WYSO)\"."
+      instruments_say: >-
+        Proposed CRA Agreement §4: no exemption may COMMENCE after tax year 2035 or EXTEND beyond
+        tax year 2064. Those are outer limits. The same text estimates the first building in
+        operation by 2028-12-31 and works its payment example from tax year 2028.
+    - id: SCHOOL-AGREEMENT-SIGNED
+      note_says: "§1.1: \"[verified] School Compensation Agreement signed 2025-11-19, ~$1M/yr (City FAQ)\"."
+      instruments_say: >-
+        The only Compensation Agreement held is an unsigned form with blank dates, blank
+        resolution numbers and exhibits "To be attached", in the 2025-11-20 council packet. The
+        City could sign it only under O-25-73, which is not shown passed. The text states shares,
+        never a dollar amount a year. A Board of Education act on 2025-11-19 is neither confirmed
+        nor excluded: the Board's resolution is not held.
+      consequence: "The note's [verified] rests on a FAQ, not an instrument; [reference] until a signed copy is read."
+    - id: FIRST-VOTE-DATE
+      note_says: "§1.1: \"enabling ordinance O-25-73, first council vote 2025-12-05 (lone no: Knowles) [reported — wnewsj]\"."
+      instruments_say: >-
+        The signed minutes date the meeting Thursday, December 4, 2025. The vote was on the motion
+        for FIRST READING: 5 aye, 1 no (Knowles), 1 abstention (Osborn).
+    - id: TIF-APPROVED-CRA-PAUSED
+      note_says: "§1.1: \"[reported] TIF approved 2025-12-18/19; the companion CRA paused after first reading (wnewsj)\"."
+      instruments_say: >-
+        The TIF: O-25-78 was passed and approved on 2025-12-18 on the face of the signed copy —
+        this can be [verified]. The "CRA": two different things carry that name. The CRA AREA
+        (O-25-57) was enacted on 2025-09-18 and is not paused. What was pending in December 2025
+        is the CRA AGREEMENT ordinance, O-25-73, whose first reading was on 2025-12-04. What
+        Council did with it on 2025-12-18 is [open]; the pause is press only.
+    - id: INFRASTRUCTURE-FIGURE
+      note_says: >-
+        §1.1: "[verified] $25M+ AWS-funded public infrastructure (FAQ): 3.5 mi new sewer trunk
+        lines, 2.5 mi new water main, a 1-million-gallon water tower, and road improvements to
+        US-68 and SR-730".
+      instruments_say: >-
+        The tabled R-26-57 text sets a $39,500,000 CAP on what the Developer must spend (it is a
+        ceiling, not a cost). Its lists: sewer 7,200 + 2,100 LF gravity and 6,650 LF force main,
+        plus 2,250 LF inside the fence; water 4,350 + 8,600 LF of 12-inch main plus 1,550 LF of
+        14-inch relocation; a 1.0 million-gallon tower. Its road items are S South Street and a
+        Praxair Drive right-of-way extension, with the Xenia/Lorish intersection left to the City.
+      arithmetic: >-
+        [inference] Sewer 15,950 LF = 3.02 mi (18,200 LF = 3.45 mi with the on-site run); water
+        mains 12,950 LF = 2.45 mi. Consistent with the FAQ's lengths; the dollar figures differ
+        and are different kinds of number.
+    - id: RESERVED-WATER
+      note_says: >-
+        §1.1: "[reported] AWS buys water from the City at residential rates plus a reserve fee
+        (WYSO); the reserved capacity (MGD) is undisclosed [open]".
+      instruments_say: >-
+        The tabled R-26-57 text prints it: 613,500 GPD of water and 305,000 GPD of sewer reserved
+        (Exhibit G, Table A), of which 600,000 GPD is "Permanent Cooling Water", on "maximum
+        daily demand" (Schedule 1). Rates are "all standard fees and charges" by reference to
+        codified sections; the word "residential" is not in the text. The fee's amount is not
+        stated.
+      consequence: >-
+        The [open] can be answered as a PROPOSED figure only. Unreconciled with §1's "[reported]
+        ~6M gal/yr cooling-water consumption": [inference] 6,000,000 gal/yr is about 16,400 gal
+        a day on average, against a 600,000 GPD maximum-day reservation. They are different
+        measures and neither is shown to be wrong.
+    - id: ACREAGE
+      note_says: "§1: 471-acre parcel (FAQ); CAMA 471.609 ac; parent 270-13-02-01 at 480.202 ac."
+      instruments_say: >-
+        O-25-57 survey 471.609 ac; proposed CRA Agreement 471.61 ac on PN 285-13-02-01-0000-00;
+        the R-26-57 text still describes "approximately 480.20 acres ... being all of Parcel ID
+        No. 270130201000000" — the pre-annexation parent parcel, not the campus tract.
+  between_instruments:
+    - id: TWO-EXHIBIT-A-FILES
+      what: >-
+        Two different files named "O-25-73 Exhibit A - CRA Agreement.pdf". Both are 26 pages,
+        same author field and creation stamp (2025-11-18 13:22:08 -05:00). Text diff and a
+        page-image comparison find Sections 1-35 identical and three differences, all in the
+        exhibits.
+      differences:
+        - "p. 16 heading: 'Tax Parcel Number(s)' (11-25 file) v. 'Tax Parcel Numbers', parcel number in bold (12-04 file)."
+        - "p. 22: the page label 'D-1' sits above 'Exhibit D' (11-25 file) v. below '(Attached)' (12-04 file)."
+        - >-
+          p. 25, Exhibit E: "ACH Payment Instructions / [Redacted]" (11-25 file) v. "CCPA Payment
+          Invoice & ACH Instructions / (Attached)" (12-04 file). Neither file attaches anything
+          after that page.
+      which_is_later: >-
+        [verified] as PDF metadata, not content: the file in the EARLIER packet (2025-11-25) was
+        last modified 2025-11-25 09:44; the file in the LATER packet (2025-12-04) was last
+        modified 2025-11-18 20:38. So the 12-04 packet carries the older save, and the redaction
+        of Exhibit E is the newer one. §8 of both says the Company "acknowledges receipt of the
+        invoice attached hereto as Exhibit E"; no invoice is in either.
+    - id: ANTICIPATED-ADOPTION-DATE
+      what: >-
+        The proposed CRA Agreement recites that the City approved it "by Ordinance No. O-25-[ ]
+        adopted by the City Council on November 20, 2025" (p. 1) and, at §15, "by resolution
+        adopted by the City Council on November 20, 2025" (p. 7). The minutes show O-25-73 at
+        first reading on 2025-12-04. The form was drafted for an adoption that did not happen on
+        that date; "ordinance" and "resolution" are both used for the same act.
+    - id: DEVELOPMENT-AGREEMENT-AUTHORITY
+      what: >-
+        The R-26-57 text defines "Ordinance" as "that certain Ordinance [___________________],
+        dated December 4, 2025, adopted by the City to authorize and approve this Agreement"
+        (Article 1), and §6.1 has the City warrant its authority "pursuant to the Ordinance". The
+        act actually before Council is Resolution R-26-57 of 2026, and no ordinance of 2025-12-04
+        authorizing a development agreement is in the minutes of that date.
+    - id: NDA-DATES
+      what: >-
+        Proposed CRA Agreement §33: the City's and the Port Authority's NDAs are "dated January
+        30, 2024, and January 4, 2025, respectively". R-26-57 text §10.16: "the Nondisclosure
+        Agreement, dated January 4, 2025, executed by the City". The two texts give the City's
+        NDA different dates. Neither NDA is held.
+    - id: TIF-SUBSECTION
+      what: >-
+        The signed O-25-78 grants its exemption under R.C. 5709.40(B) (title; Section 1) and
+        cites 5709.40(D) only for school notice. The draft school-board resolution describes the
+        coming TIF as "pursuant to R.C. Section 5709.40(D)(1)". Reported as printed; no
+        conclusion is drawn here.
+    - id: R-26-57-CROSS-REFERENCES
+      what: >-
+        Three definitions in the R-26-57 text point one step off the section that carries the
+        term: "Capacity Reservation Fee ... Section 5.6(a)" (it is 5.6(b)), "Praxair Drive Right
+        of Way Extension ... Section 4.10" (4.11), "Taxes ... Section 5.11" (5.10). Marks of a
+        working draft; the section numbers used in this register are the computed ones.
+
+negative_searches:
+  - date: "2026-12-23"
+    searched: >-
+      The City's Drive legislation folders, by their index (read by the fetch that filed these
+      files, not from any file held): "2025 Legislation > Passing Legislation- Signed PDFs >
+      2025 Ordinances", the failed / tabled / withdrawn folders, and "Approved Minutes > Regular
+      Council 2025".
+    result: >-
+      O-25-78 and O-25-57 are in the signed folder. O-25-73 is in neither the signed folder nor
+      the failed/tabled/withdrawn folders; it appears only in meeting packets. No approved
+      minutes for 2025-12-18 were in the folder.
+  - date: "2026-12-23"
+    searched: "All 18 pages of the signed O-25-57, by page image, for a state CRA number or a state certification."
+    result: "None printed. The number 027-85792-404 is known only as a recital in the O-25-73 texts."
+  - date: "2026-12-23"
+    searched: "The signed O-25-78 (7 pp.) and O-25-57 (18 pp.), by page image, for a roll call, a count of readings, or a suspension of the rules."
+    result: "None. Each carries a passage date, an approval date and three signatures."
+  - date: "2026-12-23"
+    searched: >-
+      The R-26-57 agreement text for "TIF", "increment", "CRA", "reinvestment", "PILOT",
+      "abate", "Port Authority".
+    result: "No occurrence. The agreement is silent on every tax instrument."
+  - date: "2026-12-23"
+    searched: "Every Wilmington council file held (12) for a state sales-and-use-tax exemption or a JobsOhio instrument."
+    result: >-
+      None. "sales" occurs twice: the Auditor's "comparable sales", and R-26-57 §5.10 on sales
+      tax on the City's utility invoices. The only state act any of them mentions is the Tax
+      Credit Authority's 2025-10-08 megaproject amendment, as a recital.
+  - date: "2026-12-23"
+    searched: "data/documents/odd/tca/ for the Ohio Tax Credit Authority's minutes of 2025-10-08."
+    result: >-
+      Not held. The Authority's 2025-10-27 minutes, which are held, approve "the minutes of the
+      October 8, 2025, meeting" — so that meeting took place — and do not themselves mention
+      Amazon.
+  - date: "2026-12-23"
+    searched: "data/reference/odd/tax_incentives.csv for Amazon Data Services in Clinton County."
+    result: >-
+      No Clinton County row. The export's Amazon Data Services rows are dated 2014-08-25 and
+      carry no county; as the Sandusky register notes, its newest data-center exemption is dated
+      2022-08-29, so its silence says nothing about 2025.
+
+open_items:
+  - >-
+    A signed O-25-73, if one exists: whether it was ever given a second and third reading and
+    passed, or was left pending after 2025-12-04. Route: the Clerk of Council.
+  - >-
+    The executed CRA Agreement and the executed Compensation Agreement, if any, with the real
+    Exhibit E (the Port Authority's $1,850,000 invoice), and whether that payment — due
+    2026-03-31 under the proposed text — was ever invoiced or paid.
+  - >-
+    The minutes of 2025-12-18 (the vote, readings and any debate on O-25-78; what was done with
+    O-25-73) and of 2025-09-18 (the same for O-25-57).
+  - >-
+    Whether the draft 2026-12-03 minutes were approved, when R-26-57 was first read, and what
+    became of it after it was tabled.
+  - >-
+    The state sales-and-use-tax exemption that the Port Authority's FAQ is said to describe as
+    "already awarded". It is in no document held, and the FAQ itself was not read for this
+    register. Route: the Tax Credit Authority's 2025-10-08 minutes and the Sixth Amendment to
+    Amazon's Tax Credit Agreement, which the proposed CRA Agreement recites.
+  - "The Ohio Department of Development's confirmation of CRA No. 027-85792-404."
+  - >-
+    The Wilmington City School District Board's resolution (the draft says November 2025), the
+    Great Oaks resolution of 2022-07-13 that the O-25-73 text recites as a waiver of notice, and
+    the Port Authority's Resolution No. 2025-10-09.
+  - "The two non-disclosure agreements (2024-01-30 and 2025-01-04) the proposed texts recite."
+  - >-
+    The codified rate sections the R-26-57 exhibit cites but does not attach (927.25, 929.01,
+    923.04, 923.06), and the amount of the Capacity Reservation Fee.
+  - >-
+    The R.C. 5709.911 TIF exemption application, the base value the County Auditor certified
+    for tax year 2026, and whether the state moved Clinton County's revaluation to tax year 2027.
+  - >-
+    Ordinances O-25-47 (annexation) and O-25-48 (rezoning), both recited as passed 2025-08-07,
+    and the deed at Volume 946, Page 279 that the R-26-57 legal description cites as the prior
+    instrument.

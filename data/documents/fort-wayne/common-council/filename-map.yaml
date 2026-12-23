@@ -1,0 +1,180 @@
+meta:
+  subject: >-
+    Fort Wayne Common Council bills and minutes on the tax incentives for the Hatchworks LLC
+    data-center campus at 5801 Adams Center Road (Google "Project Zodiac"): the December 2023
+    abatement and Taxpayer Agreement bills, the minutes of the session that adopted two of them,
+    the three annual CF-1 compliance bills, and two 2026 information-request bills.
+  site_relation: >-
+    Fort Wayne is the host city of the `fort-wayne` site. The `fort-wayne/` collection is the
+    site attribution (#1405).
+  note: >-
+    Per chain-of-custody rules (CLAUDE.md → Data discipline) every file keeps its as-received
+    name: the basename of the URL path, filed under the URL's own date directory. The server
+    sends no Content-Disposition header, so the URL basename is the only name the source gives.
+    One name carries a space ("12-22-23 Minutes.pdf", "%20" in the URL), kept as received. THE
+    DATES IN THE DIRECTORY NAMES ARE THE SERVER'S POSTING PATHS, NOT MEETING DATES: the three
+    December 2023 bills sit under 2023-12-08 and 2023-12-19 and the session that voted on two of
+    them was 22 December 2023; the minutes of that session sit under 2023-12-28. "R-yy-mm-nn" in
+    a filename is the BILL number, not the resolution number, which every bill held leaves
+    blank.
+  retrieved: '2026-12-23'
+  source: >-
+    citycouncildocuments.acfw.net, the Common Council's document server
+    (https://citycouncildocuments.acfw.net/documents/download/<date>/<basename>), fetched
+    2026-12-23. Each sha256 below was recomputed from the filed bytes after fetch and matched.
+  content_verified: >-
+    Every date below is read from the document itself, never from the filename or the directory.
+    Only the minutes print a meeting date. No bill held prints a date of introduction, passage
+    or approval, so `act_date` is null for each and `dates_on_document` lists the dates the
+    pages do carry. The seven R-23/R-24/R-25/R-26-06-27 files are image-only scans (RICOH IM
+    C6000), read from rendered page images; the minutes and the two R-26-06-3x bills are
+    born-digital with a text layer. `pdf_created` is the PDF's own metadata, recorded as
+    metadata and not as a content date.
+documents:
+- filename: 2023-12-08/R-23-12-01.pdf
+  canonical: fort-wayne-common-council-bill-R-23-12-01-declaratory-resolution-era-hatchworks.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: >-
+    Petition and staff memorandum dated December 7, 2023; application received stamp DEC 07
+    2023; taxpayer certification 12/6/23; SB-1 signed December 6, 2023.
+  status_on_document: Bill as introduced. Resolution number blank; unsigned.
+  pdf_created: '2023-12-07'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2023-12-08/R-23-12-01.pdf
+  sha256: 46e8802889a95e4169f1a4b9b0f29f640f38ae19f20db12e5a7e772e1ffd2acd
+  bytes: 3434552
+  pages: 38
+  fetched_at: '2026-12-23T17:13:09Z'
+  cites: >-
+    Declaratory resolution designating an Economic Revitalization Area (50% for ten years);
+    staff's estimate of savings ($55,500,000); ERA application; SB-1; parcel list and legal
+    descriptions
+- filename: 2023-12-19/R-23-12-02.pdf
+  canonical: fort-wayne-common-council-bill-R-23-12-02-confirming-resolution-era-hatchworks.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: >-
+    None on the bill. Attachments as in R-23-12-01. Adoption on December 22, 2023 is read from
+    the minutes below, which number it R-23-12-14.
+  status_on_document: Bill as introduced. Resolution number blank; unsigned.
+  pdf_created: '2023-12-07'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2023-12-19/R-23-12-02.pdf
+  sha256: a26a38963659ca827a754b39343c72868e9fa0fad359cf80ee9d986e000a3dae
+  bytes: 2875959
+  pages: 35
+  fetched_at: '2026-12-23T17:13:10Z'
+  cites: Confirming resolution for the Economic Revitalization Area; annual performance-report terms
+- filename: 2023-12-19/R-23-12-03.pdf
+  canonical: fort-wayne-common-council-bill-R-23-12-03-resolution-approving-taxpayer-agreement-hatchworks.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: >-
+    None on the bill. The form agreement is "made and entered into as of this 22nd day of
+    December, 2023"; staff memorandum dated December 7, 2023; SB-1 signed December 6, 2023.
+    Adoption on December 22, 2023 is read from the minutes below, which number it S-23-12-04.
+  status_on_document: >-
+    Bill as introduced. Resolution number blank; unsigned. Exhibit A (the Taxpayer Agreement)
+    and its Exhibit C (the parent Guaranty) are unexecuted forms.
+  pdf_created: '2023-12-07'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2023-12-19/R-23-12-03.pdf
+  sha256: e849fc0f3fd8d2331e80812438550d46e38572d9d42a96b1deadfa6025e6f768
+  bytes: 3108245
+  pages: 36
+  fetched_at: '2026-12-23T17:13:11Z'
+  cites: >-
+    Resolution approving the Taxpayer Agreement and the data-center personal-property exemption
+    (I.C. 6-1.1-10-44); form Taxpayer Agreement (Sections 2.01-2.04, 3.01, 3.02); form parent
+    Guaranty
+- filename: 2023-12-28/12-22-23 Minutes.pdf
+  canonical: 2023-12-22-fort-wayne-common-council-special-regular-session-minutes.pdf
+  meeting_date: '2023-12-22'
+  act_date: '2023-12-22'
+  dates_on_document: >-
+    "Special Regular Session Minutes December 22, 2023"; met "Friday December 22, 2023 at 9:00
+    AM".
+  status_on_document: Minutes. No signature block.
+  pdf_created: '2023-12-27'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2023-12-28/12-22-23%20Minutes.pdf
+  sha256: 9e2d327fb9e8c8682753ff3759fc57738254e4b34e885da93c25b13535e875c0
+  bytes: 76799
+  pages: 3
+  fetched_at: '2026-12-23T17:13:11Z'
+  cites: >-
+    R-23-12-14 (confirming resolution, 7 ayes) and S-23-12-04 (Taxpayer Agreement resolution, 7
+    ayes), as the minutes number them
+- filename: 2024-06-21/R-24-06-08.pdf
+  canonical: fort-wayne-common-council-bill-R-24-06-08-cf-1-compliance-2024.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: >-
+    None on the bill. Exhibit A is headed "2024"; the digest refers to filings "in May 2024".
+  status_on_document: Bill as introduced. Resolution number blank; unsigned.
+  pdf_created: '2024-06-05'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2024-06-21/R-24-06-08.pdf
+  sha256: 891bd698647dae0eea25764a049df69878b8e2134088bd7826007939a7427559
+  bytes: 872121
+  pages: 5
+  fetched_at: '2026-12-23T17:13:12Z'
+  cites: CF-1 compliance list for 2024. No Hatchworks row.
+- filename: 2025-06-06/R-25-06-09.pdf
+  canonical: fort-wayne-common-council-bill-R-25-06-09-cf-1-compliance-2025.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: >-
+    None on the bill. Exhibit A is headed "2025"; the digest refers to filings "in May 2025";
+    the Hatchworks row carries 4/28/2025.
+  status_on_document: Bill as introduced. Resolution number blank; unsigned.
+  pdf_created: '2025-06-05'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2025-06-06/R-25-06-09.pdf
+  sha256: e62586d11f2f22fcf4098773d0bb780ab23094f63ea4d2815be74fbc4ffa6559
+  bytes: 863685
+  pages: 5
+  fetched_at: '2026-12-23T17:13:13Z'
+  cites: CF-1 compliance list for 2025. Hatchworks listed (Res # R-101-23, 5801 Adams Center Road).
+- filename: 2026-06-05/R-26-06-27.pdf
+  canonical: fort-wayne-common-council-bill-R-26-06-27-cf-1-compliance-2026.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: >-
+    None on the bill. Exhibit A is headed "2026"; the digest refers to filings "in May 2026";
+    the Hatchworks row carries 4/24/2026.
+  status_on_document: Bill as introduced. Resolution number blank; unsigned.
+  pdf_created: '2026-06-04'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2026-06-05/R-26-06-27.pdf
+  sha256: 388876786d1d43069b31e55d8bc59a9eab7ed5ddfdbc5dc55bc72afe6c5c8d0b
+  bytes: 778502
+  pages: 5
+  fetched_at: '2026-12-23T17:13:14Z'
+  cites: CF-1 compliance list for 2026. Hatchworks listed (Res # R-101-23, 5801 Adams Center Road).
+- filename: 2026-06-12/R-26-06-32.pdf
+  canonical: fort-wayne-common-council-bill-R-26-06-32-information-request-abatement-project-zodiac.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: None printed.
+  status_on_document: >-
+    Bill as introduced. Resolution number blank; sponsor line (Russ Jehl) and council attorney
+    line unsigned. No disposition is recorded on it.
+  pdf_created: '2026-06-05'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2026-06-12/R-26-06-32.pdf
+  sha256: 9ef1c209de3bfe428ae2772af83d9f15f2117bc9c9b3de0ccdb4d76081cd2bf6
+  bytes: 302080
+  pages: 2
+  fetched_at: '2026-12-23T17:13:14Z'
+  cites: >-
+    Request for an account of the abatement and the agreement; names Google; cites the 2023
+    approval as R-102-23
+- filename: 2026-06-12/R-26-06-33.pdf
+  canonical: fort-wayne-common-council-bill-R-26-06-33-information-request-land-sale-proceeds-project-zodiac.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: None printed.
+  status_on_document: >-
+    Bill as introduced. Resolution number blank; sponsor line (Russ Jehl) and council attorney
+    line unsigned. No disposition is recorded on it.
+  pdf_created: '2026-06-05'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2026-06-12/R-26-06-33.pdf
+  sha256: 2e40dafb1dde73ea51b4c440de8387cab445336d0fbc46511a4c96854ca23d9a
+  bytes: 299767
+  pages: 2
+  fetched_at: '2026-12-23T17:13:15Z'
+  cites: Request for an account of the land-sale proceeds and TIF funds; cites R-52-24

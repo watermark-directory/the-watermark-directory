@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-11-03T20:46:06+00:00'
+  generated_at: '2026-12-23T17:26:32+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 35
-    bytes: 47173197
-    distinct_addresses: 35
+    artifacts: 43
+    bytes: 51278220
+    distinct_addresses: 43
 artifacts:
 - rel: documents/west-union/acrwd/finance/2024 Financial Statements.pdf
   sha256: 6e10ead77191a8101230e93ffd3b8b7f523272e32869b40f7b7a2fe38d6f7f2f
@@ -180,6 +180,46 @@ artifacts:
 - rel: documents/west-union/acrwd/minutes/Minutes-July 26.pdf
   sha256: 4abf086b0061c2f105d677a9a03e20a22752a0c320c4c37a5559f871c4cf8892
   bytes: 862160
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/10-26-26-minutes.pdf
+  sha256: f675b09ff7a99521973aff1389d8a492886572f0f04f36cbace5d6a965b4117e
+  bytes: 521721
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/11-16-26-minutes.pdf
+  sha256: 780e00c8ad5d4eb371af26adb6d89e767a22836811eef2c5a758e83d889d351e
+  bytes: 586444
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/11-2-26-minutes-2.pdf
+  sha256: 09d6ef512035d046fc8f0c0ee83106d8e839d0194b7a496362ec67f25eecb364
+  bytes: 481877
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/11-23-26-minutes.pdf
+  sha256: 15b1c7ca12a49dceed4a0789bdf9fc07a38e26c492dad238bc7d3b9f0fcc47bd
+  bytes: 552996
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/11-30-26-minutes.pdf
+  sha256: 07f154ab40782913dd578d4dc4f6d1fd11db0acfc249b45a627a0351206d8b48
+  bytes: 468017
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/11-9-26-minutes.pdf
+  sha256: 52f9f059d091cde890c5f6b4ec718fe82ebf8a222a0969fbdf44d52d418a8f6f
+  bytes: 497560
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/12-14-26-minutes.pdf
+  sha256: 97863eeed65ff86280aeec64d95e101240a2de7503f6c7a6351de37ca005faee
+  bytes: 479329
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/12-7-26-minutes.pdf
+  sha256: 4c8147daf1d6d1889774b07c4d6470ee70d6c2d4cc500368d0a5a98f3a6ca9ab
+  bytes: 517079
   media_type: application/pdf
   redistributable: true
 - rel: documents/west-union/county/development-agreement.pdf

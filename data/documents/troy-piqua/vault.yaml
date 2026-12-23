@@ -1,0 +1,50 @@
+meta:
+  collection: documents/troy-piqua
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2026-12-23T17:26:32+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 7
+    bytes: 16888500
+    distinct_addresses: 7
+artifacts:
+- rel: documents/troy-piqua/city-commission/Development Agreement City-Klondike signed Feb 2026 - No metadata.pdf
+  sha256: 67b7e55d6df7989e36bdce666bdd3100ba6a2909019ce75b7318b02ccadd43a1
+  bytes: 5849121
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/troy-piqua/city-commission/Development Agreement First Amendment April 2026.pdf
+  sha256: 472fa09229c746b314e9291ee7639d4d78687659e717500464c79b6c22a292fd
+  bytes: 696420
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/troy-piqua/city-commission/Development Agreement Second Amendment August 2026.pdf
+  sha256: 8c90d2899e44e7f2c96252732affb57f970f0ffd5fe8a636e550c92a7860c6cb
+  bytes: 556875
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/troy-piqua/city-commission/Resolution No. R-114-25 - No metadata_202605220857195488.pdf
+  sha256: 46255997ec66d16436016fcb1a937fd27ee1f95f44ce89f4223e8c51d6c1ca94
+  bytes: 216383
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/troy-piqua/city-commission/TIF Agreement City-Klondike signed Feb 2026 - No metadata.pdf
+  sha256: e7781d9639495a76a3f75d4e5be0c550ca29361e8a1b79b9d5c7dc88a0672b8d
+  bytes: 3232106
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/troy-piqua/city-commission/TIF Compensation Agreement City-PCSD-UJVS signed Feb 2026
+    - No metadata.pdf
+  sha256: f8685f92d4e2b53769a31d75aa3181db1cb4f90637ea05f56949f9e8f8bd9ac7
+  bytes: 5743800
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/troy-piqua/city-commission/TIF Ordinance No. O-18-25 - No metadata_202605220857151431.pdf
+  sha256: f795bfece24b2f514abffc2cfdca72af282ab20b46f4b6f7154abd75ed7d43f9
+  bytes: 593795
+  media_type: application/pdf
+  redistributable: true

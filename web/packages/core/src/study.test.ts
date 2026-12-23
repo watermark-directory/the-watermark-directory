@@ -79,7 +79,7 @@ describe("study verdicts — lima (reference: the data-dominant strip)", () => {
     ["air", "data"],
     ["labor", "data"],
     ["power", "data"], // instrument-grounded load ⇒ demand pressure renders
-    ["fiscal", "gap"], // designed gap: no abatement instrument on the record anywhere yet
+    ["fiscal", "partial"], // the incentive register is on the record; the accounting is not
     ["balance", "data"], // every screened chapter is on the record
     ["missing", "data"],
   ] as const)("%s → %s", (id, expected) => {
@@ -99,8 +99,18 @@ describe("study verdicts — lima (reference: the data-dominant strip)", () => {
     expect(m.gaps).toEqual([]); // cooling disclosed — no bracket ask
   });
 
-  it("fiscal renders as the finding even on the reference build", () => {
+  it("fiscal is partial on the reference build: the instruments, not the accounting", () => {
+    // `gap` -> `partial` when Lima's incentive register landed (an `incentive-package` row for
+    // the executed CRA agreement and the roadwork agreement). The chapter-level gap panel is
+    // composed only at `gap`, so the ask now reads from the status reason.
     const m = studyChapterModel("fiscal", "lima");
+    expect(m.status).toBe("partial");
+    expect(m.statusReasons.join(" ")).toMatch(/the accounting is not/);
+    expect(m.stats).toEqual([]);
+  });
+
+  it("fiscal still renders as the finding where no instrument exists (van-wert)", () => {
+    const m = studyChapterModel("fiscal", "van-wert");
     expect(m.status).toBe("gap");
     expect(m.gaps[0]?.missingRecord).toMatch(/abatement/);
   });
@@ -255,9 +265,11 @@ describe("the curated gap→lead joins never drift off the board", () => {
     expect(studyGapLeads("findlay", "fiscal")).toEqual([]);
   });
 
-  it("a chapter's rendered gaps carry the curated joins (lima fiscal → the withheld CBA)", () => {
-    const m = studyChapterModel("fiscal", "lima");
-    expect(m.gaps[0]?.leadIds).toEqual(["PRR-04", "GH-35"]);
+  it("a chapter's rendered gaps carry the curated joins (van-wert fiscal → the CRA agreement)", () => {
+    // Lima's fiscal chapter left `gap` when its incentive register landed, and a `partial`
+    // chapter composes no chapter-level gap panel; Van Wert's instrument does not exist yet.
+    const m = studyChapterModel("fiscal", "van-wert");
+    expect(m.gaps[0]?.leadIds).toEqual(["DEVELOPMENT-AGREEMENT"]);
     // Uncurated sites keep clean panels — never a borrowed or fuzzy-matched join.
     const u = studyChapterModel("fiscal", "findlay");
     expect(u.gaps[0]?.leadIds ?? []).toEqual([]);

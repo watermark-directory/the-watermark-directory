@@ -1,0 +1,195 @@
+# 5C Data Centers "CMH01" (601 Benjamin Dr, Springfield) — the incentive instruments
+# (structured record)
+#
+# What the City of Springfield and the State of Ohio have ACTED on for the CMH01 campus, read
+# from the City's signed ordinance and the Ohio Tax Credit Authority's own minutes.
+# Post-promotion pulls issue #2366.
+#
+# THE HEADLINE, so it is not mis-read downstream: the City's instrument is held as the SIGNED
+# ORDINANCE with the agreement FORM attached, and that form is unexecuted — its signature and
+# notary blocks are blank. So the 100% / 15-year exemption, the $1,306,250,000 project figure and
+# the jobs schedule are what the City authorized and the form says, not what an executed
+# agreement has been read to say. The state instrument names a different company (The Constant
+# Company, LLC) and gives no address, so its link to this campus is an inference, not a reading.
+#
+# This register does not re-key the ordinance. Its reviewed extraction is under city-commission/,
+# named below; the terms here are quoted from it, with its page cites.
+#
+# TAG VOCABULARY (per CLAUDE.md / evidentiary-discipline):
+#   [verified]  — read off the instrument's own page, or printed in the adopting body's minutes.
+#   [reference] — a party's own account, or press.
+#   [inference] — reasoned from [verified] facts, labelled.
+#   [open]      — not established by any source the corpus holds.
+
+as_of: "2026-12-23"
+site: springfield
+subject: >-
+  5C Data Centers CMH01 — the City's enterprise-zone ordinance and the State's data-center
+  tax exemption, as authorized; the executed agreements are not held
+strengthens: [record]
+issue: "watermark-directory/the-watermark-directory#2366"
+
+sources:
+  - instrument: city-ordinance-signed
+    ref: "Ord. 24-341"
+    file: "data/documents/springfield/city-commission/2024-12-17/Ordinance No.pdf"
+    sha256: "631a346dd49467626c25b7b5184cfb1377fd8461da2ec6d098cb42b769f19b82"
+    content_verified: ocr_image
+    carries: >-
+      The signed ordinance (pp. 0-2), the Enterprise Zone Agreement form, unexecuted (pp. 3-10),
+      and Exhibit A, the company's application signed 10/25/2024 (pp. 11-16)
+  - instrument: city-commission-minutes-approved
+    ref: "Minutes of 2024-12-17, item 300-24"
+    file: "data/documents/springfield/city-commission/2024-12-17/Meetings683Approved Minutes_2024123014402282.pdf"
+    sha256: "2733a5d4e1640828916c8ebecf29aa42db31ca996df10bb46402c9881a79ffcc"
+    content_verified: text-layer
+    carries: "The 5-0 roll call on Ord. 24-341"
+  - instrument: state-authority-minutes
+    ref: "Ohio Tax Credit Authority, meeting of 2025-10-27"
+    file: "data/documents/odd/tca/Meeting_Minutes_10.27.2025.pdf"
+    sha256: "bcf2c7bc30361d46191e216693e4a0b39e50fe20bbb21b520475a22874247fdb"
+    content_verified: text-layer
+    carries: "The Authority's motion approving a 50%, 10-year tax exemption for The Constant Company, LLC"
+
+# =============================================================================================
+# THE INSTRUMENTS — one entry per instrument, each saying exactly what the corpus holds of it.
+# =============================================================================================
+incentive_instruments:
+  - id: CITY-ENTERPRISE-ZONE-AGREEMENT
+    kind: enterprise_zone_agreement
+    statute: "R.C. 5709.62"
+    granting_body: City Commission of the City of Springfield, Ohio
+    counterparty: >-
+      CMH01 Holdings Inc. in the ordinance and the application; CMH01 Holdings, LP in the
+      agreement form. Which entity the City contracted with is [open] until an executed copy is
+      read.
+    adopting_act: "Ord. 24-341"
+    adopted: "2024-12-17"                      # [verified] — p. 2, signed by the President and the Clerk
+    vote: "5-0"                                # [verified] — approved minutes, item 300-24
+    held: signed-ordinance-with-unexecuted-agreement-form
+    terms:
+      - id: EXEMPTION
+        tag: "[verified]"
+        value: "100% of real property for 15 years"
+        page: "p. 4 recital k; p. 16 item 15.a"
+      - id: PROJECT-INVESTMENT
+        tag: "[verified]"
+        amount_usd: "~1306250000"
+        page: "p. 4 §2.b — 'approximately $1,306,250,000'"
+        phases_usd: {phase_i_2024_2025: 620750000, phase_ii_2028: 685500000}
+      - id: MINIMUM-INVESTMENT
+        tag: "[verified]"
+        amount_usd: 16100000
+        page: "p. 5 §2.g"
+      - id: JOBS
+        tag: "[verified]"
+        schedule: {2024: 8, 2025: 53, 2026: 64, 2027: 93, 2028: 100}
+        payroll_2028_usd: 12688000
+        page: "p. 5 §3.a-b"
+      - id: SCHOOL-DISTRICT
+        tag: "[verified]"
+        value: "Clark-Shawnee Local School District, named as notified"
+        page: "p. 4 recital k"
+    executed_agreement: >-
+      [open] — not in corpus. The posted form's City Manager / Law Director block, the company's
+      block and both notary blocks are blank (p. 10).
+    exemption_years: >-
+      [open] on the instrument. The form states a 15-year term; the first and last tax years are
+      not read from it. Press gives 2028-2042 [reference].
+    dollar_value_of_the_exemption: >-
+      [open] — the instrument states no forgone-tax figure. Press gives about $95 million
+      [reference]; no primary source for it has been read.
+    extraction: data/extracted/springfield/city-commission/2024-12-17-ord-24-341-cmh01-enterprise-zone.resolution.yaml
+
+  - id: STATE-DATA-CENTER-TAX-EXEMPTION
+    kind: state_sales_and_use_tax_exemption
+    granting_body: Ohio Tax Credit Authority
+    counterparty: The Constant Company, LLC
+    adopting_act: "Motion at the meeting of 2025-10-27"
+    adopted: "2025-10-27"                      # [verified] — the minutes' own header
+    vote: "4-0"
+    held: authorizing-act-only
+    terms:
+      - {id: RATE, tag: "[verified]", value: "50%"}
+      - {id: TERM, tag: "[verified]", value: "10 years", begins: "2026-01-01", ends: "2035-12-31"}
+      - {id: JOBS, tag: "[verified]", full_time_equivalent: 20}
+      - {id: PAYROLL, tag: "[verified]", new_annual_payroll_usd: 1500000}
+      - {id: FIXED-ASSET-INVESTMENT, tag: "[verified]", amount_usd: 901311378}
+      - id: TAX
+        tag: "[verified]"
+        value: >-
+          "sales and use taxes associated with data center equipment purchases at the project
+          location"
+    verbatim: >-
+      The Constant Company, LLC appeared before the Tax Credit Authority requesting a tax
+      exemption for a project in City of Springfield, Clark County. Lindner made a motion to
+      approve a tax exemption of 50% for 10 years for The Constant Company, LLC in exchange for a
+      commitment to create 20 full-time equivalent employees generating $1,500,000 in new annual
+      payroll and making a $901,311,378 fixed asset investment at the project location. The
+      company will operate a computer data center business and claim tax exemption on sales and
+      use taxes associated with data center equipment purchases at the project location.
+    source_page: "0-based pp. 2-3 (the motion on printed Page 3, the second and vote on Page 4)"
+    link_to_this_campus: >-
+      [inference] The minutes give the project location only as "City of Springfield, Clark
+      County" — no address, and no mention of 5C, CMH01 or 601 Benjamin Dr. The Constant Company
+      is the parent of Vultr, the campus's reported anchor tenant [reference]. That this award is
+      the CMH01 tranche is the reading; nothing on the Authority's record says so. Lead
+      CONSTANT-TCA-AWARD carries the question.
+    executed_agreement: >-
+      [open] — the Authority's agreement with the company, which would state the project
+      location, is not in corpus.
+    estimated_value: >-
+      [open] — the motion states a rate and a term, not a dollar value. Press gives more than
+      $32 million [reference].
+
+# =============================================================================================
+# WHAT THE RECORD SAYS ABOUT COST — nothing yet.
+# =============================================================================================
+accounting:
+  on_the_record: none
+  note: >-
+    Neither instrument states what it forgoes in dollars. The enterprise-zone form prices the
+    project and the jobs, not the exemption; the Authority's motion states a rate, not a value.
+  where_it_would_be:
+    - >-
+      The Ohio Department of Development's enterprise-zone reporting, where the City files an
+      annual report for each agreement.
+    - The Springfield Tax Incentive Review Council's annual review of the agreement.
+    - The Clark County Auditor's parcel record for 601 Benjamin Dr, once improvements are assessed.
+
+discrepancies:
+  - id: MINUTES-FIGURES
+    tag: "[verified]"
+    statement: >-
+      The approved minutes of 2024-12-17 record a speaker describing "a $3.3 billion investment"
+      and "$2.7 million in payroll". The instrument says $1,306,250,000 and $12,688,000. The
+      instrument controls.
+  - id: ENTITY-NAME
+    tag: "[verified]"
+    statement: >-
+      "Inc." in the ordinance and application, "LP" in the agreement form, the air permit and the
+      transmission notice.
+
+negative_searches:
+  - date: "2026-12-23"
+    searched: >-
+      The City's legislation portal for an executed copy of the agreement; Clark-Shawnee Local
+      School District for a compensation or income-tax-sharing agreement; the Authority's
+      published minutes for a Crusoe award reported in December 2025.
+    result: >-
+      None found. The City's portal carries only the unexecuted form. No Authority minutes for
+      December 2025 were located, so the reported Crusoe award is unread. The Clark County
+      Auditor's site refused automated access, so no county listing was read.
+  - date: "2026-12-23"
+    searched: "data/reference/odd/tax_incentives.csv for Constant, CMH01, 5C and Crusoe."
+    result: >-
+      No row. The export's newest data-center exemption is dated 2022-08-29, so it predates both
+      awards and its silence says nothing.
+
+open_items:
+  - The executed Enterprise Zone Agreement. Route — a records request to the City of Springfield.
+  - >-
+    The Clark-Shawnee compensation or income-tax-sharing agreement, reported in press and named
+    in no document held.
+  - The Authority's agreement with The Constant Company, LLC, and its project location.
+  - The Authority's record of any Crusoe award.

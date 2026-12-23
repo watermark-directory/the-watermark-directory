@@ -13,6 +13,7 @@ Lima bundle and assert the feed ships at the new contract with the expected verd
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any, cast
 
@@ -336,10 +337,14 @@ def test_feed_emitted_at_contract_version(lima_bundle: Path) -> None:
     assert [r["chapter"] for r in rows] == _CHAPTER_IDS
 
 
-def test_lima_reads_data_dominant_with_fiscal_the_one_gap(lima_bundle: Path) -> None:
+def test_lima_reads_data_dominant_with_fiscal_the_one_partial(lima_bundle: Path) -> None:
     rows = _impact_study(lima_bundle)
     statuses = {r["chapter"]: r["model"]["status"] for r in rows}
-    assert statuses["fiscal"] == "gap"
+    # `gap` -> `partial` when Lima's incentive register landed (`lima/incentive-instruments.yaml`,
+    # an `incentive-package` row): the executed CRA agreement and the roadwork agreement are on
+    # the record, the accounting is not. No chapter on the reference build reads `gap` now.
+    assert statuses["fiscal"] == "partial"
+    assert "gap" not in statuses.values()
     # The two corpus-keyed chapters (#1969) read `data` on the reference build: Lima's records
     # feed carries 6 `deeds` rows and a `local-legislation` row beside 46 meetings.
     assert statuses["assembly"] == "data"
@@ -350,11 +355,24 @@ def test_lima_reads_data_dominant_with_fiscal_the_one_gap(lima_bundle: Path) -> 
     assert all(r["model"]["facilityKey"] == r["facility_key"] for r in rows)
 
 
-def test_lima_fiscal_gap_carries_the_curated_joins(lima_bundle: Path) -> None:
+def test_lima_fiscal_keeps_its_curated_joins_at_partial(lima_bundle: Path) -> None:
     rows = _impact_study(lima_bundle)
     fiscal = next(r for r in rows if r["chapter"] == "fiscal")
+    # The row-level joins ship at any verdict. The chapter-level gap panel is composed only when
+    # the chapter IS the finding (`gap`), so at `partial` there is no panel for them to ride.
     assert fiscal["lead_ids"] == ["PRR-04", "GH-35"]
-    assert fiscal["model"]["gaps"][0]["leadIds"] == ["PRR-04", "GH-35"]
+    assert fiscal["model"]["gaps"] == []
+
+
+def test_a_fiscal_gap_carries_the_curated_joins_on_its_panel(
+    site_bundle: Callable[[str], Path],
+) -> None:
+    """Van Wert has no incentive instrument to register, so its fiscal chapter is still the gap."""
+    rows = _impact_study(site_bundle("van-wert"))
+    fiscal = next(r for r in rows if r["chapter"] == "fiscal")
+    assert fiscal["model"]["status"] == "gap"
+    assert fiscal["lead_ids"] == ["DEVELOPMENT-AGREEMENT"]
+    assert fiscal["model"]["gaps"][0]["leadIds"] == ["DEVELOPMENT-AGREEMENT"]
 
 
 def test_a_real_figure_never_renders_as_zero() -> None:
