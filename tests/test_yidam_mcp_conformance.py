@@ -37,12 +37,35 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = Path(__file__).parent / "fixtures" / "yidam-mcp" / "cases"
 
 
+def _lima_settings() -> Settings:
+    return Settings(site="lima", data_dir=REPO_ROOT / "data")
+
+
+@pytest.fixture(scope="module")
+def _lima_mirror() -> corpus_mirror.Mirror:
+    """The committed Lima mirror, projected once for this module rather than once per test.
+
+    A mirror is a function of the committed corpus and nothing else: the ontology is rendered
+    when a mirror is WRITTEN, not when it is built, so the tests below that patch ``ONTOLOGY``
+    never needed a fresh projection. Rebuilding it before every test cost about 2.7 s x 139 tests
+    and was 31% of the whole suite's serial time. **Treat it as read-only**: every test in this
+    module is served this one object.
+    """
+    return corpus_mirror.build_mirror(_lima_settings())
+
+
 @pytest.fixture(autouse=True)
-def _lima(monkeypatch: pytest.MonkeyPatch) -> None:
+def _lima(monkeypatch: pytest.MonkeyPatch, _lima_mirror: corpus_mirror.Mirror) -> None:
     """Serve the committed Lima corpus, and never a lazily-built vector index."""
-    settings = Settings(site="lima", data_dir=REPO_ROOT / "data")
+    settings = _lima_settings()
     monkeypatch.setattr(yidam_tools, "get_settings", lambda: settings)
+    # Still cleared per test: this is what drops a vector index (or another site's mirror) an
+    # earlier test left behind. The shared mirror is then seeded under the key `_mirror()` looks
+    # up, and `monkeypatch` takes it back out afterwards, so nothing leaks to other modules.
     yidam_tools.clear_mirror_cache()
+    monkeypatch.setitem(
+        yidam_tools._MIRROR_CACHE, (settings.site, str(settings.data_dir)), _lima_mirror
+    )
 
 
 async def _call(name: str, args: dict[str, Any]) -> dict[str, Any]:
