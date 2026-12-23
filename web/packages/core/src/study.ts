@@ -584,7 +584,9 @@ type FiscalStanding = "executed" | "authorized" | "unadopted";
  */
 const fiscalStanding = (slug: string): FiscalStanding | null => {
   if (feedRows(slug, "records") === 0) return null;
-  const rows = loadFeed<RecordItem[]>("records", slug).filter((r) => FISCAL_GROUPS.includes(r.group as "incentive-package"));
+  const rows = loadFeed<RecordItem[]>("records", slug).filter((r) =>
+    FISCAL_GROUPS.includes(r.group as "incentive-package"),
+  );
   if (rows.length === 0) return null;
   let best: FiscalStanding = "unadopted";
   for (const r of rows) {
@@ -608,7 +610,9 @@ const fiscalVerdict = (slug: string): { status: ChapterStatus; reasons: string[]
     case "executed":
       return {
         status: "partial",
-        reasons: [`the incentive instruments are on the record, but the accounting is not — ${FISCAL_NO_ACCOUNTING}`],
+        reasons: [
+          `the incentive instruments are on the record, but the accounting is not — ${FISCAL_NO_ACCOUNTING}`,
+        ],
       };
     case "authorized":
       return {
@@ -626,7 +630,10 @@ const fiscalVerdict = (slug: string): { status: ChapterStatus; reasons: string[]
         ],
       };
     default:
-      return { status: "gap", reasons: ["no fiscal accounting and no incentive instrument is on the record"] };
+      return {
+        status: "gap",
+        reasons: ["no fiscal accounting and no incentive instrument is on the record"],
+      };
   }
 };
 

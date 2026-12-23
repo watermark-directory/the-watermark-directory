@@ -202,7 +202,7 @@ describe("the join, against the committed Lima bundle", () => {
   // `data/extracted/oepa/lima/2dp00130-surrogate-characterization.yaml`, which is deliberately
   // shaped so `corpus._classify` DECLINES it — it is a reading, not a record, and must never
   // count here.
-  it("extracts 184 of 3,426 documents — 5.4% of the corpus", () => {
+  it("extracts 184 of 3,431 documents — 5.4% of the corpus", () => {
     const entries = documents.flatMap((c) => c.entries);
     // 3,362 -> 3,382 (City of Lima PRR, #1536): the twenty committed files of the City's first
     // public-records production, under `legal/prr-mandamus/prr-production-2026-08-{22,24}-lima/`.
@@ -259,7 +259,10 @@ describe("the join, against the committed Lima bundle", () => {
     // 3,425 -> 3,426: Google LLC's initial comments in PUCO 26-1165-EL-PIP (AEP Ohio's 2027 PIPP
     // Rider), shelved `grid/puco-26-1165-el-pip/`. A public docket filing; its read is a
     // `.google-comments.yaml`, not an extraction the join reads, so the numerator is unmoved.
-    expect(entries.length).toBe(3426);
+    // 3,426 -> 3,431: five sources of the network incentive registers that reach the Lima bundle —
+    // two Apollo Career Center board proceedings (`lima/apollo-career-center/`) and three Ohio Tax
+    // Credit Authority minutes (`odd/tca/`). Committed, NOT published; ordinary routable PDFs.
+    expect(entries.length).toBe(3431);
     // 159 -> 160 (the American Township CUP): ONE join, from TWO records. Both the BZA decision
     // and the 2018 deed name the SAME packet as their `source.file`, and the join is per-`rel`,
     // so the numerator moves by one while `records.length` moves by two. That asymmetry is the
@@ -392,7 +395,10 @@ describe("the join, against the committed Lima bundle", () => {
     // no instrument spans two documents — so the record count, the join and the numerator all move
     // by the same twenty-two.
     // 188 -> 190 (#2090): the two BOSC-1A plan-set reads, one record per document.
-    expect(records.length).toBe(190);
+    // 190 -> 191: Lima's incentive register (`lima/incentive-instruments.yaml`), ONE record over
+    // several instruments. It names the CRA agreement as its first source, a document the join
+    // already held, so the record count moves and the numerator does not.
+    expect(records.length).toBe(191);
     // 5 -> 3, and this is the deliberate change the note below predicted. `_source_ref` now
     // resolves three further committed provenance shapes — `provenance.source_path` /
     // `provenance.sources`, the connector read's `meta.sources` (a dict of NAMED lists, so every

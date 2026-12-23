@@ -213,8 +213,13 @@ const PINS: Pin[] = [
   },
   {
     note: "lima/balance",
-    claim: "the only gap on this sheet",
-    expected: () => (studyStatusSummary("lima").gap === 1 ? "the only gap on this sheet" : null),
+    // Was "the only gap on this sheet" until Lima's incentive register landed: the agreements
+    // are on the record now, so fiscal is the sheet's one `partial` and nothing reads `gap`.
+    claim: "the only one short of the record",
+    expected: () => {
+      const s = studyStatusSummary("lima");
+      return s.gap === 0 && s.partial === 1 ? "the only one short of the record" : null;
+    },
   },
 
   // --- project / cover: the facility's own disclosed + inferred fields ---

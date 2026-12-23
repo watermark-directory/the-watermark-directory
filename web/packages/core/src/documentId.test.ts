@@ -136,7 +136,12 @@ describe("documentId — the corpus it has to address", () => {
     // 3,425 -> 3,426: Google LLC's initial comments in PUCO 26-1165-EL-PIP, shelved
     // `grid/puco-26-1165-el-pip/`. Reviewed: 3,426 rels, 3,426 distinct rels, 3,426 distinct
     // handles — the new handle is `azxa8pkm`. Checked as a set, not inferred from the delta.
-    expect(rels.length).toBe(3426); // a corpus change should surface here, not a silent collision
+    // 3,426 -> 3,431: five sources of the network incentive registers that reach the Lima bundle —
+    // two Apollo Career Center board proceedings (`lima/apollo-career-center/`) and three Ohio Tax
+    // Credit Authority minutes (`odd/tca/`). Committed, NOT published; ordinary routable PDFs.
+    // Reviewed: 3,431 rels, 3,431 distinct rels, 3,431 distinct handles — the new handles are
+    // `12emwx6e`, `3avybtjy`, `f5p6m0n3`, `ngj2ka35` and `tx2w8x4p`. Checked as a set.
+    expect(rels.length).toBe(3431); // a corpus change should surface here, not a silent collision
     const ids = new Set(rels.map(documentId));
     expect(ids.size).toBe(rels.length);
   });
