@@ -603,6 +603,14 @@ def run_cmd(
     timeout: int = typer.Option(
         21600, "--timeout", help="Seconds to let one AERMOD execution run (default 6 h)."
     ),
+    parts: int = typer.Option(
+        0,
+        "--parts",
+        min=0,
+        help="How many AERMOD executions to run side by side, each over a subset of the deck's "
+        "receptors (default: 8, or the machine's core count if that is fewer). 1 runs the deck "
+        "as one execution. An operator option, not a modelling one: the rows do not depend on it.",
+    ),
     check: bool = typer.Option(
         False,
         "--check",
@@ -617,10 +625,18 @@ def run_cmd(
     plotfiles — and refuses to write anything AERMOD did not report as a clean run. The export
     publishes that run only while its deck still matches the one the current permit, fleet and
     profile generate; `--check` says whether it does, without an engine.
+
+    AERMOD is single-threaded, so by default the deck is run as several executions at once, each
+    holding a subset of its receptors, and their plotfile rows are put back in the order one
+    execution writes them (`--parts`; docs/AERMOD.md has what was measured). The artifact is the
+    same either way; its manifest records the parts.
     """
+    import time
+
     from watermark.air.aermod import runs
     from watermark.air.aermod.dispersion import committed_calibration_dispersion
-    from watermark.air.aermod.engine import aermod_bin, execute
+    from watermark.air.aermod.engine import RawRun, aermod_bin, execute, execute_parts
+    from watermark.air.aermod.split import SplitError, SplitRun, default_parts, plan_split
     from watermark.air.model import POLLUTANTS
     from watermark.sites import active_profile
 
@@ -668,6 +684,7 @@ def run_cmd(
             "`mise run aermod-build`, or set WATERMARK_AERMOD_BIN (docs/AERMOD.md)."
         )
         raise typer.Exit(1)
+    n_parts = parts or default_parts()
     met_home = Path(met) if met else runs.met_dir(settings)
     provenance = runs.load_met_provenance(met_home)
     if provenance is None:
@@ -688,25 +705,56 @@ def run_cmd(
         if missing:
             console.print(f"[red]refused:[/] met file(s) not found: {escape(', '.join(missing))}")
             raise typer.Exit(1)
+        plan = None
+        if n_parts > 1:
+            try:
+                plan = plan_split(deck.inp_text, n_parts)
+            except SplitError as exc:
+                console.print(
+                    f"[red]refused:[/] this deck cannot be run in {n_parts} parts: "
+                    f"{escape(str(exc))}. Run it as one execution with `--parts 1`."
+                )
+                raise typer.Exit(1) from exc
         console.print(
             f"[bold]AERMOD[/] {settings.site} {pol}: {len(deck.sources)} sources, "
-            f"{runs.expected_receptors(deck)} receptors, periods {list(deck.plotfiles)} "
-            f"[dim]({escape(str(binary))})[/] …"
+            f"{runs.expected_receptors(deck)} receptors, periods {list(deck.plotfiles)}, "
+            + (
+                f"{plan.parts} executions of {min(len(c) for c in plan.coords)}-"
+                f"{max(len(c) for c in plan.coords)} receptors each"
+                if plan is not None
+                else "one execution"
+            )
+            + f" [dim]({escape(str(binary))})[/] …"
         )
-        raw = execute(
-            deck.inp_text,
-            plotfiles=deck.plotfiles,
-            met_paths={deck.surface_file: sfc, deck.profile_file: pfl},
-            timeout_s=timeout,
-            settings=settings,
-        )
-        if raw is None:  # the binary vanished between the probe and the run
+        met_paths = {deck.surface_file: sfc, deck.profile_file: pfl}
+        began = time.monotonic()
+        executed: RawRun | SplitRun | None
+        if plan is None:
+            executed = execute(
+                deck.inp_text,
+                plotfiles=deck.plotfiles,
+                met_paths=met_paths,
+                timeout_s=timeout,
+                settings=settings,
+            )
+        else:
+            raws = execute_parts(
+                plan.inp_texts,
+                plotfiles=deck.plotfiles,
+                met_paths=met_paths,
+                timeout_s=timeout,
+                settings=settings,
+            )
+            executed = None if raws is None else SplitRun(plan=plan, parts=tuple(raws))
+        elapsed = time.monotonic() - began
+        if executed is None:  # the binary vanished between the probe and the run
             console.print("[red]refused:[/] the AERMOD engine could not be located")
             raise typer.Exit(1)
+        console.print(f"  AERMOD ran for {elapsed:.0f} s of wall clock ({elapsed / 60:.1f} min)")
         try:
             run, out = runs.write_committed_run(
                 deck,
-                raw,
+                executed,
                 pollutant=pol,
                 surface_path=sfc,
                 profile_path=pfl,

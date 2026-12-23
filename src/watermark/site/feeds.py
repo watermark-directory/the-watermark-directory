@@ -875,7 +875,20 @@ from watermark.sites import (
 #   it ran (its plotfiles' MODELING OPTIONS USED line), never the deck's request;
 #   `run.warning_tally` lists its warnings by message code, and `run.plotfiles[].statistic` is
 #   each plotfile's own header.
-CONTRACT_VERSION = "2.18.0"
+# 2.19.0: an `air-dispersion` row's `run` gains `parts`: how the committed run was executed.
+#   AERMOD is single-threaded, so `watermark air run` can run a deck as several executions at
+#   once, each over a subset of its receptors, and put the plotfile rows back in the order one
+#   execution writes them (`watermark.air.aermod.split`). The committed artifact is the same
+#   either way (the unsplit deck and one plotfile per period). `parts` is empty for one
+#   execution; otherwise it lists, per execution, its receptor count, the sha256 of the part deck
+#   it ran, of its own `aermod.out` and of each plotfile it wrote, and its own warning count. For
+#   such a run `run.output_sha256` is over the parts' `aermod.out` texts concatenated in part
+#   order, and `run.warnings` / `run.warning_tally` are the whole deck's as worked out from the
+#   parts' listings (a message every part repeats is counted as in the part that has most of it;
+#   an `RE`-pathway message, which one part holds, is summed). No value a reader renders moves.
+#   Additive for feed READERS; a pre-2.19 air-dispersion.schema.json rejects the new key — MINOR,
+#   schema refresh required.
+CONTRACT_VERSION = "2.19.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
