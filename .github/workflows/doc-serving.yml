@@ -53,9 +53,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        # Deliberately NOT `lfs: true`. The audit reads the committed `web/sites/**` bundles for
-        # what this commit publishes and the live origin for what is served — it never opens a
-        # source byte, which is exactly why it can run on a cadence at all.
+        # No source bytes are fetched. The audit reads the offline `web/sites/**` bundles (built
+        # two steps down) for what this commit publishes and the live origin for what is served —
+        # it never opens a source byte, which is exactly why it can run on a cadence at all.
 
       - name: Set up uv + Python
         uses: astral-sh/setup-uv@v5
@@ -64,6 +64,12 @@ jobs:
 
       - name: Install dependencies
         run: uv sync
+
+      # `web/sites/` is generated, not committed, so the "offered" half of the comparison has to
+      # be built here. The audit refuses to run over a missing bundle rather than reading it as
+      # "this site publishes nothing" (OfferedSetUnavailableError).
+      - name: Export the offline bundles (what this commit offers)
+        run: uv run watermark export --offline --all
 
       - name: Probe /api/doc for every published document
         # ⚠️ A PREVIEW deployment is not a valid target for the gate half of this check:

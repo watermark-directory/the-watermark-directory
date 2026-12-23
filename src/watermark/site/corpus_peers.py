@@ -34,8 +34,8 @@ from pathlib import Path
 
 from watermark.config import Settings, get_settings
 from watermark.site import yidam_cli
-from watermark.site.committed import site_settings
 from watermark.site.corpus_mirror import regenerate_mirror
+from watermark.site.offline import site_settings
 from watermark.sites import SITES, is_reference_site
 
 VERIFIED_UNSOURCED = "verified-unsourced"

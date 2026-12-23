@@ -157,6 +157,16 @@ runs/
 /data/site/bundle/feeds/
 /data/site/bundle/manifest.json
 
+# The offline per-site bundles (`watermark export --offline [--all]` → web/sites/<slug>/): the lean
+# export the web gate reads with WATERMARK_BUNDLE_DIR=sites (`mise run //web:check` builds it
+# first). A build artifact of the corpus, so NOT committed: it was until the whole network took
+# seconds rather than minutes to export, and a committed copy went stale in silence — the drift
+# gate, the weekly re-export bot and a re-export in three of every four commits all existed to
+# chase it. Production never read this tree (pages.yml exports fresh). Trailing `/*`, not `/`,
+# for the reason given under `.yidam` below: the README must stay re-includable.
+/web/sites/*
+!/web/sites/README.md
+
 # yidam corpus mirror + reports (`watermark corpus-mirror`, and every `watermark export`;
 # epic #1560/#1561/#1562). The committed corpus (entities, relationships, concepts, people,
 # leads, hypotheses, [open] claims) projected into yidam node format under .yidam/corpus/.

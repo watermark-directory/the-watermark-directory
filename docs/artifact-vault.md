@@ -167,8 +167,10 @@ The mechanism transfers one-for-one — the same paths, the same pre-export hydr
 outcome check — and one hazard does **not** transfer: `watermark.catalog.reconcile` is already
 pointer-aware (`_is_lfs_pointer`), recording `sha256: None` for an unresolved pointer *and* for an
 absent file. So vaulting these cannot write a pointer's hash into a bundle. What does change is
-`exists` and `size_bytes`, which flip from a pointer's to an absent file's. Anything regenerating a
-committed bundle must therefore hydrate first — which is already true today, for the same reason.
+`exists` and `size_bytes`, which flip from a pointer's to an absent file's. Anything running
+`watermark catalog reconcile` must therefore hydrate first — which is already true today, for the
+same reason. (An export itself reads the committed `_observed.yaml`, not the bytes, which is why
+the offline bundles under `web/sites/` rebuild identically on a checkout with no source bytes.)
 
 All 19 are source PDFs behind derived CSV/YAML datasets; no test or module reads one by name.
 
@@ -549,8 +551,9 @@ Two orderings carry the same argument, and both were the second round of review 
 This is the trap worth carrying forward. A Git-LFS oid **is** the sha256 of the content — the fact
 that makes the manifest derivable without the bytes — so an unresolved 130-byte stub satisfies any
 naive "do the hashes agree?" check while being unreadable to everything. `hydrate` therefore names
-`pointer` as its own outcome rather than folding it into `present`, and
-`.github/workflows/bundle-freshness.yml` gates on it. That workflow's older guard grepped for the
+`pointer` as its own outcome rather than folding it into `present`. The weekly
+`bundle-freshness.yml` sweep gated on it until that workflow was retired with the committed
+bundles it re-exported; its older guard grepped for the
 pointer signature for the same reason: *a pointer parsed as data yields zero rows, not an error.*
 Do not simplify either one into a hash comparison.
 

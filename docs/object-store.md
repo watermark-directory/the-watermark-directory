@@ -149,7 +149,7 @@ The audit compares three sets and names which one broke, because the failures ha
 
 | | |
 |---|---|
-| **offered** | what this commit's `web/sites/<slug>` bundles publish, unioned over the exported sites |
+| **offered** | what this commit's `web/sites/<slug>` offline bundles publish, unioned over the exported sites. They are generated — run `watermark export --offline --all` first; the audit refuses to run over a missing one |
 | **gate** | what the deployed `/published-documents.json` admits |
 | **served** | what `HEAD /api/doc/<rel>` answers `200` for |
 
@@ -170,8 +170,9 @@ when `CF_PAGES_BRANCH == "main"`, so a preview deployment serves whatever the bu
 gate comparison reads as vacuously clean. Point `--base` at a preview to measure *store coverage*
 only.
 
-`.github/workflows/doc-serving.yml` runs the API probe daily. It needs no credentials and no LFS —
-it reads committed bundles and a public origin, and never opens a source byte.
+`.github/workflows/doc-serving.yml` runs the API probe daily. It needs no credentials and no source
+bytes — it exports the offline bundles from the commit, reads a public origin, and never opens a
+source byte.
 
 ### Should the sync run in a workflow? Not yet — and #2141 is why
 

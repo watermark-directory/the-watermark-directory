@@ -31,8 +31,8 @@ from watermark.site.study_modules import (
     build_study_modules,
     module_triggers,
 )
+from watermark.sites import SITES
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
 _TRIGGER = ModuleTrigger(basis="Two reservoirs hold 1,000 MG.", sources=("utility page",))
 
 
@@ -432,22 +432,31 @@ def test_a_peer_with_no_triggering_record_ships_no_module(
     assert _hosted(site_bundle("findlay")) == {}
 
 
-def test_committed_bundles_carry_only_registered_modules_on_their_declared_hosts() -> None:
-    """The fleet-wide statement of the registry, over what is actually committed."""
+@pytest.mark.parametrize("slug", sorted(SITES))
+def test_an_exported_bundle_carries_only_registered_modules_on_their_declared_hosts(
+    slug: str, site_bundle: Callable[[str], Path]
+) -> None:
+    """The fleet-wide statement of the registry, over what every registered site exports."""
     by_id = {d.id: d for d in MODULES}
-    seen: set[str] = set()
-    for path in sorted((REPO_ROOT / "web" / "sites").glob("*/feeds/impact-study.json")):
-        slug = path.parents[1].name
-        for row in json.loads(path.read_text(encoding="utf-8")):
-            for module in row.get("modules", []):
-                where = f"{slug}/{module['id']}"
-                d = by_id.get(module["id"])
-                assert d is not None, f"{where}: unregistered module"
-                assert row["chapter"] == d.host, where
-                assert row["model"]["status"] != "na", f"{where}: hosted by a watch state"
-                if d.feed is not None:
-                    screened = (path.parent / f"{d.feed}.json").is_file()
-                    assert screened == (module["status"] != "gap"), where
-                seen.add(module["id"])
-    # Every registered class is exercised by at least one committed site.
-    assert seen == set(by_id)
+    path = site_bundle(slug) / "feeds" / "impact-study.json"
+    fired = set(module_triggers(Settings(site=slug)))
+    hosted: set[str] = set()
+    for row in json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []:
+        for module in row.get("modules", []):
+            where = f"{slug}/{module['id']}"
+            d = by_id.get(module["id"])
+            assert d is not None, f"{where}: unregistered module"
+            assert row["chapter"] == d.host, where
+            assert row["model"]["status"] != "na", f"{where}: hosted by a watch state"
+            if d.feed is not None:
+                screened = (path.parent / f"{d.feed}.json").is_file()
+                assert screened == (module["status"] != "gap"), where
+            hosted.add(module["id"])
+    # What ships is exactly what the record triggers — no module dropped, none conjured.
+    assert hosted == fired, slug
+
+
+def test_every_registered_module_class_is_triggered_by_some_site() -> None:
+    """A class no site's record triggers is untested code with a registry entry."""
+    fired = {m for slug in SITES for m in module_triggers(Settings(site=slug))}
+    assert fired == {d.id for d in MODULES}

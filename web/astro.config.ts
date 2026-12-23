@@ -30,7 +30,7 @@ const limaBase = `${base}${SITE_BASE}`;
 // flag `selectableSitePaths` uses to plan `getStaticPaths` for every `network/[site]/…` route, so
 // deriving here makes the two structurally incapable of disagreeing. A hardcoded list could — and
 // did: troy-piqua was promoted to `selectable` (#1876) without being added, and because the
-// committed `web/sites/` fixtures are an explicit `WATERMARK_BUNDLE_DIR` opt-in (set only by
+// generated `web/sites/` bundles are an explicit `WATERMARK_BUNDLE_DIR` opt-in (set only by
 // `mise run //web:check`) and NOT a fallback, the Pages build planned troy-piqua's routes and then
 // died in `loadManifest` with "No content bundle found". Promotion is now the only edit needed.
 //

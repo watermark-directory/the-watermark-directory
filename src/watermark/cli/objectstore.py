@@ -126,7 +126,11 @@ def objectstore_audit_cmd(
     download it cannot serve, or (with --via store) when an offered object is not in the bucket.
     Deploy lag is REPORTED, never failed. See docs/object-store.md.
     """
-    from watermark.site.doc_serving import GateUnavailableError, audit
+    from watermark.site.doc_serving import (
+        GateUnavailableError,
+        OfferedSetUnavailableError,
+        audit,
+    )
     from watermark.site.objectstore import (
         ObjectStoreUnconfiguredError,
         store_from_settings,
@@ -151,6 +155,9 @@ def objectstore_audit_cmd(
         result = audit(base_url=base, store_head=store_head, concurrency=concurrency)
     except GateUnavailableError as exc:
         console.print(f"[red]Publish gate unreadable — nothing could be compared:[/] {exc}")
+        raise typer.Exit(1) from None
+    except OfferedSetUnavailableError as exc:
+        console.print(f"[red]Offered set unknown — nothing could be compared:[/] {exc}")
         raise typer.Exit(1) from None
 
     console.print(

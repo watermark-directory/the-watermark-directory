@@ -46,11 +46,14 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   triggers it; a site without one ships no row, and that silence is the claim — never add an
   `na` state, a profile flag, or a per-site branch. Composed in Python only: there is no
   `study.ts` mirror, so the parity suite does not cover it. See `docs/impact-study-feed.md` §5.
-- **`committed.py`** owns the committed `web/sites/<slug>/` bundles: `export --check` (gated per
-  PR by CI's `bundles` job) and `export --committed`. **Commit data before exporting** — an
-  uncommitted source exports `corpus-index.updated: null`. `updated` is a merge-time git date, so
-  the check compares it for presence only (`_VOLATILE_ROW_FIELDS`, #2165); never "fix" that by
-  making the value exact, because no pre-merge export can know it.
+- **`offline.py`** writes the offline `web/sites/<slug>/` bundles (`export --offline [--all]`):
+  the lean export — no vectors, no per-site `schemas/` — the web gate builds and tests against.
+  **Generated and git-ignored; never commit one.** They were committed (as `committed.py`, with an
+  `export --check` drift gate) while an export took minutes; a tree rebuilt from the commit cannot
+  drift, so the gate, its `corpus-index.updated` exemption and the weekly re-export are gone.
+  CI's `bundles` job still exports every site — as a required "does it still export" gate and as
+  the artifact the frontend jobs build against. `corpus-index.updated` is a git date, so any job
+  that exports needs full history (`fetch-depth: 0`).
 - **`objectstore.py`** backs the object-store CLI (serving real source bytes from R2), not the
   bundle.
 - The legacy Python SSG (`build.py` / `render.py` / `nav` / `templates/` / `assets/`, the

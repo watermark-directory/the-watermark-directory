@@ -165,8 +165,11 @@ uv run watermark documents sos-manifest --check
 ```
 
 ```bash
-uv run watermark export --check --all
+uv run watermark export --offline --all
 ```
+
+(Every registered site must still export. Nothing is compared: `web/sites/` is generated, not
+committed, so there is no bundle to re-export or to drift.)
 
 ## The coverage check
 

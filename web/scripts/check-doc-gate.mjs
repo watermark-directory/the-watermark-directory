@@ -8,13 +8,13 @@
 // freshness with the bytes sitting in R2.
 //
 // ⚠️ This reads `dist/`, for the same reason `check-site-scope.mjs` does. `docGate.test.ts` already
-// pins the union against the committed fixtures, and it would not have caught the failure this
+// pins the union against the offline bundles, and it would not have caught the failure this
 // guards: the asset is assembled from whichever bundles the BUILD resolved, and a site whose export
 // omitted its documents feed drops out of the union in silence — `hasFeed` is false, the loop
 // continues, and the gate emerges smaller with nothing to show for it. Only the emitted asset knows
 // what the build actually put in the reader's way.
 //
-// The assertion is EXACT: every published rel in a committed bundle must appear in the shipped
+// The assertion is EXACT: every published rel in an offline bundle must appear in the shipped
 // gate, and a missing one is named. Exactness is safe because both places this runs — `mise run
 // //web:check` and the CI `frontend` job — set `WATERMARK_SKIP_EXPORT=1` and
 // `WATERMARK_BUNDLE_DIR=sites`, so the bundles the build read ARE the ones compared here. An
@@ -53,7 +53,7 @@ const exported = registry.sites.filter((s) => s.selectable).map((s) => s.slug);
 
 const publishedFor = (slug) => {
   const feed = join(BUNDLES, slug, "feeds", "documents.json");
-  if (!existsSync(feed)) return null; // no committed bundle — nothing to expect from it
+  if (!existsSync(feed)) return null; // no documents feed in this bundle — nothing to expect from it
   const collections = JSON.parse(readFileSync(feed, "utf-8"));
   return collections.flatMap((c) => c.entries.filter((e) => e.published).map((e) => e.rel));
 };
@@ -63,7 +63,7 @@ const rows = [];
 for (const slug of exported) {
   const own = publishedFor(slug);
   if (own === null) {
-    rows.push(`${slug}: no committed bundle`);
+    rows.push(`${slug}: no documents feed`);
     continue;
   }
   const absent = own.filter((rel) => !admitted.has(rel));

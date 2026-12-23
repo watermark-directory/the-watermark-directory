@@ -119,7 +119,8 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * saying what got bigger is not, which is why the guard prints the measurement either way.
  *
  * **This is the CI build, which is not byte-identical to production.** The offline gate reads the
- * committed fixtures under `web/sites/` (`WATERMARK_BUNDLE_DIR=sites`) while a deploy exports the
+ * generated offline bundles under `web/sites/` (`WATERMARK_BUNDLE_DIR=sites`: every registered
+ * site, no embedding vectors) while a deploy exports the
  * slugs in `astro.config.ts`, so per-site CONTENT can differ. The route SET is the same either way
  * (it comes from the `sites.ts` registry, not the bundle list), which is what the file count is
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
