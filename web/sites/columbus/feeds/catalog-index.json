@@ -1,7 +1,7 @@
 {
   "site": "columbus",
-  "catalog_version": "a7371f1398ced4518be2b73165464ce81f6d3c98ae9995a9121f14f53de537b9",
-  "contract_version": "2.17.0",
+  "catalog_version": "805744613d94e6dc22f7d742189be758154110a63f3d3fe0841021bdda032cb1",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:columbus:7q10",
@@ -617,6 +617,78 @@
       "site": "columbus",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-aermet",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-aerminute",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-aersurface",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-inputs",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-lima",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-met",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

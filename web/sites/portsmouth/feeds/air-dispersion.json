@@ -14,6 +14,14 @@
       "load_regime": "load",
       "no2_conversion": "ARM2",
       "terrain": "FLAT",
+      "model_options": [
+        "NonDFAULT",
+        "CONC",
+        "FLAT",
+        "ARM2",
+        "RURAL",
+        "ADJ_U*"
+      ],
       "run_date": "2026-12-23",
       "engine": {
         "version": "*** AERMOD - VERSION 26135 *** *** Watermark AERMOD screening: portsmouth NOx (permit), 197 units *** 12/23/26",
@@ -32,8 +40,8 @@
       },
       "deck": {
         "name": "aermod.inp",
-        "sha256": "90df580abc247932657135bf47c9cd0b08ae19ffb8f72975e1df89bb8a7e443e",
-        "bytes": 31858
+        "sha256": "7c363549f05c59e60d0c908ef1a2d9d293479654e86e8522be67dab87cead750",
+        "bytes": 31851
       },
       "met": {
         "year": 2023,
@@ -167,22 +175,44 @@
       "plotfiles": [
         {
           "name": "1.plt",
-          "sha256": "1c180ea92effc066db3b042ee7783817ebef0ec2618673f814c854e262933861",
+          "sha256": "035f87d7041a6b95837cc18e2b08b662aeca8549e73a682324078c2a2f74734b",
           "bytes": 428239,
           "averaging_period": "1",
-          "receptors": 3213
+          "receptors": 3213,
+          "statistic": "PLOT FILE OF 8TH-HIGHEST MAX DAILY 1-HR VALUES AVERAGED OVER 1 YEARS FOR SOURCE GROUP: ALL"
         },
         {
           "name": "annual.plt",
-          "sha256": "761b6938dc73051aef989d74621f46b3a0cceceda502570f75a7d331ad748fde",
+          "sha256": "b5bc8a2c9ee714e04fa1d5703e64200ba067bc5c0d504724c73e29cc3f7e5777",
           "bytes": 347842,
           "averaging_period": "ANNUAL",
-          "receptors": 3213
+          "receptors": 3213,
+          "statistic": "PLOT FILE OF ANNUAL VALUES AVERAGED ACROSS 1 YEARS FOR SOURCE GROUP: ALL"
         }
       ],
       "fatal_errors": 0,
-      "warnings": 617,
-      "output_sha256": "4916c23028acb45fbfa330be8f2181a32296fe8e40ae1133c7164979a12091e8",
+      "warnings": 3,
+      "warning_tally": [
+        {
+          "code": "W186",
+          "pathway": "ME",
+          "count": 1,
+          "first": "MEOPEN: THRESH_1MIN 1-min ASOS wind speed threshold used 0.50"
+        },
+        {
+          "code": "W187",
+          "pathway": "ME",
+          "count": 1,
+          "first": "MEOPEN: ADJ_U* Option for Stable Low Winds used in AERMET"
+        },
+        {
+          "code": "W361",
+          "pathway": "CO",
+          "count": 1,
+          "first": "COCARD: Multiyear PERIOD/ANNUAL values for NO2/SO2 require MULTYEAR Opt"
+        }
+      ],
+      "output_sha256": "67a031e820fc1aafd4026167a27610fae30175e50f1899140cdf3270da270200",
       "synthetic": false,
       "state": "current",
       "reasons": [],
@@ -468,6 +498,20 @@
       "1",
       "ANNUAL"
     ],
+    "standards": [
+      {
+        "averaging_period": "1",
+        "statistic": "8th-highest daily maximum 1-hr value at each receptor (one met year)",
+        "naaqs_ug_m3": 188.0,
+        "naaqs_species": "NO2"
+      },
+      {
+        "averaging_period": "ANNUAL",
+        "statistic": "annual mean at each receptor (one met year)",
+        "naaqs_ug_m3": 100.0,
+        "naaqs_species": "NO2"
+      }
+    ],
     "screens": [
       {
         "pollutant": "NOx",
@@ -559,7 +603,7 @@
     "caveats": [
       "Fleet screen: all 197 permitted units (the profile's 94, plus 92 more at the fleet's own permit rate (P095-P186) and 11 rated separately (P187-P192, P193-P197)) modeled as separate sources firing together — the reliability-dispatch premise of the Tier-0 cap check. NO monitored background and no other nearby sources are added, which biases the screen LOW: a peak below the NAAQS is a lower bound on the ambient concentration, not a clearance. A peak above it flags the need for a full demonstration, not an automatic violation.",
       "Array layout is a screening assumption: a 15 x 14 grid at 15 m spacing (~210 x 195 m). No record places the stacks; a real layout moves the near-field peak and its location, so where the peak falls is [inference].",
-      "Terrain is FLAT: no AERMAP-processed elevations feed the deck. Rising ground near the stacks brings receptors closer to the plume, so flat terrain can bias the screen LOW there; stage AERMAP with `watermark air aermap --screening` to model it.",
+      "Terrain is FLAT: no AERMAP-processed elevations feed the deck. Rising ground near the stacks brings receptors closer to the plume, so flat terrain can bias the screen LOW there; stage AERMAP with `watermark air aermap --screening` to model it. FLAT is not one of AERMOD's regulatory default options, so the deck does not ask for DFAULT (which overrides it) and AERMOD labels the run NonDFAULT; no other option departs from the regulatory default. AERMOD states the options it ran as: NonDFAULT CONC FLAT ARM2 RURAL ADJ_U*.",
       "Met stations are derived, not reviewed: surface KHTS (WBAN 03860, 36.6 km) and upper air WILMINGTON; OH (WMO 72426, 124.1 km), 2023 — the nearest with a full record (data/reference/air/portsmouth/met-stations.yaml). Whether they are representative of the facility is [open]. The run read AERMET 26135 output portsmouth.sfc (sha256 af9a323bef27) / portsmouth.pfl (sha256 5ce87509c0b3). Surface characteristics (albedo, Bowen ratio, roughness) are a modelling choice: AERSURFACE at the met tower (EPA AERSURFACE over NLCD 2021 land cover, impervious surface and tree canopy) — [derived]; data/reference/air/portsmouth/met/aersurface-sfcchar.txt (tower 38.36531, -82.55480; project owner, 2026-12-23: option A of docs/AERMOD.md).",
       "Ambient air starts at the facility parcel line (union of the 26 committed facility parcels (reference/portsmouth/parcel-assemblage.geojson); 289.0 ha): receptors inside it are modeled but not screened, and the screen adds 612 receptors along it at 25 m. Treating the parcel line as where public access ends is an assumption — no record documents a fence, and owned land the public can reach is ambient air — so each screen also reports the in-property peak.",
       "Each screened value is the statistic its standard's form names, not a first-high (1-hr: rank 8; see each screen's `statistic`). One met year is modeled; the 1-hr form averages over 3 years, so there one year's value stands in for that average and one unusual year moves it. The fleet is modeled firing every hour of that year — the sustained-dispatch premise, not a duty cycle — so the ranks are conditional on the fleet running on the worst-dispersion days. The annual mean is therefore the mean of a fleet that never stops, all 8,760 hours: an upper bound no emergency fleet reaches, biased HIGH by about the ratio of 8,760 to the hours the fleet runs in a year (if those hours disperse like the year's average). It exceeding the annual standard says continuous operation would, not that a dispatch does. EPA's 2011 1-hr NO2 guidance lets a reviewing authority leave intermittent emergency units out of a compliance demonstration (memo of 1 March 2011, 'Additional Clarification Regarding Applicability of Appendix W Modeling Guidance for the 1-hour NO2 NAAQS'). This screen deliberately does not: its question is what a forced dispatch would do, not whether a permit demonstration would pass.",
@@ -567,7 +611,7 @@
       "Stack geometry is a screening assumption (engine specs not in the record), applied to every unit including any rated separately — the modeled concentration inherits that uncertainty; supersede with manufacturer stack data (SiteFacility.genset_stack_*).",
       "Event-anchored: modeled at the permit LOAD-point rate a real authorized dispatch carries, cited to PJM 2026 hot-weather §202(c) emergency (Order 202-26-33). The authorization window is [verified]; whether this facility ran is [open] (facility_dispatch_confirmed=False) — the concentrations are what such a dispatch would model, not a record that it occurred."
     ],
-    "note": "AERMOD reported 617 warning(s) on this run"
+    "note": "AERMOD reported 3 warning(s) on this run"
   },
   {
     "site": "portsmouth",
@@ -584,6 +628,13 @@
       "load_regime": "load",
       "no2_conversion": null,
       "terrain": "FLAT",
+      "model_options": [
+        "NonDFAULT",
+        "CONC",
+        "FLAT",
+        "RURAL",
+        "ADJ_U*"
+      ],
       "run_date": "2026-12-23",
       "engine": {
         "version": "*** AERMOD - VERSION 26135 *** *** Watermark AERMOD screening: portsmouth CO (permit), 197 units *** 12/23/26",
@@ -602,8 +653,8 @@
       },
       "deck": {
         "name": "aermod.inp",
-        "sha256": "091492022659183351e991c7128534c3691168f712caa21d3c0c56a240630896",
-        "bytes": 31851
+        "sha256": "820f5826fcea85477895274a05e4f7a643cca8abe28c9d642bbfdd61106c701d",
+        "bytes": 31844
       },
       "met": {
         "year": 2023,
@@ -737,22 +788,44 @@
       "plotfiles": [
         {
           "name": "1.plt",
-          "sha256": "97513f08a9740cfa478f54e64d93143120c2dfaafc6306c55dbe8adb554ea5dd",
+          "sha256": "92d3723f8c6780261a251a256a9c905678181b2edf07974569b22cb7b6331329",
           "bytes": 379979,
           "averaging_period": "1",
-          "receptors": 3213
+          "receptors": 3213,
+          "statistic": "PLOT FILE OF HIGH 2ND HIGH 1-HR VALUES FOR SOURCE GROUP: ALL"
         },
         {
           "name": "8.plt",
-          "sha256": "3d17d4a92a0e4ead47d42236b9a19b3ebbe6d4d962be84dd7486955d57da8952",
+          "sha256": "64f67f1fb20c21e6174fa7f252d1336a675be9cc045a82d02385b244c0a960ce",
           "bytes": 379979,
           "averaging_period": "8",
-          "receptors": 3213
+          "receptors": 3213,
+          "statistic": "PLOT FILE OF HIGH 2ND HIGH 8-HR VALUES FOR SOURCE GROUP: ALL"
         }
       ],
       "fatal_errors": 0,
-      "warnings": 616,
-      "output_sha256": "9059a3908cf15e6c548a739dc65878d895e12b2d74d68a3baa53cac8d16ddc67",
+      "warnings": 51,
+      "warning_tally": [
+        {
+          "code": "W186",
+          "pathway": "ME",
+          "count": 1,
+          "first": "MEOPEN: THRESH_1MIN 1-min ASOS wind speed threshold used 0.50"
+        },
+        {
+          "code": "W187",
+          "pathway": "ME",
+          "count": 1,
+          "first": "MEOPEN: ADJ_U* Option for Stable Low Winds used in AERMET"
+        },
+        {
+          "code": "W733",
+          "pathway": "CN",
+          "count": 49,
+          "first": "AVER: 8-hr avg, < 6 hours of data, calms policy used. 2023012924"
+        }
+      ],
+      "output_sha256": "7f4d8e93966261538d7bb49f4c81892b6689c67bde8a225e0708b2c3bd93fc45",
       "synthetic": false,
       "state": "current",
       "reasons": [],
@@ -1038,6 +1111,20 @@
       "1",
       "8"
     ],
+    "standards": [
+      {
+        "averaging_period": "1",
+        "statistic": "2nd-highest 1-hr value at each receptor (one met year)",
+        "naaqs_ug_m3": 40000.0,
+        "naaqs_species": "CO"
+      },
+      {
+        "averaging_period": "8",
+        "statistic": "2nd-highest 8-hr value at each receptor (one met year)",
+        "naaqs_ug_m3": 10000.0,
+        "naaqs_species": "CO"
+      }
+    ],
     "screens": [
       {
         "pollutant": "CO",
@@ -1126,13 +1213,13 @@
     "caveats": [
       "Fleet screen: all 197 permitted units (the profile's 94, plus 92 more at the fleet's own permit rate (P095-P186) and 11 rated separately (P187-P192, P193-P197)) modeled as separate sources firing together — the reliability-dispatch premise of the Tier-0 cap check. NO monitored background and no other nearby sources are added, which biases the screen LOW: a peak below the NAAQS is a lower bound on the ambient concentration, not a clearance. A peak above it flags the need for a full demonstration, not an automatic violation.",
       "Array layout is a screening assumption: a 15 x 14 grid at 15 m spacing (~210 x 195 m). No record places the stacks; a real layout moves the near-field peak and its location, so where the peak falls is [inference].",
-      "Terrain is FLAT: no AERMAP-processed elevations feed the deck. Rising ground near the stacks brings receptors closer to the plume, so flat terrain can bias the screen LOW there; stage AERMAP with `watermark air aermap --screening` to model it.",
+      "Terrain is FLAT: no AERMAP-processed elevations feed the deck. Rising ground near the stacks brings receptors closer to the plume, so flat terrain can bias the screen LOW there; stage AERMAP with `watermark air aermap --screening` to model it. FLAT is not one of AERMOD's regulatory default options, so the deck does not ask for DFAULT (which overrides it) and AERMOD labels the run NonDFAULT; no other option departs from the regulatory default. AERMOD states the options it ran as: NonDFAULT CONC FLAT RURAL ADJ_U*.",
       "Met stations are derived, not reviewed: surface KHTS (WBAN 03860, 36.6 km) and upper air WILMINGTON; OH (WMO 72426, 124.1 km), 2023 — the nearest with a full record (data/reference/air/portsmouth/met-stations.yaml). Whether they are representative of the facility is [open]. The run read AERMET 26135 output portsmouth.sfc (sha256 af9a323bef27) / portsmouth.pfl (sha256 5ce87509c0b3). Surface characteristics (albedo, Bowen ratio, roughness) are a modelling choice: AERSURFACE at the met tower (EPA AERSURFACE over NLCD 2021 land cover, impervious surface and tree canopy) — [derived]; data/reference/air/portsmouth/met/aersurface-sfcchar.txt (tower 38.36531, -82.55480; project owner, 2026-12-23: option A of docs/AERMOD.md).",
       "Ambient air starts at the facility parcel line (union of the 26 committed facility parcels (reference/portsmouth/parcel-assemblage.geojson); 289.0 ha): receptors inside it are modeled but not screened, and the screen adds 612 receptors along it at 25 m. Treating the parcel line as where public access ends is an assumption — no record documents a fence, and owned land the public can reach is ambient air — so each screen also reports the in-property peak.",
       "Each screened value is the statistic its standard's form names, not a first-high (1-hr: rank 2, 8-hr: rank 2; see each screen's `statistic`). One met year is modeled, which is the period each requested form covers. The fleet is modeled firing every hour of that year — the sustained-dispatch premise, not a duty cycle — so the ranks are conditional on the fleet running on the worst-dispersion days.",
       "Stack geometry is a screening assumption (engine specs not in the record), applied to every unit including any rated separately — the modeled concentration inherits that uncertainty; supersede with manufacturer stack data (SiteFacility.genset_stack_*).",
       "Event-anchored: modeled at the permit LOAD-point rate a real authorized dispatch carries, cited to PJM 2026 hot-weather §202(c) emergency (Order 202-26-33). The authorization window is [verified]; whether this facility ran is [open] (facility_dispatch_confirmed=False) — the concentrations are what such a dispatch would model, not a record that it occurred."
     ],
-    "note": "AERMOD reported 616 warning(s) on this run"
+    "note": "AERMOD reported 51 warning(s) on this run"
   }
 ]

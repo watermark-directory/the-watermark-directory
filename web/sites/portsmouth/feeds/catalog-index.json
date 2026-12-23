@@ -1,7 +1,7 @@
 {
   "site": "portsmouth",
-  "catalog_version": "878611612d8b6d50db77285d4b0ad208b4e694ac16ca219db343ddcd4784dcc8",
-  "contract_version": "2.17.0",
+  "catalog_version": "856d2f00a8304fd2fcb3247709c6f7f1f218209d24e170f951e2f7a9c4fe38eb",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:portsmouth:7q10",
@@ -617,6 +617,78 @@
       "site": "portsmouth",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-aermet",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-aerminute",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-aersurface",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-inputs",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-lima",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-met",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

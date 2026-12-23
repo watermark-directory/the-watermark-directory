@@ -1,7 +1,7 @@
 {
   "site": "lima",
-  "catalog_version": "a1dcc8f72ee93f4a4a83e7237f9d0c20ad0cd87e012c094a160c7824a492d9f8",
-  "contract_version": "2.17.0",
+  "catalog_version": "5e288be2af35c84c6e35a6f02a85057be96a3b25ba22d3cce47638b040d59ddf",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:lima:7q10",
@@ -681,6 +681,78 @@
       "site": "lima",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-aermet",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-aerminute",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-aersurface",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-inputs",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-lima",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-met",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

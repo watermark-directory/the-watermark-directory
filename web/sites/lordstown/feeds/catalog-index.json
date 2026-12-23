@@ -1,7 +1,7 @@
 {
   "site": "lordstown",
-  "catalog_version": "2b19b9d58340cdbab5588a814d2cd5c912888780c3b9fc20d892bd3ce8fb2ff0",
-  "contract_version": "2.17.0",
+  "catalog_version": "84d2077c989173d7385a0d2b7c54565a8ecb684f6a2ea1870320d57b4d3017c2",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:lordstown:7q10",
@@ -617,6 +617,78 @@
       "site": "lordstown",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-aermet",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-aerminute",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-aersurface",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-inputs",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-lima",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-met",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

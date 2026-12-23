@@ -1,7 +1,7 @@
 {
   "site": "west-union",
-  "catalog_version": "46921358e2720ad1a293ddd8d8fc6c5b38a3c009ab5b9407fb091c483de906b2",
-  "contract_version": "2.17.0",
+  "catalog_version": "a9028eface1a40eea94ac00df27f920c6cdb91bddf1d90d176ce6f613eb0108d",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:west-union:7q10",
@@ -625,6 +625,78 @@
       "site": "west-union",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-aermet",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-aerminute",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-aersurface",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-inputs",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-lima",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-met",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

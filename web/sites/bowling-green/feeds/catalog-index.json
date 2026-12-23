@@ -1,7 +1,7 @@
 {
   "site": "bowling-green",
-  "catalog_version": "0b58be4266d612a048350eddfc8ef8054fa3b8c33a306515e9ddece6f7dff448",
-  "contract_version": "2.17.0",
+  "catalog_version": "c401c15984947b7e978b8cc53457b4159bb82d899f34d4746bb5e8c055b168b6",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:bowling-green:7q10",
@@ -617,6 +617,78 @@
       "site": "bowling-green",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-aermet",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-aerminute",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-aersurface",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-inputs",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-lima",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-met",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

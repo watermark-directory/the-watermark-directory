@@ -1,7 +1,7 @@
 {
   "site": "wapakoneta",
-  "catalog_version": "ec146ce29b5012dfe58058a6ac78d5ded6879270dfac96e3f072f006f49483e6",
-  "contract_version": "2.17.0",
+  "catalog_version": "91d1bd934a7ad1c21dc3e260dcd2a2360c676f3458c7c27e029fe0b9cb3abd4d",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:wapakoneta:7q10",
@@ -617,6 +617,78 @@
       "site": "wapakoneta",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-aermet",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-aerminute",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-aersurface",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-inputs",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-lima",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-met",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

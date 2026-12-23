@@ -1,7 +1,7 @@
 {
   "site": "ottawa",
-  "catalog_version": "e38fbed62ac3f7efd1b5a0a53d3f6b62d81e681807d269d0a0da9f54f51cb369",
-  "contract_version": "2.17.0",
+  "catalog_version": "5c4825e4faaa3ea582d999432574daac5de0a69f3e9b49f1ba75f7e7a5c2b056",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:ottawa:7q10",
@@ -617,6 +617,78 @@
       "site": "ottawa",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-aermet",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-aerminute",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-aersurface",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-inputs",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-lima",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-met",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

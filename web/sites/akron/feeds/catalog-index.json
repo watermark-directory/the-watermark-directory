@@ -1,7 +1,7 @@
 {
   "site": "akron",
-  "catalog_version": "e2762ddc4ed6d2569f704aeaa88f90af5998df3e54031e7fbad6aa0fdc4dace5",
-  "contract_version": "2.17.0",
+  "catalog_version": "18fda8f4f315b9332e57f462cda0f4cb4698f00493c2c525fa933faffaa3ac8b",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:akron:7q10",
@@ -617,6 +617,78 @@
       "site": "akron",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-aermet",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-aerminute",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-aersurface",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-inputs",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-lima",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-met",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

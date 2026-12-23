@@ -1,7 +1,7 @@
 {
   "site": "findlay",
-  "catalog_version": "10213c1191dadde6263233a0a768ad4398b89d7b82dbd8437125c33d36a6fc43",
-  "contract_version": "2.17.0",
+  "catalog_version": "fef16c5cdd9ffca4567cec2de2347e7d7b953e0f459f834f46987573aec12b60",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:findlay:7q10",
@@ -617,6 +617,78 @@
       "site": "findlay",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:air-met-aermet",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:air-met-aerminute",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:air-met-aersurface",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:air-met-inputs",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:air-met-lima",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:air-met-met",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:findlay:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "findlay",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

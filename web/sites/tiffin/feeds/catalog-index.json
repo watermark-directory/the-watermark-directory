@@ -1,7 +1,7 @@
 {
   "site": "tiffin",
-  "catalog_version": "b5a4e08652095473d4eb3965762b9de6c4d20be3b45cddaf8c3189ee53e314c8",
-  "contract_version": "2.17.0",
+  "catalog_version": "a6c37e6cba98f0c7907f42d175e4e711d84d3d016376e3a1644ee100dbcfbf2f",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:tiffin:7q10",
@@ -617,6 +617,78 @@
       "site": "tiffin",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:air-met-aermet",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:air-met-aerminute",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:air-met-aersurface",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:air-met-inputs",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:air-met-lima",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:air-met-met",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

@@ -1,10 +1,10 @@
 {
   "site": "west-union",
   "bundle_version": "1.0.0",
-  "contract_version": "2.17.0",
-  "generated_at": "2026-12-23T20:28:31+00:00",
+  "contract_version": "2.18.0",
+  "generated_at": "2026-12-23T21:46:36+00:00",
   "feed_count": 34,
-  "row_total": 604,
+  "row_total": 613,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -229,7 +229,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 73
+      "count": 82
     },
     {
       "name": "geo/campus",

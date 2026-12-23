@@ -1,10 +1,10 @@
 {
   "site": "sandusky",
   "bundle_version": "1.0.0",
-  "contract_version": "2.17.0",
-  "generated_at": "2026-12-23T20:28:28+00:00",
+  "contract_version": "2.18.0",
+  "generated_at": "2026-12-23T21:46:29+00:00",
   "feed_count": 35,
-  "row_total": 579,
+  "row_total": 588,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -237,7 +237,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 73
+      "count": 82
     },
     {
       "name": "geo/campus",

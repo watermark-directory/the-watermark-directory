@@ -1,7 +1,7 @@
 {
   "site": "toledo",
-  "catalog_version": "fb7018c487837be61c374fa402f679f366ab698c0c8d84f4d2a3bb9ab5da7cbe",
-  "contract_version": "2.17.0",
+  "catalog_version": "8995535a794da14816b50f7f5186d402d19edb6f3b1583779947812584fd1526",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:toledo:7q10",
@@ -617,6 +617,78 @@
       "site": "toledo",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-aermet",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-aerminute",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-aersurface",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-inputs",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-lima",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-met",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

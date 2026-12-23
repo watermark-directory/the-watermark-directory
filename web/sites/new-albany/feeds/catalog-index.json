@@ -1,7 +1,7 @@
 {
   "site": "new-albany",
-  "catalog_version": "f30754191f727258ad3a0a350bba57f9ca9d2906b0b6b0ca4d1f3b5b020ca3f8",
-  "contract_version": "2.17.0",
+  "catalog_version": "61fd72834688d44289f491257ce64c53cf13a1deaf3e1fb27dbcd79648dd5dce",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:new-albany:7q10",
@@ -617,6 +617,78 @@
       "site": "new-albany",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-aermet",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-aerminute",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-aersurface",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-inputs",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-lima",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-met",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

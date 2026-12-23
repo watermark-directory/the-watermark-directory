@@ -1,7 +1,7 @@
 {
   "site": "canton",
-  "catalog_version": "a8020fae3f5b8472d6fa346402304b75f49ce67bece24ba68c5f01587f62cffe",
-  "contract_version": "2.17.0",
+  "catalog_version": "ff48afaea14afe32bef01d1a91e9c77535e9689e7f6713870e5dcb1bde0be00b",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:canton:7q10",
@@ -617,6 +617,78 @@
       "site": "canton",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:air-met-aermet",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:air-met-aerminute",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:air-met-aersurface",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:air-met-inputs",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:air-met-lima",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:air-met-met",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

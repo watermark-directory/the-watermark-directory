@@ -1,7 +1,7 @@
 {
   "site": "sidney",
-  "catalog_version": "8fc32ba4c1e94d42da8df5ba057b9233777e7a9290aebacfd6cc777f940ec061",
-  "contract_version": "2.17.0",
+  "catalog_version": "d7df5b251d2de26b7f4866bfb5520d4c8e7044dbfb470f8bc5584b82b50c2d5f",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:sidney:7q10",
@@ -617,6 +617,78 @@
       "site": "sidney",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-aermet",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-aerminute",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-aersurface",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-inputs",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-lima",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-met",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

@@ -1,7 +1,7 @@
 {
   "site": "springfield",
-  "catalog_version": "c81fc177465239b5ecb99df9b0cc1fe672f6b0118f16d65da9802e4842b62c9a",
-  "contract_version": "2.17.0",
+  "catalog_version": "db8a61c80f26f34ee505889808900ca5bfa26a42f7cdaa092b3a898d9e548bd0",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:springfield:7q10",
@@ -617,6 +617,78 @@
       "site": "springfield",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-aermet",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-aerminute",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-aersurface",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-inputs",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-lima",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-met",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {
