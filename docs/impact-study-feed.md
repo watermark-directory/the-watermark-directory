@@ -96,6 +96,22 @@ There is no `na`. Rules the build enforces:
   derivation, because no bundle that predates the feed can carry a module. The parity suite
   does not apply; the guardrail sweep does.
 
+The registered classes:
+
+| module | host | triggered by | screened from |
+|---|---|---|---|
+| `reservoir-drawdown` | `water-supply` | the supply file's `meta.site` | the `water-budget` feed |
+| `enclave-water-supply` | `water-supply` | the committed enclave profile | the `enclave` feed |
+| `waters-fill` | `stormwater` | a certification extraction stating impacts | the extraction itself |
+
+A module screened from its own trigger record declares no feed and no ask: its trigger is
+its screen, so it is either `data` or absent. A triggered module that composes no figure and
+no ask refuses the export. `feed` names a feed only when that feed is dedicated to the
+screen; `enclave` is not, because an enclave with no water systems still publishes it.
+
+The campus flood overlay is deliberately **not** a module. It is reference-register context
+the stormwater chapter already carries as a caveat at every site with a finding (#2373).
+
 Add a class by appending a `ModuleDef` to `MODULES`. Never special-case a site.
 
 ## 6. What deliberately did not change

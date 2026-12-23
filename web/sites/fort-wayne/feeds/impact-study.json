@@ -156,7 +156,76 @@
       "caveats": [
         "Floodplain [reference]: the recorded campus parcels intersect no FEMA Special Flood Hazard Area, and none lies within 50 m of them. This is a parcel overlay, not a building footprint — the parcels are the whole recorded assemblage, and no site plan on the record places a structure on them. Source: FEMA NFHL — ArcGIS REST, public/NFHL/MapServer/28 'Flood Hazard Zones'; finding committed at data/reference/hydrology/fort-wayne/campus-floodzone.yaml."
       ]
-    }
+    },
+    "modules": [
+      {
+        "id": "waters-fill",
+        "title": "Streams and wetlands filled",
+        "dek": "This project needed a water-quality certification to fill or move regulated waters on its site. This reads what the certification allows.",
+        "trigger": {
+          "basis": "A water-quality certification for this project (WQC001454, Indiana DEM, Office of Water Quality (Waterways Section)) states impacts to regulated streams and wetlands.",
+          "sources": [
+            "data/documents/idem/fort-wayne/notice_20260403_401_wqc001454.pdf",
+            "data/documents/idem/fort-wayne/043026-IDEM-Hearing-ORIGINAL.pdf",
+            "data/documents/idem/fort-wayne/public-comments-compiled.pdf",
+            "data/documents/idem/fort-wayne/Response-to-Public-Comments-WQC001454-Project-Zodiac-Phase-3-Google-Data-Center.pdf",
+            "data/documents/idem/fort-wayne/WQC001454-Section-401-WQC-Approval.pdf"
+          ]
+        },
+        "status": "data",
+        "statusReasons": [],
+        "stats": [
+          {
+            "label": "Wetland filled",
+            "value": "0.84",
+            "unit": "acres",
+            "evidence": "verified",
+            "basis": "grounded",
+            "sub": "as certified in WQC001454",
+            "source": null,
+            "warn": null
+          },
+          {
+            "label": "Stream permanently relocated",
+            "value": "3,415",
+            "unit": "linear ft",
+            "evidence": "verified",
+            "basis": "grounded",
+            "sub": "as certified in WQC001454",
+            "source": null,
+            "warn": null
+          },
+          {
+            "label": "Stream temporarily disturbed",
+            "value": "68",
+            "unit": "linear ft",
+            "evidence": "verified",
+            "basis": "grounded",
+            "sub": "as certified in WQC001454",
+            "source": null,
+            "warn": null
+          },
+          {
+            "label": "Fill placed in regulated waters",
+            "value": "3,794",
+            "unit": "cubic yd",
+            "evidence": "verified",
+            "basis": "grounded",
+            "sub": "as certified in WQC001454",
+            "source": null,
+            "warn": null
+          }
+        ],
+        "gaps": [],
+        "caveats": [
+          "These are the impacts the certification states, not a field measurement of what was built.",
+          "Mitigation the certification requires: 160 lf of stream credits, Maumee Service Area (Indiana Stream and Wetland Mitigation Program).",
+          "Mitigation the certification requires: 2.52 acres of forested wetland credits, the Openings mitigation bank.",
+          "Mitigation the certification requires: on-site creation of 3,255 lf of open stream channel.",
+          "Certification status on the record: issued over organized public opposition."
+        ]
+      }
+    ]
   },
   {
     "chapter": "air",
