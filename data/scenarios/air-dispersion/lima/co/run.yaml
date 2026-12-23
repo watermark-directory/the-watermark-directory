@@ -8,6 +8,12 @@ factors_basis: permit
 load_regime: load
 no2_conversion: null
 terrain: FLAT
+model_options:
+- NonDFAULT
+- CONC
+- FLAT
+- RURAL
+- ADJ_U*
 run_date: '2026-12-23'
 engine:
   version: '*** AERMOD - VERSION 26135 *** *** Watermark AERMOD screening: lima CO
@@ -27,8 +33,8 @@ engine:
       as printed, largest relative difference 1.91e-04; 0 of 53 cases did not complete'
 deck:
   name: aermod.inp
-  sha256: c6210c13c4051ea06cf0bde08b79529b54c069055bd0d219a3ee712d37f1e70b
-  bytes: 15848
+  sha256: 6198b4e1c43e8c6bc95e42b54bf2b076532effa04e901363db2b0bd5ff36f27b
+  bytes: 15841
 met:
   year: 2023
   surface_wban: 04850
@@ -153,16 +159,31 @@ met:
   - 'AERMET messages: {''W30'': 100, ''W31'': 1, ''W33'': 1, ''W76'': 365}.'
 plotfiles:
 - name: 1.plt
-  sha256: bf697b091a10d1f981943abfd26289c19ffb953e364c2276f68b4d8309e84d7d
+  sha256: 095b051e04a696f3cc3509e2d7121cadfc8a06b139cc615b00937d4f1576036f
   bytes: 337735
   averaging_period: '1'
   receptors: 2855
+  statistic: 'PLOT FILE OF HIGH 2ND HIGH 1-HR VALUES FOR SOURCE GROUP: ALL'
 - name: 8.plt
-  sha256: 7c7d061d989bd97ec1acd3adb08c0a4b7c5b5245fa83d37ba04d590da1c734b9
+  sha256: cdebbfdc9429669bd5082c1a08f9b7960745699e2f404a34fd0e004f5a479a63
   bytes: 337735
   averaging_period: '8'
   receptors: 2855
+  statistic: 'PLOT FILE OF HIGH 2ND HIGH 8-HR VALUES FOR SOURCE GROUP: ALL'
 fatal_errors: 0
-warnings: 258
-output_sha256: 87b00b6e2636ae29db8a7943793a69d33a88ed804270d8f9e53fa04f6eb0763c
+warnings: 51
+warning_tally:
+- code: W186
+  pathway: ME
+  count: 1
+  first: 'MEOPEN: THRESH_1MIN 1-min ASOS wind speed threshold used 0.50'
+- code: W187
+  pathway: ME
+  count: 1
+  first: 'MEOPEN: ADJ_U* Option for Stable Low Winds used in AERMET'
+- code: W733
+  pathway: CN
+  count: 49
+  first: 'AVER: 8-hr avg, < 6 hours of data, calms policy used. 2023040108'
+output_sha256: 7ee4dc9eb46068a05b0d7b48ae33d7f30ab48eb49e5cf333f0cec2777222d04e
 synthetic: false

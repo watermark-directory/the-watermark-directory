@@ -103,9 +103,13 @@ One run is one directory, `data/scenarios/air-dispersion/<site>/<pollutant>/`:
 
 `aermod.out` is not committed (megabytes of receptor tables); its hash is.
 
-**What is refused at write time.** A non-zero exit, no message summary, any fatal error, a
-missing or short plotfile, no version banner, a `.sfc` whose header names other stations than
-the deck, and a met directory with no `met.yaml`. `met.yaml` is the modeller's account of the
+**What is refused at write time.** A non-zero exit, no message summary (AERMOD writes one after
+reading the deck and one after executing; a clean first with no second is a run that stopped
+part-way), any fatal error, a missing or short plotfile, a plotfile whose own `AVE` and `RANK`
+columns or header are not the statistic the deck asks that period for, a non-finite
+concentration, a plotfile whose `MODELING OPTIONS USED` line names another terrain option than
+the deck, no version banner, a `.sfc` whose header names other stations than the deck, and a
+met directory with no `met.yaml`. `met.yaml` is the modeller's account of the
 meteorology; at minimum it states the surface-characteristics method, its evidence standing and
 its citation. A concentration from meteorology nobody can describe is not publishable here.
 
@@ -119,12 +123,51 @@ the NAAQS forms. The export rebuilds it and compares hashes:
 | run committed, deck matches | `available: true`, screens, `run.state: current` | `data` |
 | run committed, deck differs | `available: false`, no screens, `run.state: stale` + `reasons` | `partial` |
 
+The chapter column is per site, and the rows are per pollutant: the chapter is `data` only when
+**every** pollutant the site screens has a current run. A corrected NOx rate makes the NOx run
+stale and leaves CO current; the chapter then reads `partial` and names NOx, and the table keeps
+the NOx rows with the peak withheld and the verdict "run is stale: result withheld" (each feed
+row carries its `standards` for this). Dropping them would leave "CO below the standard before
+background" as the only thing a reader sees, for a site whose withheld run is the one over.
+
 A stale run is marked, not refused. An upstream correction (a re-read permit rate, a parcel
 edit) must be able to land without an engine; what it must not do is leave a concentration
 standing that was computed from the superseded input. The bundle re-export that the correction
 forces is what shows the air chapter dropping back to `partial` in the diff. A plotfile whose
 hash no longer matches its manifest, or a met file under `data/reference/air/<site>/met/` that
-differs from the one the run read, makes the run stale the same way.
+differs from the one the run read, makes the run stale the same way. So does a plotfile that is
+not what the manifest calls it: the resolver reads each file's own `AVE` and `RANK` columns, its
+statistic header and its options line, so swapping two `averaging_period` labels in `run.yaml`
+cannot publish an annual mean as a 1-hour value. A non-finite value makes the run stale too, and
+`parse_plotfile` raises on one: `NaN > standard` is false, so a NaN that reached the screen
+would read as "not over".
+
+**What AERMOD ran is read from AERMOD.** `run.terrain` and `run.model_options` are the
+plotfiles' `MODELING OPTIONS USED` line, never the deck's request. The two differed once. The
+flat deck was written `MODELOPT DFAULT CONC FLAT`; `FLAT` is not a regulatory default option,
+so AERMOD overrode it (`CO W206 MODOPT: Regulatory DFAULT Overrides Non-DFAULT Option For
+FLAT`), ran `ELEV` with every elevation defaulted to zero (`RE W214 RECART: ELEV Input
+Inconsistent With Option: Defaults Used`), and said so only in its own output, while the
+manifest and the published caveat said FLAT. A flat deck now never asks for `DFAULT`
+(`inp.control_pathway`); AERMOD labels the run `NonDFAULT CONC FLAT`, and no other option
+departs from the regulatory default. An `ELEV` deck still asks for `DFAULT`. The measured
+effect of the override, by re-making all four runs with `FLAT` honoured and comparing every
+receptor of every plotfile with the overridden run's: none. All 24,272 values (eight plotfiles,
+2,855 receptors each at Lima and 3,213 at Portsmouth) are identical as printed, so with every
+elevation and hill height at zero AERMOD's `ELEV` and `FLAT` paths agree here and the station's
+`PROFBASE` did not enter. The published figures did not move; what was wrong was the stated
+option. The override also accounted for most of each run's warnings: 258 to 617 before, 3 on
+each NOx run and 51 on each CO run now, every one listed by code in `warning_tally`.
+
+**Warnings are recorded by code.** `aermod.out` is megabytes of receptor tables and is not
+committed, so `run.warning_tally` lists each warning code AERMOD raised, how often, and the
+first message of it. A count alone cannot tell a default AERMOD filled in from an option it
+overrode.
+
+**A re-pin does not make a run stale.** A run made by an older pinned build is still that
+engine's result, and its manifest names the source it was built from. `air run --check` reports
+a current run made by a different build than `.aermod.toml` now pins; re-running it is a
+decision, made with the new build's `aermod-validate` result in hand.
 
 The published configuration is fixed in one function (`runs.published_deck`): permit load-point
 rate, every NAAQS period the pollutant has, flat terrain, ±2.5 km at 100 m. `watermark air run`

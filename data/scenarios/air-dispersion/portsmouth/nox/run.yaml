@@ -8,6 +8,13 @@ factors_basis: permit
 load_regime: load
 no2_conversion: ARM2
 terrain: FLAT
+model_options:
+- NonDFAULT
+- CONC
+- FLAT
+- ARM2
+- RURAL
+- ADJ_U*
 run_date: '2026-12-23'
 engine:
   version: '*** AERMOD - VERSION 26135 *** *** Watermark AERMOD screening: portsmouth
@@ -27,8 +34,8 @@ engine:
       as printed, largest relative difference 1.91e-04; 0 of 53 cases did not complete'
 deck:
   name: aermod.inp
-  sha256: 90df580abc247932657135bf47c9cd0b08ae19ffb8f72975e1df89bb8a7e443e
-  bytes: 31858
+  sha256: 7c363549f05c59e60d0c908ef1a2d9d293479654e86e8522be67dab87cead750
+  bytes: 31851
 met:
   year: 2023
   surface_wban: 03860
@@ -152,16 +159,33 @@ met:
   - 'AERMET messages: {''W30'': 100, ''W31'': 1, ''W33'': 1, ''W76'': 365}.'
 plotfiles:
 - name: 1.plt
-  sha256: 1c180ea92effc066db3b042ee7783817ebef0ec2618673f814c854e262933861
+  sha256: 035f87d7041a6b95837cc18e2b08b662aeca8549e73a682324078c2a2f74734b
   bytes: 428239
   averaging_period: '1'
   receptors: 3213
+  statistic: 'PLOT FILE OF 8TH-HIGHEST MAX DAILY 1-HR VALUES AVERAGED OVER 1 YEARS
+    FOR SOURCE GROUP: ALL'
 - name: annual.plt
-  sha256: 761b6938dc73051aef989d74621f46b3a0cceceda502570f75a7d331ad748fde
+  sha256: b5bc8a2c9ee714e04fa1d5703e64200ba067bc5c0d504724c73e29cc3f7e5777
   bytes: 347842
   averaging_period: ANNUAL
   receptors: 3213
+  statistic: 'PLOT FILE OF ANNUAL VALUES AVERAGED ACROSS 1 YEARS FOR SOURCE GROUP:
+    ALL'
 fatal_errors: 0
-warnings: 617
-output_sha256: 4916c23028acb45fbfa330be8f2181a32296fe8e40ae1133c7164979a12091e8
+warnings: 3
+warning_tally:
+- code: W186
+  pathway: ME
+  count: 1
+  first: 'MEOPEN: THRESH_1MIN 1-min ASOS wind speed threshold used 0.50'
+- code: W187
+  pathway: ME
+  count: 1
+  first: 'MEOPEN: ADJ_U* Option for Stable Low Winds used in AERMET'
+- code: W361
+  pathway: CO
+  count: 1
+  first: 'COCARD: Multiyear PERIOD/ANNUAL values for NO2/SO2 require MULTYEAR Opt'
+output_sha256: 67a031e820fc1aafd4026167a27610fae30175e50f1899140cdf3270da270200
 synthetic: false
