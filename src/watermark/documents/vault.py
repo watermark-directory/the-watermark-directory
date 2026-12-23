@@ -684,8 +684,9 @@ def hydrate(
             # ⚠️ A pointer hash-MATCHES the record, because an oid is the content's sha256 — which
             # is what makes the manifest derivable without the bytes, and what would make a naive
             # "does it match?" check read an unmaterialized stub as satisfied. It is not: nothing
-            # can read it. Named separately so `--check` keeps the guard `bundle-freshness.yml`
-            # has today, where a pointer parsed as data yields zero rows rather than an error.
+            # can read it. Named separately so `--check` keeps the guard the (since retired)
+            # `bundle-freshness.yml` sweep had, where a pointer parsed as data yields zero rows
+            # rather than an error.
             #
             # But *hash-matches* is the premise, and it has to be checked rather than assumed. A
             # pointer naming some OTHER digest is a divergence between two committed records —

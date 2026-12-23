@@ -554,7 +554,7 @@ def test_air_gap_a_citation_without_a_fleet_names_no_fleet() -> None:
     ("site", "expected"),
     [
         # Portsmouth left this list when its permit was wired: its chapter is `partial`, not a gap
-        # (test_air_reads_partial_on_the_committed_bundles_with_no_run).
+        # (test_air_reads_partial_on_the_exported_bundles_with_no_run).
         ("sandusky", _FINAL),
         ("fort-wayne", _FINAL),
         ("springfield", _FINAL),
@@ -562,8 +562,10 @@ def test_air_gap_a_citation_without_a_fleet_names_no_fleet() -> None:
         ("bowling-green", _NOTHING),
     ],
 )
-def test_air_gap_matches_the_committed_record(site: str, expected: str) -> None:
-    feeds = Path(__file__).parent.parent / "web" / "sites" / site / "feeds"
+def test_air_gap_matches_the_committed_record(
+    site_bundle: Callable[[str], Path], site: str, expected: str
+) -> None:
+    feeds = site_bundle(site) / "feeds"
     payloads = {
         name: json.loads((feeds / f"{name}.json").read_text())
         for name in ("facility", "records", "leads")
@@ -766,8 +768,10 @@ def test_air_row_marked_available_with_no_screen_is_not_a_run() -> None:
 
 
 @pytest.mark.parametrize("site", ["lima", "portsmouth"])
-def test_air_reads_partial_on_the_committed_bundles_with_no_run(site: str) -> None:
-    feeds = Path(__file__).parent.parent / "web" / "sites" / site / "feeds"
+def test_air_reads_partial_on_the_exported_bundles_with_no_run(
+    site_bundle: Callable[[str], Path], site: str
+) -> None:
+    feeds = site_bundle(site) / "feeds"
     rows = json.loads((feeds / "air-dispersion.json").read_text())
     assert rows and not any(r["available"] or r["screens"] for r in rows)
     shipped = {r["chapter"]: r for r in json.loads((feeds / "impact-study.json").read_text())}

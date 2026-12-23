@@ -64,8 +64,16 @@ jobs:
               - '.github/workflows/ci.yml'
             data:
               - 'data/**'
+            # The site AND everything its content is built from. `web/sites/` is generated from
+            # the corpus by the exporter (the `bundles` job below), so a data or exporter change
+            # moves what the site builds against exactly as a `web/` change does. While the
+            # bundles were committed a data PR re-exported them and so touched `web/**` itself;
+            # naming the inputs here is what keeps that PR building the site now that it does not.
             frontend:
               - 'web/**'
+              - 'data/**'
+              - 'src/watermark/**'
+              - 'uv.lock'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -92,12 +100,10 @@ jobs:
               - '.yidam/authorship.yml'
               - 'mise.toml'
               - '.github/workflows/ci.yml'
-            # The committed-bundle drift gate (#2165): anything an export reads (the corpus,
-            # the exporter) or anything it is compared against (the committed bundles).
+            # The export gate: anything an export reads (the corpus, the exporter).
             bundles:
               - 'data/**'
               - 'src/watermark/**'
-              - 'web/sites/**'
               - 'uv.lock'
               - '.github/workflows/ci.yml'
             markdown:
@@ -190,6 +196,14 @@ jobs:
       #     ingest — not here. Catching it here means R2 credentials in Actions; a separate decision.
       - name: Vault manifest check
         run: uv run watermark documents manifest --check
+
+      # Passage-index drift, REPORTED and never gated (it moved here from the retired weekly
+      # bundle-freshness sweep). Cheap and byte-independent: it compares the published SET, opening
+      # no PDF. A rebuild is not attempted here on purpose — `watermark passages` needs the source
+      # bytes and tesseract, and a rebuild without tesseract would turn repaired pages back into
+      # the damaged text layer.
+      - name: Report passage-index drift
+        run: uv run watermark passages --check || true
 
       # Sites-registry gate (#1027): YAML identity ↔ Python SITES ↔ sites-registry.json in sync.
       - name: Sites registry check
@@ -468,25 +482,26 @@ jobs:
           [ -n "$pinned_at" ] && days=", pinned $(( ( $(date +%s) - pinned_at ) / 86400 )) day(s) ago"
           echo "::notice::yidam pin is $behind commit(s) behind upstream$days — re-pin .yidam.toml to adopt."
 
-  # Committed-bundle drift gate (#2165): `web/sites/<slug>/` is a build artifact of the corpus
-  # that nothing recomputes, so a data PR that does not re-export ships a stale bundle, and one
-  # exported BEFORE its data was committed ships `corpus-index.updated: null`. Until this gate
-  # the only sweep was the weekly bundle-freshness.yml, so drift surfaced days late as a bot PR
-  # rather than in the review that caused it.
+  # The export gate, and the one place CI builds the offline bundles (`web/sites/<slug>/`).
   #
-  # The merge-time half of #2165 is NOT gated here and cannot be: a rebase or squash merge
-  # rewrites the git date `updated` carries, after this job has run. `export --check` compares
-  # that field for presence, not value (watermark.site.committed._VOLATILE_ROW_FIELDS), so the
-  # merge cannot turn a green bundle red.
+  # Two jobs in one, because they are the same work:
+  #   * A GATE, rolled into the required `check`: every registered site must still export from
+  #     this commit. A data-only PR skips lint/types/test (#861), so without this leg nothing
+  #     REQUIRED would notice an ingest that makes the exporter raise.
+  #   * The BUILD INPUT for the two frontend legs, handed over as an artifact so they stay pure
+  #     Node and all three read the same bytes. It therefore also runs on a `web/`-only change.
   #
-  # fetch-depth: 0 is load-bearing, not a nicety. `updated` comes from `git log -- data`, and a
-  # shallow clone does not fail — its boundary commit lists every path, so every row reads
-  # HEAD's date and a null row would be masked. blob:none keeps it a blobless partial clone
-  # (trees only), the same trade the `catalog` leg makes. Its own job, not a `catalog` step,
-  # because the full sweep is ~9 min for every registered site and runs in parallel.
+  # `web/sites/` used to be committed, and this job used to re-export it and compare byte for byte
+  # (#2165) — a gate that existed because a committed build artifact is recomputed by nothing. It
+  # is generated now (see web/sites/README.md), so there is nothing to drift and nothing to compare.
+  #
+  # fetch-depth: 0 is load-bearing, not a nicety. `corpus-index.updated` comes from `git log --
+  # data`, and a shallow clone does not fail — its boundary commit lists every path, so every row
+  # reads HEAD's date. blob:none keeps it a blobless partial clone (trees only), the same trade
+  # the `catalog` leg makes.
   bundles:
     needs: changes
-    if: ${{ needs.changes.outputs.bundles == 'true' }}
+    if: ${{ needs.changes.outputs.bundles == 'true' || needs.changes.outputs.frontend == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -495,8 +510,25 @@ jobs:
           fetch-depth: 0
           filter: blob:none
       - uses: ./.github/actions/setup-python-env
-      - name: Committed bundles match a fresh export
-        run: uv run watermark export --check --all
+      - name: Export every registered site (offline bundles)
+        run: uv run watermark export --offline --all
+      # Guard the hand-off: an upload of an empty tree would fail the frontend legs somewhere far
+      # less obvious than here.
+      - name: Every registered site produced a bundle
+        run: |
+          want=$(uv run python -c "from watermark.sites import SITES; print(len(SITES))")
+          got=$(find web/sites -mindepth 2 -maxdepth 2 -name manifest.json | wc -l | tr -d ' ')
+          echo "registered sites: $want · bundles written: $got"
+          [ "$want" = "$got" ]
+      - name: Hand the bundles to the frontend legs
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-bundles
+          path: |
+            web/sites
+            !web/sites/README.md
+          if-no-files-found: error
+          retention-days: 1
 
   # The required backend status check (#682): a thin aggregator over the three legs above.
   # It keeps the job name `check` (the gate keys on it — see .github/config/index.ts
@@ -524,20 +556,21 @@ jobs:
           done
           echo "All backend legs passed or were skipped."
 
-  # Build the Astro/MDX site (Epic #54). Decoupled from the Python job: it
-  # builds against the committed web/sites/ fixtures via WATERMARK_BUNDLE_DIR,
-  # so no uv/LFS and no Python export are needed here. WATERMARK_SKIP_EXPORT tells the
-  # watermarkBundle Vite plugin to skip its buildStart shell-out; WATERMARK_BUNDLE_DIR
-  # points bundle.ts at the committed fixtures (an explicit opt-in — no longer a silent
-  # fallback). The parity-gated Pages build (which runs the real export) is pages.yml.
+  # Build the Astro/MDX site (Epic #54). Pure Node: it builds against the offline bundles the
+  # `bundles` job exported and uploaded (`web/sites/<slug>/`, generated — never committed), so no
+  # uv and no Python export run here. WATERMARK_SKIP_EXPORT tells the watermarkBundle Vite plugin
+  # to skip its buildStart shell-out; WATERMARK_BUNDLE_DIR points bundle.ts at the downloaded tree
+  # (an explicit opt-in — no longer a silent fallback). The parity-gated Pages build (which runs
+  # the real export, vectors included) is pages.yml.
   #
   # Two PARALLEL legs, like the backend's: `frontend` is the build and the four guards that read
   # its `dist/`; `frontend-static` is everything that needs no artifact (lint, types, tests).
   # Run serially in one job they took ~2 min, and neither half waits on the other — the build
   # leg alone is the critical path (~70 s). Each leg repeats the ~15 s install, which is the
-  # price of a runner of its own.
+  # price of a runner of its own. Both wait on `bundles`; if it fails there is nothing to build
+  # against, and they are skipped rather than failing somewhere less legible.
   frontend:
-    needs: changes
+    needs: [changes, bundles]
     if: ${{ needs.changes.outputs.frontend == 'true' }}
     runs-on: ubuntu-latest
     env:
@@ -567,6 +600,13 @@ jobs:
         working-directory: .
         run: pnpm install --frozen-lockfile
 
+      # The offline bundles this leg builds and tests against — exported once by `bundles`.
+      - name: Fetch the offline bundles
+        uses: actions/download-artifact@v4
+        with:
+          name: offline-bundles
+          path: web/sites
+
       - name: Build
         run: pnpm run build
 
@@ -595,7 +635,7 @@ jobs:
 
   # The artifact-free half of the frontend gate; see the note above `frontend`.
   frontend-static:
-    needs: changes
+    needs: [changes, bundles]
     if: ${{ needs.changes.outputs.frontend == 'true' }}
     runs-on: ubuntu-latest
     env:
@@ -620,6 +660,13 @@ jobs:
       - name: Install dependencies
         working-directory: .
         run: pnpm install --frozen-lockfile
+
+      # The offline bundles this leg builds and tests against — exported once by `bundles`.
+      - name: Fetch the offline bundles
+        uses: actions/download-artifact@v4
+        with:
+          name: offline-bundles
+          path: web/sites
 
       - name: Lint + format (Biome)
         run: pnpm run lint

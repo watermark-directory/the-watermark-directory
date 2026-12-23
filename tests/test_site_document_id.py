@@ -25,7 +25,6 @@ from watermark.site.document_id import (
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CORE_SRC = REPO_ROOT / "web" / "packages" / "core" / "src"
 VECTORS_PATH = CORE_SRC / "__fixtures__" / "document-id-vectors.json"
-LIMA_DOCUMENTS = REPO_ROOT / "web" / "sites" / "lima" / "feeds" / "documents.json"
 
 # Crockford base32, lower-cased — deliberately without i/l/o/u.
 ALPHABET = "0123456789abcdefghjkmnpqrstvwxyz"
@@ -37,8 +36,11 @@ def _vectors() -> list[dict[str, str]]:
     return vectors
 
 
-def _lima_rels() -> list[str]:
-    collections = json.loads(LIMA_DOCUMENTS.read_text(encoding="utf-8"))
+@pytest.fixture(scope="module")
+def lima_rels(lima_bundle: Path) -> list[str]:
+    """Every document rel Lima's export publishes — read off the shared session export."""
+    documents = lima_bundle / "feeds" / "documents.json"
+    collections = json.loads(documents.read_text(encoding="utf-8"))
     return [entry["rel"] for collection in collections for entry in collection["entries"]]
 
 
@@ -60,21 +62,21 @@ def test_vectors_cover_the_multibyte_cases_that_break_cross_runtime_hashes() -> 
     assert "4-byte UTF-8" in notes
 
 
-def test_handles_are_fixed_width_lowercase_crockford() -> None:
-    for rel in _lima_rels():
+def test_handles_are_fixed_width_lowercase_crockford(lima_rels: list[str]) -> None:
+    for rel in lima_rels:
         handle = document_id(rel)
         assert len(handle) == DOCUMENT_ID_LENGTH
         assert set(handle) <= set(ALPHABET)
 
 
-def test_ambiguous_glyphs_never_appear() -> None:
+def test_ambiguous_glyphs_never_appear(lima_rels: list[str]) -> None:
     """i/l/o/u are excluded so a handle re-typed off a filing can't collide via 1/l or 0/O."""
-    seen = {char for rel in _lima_rels() for char in document_id(rel)}
+    seen = {char for rel in lima_rels for char in document_id(rel)}
     assert not (seen & set("ilou"))
 
 
-def test_no_collision_across_the_committed_corpus() -> None:
-    rels = _lima_rels()
+def test_no_collision_across_the_committed_corpus(lima_rels: list[str]) -> None:
+    rels = lima_rels
     # 3247 → 3250 (#1966): refreshing the lagging committed Lima bundle surfaced three `odd/`
     # documents it predated — the DeWine tax-exemption-pause release and two Ohio Tax Credit
     # Authority minutes.
@@ -368,8 +370,8 @@ def test_pin_wins_over_the_derivation(monkeypatch: pytest.MonkeyPatch) -> None:
     assert document_id("oepa/van-wert/other.pdf") != "zzzzzzzz"
 
 
-def test_permalink_is_flat_regardless_of_corpus_depth() -> None:
-    deepest = max(_lima_rels(), key=lambda rel: rel.count("/"))
+def test_permalink_is_flat_regardless_of_corpus_depth(lima_rels: list[str]) -> None:
+    deepest = max(lima_rels, key=lambda rel: rel.count("/"))
     assert deepest.count("/") == 11  # 12 segments — the route it replaces rendered at 16
     assert doc_permalink_for_rel(deepest).strip("/").count("/") == 1
     assert doc_permalink("7k3m9qpb") == "/doc/7k3m9qpb/"
