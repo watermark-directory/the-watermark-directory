@@ -95,7 +95,7 @@
     "origin": "lead",
     "question": "The Constant Company's $901M Springfield sales-tax exemption — is it the CMH01 campus?",
     "detail": "The Ohio Tax Credit Authority's 2025-10-27 minutes approve a 50%, 10-year data-center sales-tax exemption for The Constant Company, LLC (Vultr's parent [reference]) for a project in the City of Springfield: 20 FTE, $1,500,000 payroll, $901,311,378 fixed assets, term 2026-01-01 to 2035-12-31. No address is given. [inference] it is the Vultr tranche at the 5C campus, but nothing on that record says so. Owed: the TCA agreement and its project location; Crusoe's reported December 2025 award was not found in TCA minutes.",
-    "source": "https://dam.assets.ohio.gov/image/upload/development.ohio.gov/business/stateincentives/Meeting_Minutes_10.27.2025.pdf",
+    "source": "data/extracted/springfield/incentive-instruments.yaml (STATE-DATA-CENTER-TAX-EXEMPTION) · data/documents/odd/tca/Meeting_Minutes_10.27.2025.pdf",
     "kind": "question",
     "status": "unanswered",
     "issue": 1413,

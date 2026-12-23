@@ -120,7 +120,7 @@
     "id": "CRA-TERMS",
     "origin": "lead",
     "question": "What abatement did the commissioners actually grant, and to whom?",
-    "detail": "Secondary sources conflict: 75% for 15 years with a PILOT, against a commissioner-quoted \"closer to a 50% effective rate\". The CRA agreement and the 2026-01-22 resolution would settle the terms and name the signatory. An Open Meetings Act suit (McDavid v. Board of Commissioners) alleges the CRA was created in improper executive sessions; its docket is unsearched.",
+    "detail": "Secondary sources conflict: 75% for 15 years with a PILOT, against a commissioner-quoted \"closer to a 50% effective rate\". The CRA agreement and the 2026-01-22 resolution would settle the terms and name the signatory. An Open Meetings Act suit (McDavid v. Board of Commissioners) alleges the CRA was created in improper executive sessions; its docket is unsearched. SEARCHED 2026-12-23, AND WHERE IT STOPPED: Scioto County publishes no commissioners' agendas, minutes or resolutions online, and the domain sciotocountyohio.com is parked. The Green Local Schools site refused the request (HTTP 403) and the county career-technical center's site (sciototech.org) returned a server error (HTTP 520), so neither board's record was read. The Common Pleas docket search was not submitted. Nothing was obtainable, so this site carries no incentive register, and the producer of the gap is the Scioto County Board of Commissioners.",
     "source": "data/extracted/portsmouth/data-centers.md §1 (financial / tax instruments)",
     "kind": "question",
     "status": "unanswered",

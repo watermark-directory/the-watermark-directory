@@ -855,6 +855,62 @@
     }
   },
   {
+    "id": "wilmington-incentive-instruments",
+    "title": "Wilmington — Amazon Cosler Farm campus incentive instruments (the register)",
+    "scope": "extracted",
+    "collection": "wilmington",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Twelve documents from the City of Wilmington's public Google Drive legislation folders, fetched 2026-12-23: the signed TIF Ordinance O-25-78 with its exhibits and the staff letter, the signed CRA area Ordinance O-25-57, the proposed CRA agreement and school compensation agreement under O-25-73 (packet texts), the proposed R-26-57 development and water services agreement, and two sets of council minutes. Bytes and provenance: data/documents/wilmington/council/filename-map.yaml. Image-only scans were read by OCR at 300 DPI with every figure carried verified against the rendered page image.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:wilmington",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "incentive-package",
+      "tax-increment-financing",
+      "cra",
+      "tax-abatement",
+      "school-compensation",
+      "development-agreement",
+      "amazon",
+      "cosler-farm",
+      "clinton-county",
+      "wilmington"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/wilmington/incentive-instruments.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "2cd02cb89bce4ddef96d38403ee4f13f018cd4a62642a0f35e0fff9e90a69b02",
+      "size_bytes": 77166,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Twelve documents from the City of Wilmington's public Google Drive legislation folders, fetched 2026-12-23: the signed TIF Ordinance O-25-78 with its exhibits and the staff letter, the signed CRA area Ordinance O-25-57, the proposed CRA agreement and school compensation agreement under O-25-73 (packet texts), the proposed R-26-57 development and water services agreement, and two sets of council minutes. Bytes and provenance: data/documents/wilmington/council/filename-map.yaml. Image-only scans were read by OCR at 300 DPI with every figure carried verified against the rendered page image.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "wilmington-power-instruments",
     "title": "Wilmington — the AES Ohio 345 kV build-out, PJM M-3 Need Dayton-2025-002 + OPSB 25-0871-EL-BLN (Extractions)",
     "scope": "extracted",

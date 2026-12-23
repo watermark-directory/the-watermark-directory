@@ -384,22 +384,12 @@
     "model": {
       "id": "fiscal",
       "facilityKey": "project-bosc",
-      "status": "gap",
+      "status": "partial",
       "statusReasons": [
-        "no fiscal accounting and no incentive instrument is on the record"
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost"
       ],
       "stats": [],
-      "gaps": [
-        {
-          "wouldScreen": "what tax revenue is being traded away and for how long, before the trade is approved.",
-          "missingRecord": "the county auditor's abatement report and the year-by-year exemption ledger — public records, none produced into this record. Where the agreement itself is on the record it states the TERMS of the trade, never its cost to the taxing bodies.",
-          "producer": "the county auditor, the school board, and the enterprise-zone/CRA agreement itself",
-          "leadIds": [
-            "PRR-04",
-            "GH-35"
-          ]
-        }
-      ],
+      "gaps": [],
       "caveats": []
     }
   },

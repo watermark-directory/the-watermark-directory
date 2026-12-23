@@ -39,7 +39,7 @@
     "label": "Findlay",
     "scope": "site",
     "links_out": 3,
-    "links_in": 93,
+    "links_in": 94,
     "lines": 14,
     "updated": null
   },
@@ -1152,6 +1152,17 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 25,
+    "updated": null
+  },
+  {
+    "id": "question/lead-incentive-instruments-negative",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "No tax-incentive instrument for the Megawatt Hub was found on the County's record",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 26,
     "updated": null
   },
   {

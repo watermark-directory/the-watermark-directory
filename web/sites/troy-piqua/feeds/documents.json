@@ -35,5 +35,117 @@
         "supersedes": []
       }
     ]
+  },
+  {
+    "slug": "troy-piqua",
+    "title": "Troy Piqua",
+    "description": "",
+    "entries": [
+      {
+        "rel": "troy-piqua/city-commission/Development Agreement City-Klondike signed Feb 2026 - No metadata.pdf",
+        "name": "Development Agreement City-Klondike signed Feb 2026 - No metadata.pdf",
+        "size_bytes": 5849121,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "troy-piqua/city-commission/Development Agreement First Amendment April 2026.pdf",
+        "name": "Development Agreement First Amendment April 2026.pdf",
+        "size_bytes": 696420,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "troy-piqua/city-commission/Development Agreement Second Amendment August 2026.pdf",
+        "name": "Development Agreement Second Amendment August 2026.pdf",
+        "size_bytes": 556875,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "troy-piqua/city-commission/Resolution No. R-114-25 - No metadata_202605220857195488.pdf",
+        "name": "Resolution No. R-114-25 - No metadata_202605220857195488.pdf",
+        "size_bytes": 216383,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "troy-piqua/city-commission/TIF Agreement City-Klondike signed Feb 2026 - No metadata.pdf",
+        "name": "TIF Agreement City-Klondike signed Feb 2026 - No metadata.pdf",
+        "size_bytes": 3232106,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "troy-piqua/city-commission/TIF Compensation Agreement City-PCSD-UJVS signed Feb 2026 - No metadata.pdf",
+        "name": "TIF Compensation Agreement City-PCSD-UJVS signed Feb 2026 - No metadata.pdf",
+        "size_bytes": 5743800,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "troy-piqua/city-commission/TIF Ordinance No. O-18-25 - No metadata_202605220857151431.pdf",
+        "name": "TIF Ordinance No. O-18-25 - No metadata_202605220857151431.pdf",
+        "size_bytes": 593795,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      }
+    ]
   }
 ]

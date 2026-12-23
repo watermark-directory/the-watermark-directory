@@ -1,6 +1,6 @@
 {
   "site": "fort-wayne",
-  "catalog_version": "d5f1088528e0dfb0dad5074ff0ebac9ba9af13b13f6655d2fd38c3038ca38cad",
+  "catalog_version": "e8bf4e852cad92f9310cdd59ddade8488f934aba854ca09f5c35d2161d8d0462",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -780,6 +780,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:fort-wayne:fort-wayne-incentive-instruments",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "fort-wayne-incentive-instruments",
+      "title": "Fort Wayne — Google Project Zodiac / Hatchworks incentive instruments (the register)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:fort-wayne:gleif",
       "kind": "dataset",
       "site": "fort-wayne",
@@ -1154,6 +1162,14 @@
       "local_id": "project-zodiac-campus",
       "title": "Project Zodiac campus",
       "feed": "places"
+    },
+    {
+      "handle": "record:fort-wayne:fort-wayne/incentive-instruments.yaml",
+      "kind": "record",
+      "site": "fort-wayne",
+      "local_id": "fort-wayne/incentive-instruments.yaml",
+      "title": "Google \"Project Zodiac\" (Hatchworks LLC), 5801 Adams Center Road — the real-property abatement, the data-center personal-property exemption and the Taxpayer Agreement, held as bills as introduced and an unexecuted form, with the minutes that record their adoption",
+      "feed": "records"
     },
     {
       "handle": "record:fort-wayne:fort-wayne/wwtp-in0032191.dmr.yaml",

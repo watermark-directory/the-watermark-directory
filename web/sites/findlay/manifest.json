@@ -2,9 +2,9 @@
   "site": "findlay",
   "bundle_version": "1.0.0",
   "contract_version": "2.16.0",
-  "generated_at": "2026-12-23T16:49:06+00:00",
+  "generated_at": "2026-12-23T17:50:25+00:00",
   "feed_count": 37,
-  "row_total": 1775,
+  "row_total": 1779,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -117,7 +117,7 @@
       "media_type": "application/json",
       "schema": "schemas/leads.schema.json",
       "kind": "collection",
-      "count": 45
+      "count": 46
     },
     {
       "name": "rsei",
@@ -261,7 +261,7 @@
       "media_type": "application/json",
       "schema": "schemas/open-questions.schema.json",
       "kind": "collection",
-      "count": 41
+      "count": 42
     },
     {
       "name": "impact-study",
@@ -293,7 +293,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 171
+      "count": 172
     },
     {
       "name": "corpus-nodes",
@@ -301,7 +301,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 171
+      "count": 172
     },
     {
       "name": "ask-embeddings",

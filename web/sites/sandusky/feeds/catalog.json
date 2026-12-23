@@ -741,6 +741,61 @@
     }
   },
   {
+    "id": "sandusky-incentive-instruments",
+    "title": "Sandusky · Perkins Twp — Aligned NEO-01 incentive instruments (the register)",
+    "scope": "extracted",
+    "collection": "sandusky",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "A register over the three Perkins Township resolutions this corpus already holds (Res. 2023-184, 2023-214, 2025-37) and three sources fetched 2026-12-23: the Ohio Tax Credit Authority minutes of 2023-09-25 from the Ohio DAM (data/documents/odd/tca/README.md), the Perkins Township special-session minutes of 2025-03-19 (data/documents/sandusky/perkins-township/filename-map.yaml), and the Erie County Auditor's county TIF listing for tax year 2024 payable 2025 (data/documents/sandusky/auditor/filename-map.yaml). All are born-digital and were read from their text layers.",
+    "external_url": null,
+    "license": "Public record (Ohio township trustees' minutes; state authority minutes; county auditor publication)",
+    "access_tier": "public",
+    "site_scope": "site:sandusky",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "incentive-package",
+      "tax-increment-financing",
+      "development-agreement",
+      "tax-incentive-review-council",
+      "state-tax-exemption",
+      "aligned-data-centers",
+      "perkins-township",
+      "erie-county",
+      "sandusky"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/sandusky/incentive-instruments.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "e5e3d228d990c57794164b35c37d7d0186d3c0ecb0d40b1217a9faf33c067508",
+      "size_bytes": 13656,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "A register over the three Perkins Township resolutions this corpus already holds (Res. 2023-184, 2023-214, 2025-37) and three sources fetched 2026-12-23: the Ohio Tax Credit Authority minutes of 2023-09-25 from the Ohio DAM (data/documents/odd/tca/README.md), the Perkins Township special-session minutes of 2025-03-19 (data/documents/sandusky/perkins-township/filename-map.yaml), and the Erie County Auditor's county TIF listing for tax year 2024 payable 2025 (data/documents/sandusky/auditor/filename-map.yaml). All are born-digital and were read from their text layers.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "sandusky-record",
     "title": "Sandusky · Perkins Twp — the governance record (Res. 2023-184 development agreement, Res. 2023-214 TIF, Res. 2025-37 TIRC continuation)",
     "scope": "extracted",

@@ -94,6 +94,21 @@
     "description": "",
     "entries": [
       {
+        "rel": "sandusky/auditor/Erie County Tax Incentive Financing.pdf",
+        "name": "Erie County Tax Incentive Financing.pdf",
+        "size_bytes": 71974,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
         "rel": "sandusky/commissioners/October 123_ADA.pdf",
         "name": "October 123_ADA.pdf",
         "size_bytes": 160321,
@@ -127,6 +142,21 @@
         "rel": "sandusky/perkins-township/12-19-23-Regular-Session-Meeting.pdf",
         "name": "12-19-23-Regular-Session-Meeting.pdf",
         "size_bytes": 232890,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": false,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
+        "rel": "sandusky/perkins-township/March-19-2025-Special-Session-Minutes.pdf",
+        "name": "March-19-2025-Special-Session-Minutes.pdf",
+        "size_bytes": 134440,
         "suffix": "pdf",
         "media_type": "application/pdf",
         "render_class": "pdf",

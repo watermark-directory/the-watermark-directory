@@ -61,7 +61,7 @@
     "label": "Dayton · WPAFB",
     "scope": "site",
     "links_out": 3,
-    "links_in": 32,
+    "links_in": 33,
     "lines": 14,
     "updated": null
   },
@@ -1009,6 +1009,17 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 20,
+    "updated": null
+  },
+  {
+    "id": "question/lead-wpafb-fiscal-exemption-cost",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "No abatement can exist on federal land. What does the exemption cost each school district?",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 25,
     "updated": null
   },
   {

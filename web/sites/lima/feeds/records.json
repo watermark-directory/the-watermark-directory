@@ -7876,6 +7876,222 @@
     "source_doc_published": false
   },
   {
+    "rel": "lima/incentive-instruments.yaml",
+    "group": "incentive-package",
+    "title": "Project BOSC — the County's community reinvestment area agreement and the roadwork development agreement with Bistrozzi LLC, as executed; the school compensation agreement is not held",
+    "confidence": null,
+    "warnings": [],
+    "fields": {
+      "sources": [
+        {
+          "instrument": "cra-agreement-executed",
+          "ref": "Res. #548-25 and the CRA Agreement",
+          "file": "data/documents/legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf",
+          "sha256": "d61d1bfbeb7f2bf89165f0168d31ea6dc55ad2987f0a242af0b52e67f0e3c82d",
+          "content_verified": "ocr_image",
+          "carries": "Res. #548-25 (pp. 1-2), the CRA Agreement (pp. 3-12), Exhibit A project-site map (p. 13)"
+        },
+        {
+          "instrument": "county-resolution",
+          "ref": "Res. #494-25",
+          "file": "data/documents/legal/prr-mandamus/prr-production-2026-06-05/School District Notice Resolution.pdf",
+          "sha256": "b0ae849807225830843ca2d02fe8a6f9d69ab481851b510926184b53635cf0da",
+          "content_verified": "ocr_image",
+          "carries": "The commissioners' notice to Elida Local Schools and Apollo Career Center, and their certified estimate of the school compensation (pp. 1-4)"
+        },
+        {
+          "instrument": "school-district-notice-letters",
+          "ref": "Notice letters of 2025-06-25",
+          "file": "data/documents/legal/prr-mandamus/prr-production-2026-06-05/School District Notice Letters.pdf",
+          "sha256": "294f33362f3438896e2118d68dfc06857832209736e469bdb082d77eade254eb",
+          "content_verified": "ocr_image",
+          "carries": "The notices served on both districts and the superintendents' acknowledgments"
+        },
+        {
+          "instrument": "roadwork-development-agreement-executed",
+          "ref": "PAAC Res. O.729-25; County Res. #588-25",
+          "file": "data/documents/aedg/PRR-01-bundle.ocr.pdf",
+          "sha256": "9aaff4ba3988a2255ab364cd6c64969ae684c330f41e13234641efb7c7984c19",
+          "content_verified": "ocr_image",
+          "carries": "The Roadwork Development Agreement (0-based pp. 295-311) and Exhibits A-D (pp. 312-315); the Port Authority's board minutes (pp. 0-78)"
+        },
+        {
+          "instrument": "school-board-proceedings",
+          "ref": "Apollo Career Center Board of Education, 2025-05-19",
+          "file": "data/documents/lima/apollo-career-center/PROCEEDS-051925.pdf",
+          "sha256": "3a0ff00f539afa84ebbd728ec5bae84c3ca4a284fc2d5ca9e324b58e52ce10f1",
+          "content_verified": "text-layer",
+          "carries": "A dated negative — no item on the abatement, the agreement or the company (12 pp.)"
+        },
+        {
+          "instrument": "school-board-proceedings",
+          "ref": "Apollo Career Center Board of Education, 2025-06-23",
+          "file": "data/documents/lima/apollo-career-center/PROCEEDS-062325.pdf",
+          "sha256": "4a76f0cb6e494585409b6e5876a4f2455e9b0521de826c03bf835c4190a81f5c",
+          "content_verified": "text-layer",
+          "carries": "A dated negative — no item on the abatement, the agreement or the company (7 pp.)"
+        }
+      ],
+      "incentive_instruments": [
+        {
+          "id": "COUNTY-CRA-AGREEMENT",
+          "kind": "community_reinvestment_area_agreement",
+          "statute": "R.C. 3735.65-3735.70",
+          "granting_body": "Board of County Commissioners, Allen County, Ohio",
+          "counterparty": "Bistrozzi LLC, a Delaware limited liability company",
+          "area": "Allen County CRA No. 1, created by Res. #304-25 (2025-04-17); state designation 003-99003-396",
+          "adopting_act": "Res. #548-25",
+          "adopted": "2025-07-10",
+          "company_signed": "2025-08-26",
+          "held": "executed",
+          "terms": [
+            {
+              "id": "EXEMPTION",
+              "tag": "[verified]",
+              "value": "75% of real property, 15 years per Building",
+              "section": "§3"
+            },
+            {
+              "id": "COMMENCEMENT-LIMIT",
+              "tag": "[verified]",
+              "value": "no exemption commences after tax lien date 2040-01-01",
+              "section": "§3"
+            },
+            {
+              "id": "END-LIMIT",
+              "tag": "[verified]",
+              "value": "no exemption extends beyond tax lien date 2054-01-01",
+              "section": "§3"
+            },
+            {
+              "id": "COMPANY-ESTIMATES",
+              "tag": "[verified]",
+              "capital_investment_usd": "~500000000",
+              "permanent_full_time_jobs": "~50",
+              "annual_payroll_usd": "~4000000",
+              "section": "§2",
+              "note": "Read off the agreement, which calls them good-faith estimates and says actual results may differ significantly. They are the company's estimates, not caps or covenants."
+            }
+          ],
+          "extraction": "data/extracted/legal/prr-mandamus/cra-agreement.cra.yaml"
+        },
+        {
+          "id": "SCHOOL-COMPENSATION-AGREEMENT",
+          "kind": "school_compensation_agreement",
+          "parties": [
+            "Bistrozzi LLC",
+            "Elida Local School District"
+          ],
+          "held": "not-held",
+          "on_the_record": [
+            {
+              "tag": "[verified]",
+              "statement": "Res. #494-25 (2025-06-24) recites that the Elida School District agreed to a payment by Bistrozzi, LLC on 2025-05-20, and certifies the commissioners' estimate that the compensation equals or exceeds 25% of the taxes that would otherwise be charged.",
+              "extraction": "data/extracted/legal/prr-mandamus/school-district-notice-resolution.notice.yaml"
+            },
+            {
+              "tag": "[reference]",
+              "proposed_annual_payment_usd": 250000,
+              "statement": "The Port Authority's board minutes record a proposed \"School District PILOT ... annual payment in the amount of $250,000/year to the Elida School District\" (2025-03-27 and 2025-05-01), up from $200,000 a year proposed on 2025-02-27.",
+              "extraction": "data/extracted/aedg/paac-board-minutes.minutes.yaml",
+              "note": "A proposal recorded by a third body before the school board acted. The agreed amount, its term and any escalator are in the agreement itself."
+            }
+          ],
+          "apollo_career_center": {
+            "tag": "[verified]",
+            "finding": "The Apollo Career Center board's proceedings of 2025-05-19 and 2025-06-23 — the meetings either side of the Elida approval and the County's notice — carry no item on the abatement, a compensation agreement or the company.",
+            "reading": "[inference] Consistent with the County's certification route, under which a board's approval is not required when compensation meets the 25% floor. Two meetings were read, not the board's whole record; whether Apollo receives any payment is [open]."
+          },
+          "agreement": "[open] — not in corpus. Its dollar terms are the price of the abatement to the schools."
+        },
+        {
+          "id": "ROADWORK-DEVELOPMENT-AGREEMENT",
+          "kind": "development_agreement",
+          "parties": [
+            "Port Authority of Allen County",
+            "Allen County, Ohio",
+            "Bistrozzi LLC"
+          ],
+          "adopting_act": "PAAC Res. O.729-25 (2025-07-29); County Res. #588-25 (2025-07-31)",
+          "effective": "2025-09-15",
+          "held": "executed",
+          "terms": [
+            {
+              "id": "COMPANY-CONTRIBUTION",
+              "tag": "[verified]",
+              "amount_usd": 14500000,
+              "section": "§3.2(a)"
+            },
+            {
+              "id": "OVERPAYMENT-REFUND",
+              "tag": "[verified]",
+              "value": "If total cost is less than the contribution plus roadwork grant funds, the Authority pays the difference back to the Company; grant funds received later are likewise refunded.",
+              "section": "§5.5"
+            },
+            {
+              "id": "DEDICATION",
+              "tag": "[verified]",
+              "value": "Completed improvements are dedicated to the County, which maintains them.",
+              "section": "§3.1(h)"
+            }
+          ],
+          "public_cost_note": "[inference] The agreement anticipates State roadwork grants to the Authority, and §5.5 lets grant money reduce the Company's net contribution. The public share of the roadwork turns on grant awards this agreement does not state.",
+          "state_grant_row": {
+            "tag": "[reference]",
+            "amount_usd": 2000000,
+            "row": "data/reference/odd/grants_and_loans.csv — \"Roadwork Development (629) Grant, 06/08/2026 to 12/31/2028\", vendor ALLEN COUNTY PORT AUTHORITY, $2,000,000, entered 2026-06-17.",
+            "note": "The State's ledger names the grantee and the program, not the project. That this grant is the one the agreement anticipates is [inference], not a reading."
+          },
+          "extraction": "data/extracted/aedg/roadwork-development-agreement.rda.yaml"
+        }
+      ],
+      "accounting": {
+        "on_the_record": "none",
+        "note": "The agreement states a rate and a term. No document held states the value exempted or the taxes forgone, and no building's exemption is known to have commenced.",
+        "where_it_would_be": [
+          "The Ohio Department of Development's community-reinvestment-area reporting, keyed to area 003-99003-396, where the County files an annual report for the agreement.",
+          "The Allen County Tax Incentive Review Council's annual review.",
+          "The Allen County Auditor's parcel records for the project site, once a building is assessed."
+        ]
+      },
+      "negative_searches": [
+        {
+          "date": "2026-12-23",
+          "searched": "Apollo Career Center's published board proceedings for 2025-05-19 and 2025-06-23.",
+          "result": "Read; no item (above). The Elida Local Schools board's own minutes for 2025-05-20 (resolution 5-25-2) have not been pulled, so nothing is asserted about what they attach."
+        },
+        {
+          "date": "2026-12-23",
+          "searched": "The Ohio Tax Credit Authority minutes of 2023-09-25, 2025-10-27 and 2026-03-02 for Bistrozzi or Allen County.",
+          "result": "No entry. Three meetings were read, not the Authority's whole record."
+        }
+      ],
+      "open_items": [
+        "The School District Compensation Agreement with Elida Local Schools. Route — a records request to the Elida Local School District, and to the Allen County Commissioners for the figures behind the 25% certification in Res. #494-25.",
+        "Whether Apollo Career Center receives any payment, and under what instrument.",
+        "Any state data-center sales-tax exemption for this campus; none has been read.",
+        "The grant agreement behind the 2026 roadwork grant, which would name the project."
+      ]
+    },
+    "approximate_paths": [
+      "incentive_instruments.0.terms.3.annual_payroll_usd",
+      "incentive_instruments.0.terms.3.capital_investment_usd",
+      "incentive_instruments.0.terms.3.permanent_full_time_jobs"
+    ],
+    "citation": {
+      "source": "lima/incentive-instruments.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": true
+  },
+  {
     "rel": "oepa/lima/edoc-1048228.inspection.yaml",
     "group": "inspections",
     "title": "Lima WWTP",
