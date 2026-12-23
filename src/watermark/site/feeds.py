@@ -869,6 +869,12 @@ from watermark.sites import (
 #   is…" beside zero screens. (3) The fleet caveat tells units at the fleet's own permit rate
 #   (Portsmouth's P095-P186) from units rated separately. Additive for feed READERS of `run`; a
 #   pre-2.18 schema rejects the new key and the nulls — MINOR, schema refresh required.
+#   Each row also carries `standards` (the standard and statistic for every period that has one,
+#   run or no run), so a pollutant whose run is stale keeps its rows on the table with the peak
+#   withheld. `run.terrain` and the new `run.model_options` are AERMOD's own statement of what
+#   it ran (its plotfiles' MODELING OPTIONS USED line), never the deck's request;
+#   `run.warning_tally` lists its warnings by message code, and `run.plotfiles[].statistic` is
+#   each plotfile's own header.
 CONTRACT_VERSION = "2.18.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +

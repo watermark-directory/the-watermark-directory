@@ -37,11 +37,20 @@ def fetch(spec: dict[str, object]) -> Path:
     url, want = str(spec["url"]), str(spec.get("sha256", "")).strip()
     dest = CASES / Path(url).name
     dest.parent.mkdir(parents=True, exist_ok=True)
-    if not dest.is_file():  # ~490 MB: never re-fetched to re-check a hash
+    # A download that stopped part-way must not be mistaken for the archive on the next run: it
+    # is written beside the destination and renamed only once complete, and a file whose size is
+    # not the pinned one (left by an older version of this script) is fetched again.
+    want_bytes = int(str(spec.get("bytes", 0) or 0))
+    if dest.is_file() and want_bytes and dest.stat().st_size != want_bytes:
+        print(f"{dest.name} is {dest.stat().st_size} bytes, pin {want_bytes}: fetching again")
+        dest.unlink()
+    if not dest.is_file():  # ~490 MB: a complete file is never re-fetched to re-check a hash
         print(f"fetching {url}")
+        part = dest.with_name(dest.name + ".part")
         request = urllib.request.Request(url, headers={"User-Agent": "aermod-build"})
-        with urllib.request.urlopen(request, timeout=600) as resp, dest.open("wb") as out:
+        with urllib.request.urlopen(request, timeout=600) as resp, part.open("wb") as out:
             shutil.copyfileobj(resp, out)
+        part.replace(dest)
     got = sha256_file(dest)
     if not want:
         raise BuildError(

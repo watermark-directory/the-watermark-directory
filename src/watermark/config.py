@@ -55,6 +55,11 @@ def repo_aermod_dir() -> Path:
     return _REPO_ROOT / ".aermod"
 
 
+def repo_aermod_pin() -> Path:
+    """``.aermod.toml`` — the committed pin :func:`repo_aermod_dir`'s build is made from."""
+    return _REPO_ROOT / ".aermod.toml"
+
+
 def _shared_checkout_root(repo_root: Path = _REPO_ROOT) -> Path:
     """The MAIN checkout of this repository, even when running from a linked git worktree.
 

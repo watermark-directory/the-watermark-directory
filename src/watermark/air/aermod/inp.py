@@ -157,7 +157,12 @@ def control_pathway(control: AermodControl) -> str:
     The averaging periods are validated at the model boundary (:class:`AermodControl`'s
     ``AveragePeriod`` literal), so no re-check is needed here.
     """
-    modelopt = "DFAULT CONC" if control.regulatory_default else "CONC"
+    # FLAT is a non-regulatory option, and DFAULT overrides it: asked for both, AERMOD warns
+    # (W206), runs ELEV, and says so only in its own output. A flat deck therefore never asks
+    # for DFAULT — every other option stays at its regulatory default, and AERMOD labels the run
+    # NonDFAULT, which is what a flat-terrain run is.
+    dfault = control.regulatory_default and control.terrain != "FLAT"
+    modelopt = "DFAULT CONC" if dfault else "CONC"
     if control.pollutant == "NOx" and control.no2_conversion == "ARM2":
         modelopt += " ARM2"  # regulatory Tier 2; default ARMRATIO bounds 0.50-0.90
     lines = [

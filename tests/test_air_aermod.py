@@ -153,12 +153,17 @@ def test_control_pathway_structure() -> None:
     assert text.endswith("CO FINISHED")
     # NOx is modeled as NO2 (AQ-09): the conversion options and the daily-max ranking of the
     # 1-hr form both need POLLUTID NO2. ARM2 (Tier 2) is the default conversion.
-    assert "CO MODELOPT  DFAULT CONC ARM2 FLAT" in text
+    # FLAT is a non-default option that DFAULT overrides (AERMOD W206: it then runs ELEV and
+    # says so only in its own output), so a flat deck never asks for DFAULT.
+    assert "CO MODELOPT  CONC ARM2 FLAT" in text
     assert "CO AVERTIME  1 ANNUAL" in text
     assert "CO POLLUTID  NO2" in text
     assert "CO RUNORNOT  RUN" in text
     full = inp.control_pathway(AermodControl(pollutant="NOx", no2_conversion="full"))
-    assert "CO MODELOPT  DFAULT CONC FLAT" in full and "CO POLLUTID  NO2" in full
+    assert "CO MODELOPT  CONC FLAT" in full and "CO POLLUTID  NO2" in full
+    assert "DFAULT" not in text + full
+    elev = inp.control_pathway(AermodControl(pollutant="CO", terrain="ELEV"))
+    assert "CO MODELOPT  DFAULT CONC ELEV" in elev  # the regulatory set stays on where it holds
     co = inp.control_pathway(AermodControl(pollutant="CO", averaging_periods=("1", "8")))
     assert "ARM2" not in co and "CO POLLUTID  CO" in co
 

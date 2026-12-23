@@ -21,6 +21,7 @@ of the binary itself is documented in ``docs/AERMOD.md``.
 
 from __future__ import annotations
 
+import math
 import os
 import re
 import shutil
@@ -31,6 +32,7 @@ from pathlib import Path
 
 from watermark import config as _config
 from watermark.air.aermod.model import CONC_UNIT
+from watermark.air.aermod.naaqs import ordinal
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 
@@ -133,21 +135,69 @@ def _scratch_path(work: Path, name: str) -> Path:
 
 
 _SUMMARY_RE = re.compile(r"A Total of\s+(\d+)\s+(Fatal Error|Warning) Message", re.IGNORECASE)
+_EXECUTION_RE = re.compile(r"Message Summary\s*:\s*AERMOD Model Execution", re.IGNORECASE)
+# One line of a message listing: `` RE W228     248       DISCAR: Default(s) Used …``.
+_MESSAGE_RE = re.compile(r"^\s*([A-Z]{2})\s+(W\d{3})\s+\d+\s+(.*\S)\s*$")
 
 
 def parse_message_summary(out_text: str) -> tuple[int, int] | None:
-    """``(fatal_errors, warnings)`` from the ``aermod.out`` message summary, or ``None``.
+    """``(fatal_errors, warnings)`` from the ``aermod.out`` message summaries, or ``None``.
 
-    AERMOD closes ``aermod.out`` with a *Message Summary* (``A Total of   N Fatal Error
-    Message(s)`` / ``Warning Message(s)``) — its authoritative statement of whether the run is
-    usable. The process exit code is not: a run can exit 0 having reported fatal errors.
+    AERMOD writes TWO summaries (``A Total of   N Fatal Error Message(s)`` / ``Warning
+    Message(s)``): one after reading the deck (*Model Setup*) and one after the run (*Model
+    Execution*). They are its authoritative statement of whether the run is usable; the exit
+    code is not, since a run can exit 0 having reported fatal errors. A fatal error in either
+    counts. A clean setup summary with no execution summary is a run that stopped part-way —
+    ``None``, like no summary at all, because its completion is unconfirmed.
     """
-    counts: dict[str, int] = {}
+    fatal: list[int] = []
+    warnings: list[int] = []
     for m in _SUMMARY_RE.finditer(out_text):
-        counts.setdefault(m.group(2).lower(), int(m.group(1)))
-    if "fatal error" not in counts:
+        (fatal if m.group(2).lower() == "fatal error" else warnings).append(int(m.group(1)))
+    if not fatal:
         return None
-    return counts["fatal error"], counts.get("warning", 0)
+    if max(fatal) == 0 and not _EXECUTION_RE.search(out_text):
+        return None
+    return max(fatal), (warnings[-1] if warnings else 0)
+
+
+@dataclass(frozen=True)
+class MessageTally:
+    """One AERMOD warning code as the run reported it: how often, and what it said first."""
+
+    code: str  # e.g. ``W206``
+    pathway: str  # the deck pathway it was raised on (``CO``, ``RE``, ``ME``, ``MX``…)
+    count: int
+    first: str  # the first message's text, whitespace collapsed
+
+
+def parse_warning_tally(out_text: str) -> list[MessageTally]:
+    """Every warning in ``aermod.out``'s last message listing, grouped by code.
+
+    The listing is repeated under each summary; the last is the complete one. A count alone
+    hides what was warned about — a deck option AERMOD overrode reads the same as a default it
+    filled in — so a committed run records the codes.
+    """
+    start = out_text.rfind("WARNING MESSAGES")
+    if start < 0:
+        return []
+    found: dict[str, MessageTally] = {}
+    for line in out_text[start:].splitlines()[1:]:
+        m = _MESSAGE_RE.match(line)
+        if m is None:
+            if line.strip().startswith("***"):
+                break  # the listing's closing rule
+            continue
+        pathway, code, text = m.group(1), m.group(2), " ".join(m.group(3).split())
+        seen = found.get(code)
+        found[code] = (
+            MessageTally(code=code, pathway=pathway, count=1, first=text)
+            if seen is None
+            else MessageTally(
+                code=code, pathway=seen.pathway, count=seen.count + 1, first=seen.first
+            )
+        )
+    return sorted(found.values(), key=lambda t: t.code)
 
 
 def parse_out_banner(out_text: str) -> str:
@@ -159,13 +209,88 @@ def parse_out_banner(out_text: str) -> str:
     return ""
 
 
+class PlotfileError(ValueError):
+    """A plotfile that cannot be a result: a non-finite value, or labels that are not the
+    statistic it is being read as."""
+
+
+@dataclass(frozen=True)
+class PlotfileLabels:
+    """What a plotfile says about itself, in AERMOD's own words — never taken from the deck."""
+
+    model_options: tuple[str, ...]  # its ``MODELING OPTIONS USED`` line (``FLAT``, ``ARM2``…)
+    statistic: str  # its ``PLOT FILE OF …`` line, whitespace collapsed
+    averages: frozenset[str]  # every value of the AVE column (``1-HR``, ``ANNUAL``)
+    ranks: frozenset[str]  # every value of the RANK column; an annual file has NUM YRS there
+
+
+def read_plotfile_labels(text: str) -> PlotfileLabels:
+    """The options, statistic, and AVE / RANK columns a plotfile carries."""
+    options: tuple[str, ...] = ()
+    statistic = ""
+    averages: set[str] = set()
+    ranks: set[str] = set()
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith("*"):
+            body = line.lstrip("* ")
+            if body.upper().startswith("MODELING OPTIONS USED:"):
+                options = tuple(body.split(":", 1)[1].split())
+            elif body.upper().startswith("PLOT FILE OF"):
+                statistic = " ".join(body.split())
+            continue
+        parts = line.split()
+        if len(parts) >= 9:
+            averages.add(parts[6])
+            ranks.add(parts[8])
+    return PlotfileLabels(
+        model_options=options,
+        statistic=statistic,
+        averages=frozenset(averages),
+        ranks=frozenset(ranks),
+    )
+
+
+def plotfile_label_problems(
+    labels: PlotfileLabels, *, ave_period: str, rank: int | None, daily_max: bool = False
+) -> list[str]:
+    """Why a plotfile is not the statistic ``ave_period`` / ``rank`` names; empty when it is.
+
+    The file's own columns decide, so relabelling a file (in a manifest, or by renaming it)
+    cannot turn an annual mean into a 1-hour value. ``rank`` is ``None`` for an annual or
+    period mean, which carries no rank.
+    """
+    want_ave = f"{ave_period}-HR" if ave_period.isdigit() else ave_period
+    problems: list[str] = []
+    if labels.averages != {want_ave}:
+        problems.append(
+            f"its AVE column reads {sorted(labels.averages) or 'nothing'}, not {want_ave}"
+        )
+    if rank is not None:
+        want_rank = ordinal(rank)
+        if labels.ranks != {want_rank}:
+            problems.append(
+                f"its RANK column reads {sorted(labels.ranks) or 'nothing'}, not {want_rank}"
+            )
+        if daily_max != ("MAX DAILY" in labels.statistic.upper()):
+            problems.append(
+                f"its header reads '{labels.statistic}', which "
+                + ("is not" if daily_max else "is")
+                + " a daily-maximum statistic"
+            )
+    return problems
+
+
 def parse_plotfile(text: str, *, ave_period: str, group: str = "ALL") -> list[ReceptorConc]:
     """Parse an AERMOD ``PLOTFILE`` into per-receptor concentrations.
 
     The plotfile is a fixed columnar text format: comment lines start with ``*``; each data
     row is ``X  Y  CONC  ZELEV  ZHILL  ZFLAG  AVE  GRP  NUM_HRS  NET_ID``. We read X, Y and
     the concentration (µg/m³) and tag them with the caller's averaging period / group (the
-    AVE/GRP columns echo these but the filename is what selected the period).
+    AVE/GRP columns echo these; :func:`plotfile_label_problems` checks them).
+
+    A non-finite value raises :class:`PlotfileError`. ``NaN > standard`` is ``False``, so a NaN
+    that reached a comparison would read as "not over" — it must never get that far.
     """
     out: list[ReceptorConc] = []
     for raw in text.splitlines():
@@ -179,6 +304,11 @@ def parse_plotfile(text: str, *, ave_period: str, group: str = "ALL") -> list[Re
             x, y, conc = float(parts[0]), float(parts[1]), float(parts[2])
         except ValueError:
             continue  # a header row that slipped the '*' convention — skip it
+        if not (math.isfinite(x) and math.isfinite(y) and math.isfinite(conc)):
+            raise PlotfileError(
+                f"the {ave_period} plotfile holds a non-finite value at row {len(out) + 1} "
+                f"({parts[0]}, {parts[1]}, {parts[2]})"
+            )
         out.append(ReceptorConc(x_m=x, y_m=y, conc=conc, ave_period=ave_period, group=group))
     return out
 
@@ -303,11 +433,23 @@ def result_from_raw(
 
     receptors: list[ReceptorConc] = []
     max_conc: dict[str, float] = {}
-    for ave, text in raw.plotfile_texts.items():
-        recs = parse_plotfile(text, ave_period=ave, group=group)
-        receptors.extend(recs)
-        if recs:
-            max_conc[ave] = max(r.conc for r in recs)
+    try:
+        for ave, text in raw.plotfile_texts.items():
+            recs = parse_plotfile(text, ave_period=ave, group=group)
+            receptors.extend(recs)
+            if recs:
+                max_conc[ave] = max(r.conc for r in recs)
+    except PlotfileError as exc:
+        # A non-finite value is no result at all: nothing of this run is screened.
+        log.info("aermod.run_failed", reason=str(exc))
+        return AermodResult(
+            available=True,
+            pollutant=pollutant,
+            engine_version=version,
+            fatal_errors=fatal_errors,
+            warnings=warnings,
+            note=f"AERMOD's output is not a usable result: {exc}",
+        )
 
     return AermodResult(
         available=True,

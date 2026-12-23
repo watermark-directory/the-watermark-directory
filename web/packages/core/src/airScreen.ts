@@ -7,8 +7,12 @@
  * standard's form names. `air-dispersion-field` is the gridded surface the map draws; its
  * per-period peak is the highest GRID cell, which can sit below the screen's.
  *
- * So a row comes from the screen wherever one was published, and from the field's standards
- * (peak null) only to keep the "not modeled" table a site has always shown.
+ * So a row comes from the screen wherever one was published. A pollutant with no published
+ * screen keeps its rows, from the standards the feed row carries: peak withheld, and marked
+ * `stale` when a run exists but its inputs have since changed. It must not drop off the table,
+ * because then the other pollutant's verdict would be the only one a reader sees, and the
+ * withheld one may be the one over its standard. The field's standards are used only for a
+ * pollutant the screen feed has no row for.
  *
  * The verdict is tri-state on purpose. The screen adds no monitored background, so a peak under a
  * standard is a lower bound on the ambient concentration: `below-before-background` is never
@@ -16,7 +20,7 @@
  */
 import type { DispersionField, DispersionResult, DispersionRun } from "./feeds";
 
-export type AirScreenVerdict = "over" | "below-before-background" | "not-compared" | "not-modeled";
+export type AirScreenVerdict = "over" | "below-before-background" | "not-compared" | "not-modeled" | "stale";
 
 export interface AirScreenRow {
   pollutant: string;
@@ -48,6 +52,7 @@ export const VERDICT_LABEL: Record<AirScreenVerdict, string> = {
   "below-before-background": "below the standard before background",
   "not-compared": "no standard for this period",
   "not-modeled": "—",
+  stale: "run is stale: result withheld",
 };
 
 export function airScreenRows(
@@ -57,7 +62,25 @@ export function airScreenRows(
   const screened = new Set<string>();
   const rows: AirScreenRow[] = [];
   for (const r of results) {
-    if (!r.available || r.screens.length === 0) continue;
+    if (!r.available || r.screens.length === 0) {
+      // No published screen: the standards stay, the peak does not. Nothing is compared, so no
+      // row here can read as under or over.
+      if ((r.standards ?? []).length === 0) continue;
+      screened.add(r.pollutant);
+      for (const s of r.standards) {
+        rows.push({
+          pollutant: r.pollutant,
+          period: periodLabel(s.averaging_period),
+          statistic: s.statistic,
+          peak: null,
+          naaqs: s.naaqs_ug_m3,
+          verdict: r.run?.state === "stale" ? "stale" : "not-modeled",
+          inPropertyPeak: null,
+          atDomainEdge: false,
+        });
+      }
+      continue;
+    }
     screened.add(r.pollutant);
     for (const s of r.screens) {
       rows.push({
@@ -72,9 +95,9 @@ export function airScreenRows(
       });
     }
   }
-  // A pollutant with no published screen keeps its standards on the table, peaks blank. The
-  // field's own peak is NOT used here even when present: without a screen beside it there is no
-  // ambient statistic to report.
+  // A pollutant the screen feed has no row for keeps the field's standards on the table, peaks
+  // blank. The field's own peak is NOT used here even when present: without a screen beside it
+  // there is no ambient statistic to report.
   for (const f of fields) {
     if (screened.has(f.pollutant)) continue;
     for (const p of f.periods) {

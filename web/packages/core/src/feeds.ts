@@ -1878,8 +1878,21 @@ export interface DispersionRun {
     aermet_version: string;
     surface_characteristics: { method: string; standing: string; citation: string; detail: string };
   };
+  /** AERMOD's own `MODELING OPTIONS USED` line, and the terrain option in it. */
+  terrain: string;
+  model_options: string[];
   warnings: number;
+  /** `warnings`, by AERMOD message code (`aermod.out` itself is not committed). */
+  warning_tally: { code: string; pathway: string; count: number; first: string }[];
   synthetic: boolean;
+}
+
+/** The standard one averaging period is screened against: the basis, carried run or no run. */
+export interface ScreenStandard {
+  averaging_period: string;
+  statistic: string;
+  naaqs_ug_m3: number;
+  naaqs_species: string;
 }
 
 /** One pollutant's screen row of the `air-dispersion` feed. */
@@ -1892,6 +1905,7 @@ export interface DispersionResult {
   stack_is_assumption: boolean;
   modeled_sources: number;
   averaging_periods: string[];
+  standards: ScreenStandard[];
   screens: ConcentrationScreen[];
   any_naaqs_exceeded: boolean | null;
   caveats: string[];

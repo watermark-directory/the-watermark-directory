@@ -651,6 +651,9 @@ def run_cmd(
                     f"{pol}: [green]current[/] — run {record.run_date.isoformat()}, "
                     f"{escape(record.engine.version)}, deck {record.deck.sha256[:12]}"
                 )
+                drift = runs.engine_pin_drift(record)
+                if drift:
+                    console.print(f"  [yellow]· a different pinned build:[/] {escape(drift)}")
             else:
                 stale = True
                 console.print(f"{pol}: [red]STALE[/] — run {record.run_date.isoformat()}")

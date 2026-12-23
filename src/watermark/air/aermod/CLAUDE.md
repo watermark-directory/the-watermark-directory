@@ -58,7 +58,17 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   through `runs.resolve_committed_run`. Three states, and only the middle one publishes a
   number: no run → `available=False`, `run=None`; run whose deck hash equals today's
   `runs.published_deck` → screens, `run.state="current"`; anything else → `available=False`,
-  `run.state="stale"` with `reasons`. **Stale is marked, never refused**: a permit correction
+  `run.state="stale"` with `reasons`. **The files answer for themselves** (#2413 review): the
+  writer and the resolver read each plotfile's own `AVE`/`RANK` columns, statistic header and
+  `MODELING OPTIONS USED` line (`engine.read_plotfile_labels`, `runs.plotfile_problems`), so a
+  relabelled `run.yaml` or an option the engine overrode cannot publish a value under a
+  description AERMOD did not produce; `run.terrain` / `run.model_options` are AERMOD's words,
+  not the deck's. That last one happened: `DFAULT` overrides `FLAT` (W206) and the run goes
+  `ELEV` silently, so **a flat deck never asks for `DFAULT`** (`inp.control_pathway`). A
+  non-finite plotfile value raises `PlotfileError` (never let a NaN reach `>`), and the study
+  chapter is `data` only when **every** pollutant's run is current
+  (`impact_study.dispersion_flags` ↔ `study.ts` `dispersionFlags`, one shared fixture).
+  **Stale is marked, never refused**: a permit correction
   must be able to land without an engine, and the re-export it forces is what shows the chapter
   falling back to `partial`. **Never widen what "current" tolerates** (a rounded hash, a
   "close enough" deck): the hash is the whole guarantee that a concentration was computed from

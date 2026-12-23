@@ -38,7 +38,7 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
@@ -46,12 +46,17 @@ from pydantic import BaseModel, ConfigDict, Field
 from watermark import config as _config
 from watermark.air.aermod.engine import (
     AermodResult,
+    PlotfileError,
+    PlotfileLabels,
     RawRun,
     parse_message_summary,
     parse_out_banner,
     parse_plotfile,
+    parse_warning_tally,
+    plotfile_label_problems,
+    read_plotfile_labels,
 )
-from watermark.air.aermod.naaqs import naaqs_periods
+from watermark.air.aermod.naaqs import naaqs_for, naaqs_periods
 from watermark.air.aermod.screening import ScreeningDeck, build_screening_run
 from watermark.air.model import FactorBasis, LoadRegime, Pollutant
 from watermark.config import Settings, get_settings
@@ -99,6 +104,20 @@ class FileIdentity(BaseModel):
 class PlotfileIdentity(FileIdentity):
     averaging_period: str  # the AERMOD AVE token the deck asked this plotfile for
     receptors: int  # data rows AERMOD wrote
+    # The file's own ``PLOT FILE OF …`` header line — AERMOD's statement of the statistic. A
+    # record for the reader; what is CHECKED is the file itself, never this copy.
+    statistic: str = ""
+
+
+class WarningTally(BaseModel):
+    """One AERMOD warning code as the run reported it (``aermod.out`` is not committed)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    code: str
+    pathway: str
+    count: int
+    first: str  # the first message of that code, as AERMOD printed it
 
 
 class SurfaceCharacteristics(BaseModel):
@@ -173,7 +192,10 @@ class CommittedRun(BaseModel):
     factors_basis: FactorBasis
     load_regime: LoadRegime
     no2_conversion: str | None = None
+    # Both read from AERMOD's own ``MODELING OPTIONS USED`` line, never from the deck: a deck
+    # can ask for an option the engine overrides (FLAT under DFAULT, W206).
     terrain: str = "FLAT"
+    model_options: list[str] = Field(default_factory=list)
     run_date: dt.date
     engine: EngineIdentity
     deck: FileIdentity  # the committed aermod.inp; its sha256 is what staleness is judged by
@@ -181,6 +203,7 @@ class CommittedRun(BaseModel):
     plotfiles: list[PlotfileIdentity]
     fatal_errors: int
     warnings: int
+    warning_tally: list[WarningTally] = Field(default_factory=list)  # ``warnings``, by code
     output_sha256: str  # aermod.out, which is not committed (megabytes of receptor tables)
     # True ONLY for a test fixture. Honoured from an explicit ``air_runs_dir`` override, never
     # from the repository's own data tree, and a repo test forbids committing one.
@@ -299,6 +322,73 @@ def _engine_build(binary: Path) -> dict[str, str]:
     return {str(k): str(v) for k, v in block.items()} if isinstance(block, dict) else {}
 
 
+def deck_terrain(deck: ScreeningDeck) -> str:
+    """The terrain option the deck asks AERMOD for."""
+    return "FLAT" if deck.terrain is None else "ELEV"
+
+
+def options_terrain(options: list[str] | tuple[str, ...]) -> str:
+    """The terrain option in a ``MODELING OPTIONS USED`` line, or ``""`` when it names none."""
+    found = [o for o in options if o in ("FLAT", "ELEV")]
+    return found[0] if len(found) == 1 else ""
+
+
+def plotfile_problems(
+    text: str, *, pollutant: Pollutant, ave: str, deck: ScreeningDeck, settings: Settings
+) -> tuple[PlotfileLabels, list[str]]:
+    """What a plotfile says of itself, and every way that is not what ``deck`` asks ``ave`` for.
+
+    The file's own AVE / RANK columns and header decide the statistic, and its own options line
+    decides the terrain — so neither a relabelled manifest nor an option AERMOD overrode can
+    publish a value under a description the engine did not produce. A non-finite concentration
+    is a problem too: it must never reach a comparison with a standard.
+    """
+    labels = read_plotfile_labels(text)
+    rank = deck.ranks.get(ave)
+    std = naaqs_for(pollutant, ave, settings=settings)
+    problems = plotfile_label_problems(
+        labels,
+        ave_period=ave,
+        rank=rank,
+        daily_max=bool(std is not None and std.daily_max and rank is not None),
+    )
+    ran = options_terrain(labels.model_options)
+    if ran != deck_terrain(deck):
+        problems.append(
+            f"AERMOD states it ran {' '.join(labels.model_options) or 'no stated options'}, "
+            f"which is not the {deck_terrain(deck)} terrain the deck asks for"
+        )
+    try:
+        parse_plotfile(text, ave_period=ave)
+    except PlotfileError as exc:
+        problems.append(str(exc))
+    return labels, problems
+
+
+def engine_pin_drift(run: CommittedRun) -> str | None:
+    """How the build that made ``run`` differs from the one ``.aermod.toml`` pins today, if it does.
+
+    Not a staleness reason: a run made by an older pinned build is still that engine's true
+    result, and its manifest says which engine. But the pin is this repository's statement of
+    where its results come from, so ``air run --check`` reports the difference. ``None`` when
+    they agree, or when either side is unstated (an unpinned binary, a checkout with no pin).
+    """
+    import tomllib
+
+    pin_file = _config.repo_aermod_pin()
+    made_from = run.engine.build.get("source_sha256", "")
+    if not made_from or not pin_file.is_file():
+        return None
+    pin = tomllib.loads(pin_file.read_text(encoding="utf-8")).get("aermod", {})
+    pinned = str(pin.get("sha256", ""))
+    if not pinned or pinned == made_from:
+        return None
+    return (
+        f"made by AERMOD {run.engine.build.get('version', '?')} (source sha256 "
+        f"{made_from[:12]}); .aermod.toml now pins {pin.get('version', '?')} ({pinned[:12]})"
+    )
+
+
 def _same_station(header_id: str | None, deck_id: str) -> bool:
     if header_id is None or not deck_id.strip("0"):
         return True  # nothing to compare: the header did not parse, or the deck names no station
@@ -320,8 +410,9 @@ def write_committed_run(
     """Cut a committed run from one execution of ``deck``; refuse anything that is not a result.
 
     Refused (:class:`RunRefusedError`, nothing written): a non-zero exit, no message summary, a
-    fatal error, a missing or short plotfile, an unreadable version banner, or a met file whose
-    header names other stations than the deck does.
+    fatal error, a missing or short plotfile, a plotfile whose own labels are not the statistic
+    or the terrain the deck asks for, a non-finite concentration, an unreadable version banner,
+    or a met file whose header names other stations than the deck does.
     """
     settings = settings or get_settings()
     if raw.timed_out:
@@ -339,14 +430,25 @@ def write_committed_run(
         raise RunRefusedError("aermod.out carries no version banner — the engine is unidentified")
     want = expected_receptors(deck)
     plot_rows: dict[str, int] = {}
+    plot_labels: dict[str, PlotfileLabels] = {}
     for ave in deck.plotfiles:
         text = raw.plotfile_texts.get(ave)
         if text is None:
             raise RunRefusedError(f"AERMOD wrote no plotfile for averaging period {ave}")
+        labels, problems = plotfile_problems(
+            text, pollutant=pollutant, ave=ave, deck=deck, settings=settings
+        )
+        if problems:
+            raise RunRefusedError(f"the {ave} plotfile is not a result: {'; '.join(problems)}")
+        plot_labels[ave] = labels
         rows = len(parse_plotfile(text, ave_period=ave))
         if rows == 0 or (want is not None and rows != want):
             raise RunRefusedError(f"the {ave} plotfile holds {rows} receptors; the deck has {want}")
         plot_rows[ave] = rows
+    option_sets = {labels.model_options for labels in plot_labels.values()}
+    if len(option_sets) != 1:
+        raise RunRefusedError(f"the plotfiles state different model options: {option_sets}")
+    model_options = list(next(iter(option_sets)))
 
     sfc_header, sfc_version, ids = read_sfc_header(surface_path)
     stations = deck.met_stations
@@ -380,6 +482,7 @@ def write_committed_run(
                 bytes=len(data),
                 averaging_period=ave,
                 receptors=plot_rows[ave],
+                statistic=plot_labels[ave].statistic,
             )
         )
     run = CommittedRun(
@@ -388,7 +491,8 @@ def write_committed_run(
         factors_basis=PUBLISHED_BASIS,
         load_regime=PUBLISHED_LOAD_REGIME,
         no2_conversion=deck.no2_conversion,
-        terrain="FLAT" if deck.terrain is None else "ELEV",
+        terrain=options_terrain(model_options),
+        model_options=model_options,
         run_date=run_date or dt.datetime.now(dt.UTC).date(),
         engine=EngineIdentity(
             version=banner,
@@ -412,6 +516,10 @@ def write_committed_run(
         plotfiles=plotfiles,
         fatal_errors=fatal,
         warnings=warnings,
+        warning_tally=[
+            WarningTally(code=t.code, pathway=t.pathway, count=t.count, first=t.first)
+            for t in parse_warning_tally(raw.out_text)
+        ],
         output_sha256=sha256_bytes(raw.out_text.encode("utf-8")),
         synthetic=synthetic,
     )
@@ -486,6 +594,27 @@ def stale_reasons(
             reasons.append(
                 f"plotfile {ident.name} holds {ident.receptors} receptors; the deck has {want}"
             )
+        else:
+            # The file answers for itself: its own columns and header, not the manifest's label.
+            labels, problems = plotfile_problems(
+                path.read_text(encoding="utf-8"),
+                pollutant=cast("Pollutant", pollutant),
+                ave=ident.averaging_period,
+                deck=deck,
+                settings=settings,
+            )
+            reasons += [f"plotfile {ident.name}: {p}" for p in problems]
+            if not problems and list(labels.model_options) != run.model_options:
+                reasons.append(
+                    f"plotfile {ident.name} states AERMOD ran "
+                    f"{' '.join(labels.model_options)}; the manifest records "
+                    f"{' '.join(run.model_options) or 'no options'}"
+                )
+    if run.terrain != deck_terrain(deck):
+        reasons.append(
+            f"the manifest records {run.terrain or 'no'} terrain; the deck asks for "
+            f"{deck_terrain(deck)}"
+        )
     # The met pair is checked only where it is kept: a checkout without the files still reads
     # the run's identity of them, but a regenerated pair on disk supersedes the run.
     kept = met_dir(settings)

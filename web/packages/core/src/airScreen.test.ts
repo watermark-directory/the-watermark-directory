@@ -36,7 +36,10 @@ const run: DispersionRun = {
       detail: "",
     },
   },
+  terrain: "FLAT",
+  model_options: ["NonDFAULT", "CONC", "FLAT", "RURAL"],
   warnings: 2,
+  warning_tally: [],
   synthetic: false,
 };
 
@@ -49,6 +52,7 @@ const result = (over: Partial<DispersionResult>): DispersionResult => ({
   stack_is_assumption: true,
   modeled_sources: 115,
   averaging_periods: ["1", "ANNUAL"],
+  standards: [],
   screens: [screen({})],
   any_naaqs_exceeded: false,
   caveats: [],
@@ -121,6 +125,56 @@ describe("airScreenRows", () => {
     });
     expect(airScreenRows([stale], [])).toEqual([]);
     expect(publishedRun([stale])).toBeNull();
+  });
+
+  // One pollutant's deck changes (a corrected NOx rate) and the other's does not. The stale
+  // pollutant must stay on the table: dropped, the table would show only "CO below the standard
+  // before background" for a site whose NOx run was the one over its standard.
+  it("keeps a stale pollutant's rows, marked stale with the peak withheld, on a site with no field", () => {
+    const standards = [
+      {
+        averaging_period: "1",
+        statistic: "8th-highest daily maximum 1-hr",
+        naaqs_ug_m3: 188,
+        naaqs_species: "NO2",
+      },
+      { averaging_period: "ANNUAL", statistic: "annual mean", naaqs_ug_m3: 100, naaqs_species: "NO2" },
+    ];
+    const nox = result({
+      available: false,
+      screens: [],
+      standards,
+      run: { ...run, state: "stale", reasons: ["deck moved"] },
+    });
+    const co = result({ pollutant: "CO" });
+    const rows = airScreenRows([nox, co], []);
+    expect(rows.filter((r) => r.pollutant === "NOx")).toEqual([
+      {
+        pollutant: "NOx",
+        period: "1-hour",
+        statistic: standards[0].statistic,
+        peak: null,
+        naaqs: 188,
+        verdict: "stale",
+        inPropertyPeak: null,
+        atDomainEdge: false,
+      },
+      {
+        pollutant: "NOx",
+        period: "Annual",
+        statistic: "annual mean",
+        peak: null,
+        naaqs: 100,
+        verdict: "stale",
+        inPropertyPeak: null,
+        atDomainEdge: false,
+      },
+    ]);
+    expect(rows.some((r) => r.pollutant === "CO" && r.peak != null)).toBe(true);
+    expect(VERDICT_LABEL.stale).toContain("withheld");
+    // A row with no run at all reads "not modeled" from the same standards, never "stale".
+    const never = airScreenRows([result({ available: false, screens: [], standards, run: null })], []);
+    expect(never.map((r) => r.verdict)).toEqual(["not-modeled", "not-modeled"]);
     expect(
       airScreenRows([result({ available: false, screens: [], run: null })], [field("NOx", null)])[0],
     ).toMatchObject({ peak: null, verdict: "not-modeled" });

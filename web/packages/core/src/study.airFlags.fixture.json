@@ -1,0 +1,134 @@
+{
+  "_comment": "Shared by tests/test_impact_study_feed.py and web/packages/core/src/study.test.ts: the air chapter's status flags must be identical in both languages for the same air-dispersion rows.",
+  "cases": [
+    {
+      "name": "every pollutant has a current run",
+      "has_inventory": true,
+      "rows": [
+        {
+          "pollutant": "NOx",
+          "available": true,
+          "screens": [
+            {}
+          ],
+          "run": {
+            "state": "current"
+          }
+        },
+        {
+          "pollutant": "CO",
+          "available": true,
+          "screens": [
+            {}
+          ],
+          "run": {
+            "state": "current"
+          }
+        }
+      ],
+      "flags": []
+    },
+    {
+      "name": "NOx stale, CO current",
+      "has_inventory": true,
+      "rows": [
+        {
+          "pollutant": "NOx",
+          "available": false,
+          "screens": [],
+          "run": {
+            "state": "stale"
+          }
+        },
+        {
+          "pollutant": "CO",
+          "available": true,
+          "screens": [
+            {}
+          ],
+          "run": {
+            "state": "current"
+          }
+        }
+      ],
+      "flags": [
+        "the NOx run is stale: the inputs changed after modeling, so the concentrations are withheld until a re-run",
+        "the published screen covers only CO, which says nothing about the rest"
+      ]
+    },
+    {
+      "name": "NOx never run, CO current",
+      "has_inventory": true,
+      "rows": [
+        {
+          "pollutant": "NOx",
+          "available": false,
+          "screens": [],
+          "run": null
+        },
+        {
+          "pollutant": "CO",
+          "available": true,
+          "screens": [
+            {}
+          ],
+          "run": {
+            "state": "current"
+          }
+        }
+      ],
+      "flags": [
+        "the NOx run is not committed, so no concentration is published",
+        "the published screen covers only CO, which says nothing about the rest"
+      ]
+    },
+    {
+      "name": "both stale",
+      "has_inventory": true,
+      "rows": [
+        {
+          "pollutant": "NOx",
+          "available": false,
+          "screens": [],
+          "run": {
+            "state": "stale"
+          }
+        },
+        {
+          "pollutant": "CO",
+          "available": false,
+          "screens": [],
+          "run": {
+            "state": "stale"
+          }
+        }
+      ],
+      "flags": [
+        "the NOx and CO runs are stale: the inputs changed after modeling, so the concentrations are withheld until a re-run"
+      ]
+    },
+    {
+      "name": "nothing run, inventory on record",
+      "has_inventory": true,
+      "rows": [
+        {
+          "pollutant": "NOx",
+          "available": false,
+          "screens": [],
+          "run": null
+        }
+      ],
+      "flags": [
+        "the permit-basis emissions inventory and the dispersion model deck are on the record, but the dispersion engine has not been run — no concentration is published"
+      ]
+    },
+    {
+      "name": "no feed rows at all",
+      "has_inventory": false,
+      "rows": [],
+      "flags": [
+        "the dispersion model deck is on the record, but the dispersion engine has not been run — no concentration is published"
+      ]
+    }
+  ]
+}

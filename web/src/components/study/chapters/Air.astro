@@ -45,6 +45,9 @@ const fmt = (v: number | null): string => (v == null ? "—" : v.toFixed(2));
 const modeled = rows.some((r) => r.peak != null);
 const run = publishedRun(results);
 const atEdge = rows.some((r) => r.atDomainEdge);
+// A pollutant whose run went stale keeps its rows, peak withheld. Said in words under the table:
+// the rows that still show a figure must not read as the site's whole answer.
+const anyStale = rows.some((r) => r.verdict === "stale");
 const stackAssumed = fields.some((f) => f.stack_is_assumption) || results.some((r) => r.stack_is_assumption);
 // Hoisted, NOT inlined in the template: Astro preserves a template expression's surrounding
 // newline + indent verbatim (unlike JSX), so an expression on its own line renders a stray
@@ -116,13 +119,24 @@ const stackClause = stackAssumed
               <td>{fmt(r.naaqs)}</td>
               <td class:list={["air-flag", r.verdict === "over" && "air-flag--over"]}>{VERDICT_LABEL[r.verdict]}</td>
               <td>
-                {r.peak == null ? <EvidenceTag kind="open" label="not modeled" /> : <EvidenceTag kind="inference" />}
+                {r.peak == null ? (
+                  <EvidenceTag kind="open" label={r.verdict === "stale" ? "run stale" : "not modeled"} />
+                ) : (
+                  <EvidenceTag kind="inference" />
+                )}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
 
+      {anyStale && (
+        <p class="air-run">
+          A row marked stale had a model run, but the permit, fleet, stack, parcels or
+          meteorology it was made from has changed since. Its result is withheld until the model
+          is run again, and the rows that do show a figure say nothing about it.
+        </p>
+      )}
       {run && <p class="air-run">{runLine(run)}</p>}
       {atEdge && (
         <p class="air-run">

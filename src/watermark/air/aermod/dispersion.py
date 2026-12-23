@@ -114,6 +114,22 @@ class ConcentrationScreen(BaseModel):
     in_property_max_ug_m3: float | None = None
 
 
+class ScreenStandard(BaseModel):
+    """The standard one averaging period is screened against — the basis, not a result.
+
+    Carried on every row whether or not a run is published, so a pollutant whose run is absent
+    or stale keeps its place on the table (peak withheld) instead of dropping off it and leaving
+    the other pollutant's verdict to stand for the site.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    averaging_period: str
+    statistic: str
+    naaqs_ug_m3: float
+    naaqs_species: str
+
+
 class DispersionResult(BaseModel):
     """A screened AERMOD concentration run for one pollutant — the #1182 deliverable.
 
@@ -147,6 +163,8 @@ class DispersionResult(BaseModel):
     # How modeled NOx became NO2 (AQ-09): "ARM2" (Tier 2) or "full" (Tier 1); None otherwise.
     no2_conversion: No2Conversion | None = None
     averaging_periods: list[str] = []
+    # The standard for each of those periods that has one, run or no run (see ``ScreenStandard``).
+    standards: list[ScreenStandard] = []
     screens: list[ConcentrationScreen] = []
     # Tri-state, like the cap check's ``any_cap_exceeded``: ``None`` when no screen was compared
     # against a standard (the engine did not run, or no modeled period has one). A ``False``
@@ -436,21 +454,36 @@ def _no2_caveat(deck: ScreeningDeck, *, ran: bool = True) -> str:
     )
 
 
-def _terrain_caveat(deck: ScreeningDeck, *, ran: bool = True) -> str:
-    """Which terrain the deck models, and what that does to the answer (AQ-17)."""
+def _terrain_caveat(
+    deck: ScreeningDeck, *, ran: bool = True, run: DispersionRun | None = None
+) -> str:
+    """Which terrain the run modeled, and what that does to the answer (AQ-17).
+
+    For a published run the options are AERMOD's own (the ``MODELING OPTIONS USED`` line of its
+    plotfiles, carried on the run record), not the deck's request: the two differed once, when a
+    deck asked for FLAT under DFAULT and the engine ran ELEV.
+    """
     t = deck.terrain
+    stated = (
+        f" AERMOD states the options it ran as: {' '.join(run.model_options)}."
+        if ran and run is not None and run.model_options
+        else ""
+    )
     if t is None:
         return (
             "Terrain is FLAT: no AERMAP-processed elevations feed the deck. Rising ground near "
             "the stacks brings receptors closer to the plume, so flat terrain can bias "
             + ("the screen" if ran else "a screen")
-            + " LOW there; stage AERMAP with `watermark air aermap --screening` to model it."
+            + " LOW there; stage AERMAP with `watermark air aermap --screening` to model it. "
+            "FLAT is not one of AERMOD's regulatory default options, so the deck does not ask "
+            "for DFAULT (which overrides it) and AERMOD labels the run NonDFAULT; no other "
+            "option departs from the regulatory default." + stated
         )
     return (
         f"Terrain is ELEV: every receptor's elevation and hill-height scale, and every source's "
         f"base elevation, come from an AERMAP run over {t.dem_source or 'the staged DEM'} "
         f"(UTM EPSG:{t.utm_epsg}; {Path(t.aermap_dir).name}). The values are [derived] from "
-        "the DEM by the AERMAP binary, not sampled or assumed here."
+        "the DEM by the AERMAP binary, not sampled or assumed here." + stated
     )
 
 
@@ -541,7 +574,7 @@ def screening_caveats(
         f"Array layout is a screening assumption: a {lay.columns} x {lay.rows} grid at "
         f"{lay.spacing_m.value:g} m spacing (~{x_m:g} x {y_m:g} m). No record places the stacks; "
         f"a real layout moves the near-field peak and its location, {where}",
-        _terrain_caveat(deck, ran=ran),
+        _terrain_caveat(deck, ran=ran, run=run),
         _met_caveat(deck, ran=ran, run=run),
     ]
     out.append(_ambient_caveat(deck, ran=ran))
@@ -660,6 +693,16 @@ def _assemble(
         ambient_boundary=deck.boundary,
         no2_conversion=deck.no2_conversion,
         averaging_periods=[str(a) for a in averaging_periods],
+        standards=[
+            ScreenStandard(
+                averaging_period=str(std.averaging_period),
+                statistic=std.statistic,
+                naaqs_ug_m3=std.standard_ug_m3,
+                naaqs_species=std.naaqs_species,
+            )
+            for a in averaging_periods
+            if (std := naaqs_for(pollutant, str(a), settings=settings)) is not None
+        ],
         screens=screens,
         any_naaqs_exceeded=_any_exceeded(screens),
         exceeded=exceeded,

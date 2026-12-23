@@ -36,6 +36,7 @@ const results: DispersionResult[] = hasFeed("air-dispersion", slug)
   : [];
 const rows = airScreenRows(results, fields);
 const modeled = rows.some((r) => r.peak != null);
+const anyStale = rows.some((r) => r.verdict === "stale");
 const run = publishedRun(results);
 const fmt = (v: number | null): string => (v == null ? "—" : v.toFixed(2));
 
@@ -121,6 +122,8 @@ const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
                 <td>
                   {r.verdict === "not-modeled" ? (
                     <EvidenceTag kind="open" label="not modeled" />
+                  ) : r.verdict === "stale" ? (
+                    <EvidenceTag kind="open" label="run stale: result withheld" />
                   ) : r.verdict === "over" ? (
                     <EvidenceTag kind="gap" label="over NAAQS" />
                   ) : (
@@ -131,6 +134,13 @@ const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
             ))}
           </tbody>
         </table>
+        {anyStale && (
+          <p class="card-meta">
+            A row marked stale had a model run, but the permit, fleet, stack, parcels or
+            meteorology it was made from has changed since. Its result is withheld until the
+            model is run again, and the rows that do show a figure say nothing about it.
+          </p>
+        )}
         {run && <p class="card-meta">{runLine(run)}</p>}
       </div>
     )

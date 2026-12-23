@@ -3,10 +3,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadFeed } from "./bundle";
+import AIR_FLAG_CASES from "./study.airFlags.fixture.json";
 import {
   type DispersionRow,
   chapterAvailability,
   chapterNumber,
+  dispersionFlags,
   dispersionNotRun,
   hasDispersionRun,
   type ChapterStatus,
@@ -574,6 +576,21 @@ describe("the air chapter is `data` only on a dispersion run", () => {
           ],
     );
     expect(m.statusReasons).toEqual(dispersionNotRun(slug));
+  });
+
+  // The rule is written twice (here and in `impact_study.py` `dispersion_flags`); this fixture
+  // is the referee, read by both suites. Its one-stale-one-current case is the one no committed
+  // bundle holds: a current CO run must not leave the chapter `data` while NOx is withheld.
+  it.each(AIR_FLAG_CASES.cases)("air flags: $name", ({ rows, has_inventory, flags }) => {
+    expect(dispersionFlags(rows as DispersionRow[], has_inventory)).toEqual(flags);
+  });
+
+  it("one stale pollutant makes the chapter partial and names it", () => {
+    const mixed = AIR_FLAG_CASES.cases.find((c) => c.name === "NOx stale, CO current");
+    const flags = dispersionFlags(mixed?.rows as DispersionRow[], true);
+    expect(flags).not.toEqual([]);
+    expect(flags[0]).toContain("the NOx run is stale");
+    expect(hasDispersionRun(mixed?.rows as DispersionRow[])).toBe(true); // which is why "any row" was wrong
   });
 
   it("a site with no dispersion feed names the deck alone if asked, and stays a gap", () => {

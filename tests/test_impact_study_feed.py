@@ -28,6 +28,7 @@ from watermark.site.impact_study import (
     _js_to_fixed,
     _stat_decimals,
     build_impact_study,
+    dispersion_flags,
 )
 from watermark.site.readiness import State
 
@@ -743,11 +744,26 @@ def _air_status(rows: list[dict[str, Any]], *, scenarios: int = 0) -> Any:
     return _build(payloads, counts)["air"].model
 
 
-def test_air_with_a_dispersion_run_reads_data() -> None:
-    deck = {"pollutant": "CO", "available": False, "screens": []}
-    run = {"pollutant": "NOx", "available": True, "screens": [{"averaging_period": "1"}]}
-    model = _air_status([deck, run], scenarios=3)
+def test_air_reads_data_only_when_every_pollutant_has_a_run() -> None:
+    """One current pollutant must not stand for the site: the withheld one may be the one over."""
+    nox = {"pollutant": "NOx", "available": True, "screens": [{"averaging_period": "1"}]}
+    co = {"pollutant": "CO", "available": True, "screens": [{"averaging_period": "1"}]}
+    model = _air_status([nox, co], scenarios=3)
     assert (model.status, model.status_reasons) == ("data", [])
+
+    stale_nox = {"pollutant": "NOx", "available": False, "screens": [], "run": {"state": "stale"}}
+    mixed = _air_status([stale_nox, co], scenarios=3)
+    assert mixed.status == "partial"
+    assert mixed.status_reasons == [
+        "the NOx run is stale: the inputs changed after modeling, so the concentrations are "
+        "withheld until a re-run",
+        "the published screen covers only CO, which says nothing about the rest",
+    ]
+    never_co = {"pollutant": "CO", "available": False, "screens": []}
+    assert _air_status([nox, never_co], scenarios=3).status_reasons == [
+        "the CO run is not committed, so no concentration is published",
+        "the published screen covers only NOx, which says nothing about the rest",
+    ]
 
 
 def test_air_deck_without_a_run_is_partial_and_says_what_is_on_the_record() -> None:
@@ -783,8 +799,9 @@ def test_air_follows_the_committed_run_on_the_committed_bundles(site: str) -> No
         assert row["available"] == ((row.get("run") or {}).get("state") == "current")
     shipped = {r["chapter"]: r for r in json.loads((feeds / "impact-study.json").read_text())}
     air = shipped["air"]["model"]
-    if any(r["available"] for r in rows):
+    if all(r["available"] for r in rows):
         assert air["status"] == "data" and air["statusReasons"] == []
     else:
+        # Every pollutant the site screens must have a current run; the reasons say which lack one.
         assert air["status"] == "partial"
-        assert _NOT_RUN in air["statusReasons"][0]
+        assert air["statusReasons"] == dispersion_flags(rows, has_inventory=True)

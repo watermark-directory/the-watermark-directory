@@ -167,7 +167,9 @@ backup fleet into runtime, what is the air burden — and does forced generation
   real, no concentration is fabricated, and nothing screened is never a pass (`False` means a
   period was compared and none is over; per-period `exceeds_naaqs` obeys the same rule on both
   feeds). The study's air chapter follows the same rule:
-  it is `data` only when a row is an actual run (`impact_study._dispersion_not_run`).
+  it is `data` only when **every** pollutant the site screens has a current run, and says which
+  does not (`impact_study.dispersion_flags`); a stale pollutant keeps its table rows, peak
+  withheld.
   The screen compares **ambient air** at the **statistic the standard's form names** (AQ-08/09):
   in-property receptors (inside the facility parcels — an `assumption` fenceline) are modeled
   but not screened, with the in-property peak kept beside the ambient one. Each short-term
