@@ -16,7 +16,7 @@ Per component, in order:
 3. unpack into a fresh ``.aermod/build/<name>/`` and confirm the pinned version stamp is in the
    source;
 4. compile in the order EPA's own gfortran batch file lists (or the pin's ``sources``), with the
-   pin's flags, and link ``.aermod/bin/<name>``;
+   component's pinned flags (EPA's own, less ``-static``), and link ``.aermod/bin/<name>``;
 5. record what was built in ``.aermod/build.json`` — the block a committed AERMOD run copies into
    its manifest (``watermark.air.aermod.runs``), so a published concentration names its engine.
 
@@ -42,7 +42,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PIN = REPO_ROOT / ".aermod.toml"
 HOME = REPO_ROOT / ".aermod"
-_FORTRAN = re.compile(r"[\w.\-]+\.(?:f90|f)\b", re.IGNORECASE)
+_FORTRAN = re.compile(r"[\w.\-]+\.(?:f90|for|f)\b", re.IGNORECASE)
 
 
 class BuildError(RuntimeError):
@@ -215,7 +215,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         pin = load_pin()
         flags = [str(f) for f in pin.get("build", {}).get("flags", [])]
-        known = {k: v for k, v in pin.items() if isinstance(v, dict) and "url" in v}
+        # A component is a table with source to compile; `[aermod_test_cases]` (an archive
+        # `aermod_validate.py` reads) has a url and nothing to build.
+        known = {
+            k: v for k, v in pin.items() if isinstance(v, dict) and "url" in v and "version" in v
+        }
         wanted = args.components or [k for k, v in known.items() if v.get("build", False)]
         unknown = [c for c in wanted if c not in known]
         if unknown:
@@ -225,7 +229,8 @@ def main(argv: list[str] | None = None) -> int:
             json.loads(record_path.read_text(encoding="utf-8")) if record_path.is_file() else {}
         )
         for name in wanted:
-            record[name] = build(name, known[name], flags)
+            spec = known[name]
+            record[name] = build(name, spec, [str(f) for f in spec.get("flags", flags)])
             HOME.mkdir(parents=True, exist_ok=True)
             record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     except BuildError as exc:

@@ -298,6 +298,10 @@ echo "installed $("$bin" --version) -> $bin"
 description = "Build the EPA AERMOD toolchain pinned in .aermod.toml from source into .aermod/bin (pass component names after `--`)."
 run = "python3 scripts/aermod_build.py"
 
+[tasks.aermod-validate]
+description = "Run EPA's AERMOD test cases through the pinned build and compare every plotfile with EPA's (fetches ~490 MB once)"
+run = "python3 scripts/aermod_validate.py"
+
 [tasks.yidam-vendor-status]
 description = "Report how far the pinned yidam commit has drifted behind origin (report, never a gate)."
 run = '''

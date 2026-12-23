@@ -9,7 +9,7 @@
 # at each release, and publishes no checksum. The URL therefore pins nothing: a component is
 # pinned by the sha256 of its source zip plus the version stamp the source must carry.
 #
-# `sha256 = ""` MEANS NOT YET FETCHED. The first `aermod-build` downloads the zip, prints its
+# `sha256 = ""` MEANS NOT YET FETCHED (every component below is now recorded). The first `aermod-build` downloads the zip, prints its
 # hash and size, and stops without building; a person reviews and records the hash here. After
 # that, a zip that hashes differently is EPA having replaced the file — a re-pin, made on
 # purpose, because a regulatory dispersion model is version-sensitive: a re-run under a newer
@@ -20,10 +20,10 @@
 # reader can tell at a glance whether the remote file is still the one this pin was written for.
 
 [build]
-# EPA's own gfortran batch files compile with `-fbounds-check -Wuninitialized -O2 -static`
-# (reported for v23132/24142; to be confirmed against the batch file in the pinned zip). The
-# first three are kept so this build is EPA's build; `-static` is dropped because macOS cannot
-# link a fully static executable.
+# Each component is compiled with the flags EPA's own gfortran batch file in its zip sets
+# (`flags` under the component; read off the 26135 batch files on 2026-12-23), so this build is
+# EPA's build. One departure, everywhere: `-static` is dropped, because macOS cannot link a
+# fully static executable. These are the fallback for a component that states none.
 flags = ["-O2", "-fbounds-check", "-Wuninitialized"]
 
 # AERMOD — the dispersion model. Version stamps are YYDDD; 26135 is the regulatory release of
@@ -34,7 +34,9 @@ version = "26135"
 url = "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/preferred/aermod/aermod_source.zip"
 bytes = 674503
 last_modified = "2026-07-09"
-sha256 = ""
+sha256 = "5092c1d68b77d9407c9f67d497b440a79d2ee746f9ed6515a63ad4a5b11cd8ed"
+# gfortran-aermod.bat: `-fbounds-check -Wuninitialized -O2 -static`.
+flags = ["-fbounds-check", "-Wuninitialized", "-O2"]
 # Compile order comes from EPA's gfortran batch file inside the zip. Set `sources = [...]` to
 # override it only if the release ships no such file.
 batch = "gfortran*.bat"
@@ -47,29 +49,48 @@ version = "26135"
 url = "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/met/aermet/aermet_source.zip"
 bytes = 374757
 last_modified = "2026-07-09"
-sha256 = ""
+sha256 = "11b0f7efaaa384fe20651d6553aed6c3604803f0a3e8bd103b925e88f7088686"
+# gfortran-aermet_allwarn.bat, the only gfortran batch file in the zip.
+flags = ["-fcheck=all", "-Wall", "-Wextra", "-O2", "-Wno-compare-reals", "-Wno-character-truncation", "-std=f2008", "-ffree-form"]
 batch = "gfortran*.bat"
 
 # AERSURFACE — derives AERMET's surface characteristics (albedo, Bowen ratio, roughness) from
-# NLCD land cover. Built only if that is how the surface characteristics are to be chosen, which
-# is a modelling decision with evidentiary weight and is NOT made here (docs/AERMOD.md).
+# NLCD land cover. Built because that is how the surface characteristics are chosen: AERSURFACE
+# at the met tower, decided by the project owner on 2026-12-23 (docs/AERMOD.md, option A).
 [aersurface]
-build = false
+build = true
 version = "26135"
 url = "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/related/aersurface/aersurface_source.zip"
 bytes = 1641002
 last_modified = "2026-07-09"
-sha256 = ""
+sha256 = "281b25f3fae7389c7d6412c7dac2d2c54bae9d30771b4af6c2a48fd7cbe573c8"
+# gfortran-compile.bat: `-fbounds-check -Wuninitialized -O2 -static`.
+flags = ["-fbounds-check", "-Wuninitialized", "-O2"]
 batch = "gfortran*.bat"
 
 # AERMINUTE — folds 1-minute ASOS winds into AERMET's hourly record (Appendix W 8.4.2 says it
-# "should be used, in most cases" for NWS ASOS stations). Optional for a screen; not built by
-# default. EPA ships source, guide and a Windows executable in one zip; only the source is used.
+# "should be used, in most cases" for NWS ASOS stations). EPA ships source, guide and a Windows
+# executable in one zip; only the source is used.
 [aerminute]
-build = false
+build = true
 version = "26135"
 url = "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/met/aerminute/aerminute_26135.zip"
 bytes = 791375
 last_modified = "2026-07-09"
-sha256 = ""
+sha256 = "88f445e1ab7198181d4b0cfeb8fc1cb29cf92b8edfa32987ed9a5ac50d9b64a8"
+# The zip ships one fixed-form source file and no batch file, so the order is stated here and
+# the flags are AERMOD's.
+sources = ["aerminute_26135.for"]
+flags = ["-fbounds-check", "-Wuninitialized", "-O2"]
 batch = "gfortran*.bat"
+
+# EPA's AERMOD test cases — inputs plus the outputs EPA's own (Intel Fortran, Windows)
+# executable produced. `mise run aermod-validate` runs the inputs through this repository's
+# gfortran build and compares every plotfile; the result is recorded in `.aermod/build.json` and
+# copied into each committed run's manifest. Not a build input, so not fetched by `aermod-build`.
+[aermod_test_cases]
+url = "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/preferred/aermod/aermod_test_cases.zip"
+bytes = 488669681
+sha256 = "fc5ad71de5ba64a50ed72d4d19c45b32ad14447353b1216c3d1f420ce84beff8"
+# The suite whose AERMET and AERMOD versions are both the pinned ones.
+suite = "aermet26135_aermod26135"
