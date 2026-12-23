@@ -292,6 +292,25 @@ def auxiliary_units_for(
     return list(permit.auxiliary) if permit is not None else []
 
 
+def _permit_units_left_out(
+    factors: GensetEmissionFactors, settings: Settings, caps_known: bool
+) -> dict[Pollutant, str]:
+    """Pollutants whose other permitted units have no permit rate at this run's load point.
+
+    Only an AP-42 run on a wired site can meet this: it has a per-engine factor of its own, and
+    borrows the permit's rates for the units the profile's fleet does not count. Where the
+    permit supports no rate at this load point those units are left out, so the dispatch
+    tonnage is a LOWER bound on what the cap counts. A permit-basis run never gets this far —
+    the pollutant has no factor at all and is reported undetermined.
+    """
+    if factors.basis == "permit" or not caps_known:
+        return {}
+    permit = load_emission_factors(
+        basis="permit", load_regime=factors.load_regime, settings=settings
+    )
+    return dict(permit.not_computable) if permit is not None else {}
+
+
 def _pollutant_lb_per_hr(
     factors: GensetEmissionFactors,
     auxiliary: list[AuxiliaryUnits],
@@ -491,6 +510,7 @@ def evaluate(
     caps = load_nsr_caps(settings=settings)
     caps_known = bool(caps)
     auxiliary = auxiliary_units_for(factors, settings, caps_known)
+    left_out = _permit_units_left_out(factors, settings, caps_known)
     n_aux = sum(a.count for a in auxiliary)
     runtime = scenario.runtime_hours.value
     testing_hours = baseline_runtime(settings).value
@@ -532,8 +552,30 @@ def evaluate(
                 "the readiness-testing tonnage the cap also counts is not computable from the "
                 "permit, and this dispatch alone is under the cap"
             )
+        elif (
+            scenario.role == "dispatch"
+            and pol in testing
+            and pol in left_out
+            and testing[pol] + tpy <= cap.value
+        ):
+            # The testing tonnage is known, but the permit rates some covered units at no
+            # figure for this load point, so their dispatch is left out of ``tpy``. The sum is
+            # a lower bound that is under the cap: unknown, never "within".
+            status = "unknown"
+            undecided[pol] = (
+                "the dispatch tonnage leaves out permitted units the permit states no rate for "
+                f"at this load point ({left_out[pol]}), and the total without them is under the cap"
+            )
         else:
-            if scenario.role == "dispatch" and pol in testing:
+            if scenario.role == "dispatch" and pol in testing and pol in left_out:
+                base_tpy = testing[pol]
+                annual = base_tpy + tpy
+                annual_cite = (
+                    f"{base_tpy:.3f} tpy readiness testing + {tpy:.3f} tpy this dispatch — a "
+                    "LOWER bound on what the cap counts, already over it: permitted units the "
+                    "permit states no rate for at this load point are left out"
+                )
+            elif scenario.role == "dispatch" and pol in testing:
                 base_tpy = testing[pol]
                 annual = base_tpy + tpy
                 annual_cite = (
@@ -675,6 +717,10 @@ def cap_breach_runtime(
     if cap is None:
         return None
     fleet = _fleet_size(settings)
+    if pollutant in _permit_units_left_out(factors, settings, True):
+        # The fleet-wide rate would leave out permitted units the permit states no rate for at
+        # load; a threshold worked from it would overstate the hours to breach.
+        return None
     r = _pollutant_lb_per_hr(
         factors, auxiliary_units_for(factors, settings, True), pollutant, fleet
     )

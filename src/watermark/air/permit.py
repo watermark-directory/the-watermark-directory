@@ -42,6 +42,7 @@ _CAP_KEYS: tuple[tuple[Pollutant, str], ...] = (("NOx", "nox"), ("CO", "co"))
 # The extraction's suffix for each of the permit's two load bins.
 _BIN: dict[LoadRegime, str] = {"idle": "le_25pct_load", "load": "gt_25pct_load"}
 _BIN_LABEL: dict[LoadRegime, str] = {"idle": "≤25% load", "load": ">25% load"}
+_REGIMES: tuple[LoadRegime, ...] = ("idle", "load")
 
 _HOURLY_RATES = "per_engine_rates_lb_per_hr"
 _FUEL_BURN = "fuel_use_gal_per_hr"
@@ -164,6 +165,18 @@ class RateGroup(BaseModel):
         return burn * fixed, (
             f"{burn:g} gal/hr x {fixed:g} lb/gal at {_BIN_LABEL[regime]} (fuel-use formula)"
         )
+
+    def states(self, pollutant: Pollutant, regime: LoadRegime) -> bool:
+        """Whether the extraction carries ANY figure for this pollutant at this load bin.
+
+        A rate, or a factor (a range across alternate engine models counts: it is stated).
+        Says nothing about whether hours convert to tons — that is :meth:`hourly_rate`.
+        """
+        split = self.lb_per_hr.get(pollutant)
+        if split is not None and split.at(regime) is not None:
+            return True
+        factor = self.lb_per_gal.get(pollutant)
+        return factor is not None and bool(factor.alternatives(regime))
 
     def why_not(self, pollutant: Pollutant, regime: LoadRegime) -> str:
         """Why :meth:`hourly_rate` is ``None`` for this group — the missing figure, named."""
@@ -403,6 +416,15 @@ def read_permit_limits(permit_path: Path) -> PermitLimits:
         groups = _fuel_groups(block, numbered)
         if groups:
             mechanism = "fuel_use"
+    if mechanism is not None:
+        # The cap covers every unit group the extraction lists, tabled or not. A listed group
+        # with no row in the table stays in ``groups`` with no figures, so the completeness
+        # check in ``permit_factors`` sees it and the fleet tonnage is never summed without it.
+        tabled = {g.unit_ids for g in groups if g.unit_ids}
+        for number in sorted(numbered):
+            shell = _group_shell(f"group_{number}", numbered)
+            if shell.unit_ids and shell.unit_ids not in tabled:
+                groups.append(shell)
 
     gaps: list[str] = []
     if caps and mechanism is None:
@@ -413,15 +435,38 @@ def read_permit_limits(permit_path: Path) -> PermitLimits:
             "against it"
         )
     for pol in caps:
-        if mechanism is not None and not any(
-            pol in g.lb_per_hr or pol in g.lb_per_gal for g in groups
-        ):
+        if mechanism is None:
+            continue
+        if not any(pol in g.lb_per_hr or pol in g.lb_per_gal for g in groups):
             gaps.append(f"{cite} caps {pol} but carries no {pol} rate or factor for any unit group")
-    if mechanism == "fuel_use" and not any(g.fuel_gal_per_hr for g in groups):
-        gaps.append(
-            f"{cite} counts emissions by gallons burned and states no hourly fuel burn "
-            f"({_FUEL_BURN}) for any unit group, so engine-hours do not convert to tons"
-        )
+            continue
+        # Otherwise name each covered group and load bin the table leaves out: one populated
+        # group does not make the account complete.
+        for g in groups:
+            bins = [_BIN_LABEL[r] for r in _REGIMES if not g.states(pol, r)]
+            if bins:
+                gaps.append(
+                    f"{cite} caps {pol} but carries no {pol} figure for {g.unit_ids or g.key} "
+                    f"at {' or '.join(bins)}"
+                )
+    if mechanism == "fuel_use":
+        unburned = [
+            g
+            for g in groups
+            if g.fuel_gal_per_hr is None or any(g.fuel_gal_per_hr.at(r) is None for r in _REGIMES)
+        ]
+        if len(unburned) == len(groups) and all(g.fuel_gal_per_hr is None for g in groups):
+            gaps.append(
+                f"{cite} counts emissions by gallons burned and states no hourly fuel burn "
+                f"({_FUEL_BURN}) for any unit group, so engine-hours do not convert to tons"
+            )
+        elif unburned:
+            gaps.append(
+                f"{cite} counts emissions by gallons burned and states no hourly fuel burn "
+                f"({_FUEL_BURN}) at one or both load bins for "
+                f"{', '.join(g.unit_ids or g.key for g in unburned)}, so those units' "
+                "engine-hours do not convert to tons"
+            )
 
     text = block.get("mechanism") or block.get("nox_compliance_method") or ""
     return PermitLimits(

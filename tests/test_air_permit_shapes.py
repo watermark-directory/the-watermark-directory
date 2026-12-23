@@ -324,6 +324,81 @@ def test_a_fleet_that_fits_no_single_rate_group_is_refused() -> None:
         permit_factors(_mw(2.75), permit_path=PORTSMOUTH, fleet_count=190)
 
 
+# --- An incomplete table: every covered group and load bin must be accounted for ------------
+
+
+def _portsmouth_edited(tmp_path: Path, edit: Any) -> Path:
+    """Portsmouth's committed extraction under ``tmp_path`` with its rate table edited."""
+    data = safe_load(PORTSMOUTH.read_text(encoding="utf-8"))
+    edit(data["facility_wide_limits"]["per_engine_rates_lb_per_hr"])
+    out = tmp_path / "extracted" / PORTSMOUTH.relative_to(EXTRACTED)
+    out.parent.mkdir(parents=True)
+    out.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    return out
+
+
+def test_a_covered_group_with_no_table_row_is_kept_and_blocks_the_tonnage(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The extraction lists three unit groups; drop the third's row from the table. The cap
+    # still covers P193-P197, so the fleet tonnage must not be summed without them.
+    permit = _portsmouth_edited(tmp_path, lambda rates: rates.pop("P193-P197"))
+    limits = read_permit_limits(permit)
+    assert [g.unit_ids for g in limits.groups] == ["P001-P186", "P187-P192", "P193-P197"]
+    assert limits.groups[2].lb_per_hr == {}
+    assert any("no NOx figure for P193-P197 at ≤25% load or >25% load" in g for g in limits.gaps)
+    assert any("no CO figure for P193-P197" in g for g in limits.gaps)
+    f = permit_factors(_mw(2.75), permit_path=permit, load_regime="load", fleet_count=94)
+    assert f.factors == {} and f.auxiliary == []
+    assert "P193-P197" in f.not_computable["NOx"]
+    settings = _wire(monkeypatch, "portsmouth", permit)
+    result = evaluate(reliability_dispatch_scenario(18.0), settings=settings)
+    assert result.emissions == [] and result.any_cap_exceeded is None
+
+
+def test_a_row_missing_one_load_bin_is_named_in_the_gaps(tmp_path: Path) -> None:
+    permit = _portsmouth_edited(tmp_path, lambda rates: rates["P187-P192"].pop("co_gt_25pct_load"))
+    limits = read_permit_limits(permit)
+    assert limits.gaps == [
+        "OEPA Air PTI (data/extracted/oepa/portsmouth/P0140356.pti.yaml) caps CO but carries no "
+        "CO figure for P187-P192 at >25% load"
+    ]
+    # Idle CO is whole; load CO is not; NOx is untouched.
+    idle = permit_factors(_mw(2.75), permit_path=permit, load_regime="idle", fleet_count=94)
+    load = permit_factors(_mw(2.75), permit_path=permit, load_regime="load", fleet_count=94)
+    assert set(idle.factors) == {"NOx", "CO"} and idle.not_computable == {}
+    assert set(load.factors) == {"NOx"} and set(load.not_computable) == {"CO"}
+
+
+def test_the_ap42_cross_check_never_passes_a_cap_with_units_left_out(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # P187-P192 keep their idle NOx rate and lose their load one. The testing baseline is then
+    # computable (123.014 t) but an AP-42 dispatch can borrow no permit rate for the units the
+    # profile does not count, so its tonnage is the 94 fleet units alone — a lower bound.
+    permit = _portsmouth_edited(tmp_path, lambda rates: rates["P187-P192"].pop("nox_gt_25pct_load"))
+    settings = _wire(monkeypatch, "portsmouth", permit)
+
+    small = evaluate(reliability_dispatch_scenario(1.0, factors_basis="ap42"), settings=settings)
+    nox = _rates(small)["NOx"]
+    assert nox.cap_tpy == 225.70
+    assert (nox.cap_status, nox.annual_tpy, nox.exceeds_cap) == ("unknown", None, False)
+    assert small.any_cap_exceeded is None
+    assert "leaves out permitted units" in small.note
+
+    # A lower bound that is over the cap is over it, and says it is a lower bound.
+    big = evaluate(reliability_dispatch_scenario(500.0, factors_basis="ap42"), settings=settings)
+    nox = _rates(big)["NOx"]
+    assert nox.cap_status == "exceeded" and big.any_cap_exceeded is True
+    assert nox.annual_tpy is not None and "LOWER bound" in nox.annual_tpy.citation
+
+    # And no hours-to-breach is worked from a rate that leaves units out.
+    ap42 = load_emission_factors(basis="ap42", settings=settings)
+    assert ap42 is not None
+    assert cap_breach_runtime("NOx", settings=settings, factors=ap42) is None
+    assert cap_breach_runtime("NOx", settings=settings) is None  # permit basis: not computable
+
+
 # --- Sandusky: a fuel-use formula ------------------------------------------------------------
 
 
