@@ -1,7 +1,7 @@
 {
   "site": "wpafb",
-  "catalog_version": "ac30f636356c955c5c05aa6449d10c10bfb85fab674ba70bdc4a39835d175e78",
-  "contract_version": "2.18.0",
+  "catalog_version": "48d3c6f6baa00478f8a8808b805176bdbb1cb95934c218f34643139c15dd8553",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:wpafb:7q10",
@@ -620,78 +620,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:wpafb:air-met-aermet",
-      "kind": "dataset",
-      "site": "wpafb",
-      "local_id": "air-met-aermet",
-      "title": "AERMET Runstream (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wpafb:air-met-aermet-report",
-      "kind": "dataset",
-      "site": "wpafb",
-      "local_id": "air-met-aermet-report",
-      "title": "AERMET Report (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wpafb:air-met-aerminute",
-      "kind": "dataset",
-      "site": "wpafb",
-      "local_id": "air-met-aerminute",
-      "title": "AERMINUTE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wpafb:air-met-aersurface",
-      "kind": "dataset",
-      "site": "wpafb",
-      "local_id": "air-met-aersurface",
-      "title": "AERSURFACE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wpafb:air-met-aersurface-sfcchar",
-      "kind": "dataset",
-      "site": "wpafb",
-      "local_id": "air-met-aersurface-sfcchar",
-      "title": "AERSURFACE Surface Characteristics (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wpafb:air-met-inputs",
-      "kind": "dataset",
-      "site": "wpafb",
-      "local_id": "air-met-inputs",
-      "title": "AERMET Modelling Inputs (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wpafb:air-met-lima",
-      "kind": "dataset",
-      "site": "wpafb",
-      "local_id": "air-met-lima",
-      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wpafb:air-met-met",
-      "kind": "dataset",
-      "site": "wpafb",
-      "local_id": "air-met-met",
-      "title": "AERMET Meteorology Manifest (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wpafb:air-met-portsmouth",
-      "kind": "dataset",
-      "site": "wpafb",
-      "local_id": "air-met-portsmouth",
-      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:wpafb:air-met-stations",
       "kind": "dataset",
       "site": "wpafb",
@@ -1025,6 +953,22 @@
       "site": "wpafb",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wpafb:odd-local-incentives",
+      "kind": "dataset",
+      "site": "wpafb",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wpafb:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "wpafb",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

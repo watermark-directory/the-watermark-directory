@@ -1,7 +1,7 @@
 {
   "site": "fremont",
-  "catalog_version": "c8b1f930849fb6a7d27e838528d7073795e8956699a066bd2958e9b623058a81",
-  "contract_version": "2.18.0",
+  "catalog_version": "4c74b10fab2d93788196473fafa74e793d2c1d6e65cafed8a0a85b2f4b0361d8",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:fremont:7q10",
@@ -620,78 +620,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:fremont:air-met-aermet",
-      "kind": "dataset",
-      "site": "fremont",
-      "local_id": "air-met-aermet",
-      "title": "AERMET Runstream (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:fremont:air-met-aermet-report",
-      "kind": "dataset",
-      "site": "fremont",
-      "local_id": "air-met-aermet-report",
-      "title": "AERMET Report (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:fremont:air-met-aerminute",
-      "kind": "dataset",
-      "site": "fremont",
-      "local_id": "air-met-aerminute",
-      "title": "AERMINUTE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:fremont:air-met-aersurface",
-      "kind": "dataset",
-      "site": "fremont",
-      "local_id": "air-met-aersurface",
-      "title": "AERSURFACE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:fremont:air-met-aersurface-sfcchar",
-      "kind": "dataset",
-      "site": "fremont",
-      "local_id": "air-met-aersurface-sfcchar",
-      "title": "AERSURFACE Surface Characteristics (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:fremont:air-met-inputs",
-      "kind": "dataset",
-      "site": "fremont",
-      "local_id": "air-met-inputs",
-      "title": "AERMET Modelling Inputs (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:fremont:air-met-lima",
-      "kind": "dataset",
-      "site": "fremont",
-      "local_id": "air-met-lima",
-      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:fremont:air-met-met",
-      "kind": "dataset",
-      "site": "fremont",
-      "local_id": "air-met-met",
-      "title": "AERMET Meteorology Manifest (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:fremont:air-met-portsmouth",
-      "kind": "dataset",
-      "site": "fremont",
-      "local_id": "air-met-portsmouth",
-      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:fremont:air-met-stations",
       "kind": "dataset",
       "site": "fremont",
@@ -1017,6 +945,22 @@
       "site": "fremont",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:odd-local-incentives",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

@@ -3421,6 +3421,134 @@
     }
   },
   {
+    "id": "odd-local-incentives",
+    "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+    "scope": "reference",
+    "collection": "odd-local-incentives",
+    "status": "reviewed",
+    "producer_kind": "connector",
+    "command": "local-incentives",
+    "connector_ref": "watermark.economics.connectors.odod_local_incentives",
+    "source": "Ohio Department of Development — Community Reinvestment Area, Enterprise Zone and Tax Increment Financing registers, public DataOhio Tableau workbooks (site DOPPUB)",
+    "external_url": "https://data.ohio.gov/wps/portal/gov/data/view/community-reinvestment-area-_cra_-company-tax-incentives",
+    "license": "Public records (Ohio state government open data)",
+    "access_tier": "public",
+    "site_scope": "state:OH",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": "2026-12-23",
+    "tags": [
+      "odd",
+      "tax-incentives",
+      "cra",
+      "enterprise-zone",
+      "tif",
+      "economic-development",
+      "ohio"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/odd-local-incentives/cra.csv",
+        "media_type": "text/csv",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/odd-local-incentives/ez.csv",
+        "media_type": "text/csv",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/odd-local-incentives/ez-terms.csv",
+        "media_type": "text/csv",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/odd-local-incentives/ez-annual-reports.csv",
+        "media_type": "text/csv",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/odd-local-incentives/tif.csv",
+        "media_type": "text/csv",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/odd-local-incentives/pull.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "3f62c47fe749a36b8f6a5f8bb88b1079a35a58df1e682d743f732960822a40f3",
+      "size_bytes": 549860,
+      "lfs_materialized": true,
+      "file_count": 6,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Ohio Department of Development — Community Reinvestment Area, Enterprise Zone and Tax Increment Financing registers, public DataOhio Tableau workbooks (site DOPPUB)",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark local-incentives",
+      "verified": true
+    }
+  },
+  {
+    "id": "odd-local-incentives-matches",
+    "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
+    "scope": "reference",
+    "collection": "odd-local-incentives",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-reviewed comparison of each site's committed incentive-instrument record with the Ohio Department of Development registers",
+    "external_url": null,
+    "license": "Project-authored; cites public records",
+    "access_tier": "public",
+    "site_scope": "state:OH",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": "2026-12-23",
+    "tags": [
+      "odd",
+      "tax-incentives",
+      "curation",
+      "ohio"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/odd-local-incentives/site-instruments.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "bffa17cd6342767cfe80e78d64bad0ed30e74a1143c483e354a914e44fdbdf9a",
+      "size_bytes": 6900,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-reviewed comparison of each site's committed incentive-instrument record with the Ohio Department of Development registers",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "odd-tax-incentives",
     "title": "Ohio Department of Development — Tax Incentives (JCTC/JRTC/Historic/Datacenter)",
     "scope": "reference",

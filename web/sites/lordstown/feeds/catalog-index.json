@@ -1,7 +1,7 @@
 {
   "site": "lordstown",
-  "catalog_version": "c94db14c76b6e63c42e2b044f77c530589d4bac86f03aece0809c8295ca46cbe",
-  "contract_version": "2.18.0",
+  "catalog_version": "2b19b9d58340cdbab5588a814d2cd5c912888780c3b9fc20d892bd3ce8fb2ff0",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:lordstown:7q10",
@@ -620,78 +620,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:lordstown:air-met-aermet",
-      "kind": "dataset",
-      "site": "lordstown",
-      "local_id": "air-met-aermet",
-      "title": "AERMET Runstream (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lordstown:air-met-aermet-report",
-      "kind": "dataset",
-      "site": "lordstown",
-      "local_id": "air-met-aermet-report",
-      "title": "AERMET Report (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lordstown:air-met-aerminute",
-      "kind": "dataset",
-      "site": "lordstown",
-      "local_id": "air-met-aerminute",
-      "title": "AERMINUTE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lordstown:air-met-aersurface",
-      "kind": "dataset",
-      "site": "lordstown",
-      "local_id": "air-met-aersurface",
-      "title": "AERSURFACE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lordstown:air-met-aersurface-sfcchar",
-      "kind": "dataset",
-      "site": "lordstown",
-      "local_id": "air-met-aersurface-sfcchar",
-      "title": "AERSURFACE Surface Characteristics (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lordstown:air-met-inputs",
-      "kind": "dataset",
-      "site": "lordstown",
-      "local_id": "air-met-inputs",
-      "title": "AERMET Modelling Inputs (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lordstown:air-met-lima",
-      "kind": "dataset",
-      "site": "lordstown",
-      "local_id": "air-met-lima",
-      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lordstown:air-met-met",
-      "kind": "dataset",
-      "site": "lordstown",
-      "local_id": "air-met-met",
-      "title": "AERMET Meteorology Manifest (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:lordstown:air-met-portsmouth",
-      "kind": "dataset",
-      "site": "lordstown",
-      "local_id": "air-met-portsmouth",
-      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:lordstown:air-met-stations",
       "kind": "dataset",
       "site": "lordstown",
@@ -1017,6 +945,22 @@
       "site": "lordstown",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:odd-local-incentives",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

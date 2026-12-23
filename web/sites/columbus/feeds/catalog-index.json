@@ -1,7 +1,7 @@
 {
   "site": "columbus",
-  "catalog_version": "12709efccc8021e92a88408c67cf587110bcc227e784f3e9b7686529dc6102b7",
-  "contract_version": "2.18.0",
+  "catalog_version": "a7371f1398ced4518be2b73165464ce81f6d3c98ae9995a9121f14f53de537b9",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:columbus:7q10",
@@ -620,78 +620,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:columbus:air-met-aermet",
-      "kind": "dataset",
-      "site": "columbus",
-      "local_id": "air-met-aermet",
-      "title": "AERMET Runstream (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:columbus:air-met-aermet-report",
-      "kind": "dataset",
-      "site": "columbus",
-      "local_id": "air-met-aermet-report",
-      "title": "AERMET Report (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:columbus:air-met-aerminute",
-      "kind": "dataset",
-      "site": "columbus",
-      "local_id": "air-met-aerminute",
-      "title": "AERMINUTE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:columbus:air-met-aersurface",
-      "kind": "dataset",
-      "site": "columbus",
-      "local_id": "air-met-aersurface",
-      "title": "AERSURFACE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:columbus:air-met-aersurface-sfcchar",
-      "kind": "dataset",
-      "site": "columbus",
-      "local_id": "air-met-aersurface-sfcchar",
-      "title": "AERSURFACE Surface Characteristics (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:columbus:air-met-inputs",
-      "kind": "dataset",
-      "site": "columbus",
-      "local_id": "air-met-inputs",
-      "title": "AERMET Modelling Inputs (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:columbus:air-met-lima",
-      "kind": "dataset",
-      "site": "columbus",
-      "local_id": "air-met-lima",
-      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:columbus:air-met-met",
-      "kind": "dataset",
-      "site": "columbus",
-      "local_id": "air-met-met",
-      "title": "AERMET Meteorology Manifest (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:columbus:air-met-portsmouth",
-      "kind": "dataset",
-      "site": "columbus",
-      "local_id": "air-met-portsmouth",
-      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:columbus:air-met-stations",
       "kind": "dataset",
       "site": "columbus",
@@ -1009,6 +937,22 @@
       "site": "columbus",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:odd-local-incentives",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

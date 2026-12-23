@@ -1,7 +1,7 @@
 {
   "site": "urbana",
-  "catalog_version": "e2bb7e77bb1c5710b4fd8417b6c7cc9314a12b8e9d765c3b6051db29a4a750ae",
-  "contract_version": "2.18.0",
+  "catalog_version": "9e737ffea27d6de687c989820a375b7a7e506daacd29498b5f8545f0e2873e68",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:urbana:7q10",
@@ -620,78 +620,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:urbana:air-met-aermet",
-      "kind": "dataset",
-      "site": "urbana",
-      "local_id": "air-met-aermet",
-      "title": "AERMET Runstream (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:urbana:air-met-aermet-report",
-      "kind": "dataset",
-      "site": "urbana",
-      "local_id": "air-met-aermet-report",
-      "title": "AERMET Report (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:urbana:air-met-aerminute",
-      "kind": "dataset",
-      "site": "urbana",
-      "local_id": "air-met-aerminute",
-      "title": "AERMINUTE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:urbana:air-met-aersurface",
-      "kind": "dataset",
-      "site": "urbana",
-      "local_id": "air-met-aersurface",
-      "title": "AERSURFACE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:urbana:air-met-aersurface-sfcchar",
-      "kind": "dataset",
-      "site": "urbana",
-      "local_id": "air-met-aersurface-sfcchar",
-      "title": "AERSURFACE Surface Characteristics (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:urbana:air-met-inputs",
-      "kind": "dataset",
-      "site": "urbana",
-      "local_id": "air-met-inputs",
-      "title": "AERMET Modelling Inputs (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:urbana:air-met-lima",
-      "kind": "dataset",
-      "site": "urbana",
-      "local_id": "air-met-lima",
-      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:urbana:air-met-met",
-      "kind": "dataset",
-      "site": "urbana",
-      "local_id": "air-met-met",
-      "title": "AERMET Meteorology Manifest (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:urbana:air-met-portsmouth",
-      "kind": "dataset",
-      "site": "urbana",
-      "local_id": "air-met-portsmouth",
-      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:urbana:air-met-stations",
       "kind": "dataset",
       "site": "urbana",
@@ -1025,6 +953,22 @@
       "site": "urbana",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:odd-local-incentives",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

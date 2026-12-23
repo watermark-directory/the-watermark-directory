@@ -1,7 +1,7 @@
 {
   "site": "new-albany",
-  "catalog_version": "666980d728d603a55c8b120d72b29d79925711c057d1879f181da00d17ba2813",
-  "contract_version": "2.18.0",
+  "catalog_version": "f30754191f727258ad3a0a350bba57f9ca9d2906b0b6b0ca4d1f3b5b020ca3f8",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:new-albany:7q10",
@@ -620,78 +620,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:new-albany:air-met-aermet",
-      "kind": "dataset",
-      "site": "new-albany",
-      "local_id": "air-met-aermet",
-      "title": "AERMET Runstream (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:new-albany:air-met-aermet-report",
-      "kind": "dataset",
-      "site": "new-albany",
-      "local_id": "air-met-aermet-report",
-      "title": "AERMET Report (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:new-albany:air-met-aerminute",
-      "kind": "dataset",
-      "site": "new-albany",
-      "local_id": "air-met-aerminute",
-      "title": "AERMINUTE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:new-albany:air-met-aersurface",
-      "kind": "dataset",
-      "site": "new-albany",
-      "local_id": "air-met-aersurface",
-      "title": "AERSURFACE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:new-albany:air-met-aersurface-sfcchar",
-      "kind": "dataset",
-      "site": "new-albany",
-      "local_id": "air-met-aersurface-sfcchar",
-      "title": "AERSURFACE Surface Characteristics (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:new-albany:air-met-inputs",
-      "kind": "dataset",
-      "site": "new-albany",
-      "local_id": "air-met-inputs",
-      "title": "AERMET Modelling Inputs (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:new-albany:air-met-lima",
-      "kind": "dataset",
-      "site": "new-albany",
-      "local_id": "air-met-lima",
-      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:new-albany:air-met-met",
-      "kind": "dataset",
-      "site": "new-albany",
-      "local_id": "air-met-met",
-      "title": "AERMET Meteorology Manifest (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:new-albany:air-met-portsmouth",
-      "kind": "dataset",
-      "site": "new-albany",
-      "local_id": "air-met-portsmouth",
-      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:new-albany:air-met-stations",
       "kind": "dataset",
       "site": "new-albany",
@@ -1009,6 +937,22 @@
       "site": "new-albany",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:odd-local-incentives",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

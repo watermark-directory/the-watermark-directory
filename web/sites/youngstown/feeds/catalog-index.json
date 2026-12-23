@@ -1,7 +1,7 @@
 {
   "site": "youngstown",
-  "catalog_version": "7afa79c9002cfbbcf2b817c3745e8cfb0afc5771404676a1544d5fac308ff544",
-  "contract_version": "2.18.0",
+  "catalog_version": "2ce100cad64f05a66a454a2854fed8d8791e15524aa2d0452c13ad8e90e6ce74",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:youngstown:7q10",
@@ -620,78 +620,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:youngstown:air-met-aermet",
-      "kind": "dataset",
-      "site": "youngstown",
-      "local_id": "air-met-aermet",
-      "title": "AERMET Runstream (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:youngstown:air-met-aermet-report",
-      "kind": "dataset",
-      "site": "youngstown",
-      "local_id": "air-met-aermet-report",
-      "title": "AERMET Report (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:youngstown:air-met-aerminute",
-      "kind": "dataset",
-      "site": "youngstown",
-      "local_id": "air-met-aerminute",
-      "title": "AERMINUTE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:youngstown:air-met-aersurface",
-      "kind": "dataset",
-      "site": "youngstown",
-      "local_id": "air-met-aersurface",
-      "title": "AERSURFACE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:youngstown:air-met-aersurface-sfcchar",
-      "kind": "dataset",
-      "site": "youngstown",
-      "local_id": "air-met-aersurface-sfcchar",
-      "title": "AERSURFACE Surface Characteristics (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:youngstown:air-met-inputs",
-      "kind": "dataset",
-      "site": "youngstown",
-      "local_id": "air-met-inputs",
-      "title": "AERMET Modelling Inputs (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:youngstown:air-met-lima",
-      "kind": "dataset",
-      "site": "youngstown",
-      "local_id": "air-met-lima",
-      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:youngstown:air-met-met",
-      "kind": "dataset",
-      "site": "youngstown",
-      "local_id": "air-met-met",
-      "title": "AERMET Meteorology Manifest (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:youngstown:air-met-portsmouth",
-      "kind": "dataset",
-      "site": "youngstown",
-      "local_id": "air-met-portsmouth",
-      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:youngstown:air-met-stations",
       "kind": "dataset",
       "site": "youngstown",
@@ -1017,6 +945,22 @@
       "site": "youngstown",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:youngstown:odd-local-incentives",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:youngstown:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

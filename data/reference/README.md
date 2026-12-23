@@ -26,7 +26,7 @@ by the noted connector/command; see the folder's README for the exact scope and 
 |---|---|
 | Water / environmental | `echo` (EPA ECHO NPDES), `rsei` (EPA RSEI toxics), `hydrology` (USGS NWIS / NOAA Atlas-14 / NASA-POWER), `imagery` (satellite captures) |
 | Energy / grid | `eia` (EIA prices/861/930), `pjm` (PJM market), `ferc` (FERC filings), `federal` (EIA + LBNL/DOE + IRA backdrop), `compute` + `datacenter-industry` (AI-capacity priors) |
-| Economic / entity | `economics` (BLS QCEW + Census), `gleif` (LEI), `usaspending` (federal awards), `lsc` (Ohio LSC legislation), `orc` (Ohio Revised Code), `odd` (ODD incentives), `allen-boe` (Allen County OH elections) |
+| Economic / entity | `economics` (BLS QCEW + Census), `gleif` (LEI), `usaspending` (federal awards), `lsc` (Ohio LSC legislation), `orc` (Ohio Revised Code), `odd` (ODD incentives), `odd-local-incentives` (Ohio CRA / enterprise zone / TIF registers), `allen-boe` (Allen County OH elections) |
 | Civic / corridor | `subdivisions` (Allen County subdivision records), `periplus` (frozen Periplus corridor), `network` (the watershed-point synthesis) |
 
 ## Per-site trees

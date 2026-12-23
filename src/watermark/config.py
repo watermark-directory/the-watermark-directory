@@ -376,6 +376,12 @@ class Settings(BaseSettings):
     census_base_url: str = "https://api.census.gov/data"
     census_api_key: str = ""  # required for a live ACS5 fetch; cache/fixture served keyless
     qcew_base_url: str = "https://data.bls.gov/cew/data/api"
+    # Ohio Dept. of Development local tax-incentive registers (CRA / EZ / TIF): the state's public
+    # Tableau server and the site the DataOhio pages embed. Keyless guest sessions; the year-by-year
+    # pulls open at most `odod_max_sessions` at once.
+    odod_tableau_base_url: str = "https://analytics.das.ohio.gov"
+    odod_tableau_site: str = "DOPPUB"
+    odod_max_sessions: int = 4
     bea_base_url: str = "https://apps.bea.gov/api/data"
     # EIA API v2 — consumer energy prices (residential electricity + retail fuel) for
     # the demand -> consumer-price-pressure thread (issue #91). Keyed: a free key read

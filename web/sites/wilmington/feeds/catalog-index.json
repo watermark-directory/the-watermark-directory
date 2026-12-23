@@ -1,7 +1,7 @@
 {
   "site": "wilmington",
-  "catalog_version": "bb3e8c134c579c643ba17b9ef0e3c522dc09c1314fc4206f7b765a45c240fdc1",
-  "contract_version": "2.18.0",
+  "catalog_version": "4024582f3c1bc8cb1f521ab87d94e9f5f9f3508ae0e257f8876abe44efac8ea8",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:wilmington:7q10",
@@ -620,78 +620,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:wilmington:air-met-aermet",
-      "kind": "dataset",
-      "site": "wilmington",
-      "local_id": "air-met-aermet",
-      "title": "AERMET Runstream (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wilmington:air-met-aermet-report",
-      "kind": "dataset",
-      "site": "wilmington",
-      "local_id": "air-met-aermet-report",
-      "title": "AERMET Report (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wilmington:air-met-aerminute",
-      "kind": "dataset",
-      "site": "wilmington",
-      "local_id": "air-met-aerminute",
-      "title": "AERMINUTE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wilmington:air-met-aersurface",
-      "kind": "dataset",
-      "site": "wilmington",
-      "local_id": "air-met-aersurface",
-      "title": "AERSURFACE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wilmington:air-met-aersurface-sfcchar",
-      "kind": "dataset",
-      "site": "wilmington",
-      "local_id": "air-met-aersurface-sfcchar",
-      "title": "AERSURFACE Surface Characteristics (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wilmington:air-met-inputs",
-      "kind": "dataset",
-      "site": "wilmington",
-      "local_id": "air-met-inputs",
-      "title": "AERMET Modelling Inputs (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wilmington:air-met-lima",
-      "kind": "dataset",
-      "site": "wilmington",
-      "local_id": "air-met-lima",
-      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wilmington:air-met-met",
-      "kind": "dataset",
-      "site": "wilmington",
-      "local_id": "air-met-met",
-      "title": "AERMET Meteorology Manifest (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:wilmington:air-met-portsmouth",
-      "kind": "dataset",
-      "site": "wilmington",
-      "local_id": "air-met-portsmouth",
-      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:wilmington:air-met-stations",
       "kind": "dataset",
       "site": "wilmington",
@@ -1017,6 +945,22 @@
       "site": "wilmington",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:odd-local-incentives",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

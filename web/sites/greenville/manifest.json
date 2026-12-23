@@ -1,10 +1,10 @@
 {
   "site": "greenville",
   "bundle_version": "1.0.0",
-  "contract_version": "2.18.0",
-  "generated_at": "2026-12-23T20:17:43+00:00",
+  "contract_version": "2.17.0",
+  "generated_at": "2026-12-23T20:28:24+00:00",
   "feed_count": 29,
-  "row_total": 491,
+  "row_total": 484,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -199,7 +199,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 76
+      "count": 69
     },
     {
       "name": "facts",

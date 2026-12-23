@@ -1,7 +1,7 @@
 {
   "site": "sandusky",
-  "catalog_version": "2ffd6504f3d1d8854a1693b48b8a3e38962a438ee69eeecb5aa24d2795c74cc4",
-  "contract_version": "2.18.0",
+  "catalog_version": "58946d1aa5927d450f9fc9b2cfbdc28c50acc5f321307b47580b4ac4022b62b6",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:sandusky:7q10",
@@ -620,78 +620,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:sandusky:air-met-aermet",
-      "kind": "dataset",
-      "site": "sandusky",
-      "local_id": "air-met-aermet",
-      "title": "AERMET Runstream (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:sandusky:air-met-aermet-report",
-      "kind": "dataset",
-      "site": "sandusky",
-      "local_id": "air-met-aermet-report",
-      "title": "AERMET Report (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:sandusky:air-met-aerminute",
-      "kind": "dataset",
-      "site": "sandusky",
-      "local_id": "air-met-aerminute",
-      "title": "AERMINUTE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:sandusky:air-met-aersurface",
-      "kind": "dataset",
-      "site": "sandusky",
-      "local_id": "air-met-aersurface",
-      "title": "AERSURFACE Control File (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:sandusky:air-met-aersurface-sfcchar",
-      "kind": "dataset",
-      "site": "sandusky",
-      "local_id": "air-met-aersurface-sfcchar",
-      "title": "AERSURFACE Surface Characteristics (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:sandusky:air-met-inputs",
-      "kind": "dataset",
-      "site": "sandusky",
-      "local_id": "air-met-inputs",
-      "title": "AERMET Modelling Inputs (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:sandusky:air-met-lima",
-      "kind": "dataset",
-      "site": "sandusky",
-      "local_id": "air-met-lima",
-      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:sandusky:air-met-met",
-      "kind": "dataset",
-      "site": "sandusky",
-      "local_id": "air-met-met",
-      "title": "AERMET Meteorology Manifest (per site)",
-      "feed": "catalog"
-    },
-    {
-      "handle": "dataset:sandusky:air-met-portsmouth",
-      "kind": "dataset",
-      "site": "sandusky",
-      "local_id": "air-met-portsmouth",
-      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:sandusky:air-met-stations",
       "kind": "dataset",
       "site": "sandusky",
@@ -1017,6 +945,22 @@
       "site": "sandusky",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sandusky:odd-local-incentives",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sandusky:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {
