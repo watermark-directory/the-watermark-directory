@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { manifestOrNull } from "./bundle";
+import { hasFeed, manifestOrNull } from "./bundle";
 import { SITES } from "./sites";
 import {
+  IMPACT_STUDY_FEED,
+  localAssessmentIndex,
   type ChapterStatus,
   resolveStudyFacility,
   STUDY_CHAPTERS,
@@ -121,6 +123,27 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
       .flatMap((p) => p.chapters)
       .filter((ch) => ch.def.id === "water-supply");
     expect(row?.modules[0]?.href).toMatch(/\/study\/water-supply#local-reservoir-drawdown$/);
+  });
+
+  it("the network index of local assessments is the shipped rows, re-keyed by class", () => {
+    const index = localAssessmentIndex(bundled);
+    expect(index.studied).toBe(bundled.filter((s) => hasFeed(IMPACT_STUDY_FEED, s)).length);
+    expect(index.classes.map((c) => [c.id, c.chapter, c.sites.map((s) => s.slug)])).toEqual([
+      ["reservoir-drawdown", "water-supply", ["lima"]],
+      ["enclave-water-supply", "water-supply", ["wpafb"]],
+      ["waters-fill", "stormwater", ["fort-wayne"]],
+    ]);
+    for (const c of index.classes) {
+      for (const s of c.sites) {
+        // The same module, status and anchor the site's own study page shows.
+        const own = studyModules(s.slug, c.chapter).find((m) => m.id === c.id);
+        expect(own?.status).toBe(s.status);
+        expect(own?.title).toBe(c.title);
+        expect(s.href).toMatch(new RegExp(`/study/${c.chapter}#local-${c.id}$`));
+      }
+    }
+    // A site with no exported study is skipped, never counted as carrying none.
+    expect(localAssessmentIndex(["no-such-site"])).toEqual({ classes: [], studied: 0 });
   });
 
   it.each(bundled)("%s — the verdict rollup accounts for every chapter", (slug) => {

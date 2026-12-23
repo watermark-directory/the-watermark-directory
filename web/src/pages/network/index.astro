@@ -35,6 +35,7 @@ import {
 } from "@watermark/core/networkIndex";
 import { FACILITY_STATUS_META, facilityStatusOrNull, siteRollup } from "@watermark/core/sites";
 import { PHASE_PILL, TIER_PILL } from "@watermark/core/directory";
+import { localAssessmentIndex, STUDY_STATUS_META, studyChapter } from "@watermark/core/study";
 
 const rows = buildNetworkIndex(siteRollup, facilityStatusOrNull);
 // The same component the homepage mounts (#2038) — one map of one network, not two that drift.
@@ -43,6 +44,12 @@ const mapModel = networkMapModel(820);
 const facets = networkFacets(rows);
 const counts = networkCounts(rows);
 const num = (n: number): string => n.toLocaleString("en-US");
+
+// Local assessments (the impact study's site-specific screens) — which sites carry which. Read
+// from every committed bundle, open or not: a class is on the record wherever its trigger is,
+// and only an OPEN site's chapter page exists to link to.
+const local = localAssessmentIndex(rows.map((r) => r.slug));
+const rowBySlug = new Map(rows.map((r) => [r.slug, r]));
 
 // The sites a reader can actually enter today, deepest record first — the answer to "which of
 // these is worth my time", which the switcher never gave. Registry `selectable`, not bundle
@@ -142,6 +149,60 @@ const description =
       </div>
       <NetworkMap model={mapModel} filters idPrefix="nxmap" label="Every Watermark site, mapped" />
     </section>
+
+    <!-- local assessments — the screens only some sites can carry. Rendered only when at least
+         one is on the record; a class no site triggers is never listed. -->
+    {
+      local.classes.length > 0 && (
+        <section class="nx-local" aria-label="Local assessments across the network">
+          <div class="nx-sechead">
+            <span class="nx-kicker">Local assessments</span>
+            <span class="nx-sechead-sub">
+              — questions only some places raise, checked across {local.studied} site studies.
+            </span>
+          </div>
+          <p class="nx-local-note">
+            Every site's impact study has the same chapters. A local assessment is added only where a
+            cited record puts its subject at the site. A site not listed here has no such record yet;
+            that is not a finding that the subject is absent.
+          </p>
+          <table class="nx-local-table">
+            <thead>
+              <tr>
+                <th scope="col">Assessment</th>
+                <th scope="col">Chapter</th>
+                <th scope="col">On the record at</th>
+              </tr>
+            </thead>
+            <tbody>
+              {local.classes.map((c) => (
+                <tr>
+                  <th scope="row">{c.title}</th>
+                  <td>{studyChapter(c.chapter).title}</td>
+                  <td>
+                    <ul class="nx-local-sites">
+                      {c.sites.map((s) => {
+                        const site = rowBySlug.get(s.slug);
+                        const label = site?.place ?? s.slug;
+                        return (
+                          <li>
+                            {site?.open ? <a href={withBase(s.href)}>{label}</a> : <span>{label}</span>}
+                            <span class="nx-local-status">{STUDY_STATUS_META[s.status].label}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <span class="nx-local-count">
+                      {c.sites.length} of {local.studied}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )
+    }
 
     <!-- the index proper -->
     <section class="nx-index" aria-label="Every registered site">
@@ -376,6 +437,59 @@ const description =
   .nx-sechead-sub {
     font-size: var(--fs-sm-rel);
     color: var(--bosc-faint);
+  }
+
+  /* local assessments */
+  .nx-local {
+    padding: 1.9rem 0;
+    border-bottom: 1px solid var(--bosc-rule);
+  }
+  .nx-local-note {
+    font-size: var(--fs-sm-rel);
+    line-height: 1.55;
+    color: var(--bosc-muted);
+    max-width: 46rem;
+    margin: 0 0 1rem;
+  }
+  .nx-local-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-sm-rel);
+  }
+  .nx-local-table th,
+  .nx-local-table td {
+    text-align: left;
+    vertical-align: baseline;
+    padding: 0.6rem 1rem 0.6rem 0;
+    border-top: 1px solid var(--bosc-rule);
+  }
+  .nx-local-table thead th {
+    border-top: 0;
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--bosc-faint);
+  }
+  .nx-local-table tbody th {
+    font-weight: 600;
+    color: var(--bosc-ink);
+  }
+  .nx-local-sites {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.1rem;
+  }
+  .nx-local-status,
+  .nx-local-count {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    color: var(--bosc-faint);
+    margin-left: 0.45rem;
   }
 
   /* open-now cards */

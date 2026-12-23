@@ -114,6 +114,11 @@ the stormwater chapter already carries as a caveat at every site with a finding 
 
 Add a class by appending a `ModuleDef` to `MODULES`. Never special-case a site.
 
+The network hub (`/network`) lists every class against the sites that carry it, through
+`localAssessmentIndex` in `@watermark/core`'s `study.ts`. It reads shipped rows only, so a
+class no site triggers is not listed, and its denominator is the number of sites with an
+exported study — a site without one was not looked at.
+
 ## 6. What deliberately did not change
 
 - **No readiness coupling.** The study never locks; the projector consults the facility
