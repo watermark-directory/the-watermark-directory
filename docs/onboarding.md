@@ -190,8 +190,14 @@ before promotion:
    then run `watermark --site <slug> subdivisions discover` and fold the confirmed `publishing:`
    platforms in **by hand** (discovery is read-only). An empty registry does not make
    `record`/`inquiry` live.
-6. Self-research first pass reviewed (`watermark onboard <slug> --research`; triage the proposals — see below).
-7. Promotion is a separate manual edit (step 5).
+6. Local receptors are asked about: what does this site have that the study's fixed chapters
+   do not cover — its own reservoir, a fen or bog, a state preserve, a federal enclave, a
+   certified stream or wetland fill? Where a cited public record exists, commit it and register
+   or reuse a local assessment (`watermark.site.study_modules`; see
+   [`impact-study-feed.md`](impact-study-feed.md) §5). Where none exists, do nothing: a local
+   assessment is never added from a profile flag or from outside knowledge.
+7. Self-research first pass reviewed (`watermark onboard <slug> --research`; triage the proposals — see below).
+8. Promotion is a separate manual edit (step 5).
 
 The invariant is also enforced in CI by
 [`web/packages/core/src/sites.test.ts`](../web/packages/core/src/sites.test.ts): every `selectable`

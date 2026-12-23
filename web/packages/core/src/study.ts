@@ -311,6 +311,71 @@ export function studyModules(slug: string, chapterId: string, facilityKey?: stri
   }));
 }
 
+// --- the network view of local assessments -------------------------------------------------
+
+/** One site carrying a local-assessment class. */
+export interface LocalAssessmentSite {
+  slug: string;
+  status: StudyModuleModel["status"];
+  /** The host chapter page anchored at the module — only meaningful where that page is built. */
+  href: string;
+}
+
+/** A local-assessment class as the network carries it: where it is on the record, and how many
+ *  exported studies it was looked for in. */
+export interface LocalAssessmentClass {
+  id: string;
+  title: string;
+  /** The host chapter id (`water-supply`). */
+  chapter: string;
+  sites: LocalAssessmentSite[];
+}
+
+export interface LocalAssessmentIndex {
+  classes: LocalAssessmentClass[];
+  /** How many of the given sites ship an `impact-study` feed — the honest denominator. A site
+   *  with no exported study was not looked at, which is different from carrying none. */
+  studied: number;
+}
+
+/**
+ * Which sites carry which local assessment — read from each site's SHIPPED `impact-study` rows
+ * and nothing else (no registry of classes lives in TS; the Python composer owns it).
+ *
+ * A class appears only if some site ships it, so the view cannot advertise an assessment the
+ * record has never triggered. Absence at a site is not a finding here either: it means no
+ * committed artifact puts that subject at the site, never that the subject was ruled out.
+ * Order is first appearance over `STUDY_CHAPTERS` then `slugs`, so it is stable across builds.
+ */
+export function localAssessmentIndex(slugs: readonly string[]): LocalAssessmentIndex {
+  const byId = new Map<string, LocalAssessmentClass>();
+  const perSite: { slug: string; rows: ImpactStudyFeedRow[] }[] = [];
+  for (const slug of slugs) {
+    const manifest = manifestOrNull(slug);
+    if (!manifest?.feeds.some((f) => f.name === IMPACT_STUDY_FEED)) continue;
+    perSite.push({ slug, rows: loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug) });
+  }
+  for (const def of STUDY_CHAPTERS) {
+    for (const { slug, rows } of perSite) {
+      for (const row of rows) {
+        if (row.chapter !== def.id) continue;
+        for (const m of row.modules ?? []) {
+          const cls = byId.get(m.id) ?? { id: m.id, title: m.title, chapter: def.id, sites: [] };
+          byId.set(m.id, cls);
+          // One entry per site: a second facility's row must not list the site twice.
+          if (cls.sites.some((x) => x.slug === slug)) continue;
+          cls.sites.push({
+            slug,
+            status: m.status,
+            href: `${studyHref(slug, def.id)}#${studyModuleAnchor(m.id)}`,
+          });
+        }
+      }
+    }
+  }
+  return { classes: [...byId.values()], studied: perSite.length };
+}
+
 // --- small shared reads ------------------------------------------------------------------
 
 /** A feed's manifest row count for a site (0 when absent) — object feeds count 1, so a

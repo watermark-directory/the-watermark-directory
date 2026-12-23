@@ -116,6 +116,7 @@ def test_onboard_run_is_resilient_offline(tmp_path, monkeypatch) -> None:  # typ
     # The blocking review gate is always emitted, and never auto-promotes.
     assert any("PROMOTION IS A SEPARATE MANUAL EDIT" in c for c in report.review_checklist)
     assert any("--research" in c for c in report.review_checklist)  # the self-research step
+    assert any("Local receptors" in c for c in report.review_checklist)  # study_modules
 
 
 def test_onboard_writes_under_slug_not_lima(tmp_path, monkeypatch) -> None:  # type: ignore[no-untyped-def]

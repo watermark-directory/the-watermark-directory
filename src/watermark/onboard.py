@@ -759,6 +759,11 @@ def _review_checklist(slug: str) -> list[str]:
         f"committed roster into data/reference/subdivisions/{slug}/subdivisions.yaml; run "
         f"`watermark --site {slug} subdivisions discover` and fold confirmed platforms in BY HAND "
         "(discovery is read-only). An empty registry does not make record live.",
+        f"Local receptors: ask what {slug!r} has that the fixed chapters do not cover (its own "
+        "reservoir, a fen or bog, a state preserve, a federal enclave, a certified stream or "
+        "wetland fill). Where a cited public record exists, commit it and register or reuse a "
+        "local assessment in watermark.site.study_modules; where none exists, do nothing — a "
+        "local assessment is never added from a profile flag or from outside knowledge.",
         "Self-research first pass reviewed (run with --research; triage `data/research/<slug>-<date>/`).",
         f"PROMOTION IS A SEPARATE MANUAL EDIT: flip status: live + selectable: true for {slug!r} in "
         "data/sites.yaml (the identity SSOT), then run `watermark sites sync` to regenerate the "
