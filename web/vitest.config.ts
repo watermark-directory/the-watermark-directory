@@ -18,6 +18,8 @@ const testTimeout = 15000; // pglite/WASM boot (the functions store tests) can e
 
 export default defineConfig({
   test: {
+    // Fails fast, with the command to run, when the generated `sites/` bundles are absent.
+    globalSetup: ["./vitest.global-setup.ts"],
     projects: [
       { test: { name: "site", include: ["src/**/*.test.ts"], testTimeout } },
       { test: { name: "core", include: ["packages/core/**/*.test.ts"], testTimeout } },

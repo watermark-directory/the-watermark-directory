@@ -852,9 +852,9 @@ from watermark.sites import (
 #   READERS (no frontend code reads the field), but a pre-2.17 air-dispersion.schema.json rejects
 #   the null — MINOR, schema refresh required.
 # 2.18.0: an `air-dispersion` row can carry a result (the committed-run path). The export no
-#   longer calls the AERMOD engine — a concentration computed at export time could never pass
-#   `export --check` in CI, which has no engine, so no committed row in the network ever held
-#   one. A row is now read from a COMMITTED RUN (`data/scenarios/air-dispersion/<site>/<pollutant>/`,
+#   longer calls the AERMOD engine — a concentration computed at export time exists only on a
+#   machine with the engine, and CI and production export without one, so no published row in the
+#   network ever held one. A row is now read from a COMMITTED RUN (`data/scenarios/air-dispersion/<site>/<pollutant>/`,
 #   written by `watermark air run`) and gains `run`: that run's manifest — the engine banner and
 #   binary hash, the hash of the deck it executed, the met pair's identity and how its surface
 #   characteristics were chosen, AERMOD's message summary, the date — plus `state` (`current` /

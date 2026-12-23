@@ -1,14 +1,14 @@
-# `sites/` — the committed, per-site content bundles
+# `sites/` — the offline per-site content bundles (generated)
 
-Each subdirectory is one network site's **content bundle** — the committed input the Astro
-build reads offline (CI, zero-Python). Unlike the old `sample-bundle/` fixtures (a hand-trimmed
-Lima/Fort Wayne/Urbana subset), this tree holds a **full `watermark export` for every registered
-site** in `watermark.sites.SITES`, so the whole BOSC network builds from committed data with no
-Python step. The frontend resolves a site's bundle by registry slug (`bundleDir(slug)` in
-`src/lib/bundle.ts`), so the directories are keyed the same way:
+Each subdirectory is one network site's **content bundle**: a lean `watermark export` for every
+registered site in `watermark.sites.SITES`. It is what the web gate builds and tests against, so
+the Astro build, the vitest suite and the `dist/` guards never shell out to Python per site. The
+frontend resolves a site's bundle by registry slug (`bundleDir(slug)` in
+`packages/core/src/bundle.ts`), so the directories are keyed the same way:
 
 ```
 sites/
+  README.md             # this file — the only tracked thing here
   lima/                 # the Lima reference site (WATERMARK_SITE default)
     manifest.json
     feeds/**
@@ -17,89 +17,63 @@ sites/
   …                     # one dir per slug in watermark.sites.SITES
 ```
 
+**Everything but this README is generated and git-ignored.** Do not commit a bundle, and do not
+hand-edit one: the next build replaces it.
+
+## Building them
+
+```
+mise run //web:bundles                        # the whole network — a few seconds
+uv run watermark export --offline --all       # the same thing, spelled out
+uv run watermark --site <slug> export --offline   # one site
+```
+
+`mise run //web:check` runs `bundles` first, every time, so the gate always reads a tree it
+just built. A bare `pnpm test` reads whatever is here; on a fresh checkout it stops with the
+command above instead of failing file by file. After changing `data/**` or the exporter,
+rebuild before trusting a bare `pnpm test` or `pnpm run build`.
+
+Each export lands in a temp dir and replaces `sites/<slug>/` only once it has succeeded, so a
+failed run leaves the previous bundle intact, and a feed the exporter no longer produces is
+retired rather than left behind.
+
 ## How the offline build finds these
 
-`mise run //web:check` sets `WATERMARK_BUNDLE_DIR=sites` (and `WATERMARK_SKIP_EXPORT=1`), so
-`bundle.ts` resolves `sites/<slug>/` instead of running the Python exporter. It's an explicit
-opt-in, not a silent fallback. When a real, freshly generated bundle exists at
-`../data/site/bundles/<slug>/` (the Vite plugin's `watermark --site <slug> export` output,
-git-ignored), that takes precedence.
+`//web:check` sets `WATERMARK_BUNDLE_DIR=sites` (and `WATERMARK_SKIP_EXPORT=1`), so `bundle.ts`
+resolves `sites/<slug>/` instead of running the per-site Vite export. It is an explicit opt-in,
+not a silent fallback, and it is exclusive: with the override set, a real bundle at
+`../data/site/bundles/<slug>/` is not consulted.
 
-## Regenerating
+CI builds the tree once in the `bundles` job and hands it to the two frontend jobs as an
+artifact, so those stay pure Node.
 
-These are checked-in build artifacts — regenerate, don't hand-edit:
+## What "lean" means
 
-```
-watermark --site <slug> export --committed    # one site
-watermark export --committed --all            # the whole network (~13 min)
-```
+An offline bundle is a raw export minus two things:
 
-`--committed` applies the lean trim below and writes into `web/sites/<slug>/`. The export lands
-in a temp dir first and the committed tree is replaced only once it has succeeded, so a failed
-run leaves the old bundle intact rather than half-overwriting it, and a feed the exporter no
-longer produces is retired rather than left behind.
+- **No `schemas/`** — the site-agnostic JSON Schemas live once at `data/site/bundle/schemas/`,
+  and the frontend never reads a per-site copy.
+- **No embedding vectors** — exported with embeddings skipped, so no ~80 MB model is downloaded.
+  `ask-embeddings.json` and `passage-embeddings.ndjson` are still emitted, empty, so the feed set
+  is the one production has; hybrid retrieval degrades to BM25-only over these bundles.
 
-**Commit the data first, then export.** `corpus-index.updated` is read from git history, so a
-source that is not yet committed has no date and its row exports `updated: null` — #2160's §401
-record shipped exactly so. The CI `bundles` gate fails that, so the fix is a re-export after the
-commit, never a hand edit. The same field also explains why a *merge* does not count as drift:
-see the drift guard below.
+Everything else — the `passages` index included, for every site that publishes documents — is
+what a deploy of the same commit would publish.
 
-This used to be a hand-run shell + Python snippet, which is how the drop step deleted committed
-retrieval evidence twice (#1969, #1993) — see the passages note below.
+## Why this tree is not committed
 
-Notes on what's committed here vs. a raw export:
+It was, from when one Lima export took ~50 s and the network ~13 min. A committed build artifact
+is recomputed by nothing, so it lagged the corpus silently — three times inside epic #1265 alone
+— and keeping it honest took a byte-for-byte drift gate on every data PR (#2165), a weekly
+re-export workflow (#2025), an exemption for `corpus-index.updated` (a git date the merge itself
+rewrites, so no pre-merge export could carry the right value), and a re-export in roughly three
+of every four commits.
 
-- **No `schemas/`** — the site-agnostic JSON Schemas + `manifest.schema.json` are the shared
-  contract and live once at `data/site/bundle/schemas/`; duplicating them per site (×23) is
-  pure bloat and the frontend never reads them at build time.
-- **`ask-embeddings.json` is present but empty** — exported with `--no-embeddings` to keep the
-  tree offline and lean (no ~80 MB model download). Hybrid retrieval degrades to BM25-only over
-  these committed bundles; the live per-site exports carry the real vectors.
-- **No `passages` / `passage-embeddings` feeds, unless a site commits them.** The page-level
-  retrieval indexes (#1589) are large (Lima's `passages.ndjson` is ~3.7 MB, LFS-resolved-PDF
-  dependent), so a raw export always emits both and the trim drops the files **and** their manifest
-  entries; the frontend degrades to declaring-absent (`hasFeed` → `[]`), and if the manifest
-  declared them without the files the static build would `ENOENT`.
+The exporter now reads YAML through libyaml and the whole network exports in well under a
+minute. A tree that is rebuilt cannot drift, so all of that machinery is gone.
 
-  **Which sites keep them is derived, not listed.** `--committed` retains the retrieval feeds iff
-  the site's own committed manifest already declares them, so the tree describes itself and there
-  is no list to go stale. That matters: this README used to name the exception set in prose,
-  noted that it "went stale within one issue of being written", and a blanket regen loop applying
-  the old drop step to every slug silently deleted committed retrieval evidence — #1969, then
-  #1993 again. To opt a site in for the first time, pass `--with-passages` once.
-
-  Their `passage-embeddings.ndjson` are committed too but empty (the `--no-embeddings` artifact),
-  so the manifest declares a 0-count feed against a 0-byte file, which is valid and must stay
-  declared. To see the current set: `git ls-files 'sites/*/feeds/passages.ndjson' | cut -d/ -f2`.
-
-## Drift guard
-
-A committed bundle is a build artifact of the corpus that nothing recomputes, so it goes stale
-silently — three times inside epic #1265 alone, each found mid-PR while doing something else
-(#2025). Three layers, at different costs:
-
-- **`watermark export --check [--all]`** — re-exports to a temp dir and compares the committed
-  tree **byte for byte** (plus the manifest's own claims, ignoring `generated_at`). This is the
-  only layer that sees a corrected figure *inside* a row: when it first ran, 23 of 26 bundles were
-  publishing a stale size and sha256 for a shared dataset with every row count still equal. It
-  gates every PR that touches `data/**`, `src/watermark/**` or `web/sites/**` (CI's `bundles`
-  job, #2165 — its own parallel leg, because the fleet takes minutes), and the weekly
-  `bundle-freshness.yml` sweep runs it too.
-  **One exemption: `corpus-index.updated` is compared for presence, not value.** It is the date
-  of the last commit touching a node's source, and the merge rewrites it — a rebase moves the
-  committer date, a squash mints a new commit dated the merge — so a value exported on a PR
-  branch cannot survive its own merge. Compared exactly, every data PR drifted its bundle the
-  moment it landed (#2160, #2227). `null` ↔ a date still fails. The accepted cost: a row keeps its
-  PR-branch date (usually hours to a day early) until the next re-export.
-- **Against a fresh export, in the suite** (`tests/test_site_bundle.py`) — for the sites the
-  suite already exports: matching `contract_version` + `site`, every committed feed still produced
-  by the exporter, an equal `readiness` block, **equal per-feed row counts**, and internally
-  consistent totals. Free (the export has already run) and it catches the severe shape — the
-  corpus moving under a bundle. It deliberately stops short of bytes, which would make every
-  corpus PR re-export the whole guarded set.
-- **Against itself, for every committed bundle** — `readiness` is a *standing* property
-  recomputed at every export, so a snapshot can over- or under-read its own evidence. Since
-  `watermark.site.readiness.compute_readiness` is a pure function of `(profile, feed counts)` and
-  a manifest carries both, every bundle here is checked for self-consistency with no export at
-  all (#1770 — Urbana had shipped `record: live` over a zero-length `records` feed).
+Nothing here was ever a record. Production has always deployed from a fresh export
+(`.github/workflows/pages.yml`), never from this directory, and every byte reproduces from the
+commit. Older notes under `data/extracted/**` that cite `web/sites/<slug>/manifest.json` are
+dated observations of a tree that was committed at the time; the same file is in git history at
+that date, and `watermark --site <slug> export --offline` rebuilds it from any commit.

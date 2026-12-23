@@ -158,11 +158,13 @@ That sweep covers every selectable site (nine today), run concurrently and once 
 `WATERMARK_EXPORT_JOBS` sets how many at a time (default `min(cores, 6)`; `1` is serial). Each
 export passes `--no-mirror`, so a build never rewrites the checkout's shared `.yidam/` mirror;
 `watermark export` for the site you are working on is what refreshes it.
-For the offline, zero-Python build, opt in to the committed [`sites/`](sites/README.md) fixtures —
-which is exactly what `mise run //web:check` does:
+For the offline build, opt in to the generated [`sites/`](sites/README.md) bundles — a lean
+export of every registered site, git-ignored, built by `mise run //web:bundles` in a few seconds.
+That is exactly what `mise run //web:check` does (it rebuilds them first):
 
 ```sh
-WATERMARK_SKIP_EXPORT=1 WATERMARK_BUNDLE_DIR=sites pnpm run build   # committed fixtures, offline
+mise run //web:bundles                                              # → web/sites/<slug>/ (generated)
+WATERMARK_SKIP_EXPORT=1 WATERMARK_BUNDLE_DIR=sites pnpm run build   # build against them, no per-site export
 watermark export                                                    # → data/site/bundles/<slug>/
 WATERMARK_EXPORT_JOBS=1 pnpm run build                              # plain build, exports serially
 WATERMARK_BUNDLE_DIR=/path/to/bundles pnpm run build                # or point anywhere
@@ -386,7 +388,7 @@ web/                     # @watermark/site — the Astro app
   functions/             # @watermark/functions — Cloudflare Pages Functions (see functions/README.md)
     _test/               #   the route/store tests (underscore = excluded from Pages routing)
   public/_redirects      # Cloudflare 301/302s: / → /bosc (302) + old Lima URLs → /bosc/*
-  sites/                 # committed per-site content bundles (offline/CI build input)
+  sites/                 # GENERATED per-site offline bundles (git-ignored; `mise run //web:bundles`)
 ```
 
 ## Status / roadmap

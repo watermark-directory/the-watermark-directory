@@ -78,10 +78,10 @@ CI never builds any of this. The export calls no engine.
 
 ## Committed runs
 
-A concentration computed at export time can never be published: CI gates every committed bundle
-with `watermark export --check`, CI has no engine, and so an export that ran AERMOD would never
-match one that did not. A result is therefore an **artifact**, written once where the engine
-exists and read by every export after it.
+A concentration computed at export time can never be published: every bundle is exported
+fresh, in CI and for production, on machines that have no engine, so an export that ran AERMOD
+would publish a number on one machine and none on the next. A result is therefore an
+**artifact**, written once where the engine exists and read by every export after it.
 
 ```bash
 watermark --site lima air run            # needs the engine and the met pair; writes the artifact

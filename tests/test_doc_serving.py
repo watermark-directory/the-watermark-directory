@@ -10,6 +10,7 @@ network, no credentials.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 import httpx
@@ -18,6 +19,7 @@ import pytest
 from watermark.site.doc_serving import (
     GateUnavailableError,
     OfferedRel,
+    OfferedSetUnavailableError,
     ServingAudit,
     audit,
     classify,
@@ -49,6 +51,7 @@ def test_doc_api_path_encodes_a_literal_slash_free_segment_only() -> None:
 def _bundle(root: Path, slug: str, entries: list[tuple[str, bool]]) -> None:
     feeds = root / slug / "feeds"
     feeds.mkdir(parents=True, exist_ok=True)
+    (root / slug / "manifest.json").write_text(json.dumps({"site": slug}), encoding="utf-8")
     (feeds / "documents.json").write_text(
         json.dumps(
             [
@@ -88,23 +91,34 @@ def test_offered_rels_unions_across_sites_and_records_which_publish_it(tmp_path:
     }
 
 
-def test_offered_rels_skips_a_site_with_no_committed_feed(tmp_path: Path) -> None:
-    """A registered-but-unbuilt site must not take the audit down with it."""
+def test_offered_rels_refuses_a_site_whose_bundle_was_never_generated(tmp_path: Path) -> None:
+    """The bundles are generated, so an absent one means "not exported here", never "publishes
+    nothing" — skipping it would shrink the offered set and audit clean over a smaller question."""
     _bundle(tmp_path, "lima", [("oepa/lima.pdf", True)])
-    offered = offered_rels(bundles_root=tmp_path, slugs=["lima", "nowhere"])
+    with pytest.raises(OfferedSetUnavailableError, match="export --offline --all"):
+        offered_rels(bundles_root=tmp_path, slugs=["lima", "nowhere"])
+
+
+def test_offered_rels_skips_a_built_site_that_carries_no_documents_feed(tmp_path: Path) -> None:
+    _bundle(tmp_path, "lima", [("oepa/lima.pdf", True)])
+    (tmp_path / "quiet").mkdir()
+    (tmp_path / "quiet" / "manifest.json").write_text("{}", encoding="utf-8")
+    offered = offered_rels(bundles_root=tmp_path, slugs=["lima", "quiet"])
     assert [o.rel for o in offered] == ["oepa/lima.pdf"]
 
 
-def test_offered_rels_reads_the_real_exported_sites_and_finds_more_than_limas(
-    tmp_path: Path,
+def test_offered_rels_over_real_exports_finds_more_than_limas(
+    site_bundle: Callable[[str], Path],
 ) -> None:
-    """Against the committed bundles: the offered set reaches past Lima.
+    """Against real exports: the offered set reaches past Lima.
 
     This is the shape of the bug — the deployed gate carried Lima's set alone — asserted on real
     data rather than a fixture, and without pinning a count that every clearance would move.
     """
-    lima_only = offered_rels(slugs=["lima"])
-    everything = offered_rels()
+    root = site_bundle("lima").parent
+    assert site_bundle("findlay").parent == root
+    lima_only = offered_rels(bundles_root=root, slugs=["lima"])
+    everything = offered_rels(bundles_root=root, slugs=["lima", "findlay"])
     assert len(everything) > len(lima_only)
     assert {o.rel for o in lima_only} <= {o.rel for o in everything}
 

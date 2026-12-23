@@ -33,9 +33,14 @@ The **public site** is built in two tiers. The Python data tier (`src/watermark/
 emits a typed **content bundle** — JSON feeds + a manifest with a `CONTRACT_VERSION`,
 Pydantic models in `watermark.site.feeds`, written by `watermark export`. The presentation tier lives
 in **`web/`**: an Astro + MDX static site that reads that bundle at build time
-(Epic #54). It's pure Node (pnpm, no uv/LFS) and builds against the committed
-`web/sample-bundle/` fixture offline; deck.gl map/graph visualizations are the
-only React islands. **`web/` is a pnpm workspace of focused packages, not one flat
+(Epic #54). It's pure Node (pnpm) and its gate builds against the **offline bundles** under
+`web/sites/<slug>/` — a lean export of every registered site, **generated and git-ignored**
+(`watermark export --offline --all`; `mise run //web:check` rebuilds them first, a few seconds
+for the network). **Never commit a bundle**: they were committed while an export took minutes,
+and a committed build artifact is recomputed by nothing — the drift gate, the weekly re-export
+bot and a re-export in three of every four commits all existed to chase it. Production never
+read that tree (`pages.yml` exports fresh). See `web/sites/README.md`. deck.gl map/graph
+visualizations are the only React islands. **`web/` is a pnpm workspace of focused packages, not one flat
 package** (Epic #1549): the Astro app is **`@watermark/site`** (`web/` itself —
 pages, layouts, residual components, plugins, config, middleware, content), depending on
 **`@watermark/core`** (`web/packages/core` — DOM-free domain logic: feeds, catalog, sites,
@@ -174,8 +179,8 @@ questions where the binary saw 2, and nothing could detect the gap.
   inventory does not degrade at the untrack, it **inverts** — `tracked - recorded` goes empty and
   the gate reports a clean corpus because nobody was asked.
 - **The graph exports (`graph_exports.py`) are the one surviving renderer replica**, and they
-  stay: `web/sites/<slug>/exports/` is committed, so sourcing them from the binary would put Rust
-  back in the export path. Their fidelity is enforced instead — CI runs the real binary over the
+  stay: they are rendered inside `watermark export` (under the bundle's `exports/`), so sourcing
+  them from the binary would put Rust back in the export path. Their fidelity is enforced instead — CI runs the real binary over the
   same mirror and compares structurally (#2053). **Never "fix" a divergence by changing the
   expectation**; the renderers must agree, or the difference must be a deliberate, recorded
   decision. Re-measured at the `cli/v0.10.0` re-pin: RDF subject IRIs, the `yidam:` predicate

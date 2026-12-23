@@ -1,6 +1,7 @@
 # mise tasks for the `web` project (the Astro site, @watermark/site) — part of the BOSC
-# monorepo (root mise.toml declares `[monorepo] config_roots = ["web"]`). It's pure Node:
-# no uv/LFS, builds against the committed sites/ offline. The site is one member of a
+# monorepo (root mise.toml declares `[monorepo] config_roots = ["web"]`). The site itself is
+# pure Node; its one Python step is `bundles`, which generates the offline per-site bundles
+# (sites/, git-ignored) the gate builds and tests against. The site is one member of a
 # pnpm workspace rooted at web/ — see web/README.md for the package map (Epic #1549).
 #
 # Run from inside web/ with a bare name (`mise run dev`), or from anywhere with the
@@ -28,9 +29,21 @@ run = "pnpm run dev"
 description = "Full local stack: astro build + wrangler pages dev (runs /api/submit·ask·doc) with mocked externals"
 run = "pnpm run dev:stack"
 
+[tasks.bundles]
+description = "Generate the offline per-site bundles (sites/<slug>/) the gate and the tests read — every registered site"
+# `watermark export --offline --all`: a lean export of the whole network (no embedding vectors, no
+# per-site schemas) into the git-ignored sites/ tree. A few seconds; it is a build artifact of
+# the corpus, so rebuild it whenever data/ or the exporter moves. Run from the repo root so `uv`
+# resolves the Python project and the exporter's `git log -- data` walk sees the whole tree.
+dir = "{{config_root}}/.."
+run = "uv run watermark export --offline --all"
+
 [tasks.check]
-description = "Frontend gate (CI parity): Biome lint + Markdown lint + astro/tsc types + vitest + build + link check"
-# Skip the Python export and point bundle.ts at the committed sites/ fixtures.
+description = "Frontend gate (CI parity): offline bundles + Biome lint + Markdown lint + astro/tsc types + vitest + build + link check"
+# The bundles are rebuilt FIRST, every time: a generated tree that the gate did not just build
+# is a stale tree the gate would be vouching for.
+depends = ["bundles"]
+# Skip the per-site Vite export and point bundle.ts at the sites/ tree `bundles` just wrote.
 # sites is an explicit opt-in here — not a silent fallback from bundle.ts.
 env = { WATERMARK_SKIP_EXPORT = "1", WATERMARK_BUNDLE_DIR = "sites" }
 # Every step RUNS, and failures are aggregated at the end (#2026). This was a `run = [...]` list,

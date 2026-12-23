@@ -16,13 +16,14 @@ from watermark.cli._base import (
 def catalog_lfs_paths() -> None:
     """Print every Git-LFS-tracked path the catalog OBSERVES, one per line (#2025).
 
-    A catalog observation records a dataset's ``sha256`` / ``size_bytes`` / ``lfs_materialized``,
-    and those land in each site's ``catalog`` feed — so a bundle regenerated on a checkout without
-    the real bytes writes a pointer's hash into 26 committed bundles. Pulling ALL of LFS to avoid
-    that is 2.8 GB a run of metered bandwidth; these paths are ~59 MB.
+    A catalog observation records a dataset's ``sha256`` / ``size_bytes`` / ``lfs_materialized``
+    into the committed ``_observed.yaml``, and from there into each site's ``catalog`` feed — so a
+    ``watermark catalog reconcile`` run on a checkout without the real bytes records an absent
+    file where a hash belongs. These are the bytes to hydrate first (~59 MB, against 3.5 GiB for
+    the whole corpus): feed the list to ``watermark documents hydrate --paths-from``.
 
-    Emitted rather than listed in the workflow because a hardcoded include list is exactly what
-    goes stale — the same failure this issue is about. Feed it to ``git lfs pull --include``.
+    An *export* does not need them: it reads the committed snapshot, never the bytes. Emitted
+    rather than hardcoded anywhere because an include list is exactly what goes stale.
     """
     from watermark.catalog import load_entries
 

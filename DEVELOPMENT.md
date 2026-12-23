@@ -29,10 +29,12 @@ mise run export   # run watermark export → data/site/bundle/
 mise run dev -- … # run the watermark CLI
 ```
 
-`watermark export --check --all` and `--committed --all` sweep every committed bundle
-in parallel — one process per site, `--jobs/-j` to change it (`0` = one per core capped
-at 8, the default; `1` = serial, which is the one to use under a profiler). Results print
-in slug order either way.
+`watermark export --offline --all` writes the **offline bundles** — a lean export of every
+registered site into the git-ignored `web/sites/<slug>/` tree the web gate reads. It sweeps in
+parallel — one process per site, `--jobs/-j` to change it (`0` = one per core capped at 8, the
+default; `1` = serial, which is the one to use under a profiler) — and takes a few seconds for
+the whole network. Results print in slug order either way. The tree is a build artifact: never
+commit it (`tests/test_offline_bundle.py` fails if one is tracked).
 
 **Read YAML through `watermark.yamlio.safe_load`, never `yaml.safe_load`.** It is the
 same safe loader backed by libyaml, about 8× faster, and parsing was 46 s of a 50 s Lima
@@ -223,7 +225,8 @@ See [docs/onboarding.md](docs/onboarding.md) for the full runbook.
 
 ## Frontend
 
-The frontend is a self-contained Node project. It builds offline against the committed
-per-site bundles in `web/sites/` (no Python, no LFS, no API keys). See
+The frontend is a self-contained Node project. Its gate builds against the generated
+per-site bundles in `web/sites/` (`mise run //web:bundles`, which `//web:check` runs first —
+no source bytes, no API keys). See
 [web/README.md](web/README.md) for the Pages Functions (submit/ask/doc)
 local testing approach, the wrangler dev stack, and the Cloudflare deployment.

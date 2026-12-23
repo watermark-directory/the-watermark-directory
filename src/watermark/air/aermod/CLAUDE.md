@@ -51,8 +51,8 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   otherwise the no-engine tests run real AERMOD on any machine that has built it. Provenance /
   version pinning: [`docs/AERMOD.md`](../../../../docs/AERMOD.md).
 - **The export never calls the engine; it reads committed runs** (`runs.py`). A result computed
-  at export time could not pass `export --check` in CI, which has no engine — which is why no
-  committed row ever held a concentration. `watermark air run` writes
+  at export time would exist only on a machine with the engine, and CI and production export on
+  machines without one — which is why no published row ever held a concentration. `watermark air run` writes
   `data/scenarios/air-dispersion/<site>/<pollutant>/` (`run.yaml`, the deck, AERMOD's own
   plotfiles) from `engine.execute`; `dispersion.committed_dispersion` and the field feed read it
   through `runs.resolve_committed_run`. Three states, and only the middle one publishes a

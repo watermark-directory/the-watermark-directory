@@ -2,9 +2,8 @@
 
 ``watermark export`` used to compute the ``air-dispersion`` feeds by calling the engine. The
 engine is an operator-built Fortran binary that CI and the exporting machines do not have, and
-``watermark export --check`` gates every committed bundle against a fresh export, so a result
-computed at export time could never be committed: every row in the network read
-``available: false``. A result has to be an **artifact** instead — written once on a machine that
+every bundle is exported fresh on those machines, so a result computed at export time could
+never be published: every row in the network read ``available: false``. A result has to be an **artifact** instead — written once on a machine that
 has the engine, committed, and read by every export after it (the pattern of the Tier-0
 ``data/scenarios/*.scenario.yaml``).
 

@@ -26,10 +26,6 @@ COMMITTED_SCHEMAS = REPO_ROOT / "data" / "site" / "bundle" / "schemas"
 # The expected bundle contract version (kept in step with `watermark.site.feeds.CONTRACT_VERSION`);
 # the fresh-export assertions below pin it so a bump lands here in one place.
 _CV = "2.18.0"
-# The per-site offline bundles (#727): a full `watermark export` per registered site, the
-# committed input the Astro build reads with no Python step (`web/sites/<slug>/`).
-COMMITTED_BUNDLES = REPO_ROOT / "web" / "sites"
-FRONTEND_SAMPLE = COMMITTED_BUNDLES / "lima"
 
 
 @pytest.fixture(scope="session")
@@ -311,33 +307,13 @@ def test_grid_backdrop_is_present_for_a_facility_less_peer(
     assert _manifest(out)["readiness"]["domains"]["backdrop"] == "live"
 
 
-def _bundles_carrying(*feeds: str) -> list[str]:
-    """The committed bundle fixtures whose manifest carries all of ``feeds``.
-
-    Discovered rather than listed so a bundle that *gains* a feed is covered the moment it
-    ships — Urbana joined this set only when #1769 un-stuck its `load_share`, and a hardcoded
-    list would have quietly left the new pairing unguarded.
-
-    Empty is an error, not an empty parametrization: a moved bundle root or a renamed feed
-    would otherwise collect zero cases and report green, disarming the guard in exactly the
-    silent way #1769 is about.
-    """
-    wanted = set(feeds)
-    found = sorted(
-        m.parent.name
-        for m in (REPO_ROOT / "web" / "sites").glob("*/manifest.json")
-        if wanted <= {f["name"] for f in json.loads(m.read_text(encoding="utf-8"))["feeds"]}
-    )
-    if not found:
-        raise AssertionError(
-            f"no committed bundle under {REPO_ROOT / 'web' / 'sites'} carries all of "
-            f"{sorted(wanted)} — the guard would collect zero cases and pass vacuously"
-        )
-    return found
+_GRID_PAIR = ("grid", "economics-demand-pressure")
 
 
-@pytest.mark.parametrize("slug", _bundles_carrying("grid", "economics-demand-pressure"))
-def test_grid_and_demand_pressure_agree_on_the_campus_load(slug: str) -> None:
+@pytest.mark.parametrize("slug", sorted(SITES))
+def test_grid_and_demand_pressure_agree_on_the_campus_load(
+    slug: str, site_bundle: Callable[[str], Path]
+) -> None:
     """The `grid` and `economics-demand-pressure` feeds must not fork the campus load.
 
     Both express the SAME quantity — ``PowerBasis.facility_draw`` central (#87) — and both are
@@ -348,12 +324,19 @@ def test_grid_and_demand_pressure_agree_on_the_campus_load(slug: str) -> None:
     on the other, a visible contradiction one scroll apart, because its grid profile predated
     GP-D's power-basis work (#1641) while its demand-pressure was freshly derived (#1642, E3).
 
-    This pins the shared figures across the committed bundles so the next divergence fails here
-    rather than on the page. It is deliberately an EQUALITY, not a tolerance: both round the same
-    float to one decimal, so any difference at all means one artifact is stale.
+    This pins the shared figures across every registered site's export so the next divergence
+    fails here rather than on the page. It is deliberately an EQUALITY, not a tolerance: both
+    round the same float to one decimal, so any difference at all means one artifact is stale.
+
+    Every site is asked rather than a list consulted, so a site that *gains* the pairing is
+    covered the moment it exports one — Urbana joined only when #1769 un-stuck its `load_share`.
+    A site that carries no pairing is SKIPPED, not passed, and
+    ``test_the_grid_pairing_guard_is_not_vacuous`` fails if none carries it.
     """
-    fixture = REPO_ROOT / "web" / "sites" / slug
+    fixture = site_bundle(slug)
     by_name = _feeds_by_name(fixture)
+    if not set(_GRID_PAIR) <= set(by_name):
+        pytest.skip(f"{slug} exports no grid / demand-pressure pairing")
     grid = _rows(fixture, by_name["grid"])[0]
     pressure = _rows(fixture, by_name["economics-demand-pressure"])[0]
 
@@ -372,6 +355,12 @@ def test_grid_and_demand_pressure_agree_on_the_campus_load(slug: str) -> None:
     assert share["share_of_state_pct"]["value"] == pressure["demand_share_pct"]["value"], (
         f"{slug}: grid share_of_state_pct != demand-pressure demand_share_pct"
     )
+
+
+def test_the_grid_pairing_guard_is_not_vacuous(bundle: Path) -> None:
+    """The guard above skips a site with no pairing, so a renamed feed would skip them all and
+    report green. The reference build carries both; if it stops, the guard is watching nothing."""
+    assert set(_GRID_PAIR) <= set(_feeds_by_name(bundle))
 
 
 def test_degenerate_grid_profile_feed_is_dropped(
@@ -471,14 +460,6 @@ def test_fresh_lima_export_excludes_peer_records(bundle: Path) -> None:
     _assert_lima_bundle_peer_free(bundle)
 
 
-def test_committed_lima_bundle_excludes_peer_records() -> None:
-    """The *committed* ``web/sites/lima/`` bundle the frontend ships must also be peer-free (#1505).
-    No content test gated the committed feeds before — only schemas — so the bundle drifted silently
-    and re-accreted fort-wayne / troy-piqua / urbana / sidney rows (#1505). This is that guard: it
-    fails until the committed bundle is re-exported against the current corpus + scope."""
-    _assert_lima_bundle_peer_free(FRONTEND_SAMPLE)
-
-
 def test_feed_slugs_are_unique(bundle: Path) -> None:
     """Slug-keyed feeds (the per-item page ids) must have no duplicates."""
     by_name = _feeds_by_name(bundle)
@@ -527,153 +508,15 @@ def test_geo_features_carry_layer_metadata(bundle: Path) -> None:
             assert props.get("role") in ("area", "line", "point")
 
 
-def _assert_fixture_tracks_export(fixture_dir: Path, exported_manifest: dict[str, Any]) -> None:
-    """A committed ``sites/<slug>/`` bundle must not silently drift from its
-    ``watermark … export`` (issue #179). It's a full export (schemas/ and the embedding vectors
-    aside), so its feed set matches — but the check stays a *subset* assertion so a lean committed
-    bundle can never carry a feed the exporter no longer produces. The ``contract_version`` and
-    ``site`` must match exactly, every committed feed must still exist in the real export (catches
-    a rename/removal), the ``readiness`` block must equal the fresh export's, and the committed
-    manifest must stay internally consistent. Refresh it (see ``web/sites/README.md``) on drift.
+def test_wpafb_records_feed_is_its_in_scope_agency_records(wpafb_bundle: Path) -> None:
+    """WPAFB's ``records`` feed is exactly the agency records in its scope (#1660, ME-A).
 
-    The readiness pin (#1770) was WPAFB-only (#1660, ME-A) until Urbana drifted the other way —
-    shipping ``record: live`` over a zero-length ``records`` feed, a stale claim from an older
-    export that survived because every other check here is contract-shaped, not evidence-shaped.
-    Readiness is a **standing** property recomputed at every export, so a committed snapshot lags
-    its own evidence in either direction the moment a source lands or dries up; pinning it for
-    every contract-tested bundle is the guard, and it must not depend on the contract version
-    also having moved.
-
-    **Per-feed row counts (#2025).** Everything above is contract- or readiness-shaped, which is
-    why Lima's bundle could ship a ``documents`` feed 1,612 rows behind its own corpus and pass:
-    the feed was present, the contract current, the readiness right. A count is the cheapest
-    signal that the corpus moved under a bundle, and it is free here — the export has already
-    run. It is deliberately not the whole story: a corrected figure inside a row moves no count
-    at all, which is what ``watermark export --check`` compares bytes for.
+    The record domain is live because the site owns these in-scope records; pinning the feed to
+    their extracted-tree source paths makes a dropped or renamed record (readiness silently
+    falling back to seeded/absent) fail here, not in production.
     """
-    sample = json.loads((fixture_dir / "manifest.json").read_text(encoding="utf-8"))
-
-    assert sample["contract_version"] == exported_manifest["contract_version"], (
-        f"{fixture_dir.name} contract_version {sample['contract_version']} != exported "
-        f"{exported_manifest['contract_version']} — refresh the fixture"
-    )
-    assert sample["site"] == exported_manifest["site"], (
-        f"{fixture_dir.name} fixture is for site {sample['site']!r} but exported {exported_manifest['site']!r}"
-    )
-
-    exported_feeds = {f["name"] for f in exported_manifest["feeds"]}
-    stale = {f["name"] for f in sample["feeds"]} - exported_feeds
-    assert not stale, f"{fixture_dir.name} fixture has feeds no longer produced by export: {stale}"
-
-    assert sample["readiness"] == exported_manifest["readiness"], (
-        f"committed {fixture_dir.name} readiness drifted from a fresh export — re-export the "
-        "bundle (see web/sites/README.md); an ingest that moves a domain must re-export its site"
-    )
-
-    exported_counts = {f["name"]: f["count"] for f in exported_manifest["feeds"]}
-    moved = {
-        f["name"]: (f["count"], exported_counts[f["name"]])
-        for f in sample["feeds"]
-        if exported_counts[f["name"]] != f["count"]
-    }
-    assert not moved, (
-        f"committed {fixture_dir.name} feed row counts drifted from a fresh export "
-        f"(committed, fresh): {moved} — the corpus moved under the bundle; re-export it with "
-        f"`watermark --site {fixture_dir.name} export --committed`"
-    )
-
-    # The trimmed manifest must stay internally consistent and its feed files present.
-    assert sample["feed_count"] == len(sample["feeds"])
-    assert sample["row_total"] == sum(f["count"] for f in sample["feeds"])
-    for f in sample["feeds"]:
-        assert (fixture_dir / f["path"]).is_file(), f"{fixture_dir.name} missing file {f['path']}"
-
-
-# The committed bundles this suite guards against a FRESH export. Every one of these sites is
-# already exported somewhere in the suite for another reason, so the guard is free — a slug added
-# here that isn't costs a ~13 s export per run. The remaining 9 registered sites are covered by
-# `watermark export --check --all`, which is the fleet's job and too slow for a per-commit gate.
-_EXPORT_GUARDED_SITES = (
-    "bowling-green",
-    "coshocton",
-    "findlay",
-    "fort-wayne",
-    "lima",
-    "ottawa",
-    "piketon",
-    "portsmouth",
-    "sandusky",
-    "sidney",
-    "springfield",
-    "toledo",
-    "troy-piqua",
-    "urbana",
-    "van-wert",
-    "wapakoneta",
-    "west-union",
-    "wilmington",
-    "wpafb",
-)
-
-
-@pytest.mark.parametrize("slug", _EXPORT_GUARDED_SITES)
-def test_committed_bundle_tracks_its_export(slug: str, site_bundle: Callable[[str], Path]) -> None:
-    """Each committed ``web/sites/<slug>/`` bundle must still track ``watermark --site <slug>
-    export`` — the contract (#179), the readiness block (#1770), and now its per-feed row counts
-    (#2025).
-
-    This used to cover four sites — Lima (the reference build), Fort Wayne (#741, the first
-    non-Lima committed bundle, which is also what proves a sibling stays a real per-site-scoped
-    slice of its own export), Urbana (#797) and WPAFB (#1660). It covers seventeen because a
-    committed bundle going stale is not a rare event: it surfaced three times inside epic #1265
-    alone, always mid-PR and always about something else. The set is every site the suite already
-    exports, so the widening is free; the other nine are the CLI's job.
-    """
-    _assert_fixture_tracks_export(COMMITTED_BUNDLES / slug, _manifest(site_bundle(slug)))
-
-
-def test_every_selectable_site_is_export_guarded() -> None:
-    """A site that publishes pages must be in ``_EXPORT_GUARDED_SITES``.
-
-    The list is hand-maintained (it tracks what the suite happens to export), so the property that
-    actually matters — a *published* site's bundle never silently lags — has to be asserted rather
-    than assumed. Promoting a site to ``selectable`` without adding it here would leave the one
-    bundle readers actually see as the unguarded one.
-    """
-    from watermark.sites import _get_identity
-
-    selectable = {slug for slug, entry in _get_identity().items() if entry.selectable}
-    assert selectable <= set(_EXPORT_GUARDED_SITES), (
-        "selectable sites missing from the drift guard: "
-        f"{sorted(selectable - set(_EXPORT_GUARDED_SITES))}"
-    )
-    assert set(_EXPORT_GUARDED_SITES) <= set(SITES), (
-        f"unregistered slugs in the drift guard: {sorted(set(_EXPORT_GUARDED_SITES) - set(SITES))}"
-    )
-
-
-def test_wpafb_committed_bundle_is_fresh(wpafb_bundle: Path) -> None:
-    """The committed ``web/sites/wpafb/`` bundle must track ``watermark --site wpafb export`` — and
-    in particular its **readiness must not lag its own evidence on disk** (#1660, ME-A).
-
-    The original defect this guards: #1397 ingested the two ``permits-epa`` records (the US-EPA
-    Sole Source Aquifer designation + the CERCLA §120 Federal Facility Agreement) that clear
-    ``RECORD_LIVE_THRESHOLD``, but the committed bundle was never re-exported — so it shipped
-    ``tier: backdrop`` / ``record: absent`` with a 0-length ``records`` feed while the exporter
-    (and ``test_wpafb_exports_at_case_tier``) already produced ``tier: case`` / ``record: live``.
-    The readiness pin that caught it now lives in ``_assert_fixture_tracks_export`` itself, for
-    every contract-tested bundle (#1770), and that assertion runs for WPAFB via
-    ``test_committed_bundle_tracks_its_export`` (#2025). What stays here is the site-specific
-    half — the ``records`` feed pinned to the two extracted-tree paths, which shouldn't
-    generalize."""
-    fixture = COMMITTED_BUNDLES / "wpafb"
-    del wpafb_bundle  # the fresh-export comparison is the parametrized guard's job now
-
-    # The record domain is live because the site owns exactly its two in-scope agency records;
-    # pin the committed feed to those extracted-tree source paths so a dropped/renamed record
-    # (readiness silently falling back to seeded/absent on disk) fails here, not in production.
-    committed_records = {r["rel"] for r in _rows(fixture, _feeds_by_name(fixture)["records"])}
-    assert committed_records == {
+    records = {r["rel"] for r in _rows(wpafb_bundle, _feeds_by_name(wpafb_bundle)["records"])}
+    assert records == {
         "wpafb/ssa-53fr15876.epa.yaml",
         "wpafb/cercla-ffa-1991.epa.yaml",
         # A1: `edoc-2090290` — and it is NOT a third agency record of the same kind. The document
@@ -687,7 +530,7 @@ def test_wpafb_committed_bundle_is_fresh(wpafb_bundle: Path) -> None:
         # test_wpafb_exports_at_reference_tier).
         "oepa/wpafb/1PF00000.npdes.yaml",
         "oepa/wpafb/1PD00020.npdes.yaml",
-    }, f"committed wpafb records feed drifted, got {sorted(committed_records)}"
+    }, f"wpafb records feed moved, got {sorted(records)}"
 
 
 def _impact_study_rows(bundle_dir: Path) -> list[dict[str, Any]]:
@@ -702,59 +545,34 @@ def _impact_study_rows(bundle_dir: Path) -> list[dict[str, Any]]:
     )
 
 
-def test_every_committed_bundle_readiness_matches_its_own_feed_counts() -> None:
-    """Every committed bundle's ``readiness`` block must be the one its **own** feed counts imply
-    (#1770) — the standing, whole-fleet half of the drift guard.
+@pytest.mark.parametrize("slug", sorted(SITES))
+def test_an_exported_readiness_block_is_the_one_its_own_feeds_imply(
+    slug: str, site_bundle: Callable[[str], Path]
+) -> None:
+    """A bundle's ``readiness`` block must be the one its **own** shipped feeds imply (#1770).
 
-    The fresh-export pin above reaches only the four contract-tested sites; re-exporting all ~26
-    to cover the rest would cost the suite a full-fleet export. This costs nothing:
-    ``compute_readiness`` is a pure function of ``(profile, feed counts)``, and a manifest carries
-    both its own counts *and* the block that was derived from them, so self-consistency is
-    checkable without re-exporting anything. It is exactly the check Urbana's committed
-    ``record: live`` over a zero-length ``records`` feed failed — a stale claim from an older
-    export, on a site the WPAFB-only pin didn't cover.
-
-    Half the *staleness* class comes free: the profile side is read live, so a facility that
-    gains instrument grounding, or a site that gains a registered story, without a bundle refresh
-    fails here too. What this can't see is a corpus change that would move a feed count — only a
-    re-export moves those, which is what the four pinned sites are for.
-
-    (The committed bundles are lean — ``passages`` / ``passage-embeddings`` are dropped, see
-    ``web/sites/README.md``. Neither is a ``READINESS_FEED_NAMES`` member, so the trim can't
-    perturb the recompute; and were a readiness feed ever trimmed, this fails loudly rather than
-    recomputing a quietly-wrong block.)
+    ``compute_readiness`` is a pure function of ``(profile, feed counts, study verdicts)``, and a
+    manifest carries the counts and the block derived from them — so the two can be re-derived
+    from what was actually written and compared. That is not a tautology: the exporter computes
+    readiness mid-run, and a feed dropped as degenerate, or a study row rewritten, after that
+    point would ship a block describing feeds the bundle does not hold. It is the check Urbana's
+    ``record: live`` over a zero-length ``records`` feed failed, back when a bundle was a
+    committed snapshot that could lag its evidence; a generated bundle can only fail it through
+    an exporter ordering bug, which is the half worth keeping.
     """
     from watermark.site.readiness import compute_readiness
 
-    bundles = sorted(d for d in COMMITTED_BUNDLES.iterdir() if (d / "manifest.json").is_file())
-    assert bundles, f"no committed site bundles under {COMMITTED_BUNDLES}"
-
-    offenders: list[str] = []
-    for bundle_dir in bundles:
-        manifest = _manifest(bundle_dir)
-        slug = manifest["site"]
-        if slug != bundle_dir.name:
-            offenders.append(f"{bundle_dir.name}: manifest declares site {slug!r}")
-            continue
-        if slug not in SITES:
-            offenders.append(f"{slug}: committed bundle for a slug not in watermark.sites.SITES")
-            continue
-        feed_counts = {f["name"]: f["count"] for f in manifest["feeds"]}
-        # `inquiry` (#1971) reads the study's own verdicts, so the recompute needs the shipped
-        # `impact-study` feed as well as the counts. That makes this guard STRONGER than it was:
-        # a bundle whose readiness block disagrees with the study rows sitting beside it in the
-        # same directory now fails here, which is precisely the drift a stale re-export produces.
-        study_statuses = {
-            row["chapter"]: row["model"]["status"] for row in _impact_study_rows(bundle_dir)
-        }
-        implied = compute_readiness(get_profile(slug), feed_counts, study_statuses)
-        if implied != manifest["readiness"]:
-            offenders.append(f"{slug}: committed {manifest['readiness']} != implied {implied}")
-
-    assert not offenders, (
-        "committed bundle readiness disagrees with the bundle's own feed counts — re-export the "
-        "site(s) (see web/sites/README.md):\n" + "\n".join(offenders)
-    )
+    bundle_dir = site_bundle(slug)
+    manifest = _manifest(bundle_dir)
+    assert manifest["site"] == slug
+    feed_counts = {f["name"]: f["count"] for f in manifest["feeds"]}
+    # `inquiry` (#1971) reads the study's own verdicts, so the recompute needs the shipped
+    # `impact-study` feed as well as the counts.
+    study_statuses = {
+        row["chapter"]: row["model"]["status"] for row in _impact_study_rows(bundle_dir)
+    }
+    implied = compute_readiness(get_profile(slug), feed_counts, study_statuses)
+    assert implied == manifest["readiness"]
 
 
 # --- Backdrop-tier network sites (#1220 / #1224) --------------------------------------------
@@ -1683,9 +1501,7 @@ def urbana_bundle(site_bundle: Callable[[str], Path]) -> Path:
 def wpafb_bundle(site_bundle: Callable[[str], Path]) -> Path:
     """A WPAFB bundle exported off the committed corpus — the network's federal-enclave site
     whose two ``permits-epa`` records (the SSA designation + the CERCLA FFA, #1397) lift ``record``
-    to ``live`` / ``tier`` to ``case``. Backs the committed-bundle freshness guard below (#1660):
-    the committed bundle silently drifted a full tier below its own evidence because no drift test
-    covered it. Hermetic: no network, same committed data."""
+    to ``live`` / ``tier`` to ``case`` (#1660). Hermetic: no network, same committed data."""
     return site_bundle("wpafb")
 
 

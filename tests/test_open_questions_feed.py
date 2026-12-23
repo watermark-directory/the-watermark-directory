@@ -134,7 +134,7 @@ def test_hypothesis_label_falls_back_to_id_when_unknown() -> None:
 def test_root_question_is_omitted_on_a_pre_1_52_bundle() -> None:
     """A bundle exported before the field existed still projects, without a blank question.
 
-    The frontend builds against whatever `web/sites/` carries, so the degrade has to be real:
+    The frontend builds against whatever bundle it is handed, so the degrade has to be real:
     the key is absent, not empty, and the thread reads exactly as it did before #1917.
     """
     qs = _project_hypothesis_cells(

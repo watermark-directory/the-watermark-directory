@@ -177,17 +177,18 @@ def _git_commit_dates(paths: Sequence[str], repo_root: Path) -> dict[str, str]:
 
     - **The merge rewrites this date.** A rebase merge rewrites the committer date; a squash merge
       mints a new commit whose author AND committer date are the merge time, so ``%aI`` would not
-      help either. A data PR's exported value therefore moves at its own merge, and
-      ``watermark.site.committed`` compares ``corpus-index.updated`` for presence only, not value.
+      help either. A value exported on a PR branch therefore moves at its own merge — which is
+      one reason no bundle is committed any more (:mod:`watermark.site.offline`): a bundle built
+      from the commit it describes always carries that commit's dates.
     - **A shallow clone does not fail — it lies.** Its boundary commit lists every path in the
       tree, so every row gets HEAD's date and the call succeeds. Any job that exports needs
-      ``fetch-depth: 0`` (the weekly sweep drifted all 37 sites this way).
-    - **Export after committing the data.** A source not yet committed has no date, so its row
-      exports ``updated: null`` — which the drift gate does catch.
+      ``fetch-depth: 0`` (the weekly sweep once dated all 37 sites this way).
+    - **An uncommitted source has no date.** Its row exports ``updated: null`` until the file is
+      committed, so a local export over a dirty tree under-reports freshness for the new files.
     - **Rename detection needs the network on a blobless clone.** Git's default rename detection
-      compares blob contents, and the CI ``bundles`` job clones with ``filter: blob:none``, so the
-      walk fetched blobs from the promisor remote mid-export. When GitHub was unreachable the
-      walk failed, every date degraded to null, and the gate reported every site as drifted.
+      compares blob contents, and CI clones with ``filter: blob:none``, so the walk fetched blobs
+      from the promisor remote mid-export. When GitHub was unreachable the walk failed and every
+      date degraded to null.
       ``--no-renames`` needs trees only. It changes no date: a renamed-away path that exists
       at HEAD was re-added by a newer commit, which the walk meets first.
     """

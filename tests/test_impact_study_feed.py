@@ -559,7 +559,7 @@ def test_air_gap_a_citation_without_a_fleet_names_no_fleet() -> None:
     ("site", "expected"),
     [
         # Portsmouth left this list when its permit was wired: its chapter is never a gap
-        # (test_air_follows_the_committed_run_on_the_committed_bundles).
+        # (test_air_follows_the_committed_run_on_the_exported_bundles).
         ("sandusky", _FINAL),
         ("fort-wayne", _FINAL),
         ("springfield", _FINAL),
@@ -567,8 +567,10 @@ def test_air_gap_a_citation_without_a_fleet_names_no_fleet() -> None:
         ("bowling-green", _NOTHING),
     ],
 )
-def test_air_gap_matches_the_committed_record(site: str, expected: str) -> None:
-    feeds = Path(__file__).parent.parent / "web" / "sites" / site / "feeds"
+def test_air_gap_matches_the_committed_record(
+    site_bundle: Callable[[str], Path], site: str, expected: str
+) -> None:
+    feeds = site_bundle(site) / "feeds"
     payloads = {
         name: json.loads((feeds / f"{name}.json").read_text())
         for name in ("facility", "records", "leads")
@@ -786,11 +788,13 @@ def test_air_row_marked_available_with_no_screen_is_not_a_run() -> None:
 
 
 @pytest.mark.parametrize("site", ["lima", "portsmouth"])
-def test_air_follows_the_committed_run_on_the_committed_bundles(site: str) -> None:
-    """Both sites carry a committed run. The chapter is `data` exactly while a row publishes
-    screened concentrations, and falls back to `partial` when the run is absent or stale — so
-    this holds on either side of a permit correction made without an engine."""
-    feeds = Path(__file__).parent.parent / "web" / "sites" / site / "feeds"
+def test_air_follows_the_committed_run_on_the_exported_bundles(
+    site_bundle: Callable[[str], Path], site: str
+) -> None:
+    """Both sites carry a committed run. The chapter is `data` exactly while every pollutant
+    publishes screened concentrations, and falls back to `partial` when a run is absent or
+    stale — so this holds on either side of a permit correction made without an engine."""
+    feeds = site_bundle(site) / "feeds"
     rows = json.loads((feeds / "air-dispersion.json").read_text())
     assert rows
     # A row never publishes half a result: screens exist exactly when the run is current.

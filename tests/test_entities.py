@@ -6,7 +6,10 @@ import json
 import os
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
+
+import pytest
 
 from watermark.config import Settings
 from watermark.models import (
@@ -34,6 +37,7 @@ from watermark.pipeline.entities import (
     enrich_with_rsei_ownership,
     normalize_name,
 )
+from watermark.sites import SITES
 
 
 def test_normalize_merges_legal_variants() -> None:
@@ -776,13 +780,16 @@ def test_a_facilitys_kind_does_not_depend_on_which_variant_registered_first() ->
         assert (ent.kind, ent.classification) == ("facility", "government_local")
 
 
-def test_no_committed_bundle_carries_a_permitted_facility_under_another_kind() -> None:
-    """The #1946 acceptance, over what actually ships: every site's committed entity feed."""
-    feeds = sorted((Path(__file__).parents[1] / "web" / "sites").glob("*/feeds/entities.json"))
-    assert feeds
+@pytest.mark.parametrize("slug", sorted(SITES))
+def test_no_exported_bundle_carries_a_permitted_facility_under_another_kind(
+    slug: str, site_bundle: Callable[[str], Path]
+) -> None:
+    """The #1946 acceptance, over what actually ships: every registered site's entity feed."""
+    feed = site_bundle(slug) / "feeds" / "entities.json"
+    if not feed.is_file():  # a site with no entity graph ships no feed
+        return
     wrong = [
-        f"{feed.parts[-3]}:{e['key']} ({e['kind']})"
-        for feed in feeds
+        f"{slug}:{e['key']} ({e['kind']})"
         for e in json.loads(feed.read_text())
         if "facility" in (e.get("roles") or {}) and e["kind"] != "facility"
     ]

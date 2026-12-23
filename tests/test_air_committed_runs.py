@@ -234,7 +234,7 @@ def test_no_committed_run_reads_as_nothing_modeled(tmp_path: Path) -> None:
 def test_the_export_path_never_calls_the_engine(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A bundle must read the same on a machine with AERMOD as on one without (`export --check`)."""
+    """A bundle must read the same on a machine with AERMOD as on one without (CI and production export without one)."""
 
     def boom(*_: Any, **__: Any) -> None:
         raise AssertionError("the export path executed AERMOD")
