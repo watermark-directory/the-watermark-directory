@@ -79,11 +79,11 @@ describe("study verdicts — lima (reference: the data-dominant strip)", () => {
     ["heat", "data"], // the merged thermal feed
     ["groundwater", "data"], // drawdown + dewatering both on the record
     ["stormwater", "data"], // the routed reach network (reference-only today)
-    ["air", "partial"], // the deck and the inventory are on the record; no dispersion run is
+    ["air", "data"], // the committed dispersion run is published (stale ⇒ back to partial)
     ["labor", "data"],
     ["power", "data"], // instrument-grounded load ⇒ demand pressure renders
     ["fiscal", "partial"], // the incentive register is on the record; the accounting is not
-    ["balance", "partial"], // it synthesizes the screened chapters, and air is partial
+    ["balance", "data"], // it synthesizes the screened chapters, and all of them stand
     ["missing", "data"],
   ] as const)("%s → %s", (id, expected) => {
     expect(statusOf(id, "lima")).toBe(expected);
@@ -558,13 +558,21 @@ describe("the air chapter is `data` only on a dispersion run", () => {
     ).toBe(true);
   });
 
-  it.each(["lima", "portsmouth"])("%s ships a deck and no run, so the chapter is partial", (slug) => {
-    expect(hasDispersionRun(loadFeed<DispersionRow[]>("air-dispersion", slug))).toBe(false);
-    expect(dispersionNotRun(slug)).toEqual([
-      `the permit-basis emissions inventory and the dispersion model deck are on the record, but ${NOT_RUN}`,
-    ]);
+  // Both sites carry a committed run. The chapter follows the feed, whichever state it is in:
+  // a run that goes stale (a permit correction made on a machine with no engine) empties the
+  // screens, and the chapter must then say why it is partial.
+  it.each(["lima", "portsmouth"])("%s is `data` exactly while its committed run is published", (slug) => {
+    const ran = hasDispersionRun(loadFeed<DispersionRow[]>("air-dispersion", slug));
     const m = studyChapterModel("air", slug);
-    expect(m.status).toBe("partial");
+    expect(m.status).toBe(ran ? "data" : "partial");
+    // A published run leaves nothing to explain; an unpublished one names what IS on the record.
+    expect(dispersionNotRun(slug)).toEqual(
+      ran
+        ? []
+        : [
+            `the permit-basis emissions inventory and the dispersion model deck are on the record, but ${NOT_RUN}`,
+          ],
+    );
     expect(m.statusReasons).toEqual(dispersionNotRun(slug));
   });
 

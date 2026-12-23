@@ -12,6 +12,7 @@ import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { VERDICT_LABEL, airScreenRows, publishedRun, runLine } from "@watermark/core/airScreen";
 import type { DispersionField, DispersionResult } from "@watermark/core/feeds";
 import { withSite } from "@watermark/core/site";
+import { facetOfferedAt } from "@watermark/core/readiness";
 import type { StudyChapterDef, StudyChapterModel } from "@watermark/core/study";
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import DefaultChapterSection from "./DefaultChapterSection.astro";
@@ -48,6 +49,11 @@ const stackAssumed = fields.some((f) => f.stack_is_assumption) || results.some((
 // Hoisted, NOT inlined in the template: Astro preserves a template expression's surrounding
 // newline + indent verbatim (unlike JSX), so an expression on its own line renders a stray
 // space before the punctuation that follows it.
+// The annexes are per-site leaves: the gridded field ships with the reference build alone, and
+// the imagery annex only where a site has imagery. A site whose run is published without them
+// (Portsmouth) must not be sent to a page that was never built.
+const airAnnex = facetOfferedAt(slug, "/environment/air") && fields.length > 0;
+const imageryAnnex = facetOfferedAt(slug, "/environment/imagery");
 const stackClause = stackAssumed
   ? ", built on stated stack assumptions because the permit withholds the stack geometry as confidential business information"
   : "";
@@ -133,11 +139,17 @@ const stackClause = stackAssumed
         </ul>
       )}
 
-      <p class="air-annexline">
-        The full gridded field — switch pollutant and period, hover receptors, toggle the
-        NAAQS isopleth — is in the <a href={withSite("/environment/air")}>air annex</a>; the
-        buildout itself is visible in the <a href={withSite("/environment/imagery")}>imagery annex</a>.
-      </p>
+      {airAnnex && (
+        <p class="air-annexline">
+          The full gridded field — switch pollutant and period, hover receptors, toggle the
+          NAAQS isopleth — is in the <a href={withSite("/environment/air")}>air annex</a>.
+        </p>
+      )}
+      {imageryAnnex && (
+        <p class="air-annexline">
+          The buildout itself is visible in the <a href={withSite("/environment/imagery")}>imagery annex</a>.
+        </p>
+      )}
     </>
   )
 }

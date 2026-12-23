@@ -1,0 +1,35 @@
+id: air-met-portsmouth
+title: 'AERMET Meteorology for AERMOD: Portsmouth (2023)'
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: air met
+  connector_ref: watermark.air.metbuild
+  source: EPA AERMET 26135 with AERMINUTE and AERSURFACE 26135 (built from EPA SCRAM source by `mise run
+    aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds
+    and NLCD 2021, for the stations in the site's met-stations.yaml.
+license: U.S. public domain (NOAA / EPA / USGS)
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: reference/air/{site}/met/portsmouth.pfl
+  media_type: application/octet-stream
+  lfs: false
+- relpath: reference/air/{site}/met/portsmouth.sfc
+  media_type: application/octet-stream
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+tags:
+- air
+- aermet
+- meteorology
+- dispersion
+- reference
+notes: 'The surface (.sfc) and profile (.pfl) files Portsmouth''s committed AERMOD runs read: one year
+  of hourly boundary-layer parameters and winds. A run under data/scenarios/air-dispersion/ records these
+  files'' hashes and is marked stale when they change. Station representativeness is [open]; one met year,
+  where a regulatory demonstration takes five. Written by `watermark --site <slug> air met`; never hand-edited.
+  See data/reference/air/README.md and docs/AERMOD.md.'

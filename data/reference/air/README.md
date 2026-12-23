@@ -84,23 +84,6 @@ reading (see [`docs/AERMOD.md`](../../../docs/AERMOD.md)).
 
 **Cataloged datasets** — generated from `data/catalog/reference/`; run `watermark catalog render --apply` after editing an entry.
 
-### `air-aermet-met` — AERMET Meteorology for AERMOD (per site)
-
-Source: EPA AERMET 26135 output (with AERMINUTE and AERSURFACE 26135, built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml. · License: U.S. public domain (NOAA / EPA / USGS) · Access: public · Site scope: slug-scoped · Refresh: on-demand
-
-Regenerate: `watermark air met`
-
-| file | type | lfs |
-| --- | --- | --- |
-| `reference/air/{site}/met/{site}.sfc` | text/plain | no |
-| `reference/air/{site}/met/{site}.pfl` | text/plain | no |
-| `reference/air/{site}/met/met.yaml` | application/x-yaml | no |
-| `reference/air/{site}/met/aermet.inp` | text/plain | no |
-| `reference/air/{site}/met/aermet_report.txt` | text/plain | no |
-| `reference/air/{site}/met/aersurface.inp` | text/plain | no |
-| `reference/air/{site}/met/aersurface-sfcchar.txt` | text/plain | no |
-| `reference/air/{site}/met/aerminute.inp` | text/plain | no |
-
 ### `air-emission-factors` — Genset Emission Factors (EPA AP-42 §3.4)
 
 Source: EPA AP-42, 5th ed., Vol. I, Ch. 3.4 (Large Stationary Diesel Engines, 10/96) — verbatim transcription of Table 3.4-1 (gaseous) and Table 3.4-2 (particle sizing) from the cited EPA PDF · License: U.S. public domain (EPA publication) · Access: public · Site scope: basin-shared · Refresh: on-demand
@@ -109,6 +92,56 @@ Source: EPA AP-42, 5th ed., Vol. I, Ch. 3.4 (Large Stationary Diesel Engines, 10
 | --- | --- | --- |
 | `reference/air/emission-factors/ap42-3.4.yaml` | application/x-yaml | no |
 
+### `air-met-aermet` — AERMET Runstream (per site)
+
+Source: EPA AERMET 26135 with AERMINUTE and AERSURFACE 26135 (built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml. · License: U.S. public domain (NOAA / EPA / USGS) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark air met`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/air/{site}/met/aermet.inp` | application/octet-stream | no |
+
+### `air-met-aermet-report` — AERMET Report (per site)
+
+Source: EPA AERMET 26135 with AERMINUTE and AERSURFACE 26135 (built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml. · License: U.S. public domain (NOAA / EPA / USGS) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark air met`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/air/{site}/met/aermet_report.txt` | text/plain | no |
+
+### `air-met-aerminute` — AERMINUTE Control File (per site)
+
+Source: EPA AERMET 26135 with AERMINUTE and AERSURFACE 26135 (built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml. · License: U.S. public domain (NOAA / EPA / USGS) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark air met`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/air/{site}/met/aerminute.inp` | application/octet-stream | no |
+
+### `air-met-aersurface` — AERSURFACE Control File (per site)
+
+Source: EPA AERMET 26135 with AERMINUTE and AERSURFACE 26135 (built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml. · License: U.S. public domain (NOAA / EPA / USGS) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark air met`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/air/{site}/met/aersurface.inp` | application/octet-stream | no |
+
+### `air-met-aersurface-sfcchar` — AERSURFACE Surface Characteristics (per site)
+
+Source: EPA AERMET 26135 with AERMINUTE and AERSURFACE 26135 (built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml. · License: U.S. public domain (NOAA / EPA / USGS) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark air met`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/air/{site}/met/aersurface-sfcchar.txt` | text/plain | no |
+
 ### `air-met-inputs` — AERMET Modelling Inputs (per site)
 
 Source: Hand-authored from NCEI HOMR station records, the NWS ASOS equipment and ice-free-wind lists, AERMET 26135's own ASOS table, NOAA NCEI Climate at a Glance county precipitation, ACIS snow depth, and the AERSURFACE User's Guide (EPA-454/B-26-007); each value carries its citation or its basis in the file. · License: U.S. public domain (NOAA / NWS / EPA sources) · Access: public · Site scope: slug-scoped · Refresh: on-demand
@@ -116,6 +149,38 @@ Source: Hand-authored from NCEI HOMR station records, the NWS ASOS equipment and
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/air/{site}/met-inputs.yaml` | application/x-yaml | no |
+
+### `air-met-lima` — AERMET Meteorology for AERMOD: Lima (2023)
+
+Source: EPA AERMET 26135 with AERMINUTE and AERSURFACE 26135 (built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml. · License: U.S. public domain (NOAA / EPA / USGS) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark air met`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/air/{site}/met/lima.pfl` | application/octet-stream | no |
+| `reference/air/{site}/met/lima.sfc` | application/octet-stream | no |
+
+### `air-met-met` — AERMET Meteorology Manifest (per site)
+
+Source: EPA AERMET 26135 with AERMINUTE and AERSURFACE 26135 (built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml. · License: U.S. public domain (NOAA / EPA / USGS) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark air met`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/air/{site}/met/met.yaml` | application/x-yaml | no |
+
+### `air-met-portsmouth` — AERMET Meteorology for AERMOD: Portsmouth (2023)
+
+Source: EPA AERMET 26135 with AERMINUTE and AERSURFACE 26135 (built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml. · License: U.S. public domain (NOAA / EPA / USGS) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark air met`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/air/{site}/met/portsmouth.pfl` | application/octet-stream | no |
+| `reference/air/{site}/met/portsmouth.sfc` | application/octet-stream | no |
 
 ### `air-met-stations` — AERMET Met-Station Selection (per site)
 

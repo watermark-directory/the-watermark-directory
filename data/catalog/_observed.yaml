@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-23T20:06:56.066012+00:00'
+reconciled_at: '2026-12-23T20:13:02.305541+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -49,33 +49,6 @@ entries:
     asof: null
     stale: false
     site_scope: lima-legacy
-  air-aermet-met:
-    exists: true
-    sha256: a81f067bd8c162d9d2b4ef10cff390bd72f6a7fa66e4180bc98b19067dbb4eb8
-    size_bytes: 4384808
-    lfs_materialized: true
-    file_count: 16
-    missing: []
-    asof: null
-    stale: false
-    site_scope: slug-scoped
-    sites:
-      lima:
-        exists: true
-        sha256: 2e75fbf7aab9e90dc5c22f272fde00d9d69c8e869668c04a98d1c0ec9f6583f7
-        size_bytes: 2192450
-        lfs_materialized: true
-        file_count: 8
-        asof: null
-        stale: false
-      portsmouth:
-        exists: true
-        sha256: 8c1c6c81e7760fa4cf27a1a9eae04d8d47557cd10931988a269968ab010b2f8e
-        size_bytes: 2192358
-        lfs_materialized: true
-        file_count: 8
-        asof: null
-        stale: false
   air-emission-factors:
     exists: true
     sha256: 942c0aebcb1442054eba4b822bd02f47134c33cc71cc6d763f915fb02f2e175a
@@ -86,6 +59,141 @@ entries:
     asof: null
     stale: false
     site_scope: basin-shared
+  air-met-aermet:
+    exists: true
+    sha256: 45fa62e72eec282ace4c975603868459101540dc489477baba791f472faded57
+    size_bytes: 2495
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      lima:
+        exists: true
+        sha256: 7412d9eb1e9463d1f7281a8f7b380e58e90d914e6b912b1e05f6ad1d10e0aa44
+        size_bytes: 1239
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: 326be2ac58483efddaf273d4edf6bebb417a0cc633ca4f5da5335ecb7ce514be
+        size_bytes: 1256
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+  air-met-aermet-report:
+    exists: true
+    sha256: 5f409bb1199cd09b079aa2b1067c36262f62f45699b178e387951a34a49b4b65
+    size_bytes: 72771
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      lima:
+        exists: true
+        sha256: f445556fd7eb08eb2f1fab858c7357c0911f7e80332c142a7e5ff270b38e05d8
+        size_bytes: 36387
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: 3626fedb8cecf5922e1797362a1535e361addc4810c5ec0c41ef5ae3d7c534f0
+        size_bytes: 36384
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+  air-met-aerminute:
+    exists: true
+    sha256: 8f056de04cf188b42f198bf21626438ed23eb93b6cf2a5f2a20a697391bfa734
+    size_bytes: 1270
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      lima:
+        exists: true
+        sha256: 05c00a9b40f1dd67f412773d4699e80b7c754a824fcd0ca48bb94869cef2cd08
+        size_bytes: 635
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: 33ecac66af595cd06d21dda1e40205f376649aa2761a5295874baf89766a77ac
+        size_bytes: 635
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+  air-met-aersurface:
+    exists: true
+    sha256: c48cc8763bf8a2c655687237faa3bc07dc35b464a3ce1e642a1a320682a2385f
+    size_bytes: 2054
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      lima:
+        exists: true
+        sha256: b4c31fbdad9f910ac9f7f6fb6a0571593dc97b5139874bb2f76e9247516098c0
+        size_bytes: 1024
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: 052361be6b32a420a6e166890d64a5960f0445b83b56df3e709bd5c86d7ac78c
+        size_bytes: 1030
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+  air-met-aersurface-sfcchar:
+    exists: true
+    sha256: be28c6ab236216b90392dd78668bf26dcf6912d087446308bfab68a8a421ebba
+    size_bytes: 18596
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      lima:
+        exists: true
+        sha256: 776c6d635b9c7156b98353f10dd8df38e4f1b240a001c431c985f4450c6b2fa0
+        size_bytes: 9295
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: 7fcb78d1d002f7795ea5e24c2bb2cbb56dcd582793224bd68a972ac0823fb4a7
+        size_bytes: 9301
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
   air-met-inputs:
     exists: true
     sha256: a3af2108f033de27963e87c41847a6ea30285a85cf8b54735f7fe3f4784e2b0f
@@ -111,6 +219,71 @@ entries:
         size_bytes: 3525
         lfs_materialized: true
         file_count: 1
+        asof: null
+        stale: false
+  air-met-lima:
+    exists: true
+    sha256: b5370f9fdab67be964a8a61619cdde41eb58b5bb0db5e867e29d651a98f43fc6
+    size_bytes: 2137592
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      lima:
+        exists: true
+        sha256: b5370f9fdab67be964a8a61619cdde41eb58b5bb0db5e867e29d651a98f43fc6
+        size_bytes: 2137592
+        lfs_materialized: true
+        file_count: 2
+        asof: null
+        stale: false
+  air-met-met:
+    exists: true
+    sha256: 450ee15e8a47df79b7e678efe03ff7b9d8fdff8460669cc98287e3c7333267c3
+    size_bytes: 12438
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      lima:
+        exists: true
+        sha256: b9b3157138612686f70cbc928a714ff9a94213555e180d993a858b775df63b35
+        size_bytes: 6278
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: f59abe96880fd4046d8dacf6d48974d52aa07859be3c7cc5a25a62ee6ccd583a
+        size_bytes: 6160
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+  air-met-portsmouth:
+    exists: true
+    sha256: c582611f21b36bd437bdb949ef665c12deee1661aed096547b025ade95573cd9
+    size_bytes: 2137592
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      portsmouth:
+        exists: true
+        sha256: c582611f21b36bd437bdb949ef665c12deee1661aed096547b025ade95573cd9
+        size_bytes: 2137592
+        lfs_materialized: true
+        file_count: 2
         asof: null
         stale: false
   air-met-stations:

@@ -135,6 +135,18 @@ _PRODUCER_HINTS: dict[str, _ProducerHint] = {
     "reference/air/{site}": _ProducerHint(
         kind="connector", command="air stations", connector_ref="watermark.air.met_stations"
     ),
+    # The AERMET output and the control files written with it (`watermark air met`).
+    "reference/air/{site}/met": _ProducerHint(
+        kind="connector", command="air met", connector_ref="watermark.air.metbuild"
+    ),
+}
+
+# A dataset whose producer differs from its collection's. Keyed by entry id, because the
+# collection is a directory and these share one with files made another way.
+_PRODUCER_HINTS_BY_ID: dict[str, _ProducerHint] = {
+    # Hand-authored and cited: what `air met` reads, never what it writes. It sits beside the
+    # connector-produced station record, so the collection's hint would call it regenerable.
+    "air-met-inputs": _ProducerHint(kind="manual"),
 }
 
 
@@ -351,7 +363,7 @@ def _dataset(
     else:
         site_scope = "basin-shared"
 
-    hint = _producer_hint(scope, coll)
+    hint = _PRODUCER_HINTS_BY_ID.get(entry_id) or _producer_hint(scope, coll)
     kind: ProducerKind = hint.kind if hint else ("extracted" if scope == "extracted" else "manual")
     return DiscoveredDataset(
         id=entry_id,

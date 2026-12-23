@@ -349,10 +349,14 @@ def test_lima_reads_data_dominant_with_fiscal_the_one_partial(lima_bundle: Path)
     # feed carries 6 `deeds` rows and a `local-legislation` row beside 46 meetings.
     assert statuses["assembly"] == "data"
     assert statuses["governance"] == "data"
-    # Air is `partial`: the deck and the inventory ship, and no dispersion run does. The balance
-    # chapter synthesizes the screened chapters, so it is `partial` with it.
-    assert (statuses["air"], statuses["balance"]) == ("partial", "partial")
-    assert sum(1 for s in statuses.values() if s == "data") == 12
+    # Air is `data` only while Lima's committed dispersion run is current; with none, or a stale
+    # one, the deck and the inventory still ship and the chapter is `partial`. The balance
+    # chapter synthesizes the screened chapters, so it moves with it.
+    feed = json.loads((lima_bundle / "feeds" / "air-dispersion.json").read_text())
+    ran = any(r["available"] and r["screens"] for r in feed)
+    expected = "data" if ran else "partial"
+    assert (statuses["air"], statuses["balance"]) == (expected, expected)
+    assert sum(1 for s in statuses.values() if s == "data") == (14 if ran else 12)
     # The reference build's rows are facility-keyed to the primary campus.
     assert {r["facility_key"] for r in rows} == {"project-bosc"}
     assert all(r["model"]["facilityKey"] == r["facility_key"] for r in rows)
@@ -553,8 +557,8 @@ def test_air_gap_a_citation_without_a_fleet_names_no_fleet() -> None:
 @pytest.mark.parametrize(
     ("site", "expected"),
     [
-        # Portsmouth left this list when its permit was wired: its chapter is `partial`, not a gap
-        # (test_air_reads_partial_on_the_committed_bundles_with_no_run).
+        # Portsmouth left this list when its permit was wired: its chapter is never a gap
+        # (test_air_follows_the_committed_run_on_the_committed_bundles).
         ("sandusky", _FINAL),
         ("fort-wayne", _FINAL),
         ("springfield", _FINAL),
@@ -766,11 +770,21 @@ def test_air_row_marked_available_with_no_screen_is_not_a_run() -> None:
 
 
 @pytest.mark.parametrize("site", ["lima", "portsmouth"])
-def test_air_reads_partial_on_the_committed_bundles_with_no_run(site: str) -> None:
+def test_air_follows_the_committed_run_on_the_committed_bundles(site: str) -> None:
+    """Both sites carry a committed run. The chapter is `data` exactly while a row publishes
+    screened concentrations, and falls back to `partial` when the run is absent or stale — so
+    this holds on either side of a permit correction made without an engine."""
     feeds = Path(__file__).parent.parent / "web" / "sites" / site / "feeds"
     rows = json.loads((feeds / "air-dispersion.json").read_text())
-    assert rows and not any(r["available"] or r["screens"] for r in rows)
+    assert rows
+    # A row never publishes half a result: screens exist exactly when the run is current.
+    for row in rows:
+        assert bool(row["available"]) == bool(row["screens"])
+        assert row["available"] == ((row.get("run") or {}).get("state") == "current")
     shipped = {r["chapter"]: r for r in json.loads((feeds / "impact-study.json").read_text())}
     air = shipped["air"]["model"]
-    assert air["status"] == "partial"
-    assert _NOT_RUN in air["statusReasons"][0]
+    if any(r["available"] for r in rows):
+        assert air["status"] == "data" and air["statusReasons"] == []
+    else:
+        assert air["status"] == "partial"
+        assert _NOT_RUN in air["statusReasons"][0]
