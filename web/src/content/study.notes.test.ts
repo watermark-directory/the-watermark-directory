@@ -197,19 +197,30 @@ const PINS: Pin[] = [
   // --- the cover + balance quote the verdict summary the SAME page renders in its header ---
   {
     note: "lima/_cover",
-    claim: "Fourteen of its fifteen chapters",
+    claim: "Twelve of its fifteen chapters",
     expected: () =>
-      studyStatusSummary("lima").data === 14 && studyStatusSummary("lima").total === 15
-        ? "Fourteen of its fifteen chapters"
+      studyStatusSummary("lima").data === 12 && studyStatusSummary("lima").total === 15
+        ? "Twelve of its fifteen chapters"
+        : null,
+  },
+  {
+    // The two partial chapters the cover names: air (no dispersion run) and the balance over it.
+    note: "lima/_cover",
+    claim: "Two stand on it in part",
+    expected: () => (studyStatusSummary("lima").partial === 2 ? "Two stand on it in part" : null),
+  },
+  {
+    note: "lima/balance",
+    claim: "Twelve of Lima's fifteen chapters",
+    expected: () =>
+      studyStatusSummary("lima").data === 12 && studyStatusSummary("lima").total === 15
+        ? "Twelve of Lima's fifteen chapters"
         : null,
   },
   {
     note: "lima/balance",
-    claim: "Fourteen of Lima's fifteen chapters",
-    expected: () =>
-      studyStatusSummary("lima").data === 14 && studyStatusSummary("lima").total === 15
-        ? "Fourteen of Lima's fifteen chapters"
-        : null,
+    claim: "two more stand on it in part",
+    expected: () => (studyStatusSummary("lima").partial === 2 ? "two more stand on it in part" : null),
   },
   {
     note: "lima/balance",
