@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-23T18:45:24.765324+00:00'
+reconciled_at: '2026-12-23T19:30:20.249529+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -3884,6 +3884,26 @@ entries:
     exists: true
     sha256: c5ed114a5bee122f531cb6641834911f2a2a7c7b67ee1a4072e9ac879a1dd22c
     size_bytes: 19324962
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: state:OH
+  odd-local-incentives:
+    exists: true
+    sha256: 3f62c47fe749a36b8f6a5f8bb88b1079a35a58df1e682d743f732960822a40f3
+    size_bytes: 549860
+    lfs_materialized: true
+    file_count: 6
+    missing: []
+    asof: null
+    stale: false
+    site_scope: state:OH
+  odd-local-incentives-matches:
+    exists: true
+    sha256: bffa17cd6342767cfe80e78d64bad0ed30e74a1143c483e354a914e44fdbdf9a
+    size_bytes: 6900
     lfs_materialized: true
     file_count: 1
     missing: []
