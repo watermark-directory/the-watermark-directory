@@ -42,6 +42,10 @@ const rows = fields.flatMap((f) =>
   })),
 );
 const fmt = (v: number | null): string => (v == null ? "—" : v.toFixed(2));
+// Whether any row carries a modeled peak. The field feed ships its periods and standards
+// whether or not the engine ran, so a table can render with every peak a dash; the lead must
+// not then say the chapter runs the model.
+const modeled = rows.some((r) => r.peak != null);
 const stackAssumed = fields.some((f) => f.stack_is_assumption);
 // Hoisted, NOT inlined in the template: Astro preserves a template expression's surrounding
 // newline + indent verbatim (unlike JSX), so an expression on its own line renders a stray
@@ -56,13 +60,22 @@ const stackClause = stackAssumed
     <DefaultChapterSection def={def} model={model} slug={slug} />
   ) : (
     <>
-      <p class="air-lead">
-        A real impact study models where the exhaust from the permitted generators goes. This
-        chapter runs that model. It reports the AERMOD screening field and the peak
-        concentration at each receptor, against the national ambient air quality standards.
-        Every figure here is <code>[inference]</code>: a labeled screening estimate{stackClause}. No
-        figure here is a monitor reading, and none is a finding of violation.
-      </p>
+      {modeled ? (
+        <p class="air-lead">
+          A real impact study models where the exhaust from the permitted generators goes. This
+          chapter runs that model. It reports the AERMOD screening field and the peak
+          concentration at each receptor, against the national ambient air quality standards.
+          Every figure here is <code>[inference]</code>: a labeled screening estimate{stackClause}. No
+          figure here is a monitor reading, and none is a finding of violation.
+        </p>
+      ) : (
+        <p class="air-lead">
+          A real impact study models where the exhaust from the permitted generators goes. That
+          model has not been run for this site. The model deck is built and the standards below
+          are the ones a run would be screened against, but no concentration is published, so
+          no row here says whether the fleet is under or over a standard.
+        </p>
+      )}
 
       <table class="air-table">
         <thead>
@@ -86,7 +99,7 @@ const stackClause = stackAssumed
                 {r.peak == null ? "—" : r.exceeds ? "over the standard" : "under"}
               </td>
               <td>
-                <EvidenceTag kind="inference" />
+                {r.peak == null ? <EvidenceTag kind="open" label="not modeled" /> : <EvidenceTag kind="inference" />}
               </td>
             </tr>
           ))}
