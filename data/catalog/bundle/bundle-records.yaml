@@ -34,6 +34,7 @@ depends_on:
 - lima-campus-dewatering
 - oepa-cooling-reconciliation
 - ohio-waterwells-allen
+- padus-protected-areas
 - rsei-inventory
 - usaspending
 refresh:
@@ -399,6 +400,10 @@ notes: >-
   federal enclave's own public water systems, from the `enclave` feed already published; its
   undisclosed withdrawal ships as the module's ask, never as an inferred quantity). The campus
   flood overlay is not a module — the stormwater chapter carries it as a caveat (issue 2373).
+  `groundwater-dependent-ecosystem` on `groundwater` reads the site's committed
+  `padus-protected-areas` inventory (a new declared upstream): it triggers only on a unit the
+  reviewed overlay classes as groundwater-fed, reports the measured distance, carries the
+  classification as tagged context, and always ships the untested effect on the habitat as its ask.
   `watermark export` pre-flights this chain and warns when an upstream is downstream-stale;
   regenerate with `watermark catalog run bundle-records --site <slug>`.
   This dataset now has a SECOND, committed form (issue 2025): `web/sites/<slug>/`, the lean

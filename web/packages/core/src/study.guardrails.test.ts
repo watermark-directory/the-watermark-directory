@@ -114,7 +114,9 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     expect(hosting.get("water-supply/reservoir-drawdown")).toEqual(["lima"]);
     expect(hosting.get("water-supply/enclave-water-supply")).toEqual(["wpafb"]);
     expect(hosting.get("stormwater/waters-fill")).toEqual(["fort-wayne"]);
+    expect(hosting.get("groundwater/groundwater-dependent-ecosystem")).toEqual(["urbana"]);
     expect([...hosting.keys()].sort()).toEqual([
+      "groundwater/groundwater-dependent-ecosystem",
       "stormwater/waters-fill",
       "water-supply/enclave-water-supply",
       "water-supply/reservoir-drawdown",
@@ -131,6 +133,7 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     expect(index.classes.map((c) => [c.id, c.chapter, c.sites.map((s) => s.slug)])).toEqual([
       ["reservoir-drawdown", "water-supply", ["lima"]],
       ["enclave-water-supply", "water-supply", ["wpafb"]],
+      ["groundwater-dependent-ecosystem", "groundwater", ["urbana"]],
       ["waters-fill", "stormwater", ["fort-wayne"]],
     ]);
     for (const c of index.classes) {

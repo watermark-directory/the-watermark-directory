@@ -40,7 +40,8 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   A citation is a **link resolving to the catalog file**, never a mention; see the root
   `CLAUDE.md` for why `rests-on` stays undeclared in every `.ont.yml`.
 - **`study_modules.py`** holds the impact study's **local assessments** — screens only some sites
-  can carry (Lima's reservoir drawdown), attached to a host chapter and riding its
+  can carry (Lima's reservoir drawdown, Urbana's groundwater-fed fen), attached to a host chapter
+  and riding its
   `impact-study` row as `modules`. A module exists only where a **committed, cited artifact**
   triggers it; a site without one ships no row, and that silence is the claim — never add an
   `na` state, a profile flag, or a per-site branch. Composed in Python only: there is no

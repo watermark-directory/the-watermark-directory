@@ -491,10 +491,138 @@ ENCLAVE_WATER = ModuleDef(
     compose=_compose_enclave_water,
 )
 
+# --- groundwater-dependent ecosystem ---------------------------------------------------------
+
+
+def _gde_trigger(settings: Settings) -> ModuleTrigger | None:
+    """A protected area near the campus that a reviewed overlay classes as groundwater-fed.
+
+    Reads the site's committed PAD-US inventory (`watermark protected-areas`). PAD-US itself
+    carries no hydrology, so proximity alone triggers nothing: only a unit whose
+    ``groundwater_dependence`` was merged in from the cited curation overlay counts. The
+    inventory is slug-scoped on disk and gated on its own ``site`` besides.
+    """
+    from watermark.hydrology.connectors.padus import load_inventory
+
+    inv = load_inventory(settings=settings)
+    if inv is None or inv.site != settings.site:
+        return None
+    receptors = sorted(
+        (a for a in inv.areas if a.groundwater_dependence is not None),
+        key=lambda a: (a.distance_m, a.unit_name or ""),
+    )
+    if not receptors:
+        return None
+    nearest = receptors[0]
+    dep = nearest.groundwater_dependence
+    assert dep is not None  # narrowed by the filter above
+    more = len(receptors) - 1
+    basis = (
+        f"{nearest.unit_name or nearest.local_name}, which its sources describe as a "
+        f"{dep.feature_type}, lies {nearest.distance_m:,} m from the recorded campus parcels"
+        + (
+            f"; {more} more such {'area is' if more == 1 else 'areas are'} within reach."
+            if more
+            else "."
+        )
+    )
+    sources: list[str] = [inv.source_citation]
+    for a in receptors:
+        d = a.groundwater_dependence
+        assert d is not None
+        sources.extend(c for c in d.citations if c not in sources)
+    return ModuleTrigger(
+        basis=basis,
+        sources=tuple(sources),
+        record={
+            "radius_m": inv.radius_m,
+            "receptors": [a.model_dump(mode="json") for a in receptors],
+        },
+    )
+
+
+_GDE_GAP = StudyGap(
+    would_screen=(
+        "whether pumping or dewatering at the campus could lower the groundwater that feeds "
+        "this habitat."
+    ),
+    missing_record=(
+        "a measured water level or spring flow at the habitat and a hydrogeologic study "
+        "tying its source aquifer to the campus — neither is on the record."
+    ),
+    producer="the project's own environmental study, or a state or federal hydrogeologic survey",
+)
+
+
+def _compose_gde(_payloads: Mapping[str, Any], trigger: ModuleTrigger) -> ModuleScreen | None:
+    """Distance is the only figure. The dependence itself is cited context, never a stat.
+
+    A classification read from an agency page or a paper's abstract is `reference` standing,
+    which the stat contract does not admit, so it rides as a tagged caveat. The screen is
+    always ``partial``: nearness is measured, influence is not, and nothing here infers it.
+    """
+    receptors = [r for r in trigger.record.get("receptors") or [] if isinstance(r, dict)]
+    stats: list[StudyStat] = []
+    caveats: list[str] = []
+    for r in receptors:
+        dep = r.get("groundwater_dependence")
+        dist = _num(r.get("distance_m"))
+        name = r.get("unit_name") or r.get("local_name")
+        if not isinstance(dep, dict) or dist is None or not name:
+            continue
+        stats.append(
+            StudyStat(
+                label=f"Distance to {name}",
+                value=f"{dist:,.0f}",
+                unit="m",
+                evidence="inference",
+                basis="grounded",
+                sub=(
+                    f"{dist / 1609.344:.2f} mi, nearest edge of the campus parcels to nearest "
+                    "edge of the mapped protected-area polygon"
+                ),
+            )
+        )
+        caveats.append(f"Groundwater dependence [{dep.get('standing')}]: {dep.get('basis')}")
+        if dep.get("caveat"):
+            caveats.append(str(dep["caveat"]))
+    if not stats:
+        return None
+    radius = _num(trigger.record.get("radius_m"))
+    if radius is not None:
+        caveats.append(
+            f"The {radius:,.0f} m search radius is a screening assumption. Being within it "
+            "says the habitat is near the campus parcels, not that the campus affects it."
+        )
+    return ModuleScreen(
+        stats=tuple(stats),
+        gaps=(_GDE_GAP,),
+        caveats=tuple(caveats),
+        reasons=(
+            "Nearness is measured; any effect on the habitat's groundwater is not screened — "
+            "no water level, spring flow or drawdown study is on the record.",
+        ),
+    )
+
+
+GROUNDWATER_DEPENDENT_ECOSYSTEM = ModuleDef(
+    id="groundwater-dependent-ecosystem",
+    host="groundwater",
+    title="Groundwater-fed habitat nearby",
+    dek=(
+        "A protected habitat near this site is described by its sources as fed by "
+        "groundwater. This reads how near it is and what would be needed to test any effect."
+    ),
+    gap=_GDE_GAP,
+    trigger=_gde_trigger,
+    compose=_compose_gde,
+)
+
 #: The registry, in render order within a host chapter.
 MODULES: tuple[ModuleDef, ...] = (
     RESERVOIR_DRAWDOWN,
     ENCLAVE_WATER,
+    GROUNDWATER_DEPENDENT_ECOSYSTEM,
     WATERS_FILL,
 )
 
