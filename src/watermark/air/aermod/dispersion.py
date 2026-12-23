@@ -389,10 +389,23 @@ def _statistic_caveat(deck: ScreeningDeck, pollutant: Pollutant, *, ran: bool = 
             "premise, not a duty cycle — so a run's ranks are conditional on the fleet running "
             "on the worst-dispersion days."
         )
+    annual = ""
+    if any(a in ("ANNUAL", "PERIOD") for a in deck.plotfiles):
+        # An annual mean of a fleet that never stops is not a dispatch scenario: the permit's
+        # own hour limits make it unreachable. It is published, so it says what it is.
+        annual = (
+            " The annual mean is therefore the mean of a fleet that never stops, all 8,760 "
+            "hours: an upper bound no emergency fleet reaches, biased HIGH by about the ratio "
+            "of 8,760 to the hours the fleet runs in a year (if those hours disperse like the "
+            "year's average). "
+            + ("It exceeding" if ran else "A run's annual value exceeding")
+            + " the annual standard says continuous operation would, not that a dispatch does."
+        )
     return (
         lead
         + years
         + fleet
+        + annual
         + (
             " EPA's 2011 1-hr NO2 guidance lets a reviewing authority leave intermittent emergency "
             "units out of a compliance demonstration (memo of 1 March 2011, 'Additional "

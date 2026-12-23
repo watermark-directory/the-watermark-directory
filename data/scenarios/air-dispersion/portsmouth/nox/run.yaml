@@ -1,0 +1,167 @@
+# AERMOD run for portsmouth NOx — written by `watermark --site portsmouth air run --pollutant NOx`.
+# Regenerate; never hand-edit. The export publishes it only while aermod.inp still matches
+# the deck the current permit, fleet and profile generate.
+schema_version: 1
+site: portsmouth
+pollutant: NOx
+factors_basis: permit
+load_regime: load
+no2_conversion: ARM2
+terrain: FLAT
+run_date: '2026-12-23'
+engine:
+  version: '*** AERMOD - VERSION 26135 *** *** Watermark AERMOD screening: portsmouth
+    NOx (permit), 197 units *** 12/23/26'
+  binary_sha256: 32347623f409d6464105a0cd9afbba48c5e1cfe5595ce9c143b584eeb72f9fa8
+  build:
+    version: '26135'
+    source_url: https://gaftp.epa.gov/Air/aqmg/SCRAM/models/preferred/aermod/aermod_source.zip
+    source_sha256: 5092c1d68b77d9407c9f67d497b440a79d2ee746f9ed6515a63ad4a5b11cd8ed
+    source_bytes: '674503'
+    compiler: GNU Fortran (Homebrew GCC 16.2.0) 16.2.0
+    flags: -fbounds-check -Wuninitialized -O2
+    binary_sha256: 32347623f409d6464105a0cd9afbba48c5e1cfe5595ce9c143b584eeb72f9fa8
+    built: '2026-12-23'
+    validation: 'EPA test cases (aermet26135_aermod26135, archive sha256 fc5ad71de5ba):
+      62 of 62 plotfiles compared, 6782 of 6808 receptor values identical to EPA''s
+      as printed, largest relative difference 1.91e-04; 0 of 53 cases did not complete'
+deck:
+  name: aermod.inp
+  sha256: 90df580abc247932657135bf47c9cd0b08ae19ffb8f72975e1df89bb8a7e443e
+  bytes: 31858
+met:
+  year: 2023
+  surface_wban: 03860
+  upperair_wmo: '72426'
+  surface_file:
+    name: portsmouth.sfc
+    sha256: af9a323bef27802b74071132833d74aec05a5266c25f647960ac4b77093b2a5c
+    bytes: 1541912
+  profile_file:
+    name: portsmouth.pfl
+    sha256: 5ce87509c0b3ac03d67b8f1f13bdcb37b77c61197183562722f291206d6fe7b5
+    bytes: 595680
+  sfc_header: '38.365N 82.555W UA_ID: 72426 SF_ID: 3860 OS_ID: VERSION: 26135 THRESH_1MIN
+    = 0.50 m/s; ADJ_U* CCVR_Sub TEMP_Sub'
+  aermet_version: '26135'
+  aermet_source: https://gaftp.epa.gov/Air/aqmg/SCRAM/models/met/aermet/aermet_source.zip
+    (sha256 11b0f7efaaa384fe20651d6553aed6c3604803f0a3e8bd103b925e88f7088686), built
+    2026-12-23 with GNU Fortran (Homebrew GCC 16.2.0) 16.2.0
+  surface_characteristics:
+    method: AERSURFACE at the met tower (EPA AERSURFACE over NLCD 2021 land cover,
+      impervious surface and tree canopy)
+    standing: '[derived]'
+    citation: 'data/reference/air/portsmouth/met/aersurface-sfcchar.txt (tower 38.36531,
+      -82.55480; project owner, 2026-12-23: option A of docs/AERMOD.md)'
+    detail: 'Roughness within 1 km of the tower in 12 sectors, monthly; Bowen ratio
+      and albedo over AERSURFACE''s 10 km square. Developed land read as airport (the
+      tower stands on the airfield of Huntington Tri-State Airport, so developed land
+      within 1 km is read as runway and apron rather than buildings; applied to every
+      sector, not sector by sector - an assumption); surface moisture DRY (2023 precipitation
+      for Wayne County WV was 38.86 in, below the 30th percentile (44.64 in) of 1991-2020,
+      which the AERSURFACE User''s Guide (EPA-454/B-26-007, 3.2.8) classes as DRY;
+      NOAA NCEI Climate at a Glance county series WV-099. Classed on the annual total,
+      where the guide recommends seasonal or monthly); no continuous winter snow cover
+      (no winter month of 2023 had snow on the ground more than half the time (the
+      User''s Guide''s criterion, 3.2.8): days with snow depth of 1 in or more at
+      Huntington Tri-State Airport (USW00003860) were 0 / 0 / 0 for Jan / Feb / Dec
+      2023 (ACIS)); non-arid (the Ohio valley at Huntington is not an arid region).
+      Months are assigned to seasons as AERSURFACE defaults them (winter Dec-Feb,
+      spring Mar-May, summer Jun-Aug, autumn Sep-Nov (User''s Guide Table 3-2). No
+      West Virginia DEP or Ohio EPA assignment was found).'
+  inputs:
+  - name: 724250-03860.ishd
+    sha256: 224eb4106587b3d1b1959eae7595cde86ce98a1ad448c4b455bcca6a23d82d1d
+    bytes: 5177623
+  - name: USM00072426.igra
+    sha256: 436ad984e7304db4fb70568f4f0816aba1df5cfbf4640ab7399fc2c7a025fed6
+    bytes: 7956451
+  - name: asos-1min-pg1-KHTS-202301.dat
+    sha256: 9badbb75e624432ac6a5e7bc149c44bc72921e089b4cbe3bb632510b31011592
+    bytes: 4487004
+  - name: asos-1min-pg1-KHTS-202302.dat
+    sha256: 14401a298200aeddf47bdf7a29e91fc2c7cea2878d8644c6c9d79c05431f0b32
+    bytes: 4339426
+  - name: asos-1min-pg1-KHTS-202303.dat
+    sha256: ba4f7c2bcfdca478437e26973b79feb3151dd86424b443a54353bf8e926af0e6
+    bytes: 4518079
+  - name: asos-1min-pg1-KHTS-202304.dat
+    sha256: 18571f013aaace68a0de3e0f59a5a9f81299b2c94db5fc60b0d6de76c90c811b
+    bytes: 4634695
+  - name: asos-1min-pg1-KHTS-202305.dat
+    sha256: 078797f7f2f828e8349478ba971f5ace394eb685b0b00e793efab6648f73143c
+    bytes: 4623169
+  - name: asos-1min-pg1-KHTS-202306.dat
+    sha256: 6960287bd20bda47048b15b1738a9c7470b62cee2e31a77160971182320fdce4
+    bytes: 1599289
+  - name: asos-1min-pg1-KHTS-202307.dat
+    sha256: 95fa88961b6fa359c796822a92cce62270f92f5a0eacfa14812e669a52afad93
+    bytes: 4483388
+  - name: asos-1min-pg1-KHTS-202308.dat
+    sha256: 4a8133231fa95a414597fe55c7f7f6a8531cc94cfac7b26ffe27b9862d19f10e
+    bytes: 4676957
+  - name: asos-1min-pg1-KHTS-202309.dat
+    sha256: a45a8628411a2b5d352af055d2a40660d65d62e62ef30b6319f3c2f147f7939d
+    bytes: 4799449
+  - name: asos-1min-pg1-KHTS-202310.dat
+    sha256: 50939a96380b4ac788f09fe8e6e906d91d6b17aef70137f0c20b42fcba7262d2
+    bytes: 4845553
+  - name: asos-1min-pg1-KHTS-202311.dat
+    sha256: ff1799c4362896a7813f536a6d043449e2779d23a01359714d7b3f68a5f9864c
+    bytes: 4550623
+  - name: asos-1min-pg1-KHTS-202312.dat
+    sha256: fb2b3c1b2068496f06fff32dae508ddc0ae430d256b3480cf7e068ff9e986bf2
+    bytes: 5014601
+  - name: aerminute_hourly.dat
+    sha256: e255e07b2bb73df5f502e925846e41d319e4c9f0e5095528cba094970b8c9bc7
+    bytes: 219104
+  - name: 2021_R03_DC-DE-MD-PA-VA-WV_Land_Cover.tif
+    sha256: e2f8d1451c8c164bb5e809978c14e33aa6fb01057187b9469e22ac6ff4351dfa
+    bytes: 750053399
+  - name: 2021_R03_DC-DE-MD-PA-VA-WV_Impervious.tif
+    sha256: 5b048de93f106103050892c2f509314a49c36b7ebd0b8771d90c4f2a2dd23d75
+    bytes: 750053399
+  - name: 2021_R03_DC-DE-MD-PA-VA-WV_Canopy.tif
+    sha256: d47b6c5ff248058ab1c99c36d8aade4d0a3668b24ed66f6ac4e847797f0c7df2
+    bytes: 750053381
+  - name: aersurface-sfcchar.txt
+    sha256: 7fcb78d1d002f7795ea5e24c2bb2cbb56dcd582793224bd68a972ac0823fb4a7
+    bytes: 9301
+  notes:
+  - Huntington surface data with Wilmington mixing heights is also Ohio EPA's default
+    meteorology for Scioto County (Engineering Guide 69, rev. 2018-11-14, Table 1).
+    The airport is 36.6 km from the facility, in another state; whether it represents
+    the site is [open].
+  - 'Anemometer height 7.92 m (26 ft: AERMET 26135''s own ASOS table (mod_surface.f90,
+    KHTS: 26.00 ft / 7.92 m), which AERMET checks NWS_HGT against (W71); the NWS "ASOS
+    Sites by Equipment" list of 2025-03-18 (sheet "Wind Tower Height") agrees).'
+  - '1-minute ASOS winds folded in by AERMINUTE 26135 (threshold 0.5 m/s; Appendix
+    W 8.4.2(a): 1-minute ASOS winds "should be used, in most cases"; 0.5 m/s is the
+    threshold EPA recommends for them (AERMINUTE User''s Guide; EPA memo of 2013-03-08));
+    ice-free wind sensor commissioned 2007-01-26 (NWS "Ice Free Wind Installation
+    Dates for NWS and FAA owned ASOS sites" (IFW_stat.pdf, data as of 2009-10-27):
+    HTS HUNTINGTON WV 1/26/2007; NCEI HOMR shows the same change of sensor).'
+  - 'Stable-boundary-layer friction velocity adjusted (METHOD STABLEBL ADJ_U*): EPA''s
+    regulatory option for the stable boundary layer since AERMET 16216 and the 2017
+    revision of Appendix W; it addresses over-prediction for low-level releases in
+    light winds.'
+  - 'Tools: aerminute 26135 (source sha256 88f445e1ab71, binary sha256 f4e125e648a6);
+    aersurface 26135 (source sha256 281b25f3fae7, binary sha256 39592aa84aba); aermet
+    26135 (source sha256 11b0f7efaaa3, binary sha256 f5ff218cd4f8); GNU Fortran (Homebrew
+    GCC 16.2.0) 16.2.0.'
+  - 'AERMET messages: {''W30'': 100, ''W31'': 1, ''W33'': 1, ''W76'': 365}.'
+plotfiles:
+- name: 1.plt
+  sha256: 1c180ea92effc066db3b042ee7783817ebef0ec2618673f814c854e262933861
+  bytes: 428239
+  averaging_period: '1'
+  receptors: 3213
+- name: annual.plt
+  sha256: 761b6938dc73051aef989d74621f46b3a0cceceda502570f75a7d331ad748fde
+  bytes: 347842
+  averaging_period: ANNUAL
+  receptors: 3213
+fatal_errors: 0
+warnings: 617
+output_sha256: 4916c23028acb45fbfa330be8f2181a32296fe8e40ae1133c7164979a12091e8
+synthetic: false
