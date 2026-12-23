@@ -14,6 +14,10 @@ license: Ohio public record
 access_tier: public
 # The Allen-County census is Lima's (its county); a peer site adds its own county
 # sibling (e.g. ohio-waterwells-champaign, site:urbana) rather than sharing this one.
+# That is enforced where the file is read, not only stated here: the census path is
+# gated on an OHIO county FIPS (`ohio_waterwells.census_path`). Before that gate, Fort
+# Wayne (Allen County, INDIANA, FIPS 18003) resolved to this file by county name alone
+# and published Allen County, Ohio's aquifer as its own drawdown screen.
 site_scope: site:lima
 storage:
 - relpath: reference/ohio-waterwells/allen.csv
@@ -38,4 +42,6 @@ notes: >-
   basis for the aquifer-parameter / well-drawdown thread (the "area well concerns"). There
   is NO pumping-water-level column, so specific capacity / transmissivity / a drawdown cone
   are [inference], never measured. Owner/name/street columns are not ingested (private-
-  resident PII). Ohio only. See data/reference/ohio-waterwells/README.md.
+  resident PII). Ohio only, and read only for an Ohio county: a same-named county in another
+  state (Allen County, IN — the Fort Wayne site) gets no census and ships no drawdown screen.
+  See data/reference/ohio-waterwells/README.md.
