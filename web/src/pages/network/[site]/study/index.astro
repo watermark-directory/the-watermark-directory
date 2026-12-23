@@ -32,6 +32,7 @@ import { FACILITY_STATUS_META, facilityStatus } from "@watermark/core/sites";
 import {
   resolveStudyFacility,
   STUDY_STATUS_META,
+  studyCoverLocalLine,
   studyCoverSummary,
   studyStatusSummary,
   studyToc,
@@ -75,6 +76,9 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
 // No authored abstract ⇒ the cover still opens with a summary, assembled from the verdicts
 // (`studyCoverSummary`) and labelled as assembled. It restates the contents; it claims nothing.
 const coverSummary = AbstractContent ? [] : studyCoverSummary(toc);
+// Local assessments get one line on the cover whichever standfirst rendered: an authored
+// abstract does not know which ones the record has since triggered.
+const coverLocal = studyCoverLocalLine(toc);
 
 // The contents, split per part: chapters with a verdict keep a full row; Watch chapters
 // (project-dependent, no project disclosed) share one reason, stated once on their group.
@@ -135,10 +139,33 @@ const pad = (n: number): string => String(n).padStart(2, "0");
               ))}
             </p>
           ))}
+          {coverLocal && (
+            <p class="studysum-line">
+              <strong>{coverLocal.lead}.</strong> {coverLocal.text}{" "}
+              {coverLocal.modules.map((m, i) => (
+                <><a href={withBase(m.href)}>{m.title}</a>{i < coverLocal.modules.length - 1 ? ", " : "."}</>
+              ))}
+            </p>
+          )}
           <p class="studysum-note">
             No abstract has been written for {place} yet. This summary restates the verdicts below;
             it adds no reading of its own.
           </p>
+        </StudyNoteFrame>
+      )
+    }
+
+    {
+      AbstractContent && coverLocal && (
+        <StudyNoteFrame label="Local assessments · assembled from the chapters">
+          {coverLocal && (
+          <p class="studysum-line">
+            <strong>{coverLocal.lead}.</strong> {coverLocal.text}{" "}
+            {coverLocal.modules.map((m, i) => (
+              <><a href={withBase(m.href)}>{m.title}</a>{i < coverLocal.modules.length - 1 ? ", " : "."}</>
+            ))}
+          </p>
+        )}
         </StudyNoteFrame>
       )
     }

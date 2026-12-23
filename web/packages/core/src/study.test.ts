@@ -13,6 +13,7 @@ import {
   STUDY_PARTS,
   statDecimals,
   studyChapter,
+  studyCoverLocalLine,
   studyCoverSummary,
   studyChapterModel,
   studyGapLeads,
@@ -306,6 +307,18 @@ describe("studyCoverSummary — the cover's fallback standfirst", () => {
     const lines = studyCoverSummary(studyToc("defiance"));
     const used = new Set(studyToc("defiance").flatMap((p) => p.chapters.map((c) => c.status)));
     expect(lines.map((l) => l.status).sort()).toEqual([...used].sort());
+  });
+});
+
+describe("studyCoverLocalLine — the cover's line on local assessments", () => {
+  it("lists exactly the modules the contents list, and nothing for a site with none", () => {
+    const toc = studyToc("lima");
+    const line = studyCoverLocalLine(toc);
+    expect(line?.modules).toEqual(toc.flatMap((p) => p.chapters.flatMap((c) => c.modules)));
+    expect(line?.modules.map((m) => m.id)).toEqual(["reservoir-drawdown"]);
+    expect(line?.text).toContain("1 assessment applies");
+    // silence, never "none apply here"
+    expect(studyCoverLocalLine(studyToc("findlay"))).toBeNull();
   });
 });
 

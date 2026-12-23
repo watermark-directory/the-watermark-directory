@@ -1680,6 +1680,32 @@ export function studyCoverSummary(toc: readonly StudyTocPart[]): StudyCoverLine[
     .map((g) => ({ ...g, ...COVER_LINE_COPY[g.status](g.chapters.length) }));
 }
 
+/** The cover's line on local assessments: what it says, and the modules it lists. */
+export interface StudyCoverLocalLine {
+  lead: string;
+  text: string;
+  modules: StudyTocModule[];
+}
+
+/**
+ * The cover's one line on the site's local assessments, or `null` where it carries none.
+ *
+ * Like `studyCoverSummary` it is assembled from `studyToc` and restates what the chapters
+ * already show. Unlike it, it renders beside an authored abstract too: an abstract is written
+ * once and does not know which local assessments the record has since triggered. A site with
+ * none gets no line at all, never a "none apply here".
+ */
+export function studyCoverLocalLine(toc: readonly StudyTocPart[]): StudyCoverLocalLine | null {
+  const modules = toc.flatMap((p) => p.chapters.flatMap((ch) => ch.modules));
+  if (modules.length === 0) return null;
+  const n = modules.length;
+  return {
+    lead: "Local to this site",
+    text: `${n} ${n === 1 ? "assessment applies" : "assessments apply"} here because a cited record puts ${n === 1 ? "its" : "their"} subject at this site:`,
+    modules,
+  };
+}
+
 /** What a not-yet-promoted site's landing page can show of its study: the shipped verdicts. */
 export interface StudyPreview {
   toc: StudyTocPart[];
