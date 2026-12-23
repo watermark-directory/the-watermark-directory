@@ -2,9 +2,9 @@
   "site": "portsmouth",
   "bundle_version": "1.0.0",
   "contract_version": "2.16.0",
-  "generated_at": "2026-12-23T15:10:40+00:00",
-  "feed_count": 35,
-  "row_total": 680,
+  "generated_at": "2026-12-23T17:35:28+00:00",
+  "feed_count": 36,
+  "row_total": 694,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -221,7 +221,15 @@
       "media_type": "application/json",
       "schema": "schemas/air-scenarios.schema.json",
       "kind": "collection",
-      "count": 0
+      "count": 3
+    },
+    {
+      "name": "air-dispersion",
+      "path": "feeds/air-dispersion.json",
+      "media_type": "application/json",
+      "schema": "schemas/air-dispersion.schema.json",
+      "kind": "collection",
+      "count": 2
     },
     {
       "name": "campus-floodzone",
@@ -253,7 +261,7 @@
       "media_type": "application/json",
       "schema": "schemas/facts.schema.json",
       "kind": "collection",
-      "count": 152
+      "count": 161
     },
     {
       "name": "open-questions",

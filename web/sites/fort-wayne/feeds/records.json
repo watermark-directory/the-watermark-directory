@@ -16,7 +16,8 @@
       "facility_ai_id": "133680",
       "oaq_stationary_source_id": "1800300530",
       "extracted_at": "2026-06-27",
-      "method": "hand extraction from the PDF text layer (pypdf); figures verbatim unless tagged [inference]"
+      "method": "hand extraction from the PDF text layer (pypdf); figures verbatim unless tagged [inference]",
+      "amended_at": "2026-12-23"
     },
     "approximate_paths": [],
     "citation": {
