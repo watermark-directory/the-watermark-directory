@@ -11,6 +11,7 @@ were fields read off an instrument.
 
 from __future__ import annotations
 
+import functools
 import json
 from collections.abc import Callable
 from pathlib import Path
@@ -19,6 +20,7 @@ from typing import Any, get_args
 import pytest
 import yaml
 
+from watermark import yamlio
 from watermark.site.documents import build_doc_index, export_documents
 from watermark.site.feeds import RecordGroup
 from watermark.site.records import (
@@ -37,12 +39,20 @@ BASELINE = Path(__file__).parent / "fixtures" / "site" / "records-baseline.json"
 DOCUMENTS = REPO_ROOT / "data" / "documents"
 
 
+@functools.cache
 def _committed() -> dict[str, dict[str, Any]]:
-    """Every committed extraction, by rel-path, parsed once."""
+    """Every committed extraction, by rel-path, parsed once per process.
+
+    The cache is what makes "once" true. Uncached, each call re-parsed the whole tree, and one
+    test below calls this per census member: twelve whole-corpus parses, 99 s, which made its
+    shard the slowest job in CI. Read through ``yamlio`` for the same reason ``src/`` is: the
+    libyaml loader builds the same objects about 8x faster. **Treat the result as read-only**:
+    every caller shares this one mapping.
+    """
     out: dict[str, dict[str, Any]] = {}
     for path in sorted(EXTRACTED.rglob("*.yaml")):
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = yamlio.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             continue
         if isinstance(data, dict):
@@ -226,7 +236,7 @@ def test_machinery_and_derived_models_never_classify(pattern: str) -> None:
     hits = list(EXTRACTED.rglob(pattern))
     assert hits, f"no committed file matches {pattern} — the guard is watching nothing"
     for path in hits:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = yamlio.safe_load(path.read_text(encoding="utf-8"))
         assert _classify(data) is None, path
 
 
