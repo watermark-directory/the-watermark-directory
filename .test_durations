@@ -219,6 +219,7 @@
     "tests/test_air_dispersion.py::test_screen_flags_exceedance_and_computes_pct": 0.003799458034336567,
     "tests/test_air_dispersion.py::test_screen_period_without_a_standard_still_reports": 0.00369579199468717,
     "tests/test_air_dispersion.py::test_screening_caveat_states_the_direction_of_the_error": 0.015310042013879865,
+    "tests/test_air_dispersion.py::test_the_exceedance_flag_is_unknown_until_a_period_is_compared": 0.0022448329982580617,
     "tests/test_air_dispersion_field.py::test_contract_version_bumped": 0.00011508306488394737,
     "tests/test_air_dispersion_field.py::test_degraded_run_grids_to_empty_values_not_fabricated": 0.00010962504893541336,
     "tests/test_air_dispersion_field.py::test_reference_export_emits_the_field_feed": 12.779372084070928,
