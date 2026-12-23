@@ -1,6 +1,6 @@
 {
   "site": "xenia",
-  "catalog_version": "a40bb3c76fe9bedd46ae50bf9acf47a51a111c2660b2e02aa428fb0f24b98273",
+  "catalog_version": "0fb9b82e786c369624a6869a9cbd293636aee4066466042e7bf4d1f1326677cf",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1025,6 +1025,14 @@
       "site": "xenia",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:xenia:padus-protected-areas",
+      "kind": "dataset",
+      "site": "xenia",
+      "local_id": "padus-protected-areas",
+      "title": "Xenia Protected Areas Near the Campus Parcels — Greene County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

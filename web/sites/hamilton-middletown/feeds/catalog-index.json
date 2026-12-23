@@ -1,6 +1,6 @@
 {
   "site": "hamilton-middletown",
-  "catalog_version": "80322bad7a574f8192a720590d3e170104c3513fe10b3e0e9c8a239d9f72f4d9",
+  "catalog_version": "2f4d67248a21a8e88b9009c0e8d674ea59f70ea9e1b7ee0389c170eabe703ba6",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "hamilton-middletown",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:hamilton-middletown:padus-protected-areas",
+      "kind": "dataset",
+      "site": "hamilton-middletown",
+      "local_id": "padus-protected-areas",
+      "title": "Hamilton · Middletown Protected Areas Near the Campus Parcels — Butler County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

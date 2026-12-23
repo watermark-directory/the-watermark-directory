@@ -238,6 +238,16 @@ class Settings(BaseSettings):
     ohio_waterwells_base_url: str = (
         "https://gis2.ohiodnr.gov/arcgis/rest/services/DSW_Services/waterwells/MapServer"
     )
+    # USGS PAD-US (Protected Areas Database of the United States) — the national inventory of
+    # protected areas, published by the USGS Gap Analysis Project as a public ArcGIS
+    # FeatureServer (layer 0, one polygon per fee/designation/easement unit). The `_PADUS`
+    # suffix is the CURRENT edition's service; the un-suffixed sibling on the same host still
+    # serves v3.0. `watermark protected-areas` reads the units within a search radius of a
+    # site's recorded campus parcels. Shared hydro cache/offline/fixture path.
+    padus_base_url: str = (
+        "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/"
+        "Protection_Mechanism_Category_PADUS/FeatureServer"
+    )
     # EPA RSEI Public Data Set. The current release — v2.3.12 (March 2024, TRI 1988-2022)
     # — ships as a single ~447 MB zip of per-table CSVs on EPA's public gaftp site, NOT
     # the frozen `epa-rsei-pds` S3 bucket, which stalled at v234/2016 (#1148). `watermark

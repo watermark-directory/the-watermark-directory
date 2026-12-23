@@ -1,6 +1,6 @@
 {
   "site": "cleveland",
-  "catalog_version": "f29036f67cc8ae4cae77973f46b2bc3c1d3819d5c18afbeafc33724337eff34b",
+  "catalog_version": "91c306048d6e90701f4c3f1c6320d227d6dbf9b7263fdd63094bdf314a3442d2",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1017,6 +1017,14 @@
       "site": "cleveland",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:cleveland:padus-protected-areas",
+      "kind": "dataset",
+      "site": "cleveland",
+      "local_id": "padus-protected-areas",
+      "title": "Cleveland Protected Areas Near the Campus Parcels — Cuyahoga County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

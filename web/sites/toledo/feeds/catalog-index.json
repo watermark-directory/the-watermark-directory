@@ -1,6 +1,6 @@
 {
   "site": "toledo",
-  "catalog_version": "d22d4f717522c43fb96a462664c191f7dbf1ffc4c38581927b5873989065756f",
+  "catalog_version": "e0d3d11d4b3f5f8316209aacd2c84b8a5fa723d80815a2f54c98da659e367f9d",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1049,6 +1049,14 @@
       "site": "toledo",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:padus-protected-areas",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "padus-protected-areas",
+      "title": "Toledo Protected Areas Near the Campus Parcels — Lucas County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

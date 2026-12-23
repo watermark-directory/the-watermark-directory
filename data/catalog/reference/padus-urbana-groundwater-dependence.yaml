@@ -1,0 +1,35 @@
+id: padus-urbana-groundwater-dependence
+title: Curated groundwater-dependence overlay for the Urbana PAD-US protected areas
+scope: reference
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Hand-authored, document-cited classifications of PAD-US units near the Urbana campus —
+    Ohio DNR's Cedar Bog State Nature Preserve property page; Forsyth (1974) and Ste. Marie &
+    Pushkar (1993), The Ohio Journal of Science (abstracts); the National Park Service's
+    National Natural Landmarks listing
+license: Citations to public agency pages and published journal papers; no source text reproduced
+access_tier: public
+site_scope: site:urbana
+storage:
+  - relpath: reference/padus/curation/urbana.groundwater-dependence.yaml
+    media_type: application/x-yaml
+    lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+schema_ref: watermark.hydrology.connectors.padus_curation.CurationOverlay
+tags:
+  - padus
+  - groundwater
+  - curation
+  - urbana
+  - reference
+notes: >-
+  The reviewed classifications `watermark --site urbana protected-areas` re-applies to every
+  fresh PAD-US pull, under the echo-curation reconcile rules: each entry is pinned to the PAD-US
+  row it was reviewed against, and a stale, conflicting or ambiguous pin refuses the write. One
+  entry: Cedar Bog Dedicated Nature Preserve, classed a fen at `reference` standing. Both
+  hydrology papers were read at abstract level only, and no source on the record measures the
+  bog's water levels or states a connection to the campus.

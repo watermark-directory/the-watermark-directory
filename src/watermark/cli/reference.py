@@ -715,6 +715,71 @@ def waterwells(
     )
 
 
+@app.command(name="protected-areas")
+def protected_areas(
+    radius_m: int = typer.Option(
+        5000, "--radius-m", help="Search radius around the campus parcels, in metres."
+    ),
+    offline: bool = typer.Option(
+        False, "--offline", help="Use cached PAD-US responses only; never touch the network."
+    ),
+    out: str | None = typer.Option(
+        None,
+        "--out",
+        help="Output file (default: data/reference/padus/<site>/protected-areas.yaml).",
+    ),
+) -> None:
+    """Pull the protected areas near the active site's campus parcels (USGS PAD-US) -> YAML.
+
+    Queries the USGS Protected Areas Database for every fee unit, designation and easement
+    within the radius of the site's recorded parcels, and measures the edge-to-edge distance
+    to each in the site's UTM zone. The site's reviewed groundwater-dependence overlay
+    (data/reference/padus/curation/<site>.groundwater-dependence.yaml) is merged into the
+    pull; an overlay entry that no longer matches PAD-US refuses the write.
+    """
+    from watermark.hydrology.connectors import padus, padus_curation
+
+    settings = offline_settings("hydro", offline)
+    try:
+        inventory = padus.fetch_protected_areas(radius_m=radius_m, settings=settings)
+        inventory, curation = padus_curation.curate(inventory, settings=settings)
+    except (padus.PadusError, padus_curation.CurationError) as exc:
+        console.print(f"[red]{exc}[/]")
+        raise typer.Exit(1) from exc
+
+    table = Table("unit", "class", "acres", "GAP", "distance (m)", "groundwater")
+    for area in inventory.areas:
+        dep = area.groundwater_dependence
+        table.add_row(
+            area.unit_name or "?",
+            area.feat_class or "?",
+            "" if area.gis_acres is None else f"{area.gis_acres:g}",
+            area.gap_status or "",
+            f"{area.distance_m:,}",
+            rf"{dep.feature_type} \[{dep.standing}]" if dep else "",
+        )
+    console.print(table)
+    console.print(
+        f"\n[bold]{len(inventory.areas)}[/] PAD-US units within {radius_m:,} m of "
+        f"{inventory.footprint}; [green]{len(curation.applied)}[/] classified by overlay."
+    )
+
+    # Only the default radius writes the committed file: a wider or narrower search is a
+    # different question, and storing it under the same name would let a later reader take
+    # one radius's list for another's.
+    if out is None and radius_m != padus.DEFAULT_RADIUS_M:
+        console.print(
+            f"[yellow]Not written:[/] the committed dataset is the {padus.DEFAULT_RADIUS_M:,} m "
+            "pull. Pass --out to store this radius somewhere else."
+        )
+        return
+    wrote(padus.write_inventory(inventory, Path(out) if out else padus.reference_path(settings)))
+    console.print(
+        "[dim]A unit listed here is near the campus; the radius is a screening assumption. "
+        "PAD-US states no hydrology: any groundwater classification is overlay-sourced.[/]"
+    )
+
+
 @app.command(name="enclave")
 def enclave_cmd(
     offline: bool = typer.Option(

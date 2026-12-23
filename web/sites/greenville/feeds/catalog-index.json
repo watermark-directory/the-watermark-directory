@@ -1,6 +1,6 @@
 {
   "site": "greenville",
-  "catalog_version": "8c5ac68c7c24deb53aef9fc6d6c9d91c0a00e1cde7b7ea31154d21244b41abce",
+  "catalog_version": "b86f610d5ecb0ca647480550688ad2bd1025c4a6836aee7adeb6f3d425410420",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "greenville",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:greenville:padus-protected-areas",
+      "kind": "dataset",
+      "site": "greenville",
+      "local_id": "padus-protected-areas",
+      "title": "Greenville · Darke Co Protected Areas Near the Campus Parcels — Darke County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

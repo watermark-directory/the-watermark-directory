@@ -1,6 +1,6 @@
 {
   "site": "bryan",
-  "catalog_version": "30ee770923fa2fec67a1f2f6f5a3c319017eab3af835da2fc063d0e525b9e705",
+  "catalog_version": "8d604133f65797730e279d6f43279632f85331bca085c0c1c5c492489df3fcc9",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "bryan",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bryan:padus-protected-areas",
+      "kind": "dataset",
+      "site": "bryan",
+      "local_id": "padus-protected-areas",
+      "title": "Bryan Protected Areas Near the Campus Parcels — Williams County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

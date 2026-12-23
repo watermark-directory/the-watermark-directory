@@ -1,6 +1,6 @@
 {
   "site": "sidney",
-  "catalog_version": "d7d708a47e2dc20de038b0815acba9aea1c5b82d36d2e8fc1bc331e04205ac73",
+  "catalog_version": "c75b9517063e9b79ed9f8827fece14a969dcb0f9e2b33a27297e18a857600b48",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "sidney",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:padus-protected-areas",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "padus-protected-areas",
+      "title": "Sidney Protected Areas Near the Campus Parcels — Shelby County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

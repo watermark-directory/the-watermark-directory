@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "c06fab4734f5b6de9d30199d218d5d14ec6020dc8cd23b94f0661138e088bdfc",
+  "catalog_version": "c00f8690ddb64043fba61b46af3418786288c082bb48266259ad654ee23ff0a9",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1025,6 +1025,14 @@
       "site": "portsmouth",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:padus-protected-areas",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "padus-protected-areas",
+      "title": "Portsmouth · Green Twp Protected Areas Near the Campus Parcels — Scioto County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

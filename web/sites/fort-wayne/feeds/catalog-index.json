@@ -1,6 +1,6 @@
 {
   "site": "fort-wayne",
-  "catalog_version": "08593098a8eda22562ad2fc6bf082394bbe2659998a4fcc66e53a2987a5004be",
+  "catalog_version": "d5f1088528e0dfb0dad5074ff0ebac9ba9af13b13f6655d2fd38c3038ca38cad",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -937,6 +937,14 @@
       "site": "fort-wayne",
       "local_id": "onboard-bundle",
       "title": "Full site onboarding — every reach/economics connector, in dependency order",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:padus-protected-areas",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "padus-protected-areas",
+      "title": "Fort Wayne Protected Areas Near the Campus Parcels — Allen County, IN (USGS PAD-US)",
       "feed": "catalog"
     },
     {

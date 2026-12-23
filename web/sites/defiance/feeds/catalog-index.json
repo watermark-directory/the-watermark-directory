@@ -1,6 +1,6 @@
 {
   "site": "defiance",
-  "catalog_version": "6ee2703f5c3b9d0cc71a2640db4cccd73625cf3510ccacfb259d586a6689032e",
+  "catalog_version": "1eccd220ff7aa42b05cc63b838918de3a737b7b4b836a132e77b731666d32d42",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "defiance",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:padus-protected-areas",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "padus-protected-areas",
+      "title": "Defiance Protected Areas Near the Campus Parcels — Defiance County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {
