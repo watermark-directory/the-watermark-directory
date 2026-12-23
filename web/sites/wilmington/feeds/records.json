@@ -287,7 +287,7 @@
             "tag": "[verified]",
             "cite": "Exhibit A-2, p. 5; Exhibit A-3, p. 6; housing survey, p. 8",
             "verbatim": "The Southwest Connector CRA consists of the entirety of Parcel ID 270130201000000 as annexed pursuant to City of Wilmington Ordinance O-25-47, with a new Parcel ID to be determined.",
-            "acres": 471.609,
+            "acres": "~471.609",
             "annexation": "Ordinance O-25-47, passed by City Council on August 7, 2025",
             "rezoning": "rezoned to Light Industrial pursuant to Ordinance O-25-48, passed by City Council on August 7th, 2025"
           },
@@ -395,7 +395,7 @@
             {
               "id": "ESTIMATES",
               "tag": "[verified]",
-              "investment_usd": 4000000000,
+              "investment_usd": "~4000000000",
               "first_building_operations_by": "2028-12-31",
               "jobs_count": 100,
               "annual_payroll_usd": 8000000,
@@ -452,7 +452,7 @@
             {
               "id": "PROJECT-SITE",
               "tag": "[verified]",
-              "acres": 471.61,
+              "acres": "~471.61",
               "parcel": "285-13-02-01-0000-00",
               "cite": "Exhibit A, pp. 14 and 16",
               "note": "The application (Exhibit B, p. 18) gives the site as 1488 S. U.S. 68, Parcel ID 270130201000000 (the pre-annexation number), NAICS 518210, the project \"estimated to begin January 2026 and estimated to be completed by December 2035\", and requests \"100% for 30 years\". Applicant contact: John Werkman, Economic Development Mgr."
@@ -823,7 +823,11 @@
         "Ordinances O-25-47 (annexation) and O-25-48 (rezoning), both recited as passed 2025-08-07, and the deed at Volume 946, Page 279 that the R-26-57 legal description cites as the prior instrument."
       ]
     },
-    "approximate_paths": [],
+    "approximate_paths": [
+      "incentive_instruments.1.area.acres",
+      "incentive_instruments.2.terms.12.acres",
+      "incentive_instruments.2.terms.4.investment_usd"
+    ],
     "citation": {
       "source": "wilmington/incentive-instruments.yaml",
       "source_kind": "document",
