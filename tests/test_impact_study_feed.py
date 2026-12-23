@@ -467,3 +467,86 @@ def test_stormwater_without_a_finding_is_unchanged() -> None:
     by = _build({"campus-floodzone": _floodzone(["AE"], [])}, {"campus-floodzone": 1})
     assert by["stormwater"].model.status == "na"
     assert by["stormwater"].model.caveats == []
+
+
+# --- the air chapter's three states (#1998) ------------------------------------------------
+_FINAL = "the final air permit naming the generator fleet is already on the record."
+_DRAFT = "a DRAFT air permit naming the generator fleet is already on the record"
+_PENDING = "an air-permit application is on the record here"
+_NOTHING = "an air-permit application for this project's backup generators — none is on the record."
+
+_FLEET = {"air_permit_citation": "Permit X", "genset_count": 10, "genset_rating_basis": "disclosed"}
+
+
+def _filing(action: str, permit: str = "P1", group: str = "permits-epa") -> dict[str, Any]:
+    fields = {"program": "Air Permit-to-Install", "action": action, "permit_no": permit}
+    return {"rel": f"x/{permit}.{action}.yaml", "group": group, "fields": fields}
+
+
+def _air_gap(records: list[dict[str, Any]], **facility: Any) -> Any:
+    payloads = {"facility": [_facility(**facility)], "records": records}
+    model = _build(payloads, {"facility": 1, "records": len(records)})["air"].model
+    assert model.status == "gap"  # the verdict never moves: no dispersion screen exists
+    assert model.status_reasons == [model.gaps[0].missing_record]
+    return model.gaps[0]
+
+
+def test_air_gap_nothing_filed() -> None:
+    assert _air_gap([]).missing_record == _NOTHING
+    fields = {"program": "Surface Water Permit-to-Install", "action": "application"}
+    water = {"rel": "x/w.yaml", "group": "permits-epa", "fields": fields}
+    assert _air_gap([water]).missing_record == _NOTHING
+
+
+@pytest.mark.parametrize("group", ["permits-epa", "permits-idem"])
+def test_air_gap_application_pending(group: str) -> None:
+    gap = _air_gap([_filing("application", group=group)])
+    assert _PENDING in gap.missing_record
+    assert gap.producer is not None and "Ohio" not in gap.producer
+
+
+def test_air_gap_an_issued_permit_is_not_a_pending_application() -> None:
+    """Bowling Green: a FINAL air permit for another emitter, none for the campus's gensets."""
+    records = [_filing("application"), _filing("draft"), _filing("final permit issued")]
+    assert _air_gap(records).missing_record == _NOTHING
+    # ...and it does not mask a second permit that is still pending.
+    assert _PENDING in _air_gap([*records, _filing("application", "P2")]).missing_record
+
+
+@pytest.mark.parametrize(
+    ("basis", "expected"),
+    [("draft_pending", _DRAFT), ("disclosed", _FINAL), ("draft_only", _FINAL), ("derived", _FINAL)],
+)
+def test_air_gap_permit_names_the_fleet(basis: str, expected: str) -> None:
+    # Off the facility row alone: no permit record, so no custodian spelling can matter.
+    gap = _air_gap([], **{**_FLEET, "genset_rating_basis": basis})
+    assert expected in gap.missing_record
+    assert "has not been run for this site" in gap.missing_record
+    assert gap.producer is not None and "not a records request" in gap.producer
+
+
+def test_air_gap_a_citation_without_a_fleet_names_no_fleet() -> None:
+    assert _air_gap([], air_permit_citation="Permit X").missing_record == _NOTHING
+
+
+@pytest.mark.parametrize(
+    ("site", "expected"),
+    [
+        ("portsmouth", _FINAL),
+        ("sandusky", _FINAL),
+        ("fort-wayne", _FINAL),
+        ("springfield", _FINAL),
+        ("sidney", _DRAFT),
+        ("bowling-green", _NOTHING),
+    ],
+)
+def test_air_gap_matches_the_committed_record(site: str, expected: str) -> None:
+    feeds = Path(__file__).parent.parent / "web" / "sites" / site / "feeds"
+    payloads = {
+        name: json.loads((feeds / f"{name}.json").read_text())
+        for name in ("facility", "records", "leads")
+    }
+    counts = {name: len(rows) for name, rows in payloads.items()}
+    model = _build(payloads, counts, site=site)["air"].model
+    assert model.status == "gap"
+    assert expected in model.status_reasons[0]

@@ -36,6 +36,7 @@ than shipping a dangling join (the drift-test discipline, moved to the producer)
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal
@@ -297,7 +298,10 @@ _CHAPTERS: tuple[_ChapterDef, ...] = (
         optional_feeds=("air-dispersion-field", "air-scenarios"),
         gap=StudyGap(
             would_screen="the dispersion footprint of the campus's permitted backup-generator fleet.",
-            missing_record="an air-permit application for this project — none is on the record.",
+            missing_record=(
+                "an air-permit application for this project's backup generators — none is on "
+                "the record."
+            ),
             producer="the state air permit application (PTI/Title V) and its emissions tables",
         ),
         project_dependent=True,
@@ -565,6 +569,9 @@ def _resolve_facility(ctx: _Ctx) -> dict[str, Any] | None:
     return next((r for r in rows if r.get("is_primary")), rows[0] if rows else None)
 
 
+_AIR_PROGRAM = re.compile(r"\bair\b", re.IGNORECASE)
+
+
 def _chapter_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> StudyGap:
     """A chapter's gap framing, narrowed to what is ACTUALLY missing for this site (#1983).
 
@@ -578,28 +585,8 @@ def _chapter_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> 
     to quantify at all (a federal enclave — WPAFB), so narrowing the gap to "no quantity" would
     assert a missing figure that the archetype says cannot exist.
     """
-    # Same rule on the air axis (#1998): the chapter's gap says "an air-permit application for
-    # this project — none is on the record", which stops being true the moment one is FILED. An
-    # application is not a permit and the chapter rightly stays `gap` — the dispersion screen
-    # needs the emission-unit inventory that only the draft carries — but telling a reader
-    # nothing has been filed, on a site whose own record holds the agency's acknowledgment
-    # letter, asserts an absence the corpus contradicts.
-    if d.id == "air" and _air_application_filed(ctx):
-        return d.gap.model_copy(
-            update={
-                "missing_record": (
-                    "a DRAFT permit or public notice — an air-permit application is on the "
-                    "record here, but the document that names the generator fleet has not issued."
-                ),
-                # The producer moves with the gap. Naming "the air permit application" as what
-                # would close this reads as a document nobody has requested, on a site where it
-                # was filed weeks ago — it sends a reader to the wrong instrument.
-                "producer": (
-                    "the Ohio EPA draft permit or public notice for the pending application, "
-                    "and its emission-unit inventory"
-                ),
-            }
-        )
+    if d.id == "air":
+        return _air_gap(d, ctx, facility)
     if (
         d.id == "water-supply"
         and facility is not None
@@ -617,22 +604,86 @@ def _chapter_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> 
     return d.gap
 
 
-def _air_application_filed(ctx: _Ctx) -> bool:
-    """`study.ts` `airApplicationFiled` — the site's own record holds an air-program filing.
+def _air_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> StudyGap:
+    """`study.ts` `airGap` — which of three air records this site holds (#1998).
 
-    Read off the `permits-epa` record group and keyed on the agency naming its AIR division,
-    which is how the corpus distinguishes an air action from the surface-water and 401 actions
-    that share that group. Deliberately narrow: it answers "has anything been FILED", never "has
-    a permit issued" — those are different documents and only the second closes the chapter.
+    1. Nothing filed for the backup fleet: ``_ChapterDef.gap`` as written.
+    2. An application is pending and no instrument naming the fleet is on record.
+    3. A permit naming the fleet, draft or final, is on record. Nothing is missing from the
+       record; the dispersion screen itself has not been run, so neither field may send a
+       reader after a document.
+
+    State 3 is read off the facility row, never the permit records: a row that carries an
+    ``air_permit_citation`` and a disclosed genset fleet IS the statement that a permit names
+    the fleet, whichever agency issued it and however its custodian spells itself.
+    ``genset_rating_basis`` supplies draft-or-final: ``draft_pending`` is the one grade with no
+    issued permit (``GensetRatingBasis``). ``derived`` reads as issued, which holds for the one
+    fleet graded so (Fort Wayne's Title V); a fleet derived from a draft would need its own grade.
     """
+    if (
+        facility is not None
+        and facility.get("air_permit_citation")
+        and facility.get("genset_count") is not None
+    ):
+        instrument = (
+            "a DRAFT air permit naming the generator fleet is already on the record, with no "
+            "final issued."
+            if facility.get("genset_rating_basis") == "draft_pending"
+            else "the final air permit naming the generator fleet is already on the record."
+        )
+        return d.gap.model_copy(
+            update={
+                "missing_record": (
+                    f"a dispersion screen, which has not been run for this site — {instrument}"
+                ),
+                "producer": (
+                    "whoever runs a dispersion model on the emission units that permit names — "
+                    "an analysis step, not a records request"
+                ),
+            }
+        )
+    if _air_application_pending(ctx):
+        return d.gap.model_copy(
+            update={
+                "missing_record": (
+                    "a DRAFT permit or public notice — an air-permit application is on the "
+                    "record here, but the document that names the generator fleet has not issued."
+                ),
+                # The producer moves with the gap. Naming "the air permit application" as what
+                # would close this reads as a document nobody has requested, on a site where it
+                # is already filed — it sends a reader to the wrong instrument.
+                "producer": (
+                    "the state air agency's draft permit or public notice for the pending "
+                    "application, and its emission-unit inventory"
+                ),
+            }
+        )
+    return d.gap
+
+
+def _air_application_pending(ctx: _Ctx) -> bool:
+    """`study.ts` `airApplicationPending` — an air filing on record with no final permit yet.
+
+    Read off each permit record's own ``program``, ``action`` and ``permit_no``, not its
+    ``agency``: custodians spell the air division several ways, and some name none. A permit
+    number that has reached a final is not pending, so an issued permit for some other emitter
+    (Bowling Green's Apollo plant) never reads as an application for the campus's generators.
+    """
+    pending: set[str] = set()
+    final: set[str] = set()
     for r in _rows(ctx, "records"):
-        if r.get("group") != "permits-epa":
-            continue
         fields = r.get("fields")
-        agency = str((fields or {}).get("agency") or "") if isinstance(fields, dict) else ""
-        if "air pollution control" in agency.lower():
-            return True
-    return False
+        if r.get("group") not in ("permits-epa", "permits-idem") or not isinstance(fields, dict):
+            continue
+        if not _AIR_PROGRAM.search(str(fields.get("program") or "")):
+            continue
+        permit = str(fields.get("permit_no") or r.get("rel"))
+        action = str(fields.get("action") or "").lower()
+        if action.startswith(("final", "issued")):
+            final.add(permit)
+        elif action.startswith(("application", "draft")):
+            pending.add(permit)
+    return bool(pending - final)
 
 
 def _modelled_campus_draw(ctx: _Ctx) -> bool:

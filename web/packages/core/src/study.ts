@@ -414,24 +414,7 @@ export function resolveStudyFacility(slug: string, facilityKey?: string): Facili
  * Mirrors `watermark.site.impact_study._chapter_gap` — change the two together or not at all.
  */
 function chapterGap(def: StudyChapterDef, slug: string, facility: FacilityItem | null): StudyGapFinding {
-  // Same rule on the air axis (#1998): the chapter's gap says "an air-permit application for this
-  // project — none is on the record", which stops being true the moment one is FILED. An
-  // application is not a permit and the chapter rightly stays `gap` — the dispersion screen needs
-  // the emission-unit inventory only the draft carries — but telling a reader nothing has been
-  // filed, on a site whose own record holds the agency's acknowledgment letter, asserts an
-  // absence the corpus contradicts.
-  if (def.id === "air" && airApplicationFiled(slug)) {
-    return {
-      ...def.gap,
-      missingRecord:
-        "a DRAFT permit or public notice — an air-permit application is on the record here, but the document that names the generator fleet has not issued.",
-      // The producer moves with the gap. Naming "the air permit application" as what would close
-      // this reads as a document nobody has requested, on a site where it was filed weeks ago —
-      // it sends a reader to the wrong instrument.
-      producer:
-        "the Ohio EPA draft permit or public notice for the pending application, and its emission-unit inventory",
-    };
-  }
+  if (def.id === "air") return airGap(def, slug, facility);
   if (
     def.id === "water-supply" &&
     facility &&
@@ -453,6 +436,68 @@ function coolingUndisclosed(slug: string, facility: FacilityItem | null): boolea
 }
 
 /**
+ * Which of three air records this site holds (#1998) — the peer of `_air_gap` in
+ * `watermark/site/impact_study.py`, and it must stay identical to it (parity suite).
+ *
+ * 1. Nothing filed for the backup fleet: `def.gap` as written.
+ * 2. An application is pending and no instrument naming the fleet is on record.
+ * 3. A permit naming the fleet, draft or final, is on record. Nothing is missing from the record;
+ *    the dispersion screen itself has not been run, so neither field may send a reader after a
+ *    document.
+ *
+ * State 3 is read off the facility row, never the permit records, so no custodian's spelling of
+ * itself can hide an issued permit. `draft_pending` is the one rating grade with no issued permit.
+ */
+function airGap(def: StudyChapterDef, slug: string, facility: FacilityItem | null): StudyGapFinding {
+  if (facility?.air_permit_citation && facility.genset_count != null) {
+    const instrument =
+      facility.genset_rating_basis === "draft_pending"
+        ? "a DRAFT air permit naming the generator fleet is already on the record, with no final issued."
+        : "the final air permit naming the generator fleet is already on the record.";
+    return {
+      ...def.gap,
+      missingRecord: `a dispersion screen, which has not been run for this site — ${instrument}`,
+      producer:
+        "whoever runs a dispersion model on the emission units that permit names — an analysis step, not a records request",
+    };
+  }
+  if (airApplicationPending(slug)) {
+    return {
+      ...def.gap,
+      missingRecord:
+        "a DRAFT permit or public notice — an air-permit application is on the record here, but the document that names the generator fleet has not issued.",
+      // The producer moves with the gap. Naming "the air permit application" as what would close
+      // this reads as a document nobody has requested, on a site where it is already filed — it
+      // sends a reader to the wrong instrument.
+      producer:
+        "the state air agency's draft permit or public notice for the pending application, and its emission-unit inventory",
+    };
+  }
+  return def.gap;
+}
+
+/**
+ * An air filing on record with no final permit yet — the peer of `_air_application_pending`.
+ * Read off each record's own `program`, `action` and `permit_no`, not its `agency`; a permit
+ * number that has reached a final is not pending.
+ */
+function airApplicationPending(slug: string): boolean {
+  if (feedRows(slug, "records") === 0) return false;
+  const pending = new Set<string>();
+  const final = new Set<string>();
+  for (const r of loadFeed<RecordItem[]>("records", slug)) {
+    if (r.group !== "permits-epa" && r.group !== "permits-idem") continue;
+    const fields = (r.fields ?? {}) as Record<string, unknown>;
+    if (!/\bair\b/i.test(String(fields.program ?? ""))) continue;
+    const permit = String(fields.permit_no || r.rel);
+    const action = String(fields.action ?? "").toLowerCase();
+    if (action.startsWith("final") || action.startsWith("issued")) final.add(permit);
+    else if (action.startsWith("application") || action.startsWith("draft")) pending.add(permit);
+  }
+  return [...pending].some((permit) => !final.has(permit));
+}
+
+/**
  * A shipped scenario whose intake the RECORD states — the peer of `_contracted_demand` in
  * `watermark/site/impact_study.py`, and it must stay identical to it (parity suite).
  *
@@ -462,25 +507,6 @@ function coolingUndisclosed(slug: string, facility: FacilityItem | null): boolea
  * Telling a reader those figures are a bracket would be false — the bracket is the cross-check
  * sitting beside them, not the headline (#1995).
  */
-/**
- * The site's own record holds an air-program filing — the peer of `_air_application_filed` in
- * `watermark/site/impact_study.py`, and it must stay identical to it (parity suite).
- *
- * Read off the `permits-epa` group and keyed on the agency naming its AIR division, which is how
- * the corpus separates an air action from the surface-water and 401 actions sharing that group.
- * Deliberately narrow: it answers "has anything been FILED", never "has a permit issued" (#1998).
- */
-function airApplicationFiled(slug: string): boolean {
-  if (feedRows(slug, "records") === 0) return false;
-  return loadFeed<RecordItem[]>("records", slug).some(
-    (r) =>
-      r.group === "permits-epa" &&
-      String((r.fields as Record<string, unknown> | undefined)?.agency ?? "")
-        .toLowerCase()
-        .includes("air pollution control"),
-  );
-}
-
 function contractedDemand(slug: string): boolean {
   if (feedRows(slug, "hydrology-scenarios") === 0) return false;
   return loadFeed<ScenarioResult[]>("hydrology-scenarios", slug).some(
@@ -781,7 +807,8 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     optionalFeeds: ["air-dispersion-field", "air-scenarios"],
     gap: {
       wouldScreen: "the dispersion footprint of the campus's permitted backup-generator fleet.",
-      missingRecord: "an air-permit application for this project — none is on the record.",
+      missingRecord:
+        "an air-permit application for this project's backup generators — none is on the record.",
       producer: "the state air permit application (PTI/Title V) and its emissions tables",
     },
     references: [

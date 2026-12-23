@@ -196,14 +196,14 @@
       "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
       "status": "gap",
       "statusReasons": [
-        "an air-permit application for this project — none is on the record."
+        "a dispersion screen, which has not been run for this site — the final air permit naming the generator fleet is already on the record."
       ],
       "stats": [],
       "gaps": [
         {
           "wouldScreen": "the dispersion footprint of the campus's permitted backup-generator fleet.",
-          "missingRecord": "an air-permit application for this project — none is on the record.",
-          "producer": "the state air permit application (PTI/Title V) and its emissions tables",
+          "missingRecord": "a dispersion screen, which has not been run for this site — the final air permit naming the generator fleet is already on the record.",
+          "producer": "whoever runs a dispersion model on the emission units that permit names — an analysis step, not a records request",
           "leadIds": null
         }
       ],

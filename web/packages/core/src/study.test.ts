@@ -474,3 +474,23 @@ describe("statDecimals — one decimal at or above 1, two significant figures be
     expect(statDecimals(0.00061)).toBe(5);
   });
 });
+
+describe("the air gap says which record is held (#1998)", () => {
+  const FINAL = "the final air permit naming the generator fleet is already on the record.";
+  const DRAFT = "a DRAFT air permit naming the generator fleet is already on the record";
+  const NOTHING = "an air-permit application for this project's backup generators — none is on the record.";
+
+  it.each([
+    ["portsmouth", FINAL],
+    ["sandusky", FINAL],
+    ["fort-wayne", FINAL], // IDEM Title V, not Ohio EPA
+    ["springfield", FINAL],
+    ["sidney", DRAFT],
+    ["bowling-green", NOTHING], // the issued permit on record is another emitter's
+    ["findlay", NOTHING],
+  ])("%s", (slug, expected) => {
+    const m = studyChapterModel("air", slug);
+    expect(m.status).toBe("gap");
+    expect(m.gaps[0]?.missingRecord).toContain(expected);
+  });
+});
