@@ -411,7 +411,8 @@ def catalog_check_cmd(
     """Validate the catalog + gate on drift (schema · missing · orphan · stale · checksum).
 
     The CI-enforced successor to the manual corpus-completeness audit. Exits non-zero on any
-    error finding; warnings (unmaterialized LFS, staleness without --strict) print but pass.
+    error finding; warnings (unmaterialized LFS, staleness without --strict, a scheduled
+    dataset with no date to measure) print but pass.
     """
     from watermark.catalog.check import check, errors
 

@@ -90,6 +90,43 @@ def _validate_site_scope(value: str) -> str:
 SiteScope = Annotated[str, AfterValidator(_validate_site_scope)]
 # How often the upstream is expected to move — drives staleness with ``Refresh.ttl_days``.
 Cadence = Literal["daily", "weekly", "monthly", "quarterly", "annual", "on-demand", "static"]
+
+# A cadence that can never be overdue. Declared, valid, and un-checkable — named as such rather
+# than silently satisfied. `static` is a vendored snapshot; `on-demand` is a standing decision that
+# the upstream does not move on a clock.
+UNCHECKABLE_CADENCES: frozenset[str] = frozenset({"on-demand", "static"})
+
+# Days a scheduled cadence allows before its subject is overdue, when the entry declares no
+# explicit `ttl_days`. Deliberately generous: staleness is a report, and a false overdue costs a
+# reader's attention, which is the only thing it has.
+#
+# One table, read by every staleness surface (#2420). It lived in `watermark.staleness` alone,
+# so `watermark corpus staleness` held a register to its cadence while `reconcile` — and through
+# it `catalog check`, `catalog run` and every site's published `catalog.json` — treated the same
+# cadence as no clock at all unless someone had also typed a `ttl_days`. 19 of the 39 scheduled
+# entries had not, and a `quarterly` dataset that can never be late is not quarterly.
+CADENCE_DAYS: dict[str, int] = {
+    "daily": 2,
+    "weekly": 10,
+    "monthly": 45,
+    "quarterly": 120,
+    "annual": 400,
+}
+
+
+def allowed_days(cadence: str, ttl_days: int | None) -> int | None:
+    """Days a dataset may age before it is overdue, or ``None`` when it runs on no clock.
+
+    An explicit ``ttl_days`` wins: it is a reviewer's decision about one dataset. Without one a
+    scheduled cadence falls back to :data:`CADENCE_DAYS`, so declaring ``quarterly`` is enough to
+    be held to a quarter. ``on-demand`` and ``static`` (:data:`UNCHECKABLE_CADENCES`) return
+    ``None`` unless they carry their own ``ttl_days``.
+    """
+    if ttl_days is not None:
+        return ttl_days
+    return CADENCE_DAYS.get(cadence)
+
+
 # Where a dataset's *facts* come from — reused verbatim from the provenance vocabulary so
 # the catalog speaks the same language as ProvenancedValue / feeds.Citation.
 SourceKind = Literal["document", "connector", "reference", "assumption", "derived"]
@@ -134,9 +171,11 @@ class Refresh(BaseModel):
     """A dataset's refresh expectation — the basis for the staleness gate.
 
     :attr:`cadence` says how often the upstream moves; :attr:`ttl_days` is the staleness
-    threshold ``check`` measures the observed file age against (``None`` = never stale, e.g.
-    a ``static`` vendored snapshot); :attr:`last_refreshed` is the declared last pull date
-    (ISO ``YYYY-MM-DD``), distinct from the observed mtime reconcile records.
+    threshold ``check`` measures the dataset's age against. ``None`` means "use the cadence's
+    own allowance" (:func:`allowed_days`), which for ``on-demand`` and ``static`` is no clock
+    at all. :attr:`last_refreshed` is the declared last pull date (ISO ``YYYY-MM-DD``), used
+    when the data carries no ``meta.asof`` of its own. A scheduled entry with neither date
+    cannot be measured, and ``check`` says so (``undated``) instead of reading it as fresh.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
