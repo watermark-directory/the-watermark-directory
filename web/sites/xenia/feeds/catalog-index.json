@@ -1,7 +1,7 @@
 {
   "site": "xenia",
   "catalog_version": "0fb9b82e786c369624a6869a9cbd293636aee4066466042e7bf4d1f1326677cf",
-  "contract_version": "2.16.0",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:xenia:7q10",

@@ -1,7 +1,7 @@
 {
   "site": "toledo",
   "catalog_version": "e0d3d11d4b3f5f8316209aacd2c84b8a5fa723d80815a2f54c98da659e367f9d",
-  "contract_version": "2.16.0",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:toledo:7q10",

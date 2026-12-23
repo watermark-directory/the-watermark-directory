@@ -1,7 +1,7 @@
 {
   "site": "greenville",
   "catalog_version": "b86f610d5ecb0ca647480550688ad2bd1025c4a6836aee7adeb6f3d425410420",
-  "contract_version": "2.16.0",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:greenville:7q10",

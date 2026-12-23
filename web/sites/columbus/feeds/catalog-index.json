@@ -1,7 +1,7 @@
 {
   "site": "columbus",
   "catalog_version": "a7e4c252a598d8be7c06d4695354f6439d91ecc931965d72a84ded7cb0ec38dc",
-  "contract_version": "2.16.0",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:columbus:7q10",
