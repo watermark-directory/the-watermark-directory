@@ -486,7 +486,12 @@ describe("the air chapter is `data` only on a dispersion run", () => {
     expect(hasDispersionRun([{ available: false, screens: [] }])).toBe(false);
     expect(hasDispersionRun([{ available: true, screens: [] }])).toBe(false);
     expect(hasDispersionRun([{ available: false, screens: [{}] }])).toBe(false);
-    expect(hasDispersionRun([{ available: false, screens: [] }, { available: true, screens: [{}] }])).toBe(true);
+    expect(
+      hasDispersionRun([
+        { available: false, screens: [] },
+        { available: true, screens: [{}] },
+      ]),
+    ).toBe(true);
   });
 
   it.each(["lima", "portsmouth"])("%s ships a deck and no run, so the chapter is partial", (slug) => {
@@ -500,7 +505,9 @@ describe("the air chapter is `data` only on a dispersion run", () => {
   });
 
   it("a site with no dispersion feed names the deck alone if asked, and stays a gap", () => {
-    expect(dispersionNotRun("sandusky")).toEqual([`the dispersion model deck is on the record, but ${NOT_RUN}`]);
+    expect(dispersionNotRun("sandusky")).toEqual([
+      `the dispersion model deck is on the record, but ${NOT_RUN}`,
+    ]);
     expect(studyChapterModel("air", "sandusky").status).toBe("gap"); // the probe is never reached
   });
 });
