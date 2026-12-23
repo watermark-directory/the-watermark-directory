@@ -30,7 +30,7 @@ from watermark.site.impact_study import (
 )
 from watermark.site.readiness import State
 
-_CV = "2.16.0"
+_CV = "2.17.0"
 
 _CHAPTER_IDS = [
     "method",
@@ -574,7 +574,7 @@ def test_air_with_a_dispersion_run_reads_data() -> None:
 
 
 def test_air_deck_without_a_run_is_partial_and_says_what_is_on_the_record() -> None:
-    deck = {"pollutant": "NOx", "available": False, "screens": [], "any_naaqs_exceeded": False}
+    deck = {"pollutant": "NOx", "available": False, "screens": [], "any_naaqs_exceeded": None}
     with_inventory = _air_status([deck], scenarios=3)
     assert with_inventory.status == "partial"
     assert with_inventory.status_reasons == [

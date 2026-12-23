@@ -844,7 +844,14 @@ from watermark.sites import (
 #   `stormwater` chapter reads it as an optional feed (baseline context, the rule `discharge`
 #   already applies to `rsei`) and carries it as a cited caveat. MINOR — one additive feed; a
 #   pre-2.16 bundle simply has no finding to render.
-CONTRACT_VERSION = "2.16.0"
+# 2.17.0: the `air-dispersion` feed's `any_naaqs_exceeded` widens to `bool | null`, the rule the
+#   `air-scenarios` cap check has obeyed since 2.6. A row whose engine did not run (the AERMOD
+#   binary is absent in every committed export) holds no screens, and the old `false` there
+#   published "no standard exceeded" for a screen that never ran. `null` now means nothing was
+#   compared; `false` means at least one period was compared and none is over. Additive for feed
+#   READERS (no frontend code reads the field), but a pre-2.17 air-dispersion.schema.json rejects
+#   the null — MINOR, schema refresh required.
+CONTRACT_VERSION = "2.17.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
