@@ -88,18 +88,34 @@ def _parse_date(text: str) -> date | None:
     return None
 
 
+#: The ``meta`` keys a dataset states its own date under, in the order they are preferred.
+_ASOF_KEYS = ("asof", "last_refreshed")
+
+
 def _read_asof(path: Path) -> str | None:
-    """The data's own timestamp — ``meta.asof`` or ``meta.last_refreshed`` — if it carries one."""
+    """The data's own timestamp — ``meta.asof`` or ``meta.last_refreshed`` — if it carries one.
+
+    A member that never spells either key cannot carry one, so it is refused on its text and
+    never parsed. That is the whole cost of a reconcile: measured over the committed catalog,
+    961 YAML members were parsed in full to find the two that state a date, and parsing was 56 s
+    of a 59 s run. Only the 161 that mention a key anywhere are parsed now. The one thing the
+    text check cannot see is a key written with a YAML escape (``"\x61sof"``); no committed
+    member does that, and one that did would read as undated, which is the safe direction —
+    freshness falls back to the entry's own ``refresh.last_refreshed``.
+    """
     if path.suffix.lower() not in (".yaml", ".yml"):
         return None
     try:
-        data = safe_load(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        if not any(key in text for key in _ASOF_KEYS):
+            return None
+        data = safe_load(text)
     except Exception:  # a malformed/huge member is not worth crashing reconcile over
         return None
     if isinstance(data, dict):
         meta = data.get("meta")
         if isinstance(meta, dict):
-            for key in ("asof", "last_refreshed"):
+            for key in _ASOF_KEYS:
                 val = meta.get(key)
                 if isinstance(val, str):
                     return val

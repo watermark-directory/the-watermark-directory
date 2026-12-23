@@ -14,6 +14,8 @@ import textwrap
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
+
 from watermark.catalog.reconcile import (
     load_observed,
     reconcile,
@@ -411,6 +413,49 @@ def test_not_stale_within_ttl_and_unknowable_without_date(tmp_path: Path) -> Non
     snap = reconcile(settings=settings, now=_FIXED)
     assert snap.entries["echo-fresh"].stale is False  # within ttl
     assert snap.entries["echo-undated"].stale is False  # no asof/last_refreshed -> unknowable
+
+
+def test_a_member_that_never_names_a_date_key_is_refused_unparsed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The text check that makes a reconcile cheap, and the three ways it must not be wrong.
+
+    Parsing every YAML member to find the two that state a date was 56 s of a 59 s reconcile.
+    A member that never spells a date key is now refused on its text. What has to stay true:
+    a key that IS there is still read, under either spelling; and a mention that is not
+    ``meta``'s own key still goes through the parser and still reads as undated — the text
+    check only ever says "cannot", never "does".
+    """
+    from watermark.catalog import reconcile as mod
+
+    parsed: list[str] = []
+    real = mod.safe_load
+
+    def spy(stream: str) -> object:
+        parsed.append(stream)
+        return real(stream)
+
+    monkeypatch.setattr(mod, "safe_load", spy)
+
+    undated = tmp_path / "undated.yaml"
+    undated.write_text("rows: [1, 2]\n", encoding="utf-8")
+    assert mod._read_asof(undated) is None
+    assert parsed == [], "a member with no date key anywhere must not be parsed"
+
+    for key in ("asof", "last_refreshed"):
+        dated = tmp_path / f"{key}.yaml"
+        dated.write_text(f"meta:\n  {key}: '2026-06-01'\n", encoding="utf-8")
+        assert mod._read_asof(dated) == "2026-06-01"
+
+    decoy = tmp_path / "decoy.yaml"
+    decoy.write_text(
+        "rows:\n- asof: '2020-01-01'\nnote: no last_refreshed here\n", encoding="utf-8"
+    )
+    before = len(parsed)
+    assert mod._read_asof(decoy) is None
+    assert len(parsed) == before + 1, (
+        "a mention outside `meta` is the parser's call, not the text's"
+    )
 
 
 # --- determinism + round-trip --------------------------------------------------------------
