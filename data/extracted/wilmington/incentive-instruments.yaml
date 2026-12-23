@@ -409,7 +409,7 @@ incentive_instruments:
         The Southwest Connector CRA consists of the entirety of Parcel ID 270130201000000 as
         annexed pursuant to City of Wilmington Ordinance O-25-47, with a new Parcel ID to be
         determined.
-      acres: 471.609                           # [verified] — p. 8: "a single parcel of approximately 471.609 acres"
+      acres: "~471.609"                        # [verified] — p. 8: "a single parcel of approximately 471.609 acres"; the ~ is the source's own "approximately"
       annexation: "Ordinance O-25-47, passed by City Council on August 7, 2025"       # [verified: recital] — p. 8
       rezoning: "rezoned to Light Industrial pursuant to Ordinance O-25-48, passed by City Council on August 7th, 2025"   # [verified: recital] — p. 8
     terms:
@@ -547,7 +547,7 @@ incentive_instruments:
           the Compensation Agreement divides only the PILOT Fund.
       - id: ESTIMATES
         tag: "[verified]"
-        investment_usd: 4000000000
+        investment_usd: "~4000000000"          # the ~ is the source's own "approximately" (§1)
         first_building_operations_by: "2028-12-31"
         jobs_count: 100
         annual_payroll_usd: 8000000
@@ -630,7 +630,7 @@ incentive_instruments:
           Company supplied.
       - id: PROJECT-SITE
         tag: "[verified]"
-        acres: 471.61
+        acres: "~471.61"                       # the ~ is the source's own "+/- 471.61 acres" (Exhibit A, p. 14)
         parcel: "285-13-02-01-0000-00"
         cite: "Exhibit A, pp. 14 and 16"
         note: >-

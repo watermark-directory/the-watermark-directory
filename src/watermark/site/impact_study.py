@@ -178,13 +178,16 @@ FISCAL_HELD_AUTHORIZED = frozenset(
 )
 """The act that authorizes or enacts the incentive is on the record — as signed legislation, or
 as an adoption recorded in the body's own minutes — but no executed agreement is."""
-FISCAL_HELD_UNADOPTED = frozenset(
-    {"bill-as-introduced", "unexecuted-form", "proposed-text", "recital-only", "not-held"}
+FISCAL_HELD_UNADOPTED = frozenset({"bill-as-introduced", "unexecuted-form", "proposed-text"})
+"""The instrument's TEXT is held, as a draft or a form, and nothing held shows it adopted."""
+FISCAL_HELD_ABSENT = frozenset({"recital-only", "not-held"})
+"""The register names the instrument and the record holds none of its text — it is known only
+from another document's recital, or not at all."""
+FISCAL_HELD_VOCAB = (
+    FISCAL_HELD_EXECUTED | FISCAL_HELD_AUTHORIZED | FISCAL_HELD_UNADOPTED | FISCAL_HELD_ABSENT
 )
-"""Nothing held shows the instrument adopted: a draft, a form, a recital, or nothing at all."""
-FISCAL_HELD_VOCAB = FISCAL_HELD_EXECUTED | FISCAL_HELD_AUTHORIZED | FISCAL_HELD_UNADOPTED
 
-FiscalStanding = Literal["executed", "authorized", "unadopted"]
+FiscalStanding = Literal["executed", "authorized", "unadopted", "absent"]
 
 _SCREEN_CHAPTER_IDS = (
     "water-supply",
@@ -589,20 +592,24 @@ def _fiscal_standing(ctx: _Ctx) -> FiscalStanding | None:
     """The best standing any registered instrument holds (`study.ts` ``fiscalStanding``).
 
     ``None`` when the site has no ``incentive-package`` row at all. Otherwise the strongest of
-    ``executed`` > ``authorized`` > ``unadopted`` across every instrument in every register, read
-    off the row's verbatim ``fields.incentive_instruments[].held``.
+    ``executed`` > ``authorized`` > ``unadopted`` > ``absent`` across every instrument in every
+    register, read off the row's verbatim ``fields.incentive_instruments[].held``.
 
     Two deliberate defaults, pulling opposite ways. A register with NO ``incentive_instruments``
     list is the older whole-document shape (Sidney, Urbana), written before the vocabulary
     existed: it reads ``executed``, which is what the rule said of it before and what those two
-    registers are. A ``held`` value OUTSIDE the vocabulary reads ``unadopted``, never the
-    flattering direction — a typo must not promote a draft to an agreement
-    (``test_site_records_reach`` refuses one in a committed register).
+    registers are. A ``held`` value OUTSIDE the vocabulary reads ``absent``, the floor, never the
+    flattering direction — a typo must not promote a draft to an agreement, or an absence to a
+    draft (``test_site_records_reach`` refuses one in a committed register).
+
+    ``absent`` is its own standing because a register can exist and hold nothing: every instrument
+    ``not-held`` or known only by recital. "On the record only as a proposed text" said of that
+    register would claim a text the record does not have.
     """
     rows = [r for r in _rows(ctx, "records") if r.get("group") in _FISCAL_GROUPS]
     if not rows:
         return None
-    best: FiscalStanding = "unadopted"
+    best: FiscalStanding = "absent"
     for r in rows:
         fields = r.get("fields")
         instruments = fields.get("incentive_instruments") if isinstance(fields, dict) else None
@@ -614,6 +621,8 @@ def _fiscal_standing(ctx: _Ctx) -> FiscalStanding | None:
                 return "executed"
             if held in FISCAL_HELD_AUTHORIZED:
                 best = "authorized"
+            elif held in FISCAL_HELD_UNADOPTED and best == "absent":
+                best = "unadopted"
     return best
 
 
@@ -947,6 +956,8 @@ def _derive(
                     "record"
                 ],
             )
+        # No register, or a register that names instruments and holds none of them (`absent`):
+        # either way the record has no instrument text to point at.
         return ("gap", ["no fiscal accounting and no incentive instrument is on the record"])
     # balance: an aggregate verdict over the screened chapters (never fiscal's designed gap,
     # never itself): all data ⇒ data; anything on the record ⇒ partial; nothing ⇒ gap.
@@ -1450,10 +1461,13 @@ def _compose_fiscal(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
         disclosed = f"Disclosed investment: ${_js_to_fixed(investment / 1e9, 1)}B"
         standing = _fiscal_standing(ctx)
         if standing == "executed":
+            # No claim that the instruments RECITE this figure: that is a per-instrument fact
+            # this gate cannot see, and at Troy-Piqua the register says outright that none of
+            # the seven instruments carries the announced number.
             caveats.append(
-                f"{disclosed} — the operator's own figure, carried into the incentive "
-                "instruments as a recital. Those instruments ARE on the record; what is not is "
-                "the accounting that would price what the trade cost the taxing bodies."
+                f"{disclosed} — the operator's own figure. The incentive instruments ARE on the "
+                "record; what is not is the accounting that would price what the trade cost the "
+                "taxing bodies."
             )
         elif standing == "authorized":
             # Same gate as the derive, same reason: the caveat one line below the verdict must

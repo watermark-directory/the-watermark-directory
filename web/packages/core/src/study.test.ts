@@ -213,6 +213,14 @@ describe("fiscal — the sentence follows what the register holds, never the row
     expect(m.statusReasons[0]).toMatch(reason);
   });
 
+  it("the caveat never claims an instrument recites the operator's figure", () => {
+    // Whether an executed instrument carries the announced number is a per-instrument fact the
+    // standing gate cannot see; Troy-Piqua's register says none of its seven instruments does.
+    for (const slug of ["lima", "troy-piqua", "sidney", "urbana"]) {
+      expect(studyChapterModel("fiscal", slug).caveats.join(" "), slug).not.toMatch(/as a recital/);
+    }
+  });
+
   it("the caveat never claims the agreement the verdict said is missing", () => {
     for (const slug of ["wilmington", "springfield", "sandusky", "bowling-green", "fort-wayne"]) {
       expect(studyChapterModel("fiscal", slug).caveats.join(" "), slug).not.toMatch(/ARE on the record/);

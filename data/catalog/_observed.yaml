@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-23T18:17:13.906813+00:00'
+reconciled_at: '2026-12-23T18:35:09.801681+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -5595,8 +5595,8 @@ entries:
     site_scope: site:wilmington
   wilmington-incentive-instruments:
     exists: true
-    sha256: 2cd02cb89bce4ddef96d38403ee4f13f018cd4a62642a0f35e0fff9e90a69b02
-    size_bytes: 77166
+    sha256: 05096dc8c7a5c323b9a2ded7fa11e6cab100be2ee23856cebda496a29dff2de7
+    size_bytes: 77362
     lfs_materialized: true
     file_count: 1
     missing: []

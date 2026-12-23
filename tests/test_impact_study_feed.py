@@ -604,10 +604,15 @@ def _fiscal(records: list[dict[str, Any]], **facility: Any) -> Any:
         # No register at all: the designed gap.
         ([], "gap", _FISCAL_NOTHING),
         ([{"group": "agreements"}], "gap", _FISCAL_NOTHING),
-        # A register whose instruments are only drafts, forms, recitals or absences shows no
-        # incentive granted — the row exists and the chapter is still the finding.
+        # A register that holds an instrument's TEXT only as a draft or a form shows no incentive
+        # granted — the row exists and the chapter is still the finding.
         ([_register("proposed-text", "unexecuted-form")], "gap", _FISCAL_UNADOPTED),
         ([_register("bill-as-introduced", "recital-only", "not-held")], "gap", _FISCAL_UNADOPTED),
+        # A register that names instruments and holds NONE of their text must not be described
+        # as holding a proposed one: it reads exactly as a site with no register does.
+        ([_register("not-held")], "gap", _FISCAL_NOTHING),
+        ([_register("recital-only", "not-held")], "gap", _FISCAL_NOTHING),
+        ([_register("not-held"), _register("proposed-text")], "gap", _FISCAL_UNADOPTED),
         # The act is on the record (signed, or adopted per the body's minutes); the agreement
         # it authorizes is not.
         ([_register("authorizing-act-only", "not-held")], "partial", _FISCAL_AUTHORIZED),
@@ -635,22 +640,23 @@ def test_fiscal_sentence_follows_what_the_register_holds(
 
 
 def test_fiscal_a_held_value_outside_the_vocabulary_never_flatters() -> None:
-    """A typo'd standing must not promote a draft to an agreement."""
+    """A typo'd standing must not promote a draft to an agreement, or an absence to a draft."""
     model = _fiscal([_register("Executed", "signed")])
     assert model.status == "gap"
-    assert _FISCAL_UNADOPTED in model.status_reasons[0]
+    assert _FISCAL_NOTHING in model.status_reasons[0]
 
 
 @pytest.mark.parametrize(
     ("records", "says", "never_says"),
     [
-        ([_register("executed")], "Those instruments ARE on the record", "is not, and neither"),
+        ([_register("executed")], "The incentive instruments ARE on the record", "as a recital"),
         (
             [_register("authorizing-act-only")],
             "the executed agreement that would fix the trade's terms is not",
             "ARE on the record",
         ),
         ([_register("proposed-text")], "not an instrument", "ARE on the record"),
+        ([_register("not-held")], "not an instrument", "ARE on the record"),
         ([], "not an instrument", "ARE on the record"),
     ],
 )
