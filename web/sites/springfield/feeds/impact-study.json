@@ -183,14 +183,14 @@
       "facilityKey": "5c-data-centers-cmh01",
       "status": "gap",
       "statusReasons": [
-        "a DRAFT permit or public notice — an air-permit application is on the record here, but the document that names the generator fleet has not issued."
+        "a dispersion screen, which has not been run for this site — the final air permit naming the generator fleet is already on the record."
       ],
       "stats": [],
       "gaps": [
         {
           "wouldScreen": "the dispersion footprint of the campus's permitted backup-generator fleet.",
-          "missingRecord": "a DRAFT permit or public notice — an air-permit application is on the record here, but the document that names the generator fleet has not issued.",
-          "producer": "the Ohio EPA draft permit or public notice for the pending application, and its emission-unit inventory",
+          "missingRecord": "a dispersion screen, which has not been run for this site — the final air permit naming the generator fleet is already on the record.",
+          "producer": "whoever runs a dispersion model on the emission units that permit names — an analysis step, not a records request",
           "leadIds": null
         }
       ],

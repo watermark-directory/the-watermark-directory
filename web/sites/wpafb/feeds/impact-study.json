@@ -227,13 +227,13 @@
       "facilityKey": "wright-patterson-afb",
       "status": "gap",
       "statusReasons": [
-        "an air-permit application for this project — none is on the record."
+        "an air-permit application for this project's backup generators — none is on the record."
       ],
       "stats": [],
       "gaps": [
         {
           "wouldScreen": "the dispersion footprint of the campus's permitted backup-generator fleet.",
-          "missingRecord": "an air-permit application for this project — none is on the record.",
+          "missingRecord": "an air-permit application for this project's backup generators — none is on the record.",
           "producer": "the state air permit application (PTI/Title V) and its emissions tables",
           "leadIds": null
         }
