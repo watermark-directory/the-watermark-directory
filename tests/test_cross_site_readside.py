@@ -17,6 +17,7 @@ from pathlib import Path
 
 import pytest
 
+from watermark import yamlio
 from watermark.config import Settings
 from watermark.economics.baseline import load_baseline
 from watermark.economics.energy import load_consumer_energy
@@ -171,7 +172,7 @@ def test_extraction_reaches_the_site_its_source_is_filed_under() -> None:
     offenders: list[str] = []
     for path in sorted(extracted.rglob("*.yaml")):
         try:
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            doc = yamlio.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             continue  # schema validity is test_extracted_yaml_valid.py's job, not this one's
         if not isinstance(doc, dict):
@@ -245,7 +246,7 @@ def test_star_slug_exclusions_are_real_attribution_not_name_collision() -> None:
         slug = rel_segments[1]
         examined += 1
         try:
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            doc = yamlio.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             continue  # schema validity is test_extracted_yaml_valid.py's job, not this one's
         if not isinstance(doc, dict):
