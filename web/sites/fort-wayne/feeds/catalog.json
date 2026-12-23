@@ -298,6 +298,62 @@
     }
   },
   {
+    "id": "fort-wayne-incentive-instruments",
+    "title": "Fort Wayne — Google Project Zodiac / Hatchworks incentive instruments (the register)",
+    "scope": "extracted",
+    "collection": "fort-wayne",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Nine documents from the Fort Wayne Common Council's public document server, fetched 2026-12-23: the Economic Revitalization Area declaratory and confirming resolutions and the Taxpayer Agreement resolution of December 2023 (each a bill as introduced, unsigned, with the agreement form unexecuted), the special-session minutes of 2023-12-22 that record two of them adopted, the annual CF-1 compliance bills of 2024, 2025 and 2026, and two council members' information-request bills of June 2026. Bytes and provenance: data/documents/fort-wayne/common-council/filename-map.yaml. The image-only scans were read by OCR at 300 DPI and every figure carried was verified against the rendered page image.",
+    "external_url": null,
+    "license": "Public record (Indiana Access to Public Records Act, I.C. 5-14-3)",
+    "access_tier": "public",
+    "site_scope": "site:fort-wayne",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "incentive-package",
+      "economic-revitalization-area",
+      "tax-abatement",
+      "cf-1",
+      "taxpayer-agreement",
+      "hatchworks",
+      "google",
+      "project-zodiac",
+      "allen-county-in",
+      "fort-wayne"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/fort-wayne/incentive-instruments.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "509d301fc118e0b5499fa775bbd61519494b1b8de55f8d74d08bee619c8598a1",
+      "size_bytes": 62931,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Nine documents from the Fort Wayne Common Council's public document server, fetched 2026-12-23: the Economic Revitalization Area declaratory and confirming resolutions and the Taxpayer Agreement resolution of December 2023 (each a bill as introduced, unsigned, with the agreement form unexecuted), the special-session minutes of 2023-12-22 that record two of them adopted, the annual CF-1 compliance bills of 2024, 2025 and 2026, and two council members' information-request bills of June 2026. Bytes and provenance: data/documents/fort-wayne/common-council/filename-map.yaml. The image-only scans were read by OCR at 300 DPI and every figure carried was verified against the rendered page image.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "grid",
     "title": "Grid Reliability + Siting Extractions (PJM §202(c) dispatch; AEP Ohio Lyka 345kV project)",
     "scope": "extracted",

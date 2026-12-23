@@ -2360,6 +2360,21 @@
         "supersedes": []
       },
       {
+        "rel": "findlay/hancock-county-commissioners/meetings/_06182025-273.pdf",
+        "name": "_06182025-273.pdf",
+        "size_bytes": 221503,
+        "suffix": "pdf",
+        "media_type": "application/pdf",
+        "render_class": "pdf",
+        "published": true,
+        "available": true,
+        "download_url": null,
+        "duplicate_cluster": null,
+        "canonical_document_id": null,
+        "version": null,
+        "supersedes": []
+      },
+      {
         "rel": "findlay/hancock-county-commissioners/meetings/_06182026-368.pdf",
         "name": "_06182026-368.pdf",
         "size_bytes": 1356766,

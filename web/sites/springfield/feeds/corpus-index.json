@@ -61,7 +61,7 @@
     "label": "Springfield",
     "scope": "site",
     "links_out": 3,
-    "links_in": 28,
+    "links_in": 29,
     "lines": 14,
     "updated": null
   },
@@ -940,9 +940,9 @@
     "kind": "lead",
     "label": "The Constant Company's $901M Springfield sales-tax exemption — is it the CMH01 campus?",
     "scope": "site",
-    "links_out": 1,
+    "links_out": 2,
     "links_in": 0,
-    "lines": 21,
+    "lines": 24,
     "updated": null
   },
   {
@@ -1153,6 +1153,17 @@
     "links_in": 0,
     "lines": 22,
     "updated": "2026-12-21"
+  },
+  {
+    "id": "record/springfield-incentive-instruments",
+    "node_class": "record",
+    "kind": "record",
+    "label": "5C Data Centers \"CMH01\" (601 Benjamin Dr, Springfield) — the incentive instruments",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": "2026-12-23"
   },
   {
     "id": "relation/city-of-springfield-operates-npdes-1pe00007",

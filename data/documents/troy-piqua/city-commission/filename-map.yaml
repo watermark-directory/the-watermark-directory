@@ -1,0 +1,165 @@
+meta:
+  subject: >-
+    City of Piqua (Miami County, Ohio) instruments for the "Project Klondike" data-center campus
+    of J5 LLC d/b/a Shaytura LLC: the TIF ordinance, the authorizing resolution, the TIF
+    agreement, the school compensation agreement, and the development agreement with its two
+    amendments.
+  site_relation: >-
+    Piqua is the host city of the Troy · Piqua site (`troy-piqua`). The `troy-piqua/` collection
+    is the site attribution (#1405).
+  note: >-
+    Per chain-of-custody rules (CLAUDE.md → Data discipline) every file keeps its as-received
+    name: the filename the City's Document Center serves it under (the URL path carries only a
+    numeric id). "signed Feb 2026", "No metadata", "April 2026", "August 2026" and the numeric
+    suffixes are the CITY's file-name words. They are not findings; the instrument dates below
+    are read from the documents. The bytes are held in the vault, not in git; see ../vault.yaml.
+  retrieved: '2026-12-23'
+  source: >-
+    piquaoh.gov Document Center (https://piquaoh.gov/DocumentCenter/View/<id>), fetched
+    2026-12-23. sha256 and byte counts were recomputed from the held files and match the fetch
+    record.
+  content_verified: >-
+    Every instrument date, number, vote and signatory below is read from the page image, never
+    from the filename. Six files are scans with no text layer; the Second Amendment carries an
+    OCR layer over a scan, which drops the day of the month the image shows. `status` records
+    what the signature pages show. Structured terms are in
+    data/extracted/troy-piqua/incentive-instruments.yaml.
+documents:
+- filename: TIF Ordinance No. O-18-25 - No metadata_202605220857151431.pdf
+  canonical: 2025-11-03-piqua-ordinance-O-18-25-tif.pdf
+  instrument_date: '2025-11-03'
+  instrument_date_basis: '"PASSED: 11-3-2025", handwritten on the signature page (PDF page 7)'
+  document_center_id: 3725
+  source_url: https://piquaoh.gov/DocumentCenter/View/3725
+  sha256: f795bfece24b2f514abffc2cfdca72af282ab20b46f4b6f7154abd75ed7d43f9
+  bytes: 593795
+  pages: 8
+  fetched_at: '2026-12-23T17:12:53Z'
+  cites: >-
+    Ordinance No. O-18-25 (30-year, 100% TIF under R.C. 5709.40(B); the TIF fund; approval of the
+    TIF agreement and the school compensation agreement). Recites CRA III Resolutions C-9755 and
+    R-79-25, PCSD Resolution 1016-25 and UVCC Resolution VR17-2025.
+  status: >-
+    Signed ordinance. Signed by Kris Lee, Mayor; attested by the Clerk of Commission (signature
+    only, reads ~Kimberly Hughes); passed 4-0 as an emergency, Commissioner Simmons excused.
+    Exhibits A, A.1, B, C and D are not in the file. Sheets footed "Page 73-80 of 239".
+- filename: Resolution No. R-114-25 - No metadata_202605220857195488.pdf
+  canonical: 2025-11-03-piqua-resolution-R-114-25-development-and-water-agreements.pdf
+  instrument_date: '2025-11-03'
+  instrument_date_basis: '"PASSED: 11-3-2025", handwritten on the signature page (PDF page 2)'
+  document_center_id: 3726
+  source_url: https://piquaoh.gov/DocumentCenter/View/3726
+  sha256: 46255997ec66d16436016fcb1a937fd27ee1f95f44ce89f4223e8c51d6c1ca94
+  bytes: 216383
+  pages: 3
+  fetched_at: '2026-12-23T17:12:52Z'
+  cites: >-
+    Resolution No. R-114-25 (authorizes the Development Agreement and the Water and Wastewater
+    Agreement, and amendments the City Manager deems necessary).
+  status: >-
+    Signed resolution. Signed by Kris Lee, Mayor; attested by the Clerk of Commission (signature
+    only, reads ~Kimberly Hughes); passed 4-0 as an emergency, Commissioner Simmons excused.
+    Exhibits A, B and C are not in the file. Sheets footed "Page 143-145 of 239".
+- filename: TIF Agreement City-Klondike signed Feb 2026 - No metadata.pdf
+  canonical: 2026-01-23-piqua-j5-tif-agreement.pdf
+  instrument_date: '2026-01-23'
+  instrument_date_basis: >-
+    "made and entered into as of January 23, 2026 (the 'Effective Date')" (PDF page 0).
+    Acknowledged 2026-01-28 (Company) and 2026-02-10 (City).
+  document_center_id: 3715
+  source_url: https://piquaoh.gov/DocumentCenter/View/3715
+  sha256: e7781d9639495a76a3f75d4e5be0c550ca29361e8a1b79b9d5c7dc88a0672b8d
+  bytes: 3232106
+  pages: 22
+  fetched_at: '2026-12-23T17:12:58Z'
+  cites: >-
+    Tax Increment Financing Agreement, City of Piqua and J5 LLC d/b/a Shaytura LLC (service
+    payments, minimum service payments, the 50/50 use of the TIF fund, Exhibit A parcel list,
+    Exhibit C illustrative infrastructure costs).
+  status: >-
+    Executed and notarized on both sides. City: L. Paul Oberdorfer, City Manager, acknowledged
+    2026-02-10 before an Ohio notary; approved as to form by Jessica Stiltner, Law Director.
+    Company: Pamela A. Gregorski, President, acknowledged 2026-01-28 before a Delaware notary.
+    Fiscal officer's certificate signed by Jerald O'Brien, dated 2/11/2026.
+- filename: TIF Compensation Agreement City-PCSD-UJVS signed Feb 2026 - No metadata.pdf
+  canonical: 2025-10-16-piqua-pcsd-uvcc-tif-school-compensation-agreement-with-board-resolutions.pdf
+  instrument_date: '2025-10-16'
+  instrument_date_basis: >-
+    "made and entered into this 16th day of October, 2025 (the 'Effective Date')" (PDF page 9).
+    The file also carries PCSD Resolution 1016-25, passed 2025-10-16 (PDF pages 0-4), and UVCC
+    Resolution VR17-2025, passed 2025-10-27 (PDF pages 5-8). The City's signatures are dated
+    2026-02-03 and 2026-02-09.
+  document_center_id: 3716
+  source_url: https://piquaoh.gov/DocumentCenter/View/3716
+  sha256: f8685f92d4e2b53769a31d75aa3181db1cb4f90637ea05f56949f9e8f8bd9ac7
+  bytes: 5743800
+  pages: 28
+  fetched_at: '2026-12-23T17:13:00Z'
+  cites: >-
+    Project Area TIF School District Compensation Agreement among the City, the Piqua City
+    School District and the Upper Valley Career Center (land-only TIF payments; $100,000 and
+    $13,719 per data-center building per CRA year); PCSD Board Resolution No. 1016-25 (4-0);
+    UVCC Board Resolution No. VR17-2025 (8-2); R.C. 5705.41 certificates; Exhibit A project area.
+  status: >-
+    Executed by all three parties; not notarized. PCSD: Dwayne Thompson, Superintendent, and
+    Jeremie Hittle, Treasurer, 2025-10-16. UVCC: Jason Haak, Superintendent, and Anthony Fraley,
+    Treasurer, 2025-10-27. City: L. Paul Oberdorfer, City Manager, 2026-02-09, and Jerald
+    O'Brien, Finance Director, 2026-02-03; approved as to form by Jessica Stiltner. Both board
+    resolutions are signed copies. "UJVS" in the filename is the City's word; the instrument
+    says Upper Valley Career Center and "JVSD".
+- filename: Development Agreement City-Klondike signed Feb 2026 - No metadata.pdf
+  canonical: 2026-01-23-piqua-j5-development-agreement.pdf
+  instrument_date: '2026-01-23'
+  instrument_date_basis: >-
+    "made and entered into as of January 23, 2026 ('Effective Date')" (PDF page 0). The
+    signatures on PDF page 26 are undated; the date of signing is not on the document.
+  document_center_id: 3713
+  source_url: https://piquaoh.gov/DocumentCenter/View/3713
+  sha256: 67b7e55d6df7989e36bdce666bdd3100ba6a2909019ce75b7318b02ccadd43a1
+  bytes: 5849121
+  pages: 36
+  fetched_at: '2026-12-23T17:12:54Z'
+  cites: >-
+    Development Agreement, City of Piqua and J5 LLC d/b/a Shaytura LLC (the PILOT to the City,
+    the $200,000 one-time fee, CRA maintenance, road escrow, AES power, the 40-year term, the
+    Non-Disclosure Agreement clause at Section XI.16).
+  status: >-
+    Executed; signatures undated; not notarized. City: L. Paul Oberdorfer, City Manager; approved
+    as to form by Jessica Stiltner, Law Director. Company: Pamela A. Gregorski, President.
+- filename: Development Agreement First Amendment April 2026.pdf
+  canonical: 2026-04-07-piqua-j5-development-agreement-first-amendment.pdf
+  instrument_date: '2026-04-07'
+  instrument_date_basis: >-
+    "made and entered into as of APRIL 7, 2026", the month and day handwritten into a blank (PDF
+    page 0); confirmed by the Second Amendment's recital. Signatures undated.
+  document_center_id: 4093
+  source_url: https://piquaoh.gov/DocumentCenter/View/4093
+  sha256: 472fa09229c746b314e9291ee7639d4d78687659e717500464c79b6c22a292fd
+  bytes: 696420
+  pages: 3
+  fetched_at: '2026-12-23T17:12:55Z'
+  cites: >-
+    First Amendment to Development Agreement (restates Section 8.2: the Termination Cost Cap
+    becomes the greater of $2,000,000 or the escrow balance). Document stamp INB3847110.
+  status: >-
+    Executed; signatures undated; not notarized. City: L. Paul Oberdorfer, City Manager; approved
+    as to form by Jessica Stiltner. Company: Pamela A. Gregorski, President. Cites no resolution.
+- filename: Development Agreement Second Amendment August 2026.pdf
+  canonical: 2026-08-21-piqua-j5-development-agreement-second-amendment.pdf
+  instrument_date: '2026-08-21'
+  instrument_date_basis: >-
+    "made and entered into as of August 21, 2026" on the page image (PDF page 0). The file's OCR
+    text layer reads "August _, 2026"; the image governs. Signatures undated.
+  document_center_id: 4092
+  source_url: https://piquaoh.gov/DocumentCenter/View/4092
+  sha256: 8c90d2899e44e7f2c96252732affb57f970f0ffd5fe8a636e550c92a7860c6cb
+  bytes: 556875
+  pages: 3
+  fetched_at: '2026-12-23T17:12:57Z'
+  cites: >-
+    Second Amendment to Development Agreement (restates the first sentence of Section XI.16: the
+    Non-Disclosure Agreement was between the Company and the Piqua Improvement Corporation, dated
+    July 3, 2024, and terminated by the Company on April 30, 2026). Document stamp INB3954305.
+  status: >-
+    Executed; signatures undated; not notarized. City: Rick Byron, Interim City Manager; approved
+    as to form by Jessica Stiltner. Company: Pamela A. Gregorski, President. Cites no resolution.

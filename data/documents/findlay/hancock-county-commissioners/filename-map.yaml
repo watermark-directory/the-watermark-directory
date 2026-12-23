@@ -1,0 +1,37 @@
+meta:
+  subject: >-
+    Hancock County Commissioners' minutes fetched BY HAND, outside the meetings connector's
+    window. The connector-sourced record of this body is
+    data/extracted/findlay/hancock-county-commissioners/meetings/download-manifest.yaml, which
+    covers 2026; this map covers only what that manifest does not.
+  site_relation: >-
+    Hancock County is the county of the Findlay site (`findlay`). The `findlay/` collection is the
+    site attribution (#1405).
+  note: >-
+    Per chain-of-custody rules (CLAUDE.md → Data discipline) the file keeps the name it was
+    reachable under: the AgendaCenter serves it at `/ViewFile/Minutes/_06182025-273` with an EMPTY
+    Content-Disposition filename, so the URL's last segment is the only name there is. `.pdf` is
+    appended, the same treatment the connector gives this body's other extensionless files. The
+    bytes are held in the vault, not in git; see ../vault.yaml.
+  retrieved: '2026-12-23'
+  source: >-
+    co.hancock.oh.us AgendaCenter (HTTP 200, application/pdf, 2026-12-23). Fetched because the
+    AgendaCenter's own full-text search returned it as the only hit for "One Power".
+  content_verified: >-
+    The meeting date is read from the minutes' own header ("Minutes / June 18, 2025"). The file is
+    an image-only scan (no text layer) and was read by OCR at 300 DPI.
+  finding: >-
+    A DATED NEGATIVE, AND A FALSE SEARCH HIT. The three pages carry Resolutions #400-25 to #410-25
+    and no item on One Power, One Energy, a data center, a tax abatement, an enterprise zone or
+    tax increment financing; none of those words appears in the OCR text. The search hit did not
+    reflect the document's content.
+documents:
+- filename: meetings/_06182025-273.pdf
+  canonical: 2025-06-18-hancock-county-commissioners-minutes.pdf
+  meeting_date: '2025-06-18'
+  source_url: https://www.co.hancock.oh.us/AgendaCenter/ViewFile/Minutes/_06182025-273
+  sha256: 8f38a1e3e0846409889d8b728c18019495515c17553fc4f984fc4c1afbf4ae82
+  bytes: 221503
+  pages: 3
+  fetched_at: '2026-12-23'
+  cites: No item on One Power or any incentive; Resolutions #400-25 to #410-25.

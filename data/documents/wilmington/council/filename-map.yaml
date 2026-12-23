@@ -1,0 +1,272 @@
+meta:
+  subject: >-
+    City of Wilmington (Clinton County, Ohio) council legislation files on the Amazon Data
+    Services, Inc. "Cosler Farm" campus (Ohio EPA campus code CMH165): two signed ordinances, the
+    packet texts of one pending ordinance and one tabled resolution, a County Auditor's letter,
+    and two sets of council minutes.
+  site_relation: >-
+    Wilmington is the host city of the `wilmington` site. The `wilmington/` collection is the site
+    attribution (#1405).
+  note: >-
+    Per chain-of-custody rules (CLAUDE.md → Data discipline) every file keeps the name Google
+    Drive served it under, including the City's own typo ("Connnector"), its upper-case ".DOC",
+    and its spacing. The SUB-DIRECTORY names are ours, not the City's: each records which Drive
+    folder the file sat in (`drive_folder` below gives the City's own folder name). Two DIFFERENT
+    files share the name "O-25-73 Exhibit A - CRA Agreement.pdf" — one from the 2025-11-25 packet,
+    one from the 2025-12-04 packet; they are told apart only by sub-directory, sha256 and Drive
+    file id, and neither is a duplicate to be removed. `status` is `signed` only where the scan
+    itself carries signatures and a filled passage date; everything else is `proposed`, i.e. a
+    packet text with blanks, whatever its later fate. The bytes are held in the vault, not in
+    git.
+  retrieved: '2026-12-23'
+  source: >-
+    The City of Wilmington's public Google Drive legislation folders, fetched 2026-12-23 by Drive
+    file id (`https://drive.google.com/uc?export=download&id=<id>`). The folder each file sat in,
+    and the absence of O-25-73 from the signed and the failed/tabled/withdrawn folders, are per
+    the City's Drive folder index as read that day; no file here prints its own folder.
+  content_verified: >-
+    Every `date` below is read FROM THE DOCUMENT — a filled passage line, a dateline or a minutes
+    header — never from the file name, the Drive folder or file metadata. Where the document
+    prints no date (a form with blanks) `date` is null and `date_note` says what it does print.
+    The three scans (both signed ordinances and the 2025-12-04 minutes) have no text layer and
+    were read from page images; the packet PDFs have a born-digital text layer; the .docx/.DOC
+    files were read from their own text and have no fixed page count (`pages: null`).
+documents:
+- filename: signed-ordinances-2025/O-25-78 TIF- US 68 Property.pdf
+  canonical: 2025-12-18-wilmington-ord-o-25-78-southwest-connector-tif-no-1-signed.pdf
+  date: '2025-12-18'
+  date_note: >-
+    "Passed this 18th day of December, 2025" and "Approved this 18th day of December, 2025",
+    handwritten fills, 0-based p. 3.
+  drive_file_id: 1v5DPSBqysf8gA__jfVcrkk1MklbG31b3
+  drive_folder: 2025 Legislation > Passing Legislation- Signed PDFs > 2025 Ordinances
+  source_url: https://drive.google.com/uc?export=download&id=1v5DPSBqysf8gA__jfVcrkk1MklbG31b3
+  sha256: 8c06372531ac01a38c000fa4e42f0aeee2a2e0535c9f8033c71f9ac371c73eef
+  bytes: 1341534
+  pages: 7
+  fetched_at: '2026-12-23T17:14:11Z'
+  cites: >-
+    Ord. O-25-78 (tax increment financing, R.C. 5709.40(B); emergency), with Exhibit A (parcel
+    285130201000000 and map) and Exhibit B (public infrastructure improvements)
+  status: signed
+  status_note: >-
+    Three ink signatures over President of Council, Clerk of Council and Mayor. No roll call or
+    count of readings is on the instrument. Image-only scan.
+- filename: signed-ordinances-2025/O-25-57 CRA Southwest Connnector Community Reinvestment Area.pdf
+  canonical: 2025-09-18-wilmington-ord-o-25-57-southwest-connector-cra-area-signed.pdf
+  date: '2025-09-18'
+  date_note: >-
+    "Passed this 18th day of September, 2025" and "Approved this 18th day of September, 2025",
+    handwritten fills, 0-based p. 2. The housing survey inside it is dated September 1, 2025
+    (p. 8).
+  drive_file_id: 1Znsju2yoLSqrWyFNMwgCuQJFuWjgbWT1
+  drive_folder: 2025 Legislation > Passing Legislation- Signed PDFs > 2025 Ordinances
+  source_url: https://drive.google.com/uc?export=download&id=1Znsju2yoLSqrWyFNMwgCuQJFuWjgbWT1
+  sha256: 2567ee2fdb6dcb0c0d923183722ee76ec4b81525cf8fc750839bca72867d43fc
+  bytes: 3877224
+  pages: 18
+  fetched_at: '2026-12-23T17:14:15Z'
+  cites: >-
+    Ord. O-25-57 (establishes the Southwest Connector Community Reinvestment Area, R.C.
+    3735.65-.70), with Exhibit A (area), Exhibit B (housing survey), Exhibit C (Housing Council
+    and Tax Incentive Review Council). Recites Ord. O-25-47 (annexation) and O-25-48 (rezoning).
+  status: signed
+  status_note: >-
+    Three ink signatures over President of Council, Clerk of Council and Mayor. No state CRA
+    number is printed anywhere in it. Image-only scan. The file name's "Connnector" is the
+    City's.
+- filename: packet-2025-12-18/O-25-78 Exhibits A & B to TIF Ordinance.pdf
+  canonical: 2025-12-18-packet-wilmington-ord-o-25-78-exhibits-a-b.pdf
+  date: null
+  date_note: >-
+    The document prints no date. It is the exhibit text as circulated for the 2025-12-18 meeting;
+    the same wording appears, hand-stamped "O-25-78 EXHIBIT A / B", at pp. 4-6 of the signed
+    ordinance.
+  drive_file_id: 1hceHyVXObTq1iqztCHdITRjuXFBCNCwY
+  drive_folder: Regular Council 12-18-2025 (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1hceHyVXObTq1iqztCHdITRjuXFBCNCwY
+  sha256: 0ef2baabe339bc6013b62e261d4ee3e3289e1cf5b42a9cc33946865b1aede4f5
+  bytes: 274195
+  pages: 3
+  fetched_at: '2026-12-23T17:14:12Z'
+  cites: Ord. O-25-78, Exhibits A and B (packet copy)
+  status: proposed
+  status_note: Packet copy of exhibits to an ordinance that was then passed; see the signed file.
+- filename: packet-2025-12-18/Letter to City Council Regarding Amazon TIF Final.DOC
+  canonical: 2025-12-11-clinton-county-auditor-letter-to-wilmington-council-amazon-tif.doc
+  date: '2025-12-11'
+  date_note: 'Dateline "December 11, 2025"; signed in type "Terry Habermehl, Clinton County Auditor".'
+  drive_file_id: 1mFiwoI__iTR-uRJQGVnukZ-GCqyx0-we
+  drive_folder: Regular Council 12-18-2025 (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1mFiwoI__iTR-uRJQGVnukZ-GCqyx0-we
+  sha256: 6ca899df75464268d20f2e5f768b0d46a0a92570c403478dc20c8571677519cb
+  bytes: 301568
+  pages: null
+  fetched_at: '2026-12-23T17:14:13Z'
+  cites: >-
+    The County Auditor's letter on the timing of the TIF: land value of about $12,000 per acre
+    at 2025-01-01 against about $183,000 per acre after the tax year 2026 update
+  status: proposed
+  status_note: >-
+    Not legislation: correspondence placed in the packet. `proposed` here means only "packet
+    material, not a signed act". Legacy binary Word file; the upper-case ".DOC" is as served.
+- filename: packet-2025-12-04/O-25-73 CRA Agreement & Compensation Agreement.docx
+  canonical: 2025-12-04-packet-wilmington-ord-o-25-73-ordinance-text-unsigned.docx
+  date: null
+  date_note: >-
+    "Passed this_______ day of_______________, 2025" and the approval line are blank; the school
+    board resolution date it recites is blank. It recites O-25-57 as adopted September 18, 2025.
+  drive_file_id: 15uFlrhOQKZOrsQSohsQ3IvA7qJiV9r0J
+  drive_folder: Regular Council 12-4-2025 (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=15uFlrhOQKZOrsQSohsQ3IvA7qJiV9r0J
+  sha256: 86ccf94be1db9c36708a0e6ae492371eca81d376a6779975bcd449fc66b76a9c
+  bytes: 252422
+  pages: null
+  fetched_at: '2026-12-23T17:14:16Z'
+  cites: >-
+    Ord. O-25-73 (would approve the CRA Agreement and the school Compensation Agreement); recites
+    state CRA No. 027-85792-404
+  status: proposed
+  status_note: >-
+    Despite its name this file is the ORDINANCE text, not the agreements. Unsigned. First reading
+    2025-12-04 per that meeting's minutes; no signed copy was in the City's signed-ordinances
+    folder, nor in its failed/tabled/withdrawn folders.
+- filename: packet-2025-12-04/O-25-73 Exhibit A - CRA Agreement.pdf
+  canonical: 2025-12-04-packet-wilmington-ord-o-25-73-exhibit-a-cra-agreement-form.pdf
+  date: null
+  date_note: >-
+    Effective date blank; signature page blank. Its recitals anticipate adoption "on November 20,
+    2025", which is a drafted expectation, not a date of this document.
+  drive_file_id: 1N00phEQ4YHhfhFV76kmHs59dQbGIl3ZH
+  drive_folder: Regular Council 12-4-2025 (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1N00phEQ4YHhfhFV76kmHs59dQbGIl3ZH
+  sha256: 48f9084b22321b5575a6fdf619a512c45dd2a02843bb217f3be058a46f259e46
+  bytes: 1052925
+  pages: 26
+  fetched_at: '2026-12-23T17:14:17Z'
+  cites: >-
+    Form of Community Reinvestment Area Agreement among the City, the Clinton County Port
+    Authority and Amazon Data Services, Inc. (100% / 30 years per building; 30% PILOT; $1,850,000
+    one-time payment), Exhibits A-E
+  status: proposed
+  status_note: >-
+    SAME NAME as the 2025-11-25 packet file, different bytes. Exhibit E here reads "CCPA Payment
+    Invoice & ACH Instructions / (Attached)" with nothing attached. PDF metadata (not content)
+    shows this copy last modified 2025-11-18, i.e. it is the OLDER save although it sat in the
+    later packet.
+- filename: packet-2025-11-25/O-25-73 Exhibit A - CRA Agreement.pdf
+  canonical: 2025-11-25-packet-wilmington-ord-o-25-73-exhibit-a-cra-agreement-form.pdf
+  date: null
+  date_note: >-
+    Effective date blank; signature page blank. Same anticipatory "November 20, 2025" recitals
+    as the other copy.
+  drive_file_id: 1uFMXORZSlHLIa3XH3BtwMKpTvD57DWcV
+  drive_folder: Rescheduled-Special Council- Economic Development Discussion 11-25-2025 (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1uFMXORZSlHLIa3XH3BtwMKpTvD57DWcV
+  sha256: 06d25cd816a095f43579544d241f46edff08ac83d0bee4cb49d4914d390bad22
+  bytes: 1451167
+  pages: 26
+  fetched_at: '2026-12-23T17:14:18Z'
+  cites: >-
+    Form of Community Reinvestment Area Agreement — Sections 1-35 word-for-word the same as the
+    2025-12-04 packet copy
+  status: proposed
+  status_note: >-
+    SAME NAME as the 2025-12-04 packet file, different bytes. Three exhibit pages differ: the
+    p. 16 heading ("Tax Parcel Number(s)"), the position of the "D-1" label on p. 22, and Exhibit
+    E on p. 25, which here reads "ACH Payment Instructions / [Redacted]". PDF metadata (not
+    content) shows this copy last modified 2025-11-25, the NEWER save.
+- filename: packet-2025-11-20/O-25-73 Exhibit B - School Compensation Agreement.pdf
+  canonical: 2025-11-20-packet-wilmington-ord-o-25-73-exhibit-b-school-compensation-agreement-form.pdf
+  date: null
+  date_note: >-
+    "this ______ day of _____, 2025" is blank; the attached draft Board of Education resolution
+    is dated "November __, 2025" with the day blank.
+  drive_file_id: 1rZe2pvShlgz-ySlZVFYmKHwjq3zY0RXi
+  drive_folder: Regular Council 11-20-2025 (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1rZe2pvShlgz-ySlZVFYmKHwjq3zY0RXi
+  sha256: 3358db146601bbcf1dbad6eff64c8031179f2573fec8d59d4ab28ed369eafec6
+  bytes: 474561
+  pages: 20
+  fetched_at: '2026-12-23T17:14:19Z'
+  cites: >-
+    Form of Compensation Agreement "(Project Apollo)" among the Wilmington City School District,
+    the City and the Clinton County Port Authority (PILOT shares 48.276% / 46.724% / 5.000%), with
+    a draft school board resolution
+  status: proposed
+  status_note: Unsigned form; its Exhibit A map and Exhibit B are marked "(To be attached)".
+- filename: packet-2026-12-03/R-26-57 Resolution -AWS Development Agreement.docx
+  canonical: 2026-12-03-packet-wilmington-res-r-26-57-resolution-text-unsigned.docx
+  date: null
+  date_note: '"Passed this ____ day of ___________, 2026" and the approval line are blank.'
+  drive_file_id: 1r7PqQ6Nt5bJbfM8_xq60jhlFQMae6sED
+  drive_folder: 2026-12-03 Regular Council (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1r7PqQ6Nt5bJbfM8_xq60jhlFQMae6sED
+  sha256: d59e0b81b95512b9d25dffbc444fb932781f50c30ca33b23763ff5ea486aee2e
+  bytes: 9388
+  pages: null
+  fetched_at: '2026-12-23T17:14:20Z'
+  cites: >-
+    Res. R-26-57 (would authorize the Mayor to enter into a Development and Water Services
+    Agreement with Amazon Data Services, Inc.)
+  status: proposed
+  status_note: Unsigned. Tabled 7-0 on 2026-12-03 per that meeting's draft minutes.
+- filename: packet-2026-12-03/R-26-57 Exhibit A- CMH165 - Development and Water Services Agreement (Rev. 26 Oct. 2026).docx
+  canonical: 2026-12-03-packet-wilmington-res-r-26-57-exhibit-a-development-and-water-services-agreement-form.docx
+  date: null
+  date_note: >-
+    Effective date "__________________, 2026" is blank and the text prints no revision date. "Rev.
+    26 Oct. 2026" is the FILE NAME's statement, not the document's; it is kept as received and
+    not adopted as a content date.
+  drive_file_id: 1gj2c3v0GAaqYeq2VkA7os7qExAUlT3MN
+  drive_folder: 2026-12-03 Regular Council (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1gj2c3v0GAaqYeq2VkA7os7qExAUlT3MN
+  sha256: ad8fb3c0fb2edd24ea638e8a8d39bd5a7ccfb95cf1b7734fd81cb0a4c2765573
+  bytes: 5592601
+  pages: null
+  fetched_at: '2026-12-23T17:14:22Z'
+  cites: >-
+    Form of Development and Water Services Agreement between the City and Amazon Data Services,
+    Inc. ($39,500,000 Developer Cap; 613,500 GPD water and 305,000 GPD sewer reserved; 20-year
+    services term), Exhibits A-G
+  status: proposed
+  status_note: >-
+    Unsigned form; no tracked changes in the file. Section numbers are Word auto-numbers and do
+    not survive plain-text extraction. Several exhibits are embedded images, including the
+    Exhibit A legal description and maps marked "CONFIDENTIAL" / "PRELIMINARY".
+- filename: packet-2026-12-17/2026-12-03 Regular Council Minutes.docx
+  canonical: 2026-12-03-wilmington-city-council-regular-session-minutes-draft.docx
+  date: '2026-12-03'
+  date_note: 'Header "December 3, 2026"; body "convened in regular session on Thursday, December 3, 2026".'
+  drive_file_id: 17qjeQ2OYvZ_ddpig3gB3o4n6zyLP4ITW
+  drive_folder: 2026-12-17 Regular Council (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=17qjeQ2OYvZ_ddpig3gB3o4n6zyLP4ITW
+  sha256: b6c1101749c55d1fab860d2de57f08a4b7ebf8e03aeade32f2b4645e13d662ea
+  bytes: 25846
+  pages: null
+  fetched_at: '2026-12-23T17:14:22Z'
+  cites: Res. R-26-57 tabled 7-0; a public comment on the agreement's Section 4.5 cap
+  status: proposed
+  status_note: >-
+    DRAFT minutes: the President's and Clerk's signature lines are blank, and the file sat in the
+    NEXT meeting's packet, i.e. presented for approval. Whether they were approved is not known.
+    The file's own properties carry a word-processing library's default template stamp (creator
+    "python-docx", created 2013-12-23), which dates the template and nothing about the meeting.
+- filename: approved-minutes-2025/2025-12-04 Council Minutes.pdf
+  canonical: 2025-12-04-wilmington-city-council-regular-session-minutes.pdf
+  date: '2025-12-04'
+  date_note: 'Header "December 4, 2025"; body "met in regular session on Thursday, December 4, 2025", 0-based p. 0.'
+  drive_file_id: 1YSffanXUv_0Wy2Lm4yJYB1rZwv9MDKzj
+  drive_folder: Approved Minutes > Regular Council 2025
+  source_url: https://drive.google.com/uc?export=download&id=1YSffanXUv_0Wy2Lm4yJYB1rZwv9MDKzj
+  sha256: 720433e28405593efe025ae57802776b81487f27b835cae21ed368e5c2585eae
+  bytes: 371821
+  pages: 5
+  fetched_at: '2026-12-23T17:14:23Z'
+  cites: >-
+    Ord. O-25-73 — motion for first reading carried 5 aye, 1 no, 1 abstention (0-based p. 3);
+    the Port Authority's presentation on the Community Reinvestment Area
+  status: signed
+  status_note: >-
+    Signed by the President of Council and the Clerk (p. 4). `signed` describes these minutes,
+    not O-25-73, which they show only at first reading. Image-only scan.

@@ -493,5 +493,16 @@
     "source": "data/extracted/findlay/warn/goodyear-tall-timbers-mold-2026.warn.yaml · data/extracted/findlay/warn/michigan-sugar-findlay-2025.warn.yaml · data/extracted/findlay/dislocation-and-brownfields.md",
     "issue": 1466,
     "note": null
+  },
+  {
+    "id": "INCENTIVE-INSTRUMENTS-NEGATIVE",
+    "kind": "question",
+    "status": "unanswered",
+    "tag": "open",
+    "title": "No tax-incentive instrument for the Megawatt Hub was found on the County's record",
+    "detail": "A dated negative, not an absence. Searched 2026-12-23: the Hancock County Commissioners' AgendaCenter full-text search returned zero hits for One Energy, Megawatt Hub, tax increment, TIRC, reinvestment area and compensation agreement. \"One Power\" returned one hit, the minutes of 2025-06-18, which were fetched and read: three pages, Resolutions #400-25 to #410-25, and no item on One Power, a data center or any incentive, so the hit did not reflect the document. \"Enterprise zone\" returned one hit, the 2026-04-30 meeting, which is in the corpus and has not been read for this question. The City of Findlay's site refused automated access (HTTP 403), so the City's legislation was not searched at all. The three Ohio Tax Credit Authority minutes read (2023-09-25, 2025-10-27, 2026-03-02) carry no Hancock County item. WHERE IT STOPPED: the City's own record, the 2026-04-30 county minutes, and the County Auditor, where no review-council or abatement page was found. This site carries no incentive register because no instrument was found, not because none can exist.\n",
+    "source": "data/documents/findlay/hancock-county-commissioners/filename-map.yaml · data/documents/odd/tca/README.md",
+    "issue": null,
+    "note": "The request that would be needed: R.C. 149.43 to the City of Findlay and to the Hancock County Commissioners for any enterprise-zone, CRA or TIF agreement naming One Energy, One Power or the Megawatt Hub parcels. An answer that none exists would close this."
   }
 ]

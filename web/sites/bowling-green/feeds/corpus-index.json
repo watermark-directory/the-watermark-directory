@@ -50,7 +50,7 @@
     "label": "Bowling Green · Middleton Twp",
     "scope": "site",
     "links_out": 3,
-    "links_in": 50,
+    "links_in": 51,
     "lines": 14,
     "updated": null
   },
@@ -1164,6 +1164,17 @@
     "links_in": 0,
     "lines": 22,
     "updated": "2026-11-02"
+  },
+  {
+    "id": "record/bowling-green-incentive-instruments",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Meta \"Project Accordion\" (Liames LLC, Middleton Township, Wood County) — the incentive",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-23"
   },
   {
     "id": "record/bowling-green-land-assembly",

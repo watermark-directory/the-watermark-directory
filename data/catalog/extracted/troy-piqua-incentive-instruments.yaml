@@ -1,0 +1,40 @@
+id: troy-piqua-incentive-instruments
+title: Troy · Piqua — Project Klondike incentive and development instruments (the register)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Seven documents from the City of Piqua Document Center, fetched 2026-12-23: TIF Ordinance
+    O-18-25, Resolution R-114-25, the Development Agreement, the TIF Agreement, the TIF
+    Compensation Agreement with the school districts, and the Development Agreement's First and
+    Second Amendments. Bytes and provenance:
+    data/documents/troy-piqua/city-commission/filename-map.yaml. Six are image-only scans, read
+    by OCR at 300 DPI with every figure carried verified against the rendered page image.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:troy-piqua
+storage:
+- relpath: extracted/troy-piqua/incentive-instruments.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- incentive-package
+- tax-increment-financing
+- development-agreement
+- school-compensation
+- project-klondike
+- j5-development
+- miami-county
+- piqua
+- troy-piqua
+notes: >-
+  The per-site register the impact study's fiscal chapter reads. The TIF ordinance and the
+  authorizing resolution are signed, and the TIF, school compensation and development agreements
+  and both amendments are executed. The CRA exemption they all rest on is carried by recital
+  only: neither CRA resolution and no CRA agreement is held. No document states a dollar value
+  for the exemption. Regenerate by re-reading the cited source PDFs; nothing here is
+  machine-derived.

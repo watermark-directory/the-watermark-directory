@@ -201,7 +201,15 @@ def test_no_collision_across_the_committed_corpus() -> None:
     # 2027 PIPP Rider update), `grid/puco-26-1165-el-pip/PUCOGoogle.pdf` — the corpus's first filing
     # pulled from PUCO DIS itself; flat under `grid/` because the rider is AEP-territory-wide.
     # Reviewed: 3426 rels, 3426 distinct rels, 3426 distinct handles — the new handle is `azxa8pkm`.
-    assert len(rels) == 3426, "a corpus change belongs in review, not a silent collision"
+    # 3426 → 3431: five sources of the network incentive registers that reach the LIMA bundle — two
+    # Apollo Career Center board proceedings (`lima/apollo-career-center/PROCEEDS-051925.pdf`,
+    # `PROCEEDS-062325.pdf`: `lima/` is Lima's own prefix) and three Ohio Tax Credit Authority
+    # minutes (`odd/tca/`: network-global — the 2023-09-25, 2025-10-27 and 2026-03-02 meetings).
+    # The other thirty-nine sources of that pull sit under peer-site prefixes and never reach this
+    # bundle. Committed, NOT published: both shelves are default-deny.
+    # Reviewed: 3431 rels, 3431 distinct rels, 3431 distinct handles — the new handles are
+    # `12emwx6e`, `3avybtjy`, `f5p6m0n3`, `ngj2ka35` and `tx2w8x4p`. Checked as a set.
+    assert len(rels) == 3431, "a corpus change belongs in review, not a silent collision"
     assert len({document_id(rel) for rel in rels}) == len(rels)
     # The count alone is a weak proxy: a delete-one-add-one leaves it unmoved. Name all four
     # committed BOSC-1A eDocs. The two plan sets were DEFERRED on the Git-LFS budget until #2090,

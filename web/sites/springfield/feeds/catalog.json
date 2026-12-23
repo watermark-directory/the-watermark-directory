@@ -760,6 +760,62 @@
     }
   },
   {
+    "id": "springfield-incentive-instruments",
+    "title": "Springfield — 5C CMH01 incentive instruments (the register)",
+    "scope": "extracted",
+    "collection": "springfield",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "A register over the signed City of Springfield Ordinance 24-341 and the approved minutes of 2024-12-17, which this corpus already holds (data/documents/springfield/city-commission/filename-map.yaml), and one source fetched 2026-12-23: the Ohio Tax Credit Authority minutes of 2025-10-27 from the Ohio DAM (data/documents/odd/tca/README.md), born-digital and read from its text layer.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:springfield",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "incentive-package",
+      "enterprise-zone",
+      "tax-abatement",
+      "state-tax-exemption",
+      "data-center-sales-tax",
+      "cmh01",
+      "5c-data-centers",
+      "constant-company",
+      "clark-county",
+      "springfield"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/springfield/incentive-instruments.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "8bb0831de553d15ee9a6929461972a1d9012eba7fa04e10fd3566edb29f69291",
+      "size_bytes": 10478,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "A register over the signed City of Springfield Ordinance 24-341 and the approved minutes of 2024-12-17, which this corpus already holds (data/documents/springfield/city-commission/filename-map.yaml), and one source fetched 2026-12-23: the Ohio Tax Credit Authority minutes of 2025-10-27 from the Ohio DAM (data/documents/odd/tca/README.md), born-digital and read from its text layer.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "springfield-record",
     "title": "Springfield — the governance record (Ord. 24-341 Enterprise Zone, Ord. 26-189 moratorium, the county I-2 data-center regime, the five airport/JEDD rezonings)",
     "scope": "extracted",

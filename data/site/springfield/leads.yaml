@@ -145,7 +145,7 @@ leads:
     payroll, $901,311,378 fixed assets, term 2026-01-01 to 2035-12-31. No address is given. [inference] it is the
     Vultr tranche at the 5C campus, but nothing on that record says so. Owed: the TCA agreement and its project
     location; Crusoe''s reported December 2025 award was not found in TCA minutes.'
-  source: https://dam.assets.ohio.gov/image/upload/development.ohio.gov/business/stateincentives/Meeting_Minutes_10.27.2025.pdf
+  source: data/extracted/springfield/incentive-instruments.yaml (STATE-DATA-CENTER-TAX-EXEMPTION) · data/documents/odd/tca/Meeting_Minutes_10.27.2025.pdf
   issue: 1413
 - id: NDA-REQUEST
   kind: question

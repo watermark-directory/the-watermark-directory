@@ -320,6 +320,60 @@
     }
   },
   {
+    "id": "bowling-green-incentive-instruments",
+    "title": "Bowling Green — Meta Project Accordion incentive instruments (the register)",
+    "scope": "extracted",
+    "collection": "bowling-green",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "A register over two instruments this corpus already holds: the Wood County Commissioners' journal carrying Resolution 23-01249 (2023-09-28) and the Middleton Township minutes of 2023-09-20 (data/documents/bowling-green/{commissioners,middleton-township}/filename-map.yaml). The register quotes their reviewed extractions and re-keys nothing. No new source was fetched for this site: the executed CRA agreement and the three school compensation agreements are not published.",
+    "external_url": null,
+    "license": "Public record (Ohio county commissioners' journal; township trustees' minutes)",
+    "access_tier": "public",
+    "site_scope": "site:bowling-green",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "incentive-package",
+      "cra",
+      "tax-abatement",
+      "school-compensation",
+      "project-accordion",
+      "liames",
+      "wood-county",
+      "bowling-green"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/bowling-green/incentive-instruments.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "06c2b635e20cf2905e208676b84b48148bc9b18a7d1bc344f9aff0374c6df1c3",
+      "size_bytes": 9425,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "A register over two instruments this corpus already holds: the Wood County Commissioners' journal carrying Resolution 23-01249 (2023-09-28) and the Middleton Township minutes of 2023-09-20 (data/documents/bowling-green/{commissioners,middleton-township}/filename-map.yaml). The register quotes their reviewed extractions and re-keys nothing. No new source was fetched for this site: the executed CRA agreement and the three school compensation agreements are not published.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "bowling-green-record",
     "title": "Bowling Green — the governance record (CRA Resolution 23-01249, the seller-name rezonings, the contested 2026 roll call, the Liames land assembly)",
     "scope": "extracted",

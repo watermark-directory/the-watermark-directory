@@ -245,8 +245,19 @@ leads:
     was not found either (the download category returns 404), so the posting date and agenda are
     unknown. ⚠️ §5.6 vests the project against County rules adopted after the Effective Date, so
     the date of execution decides which rules apply.
+    UPDATE 2026-12-23: the linking page is found (adamscountyoh.gov/development-agreement-proposed/,
+    still titled "PROPOSED", listing date 2026-11-02), and the Commissioners' minutes were read
+    from 2026-10-26 through 2026-12-14, the latest posted. The agreement was presented on
+    2026-11-02 and not voted. On 2026-11-09 counsel said it "would be contingent upon an incentive
+    agreement", and Commissioner Jones "stated the board would not be signing the proposed
+    development agreement today". On 2026-12-07 the Board said "there is not an updated
+    agreement" and "nothing has been signed". No resolution approving it appears in those eight
+    meetings. One act did pass: Res. 2026-492 (2026-11-23, Jones and Hayslip aye, Moore Holt
+    absent) approving a Wastewater Treatment Plant Agreement with Amazon Data Services, which is
+    not attached to the minutes and is not held.
   source: >-
-    data/documents/west-union/county/filename-map.yaml ·
+    data/documents/west-union/county/filename-map.yaml (the draft; the minutes of 10-26-26 to
+    12-14-26) ·
     data/extracted/west-union/county/2026-10-30-amazon-data-services-development-agreement.parties.yaml
     (DA-EXECUTED, DA-POSTING-CONTEXT)
   note: >-
@@ -281,10 +292,28 @@ leads:
     "acceptable to Developer". Not held: the CRA resolution and agreement (term, percentage), the
     JEDD contract, Sprigg Township's amending resolution, and any school-board notice or
     compensation agreement.
+    SEARCHED 2026-12-23, AND WHERE IT STOPPED: the Commissioners' minutes of the eight regular
+    sessions from 2026-10-26 to 2026-12-14 carry no CRA resolution, no JEDD contract and no
+    incentive agreement at any reading. They carry four executive sessions on "Confidential
+    Business Information of an Applicant for Economic Development Assistance" (Res. 2026-473,
+    2026-493, 2026-513 and 2026-532; the third with the Sprigg Township Trustees). Counsel said on
+    2026-11-09 that "An incentive agreement would require a public meeting", and on 2026-11-30
+    the Board said there is no "updated business plan or incentive plan" and that one "will be
+    shared with the public". So as of 2026-12-14 the incentive is under negotiation and
+    unadopted. There is no instrument to register, which is why this site carries no incentive
+    register, and the producer of the gap is the Adams County Board of Commissioners. The search
+    stopped at the County's posted minutes: Sprigg Township's and the Village of Manchester's own
+    records were not searched, and the three Ohio Tax Credit Authority minutes read (2023-09-25,
+    2025-10-27, 2026-03-02) carry no Adams County item.
   source: >-
     data/extracted/west-union/county/2026-10-30-amazon-data-services-development-agreement.parties.yaml
-    (DA-CRA-JEDD, DA-INCENTIVES-CONTINGENCY, DA-CRA-JEDD-INSTRUMENTS)
-  note: OWED RECORD — County, Sprigg Township and Village of Manchester records.
+    (DA-CRA-JEDD, DA-INCENTIVES-CONTINGENCY, DA-CRA-JEDD-INSTRUMENTS) ·
+    data/documents/west-union/county/filename-map.yaml (the minutes of 10-26-26 to 12-14-26)
+  note: >-
+    OWED RECORD — County, Sprigg Township and Village of Manchester records. The request that
+    would be needed: R.C. 149.43 to the Adams County Commissioners for any CRA resolution or
+    agreement, JEDD contract and incentive term sheet for the project, and for the Wastewater
+    Treatment Plant Agreement approved by Res. 2026-492.
 
 - id: ODOT-PROJECT-GALAXY-TIS
   kind: question

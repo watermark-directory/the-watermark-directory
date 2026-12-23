@@ -1,0 +1,40 @@
+id: springfield-incentive-instruments
+title: Springfield — 5C CMH01 incentive instruments (the register)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    A register over the signed City of Springfield Ordinance 24-341 and the approved minutes of
+    2024-12-17, which this corpus already holds
+    (data/documents/springfield/city-commission/filename-map.yaml), and one source fetched
+    2026-12-23: the Ohio Tax Credit Authority minutes of 2025-10-27 from the Ohio DAM
+    (data/documents/odd/tca/README.md), born-digital and read from its text layer.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:springfield
+storage:
+- relpath: extracted/springfield/incentive-instruments.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- incentive-package
+- enterprise-zone
+- tax-abatement
+- state-tax-exemption
+- data-center-sales-tax
+- cmh01
+- 5c-data-centers
+- constant-company
+- clark-county
+- springfield
+notes: >-
+  The per-site register the impact study's fiscal chapter reads. The City instrument is the
+  signed ordinance with the agreement form attached, unexecuted (100% / 15 years on real
+  property, about $1,306,250,000). The State instrument is a 50% / 10-year sales-and-use-tax
+  exemption for The Constant Company, LLC (2025-10-27, 4-0, $901,311,378 fixed-asset
+  investment); the minutes give no address, so its link to this campus is an inference and is
+  tagged as one. Regenerate by re-reading the cited sources; nothing here is machine-derived.

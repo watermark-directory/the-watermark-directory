@@ -1,0 +1,76 @@
+meta:
+  collection: documents/wilmington
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2026-12-23T17:26:32+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 12
+    bytes: 15025252
+    distinct_addresses: 12
+artifacts:
+- rel: documents/wilmington/council/approved-minutes-2025/2025-12-04 Council Minutes.pdf
+  sha256: 720433e28405593efe025ae57802776b81487f27b835cae21ed368e5c2585eae
+  bytes: 371821
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wilmington/council/packet-2025-11-20/O-25-73 Exhibit B - School Compensation Agreement.pdf
+  sha256: 3358db146601bbcf1dbad6eff64c8031179f2573fec8d59d4ab28ed369eafec6
+  bytes: 474561
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wilmington/council/packet-2025-11-25/O-25-73 Exhibit A - CRA Agreement.pdf
+  sha256: 06d25cd816a095f43579544d241f46edff08ac83d0bee4cb49d4914d390bad22
+  bytes: 1451167
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wilmington/council/packet-2025-12-04/O-25-73 CRA Agreement & Compensation Agreement.docx
+  sha256: 86ccf94be1db9c36708a0e6ae492371eca81d376a6779975bcd449fc66b76a9c
+  bytes: 252422
+  media_type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  redistributable: true
+- rel: documents/wilmington/council/packet-2025-12-04/O-25-73 Exhibit A - CRA Agreement.pdf
+  sha256: 48f9084b22321b5575a6fdf619a512c45dd2a02843bb217f3be058a46f259e46
+  bytes: 1052925
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wilmington/council/packet-2025-12-18/Letter to City Council Regarding Amazon TIF Final.DOC
+  sha256: 6ca899df75464268d20f2e5f768b0d46a0a92570c403478dc20c8571677519cb
+  bytes: 301568
+  media_type: application/msword
+  redistributable: true
+- rel: documents/wilmington/council/packet-2025-12-18/O-25-78 Exhibits A & B to TIF Ordinance.pdf
+  sha256: 0ef2baabe339bc6013b62e261d4ee3e3289e1cf5b42a9cc33946865b1aede4f5
+  bytes: 274195
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wilmington/council/packet-2026-12-03/R-26-57 Exhibit A- CMH165 - Development and Water
+    Services Agreement (Rev. 26 Oct. 2026).docx
+  sha256: ad8fb3c0fb2edd24ea638e8a8d39bd5a7ccfb95cf1b7734fd81cb0a4c2765573
+  bytes: 5592601
+  media_type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  redistributable: true
+- rel: documents/wilmington/council/packet-2026-12-03/R-26-57 Resolution -AWS Development Agreement.docx
+  sha256: d59e0b81b95512b9d25dffbc444fb932781f50c30ca33b23763ff5ea486aee2e
+  bytes: 9388
+  media_type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  redistributable: true
+- rel: documents/wilmington/council/packet-2026-12-17/2026-12-03 Regular Council Minutes.docx
+  sha256: b6c1101749c55d1fab860d2de57f08a4b7ebf8e03aeade32f2b4645e13d662ea
+  bytes: 25846
+  media_type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  redistributable: true
+- rel: documents/wilmington/council/signed-ordinances-2025/O-25-57 CRA Southwest Connnector Community
+    Reinvestment Area.pdf
+  sha256: 2567ee2fdb6dcb0c0d923183722ee76ec4b81525cf8fc750839bca72867d43fc
+  bytes: 3877224
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wilmington/council/signed-ordinances-2025/O-25-78 TIF- US 68 Property.pdf
+  sha256: 8c06372531ac01a38c000fa4e42f0aeee2a2e0535c9f8033c71f9ac371c73eef
+  bytes: 1341534
+  media_type: application/pdf
+  redistributable: true

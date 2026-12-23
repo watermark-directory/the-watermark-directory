@@ -6,7 +6,7 @@
     "label": "Fort Wayne",
     "scope": "site",
     "links_out": 3,
-    "links_in": 17,
+    "links_in": 18,
     "lines": 14,
     "updated": null
   },
@@ -977,6 +977,17 @@
     "links_in": 0,
     "lines": 22,
     "updated": "2026-06-23"
+  },
+  {
+    "id": "record/fort-wayne-incentive-instruments",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Google \"Project Zodiac\" / Hatchworks LLC (5801 Adams Center Road, Fort Wayne, Allen County,",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-23"
   },
   {
     "id": "record/fort-wayne-wwtp-in0032191-dmr",

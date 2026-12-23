@@ -82,8 +82,8 @@
     "status": "unanswered",
     "tag": "open",
     "title": "What do the executed development and TIF agreements actually say?",
-    "detail": "The minutes record that the trustees approved a development agreement (Res. 2023-184) and a 70-30 TIF agreement with no bonds (Res. 2023-214), a $475,000 one-time payment, and \"annual payments to the Township, Perkins Schools and EHOVE\". The executed agreements are not in hand, so the annual amounts, the term and whether Aligned reimbursed the township's counsel fees are open. A public-records request to Perkins Township is the route.\n",
-    "source": "data/extracted/sandusky/data-centers.md §2 (executed agreement not in hand [open]); data/extracted/sandusky/perkins-township/; tracked in",
+    "detail": "The minutes record that the trustees approved a development agreement (Res. 2023-184) and a 70-30 TIF agreement with no bonds (Res. 2023-214), a $475,000 one-time payment, and \"annual payments to the Township, Perkins Schools and EHOVE\". The executed agreements are not in hand, so the annual amounts, the term and whether Aligned reimbursed the township's counsel fees are open. A public-records request to Perkins Township is the route. The State's 75% / 15-year exemption (Ohio Tax Credit Authority, 2023-09-25) is likewise held only as the Authority's motion, which names neither the tax nor an investment figure. The township Tax Incentive Review Council's report behind Res. 2025-37 is the one record here that would account for the TIF, and it is not held either.\n",
+    "source": "data/extracted/sandusky/incentive-instruments.yaml; data/extracted/sandusky/data-centers.md §2 (executed agreement not in hand [open]); data/extracted/sandusky/perkins-township/; tracked in",
     "issue": null,
     "note": null
   },

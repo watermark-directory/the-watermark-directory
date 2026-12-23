@@ -57,3 +57,16 @@ documents:
   cites: >-
     Public forum only (printed page 4): a resident's statement about backup generators at Aligned.
     No act of the board concerns the project, so no resolution record is extracted.
+# Added 2026-12-23 (the network incentive registers). Fetched from the township's WordPress
+# uploads on 2026-12-23; the meeting date is read from the minutes' own header.
+- filename: March-19-2025-Special-Session-Minutes.pdf
+  canonical: 2025-03-19-perkins-trustees-special-session-minutes.pdf
+  meeting_date: '2025-03-19'
+  source_url: https://perkinstownship.com/wp-content/uploads/2025/04/March-19-2025-Special-Session-Minutes.pdf
+  sha256: 5d0ad4dde64632dada26507ba4a4a29ab7cd4fdb3de12e04438ea9e06dc8db53
+  bytes: 134440
+  pages: 3
+  fetched_at: '2026-12-23'
+  cites: >-
+    Res. 2025-34 (amends Res. 2025-11, Tax Incentive Review Council membership); the
+    Administrator's statement that the Council "was established in December of 2023".
