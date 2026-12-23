@@ -21,6 +21,8 @@ independent axes**, each authored in a different place:
    is ``meta.checked_on`` / ``as_of``.
 2. **committed** — the last commit date for the path, from git. Independent of the file's *content*
    entirely, so it catches a register whose prose date was never advanced when the file was edited.
+   Unavailable on a shallow clone, which would answer with HEAD's date for every path: the axis
+   reads ``None`` there and the report says so (:attr:`StalenessReport.shallow_history`).
 3. **expected** — the cadence, from somewhere else again: the catalog entry for a register
    (``data/catalog/<scope>/<id>.yaml``, reviewed separately), and a *dated trigger* for a watch.
 
@@ -120,6 +122,26 @@ def parse_prose_status_date(text: str) -> date | None:
     return dates[-1] if dates else None
 
 
+def _is_shallow(repo_root: Path) -> bool:
+    """Whether ``repo_root``'s history is truncated (``git clone --depth N``).
+
+    ``False`` when git cannot answer (missing binary, not a repository): the date read fails on
+    its own there and already reports ``None``.
+    """
+    try:
+        proc = subprocess.run(
+            ["git", "rev-parse", "--is-shallow-repository"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return proc.returncode == 0 and proc.stdout.strip() == "true"
+
+
 def _git_last_commit_date(path: Path, *, repo_root: Path) -> date | None:
     """The author date of the last commit touching ``path``, or ``None`` if git cannot say.
 
@@ -129,7 +151,16 @@ def _git_last_commit_date(path: Path, *, repo_root: Path) -> date | None:
 
     ``None`` on any failure (not a repo, path never committed, git absent) and the caller reports
     ``unknown``. A reporter that treated "git could not answer" as "today" would invert.
+
+    **A shallow clone is such a failure, though git does not call it one.** Its boundary commit
+    lists every path in the tree, so ``git log -1 -- <path>`` succeeds and answers with the
+    boundary's date — HEAD's, at depth 1 — for every file. That is the inversion exactly: a
+    register carrying no date of its own would be aged from the day of the checkout and reported
+    ``current``, and every subject would diverge from its declared date by the same amount. The
+    same hazard, and the same answer, as :func:`watermark.site.corpus_index._git_commit_dates`.
     """
+    if _is_shallow(repo_root):
+        return None
     try:
         proc = subprocess.run(
             ["git", "log", "-1", "--format=%aI", "--", str(path)],
@@ -606,6 +637,11 @@ class StalenessReport(BaseModel):
 
     asof: date
     subjects: list[Subject]
+    # The checkout's git history is truncated, so axis 2 (`committed`) is `None` on EVERY subject
+    # — not because no path was ever committed, but because a shallow clone would have dated them
+    # all to its boundary commit. Carried on the report so a reader is told once, at the top,
+    # rather than left to infer it from a column of blanks.
+    shallow_history: bool = False
 
     def of_kind(self, kind: Kind) -> list[Subject]:
         return [s for s in self.subjects if s.kind == kind]
@@ -644,4 +680,4 @@ def build_report(
     repo_root = repo_root or settings.data_dir.parent
     subjects = register_subjects(settings=settings, today=today, repo_root=repo_root)
     subjects += watch_subjects(settings=settings, today=today, repo_root=repo_root)
-    return StalenessReport(asof=today, subjects=subjects)
+    return StalenessReport(asof=today, subjects=subjects, shallow_history=_is_shallow(repo_root))

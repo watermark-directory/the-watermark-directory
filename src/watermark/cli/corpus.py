@@ -68,6 +68,7 @@ def corpus_staleness(
             json.dumps(
                 {
                     "asof": report.asof.isoformat(),
+                    "shallow_history": report.shallow_history,
                     "subjects": [s.model_dump(mode="json") for s in subjects],
                 },
                 indent=2,
@@ -76,6 +77,14 @@ def corpus_staleness(
         return
 
     console.print(f"[bold]corpus staleness[/] — as of {report.asof.isoformat()}\n")
+    if report.shallow_history:
+        console.print(
+            "[bold red]SHALLOW CLONE[/] — git history is truncated, so no subject has a commit "
+            "date.\n"
+            "[dim]A shallow clone dates every path to its boundary commit, which would age an "
+            "undated register from the day of the checkout. Standings below rest on declared "
+            "dates only; run `git fetch --unshallow` for the full report.[/]\n"
+        )
 
     for order, heading in (
         ("overdue", "OVERDUE — past a declared cadence"),
