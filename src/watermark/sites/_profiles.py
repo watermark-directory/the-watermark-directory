@@ -797,6 +797,14 @@ _FORT_WAYNE = SiteProfile(
             # [inference] the rating is back-derived from heat input — the permit states no
             # electrical rating at all, so any backup total resting on it is an inference too.
             genset_rating_basis=GensetRatingBasis.DERIVED,
+            # air_permit_relpath stays unwired: the committed extraction (idem/fort-wayne/
+            # 47378f.idem.yaml, written for the power basis) carries the 240 tpy NOx cap and the
+            # heat input and nothing the cap is counted with. The permit PDF does carry it —
+            # condition D.1.3 is a fuel-use formula (0.6 lb NOx/gal at <=25% electric load, 0.3
+            # above), and the TSD's Appendix A tabulates vendor fuel burn (gal/hr) and lb/hr by
+            # load for two candidate engines. `watermark.air.permit` models that shape; getting
+            # the figures into the extraction is a reviewed re-extraction, and which vendor row
+            # stands for each load bin is a choice to record there, not here.
             # No genset_total_mw: unlike Lima's ~313 MW, no backup TOTAL is stated on this record
             # (the ~102 MW below is this profile's own arithmetic). A consumer that needs one
             # derives it from the components and must label it derived — never [verified].
@@ -2066,8 +2074,17 @@ _SPRINGFIELD = SiteProfile(
     # reads `live`. The IT load is DERIVED [inference] from that backup at the network's N+1 ratios
     # (the Sandusky/Fort Wayne convention); the redundancy configuration is not on the record. The
     # City FAQ's 150 MW max load and the ~900 MW buildout are NOT supported by this fleet and stay
-    # [open]. `air_permit_relpath` is deliberately NOT wired: the air dispatch model reads Lima's
-    # per-engine lb/hr shape, and this permit caps NOx by a fuel-use formula (Sandusky's reason).
+    # [open]. `air_permit_relpath` is deliberately NOT wired, and the reason is the permit, not the
+    # reader (`watermark.air.permit` reads this extraction's cap). P0137676 counts NOx by gallons:
+    # 155.47 lb per 1,000 gal x rolling fuel use, plus a fixed 32.71 tons for the three Kohler
+    # units, against 99.1 tpy (f)(1)a.). It states no per-engine lb/hr rate and no hourly fuel
+    # burn, so engine-hours do not convert to tons: the permit-basis tonnage is not computable from
+    # it. A burn rate could only be supplied by assumption (the 854,064 gal / 4,320 hr ratio rests
+    # on reading the hours limit as fleet-combined, which the permit does not say; the 4.71
+    # g/kW-hr the factor was converted from needs the unreconciled 2,000 kW vs 2.64 MW rating) —
+    # an evidentiary choice held for review, not made here. The factor itself is in the
+    # extraction's prose only; a structured `nox_emission_factors_lb_per_gal` block is the
+    # re-extraction step. Wired as it stands the scenario would carry a cap and no tonnage.
     facilities=(
         SiteFacility(
             name='5C Data Centers "CMH01"',
@@ -4180,10 +4197,17 @@ _SANDUSKY = SiteProfile(
     # nor rules out the withdrawn ~282 MW gas-engine claim, which stays unattributed. Still [open]:
     # the cooling mechanism (the "air plus closed-loop water-glycol" line is the company's own
     # press statement, [reference]), the end use (no tenant is named), and the redundancy
-    # configuration behind the IT load. `air_permit_relpath` is deliberately NOT wired: the air
-    # dispatch model (`watermark.air.emissions`) reads per-engine lb/hr rates in Lima's extraction
-    # shape, and this permit caps emissions through a fuel-use formula with lb/gal factors instead,
-    # so wiring it would need that reader taught the second shape first.
+    # configuration behind the IT load. `air_permit_relpath` is deliberately NOT wired. The reader
+    # (`watermark.air.permit`) now takes this permit's fuel-use formula and its lb/gal NOx factors
+    # as stated; three things still stop a faithful scenario. (1) The extraction carries Tables
+    # 1-2 (NOx) and not Tables 3-4 (CO lb/gal, printed pp. 28-29, in the PDF) — a re-extraction
+    # step, so the 207.9 tpy CO cap has nothing to count against it. (2) The permit counts
+    # gallons and states no hourly fuel burn; heat input is given for Groups 1, 2 and 5 only and
+    # turning it into gal/hr needs a fuel heating value the permit does not state — an
+    # assumption held for review. (3) Groups 3-4 (140 of the 182 hall units) are licensed against
+    # three alternate engine models whose NOx factors differ, and the profile's 182-unit fleet
+    # spans Groups 1-4, whose factors run from 0.011 to 0.474 lb/gal at low load — the model
+    # refuses to rate that fleet at one group's figure.
     facilities=(
         SiteFacility(
             name="Aligned NEO-01 (Perkins Township)",
@@ -4982,8 +5006,16 @@ _PORTSMOUTH = SiteProfile(
     # wired permit makes `is_instrument_grounded` True, so the facility domain reads `live`.
     # Cooling is deliberately left UNKNOWN: the regulator's account is hedged ("expected to be
     # air-cooled", "Ohio EPA's understanding") and the permit authorizes 32 towers for DC3/DC4.
-    # air_permit_relpath stays unwired: the air dispatch model reads Lima's per-engine lb/hr
-    # shape over a homogeneous fleet, and this permit spans three ratings (the Sandusky choice).
+    # air_permit_relpath stays unwired for ONE reason: the committed extraction does not carry the
+    # permit's rate tables. P0140356 counts tons exactly as Lima's permit does — hours at <=25%
+    # and >25% load x a per-unit lb/hr rate (B.4.b)(1)) — and its Tables 1 and 2 (printed p. 54)
+    # rate the three groups P001-P186 / P187-P192 / P193-P197. The air model reads a three-group
+    # table (`watermark.air.permit`, tests/test_air_permit_shapes.py); the extraction states the
+    # caps and the mechanism in prose and no `per_engine_rates_lb_per_hr` block. Transcribing the
+    # six rows off the page image is a reviewed re-extraction, then this is a one-line wire. One
+    # scope note for that day: the cap covers P001-P197, so the model counts the 92 Group-1 units
+    # beyond this profile's 94 and the two smaller ratings as well — the permitted build-out, not
+    # the two planned buildings alone.
     facilities=(
         SiteFacility(
             name="Tilted Gate LLC / Project Dazzler (Green Township)",

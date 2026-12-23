@@ -23,6 +23,10 @@ Three rules the cap check keeps (epic #2095):
   separately (Lima's P115 HUBGEN) are modeled at their own rate, not dropped.
 - **No cap is not "within cap"** (AQ-03, #2098). A site with no wired air permit reports
   ``cap_status="unknown"`` and ``any_cap_exceeded=None`` — never an affirmative ``False``.
+  The same holds one step on: a permit that caps a pollutant but supports no tonnage for it
+  (a fuel-use formula with no burn rate on the record) leaves that pollutant out of
+  ``emissions``, says why in ``note``, and reports ``any_cap_exceeded=None`` unless something
+  that *was* computed is over.
 
 The testing baseline comes from the permit (AQ-12, #2107): its per-engine non-emergency cap where
 the extraction states one, the generic federal allowance only as a labelled fallback. Every
@@ -33,7 +37,7 @@ does and does not establish.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Literal, cast
 
 import yaml
 from pydantic import BaseModel, ConfigDict
@@ -67,9 +71,10 @@ LB_PER_TON = 2000.0
 # uses that (:func:`baseline_runtime`), and the scenario says which it used.
 _FEDERAL_TEST_HOURS = 100.0
 
-# Where one pollutant stands against the synthetic-minor cap. ``unknown`` = the site has no
-# wired air permit, so whether a cap exists (and what it is) is not established; ``uncapped`` =
-# the wired permit caps other pollutants but not this one.
+# Where one pollutant stands against the synthetic-minor cap. ``unknown`` = the standing could
+# not be decided: either the site has no wired air permit, so whether a cap exists (and what it
+# is) is not established, or the cap is known (``cap_tpy`` is set on the row) and the tonnage it
+# counts is not computable. ``uncapped`` = the wired permit caps other pollutants but not this.
 CapStatus = Literal["within", "exceeded", "unknown", "uncapped"]
 
 # ``baseline`` is the testing allowance itself; a ``dispatch`` runs on top of it, in the same
@@ -147,8 +152,10 @@ class AirScenarioResult(BaseModel):
     modeled_units: int  # fleet_size + auxiliary_units — the scope the cap is compared against
     fuel: str
     emissions: list[PollutantTonnage]
-    caps_known: bool  # the site has a wired air permit, so the cap check could run
-    any_cap_exceeded: bool | None  # None when no cap is known — absence is not compliance
+    caps_known: bool  # the site has a wired air permit that states a cap
+    # None when the check could not be decided: no cap is known, or the permit caps a pollutant
+    # it supports no tonnage for and nothing computed is over. Absence is not compliance.
+    any_cap_exceeded: bool | None
     breached_pollutants: list[str] = []
     # Per-engine hours vs the permit's hour conditions (AQ-12); empty with no wired permit.
     hour_checks: list[HourConditionCheck] = []
@@ -442,6 +449,8 @@ def evaluate(
 
     emissions: list[PollutantTonnage] = []
     breached: list[str] = []
+    # Capped pollutants whose standing against the cap could not be decided, with the reason.
+    undecided: dict[str, str] = {}
     for pol in POLLUTANTS:
         r = _pollutant_lb_per_hr(factors, auxiliary, pol, fleet)
         if r is None:
@@ -462,14 +471,30 @@ def evaluate(
             status = "unknown"
         elif cap is None:
             status = "uncapped"
+        elif scenario.role == "dispatch" and pol not in testing and tpy <= cap.value:
+            # The cap counts testing + dispatch, and the permit supports no testing tonnage for
+            # this pollutant (it can be reached on the AP-42 cross-check, which has no idle
+            # point). The dispatch alone is under the cap, but the sum is not known: the
+            # standing is unknown, with the cap kept on the row. Never "within".
+            status = "unknown"
+            undecided[pol] = (
+                "the readiness-testing tonnage the cap also counts is not computable from the "
+                "permit, and this dispatch alone is under the cap"
+            )
         else:
-            if scenario.role == "dispatch":
-                base_tpy = testing.get(pol, 0.0)
+            if scenario.role == "dispatch" and pol in testing:
+                base_tpy = testing[pol]
                 annual = base_tpy + tpy
                 annual_cite = (
                     f"{base_tpy:.3f} tpy readiness testing ({testing_hours:g} hr/yr idle, "
                     f"permit rates) + {tpy:.3f} tpy this dispatch — both count against the same "
                     "rolling 12-month cap"
+                )
+            elif scenario.role == "dispatch":
+                annual = tpy
+                annual_cite = (
+                    "this dispatch alone — a LOWER bound on what the cap counts, already over "
+                    "it; the readiness-testing tonnage is not computable from the permit"
                 )
             else:
                 annual = tpy
@@ -492,6 +517,23 @@ def evaluate(
             )
         )
 
+    # A pollutant the permit caps but supports no tonnage for (AQ-03's rule, one step on): the
+    # cap is known and the check still cannot be run, so the result is undetermined, never
+    # "within". A breach on a pollutant that WAS computed stays a breach.
+    computed = {e.pollutant for e in emissions}
+    for capped in caps:
+        if capped not in computed:
+            undecided[capped] = factors.not_computable.get(
+                cast("Pollutant", capped), f"the {factors.basis} basis does not ground it"
+            )
+    any_exceeded: bool | None
+    if not caps_known:
+        any_exceeded = None
+    elif breached:
+        any_exceeded = True
+    else:
+        any_exceeded = None if undecided else False
+
     aux_desc = ", ".join(f"{a.count} x {a.unit_ids}" for a in auxiliary)
     units_note = (
         f"Modeled units = {fleet} identical gensets + {n_aux} rated separately by the permit "
@@ -512,6 +554,12 @@ def evaluate(
         )
     else:
         cap_note = "Caps are the facility-wide rolling 12-month synthetic-minor limits."
+    if undecided:
+        why = "; ".join(f"{pol} (cap {caps[pol].value:g} tpy): {r}" for pol, r in undecided.items())
+        cap_note += (
+            f" The permit caps {', '.join(undecided)}, but the {factors.basis}-basis tonnage the "
+            f"cap counts is not computable, so that check is UNDETERMINED, not passed — {why}."
+        )
 
     result = AirScenarioResult(
         scenario=scenario,
@@ -522,7 +570,7 @@ def evaluate(
         fuel=factors.fuel,
         emissions=emissions,
         caps_known=caps_known,
-        any_cap_exceeded=bool(breached) if caps_known else None,
+        any_cap_exceeded=any_exceeded,
         breached_pollutants=breached,
         hour_checks=hour_checks(
             scenario, load_engine_hour_conditions(settings=settings), testing_hours
@@ -536,6 +584,7 @@ def evaluate(
         runtime_hr=runtime,
         caps_known=caps_known,
         breached=breached,
+        undetermined=sorted(undecided),
     )
     return result
 
@@ -552,7 +601,8 @@ def cap_breach_runtime(
     NSR source." Two-term (AQ-01): the readiness-testing baseline consumes part of the cap
     first, so the threshold is ``(cap - testing tpy) x 2000 / fleet-wide lb/hr at load``,
     including the separately-rated units (AQ-15). ``0.0`` if testing alone already reaches the
-    cap; ``None`` if the pollutant is uncapped or no cap is known for this site.
+    cap; ``None`` if the pollutant is uncapped, no cap is known for this site, or the permit
+    supports no tonnage for it.
     """
     settings = settings or get_settings()
     if factors is not None:
@@ -572,7 +622,12 @@ def cap_breach_runtime(
     )
     if r is None or r[0] <= 0:
         return None
-    headroom = cap.value - _testing_baseline_tpy(settings, fleet).get(pollutant, 0.0)
+    testing = _testing_baseline_tpy(settings, fleet)
+    if pollutant not in testing:
+        # The baseline consumes part of the cap first; with no testing tonnage on the permit
+        # basis the headroom is not known, so neither is the threshold.
+        return None
+    headroom = cap.value - testing[pollutant]
     return max(0.0, round(headroom * LB_PER_TON / r[0], 1))
 
 

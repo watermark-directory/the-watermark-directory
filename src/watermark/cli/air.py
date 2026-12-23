@@ -48,8 +48,9 @@ def _no_permit(site: str) -> None:
     The permit-basis emission factors refuse such a site (``emissions._permit_path`` raises
     rather than resolve another site's permit), so a command that needs them stops here with the
     same "nothing to model" exit the export path takes, instead of an uncaught traceback. A
-    disclosed fleet is not enough: Sandusky's PTI states 182 x 3000 ekW but caps emissions by a
-    fuel-use formula the per-engine lb/hr reader cannot yet read (#1377).
+    disclosed fleet is not enough: Sandusky's PTI states 182 x 3000 ekW but counts emissions by
+    gallons burned, and no hourly fuel burn is on its record, so engine-hours do not convert to
+    tons (#1377; ``watermark.air.permit``).
     """
     console.print(f"[yellow]No wired air permit for '{site}' — nothing to model.[/]")
     raise typer.Exit(0)
@@ -368,7 +369,11 @@ def scenarios_cmd(
             )
             return f"[{colour}]{e.tpy.value:g}{cum}[/] [dim]({e.pct_of_cap:g}% of cap)[/]"
 
-        if r.any_cap_exceeded is None:
+        if r.any_cap_exceeded is None and r.caps_known:
+            breach = (
+                "[yellow]UNDETERMINED — the permit supports no tonnage for a capped pollutant[/]"
+            )
+        elif r.any_cap_exceeded is None:
             breach = "[yellow]UNKNOWN — no wired air permit[/]"
         elif r.any_cap_exceeded:
             breach = f"[red]BREACH: {', '.join(r.breached_pollutants)}[/]"

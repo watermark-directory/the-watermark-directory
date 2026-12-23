@@ -92,6 +92,9 @@ class GensetEmissionFactors(BaseModel):
     note: str = ""
     # Units the permit rates separately from the identical fleet (permit basis only).
     auxiliary: list[AuxiliaryUnits] = []
+    # Capped pollutants the permit supports no per-engine figure for, each with the reason
+    # (permit basis only). Such a pollutant is absent from ``factors``; nothing stands in.
+    not_computable: dict[Pollutant, str] = {}
 
     def factor(self, pollutant: Pollutant) -> EmissionFactor | None:
         """The factor for a pollutant, or ``None`` if this basis does not ground it."""
