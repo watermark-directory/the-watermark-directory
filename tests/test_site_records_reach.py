@@ -74,6 +74,11 @@ def test_no_committed_extraction_changes_group() -> None:
         ("bill", "state-legislation", 2),
         ("retention_policy", "agency-policy", 1),
         ("development_agreement", "incentive-package", 2),
+        # The neutral register key: seven promoted sites whose package is not a development
+        # agreement (a CRA agreement held only as its authorizing resolution, an enterprise-zone
+        # ordinance, an Indiana ERA designation, a TIF). Bowling Green, Fort Wayne, Lima,
+        # Sandusky, Springfield, Troy-Piqua, Wilmington.
+        ("incentive_instruments", "incentive-package", 7),
         # 8th (#1983): the County's DRAFT development agreement with Amazon Data Services.
         # 9th-10th (#1266): the City of Oregon's executed PSA with Capacity, LLC and the
         # non-binding Vantage / City EDA term sheets (the latter carries a top-level `status:`).
@@ -99,6 +104,36 @@ def test_each_new_key_claims_exactly_its_genre(key: str, group: str, expected: i
         }
     else:
         assert not off, f"`{key}:` reached {off}, not {group}"
+
+
+def test_every_register_states_each_instruments_standing_in_the_closed_vocabulary() -> None:
+    """`incentive_instruments[].held` picks the fiscal chapter's sentence, so it cannot be prose.
+
+    The projector reads an unknown value as ``absent`` (never the flattering direction), which
+    is safe and silent: a register that MEANT ``executed`` and wrote ``executed (2026)`` would
+    publish its site as a gap with nothing to say why. Refused here instead, at the diff.
+    """
+    from watermark.site.impact_study import FISCAL_HELD_VOCAB
+
+    off: dict[str, list[str]] = {}
+    seen = 0
+    for rel, data in _committed().items():
+        whole = data.get("instruments_held")
+        if whole is not None:  # the older whole-document shape states its standing once
+            seen += 1
+            if whole not in FISCAL_HELD_VOCAB:
+                off.setdefault(rel, []).append(f"instruments_held: {whole!r}")
+        instruments = data.get("incentive_instruments")
+        if instruments is None:
+            continue
+        assert isinstance(instruments, list) and instruments, f"{rel}: empty register"
+        for instrument in instruments:
+            seen += 1
+            held = instrument.get("held") if isinstance(instrument, dict) else None
+            if held not in FISCAL_HELD_VOCAB:
+                off.setdefault(rel, []).append(f"{instrument.get('id')}: {held!r}")
+    assert seen > 0
+    assert not off, f"`held:` outside {sorted(FISCAL_HELD_VOCAB)}: {off}"
 
 
 def test_meta_kind_allowlist_claims_exactly_its_members() -> None:

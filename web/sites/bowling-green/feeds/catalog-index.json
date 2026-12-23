@@ -1,7 +1,7 @@
 {
   "site": "bowling-green",
-  "catalog_version": "705ffc68efa56aab8536fce61f1bb3717aec6ad5cba2a6a1b27383bb42a79413",
-  "contract_version": "2.18.0",
+  "catalog_version": "492aab3ad7b1d8a46fd16dd019a71ca4ebfd61a22c94ff6763ccacaf6a0b89ea",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:bowling-green:7q10",
@@ -657,6 +657,14 @@
       "site": "bowling-green",
       "local_id": "bowling-green-grid",
       "title": "Bowling Green — Grid Posture (two grids, the Toledo Edison sheets, the pending FirstEnergy DCT, the muni island)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:bowling-green-incentive-instruments",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "bowling-green-incentive-instruments",
+      "title": "Bowling Green — Meta Project Accordion incentive instruments (the register)",
       "feed": "catalog"
     },
     {
@@ -1369,6 +1377,14 @@
       "site": "bowling-green",
       "local_id": "bowling-green/commissioners/2023-09-28-liames-cra.resolution.yaml",
       "title": "Wood County Commissioners Resolution 23-01249 — Authorize Community Reinvestment Area Agreement between Liames LLC and Wood County, Ohio, 2023-09-28",
+      "feed": "records"
+    },
+    {
+      "handle": "record:bowling-green:bowling-green/incentive-instruments.yaml",
+      "kind": "record",
+      "site": "bowling-green",
+      "local_id": "bowling-green/incentive-instruments.yaml",
+      "title": "Meta Project Accordion — the County's community reinvestment area agreement with Liames LLC, as authorized; the agreement and the school compensation agreements are not held",
       "feed": "records"
     },
     {

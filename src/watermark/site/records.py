@@ -207,6 +207,17 @@ _OPC_KEYS = frozenset({"estimate", "sub_estimates", "estimate_template"})
 #                   `no_cra_agreement`/`disclosed_economics`), and a single-site rule would leave
 #                   the other site unpublished. If a SINGLE executed development agreement is ever
 #                   extracted on its own, key it `parties:` so it lands in `agreements`, not here.
+#   `incentive_instruments`
+#                 — the same per-site register, keyed NEUTRALLY: a list with one entry per
+#                   instrument, each stating how much of it the corpus holds (`held:` — executed,
+#                   signed ordinance, authorizing act only, proposed text, not held). It exists
+#                   because `development_agreement` is a claim about content, and most campuses
+#                   have no development agreement: Bowling Green's whole package is a CRA agreement
+#                   known only from the resolution that authorized it, Springfield's is an
+#                   enterprise-zone ordinance, Fort Wayne's an Indiana ERA designation. Keying
+#                   those on `development_agreement:` would mean writing a hollow block to reach a
+#                   group, which is the fabrication the corpus rules forbid. A register MUST carry
+#                   one of the two keys; a new register uses this one.
 #   `parties`     — an executed instrument between a public body and a private party: a mutual
 #                   NDA, a roadwork development agreement, an intergovernmental wastewater
 #                   treatment agreement, a statutory Community Reinvestment Area agreement. No
@@ -232,6 +243,7 @@ _WHOLE_DOC_BLOCK_TO_GROUP: dict[str, str] = {
     "bill": "state-legislation",
     "retention_policy": "agency-policy",
     "development_agreement": "incentive-package",
+    "incentive_instruments": "incentive-package",
     "parties": "agreements",  # last — see the note above
 }
 # Genres a payload block cannot discriminate, because the artifact's identity lives in its

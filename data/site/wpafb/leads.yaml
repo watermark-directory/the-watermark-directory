@@ -158,3 +158,24 @@ leads:
     Close with the signed ordinance or the codified §150.417 from the Clerk of Commission.
   source: 'data/extracted/wpafb/data-centers.md §3.1'
   issue: 1400
+- id: WPAFB-FISCAL-EXEMPTION-COST
+  kind: question
+  status: low
+  tag: open
+  title: 'No abatement can exist on federal land. What does the exemption cost each school district?'
+  detail: >
+    The study's fiscal chapter asks for an incentive instrument, and for this site that is the
+    wrong question. Federal property is exempt from Ohio property tax (R.C. 5709.08(A)(1)
+    [reference]), so there is no reinvestment area, enterprise zone or TIF
+    to find, and no incentive register is written. A private leasehold on the base was held
+    untaxed in Visicon v. Tracy (Ohio 1998), read here only as a summary [reference]. What the base
+    costs the districts around it is answered by other records: each district's federal Impact
+    Aid payments and the count of federally connected pupils behind them, against what the
+    exempt land would yield at the district's effective rate. SEARCHED 2026-12-23, AND WHERE IT
+    STOPPED: only the statute was read. No district's Impact Aid record was looked for, and the
+    districts the installation lies in were not enumerated.
+  source: 'R.C. 5709.08(A)(1) · the network fiscal-instruments scout of 2026-12-23 (data/extracted/*/incentive-instruments.yaml are its registers)'
+  note: >-
+    Producers: the U.S. Department of Education's Impact Aid payment data, and the treasurer of
+    each school district the installation lies in. The fiscal chapter reads gap here for a reason
+    the gap's wording does not state.

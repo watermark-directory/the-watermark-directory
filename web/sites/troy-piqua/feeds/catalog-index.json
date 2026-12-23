@@ -1,7 +1,7 @@
 {
   "site": "troy-piqua",
-  "catalog_version": "29283db970534d21aef2a24ba7ced59f67572c550c2f64095cbf0c79335c29a6",
-  "contract_version": "2.18.0",
+  "catalog_version": "04877e6c043025f16fc8e3980cd75e44c0253d3bbef345c7a0f7ce5f397c9583",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:troy-piqua:7q10",
@@ -1116,6 +1116,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:troy-piqua:troy-piqua-incentive-instruments",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "troy-piqua-incentive-instruments",
+      "title": "Troy · Piqua — Project Klondike incentive and development instruments (the register)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:troy-piqua:troy-piqua-watch-items",
       "kind": "dataset",
       "site": "troy-piqua",
@@ -1313,6 +1321,14 @@
       "site": "troy-piqua",
       "local_id": "oepa/troy-piqua/1PD00008.npdes.yaml",
       "title": "City of Piqua wastewater treatment works",
+      "feed": "records"
+    },
+    {
+      "handle": "record:troy-piqua:troy-piqua/incentive-instruments.yaml",
+      "kind": "record",
+      "site": "troy-piqua",
+      "local_id": "troy-piqua/incentive-instruments.yaml",
+      "title": "Project Klondike (J5 LLC d/b/a Shaytura LLC), Piqua — the TIF ordinance, TIF agreement, school compensation agreement, development agreement and its two amendments as signed; the CRA legislation, the water and wastewater agreement and the power agreement are not held",
       "feed": "records"
     },
     {

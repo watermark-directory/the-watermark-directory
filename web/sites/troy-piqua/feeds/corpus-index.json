@@ -39,7 +39,7 @@
     "label": "Troy · Piqua",
     "scope": "site",
     "links_out": 3,
-    "links_in": 23,
+    "links_in": 24,
     "lines": 14,
     "updated": null
   },
@@ -1087,6 +1087,17 @@
     "links_in": 0,
     "lines": 22,
     "updated": "2026-11-17"
+  },
+  {
+    "id": "record/troy-piqua-incentive-instruments",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Project Klondike (J5 LLC d/b/a Shaytura LLC), City of Piqua, Miami County — the incentive and",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-23"
   },
   {
     "id": "record/troy-piqua-wwtp-oh0027049-dmr",

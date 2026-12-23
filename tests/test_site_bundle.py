@@ -1246,14 +1246,17 @@ def test_troy_piqua_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> 
     # (#1484) — the NPDES permit, its fact sheet, and the DMR — not scaffolding: assert the
     # records feed holds precisely those three artifacts by their extracted-tree source paths.
     records = _rows(out, _feeds_by_name(out)["records"])
+    # ...and, since the network incentive registers, a fourth: the Project Klondike register read
+    # from the City of Piqua's own signed ordinance and executed agreements.
     assert {r["rel"] for r in records} == {
         "oepa/troy-piqua/1PD00008.npdes.yaml",
         "oepa/troy-piqua/1PD00008.fs.npdes.yaml",
         "troy-piqua/wwtp-oh0027049.dmr.yaml",
+        "troy-piqua/incentive-instruments.yaml",
     }, (
-        f"records feed should hold exactly the three in-scope extractions, got {sorted(r['rel'] for r in records)}"
+        f"records feed should hold exactly the four in-scope extractions, got {sorted(r['rel'] for r in records)}"
     )
-    assert len(records) == 3
+    assert len(records) == 4
 
 
 def test_sidney_exports_at_reference_tier(site_bundle: Callable[[str], Path]) -> None:
@@ -1436,7 +1439,12 @@ def test_bowling_green_exports_at_case_tier_on_committed_assembly_geometry(
     # siting case and FirstEnergy's Schedule DCT tariff posture. `siting-cases` is deliberately
     # outside the `permits-*` family — an application with a live intervention docket must not
     # render under a heading that tells a reader it is permitted.
+    # `incentive-package` is the site's incentive register, added without a new document too: it
+    # re-reads the county CRA resolution already counted under `local-legislation` and says, per
+    # instrument, that the executed agreement is NOT held — which is why the fiscal chapter reads
+    # "the acts that authorize the incentives are on the record", never "the instruments".
     assert by_group == {
+        "incentive-package": 1,
         "land-assembly": 1,
         "local-legislation": 7,
         "permits-epa": 3,

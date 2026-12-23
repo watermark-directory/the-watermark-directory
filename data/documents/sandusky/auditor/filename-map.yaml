@@ -1,0 +1,30 @@
+meta:
+  subject: >-
+    The Erie County Auditor's published listing of county tax increment financing parcels.
+  site_relation: >-
+    Erie County is the county of the Sandusky · Perkins Twp site (`sandusky`, #1283). The
+    `sandusky/` collection is the site attribution (#1405).
+  note: >-
+    Per chain-of-custody rules (CLAUDE.md → Data discipline) the file keeps its as-received name,
+    the URL path's basename with its spaces. The server sends no Content-Disposition name. The
+    title says "Tax Incentive Financing"; the columns are a tax increment financing listing. The
+    bytes are held in the vault, not in git; see ../vault.yaml.
+  retrieved: '2026-12-23'
+  source: >-
+    auditor.eriecounty.oh.gov, Publications → Real Estate → Abatements and TIFs → 2024Pay2025
+    (HTTP 200, application/pdf, 2026-12-23).
+  content_verified: >-
+    The tax year is read from the publication folder ("2024Pay2025"), which is the Auditor's own
+    label; the one-page listing itself prints no date. Born-digital, full text layer.
+documents:
+- filename: Erie County Tax Incentive Financing.pdf
+  canonical: erie-county-auditor-tif-listing-tax-year-2024-pay-2025.pdf
+  tax_year: '2024 payable 2025'
+  source_url: https://auditor.eriecounty.oh.gov/media/Publications/Real%20Estate/Abatements%20and%20TIFs/2024Pay2025/Erie%20County%20Tax%20Incentive%20Financing.pdf
+  sha256: f49a880f2d80199a9e184feb58a4a478354651fd7d3c243876c8f528d4f85a04
+  bytes: 71974
+  pages: 1
+  fetched_at: '2026-12-23'
+  cites: >-
+    Ten parcels, every one under R.C. 5709.78, "TOTAL COUNTY TIF" market value 25,963,930 and
+    assessed amount 9,087,380. No Aligned parcel and no Perkins Township TIF is listed.

@@ -1,0 +1,42 @@
+id: fort-wayne-incentive-instruments
+title: Fort Wayne — Google Project Zodiac / Hatchworks incentive instruments (the register)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Nine documents from the Fort Wayne Common Council's public document server, fetched
+    2026-12-23: the Economic Revitalization Area declaratory and confirming resolutions and the
+    Taxpayer Agreement resolution of December 2023 (each a bill as introduced, unsigned, with the
+    agreement form unexecuted), the special-session minutes of 2023-12-22 that record two of them
+    adopted, the annual CF-1 compliance bills of 2024, 2025 and 2026, and two council members'
+    information-request bills of June 2026. Bytes and provenance:
+    data/documents/fort-wayne/common-council/filename-map.yaml. The image-only scans were read by
+    OCR at 300 DPI and every figure carried was verified against the rendered page image.
+license: Public record (Indiana Access to Public Records Act, I.C. 5-14-3)
+access_tier: public
+site_scope: site:fort-wayne
+storage:
+- relpath: extracted/fort-wayne/incentive-instruments.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- incentive-package
+- economic-revitalization-area
+- tax-abatement
+- cf-1
+- taxpayer-agreement
+- hatchworks
+- google
+- project-zodiac
+- allen-county-in
+- fort-wayne
+notes: >-
+  The per-site register the impact study's fiscal chapter reads. It carries a 50% / 10-year
+  real-property abatement per data-center building and a 100% personal-property exemption on
+  enterprise IT equipment for a 40-year term, both read from an unexecuted Taxpayer Agreement
+  form; adoption rests on the 2023-12-22 minutes. The one cost figure on the record is a staff
+  estimate. Regenerate by re-reading the cited source PDFs; nothing here is machine-derived.

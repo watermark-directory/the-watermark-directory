@@ -562,6 +562,96 @@ const GOVERNANCE_GROUPS = ["local-legislation", "litigation"] as const;
 /** Mirrors `impact_study._FISCAL_GROUPS` (#1993). */
 const FISCAL_GROUPS = ["incentive-package"] as const;
 
+/**
+ * What a register says the record HOLDS of each instrument (`incentive_instruments[].held`) —
+ * mirrors `impact_study.FISCAL_HELD_*`. Membership in `incentive-package` says a register exists;
+ * it does not say the executed agreement is in the corpus, so the fiscal sentence is chosen from
+ * this closed vocabulary and never from the row's mere existence.
+ */
+const FISCAL_HELD_EXECUTED: readonly string[] = ["executed"];
+const FISCAL_HELD_AUTHORIZED: readonly string[] = [
+  "signed-ordinance",
+  "signed-resolution",
+  "authorizing-act-only",
+];
+/** The instrument's TEXT is held, as a draft or a form; nothing held shows it adopted. */
+const FISCAL_HELD_UNADOPTED: readonly string[] = ["bill-as-introduced", "unexecuted-form", "proposed-text"];
+type FiscalStanding = "executed" | "authorized" | "unadopted" | "absent";
+
+/**
+ * The best standing any registered instrument holds (`impact_study._fiscal_standing`); `null`
+ * when the site has no `incentive-package` row. A register with no `incentive_instruments` list
+ * is the older whole-document shape (Sidney, Urbana) and reads `executed`; a `held` value outside
+ * the vocabulary reads `absent`, the floor, never the flattering direction. `absent` is its own
+ * standing because a register can exist and hold nothing (every instrument `not-held` or known
+ * only by recital): it must not be described as holding a proposed text.
+ */
+const fiscalStanding = (slug: string): FiscalStanding | null => {
+  if (feedRows(slug, "records") === 0) return null;
+  const rows = loadFeed<RecordItem[]>("records", slug).filter((r) =>
+    FISCAL_GROUPS.includes(r.group as "incentive-package"),
+  );
+  if (rows.length === 0) return null;
+  let best: FiscalStanding = "absent";
+  for (const r of rows) {
+    const instruments = r.fields?.incentive_instruments;
+    let helds: unknown[];
+    if (Array.isArray(instruments)) {
+      helds = instruments.map((i) => (i as { held?: unknown } | null)?.held);
+    } else {
+      // The older whole-document register states its standing once, as `instruments_held`.
+      // Silent, it reads `executed` (Sidney); Urbana states `authorizing-act-only`.
+      const whole = r.fields?.instruments_held;
+      if (whole === null || whole === undefined) return "executed";
+      helds = [whole];
+    }
+    for (const held of helds) {
+      if (typeof held !== "string") continue;
+      if (FISCAL_HELD_EXECUTED.includes(held)) return "executed";
+      if (FISCAL_HELD_AUTHORIZED.includes(held)) best = "authorized";
+      else if (FISCAL_HELD_UNADOPTED.includes(held) && best === "absent") best = "unadopted";
+    }
+  }
+  return best;
+};
+
+const FISCAL_NO_ACCOUNTING = "no auditor's abatement report and no exemption ledger says what the trade cost";
+
+/** The fiscal verdict and its sentence, by standing (`impact_study._derive`, the `fiscal` arm). */
+const fiscalVerdict = (slug: string): { status: ChapterStatus; reasons: string[] } => {
+  switch (fiscalStanding(slug)) {
+    case "executed":
+      return {
+        status: "partial",
+        reasons: [
+          `the incentive instruments are on the record, but the accounting is not — ${FISCAL_NO_ACCOUNTING}`,
+        ],
+      };
+    case "authorized":
+      return {
+        status: "partial",
+        reasons: [
+          `the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — ${FISCAL_NO_ACCOUNTING}`,
+        ],
+      };
+    case "unadopted":
+      // A draft is not a trade: the register stays citable, the chapter is still the finding.
+      return {
+        status: "gap",
+        reasons: [
+          "an incentive instrument is on the record only as a proposed or unexecuted text — nothing held shows it adopted, and no fiscal accounting is on the record",
+        ],
+      };
+    default:
+      // No register, or one that names instruments and holds none of them (`absent`): either
+      // way the record has no instrument text to point at.
+      return {
+        status: "gap",
+        reasons: ["no fiscal accounting and no incentive instrument is on the record"],
+      };
+  }
+};
+
 // --- the chapter registry ----------------------------------------------------------------
 
 /** The chapters whose screens the balance chapter aggregates (feed-shaped verdicts only —
@@ -892,16 +982,9 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     // Gap-first by design — no fiscal FEED exists and none is fabricated — but not blind to the
     // record any more (#1993). `incentive-package` is the one group whose definition is sufficient
     // on its own; `agreements` deliberately does not gate here, because it also holds an NDA and an
-    // intergovernmental treatment agreement.
-    derive: (slug) =>
-      recordGroupRows(slug, FISCAL_GROUPS) > 0
-        ? {
-            status: "partial",
-            reasons: [
-              "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
-            ],
-          }
-        : { status: "gap", reasons: ["no fiscal accounting and no incentive instrument is on the record"] },
+    // intergovernmental treatment agreement. The sentence follows what the register says the
+    // record HOLDS (an executed agreement, the act that authorized one, or only a draft).
+    derive: (slug) => fiscalVerdict(slug),
   },
   {
     id: "governance",
@@ -1487,10 +1570,17 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
     const caveats: string[] = [];
     if (facility?.disclosed_investment_usd != null) {
       const disclosed = `Disclosed investment: $${(facility.disclosed_investment_usd / 1e9).toFixed(1)}B`;
+      // Same gate as the derive: the caveat one line below the verdict must not claim the
+      // agreement the verdict just said is missing.
+      const standing = fiscalStanding(slug);
       caveats.push(
-        recordGroupRows(slug, FISCAL_GROUPS) > 0
-          ? `${disclosed} — the operator's own figure, carried into the incentive instruments as a recital. Those instruments ARE on the record; what is not is the accounting that would price what the trade cost the taxing bodies.`
-          : `${disclosed} — the operator's own announcement, not an instrument; the abatement agreement that would price the trade is not on the record.`,
+        standing === "executed"
+          ? // No claim that the instruments RECITE this figure: a per-instrument fact this gate
+            // cannot see (Troy-Piqua's register says none of its seven instruments carries it).
+            `${disclosed} — the operator's own figure. The incentive instruments ARE on the record; what is not is the accounting that would price what the trade cost the taxing bodies.`
+          : standing === "authorized"
+            ? `${disclosed} — the operator's own figure. The acts that authorize the incentives are on the record; the executed agreement that would fix the trade's terms is not, and neither is the accounting that would price it.`
+            : `${disclosed} — the operator's own announcement, not an instrument; the abatement agreement that would price the trade is not on the record.`,
       );
     }
     return { stats: [], gaps: [], caveats };

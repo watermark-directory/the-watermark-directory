@@ -1,7 +1,7 @@
 {
   "site": "sandusky",
-  "catalog_version": "da902a3ea8e556ac9e3e3c0008f551dca2b5fe5fff23830f837b627b2eb5f1b4",
-  "contract_version": "2.18.0",
+  "catalog_version": "397745515060f971a8bc2b48a6f6d1850a443055012bc6d4b1c21ff5ecc062fb",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:sandusky:7q10",
@@ -1092,6 +1092,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:sandusky:sandusky-incentive-instruments",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "sandusky-incentive-instruments",
+      "title": "Sandusky · Perkins Twp — Aligned NEO-01 incentive instruments (the register)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:sandusky:sandusky-record",
       "kind": "dataset",
       "site": "sandusky",
@@ -1313,6 +1321,14 @@
       "site": "sandusky",
       "local_id": "oepa/sandusky/P0137086.pti.yaml",
       "title": "Aligned NEO01 Sandusky",
+      "feed": "records"
+    },
+    {
+      "handle": "record:sandusky:sandusky/incentive-instruments.yaml",
+      "kind": "record",
+      "site": "sandusky",
+      "local_id": "sandusky/incentive-instruments.yaml",
+      "title": "Aligned NEO-01 — the township and state incentive instruments, as approved; the executed agreements are not held",
       "feed": "records"
     },
     {

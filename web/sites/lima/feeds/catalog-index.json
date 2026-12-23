@@ -1,7 +1,7 @@
 {
   "site": "lima",
-  "catalog_version": "7e13536598d6a607bfc6c36605984d929146fca5e183a69d6ac12f3017db7d05",
-  "contract_version": "2.18.0",
+  "catalog_version": "35546554324433a6043de455d3ff4cea72177ccd0dd379da0738b99a274d234f",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:lima:7q10",
@@ -788,6 +788,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:bowling-green-incentive-instruments",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "bowling-green-incentive-instruments",
+      "title": "Bowling Green — Meta Project Accordion incentive instruments (the register)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:bowling-green-record",
       "kind": "dataset",
       "site": "lima",
@@ -1412,6 +1420,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:fort-wayne-incentive-instruments",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "fort-wayne-incentive-instruments",
+      "title": "Fort Wayne — Google Project Zodiac / Hatchworks incentive instruments (the register)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:gleif",
       "kind": "dataset",
       "site": "lima",
@@ -1841,6 +1857,14 @@
       "site": "lima",
       "local_id": "lima-gis",
       "title": "City of Lima, Ohio GIS — Zoning, Cited-Parcel Scan & FEMA Flood Zones",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:lima-incentive-instruments",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "lima-incentive-instruments",
+      "title": "Lima — Project BOSC incentive and development instruments (the register)",
       "feed": "catalog"
     },
     {
@@ -2404,6 +2428,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:sandusky-incentive-instruments",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "sandusky-incentive-instruments",
+      "title": "Sandusky · Perkins Twp — Aligned NEO-01 incentive instruments (the register)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:sandusky-record",
       "kind": "dataset",
       "site": "lima",
@@ -2489,6 +2521,14 @@
       "site": "lima",
       "local_id": "springfield-grid",
       "title": "Springfield — the ATSI 138 kV tap to 5C's Benjamin Substation, OPSB 24-0809-EL-BNR (Extraction)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:springfield-incentive-instruments",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "springfield-incentive-instruments",
+      "title": "Springfield — 5C CMH01 incentive instruments (the register)",
       "feed": "catalog"
     },
     {
@@ -2732,6 +2772,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:troy-piqua-incentive-instruments",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "troy-piqua-incentive-instruments",
+      "title": "Troy · Piqua — Project Klondike incentive and development instruments (the register)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:troy-piqua-watch-items",
       "kind": "dataset",
       "site": "lima",
@@ -2873,6 +2921,14 @@
       "site": "lima",
       "local_id": "wilmington-amazon-construction-stormwater",
       "title": "Wilmington — Amazon Data Services construction-stormwater coverages 1GC10581 + 1GC11129, Ohio EPA OHC000006 (Extraction)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:wilmington-incentive-instruments",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "wilmington-incentive-instruments",
+      "title": "Wilmington — Amazon Cosler Farm campus incentive instruments (the register)",
       "feed": "catalog"
     },
     {
@@ -4793,6 +4849,14 @@
       "site": "lima",
       "local_id": "lima/council/2026-09-14-ord-198-26-data-center-moratorium.resolution.yaml",
       "title": "City of Lima Ordinance 198-26 — an eighteen-month moratorium on the establishment, development, processing, review and approval of new stand-alone data-center development within the corporate limits of the City of Lima, and on new requests for City-supplied water for data-center developments outside those limits, introduced at the regular council meeting of 2026-09-14",
+      "feed": "records"
+    },
+    {
+      "handle": "record:lima:lima/incentive-instruments.yaml",
+      "kind": "record",
+      "site": "lima",
+      "local_id": "lima/incentive-instruments.yaml",
+      "title": "Project BOSC — the County's community reinvestment area agreement and the roadwork development agreement with Bistrozzi LLC, as executed; the school compensation agreement is not held",
       "feed": "records"
     },
     {

@@ -1,7 +1,7 @@
 {
   "site": "wilmington",
-  "catalog_version": "9de3f33199b16dbf89079e24f25b1492188c3cb1c2aee8d581d06f8d9bcccee0",
-  "contract_version": "2.18.0",
+  "catalog_version": "df3461632f7603f596d9bd203076824bf8ce9cf10f5f43e65bdeb4b50e87ceb5",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:wilmington:7q10",
@@ -1140,6 +1140,14 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:wilmington:wilmington-incentive-instruments",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "wilmington-incentive-instruments",
+      "title": "Wilmington — Amazon Cosler Farm campus incentive instruments (the register)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:wilmington:wilmington-power-instruments",
       "kind": "dataset",
       "site": "wilmington",
@@ -1561,6 +1569,14 @@
       "site": "wilmington",
       "local_id": "oepa/wilmington/1PX00010.npdes.yaml",
       "title": "Wilmington RV Resort",
+      "feed": "records"
+    },
+    {
+      "handle": "record:wilmington:wilmington/incentive-instruments.yaml",
+      "kind": "record",
+      "site": "wilmington",
+      "local_id": "wilmington/incentive-instruments.yaml",
+      "title": "Amazon Data Services, Inc. (Cosler Farm / CMH165) — the City of Wilmington's tax-incentive and development instruments: the enacted CRA area and TIF ordinances, and the proposed CRA, school-compensation and development-and-water-services agreements",
       "feed": "records"
     },
     {

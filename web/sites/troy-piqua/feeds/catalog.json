@@ -708,6 +708,61 @@
     }
   },
   {
+    "id": "troy-piqua-incentive-instruments",
+    "title": "Troy · Piqua — Project Klondike incentive and development instruments (the register)",
+    "scope": "extracted",
+    "collection": "troy-piqua",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Seven documents from the City of Piqua Document Center, fetched 2026-12-23: TIF Ordinance O-18-25, Resolution R-114-25, the Development Agreement, the TIF Agreement, the TIF Compensation Agreement with the school districts, and the Development Agreement's First and Second Amendments. Bytes and provenance: data/documents/troy-piqua/city-commission/filename-map.yaml. Six are image-only scans, read by OCR at 300 DPI with every figure carried verified against the rendered page image.",
+    "external_url": null,
+    "license": "Public record (Ohio R.C. 149.43)",
+    "access_tier": "public",
+    "site_scope": "site:troy-piqua",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "incentive-package",
+      "tax-increment-financing",
+      "development-agreement",
+      "school-compensation",
+      "project-klondike",
+      "j5-development",
+      "miami-county",
+      "piqua",
+      "troy-piqua"
+    ],
+    "storage": [
+      {
+        "relpath": "extracted/troy-piqua/incentive-instruments.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "5c2f734ac3e534ad6479db4f04f5cc7d87191ba4cddd362e341fc10fa6bb7ba3",
+      "size_bytes": 66636,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Seven documents from the City of Piqua Document Center, fetched 2026-12-23: TIF Ordinance O-18-25, Resolution R-114-25, the Development Agreement, the TIF Agreement, the TIF Compensation Agreement with the school districts, and the Development Agreement's First and Second Amendments. Bytes and provenance: data/documents/troy-piqua/city-commission/filename-map.yaml. Six are image-only scans, read by OCR at 300 DPI with every figure carried verified against the rendered page image.",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "wwtp-oh0027049-troy-piqua",
     "title": "Piqua WWTP (NPDES OH0027049) Effluent Record — DMR",
     "scope": "extracted",

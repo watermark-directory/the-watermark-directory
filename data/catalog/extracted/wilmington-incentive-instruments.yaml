@@ -1,0 +1,39 @@
+id: wilmington-incentive-instruments
+title: Wilmington — Amazon Cosler Farm campus incentive instruments (the register)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Twelve documents from the City of Wilmington's public Google Drive legislation folders,
+    fetched 2026-12-23: the signed TIF Ordinance O-25-78 with its exhibits and the staff letter,
+    the signed CRA area Ordinance O-25-57, the proposed CRA agreement and school compensation
+    agreement under O-25-73 (packet texts), the proposed R-26-57 development and water services
+    agreement, and two sets of council minutes. Bytes and provenance:
+    data/documents/wilmington/council/filename-map.yaml. Image-only scans were read by OCR at 300
+    DPI with every figure carried verified against the rendered page image.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:wilmington
+storage:
+- relpath: extracted/wilmington/incentive-instruments.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- incentive-package
+- tax-increment-financing
+- cra
+- tax-abatement
+- school-compensation
+- development-agreement
+- amazon
+- cosler-farm
+- clinton-county
+- wilmington
+notes: >-
+  The per-site register the impact study's fiscal chapter reads. It separates what is
+  enacted (signed ordinances) from what is only proposed (packet texts). Regenerate by
+  re-reading the cited source files; nothing here is machine-derived.

@@ -193,7 +193,7 @@
     "label": "Wilmington",
     "scope": "site",
     "links_out": 3,
-    "links_in": 51,
+    "links_in": 52,
     "lines": 14,
     "updated": null
   },
@@ -1384,6 +1384,17 @@
     "links_in": 0,
     "lines": 22,
     "updated": "2026-12-20"
+  },
+  {
+    "id": "record/wilmington-incentive-instruments",
+    "node_class": "record",
+    "kind": "record",
+    "label": "Amazon Data Services, Inc. \"Cosler Farm\" campus / CMH165 (City of Wilmington, Clinton County) —",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 23,
+    "updated": "2026-12-23"
   },
   {
     "id": "record/wilmington-low-flow-screen",

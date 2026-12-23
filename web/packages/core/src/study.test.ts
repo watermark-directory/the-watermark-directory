@@ -82,7 +82,7 @@ describe("study verdicts — lima (reference: the data-dominant strip)", () => {
     ["air", "partial"], // the deck and the inventory are on the record; no dispersion run is
     ["labor", "data"],
     ["power", "data"], // instrument-grounded load ⇒ demand pressure renders
-    ["fiscal", "gap"], // designed gap: no abatement instrument on the record anywhere yet
+    ["fiscal", "partial"], // the incentive register is on the record; the accounting is not
     ["balance", "partial"], // it synthesizes the screened chapters, and air is partial
     ["missing", "data"],
   ] as const)("%s → %s", (id, expected) => {
@@ -102,8 +102,18 @@ describe("study verdicts — lima (reference: the data-dominant strip)", () => {
     expect(m.gaps).toEqual([]); // cooling disclosed — no bracket ask
   });
 
-  it("fiscal renders as the finding even on the reference build", () => {
+  it("fiscal is partial on the reference build: the instruments, not the accounting", () => {
+    // `gap` -> `partial` when Lima's incentive register landed (an `incentive-package` row for
+    // the executed CRA agreement and the roadwork agreement). The chapter-level gap panel is
+    // composed only at `gap`, so the ask now reads from the status reason.
     const m = studyChapterModel("fiscal", "lima");
+    expect(m.status).toBe("partial");
+    expect(m.statusReasons.join(" ")).toMatch(/the accounting is not/);
+    expect(m.stats).toEqual([]);
+  });
+
+  it("fiscal still renders as the finding where no instrument exists (van-wert)", () => {
+    const m = studyChapterModel("fiscal", "van-wert");
     expect(m.status).toBe("gap");
     expect(m.gaps[0]?.missingRecord).toMatch(/abatement/);
   });
@@ -162,14 +172,66 @@ describe("study verdicts — urbana (confirmed project, screening-only record)",
     // records feed showing exactly that instrument. What it now says is missing is the
     // ACCOUNTING: no auditor's abatement report, no exemption ledger. Still no stat: the
     // disclosed investment stays a [reference]-register caveat.
+    //
+    // And it does not say "the incentive instruments are on the record" either: the register
+    // states `instruments_held: authorizing-act-only`. Both ordinances are on the minutes; the
+    // one agreement is the draft attached to its ordinance, and no CRA agreement exists.
     expect(m.status).toBe("partial");
-    expect(m.statusReasons.join(" ")).toMatch(/the accounting is not/);
+    expect(m.statusReasons.join(" ")).toMatch(/the acts that authorize the incentives are on the record/);
+    expect(m.statusReasons.join(" ")).toMatch(/neither is the accounting/);
     expect(m.stats).toEqual([]);
     expect(m.caveats.join(" ")).toMatch(/\$1\.0B/);
+    expect(m.caveats.join(" ")).not.toMatch(/ARE on the record/);
   });
 
   it("water-supply is a gap (zero scenario rows), never a lock", () => {
     expect(statusOf("water-supply", "urbana")).toBe("gap");
+  });
+});
+
+describe("fiscal — the sentence follows what the register holds, never the row's existence", () => {
+  // An `incentive-package` row says a register exists. Whether the EXECUTED agreement is in the
+  // corpus is a per-instrument fact the register states (`incentive_instruments[].held`), and
+  // "the incentive instruments are on the record" printed over a resolution in a board's minutes
+  // would assert a presence the record does not hold. One row per state, on committed bundles.
+  const EXECUTED = /the incentive instruments are on the record, but the accounting is not/;
+  const AUTHORIZED = /the acts that authorize the incentives are on the record, but no executed agreement is/;
+  const NOTHING = /no fiscal accounting and no incentive instrument is on the record/;
+
+  it.each([
+    ["lima", "partial", EXECUTED], // executed CRA and roadwork agreements
+    ["troy-piqua", "partial", EXECUTED], // executed TIF, school and development agreements
+    ["sidney", "partial", EXECUTED], // the older whole-document register, silent on standing
+    ["urbana", "partial", AUTHORIZED], // the older register, stating `instruments_held`
+    ["wilmington", "partial", AUTHORIZED], // signed ordinances; the agreements are proposed texts
+    ["springfield", "partial", AUTHORIZED], // signed ordinance; the agreement form is unexecuted
+    ["sandusky", "partial", AUTHORIZED], // resolutions on the trustees' minutes
+    ["bowling-green", "partial", AUTHORIZED], // the county's authorizing resolution
+    ["fort-wayne", "partial", AUTHORIZED], // adoption on the council's minutes
+    ["van-wert", "gap", NOTHING],
+    ["west-union", "gap", NOTHING],
+    ["findlay", "gap", NOTHING],
+    ["portsmouth", "gap", NOTHING],
+    ["wpafb", "gap", NOTHING],
+  ] as const)("%s → %s", (slug, status, reason) => {
+    const m = studyChapterModel("fiscal", slug);
+    expect(m.status).toBe(status);
+    expect(m.statusReasons).toHaveLength(1);
+    expect(m.statusReasons[0]).toMatch(reason);
+  });
+
+  it("the caveat never claims an instrument recites the operator's figure", () => {
+    // Whether an executed instrument carries the announced number is a per-instrument fact the
+    // standing gate cannot see; Troy-Piqua's register says none of its seven instruments does.
+    for (const slug of ["lima", "troy-piqua", "sidney"]) {
+      expect(studyChapterModel("fiscal", slug).caveats.join(" "), slug).not.toMatch(/as a recital/);
+    }
+  });
+
+  it("the caveat never claims the agreement the verdict said is missing", () => {
+    for (const slug of ["wilmington", "springfield", "sandusky", "bowling-green", "fort-wayne", "urbana"]) {
+      expect(studyChapterModel("fiscal", slug).caveats.join(" "), slug).not.toMatch(/ARE on the record/);
+    }
   });
 });
 
@@ -258,9 +320,11 @@ describe("the curated gap→lead joins never drift off the board", () => {
     expect(studyGapLeads("findlay", "fiscal")).toEqual([]);
   });
 
-  it("a chapter's rendered gaps carry the curated joins (lima fiscal → the withheld CBA)", () => {
-    const m = studyChapterModel("fiscal", "lima");
-    expect(m.gaps[0]?.leadIds).toEqual(["PRR-04", "GH-35"]);
+  it("a chapter's rendered gaps carry the curated joins (van-wert fiscal → the CRA agreement)", () => {
+    // Lima's fiscal chapter left `gap` when its incentive register landed, and a `partial`
+    // chapter composes no chapter-level gap panel; Van Wert's instrument does not exist yet.
+    const m = studyChapterModel("fiscal", "van-wert");
+    expect(m.gaps[0]?.leadIds).toEqual(["DEVELOPMENT-AGREEMENT"]);
     // Uncurated sites keep clean panels — never a borrowed or fuzzy-matched join.
     const u = studyChapterModel("fiscal", "findlay");
     expect(u.gaps[0]?.leadIds ?? []).toEqual([]);

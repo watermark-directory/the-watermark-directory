@@ -1,5 +1,154 @@
 [
   {
+    "rel": "bowling-green/incentive-instruments.yaml",
+    "group": "incentive-package",
+    "title": "Meta Project Accordion — the County's community reinvestment area agreement with Liames LLC, as authorized; the agreement and the school compensation agreements are not held",
+    "confidence": null,
+    "warnings": [],
+    "fields": {
+      "sources": [
+        {
+          "instrument": "county-commissioners-journal",
+          "ref": "Res. 23-01249",
+          "file": "data/documents/bowling-green/commissioners/10032023.pdf",
+          "sha256": "2eef46dea0fe97c751c77dcf689409456288ca1c079555af8c9f0cf19a05e16c",
+          "content_verified": "ocr",
+          "carries": "The commissioners' authorization of a Community Reinvestment Area agreement with Liames LLC, and the record made in support of it (pp. 0-3)"
+        },
+        {
+          "instrument": "township-trustees-minutes",
+          "ref": "Motion of 2023-09-20",
+          "file": "data/documents/bowling-green/middleton-township/09202023.pdf",
+          "sha256": "93a637d43ed3e0151c0775b9fd479461929cae9a5f919207f06bcfa6d3a3b464",
+          "content_verified": "text-layer",
+          "carries": "The trustees' statement of support for the CRA application (pp. 0-1)"
+        }
+      ],
+      "incentive_instruments": [
+        {
+          "id": "COUNTY-CRA-AGREEMENT",
+          "kind": "community_reinvestment_area_agreement",
+          "statute": "[inference] R.C. 3735.65-3735.70, the Community Reinvestment Area statute; the section is not printed in the journal.",
+          "granting_body": "Board of County Commissioners, Wood County, Ohio",
+          "counterparty": "Liames, LLC",
+          "adopting_act": "Res. 23-01249",
+          "adopted": "2023-09-28",
+          "vote": "All voted aye (Herringshaw, Bowlus, LaHote); no roll call recorded",
+          "held": "authorizing-act-only",
+          "terms": [
+            {
+              "id": "EXEMPTION",
+              "tag": "[verified]",
+              "value": "75% for 15 years",
+              "note": "As requested and granted — \"Liames LLC is requesting a 75% tax abatement for 15 years\". That it abates real-property improvement value is [inference] from the statute; the journal says only \"tax abatement\"."
+            },
+            {
+              "id": "JOBS-AND-PAYROLL",
+              "tag": "[reference]",
+              "full_time_jobs": 50,
+              "annual_payroll_usd": 4000000,
+              "note": "The economic-development director's statement at the meeting. That it was said is [verified]; whether it became a covenant is in the agreement, which is unread."
+            }
+          ],
+          "executed_agreement": "[open] — not in corpus and not published on the county's site. The commencement year, the covenants and any clawback are in it and nowhere else the corpus has read.",
+          "cra_boundary": "[open] — the area's legal description and its state area number were not located. The township's minutes refer to \"the rezoned properties within the CRA boundaries\".",
+          "extraction": "data/extracted/bowling-green/commissioners/2023-09-28-liames-cra.resolution.yaml"
+        },
+        {
+          "id": "TOWNSHIP-SUPPORT",
+          "kind": "resolution_of_support",
+          "granting_body": "Board of Trustees, Middleton Township, Wood County, Ohio",
+          "adopting_act": "Motion at the regular meeting of 2023-09-20",
+          "adopted": "2023-09-20",
+          "vote": "Motion approved (Moulton moved, Cromley seconded); no roll call recorded",
+          "held": "authorizing-act-only",
+          "what_it_does": "States the township's support for the application \"for a 75% tax abatement for 15 years, with the school districts being awarded in full\". [verified] It grants nothing; the County is the granting body.",
+          "disclosed_at_the_meeting": {
+            "tag": "[reference]",
+            "investment_usd": 750000000,
+            "note": "\"a $750M investment in the township for a data center by a Fortune 200 company\" — the county economic-development director. That it was said is [verified]; no agreement in the corpus states an investment figure."
+          },
+          "extraction": "data/extracted/bowling-green/middleton-township/2023-09-20-cra-support.resolution.yaml"
+        },
+        {
+          "id": "SCHOOL-COMPENSATION-AGREEMENTS",
+          "kind": "school_compensation_agreement",
+          "parties": [
+            "Eastwood Local Schools",
+            "Otsego Local Schools",
+            "Penta Career Center"
+          ],
+          "held": "not-held",
+          "on_the_record": {
+            "tag": "[verified]",
+            "verbatim": "Eastwood and Otsego Local Schools, as well as Penta Career Center, have already approved agreements accepting the terms of a tax abatement for the company. The local school districts are estimated to receive approximately $1 million annually.",
+            "source": "County journal, 2023-09-28 session (10032023.pdf, pp. 0-1)"
+          },
+          "annual_estimate": {
+            "tag": "[reference]",
+            "amount_usd": "~1000000",
+            "note": "One figure for the districts plural. Whether it is per district or in aggregate is ambiguous on the face of the sentence and is left ambiguous here."
+          },
+          "agreements": "[open] — three agreements, none in corpus."
+        },
+        {
+          "id": "FOLLOW-ON-TIF",
+          "kind": "tax_increment_financing",
+          "held": "not-held",
+          "status": "contemplated_not_adopted",
+          "on_the_record": {
+            "tag": "[verified]",
+            "verbatim": "a Tax Increment Financing agreement is also to be considered at a later date that would follow the 15-year tax abatement",
+            "source": "County journal, 2023-09-28 session (10032023.pdf)"
+          },
+          "note": "A future item as of 2023-09-28. No Wood County TIF for this project has been located. Not the City of Bowling Green's Abbott TIF of November 2023, which is a different party, body and project."
+        }
+      ],
+      "accounting": {
+        "on_the_record": "none",
+        "note": "No document held states the value exempted or the taxes forgone. The one figure on the record, about $1 million a year to the school bodies, is an estimate of what they would receive, stated by a promoter before any agreement was signed.",
+        "where_it_would_be": [
+          "The Ohio Department of Development's community-reinvestment-area reporting, where the County files an annual report for each agreement.",
+          "The Wood County Tax Incentive Review Council's annual review of the agreement.",
+          "The Wood County Auditor's parcel records for the Liames parcels, once improvements are assessed."
+        ]
+      },
+      "negative_searches": [
+        {
+          "date": "2026-12-23",
+          "searched": "The Wood County Commissioners' published journals and agenda center for the executed agreement and for a TIF on this project; the Eastwood, Otsego and Penta board records for the compensation agreements.",
+          "result": "None found published. The Eastwood and Otsego district sites refused automated access, so their board records were not read at all — that is a search that could not be run, not a negative. Penta's board portal lists a 2023-08-09 item on a tax-abatement agreement that names no company; it was not downloaded and is not relied on here."
+        },
+        {
+          "date": "2026-12-23",
+          "searched": "The Ohio Tax Credit Authority minutes of 2023-09-25, 2025-10-27 and 2026-03-02 for Liames or Meta.",
+          "result": "No entry. Three meetings were read, not the Authority's whole record."
+        }
+      ],
+      "open_items": [
+        "The executed Community Reinvestment Area agreement. Route — a records request to the Wood County Commissioners.",
+        "The three school compensation agreements. Route — a records request to each of Eastwood Local Schools, Otsego Local Schools and Penta Career Center.",
+        "The CRA's boundary, its creating resolution and its state area number.",
+        "Any state data-center sales-tax exemption for this campus; none has been read."
+      ]
+    },
+    "approximate_paths": [
+      "incentive_instruments.2.annual_estimate.amount_usd"
+    ],
+    "citation": {
+      "source": "bowling-green/incentive-instruments.yaml",
+      "source_kind": "document",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": true
+    },
+    "source_doc_rel": "bowling-green/commissioners/10032023.pdf",
+    "source_doc_render_class": "pdf",
+    "source_doc_published": true
+  },
+  {
     "rel": "bowling-green/land-assembly.yaml",
     "group": "land-assembly",
     "title": "Meta \"Bowling Green Data Center\" / \"Project Accordion\" — SR-582 between SR-25 and I-75, Middleton Township, adjacent the FirstEnergy Mercer Road substation",
