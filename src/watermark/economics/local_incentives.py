@@ -100,10 +100,14 @@ def dataset_dir(settings: Settings | None = None) -> Path:
 
 
 def load_matches(path: Path) -> list[InstrumentMatch]:
-    if not path.exists():
-        return []
-    doc = safe_load(path.read_text(encoding="utf-8")) or {}
-    return [InstrumentMatch.model_validate(item) for item in doc.get("matches", [])]
+    """The reviewed matches. A missing or empty file is an error: it would check nothing."""
+    if not path.is_file():
+        raise MatchError(f"the reviewed match file is missing: {path}")
+    doc = safe_load(path.read_text(encoding="utf-8"))
+    entries = doc.get("matches") if isinstance(doc, dict) else None
+    if not isinstance(entries, list) or not entries:
+        raise MatchError(f"the reviewed match file lists no `matches`: {path}")
+    return [InstrumentMatch.model_validate(item) for item in entries]
 
 
 def pull_registers(
@@ -216,6 +220,16 @@ def search_hits(registers: Registers, match: InstrumentMatch) -> list[CraRow | E
     return hits
 
 
+def _county_reports(registers: Registers, match: InstrumentMatch) -> bool:
+    """Whether the register holds any row for the county a miss is about."""
+    assert match.register_name is not None
+    network = odod.network_counties()
+    return any(
+        odod.place_row(row, network)[0] == match.county
+        for row in _rows(registers, match.register_name)
+    )
+
+
 def area_rows(registers: Registers, area_number: str) -> list[CraRow]:
     return [row for row in registers.cra if row.area_number == area_number]
 
@@ -227,6 +241,11 @@ def check_matches(registers: Registers, matches: Sequence[InstrumentMatch]) -> l
         if match.status == "matched":
             find_row(registers, match)
         elif match.status == "not_found":
+            if not _county_reports(registers, match):
+                news.append(
+                    f"{match.site}: the {match.register_name} register now holds no row for "
+                    f"{match.county} County, so finding nothing there no longer says anything"
+                )
             for row in search_hits(registers, match):
                 news.append(
                     f"{match.site}: {match.instrument} was not on the register at review; "
@@ -277,9 +296,11 @@ def _scoped_dicts(
 
 def _sorted(rows: list[dict[str, Any]], *keys: str) -> list[dict[str, Any]]:
     """By ``keys``, then by the whole row, so the source's own order never reaches the file."""
-    return sorted(
-        rows, key=lambda r: tuple(str(v or "") for v in (*(r[k] for k in keys), *r.values()))
-    )
+
+    def token(value: Any) -> str:
+        return "" if value is None else str(value)  # as ``_write_csv`` prints it: 0 is not blank
+
+    return sorted(rows, key=lambda r: tuple(map(token, (*(r[k] for k in keys), *r.values()))))
 
 
 def write_dataset(registers: Registers, out_dir: Path) -> list[Path]:

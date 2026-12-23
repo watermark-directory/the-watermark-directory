@@ -252,7 +252,7 @@ def test_a_match_whose_row_moved_refuses(registers: li.Registers) -> None:
 def test_a_miss_the_state_has_since_filed_is_news(registers: li.Registers) -> None:
     here = _miss(search_text=["cmh01"], county="Clark")
     assert "CMH01 Holdings Inc." in li.check_matches(registers, [here])[0]
-    elsewhere = _miss(search_text=["cmh01"], county="Allen", search_scope="county")
+    elsewhere = _miss(search_text=["cmh01"], county="Erie", search_scope="county")
     assert li.check_matches(registers, [elsewhere]) == []
 
 
@@ -262,6 +262,20 @@ def test_an_area_that_gains_a_row_is_news(registers: li.Registers) -> None:
     fields: dict[str, Any] = {"register": "cra", "county": "Clark", "search_area": area}
     assert li.check_matches(registers, [_miss(area_rows_at_review=now, **fields)]) == []
     assert li.check_matches(registers, [_miss(area_rows_at_review=now + 1, **fields)])
+
+
+def test_a_miss_in_a_county_that_stopped_reporting_is_news(registers: li.Registers) -> None:
+    silent = _miss(search_text=["nobody"], county="Allen")
+    assert "no row for Allen County" in li.check_matches(registers, [silent])[0]
+
+
+@pytest.mark.parametrize("text", [None, "", "meta: {}", "matches: []"])
+def test_a_match_file_that_checks_nothing_is_refused(tmp_path: Path, text: str | None) -> None:
+    path = tmp_path / li.MATCH_FILE
+    if text is not None:
+        path.write_text(text, encoding="utf-8")
+    with pytest.raises(li.MatchError):
+        li.load_matches(path)
 
 
 def test_a_verdict_must_say_what_it_rests_on() -> None:
@@ -287,7 +301,8 @@ def test_writing_is_deterministic_and_keeps_unplaced_rows(
     registers: li.Registers, tmp_path: Path
 ) -> None:
     stray = odod.TifRow(project_name="no county")
-    registers = registers.model_copy(update={"tif": [*registers.tif, stray]})
+    zero = odod.TifRow(project_name="no county", tif_incentive_rate=0)  # differs only in 0 / blank
+    registers = registers.model_copy(update={"tif": [*registers.tif, stray, zero]})
     first = li.write_dataset(registers, tmp_path / "a")
     reordered = registers.model_copy(update={"tif": registers.tif[::-1]})
     second = li.write_dataset(reordered, tmp_path / "b")

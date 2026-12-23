@@ -790,9 +790,9 @@ def local_incentives(
 
     settings = offline_settings("econ", offline)
     home = li.dataset_dir(settings)
-    matches = li.load_matches(home / li.MATCH_FILE)
-    registers = li.pull_registers(matches, settings=settings)
     try:
+        matches = li.load_matches(home / li.MATCH_FILE)
+        registers = li.pull_registers(matches, settings=settings)
         news = li.check_matches(registers, matches)
     except li.MatchError as exc:
         console.print(f"[red]Not written:[/] {escape(str(exc))}")
