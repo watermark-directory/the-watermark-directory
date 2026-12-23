@@ -1,6 +1,6 @@
 {
   "site": "urbana",
-  "catalog_version": "211411139eec50324cd41d9c6c5ec944a86cf9754521ef926f427e51435fb2e0",
+  "catalog_version": "e2bb7e77bb1c5710b4fd8417b6c7cc9314a12b8e9d765c3b6051db29a4a750ae",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,14 +612,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:urbana:air-aermet-met",
-      "kind": "dataset",
-      "site": "urbana",
-      "local_id": "air-aermet-met",
-      "title": "AERMET Meteorology for AERMOD (per site)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:urbana:air-emission-factors",
       "kind": "dataset",
       "site": "urbana",
@@ -628,11 +620,75 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:urbana:air-met-aermet",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:air-met-aerminute",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:air-met-aersurface",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:urbana:air-met-inputs",
       "kind": "dataset",
       "site": "urbana",
       "local_id": "air-met-inputs",
       "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:air-met-lima",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:air-met-met",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

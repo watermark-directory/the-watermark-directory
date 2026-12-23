@@ -1,6 +1,6 @@
 {
   "site": "shalersville",
-  "catalog_version": "e19ee0869c612c5193b0c41b1d89d60ee3f29f0004a3ea7ec4d6bda9eae636e8",
+  "catalog_version": "125ced72c1bcb4a553868692fa95dbdbad4c1f78215cea16961a1978152577b9",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,14 +612,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:shalersville:air-aermet-met",
-      "kind": "dataset",
-      "site": "shalersville",
-      "local_id": "air-aermet-met",
-      "title": "AERMET Meteorology for AERMOD (per site)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:shalersville:air-emission-factors",
       "kind": "dataset",
       "site": "shalersville",
@@ -628,11 +620,75 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:shalersville:air-met-aermet",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:air-met-aerminute",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:air-met-aersurface",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:shalersville:air-met-inputs",
       "kind": "dataset",
       "site": "shalersville",
       "local_id": "air-met-inputs",
       "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:air-met-lima",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:air-met-met",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

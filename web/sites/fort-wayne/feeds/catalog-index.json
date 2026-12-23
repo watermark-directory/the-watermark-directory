@@ -1,6 +1,6 @@
 {
   "site": "fort-wayne",
-  "catalog_version": "4ea7d8b4a3d1dfb9da58ad6c8315d9f2d1d1efc855608ce0ce555a5dca73e0ae",
+  "catalog_version": "2eccf98f723443bbe6c0e043d8bee7d541d8032f934332dc5fd72467d7ebe067",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,14 +612,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:fort-wayne:air-aermet-met",
-      "kind": "dataset",
-      "site": "fort-wayne",
-      "local_id": "air-aermet-met",
-      "title": "AERMET Meteorology for AERMOD (per site)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:fort-wayne:air-emission-factors",
       "kind": "dataset",
       "site": "fort-wayne",
@@ -628,11 +620,75 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:fort-wayne:air-met-aermet",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:air-met-aerminute",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:air-met-aersurface",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:fort-wayne:air-met-inputs",
       "kind": "dataset",
       "site": "fort-wayne",
       "local_id": "air-met-inputs",
       "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:air-met-lima",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:air-met-met",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "fremont",
-  "catalog_version": "62aa9f991a870c0f1d80c5c6d0e85295de0c95354989b52cac9954d670d4ca81",
+  "catalog_version": "c8b1f930849fb6a7d27e838528d7073795e8956699a066bd2958e9b623058a81",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,14 +612,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:fremont:air-aermet-met",
-      "kind": "dataset",
-      "site": "fremont",
-      "local_id": "air-aermet-met",
-      "title": "AERMET Meteorology for AERMOD (per site)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:fremont:air-emission-factors",
       "kind": "dataset",
       "site": "fremont",
@@ -628,11 +620,75 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:fremont:air-met-aermet",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:air-met-aerminute",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:air-met-aersurface",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:fremont:air-met-inputs",
       "kind": "dataset",
       "site": "fremont",
       "local_id": "air-met-inputs",
       "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:air-met-lima",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:air-met-met",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

@@ -2,9 +2,9 @@
   "site": "fort-wayne",
   "bundle_version": "1.0.0",
   "contract_version": "2.18.0",
-  "generated_at": "2026-12-23T20:07:32+00:00",
+  "generated_at": "2026-12-23T20:17:43+00:00",
   "feed_count": 38,
-  "row_total": 545,
+  "row_total": 552,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -253,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 59
+      "count": 66
     },
     {
       "name": "geo/campus",

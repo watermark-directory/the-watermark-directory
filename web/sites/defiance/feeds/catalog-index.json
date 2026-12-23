@@ -1,6 +1,6 @@
 {
   "site": "defiance",
-  "catalog_version": "164859c4a64fbe8b2ef49f827f77ec3f5a7b85c6273656a4a4e43771dd2758e8",
+  "catalog_version": "6f25e1f5067351a0ba593ebd6ce9df2c858622dd9e1314c0a852c36bfbcbe3fd",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,14 +612,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:defiance:air-aermet-met",
-      "kind": "dataset",
-      "site": "defiance",
-      "local_id": "air-aermet-met",
-      "title": "AERMET Meteorology for AERMOD (per site)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:defiance:air-emission-factors",
       "kind": "dataset",
       "site": "defiance",
@@ -628,11 +620,75 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:defiance:air-met-aermet",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:air-met-aerminute",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:air-met-aersurface",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:defiance:air-met-inputs",
       "kind": "dataset",
       "site": "defiance",
       "local_id": "air-met-inputs",
       "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:air-met-lima",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:air-met-met",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

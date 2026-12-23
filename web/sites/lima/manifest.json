@@ -2,9 +2,9 @@
   "site": "lima",
   "bundle_version": "1.0.0",
   "contract_version": "2.18.0",
-  "generated_at": "2026-12-23T20:07:34+00:00",
+  "generated_at": "2026-12-23T20:17:46+00:00",
   "feed_count": 58,
-  "row_total": 5167,
+  "row_total": 5174,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -341,7 +341,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 302
+      "count": 309
     },
     {
       "name": "geo/campus",

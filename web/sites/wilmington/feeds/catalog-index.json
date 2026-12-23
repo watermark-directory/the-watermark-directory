@@ -1,6 +1,6 @@
 {
   "site": "wilmington",
-  "catalog_version": "0dd69d990f466092d1a67854df4c5419fe23c2e162df35e1a0fb91634035af1b",
+  "catalog_version": "bb3e8c134c579c643ba17b9ef0e3c522dc09c1314fc4206f7b765a45c240fdc1",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,14 +612,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:wilmington:air-aermet-met",
-      "kind": "dataset",
-      "site": "wilmington",
-      "local_id": "air-aermet-met",
-      "title": "AERMET Meteorology for AERMOD (per site)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:wilmington:air-emission-factors",
       "kind": "dataset",
       "site": "wilmington",
@@ -628,11 +620,75 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:wilmington:air-met-aermet",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:air-met-aerminute",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:air-met-aersurface",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:wilmington:air-met-inputs",
       "kind": "dataset",
       "site": "wilmington",
       "local_id": "air-met-inputs",
       "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:air-met-lima",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:air-met-met",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

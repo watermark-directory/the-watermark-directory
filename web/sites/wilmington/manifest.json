@@ -2,9 +2,9 @@
   "site": "wilmington",
   "bundle_version": "1.0.0",
   "contract_version": "2.18.0",
-  "generated_at": "2026-12-23T20:07:39+00:00",
+  "generated_at": "2026-12-23T20:17:50+00:00",
   "feed_count": 36,
-  "row_total": 713,
+  "row_total": 720,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -245,7 +245,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 75
+      "count": 82
     },
     {
       "name": "geo/campus",

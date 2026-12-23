@@ -1,6 +1,6 @@
 {
   "site": "mansfield",
-  "catalog_version": "c2b929baf8d133c098750b3235412c9bf83e3a24fe7f423cc0390ae60615a5b5",
+  "catalog_version": "bdcd0c1dc6fcb07bc1db16c5bea462204a7c27d147e0c52200f24c7b91b46225",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,14 +612,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:mansfield:air-aermet-met",
-      "kind": "dataset",
-      "site": "mansfield",
-      "local_id": "air-aermet-met",
-      "title": "AERMET Meteorology for AERMOD (per site)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:mansfield:air-emission-factors",
       "kind": "dataset",
       "site": "mansfield",
@@ -628,11 +620,75 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:mansfield:air-met-aermet",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:air-met-aerminute",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:air-met-aersurface",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:mansfield:air-met-inputs",
       "kind": "dataset",
       "site": "mansfield",
       "local_id": "air-met-inputs",
       "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:air-met-lima",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:air-met-met",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

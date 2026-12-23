@@ -2,9 +2,9 @@
   "site": "urbana",
   "bundle_version": "1.0.0",
   "contract_version": "2.18.0",
-  "generated_at": "2026-12-23T20:07:38+00:00",
+  "generated_at": "2026-12-23T20:17:49+00:00",
   "feed_count": 36,
-  "row_total": 573,
+  "row_total": 580,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -245,7 +245,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 72
+      "count": 79
     },
     {
       "name": "geo/campus",

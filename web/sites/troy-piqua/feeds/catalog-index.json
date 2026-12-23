@@ -1,6 +1,6 @@
 {
   "site": "troy-piqua",
-  "catalog_version": "f521725d3c7b4b8959467cd5a41cfdcfbb7fb4429ccc6a41ddf3f708781d49b6",
+  "catalog_version": "0582a73d271e513fbd4dac8d12f9e6afc9606530ee587ae5a5bb4ca49e6547b9",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,14 +612,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:troy-piqua:air-aermet-met",
-      "kind": "dataset",
-      "site": "troy-piqua",
-      "local_id": "air-aermet-met",
-      "title": "AERMET Meteorology for AERMOD (per site)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:troy-piqua:air-emission-factors",
       "kind": "dataset",
       "site": "troy-piqua",
@@ -628,11 +620,75 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:troy-piqua:air-met-aermet",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:air-met-aerminute",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:air-met-aersurface",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:troy-piqua:air-met-inputs",
       "kind": "dataset",
       "site": "troy-piqua",
       "local_id": "air-met-inputs",
       "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:air-met-lima",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:air-met-met",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {

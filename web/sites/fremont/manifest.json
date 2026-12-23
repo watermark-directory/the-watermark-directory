@@ -2,9 +2,9 @@
   "site": "fremont",
   "bundle_version": "1.0.0",
   "contract_version": "2.18.0",
-  "generated_at": "2026-12-23T20:07:31+00:00",
+  "generated_at": "2026-12-23T20:17:43+00:00",
   "feed_count": 28,
-  "row_total": 465,
+  "row_total": 472,
   "readiness": {
     "tier": "stub",
     "domains": {
@@ -191,7 +191,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 68
+      "count": 75
     },
     {
       "name": "facts",

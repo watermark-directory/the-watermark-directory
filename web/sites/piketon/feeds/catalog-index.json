@@ -1,6 +1,6 @@
 {
   "site": "piketon",
-  "catalog_version": "d2ea63d07451a9150be467f3943bbf8ccee40adc0f29489d1a6d354ba031c2ee",
+  "catalog_version": "6676f018a7c7da4c06626149c732f8393920b02307cafc9eb34d26426228be26",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,14 +612,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:piketon:air-aermet-met",
-      "kind": "dataset",
-      "site": "piketon",
-      "local_id": "air-aermet-met",
-      "title": "AERMET Meteorology for AERMOD (per site)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:piketon:air-emission-factors",
       "kind": "dataset",
       "site": "piketon",
@@ -628,11 +620,75 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:piketon:air-met-aermet",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "air-met-aermet",
+      "title": "AERMET Runstream (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:air-met-aermet-report",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "air-met-aermet-report",
+      "title": "AERMET Report (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:air-met-aerminute",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "air-met-aerminute",
+      "title": "AERMINUTE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:air-met-aersurface",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "air-met-aersurface",
+      "title": "AERSURFACE Control File (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:air-met-aersurface-sfcchar",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "air-met-aersurface-sfcchar",
+      "title": "AERSURFACE Surface Characteristics (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:piketon:air-met-inputs",
       "kind": "dataset",
       "site": "piketon",
       "local_id": "air-met-inputs",
       "title": "AERMET Modelling Inputs (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:air-met-lima",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "air-met-lima",
+      "title": "AERMET Meteorology for AERMOD: Lima (2023)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:air-met-met",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "air-met-met",
+      "title": "AERMET Meteorology Manifest (per site)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:air-met-portsmouth",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "air-met-portsmouth",
+      "title": "AERMET Meteorology for AERMOD: Portsmouth (2023)",
       "feed": "catalog"
     },
     {
