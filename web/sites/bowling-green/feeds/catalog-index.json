@@ -1,7 +1,7 @@
 {
   "site": "bowling-green",
-  "catalog_version": "492aab3ad7b1d8a46fd16dd019a71ca4ebfd61a22c94ff6763ccacaf6a0b89ea",
-  "contract_version": "2.17.0",
+  "catalog_version": "15df00a5a9d71b4eed4d4496610002e0db3cd0e1cdccf1571974431a1c6d8ead",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:bowling-green:7q10",
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:bowling-green:air-aermet-met",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:bowling-green:air-emission-factors",
       "kind": "dataset",
       "site": "bowling-green",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:air-met-inputs",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

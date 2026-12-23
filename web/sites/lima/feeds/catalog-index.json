@@ -1,7 +1,7 @@
 {
   "site": "lima",
-  "catalog_version": "35546554324433a6043de455d3ff4cea72177ccd0dd379da0738b99a274d234f",
-  "contract_version": "2.17.0",
+  "catalog_version": "6f85d47ec2add8393395d193fb2a27aa680076a79e4c8de0b642de1e89fd37c3",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:lima:7q10",
@@ -676,11 +676,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lima:air-aermet-met",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lima:air-emission-factors",
       "kind": "dataset",
       "site": "lima",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lima:air-met-inputs",
+      "kind": "dataset",
+      "site": "lima",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

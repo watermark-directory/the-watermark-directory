@@ -965,6 +965,94 @@
     }
   },
   {
+    "id": "air-aermet-met",
+    "title": "AERMET Meteorology for AERMOD (per site)",
+    "scope": "reference",
+    "collection": "air",
+    "status": "needs-review",
+    "producer_kind": "connector",
+    "command": "air met",
+    "connector_ref": "watermark.air.metbuild",
+    "source": "EPA AERMET 26135 output (with AERMINUTE and AERSURFACE 26135, built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml.",
+    "external_url": null,
+    "license": "U.S. public domain (NOAA / EPA / USGS)",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "air",
+      "aermet",
+      "aersurface",
+      "aerminute",
+      "meteorology",
+      "dispersion",
+      "reference"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/air/{site}/met/{site}.sfc",
+        "media_type": "text/plain",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/air/{site}/met/{site}.pfl",
+        "media_type": "text/plain",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/air/{site}/met/met.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/air/{site}/met/aermet.inp",
+        "media_type": "text/plain",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/air/{site}/met/aermet_report.txt",
+        "media_type": "text/plain",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/air/{site}/met/aersurface.inp",
+        "media_type": "text/plain",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/air/{site}/met/aersurface-sfcchar.txt",
+        "media_type": "text/plain",
+        "lfs": false
+      },
+      {
+        "relpath": "reference/air/{site}/met/aerminute.inp",
+        "media_type": "text/plain",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "8c1c6c81e7760fa4cf27a1a9eae04d8d47557cd10931988a269968ab010b2f8e",
+      "size_bytes": 2192358,
+      "lfs_materialized": true,
+      "file_count": 8,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "EPA AERMET 26135 output (with AERMINUTE and AERSURFACE 26135, built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml.",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark air met",
+      "verified": true
+    }
+  },
+  {
     "id": "air-emission-factors",
     "title": "Genset Emission Factors (EPA AP-42 §3.4)",
     "scope": "reference",
@@ -1007,6 +1095,58 @@
     "observed_network": null,
     "citation": {
       "source": "EPA AP-42, 5th ed., Vol. I, Ch. 3.4 (Large Stationary Diesel Engines, 10/96) — verbatim transcription of Table 3.4-1 (gaseous) and Table 3.4-2 (particle sizing) from the cited EPA PDF",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
+    "id": "air-met-inputs",
+    "title": "AERMET Modelling Inputs (per site)",
+    "scope": "reference",
+    "collection": "air",
+    "status": "needs-review",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-authored from NCEI HOMR station records, the NWS ASOS equipment and ice-free-wind lists, AERMET 26135's own ASOS table, NOAA NCEI Climate at a Glance county precipitation, ACIS snow depth, and the AERSURFACE User's Guide (EPA-454/B-26-007); each value carries its citation or its basis in the file.",
+    "external_url": null,
+    "license": "U.S. public domain (NOAA / NWS / EPA sources)",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "air",
+      "aermet",
+      "aersurface",
+      "meteorology",
+      "dispersion",
+      "reference"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/air/{site}/met-inputs.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "7c733d7391d684658769fab975f50b1008aba5237dd6c8ab88d4bf5bdefcff3f",
+      "size_bytes": 3525,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-authored from NCEI HOMR station records, the NWS ASOS equipment and ice-free-wind lists, AERMET 26135's own ASOS table, NOAA NCEI Climate at a Glance county precipitation, ACIS snow depth, and the AERSURFACE User's Guide (EPA-454/B-26-007); each value carries its citation or its basis in the file.",
       "source_kind": "reference",
       "page": null,
       "pages": null,

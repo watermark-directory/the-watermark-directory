@@ -194,10 +194,8 @@
     "model": {
       "id": "air",
       "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
-      "status": "partial",
-      "statusReasons": [
-        "the permit-basis emissions inventory and the dispersion model deck are on the record, but the dispersion engine has not been run — no concentration is published"
-      ],
+      "status": "data",
+      "statusReasons": [],
       "stats": [],
       "gaps": [],
       "caveats": []
@@ -322,7 +320,7 @@
       "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
       "status": "partial",
       "statusReasons": [
-        "synthesizes the screened chapters — 2 on the record, 3 partial, 3 gap"
+        "synthesizes the screened chapters — 3 on the record, 2 partial, 3 gap"
       ],
       "stats": [],
       "gaps": [],

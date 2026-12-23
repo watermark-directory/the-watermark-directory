@@ -4,9 +4,190 @@
     "pollutant": "NOx",
     "factors_basis": "permit",
     "load_regime": "load",
-    "available": false,
-    "engine_version": "",
-    "run": null,
+    "available": true,
+    "engine_version": "*** AERMOD - VERSION 26135 *** *** Watermark AERMOD screening: lima NOx (permit), 115 units *** 12/23/26",
+    "run": {
+      "schema_version": 1,
+      "site": "lima",
+      "pollutant": "NOx",
+      "factors_basis": "permit",
+      "load_regime": "load",
+      "no2_conversion": "ARM2",
+      "terrain": "FLAT",
+      "run_date": "2026-12-23",
+      "engine": {
+        "version": "*** AERMOD - VERSION 26135 *** *** Watermark AERMOD screening: lima NOx (permit), 115 units *** 12/23/26",
+        "binary_sha256": "32347623f409d6464105a0cd9afbba48c5e1cfe5595ce9c143b584eeb72f9fa8",
+        "build": {
+          "version": "26135",
+          "source_url": "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/preferred/aermod/aermod_source.zip",
+          "source_sha256": "5092c1d68b77d9407c9f67d497b440a79d2ee746f9ed6515a63ad4a5b11cd8ed",
+          "source_bytes": "674503",
+          "compiler": "GNU Fortran (Homebrew GCC 16.2.0) 16.2.0",
+          "flags": "-fbounds-check -Wuninitialized -O2",
+          "binary_sha256": "32347623f409d6464105a0cd9afbba48c5e1cfe5595ce9c143b584eeb72f9fa8",
+          "built": "2026-12-23",
+          "validation": "EPA test cases (aermet26135_aermod26135, archive sha256 fc5ad71de5ba): 62 of 62 plotfiles compared, 6782 of 6808 receptor values identical to EPA's as printed, largest relative difference 1.91e-04; 0 of 53 cases did not complete"
+        }
+      },
+      "deck": {
+        "name": "aermod.inp",
+        "sha256": "608072edeb58749c1228ab31c15ff724a2f6e924c61c647e5ecb489777d67f52",
+        "bytes": 15865
+      },
+      "met": {
+        "year": 2023,
+        "surface_wban": "04850",
+        "upperair_wmo": "72426",
+        "surface_file": {
+          "name": "lima.sfc",
+          "sha256": "a76b8edf861ae5806b67d2bb350c512b88f6bf1fc0080b8cd15e5c2ebb3dcedd",
+          "bytes": 1541912
+        },
+        "profile_file": {
+          "name": "lima.pfl",
+          "sha256": "0c39476e22bda3ccf07ae3752b6976d2ae4cd20ecde0288ff42171d2e97f1c76",
+          "bytes": 595680
+        },
+        "sfc_header": "40.708N 84.021W UA_ID: 72426 SF_ID: 4850 OS_ID: VERSION: 26135 THRESH_1MIN = 0.50 m/s; ADJ_U* CCVR_Sub TEMP_Sub",
+        "aermet_version": "26135",
+        "aermet_source": "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/met/aermet/aermet_source.zip (sha256 11b0f7efaaa384fe20651d6553aed6c3604803f0a3e8bd103b925e88f7088686), built 2026-12-23 with GNU Fortran (Homebrew GCC 16.2.0) 16.2.0",
+        "surface_characteristics": {
+          "method": "AERSURFACE at the met tower (EPA AERSURFACE over NLCD 2021 land cover, impervious surface and tree canopy)",
+          "standing": "[derived]",
+          "citation": "data/reference/air/lima/met/aersurface-sfcchar.txt (tower 40.70806, -84.02140; project owner, 2026-12-23: option A of docs/AERMOD.md)",
+          "detail": "Roughness within 1 km of the tower in 12 sectors, monthly; Bowen ratio and albedo over AERSURFACE's 10 km square. Developed land read as airport (the tower stands on the airfield of Lima Allen County Airport, so developed land within 1 km is read as runway and apron rather than buildings; applied to every sector, not sector by sector - an assumption); surface moisture DRY (2023 precipitation for Allen County OH was 34.06 in, below the 30th percentile (35.74 in) of 1991-2020, which the AERSURFACE User's Guide (EPA-454/B-26-007, 3.2.8) classes as DRY; NOAA NCEI Climate at a Glance county series OH-003. Classed on the annual total, where the guide recommends seasonal or monthly); no continuous winter snow cover (no winter month of 2023 had snow on the ground more than half the time (the User's Guide's criterion, 3.2.8): days with snow depth of 1 in or more at Lima WWTP (USC00334551) were 3 / 0 / 0 for Jan / Feb / Dec 2023 (ACIS)); non-arid (northwest Ohio is not an arid region). Months are assigned to seasons as AERSURFACE defaults them (winter Dec-Feb, spring Mar-May, summer Jun-Aug, autumn Sep-Nov (User's Guide Table 3-2). No Ohio EPA assignment was found. November is therefore read as autumn with unharvested cropland; if the fields around the tower are harvested by then, that month's roughness is on the high side)."
+        },
+        "inputs": [
+          {
+            "name": "724298-04850.ishd",
+            "sha256": "e5fc0f4e3834f748ddafcc26b43c413a9b7ee8ca64f08e0af3c8b4877fac750e",
+            "bytes": 4744117
+          },
+          {
+            "name": "USM00072426.igra",
+            "sha256": "436ad984e7304db4fb70568f4f0816aba1df5cfbf4640ab7399fc2c7a025fed6",
+            "bytes": 7956451
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202301.dat",
+            "sha256": "2b8e3830385619fee6ea2ff4516498fad55d9937363133018800b0c44f3106d8",
+            "bytes": 4492993
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202302.dat",
+            "sha256": "78e2b2b3171868b47fabb80ad4ffa79930dde7c613bf6335c76588126606cb82",
+            "bytes": 3937259
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202303.dat",
+            "sha256": "fe0ae489e3fafef6f2a4447b504e4a4472b7f6c4471a47ef0c70ea6c16200d8f",
+            "bytes": 4503841
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202304.dat",
+            "sha256": "b80c10f3d0ff8d0787c180647e00712b28c31eb9a9fbdb52596df9931bc7d844",
+            "bytes": 4660459
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202305.dat",
+            "sha256": "2de14bd98707ea79707f8cb3825cd262c8c84c24ba8162af7cadefa4b60a7b28",
+            "bytes": 4622152
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202306.dat",
+            "sha256": "1073878fa2ec46e886ab2ffcd293feb8c951777de9e5395b93e455c5fb26f6c7",
+            "bytes": 1460751
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202307.dat",
+            "sha256": "28ad1fec5d3e37ccb5d8b06ea3b053a01c7e89bacd62caa653dde021dcd2df24",
+            "bytes": 4214674
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202308.dat",
+            "sha256": "3678098ca663950fc8e55d82d60389813c53f513391a25af81ea592b2dd9d7be",
+            "bytes": 4574014
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202309.dat",
+            "sha256": "e9556a1d00e18055f6d1754cb94a2bb90bfe4814b1530caa48fc2e6a92e5b759",
+            "bytes": 4432651
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202310.dat",
+            "sha256": "cb492133edad1af6df21e47d84859bfe39f85168e48814fb312b7ec0c80a5606",
+            "bytes": 4979345
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202311.dat",
+            "sha256": "80ed5aefcc9b6a9b25bc09b845ceafd616d8122e00ef33fc1c5d3b33711c2065",
+            "bytes": 4873803
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202312.dat",
+            "sha256": "4b951948034d13a87fc6e4dd775b86473aa43144a2cf589bc91db0a3f688ceb9",
+            "bytes": 5023415
+          },
+          {
+            "name": "aerminute_hourly.dat",
+            "sha256": "f3a1a852f65f54d5edf99bf2c33d8c3e9c94dc6baa1df0ac412f0923cc0e6941",
+            "bytes": 219104
+          },
+          {
+            "name": "2021_R05_IN-OH_Land_Cover.tif",
+            "sha256": "6c3211e43c42b525f50c718b1d7faf5ef323fb9bfa9b6ef4cfe0c8b1d934f49c",
+            "bytes": 479685103
+          },
+          {
+            "name": "2021_R05_IN-OH_Impervious.tif",
+            "sha256": "6c695d3c55bdb6dd5d62cb6066f17739ead8b9ec0fd32cd733d035c850236be7",
+            "bytes": 479685103
+          },
+          {
+            "name": "2021_R05_IN-OH_Canopy.tif",
+            "sha256": "2252605fd2162273470a3eb54e41d70baa51854f83cc13efcbfd419e6818b877",
+            "bytes": 479685085
+          },
+          {
+            "name": "aersurface-sfcchar.txt",
+            "sha256": "776c6d635b9c7156b98353f10dd8df38e4f1b240a001c431c985f4450c6b2fa0",
+            "bytes": 9295
+          }
+        ],
+        "notes": [
+          "Ohio EPA's default meteorology for Allen County is Dayton surface data with Wilmington mixing heights (Engineering Guide 69, rev. 2018-11-14, Table 1), not Lima Allen County Airport. This file follows the site's station record, which takes the nearest station with a full 2023 record; whether either represents the facility is [open].",
+          "Anemometer height 10.05 m (33 ft: AERMET 26135's own ASOS table (mod_surface.f90, KAOH: 33.00 ft / 10.05 m), which AERMET checks NWS_HGT against (W71); the NWS \"ASOS Sites by Equipment\" list of 2025-03-18 (sheet \"Wind Tower Height\") agrees).",
+          "1-minute ASOS winds folded in by AERMINUTE 26135 (threshold 0.5 m/s; Appendix W 8.4.2(a): 1-minute ASOS winds \"should be used, in most cases\"; 0.5 m/s is the threshold EPA recommends for them (AERMINUTE User's Guide; EPA memo of 2013-03-08)); ice-free wind sensor commissioned 2006-09-19 (NWS \"Ice Free Wind Installation Dates for NWS and FAA owned ASOS sites\" (IFW_stat.pdf, data as of 2009-10-27): AOH LIMA OH 9/19/2006; NCEI HOMR shows the same change of sensor).",
+          "Stable-boundary-layer friction velocity adjusted (METHOD STABLEBL ADJ_U*): EPA's regulatory option for the stable boundary layer since AERMET 16216 and the 2017 revision of Appendix W; it addresses over-prediction for low-level releases in light winds.",
+          "Tools: aerminute 26135 (source sha256 88f445e1ab71, binary sha256 f4e125e648a6); aersurface 26135 (source sha256 281b25f3fae7, binary sha256 39592aa84aba); aermet 26135 (source sha256 11b0f7efaaa3, binary sha256 f5ff218cd4f8); GNU Fortran (Homebrew GCC 16.2.0) 16.2.0.",
+          "AERMET messages: {'W30': 100, 'W31': 1, 'W33': 1, 'W76': 365}."
+        ]
+      },
+      "plotfiles": [
+        {
+          "name": "1.plt",
+          "sha256": "fb190e48905522d6533ddd8bb237aac8fe928ca20d958908bfd99c754cb2711a",
+          "bytes": 380625,
+          "averaging_period": "1",
+          "receptors": 2855
+        },
+        {
+          "name": "annual.plt",
+          "sha256": "b66902a65e52e243c0e4dbf97bd2708eef99ff27d9b23aed9d7b5086027d5371",
+          "bytes": 309178,
+          "averaging_period": "ANNUAL",
+          "receptors": 2855
+        }
+      ],
+      "fatal_errors": 0,
+      "warnings": 259,
+      "output_sha256": "701fb13f46b72649d31666b9e50d2a94a83d8cd33680b16ad661325908e2c199",
+      "synthetic": false,
+      "state": "current",
+      "reasons": [],
+      "artifact": "scenarios/air-dispersion/lima/nox"
+    },
     "source_emission_g_s": 9.548119,
     "modeled_sources": 115,
     "fleet_emission_g_s": 1090.212997,
@@ -205,9 +386,49 @@
       "1",
       "ANNUAL"
     ],
-    "screens": [],
-    "any_naaqs_exceeded": null,
-    "exceeded": [],
+    "screens": [
+      {
+        "pollutant": "NOx",
+        "averaging_period": "1",
+        "max_conc_ug_m3": 7419.92197,
+        "statistic": "8th-highest daily maximum 1-hr value at each receptor (one met year)",
+        "rank": 8,
+        "naaqs_ug_m3": 188.0,
+        "naaqs_species": "NO2",
+        "naaqs_basis": "primary 1-hour, 100 ppb (98th percentile of daily max 1-hr, 3-yr avg); NOx modeled as NO2",
+        "pct_of_naaqs": 3946.8,
+        "exceeds_naaqs": true,
+        "peak_x_m": 369.4,
+        "peak_y_m": 11.3,
+        "peak_at_domain_edge": false,
+        "ambient_receptors": 2719,
+        "in_property_receptors": 136,
+        "in_property_max_ug_m3": 6759.35941
+      },
+      {
+        "pollutant": "NOx",
+        "averaging_period": "ANNUAL",
+        "max_conc_ug_m3": 319.76667,
+        "statistic": "annual mean at each receptor (one met year)",
+        "rank": null,
+        "naaqs_ug_m3": 100.0,
+        "naaqs_species": "NO2",
+        "naaqs_basis": "primary + secondary annual mean, 53 ppb; NOx modeled as NO2",
+        "pct_of_naaqs": 319.8,
+        "exceeds_naaqs": true,
+        "peak_x_m": 368.3,
+        "peak_y_m": 86.0,
+        "peak_at_domain_edge": false,
+        "ambient_receptors": 2719,
+        "in_property_receptors": 136,
+        "in_property_max_ug_m3": 348.85797
+      }
+    ],
+    "any_naaqs_exceeded": true,
+    "exceeded": [
+      "1",
+      "ANNUAL"
+    ],
     "event": {
       "name": "PJM 2026 hot-weather §202(c) emergency",
       "order_id": "202-26-33",
@@ -254,27 +475,207 @@
       ]
     },
     "caveats": [
-      "No dispersion run is published for this site and pollutant. What follows describes the deck that is on the record and how a run of it would be screened; none of it is a result.",
-      "Fleet deck: all 115 permitted units (the profile's 114, plus 1 rated separately (P115)) written as separate sources firing together — the reliability-dispatch premise of the Tier-0 cap check. The deck adds NO monitored background and no other nearby sources, which would bias a screen of it LOW: a peak below the NAAQS would be a lower bound on the ambient concentration, not a clearance, and a peak above it would flag the need for a full demonstration, not an automatic violation.",
-      "Array layout is a screening assumption: a 11 x 11 grid at 15 m spacing (~150 x 150 m). No record places the stacks; a real layout moves the near-field peak and its location, so where a modeled peak would fall is [inference].",
-      "Terrain is FLAT: no AERMAP-processed elevations feed the deck. Rising ground near the stacks brings receptors closer to the plume, so flat terrain can bias a screen LOW there; stage AERMAP with `watermark air aermap --screening` to model it.",
-      "Met stations are derived, not reviewed: surface KAOH (WBAN 04850, 13.1 km) and upper air WILMINGTON; OH (WMO 72426, 155 km), 2023 — the nearest with a full record (data/reference/air/lima/met-stations.yaml). Whether they are representative of the facility is [open]. No AERMET output for them is committed: lima.sfc / lima.pfl are what a run reads, and the land-use surface characteristics METPREP needs are a modelling choice nobody has made for this site.",
-      "Ambient air starts at the facility parcel line (union of the 10 committed facility parcels (reference/periplus/bosc-parcels.geojson); 137.4 ha): the deck places 254 receptors along it at 25 m, and a screen of a run leaves the receptors inside it out. Treating the parcel line as where public access ends is an assumption — no record documents a fence, and owned land the public can reach is ambient air — so a screen reports the in-property peak beside the ambient one.",
-      "The deck asks for the statistic each standard's form names, not a first-high (1-hr: rank 8). It covers one met year; the 1-hr form averages over 3 years, so there a run's one-year value would stand in for that average and one unusual year would move it. The fleet is written firing every hour of that year — the sustained-dispatch premise, not a duty cycle — so a run's ranks are conditional on the fleet running on the worst-dispersion days. EPA's 2011 1-hr NO2 guidance lets a reviewing authority leave intermittent emergency units out of a compliance demonstration (memo of 1 March 2011, 'Additional Clarification Regarding Applicability of Appendix W Modeling Guidance for the 1-hour NO2 NAAQS'). This screen deliberately does not: its question is what a forced dispatch would do, not whether a permit demonstration would pass.",
+      "Fleet screen: all 115 permitted units (the profile's 114, plus 1 rated separately (P115)) modeled as separate sources firing together — the reliability-dispatch premise of the Tier-0 cap check. NO monitored background and no other nearby sources are added, which biases the screen LOW: a peak below the NAAQS is a lower bound on the ambient concentration, not a clearance. A peak above it flags the need for a full demonstration, not an automatic violation.",
+      "Array layout is a screening assumption: a 11 x 11 grid at 15 m spacing (~150 x 150 m). No record places the stacks; a real layout moves the near-field peak and its location, so where the peak falls is [inference].",
+      "Terrain is FLAT: no AERMAP-processed elevations feed the deck. Rising ground near the stacks brings receptors closer to the plume, so flat terrain can bias the screen LOW there; stage AERMAP with `watermark air aermap --screening` to model it.",
+      "Met stations are derived, not reviewed: surface KAOH (WBAN 04850, 13.1 km) and upper air WILMINGTON; OH (WMO 72426, 155 km), 2023 — the nearest with a full record (data/reference/air/lima/met-stations.yaml). Whether they are representative of the facility is [open]. The run read AERMET 26135 output lima.sfc (sha256 a76b8edf861a) / lima.pfl (sha256 0c39476e22bd). Surface characteristics (albedo, Bowen ratio, roughness) are a modelling choice: AERSURFACE at the met tower (EPA AERSURFACE over NLCD 2021 land cover, impervious surface and tree canopy) — [derived]; data/reference/air/lima/met/aersurface-sfcchar.txt (tower 40.70806, -84.02140; project owner, 2026-12-23: option A of docs/AERMOD.md).",
+      "Ambient air starts at the facility parcel line (union of the 10 committed facility parcels (reference/periplus/bosc-parcels.geojson); 137.4 ha): receptors inside it are modeled but not screened, and the screen adds 254 receptors along it at 25 m. Treating the parcel line as where public access ends is an assumption — no record documents a fence, and owned land the public can reach is ambient air — so each screen also reports the in-property peak.",
+      "Each screened value is the statistic its standard's form names, not a first-high (1-hr: rank 8; see each screen's `statistic`). One met year is modeled; the 1-hr form averages over 3 years, so there one year's value stands in for that average and one unusual year moves it. The fleet is modeled firing every hour of that year — the sustained-dispatch premise, not a duty cycle — so the ranks are conditional on the fleet running on the worst-dispersion days. The annual mean is therefore the mean of a fleet that never stops, all 8,760 hours: an upper bound no emergency fleet reaches, biased HIGH by about the ratio of 8,760 to the hours the fleet runs in a year (if those hours disperse like the year's average). It exceeding the annual standard says continuous operation would, not that a dispatch does. EPA's 2011 1-hr NO2 guidance lets a reviewing authority leave intermittent emergency units out of a compliance demonstration (memo of 1 March 2011, 'Additional Clarification Regarding Applicability of Appendix W Modeling Guidance for the 1-hour NO2 NAAQS'). This screen deliberately does not: its question is what a forced dispatch would do, not whether a permit demonstration would pass.",
       "NO2 conversion is ARM2 (EPA Tier 2, MODELOPT ARM2 at the default 0.50-0.90 NO2/NOx bounds): an empirical ratio applied to the total modeled NOx, lower than Tier 1's full conversion. Its direction against the true ratio is not known here: the Tier 3 methods (OLM / PVMRM) that would test it need in-stack NO2/NOx ratios and hourly ozone, which no record supplies.",
-      "Stack geometry is a screening assumption (engine specs not in the record), applied to every unit including any rated separately — any modeled concentration inherits that uncertainty; supersede with manufacturer stack data (SiteFacility.genset_stack_*).",
-      "Event-anchored: the deck carries the permit LOAD-point rate a real authorized dispatch carries, cited to PJM 2026 hot-weather §202(c) emergency (Order 202-26-33). The authorization window is [verified]; whether this facility ran is [open] (facility_dispatch_confirmed=False) — a run's concentrations would be what such a dispatch models, not a record that it occurred."
+      "Stack geometry is a screening assumption (engine specs not in the record), applied to every unit including any rated separately — the modeled concentration inherits that uncertainty; supersede with manufacturer stack data (SiteFacility.genset_stack_*).",
+      "Event-anchored: modeled at the permit LOAD-point rate a real authorized dispatch carries, cited to PJM 2026 hot-weather §202(c) emergency (Order 202-26-33). The authorization window is [verified]; whether this facility ran is [open] (facility_dispatch_confirmed=False) — the concentrations are what such a dispatch would model, not a record that it occurred."
     ],
-    "note": "No AERMOD run is committed for this site and pollutant, so no concentration is modeled. The deck and the NAAQS basis are on the record."
+    "note": "AERMOD reported 259 warning(s) on this run"
   },
   {
     "site": "lima",
     "pollutant": "CO",
     "factors_basis": "permit",
     "load_regime": "load",
-    "available": false,
-    "engine_version": "",
-    "run": null,
+    "available": true,
+    "engine_version": "*** AERMOD - VERSION 26135 *** *** Watermark AERMOD screening: lima CO (permit), 115 units *** 12/23/26",
+    "run": {
+      "schema_version": 1,
+      "site": "lima",
+      "pollutant": "CO",
+      "factors_basis": "permit",
+      "load_regime": "load",
+      "no2_conversion": null,
+      "terrain": "FLAT",
+      "run_date": "2026-12-23",
+      "engine": {
+        "version": "*** AERMOD - VERSION 26135 *** *** Watermark AERMOD screening: lima CO (permit), 115 units *** 12/23/26",
+        "binary_sha256": "32347623f409d6464105a0cd9afbba48c5e1cfe5595ce9c143b584eeb72f9fa8",
+        "build": {
+          "version": "26135",
+          "source_url": "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/preferred/aermod/aermod_source.zip",
+          "source_sha256": "5092c1d68b77d9407c9f67d497b440a79d2ee746f9ed6515a63ad4a5b11cd8ed",
+          "source_bytes": "674503",
+          "compiler": "GNU Fortran (Homebrew GCC 16.2.0) 16.2.0",
+          "flags": "-fbounds-check -Wuninitialized -O2",
+          "binary_sha256": "32347623f409d6464105a0cd9afbba48c5e1cfe5595ce9c143b584eeb72f9fa8",
+          "built": "2026-12-23",
+          "validation": "EPA test cases (aermet26135_aermod26135, archive sha256 fc5ad71de5ba): 62 of 62 plotfiles compared, 6782 of 6808 receptor values identical to EPA's as printed, largest relative difference 1.91e-04; 0 of 53 cases did not complete"
+        }
+      },
+      "deck": {
+        "name": "aermod.inp",
+        "sha256": "c6210c13c4051ea06cf0bde08b79529b54c069055bd0d219a3ee712d37f1e70b",
+        "bytes": 15848
+      },
+      "met": {
+        "year": 2023,
+        "surface_wban": "04850",
+        "upperair_wmo": "72426",
+        "surface_file": {
+          "name": "lima.sfc",
+          "sha256": "a76b8edf861ae5806b67d2bb350c512b88f6bf1fc0080b8cd15e5c2ebb3dcedd",
+          "bytes": 1541912
+        },
+        "profile_file": {
+          "name": "lima.pfl",
+          "sha256": "0c39476e22bda3ccf07ae3752b6976d2ae4cd20ecde0288ff42171d2e97f1c76",
+          "bytes": 595680
+        },
+        "sfc_header": "40.708N 84.021W UA_ID: 72426 SF_ID: 4850 OS_ID: VERSION: 26135 THRESH_1MIN = 0.50 m/s; ADJ_U* CCVR_Sub TEMP_Sub",
+        "aermet_version": "26135",
+        "aermet_source": "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/met/aermet/aermet_source.zip (sha256 11b0f7efaaa384fe20651d6553aed6c3604803f0a3e8bd103b925e88f7088686), built 2026-12-23 with GNU Fortran (Homebrew GCC 16.2.0) 16.2.0",
+        "surface_characteristics": {
+          "method": "AERSURFACE at the met tower (EPA AERSURFACE over NLCD 2021 land cover, impervious surface and tree canopy)",
+          "standing": "[derived]",
+          "citation": "data/reference/air/lima/met/aersurface-sfcchar.txt (tower 40.70806, -84.02140; project owner, 2026-12-23: option A of docs/AERMOD.md)",
+          "detail": "Roughness within 1 km of the tower in 12 sectors, monthly; Bowen ratio and albedo over AERSURFACE's 10 km square. Developed land read as airport (the tower stands on the airfield of Lima Allen County Airport, so developed land within 1 km is read as runway and apron rather than buildings; applied to every sector, not sector by sector - an assumption); surface moisture DRY (2023 precipitation for Allen County OH was 34.06 in, below the 30th percentile (35.74 in) of 1991-2020, which the AERSURFACE User's Guide (EPA-454/B-26-007, 3.2.8) classes as DRY; NOAA NCEI Climate at a Glance county series OH-003. Classed on the annual total, where the guide recommends seasonal or monthly); no continuous winter snow cover (no winter month of 2023 had snow on the ground more than half the time (the User's Guide's criterion, 3.2.8): days with snow depth of 1 in or more at Lima WWTP (USC00334551) were 3 / 0 / 0 for Jan / Feb / Dec 2023 (ACIS)); non-arid (northwest Ohio is not an arid region). Months are assigned to seasons as AERSURFACE defaults them (winter Dec-Feb, spring Mar-May, summer Jun-Aug, autumn Sep-Nov (User's Guide Table 3-2). No Ohio EPA assignment was found. November is therefore read as autumn with unharvested cropland; if the fields around the tower are harvested by then, that month's roughness is on the high side)."
+        },
+        "inputs": [
+          {
+            "name": "724298-04850.ishd",
+            "sha256": "e5fc0f4e3834f748ddafcc26b43c413a9b7ee8ca64f08e0af3c8b4877fac750e",
+            "bytes": 4744117
+          },
+          {
+            "name": "USM00072426.igra",
+            "sha256": "436ad984e7304db4fb70568f4f0816aba1df5cfbf4640ab7399fc2c7a025fed6",
+            "bytes": 7956451
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202301.dat",
+            "sha256": "2b8e3830385619fee6ea2ff4516498fad55d9937363133018800b0c44f3106d8",
+            "bytes": 4492993
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202302.dat",
+            "sha256": "78e2b2b3171868b47fabb80ad4ffa79930dde7c613bf6335c76588126606cb82",
+            "bytes": 3937259
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202303.dat",
+            "sha256": "fe0ae489e3fafef6f2a4447b504e4a4472b7f6c4471a47ef0c70ea6c16200d8f",
+            "bytes": 4503841
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202304.dat",
+            "sha256": "b80c10f3d0ff8d0787c180647e00712b28c31eb9a9fbdb52596df9931bc7d844",
+            "bytes": 4660459
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202305.dat",
+            "sha256": "2de14bd98707ea79707f8cb3825cd262c8c84c24ba8162af7cadefa4b60a7b28",
+            "bytes": 4622152
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202306.dat",
+            "sha256": "1073878fa2ec46e886ab2ffcd293feb8c951777de9e5395b93e455c5fb26f6c7",
+            "bytes": 1460751
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202307.dat",
+            "sha256": "28ad1fec5d3e37ccb5d8b06ea3b053a01c7e89bacd62caa653dde021dcd2df24",
+            "bytes": 4214674
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202308.dat",
+            "sha256": "3678098ca663950fc8e55d82d60389813c53f513391a25af81ea592b2dd9d7be",
+            "bytes": 4574014
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202309.dat",
+            "sha256": "e9556a1d00e18055f6d1754cb94a2bb90bfe4814b1530caa48fc2e6a92e5b759",
+            "bytes": 4432651
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202310.dat",
+            "sha256": "cb492133edad1af6df21e47d84859bfe39f85168e48814fb312b7ec0c80a5606",
+            "bytes": 4979345
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202311.dat",
+            "sha256": "80ed5aefcc9b6a9b25bc09b845ceafd616d8122e00ef33fc1c5d3b33711c2065",
+            "bytes": 4873803
+          },
+          {
+            "name": "asos-1min-pg1-KAOH-202312.dat",
+            "sha256": "4b951948034d13a87fc6e4dd775b86473aa43144a2cf589bc91db0a3f688ceb9",
+            "bytes": 5023415
+          },
+          {
+            "name": "aerminute_hourly.dat",
+            "sha256": "f3a1a852f65f54d5edf99bf2c33d8c3e9c94dc6baa1df0ac412f0923cc0e6941",
+            "bytes": 219104
+          },
+          {
+            "name": "2021_R05_IN-OH_Land_Cover.tif",
+            "sha256": "6c3211e43c42b525f50c718b1d7faf5ef323fb9bfa9b6ef4cfe0c8b1d934f49c",
+            "bytes": 479685103
+          },
+          {
+            "name": "2021_R05_IN-OH_Impervious.tif",
+            "sha256": "6c695d3c55bdb6dd5d62cb6066f17739ead8b9ec0fd32cd733d035c850236be7",
+            "bytes": 479685103
+          },
+          {
+            "name": "2021_R05_IN-OH_Canopy.tif",
+            "sha256": "2252605fd2162273470a3eb54e41d70baa51854f83cc13efcbfd419e6818b877",
+            "bytes": 479685085
+          },
+          {
+            "name": "aersurface-sfcchar.txt",
+            "sha256": "776c6d635b9c7156b98353f10dd8df38e4f1b240a001c431c985f4450c6b2fa0",
+            "bytes": 9295
+          }
+        ],
+        "notes": [
+          "Ohio EPA's default meteorology for Allen County is Dayton surface data with Wilmington mixing heights (Engineering Guide 69, rev. 2018-11-14, Table 1), not Lima Allen County Airport. This file follows the site's station record, which takes the nearest station with a full 2023 record; whether either represents the facility is [open].",
+          "Anemometer height 10.05 m (33 ft: AERMET 26135's own ASOS table (mod_surface.f90, KAOH: 33.00 ft / 10.05 m), which AERMET checks NWS_HGT against (W71); the NWS \"ASOS Sites by Equipment\" list of 2025-03-18 (sheet \"Wind Tower Height\") agrees).",
+          "1-minute ASOS winds folded in by AERMINUTE 26135 (threshold 0.5 m/s; Appendix W 8.4.2(a): 1-minute ASOS winds \"should be used, in most cases\"; 0.5 m/s is the threshold EPA recommends for them (AERMINUTE User's Guide; EPA memo of 2013-03-08)); ice-free wind sensor commissioned 2006-09-19 (NWS \"Ice Free Wind Installation Dates for NWS and FAA owned ASOS sites\" (IFW_stat.pdf, data as of 2009-10-27): AOH LIMA OH 9/19/2006; NCEI HOMR shows the same change of sensor).",
+          "Stable-boundary-layer friction velocity adjusted (METHOD STABLEBL ADJ_U*): EPA's regulatory option for the stable boundary layer since AERMET 16216 and the 2017 revision of Appendix W; it addresses over-prediction for low-level releases in light winds.",
+          "Tools: aerminute 26135 (source sha256 88f445e1ab71, binary sha256 f4e125e648a6); aersurface 26135 (source sha256 281b25f3fae7, binary sha256 39592aa84aba); aermet 26135 (source sha256 11b0f7efaaa3, binary sha256 f5ff218cd4f8); GNU Fortran (Homebrew GCC 16.2.0) 16.2.0.",
+          "AERMET messages: {'W30': 100, 'W31': 1, 'W33': 1, 'W76': 365}."
+        ]
+      },
+      "plotfiles": [
+        {
+          "name": "1.plt",
+          "sha256": "bf697b091a10d1f981943abfd26289c19ffb953e364c2276f68b4d8309e84d7d",
+          "bytes": 337735,
+          "averaging_period": "1",
+          "receptors": 2855
+        },
+        {
+          "name": "8.plt",
+          "sha256": "7c7d061d989bd97ec1acd3adb08c0a4b7c5b5245fa83d37ba04d590da1c734b9",
+          "bytes": 337735,
+          "averaging_period": "8",
+          "receptors": 2855
+        }
+      ],
+      "fatal_errors": 0,
+      "warnings": 258,
+      "output_sha256": "87b00b6e2636ae29db8a7943793a69d33a88ed804270d8f9e53fa04f6eb0763c",
+      "synthetic": false,
+      "state": "current",
+      "reasons": [],
+      "artifact": "scenarios/air-dispersion/lima/co"
+    },
     "source_emission_g_s": 2.220083,
     "modeled_sources": 115,
     "fleet_emission_g_s": 254.062166,
@@ -473,8 +874,45 @@
       "1",
       "8"
     ],
-    "screens": [],
-    "any_naaqs_exceeded": null,
+    "screens": [
+      {
+        "pollutant": "CO",
+        "averaging_period": "1",
+        "max_conc_ug_m3": 3623.74728,
+        "statistic": "2nd-highest 1-hr value at each receptor (one met year)",
+        "rank": 2,
+        "naaqs_ug_m3": 40000.0,
+        "naaqs_species": "CO",
+        "naaqs_basis": "primary 1-hour, 35 ppm (not to be exceeded more than once per year)",
+        "pct_of_naaqs": 9.1,
+        "exceeds_naaqs": false,
+        "peak_x_m": 369.8,
+        "peak_y_m": -13.7,
+        "peak_at_domain_edge": false,
+        "ambient_receptors": 2719,
+        "in_property_receptors": 136,
+        "in_property_max_ug_m3": 3663.90241
+      },
+      {
+        "pollutant": "CO",
+        "averaging_period": "8",
+        "max_conc_ug_m3": 3070.62931,
+        "statistic": "2nd-highest 8-hr value at each receptor (one met year)",
+        "rank": 2,
+        "naaqs_ug_m3": 10000.0,
+        "naaqs_species": "CO",
+        "naaqs_basis": "primary 8-hour, 9 ppm (not to be exceeded more than once per year)",
+        "pct_of_naaqs": 30.7,
+        "exceeds_naaqs": false,
+        "peak_x_m": 367.6,
+        "peak_y_m": 135.9,
+        "peak_at_domain_edge": false,
+        "ambient_receptors": 2719,
+        "in_property_receptors": 136,
+        "in_property_max_ug_m3": 3054.27358
+      }
+    ],
+    "any_naaqs_exceeded": false,
     "exceeded": [],
     "event": {
       "name": "PJM 2026 hot-weather §202(c) emergency",
@@ -522,16 +960,15 @@
       ]
     },
     "caveats": [
-      "No dispersion run is published for this site and pollutant. What follows describes the deck that is on the record and how a run of it would be screened; none of it is a result.",
-      "Fleet deck: all 115 permitted units (the profile's 114, plus 1 rated separately (P115)) written as separate sources firing together — the reliability-dispatch premise of the Tier-0 cap check. The deck adds NO monitored background and no other nearby sources, which would bias a screen of it LOW: a peak below the NAAQS would be a lower bound on the ambient concentration, not a clearance, and a peak above it would flag the need for a full demonstration, not an automatic violation.",
-      "Array layout is a screening assumption: a 11 x 11 grid at 15 m spacing (~150 x 150 m). No record places the stacks; a real layout moves the near-field peak and its location, so where a modeled peak would fall is [inference].",
-      "Terrain is FLAT: no AERMAP-processed elevations feed the deck. Rising ground near the stacks brings receptors closer to the plume, so flat terrain can bias a screen LOW there; stage AERMAP with `watermark air aermap --screening` to model it.",
-      "Met stations are derived, not reviewed: surface KAOH (WBAN 04850, 13.1 km) and upper air WILMINGTON; OH (WMO 72426, 155 km), 2023 — the nearest with a full record (data/reference/air/lima/met-stations.yaml). Whether they are representative of the facility is [open]. No AERMET output for them is committed: lima.sfc / lima.pfl are what a run reads, and the land-use surface characteristics METPREP needs are a modelling choice nobody has made for this site.",
-      "Ambient air starts at the facility parcel line (union of the 10 committed facility parcels (reference/periplus/bosc-parcels.geojson); 137.4 ha): the deck places 254 receptors along it at 25 m, and a screen of a run leaves the receptors inside it out. Treating the parcel line as where public access ends is an assumption — no record documents a fence, and owned land the public can reach is ambient air — so a screen reports the in-property peak beside the ambient one.",
-      "The deck asks for the statistic each standard's form names, not a first-high (1-hr: rank 2, 8-hr: rank 2). It covers one met year, which is the period each requested form covers. The fleet is written firing every hour of that year — the sustained-dispatch premise, not a duty cycle — so a run's ranks are conditional on the fleet running on the worst-dispersion days.",
-      "Stack geometry is a screening assumption (engine specs not in the record), applied to every unit including any rated separately — any modeled concentration inherits that uncertainty; supersede with manufacturer stack data (SiteFacility.genset_stack_*).",
-      "Event-anchored: the deck carries the permit LOAD-point rate a real authorized dispatch carries, cited to PJM 2026 hot-weather §202(c) emergency (Order 202-26-33). The authorization window is [verified]; whether this facility ran is [open] (facility_dispatch_confirmed=False) — a run's concentrations would be what such a dispatch models, not a record that it occurred."
+      "Fleet screen: all 115 permitted units (the profile's 114, plus 1 rated separately (P115)) modeled as separate sources firing together — the reliability-dispatch premise of the Tier-0 cap check. NO monitored background and no other nearby sources are added, which biases the screen LOW: a peak below the NAAQS is a lower bound on the ambient concentration, not a clearance. A peak above it flags the need for a full demonstration, not an automatic violation.",
+      "Array layout is a screening assumption: a 11 x 11 grid at 15 m spacing (~150 x 150 m). No record places the stacks; a real layout moves the near-field peak and its location, so where the peak falls is [inference].",
+      "Terrain is FLAT: no AERMAP-processed elevations feed the deck. Rising ground near the stacks brings receptors closer to the plume, so flat terrain can bias the screen LOW there; stage AERMAP with `watermark air aermap --screening` to model it.",
+      "Met stations are derived, not reviewed: surface KAOH (WBAN 04850, 13.1 km) and upper air WILMINGTON; OH (WMO 72426, 155 km), 2023 — the nearest with a full record (data/reference/air/lima/met-stations.yaml). Whether they are representative of the facility is [open]. The run read AERMET 26135 output lima.sfc (sha256 a76b8edf861a) / lima.pfl (sha256 0c39476e22bd). Surface characteristics (albedo, Bowen ratio, roughness) are a modelling choice: AERSURFACE at the met tower (EPA AERSURFACE over NLCD 2021 land cover, impervious surface and tree canopy) — [derived]; data/reference/air/lima/met/aersurface-sfcchar.txt (tower 40.70806, -84.02140; project owner, 2026-12-23: option A of docs/AERMOD.md).",
+      "Ambient air starts at the facility parcel line (union of the 10 committed facility parcels (reference/periplus/bosc-parcels.geojson); 137.4 ha): receptors inside it are modeled but not screened, and the screen adds 254 receptors along it at 25 m. Treating the parcel line as where public access ends is an assumption — no record documents a fence, and owned land the public can reach is ambient air — so each screen also reports the in-property peak.",
+      "Each screened value is the statistic its standard's form names, not a first-high (1-hr: rank 2, 8-hr: rank 2; see each screen's `statistic`). One met year is modeled, which is the period each requested form covers. The fleet is modeled firing every hour of that year — the sustained-dispatch premise, not a duty cycle — so the ranks are conditional on the fleet running on the worst-dispersion days.",
+      "Stack geometry is a screening assumption (engine specs not in the record), applied to every unit including any rated separately — the modeled concentration inherits that uncertainty; supersede with manufacturer stack data (SiteFacility.genset_stack_*).",
+      "Event-anchored: modeled at the permit LOAD-point rate a real authorized dispatch carries, cited to PJM 2026 hot-weather §202(c) emergency (Order 202-26-33). The authorization window is [verified]; whether this facility ran is [open] (facility_dispatch_confirmed=False) — the concentrations are what such a dispatch would model, not a record that it occurred."
     ],
-    "note": "No AERMOD run is committed for this site and pollutant, so no concentration is modeled. The deck and the NAAQS basis are on the record."
+    "note": "AERMOD reported 258 warning(s) on this run"
   }
 ]

@@ -1,7 +1,7 @@
 {
   "site": "wpafb",
-  "catalog_version": "55e84dad89260746432be93a8a99f5a5dec93591fa3386a5c0eb8ab43972b781",
-  "contract_version": "2.17.0",
+  "catalog_version": "6cb912db514eb24795dacc6fdbe25ca3271fc618868db0d60fd04c89d26a3ea8",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:wpafb:7q10",
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:wpafb:air-aermet-met",
+      "kind": "dataset",
+      "site": "wpafb",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:wpafb:air-emission-factors",
       "kind": "dataset",
       "site": "wpafb",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wpafb:air-met-inputs",
+      "kind": "dataset",
+      "site": "wpafb",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

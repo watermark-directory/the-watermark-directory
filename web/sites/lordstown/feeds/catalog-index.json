@@ -1,6 +1,6 @@
 {
   "site": "lordstown",
-  "catalog_version": "45a65acec5374f9d160dafacad99ce75fb79c3ffbe846f8a1cf3aa8e8b530cf1",
+  "catalog_version": "72bf040bb95f7f3a8de4437d30311470d1d2ea7f8e6f2d3b7213d68ee9e2ba00",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lordstown:air-aermet-met",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lordstown:air-emission-factors",
       "kind": "dataset",
       "site": "lordstown",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lordstown:air-met-inputs",
+      "kind": "dataset",
+      "site": "lordstown",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

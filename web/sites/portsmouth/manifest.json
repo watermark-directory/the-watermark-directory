@@ -2,9 +2,9 @@
   "site": "portsmouth",
   "bundle_version": "1.0.0",
   "contract_version": "2.18.0",
-  "generated_at": "2026-12-23T18:41:10+00:00",
+  "generated_at": "2026-12-23T20:07:35+00:00",
   "feed_count": 36,
-  "row_total": 694,
+  "row_total": 696,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -245,7 +245,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 70
+      "count": 72
     },
     {
       "name": "geo/campus",

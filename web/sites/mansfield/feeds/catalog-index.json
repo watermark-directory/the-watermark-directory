@@ -1,6 +1,6 @@
 {
   "site": "mansfield",
-  "catalog_version": "e5835a7365c8c5cb90a281c6a8a09adacc6f0b137b13abd8a5a4db5d298e2a4d",
+  "catalog_version": "c2b929baf8d133c098750b3235412c9bf83e3a24fe7f423cc0390ae60615a5b5",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:mansfield:air-aermet-met",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:mansfield:air-emission-factors",
       "kind": "dataset",
       "site": "mansfield",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:air-met-inputs",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

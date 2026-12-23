@@ -1,6 +1,6 @@
 {
   "site": "akron",
-  "catalog_version": "6f09e45a4d1721bb87daf0220952be48d3d65c33afae6cc27f8a7da073d832d1",
+  "catalog_version": "5654ae4691018a5aa9d2cd0edebac371a10a8531bae8419e884998e277dc4232",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:akron:air-aermet-met",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:akron:air-emission-factors",
       "kind": "dataset",
       "site": "akron",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:air-met-inputs",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

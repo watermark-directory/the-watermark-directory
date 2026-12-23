@@ -1,7 +1,7 @@
 {
   "site": "sandusky",
-  "catalog_version": "397745515060f971a8bc2b48a6f6d1850a443055012bc6d4b1c21ff5ecc062fb",
-  "contract_version": "2.17.0",
+  "catalog_version": "714c876578339d3ad7faa8ee73d126cc85451d4ef6872969e345bfd65ef668da",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:sandusky:7q10",
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:sandusky:air-aermet-met",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:sandusky:air-emission-factors",
       "kind": "dataset",
       "site": "sandusky",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sandusky:air-met-inputs",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

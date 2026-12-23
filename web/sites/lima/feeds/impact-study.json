@@ -297,10 +297,8 @@
     "model": {
       "id": "air",
       "facilityKey": "project-bosc",
-      "status": "partial",
-      "statusReasons": [
-        "the permit-basis emissions inventory and the dispersion model deck are on the record, but the dispersion engine has not been run — no concentration is published"
-      ],
+      "status": "data",
+      "statusReasons": [],
       "stats": [],
       "gaps": [],
       "caveats": []
@@ -429,10 +427,8 @@
     "model": {
       "id": "balance",
       "facilityKey": "project-bosc",
-      "status": "partial",
-      "statusReasons": [
-        "synthesizes the screened chapters — 7 on the record, 1 partial, 0 gap"
-      ],
+      "status": "data",
+      "statusReasons": [],
       "stats": [],
       "gaps": [],
       "caveats": []

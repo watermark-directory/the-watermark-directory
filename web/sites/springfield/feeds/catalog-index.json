@@ -1,7 +1,7 @@
 {
   "site": "springfield",
-  "catalog_version": "be574a0e1baf0d9f921f67dfe1079982f9cf818b97a8c5ea779940760dd2513a",
-  "contract_version": "2.17.0",
+  "catalog_version": "eb84f35d6109f97ea4823bc3fc8fa60971890f6dae08020b941d820505e3fbef",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:springfield:7q10",
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:springfield:air-aermet-met",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:springfield:air-emission-factors",
       "kind": "dataset",
       "site": "springfield",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:air-met-inputs",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

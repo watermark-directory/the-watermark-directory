@@ -1,6 +1,6 @@
 {
   "site": "ashville",
-  "catalog_version": "8028fdcea88098886ecf77c8575ceebcca20019707f7719a785807cba72fcac5",
+  "catalog_version": "c1d123a7f69c68b442eee0f5228215618bd92174eabd8d7e9c4d740e0e6567c3",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:ashville:air-aermet-met",
+      "kind": "dataset",
+      "site": "ashville",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:ashville:air-emission-factors",
       "kind": "dataset",
       "site": "ashville",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ashville:air-met-inputs",
+      "kind": "dataset",
+      "site": "ashville",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

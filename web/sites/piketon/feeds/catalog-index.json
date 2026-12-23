@@ -1,6 +1,6 @@
 {
   "site": "piketon",
-  "catalog_version": "3dead74767c1ea6fae4c6e4293969ed020a015577c6b6b682e5e2cf6d7398a89",
+  "catalog_version": "d2ea63d07451a9150be467f3943bbf8ccee40adc0f29489d1a6d354ba031c2ee",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:piketon:air-aermet-met",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:piketon:air-emission-factors",
       "kind": "dataset",
       "site": "piketon",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:piketon:air-met-inputs",
+      "kind": "dataset",
+      "site": "piketon",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

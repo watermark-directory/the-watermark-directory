@@ -1,6 +1,6 @@
 {
   "site": "new-albany",
-  "catalog_version": "aa71ea204120c5729eb0507ee740a9b56cf11920a48a0b631152451188539bc0",
+  "catalog_version": "48e0583b46ab15584e340d7bb662ce05854da3d1c46893d33fec3f7e8aa04602",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:new-albany:air-aermet-met",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:new-albany:air-emission-factors",
       "kind": "dataset",
       "site": "new-albany",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:new-albany:air-met-inputs",
+      "kind": "dataset",
+      "site": "new-albany",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

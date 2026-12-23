@@ -1,6 +1,6 @@
 {
   "site": "fremont",
-  "catalog_version": "7c9d4133d89d8ce4cffd59a9ee3a33fbe662ca1e13b01c67878e280151899d55",
+  "catalog_version": "62aa9f991a870c0f1d80c5c6d0e85295de0c95354989b52cac9954d670d4ca81",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:fremont:air-aermet-met",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:fremont:air-emission-factors",
       "kind": "dataset",
       "site": "fremont",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fremont:air-met-inputs",
+      "kind": "dataset",
+      "site": "fremont",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

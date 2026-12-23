@@ -1,6 +1,6 @@
 {
   "site": "coshocton",
-  "catalog_version": "d37a1a0e65a1782a75a33e24dc88923238a67ae5b56597cd0b9c7e4a246ec79e",
+  "catalog_version": "c60202026ffcd540d1e42a0742a09911facc0c6e28c28df949d9090bb1ef7859",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:coshocton:air-aermet-met",
+      "kind": "dataset",
+      "site": "coshocton",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:coshocton:air-emission-factors",
       "kind": "dataset",
       "site": "coshocton",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:coshocton:air-met-inputs",
+      "kind": "dataset",
+      "site": "coshocton",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "youngstown",
-  "catalog_version": "07eea8debeeb76d25e8656710f96f73062722bacaf41dc0668ca390d24fc8c28",
+  "catalog_version": "dc30728c698b7d8b4af4d1ab6c5678734db1e0690deecb604b27f8658a8c591e",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:youngstown:air-aermet-met",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:youngstown:air-emission-factors",
       "kind": "dataset",
       "site": "youngstown",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:youngstown:air-met-inputs",
+      "kind": "dataset",
+      "site": "youngstown",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

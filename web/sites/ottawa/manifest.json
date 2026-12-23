@@ -2,9 +2,9 @@
   "site": "ottawa",
   "bundle_version": "1.0.0",
   "contract_version": "2.18.0",
-  "generated_at": "2026-12-23T18:41:09+00:00",
+  "generated_at": "2026-12-23T20:07:34+00:00",
   "feed_count": 33,
-  "row_total": 545,
+  "row_total": 547,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -215,7 +215,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 69
+      "count": 71
     },
     {
       "name": "geo/campus",

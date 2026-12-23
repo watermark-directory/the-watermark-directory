@@ -1,6 +1,6 @@
 {
   "site": "bryan",
-  "catalog_version": "8d604133f65797730e279d6f43279632f85331bca085c0c1c5c492489df3fcc9",
+  "catalog_version": "7dd2f3dc077b952e7aef885bbdfc35e6279136262161a71dc1cc14365b392a5e",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:bryan:air-aermet-met",
+      "kind": "dataset",
+      "site": "bryan",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:bryan:air-emission-factors",
       "kind": "dataset",
       "site": "bryan",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bryan:air-met-inputs",
+      "kind": "dataset",
+      "site": "bryan",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "fort-recovery",
-  "catalog_version": "63a682e915abf3969ce868df08ee6f7d2e19f9de5f6e6588d9b4d850bb7b83dc",
+  "catalog_version": "cb557b6d49cd1b8e05b40f04e085428ca2c6ae6dbd6b4cc5cbad4a172fb94d70",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:fort-recovery:air-aermet-met",
+      "kind": "dataset",
+      "site": "fort-recovery",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:fort-recovery:air-emission-factors",
       "kind": "dataset",
       "site": "fort-recovery",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-recovery:air-met-inputs",
+      "kind": "dataset",
+      "site": "fort-recovery",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

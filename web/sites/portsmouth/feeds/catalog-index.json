@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "c00f8690ddb64043fba61b46af3418786288c082bb48266259ad654ee23ff0a9",
+  "catalog_version": "be8087bf5e417b5937ab2667faf1567ec18e37a6b4153ebd5339d7711dc695a8",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:portsmouth:air-aermet-met",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:portsmouth:air-emission-factors",
       "kind": "dataset",
       "site": "portsmouth",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:air-met-inputs",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

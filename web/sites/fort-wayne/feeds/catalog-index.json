@@ -1,7 +1,7 @@
 {
   "site": "fort-wayne",
-  "catalog_version": "e8bf4e852cad92f9310cdd59ddade8488f934aba854ca09f5c35d2161d8d0462",
-  "contract_version": "2.17.0",
+  "catalog_version": "4ea7d8b4a3d1dfb9da58ad6c8315d9f2d1d1efc855608ce0ce555a5dca73e0ae",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:fort-wayne:7q10",
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:fort-wayne:air-aermet-met",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:fort-wayne:air-emission-factors",
       "kind": "dataset",
       "site": "fort-wayne",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:fort-wayne:air-met-inputs",
+      "kind": "dataset",
+      "site": "fort-wayne",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

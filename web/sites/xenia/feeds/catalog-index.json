@@ -1,6 +1,6 @@
 {
   "site": "xenia",
-  "catalog_version": "0fb9b82e786c369624a6869a9cbd293636aee4066466042e7bf4d1f1326677cf",
+  "catalog_version": "5621d7dacaf2a38972d6bf09a6d41a01a8eafae1a69ae810ed60db1e420faabb",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:xenia:air-aermet-met",
+      "kind": "dataset",
+      "site": "xenia",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:xenia:air-emission-factors",
       "kind": "dataset",
       "site": "xenia",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:xenia:air-met-inputs",
+      "kind": "dataset",
+      "site": "xenia",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "van-wert",
-  "catalog_version": "7eeeaefdd7223ab6c23d3a406380d232c7332d8206c8947efce117e2694163ea",
+  "catalog_version": "4b16425013539df23be2491cd9df76a767119ab44fa9d2641185d7531398c094",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:van-wert:air-aermet-met",
+      "kind": "dataset",
+      "site": "van-wert",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:van-wert:air-emission-factors",
       "kind": "dataset",
       "site": "van-wert",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:van-wert:air-met-inputs",
+      "kind": "dataset",
+      "site": "van-wert",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

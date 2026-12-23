@@ -1,6 +1,6 @@
 {
   "site": "west-union",
-  "catalog_version": "092d2a785a23da5202b0f0257870d887e7f85a94795a23eb5ea383910ca00035",
+  "catalog_version": "7d3be16b4fcf8fa3453a21ecb4d55b2b0685c8a38ab4e079926274fa3a30988e",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -620,11 +620,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:west-union:air-aermet-met",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:west-union:air-emission-factors",
       "kind": "dataset",
       "site": "west-union",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:air-met-inputs",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

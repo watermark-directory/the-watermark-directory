@@ -1,6 +1,6 @@
 {
   "site": "wapakoneta",
-  "catalog_version": "e272e1b895876ecf46212748fdac6ca3139058cc6c215fe897f27561d7f00a9d",
+  "catalog_version": "29cb3a666a1714288e6b920b2dec0d83272b1d5a794d7231ebd04bcf9203cc26",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:wapakoneta:air-aermet-met",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:wapakoneta:air-emission-factors",
       "kind": "dataset",
       "site": "wapakoneta",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:air-met-inputs",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

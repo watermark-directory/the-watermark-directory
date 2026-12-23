@@ -1,7 +1,7 @@
 {
   "site": "troy-piqua",
-  "catalog_version": "04877e6c043025f16fc8e3980cd75e44c0253d3bbef345c7a0f7ce5f397c9583",
-  "contract_version": "2.17.0",
+  "catalog_version": "f521725d3c7b4b8959467cd5a41cfdcfbb7fb4429ccc6a41ddf3f708781d49b6",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:troy-piqua:7q10",
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:troy-piqua:air-aermet-met",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:troy-piqua:air-emission-factors",
       "kind": "dataset",
       "site": "troy-piqua",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:air-met-inputs",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

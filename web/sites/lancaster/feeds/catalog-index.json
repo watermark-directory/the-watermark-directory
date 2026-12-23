@@ -1,6 +1,6 @@
 {
   "site": "lancaster",
-  "catalog_version": "9e319fe8e36250da3433d70eecfa16a80155e6dfdca633be1aab6def6e4a52bc",
+  "catalog_version": "4934589c3e7b45edff7d3de98d6165244e601c6a8fc17a4a73da74f601dee5f8",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:lancaster:air-aermet-met",
+      "kind": "dataset",
+      "site": "lancaster",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:lancaster:air-emission-factors",
       "kind": "dataset",
       "site": "lancaster",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:lancaster:air-met-inputs",
+      "kind": "dataset",
+      "site": "lancaster",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

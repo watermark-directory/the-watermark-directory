@@ -1,7 +1,7 @@
 {
   "site": "wilmington",
-  "catalog_version": "df3461632f7603f596d9bd203076824bf8ce9cf10f5f43e65bdeb4b50e87ceb5",
-  "contract_version": "2.17.0",
+  "catalog_version": "0dd69d990f466092d1a67854df4c5419fe23c2e162df35e1a0fb91634035af1b",
+  "contract_version": "2.18.0",
   "atoms": [
     {
       "handle": "concept:wilmington:7q10",
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:wilmington:air-aermet-met",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:wilmington:air-emission-factors",
       "kind": "dataset",
       "site": "wilmington",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:air-met-inputs",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

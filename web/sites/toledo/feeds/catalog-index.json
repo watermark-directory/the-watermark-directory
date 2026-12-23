@@ -1,6 +1,6 @@
 {
   "site": "toledo",
-  "catalog_version": "e0d3d11d4b3f5f8316209aacd2c84b8a5fa723d80815a2f54c98da659e367f9d",
+  "catalog_version": "08d85aa0f4fcf84840e56c526869b71151c30fe1b9aec69ccc4ee1ed9b4164e9",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:toledo:air-aermet-met",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:toledo:air-emission-factors",
       "kind": "dataset",
       "site": "toledo",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:toledo:air-met-inputs",
+      "kind": "dataset",
+      "site": "toledo",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

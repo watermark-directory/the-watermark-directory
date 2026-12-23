@@ -1,6 +1,6 @@
 {
   "site": "ottawa",
-  "catalog_version": "b99b1eff20072677a5dab7b3ce801742d3bc8ea4e182a6e7f95a61cfaf05ed82",
+  "catalog_version": "6f9a88ecac6b9683de8ff7e95149440f25ea3a9f549e753719b4dd72940916b9",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:ottawa:air-aermet-met",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:ottawa:air-emission-factors",
       "kind": "dataset",
       "site": "ottawa",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:air-met-inputs",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "shalersville",
-  "catalog_version": "e44c5e2db4b09448d545afedc1991e52ed61000a50b57c8cd7041ec881947fff",
+  "catalog_version": "e19ee0869c612c5193b0c41b1d89d60ee3f29f0004a3ea7ec4d6bda9eae636e8",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:shalersville:air-aermet-met",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:shalersville:air-emission-factors",
       "kind": "dataset",
       "site": "shalersville",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:air-met-inputs",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

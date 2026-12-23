@@ -1,6 +1,6 @@
 {
   "site": "urbana",
-  "catalog_version": "9c25b968c42599baa91ec97b978fabfd38e686807b3330d57d7005b0147f4c0c",
+  "catalog_version": "211411139eec50324cd41d9c6c5ec944a86cf9754521ef926f427e51435fb2e0",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:urbana:air-aermet-met",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:urbana:air-emission-factors",
       "kind": "dataset",
       "site": "urbana",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:urbana:air-met-inputs",
+      "kind": "dataset",
+      "site": "urbana",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

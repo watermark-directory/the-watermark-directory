@@ -1,6 +1,6 @@
 {
   "site": "cleveland",
-  "catalog_version": "91c306048d6e90701f4c3f1c6320d227d6dbf9b7263fdd63094bdf314a3442d2",
+  "catalog_version": "7e6fe295bbdda62293c8f4f39e07926c5933c8558dec5ab4219ab611a1b01661",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:cleveland:air-aermet-met",
+      "kind": "dataset",
+      "site": "cleveland",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:cleveland:air-emission-factors",
       "kind": "dataset",
       "site": "cleveland",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:cleveland:air-met-inputs",
+      "kind": "dataset",
+      "site": "cleveland",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

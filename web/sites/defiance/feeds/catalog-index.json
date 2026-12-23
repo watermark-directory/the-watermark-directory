@@ -1,6 +1,6 @@
 {
   "site": "defiance",
-  "catalog_version": "1eccd220ff7aa42b05cc63b838918de3a737b7b4b836a132e77b731666d32d42",
+  "catalog_version": "164859c4a64fbe8b2ef49f827f77ec3f5a7b85c6273656a4a4e43771dd2758e8",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:defiance:air-aermet-met",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:defiance:air-emission-factors",
       "kind": "dataset",
       "site": "defiance",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:defiance:air-met-inputs",
+      "kind": "dataset",
+      "site": "defiance",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

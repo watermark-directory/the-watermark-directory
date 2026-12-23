@@ -1,6 +1,6 @@
 {
   "site": "tiffin",
-  "catalog_version": "5b38761628d1c132300ba508c7fccf0b289af9a4ac6ecbb8d20f4fd66e51a46f",
+  "catalog_version": "ffdc7f197ee55b5ae06952d1f4719f30e71aa7c98ee2faaa8d4c62c4c0e26643",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:tiffin:air-aermet-met",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:tiffin:air-emission-factors",
       "kind": "dataset",
       "site": "tiffin",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:tiffin:air-met-inputs",
+      "kind": "dataset",
+      "site": "tiffin",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

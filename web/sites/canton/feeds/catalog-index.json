@@ -1,6 +1,6 @@
 {
   "site": "canton",
-  "catalog_version": "0af1d1a4af11325b66a9c366502afc150e6bc5ce9459516056c10c243f9eac68",
+  "catalog_version": "88e50e9723fd99d6a864b0ee99f77e7f67d945432a9483cf21321d4ba7847ccd",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:canton:air-aermet-met",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:canton:air-emission-factors",
       "kind": "dataset",
       "site": "canton",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:air-met-inputs",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

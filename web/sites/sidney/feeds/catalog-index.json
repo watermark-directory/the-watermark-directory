@@ -1,6 +1,6 @@
 {
   "site": "sidney",
-  "catalog_version": "c75b9517063e9b79ed9f8827fece14a969dcb0f9e2b33a27297e18a857600b48",
+  "catalog_version": "773061a31c8c450b30134cb57f7db382e1ae01e4c9dfeeadf2818fee2d961861",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:sidney:air-aermet-met",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:sidney:air-emission-factors",
       "kind": "dataset",
       "site": "sidney",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sidney:air-met-inputs",
+      "kind": "dataset",
+      "site": "sidney",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "greenville",
-  "catalog_version": "b86f610d5ecb0ca647480550688ad2bd1025c4a6836aee7adeb6f3d425410420",
+  "catalog_version": "cc64d9fd487610620aacc405ebf3931d9dfc439d5998bc579199bcca51dac9ba",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:greenville:air-aermet-met",
+      "kind": "dataset",
+      "site": "greenville",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:greenville:air-emission-factors",
       "kind": "dataset",
       "site": "greenville",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:greenville:air-met-inputs",
+      "kind": "dataset",
+      "site": "greenville",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

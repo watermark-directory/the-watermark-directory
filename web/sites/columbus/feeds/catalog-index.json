@@ -1,6 +1,6 @@
 {
   "site": "columbus",
-  "catalog_version": "a7e4c252a598d8be7c06d4695354f6439d91ecc931965d72a84ded7cb0ec38dc",
+  "catalog_version": "0ba885fc4f3f6fedd134c9e6926af3348fa734d3ee4942dadf800d75e95b420e",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:columbus:air-aermet-met",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:columbus:air-emission-factors",
       "kind": "dataset",
       "site": "columbus",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:columbus:air-met-inputs",
+      "kind": "dataset",
+      "site": "columbus",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {

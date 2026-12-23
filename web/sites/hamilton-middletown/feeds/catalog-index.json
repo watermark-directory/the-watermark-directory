@@ -1,6 +1,6 @@
 {
   "site": "hamilton-middletown",
-  "catalog_version": "2f4d67248a21a8e88b9009c0e8d674ea59f70ea9e1b7ee0389c170eabe703ba6",
+  "catalog_version": "b3e20c082bbd74eea467593edeba11e1a1c281ea1703a7f1227e9611ee821dca",
   "contract_version": "2.18.0",
   "atoms": [
     {
@@ -612,11 +612,27 @@
       "feed": "catalog"
     },
     {
+      "handle": "dataset:hamilton-middletown:air-aermet-met",
+      "kind": "dataset",
+      "site": "hamilton-middletown",
+      "local_id": "air-aermet-met",
+      "title": "AERMET Meteorology for AERMOD (per site)",
+      "feed": "catalog"
+    },
+    {
       "handle": "dataset:hamilton-middletown:air-emission-factors",
       "kind": "dataset",
       "site": "hamilton-middletown",
       "local_id": "air-emission-factors",
       "title": "Genset Emission Factors (EPA AP-42 §3.4)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:hamilton-middletown:air-met-inputs",
+      "kind": "dataset",
+      "site": "hamilton-middletown",
+      "local_id": "air-met-inputs",
+      "title": "AERMET Modelling Inputs (per site)",
       "feed": "catalog"
     },
     {
