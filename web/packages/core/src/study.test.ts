@@ -510,8 +510,8 @@ describe("the air gap says which record is held (#1998)", () => {
   const DRAFT = "a DRAFT air permit naming the generator fleet is already on the record";
   const NOTHING = "an air-permit application for this project's backup generators — none is on the record.";
 
+  // Portsmouth left this list when its permit was wired: its chapter is `partial` (above), not a gap.
   it.each([
-    ["portsmouth", FINAL],
     ["sandusky", FINAL],
     ["fort-wayne", FINAL], // IDEM Title V, not Ohio EPA
     ["springfield", FINAL],

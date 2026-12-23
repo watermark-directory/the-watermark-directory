@@ -535,7 +535,8 @@ def test_air_gap_a_citation_without_a_fleet_names_no_fleet() -> None:
 @pytest.mark.parametrize(
     ("site", "expected"),
     [
-        ("portsmouth", _FINAL),
+        # Portsmouth left this list when its permit was wired: its chapter is `partial`, not a gap
+        # (test_air_reads_partial_on_the_committed_bundles_with_no_run).
         ("sandusky", _FINAL),
         ("fort-wayne", _FINAL),
         ("springfield", _FINAL),
