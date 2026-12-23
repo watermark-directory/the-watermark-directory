@@ -1,7 +1,7 @@
 {
   "site": "west-union",
   "catalog_version": "092d2a785a23da5202b0f0257870d887e7f85a94795a23eb5ea383910ca00035",
-  "contract_version": "2.16.0",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:west-union:7q10",

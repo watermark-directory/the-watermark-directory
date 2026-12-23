@@ -131,11 +131,26 @@ class DispersionResult(BaseModel):
     no2_conversion: No2Conversion | None = None
     averaging_periods: list[str] = []
     screens: list[ConcentrationScreen] = []
-    any_naaqs_exceeded: bool = False
+    # Tri-state, like the cap check's ``any_cap_exceeded``: ``None`` when no screen was compared
+    # against a standard (the engine did not run, or no modeled period has one). A ``False``
+    # there would read as a pass for a question nothing answered.
+    any_naaqs_exceeded: bool | None = None
     exceeded: list[str] = []
     event: CapturedDispatchEvent | None = None
     caveats: list[str] = []
     note: str = ""
+
+
+def _any_exceeded(screens: list[ConcentrationScreen]) -> bool | None:
+    """Whether any screened period is over its standard; ``None`` when nothing was compared.
+
+    A period with no NAAQS (``naaqs_ug_m3 is None``) reports its peak and compares nothing, so
+    it cannot make the answer ``False`` on its own.
+    """
+    compared = [s for s in screens if s.naaqs_ug_m3 is not None]
+    if not compared:
+        return None
+    return any(s.exceeds_naaqs for s in compared)
 
 
 def screen_concentrations(
@@ -522,7 +537,7 @@ def run_dispersion(
         no2_conversion=deck.no2_conversion,
         averaging_periods=[str(a) for a in averaging_periods],
         screens=screens,
-        any_naaqs_exceeded=bool(exceeded),
+        any_naaqs_exceeded=_any_exceeded(screens),
         exceeded=exceeded,
         event=event,
         caveats=caveats,

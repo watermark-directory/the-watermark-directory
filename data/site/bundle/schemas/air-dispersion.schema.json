@@ -147,9 +147,16 @@
         "type": "array"
       },
       "any_naaqs_exceeded": {
-        "default": false,
-        "title": "Any Naaqs Exceeded",
-        "type": "boolean"
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Any Naaqs Exceeded"
       },
       "exceeded": {
         "default": [],

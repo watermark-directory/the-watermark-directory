@@ -1,7 +1,7 @@
 {
   "site": "piketon",
   "catalog_version": "3dead74767c1ea6fae4c6e4293969ed020a015577c6b6b682e5e2cf6d7398a89",
-  "contract_version": "2.16.0",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:piketon:7q10",

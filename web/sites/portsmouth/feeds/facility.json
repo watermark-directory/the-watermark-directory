@@ -14,7 +14,7 @@
     "it_load_low_mw": 206.8,
     "it_load_high_mw": 248.2,
     "air_permit_citation": "Ohio EPA Air PTI P0140356 (Facility 0773000253), FINAL, issued 2026-11-17 by the Director, administered by the Portsmouth Local Air Agency; committed data/extracted/oepa/portsmouth/P0140356.pti.yaml: 197 emergency diesel generators — 186 x 2,750 eKW, 6 x 1,750 eKW, 5 x 1,000 eKW (ratings stated in the issued permit) — and 32 cooling towers; facility-wide synthetic-minor caps NOx 225.70 / CO 126.20 tpy (rolling 12 mo, hours formula). Ohio EPA calls DC1 and DC2 'the first two planned data center halls' and DC3/DC4 'entirely speculative' (Response 15), so the backup basis here is the 94 DC1/DC2 units = 258.5 MW [inference, arithmetic]; all 197 units sum to 527.0 MW at permitted full build-out [inference, arithmetic]. A PTI authorizes installation, not what is built. IT load is DERIVED [inference] at the network's N+1 ratios; a 2N fleet would roughly halve it, and the redundancy configuration is not on the record.",
-    "air_permit_relpath": null,
+    "air_permit_relpath": "oepa/portsmouth/P0140356.pti.yaml",
     "it_load_citation": null,
     "genset_count": 94,
     "genset_mw": 2.75,

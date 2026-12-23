@@ -16,7 +16,9 @@ pages_read: [0, 1, 2, 3, 4, 7, 32, 33, 34, 35, 39, 40, 41, 42, 43, 44, 45, 46, 4
 # 47 and 55 (the Group 2 and Group 3 headers) were first read from the OCR layer only; their
 # counts, unit ranges, models and ratings were re-checked against the rendered images on
 # 2026-12-20 (PR #2328 review) and match.
-image_pages_read: [4, 7, 32, 33, 34, 39, 47, 55, 64, 73]
+# Tables 3 and 4 (the CO factors, printed pp. 28-29 = 0-based pages 34-35) were added on
+# 2026-12-23 and read off those pages rendered at 300 DPI, not the 110 DPI of the first pass.
+image_pages_read: [4, 7, 32, 33, 34, 35, 39, 47, 55, 64, 73]
 dpi: 110
 source_text_excerpt: >-
   "RE: FINAL AIR POLLUTION PERMIT-TO-INSTALL / Facility ID: 0322022037 / Permit Number: P0137086
@@ -226,6 +228,28 @@ facility_wide_limits:
       group_3: {cat_3516e: 0.314, cat_c175: 0.336, mtu_ds3000: 0.298}
       group_4_scr: {cat_3516e: 0.031, cat_c175: 0.034, mtu_ds3000: 0.030}
       group_5: {cat_3512c: 0.301, cat_c32: 0.273}
+  # Tables 3 ("CO Emissions Factors for <= 25% Load Operation") and 4 ("... for > 25% Load
+  # Operation"), lb CO per gallon of fuel used; the Table 3 heading is on printed p. 28 and its
+  # rows, with all of Table 4, on printed p. 29. Read off the page images at 300 DPI. Keys match
+  # the NOx tables above. Unlike the NOx tables, the CO tables print ONE factor for Group 3
+  # ("Engine without SCR") and one for Group 4 ("Engine with SCR"), not one per engine model;
+  # Group 5 is still split by model (CAT 3512C / CAT C32).
+  co_emission_factors_lb_per_gal:
+    le_25pct_load:
+      group_1_cat_c175_scr: 0.091
+      group_2_cat_3516e: 0.124
+      group_3: 0.311
+      group_4_scr: 0.311
+      group_5: {cat_3512c: 0.126, cat_c32: 0.222}
+    gt_25pct_load:
+      group_1_cat_c175_scr: 0.047
+      group_2_cat_3516e: 0.056
+      group_3: 0.056
+      group_4_scr: 0.056
+      group_5: {cat_3512c: 0.040, cat_c32: 0.011}
+  # NOT STATED BY THIS PERMIT: an hourly fuel burn (gal/hr) for any unit. The formula counts
+  # gallons the permittee meters; the permit terms read here give no rate at which a unit
+  # burns them, so its factors do not convert operating hours into tons.
 
 unrestricted_pte_tpy:
   tag: '[verified]'

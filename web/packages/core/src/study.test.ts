@@ -4,8 +4,11 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadFeed } from "./bundle";
 import {
+  type DispersionRow,
   chapterAvailability,
   chapterNumber,
+  dispersionNotRun,
+  hasDispersionRun,
   type ChapterStatus,
   IMPACT_STUDY_FEED,
   type ImpactStudyFeedRow,
@@ -76,11 +79,11 @@ describe("study verdicts — lima (reference: the data-dominant strip)", () => {
     ["heat", "data"], // the merged thermal feed
     ["groundwater", "data"], // drawdown + dewatering both on the record
     ["stormwater", "data"], // the routed reach network (reference-only today)
-    ["air", "data"],
+    ["air", "partial"], // the deck and the inventory are on the record; no dispersion run is
     ["labor", "data"],
     ["power", "data"], // instrument-grounded load ⇒ demand pressure renders
     ["fiscal", "gap"], // designed gap: no abatement instrument on the record anywhere yet
-    ["balance", "data"], // every screened chapter is on the record
+    ["balance", "partial"], // it synthesizes the screened chapters, and air is partial
     ["missing", "data"],
   ] as const)("%s → %s", (id, expected) => {
     expect(statusOf(id, "lima")).toBe(expected);
@@ -475,13 +478,47 @@ describe("statDecimals — one decimal at or above 1, two significant figures be
   });
 });
 
+describe("the air chapter is `data` only on a dispersion run", () => {
+  const NOT_RUN = "the dispersion engine has not been run — no concentration is published";
+
+  it("a row is a run only when it is available and holds a screen", () => {
+    expect(hasDispersionRun([])).toBe(false);
+    expect(hasDispersionRun([{ available: false, screens: [] }])).toBe(false);
+    expect(hasDispersionRun([{ available: true, screens: [] }])).toBe(false);
+    expect(hasDispersionRun([{ available: false, screens: [{}] }])).toBe(false);
+    expect(
+      hasDispersionRun([
+        { available: false, screens: [] },
+        { available: true, screens: [{}] },
+      ]),
+    ).toBe(true);
+  });
+
+  it.each(["lima", "portsmouth"])("%s ships a deck and no run, so the chapter is partial", (slug) => {
+    expect(hasDispersionRun(loadFeed<DispersionRow[]>("air-dispersion", slug))).toBe(false);
+    expect(dispersionNotRun(slug)).toEqual([
+      `the permit-basis emissions inventory and the dispersion model deck are on the record, but ${NOT_RUN}`,
+    ]);
+    const m = studyChapterModel("air", slug);
+    expect(m.status).toBe("partial");
+    expect(m.statusReasons).toEqual(dispersionNotRun(slug));
+  });
+
+  it("a site with no dispersion feed names the deck alone if asked, and stays a gap", () => {
+    expect(dispersionNotRun("sandusky")).toEqual([
+      `the dispersion model deck is on the record, but ${NOT_RUN}`,
+    ]);
+    expect(studyChapterModel("air", "sandusky").status).toBe("gap"); // the probe is never reached
+  });
+});
+
 describe("the air gap says which record is held (#1998)", () => {
   const FINAL = "the final air permit naming the generator fleet is already on the record.";
   const DRAFT = "a DRAFT air permit naming the generator fleet is already on the record";
   const NOTHING = "an air-permit application for this project's backup generators — none is on the record.";
 
+  // Portsmouth left this list when its permit was wired: its chapter is `partial` (above), not a gap.
   it.each([
-    ["portsmouth", FINAL],
     ["sandusky", FINAL],
     ["fort-wayne", FINAL], // IDEM Title V, not Ohio EPA
     ["springfield", FINAL],

@@ -35,6 +35,17 @@ from watermark.air.model import (
     LoadRegime,
     Pollutant,
 )
+from watermark.air.permit import (
+    PermitLimits,
+    RateGroup,
+    limits_block,
+    load_permit,
+    permit_citation,
+    rates_term,
+    read_permit_limits,
+)
+from watermark.air.permit import expand_unit_ids as expand_unit_ids
+from watermark.air.permit import unit_range_count as unit_range_count
 from watermark.config import Settings, get_settings
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
@@ -50,81 +61,87 @@ _AP42_RELPATH = "air/emission-factors/ap42-3.4.yaml"
 # factor scales with fuel sulfur; evaluated here at the permit fuel spec.
 _ULSD_SULFUR_WT_PCT = 0.0015
 
-# The permit's rate block for the identical data-hall fleet. Every other key in
-# ``per_engine_rates_lb_per_hr`` is a separately-rated unit group (#2110).
-_HALL_RATE_KEY = "P001-P114"
-
-
-def unit_range_count(ids: str) -> int:
-    """How many emission units a permit id range names: ``"P001-P114"`` -> 114, ``"P115"`` -> 1."""
-    lo, _, hi = ids.partition("-")
-    if not hi:
-        return 1
-    a, b = int("".join(c for c in lo if c.isdigit())), int("".join(c for c in hi if c.isdigit()))
-    if b < a:
-        raise ValueError(f"emission-unit range {ids!r} runs backwards")
-    return b - a + 1
-
-
-def expand_unit_ids(ids: str) -> list[str]:
-    """Every emission-unit id a permit range names: ``"P001-P003"`` -> ``["P001","P002","P003"]``.
-
-    Keeps the range's own prefix and zero-padding, so an expanded id is the permit's own label
-    for that unit. A bare id (``"P115"``) expands to itself.
-    """
-    lo, _, hi = ids.partition("-")
-    if not hi:
-        return [lo]
-    prefix = lo.rstrip("0123456789")
-    width = len(lo) - len(prefix)
-    start = int(lo[len(prefix) :])
-    return [f"{prefix}{n:0{width}d}" for n in range(start, start + unit_range_count(ids))]
-
 
 def permit_rate_groups(permit: dict[str, Any]) -> tuple[str, list[str]]:
-    """The permit's (identical-fleet rate key, [separately-rated id ranges]) from its extraction."""
-    rates = permit["action"]["facility_wide_limits"]["per_engine_rates_lb_per_hr"]
-    return _HALL_RATE_KEY, [k for k in rates if k != _HALL_RATE_KEY]
+    """The permit's (identical-fleet rate key, [separately-rated id ranges]) from its extraction.
+
+    The first row of the permit's hourly rate table is the fleet's; every other row is a unit
+    group the permit rates separately (#2110). Raises ``KeyError`` when the extraction carries
+    no such table.
+    """
+    keys = [str(k) for k in (limits_block(permit).get("per_engine_rates_lb_per_hr") or {})]
+    if not keys:
+        raise KeyError("per_engine_rates_lb_per_hr")
+    return keys[0], keys[1:]
+
+
+def _surplus_ids(group: RateGroup, fleet_count: int) -> str:
+    """The id range of a rate group's units beyond the profile's fleet, e.g. ``"P095-P186"``."""
+    if group.unit_ids is None:
+        return group.key
+    ids = expand_unit_ids(group.unit_ids)[fleet_count:]
+    return ids[0] if len(ids) == 1 else f"{ids[0]}-{ids[-1]}"
 
 
 def _auxiliary_units(
-    rates: dict[str, Any], *, load_regime: LoadRegime, cite: str
+    limits: PermitLimits,
+    fleet_group: RateGroup | None,
+    *,
+    fleet_count: int | None,
+    load_regime: LoadRegime,
+    term: str,
+    skip: set[Pollutant],
 ) -> list[AuxiliaryUnits]:
-    """The separately-rated unit groups in a permit rate block (everything but the hall fleet).
+    """Every permitted unit the cap covers beyond the profile's identical fleet (#2110).
 
-    A group rated at both load points uses the requested one. A group rated with a single
-    ``nox``/``co`` figure (Lima's P115 HUBGEN) has no load split in the permit, so that one
-    rate stands for both regimes — a substitution recorded in the citation, not hidden.
+    Two kinds, each at the rate the permit gives it. First, the units of the fleet's own rate
+    group that the profile does not count (Portsmouth's permit rates 186 units alike and the
+    profile models the 94 of them tied to the two planned buildings). Second, every other row
+    of the rate table. A group rated with a single figure (Lima's P115 HUBGEN) has no load split
+    in the permit, so that one rate stands for both regimes — a substitution recorded in the
+    citation, not hidden. ``skip`` names the pollutants that are not computable fleet-wide: no
+    group carries a rate for one of those, so a partial fleet is never summed.
     """
-    suffix = "gt_25pct_load" if load_regime == "load" else "le_25pct_load"
     out: list[AuxiliaryUnits] = []
-    for ids, block in rates.items():
-        if ids == _HALL_RATE_KEY or not isinstance(block, dict):
+    for group in limits.groups:
+        ids, count, note = group.unit_ids or group.key, group.count, ""
+        surplus = group is fleet_group
+        if surplus:
+            if fleet_count is None or count is None or count <= fleet_count:
+                continue
+            ids, count = _surplus_ids(group, fleet_count), count - fleet_count
+            note = (
+                f"units of rate group {group.unit_ids or group.key} beyond the profile's fleet of "
+                f"{fleet_count}, at that group's own rate; the id range assumes the profile's "
+                "fleet is the group's first units, which changes no tonnage (the rate is shared)"
+            )
+        if count is None:
             continue
         per_hr: dict[Pollutant, ProvenancedValue] = {}
-        flat = False
-        for pol, key in (("NOx", "nox"), ("CO", "co")):
-            split = block.get(f"{key}_{suffix}")
-            if split is not None:
-                val, why = float(split), f"{ids} {pol} at the requested load point (B.4.b)"
-            elif block.get(key) is not None:
-                val, flat = float(block[key]), True
-                why = (
-                    f"{ids} {pol} (B.4.b) — the permit rates this unit at one point, with no "
-                    "load split, so the same rate stands for idle testing and dispatch"
-                )
-            else:
+        for pol in CAPPED_POLLUTANTS:
+            rate = group.hourly_rate(pol, load_regime) if pol not in skip else None
+            if rate is None:
                 continue
-            per_hr[cast("Pollutant", pol)] = ProvenancedValue.from_document(
-                round(val, 4), "lb/hr", citation=f"{cite}: {why}"
+            value, why = rate
+            flat = pol in group.lb_per_hr and group.lb_per_hr[pol].single_point
+            if flat:
+                note = note or "single-point rate (no load split in the permit)"
+            where = f" ({term})" if term else ""
+            why_text = f"{ids} {pol}{where} — {why}" if flat else f"{ids} {pol} {why}{where}"
+            make = (
+                ProvenancedValue.from_document
+                if pol in group.lb_per_hr
+                else ProvenancedValue.derived
             )
+            per_hr[pol] = make(round(value, 4), "lb/hr", citation=f"{limits.citation}: {why_text}")
         if per_hr:
             out.append(
                 AuxiliaryUnits(
                     unit_ids=ids,
-                    count=unit_range_count(ids),
+                    count=count,
                     per_engine_hour=per_hr,
-                    note="single-point rate (no load split in the permit)" if flat else "",
+                    note=note,
+                    shares_fleet_rate=surplus,
                 )
             )
     return out
@@ -290,70 +307,107 @@ def permit_factors(
     *,
     permit_path: Path,
     load_regime: LoadRegime = "load",
+    fleet_count: int | None = None,
 ) -> GensetEmissionFactors:
     """Build the certified factor set from a site air-permit extraction.
 
-    Reads the per-engine ``lb/hr`` rates the permit isolates (the capped NOx/CO) at the
-    requested load point — ``"load"`` uses the ``>25% load`` rates (a reliability dispatch
-    carrying real load, the worst case the synthetic-minor demonstration turns on),
-    ``"idle"`` uses the ``≤25% load`` rates (readiness/maintenance testing) — plus the
-    Tier-2 PM standard. Partial by construction: a permit does not isolate every pollutant,
-    so only the grounded ones are populated. Rates are ``document`` provenance.
+    Reads the permit's limits in the form the permit states them
+    (:func:`watermark.air.permit.read_permit_limits`) and rates the profile's identical fleet
+    from the row of the permit's table it sits in — the first row naming at least
+    ``fleet_count`` units (the first row when no count is given). ``"load"`` uses the ``>25%
+    load`` figure (a reliability dispatch carrying real load, the worst case the synthetic-minor
+    demonstration turns on), ``"idle"`` the ``≤25% load`` one (readiness/maintenance testing).
+
+    - **Hours at load** (Lima, Portsmouth): the per-engine ``lb/hr`` is the permit's own rate,
+      ``document`` provenance.
+    - **Fuel use** (Sandusky, Springfield, Fort Wayne): the per-engine ``lb/hr`` is ``gal/hr x
+      lb/gal``, ``derived`` from two record figures. It exists only where the record states the
+      unit's hourly fuel burn and the permit fixes one factor.
+
+    A capped pollutant the permit does not support a per-engine figure for is left out of
+    ``factors`` and named in ``not_computable`` with the reason. Nothing stands in for it: not
+    another site's rate, and not AP-42, which is a separate ``basis``. The Tier-2 PM standard is
+    added where the extraction states it. Every other permitted unit rides along as
+    ``auxiliary`` (#2110).
     """
-    data = cast("dict[str, Any]", safe_load(permit_path.read_text(encoding="utf-8")))
-    air = data["action"]  # the air-permit structured fields hang off the recorded action
-    caps = air["facility_wide_limits"]
-    rates = caps["per_engine_rates_lb_per_hr"]
-    std = air["engine_emission_standards"]
-    fuel_spec = air.get("fuel_spec", {})
+    data = load_permit(permit_path)
+    limits = read_permit_limits(permit_path)
+    air = cast("dict[str, Any]", data.get("action") or {})
+    std = air.get("engine_emission_standards") or {}
+    fuel_spec = air.get("fuel_spec") or {}
     fuel = str(fuel_spec.get("fuels", "diesel"))
-    rel = permit_path.name
     load_label = ">25% load" if load_regime == "load" else "≤25% load"
-    cite = f"OEPA Air PTI (data/extracted/permits/{rel})"
+    cite = limits.citation
+    term = rates_term(limits_block(data))
+    where = f" ({term})" if term else ""
 
-    # Data-hall gensets (P001-P114). The load point selects the certified per-hour rate.
-    hall = rates[_HALL_RATE_KEY]
-    nox_key = "nox_gt_25pct_load" if load_regime == "load" else "nox_le_25pct_load"
-    co_key = "co_gt_25pct_load" if load_regime == "load" else "co_le_25pct_load"
-    nox_hr = float(hall[nox_key])
-    co_hr = float(hall[co_key])
-
-    # Tier-2 PM standard (g/kWh -> lb/MWh): diesel PM is predominantly fine, so PM10≈PM2.5.
-    pm_g_per_kwh = float(std["pm_g_per_kwh"])
-    pm_lb_per_mwh = pm_g_per_kwh * 1000.0 / 453.592  # g/kWh * 1000 kWh/MWh / g-per-lb
-
-    def _factor(pol: Pollutant, per_hr: float, per_mwh: float, why: str) -> EmissionFactor:
+    def _factor(
+        pol: Pollutant, per_hr: float, per_mwh: float, why: str, *, derived: bool = False
+    ) -> EmissionFactor:
+        make = ProvenancedValue.derived if derived else ProvenancedValue.from_document
         return EmissionFactor(
             pollutant=pol,
-            per_mwh=ProvenancedValue.from_document(
-                round(per_mwh, 5), "lb/MWh", citation=f"{cite}: {why}"
-            ),
-            per_engine_hour=ProvenancedValue.from_document(
-                round(per_hr, 4), "lb/hr", citation=f"{cite}: {why}"
-            ),
+            per_mwh=make(round(per_mwh, 5), "lb/MWh", citation=f"{cite}: {why}"),
+            per_engine_hour=make(round(per_hr, 4), "lb/hr", citation=f"{cite}: {why}"),
         )
 
-    factors: dict[Pollutant, EmissionFactor] = {
-        "NOx": _factor(
-            "NOx", nox_hr, nox_hr / engine_mw.value, f"per-engine NOx at {load_label} (B.4.b)"
-        ),
-        "CO": _factor(
-            "CO", co_hr, co_hr / engine_mw.value, f"per-engine CO at {load_label} (B.4.b)"
-        ),
-        "PM10": _factor(
+    factors: dict[Pollutant, EmissionFactor] = {}
+    not_computable: dict[Pollutant, str] = {}
+    fleet_group = limits.group_for_fleet(fleet_count)
+    for pol in CAPPED_POLLUTANTS:
+        tabled = any(pol in g.lb_per_hr or pol in g.lb_per_gal for g in limits.groups)
+        if pol not in limits.caps and not tabled:
+            continue  # the permit neither caps nor rates it
+        # The cap covers every unit in the permit's table, so a pollutant is computable only if
+        # EVERY group has a figure: a fleet tonnage that left a group out would read low against
+        # the cap, which is the P115 error (#2110) in a new place.
+        missing = [
+            g.why_not(pol, load_regime)
+            for g in limits.groups
+            if g.hourly_rate(pol, load_regime) is None
+        ]
+        rate = fleet_group.hourly_rate(pol, load_regime) if fleet_group is not None else None
+        if rate is None or missing:
+            not_computable[pol] = "; ".join(missing or limits.gaps) or (
+                f"{cite} carries no {pol} rate table"
+            )
+            continue
+        per_hr, how = rate
+        hourly = limits.mechanism == "hours_at_load"
+        why = f"per-engine {pol} at {load_label}{where}" if hourly else f"per-engine {pol}: {how}"
+        factors[pol] = _factor(pol, per_hr, per_hr / engine_mw.value, why, derived=not hourly)
+
+    # Tier-2 PM standard (g/kWh -> lb/MWh): diesel PM is predominantly fine, so PM10≈PM2.5.
+    pm_note = ""
+    if std.get("pm_g_per_kwh") is not None:
+        pm_g_per_kwh = float(std["pm_g_per_kwh"])
+        pm_lb_per_mwh = pm_g_per_kwh * 1000.0 / 453.592  # g/kWh * 1000 kWh/MWh / g-per-lb
+        factors["PM10"] = _factor(
             "PM10",
             pm_lb_per_mwh * engine_mw.value,
             pm_lb_per_mwh,
             f"Tier-2 PM standard {pm_g_per_kwh:g} g/kWh (40 CFR 60 IIII)",
-        ),
-        "PM2.5": _factor(
+        )
+        factors["PM2.5"] = _factor(
             "PM2.5",
             pm_lb_per_mwh * engine_mw.value,
             pm_lb_per_mwh,
             f"Tier-2 PM standard {pm_g_per_kwh:g} g/kWh (diesel PM ~ all PM2.5)",
-        ),
-    }
+        )
+        pm_note = (
+            " + the Tier-2 PM standard. The PM standard is load-independent (g/kWh certification)"
+        )
 
+    rated = "/".join(p for p in CAPPED_POLLUTANTS if p in factors)
+    note = (
+        f"Site permit certified rates: per-engine {rated} at the {load_label} point{pm_note}."
+        if rated
+        else f"The site permit supports no per-engine rate at the {load_label} point{pm_note}."
+    )
+    if not_computable:
+        note += " Not computable from the permit: " + "; ".join(
+            f"{pol} — {why}" for pol, why in not_computable.items()
+        )
     return GensetEmissionFactors(
         basis="permit",
         load_regime=load_regime,
@@ -361,12 +415,16 @@ def permit_factors(
         fuel=fuel,
         factors=factors,
         citation=cite,
-        note=(
-            f"Site permit certified rates: per-engine NOx/CO at the {load_label} point "
-            "+ the Tier-2 PM standard. SO2/VOC are sub-1-tpy facility-wide and not "
-            "isolated per engine. The PM standard is load-independent (g/kWh certification)."
+        note=note,
+        auxiliary=_auxiliary_units(
+            limits,
+            fleet_group,
+            fleet_count=fleet_count,
+            load_regime=load_regime,
+            term=term,
+            skip=set(not_computable),
         ),
-        auxiliary=_auxiliary_units(rates, load_regime=load_regime, cite=cite),
+        not_computable=not_computable,
     )
 
 
@@ -456,23 +514,14 @@ def _permit_path(settings: Settings) -> Path:
 
 
 def nsr_caps(permit_path: Path) -> dict[str, ProvenancedValue]:
-    """The synthetic-minor NSR facility-wide caps (tpy) from a permit extraction.
+    """The synthetic-minor facility-wide caps (tpy) from a permit extraction.
 
     The federally-enforceable annual limits the permit was engineered to stay under —
     for Lima's P0138965, NOx 235.62 / CO 96.06 tpy (rolling 12-month, P001-P115 combined).
-    ``document`` provenance (read from the issued permit).
+    ``document`` provenance (read from the issued permit), wherever the extraction files its
+    limits (:func:`watermark.air.permit.limits_block`).
     """
-    data = cast("dict[str, Any]", safe_load(permit_path.read_text(encoding="utf-8")))
-    caps = data["action"]["facility_wide_limits"]
-    rel = permit_path.name
-    cite = f"OEPA Air PTI facility-wide synthetic-minor cap (data/extracted/permits/{rel})"
-    out: dict[str, ProvenancedValue] = {}
-    for pol, key in (("NOx", "nox_tpy"), ("CO", "co_tpy")):
-        if key in caps:
-            out[pol] = ProvenancedValue.from_document(
-                float(caps[key]), "tpy", citation=f"{cite}: {caps.get('basis', '')}".rstrip(": ")
-            )
-    return out
+    return {str(pol): cap for pol, cap in read_permit_limits(permit_path).caps.items()}
 
 
 class EngineHourConditions(BaseModel):
@@ -493,9 +542,9 @@ class EngineHourConditions(BaseModel):
 
 def engine_hour_conditions(permit_path: Path) -> EngineHourConditions:
     """The per-engine hour conditions from a permit extraction's ``engine_hour_conditions``."""
-    data = cast("dict[str, Any]", safe_load(permit_path.read_text(encoding="utf-8")))
+    data = load_permit(permit_path)
     raw = (data.get("action") or {}).get("engine_hour_conditions") or {}
-    cite = f"OEPA Air PTI (data/extracted/permits/{permit_path.name}): {raw.get('source', '')}"
+    cite = f"{permit_citation(permit_path, data)}: {raw.get('source', '')}"
 
     def hours(key: str, what: str) -> ProvenancedValue | None:
         v = raw.get(key)
@@ -555,8 +604,12 @@ def load_emission_factors(
         log.info("air.factors.no_facility", site=settings.site)
         return None
     if basis == "permit":
+        fac = active_profile(settings).campus
         return permit_factors(
-            engine_mw, permit_path=_permit_path(settings), load_regime=load_regime
+            engine_mw,
+            permit_path=_permit_path(settings),
+            load_regime=load_regime,
+            fleet_count=fac.genset_count if fac is not None else None,
         )
     if load_regime == "idle":
         raise ValueError(

@@ -36,12 +36,63 @@ backup fleet into runtime, what is the air burden — and does forced generation
      never dispatch alone; `tpy` keeps the net-new figure. `cap_breach_runtime` subtracts the
      testing baseline before dividing.
   2. **The fleet the cap covers.** The profile's `genset_count` is the identical data-hall
-     fleet; units the permit rates separately (Lima's P115 HUBGEN) ride along as
-     `GensetEmissionFactors.auxiliary` (`emissions.permit_rate_groups`). Lima models 114 + 1.
+     fleet; every other unit in the permit's rate table rides along as
+     `GensetEmissionFactors.auxiliary`, at its own rate — the rows the permit rates separately
+     (Lima's P115 HUBGEN) and any units of the fleet's own row the profile does not count.
+     Lima models 114 + 1. A pollutant is computable only if **every** row has a figure for it:
+     a fleet tonnage that left a row out would read low against the cap. Portsmouth models
+     94 + 103: its cap is "P001 through P197 combined" and its profile counts the 94 units of
+     the two planned buildings, so 92 more units of the same row ride along
+     (`AuxiliaryUnits.shares_fleet_rate` — covered by the cap, **not** "rated separately") with
+     the two smaller ratings. There the scope can decide the verdict on its own (18 hr of
+     dispatch is over the NOx cap for 197 units and at 54% of it for 94), so `evaluate`'s note
+     says the tonnage is the permitted build-out and puts the profile's fleet alone beside it.
   3. **No permit ⇒ `unknown`, never compliant.** Without wired caps every pollutant is
      `cap_status="unknown"` and `any_cap_exceeded` is `None`. The ledger likewise never falls
      back to another site's permit: `_burden_air` resolves only through the active campus's
      `air_permit_relpath`.
+- **The permit's limits are read in the form the permit states them** (`permit.py`,
+  `read_permit_limits`). A synthetic-minor permit caps tons and then says how tons are counted,
+  and the network's permits do that two ways. **Hours at load** (Lima, Portsmouth): a table of
+  per-unit `lb/hr` at ≤25% and >25% load, one row per unit range, so a mixed-rating fleet is
+  several rows. **Fuel use** (Sandusky, Springfield, Fort Wayne): `lb/gal` factors times gallons
+  burned. A fuel-use permit counts gallons, not hours, so a tonnage per engine-hour exists only
+  where the record **also states the unit's hourly fuel burn** and the permit fixes one factor
+  (Sandusky licenses Groups 3-5 against alternate engine models: a range, not a factor). Then
+  the per-engine figure is `gal/hr x lb/gal`, tagged `derived`. Otherwise the pollutant is
+  **not computable**: it is left out of `factors`, named in `not_computable` with the missing
+  figure, and nothing stands in — not Lima's rate, not AP-42 (a separate, `reference` basis),
+  not a burn rate worked out from heat input or from the ratio of two caps. Supplying one of
+  those is an evidentiary decision for a person, recorded in the extraction, not a default here.
+  **The permit-limits contract** — the structured extraction fields the reader takes (it never
+  parses prose; `mechanism_text` is carried verbatim for a human):
+  - the limits block: `action.facility_wide_limits`, else top-level `facility_wide_limits`,
+    else `limits`;
+  - caps: `nox_tpy` (or `nox_tpy_combined`), `co_tpy`;
+  - hours at load: `per_engine_rates_lb_per_hr: {<unit range>: {nox_le_25pct_load,
+    nox_gt_25pct_load, co_le_25pct_load, co_gt_25pct_load}}`, or `{nox, co}` for a unit the
+    permit rates at one point;
+  - fuel use: `<nox|co>_emission_factors_lb_per_gal: {le_25pct_load: {<key>: factor |
+    {<model>: factor}}, gt_25pct_load: {...}}`, where `<key>` is a unit range or `group_<N>…`
+    resolved through `emission_unit_groups.groups`; and, only where the record states it,
+    `fuel_use_gal_per_hr: {<key>: {le_25pct_load, gt_25pct_load}}`.
+  A table the extraction lacks is a line in `PermitLimits.gaps`. The PDF may carry it, and
+  transcribing it is a **reviewed re-extraction** read off the page image, never an edit made to
+  get a site wired. Portsmouth's Tables 1-2, Sandusky's CO Tables 3-4 and Fort Wayne's D.1.3
+  formula were added that way on 2026-12-23; what is left in `gaps` for Sandusky and Fort Wayne
+  is what their permits do not state (an hourly fuel burn). Fort Wayne's TSD does tabulate
+  vendor gal/hr, for two candidate engines at five loads, and it is recorded under
+  `tsd_appendix_a` — deliberately **not** under `fuel_use_gal_per_hr`, because picking the
+  engine and the load row that stand for a whole bin is the assumption the model refuses to
+  make. That TSD also prints the two compliance factors under the opposite headings from
+  Condition D.1.3; the extraction keeps both and follows the condition.
+- **A cap the permit supports no tonnage for is undetermined, never passed.** `evaluate` leaves
+  that pollutant out of `emissions`, says why in `note`, and reports `any_cap_exceeded=None`
+  unless something that was computed is over. On the AP-42 cross-check of such a site the
+  dispatch tonnage exists but the testing baseline does not, so the row keeps `cap_tpy` and
+  reads `cap_status="unknown"` (or `exceeded` when the dispatch alone is over — a lower bound
+  over a cap is over it). **Lima and Portsmouth are wired** (test-enforced): each other peer's
+  reason is the comment beside its facility in `sites/_profiles.py`.
 - **No new grid work** (`dispatch.py`): consume `watermark.grid` interchange outputs
   (`net_import_hours_fraction`, `peak_import_need_mw`, `import_dependent_at_peak`).
   The grid→runtime magnitude is `[inference]` (the escalation fraction) and stays so until
@@ -109,7 +160,10 @@ backup fleet into runtime, what is the air burden — and does forced generation
   standard is a lower bound, not a clearance; a peak over it flags a full demonstration.
   The calibration run is event-anchored (permit load-point rate, cited to the captured order);
   the window is `[verified]`, facility dispatch stays `[open]`. Absent binary ⇒ `available=False`,
-  empty screens — the deck + NAAQS basis are real, no concentration is fabricated.
+  empty screens, and `any_naaqs_exceeded=None` — the deck + NAAQS basis are real, no
+  concentration is fabricated, and nothing screened is never a pass (`False` means a period was
+  compared and none is over; contract 2.17.0). The study's air chapter follows the same rule:
+  it is `data` only when a row is an actual run (`impact_study._dispersion_not_run`).
   The screen compares **ambient air** at the **statistic the standard's form names** (AQ-08/09):
   in-property receptors (inside the facility parcels — an `assumption` fenceline) are modeled
   but not screened, with the in-property peak kept beside the ambient one. Each short-term
