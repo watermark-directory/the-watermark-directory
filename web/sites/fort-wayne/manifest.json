@@ -2,9 +2,9 @@
   "site": "fort-wayne",
   "bundle_version": "1.0.0",
   "contract_version": "2.17.0",
-  "generated_at": "2026-12-23T18:05:32+00:00",
+  "generated_at": "2026-12-23T18:18:04+00:00",
   "feed_count": 38,
-  "row_total": 538,
+  "row_total": 543,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -29,7 +29,7 @@
       "media_type": "application/json",
       "schema": "schemas/records.schema.json",
       "kind": "collection",
-      "count": 3
+      "count": 4
     },
     {
       "name": "timeline",
@@ -101,7 +101,7 @@
       "media_type": "application/json",
       "schema": "schemas/documents.schema.json",
       "kind": "collection",
-      "count": 1
+      "count": 2
     },
     {
       "name": "exhibits",
@@ -253,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 56
+      "count": 57
     },
     {
       "name": "geo/campus",
@@ -309,7 +309,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 93
+      "count": 94
     },
     {
       "name": "corpus-nodes",
@@ -317,7 +317,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 93
+      "count": 94
     },
     {
       "name": "ask-embeddings",
