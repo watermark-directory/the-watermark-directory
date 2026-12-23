@@ -30,6 +30,68 @@ The **blocking checklist below governs promotion**
 (step 5), **not** readiness: a registered site is renderable at whatever tier its data earns
 long before it is `selectable`.
 
+## Which places get registered
+
+A site is **a watershed point with a public decision that has watershed consequences**
+([#2416](https://github.com/watermark-directory/the-watermark-directory/issues/2416)). A data
+center is the most common such decision in the network today. It is not the definition of a
+site: Wright-Patterson is a federal installation, Defiance's large load is a tissue mill, and
+Marietta's is an injection field.
+
+**Registration is deliberately cheap, and it asserts nothing.** A `tracking` row says only that
+the place is being watched. It is a `stub` until the floor is pulled, its coordinate is the
+place centroid and never a facility, and nothing above the floor lights up without its own
+evidence. So the bar to register is low, and the bar for every claim made afterwards is
+unchanged.
+
+A place qualifies when it passes all three tests.
+
+1. **A place.** A nameable watershed point: a receiving water, a major basin, a county, and a
+   place centroid. [`data/sites.yaml`](../data/sites.yaml) needs each of them, and a lead that
+   cannot supply them is not yet about a place.
+2. **A ground.** One of two.
+   - **A decision.** Specific, public, and consequential for the place's water, land, power or
+     public money. It is one a public body makes, or one that cannot proceed without a public
+     instrument: a permit, a rezoning, an abatement, a sale of public land, a utility service
+     agreement, an enforcement order. It may be pending, made, or only reported.
+   - **A position.** The point sits on a registered site's drainage path, and the cross-site
+     reading is incomplete without it. Defiance (the Maumee/Auglaize/Tiffin confluence) and
+     Toledo (the tidal outlet) are the collector spine in
+     [`topology.yaml`](../data/reference/network/topology.yaml). A node with no project is
+     still a site: "no data-center here yet" is a finding, not an absence to fill
+     ([#235](https://github.com/watermark-directory/the-watermark-directory/issues/235)).
+3. **A trail.** The claim would leave a public record if it were true, and the registration
+   names the instruments to pull. **This is the lower bound.** The lead itself may be `[open]`:
+   Fort Recovery
+   ([#2245](https://github.com/watermark-directory/the-watermark-directory/issues/2245)) was
+   registered on one unverified community report, because a proposed campus would leave an Ohio
+   EPA permit application, a council minute and a county journal entry. A claim that would leave
+   nothing to pull can be neither verified nor refuted, and is not a ground.
+
+**What does not qualify:**
+
+- **A condition without a decision.** An impaired stream or a poor air shed is backdrop for the
+  sites already on it, not a site of its own.
+- **A topic or an operator.** "One company's campuses across the state" is an entity in the
+  wiki. A site is a place.
+- **A second project in a registered place.** That is a second facility on the same site
+  (`SiteProfile.facilities`), not a second site.
+- **A lead with no named place**, or one that fails the trail test.
+
+**The kind of decision does not gate registration.** A place whose decision is not a data center
+registers like any other, with `facility=None`, and earns the backdrop floor the same way. What
+waits is the facility model: a new facility *kind* is added only when a filed instrument grounds
+a facility of that kind
+([#2418](https://github.com/watermark-directory/the-watermark-directory/issues/2418)). A
+data-center sweep (`watermark sweep data-centers`) is one way to find a decision. It is not the
+only one, and a clean sweep is not a reason to refuse a place that has another ground.
+
+**Write the ground down.** The site's readiness issue opens with a "Why it is registered"
+paragraph, as #2245 does: the ground, its evidence tag, and the instruments to pull. A row whose
+reason is not on the record cannot be re-examined later.
+
+This rule governs new registrations. It does not remove a row that predates it.
+
 ## The chain
 
 ### 1. Register the `SiteProfile` (code edit)
