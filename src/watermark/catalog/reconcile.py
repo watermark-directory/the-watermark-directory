@@ -95,19 +95,23 @@ _ASOF_KEYS = ("asof", "last_refreshed")
 def _read_asof(path: Path) -> str | None:
     """The data's own timestamp — ``meta.asof`` or ``meta.last_refreshed`` — if it carries one.
 
-    A member that never spells either key cannot carry one, so it is refused on its text and
-    never parsed. That is the whole cost of a reconcile: measured over the committed catalog,
+    A member that cannot spell either key cannot carry one, so it is refused on its text and
+    never parsed. That was the whole cost of a reconcile: measured over the committed catalog,
     961 YAML members were parsed in full to find the two that state a date, and parsing was 56 s
-    of a 59 s run. Only the 161 that mention a key anywhere are parsed now. The one thing the
-    text check cannot see is a key written with a YAML escape (``"\x61sof"``); no committed
-    member does that, and one that did would read as undated, which is the safe direction —
-    freshness falls back to the entry's own ``refresh.last_refreshed``.
+    of a 59 s run.
+
+    Two things send a member to the parser. It names a key literally — or it contains a
+    backslash, because a double-quoted YAML scalar can spell a key with an escape
+    (``"\\x61sof"``) and the text would never show it. Refusing such a member would not be a
+    harmless miss: it would read as undated, freshness would fall back to the entry's own
+    ``refresh.last_refreshed``, and a dataset past its TTL by its own date would report fresh.
+    An escape is the only way a key can hide from the text, so the backslash rule closes it.
     """
     if path.suffix.lower() not in (".yaml", ".yml"):
         return None
     try:
         text = path.read_text(encoding="utf-8")
-        if not any(key in text for key in _ASOF_KEYS):
+        if "\\" not in text and not any(key in text for key in _ASOF_KEYS):
             return None
         data = safe_load(text)
     except Exception:  # a malformed/huge member is not worth crashing reconcile over
