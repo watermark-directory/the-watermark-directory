@@ -6,6 +6,7 @@
     "confidence": null,
     "warnings": [],
     "fields": {
+      "instruments_held": "authorizing-act-only",
       "sources": [
         {
           "instrument": "council-meeting-packet",
