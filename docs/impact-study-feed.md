@@ -102,6 +102,7 @@ The registered classes:
 |---|---|---|---|
 | `reservoir-drawdown` | `water-supply` | the supply file's `meta.site` | the `water-budget` feed |
 | `enclave-water-supply` | `water-supply` | the committed enclave profile | the `enclave` feed |
+| `groundwater-dependent-ecosystem` | `groundwater` | a protected area a reviewed overlay classes as groundwater-fed | the PAD-US inventory itself |
 | `waters-fill` | `stormwater` | a certification extraction stating impacts | the extraction itself |
 
 A module screened from its own trigger record declares no feed and no ask: its trigger is

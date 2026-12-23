@@ -23,6 +23,7 @@ from watermark.site import study_modules
 from watermark.site.impact_study import _CHAPTER_IDS, build_impact_study
 from watermark.site.study_modules import (
     ENCLAVE_WATER,
+    GROUNDWATER_DEPENDENT_ECOSYSTEM,
     MODULES,
     RESERVOIR_DRAWDOWN,
     WATERS_FILL,
@@ -206,6 +207,87 @@ def test_an_enclave_with_no_disclosed_withdrawal_is_partial_and_asks_for_it() ->
     assert m.stats[-1].value == "4.2" and m.stats[-1].unit == "MGD"
 
 
+def _receptor(name: str, distance_m: int, *, standing: str = "reference") -> dict[str, Any]:
+    return {
+        "unit_name": name,
+        "distance_m": distance_m,
+        "groundwater_dependence": {
+            "feature_type": "fen",
+            "standing": standing,
+            "basis": f"{name} is spring-fed.",
+            "citations": ["agency page"],
+            "caveat": "The polygon is not the whole preserve.",
+        },
+    }
+
+
+def test_the_groundwater_habitat_module_measures_nearness_and_asks_for_the_rest() -> None:
+    """Distance is the only figure; the dependence is tagged context; influence is the ask."""
+    trigger = ModuleTrigger(
+        basis="b",
+        sources=("PAD-US", "agency page"),
+        record={"radius_m": 5000, "receptors": [_receptor("Cedar Bog", 2489)]},
+    )
+    (m,) = _modules({}, {"groundwater-dependent-ecosystem": trigger})["groundwater"]
+    assert m.status == "partial" and len(m.status_reasons) == 1
+    assert m.gaps == [GROUNDWATER_DEPENDENT_ECOSYSTEM.gap]
+    (stat,) = m.stats
+    assert (stat.label, stat.value, stat.unit) == ("Distance to Cedar Bog", "2,489", "m")
+    assert stat.evidence == "inference" and stat.sub is not None and "1.55 mi" in stat.sub
+    assert m.caveats[0] == "Groundwater dependence [reference]: Cedar Bog is spring-fed."
+    assert m.caveats[1] == "The polygon is not the whole preserve."
+    assert "screening assumption" in m.caveats[-1] and "5,000 m" in m.caveats[-1]
+    # Nothing in the module asserts an effect on the habitat.
+    assert not any(s.warn for s in m.stats)
+
+
+def test_a_protected_area_with_no_reviewed_dependence_triggers_nothing(tmp_path: Path) -> None:
+    """PAD-US carries no hydrology: nearness alone is not the subject."""
+    from watermark.hydrology.connectors.padus import reference_path
+
+    settings = Settings(site="urbana", data_dir=tmp_path)
+    path = reference_path(settings)
+    path.parent.mkdir(parents=True)
+    head = (
+        "site: urbana\nfootprint: f.geojson\nradius_m: 5000\nutm_epsg: 32617\n"
+        "source_url: https://example.test/padus\nsource_citation: PAD-US 4.1\nareas:\n"
+    )
+    area = (
+        "- {{unit_name: {name}, local_name: null, state: OH, feat_class: Fee, category: Fee, "
+        "owner_type: null, owner_name: null, local_owner: null, manager_type: null, "
+        "manager_name: null, local_manager: null, designation_type: null, "
+        "local_designation: null, gis_acres: 10.0, gap_status: null, iucn_category: null, "
+        "public_access: null, date_established: null, source_date: null, "
+        "aggregator_source: null, gis_source: null, comments: null, distance_m: {d}, "
+        "bearing_deg: 10, groundwater_dependence: {dep}}}\n"
+    )
+    path.write_text(head + area.format(name="A Park", d=900, dep="null"), encoding="utf-8")
+    assert "groundwater-dependent-ecosystem" not in module_triggers(settings)
+
+    dep = (
+        "{feature_type: fen, standing: reference, basis: Spring-fed., citations: [agency page], "
+        "caveat: null, overlay: o.yaml}"
+    )
+    path.write_text(
+        head
+        + area.format(name="A Park", d=900, dep="null")
+        + area.format(name="Far Fen", d=4000, dep=dep)
+        + area.format(name="Near Fen", d=1200, dep=dep),
+        encoding="utf-8",
+    )
+    trigger = module_triggers(settings)["groundwater-dependent-ecosystem"]
+    # The nearest classed unit leads, the unclassed park is not a receptor, the dataset is cited.
+    assert trigger.basis.startswith("Near Fen") and "1 more such area is" in trigger.basis
+    assert trigger.sources == ("PAD-US 4.1", "agency page")
+    assert [r["unit_name"] for r in trigger.record["receptors"]] == ["Near Fen", "Far Fen"]
+    # Another site's inventory is never read as this one's.
+    other = (head + area.format(name="Near Fen", d=1, dep=dep)).replace(
+        "site: urbana", "site: lima"
+    )
+    path.write_text(other, encoding="utf-8")
+    assert "groundwater-dependent-ecosystem" not in module_triggers(settings)
+
+
 def test_the_enclave_feed_alone_does_not_demand_the_module() -> None:
     """The `enclave` feed is the whole installation profile: an enclave with no water systems
     of its own still publishes it, has no trigger, and must export without the module."""
@@ -325,11 +407,12 @@ def test_triggers_fire_only_where_the_committed_record_puts_the_subject() -> Non
     assert fired("wpafb") == {"enclave-water-supply"}
     assert fired("fort-wayne") == {"waters-fill"}
     assert fired("sidney") == set()
-    assert fired("urbana") == set()
+    assert fired("urbana") == {"groundwater-dependent-ecosystem"}
+    assert fired("findlay") == set()
 
 
 def test_every_fired_trigger_cites_its_record() -> None:
-    for slug in ("lima", "wpafb", "fort-wayne"):
+    for slug in ("lima", "wpafb", "fort-wayne", "urbana"):
         for module_id, trigger in module_triggers(Settings(site=slug)).items():
             assert trigger.sources, f"{slug}/{module_id}"
 
@@ -346,7 +429,7 @@ def test_lima_ships_the_reservoir_drawdown_module(lima_bundle: Path) -> None:
 def test_a_peer_with_no_triggering_record_ships_no_module(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    assert _hosted(site_bundle("urbana")) == {}
+    assert _hosted(site_bundle("findlay")) == {}
 
 
 def test_committed_bundles_carry_only_registered_modules_on_their_declared_hosts() -> None:
