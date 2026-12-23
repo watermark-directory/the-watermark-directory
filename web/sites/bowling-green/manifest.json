@@ -1,10 +1,10 @@
 {
   "site": "bowling-green",
   "bundle_version": "1.0.0",
-  "contract_version": "2.16.0",
-  "generated_at": "2026-12-23T17:50:22+00:00",
+  "contract_version": "2.17.0",
+  "generated_at": "2026-12-23T18:05:28+00:00",
   "feed_count": 38,
-  "row_total": 1216,
+  "row_total": 1212,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -29,7 +29,7 @@
       "media_type": "application/json",
       "schema": "schemas/records.schema.json",
       "kind": "collection",
-      "count": 16
+      "count": 15
     },
     {
       "name": "timeline",
@@ -245,7 +245,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 71
+      "count": 70
     },
     {
       "name": "geo/campus",
@@ -301,7 +301,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 131
+      "count": 130
     },
     {
       "name": "corpus-nodes",
@@ -309,7 +309,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 131
+      "count": 130
     },
     {
       "name": "ask-embeddings",

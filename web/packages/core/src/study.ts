@@ -893,6 +893,7 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     // The emission caps, the engine count, and every runtime band come off the air permit file.
     recordGroups: ["permits-epa", "permits-idem"],
     notApplicable: needsProject,
+    probe: (slug) => dispersionNotRun(slug),
   },
   // --- Part III · The economy ---
   {
@@ -1084,6 +1085,37 @@ export function chapterNumber(id: string): number {
   const i = STUDY_CHAPTERS.findIndex((c) => c.id === id);
   if (i < 0) throw new Error(`Unknown study chapter "${id}"`);
   return i + 1;
+}
+
+/** The two `air-dispersion` fields that say whether a row is a run (`DispersionResult`). */
+export interface DispersionRow {
+  available?: boolean;
+  screens?: unknown[];
+}
+
+/** At least one row is an actual dispersion run: `available`, with a screen in it. */
+export function hasDispersionRun(rows: readonly DispersionRow[]): boolean {
+  return rows.some((r) => r.available === true && (r.screens?.length ?? 0) > 0);
+}
+
+/**
+ * The air chapter's probe (`impact_study.py` `_dispersion_not_run`). The `air-dispersion` feed
+ * exists the moment a site has a facility and a wired permit: its rows carry the model deck's
+ * scope and the NAAQS basis whether or not the engine ran. A row is a RUN only when it is
+ * `available` and holds at least one screen. With no such row nothing has been screened, so
+ * the chapter is `partial` and says what is and is not on the record. The inventory is named
+ * only where the `air-scenarios` feed carries it.
+ */
+export function dispersionNotRun(slug: string): string[] {
+  const rows = hasFeed("air-dispersion", slug) ? loadFeed<DispersionRow[]>("air-dispersion", slug) : [];
+  if (hasDispersionRun(rows)) return [];
+  const onRecord =
+    feedRows(slug, "air-scenarios") > 0
+      ? "the permit-basis emissions inventory and the dispersion model deck are"
+      : "the dispersion model deck is";
+  return [
+    `${onRecord} on the record, but the dispersion engine has not been run — no concentration is published`,
+  ];
 }
 
 // --- status derivation ---------------------------------------------------------------------

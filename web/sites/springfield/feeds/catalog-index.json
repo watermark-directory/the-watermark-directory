@@ -1,7 +1,7 @@
 {
   "site": "springfield",
-  "catalog_version": "be574a0e1baf0d9f921f67dfe1079982f9cf818b97a8c5ea779940760dd2513a",
-  "contract_version": "2.16.0",
+  "catalog_version": "72ed3e98f1c6df5fb424d5bc4093c611a80d1eef23c698234401b186c48c703a",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:springfield:7q10",
@@ -1108,14 +1108,6 @@
       "feed": "catalog"
     },
     {
-      "handle": "dataset:springfield:springfield-incentive-instruments",
-      "kind": "dataset",
-      "site": "springfield",
-      "local_id": "springfield-incentive-instruments",
-      "title": "Springfield — 5C CMH01 incentive instruments (the register)",
-      "feed": "catalog"
-    },
-    {
       "handle": "dataset:springfield:springfield-record",
       "kind": "dataset",
       "site": "springfield",
@@ -1377,14 +1369,6 @@
       "site": "springfield",
       "local_id": "springfield/clark-county/2026-09-09-res-2026-0705-z-2026-04-05-06-airport-rezonings.resolution.yaml",
       "title": "Clark County Board of Commissioners Resolution 2026-0705 — rezoning cases Z-2026-04 (6.14 ac), Z-2026-05 (71.19 ac) and Z-2026-06 (3.6 ac), filed by the City of Springfield, Green Township, from A-1 Agricultural to I-1 Light Industrial",
-      "feed": "records"
-    },
-    {
-      "handle": "record:springfield:springfield/incentive-instruments.yaml",
-      "kind": "record",
-      "site": "springfield",
-      "local_id": "springfield/incentive-instruments.yaml",
-      "title": "5C Data Centers CMH01 — the City's enterprise-zone ordinance and the State's data-center tax exemption, as authorized; the executed agreements are not held",
       "feed": "records"
     },
     {

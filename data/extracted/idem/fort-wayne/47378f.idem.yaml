@@ -16,6 +16,10 @@ meta:
   oaq_stationary_source_id: '1800300530'
   extracted_at: 2026-06-27
   method: hand extraction from the PDF text layer (pypdf); figures verbatim unless tagged [inference]
+  # 2026-12-23: the D.1.3 compliance formula (0-based pages 26-27) and TSD Appendix A (0-based
+  # page 195) were added. The PDF is born-digital; each added figure was read from the text layer
+  # AND checked against the page rendered at 300 DPI.
+  amended_at: 2026-12-23
 
 facility:
   operator_description: '[verified] "The Permittee owns and operates a stationary data center" (A.1, p6)'
@@ -43,9 +47,107 @@ emission_units:
     - id: DEP1
       description: one diesel-fired emergency fire pump (approved 2024)
 
+# The one unit group the permit's limit and formula name, in the shape the air model resolves a
+# factor-table key through (watermark.air.permit). Restates emission_units.emergency_generators.
+emission_unit_groups:
+  groups:
+    - group: 1
+      units: Gen 1-Gen 34   # [verified] "identified as Gen 1 through Gen 34" (A.2, p6; D.1, p26)
+      count: 34
+
 limits:
   nox_tpy_combined: 240  # [verified] "combined NOx emissions from the thirty-four (34) ... emergency
                          # generators shall not exceed 240 tons per twelve (12) consecutive month period" (D.1.1, p26/p35)
+  # [verified] Condition D.1.3, "NOx Compliance Determination" (0-based pp. 26-27; printed
+  # "Page 24 of 36" - "Page 25 of 36"). The permit caps NOx only: it states no CO limit.
+  nox_compliance_method: >-
+    A fuel-use formula (D.1.3): NOx emissions (tons/month) = the sum over Gen 1 to Gen 34 of
+    [DFU<=25% load x EF<=25% load + DFU>25% load x EF>25% load] / 2,000 lbs/ton, where DFU is
+    "Diesel fuel used by Gen 1 to 34 (gallons/month)" at or below, and above, "25% electric
+    load". The permittee records the gallons burned in each load bin monthly (D.1.4) and
+    reports quarterly (D.1.5).
+  nox_emission_factors_lb_per_gal:
+    le_25pct_load:
+      group_1: 0.6   # "EF<=25% load = 0.6 lbs of NOx per gallon of diesel fuel used by Gen 1 to Gen 34,
+                     # when operating at or below 25% electric load" (D.1.3, p26)
+    gt_25pct_load:
+      group_1: 0.3   # "EF>25% load = 0.3 lbs of NOx per gallon of diesel fuel used by Gen 1 to Gen 34,
+                     # when operating above 25% electric load" (D.1.3, p27)
+  # NOT STATED AS A CONDITION: an hourly fuel burn. The formula counts metered gallons. The
+  # TSD's vendor tables (tsd_appendix_a below) give gal/hr at five loads for two candidate
+  # engines; which engine is installed, and which load row stands for a whole load bin, is not
+  # stated. Choosing one is an evidentiary decision, so no fuel_use_gal_per_hr is recorded here.
+
+# IDEM's Technical Support Document, Appendix A "Emission Calculations", "Page 2 of 6, TSD App. A"
+# (0-based p195): "Large Reciprocating Internal Combustion Engines - Diesel Fuel (Gen 1 through
+# Gen 34)". The TSD is the agency's supporting calculation, NOT an enforceable condition; the
+# tables are the applicant's vendor data as IDEM reproduced it ("Refer to manufacturer performance
+# data for engine model, which are part of the application"). [verified] = as printed there.
+tsd_appendix_a:
+  tag: '[verified]'
+  page: 195
+  number_of_generators: 34
+  hours_of_operation_hr_per_yr: 500   # "PTE is based on an operation of each engine for 500 hours per year per IDEM policy for emergency generators."
+  diesel_hhv_mmbtu_per_gal: 0.137     # AP-42 s.3.4 Table 3.4-1 footnote a, as the TSD cites it
+  vendors:
+    vendor_1: '"Cat 3516 Engine EPA Tier 2 Emissions Data Sheet" (the notes also write "Cat 3516E")'
+    vendor_2: '"Rolls Royce Tier 2 Emissions Data Sheet and MTU Spec Sheet"'
+  # "Fuel Consumption and Heat Input by Load - Vendor Provided Performance Data", per generator.
+  fuel_consumption_gal_per_hr_by_load_pct:
+    vendor_1: {100: 192.9, 75: 147.3, 50: 107.5, 25: 62.9, 10: 36.1}
+    vendor_2: {100: 186, 75: 146, 50: 104, 25: 51.4, 10: 20.5}
+  heat_input_mmbtu_per_hr_by_load_pct:
+    vendor_1: {100: 26.4, 75: 20.2, 50: 14.7, 25: 8.6, 10: 4.9}
+    vendor_2: {100: 25.5, 75: 20.0, 50: 14.3, 25: 7.0, 10: 2.8}
+  vendor_2_engine_power_hp_by_load_pct: {25: 1007, 10: 401}   # the only two cells that row fills
+  vendor_2_low_load_fuel_note: >-
+    "Diesel fuel consumption for the Rolls Royce engine at 25% and 10% load not included in the
+    documentation and were calculated using an EPA default heat rate of 7,000 Btu/hp-hr from
+    AP-42, Section 3.4, Table 3.4-1, footnote e." So vendor_2's 51.4 and 20.5 gal/hr are IDEM's
+    calculation from a default heat rate, not vendor data.
+  # "Hourly Emission Rates - Vendor Provided Emissions Data", lb/hr per generator.
+  hourly_emission_rates_lb_per_hr_by_load_pct:
+    vendor_1:
+      nox: {100: 52.91, 75: 32.44, 50: 16.79, 25: 9.27, 10: 10.27}
+      co: {100: 10.22, 75: 3.74, 50: 2.62, 25: 4.17, 10: 4.13}
+      voc: {100: 0.89, 75: 0.84, 50: 0.78, 25: 0.71, 10: 0.55}
+      pm_pm10_pm25: {100: 0.64, 75: 0.35, 50: 0.34, 25: 0.37, 10: 0.25}
+    vendor_2:
+      nox: {100: 53.37, 75: 35.08, 50: 20.24, 25: 8.57, 10: 12.15}
+      co: {100: 12.12, 75: 9.55, 50: 3.96, 25: 4.11, 10: 7.08}
+      voc: {100: 1.34, 75: 1.34, 50: 1.60, 25: 2.35, 10: 3.84}
+      pm_pm10_pm25: {100: 0.86, 75: 1.13, 50: 0.51, 25: 0.57, 10: 0.92}
+  # "(Generic Maximum to Account for Multiple Engine Vendors lb/hr)" - "The source maximized the
+  # emission factors and used these factors in the calculation." This is the PTE basis, a
+  # ceiling over both vendors at any load - not the rate the D.1.3 formula counts.
+  generic_maximum_lb_per_hr: {nox: 55.0, co: 15.0, voc: 5.0, pm_pm10_pm25: 1.5}
+  # "Fuel Usage-Based Emission Rates", lb/gal = "Emission Rate (lb/hr/gen) / Fuel Capacity (gal/hr/gen)".
+  nox_lb_per_gal_by_load_pct:
+    vendor_1: {100: 0.274, 75: 0.220, 50: 0.156, 25: 0.147, 10: 0.284}
+    vendor_2: {100: 0.287, 75: 0.240, 50: 0.195, 25: 0.167, 10: 0.593}
+  co_lb_per_gal_by_load_pct:
+    vendor_1: {100: 0.05, 75: 0.03, 50: 0.02, 25: 0.07, 10: 0.11}
+    vendor_2: {100: 0.07, 75: 0.07, 50: 0.04, 25: 0.08, 10: 0.35}
+  compliance_factor_table_as_printed:
+    heading: '"NOx Emission Factors for Compliance Tracking Purposes as follows:"'
+    columns: ['>25% electric load', '<=25% electric load']
+    values: [0.6, 0.3]
+  compliance_factor_discrepancy: >-
+    [open] As printed, this TSD table puts 0.6 under ">25% electric load" and 0.3 under "<=25%
+    electric load" - the reverse of Condition D.1.3, which assigns 0.6 lb/gal to operation at or
+    below 25% load and 0.3 to operation above it. The condition is the enforceable term and is
+    what limits.nox_emission_factors_lb_per_gal records. The vendor lb/gal rows above run the
+    condition's way (the highest NOx per gallon, 0.593, is at 10% load; every figure above 25%
+    load is under 0.3), which reads as a transposed heading in the TSD [inference]. IDEM has
+    not been asked.
+  potential_to_emit_tpy:
+    per_generator: {nox: 13.75, co: 3.75, voc: 1.25, pm_pm10_pm25: 0.38, so2: 0.01}
+    total_34_generators: {nox: 467.50, co: 127.50, voc: 42.50, pm_pm10_pm25: 12.75, so2: 0.34}
+    limited_34_generators: {nox: 240, co: 127.50, voc: 42.50, pm_pm10_pm25: 12.75, so2: 0.34}
+    method: '"Potential Emission (tons/yr) = [lb/hr/generator] * [500 hr/yr)] / [2,000 lb/ton] (NOx, CO, VOC and PM)"'
+    worst_case_note: >-
+      "The worst-case scenario for (NOx, CO, VOC, and PM) is when the source uses Vendor 2: Rolls
+      Royce generator at 100% loads." "Shaded cells indicate permit limits." (the 240 is shaded)
 
 # Power basis for SiteProfile.facility (watermark.facility.power.derive_power_basis). The permit discloses
 # heat input, NOT an electrical rating, so genset_mw is DERIVED — unlike Lima (disclosed ekW).

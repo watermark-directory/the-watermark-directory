@@ -1,7 +1,7 @@
 {
   "site": "findlay",
-  "catalog_version": "4c9c2429a4f046fa8bc3b99bf3425de6e4afb1e73966bf2fa2dc33143a71fdd7",
-  "contract_version": "2.16.0",
+  "catalog_version": "69f149cc41cfb318e55f917507f83c41d705d31233b126cd09797bf2e1eee420",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:findlay:7q10",
@@ -1457,14 +1457,6 @@
       "site": "findlay",
       "local_id": "ICIS-RNC-QUARTERS-UNEXPLAINED",
       "title": "What drives the three Reportable Noncompliance quarters ECHO's own detail blocks cannot explain?",
-      "feed": "leads"
-    },
-    {
-      "handle": "lead:findlay:INCENTIVE-INSTRUMENTS-NEGATIVE",
-      "kind": "lead",
-      "site": "findlay",
-      "local_id": "INCENTIVE-INSTRUMENTS-NEGATIVE",
-      "title": "No tax-incentive instrument for the Megawatt Hub was found on the County's record",
       "feed": "leads"
     },
     {

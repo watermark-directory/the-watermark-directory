@@ -1,7 +1,7 @@
 {
   "site": "defiance",
   "catalog_version": "1eccd220ff7aa42b05cc63b838918de3a737b7b4b836a132e77b731666d32d42",
-  "contract_version": "2.16.0",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:defiance:7q10",

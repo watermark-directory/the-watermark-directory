@@ -197,29 +197,38 @@ const PINS: Pin[] = [
   // --- the cover + balance quote the verdict summary the SAME page renders in its header ---
   {
     note: "lima/_cover",
-    claim: "Fourteen of its fifteen chapters",
+    claim: "Twelve of its fifteen chapters",
     expected: () =>
-      studyStatusSummary("lima").data === 14 && studyStatusSummary("lima").total === 15
-        ? "Fourteen of its fifteen chapters"
+      studyStatusSummary("lima").data === 12 && studyStatusSummary("lima").total === 15
+        ? "Twelve of its fifteen chapters"
+        : null,
+  },
+  {
+    // The three partial chapters the cover names: air (no dispersion run), the balance over it,
+    // and fiscal (the agreements are on the record, the accounting is not).
+    note: "lima/_cover",
+    claim: "Three stand on it in part",
+    expected: () => (studyStatusSummary("lima").partial === 3 ? "Three stand on it in part" : null),
+  },
+  {
+    note: "lima/balance",
+    claim: "Twelve of Lima's fifteen chapters",
+    expected: () =>
+      studyStatusSummary("lima").data === 12 && studyStatusSummary("lima").total === 15
+        ? "Twelve of Lima's fifteen chapters"
         : null,
   },
   {
     note: "lima/balance",
-    claim: "Fourteen of Lima's fifteen chapters",
-    expected: () =>
-      studyStatusSummary("lima").data === 14 && studyStatusSummary("lima").total === 15
-        ? "Fourteen of Lima's fifteen chapters"
-        : null,
+    claim: "three more stand on it in part",
+    expected: () => (studyStatusSummary("lima").partial === 3 ? "three more stand on it in part" : null),
   },
   {
     note: "lima/balance",
     // Was "the only gap on this sheet" until Lima's incentive register landed: the agreements
-    // are on the record now, so fiscal is the sheet's one `partial` and nothing reads `gap`.
-    claim: "the only one short of the record",
-    expected: () => {
-      const s = studyStatusSummary("lima");
-      return s.gap === 0 && s.partial === 1 ? "the only one short of the record" : null;
-    },
+    // are on the record now, so fiscal is one of the sheet's partials and nothing reads `gap`.
+    claim: "no chapter on this sheet is a gap",
+    expected: () => (studyStatusSummary("lima").gap === 0 ? "no chapter on this sheet is a gap" : null),
   },
 
   // --- project / cover: the facility's own disclosed + inferred fields ---

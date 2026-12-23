@@ -194,19 +194,12 @@
     "model": {
       "id": "air",
       "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
-      "status": "gap",
+      "status": "partial",
       "statusReasons": [
-        "a dispersion screen, which has not been run for this site — the final air permit naming the generator fleet is already on the record."
+        "the permit-basis emissions inventory and the dispersion model deck are on the record, but the dispersion engine has not been run — no concentration is published"
       ],
       "stats": [],
-      "gaps": [
-        {
-          "wouldScreen": "the dispersion footprint of the campus's permitted backup-generator fleet.",
-          "missingRecord": "a dispersion screen, which has not been run for this site — the final air permit naming the generator fleet is already on the record.",
-          "producer": "whoever runs a dispersion model on the emission units that permit names — an analysis step, not a records request",
-          "leadIds": null
-        }
-      ],
+      "gaps": [],
       "caveats": []
     }
   },
@@ -329,7 +322,7 @@
       "facilityKey": "tilted-gate-llc-project-dazzler-green-township",
       "status": "partial",
       "statusReasons": [
-        "synthesizes the screened chapters — 2 on the record, 2 partial, 4 gap"
+        "synthesizes the screened chapters — 2 on the record, 3 partial, 3 gap"
       ],
       "stats": [],
       "gaps": [],

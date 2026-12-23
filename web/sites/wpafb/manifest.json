@@ -1,10 +1,10 @@
 {
   "site": "wpafb",
   "bundle_version": "1.0.0",
-  "contract_version": "2.16.0",
-  "generated_at": "2026-12-23T17:50:32+00:00",
+  "contract_version": "2.17.0",
+  "generated_at": "2026-12-23T18:05:43+00:00",
   "feed_count": 34,
-  "row_total": 591,
+  "row_total": 587,
   "readiness": {
     "tier": "reference",
     "domains": {
@@ -117,7 +117,7 @@
       "media_type": "application/json",
       "schema": "schemas/leads.schema.json",
       "kind": "collection",
-      "count": 13
+      "count": 12
     },
     {
       "name": "rsei",
@@ -253,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/open-questions.schema.json",
       "kind": "collection",
-      "count": 13
+      "count": 12
     },
     {
       "name": "impact-study",
@@ -277,7 +277,7 @@
       "media_type": "application/json",
       "schema": "schemas/corpus-index.schema.json",
       "kind": "collection",
-      "count": 113
+      "count": 112
     },
     {
       "name": "corpus-nodes",
@@ -285,7 +285,7 @@
       "media_type": "application/x-ndjson",
       "schema": "schemas/corpus-nodes.schema.json",
       "kind": "collection",
-      "count": 113
+      "count": 112
     },
     {
       "name": "ask-embeddings",

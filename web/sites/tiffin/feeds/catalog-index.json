@@ -1,7 +1,7 @@
 {
   "site": "tiffin",
   "catalog_version": "5b38761628d1c132300ba508c7fccf0b289af9a4ac6ecbb8d20f4fd66e51a46f",
-  "contract_version": "2.16.0",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:tiffin:7q10",

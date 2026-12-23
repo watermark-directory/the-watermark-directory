@@ -1,7 +1,7 @@
 {
   "site": "mansfield",
   "catalog_version": "e5835a7365c8c5cb90a281c6a8a09adacc6f0b137b13abd8a5a4db5d298e2a4d",
-  "contract_version": "2.16.0",
+  "contract_version": "2.17.0",
   "atoms": [
     {
       "handle": "concept:mansfield:7q10",

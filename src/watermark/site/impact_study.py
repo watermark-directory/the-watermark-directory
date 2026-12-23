@@ -325,6 +325,7 @@ _CHAPTERS: tuple[_ChapterDef, ...] = (
             ),
             producer="the state air permit application (PTI/Title V) and its emissions tables",
         ),
+        probe="air",
         project_dependent=True,
     ),
     # --- Part III · The economy ---
@@ -802,6 +803,29 @@ def _facility_load_available(ctx: _Ctx) -> bool:
     return ctx.facility_domain == "live"
 
 
+def _dispersion_not_run(ctx: _Ctx) -> list[str]:
+    """`study.ts` `dispersionNotRun` — the air chapter's probe.
+
+    The chapter screens a dispersion footprint, and the ``air-dispersion`` feed exists the moment
+    a site has a facility and a wired permit: its rows carry the model deck's scope and the NAAQS
+    basis whether or not the engine ran. A row is a RUN only when it is ``available`` and holds
+    at least one screen. With no such row nothing has been screened, so the chapter is
+    ``partial`` and says what is and is not on the record. The inventory is named only where the
+    ``air-scenarios`` feed carries it.
+    """
+    if any(r.get("available") and r.get("screens") for r in _rows(ctx, "air-dispersion")):
+        return []
+    on_record = (
+        "the permit-basis emissions inventory and the dispersion model deck are"
+        if _feed_rows(ctx, "air-scenarios") > 0
+        else "the dispersion model deck is"
+    )
+    return [
+        f"{on_record} on the record, but the dispersion engine has not been run — no "
+        "concentration is published"
+    ]
+
+
 # --- status derivation (`chapterAvailability`) ----------------------------------------------
 
 
@@ -856,6 +880,8 @@ def _probes(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> list[
             "the record carries no legislative instrument and no minutes — the decision path "
             "has not been produced for this site"
         ]
+    if d.probe == "air":
+        return _dispersion_not_run(ctx)
     if d.probe == "power":
         if facility is None:
             return [

@@ -432,7 +432,12 @@
       "affected_resource": "air",
       "parcel_ids": [],
       "permit_description": "\"Initial PTI for 197 emergency generators and 32 cooling towers at a data center with federally enforceable limitations on the potential-to-emit of the engines to avoid major NSR\"",
-      "note": "The operative air instrument for the Tilted Gate campus, superseding the draft noticed in the Ohio EPA Weekly Review on 2026-08-14 (hearing 2026-09-16; comment period ended 2026-09-18 — Response to Comments, p. 3). Appealable to the Environmental Review Appeals Commission within 30 days of notice under R.C. 3745.04. Whether an appeal was taken is not established here."
+      "note": "The operative air instrument for the Tilted Gate campus, superseding the draft noticed in the Ohio EPA Weekly Review on 2026-08-14 (hearing 2026-09-16; comment period ended 2026-09-18 — Response to Comments, p. 3). Appealable to the Environmental Review Appeals Commission within 30 days of notice under R.C. 3745.04. Whether an appeal was taken is not established here.",
+      "engine_hour_conditions": {
+        "non_emergency_hr_per_yr": 100,
+        "pte_basis_hr_per_yr": 500,
+        "source": "engine_terms.maintenance_and_testing_hours (C.1, p. 63); unrestricted_pte_tpy.basis (draft write-up, edoc-4229883 p. 3)"
+      }
     },
     "approximate_paths": [],
     "citation": {

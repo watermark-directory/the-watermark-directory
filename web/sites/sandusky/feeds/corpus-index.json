@@ -8,7 +8,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   },
   {
     "id": "artifact/city-of-sandusky",
@@ -30,7 +30,7 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 13,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   },
   {
     "id": "artifact/npdes-2pf00001",
@@ -1053,7 +1053,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 23,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   },
   {
     "id": "record/sandusky-bosc-site-footprint",
@@ -1130,7 +1130,7 @@
     "links_out": 2,
     "links_in": 0,
     "lines": 15,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   },
   {
     "id": "relation/city-of-sandusky-operates-npdes-2pf00001",

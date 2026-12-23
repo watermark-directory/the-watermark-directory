@@ -70,6 +70,11 @@ class AuxiliaryUnits(BaseModel):
     count: int
     per_engine_hour: dict[Pollutant, ProvenancedValue]
     note: str = ""
+    # True for units of the identical fleet's OWN rate row that the site profile does not count
+    # (Portsmouth: the permit rates P001-P186 alike, the profile models 94 of them). They are
+    # covered by the cap and counted, but they are not "rated separately" and must not be
+    # described so.
+    shares_fleet_rate: bool = False
 
 
 class GensetEmissionFactors(BaseModel):
@@ -92,6 +97,9 @@ class GensetEmissionFactors(BaseModel):
     note: str = ""
     # Units the permit rates separately from the identical fleet (permit basis only).
     auxiliary: list[AuxiliaryUnits] = []
+    # Capped pollutants the permit supports no per-engine figure for, each with the reason
+    # (permit basis only). Such a pollutant is absent from ``factors``; nothing stands in.
+    not_computable: dict[Pollutant, str] = {}
 
     def factor(self, pollutant: Pollutant) -> EmissionFactor | None:
         """The factor for a pollutant, or ``None`` if this basis does not ground it."""

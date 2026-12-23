@@ -71,6 +71,17 @@ def test_screen_period_without_a_standard_still_reports(air_settings: Settings) 
     assert screens[0].exceeds_naaqs is False
 
 
+def test_the_exceedance_flag_is_unknown_until_a_period_is_compared(air_settings: Settings) -> None:
+    under = d.screen_concentrations("NOx", {"ANNUAL": 40.0}, settings=air_settings)
+    over = d.screen_concentrations("NOx", {"1": 210.0}, settings=air_settings)
+    no_standard = d.screen_concentrations("NOx", {"3": 50.0}, settings=air_settings)
+    assert d._any_exceeded([]) is None  # no run
+    assert d._any_exceeded(no_standard) is None  # a peak with no standard compares nothing
+    assert d._any_exceeded(under) is False
+    assert d._any_exceeded([*under, *no_standard]) is False
+    assert d._any_exceeded([*under, *over]) is True
+
+
 # --- dispersion run: graceful degradation (no binary) -------------------------------
 
 
@@ -79,7 +90,7 @@ def test_run_dispersion_degrades_without_binary(air_settings: Settings) -> None:
     assert res is not None
     assert res.available is False  # no AERMOD binary
     assert res.screens == []  # nothing fabricated
-    assert res.any_naaqs_exceeded is False
+    assert res.any_naaqs_exceeded is None  # nothing screened is not a pass
     # The deck IS real: the permit NOx load-point rate resolved to a source g/s.
     assert res.source_emission_g_s == pytest.approx(9.5481, rel=1e-4)
     # ...and the screen is the fleet's, not one engine's (#2099).

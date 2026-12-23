@@ -277,6 +277,16 @@ def _fleet_phrase(settings: Settings, modeled: int, fleet: int, aux_ids: str | N
     if total is not None:
         approx = "~" if campus is not None and campus.genset_total_approximate else ""
         mw = f", {approx}{total:g} MW backup"
+    surplus = _permit_surplus_ids(settings)
+    if modeled > fleet and surplus:
+        # The permit rates more units alike than the profile counts (Portsmouth): the cap covers
+        # them, but they are not "rated separately", and the fleet is the profile's, not a hall's.
+        extra = modeled - fleet
+        apart = f"; {aux_ids} rated separately" if aux_ids else ""
+        return (
+            f"{modeled} diesel emergency gensets ({fleet} in the site profile's "
+            f"fleet{mw}, + {extra} more the permit's cap covers: {surplus} at the same rate{apart})"
+        )
     if modeled > fleet:
         extra = modeled - fleet
         unit = f" ({aux_ids})" if aux_ids else ""
@@ -379,6 +389,21 @@ def _permit_auxiliary_ids(settings: Settings) -> str | None:
     except (KeyError, TypeError):
         return None
     return ", ".join(aux) or None
+
+
+def _permit_surplus_ids(settings: Settings) -> str | None:
+    """Id range(s) of the fleet's own rate row beyond the profile's count, e.g. ``"P095-P186"``."""
+    from watermark.air.emissions import load_emission_factors
+
+    if _permit_doc(settings) is None:
+        return None
+    try:
+        factors = load_emission_factors(basis="permit", load_regime="load", settings=settings)
+    except (KeyError, TypeError, ValueError):
+        return None
+    if factors is None:
+        return None
+    return ", ".join(a.unit_ids for a in factors.auxiliary if a.shares_fleet_rate) or None
 
 
 def _burden_air(settings: Settings) -> BurdenItem | None:
