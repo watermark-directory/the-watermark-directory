@@ -28,7 +28,7 @@
     "label": "Ottawa",
     "scope": "site",
     "links_out": 3,
-    "links_in": 13,
+    "links_in": 24,
     "lines": 14,
     "updated": null
   },
@@ -899,6 +899,127 @@
     "links_out": 1,
     "links_in": 1,
     "lines": 11,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-buried-glass-2009",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "What did the 2009 investigation of CRT glass buried in residential yards find?",
+    "scope": "site",
+    "links_out": 1,
+    "links_in": 0,
+    "lines": 17,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-campus-grantee-gap",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Public remediation money went to the former CRT works, but not to its owners",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 21,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-cyanobacteria-2026",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Why was cyanobacteria screening missed in the middle of bloom season?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 18,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-dffo-general-plan",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Which TTHM fix does the Village choose, what does it cost, and who pays?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 21,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-do-2026-04",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "What caused the April 2026 effluent dissolved-oxygen low of 1.07 mg/L?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 18,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-finished-water-mercury",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Does the Village test its drinking water for the mercury its sewage permit blames on it?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 21,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-flood-downstream-benefit",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Does Findlay's flood program produce any figure for Ottawa?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-oh-llc",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Who is OTTAWA OH LLC, owner of the 22.8-acre CRT-works parcel since 2006?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 21,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-pmp-reports",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "What do the Pollutant Minimization Program reports say about the source of the mercury?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 22,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-sanitary-survey-2025",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "Did the 2025 sanitary survey foresee the TTHM violation?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 19,
+    "updated": null
+  },
+  {
+    "id": "question/lead-ottawa-sso-2026",
+    "node_class": "question",
+    "kind": "lead",
+    "label": "What sanitary sewer overflow drew the 2026-03-04 warning letter?",
+    "scope": "site",
+    "links_out": 2,
+    "links_in": 0,
+    "lines": 18,
     "updated": null
   },
   {
