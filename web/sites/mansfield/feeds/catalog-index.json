@@ -1,6 +1,6 @@
 {
   "site": "mansfield",
-  "catalog_version": "e5835a7365c8c5cb90a281c6a8a09adacc6f0b137b13abd8a5a4db5d298e2a4d",
+  "catalog_version": "eee5e42d3c7a72861254df007d67ea19e404690934a7558b08c83af3ce44b5fe",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -945,6 +945,22 @@
       "site": "mansfield",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:odd-local-incentives",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

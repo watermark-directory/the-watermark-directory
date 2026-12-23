@@ -1,6 +1,6 @@
 {
   "site": "cleveland",
-  "catalog_version": "91c306048d6e90701f4c3f1c6320d227d6dbf9b7263fdd63094bdf314a3442d2",
+  "catalog_version": "45e70dd5cb635d95a3bae0d408f403452abb955cc0e098e83b84818933838963",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -945,6 +945,22 @@
       "site": "cleveland",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:cleveland:odd-local-incentives",
+      "kind": "dataset",
+      "site": "cleveland",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:cleveland:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "cleveland",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

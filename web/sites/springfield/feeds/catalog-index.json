@@ -1,6 +1,6 @@
 {
   "site": "springfield",
-  "catalog_version": "be574a0e1baf0d9f921f67dfe1079982f9cf818b97a8c5ea779940760dd2513a",
+  "catalog_version": "c81fc177465239b5ecb99df9b0cc1fe672f6b0118f16d65da9802e4842b62c9a",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -945,6 +945,22 @@
       "site": "springfield",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:odd-local-incentives",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

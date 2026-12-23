@@ -1,6 +1,6 @@
 {
   "site": "ashville",
-  "catalog_version": "8028fdcea88098886ecf77c8575ceebcca20019707f7719a785807cba72fcac5",
+  "catalog_version": "f5dfa8a21a75badfe8b6386a6894307e819e64d731d7c1d0c86d36939cea91d7",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -945,6 +945,22 @@
       "site": "ashville",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ashville:odd-local-incentives",
+      "kind": "dataset",
+      "site": "ashville",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ashville:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "ashville",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

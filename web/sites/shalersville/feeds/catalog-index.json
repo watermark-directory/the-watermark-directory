@@ -1,6 +1,6 @@
 {
   "site": "shalersville",
-  "catalog_version": "e44c5e2db4b09448d545afedc1991e52ed61000a50b57c8cd7041ec881947fff",
+  "catalog_version": "bda9ec7e63ee304eb710c1446f7b8edcc69bbe924a22692e27825cae358cb1e2",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -945,6 +945,22 @@
       "site": "shalersville",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:odd-local-incentives",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:shalersville:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "shalersville",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {
