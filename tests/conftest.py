@@ -220,6 +220,21 @@ def site_bundle(exported_bundle: Callable[[str], ExportedBundle]) -> Callable[[s
     return _for
 
 
+@pytest.fixture(autouse=True, scope="session")
+def _no_pinned_aermod(tmp_path_factory: pytest.TempPathFactory) -> Iterator[None]:
+    """Hide this checkout's own AERMOD build (``.aermod/``, `mise run aermod-build`) from the suite.
+
+    The engine lookup prefers that build, so a developer who has built it would otherwise run
+    real AERMOD inside tests that assert the no-engine degrade — green in CI, red (and minutes
+    slower) locally. Tests that need an engine point ``Settings.aermod_bin`` at a stand-in.
+    """
+    from watermark import config
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(config, "repo_aermod_dir", lambda: tmp_path_factory.getbasetemp() / "no-aermod")
+        yield
+
+
 @pytest.fixture(scope="session")
 def lima_bundle(site_bundle: Callable[[str], Path]) -> Path:
     """The reference build's bundle — the one most bundle-reading modules assert against."""

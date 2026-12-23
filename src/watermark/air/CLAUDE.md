@@ -159,10 +159,14 @@ backup fleet into runtime, what is the air burden — and does forced generation
   fleet, one `POINT` per unit (#2099), but no monitored background, so a peak under the
   standard is a lower bound, not a clearance; a peak over it flags a full demonstration.
   The calibration run is event-anchored (permit load-point rate, cited to the captured order);
-  the window is `[verified]`, facility dispatch stays `[open]`. Absent binary ⇒ `available=False`,
-  empty screens, and `any_naaqs_exceeded=None` — the deck + NAAQS basis are real, no
-  concentration is fabricated, and nothing screened is never a pass (`False` means a period was
-  compared and none is over; contract 2.17.0). The study's air chapter follows the same rule:
+  the window is `[verified]`, facility dispatch stays `[open]`. **The bundle reads a committed
+  run, never the engine** (`aermod/runs.py`, contract 2.18.0): `watermark air run` writes one
+  where the engine exists, and the export publishes it only while its deck hash still equals the
+  deck the current permit, fleet and profile generate. No run, or a stale one ⇒
+  `available=False`, empty screens, and `any_naaqs_exceeded=None` — the deck + NAAQS basis are
+  real, no concentration is fabricated, and nothing screened is never a pass (`False` means a
+  period was compared and none is over; per-period `exceeds_naaqs` obeys the same rule on both
+  feeds). The study's air chapter follows the same rule:
   it is `data` only when a row is an actual run (`impact_study._dispersion_not_run`).
   The screen compares **ambient air** at the **statistic the standard's form names** (AQ-08/09):
   in-property receptors (inside the facility parcels — an `assumption` fenceline) are modeled
@@ -215,6 +219,7 @@ backup fleet into runtime, what is the air burden — and does forced generation
   air scenario (degrades to the static permit fact when unmodeled).
 - **Status.** The epic's threads have landed: the Tier-0 inventory + dispatch + event-anchored
   calibration, the #1179 AERMET/AERMAP connectors, the #1182 NAAQS dispersion screen, the #1180
-  profile stack/permit/met knobs, and the #1181 feeds/CLI/ledger wiring. What's *not* automated
-  is a real AERMOD run in CI (no vendored binary + no validated canned met) — the engine + screen
-  degrade honestly rather than fabricating a concentration.
+  profile stack/permit/met knobs, the #1181 feeds/CLI/ledger wiring, and the committed-run path
+  with its pinned toolchain (`mise run aermod-build`). CI still runs no engine, by design: it
+  reads committed runs. **No site has a committed run yet** — the AERMET output is not produced,
+  and how its surface characteristics are chosen is an open decision (`docs/AERMOD.md`).

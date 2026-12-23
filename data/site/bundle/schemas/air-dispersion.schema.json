@@ -4,7 +4,7 @@
   "type": "array",
   "items": {
     "additionalProperties": false,
-    "description": "A screened AERMOD concentration run for one pollutant — the #1182 deliverable.\n\n``available`` is False (with empty ``screens``) when the AERMOD binary or the canned met\nis absent: the deck + NAAQS table still resolve, but no concentration is fabricated. When\n``event`` is set the run is the **event-anchored calibration** (the permit load-point rate,\ncited to the captured order); ``event`` is ``None`` for a plain screening run.",
+    "description": "A screened AERMOD concentration run for one pollutant — the #1182 deliverable.\n\n``available`` is False (with empty ``screens``) when there is no result to screen — no\ncommitted run, a stale one, or (for a live run) no binary or met: the deck + NAAQS table\nstill resolve, but no concentration is fabricated. ``run`` is the committed run the row was\nread from, with where it stands (``current`` / ``stale``); ``None`` when none is committed.\nWhen ``event`` is set the run is the **event-anchored calibration** (the permit load-point\nrate, cited to the captured order); ``event`` is ``None`` for a plain screening run.",
     "properties": {
       "site": {
         "title": "Site",
@@ -38,6 +38,17 @@
         "default": "",
         "title": "Engine Version",
         "type": "string"
+      },
+      "run": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DispersionRun"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
       },
       "source_emission_g_s": {
         "anyOf": [
@@ -510,9 +521,16 @@
           "title": "Pct Of Naaqs"
         },
         "exceeds_naaqs": {
-          "default": false,
-          "title": "Exceeds Naaqs",
-          "type": "boolean"
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exceeds Naaqs"
         },
         "peak_x_m": {
           "anyOf": [
@@ -581,6 +599,185 @@
       "title": "ConcentrationScreen",
       "type": "object"
     },
+    "DispersionRun": {
+      "additionalProperties": false,
+      "description": "A committed run as a feed row publishes it: the manifest plus where it stands today.",
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "site": {
+          "title": "Site",
+          "type": "string"
+        },
+        "pollutant": {
+          "title": "Pollutant",
+          "type": "string"
+        },
+        "factors_basis": {
+          "enum": [
+            "ap42",
+            "permit"
+          ],
+          "title": "Factors Basis",
+          "type": "string"
+        },
+        "load_regime": {
+          "enum": [
+            "idle",
+            "load"
+          ],
+          "title": "Load Regime",
+          "type": "string"
+        },
+        "no2_conversion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "No2 Conversion"
+        },
+        "terrain": {
+          "default": "FLAT",
+          "title": "Terrain",
+          "type": "string"
+        },
+        "run_date": {
+          "format": "date",
+          "title": "Run Date",
+          "type": "string"
+        },
+        "engine": {
+          "$ref": "#/$defs/EngineIdentity"
+        },
+        "deck": {
+          "$ref": "#/$defs/FileIdentity"
+        },
+        "met": {
+          "$ref": "#/$defs/RunMet"
+        },
+        "plotfiles": {
+          "items": {
+            "$ref": "#/$defs/PlotfileIdentity"
+          },
+          "title": "Plotfiles",
+          "type": "array"
+        },
+        "fatal_errors": {
+          "title": "Fatal Errors",
+          "type": "integer"
+        },
+        "warnings": {
+          "title": "Warnings",
+          "type": "integer"
+        },
+        "output_sha256": {
+          "title": "Output Sha256",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "current",
+            "stale"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "artifact": {
+          "title": "Artifact",
+          "type": "string"
+        }
+      },
+      "required": [
+        "site",
+        "pollutant",
+        "factors_basis",
+        "load_regime",
+        "run_date",
+        "engine",
+        "deck",
+        "met",
+        "plotfiles",
+        "fatal_errors",
+        "warnings",
+        "output_sha256",
+        "state",
+        "artifact"
+      ],
+      "title": "DispersionRun",
+      "type": "object"
+    },
+    "EngineIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "binary_sha256": {
+          "title": "Binary Sha256",
+          "type": "string"
+        },
+        "build": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Build",
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "binary_sha256"
+      ],
+      "title": "EngineIdentity",
+      "type": "object"
+    },
+    "FileIdentity": {
+      "additionalProperties": false,
+      "description": "A file named by its content: what was read or written, never where it sat.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "title": "Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "bytes"
+      ],
+      "title": "FileIdentity",
+      "type": "object"
+    },
     "FleetLayout": {
       "additionalProperties": false,
       "description": "Where the modeled units sit relative to each other — the multi-source array (#2099).\n\nA reliability dispatch fires the fleet *together*, so the deck carries one ``POINT`` per\npermitted unit. No record in the corpus places the stacks (the permit redacts engine specs\nas CBI and no site plan locates them), so the array is a uniform grid centred on the model\norigin and its ``spacing_m`` is an ``assumption`` — exactly as the stack geometry is. It\nmoves *where* the near-field peak falls and how the plumes overlap; it never changes the\nsource term, which is grounded per unit.",
@@ -645,6 +842,40 @@
         "exit_temp_k"
       ],
       "title": "GensetStackParams",
+      "type": "object"
+    },
+    "PlotfileIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "averaging_period": {
+          "title": "Averaging Period",
+          "type": "string"
+        },
+        "receptors": {
+          "title": "Receptors",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "bytes",
+        "averaging_period",
+        "receptors"
+      ],
+      "title": "PlotfileIdentity",
       "type": "object"
     },
     "ProvenancedValue": {
@@ -735,6 +966,109 @@
         "source"
       ],
       "title": "ProvenancedValue",
+      "type": "object"
+    },
+    "RunMet": {
+      "additionalProperties": false,
+      "description": "The meteorology one run read, by identity.",
+      "properties": {
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Year"
+        },
+        "surface_wban": {
+          "title": "Surface Wban",
+          "type": "string"
+        },
+        "upperair_wmo": {
+          "title": "Upperair Wmo",
+          "type": "string"
+        },
+        "surface_file": {
+          "$ref": "#/$defs/FileIdentity"
+        },
+        "profile_file": {
+          "$ref": "#/$defs/FileIdentity"
+        },
+        "sfc_header": {
+          "title": "Sfc Header",
+          "type": "string"
+        },
+        "aermet_version": {
+          "title": "Aermet Version",
+          "type": "string"
+        },
+        "aermet_source": {
+          "default": "",
+          "title": "Aermet Source",
+          "type": "string"
+        },
+        "surface_characteristics": {
+          "$ref": "#/$defs/SurfaceCharacteristics"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/FileIdentity"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "year",
+        "surface_wban",
+        "upperair_wmo",
+        "surface_file",
+        "profile_file",
+        "sfc_header",
+        "aermet_version",
+        "surface_characteristics"
+      ],
+      "title": "RunMet",
+      "type": "object"
+    },
+    "SurfaceCharacteristics": {
+      "additionalProperties": false,
+      "description": "How AERMET's METPREP was given albedo, Bowen ratio and surface roughness.\n\nA modelling choice with evidentiary weight, so it is stated by whoever made the met and\ncarried verbatim: ``method`` names the tool or table, ``standing`` is the evidence tag the\nchoice earns (``[derived]`` / ``[reference]`` / ``[inference]``), ``citation`` is where the\nvalues can be read.",
+      "properties": {
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "standing": {
+          "title": "Standing",
+          "type": "string"
+        },
+        "citation": {
+          "title": "Citation",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "standing",
+        "citation"
+      ],
+      "title": "SurfaceCharacteristics",
       "type": "object"
     }
   }

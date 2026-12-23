@@ -1,0 +1,75 @@
+# .aermod.toml — the pinned EPA AERMOD toolchain for Project BOSC's Tier-1 air dispersion.
+#
+# Nothing here is vendored. `mise run aermod-build` (scripts/aermod_build.py) fetches each
+# component's Fortran source from EPA SCRAM, checks it against this pin, and compiles it into
+# the git-ignored `.aermod/bin/` — this repository's own build, the `.yidam/bin` convention. The
+# engine lookup (`watermark.air.aermod.engine.aermod_bin`) prefers that build to anything on PATH.
+#
+# WHY A HASH. EPA serves these under UNVERSIONED names (`aermod_source.zip`) and overwrites them
+# at each release, and publishes no checksum. The URL therefore pins nothing: a component is
+# pinned by the sha256 of its source zip plus the version stamp the source must carry.
+#
+# `sha256 = ""` MEANS NOT YET FETCHED. The first `aermod-build` downloads the zip, prints its
+# hash and size, and stops without building; a person reviews and records the hash here. After
+# that, a zip that hashes differently is EPA having replaced the file — a re-pin, made on
+# purpose, because a regulatory dispersion model is version-sensitive: a re-run under a newer
+# engine is a different model, not a refresh. Every committed AERMOD run records the build it
+# used (`data/scenarios/air-dispersion/<site>/<pollutant>/run.yaml` → `engine.build`).
+#
+# `bytes` and `last_modified` are what EPA's server reported on HEAD on 2026-12-23, kept so a
+# reader can tell at a glance whether the remote file is still the one this pin was written for.
+
+[build]
+# EPA's own gfortran batch files compile with `-fbounds-check -Wuninitialized -O2 -static`
+# (reported for v23132/24142; to be confirmed against the batch file in the pinned zip). The
+# first three are kept so this build is EPA's build; `-static` is dropped because macOS cannot
+# link a fully static executable.
+flags = ["-O2", "-fbounds-check", "-Wuninitialized"]
+
+# AERMOD — the dispersion model. Version stamps are YYDDD; 26135 is the regulatory release of
+# 9 July 2026 (User's Guide EPA-454/B-26-001), which superseded 24142.
+[aermod]
+build = true
+version = "26135"
+url = "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/preferred/aermod/aermod_source.zip"
+bytes = 674503
+last_modified = "2026-07-09"
+sha256 = ""
+# Compile order comes from EPA's gfortran batch file inside the zip. Set `sources = [...]` to
+# override it only if the release ships no such file.
+batch = "gfortran*.bat"
+
+# AERMET — the meteorological preprocessor that writes the `.sfc` / `.pfl` pair AERMOD reads
+# (User's Guide EPA-454/B-26-005). A run cannot be made without it.
+[aermet]
+build = true
+version = "26135"
+url = "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/met/aermet/aermet_source.zip"
+bytes = 374757
+last_modified = "2026-07-09"
+sha256 = ""
+batch = "gfortran*.bat"
+
+# AERSURFACE — derives AERMET's surface characteristics (albedo, Bowen ratio, roughness) from
+# NLCD land cover. Built only if that is how the surface characteristics are to be chosen, which
+# is a modelling decision with evidentiary weight and is NOT made here (docs/AERMOD.md).
+[aersurface]
+build = false
+version = "26135"
+url = "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/related/aersurface/aersurface_source.zip"
+bytes = 1641002
+last_modified = "2026-07-09"
+sha256 = ""
+batch = "gfortran*.bat"
+
+# AERMINUTE — folds 1-minute ASOS winds into AERMET's hourly record (Appendix W 8.4.2 says it
+# "should be used, in most cases" for NWS ASOS stations). Optional for a screen; not built by
+# default. EPA ships source, guide and a Windows executable in one zip; only the source is used.
+[aerminute]
+build = false
+version = "26135"
+url = "https://gaftp.epa.gov/Air/aqmg/SCRAM/models/met/aerminute/aerminute_26135.zip"
+bytes = 791375
+last_modified = "2026-07-09"
+sha256 = ""
+batch = "gfortran*.bat"

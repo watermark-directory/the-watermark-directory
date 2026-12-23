@@ -157,6 +157,11 @@ runs/
 /data/site/bundle/feeds/
 /data/site/bundle/manifest.json
 
+# The pinned EPA AERMOD toolchain (`mise run aermod-build`): fetched source zips, the unpacked
+# build tree, the compiled binaries and their build record. Regenerable from the pin, which IS
+# committed (.aermod.toml). Committed AERMOD *runs* live under data/scenarios/air-dispersion/.
+/.aermod/
+
 # yidam corpus mirror + reports (`watermark corpus-mirror`, and every `watermark export`;
 # epic #1560/#1561/#1562). The committed corpus (entities, relationships, concepts, people,
 # leads, hypotheses, [open] claims) projected into yidam node format under .yidam/corpus/.

@@ -5,6 +5,8 @@ Reference inputs to `watermark.air`. Each subfolder carries its own README:
 - [`naaqs/`](naaqs/README.md): the NAAQS table the dispersion screen compares against.
 - [`emission-factors/`](emission-factors/README.md): AP-42 §3.4 genset emission factors.
 - `<site>/met-stations.yaml`: each fleet site's AERMET stations, described below.
+- `<site>/met/`: the AERMET output a committed AERMOD run reads, described at the end. No site
+  has one yet.
 
 ## AERMET met stations, per site
 
@@ -74,3 +76,24 @@ Source: 40 CFR Part 50 / EPA NAAQS Table — verbatim transcription of the prima
 | `reference/air/naaqs/naaqs.yaml` | application/x-yaml | no |
 
 <!-- catalog:end -->
+
+## AERMET output, per site (`<site>/met/`)
+
+The meteorology a **committed** AERMOD run reads (`watermark --site <site> air run`,
+`data/scenarios/air-dispersion/`). It is the output of EPA's AERMET preprocessor over NOAA
+observations for the stations in `met-stations.yaml`, produced with the pinned toolchain
+(`mise run aermod-build`). **No site has one yet.**
+
+| File | What | Source |
+|---|---|---|
+| `<site>.sfc`, `<site>.pfl` | AERMET's surface and profile files for the met year. | The pinned AERMET, from NOAA ISD hourly surface observations and IGRA v2 soundings. |
+| `met.yaml` | How the pair was made: the AERMET version, the raw inputs and their hashes, and the **surface-characteristics method** (albedo, Bowen ratio, roughness) with its evidence standing and citation. | Written with the run that produced the pair. |
+
+- **Never hand-edit and never invent.** A `.sfc`/`.pfl` pair is evidence only as AERMET's
+  output from observations. `watermark air run` refuses a directory with no `met.yaml`, and a
+  `.sfc` whose header names other stations than `met-stations.yaml`.
+- **Surface characteristics are a modelling choice, and the record says which.** They are not
+  observed by NOAA; `met.yaml` states the method and its standing, and every published row built
+  on the pair repeats it. The options are in [`docs/AERMOD.md`](../../../docs/AERMOD.md).
+- A run is published only while these files still hash to what its manifest recorded, so
+  regenerating the meteorology marks the run stale until it is re-run.

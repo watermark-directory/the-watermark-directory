@@ -10,7 +10,8 @@ import DispersionMap from "@watermark/viz/islands/DispersionMap.tsx";
 import Base from "~/layouts/Base.astro";
 import StudyAnnexBanner from "~/components/study/StudyAnnexBanner.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
-import type { DispersionField } from "@watermark/core/feeds";
+import { VERDICT_LABEL, airScreenRows, publishedRun, runLine } from "@watermark/core/airScreen";
+import type { DispersionField, DispersionResult } from "@watermark/core/feeds";
 import { isReferenceSite } from "@watermark/core/readiness";
 import { siteHref } from "@watermark/core/site";
 
@@ -27,26 +28,15 @@ const fields: DispersionField[] = hasFeed("air-dispersion-field", slug)
   ? loadFeed<DispersionField[]>("air-dispersion-field", slug)
   : [];
 
-const periodLabel = (ave: string): string => (ave.toUpperCase() === "ANNUAL" ? "Annual" : `${ave}-hour`);
-
-interface PeakRow {
-  pollutant: string;
-  period: string;
-  peak: number | null;
-  naaqs: number | null;
-  exceeds: boolean;
-  available: boolean;
-}
-const rows: PeakRow[] = fields.flatMap((f) =>
-  f.periods.map((p) => ({
-    pollutant: f.pollutant,
-    period: periodLabel(p.averaging_period),
-    peak: p.max_conc_ug_m3,
-    naaqs: p.naaqs_ug_m3,
-    exceeds: p.exceeds_naaqs,
-    available: f.available,
-  })),
-);
+// The table reports the NAAQS screen (`air-dispersion`), not the field's grid peak: the screen is
+// the ambient peak, fenceline included, at the statistic each standard names. A pollutant with
+// no published screen keeps its standards, with the peak a dash.
+const results: DispersionResult[] = hasFeed("air-dispersion", slug)
+  ? loadFeed<DispersionResult[]>("air-dispersion", slug)
+  : [];
+const rows = airScreenRows(results, fields);
+const modeled = rows.some((r) => r.peak != null);
+const run = publishedRun(results);
 const fmt = (v: number | null): string => (v == null ? "—" : v.toFixed(2));
 
 const fieldLead = isRef
@@ -98,9 +88,11 @@ const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
         </p>
       ) : (
         <p class="card-meta">
-          Peak modeled concentration per pollutant and averaging period, against the National
-          Ambient Air Quality Standard. Every figure is <EvidenceTag kind="inference" /> — a
-          screening estimate on an assumed stack.
+          {modeled
+            ? "The highest modeled concentration in the air the public can reach, per pollutant and averaging period, against the National Ambient Air Quality Standard. The model adds no background, so a peak below a standard is a lower bound on what the air would hold, not a finding that the standard is met."
+            : "The standards a run would be screened against, per pollutant and averaging period. No AERMOD run is published for this site, so no concentration is shown."}{" "}
+          Every modeled figure is <EvidenceTag kind="inference" /> — a screening estimate on an
+          assumed stack.
         </p>
       )
     }
@@ -123,22 +115,23 @@ const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
             {rows.map((r) => (
               <tr>
                 <td>{r.pollutant}</td>
-                <td>{r.period}</td>
-                <td class="num">{r.available ? fmt(r.peak) : "—"}</td>
+                <td>{r.statistic ? `${r.period} — ${r.statistic}` : r.period}</td>
+                <td class="num">{fmt(r.peak)}</td>
                 <td class="num">{fmt(r.naaqs)}</td>
                 <td>
-                  {!r.available ? (
+                  {r.verdict === "not-modeled" ? (
                     <EvidenceTag kind="open" label="not modeled" />
-                  ) : r.exceeds ? (
+                  ) : r.verdict === "over" ? (
                     <EvidenceTag kind="gap" label="over NAAQS" />
                   ) : (
-                    <EvidenceTag kind="inference" label="under NAAQS" />
+                    <EvidenceTag kind="inference" label={VERDICT_LABEL[r.verdict]} />
                   )}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        {run && <p class="card-meta">{runLine(run)}</p>}
       </div>
     )
   }
