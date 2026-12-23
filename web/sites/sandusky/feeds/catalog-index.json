@@ -1,6 +1,6 @@
 {
   "site": "sandusky",
-  "catalog_version": "e1865d16889267e2791f4963b24d8b6d12838bf642152157024e8974b257fbc2",
+  "catalog_version": "da902a3ea8e556ac9e3e3c0008f551dca2b5fe5fff23830f837b627b2eb5f1b4",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1025,6 +1025,14 @@
       "site": "sandusky",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:sandusky:padus-protected-areas",
+      "kind": "dataset",
+      "site": "sandusky",
+      "local_id": "padus-protected-areas",
+      "title": "Sandusky · Perkins Twp Protected Areas Near the Campus Parcels — Erie County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

@@ -1,6 +1,6 @@
 {
   "site": "troy-piqua",
-  "catalog_version": "23a481e0b6fbfe4544afbbd065d3fe5b7a912a803abd264713952feb83f3380d",
+  "catalog_version": "29283db970534d21aef2a24ba7ced59f67572c550c2f64095cbf0c79335c29a6",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1033,6 +1033,14 @@
       "site": "troy-piqua",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:padus-protected-areas",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "padus-protected-areas",
+      "title": "Troy · Piqua Protected Areas Near the Campus Parcels — Miami County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

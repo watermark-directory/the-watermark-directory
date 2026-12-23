@@ -2,9 +2,9 @@
   "site": "tiffin",
   "bundle_version": "1.0.0",
   "contract_version": "2.16.0",
-  "generated_at": "2026-12-23T14:16:44+00:00",
+  "generated_at": "2026-12-23T15:10:52+00:00",
   "feed_count": 29,
-  "row_total": 469,
+  "row_total": 470,
   "readiness": {
     "tier": "backdrop",
     "domains": {
@@ -199,7 +199,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 66
+      "count": 67
     },
     {
       "name": "facts",

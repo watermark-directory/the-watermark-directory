@@ -1,6 +1,6 @@
 {
   "site": "van-wert",
-  "catalog_version": "041311a2cbf6650a35ef0b349fb60bd93072ae4cd955cc50667d250bbee399bf",
+  "catalog_version": "7eeeaefdd7223ab6c23d3a406380d232c7332d8206c8947efce117e2694163ea",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "van-wert",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:van-wert:padus-protected-areas",
+      "kind": "dataset",
+      "site": "van-wert",
+      "local_id": "padus-protected-areas",
+      "title": "Van Wert Protected Areas Near the Campus Parcels — Van Wert County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

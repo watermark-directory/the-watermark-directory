@@ -1,6 +1,6 @@
 {
   "site": "coshocton",
-  "catalog_version": "a053ceab219779b9c82facc01f05b04e4424c8a3cd1b0ce1435c1f437725e524",
+  "catalog_version": "d37a1a0e65a1782a75a33e24dc88923238a67ae5b56597cd0b9c7e4a246ec79e",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1025,6 +1025,14 @@
       "site": "coshocton",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:coshocton:padus-protected-areas",
+      "kind": "dataset",
+      "site": "coshocton",
+      "local_id": "padus-protected-areas",
+      "title": "Coshocton Protected Areas Near the Campus Parcels — Coshocton County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

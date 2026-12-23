@@ -2,9 +2,9 @@
   "site": "van-wert",
   "bundle_version": "1.0.0",
   "contract_version": "2.16.0",
-  "generated_at": "2026-12-23T14:16:52+00:00",
+  "generated_at": "2026-12-23T15:11:10+00:00",
   "feed_count": 39,
-  "row_total": 952,
+  "row_total": 953,
   "readiness": {
     "tier": "case",
     "domains": {
@@ -253,7 +253,7 @@
       "media_type": "application/json",
       "schema": "schemas/catalog.schema.json",
       "kind": "collection",
-      "count": 73
+      "count": 74
     },
     {
       "name": "geo/campus",

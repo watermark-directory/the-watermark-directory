@@ -1,6 +1,6 @@
 {
   "site": "springfield",
-  "catalog_version": "02154a52db6a8aada385984a5f068ab136462693611cb3e5492cfeb938f5fef7",
+  "catalog_version": "72ed3e98f1c6df5fb424d5bc4093c611a80d1eef23c698234401b186c48c703a",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1025,6 +1025,14 @@
       "site": "springfield",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:springfield:padus-protected-areas",
+      "kind": "dataset",
+      "site": "springfield",
+      "local_id": "padus-protected-areas",
+      "title": "Springfield Protected Areas Near the Campus Parcels — Clark County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

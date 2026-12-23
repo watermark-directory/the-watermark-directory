@@ -1,6 +1,6 @@
 {
   "site": "athens",
-  "catalog_version": "e0142b06e50423765dbdd4faca2fddf3f938521968b87bc6006e830e4d08365c",
+  "catalog_version": "f90d2379322b73c7c4cb78669d60922429ffed4b8d32492034bcf4d58518eaa6",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1017,6 +1017,14 @@
       "site": "athens",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:athens:padus-protected-areas",
+      "kind": "dataset",
+      "site": "athens",
+      "local_id": "padus-protected-areas",
+      "title": "Athens Protected Areas Near the Campus Parcels — Athens County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

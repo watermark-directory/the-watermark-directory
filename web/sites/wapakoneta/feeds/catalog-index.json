@@ -1,6 +1,6 @@
 {
   "site": "wapakoneta",
-  "catalog_version": "848611f747e2bf7fad4ca7b792e06d0fb245ed476fbf0ca012653201368e7fd4",
+  "catalog_version": "e272e1b895876ecf46212748fdac6ca3139058cc6c215fe897f27561d7f00a9d",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "wapakoneta",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wapakoneta:padus-protected-areas",
+      "kind": "dataset",
+      "site": "wapakoneta",
+      "local_id": "padus-protected-areas",
+      "title": "Wapakoneta Protected Areas Near the Campus Parcels — Auglaize County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

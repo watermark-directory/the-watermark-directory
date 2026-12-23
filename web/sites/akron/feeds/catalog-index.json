@@ -1,6 +1,6 @@
 {
   "site": "akron",
-  "catalog_version": "f5dcbb86854b077be93ec5a3b161a64f51ad4e8577cf480685217dc8e2d1e2f4",
+  "catalog_version": "6f09e45a4d1721bb87daf0220952be48d3d65c33afae6cc27f8a7da073d832d1",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1017,6 +1017,14 @@
       "site": "akron",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:akron:padus-protected-areas",
+      "kind": "dataset",
+      "site": "akron",
+      "local_id": "padus-protected-areas",
+      "title": "Akron Protected Areas Near the Campus Parcels — Summit County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

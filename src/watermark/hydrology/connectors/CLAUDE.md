@@ -87,6 +87,18 @@ GIS, FEMA NFHL, ORC, LSC). Defers to the root [`CLAUDE.md`](../../../../CLAUDE.m
   `design_flow_corrections` (#2371) under the same rules, for a design flow the plant's own
   permit contradicts; the record keeps ECHO's figure as `design_flow_echo`. Reuse this
   shape for any other connector that needs a reviewed correction; don't invent a second one.
+- **`padus.py` places protected areas near a campus; `padus_curation.py` says which are
+  groundwater-fed.** The connector reads USGS PAD-US for the units within a search radius of the
+  site's recorded parcels and measures the edge-to-edge distance in the site's UTM zone. PAD-US
+  carries **no hydrology**, so a unit's `groundwater_dependence` comes only from the site's cited
+  overlay (`data/reference/padus/curation/<slug>.groundwater-dependence.yaml`), the
+  `echo_curation` shape reused. PAD-US mints `OBJECTID`/`GlobalID` **per edition**, so an entry
+  is pinned by unit name + state + feature class plus the acreage and local designation seen at
+  review, and a `stale`, `conflict` or `ambiguous` pin refuses the write. Never classify a unit
+  from its name, and never raise an entry above the standing its citations bear (a journal
+  abstract or agency page is `reference`). The edition is cited from the layer's own
+  `copyrightText`; the un-suffixed `Protection_Mechanism_Category` service on the same host is
+  still v3.0.
 - **Water temperature lives under TWO NPDES parameter codes, and a permit uses one or the
   other** (`echo_dmr.py`, #1718): **00010** is degrees Celsius, **00011** degrees Fahrenheit.
   Both are live in the same Lima corridor — the WWTP (OH0026069) reports 00010 while the Lima

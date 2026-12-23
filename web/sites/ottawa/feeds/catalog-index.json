@@ -1,6 +1,6 @@
 {
   "site": "ottawa",
-  "catalog_version": "13f7d5f49405366867ae685b5fe9ae83ebe4034daded87977aef7bd62dd90e50",
+  "catalog_version": "b99b1eff20072677a5dab7b3ce801742d3bc8ea4e182a6e7f95a61cfaf05ed82",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1049,6 +1049,14 @@
       "site": "ottawa",
       "local_id": "ottawa-water-watch",
       "title": "Ottawa — Standing Water Watch + NPDES 2PD00028 / PWS OH6900711 Instrument Set (Extractions)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:ottawa:padus-protected-areas",
+      "kind": "dataset",
+      "site": "ottawa",
+      "local_id": "padus-protected-areas",
+      "title": "Ottawa Protected Areas Near the Campus Parcels — Putnam County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

@@ -3252,6 +3252,108 @@
     }
   },
   {
+    "id": "padus-protected-areas",
+    "title": "Urbana Protected Areas Near the Campus Parcels — Champaign County, OH (USGS PAD-US)",
+    "scope": "reference",
+    "collection": "padus",
+    "status": "reviewed",
+    "producer_kind": "connector",
+    "command": "protected-areas",
+    "connector_ref": "watermark.hydrology.connectors.padus",
+    "source": "USGS Gap Analysis Project — Protected Areas Database of the United States (PAD-US), public ArcGIS FeatureServer (Protection_Mechanism_Category_PADUS, layer 0); units within 5,000 m of the site's committed parcel footprint",
+    "external_url": "https://doi.org/10.5066/P96WBCHS",
+    "license": "U.S. Government work (public domain)",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "padus",
+      "protected-areas",
+      "receptors",
+      "groundwater",
+      "usgs"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/padus/{site}/protected-areas.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "adaf070ef1379b04e7ef77a86cca548fc754243a9472317c9bc1d1264df66c54",
+      "size_bytes": 8914,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "USGS Gap Analysis Project — Protected Areas Database of the United States (PAD-US), public ArcGIS FeatureServer (Protection_Mechanism_Category_PADUS, layer 0); units within 5,000 m of the site's committed parcel footprint",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark protected-areas",
+      "verified": true
+    }
+  },
+  {
+    "id": "padus-urbana-groundwater-dependence",
+    "title": "Curated groundwater-dependence overlay for the Urbana PAD-US protected areas",
+    "scope": "reference",
+    "collection": "padus",
+    "status": "reviewed",
+    "producer_kind": "manual",
+    "command": null,
+    "connector_ref": null,
+    "source": "Hand-authored, document-cited classifications of PAD-US units near the Urbana campus — Ohio DNR's Cedar Bog State Nature Preserve property page; Forsyth (1974) and Ste. Marie & Pushkar (1993), The Ohio Journal of Science (abstracts); the National Park Service's National Natural Landmarks listing",
+    "external_url": null,
+    "license": "Citations to public agency pages and published journal papers; no source text reproduced",
+    "access_tier": "public",
+    "site_scope": "site:urbana",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "padus",
+      "groundwater",
+      "curation",
+      "urbana",
+      "reference"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/padus/curation/urbana.groundwater-dependence.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": true,
+      "sha256": "6586890505b5ccc1c1f94b52c5305f37cf300c40edbb7523afb051791ec631f5",
+      "size_bytes": 3812,
+      "lfs_materialized": true,
+      "file_count": 1,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "Hand-authored, document-cited classifications of PAD-US units near the Urbana campus — Ohio DNR's Cedar Bog State Nature Preserve property page; Forsyth (1974) and Ste. Marie & Pushkar (1993), The Ohio Journal of Science (abstracts); the National Park Service's National Natural Landmarks listing",
+      "source_kind": "reference",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": null,
+      "verified": false
+    }
+  },
+  {
     "id": "parcel-assemblage",
     "title": "Per-Site Parcel Assemblage Geometry",
     "scope": "reference",

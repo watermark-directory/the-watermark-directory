@@ -1,6 +1,6 @@
 {
   "site": "west-union",
-  "catalog_version": "ea180d5518be6826b3dd3f11914bfdfaf35a29cbe0b19bd54b92fea72411b66f",
+  "catalog_version": "092d2a785a23da5202b0f0257870d887e7f85a94795a23eb5ea383910ca00035",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1041,6 +1041,14 @@
       "site": "west-union",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:padus-protected-areas",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "padus-protected-areas",
+      "title": "West Union · Adams Co Protected Areas Near the Campus Parcels — Adams County, OH (USGS PAD-US)",
       "feed": "catalog"
     },
     {

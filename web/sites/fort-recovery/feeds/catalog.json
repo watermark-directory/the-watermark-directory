@@ -2986,6 +2986,57 @@
     }
   },
   {
+    "id": "padus-protected-areas",
+    "title": "Fort Recovery · Mercer Protected Areas Near the Campus Parcels — Mercer County, OH (USGS PAD-US)",
+    "scope": "reference",
+    "collection": "padus",
+    "status": "reviewed",
+    "producer_kind": "connector",
+    "command": "protected-areas",
+    "connector_ref": "watermark.hydrology.connectors.padus",
+    "source": "USGS Gap Analysis Project — Protected Areas Database of the United States (PAD-US), public ArcGIS FeatureServer (Protection_Mechanism_Category_PADUS, layer 0); units within 5,000 m of the site's committed parcel footprint",
+    "external_url": "https://doi.org/10.5066/P96WBCHS",
+    "license": "U.S. Government work (public domain)",
+    "access_tier": "public",
+    "site_scope": "slug-scoped",
+    "cadence": "on-demand",
+    "ttl_days": null,
+    "last_refreshed": null,
+    "tags": [
+      "padus",
+      "protected-areas",
+      "receptors",
+      "groundwater",
+      "usgs"
+    ],
+    "storage": [
+      {
+        "relpath": "reference/padus/{site}/protected-areas.yaml",
+        "media_type": "application/x-yaml",
+        "lfs": false
+      }
+    ],
+    "observed": {
+      "exists": false,
+      "sha256": null,
+      "size_bytes": 0,
+      "lfs_materialized": true,
+      "file_count": 0,
+      "stale": false,
+      "asof": null
+    },
+    "observed_network": null,
+    "citation": {
+      "source": "USGS Gap Analysis Project — Protected Areas Database of the United States (PAD-US), public ArcGIS FeatureServer (Protection_Mechanism_Category_PADUS, layer 0); units within 5,000 m of the site's committed parcel footprint",
+      "source_kind": "connector",
+      "page": null,
+      "pages": null,
+      "confidence": "medium",
+      "note": "watermark protected-areas",
+      "verified": true
+    }
+  },
+  {
     "id": "parcel-assemblage",
     "title": "Per-Site Parcel Assemblage Geometry",
     "scope": "reference",

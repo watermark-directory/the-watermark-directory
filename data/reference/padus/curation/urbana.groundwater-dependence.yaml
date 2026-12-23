@@ -1,0 +1,60 @@
+meta:
+  subject: Curated groundwater-dependence classifications for the Urbana PAD-US protected areas
+  site: urbana
+  rationale: >-
+    PAD-US records where a protected unit is and who holds it; it carries no hydrology. Whether
+    a unit near the Urbana campus is fed by groundwater is stated by other documents, so each
+    classification below is declared HERE, with those documents, and re-applied by
+    `watermark --site urbana protected-areas` on every pull. A hand edit inside the regenerated
+    `data/reference/padus/urbana/protected-areas.yaml` is overwritten by the next pull. Every
+    entry is pinned to the PAD-US row it was reviewed against, and the pull refuses to write if
+    that row has since been renamed, resized, relabelled or dropped.
+
+receptors:
+  # Standing is `reference`, not `verified`: both hydrology sources are journal papers read at
+  # ABSTRACT level (OSU Knowledge Bank item metadata, 2026-12-23), and the fen classification is
+  # an agency web page. No measured water level, spring discharge or drawdown study is on the
+  # record, and nothing below states a hydraulic connection between the campus and the bog.
+  - unit_name: Cedar Bog Dedicated Nature Preserve
+    state: OH
+    feat_class: Fee
+    padus_gis_acres: 71
+    padus_local_designation: Wildlife Area
+    feature_type: fen
+    standing: reference
+    basis: >-
+      Ohio DNR describes Cedar Bog as a fen, and a 1974 geological study attributes its flora to
+      a continuous surface flow of cool, high-lime groundwater emerging as springs along the
+      bog's east edge.
+    citations:
+      - >-
+        Ohio DNR, "Cedar Bog State Nature Preserve" (property page): calls it "the largest and
+        best fen in Ohio"; owned by Ohio History Connection, managed by Cedar Bog Association.
+        https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/cedar-bog-state-nature-preserve
+        (read 2026-12-23)
+      - >-
+        Forsyth, Jane L. (1974). "Geologic Conditions Essential for the Perpetuation of Cedar
+        Bog, Champaign County, Ohio." The Ohio Journal of Science 74(2): 116-125. Abstract:
+        the plants are maintained by "cool high-lime ground water" emerging as springs at the
+        base of a low escarpment on the bog's east edge. http://hdl.handle.net/1811/22205
+        (abstract read 2026-12-23; full text not read)
+      - >-
+        Ste. Marie, Dan J., and Pushkar, Paul (1993). "Sr/Sr Ratios in Ground Water in and
+        around Cedar Bog, Ohio." The Ohio Journal of Science 93(1): 27-34. Abstract: from 57
+        ground- and surface-water samples, the bog's waters are "most likely derived from the
+        area northeast of the bog". http://hdl.handle.net/1811/23542
+        (abstract read 2026-12-23; full text not read)
+      - >-
+        U.S. National Park Service, National Natural Landmarks, "Cedar Bog": designated 1967,
+        225 acres, "an excellent example of a marl swamp".
+        https://www.nps.gov/subjects/nnlandmarks/site.htm?Site=CEBO-OH (read 2026-12-23)
+    caveat: >-
+      The PAD-US polygon is the 71 acres PAD-US attributes to Ohio DNR, labelled "Wildlife Area"
+      by its data steward. It is not the whole preserve: the National Natural Landmark listing
+      gives 225 acres, and the county auditor shows roughly 443 deeded acres of state-owned
+      parcels around it. The measured distance is to the PAD-US polygon, so the preserve's
+      nearest edge may be closer than this file states. The two hydrology abstracts locate the
+      water differently (the 1974 paper's springs on the east edge; the 1993 paper's source area
+      to the northeast) and neither paper was read in full, so the source deposit is not settled
+      here. No source on the record measures
+      the bog's water levels or states any connection to the campus.

@@ -1,6 +1,6 @@
 {
   "site": "mansfield",
-  "catalog_version": "6a564f7ad0b6e3a805454bbbc8c2c7ba4caaf022476635cec5111aba19903d95",
+  "catalog_version": "e5835a7365c8c5cb90a281c6a8a09adacc6f0b137b13abd8a5a4db5d298e2a4d",
   "contract_version": "2.16.0",
   "atoms": [
     {
@@ -1025,6 +1025,14 @@
       "site": "mansfield",
       "local_id": "orc-orc",
       "title": "Ohio Revised Code — Full Text (Cited Sections + Titles)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:mansfield:padus-protected-areas",
+      "kind": "dataset",
+      "site": "mansfield",
+      "local_id": "padus-protected-areas",
+      "title": "Mansfield Protected Areas Near the Campus Parcels — Richland County (USGS PAD-US)",
       "feed": "catalog"
     },
     {

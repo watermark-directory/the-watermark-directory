@@ -1,0 +1,245 @@
+site: urbana
+footprint: reference/urbana/parcel-assemblage.geojson
+radius_m: 5000
+utm_epsg: 32617
+source_url: https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/Protection_Mechanism_Category_PADUS/FeatureServer/0
+source_citation: 'U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2025, Protected Areas Database
+  of the United States (PAD-US) 4.1: U.S. Geological Survey data release, https://doi.org/10.5066/P96WBCHS'
+curation: reference/padus/curation/urbana.groundwater-dependence.yaml
+caveats:
+- The 5,000 m search radius is a screening assumption. A unit listed here is near the campus parcels;
+  nothing in this file says the campus affects it.
+- Each polygon is the unit as PAD-US maps it, which can be one owner's holding inside a larger named place.
+  gis_acres is PAD-US's own figure for that polygon.
+- PAD-US carries no hydrology. groundwater_dependence, where present, comes from the reviewed overlay
+  named under `curation`, not from the service.
+areas:
+- unit_name: Champaign County Fairgrounds
+  local_name: Champaign County Fairgrounds
+  state: OH
+  feat_class: Fee
+  category: Fee
+  owner_type: LOC
+  owner_name: CNTY
+  local_owner: Champaign County
+  manager_type: LOC
+  manager_name: CNTY
+  local_manager: Champaign County
+  designation_type: LREC
+  local_designation: Fairgrounds
+  gis_acres: 52.0
+  gap_status: '4'
+  iucn_category: Unassigned
+  public_access: OA
+  date_established: null
+  source_date: 2007/05/25
+  aggregator_source: DU_PADUS2_0_CARL_2016_gdb
+  gis_source: DU_CARL_db_2012_digitized_from_cntymap.gdb
+  comments: null
+  distance_m: 1203
+  bearing_deg: 57
+  groundwater_dependence: null
+- unit_name: Wetlands Reserve Program (WRP), Champaign, OH
+  local_name: WRP, Champaign, OH
+  state: OH
+  feat_class: Easement
+  category: Easement
+  owner_type: PVT
+  owner_name: PVT
+  local_owner: null
+  manager_type: FED
+  manager_name: NRCS
+  local_manager: null
+  designation_type: CONE
+  local_designation: WRP
+  gis_acres: 48.0
+  gap_status: '2'
+  iucn_category: V
+  public_access: XA
+  date_established: '2010'
+  source_date: 2022/01/14
+  aggregator_source: USGS_PADUS4_0Easement_NRCS_EasementsForPADUS_14Jan2022
+  gis_source: EasementsForPADUS_14Jan2022.gdb/Ease_a_Public
+  comments: GENERAL PLANNING ONLY-not a legal representation of the easement boundary.
+  distance_m: 1395
+  bearing_deg: 136
+  groundwater_dependence: null
+- unit_name: Barbara Howell Park
+  local_name: Barbara Howell Park
+  state: OH
+  feat_class: Fee
+  category: Fee
+  owner_type: LOC
+  owner_name: CITY
+  local_owner: City of Urbana
+  manager_type: LOC
+  manager_name: CITY
+  local_manager: City of Urbana
+  designation_type: LP
+  local_designation: LP
+  gis_acres: 1.0
+  gap_status: '4'
+  iucn_category: Unassigned
+  public_access: OA
+  date_established: null
+  source_date: 2023/05/15
+  aggregator_source: TPL_PADUS4_0Fee_ParkServe_DataShare_05152023
+  gis_source: ParkServe_DataShare_05152023
+  comments: null
+  distance_m: 1890
+  bearing_deg: 25
+  groundwater_dependence: null
+- unit_name: Gwynne Park
+  local_name: Gwynne Park
+  state: OH
+  feat_class: Fee
+  category: Fee
+  owner_type: LOC
+  owner_name: CITY
+  local_owner: City of Urbana
+  manager_type: LOC
+  manager_name: CITY
+  local_manager: City of Urbana
+  designation_type: LREC
+  local_designation: LREC
+  gis_acres: 2.0
+  gap_status: '4'
+  iucn_category: Unassigned
+  public_access: OA
+  date_established: null
+  source_date: 2023/05/15
+  aggregator_source: TPL_PADUS4_0Fee_ParkServe_DataShare_05152023
+  gis_source: ParkServe_DataShare_05152023
+  comments: null
+  distance_m: 2339
+  bearing_deg: 9
+  groundwater_dependence: null
+- unit_name: Cedar Bog Dedicated Nature Preserve
+  local_name: Cedar Bog DNP
+  state: OH
+  feat_class: Fee
+  category: Fee
+  owner_type: STAT
+  owner_name: SDNR
+  local_owner: Ohio Department of Natural Resources
+  manager_type: STAT
+  manager_name: SDNR
+  local_manager: Ohio Department of Natural Resources
+  designation_type: SCA
+  local_designation: Wildlife Area
+  gis_acres: 71.0
+  gap_status: '2'
+  iucn_category: V
+  public_access: OA
+  date_established: null
+  source_date: 2016/05/05
+  aggregator_source: DU_PADUS2_0_CARL_2016_gdb
+  gis_source: FeatureService:OIT_Services/ODNR_ODNR_Lands_Public_nolakes
+  comments: NATURAL AREAS
+  distance_m: 2489
+  bearing_deg: 196
+  groundwater_dependence:
+    feature_type: fen
+    standing: reference
+    basis: Ohio DNR describes Cedar Bog as a fen, and a 1974 geological study attributes its flora to
+      a continuous surface flow of cool, high-lime groundwater emerging as springs along the bog's east
+      edge.
+    citations:
+    - 'Ohio DNR, "Cedar Bog State Nature Preserve" (property page): calls it "the largest and best fen
+      in Ohio"; owned by Ohio History Connection, managed by Cedar Bog Association. https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/cedar-bog-state-nature-preserve
+      (read 2026-12-23)'
+    - 'Forsyth, Jane L. (1974). "Geologic Conditions Essential for the Perpetuation of Cedar Bog, Champaign
+      County, Ohio." The Ohio Journal of Science 74(2): 116-125. Abstract: the plants are maintained by
+      "cool high-lime ground water" emerging as springs at the base of a low escarpment on the bog''s
+      east edge. http://hdl.handle.net/1811/22205 (abstract read 2026-12-23; full text not read)'
+    - 'Ste. Marie, Dan J., and Pushkar, Paul (1993). "Sr/Sr Ratios in Ground Water in and around Cedar
+      Bog, Ohio." The Ohio Journal of Science 93(1): 27-34. Abstract: from 57 ground- and surface-water
+      samples, the bog''s waters are "most likely derived from the area northeast of the bog". http://hdl.handle.net/1811/23542
+      (abstract read 2026-12-23; full text not read)'
+    - 'U.S. National Park Service, National Natural Landmarks, "Cedar Bog": designated 1967, 225 acres,
+      "an excellent example of a marl swamp". https://www.nps.gov/subjects/nnlandmarks/site.htm?Site=CEBO-OH
+      (read 2026-12-23)'
+    caveat: 'The PAD-US polygon is the 71 acres PAD-US attributes to Ohio DNR, labelled "Wildlife Area"
+      by its data steward. It is not the whole preserve: the National Natural Landmark listing gives 225
+      acres, and the county auditor shows roughly 443 deeded acres of state-owned parcels around it. The
+      measured distance is to the PAD-US polygon, so the preserve''s nearest edge may be closer than this
+      file states. The two hydrology abstracts locate the water differently (the 1974 paper''s springs
+      on the east edge; the 1993 paper''s source area to the northeast) and neither paper was read in
+      full, so the source deposit is not settled here. No source on the record measures the bog''s water
+      levels or states any connection to the campus.'
+    overlay: reference/padus/curation/urbana.groundwater-dependence.yaml
+- unit_name: Melvin Miller Park
+  local_name: Melvin Miller Park
+  state: OH
+  feat_class: Fee
+  category: Fee
+  owner_type: LOC
+  owner_name: CITY
+  local_owner: City of Urbana
+  manager_type: LOC
+  manager_name: CITY
+  local_manager: City of Urbana
+  designation_type: LP
+  local_designation: LP
+  gis_acres: 124.0
+  gap_status: '4'
+  iucn_category: Unassigned
+  public_access: OA
+  date_established: null
+  source_date: 2023/05/15
+  aggregator_source: TPL_PADUS4_0Fee_ParkServe_DataShare_05152023
+  gis_source: ParkServe_DataShare_05152023
+  comments: null
+  distance_m: 3281
+  bearing_deg: 31
+  groundwater_dependence: null
+- unit_name: Wetlands Reserve Program (WRP), Champaign, OH
+  local_name: WRP, Champaign, OH
+  state: OH
+  feat_class: Easement
+  category: Easement
+  owner_type: PVT
+  owner_name: PVT
+  local_owner: null
+  manager_type: FED
+  manager_name: NRCS
+  local_manager: null
+  designation_type: CONE
+  local_designation: WRP
+  gis_acres: 53.0
+  gap_status: '2'
+  iucn_category: V
+  public_access: XA
+  date_established: '2000'
+  source_date: 2022/01/14
+  aggregator_source: USGS_PADUS4_0Easement_NRCS_EasementsForPADUS_14Jan2022
+  gis_source: EasementsForPADUS_14Jan2022.gdb/Ease_a_Public
+  comments: GENERAL PLANNING ONLY-not a legal representation of the easement boundary.
+  distance_m: 3862
+  bearing_deg: 203
+  groundwater_dependence: null
+- unit_name: Wetlands Reserve Program (WRP), Champaign, OH
+  local_name: WRP, Champaign, OH
+  state: OH
+  feat_class: Easement
+  category: Easement
+  owner_type: PVT
+  owner_name: PVT
+  local_owner: null
+  manager_type: FED
+  manager_name: NRCS
+  local_manager: null
+  designation_type: CONE
+  local_designation: WRP
+  gis_acres: 48.0
+  gap_status: '2'
+  iucn_category: V
+  public_access: XA
+  date_established: '1997'
+  source_date: 2022/01/14
+  aggregator_source: USGS_PADUS4_0Easement_NRCS_EasementsForPADUS_14Jan2022
+  gis_source: EasementsForPADUS_14Jan2022.gdb/Ease_a_Public
+  comments: GENERAL PLANNING ONLY-not a legal representation of the easement boundary.
+  distance_m: 4661
+  bearing_deg: 202
+  groundwater_dependence: null
