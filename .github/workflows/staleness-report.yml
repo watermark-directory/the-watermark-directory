@@ -1,0 +1,120 @@
+# Staleness report (scheduled) — #2420.
+#
+# `watermark corpus staleness` says which registers, watches and scheduled datasets are past
+# their cadence. Until this workflow it ran only when a person thought to run it: on
+# 2026-09-16 five overdue watches were found and nothing caused the discovery except someone
+# asking. This runs it on a timer and keeps ONE tracking issue current with the result.
+#
+# It is a report, never a gate:
+#   - it is its own workflow, not a job in ci.yml, and adds no required check;
+#   - the command exits 0 whatever it finds, and so does this job;
+#   - it opens no PR and changes no file. It only writes an issue.
+#
+# How a person hears about it. The issue body is rewritten on every run, and an edit to an
+# issue body notifies nobody. So the body carries a hidden list of what was overdue, and the
+# job comments on the issue only when something is overdue now that was not on the last run.
+# The comment is the notification; the body is the standing record.
+
+name: Staleness report (scheduled)
+
+on:
+  schedule:
+    # 09:00 UTC every Monday. The shortest cadence the catalog declares is weekly.
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+# A dispatch on top of the scheduled run would race the "is the issue already open?" lookup
+# and open a second one. Serialize; never cancel a run between its lookup and its write.
+concurrency:
+  group: staleness-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          # The report dates every path from its last commit. A shallow clone dates them all
+          # to its boundary commit, so the command would drop that axis and say so. No LFS and
+          # no vault: it reads registers, watches and the catalog, never a source document.
+          fetch-depth: 0
+
+      - name: Set up uv + Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Write the report
+        run: |
+          set -euo pipefail
+          uv run watermark corpus staleness --markdown > "$RUNNER_TEMP/staleness.md"
+          # An empty body would blank the tracking issue. The command always writes its
+          # header, so an empty file means it did not run.
+          test -s "$RUNNER_TEMP/staleness.md"
+          cat "$RUNNER_TEMP/staleness.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "Staleness report: what is overdue"
+        run: |
+          set -euo pipefail
+          body="$RUNNER_TEMP/staleness.md"
+
+          # The hidden line `render_markdown` writes: one overdue key per ` | `-separated field.
+          # Prints one key per line, sorted; prints nothing for a body that carries no marker.
+          keys() {
+            { grep -o '<!-- staleness-overdue:.*-->' "$1" || true; } \
+              | sed -e 's/^<!-- staleness-overdue://' -e 's/-->$//' \
+              | tr '|' '\n' | sed -e 's/^ *//' -e 's/ *$//' | grep -v '^$' | sort -u || true
+          }
+
+          # Find the open issue by exact title. Not `--search`: its index lags creation by
+          # minutes, which is how a re-run opens a duplicate.
+          existing=$(gh issue list --state open --label "area:corpus-hygiene" --limit 200 \
+            --json number,title \
+            --jq "[.[] | select(.title == \"${TITLE}\")][0].number // empty")
+
+          if [ -z "$existing" ]; then
+            gh issue create --title "$TITLE" --body-file "$body" \
+              --label "area:corpus-hygiene" --label "type:chore"
+            exit 0
+          fi
+
+          gh issue view "$existing" --json body --jq .body > "$RUNNER_TEMP/previous.md"
+          keys "$RUNNER_TEMP/previous.md" > "$RUNNER_TEMP/before.txt"
+          keys "$body" > "$RUNNER_TEMP/after.txt"
+          gh issue edit "$existing" --body-file "$body"
+
+          # A body with no marker was not written by this job (someone edited it, or it is an
+          # older format). "Nothing was overdue before" is not a safe reading of that, so the
+          # first run after one stays quiet instead of announcing everything as new.
+          if ! grep -q '<!-- staleness-overdue:' "$RUNNER_TEMP/previous.md"; then
+            echo "Previous body carried no overdue list; updated it without a comment."
+            exit 0
+          fi
+
+          comm -13 "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/after.txt" > "$RUNNER_TEMP/new.txt"
+          if [ ! -s "$RUNNER_TEMP/new.txt" ]; then
+            echo "Nothing newly overdue; updated #${existing} without a comment."
+            exit 0
+          fi
+
+          {
+            echo "Newly overdue since the last run:"
+            echo
+            sed -e 's/^/- `/' -e 's/$/`/' "$RUNNER_TEMP/new.txt"
+            echo
+            echo "The issue body above has the full list and the reason for each. [Run](${RUN_URL})."
+          } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$existing" --body-file "$RUNNER_TEMP/comment.md"

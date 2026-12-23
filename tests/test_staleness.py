@@ -16,11 +16,15 @@ import yaml
 
 from watermark.config import Settings
 from watermark.staleness import (
+    OVERDUE_MARKER,
     UNCHECKABLE_CADENCES,
     StalenessReport,
     _git_last_commit_date,
     build_report,
+    dataset_clocks,
+    parse_overdue_marker,
     parse_prose_status_date,
+    render_markdown,
 )
 
 TODAY = date(2026, 9, 16)
@@ -558,3 +562,163 @@ def test_the_live_report_never_calls_an_unknowable_subject_current() -> None:
             assert subject.cadence is not None
             assert subject.allowed_days is not None
             assert subject.effective is not None
+
+
+# --- scheduled datasets: the catalog's clock, read not re-derived (#2420) --------------------
+def _dataset(
+    root: Path, eid: str, cadence: str, *, last: str | None = None, ttl: int | None = None
+) -> None:
+    """A catalog entry for a dataset, optionally dated. No file behind it: the clock needs none."""
+    refresh: dict[str, object] = {"cadence": cadence}
+    if ttl is not None:
+        refresh["ttl_days"] = ttl
+    if last is not None:
+        refresh["last_refreshed"] = last
+    doc: dict[str, object] = {
+        "id": eid,
+        "title": eid,
+        "scope": "extracted",
+        "status": "reviewed",
+        "producer": {"kind": "connector", "source": "test"},
+        "storage": [{"relpath": f"extracted/{eid}.yaml", "media_type": "application/x-yaml"}],
+        "refresh": refresh,
+    }
+    (root / "catalog" / "extracted" / f"{eid}.yaml").write_text(yaml.safe_dump(doc))
+
+
+def test_a_scheduled_dataset_is_reported_by_where_it_stands(tmp_path: Path) -> None:
+    settings = _mkcorpus(tmp_path)
+    _dataset(tmp_path, "late", "monthly", last="2026-06-01")  # 107 days against 45
+    _dataset(tmp_path, "fine", "annual", last="2026-06-01")
+    _dataset(tmp_path, "nodate", "quarterly")
+    _dataset(tmp_path, "typed-ttl", "on-demand", last="2026-06-01", ttl=30)
+    _dataset(tmp_path, "no-clock", "on-demand", last="2020-01-01")
+    _dataset(tmp_path, "fixed", "static")
+
+    clocks = {d.id: d for d in dataset_clocks(settings=settings, today=TODAY)}
+    # On no clock means not in this list at all: it can never be overdue, and listing it would
+    # bury the rows a person has to act on.
+    assert set(clocks) == {"late", "fine", "nodate", "typed-ttl"}
+    assert clocks["late"].standing == "overdue"
+    assert (clocks["late"].age_days, clocks["late"].allowed_days) == (107, 45)
+    assert clocks["fine"].standing == "current"
+    assert clocks["nodate"].standing == "undated" and clocks["nodate"].age_days is None
+    assert clocks["typed-ttl"].standing == "overdue"  # a typed ttl is a clock, whatever the cadence
+
+    report = build_report(settings=settings, today=TODAY, repo_root=tmp_path)
+    assert {d.id for d in report.datasets_with("overdue")} == {"late", "typed-ttl"}
+    assert report.overdue_keys == ["dataset:late", "dataset:typed-ttl"]
+
+
+def test_the_live_dataset_clock_agrees_with_the_committed_snapshot() -> None:
+    """Read on the day the snapshot was taken, this report and the catalog give one verdict.
+
+    The report recomputes each standing for today, so it cannot simply echo the snapshot. What
+    it must not do is apply a second rule. Measured on the snapshot's own date the two have to
+    match entry for entry, which is what proves there is one.
+    """
+    from watermark.catalog.reconcile import load_observed
+
+    snapshot = load_observed()
+    assert snapshot is not None
+    day = date.fromisoformat(snapshot.reconciled_at[:10])
+    clocks = dataset_clocks(settings=Settings(), today=day)
+    assert clocks, "the committed catalog has datasets on a schedule"
+    for clock in clocks:
+        assert clock.standing == snapshot.entries[clock.id].standing, clock.id
+    on_a_clock = {eid for eid, obs in snapshot.entries.items() if obs.standing != "uncheckable"}
+    assert {c.id for c in clocks} == on_a_clock
+
+
+# --- the issue body --------------------------------------------------------------------------
+def _mixed_report(tmp_path: Path) -> StalenessReport:
+    settings = _mkcorpus(tmp_path)
+    _register(tmp_path, "late", "Status **as of 2026-06-01**.")
+    _entry(
+        tmp_path,
+        eid="data-centers-late",
+        relpath="extracted/late/data-centers.md",
+        cadence="weekly",
+        ttl=7,
+    )
+    _register(tmp_path, "orphan", "Status **as of 2026-09-01**.")  # no entry: unknown
+    _dataset(tmp_path, "meetings", "monthly", last="2026-06-01")
+    _dataset(tmp_path, "nodate", "quarterly")
+    return build_report(settings=settings, today=TODAY, repo_root=tmp_path)
+
+
+def test_the_issue_body_names_everything_overdue_and_everything_unknowable(
+    tmp_path: Path,
+) -> None:
+    report = _mixed_report(tmp_path)
+    body = render_markdown(report)
+    assert "_As of 2026-09-16." in body
+    assert "## Overdue (2)" in body  # the register and `meetings`
+    assert "`extracted/late/data-centers.md`" in body
+    assert "| `meetings` | monthly | 2026-06-01 | 107 days | 45 days |" in body
+    # The register with no entry, and two datasets on a schedule with no date. One of those is
+    # the late register's own catalog entry: `weekly` with nothing to measure, which is a
+    # different fact about a different object and is reported as one.
+    assert "## Cannot be told (3)" in body
+    assert "`extracted/orphan/data-centers.md`" in body
+    assert "`data-centers-late`, `nodate`" in body
+    assert "not a gate" in body
+    assert render_markdown(report) == body  # the same report always writes the same words
+
+
+def test_the_overdue_list_survives_the_round_trip_through_an_issue_body(tmp_path: Path) -> None:
+    """The workflow comments on what is NEWLY overdue, so it must read back what it wrote."""
+    report = _mixed_report(tmp_path)
+    assert report.overdue_keys == [
+        "dataset:meetings",
+        "register:extracted/late/data-centers.md",
+    ]
+    assert parse_overdue_marker(render_markdown(report)) == report.overdue_keys
+
+
+def test_nothing_overdue_and_no_record_of_it_are_different_answers(tmp_path: Path) -> None:
+    """An empty list is a finding; a body this module did not write is not one.
+
+    Reading a hand-edited issue as "nothing was overdue last time" would announce every
+    standing item as newly overdue on the next run.
+    """
+    clean = build_report(settings=_mkcorpus(tmp_path), today=TODAY, repo_root=tmp_path)
+    body = render_markdown(clean)
+    assert "## Overdue (0)" in body and "Nothing on a clock is past it." in body
+    assert parse_overdue_marker(body) == []
+    assert parse_overdue_marker("someone rewrote this issue by hand") is None
+
+
+def test_a_pipe_or_newline_in_a_reason_cannot_break_the_table(tmp_path: Path) -> None:
+    report = _mixed_report(tmp_path)
+    (late,) = report.with_standing("overdue")
+    hostile = late.model_copy(update={"reasons": ["a | b", "two\nlines"]})
+    body = render_markdown(report.model_copy(update={"subjects": [hostile]}))
+    (row,) = [ln for ln in body.splitlines() if ln.startswith("| `extracted/late/")]
+    assert "a \\| b; two lines" in row
+    assert row.replace("\\|", "").count("|") == 5  # four cells, five separators
+
+
+def test_the_workflow_reads_the_marker_this_module_writes() -> None:
+    """The marker is written in Python and read back in shell. Hold the two spellings together.
+
+    And the report stays out of ``ci.yml``: it is a report, and a job there would make it a
+    required check by another name.
+    """
+    workflows = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+    report_job = (workflows / "staleness-report.yml").read_text()
+    assert f"<!-- {OVERDUE_MARKER}:" in report_job
+    assert "corpus staleness --markdown" in report_job
+    assert "fetch-depth: 0" in report_job  # a shallow clone has no commit dates to report
+    assert "corpus staleness" not in (workflows / "ci.yml").read_text()
+
+
+def test_markdown_refuses_to_post_a_partial_report() -> None:
+    """``--kind`` filters; the posted body must be whole, or it overwrites the issue with less."""
+    from typer.testing import CliRunner
+
+    from watermark.cli import app
+
+    runner = CliRunner()
+    assert runner.invoke(app, ["corpus", "staleness", "--markdown", "--kind", "watch"]).exit_code
+    assert runner.invoke(app, ["corpus", "staleness", "--markdown", "--json"]).exit_code

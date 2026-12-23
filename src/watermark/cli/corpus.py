@@ -33,11 +33,16 @@ def corpus_staleness(
     as_json: bool = typer.Option(
         False, "--json", help="Emit the whole report as JSON instead of tables."
     ),
+    as_markdown: bool = typer.Option(
+        False,
+        "--markdown",
+        help="Emit the report as a Markdown issue body (what the scheduled workflow posts).",
+    ),
     verbose: bool = typer.Option(
         False, "--verbose", "-v", help="Print every subject, including the current ones."
     ),
 ) -> None:
-    """Which data-center registers and standing watches are past their declared cadence.
+    """Which registers, standing watches and scheduled datasets are past their cadence.
 
     Measures every subject on three **independently authored** axes — the date it claims for
     itself, the last commit touching its path, and a cadence declared somewhere else (the catalog
@@ -49,10 +54,20 @@ def corpus_staleness(
     **unknown**. ``on-demand`` and ``static`` report **uncheckable** and get their own section —
     a cadence that can never be overdue is a finding, not a pass.
 
+    Catalog datasets on a schedule are measured too (#2420), through the catalog's own clock
+    rule: the ones overdue, and the ones with a cadence and no date to read it against.
+
+    ``--markdown`` writes the whole report as an issue body. ``.github/workflows/
+    staleness-report.yml`` posts it to one tracking issue on a timer, so that finding an overdue
+    register no longer depends on someone thinking to look.
+
     Exits 0 whatever it finds — it is a report. (An unsupported ``--kind`` is still rejected as a
     bad argument; that is misuse, not a finding.)
     """
-    from watermark.staleness import build_report
+    from watermark.staleness import build_report, render_markdown
+
+    if as_json and as_markdown:
+        raise typer.BadParameter("--json and --markdown are two outputs; pick one")
 
     settings = get_settings()
     report = build_report(settings=settings)
@@ -61,7 +76,17 @@ def corpus_staleness(
     if kind:
         if kind not in {"register", "watch"}:
             raise typer.BadParameter("--kind must be 'register' or 'watch'")
+        if as_markdown:
+            # The posted report is the whole one: a filtered body would overwrite the issue
+            # with a list that silently omits a kind.
+            raise typer.BadParameter("--markdown writes the whole report; drop --kind")
         subjects = [s for s in subjects if s.kind == kind]
+    # Datasets are their own kind of subject; a --kind filter asks for one of the other two.
+    datasets = [] if kind else report.datasets
+
+    if as_markdown:
+        print(render_markdown(report), end="")
+        return
 
     if as_json:
         print(
@@ -70,6 +95,7 @@ def corpus_staleness(
                     "asof": report.asof.isoformat(),
                     "shallow_history": report.shallow_history,
                     "subjects": [s.model_dump(mode="json") for s in subjects],
+                    "datasets": [d.model_dump(mode="json") for d in datasets],
                 },
                 indent=2,
             )
@@ -107,6 +133,32 @@ def corpus_staleness(
                 "\n".join(f"· {r}" for r in s.reasons) or "—",
             )
         console.print(table)
+        console.print()
+
+    late = sorted(
+        (d for d in datasets if d.standing == "overdue"), key=lambda d: -(d.age_days or 0)
+    )
+    if late:
+        table = Table(
+            title=f"DATASETS PAST THEIR REFRESH ALLOWANCE  ({len(late)})", title_style="bold red"
+        )
+        table.add_column("dataset")
+        table.add_column("cadence")
+        table.add_column("last")
+        table.add_column("age", justify="right")
+        table.add_column("allowed", justify="right")
+        for d in late:
+            table.add_row(d.id, d.cadence, d.ref or "—", f"{d.age_days}d", f"{d.allowed_days}d")
+        console.print(table)
+        console.print()
+    undated = [d for d in datasets if d.standing == "undated"]
+    if undated:
+        console.print(
+            f"[bold yellow]DATASETS ON A SCHEDULE WITH NO DATE[/] ({len(undated)}) — a cadence "
+            "is declared and nothing can be measured against it."
+        )
+        for d in undated:
+            console.print(f"  [dim]{d.cadence:<10}[/] {d.id}")
         console.print()
 
     catalogless = [s for s in report.catalogless_registers if s in subjects]
