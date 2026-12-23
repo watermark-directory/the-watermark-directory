@@ -180,6 +180,43 @@ describe("study verdicts — urbana (confirmed project, screening-only record)",
   });
 });
 
+describe("fiscal — the sentence follows what the register holds, never the row's existence", () => {
+  // An `incentive-package` row says a register exists. Whether the EXECUTED agreement is in the
+  // corpus is a per-instrument fact the register states (`incentive_instruments[].held`), and
+  // "the incentive instruments are on the record" printed over a resolution in a board's minutes
+  // would assert a presence the record does not hold. One row per state, on committed bundles.
+  const EXECUTED = /the incentive instruments are on the record, but the accounting is not/;
+  const AUTHORIZED = /the acts that authorize the incentives are on the record, but no executed agreement is/;
+  const NOTHING = /no fiscal accounting and no incentive instrument is on the record/;
+
+  it.each([
+    ["lima", "partial", EXECUTED], // executed CRA and roadwork agreements
+    ["troy-piqua", "partial", EXECUTED], // executed TIF, school and development agreements
+    ["sidney", "partial", EXECUTED], // the older whole-document register
+    ["wilmington", "partial", AUTHORIZED], // signed ordinances; the agreements are proposed texts
+    ["springfield", "partial", AUTHORIZED], // signed ordinance; the agreement form is unexecuted
+    ["sandusky", "partial", AUTHORIZED], // resolutions on the trustees' minutes
+    ["bowling-green", "partial", AUTHORIZED], // the county's authorizing resolution
+    ["fort-wayne", "partial", AUTHORIZED], // adoption on the council's minutes
+    ["van-wert", "gap", NOTHING],
+    ["west-union", "gap", NOTHING],
+    ["findlay", "gap", NOTHING],
+    ["portsmouth", "gap", NOTHING],
+    ["wpafb", "gap", NOTHING],
+  ] as const)("%s → %s", (slug, status, reason) => {
+    const m = studyChapterModel("fiscal", slug);
+    expect(m.status).toBe(status);
+    expect(m.statusReasons).toHaveLength(1);
+    expect(m.statusReasons[0]).toMatch(reason);
+  });
+
+  it("the caveat never claims the agreement the verdict said is missing", () => {
+    for (const slug of ["wilmington", "springfield", "sandusky", "bowling-green", "fort-wayne"]) {
+      expect(studyChapterModel("fiscal", slug).caveats.join(" "), slug).not.toMatch(/ARE on the record/);
+    }
+  });
+});
+
 describe("study verdicts — defiance (facility-less backdrop: the study still exists)", () => {
   it.each([
     ["method", "data"],

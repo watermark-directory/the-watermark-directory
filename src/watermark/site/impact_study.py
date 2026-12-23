@@ -40,7 +40,7 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal
-from typing import Any
+from typing import Any, Literal
 
 from watermark.site.feeds import (
     ImpactStudyItem,
@@ -164,6 +164,27 @@ _NA_REASON = "No disclosed project — this chapter is computed the day one is o
 _ASSEMBLY_GROUPS = ("land-assembly", "deeds")
 _GOVERNANCE_GROUPS = ("local-legislation", "litigation")
 _FISCAL_GROUPS = ("incentive-package",)
+
+# What a register says the record HOLDS of each instrument (`incentive_instruments[].held`) —
+# a closed vocabulary, because the fiscal chapter's sentence is chosen from it. Membership in
+# `incentive-package` says a register exists; it does not say the executed agreement is in the
+# corpus. A register resting on a resolution in a board's minutes is a true record of the
+# AUTHORIZATION, and "the incentive instruments are on the record" printed over it asserts a
+# presence the record does not hold — the mirror of the false absence this rule first removed.
+FISCAL_HELD_EXECUTED = frozenset({"executed"})
+"""The executed agreement itself is in the corpus."""
+FISCAL_HELD_AUTHORIZED = frozenset(
+    {"signed-ordinance", "signed-resolution", "authorizing-act-only"}
+)
+"""The act that authorizes or enacts the incentive is on the record — as signed legislation, or
+as an adoption recorded in the body's own minutes — but no executed agreement is."""
+FISCAL_HELD_UNADOPTED = frozenset(
+    {"bill-as-introduced", "unexecuted-form", "proposed-text", "recital-only", "not-held"}
+)
+"""Nothing held shows the instrument adopted: a draft, a form, a recital, or nothing at all."""
+FISCAL_HELD_VOCAB = FISCAL_HELD_EXECUTED | FISCAL_HELD_AUTHORIZED | FISCAL_HELD_UNADOPTED
+
+FiscalStanding = Literal["executed", "authorized", "unadopted"]
 
 _SCREEN_CHAPTER_IDS = (
     "water-supply",
@@ -563,6 +584,43 @@ def _record_group_rows(ctx: _Ctx, groups: tuple[str, ...]) -> int:
     return sum(1 for r in _rows(ctx, "records") if r.get("group") in groups)
 
 
+def _fiscal_standing(ctx: _Ctx) -> FiscalStanding | None:
+    """The best standing any registered instrument holds (`study.ts` ``fiscalStanding``).
+
+    ``None`` when the site has no ``incentive-package`` row at all. Otherwise the strongest of
+    ``executed`` > ``authorized`` > ``unadopted`` across every instrument in every register, read
+    off the row's verbatim ``fields.incentive_instruments[].held``.
+
+    Two deliberate defaults, pulling opposite ways. A register with NO ``incentive_instruments``
+    list is the older whole-document shape (Sidney, Urbana), written before the vocabulary
+    existed: it reads ``executed``, which is what the rule said of it before and what those two
+    registers are. A ``held`` value OUTSIDE the vocabulary reads ``unadopted``, never the
+    flattering direction — a typo must not promote a draft to an agreement
+    (``test_site_records_reach`` refuses one in a committed register).
+    """
+    rows = [r for r in _rows(ctx, "records") if r.get("group") in _FISCAL_GROUPS]
+    if not rows:
+        return None
+    best: FiscalStanding = "unadopted"
+    for r in rows:
+        fields = r.get("fields")
+        instruments = fields.get("incentive_instruments") if isinstance(fields, dict) else None
+        if not isinstance(instruments, list):
+            return "executed"
+        for instrument in instruments:
+            held = instrument.get("held") if isinstance(instrument, dict) else None
+            if held in FISCAL_HELD_EXECUTED:
+                return "executed"
+            if held in FISCAL_HELD_AUTHORIZED:
+                best = "authorized"
+    return best
+
+
+_FISCAL_NO_ACCOUNTING = (
+    "no auditor's abatement report and no exemption ledger says what the trade cost"
+)
+
+
 def _resolve_facility(ctx: _Ctx) -> dict[str, Any] | None:
     """The primary campus row (`resolveStudyFacility` with no key — the v1 emission)."""
     rows = _rows(ctx, "facility")
@@ -832,12 +890,35 @@ def _derive(
         # agreement sits in it, because that group also holds an NDA and an intergovernmental
         # treatment agreement — membership alone would not justify the claim, and a site whose only
         # `agreements` row was an NDA would flip on nothing.
-        if _record_group_rows(ctx, _FISCAL_GROUPS) > 0:
+        #
+        # The sentence then follows what the register says the record HOLDS, never the row's mere
+        # existence: an executed agreement, the act that authorized one, or only a draft.
+        standing = _fiscal_standing(ctx)
+        if standing == "executed":
             return (
                 "partial",
                 [
-                    "the incentive instruments are on the record, but the accounting is not — no "
-                    "auditor's abatement report and no exemption ledger says what the trade cost"
+                    "the incentive instruments are on the record, but the accounting is not — "
+                    + _FISCAL_NO_ACCOUNTING
+                ],
+            )
+        if standing == "authorized":
+            return (
+                "partial",
+                [
+                    "the acts that authorize the incentives are on the record, but no executed "
+                    "agreement is, and neither is the accounting — " + _FISCAL_NO_ACCOUNTING
+                ],
+            )
+        if standing == "unadopted":
+            # A draft is not a trade. The register is real and stays citable, but nothing in it
+            # shows an incentive granted, so the chapter is still the finding.
+            return (
+                "gap",
+                [
+                    "an incentive instrument is on the record only as a proposed or unexecuted "
+                    "text — nothing held shows it adopted, and no fiscal accounting is on the "
+                    "record"
                 ],
             )
         return ("gap", ["no fiscal accounting and no incentive instrument is on the record"])
@@ -1341,11 +1422,20 @@ def _compose_fiscal(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
     investment = facility.get("disclosed_investment_usd") if facility is not None else None
     if investment is not None:
         disclosed = f"Disclosed investment: ${_js_to_fixed(investment / 1e9, 1)}B"
-        if _record_group_rows(ctx, _FISCAL_GROUPS) > 0:
+        standing = _fiscal_standing(ctx)
+        if standing == "executed":
             caveats.append(
                 f"{disclosed} — the operator's own figure, carried into the incentive "
                 "instruments as a recital. Those instruments ARE on the record; what is not is "
                 "the accounting that would price what the trade cost the taxing bodies."
+            )
+        elif standing == "authorized":
+            # Same gate as the derive, same reason: the caveat one line below the verdict must
+            # not claim the agreement the verdict just said is missing.
+            caveats.append(
+                f"{disclosed} — the operator's own figure. The acts that authorize the "
+                "incentives are on the record; the executed agreement that would fix the "
+                "trade's terms is not, and neither is the accounting that would price it."
             )
         else:
             caveats.append(

@@ -66,7 +66,8 @@ incentive_instruments:
     adopting_act: "Ord. 24-341"
     adopted: "2024-12-17"                      # [verified] — p. 2, signed by the President and the Clerk
     vote: "5-0"                                # [verified] — approved minutes, item 300-24
-    held: signed-ordinance-with-unexecuted-agreement-form
+    held: signed-ordinance
+    held_note: the signed ordinance is held; the agreement it authorizes is attached as an unexecuted form
     terms:
       - id: EXEMPTION
         tag: "[verified]"

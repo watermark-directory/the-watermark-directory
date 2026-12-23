@@ -284,7 +284,8 @@ incentive_instruments:
     form: "State Form 51767 (R7 / 1-21), SB-1 / Real Property"
     granting_body: Common Council of the City of Fort Wayne, Indiana (the designating body named on the form)
     counterparty: HATCHWORKS LLC
-    held: taxpayer-signed-form; designating-body approval block blank
+    held: unexecuted-form
+    held_note: signed by the taxpayer only; the designating body's approval block is blank
     signature_status: >-
       [verified] Signed for the taxpayer: "David Thomas", Manager, date signed December 6, 2023
       (R-23-12-01 p. 33). The designating body's block on page 2 of the form — approval
@@ -333,7 +334,8 @@ incentive_instruments:
     granting_body: Common Council of the City of Fort Wayne, Indiana
     counterparty: Hatchworks LLC
     adopting_act: "Bill No. R-23-12-02 — 'CONFIRMING RESOLUTION NO. R-______' (number blank)"
-    held: bill-as-introduced; adoption recorded in the minutes
+    held: authorizing-act-only
+    held_note: the text is the bill as introduced, unsigned; adoption is recorded in the minutes of 2023-12-22
     signature_status: >-
       [verified] Unsigned. "Member of Council" and City Attorney lines blank (p. 2); no
       President, Clerk or Mayor block; no date.
@@ -396,7 +398,8 @@ incentive_instruments:
     granting_body: Common Council of the City of Fort Wayne, Indiana, "as the designating body of the City"
     counterparty: Hatchworks LLC ("the Company")
     adopting_act: "Bill No. R-23-12-03 — 'RESOLUTION NO. R-______' (number blank)"
-    held: bill-as-introduced; adoption recorded in the minutes
+    held: authorizing-act-only
+    held_note: the text is the bill as introduced, unsigned; adoption is recorded in the minutes of 2023-12-22
     signature_status: >-
       [verified] Unsigned. "Member of Council" and "Malak Heiny, City Attorney" lines blank
       (p. 1); no President, Clerk or Mayor block; no date. The digest sheet's committee line is

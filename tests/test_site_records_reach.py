@@ -106,6 +106,31 @@ def test_each_new_key_claims_exactly_its_genre(key: str, group: str, expected: i
         assert not off, f"`{key}:` reached {off}, not {group}"
 
 
+def test_every_register_states_each_instruments_standing_in_the_closed_vocabulary() -> None:
+    """`incentive_instruments[].held` picks the fiscal chapter's sentence, so it cannot be prose.
+
+    The projector reads an unknown value as ``unadopted`` (never the flattering direction), which
+    is safe and silent: a register that MEANT ``executed`` and wrote ``executed (2026)`` would
+    publish its site as a gap with nothing to say why. Refused here instead, at the diff.
+    """
+    from watermark.site.impact_study import FISCAL_HELD_VOCAB
+
+    off: dict[str, list[str]] = {}
+    seen = 0
+    for rel, data in _committed().items():
+        instruments = data.get("incentive_instruments")
+        if instruments is None:
+            continue
+        assert isinstance(instruments, list) and instruments, f"{rel}: empty register"
+        for instrument in instruments:
+            seen += 1
+            held = instrument.get("held") if isinstance(instrument, dict) else None
+            if held not in FISCAL_HELD_VOCAB:
+                off.setdefault(rel, []).append(f"{instrument.get('id')}: {held!r}")
+    assert seen > 0
+    assert not off, f"`held:` outside {sorted(FISCAL_HELD_VOCAB)}: {off}"
+
+
 def test_meta_kind_allowlist_claims_exactly_its_members() -> None:
     """The `meta.kind` values, and how many committed files each claims."""
     census: dict[str, list[str]] = {}

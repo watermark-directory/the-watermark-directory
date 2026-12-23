@@ -568,3 +568,123 @@ def test_air_gap_matches_the_committed_record(site: str, expected: str) -> None:
     model = _build(payloads, counts, site=site)["air"].model
     assert model.status == "gap"
     assert expected in model.status_reasons[0]
+
+
+# --- fiscal: the sentence follows what the register HOLDS, never the row's existence ---------
+_FISCAL_EXECUTED = "the incentive instruments are on the record, but the accounting is not"
+_FISCAL_AUTHORIZED = (
+    "the acts that authorize the incentives are on the record, but no executed agreement is"
+)
+_FISCAL_UNADOPTED = "only as a proposed or unexecuted text"
+_FISCAL_NOTHING = "no fiscal accounting and no incentive instrument is on the record"
+
+
+def _register(*held: str) -> dict[str, Any]:
+    """An `incentive-package` row whose register lists one instrument per ``held`` value."""
+    return {
+        "group": "incentive-package",
+        "fields": {
+            "incentive_instruments": [{"id": f"I{i}", "held": h} for i, h in enumerate(held)]
+        },
+    }
+
+
+def _fiscal(records: list[dict[str, Any]], **facility: Any) -> Any:
+    payloads = {"facility": [_facility(**facility)], "records": records}
+    return _build(payloads, {"facility": 1, "records": len(records)})["fiscal"].model
+
+
+@pytest.mark.parametrize(
+    ("records", "status", "reason"),
+    [
+        # No register at all: the designed gap.
+        ([], "gap", _FISCAL_NOTHING),
+        ([{"group": "agreements"}], "gap", _FISCAL_NOTHING),
+        # A register whose instruments are only drafts, forms, recitals or absences shows no
+        # incentive granted — the row exists and the chapter is still the finding.
+        ([_register("proposed-text", "unexecuted-form")], "gap", _FISCAL_UNADOPTED),
+        ([_register("bill-as-introduced", "recital-only", "not-held")], "gap", _FISCAL_UNADOPTED),
+        # The act is on the record (signed, or adopted per the body's minutes); the agreement
+        # it authorizes is not.
+        ([_register("authorizing-act-only", "not-held")], "partial", _FISCAL_AUTHORIZED),
+        ([_register("signed-ordinance", "proposed-text")], "partial", _FISCAL_AUTHORIZED),
+        ([_register("signed-resolution")], "partial", _FISCAL_AUTHORIZED),
+        # One executed agreement is enough, in any register, beside anything else.
+        ([_register("authorizing-act-only", "executed")], "partial", _FISCAL_EXECUTED),
+        ([_register("proposed-text"), _register("executed")], "partial", _FISCAL_EXECUTED),
+        # The older whole-document register (Sidney, Urbana) carries no per-instrument list.
+        (
+            [{"group": "incentive-package", "fields": {"development_agreement": {}}}],
+            "partial",
+            _FISCAL_EXECUTED,
+        ),
+        ([{"group": "incentive-package"}], "partial", _FISCAL_EXECUTED),
+    ],
+)
+def test_fiscal_sentence_follows_what_the_register_holds(
+    records: list[dict[str, Any]], status: str, reason: str
+) -> None:
+    model = _fiscal(records)
+    assert model.status == status
+    assert len(model.status_reasons) == 1
+    assert reason in model.status_reasons[0]
+
+
+def test_fiscal_a_held_value_outside_the_vocabulary_never_flatters() -> None:
+    """A typo'd standing must not promote a draft to an agreement."""
+    model = _fiscal([_register("Executed", "signed")])
+    assert model.status == "gap"
+    assert _FISCAL_UNADOPTED in model.status_reasons[0]
+
+
+@pytest.mark.parametrize(
+    ("records", "says", "never_says"),
+    [
+        ([_register("executed")], "Those instruments ARE on the record", "is not, and neither"),
+        (
+            [_register("authorizing-act-only")],
+            "the executed agreement that would fix the trade's terms is not",
+            "ARE on the record",
+        ),
+        ([_register("proposed-text")], "not an instrument", "ARE on the record"),
+        ([], "not an instrument", "ARE on the record"),
+    ],
+)
+def test_fiscal_caveat_is_gated_on_the_same_standing_as_the_verdict(
+    records: list[dict[str, Any]], says: str, never_says: str
+) -> None:
+    """The caveat one line under the verdict must not claim what the verdict said is missing."""
+    caveats = " ".join(_fiscal(records, disclosed_investment_usd=1.0e9).caveats)
+    assert "$1.0B" in caveats
+    assert says in caveats
+    assert never_says not in caveats
+
+
+@pytest.mark.parametrize(
+    ("site", "status", "reason"),
+    [
+        # Executed agreements are in the corpus.
+        ("lima", "partial", _FISCAL_EXECUTED),
+        ("troy-piqua", "partial", _FISCAL_EXECUTED),
+        # Signed legislation, no executed agreement.
+        ("wilmington", "partial", _FISCAL_AUTHORIZED),
+        ("springfield", "partial", _FISCAL_AUTHORIZED),
+        # Adoption on the body's minutes only.
+        ("sandusky", "partial", _FISCAL_AUTHORIZED),
+        ("bowling-green", "partial", _FISCAL_AUTHORIZED),
+        ("fort-wayne", "partial", _FISCAL_AUTHORIZED),
+        # No instrument obtainable: still the designed gap.
+        ("van-wert", "gap", _FISCAL_NOTHING),
+        ("west-union", "gap", _FISCAL_NOTHING),
+        ("findlay", "gap", _FISCAL_NOTHING),
+        ("portsmouth", "gap", _FISCAL_NOTHING),
+        ("wpafb", "gap", _FISCAL_NOTHING),
+    ],
+)
+def test_fiscal_sentence_is_true_of_each_committed_register(
+    site_bundle: Callable[[str], Path], site: str, status: str, reason: str
+) -> None:
+    rows = _impact_study(site_bundle(site))
+    model = next(r for r in rows if r["chapter"] == "fiscal")["model"]
+    assert model["status"] == status
+    assert reason in model["statusReasons"][0]
