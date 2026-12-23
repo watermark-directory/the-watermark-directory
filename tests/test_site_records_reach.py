@@ -118,6 +118,11 @@ def test_every_register_states_each_instruments_standing_in_the_closed_vocabular
     off: dict[str, list[str]] = {}
     seen = 0
     for rel, data in _committed().items():
+        whole = data.get("instruments_held")
+        if whole is not None:  # the older whole-document shape states its standing once
+            seen += 1
+            if whole not in FISCAL_HELD_VOCAB:
+                off.setdefault(rel, []).append(f"instruments_held: {whole!r}")
         instruments = data.get("incentive_instruments")
         if instruments is None:
             continue

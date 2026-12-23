@@ -172,10 +172,16 @@ describe("study verdicts — urbana (confirmed project, screening-only record)",
     // records feed showing exactly that instrument. What it now says is missing is the
     // ACCOUNTING: no auditor's abatement report, no exemption ledger. Still no stat: the
     // disclosed investment stays a [reference]-register caveat.
+    //
+    // And it does not say "the incentive instruments are on the record" either: the register
+    // states `instruments_held: authorizing-act-only`. Both ordinances are on the minutes; the
+    // one agreement is the draft attached to its ordinance, and no CRA agreement exists.
     expect(m.status).toBe("partial");
-    expect(m.statusReasons.join(" ")).toMatch(/the accounting is not/);
+    expect(m.statusReasons.join(" ")).toMatch(/the acts that authorize the incentives are on the record/);
+    expect(m.statusReasons.join(" ")).toMatch(/neither is the accounting/);
     expect(m.stats).toEqual([]);
     expect(m.caveats.join(" ")).toMatch(/\$1\.0B/);
+    expect(m.caveats.join(" ")).not.toMatch(/ARE on the record/);
   });
 
   it("water-supply is a gap (zero scenario rows), never a lock", () => {
@@ -195,7 +201,8 @@ describe("fiscal — the sentence follows what the register holds, never the row
   it.each([
     ["lima", "partial", EXECUTED], // executed CRA and roadwork agreements
     ["troy-piqua", "partial", EXECUTED], // executed TIF, school and development agreements
-    ["sidney", "partial", EXECUTED], // the older whole-document register
+    ["sidney", "partial", EXECUTED], // the older whole-document register, silent on standing
+    ["urbana", "partial", AUTHORIZED], // the older register, stating `instruments_held`
     ["wilmington", "partial", AUTHORIZED], // signed ordinances; the agreements are proposed texts
     ["springfield", "partial", AUTHORIZED], // signed ordinance; the agreement form is unexecuted
     ["sandusky", "partial", AUTHORIZED], // resolutions on the trustees' minutes
@@ -216,13 +223,13 @@ describe("fiscal — the sentence follows what the register holds, never the row
   it("the caveat never claims an instrument recites the operator's figure", () => {
     // Whether an executed instrument carries the announced number is a per-instrument fact the
     // standing gate cannot see; Troy-Piqua's register says none of its seven instruments does.
-    for (const slug of ["lima", "troy-piqua", "sidney", "urbana"]) {
+    for (const slug of ["lima", "troy-piqua", "sidney"]) {
       expect(studyChapterModel("fiscal", slug).caveats.join(" "), slug).not.toMatch(/as a recital/);
     }
   });
 
   it("the caveat never claims the agreement the verdict said is missing", () => {
-    for (const slug of ["wilmington", "springfield", "sandusky", "bowling-green", "fort-wayne"]) {
+    for (const slug of ["wilmington", "springfield", "sandusky", "bowling-green", "fort-wayne", "urbana"]) {
       expect(studyChapterModel("fiscal", slug).caveats.join(" "), slug).not.toMatch(/ARE on the record/);
     }
   });

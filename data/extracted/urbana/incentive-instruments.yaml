@@ -33,6 +33,15 @@ strengthens: [record, story]
 issue: "watermark-directory/the-watermark-directory#1354"
 epic: "watermark-directory/the-watermark-directory#1263"
 
+# What the record HOLDS of these instruments, in the fiscal chapter's closed vocabulary
+# (`watermark.site.impact_study.FISCAL_HELD_VOCAB`). Both ordinances are read from the council
+# packets as presented, with their adoption on the approved minutes — not from signed copies. The
+# one agreement, the Pre-Annexation Agreement, is held only as the draft attached to Ord. 4612-24
+# (`development_agreement.agreement.status` below); its executed counterpart is [open]. No CRA
+# agreement exists (`no_cra_agreement`). So the record holds the authorizing acts, not an
+# executed instrument.
+instruments_held: authorizing-act-only
+
 sources:
   - instrument: council-meeting-packet
     file: "data/documents/urbana/council/2024-11-19_regular_meeting_packet.pdf"

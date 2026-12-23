@@ -595,10 +595,15 @@ def _fiscal_standing(ctx: _Ctx) -> FiscalStanding | None:
     ``executed`` > ``authorized`` > ``unadopted`` > ``absent`` across every instrument in every
     register, read off the row's verbatim ``fields.incentive_instruments[].held``.
 
-    Two deliberate defaults, pulling opposite ways. A register with NO ``incentive_instruments``
-    list is the older whole-document shape (Sidney, Urbana), written before the vocabulary
-    existed: it reads ``executed``, which is what the rule said of it before and what those two
-    registers are. A ``held`` value OUTSIDE the vocabulary reads ``absent``, the floor, never the
+    A register with NO ``incentive_instruments`` list is the older whole-document shape (Sidney,
+    Urbana), written before the vocabulary existed. It states its standing ONCE, as a top-level
+    ``instruments_held:`` in the same vocabulary — Urbana's does, because its only agreement is a
+    draft attached to the ordinance that authorizes it, and the default would have printed "the
+    incentive instruments are on the record" over that. With neither key it reads ``executed``,
+    which is what the rule said of it before and what Sidney's register is.
+
+    Two deliberate defaults, then, pulling opposite ways: silence in the older shape reads
+    ``executed``; a value OUTSIDE the vocabulary reads ``absent``, the floor, never the
     flattering direction — a typo must not promote a draft to an agreement, or an absence to a
     draft (``test_site_records_reach`` refuses one in a committed register).
 
@@ -614,9 +619,13 @@ def _fiscal_standing(ctx: _Ctx) -> FiscalStanding | None:
         fields = r.get("fields")
         instruments = fields.get("incentive_instruments") if isinstance(fields, dict) else None
         if not isinstance(instruments, list):
-            return "executed"
-        for instrument in instruments:
-            held = instrument.get("held") if isinstance(instrument, dict) else None
+            whole = fields.get("instruments_held") if isinstance(fields, dict) else None
+            if whole is None:
+                return "executed"
+            helds: list[Any] = [whole]
+        else:
+            helds = [i.get("held") if isinstance(i, dict) else None for i in instruments]
+        for held in helds:
             if held in FISCAL_HELD_EXECUTED:
                 return "executed"
             if held in FISCAL_HELD_AUTHORIZED:

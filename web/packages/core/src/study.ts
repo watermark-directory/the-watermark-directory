@@ -595,9 +595,17 @@ const fiscalStanding = (slug: string): FiscalStanding | null => {
   let best: FiscalStanding = "absent";
   for (const r of rows) {
     const instruments = r.fields?.incentive_instruments;
-    if (!Array.isArray(instruments)) return "executed";
-    for (const instrument of instruments) {
-      const held = (instrument as { held?: unknown } | null)?.held;
+    let helds: unknown[];
+    if (Array.isArray(instruments)) {
+      helds = instruments.map((i) => (i as { held?: unknown } | null)?.held);
+    } else {
+      // The older whole-document register states its standing once, as `instruments_held`.
+      // Silent, it reads `executed` (Sidney); Urbana states `authorizing-act-only`.
+      const whole = r.fields?.instruments_held;
+      if (whole === null || whole === undefined) return "executed";
+      helds = [whole];
+    }
+    for (const held of helds) {
       if (typeof held !== "string") continue;
       if (FISCAL_HELD_EXECUTED.includes(held)) return "executed";
       if (FISCAL_HELD_AUTHORIZED.includes(held)) best = "authorized";

@@ -621,13 +621,35 @@ def _fiscal(records: list[dict[str, Any]], **facility: Any) -> Any:
         # One executed agreement is enough, in any register, beside anything else.
         ([_register("authorizing-act-only", "executed")], "partial", _FISCAL_EXECUTED),
         ([_register("proposed-text"), _register("executed")], "partial", _FISCAL_EXECUTED),
-        # The older whole-document register (Sidney, Urbana) carries no per-instrument list.
+        # The older whole-document register (Sidney) carries no per-instrument list.
         (
             [{"group": "incentive-package", "fields": {"development_agreement": {}}}],
             "partial",
             _FISCAL_EXECUTED,
         ),
         ([{"group": "incentive-package"}], "partial", _FISCAL_EXECUTED),
+        # ...unless it states its standing once, as `instruments_held` (Urbana: the ordinances
+        # are on the record, the one agreement only as a draft exhibit).
+        (
+            [
+                {
+                    "group": "incentive-package",
+                    "fields": {"instruments_held": "authorizing-act-only"},
+                }
+            ],
+            "partial",
+            _FISCAL_AUTHORIZED,
+        ),
+        (
+            [{"group": "incentive-package", "fields": {"instruments_held": "proposed-text"}}],
+            "gap",
+            _FISCAL_UNADOPTED,
+        ),
+        (
+            [{"group": "incentive-package", "fields": {"instruments_held": "who knows"}}],
+            "gap",
+            _FISCAL_NOTHING,
+        ),
     ],
 )
 def test_fiscal_sentence_follows_what_the_register_holds(
@@ -676,6 +698,11 @@ def test_fiscal_caveat_is_gated_on_the_same_standing_as_the_verdict(
         # Executed agreements are in the corpus.
         ("lima", "partial", _FISCAL_EXECUTED),
         ("troy-piqua", "partial", _FISCAL_EXECUTED),
+        (
+            "sidney",
+            "partial",
+            _FISCAL_EXECUTED,
+        ),  # five resolutions, each with its executed agreement
         # Signed legislation, no executed agreement.
         ("wilmington", "partial", _FISCAL_AUTHORIZED),
         ("springfield", "partial", _FISCAL_AUTHORIZED),
@@ -683,6 +710,8 @@ def test_fiscal_caveat_is_gated_on_the_same_standing_as_the_verdict(
         ("sandusky", "partial", _FISCAL_AUTHORIZED),
         ("bowling-green", "partial", _FISCAL_AUTHORIZED),
         ("fort-wayne", "partial", _FISCAL_AUTHORIZED),
+        # Two ordinances on the minutes; the one agreement is a draft attached to its ordinance.
+        ("urbana", "partial", _FISCAL_AUTHORIZED),
         # No instrument obtainable: still the designed gap.
         ("van-wert", "gap", _FISCAL_NOTHING),
         ("west-union", "gap", _FISCAL_NOTHING),
