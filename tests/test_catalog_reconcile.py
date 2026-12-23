@@ -418,13 +418,14 @@ def test_not_stale_within_ttl_and_unknowable_without_date(tmp_path: Path) -> Non
 def test_a_member_that_never_names_a_date_key_is_refused_unparsed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The text check that makes a reconcile cheap, and the three ways it must not be wrong.
+    """The text check that makes a reconcile cheap, and the ways it must not be wrong.
 
     Parsing every YAML member to find the two that state a date was 56 s of a 59 s reconcile.
-    A member that never spells a date key is now refused on its text. What has to stay true:
-    a key that IS there is still read, under either spelling; and a mention that is not
-    ``meta``'s own key still goes through the parser and still reads as undated — the text
-    check only ever says "cannot", never "does".
+    A member that cannot spell a date key is now refused on its text. What has to stay true:
+    a key that IS there is still read, under either spelling; a key hidden behind a YAML escape
+    is still read, because missing it would let a stale dataset report fresh; and a mention that
+    is not ``meta``'s own key still goes through the parser and still reads as undated — the
+    text check only ever says "cannot", never "does".
     """
     from watermark.catalog import reconcile as mod
 
@@ -446,6 +447,12 @@ def test_a_member_that_never_names_a_date_key_is_refused_unparsed(
         dated = tmp_path / f"{key}.yaml"
         dated.write_text(f"meta:\n  {key}: '2026-06-01'\n", encoding="utf-8")
         assert mod._read_asof(dated) == "2026-06-01"
+
+    # The one spelling the text cannot show. `"\x61sof"` IS the key `asof` once parsed.
+    escaped = tmp_path / "escaped.yaml"
+    escaped.write_text("meta:\n  \"\\x61sof\": '2020-01-01'\n", encoding="utf-8")
+    assert "asof" not in escaped.read_text(encoding="utf-8")
+    assert mod._read_asof(escaped) == "2020-01-01"
 
     decoy = tmp_path / "decoy.yaml"
     decoy.write_text(
