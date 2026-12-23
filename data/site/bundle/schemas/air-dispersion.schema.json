@@ -149,6 +149,14 @@
         "title": "Averaging Periods",
         "type": "array"
       },
+      "standards": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/ScreenStandard"
+        },
+        "title": "Standards",
+        "type": "array"
+      },
       "screens": {
         "default": [],
         "items": {
@@ -650,6 +658,13 @@
           "title": "Terrain",
           "type": "string"
         },
+        "model_options": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Model Options",
+          "type": "array"
+        },
         "run_date": {
           "format": "date",
           "title": "Run Date",
@@ -678,6 +693,13 @@
         "warnings": {
           "title": "Warnings",
           "type": "integer"
+        },
+        "warning_tally": {
+          "items": {
+            "$ref": "#/$defs/WarningTally"
+          },
+          "title": "Warning Tally",
+          "type": "array"
         },
         "output_sha256": {
           "title": "Output Sha256",
@@ -866,6 +888,11 @@
         "receptors": {
           "title": "Receptors",
           "type": "integer"
+        },
+        "statistic": {
+          "default": "",
+          "title": "Statistic",
+          "type": "string"
         }
       },
       "required": [
@@ -1041,6 +1068,36 @@
       "title": "RunMet",
       "type": "object"
     },
+    "ScreenStandard": {
+      "additionalProperties": false,
+      "description": "The standard one averaging period is screened against — the basis, not a result.\n\nCarried on every row whether or not a run is published, so a pollutant whose run is absent\nor stale keeps its place on the table (peak withheld) instead of dropping off it and leaving\nthe other pollutant's verdict to stand for the site.",
+      "properties": {
+        "averaging_period": {
+          "title": "Averaging Period",
+          "type": "string"
+        },
+        "statistic": {
+          "title": "Statistic",
+          "type": "string"
+        },
+        "naaqs_ug_m3": {
+          "title": "Naaqs Ug M3",
+          "type": "number"
+        },
+        "naaqs_species": {
+          "title": "Naaqs Species",
+          "type": "string"
+        }
+      },
+      "required": [
+        "averaging_period",
+        "statistic",
+        "naaqs_ug_m3",
+        "naaqs_species"
+      ],
+      "title": "ScreenStandard",
+      "type": "object"
+    },
     "SurfaceCharacteristics": {
       "additionalProperties": false,
       "description": "How AERMET's METPREP was given albedo, Bowen ratio and surface roughness.\n\nA modelling choice with evidentiary weight, so it is stated by whoever made the met and\ncarried verbatim: ``method`` names the tool or table, ``standing`` is the evidence tag the\nchoice earns (``[derived]`` / ``[reference]`` / ``[inference]``), ``citation`` is where the\nvalues can be read.",
@@ -1069,6 +1126,36 @@
         "citation"
       ],
       "title": "SurfaceCharacteristics",
+      "type": "object"
+    },
+    "WarningTally": {
+      "additionalProperties": false,
+      "description": "One AERMOD warning code as the run reported it (``aermod.out`` is not committed).",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "pathway": {
+          "title": "Pathway",
+          "type": "string"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "first": {
+          "title": "First",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "pathway",
+        "count",
+        "first"
+      ],
+      "title": "WarningTally",
       "type": "object"
     }
   }
