@@ -93,9 +93,11 @@ def test_degraded_run_grids_to_empty_values_not_fabricated() -> None:
 # `lima_bundle` / `site_bundle` are conftest's session-wide, cross-worker exports (#1773).
 def test_reference_export_emits_the_field_feed(lima_bundle: Path) -> None:
     """The reference build ships `air-dispersion-field` with real geometry, geo_ref and NAAQS
-    lines — `assumption`-provenanced, degrading to empty `values` when AERMOD is absent (CI)."""
+    lines — `assumption`-provenanced. Its values come from the committed run while that run is
+    current, and are empty when there is none or it has gone stale; either state is legal here,
+    because a permit correction must be able to land on a machine with no engine."""
     manifest = json.loads((lima_bundle / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["contract_version"] == "2.17.0"
+    assert manifest["contract_version"] == "2.18.0"
     ref = next((f for f in manifest["feeds"] if f["name"] == "air-dispersion-field"), None)
     assert ref is not None, "reference build must emit the air-dispersion-field feed"
 
@@ -109,9 +111,15 @@ def test_reference_export_emits_the_field_feed(lima_bundle: Path) -> None:
         assert (row["grid"]["nx"], row["grid"]["ny"]) == (51, 51)
         assert row["geo_ref"]["crs"].startswith("WGS84")
         assert row["periods"], "each pollutant carries its averaging-period fields"
-        # No binary in CI ⇒ degraded, but the NAAQS reference lines still resolve.
-        assert row["available"] is False
-        assert all(p["values"] == [] for p in row["periods"])
+        # A published field is the whole grid, in-property nodes nulled; an unpublished one is
+        # empty. Never a partial grid, and the NAAQS reference lines resolve either way.
+        nodes = row["grid"]["nx"] * row["grid"]["ny"]
+        for period in row["periods"]:
+            assert len(period["values"]) == (nodes if row["available"] else 0)
+        if row["available"]:
+            assert "AERMOD" in row["engine_version"]
+            assert any(v is None for v in row["periods"][0]["values"]), "in-property nodes"
+            assert any(v for v in row["periods"][0]["values"])
         assert any(p["naaqs_ug_m3"] is not None for p in row["periods"])
 
 

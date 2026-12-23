@@ -157,6 +157,11 @@ runs/
 /data/site/bundle/feeds/
 /data/site/bundle/manifest.json
 
+# The pinned EPA AERMOD toolchain (`mise run aermod-build`): fetched source zips, the unpacked
+# build tree, the compiled binaries and their build record. Regenerable from the pin, which IS
+# committed (.aermod.toml). Committed AERMOD *runs* live under data/scenarios/air-dispersion/.
+/.aermod/
+
 # The offline per-site bundles (`watermark export --offline [--all]` → web/sites/<slug>/): the lean
 # export the web gate reads with WATERMARK_BUNDLE_DIR=sites (`mise run //web:check` builds it
 # first). A build artifact of the corpus, so NOT committed: it was until the whole network took

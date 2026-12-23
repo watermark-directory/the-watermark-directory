@@ -1816,7 +1816,9 @@ export interface DispersionPeriodField {
   values: (number | null)[]; // µg/m³, row-major `values[iy * nx + ix]`; null = no receptor
   max_conc_ug_m3: number | null;
   naaqs_ug_m3: number | null;
-  exceeds_naaqs: boolean; // peak > standard (screening only — a flag, not a violation)
+  /** peak > standard — a screening flag, not a violation. `null` when there is no peak or no
+   *  standard to compare: a field nothing was modeled for never reads "not over". */
+  exceeds_naaqs: boolean | null;
 }
 
 /**
@@ -1836,6 +1838,76 @@ export interface DispersionField {
   periods: DispersionPeriodField[];
   stack_is_assumption: boolean;
   engine_version: string;
+  caveats: string[];
+  note: string;
+}
+
+// --- air-dispersion NAAQS screen (the committed-run path, contract 2.18.0) -----------------
+// Mirrors `watermark.air.aermod.dispersion.DispersionResult`, the parts the pages read. A row
+// carries screens only when a committed AERMOD run is published; `run` says which run and
+// whether it is still `current` (a `stale` one publishes no screens).
+
+/** One averaging period screened against its NAAQS, over ambient receptors. */
+export interface ConcentrationScreen {
+  pollutant: string;
+  averaging_period: string;
+  max_conc_ug_m3: number;
+  statistic: string;
+  rank: number | null;
+  naaqs_ug_m3: number | null;
+  naaqs_species: string | null;
+  pct_of_naaqs: number | null;
+  /** `null` when the period has no standard; `false` only means "compared, and not over". */
+  exceeds_naaqs: boolean | null;
+  peak_at_domain_edge: boolean;
+  in_property_max_ug_m3: number | null;
+}
+
+/** The committed run a row was read from (`watermark.air.aermod.runs.DispersionRun`). */
+export interface DispersionRun {
+  state: "current" | "stale";
+  reasons: string[];
+  artifact: string;
+  run_date: string; // ISO date
+  engine: { version: string; binary_sha256: string };
+  deck: { name: string; sha256: string };
+  met: {
+    year: number | null;
+    surface_wban: string;
+    upperair_wmo: string;
+    aermet_version: string;
+    surface_characteristics: { method: string; standing: string; citation: string; detail: string };
+  };
+  /** AERMOD's own `MODELING OPTIONS USED` line, and the terrain option in it. */
+  terrain: string;
+  model_options: string[];
+  warnings: number;
+  /** `warnings`, by AERMOD message code (`aermod.out` itself is not committed). */
+  warning_tally: { code: string; pathway: string; count: number; first: string }[];
+  synthetic: boolean;
+}
+
+/** The standard one averaging period is screened against: the basis, carried run or no run. */
+export interface ScreenStandard {
+  averaging_period: string;
+  statistic: string;
+  naaqs_ug_m3: number;
+  naaqs_species: string;
+}
+
+/** One pollutant's screen row of the `air-dispersion` feed. */
+export interface DispersionResult {
+  site: string;
+  pollutant: string;
+  available: boolean;
+  engine_version: string;
+  run: DispersionRun | null;
+  stack_is_assumption: boolean;
+  modeled_sources: number;
+  averaging_periods: string[];
+  standards: ScreenStandard[];
+  screens: ConcentrationScreen[];
+  any_naaqs_exceeded: boolean | null;
   caveats: string[];
   note: string;
 }

@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from watermark.air.aermod import dispersion as d
+from watermark.air.aermod.screening import build_screening_run
 from watermark.config import Settings
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -68,7 +69,8 @@ def test_screen_period_without_a_standard_still_reports(air_settings: Settings) 
     assert len(screens) == 1
     assert screens[0].naaqs_ug_m3 is None
     assert screens[0].pct_of_naaqs is None
-    assert screens[0].exceeds_naaqs is False
+    # Tri-state: with no standard nothing was compared, so the flag is unknown, never "not over".
+    assert screens[0].exceeds_naaqs is None
 
 
 def test_the_exceedance_flag_is_unknown_until_a_period_is_compared(air_settings: Settings) -> None:
@@ -143,18 +145,38 @@ def test_calibration_dispersion_co_uses_short_term_periods(air_settings: Setting
 
 def test_screening_caveat_states_the_direction_of_the_error(air_settings: Settings) -> None:
     """#2099: the old caveat read as a conservatism disclaimer. Omitting background biases LOW."""
-    res = d.run_dispersion(pollutant="NOx", settings=air_settings)
-    assert res is not None
-    text = " ".join(res.caveats)
+    deck = build_screening_run(pollutant="NOx", settings=air_settings)
+    assert deck is not None
+    text = " ".join(d.screening_caveats(deck, "NOx"))
     assert "single" not in text.lower()
     assert "biases the screen LOW" in text
     assert "not a clearance" in text
     assert "115 permitted units" in text and "P115" in text
     # The NO2 tier is named, and Tier 1 (full conversion) is said to run HIGH (AQ-09).
-    assert "NO2 conversion is ARM2" in text and res.no2_conversion == "ARM2"
-    full = d.run_dispersion(pollutant="NOx", no2_conversion="full", settings=air_settings)
+    assert "NO2 conversion is ARM2" in text
+    full = build_screening_run(pollutant="NOx", no2_conversion="full", settings=air_settings)
     assert full is not None and full.no2_conversion == "full"
-    assert "biases the comparison HIGH" in " ".join(full.caveats)
-    co = d.run_dispersion(pollutant="CO", averaging_periods=("1", "8"), settings=air_settings)
+    assert "biases the comparison HIGH" in " ".join(d.screening_caveats(full, "NOx"))
+    co = build_screening_run(pollutant="CO", averaging_periods=("1", "8"), settings=air_settings)
     assert co is not None
-    assert not any("HIGH" in c for c in co.caveats)
+    assert not any("HIGH" in c for c in d.screening_caveats(co, "CO"))
+
+
+def test_a_row_with_no_result_describes_the_deck_not_a_screen(air_settings: Settings) -> None:
+    """A row holding zero screens must not say "each screened value is…" (review of #2410)."""
+    res = d.run_dispersion(pollutant="NOx", settings=air_settings)
+    assert res is not None and res.available is False and res.screens == []
+    assert res.caveats[0].startswith("No dispersion run is published")
+    text = " ".join(res.caveats)
+    for claims_a_screen_ran in (
+        "Each screened value is",
+        "biases the screen LOW",
+        "each screen also reports",
+        "are modeled but not screened",
+        "the concentrations are what such a dispatch would model",
+    ):
+        assert claims_a_screen_ran not in text
+    # The same facts, about the deck: the direction of each omission is still stated.
+    assert "would bias a screen of it LOW" in text
+    assert "would be a lower bound on the ambient concentration, not a clearance" in text
+    assert "The deck asks for the statistic each standard's form names" in text

@@ -3,10 +3,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadFeed } from "./bundle";
+import AIR_FLAG_CASES from "./study.airFlags.fixture.json";
 import {
   type DispersionRow,
   chapterAvailability,
   chapterNumber,
+  dispersionFlags,
   dispersionNotRun,
   hasDispersionRun,
   type ChapterStatus,
@@ -79,11 +81,11 @@ describe("study verdicts — lima (reference: the data-dominant strip)", () => {
     ["heat", "data"], // the merged thermal feed
     ["groundwater", "data"], // drawdown + dewatering both on the record
     ["stormwater", "data"], // the routed reach network (reference-only today)
-    ["air", "partial"], // the deck and the inventory are on the record; no dispersion run is
+    ["air", "data"], // the committed dispersion run is published (stale ⇒ back to partial)
     ["labor", "data"],
     ["power", "data"], // instrument-grounded load ⇒ demand pressure renders
     ["fiscal", "partial"], // the incentive register is on the record; the accounting is not
-    ["balance", "partial"], // it synthesizes the screened chapters, and air is partial
+    ["balance", "data"], // it synthesizes the screened chapters, and all of them stand
     ["missing", "data"],
   ] as const)("%s → %s", (id, expected) => {
     expect(statusOf(id, "lima")).toBe(expected);
@@ -558,14 +560,37 @@ describe("the air chapter is `data` only on a dispersion run", () => {
     ).toBe(true);
   });
 
-  it.each(["lima", "portsmouth"])("%s ships a deck and no run, so the chapter is partial", (slug) => {
-    expect(hasDispersionRun(loadFeed<DispersionRow[]>("air-dispersion", slug))).toBe(false);
-    expect(dispersionNotRun(slug)).toEqual([
-      `the permit-basis emissions inventory and the dispersion model deck are on the record, but ${NOT_RUN}`,
-    ]);
+  // Both sites carry a committed run. The chapter follows the feed, whichever state it is in:
+  // a run that goes stale (a permit correction made on a machine with no engine) empties the
+  // screens, and the chapter must then say why it is partial.
+  it.each(["lima", "portsmouth"])("%s is `data` exactly while its committed run is published", (slug) => {
+    const ran = hasDispersionRun(loadFeed<DispersionRow[]>("air-dispersion", slug));
     const m = studyChapterModel("air", slug);
-    expect(m.status).toBe("partial");
+    expect(m.status).toBe(ran ? "data" : "partial");
+    // A published run leaves nothing to explain; an unpublished one names what IS on the record.
+    expect(dispersionNotRun(slug)).toEqual(
+      ran
+        ? []
+        : [
+            `the permit-basis emissions inventory and the dispersion model deck are on the record, but ${NOT_RUN}`,
+          ],
+    );
     expect(m.statusReasons).toEqual(dispersionNotRun(slug));
+  });
+
+  // The rule is written twice (here and in `impact_study.py` `dispersion_flags`); this fixture
+  // is the referee, read by both suites. Its one-stale-one-current case is the one no committed
+  // bundle holds: a current CO run must not leave the chapter `data` while NOx is withheld.
+  it.each(AIR_FLAG_CASES.cases)("air flags: $name", ({ rows, has_inventory, flags }) => {
+    expect(dispersionFlags(rows as DispersionRow[], has_inventory)).toEqual(flags);
+  });
+
+  it("one stale pollutant makes the chapter partial and names it", () => {
+    const mixed = AIR_FLAG_CASES.cases.find((c) => c.name === "NOx stale, CO current");
+    const flags = dispersionFlags(mixed?.rows as DispersionRow[], true);
+    expect(flags).not.toEqual([]);
+    expect(flags[0]).toContain("the NOx run is stale");
+    expect(hasDispersionRun(mixed?.rows as DispersionRow[])).toBe(true); // which is why "any row" was wrong
   });
 
   it("a site with no dispersion feed names the deck alone if asked, and stays a gap", () => {

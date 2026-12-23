@@ -26,6 +26,8 @@ import { describe, expect, it } from "vitest";
 import { loadFeed, loadManifest } from "@watermark/core/bundle";
 import { citeSpecsInNote, resolveCiteSpec } from "@watermark/core/cite";
 import type {
+  ConcentrationScreen,
+  DispersionResult,
   EconomicBaseline,
   EconomicScenarios,
   EnergyBurden,
@@ -192,36 +194,52 @@ const one = <T>(xs: readonly T[] | null | undefined, what: string): T => {
   return xs[0];
 };
 const num = (n: number): string => n.toLocaleString("en-US");
+/** One published screen of Lima's committed dispersion run, or `undefined` once it is not published. */
+const airScreen = (pollutant: string, period: string): ConcentrationScreen | undefined =>
+  lima<DispersionResult[]>("air-dispersion")
+    .find((r) => r.pollutant === pollutant)
+    ?.screens.find((x) => x.averaging_period === period);
+/** A screen's percent of its standard; an unscreened period fails the pin by name. */
+const pct = (s: ConcentrationScreen | undefined, what: string): number => {
+  if (s?.pct_of_naaqs == null) throw new Error(`Pinned figure "${what}" is no longer on the feed`);
+  return s.pct_of_naaqs;
+};
 
 const PINS: Pin[] = [
   // --- the cover + balance quote the verdict summary the SAME page renders in its header ---
   {
     note: "lima/_cover",
-    claim: "Twelve of its fifteen chapters",
+    claim: "Fourteen of its fifteen chapters",
     expected: () =>
-      studyStatusSummary("lima").data === 12 && studyStatusSummary("lima").total === 15
-        ? "Twelve of its fifteen chapters"
+      studyStatusSummary("lima").data === 14 && studyStatusSummary("lima").total === 15
+        ? "Fourteen of its fifteen chapters"
         : null,
   },
   {
-    // The three partial chapters the cover names: air (no dispersion run), the balance over it,
-    // and fiscal (the agreements are on the record, the accounting is not).
+    // The one partial chapter the cover names: fiscal (the agreements are on the record, the
+    // accounting is not). Air and the balance over it were partial until Lima's dispersion run
+    // was committed, and go back to partial if that run goes stale — which fails these pins.
     note: "lima/_cover",
-    claim: "Three stand on it in part",
-    expected: () => (studyStatusSummary("lima").partial === 3 ? "Three stand on it in part" : null),
+    claim: "One stands on it in part",
+    expected: () => (studyStatusSummary("lima").partial === 1 ? "One stands on it in part" : null),
   },
   {
     note: "lima/balance",
-    claim: "Twelve of Lima's fifteen chapters",
+    claim: "Fourteen of Lima's fifteen chapters",
     expected: () =>
-      studyStatusSummary("lima").data === 12 && studyStatusSummary("lima").total === 15
-        ? "Twelve of Lima's fifteen chapters"
+      studyStatusSummary("lima").data === 14 && studyStatusSummary("lima").total === 15
+        ? "Fourteen of Lima's fifteen chapters"
         : null,
   },
   {
     note: "lima/balance",
-    claim: "three more stand on it in part",
-    expected: () => (studyStatusSummary("lima").partial === 3 ? "three more stand on it in part" : null),
+    claim: "one more stands on it in part",
+    expected: () => (studyStatusSummary("lima").partial === 1 ? "one more stands on it in part" : null),
+  },
+  {
+    note: "lima/balance",
+    claim: "Fourteen chapters of work sit",
+    expected: () => (studyStatusSummary("lima").data === 14 ? "Fourteen chapters of work sit" : null),
   },
   {
     note: "lima/balance",
@@ -382,18 +400,73 @@ const PINS: Pin[] = [
     },
   },
 
-  // --- air: the note says the peak column "reads as dashes"; true ONLY while uncomputed ---
+  // --- air: the note reads the committed run's screens; true ONLY while that run is published.
+  // A stale run empties `screens`, every lookup below misses, and each pin fails — which is the
+  // signal to re-run the model or take the figures back out of the prose.
   {
     note: "lima/air",
-    claim: "The peak-concentration column above reads as dashes",
+    claim: "The peak-concentration column above holds modeled values",
     expected: () => {
-      // `.every()` on an emptied feed is vacuously true — the claim would keep passing after
-      // the rows it describes had gone. Require rows first.
-      const disp = lima<{ available: boolean }[]>("air-dispersion");
-      return disp.length > 0 && disp.every((r) => !r.available)
-        ? "The peak-concentration column above reads as dashes"
+      const disp = lima<DispersionResult[]>("air-dispersion");
+      return disp.length > 0 && disp.every((r) => r.available && r.screens.length > 0)
+        ? "The peak-concentration column above holds modeled values"
         : null;
     },
+  },
+  {
+    note: "lima/air",
+    claim: "all 115 engines",
+    expected: () => {
+      const text = lima<DispersionResult[]>("air-dispersion")
+        .flatMap((r) => r.caveats)
+        .join(" ");
+      return text.includes("all 115 permitted units") ? "all 115 engines" : null;
+    },
+  },
+  {
+    note: "lima/air",
+    claim: "about 9% of the one-hour standard",
+    expected: () => {
+      const s = airScreen("CO", "1");
+      return s?.exceeds_naaqs === false
+        ? `about ${Math.round(pct(s, "CO 1-hr"))}% of the one-hour standard`
+        : null;
+    },
+  },
+  {
+    note: "lima/air",
+    claim: "about 31% of the eight-hour standard",
+    expected: () => {
+      const s = airScreen("CO", "8");
+      return s?.exceeds_naaqs === false
+        ? `about ${Math.round(pct(s, "CO 8-hr"))}% of the eight-hour standard`
+        : null;
+    },
+  },
+  {
+    note: "lima/air",
+    claim: "about 39 times the one-hour standard",
+    expected: () => {
+      const s = airScreen("NOx", "1");
+      return s?.exceeds_naaqs && Math.round(pct(s, "NO2 1-hr") / 100) === 39
+        ? "about 39 times the one-hour standard"
+        : null;
+    },
+  },
+  {
+    note: "lima/air",
+    claim: "more than three times the annual standard",
+    expected: () => {
+      const s = airScreen("NOx", "ANNUAL");
+      return s?.exceeds_naaqs && Math.floor(pct(s, "NO2 annual") / 100) === 3
+        ? "more than three times the annual standard"
+        : null;
+    },
+  },
+  {
+    note: "lima/air",
+    claim: "the eighth-highest daily peak",
+    expected: () => (airScreen("NOx", "1")?.rank === 8 ? "the eighth-highest daily peak" : null),
   },
 
   // --- groundwater: the note reads the ten impacted wells by consumed column, not by feet ---

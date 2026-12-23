@@ -473,7 +473,8 @@ def test_aermet_emitter_stages_inputs(air_settings: Settings, tmp_path: Path) ->
     runstream = Path(inputs.runstream_path).read_text()
     assert "SURFACE" in runstream and "ISHD" in runstream
     assert "UPPERAIR" in runstream and "IGRA" in runstream
-    assert "MERGE" in runstream
+    # Two-stage AERMET (21112+): the MERGE stage no longer exists and the binary rejects it.
+    assert "MERGE" not in runstream
     # METPREP surface characteristics stay a commented template — never fabricated met.
     assert "** METPREP" in runstream
     assert "\nMETPREP" not in runstream

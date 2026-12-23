@@ -220,6 +220,38 @@ def site_bundle(exported_bundle: Callable[[str], ExportedBundle]) -> Callable[[s
     return _for
 
 
+@pytest.fixture(autouse=True, scope="session")
+def _no_pinned_aermod(tmp_path_factory: pytest.TempPathFactory) -> Iterator[None]:
+    """Hide this checkout's own AERMOD build (``.aermod/``, `mise run aermod-build`) from the suite.
+
+    The engine lookup prefers that build, so a developer who has built it would otherwise run
+    real AERMOD inside tests that assert the no-engine degrade — green in CI, red (and minutes
+    slower) locally. Tests that need an engine point ``Settings.aermod_bin`` at a stand-in.
+    """
+    from watermark import config
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(config, "repo_aermod_dir", lambda: tmp_path_factory.getbasetemp() / "no-aermod")
+        yield
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _no_local_air_cache(tmp_path_factory: pytest.TempPathFactory) -> Iterator[None]:
+    """Keep this checkout's own air-connector cache (``data/cache/air``) out of the suite.
+
+    The connectors consult the cache before a committed fixture, and the fixtures are trimmed
+    recordings filed under real request keys. A developer who has pulled the real station-year
+    (`watermark air aermet` / `air met` do) would otherwise be served it in place of the
+    fixture, and the offline connector tests fail on the difference — green in CI, red locally.
+    """
+    from watermark.config import Settings
+
+    cache = tmp_path_factory.getbasetemp() / "air-cache"
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(Settings, "air_cache_dir", property(lambda self: cache))
+        yield
+
+
 @pytest.fixture(scope="session")
 def lima_bundle(site_bundle: Callable[[str], Path]) -> Path:
     """The reference build's bundle — the one most bundle-reading modules assert against."""

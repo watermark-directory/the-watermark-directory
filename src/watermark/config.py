@@ -44,6 +44,23 @@ def repo_offline_bundles_dir() -> Path:
     return _REPO_ROOT / "web" / "sites"
 
 
+def repo_aermod_dir() -> Path:
+    """The repository's own AERMOD toolchain build (``.aermod/``, git-ignored).
+
+    ``mise run aermod-build`` compiles the EPA source pinned in ``.aermod.toml`` into
+    ``.aermod/bin/`` — the ``.yidam/bin`` convention, for the same reason: a dispersion result is
+    reproducible only against a stated engine, never against whichever ``aermod`` is on ``PATH``.
+    Anchored at ``_REPO_ROOT`` like :func:`repo_fixtures_dir`, so a ``data_dir`` override (a
+    test's temp tree) does not move it.
+    """
+    return _REPO_ROOT / ".aermod"
+
+
+def repo_aermod_pin() -> Path:
+    """``.aermod.toml`` — the committed pin :func:`repo_aermod_dir`'s build is made from."""
+    return _REPO_ROOT / ".aermod.toml"
+
+
 def _shared_checkout_root(repo_root: Path = _REPO_ROOT) -> Path:
     """The MAIN checkout of this repository, even when running from a linked git worktree.
 
@@ -156,9 +173,14 @@ class Settings(BaseSettings):
     # --- Air / AERMOD (Tier-1 dispersion; #1178) ---------------------------
     # The EPA AERMOD executable. AERMOD is a Fortran build distributed by EPA SCRAM,
     # not a pip wheel — so unlike SWMM (pyswmm) it is located on disk, not imported.
-    # Resolution: this path → `aermod` on PATH → nothing (the engine then degrades to
+    # Resolution: this path → the repo's pinned build (.aermod/bin/aermod, `mise run aermod-build`)
+    # → `aermod` on PATH → nothing (the engine then degrades to
     # AermodResult(available=False), like swmm_available()). Provenance/pinning: docs/AERMOD.md.
     aermod_bin: str = ""
+    # Where committed AERMOD runs live (`watermark air run` writes them, the export reads them).
+    # Default: <data_dir>/scenarios/air-dispersion. An override is the one place a run marked
+    # `synthetic` is honoured — a test's temp tree, never the repository's own data.
+    air_runs_dir: Path | None = None
 
     # --- Hydrology (live connectors + Tier-0 simulation) -------------------
     # When true, connectors never touch the network: they serve cached/fixture

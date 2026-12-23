@@ -13,10 +13,15 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   one `POINT` per permitted unit — the identical fleet plus every unit the permit rates
   separately (Lima: P001-P114 + P115 at its own rate), i.e. the same scope as the Tier-0 cap
   check. A one-engine screen is 1/115th of the source term, and a `False` from it is close to
-  meaningless. The **array layout** (`FleetLayout`, a uniform grid) is an `assumption` like the
-  stack geometry: no record places the stacks. Caveats come from one function,
-  `dispersion.screening_caveats`, for both feeds, and each says **which way** it moves the
-  answer: omitting background biases LOW (so a pass is a lower bound, never a clearance);
+  meaningless. Units of the fleet's OWN permit row that the profile does not count
+  (Portsmouth's P095-P186, `AuxiliaryUnits.shares_fleet_rate`) are modeled too but are **not**
+  "rated separately"; `ScreeningDeck.auxiliary_groups` keeps the two apart for the caveat. The
+  **array layout** (`FleetLayout`, a uniform grid) is an `assumption` like the stack geometry:
+  no record places the stacks. Caveats come from one function,
+  `dispersion.screening_caveats`, for both feeds. It takes `ran`: a row with no published
+  result states the same facts about the **deck** ("a run would…") and opens by saying nothing
+  was run — never "each screened value is…" beside zero screens. Each says **which way** it
+  moves the answer: omitting background biases LOW (so a pass is a lower bound, never a clearance);
   Tier-1 NO2 conversion biases HIGH; no ambient boundary biases HIGH; a grid-edge peak is a
   lower bound.
 - **Screen ambient air, not the campus** (AQ-08, `ambient.py`). The boundary is the facility's
@@ -38,10 +43,49 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   after the last `LOCATION`, and `AermodResult.unit` is `model.CONC_UNIT`, so the deck and
   the parsed result name the same unit by construction.
 - **The binary is located on disk, never imported** — AERMOD is a SCRAM Fortran build, not a
-  pip wheel (unlike `pyswmm`). Resolution: `WATERMARK_AERMOD_BIN` → `aermod` on `PATH` →
+  pip wheel (unlike `pyswmm`). Resolution: `WATERMARK_AERMOD_BIN` → this repo's pinned build
+  `.aermod/bin/aermod` (`mise run aermod-build`, pin `.aermod.toml`) → `aermod` on `PATH` →
   nothing. Absent ⇒ `AermodResult(available=False)`, mirroring `swmm_available()`; deck
-  generation + plotfile parsing stay testable without it (that's what CI runs). Provenance /
+  generation + plotfile parsing stay testable without it (that's what CI runs). `.aermod/bin` is
+  **not** on mise's `PATH`, and `tests/conftest.py` hides the pinned build from the suite:
+  otherwise the no-engine tests run real AERMOD on any machine that has built it. Provenance /
   version pinning: [`docs/AERMOD.md`](../../../../docs/AERMOD.md).
+- **The export never calls the engine; it reads committed runs** (`runs.py`). A result computed
+  at export time would exist only on a machine with the engine, and CI and production export on
+  machines without one — which is why no published row ever held a concentration. `watermark air run` writes
+  `data/scenarios/air-dispersion/<site>/<pollutant>/` (`run.yaml`, the deck, AERMOD's own
+  plotfiles) from `engine.execute`; `dispersion.committed_dispersion` and the field feed read it
+  through `runs.resolve_committed_run`. Three states, and only the middle one publishes a
+  number: no run → `available=False`, `run=None`; run whose deck hash equals today's
+  `runs.published_deck` → screens, `run.state="current"`; anything else → `available=False`,
+  `run.state="stale"` with `reasons`. **The files answer for themselves** (#2413 review): the
+  writer and the resolver read each plotfile's own `AVE`/`RANK` columns, statistic header and
+  `MODELING OPTIONS USED` line (`engine.read_plotfile_labels`, `runs.plotfile_problems`), so a
+  relabelled `run.yaml` or an option the engine overrode cannot publish a value under a
+  description AERMOD did not produce; `run.terrain` / `run.model_options` are AERMOD's words,
+  not the deck's. That last one happened: `DFAULT` overrides `FLAT` (W206) and the run goes
+  `ELEV` silently, so **a flat deck never asks for `DFAULT`** (`inp.control_pathway`). A
+  non-finite plotfile value raises `PlotfileError` (never let a NaN reach `>`), and the study
+  chapter is `data` only when **every** pollutant's run is current
+  (`impact_study.dispersion_flags` ↔ `study.ts` `dispersionFlags`, one shared fixture).
+  **Stale is marked, never refused**: a permit correction
+  must be able to land without an engine, and the re-export it forces is what shows the chapter
+  falling back to `partial`. **Never widen what "current" tolerates** (a rounded hash, a
+  "close enough" deck): the hash is the whole guarantee that a concentration was computed from
+  the inputs on the record. `published_deck` is the one definition of the published
+  configuration — the writer and both feeds call it, and `air run` takes no modelling options,
+  so it cannot write a run the export would not read. `run_dispersion` /
+  `watermark air dispersion` stay the exploratory live path; nothing they compute is committed.
+- **A committed run states its meteorology or is not written.** `write_committed_run` refuses a
+  met directory with no `met.yaml` (`MetProvenance`: the surface-characteristics method, its
+  evidence standing and citation), a `.sfc` whose header names other stations than the deck,
+  any fatal error, a short plotfile, and a missing banner. The AERMET version is read from the
+  `.sfc` header AERMET wrote, not typed in. Surface characteristics are a modelling choice with
+  evidentiary weight — **never default one** to get a run written.
+- **Tests use synthetic runs, and a synthetic run can never be a site's result.** The manifest
+  flag `synthetic: true` is honoured only from an explicit `Settings.air_runs_dir` override;
+  `test_no_run_committed_to_the_repository_is_synthetic` fails on one under `data/`, and a row
+  read from one leads its caveats with "SYNTHETIC TEST FIXTURE".
 - **Stack geometry is an `assumption`, the emission rate is grounded.** The Lima permit
   redacts engine specs as CBI, so `assumed_stack_params()` returns `assumption`-tagged
   screening values — **never** presented as the permit's. The per-engine `lb/hr` is
@@ -79,8 +123,9 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   missing receptor or source raises `TerrainMismatchError`; **never pad a zhill** — only the
   binary computes it, and the DEM samples staged beside it are a reading aid. The bundle export
   stays FLAT (no AERMAP output is committed). **Never commit a fabricated AERMET met file** —
-  an unvalidatable invented input violates corpus discipline; the end-to-end test skips until a
-  validated `.sfc`/`.pfl` pair exists.
+  an unvalidatable invented input violates corpus discipline. A pair the pinned AERMET wrote
+  from NOAA observations is a different thing; it lives at `data/reference/air/<site>/met/`
+  beside its `met.yaml`.
 - **Site-agnostic.** Emission rate, fleet, and (future) stack data resolve from the active
   site's profile / permit extraction via `watermark.air.emissions` — never hardcoded to
   Lima/Bistrozzi.

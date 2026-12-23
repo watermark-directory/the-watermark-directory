@@ -28,10 +28,11 @@ from watermark.site.impact_study import (
     _js_to_fixed,
     _stat_decimals,
     build_impact_study,
+    dispersion_flags,
 )
 from watermark.site.readiness import State
 
-_CV = "2.17.0"
+_CV = "2.18.0"
 
 _CHAPTER_IDS = [
     "method",
@@ -349,10 +350,14 @@ def test_lima_reads_data_dominant_with_fiscal_the_one_partial(lima_bundle: Path)
     # feed carries 6 `deeds` rows and a `local-legislation` row beside 46 meetings.
     assert statuses["assembly"] == "data"
     assert statuses["governance"] == "data"
-    # Air is `partial`: the deck and the inventory ship, and no dispersion run does. The balance
-    # chapter synthesizes the screened chapters, so it is `partial` with it.
-    assert (statuses["air"], statuses["balance"]) == ("partial", "partial")
-    assert sum(1 for s in statuses.values() if s == "data") == 12
+    # Air is `data` only while Lima's committed dispersion run is current; with none, or a stale
+    # one, the deck and the inventory still ship and the chapter is `partial`. The balance
+    # chapter synthesizes the screened chapters, so it moves with it.
+    feed = json.loads((lima_bundle / "feeds" / "air-dispersion.json").read_text())
+    ran = any(r["available"] and r["screens"] for r in feed)
+    expected = "data" if ran else "partial"
+    assert (statuses["air"], statuses["balance"]) == (expected, expected)
+    assert sum(1 for s in statuses.values() if s == "data") == (14 if ran else 12)
     # The reference build's rows are facility-keyed to the primary campus.
     assert {r["facility_key"] for r in rows} == {"project-bosc"}
     assert all(r["model"]["facilityKey"] == r["facility_key"] for r in rows)
@@ -553,8 +558,8 @@ def test_air_gap_a_citation_without_a_fleet_names_no_fleet() -> None:
 @pytest.mark.parametrize(
     ("site", "expected"),
     [
-        # Portsmouth left this list when its permit was wired: its chapter is `partial`, not a gap
-        # (test_air_reads_partial_on_the_exported_bundles_with_no_run).
+        # Portsmouth left this list when its permit was wired: its chapter is never a gap
+        # (test_air_follows_the_committed_run_on_the_exported_bundles).
         ("sandusky", _FINAL),
         ("fort-wayne", _FINAL),
         ("springfield", _FINAL),
@@ -741,11 +746,26 @@ def _air_status(rows: list[dict[str, Any]], *, scenarios: int = 0) -> Any:
     return _build(payloads, counts)["air"].model
 
 
-def test_air_with_a_dispersion_run_reads_data() -> None:
-    deck = {"pollutant": "CO", "available": False, "screens": []}
-    run = {"pollutant": "NOx", "available": True, "screens": [{"averaging_period": "1"}]}
-    model = _air_status([deck, run], scenarios=3)
+def test_air_reads_data_only_when_every_pollutant_has_a_run() -> None:
+    """One current pollutant must not stand for the site: the withheld one may be the one over."""
+    nox = {"pollutant": "NOx", "available": True, "screens": [{"averaging_period": "1"}]}
+    co = {"pollutant": "CO", "available": True, "screens": [{"averaging_period": "1"}]}
+    model = _air_status([nox, co], scenarios=3)
     assert (model.status, model.status_reasons) == ("data", [])
+
+    stale_nox = {"pollutant": "NOx", "available": False, "screens": [], "run": {"state": "stale"}}
+    mixed = _air_status([stale_nox, co], scenarios=3)
+    assert mixed.status == "partial"
+    assert mixed.status_reasons == [
+        "the NOx run is stale: the inputs changed after modeling, so the concentrations are "
+        "withheld until a re-run",
+        "the published screen covers only CO, which says nothing about the rest",
+    ]
+    never_co = {"pollutant": "CO", "available": False, "screens": []}
+    assert _air_status([nox, never_co], scenarios=3).status_reasons == [
+        "the CO run is not committed, so no concentration is published",
+        "the published screen covers only NOx, which says nothing about the rest",
+    ]
 
 
 def test_air_deck_without_a_run_is_partial_and_says_what_is_on_the_record() -> None:
@@ -768,13 +788,24 @@ def test_air_row_marked_available_with_no_screen_is_not_a_run() -> None:
 
 
 @pytest.mark.parametrize("site", ["lima", "portsmouth"])
-def test_air_reads_partial_on_the_exported_bundles_with_no_run(
+def test_air_follows_the_committed_run_on_the_exported_bundles(
     site_bundle: Callable[[str], Path], site: str
 ) -> None:
+    """Both sites carry a committed run. The chapter is `data` exactly while every pollutant
+    publishes screened concentrations, and falls back to `partial` when a run is absent or
+    stale — so this holds on either side of a permit correction made without an engine."""
     feeds = site_bundle(site) / "feeds"
     rows = json.loads((feeds / "air-dispersion.json").read_text())
-    assert rows and not any(r["available"] or r["screens"] for r in rows)
+    assert rows
+    # A row never publishes half a result: screens exist exactly when the run is current.
+    for row in rows:
+        assert bool(row["available"]) == bool(row["screens"])
+        assert row["available"] == ((row.get("run") or {}).get("state") == "current")
     shipped = {r["chapter"]: r for r in json.loads((feeds / "impact-study.json").read_text())}
     air = shipped["air"]["model"]
-    assert air["status"] == "partial"
-    assert _NOT_RUN in air["statusReasons"][0]
+    if all(r["available"] for r in rows):
+        assert air["status"] == "data" and air["statusReasons"] == []
+    else:
+        # Every pollutant the site screens must have a current run; the reasons say which lack one.
+        assert air["status"] == "partial"
+        assert air["statusReasons"] == dispersion_flags(rows, has_inventory=True)

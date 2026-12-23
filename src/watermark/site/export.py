@@ -43,16 +43,21 @@ from pydantic import BaseModel
 from watermark.air.aermod.ambient import ambient_flags
 from watermark.air.aermod.dispersion import (
     DispersionResult,
+    committed_calibration_dispersion,
     naaqs_for,
     naaqs_periods,
-    run_calibration_dispersion,
     screening_caveats,
 )
-from watermark.air.aermod.engine import run as run_aermod
 from watermark.air.aermod.model import ReceptorGrid
-from watermark.air.aermod.screening import build_screening_run
+from watermark.air.aermod.runs import (
+    NO_RUN_NOTE,
+    PUBLISHED_GRID_HALF_EXTENT_M,
+    PUBLISHED_GRID_SPACING_M,
+    PUBLISHED_POLLUTANTS,
+    published_deck,
+    resolve_committed_run,
+)
 from watermark.air.domain import air_domain_center
-from watermark.air.model import Pollutant
 from watermark.air.scenario import AirScenarioResult
 from watermark.candidates import (
     load_cloud_consumer_candidates,
@@ -392,14 +397,9 @@ def _load_air_scenarios(settings: Settings) -> list[AirScenarioResult]:
     return out
 
 
-# The two capped / short-term-critical criteria pollutants modeled by both air-dispersion feeds:
-# NOx (1-hr + annual NO2 NAAQS) and CO (1-hr + 8-hr). Averaging periods line up with the operative
-# standards. The screening receptor grid: ±2.5 km at 100 m spacing (51x51), centred on the fleet array.
-# The pollutants the dispersion feeds model; each one's averaging periods come from the NAAQS
-# table (``dispersion.naaqs_periods``, AQ-24), not a copy kept here.
-_DISPERSION_POLLUTANTS: tuple[Pollutant, ...] = ("NOx", "CO")
-_FIELD_GRID_HALF_EXTENT_M = 2500.0
-_FIELD_GRID_SPACING_M = 100.0
+# The pollutants the dispersion feeds model are ``runs.PUBLISHED_POLLUTANTS``. Each one's
+# averaging periods come from the NAAQS table (``dispersion.naaqs_periods``, AQ-24), and the deck
+# both feeds describe is ``runs.published_deck`` — the one a committed run is of.
 
 
 def _air_dispersion(settings: Settings) -> list[DispersionResult] | None:
@@ -407,17 +407,19 @@ def _air_dispersion(settings: Settings) -> list[DispersionResult] | None:
 
     Facility- and permit-gated: a site with no documented facility, or no wired air permit
     (``SiteFacility.air_permit_relpath is None``), has no fleet/rates to model → ``None`` (feed
-    skipped, section locks). Each run is the event-anchored calibration (permit load-point rate,
-    cited to the captured dispatch event). When the AERMOD binary/met is absent the runs carry
-    ``available=False`` with empty screens — the deck + NAAQS basis are real, no concentration is
-    fabricated.
+    skipped, section locks). Each row is the event-anchored calibration deck (permit load-point
+    rate, cited to the captured dispatch event), screened from the site's **committed run**
+    (``watermark.air.aermod.runs``). The export never calls the engine: a result computed here
+    could not pass ``export --check`` on a machine without it. No committed run, or one whose
+    deck no longer matches, is ``available=False`` with empty screens — the deck + NAAQS basis
+    are real, no concentration is fabricated.
     """
     fac = active_profile(settings).campus
     if fac is None or fac.air_permit_relpath is None:
         return None
     runs: list[DispersionResult] = []
-    for pollutant in _DISPERSION_POLLUTANTS:
-        dr = run_calibration_dispersion(pollutant=pollutant, settings=settings)
+    for pollutant in PUBLISHED_POLLUTANTS:
+        dr = committed_calibration_dispersion(pollutant=pollutant, settings=settings)
         if dr is not None:
             runs.append(dr)
     return runs or None
@@ -456,11 +458,11 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
     """The gridded AERMOD concentration surfaces (one per pollutant) for the deck.gl field viz.
 
     Reference-site gated like ``routed-hydrograph`` (the field is a single-site screening artifact,
-    not something a thin peer inherits). For each pollutant it builds the same screening deck as the
-    ``air-dispersion`` screen, runs the (absent-degrading) engine, and reshapes the receptor grid
-    into per-averaging-period ``values[]`` via :meth:`DispersionField.from_receptors`. When the
-    binary/met is absent the runs carry ``available=False`` with empty ``values`` — the grid,
-    ``geo_ref`` and NAAQS lines are real, no concentration is fabricated. Every value is
+    not something a thin peer inherits). For each pollutant it reads the same committed run of the
+    same published deck as the ``air-dispersion`` screen and reshapes the receptor grid into
+    per-averaging-period ``values[]`` via :meth:`DispersionField.from_receptors`. With no
+    committed run, or a stale one, the rows carry ``available=False`` with empty ``values`` — the
+    grid, ``geo_ref`` and NAAQS lines are real, no concentration is fabricated. Every value is
     ``assumption``-provenanced (the permit redacts the genset stack as CBI).
     """
     if not is_reference_site(settings.site):
@@ -470,26 +472,15 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
         return None
     fields: list[DispersionField] = []
     anchor = air_domain_center(settings)
-    for pollutant in _DISPERSION_POLLUTANTS:
+    for pollutant in PUBLISHED_POLLUTANTS:
         periods = naaqs_periods(pollutant, settings=settings)
-        deck = build_screening_run(
-            pollutant=pollutant,
-            averaging_periods=periods,
-            grid_half_extent_m=_FIELD_GRID_HALF_EXTENT_M,
-            grid_spacing_m=_FIELD_GRID_SPACING_M,
-            settings=settings,
-        )
+        deck = published_deck(pollutant, settings)
         if deck is None:
             continue
-        result = run_aermod(
-            deck.inp_text,
-            met_files={},
-            plotfiles=deck.plotfiles,
-            pollutant=pollutant,
-            settings=settings,
-        )
+        resolved = resolve_committed_run(deck, pollutant, settings)
+        result = resolved.result
         rgrid = deck.grid or ReceptorGrid.centered(
-            half_extent_m=_FIELD_GRID_HALF_EXTENT_M, spacing_m=_FIELD_GRID_SPACING_M
+            half_extent_m=PUBLISHED_GRID_HALF_EXTENT_M, spacing_m=PUBLISHED_GRID_SPACING_M
         )
         # The field is the ambient grid (AQ-08): in-property nodes are left null, as the screen
         # leaves them out, and the off-grid fenceline receptors are not snapped onto nodes.
@@ -526,16 +517,28 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
                 unit=result.unit or "ug/m3",
                 engine_version=result.engine_version,
                 caveats=[
-                    *screening_caveats(deck, pollutant),
+                    *screening_caveats(deck, pollutant, ran=available, run=resolved.record),
                     *([anchor.citation] if anchor.basis == "loop_centroid" else []),
-                    "Every concentration in this field is [inference], never [verified].",
+                    *(
+                        [
+                            "The field is the receptor grid only: the fenceline receptors the "
+                            "NAAQS screen also compares sit between its nodes, so the screen's "
+                            "ambient peak (the `air-dispersion` feed) can be higher than the "
+                            "highest cell here."
+                        ]
+                        if available and deck.fenceline
+                        else []
+                    ),
+                    "Every concentration in this field is [inference], never [verified]."
+                    if available
+                    else "No concentration is published in this field; any that is will be "
+                    "[inference], never [verified].",
                 ],
                 note=result.note
                 or (
-                    "AERMOD field gridded from the screening deck."
+                    "AERMOD field gridded from the committed run of the screening deck."
                     if available
-                    else "Deck + NAAQS lines resolved; AERMOD engine/met unavailable, so the field "
-                    "carries geometry only (degraded, not fabricated)."
+                    else NO_RUN_NOTE
                 ),
             )
         )

@@ -9,8 +9,10 @@
  * flagged in the status register (amber), not the evidence palette.
  */
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
-import type { DispersionField } from "@watermark/core/feeds";
+import { VERDICT_LABEL, airScreenRows, publishedRun, runLine } from "@watermark/core/airScreen";
+import type { DispersionField, DispersionResult } from "@watermark/core/feeds";
 import { withSite } from "@watermark/core/site";
+import { facetOfferedAt } from "@watermark/core/readiness";
 import type { StudyChapterDef, StudyChapterModel } from "@watermark/core/study";
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import DefaultChapterSection from "./DefaultChapterSection.astro";
@@ -27,29 +29,34 @@ const fields: DispersionField[] =
   live && hasFeed("air-dispersion-field", slug)
     ? loadFeed<DispersionField[]>("air-dispersion-field", slug)
     : [];
+// The screen itself (`air-dispersion`): it holds a concentration only where a committed AERMOD
+// run is published, and it is the figure to report — the ambient peak, fenceline included, at
+// the statistic the standard names. The field's grid peak is the map's, not the table's.
+const results: DispersionResult[] =
+  live && hasFeed("air-dispersion", slug) ? loadFeed<DispersionResult[]>("air-dispersion", slug) : [];
 
-const periodLabel = (ave: string): string => (ave.toUpperCase() === "ANNUAL" ? "Annual" : `${ave}-hour`);
-// All fields, not just `available` ones — `available` gates the gridded surface payload (a
-// LEAN bundle elides it), not the screen itself. A missing peak renders as a dash, and its
-// screen verdict dashes with it (never "under" off a value that isn't there).
-const rows = fields.flatMap((f) =>
-  f.periods.map((p) => ({
-    pollutant: f.pollutant,
-    period: periodLabel(p.averaging_period),
-    peak: p.max_conc_ug_m3,
-    naaqs: p.naaqs_ug_m3,
-    exceeds: p.exceeds_naaqs,
-  })),
-);
+// A pollutant with no published screen keeps its standards on the table with the peak a dash,
+// and its verdict dashes with it (never "below" off a value that isn't there).
+const rows = airScreenRows(results, fields);
 const fmt = (v: number | null): string => (v == null ? "—" : v.toFixed(2));
-// Whether any row carries a modeled peak. The field feed ships its periods and standards
-// whether or not the engine ran, so a table can render with every peak a dash; the lead must
-// not then say the chapter runs the model.
+// Whether any row carries a modeled peak. The feeds ship their periods and standards whether or
+// not a run is committed, so a table can render with every peak a dash; the lead must not then
+// say the chapter runs the model.
 const modeled = rows.some((r) => r.peak != null);
-const stackAssumed = fields.some((f) => f.stack_is_assumption);
+const run = publishedRun(results);
+const atEdge = rows.some((r) => r.atDomainEdge);
+// A pollutant whose run went stale keeps its rows, peak withheld. Said in words under the table:
+// the rows that still show a figure must not read as the site's whole answer.
+const anyStale = rows.some((r) => r.verdict === "stale");
+const stackAssumed = fields.some((f) => f.stack_is_assumption) || results.some((r) => r.stack_is_assumption);
 // Hoisted, NOT inlined in the template: Astro preserves a template expression's surrounding
 // newline + indent verbatim (unlike JSX), so an expression on its own line renders a stray
 // space before the punctuation that follows it.
+// The annexes are per-site leaves: the gridded field ships with the reference build alone, and
+// the imagery annex only where a site has imagery. A site whose run is published without them
+// (Portsmouth) must not be sent to a page that was never built.
+const airAnnex = facetOfferedAt(slug, "/environment/air") && fields.length > 0;
+const imageryAnnex = facetOfferedAt(slug, "/environment/imagery");
 const stackClause = stackAssumed
   ? ", built on stated stack assumptions because the permit withholds the stack geometry as confidential business information"
   : "";
@@ -61,13 +68,22 @@ const stackClause = stackAssumed
   ) : (
     <>
       {modeled ? (
-        <p class="air-lead">
-          A real impact study models where the exhaust from the permitted generators goes. This
-          chapter runs that model. It reports the AERMOD screening field and the peak
-          concentration at each receptor, against the national ambient air quality standards.
-          Every figure here is <code>[inference]</code>: a labeled screening estimate{stackClause}. No
-          figure here is a monitor reading, and none is a finding of violation.
-        </p>
+        <>
+          <p class="air-lead">
+            A real impact study models where the exhaust from the permitted generators goes. This
+            chapter runs that model. It reports, for each standard, the highest modeled
+            concentration in the air the public can reach, against the national ambient air
+            quality standards. Every figure here is <code>[inference]</code>: a labeled screening
+            estimate{stackClause}. No figure here is a monitor reading, and none is a finding of
+            violation.
+          </p>
+          <p class="air-lead air-lead--bound">
+            The model adds no background: nothing already in the air, and no other source nearby,
+            is counted. A peak below a standard is therefore a <strong>lower bound</strong> on
+            what the air would hold, not a finding that the standard is met. A peak above one
+            flags the need for a full demonstration.
+          </p>
+        </>
       ) : (
         <p class="air-lead">
           A real impact study models where the exhaust from the permitted generators goes. That
@@ -92,19 +108,42 @@ const stackClause = stackAssumed
           {rows.map((r) => (
             <tr>
               <td>{r.pollutant}</td>
-              <td>{r.period}</td>
-              <td>{fmt(r.peak)}</td>
-              <td>{fmt(r.naaqs)}</td>
-              <td class:list={["air-flag", r.peak != null && r.exceeds && "air-flag--over"]}>
-                {r.peak == null ? "—" : r.exceeds ? "over the standard" : "under"}
+              <td>
+                {r.period}
+                {r.statistic && <span class="air-stat">{r.statistic}</span>}
               </td>
               <td>
-                {r.peak == null ? <EvidenceTag kind="open" label="not modeled" /> : <EvidenceTag kind="inference" />}
+                {fmt(r.peak)}
+                {r.atDomainEdge && <span class="air-stat">at the edge of the modeled grid</span>}
+              </td>
+              <td>{fmt(r.naaqs)}</td>
+              <td class:list={["air-flag", r.verdict === "over" && "air-flag--over"]}>{VERDICT_LABEL[r.verdict]}</td>
+              <td>
+                {r.peak == null ? (
+                  <EvidenceTag kind="open" label={r.verdict === "stale" ? "run stale" : "not modeled"} />
+                ) : (
+                  <EvidenceTag kind="inference" />
+                )}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+
+      {anyStale && (
+        <p class="air-run">
+          A row marked stale had a model run, but the permit, fleet, stack, parcels or
+          meteorology it was made from has changed since. Its result is withheld until the model
+          is run again, and the rows that do show a figure say nothing about it.
+        </p>
+      )}
+      {run && <p class="air-run">{runLine(run)}</p>}
+      {atEdge && (
+        <p class="air-run">
+          A peak at the edge of the modeled grid is itself a lower bound: the highest
+          concentration may lie beyond the area that was modeled.
+        </p>
+      )}
 
       {model.caveats.length > 0 && (
         <ul class="air-caveats">
@@ -114,11 +153,17 @@ const stackClause = stackAssumed
         </ul>
       )}
 
-      <p class="air-annexline">
-        The full gridded field — switch pollutant and period, hover receptors, toggle the
-        NAAQS isopleth — is in the <a href={withSite("/environment/air")}>air annex</a>; the
-        buildout itself is visible in the <a href={withSite("/environment/imagery")}>imagery annex</a>.
-      </p>
+      {airAnnex && (
+        <p class="air-annexline">
+          The full gridded field — switch pollutant and period, hover receptors, toggle the
+          NAAQS isopleth — is in the <a href={withSite("/environment/air")}>air annex</a>.
+        </p>
+      )}
+      {imageryAnnex && (
+        <p class="air-annexline">
+          The buildout itself is visible in the <a href={withSite("/environment/imagery")}>imagery annex</a>.
+        </p>
+      )}
     </>
   )
 }
@@ -132,6 +177,21 @@ const stackClause = stackAssumed
   }
   .air-lead code {
     font-size: var(--fs-meta-rel);
+  }
+  .air-lead--bound {
+    border-left: 2px solid var(--bosc-ink);
+    padding-left: 0.8rem;
+  }
+  .air-stat {
+    display: block;
+    font-size: var(--fs-micro-rel);
+    color: var(--bosc-muted);
+  }
+  .air-run {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    color: var(--bosc-muted);
+    margin: 0.6rem 0 0;
   }
   .air-table {
     width: 100%;

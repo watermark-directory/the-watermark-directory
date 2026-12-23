@@ -1,7 +1,9 @@
 # AERMOD — engine provenance & binary sourcing
 
-**Status:** live (deck generation + output parsing, #1178); the vendored binary and
-AERMET/AERMAP met/terrain inputs (#1179) are an operator step, documented below.
+**Status:** live. Deck generation and output parsing (#1178), the committed-run path the bundle
+reads, and a pinned toolchain build (`mise run aermod-build`). **Lima and Portsmouth each carry a
+committed run** for NOx and CO, on AERMET meteorology made with the same toolchain (see
+[How a site's meteorology is made](#how-a-sites-meteorology-is-made)).
 
 The Tier-1 air-dispersion engine behind [`watermark.air.aermod`](../src/watermark/air/aermod/) —
 the air sibling of the SWMM5 integration in [`watermark.hydrology.swmm`](../src/watermark/hydrology/swmm/).
@@ -19,34 +21,165 @@ executables; running it is a build/vendor step, not a dependency install. So the
 **located on disk**, never imported:
 
 - `Settings.aermod_bin` (`WATERMARK_AERMOD_BIN`) — an explicit path to the executable.
+- else this repository's own pinned build, `.aermod/bin/aermod` (`mise run aermod-build`).
 - else `aermod` on `PATH`.
 - else nothing → `aermod_available()` is `False` and `run()` degrades to
   `AermodResult(available=False)`, exactly like `swmm_available()`. Deck generation and
   plotfile parsing stay fully testable **without** the binary (that's what CI exercises).
 
+The pinned build outranks `PATH` for the reason `.yidam/bin` does: a result is reproducible only
+against a stated engine, and whichever `aermod` another install left on `PATH` is not one.
+
 The binary is **not committed** to the repo (platform-specific, ~MB Fortran build, and the
 corpus tree is evidence — not a place for third-party executables). It is an operator-
 provided artifact, the way AERMET-processed met is.
 
-## Obtaining and pinning the binary
+## The pinned toolchain
 
-1. Download the current AERMOD release from EPA SCRAM
-   (<https://www.epa.gov/scram/air-quality-dispersion-modeling-preferred-and-recommended-models#aermod>).
-   Record the **version stamp** (e.g. `23132` — AERMOD versions are `YYDDD` Julian dates)
-   and the SCRAM download date; the version banner is echoed in every `aermod.out` and
-   captured into `AermodResult.engine_version`.
-2. Either use EPA's precompiled executable for your platform, or build from the published
-   Fortran source with a Fortran compiler (`gfortran`), per EPA's `aermod_readme`. Pin the
-   exact source zip you built from (filename + SCRAM date) alongside your deployment.
-3. Point `WATERMARK_AERMOD_BIN` at the resulting `aermod` (or `aermod.exe`) and make it
-   executable. Confirm with `watermark`'s engine probe (or a bare `aermod` run in a scratch
-   dir with a valid `aermod.inp`).
+`.aermod.toml` pins each component by **version stamp and source-zip sha256**; `mise run
+aermod-build` (`scripts/aermod_build.py`) fetches the source from EPA SCRAM, checks it, compiles
+it with `gfortran`, and installs `.aermod/bin/<component>`. Nothing is vendored and `.aermod/` is
+git-ignored.
 
-Pin the **version stamp** in your run provenance so a concentration result is reproducible:
-regulatory AERMOD is version-sensitive, and a re-run under a newer engine is a *different*
-model, not a refresh of the old one.
+| Component | What it is | Built by default |
+| --- | --- | --- |
+| `aermod` | the dispersion model | yes |
+| `aermet` | the met preprocessor that writes the `.sfc` / `.pfl` pair | yes |
+| `aersurface` | derives surface characteristics from NLCD land cover | yes |
+| `aerminute` | folds 1-minute ASOS winds into the hourly record | yes |
 
-## Met & terrain inputs (deferred — #1179)
+- **Why a hash.** EPA serves these under unversioned names (`aermod_source.zip`), overwrites
+  them at each release, and publishes no checksum, so the URL pins nothing. A pin with an empty
+  `sha256` is a *first fetch*: the task downloads the zip, prints its hash, and stops without
+  building, for a person to review and record. A recorded hash that no longer matches is EPA
+  having replaced the file, which is a re-pin to make on purpose.
+- **Why the version matters.** AERMOD versions are `YYDDD` stamps (`26135` is the regulatory
+  release of 9 July 2026). Regulatory AERMOD is version-sensitive: a re-run under a newer engine
+  is a *different model*, not a refresh of the old one. The stamp is checked in the source before
+  anything is compiled, and the banner AERMOD prints is recorded in every committed run.
+- **Compile order** is read from EPA's own gfortran batch file inside the zip, so it follows the
+  release. The flags are each component's own, as its EPA batch file gives them, minus
+  `-static`, which macOS cannot link.
+- **The build is not EPA's executable, so it is checked against it.** A gfortran build on
+  another architecture can differ from EPA's reference executable in the last digits.
+  `mise run aermod-validate` (`scripts/aermod_validate.py`) fetches EPA's AERMOD test cases
+  (`aermod_test_cases.zip`, 489 MB, pinned by hash like the sources), runs every case with the
+  local binary, and compares each plotfile value with the one EPA's executable wrote. The
+  result goes into `.aermod/build.json` beside the binary's hash. The build that made the
+  committed runs (gfortran 16.2.0, macOS arm64) ran all 53 cases with no failure: 60 of 62
+  plotfiles identical, 6,782 of 6,808 values identical, and a largest relative difference of
+  1.9e-4 (375.116 against 375.044 µg/m³, in `CAPPED_STACK1C_01H.PLT`). That is agreement to
+  four significant figures, not bit-identity, and a committed run says so in its manifest.
+  Only AERMOD is checked this way: AERMET's test cases are a separate archive that was not run.
+- `.aermod/build.json` records what was built (version, source hash, compiler, flags, binary
+  hash, validation result). A committed run copies that block into its manifest.
+
+CI never builds any of this. The export calls no engine.
+
+## Committed runs
+
+A concentration computed at export time can never be published: every bundle is exported
+fresh, in CI and for production, on machines that have no engine, so an export that ran AERMOD
+would publish a number on one machine and none on the next. A result is therefore an
+**artifact**, written once where the engine exists and read by every export after it.
+
+```bash
+watermark --site lima air run            # needs the engine and the met pair; writes the artifact
+```
+
+```bash
+watermark --site lima air run --check    # no engine: is each committed run still current?
+```
+
+One run is one directory, `data/scenarios/air-dispersion/<site>/<pollutant>/`:
+
+- `run.yaml` — the manifest: the version banner AERMOD printed, the binary's hash and build
+  record, the hash of the deck it ran, the met pair's identity (stations, year, file hashes, the
+  AERMET version in the `.sfc` header, and how the surface characteristics were chosen), AERMOD's
+  own message summary, and the date.
+- `aermod.inp` — the deck it ran, verbatim.
+- `<period>.plt` — AERMOD's `PLOTFILE` for each averaging period, verbatim. The export parses
+  these with the same code a live run uses.
+
+`aermod.out` is not committed (megabytes of receptor tables); its hash is.
+
+**What is refused at write time.** A non-zero exit, no message summary (AERMOD writes one after
+reading the deck and one after executing; a clean first with no second is a run that stopped
+part-way), any fatal error, a missing or short plotfile, a plotfile whose own `AVE` and `RANK`
+columns or header are not the statistic the deck asks that period for, a non-finite
+concentration, a plotfile whose `MODELING OPTIONS USED` line names another terrain option than
+the deck, no version banner, a `.sfc` whose header names other stations than the deck, and a
+met directory with no `met.yaml`. `met.yaml` is the modeller's account of the
+meteorology; at minimum it states the surface-characteristics method, its evidence standing and
+its citation. A concentration from meteorology nobody can describe is not publishable here.
+
+**A run never outlives its inputs.** The deck text is a function of the permit's rates, the
+fleet, the stack values, the facility parcels (the fenceline receptors), the station record and
+the NAAQS forms. The export rebuilds it and compares hashes:
+
+| State | `air-dispersion` row | Study air chapter |
+| --- | --- | --- |
+| no run committed | `available: false`, no screens, `run: null` | `partial` |
+| run committed, deck matches | `available: true`, screens, `run.state: current` | `data` |
+| run committed, deck differs | `available: false`, no screens, `run.state: stale` + `reasons` | `partial` |
+
+The chapter column is per site, and the rows are per pollutant: the chapter is `data` only when
+**every** pollutant the site screens has a current run. A corrected NOx rate makes the NOx run
+stale and leaves CO current; the chapter then reads `partial` and names NOx, and the table keeps
+the NOx rows with the peak withheld and the verdict "run is stale: result withheld" (each feed
+row carries its `standards` for this). Dropping them would leave "CO below the standard before
+background" as the only thing a reader sees, for a site whose withheld run is the one over.
+
+A stale run is marked, not refused. An upstream correction (a re-read permit rate, a parcel
+edit) must be able to land without an engine; what it must not do is leave a concentration
+standing that was computed from the superseded input. The bundle re-export that the correction
+forces is what shows the air chapter dropping back to `partial` in the diff. A plotfile whose
+hash no longer matches its manifest, or a met file under `data/reference/air/<site>/met/` that
+differs from the one the run read, makes the run stale the same way. So does a plotfile that is
+not what the manifest calls it: the resolver reads each file's own `AVE` and `RANK` columns, its
+statistic header and its options line, so swapping two `averaging_period` labels in `run.yaml`
+cannot publish an annual mean as a 1-hour value. A non-finite value makes the run stale too, and
+`parse_plotfile` raises on one: `NaN > standard` is false, so a NaN that reached the screen
+would read as "not over".
+
+**What AERMOD ran is read from AERMOD.** `run.terrain` and `run.model_options` are the
+plotfiles' `MODELING OPTIONS USED` line, never the deck's request. The two differed once. The
+flat deck was written `MODELOPT DFAULT CONC FLAT`; `FLAT` is not a regulatory default option,
+so AERMOD overrode it (`CO W206 MODOPT: Regulatory DFAULT Overrides Non-DFAULT Option For
+FLAT`), ran `ELEV` with every elevation defaulted to zero (`RE W214 RECART: ELEV Input
+Inconsistent With Option: Defaults Used`), and said so only in its own output, while the
+manifest and the published caveat said FLAT. A flat deck now never asks for `DFAULT`
+(`inp.control_pathway`); AERMOD labels the run `NonDFAULT CONC FLAT`, and no other option
+departs from the regulatory default. An `ELEV` deck still asks for `DFAULT`. The measured
+effect of the override, by re-making all four runs with `FLAT` honoured and comparing every
+receptor of every plotfile with the overridden run's: none. All 24,272 values (eight plotfiles,
+2,855 receptors each at Lima and 3,213 at Portsmouth) are identical as printed, so with every
+elevation and hill height at zero AERMOD's `ELEV` and `FLAT` paths agree here and the station's
+`PROFBASE` did not enter. The published figures did not move; what was wrong was the stated
+option. The override also accounted for most of each run's warnings: 258 to 617 before, 3 on
+each NOx run and 51 on each CO run now, every one listed by code in `warning_tally`.
+
+**Warnings are recorded by code.** `aermod.out` is megabytes of receptor tables and is not
+committed, so `run.warning_tally` lists each warning code AERMOD raised, how often, and the
+first message of it. A count alone cannot tell a default AERMOD filled in from an option it
+overrode.
+
+**A re-pin does not make a run stale.** A run made by an older pinned build is still that
+engine's result, and its manifest names the source it was built from. `air run --check` reports
+a current run made by a different build than `.aermod.toml` now pins; re-running it is a
+decision, made with the new build's `aermod-validate` result in hand.
+
+The published configuration is fixed in one function (`runs.published_deck`): permit load-point
+rate, every NAAQS period the pollutant has, flat terrain, ±2.5 km at 100 m. `watermark air run`
+takes no modelling options, so it cannot write a run the export would not read.
+`watermark air dispersion` remains the exploratory live verb (`--no2-conversion`,
+`--terrain-dir`); nothing it computes is committed.
+
+Tests build runs from **synthetic plotfiles** written to a temp directory. A manifest marked
+`synthetic: true` is honoured only from an explicit `WATERMARK_AIR_RUNS_DIR` override, and a
+test fails if one is ever committed under `data/`.
+
+## Met & terrain inputs (#1179)
 
 A real AERMOD run also needs **AERMET-processed** surface (`.SFC`) and profile (`.PFL`) met
 files, and (for elevated terrain) **AERMAP** receptor elevations. The #1179 connectors stage
@@ -56,8 +189,7 @@ both; what reaches the deck so far:
   `data/reference/air/<site>/met-stations.yaml` (`watermark air stations`), and the deck's `ME`
   pathway names them — `SURFDATA` (WBAN), `UAIRDATA` (WMO), the met year, `PROFBASE` (the
   surface station's elevation) and METPREP's `<site>.sfc` / `<site>.pfl`. The `.sfc`/`.pfl`
-  themselves are AERMET output the modeller produces: METPREP needs land-use surface
-  characteristics that are not modeled here.
+  themselves are AERMET output, made by `watermark air met` (below).
 - **Terrain follows AERMAP's output** (AQ-17). `watermark air aermap --screening` stages an
   AERMAP run over the screening deck's own receptors (grid and fenceline) and sources. The deck's
   frame is true-north metres about the facility, and UTM grid north is about 2° off that at
@@ -70,8 +202,84 @@ both; what reaches the deck so far:
   hill-height scale is AERMAP's to compute, and nothing is filled in. Without a terrain directory
   the deck stays `FLAT`, which is what the published bundle models.
 - We do **not** commit a fabricated `.SFC`/`.PFL` — a met file we can't validate against a
-  real engine would be an invented input, which the corpus discipline forbids. The
-  end-to-end test skips until a validated canned pair (or the #1179 connector) exists.
+  real engine would be an invented input, which the corpus discipline forbids. A pair produced
+  by the pinned AERMET from NOAA observations is not that; where it is kept and what must sit
+  beside it is the next section.
+
+## How a site's meteorology is made
+
+`watermark --site <slug> air met --nlcd-dir <dir> [--asos-dir <dir>]`
+(`watermark.air.metbuild`) runs the pinned tools in order and writes
+`data/reference/air/<slug>/met/`:
+
+1. **AERMINUTE** folds the year's 1-minute ASOS winds into hourly averages (Appendix W
+   8.4.2(a) says they "should be used, in most cases"). Without them each hour is one
+   two-minute observation: at Lima that left 604 calm hours in 2023, against 106 with them.
+2. **AERSURFACE** derives albedo, Bowen ratio and roughness length at the met tower from NLCD
+   land cover, impervious surface and tree canopy.
+3. **AERMET** runs both of its stages in one pass (the pinned version has two: the old `MERGE`
+   stage is gone) and writes `<slug>.sfc` and `<slug>.pfl`.
+
+The command takes **no modelling option**. Everything that is a choice is read from the
+committed `data/reference/air/<slug>/met-inputs.yaml`, where each value carries its citation or
+its basis: the tower position, the anemometer height, the ice-free-wind commission date, each
+AERSURFACE setting, and the AERMET options. A site without that file is refused. The two
+directories it does take are raw downloads that are too large to commit and are pinned by hash
+in `met.yaml` instead: the unpacked EPA NLCD archive named in the inputs file, and the monthly
+`asos-1min-pg1-<ICAO>-<YYYYMM>.dat` files from NCEI.
+
+| Input | Lima | Portsmouth | Source |
+| --- | --- | --- | --- |
+| Hourly surface (ISHD), 2023 | KAOH, WBAN 04850 (13 km) | KHTS, WBAN 03860 (Huntington WV, 36.6 km) | NCEI ISD |
+| Upper air (IGRA v2), 2023 | Wilmington OH, WMO 72426 | same | NCEI IGRA |
+| 1-minute ASOS winds | KAOH | KHTS | NCEI DSI-6405 |
+| Land cover | NLCD 2021, EPA region 5 archive | NLCD 2021, EPA region 3 archive | EPA `Air/aqmg/nlcd` |
+
+Two things in the build are easy to get silently wrong, and both are refused rather than
+written:
+
+- **AERMET matches the 1-minute file to the surface station by comparing ids as text.**
+  AERMINUTE prints the WBAN as a bare integer, so a WBAN with a leading zero (KAOH is 04850)
+  never matches: AERMET warns (`W40`, `W56`) and processes no 1-minute winds, while the run
+  still finishes. The runstream therefore writes the surface id without the zero when a
+  1-minute file is named, and the build fails on `W56`.
+- **AERSURFACE's table must not be named `aersurface.out`.** That is the name AERSURFACE gives
+  its own echo file, so the table AERMET includes is `aersurface-sfcchar.txt`.
+
+## Surface characteristics: the choice made
+
+AERMET's second stage needs three values for the land around the measurement site, by wind
+sector and by month or season: **albedo**, **Bowen ratio** and **surface roughness length**.
+Roughness drives mechanical turbulence, so for a low release like a generator stack it moves the
+near-field peak directly. Nothing in the permit record supplies them. They are a modelling
+choice, recorded in `met.yaml` and printed in the run's caveats. **Option A was chosen** (project
+owner, 2026-12-23) from these four:
+
+| Option | What it is | Standing of the choice |
+| --- | --- | --- |
+| A. AERSURFACE at the met tower | EPA's AERSURFACE over NLCD land cover, impervious surface and canopy: roughness within 1 km of the tower by sector, Bowen ratio and albedo over a 10 km square | `[derived]`: a deterministic EPA tool over a federal dataset, at the place the guidance prescribes (Appendix W 8.4.2(b); Implementation Guide 3.1). Its own inputs (moisture class, snow cover, airport sectors, NLCD year) are stated beside it |
+| B. AERSURFACE at the facility | the same tool, centred on the campus | `[inference]`: a departure from the guidance, which allows an application-site domain only for Bowen ratio and albedo and only with a justified protocol. Useful as a sensitivity run beside A, not instead of it |
+| C. Published table values | the seasonal values EPA tabulates per land-use class, picked by reading the land use around the tower; one sector | values `[reference]`, their selection an `assumption`. No NLCD and no AERSURFACE build, and the weakest footing: the first question is why AERSURFACE was not used |
+| D. A bracket | two runs, a low-roughness and a high-roughness set, published as a range | `[inference]`, but robust to the choice: the reader sees how much the answer depends on it. Doubles the run time |
+
+Option A's own settings are in each site's `met-inputs.yaml`. For 2023 both towers are run as
+airport sites, with dry surface moisture (each county's 2023 precipitation was under the 30th
+percentile of 1991-2020), no continuous snow cover, twelve 30° sectors, monthly values and
+AERSURFACE's default seasons. Three of those are weaker than the rest and say so in the file:
+moisture is classed on the annual total where the guide recommends seasonal or monthly; the
+airport reading is applied to every sector; and no state season assignment was found, so
+November is read as autumn with unharvested cropland.
+
+Under every option the published concentration stays `[inference]`: the stack geometry is
+assumed and no background is added. The choice decides something narrower, which is whether the
+meteorology under that concentration follows EPA's prescribed method or stands on a judgement.
+
+Three limits hold under every option and are stated in the caveats. One met year is modeled,
+where a regulatory demonstration takes five years of NWS data (Appendix W 8.4.2(e)). Whether an
+airport 13 km (Lima) or 37 km (Portsmouth) away represents the facility is `[open]`; Ohio EPA's
+own default meteorology for Allen County is Dayton, not Lima (Engineering Guide 69, Table 1),
+while Huntington is its default for Scioto County. The published deck is flat terrain, which is
+a larger simplification at Portsmouth, in the Ohio River valley, than at Lima.
 
 ## Provenance discipline (stack geometry)
 

@@ -278,6 +278,30 @@ echo "installed $("$bin" --version) -> $bin"
 # ships the same idea in its derived-repo CI; the vendored-prelude and commit-vocabulary
 # sections of theirs are omitted here because BOSC vendors no prelude and writes conventional
 # commits, not the yidam closed vocabulary.
+# ── the AERMOD toolchain ────────────────────────────────────────────────────
+# The air model's `yidam-build`: EPA's AERMOD (and AERMET, the met preprocessor a run cannot be
+# made without) built from the SCRAM source pinned in .aermod.toml into the git-ignored
+# `.aermod/bin/`. Never vendored, never installed to a shared path. The engine lookup
+# (`watermark.air.aermod.engine.aermod_bin`) reads `.aermod/bin/aermod` directly.
+#
+# `.aermod/bin` is deliberately NOT on `[env] _.path`, unlike `.yidam/bin`. The lookup falls back
+# to `aermod` on PATH, and the suite's no-engine tests would then run real AERMOD (minutes each,
+# and green in CI where there is none). `tests/conftest.py` hides the pinned build from tests;
+# it cannot hide PATH.
+#
+# Needs `gfortran` (macOS: `brew install gcc`); it is scoped to this task, like Rust above. CI
+# never runs it: the bundle export reads COMMITTED runs and calls no engine
+# (`watermark.air.aermod.runs`), so `export --check` passes with none installed.
+#
+# A pin with no sha256 yet stops after the fetch and prints the hash to record — see .aermod.toml.
+[tasks.aermod-build]
+description = "Build the EPA AERMOD toolchain pinned in .aermod.toml from source into .aermod/bin (pass component names after `--`)."
+run = "python3 scripts/aermod_build.py"
+
+[tasks.aermod-validate]
+description = "Run EPA's AERMOD test cases through the pinned build and compare every plotfile with EPA's (fetches ~490 MB once)"
+run = "python3 scripts/aermod_validate.py"
+
 [tasks.yidam-vendor-status]
 description = "Report how far the pinned yidam commit has drifted behind origin (report, never a gate)."
 run = '''

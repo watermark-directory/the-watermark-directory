@@ -3,10 +3,15 @@
 Unlike SWMM (:mod:`watermark.hydrology.swmm.engine`), AERMOD is **not** a Python wheel:
 EPA distributes it through SCRAM as a Fortran build (or source), so we locate the
 executable on disk rather than ``import`` it. :func:`aermod_bin` resolves it
-(``WATERMARK_AERMOD_BIN`` → ``aermod`` on ``PATH`` → a vendored build), :func:`aermod_available`
-probes it, and :func:`run` executes it in a scratch dir. If the binary is absent the run
-degrades to ``AermodResult(available=False)`` — exactly like ``SwmmResult(available=False)``
-— so deck generation and output parsing stay testable without the vendored engine.
+(``WATERMARK_AERMOD_BIN`` → the repository's own pinned build, ``.aermod/bin/aermod`` → ``aermod``
+on ``PATH``), :func:`aermod_available` probes it, and :func:`run` executes it in a scratch dir.
+If the binary is absent the run degrades to ``AermodResult(available=False)`` — exactly like
+``SwmmResult(available=False)`` — so deck generation and output parsing stay testable without
+the engine.
+
+The bundle export never calls :func:`run`: a result computed at export time could not be
+committed (CI has no engine), so the export reads **committed runs**
+(:mod:`watermark.air.aermod.runs`), which ``watermark air run`` writes from :func:`execute`.
 
 AERMOD is control-file driven: it reads ``aermod.inp`` from its working directory and
 writes ``aermod.out`` plus any ``OU PLOTFILE`` outputs there. We parse the plotfiles (a
@@ -16,6 +21,7 @@ of the binary itself is documented in ``docs/AERMOD.md``.
 
 from __future__ import annotations
 
+import math
 import os
 import re
 import shutil
@@ -24,7 +30,9 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from watermark import config as _config
 from watermark.air.aermod.model import CONC_UNIT
+from watermark.air.aermod.naaqs import ordinal
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 
@@ -33,6 +41,7 @@ log = get_logger(__name__)
 # AERMOD's fixed control-file name (it reads ./aermod.inp from its working directory).
 _CONTROL_NAME = "aermod.inp"
 _OUTPUT_NAME = "aermod.out"
+ENGINE_UNAVAILABLE_NOTE = "AERMOD engine unavailable (binary not located)"
 
 
 @dataclass(frozen=True)
@@ -70,9 +79,13 @@ class AermodResult:
 def aermod_bin(settings: Settings | None = None) -> Path | None:
     """Resolve the AERMOD executable, or ``None`` if it can't be found.
 
-    Order: the ``WATERMARK_AERMOD_BIN`` setting (an explicit path) → ``aermod`` on ``PATH``
-    → nothing. A configured path that doesn't exist resolves to ``None`` (and is logged),
-    never a broken command handed to ``subprocess``.
+    Order: the ``WATERMARK_AERMOD_BIN`` setting (an explicit path) → this repository's own
+    pinned build (``.aermod/bin/aermod``, installed by ``mise run aermod-build`` from the source
+    pinned in ``.aermod.toml``) → ``aermod`` on ``PATH`` → nothing. The pinned build outranks
+    ``PATH`` for the reason ``.yidam/bin`` does: a result is only reproducible against a stated
+    engine, and whatever ``aermod`` another install left on ``PATH`` is not one. A configured
+    path that doesn't exist resolves to ``None`` (and is logged), never a broken command handed
+    to ``subprocess``.
     """
     settings = settings or get_settings()
     configured = settings.aermod_bin.strip()
@@ -82,6 +95,9 @@ def aermod_bin(settings: Settings | None = None) -> Path | None:
             return p
         log.info("aermod.bin_missing", configured=configured)
         return None
+    pinned = _config.repo_aermod_dir() / "bin" / "aermod"
+    if pinned.is_file():
+        return pinned
     found = shutil.which("aermod")
     return Path(found) if found else None
 
@@ -119,24 +135,72 @@ def _scratch_path(work: Path, name: str) -> Path:
 
 
 _SUMMARY_RE = re.compile(r"A Total of\s+(\d+)\s+(Fatal Error|Warning) Message", re.IGNORECASE)
+_EXECUTION_RE = re.compile(r"Message Summary\s*:\s*AERMOD Model Execution", re.IGNORECASE)
+# One line of a message listing: `` RE W228     248       DISCAR: Default(s) Used …``.
+_MESSAGE_RE = re.compile(r"^\s*([A-Z]{2})\s+(W\d{3})\s+\d+\s+(.*\S)\s*$")
 
 
 def parse_message_summary(out_text: str) -> tuple[int, int] | None:
-    """``(fatal_errors, warnings)`` from the ``aermod.out`` message summary, or ``None``.
+    """``(fatal_errors, warnings)`` from the ``aermod.out`` message summaries, or ``None``.
 
-    AERMOD closes ``aermod.out`` with a *Message Summary* (``A Total of   N Fatal Error
-    Message(s)`` / ``Warning Message(s)``) — its authoritative statement of whether the run is
-    usable. The process exit code is not: a run can exit 0 having reported fatal errors.
+    AERMOD writes TWO summaries (``A Total of   N Fatal Error Message(s)`` / ``Warning
+    Message(s)``): one after reading the deck (*Model Setup*) and one after the run (*Model
+    Execution*). They are its authoritative statement of whether the run is usable; the exit
+    code is not, since a run can exit 0 having reported fatal errors. A fatal error in either
+    counts. A clean setup summary with no execution summary is a run that stopped part-way —
+    ``None``, like no summary at all, because its completion is unconfirmed.
     """
-    counts: dict[str, int] = {}
+    fatal: list[int] = []
+    warnings: list[int] = []
     for m in _SUMMARY_RE.finditer(out_text):
-        counts.setdefault(m.group(2).lower(), int(m.group(1)))
-    if "fatal error" not in counts:
+        (fatal if m.group(2).lower() == "fatal error" else warnings).append(int(m.group(1)))
+    if not fatal:
         return None
-    return counts["fatal error"], counts.get("warning", 0)
+    if max(fatal) == 0 and not _EXECUTION_RE.search(out_text):
+        return None
+    return max(fatal), (warnings[-1] if warnings else 0)
 
 
-def _parse_out_banner(out_text: str) -> str:
+@dataclass(frozen=True)
+class MessageTally:
+    """One AERMOD warning code as the run reported it: how often, and what it said first."""
+
+    code: str  # e.g. ``W206``
+    pathway: str  # the deck pathway it was raised on (``CO``, ``RE``, ``ME``, ``MX``…)
+    count: int
+    first: str  # the first message's text, whitespace collapsed
+
+
+def parse_warning_tally(out_text: str) -> list[MessageTally]:
+    """Every warning in ``aermod.out``'s last message listing, grouped by code.
+
+    The listing is repeated under each summary; the last is the complete one. A count alone
+    hides what was warned about — a deck option AERMOD overrode reads the same as a default it
+    filled in — so a committed run records the codes.
+    """
+    start = out_text.rfind("WARNING MESSAGES")
+    if start < 0:
+        return []
+    found: dict[str, MessageTally] = {}
+    for line in out_text[start:].splitlines()[1:]:
+        m = _MESSAGE_RE.match(line)
+        if m is None:
+            if line.strip().startswith("***"):
+                break  # the listing's closing rule
+            continue
+        pathway, code, text = m.group(1), m.group(2), " ".join(m.group(3).split())
+        seen = found.get(code)
+        found[code] = (
+            MessageTally(code=code, pathway=pathway, count=1, first=text)
+            if seen is None
+            else MessageTally(
+                code=code, pathway=seen.pathway, count=seen.count + 1, first=seen.first
+            )
+        )
+    return sorted(found.values(), key=lambda t: t.code)
+
+
+def parse_out_banner(out_text: str) -> str:
     """Pull the AERMOD version banner (e.g. ``VERSION 23132``) from ``aermod.out``."""
     for line in out_text.splitlines():
         s = line.strip()
@@ -145,13 +209,88 @@ def _parse_out_banner(out_text: str) -> str:
     return ""
 
 
+class PlotfileError(ValueError):
+    """A plotfile that cannot be a result: a non-finite value, or labels that are not the
+    statistic it is being read as."""
+
+
+@dataclass(frozen=True)
+class PlotfileLabels:
+    """What a plotfile says about itself, in AERMOD's own words — never taken from the deck."""
+
+    model_options: tuple[str, ...]  # its ``MODELING OPTIONS USED`` line (``FLAT``, ``ARM2``…)
+    statistic: str  # its ``PLOT FILE OF …`` line, whitespace collapsed
+    averages: frozenset[str]  # every value of the AVE column (``1-HR``, ``ANNUAL``)
+    ranks: frozenset[str]  # every value of the RANK column; an annual file has NUM YRS there
+
+
+def read_plotfile_labels(text: str) -> PlotfileLabels:
+    """The options, statistic, and AVE / RANK columns a plotfile carries."""
+    options: tuple[str, ...] = ()
+    statistic = ""
+    averages: set[str] = set()
+    ranks: set[str] = set()
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith("*"):
+            body = line.lstrip("* ")
+            if body.upper().startswith("MODELING OPTIONS USED:"):
+                options = tuple(body.split(":", 1)[1].split())
+            elif body.upper().startswith("PLOT FILE OF"):
+                statistic = " ".join(body.split())
+            continue
+        parts = line.split()
+        if len(parts) >= 9:
+            averages.add(parts[6])
+            ranks.add(parts[8])
+    return PlotfileLabels(
+        model_options=options,
+        statistic=statistic,
+        averages=frozenset(averages),
+        ranks=frozenset(ranks),
+    )
+
+
+def plotfile_label_problems(
+    labels: PlotfileLabels, *, ave_period: str, rank: int | None, daily_max: bool = False
+) -> list[str]:
+    """Why a plotfile is not the statistic ``ave_period`` / ``rank`` names; empty when it is.
+
+    The file's own columns decide, so relabelling a file (in a manifest, or by renaming it)
+    cannot turn an annual mean into a 1-hour value. ``rank`` is ``None`` for an annual or
+    period mean, which carries no rank.
+    """
+    want_ave = f"{ave_period}-HR" if ave_period.isdigit() else ave_period
+    problems: list[str] = []
+    if labels.averages != {want_ave}:
+        problems.append(
+            f"its AVE column reads {sorted(labels.averages) or 'nothing'}, not {want_ave}"
+        )
+    if rank is not None:
+        want_rank = ordinal(rank)
+        if labels.ranks != {want_rank}:
+            problems.append(
+                f"its RANK column reads {sorted(labels.ranks) or 'nothing'}, not {want_rank}"
+            )
+        if daily_max != ("MAX DAILY" in labels.statistic.upper()):
+            problems.append(
+                f"its header reads '{labels.statistic}', which "
+                + ("is not" if daily_max else "is")
+                + " a daily-maximum statistic"
+            )
+    return problems
+
+
 def parse_plotfile(text: str, *, ave_period: str, group: str = "ALL") -> list[ReceptorConc]:
     """Parse an AERMOD ``PLOTFILE`` into per-receptor concentrations.
 
     The plotfile is a fixed columnar text format: comment lines start with ``*``; each data
     row is ``X  Y  CONC  ZELEV  ZHILL  ZFLAG  AVE  GRP  NUM_HRS  NET_ID``. We read X, Y and
     the concentration (µg/m³) and tag them with the caller's averaging period / group (the
-    AVE/GRP columns echo these but the filename is what selected the period).
+    AVE/GRP columns echo these; :func:`plotfile_label_problems` checks them).
+
+    A non-finite value raises :class:`PlotfileError`. ``NaN > standard`` is ``False``, so a NaN
+    that reached a comparison would read as "not over" — it must never get that far.
     """
     out: list[ReceptorConc] = []
     for raw in text.splitlines():
@@ -165,8 +304,170 @@ def parse_plotfile(text: str, *, ave_period: str, group: str = "ALL") -> list[Re
             x, y, conc = float(parts[0]), float(parts[1]), float(parts[2])
         except ValueError:
             continue  # a header row that slipped the '*' convention — skip it
+        if not (math.isfinite(x) and math.isfinite(y) and math.isfinite(conc)):
+            raise PlotfileError(
+                f"the {ave_period} plotfile holds a non-finite value at row {len(out) + 1} "
+                f"({parts[0]}, {parts[1]}, {parts[2]})"
+            )
         out.append(ReceptorConc(x_m=x, y_m=y, conc=conc, ave_period=ave_period, group=group))
     return out
+
+
+@dataclass(frozen=True)
+class RawRun:
+    """What one AERMOD execution left behind, unparsed — the bytes a committed run is cut from.
+
+    ``plotfile_texts`` holds only the plotfiles the run actually wrote. ``timed_out`` runs carry
+    no output at all.
+    """
+
+    binary: Path
+    returncode: int | None
+    out_text: str = ""
+    stderr: str = ""
+    plotfile_texts: dict[str, str] = field(default_factory=dict)
+    timed_out: bool = False
+
+
+def execute(
+    inp_text: str,
+    *,
+    plotfiles: dict[str, str],
+    met_files: dict[str, str] | None = None,
+    met_paths: dict[str, Path] | None = None,
+    timeout_s: int = 600,
+    settings: Settings | None = None,
+) -> RawRun | None:
+    """Run an AERMOD deck in a scratch dir and return its raw outputs, or ``None`` with no engine.
+
+    ``met_files`` maps a filename (as named in the deck's ``ME`` pathway) to text contents;
+    ``met_paths`` maps one to a file on disk, copied byte-for-byte (a real AERMET pair is
+    megabytes, and its bytes are what a committed run records the hash of).
+    """
+    settings = settings or get_settings()
+    binary = aermod_bin(settings)
+    if binary is None:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        (work / _CONTROL_NAME).write_text(inp_text, encoding="utf-8")
+        for name, content in (met_files or {}).items():
+            _scratch_path(work, name).write_text(content, encoding="utf-8")
+        for name, src in (met_paths or {}).items():
+            shutil.copyfile(src, _scratch_path(work, name))
+        try:
+            proc = subprocess.run(
+                [str(binary)],
+                cwd=work,
+                capture_output=True,
+                timeout=timeout_s,
+                text=True,
+            )
+        except subprocess.TimeoutExpired:
+            log.info("aermod.run_failed", timeout_s=timeout_s)
+            return RawRun(binary=binary, returncode=None, timed_out=True)
+        out_text = (
+            (work / _OUTPUT_NAME).read_text(encoding="utf-8", errors="replace")
+            if (work / _OUTPUT_NAME).is_file()
+            else proc.stdout
+        )
+        texts = {
+            ave: (work / fname).read_text(encoding="utf-8", errors="replace")
+            for ave, fname in plotfiles.items()
+            if (work / fname).is_file()
+        }
+    return RawRun(
+        binary=binary,
+        returncode=proc.returncode,
+        out_text=out_text,
+        stderr=proc.stderr,
+        plotfile_texts=texts,
+    )
+
+
+def result_from_raw(
+    raw: RawRun,
+    *,
+    pollutant: str = "",
+    group: str = "ALL",
+    timeout_s: int = 600,
+    settings: Settings | None = None,
+) -> AermodResult:
+    """Read one execution's outputs into an :class:`AermodResult` (AERMOD's verdict first)."""
+    if raw.timed_out:
+        return AermodResult(
+            available=True,
+            pollutant=pollutant,
+            engine_version=engine_version(settings),
+            note=f"AERMOD timed out after {timeout_s}s",
+        )
+    version = parse_out_banner(raw.out_text) or engine_version(settings)
+    if raw.returncode != 0:
+        log.info("aermod.run_failed", returncode=raw.returncode)
+        return AermodResult(
+            available=True,
+            pollutant=pollutant,
+            engine_version=version,
+            note=f"AERMOD exited {raw.returncode}: {raw.stderr.strip()[:200]}",
+        )
+
+    # Trust AERMOD's message summary, not the exit code (AQ-24): a fatal error or a missing
+    # summary means the plotfiles (if any) are not a usable result.
+    summary = parse_message_summary(raw.out_text)
+    if summary is None or summary[0] > 0:
+        fatal = summary[0] if summary else None
+        log.info("aermod.run_failed", fatal_errors=fatal, summary=summary is not None)
+        return AermodResult(
+            available=True,
+            pollutant=pollutant,
+            engine_version=version,
+            fatal_errors=fatal,
+            warnings=summary[1] if summary else None,
+            note=(
+                f"AERMOD reported {fatal} fatal error(s) — see aermod.out"
+                if summary
+                else "AERMOD wrote no message summary — the run's completion is unconfirmed"
+            ),
+        )
+    fatal_errors, warnings = summary
+
+    receptors: list[ReceptorConc] = []
+    max_conc: dict[str, float] = {}
+    try:
+        for ave, text in raw.plotfile_texts.items():
+            recs = parse_plotfile(text, ave_period=ave, group=group)
+            receptors.extend(recs)
+            if recs:
+                max_conc[ave] = max(r.conc for r in recs)
+    except PlotfileError as exc:
+        # A non-finite value is no result at all: nothing of this run is screened.
+        log.info("aermod.run_failed", reason=str(exc))
+        return AermodResult(
+            available=True,
+            pollutant=pollutant,
+            engine_version=version,
+            fatal_errors=fatal_errors,
+            warnings=warnings,
+            note=f"AERMOD's output is not a usable result: {exc}",
+        )
+
+    return AermodResult(
+        available=True,
+        pollutant=pollutant,
+        receptors=tuple(receptors),
+        max_conc=max_conc,
+        engine_version=version,
+        fatal_errors=fatal_errors,
+        warnings=warnings,
+        note="; ".join(
+            n
+            for n in (
+                "" if receptors else "run completed but produced no plotfile receptors",
+                f"AERMOD reported {warnings} warning(s) — see aermod.out" if warnings else "",
+            )
+            if n
+        ),
+    )
 
 
 def run(
@@ -187,93 +488,15 @@ def run(
     ``AermodResult(available=False)`` if the engine can't be located.
     """
     settings = settings or get_settings()
-    binary = aermod_bin(settings)
-    if binary is None:
-        return AermodResult(available=False, note="AERMOD engine unavailable (binary not located)")
-
-    with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp)
-        (work / _CONTROL_NAME).write_text(inp_text, encoding="utf-8")
-        for name, content in met_files.items():
-            _scratch_path(work, name).write_text(content, encoding="utf-8")
-
-        try:
-            proc = subprocess.run(
-                [str(binary)],
-                cwd=work,
-                capture_output=True,
-                timeout=timeout_s,
-                text=True,
-            )
-        except subprocess.TimeoutExpired:
-            log.info("aermod.run_failed", timeout_s=timeout_s)
-            return AermodResult(
-                available=True,
-                pollutant=pollutant,
-                engine_version=engine_version(settings),
-                note=f"AERMOD timed out after {timeout_s}s",
-            )
-        out_text = (
-            (work / _OUTPUT_NAME).read_text(encoding="utf-8")
-            if (work / _OUTPUT_NAME).is_file()
-            else proc.stdout
-        )
-        version = _parse_out_banner(out_text) or engine_version(settings)
-
-        if proc.returncode != 0:
-            log.info("aermod.run_failed", returncode=proc.returncode)
-            return AermodResult(
-                available=True,
-                pollutant=pollutant,
-                engine_version=version,
-                note=f"AERMOD exited {proc.returncode}: {proc.stderr.strip()[:200]}",
-            )
-
-        # Trust AERMOD's message summary, not the exit code (AQ-24): a fatal error or a missing
-        # summary means the plotfiles (if any) are not a usable result.
-        summary = parse_message_summary(out_text)
-        if summary is None or summary[0] > 0:
-            fatal = summary[0] if summary else None
-            log.info("aermod.run_failed", fatal_errors=fatal, summary=summary is not None)
-            return AermodResult(
-                available=True,
-                pollutant=pollutant,
-                engine_version=version,
-                fatal_errors=fatal,
-                warnings=summary[1] if summary else None,
-                note=(
-                    f"AERMOD reported {fatal} fatal error(s) — see aermod.out"
-                    if summary
-                    else "AERMOD wrote no message summary — the run's completion is unconfirmed"
-                ),
-            )
-        fatal_errors, warnings = summary
-
-        receptors: list[ReceptorConc] = []
-        max_conc: dict[str, float] = {}
-        for ave, fname in plotfiles.items():
-            fpath = work / fname
-            if not fpath.is_file():
-                continue
-            recs = parse_plotfile(fpath.read_text(encoding="utf-8"), ave_period=ave, group=group)
-            receptors.extend(recs)
-            if recs:
-                max_conc[ave] = max(r.conc for r in recs)
-
-    return AermodResult(
-        available=True,
-        pollutant=pollutant,
-        receptors=tuple(receptors),
-        max_conc=max_conc,
-        engine_version=version,
-        fatal_errors=fatal_errors,
-        warnings=warnings,
-        note="; ".join(
-            n
-            for n in (
-                "" if receptors else "run completed but produced no plotfile receptors",
-                f"AERMOD reported {warnings} warning(s) — see aermod.out" if warnings else "",
-            )
-            if n
-        ),
+    raw = execute(
+        inp_text,
+        met_files=met_files,
+        plotfiles=plotfiles,
+        timeout_s=timeout_s,
+        settings=settings,
+    )
+    if raw is None:
+        return AermodResult(available=False, note=ENGINE_UNAVAILABLE_NOTE)
+    return result_from_raw(
+        raw, pollutant=pollutant, group=group, timeout_s=timeout_s, settings=settings
     )

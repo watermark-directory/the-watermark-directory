@@ -275,6 +275,27 @@ def test_written_yaml_has_no_null_or_empty_keys(tmp_path: Path) -> None:
     assert "ttl_days" not in text  # an unset optional is omitted, not null
 
 
+def test_a_dataset_can_differ_from_its_collections_producer(tmp_path: Path) -> None:
+    """One directory, three ways of being made: the station record and the AERMET output are
+    connector-produced by different commands, and the met inputs between them are hand-authored.
+    A collection-level hint alone would call the hand-authored file regenerable."""
+    settings = _settings(tmp_path)
+    for site in ("lima", "portsmouth"):
+        _write(settings, f"reference/air/{site}/met-stations.yaml")
+        _write(settings, f"reference/air/{site}/met-inputs.yaml")
+        _write(settings, f"reference/air/{site}/met/met.yaml")
+    backfill(scopes=("reference",), apply=True, settings=settings)
+    made = {e.id: e.producer for e in load_entries(settings=settings)}
+
+    assert made["air-met-stations"].command == "air stations"
+    assert (made["air-met-met"].command, made["air-met-met"].connector_ref) == (
+        "air met",
+        "watermark.air.metbuild",
+    )
+    assert made["air-met-inputs"].kind == "manual"
+    assert made["air-met-inputs"].command is None and made["air-met-inputs"].connector_ref is None
+
+
 # --- regression guard against the real committed catalog -----------------------------------
 def test_committed_catalog_is_in_sync_with_data_tree() -> None:
     """The committed stubs cover the data tree: a dry-run backfill creates/refreshes nothing.

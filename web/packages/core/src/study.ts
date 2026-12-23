@@ -1102,10 +1102,12 @@ export function chapterNumber(id: string): number {
   return i + 1;
 }
 
-/** The two `air-dispersion` fields that say whether a row is a run (`DispersionResult`). */
+/** The `air-dispersion` fields that say whether a row is a run (`DispersionResult`). */
 export interface DispersionRow {
+  pollutant?: string;
   available?: boolean;
   screens?: unknown[];
+  run?: { state?: string } | null;
 }
 
 /** At least one row is an actual dispersion run: `available`, with a screen in it. */
@@ -1117,20 +1119,52 @@ export function hasDispersionRun(rows: readonly DispersionRow[]): boolean {
  * The air chapter's probe (`impact_study.py` `_dispersion_not_run`). The `air-dispersion` feed
  * exists the moment a site has a facility and a wired permit: its rows carry the model deck's
  * scope and the NAAQS basis whether or not the engine ran. A row is a RUN only when it is
- * `available` and holds at least one screen. With no such row nothing has been screened, so
- * the chapter is `partial` and says what is and is not on the record. The inventory is named
- * only where the `air-scenarios` feed carries it.
+ * `available` and holds at least one screen. The chapter is `data` only when EVERY pollutant
+ * the site screens has such a row: one current pollutant must not stand for a site whose other
+ * run went stale, since the stale one may be the one over its standard. Otherwise it is
+ * `partial` and says which pollutant's run is stale or absent. The inventory is named only
+ * where the `air-scenarios` feed carries it.
  */
 export function dispersionNotRun(slug: string): string[] {
   const rows = hasFeed("air-dispersion", slug) ? loadFeed<DispersionRow[]>("air-dispersion", slug) : [];
-  if (hasDispersionRun(rows)) return [];
-  const onRecord =
-    feedRows(slug, "air-scenarios") > 0
+  return dispersionFlags(rows, feedRows(slug, "air-scenarios") > 0);
+}
+
+const isRun = (r: DispersionRow): boolean => r.available === true && (r.screens?.length ?? 0) > 0;
+
+/** "the NOx run is" / "the NOx and CO runs are": the subject of a flag sentence. */
+const pluralRuns = (pollutants: string[]): string =>
+  pollutants.length === 1 ? `the ${pollutants[0]} run is` : `the ${pollutants.join(" and ")} runs are`;
+
+/**
+ * Why the air chapter is not `data`; empty when it is (`impact_study.py` `dispersion_flags`).
+ * Pure over the feed rows so both languages are held to `study.airFlags.fixture.json`.
+ */
+export function dispersionFlags(rows: readonly DispersionRow[], hasInventory: boolean): string[] {
+  const ran = rows.filter(isRun);
+  if (rows.length > 0 && ran.length === rows.length) return [];
+  const rest = rows.filter((r) => !isRun(r));
+  const stale = rest.filter((r) => r.run?.state === "stale").map((r) => String(r.pollutant));
+  const absent = rest.filter((r) => r.run?.state !== "stale").map((r) => String(r.pollutant));
+  if (ran.length === 0 && stale.length === 0) {
+    const onRecord = hasInventory
       ? "the permit-basis emissions inventory and the dispersion model deck are"
       : "the dispersion model deck is";
-  return [
-    `${onRecord} on the record, but the dispersion engine has not been run — no concentration is published`,
-  ];
+    return [
+      `${onRecord} on the record, but the dispersion engine has not been run — no concentration is published`,
+    ];
+  }
+  const flags: string[] = [];
+  if (stale.length > 0)
+    flags.push(
+      `${pluralRuns(stale)} stale: the inputs changed after modeling, so the concentrations are withheld until a re-run`,
+    );
+  if (absent.length > 0) flags.push(`${pluralRuns(absent)} not committed, so no concentration is published`);
+  if (ran.length > 0)
+    flags.push(
+      `the published screen covers only ${ran.map((r) => String(r.pollutant)).join(" and ")}, which says nothing about the rest`,
+    );
+  return flags;
 }
 
 // --- status derivation ---------------------------------------------------------------------

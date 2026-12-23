@@ -851,7 +851,31 @@ from watermark.sites import (
 #   compared; `false` means at least one period was compared and none is over. Additive for feed
 #   READERS (no frontend code reads the field), but a pre-2.17 air-dispersion.schema.json rejects
 #   the null — MINOR, schema refresh required.
-CONTRACT_VERSION = "2.17.0"
+# 2.18.0: an `air-dispersion` row can carry a result (the committed-run path). The export no
+#   longer calls the AERMOD engine — a concentration computed at export time exists only on a
+#   machine with the engine, and CI and production export without one, so no published row in the
+#   network ever held one. A row is now read from a COMMITTED RUN (`data/scenarios/air-dispersion/<site>/<pollutant>/`,
+#   written by `watermark air run`) and gains `run`: that run's manifest — the engine banner and
+#   binary hash, the hash of the deck it executed, the met pair's identity and how its surface
+#   characteristics were chosen, AERMOD's message summary, the date — plus `state` (`current` /
+#   `stale`) and `reasons`. A run whose deck no longer matches the one the current permit, fleet
+#   and profile generate is `stale`: the row keeps `run`, publishes no screens and reads
+#   `available: false`. `run` is null where no run is committed, and such a row's `note` now
+#   says that instead of "binary not located" (it no longer depends on the exporting machine).
+#   Three corrections ride along. (1) Per-period `exceeds_naaqs` is `bool | null` on both feeds'
+#   rows (`air-dispersion.screens[]`, `air-dispersion-field.periods[]`): null when there is no
+#   peak or no standard, never `false` beside a null peak. (2) The caveats of a row with no
+#   result describe the deck and open by saying nothing was run, instead of "each screened value
+#   is…" beside zero screens. (3) The fleet caveat tells units at the fleet's own permit rate
+#   (Portsmouth's P095-P186) from units rated separately. Additive for feed READERS of `run`; a
+#   pre-2.18 schema rejects the new key and the nulls — MINOR, schema refresh required.
+#   Each row also carries `standards` (the standard and statistic for every period that has one,
+#   run or no run), so a pollutant whose run is stale keeps its rows on the table with the peak
+#   withheld. `run.terrain` and the new `run.model_options` are AERMOD's own statement of what
+#   it ran (its plotfiles' MODELING OPTIONS USED line), never the deck's request;
+#   `run.warning_tally` lists its warnings by message code, and `run.plotfiles[].statistic` is
+#   each plotfile's own header.
+CONTRACT_VERSION = "2.18.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -2121,7 +2145,10 @@ class DispersionPeriodField(BaseModel):
     values: list[float | None] = Field(default_factory=list)  # µg/m³, row-major; null = no receptor
     max_conc_ug_m3: float | None = None  # peak over the grid, when receptors are present
     naaqs_ug_m3: float | None = None  # the standard for this (pollutant, period), when one exists
-    exceeds_naaqs: bool = False  # peak > standard (screening only — a flag, not a violation)
+    # peak > standard (screening only — a flag, not a violation). Tri-state, like the screen's
+    # ``any_naaqs_exceeded``: ``None`` when there is no peak or no standard to compare, so a
+    # field nothing was modeled for never reads "not over".
+    exceeds_naaqs: bool | None = None
 
 
 class DispersionField(BaseModel):
@@ -2195,7 +2222,7 @@ class DispersionField(BaseModel):
                     values=values,
                     max_conc_ug_m3=peak,
                     naaqs_ug_m3=std,
-                    exceeds_naaqs=bool(std is not None and peak is not None and peak > std),
+                    exceeds_naaqs=(peak > std if std is not None and peak is not None else None),
                 )
             )
         return cls(
