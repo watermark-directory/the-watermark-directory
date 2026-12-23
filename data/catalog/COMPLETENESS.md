@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-23T22:52:59.006474+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-23T23:15:37.162902+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
 - **311** catalogued datasets — **257** reviewed.
-- **303** present · **1** stale · **7** LFS pointer (not materialized in this checkout).
-- Against the clock: **15** current · **1** overdue · **23** on a schedule but undated · **272** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **297** present · **7** stale · **7** LFS pointer (not materialized in this checkout).
+- Against the clock: **22** current · **7** overdue · **23** on a schedule but undated · **259** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -21,7 +21,7 @@ Snapshot reconciled: **2026-12-23T22:52:59.006474+00:00**. Regenerate with `wate
 | derived | derived | 1 | 1 | 0 | 0 |
 | extracted | aedg | 2 | 2 | 0 | 0 |
 | extracted | akron | 1 | 1 | 0 | 0 |
-| extracted | american-township | 2 | 2 | 0 | 0 |
+| extracted | american-township | 2 | 1 | 1 | 0 |
 | extracted | ashville | 1 | 1 | 0 | 0 |
 | extracted | athens | 1 | 1 | 0 | 0 |
 | extracted | bowling-green | 2 | 2 | 0 | 0 |
@@ -31,7 +31,7 @@ Snapshot reconciled: **2026-12-23T22:52:59.006474+00:00**. Regenerate with `wate
 | extracted | coshocton | 1 | 1 | 0 | 0 |
 | extracted | defiance | 1 | 1 | 0 | 0 |
 | extracted | extracted | 2 | 2 | 0 | 0 |
-| extracted | findlay | 6 | 6 | 0 | 0 |
+| extracted | findlay | 6 | 4 | 2 | 0 |
 | extracted | fort-recovery | 1 | 1 | 0 | 0 |
 | extracted | fort-wayne | 3 | 3 | 0 | 0 |
 | extracted | fremont | 1 | 1 | 0 | 0 |
@@ -48,12 +48,12 @@ Snapshot reconciled: **2026-12-23T22:52:59.006474+00:00**. Regenerate with `wate
 | extracted | lordstown | 1 | 1 | 0 | 0 |
 | extracted | mansfield | 1 | 1 | 0 | 0 |
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
-| extracted | meetings | 1 | 1 | 0 | 0 |
+| extracted | meetings | 1 | 0 | 1 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
 | extracted | oepa | 37 | 37 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
-| extracted | perry-township | 1 | 1 | 0 | 0 |
+| extracted | perry-township | 1 | 0 | 1 | 0 |
 | extracted | piketon | 1 | 1 | 0 | 0 |
 | extracted | plans | 1 | 1 | 0 | 0 |
 | extracted | portsmouth | 2 | 2 | 0 | 0 |
@@ -61,7 +61,7 @@ Snapshot reconciled: **2026-12-23T22:52:59.006474+00:00**. Regenerate with `wate
 | extracted | regulatory | 2 | 2 | 0 | 0 |
 | extracted | sandusky | 3 | 3 | 0 | 0 |
 | extracted | shalersville | 1 | 1 | 0 | 0 |
-| extracted | shawnee-township | 1 | 1 | 0 | 0 |
+| extracted | shawnee-township | 1 | 0 | 1 | 0 |
 | extracted | sidney | 5 | 5 | 0 | 0 |
 | extracted | sos | 1 | 1 | 0 | 0 |
 | extracted | springfield | 2 | 2 | 0 | 0 |
@@ -168,4 +168,10 @@ Snapshot reconciled: **2026-12-23T22:52:59.006474+00:00**. Regenerate with `wate
 
 | dataset | scope | state |
 | --- | --- | --- |
+| `american-township-meetings` | extracted | stale |
+| `allen-township-meetings` | extracted | stale |
+| `hancock-county-commissioners-meetings` | extracted | stale |
 | `legal-datacenter-ballot-2026-11` | extracted | stale |
+| `meetings` | extracted | stale |
+| `perry-township-meetings` | extracted | stale |
+| `shawnee-township-meetings` | extracted | stale |

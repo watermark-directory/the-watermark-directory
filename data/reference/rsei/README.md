@@ -155,7 +155,7 @@ Regenerate: `watermark rsei`
 
 ### `rsei-inventory` — {county_state} RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)
 
-Source: EPA RSEI Public Data Set v2.3.12 (EPA gaftp Public Release Data), version v2312 · License: U.S. Government work (public domain) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+Source: EPA RSEI Public Data Set v2.3.12 (EPA gaftp Public Release Data), version v2312 · License: U.S. Government work (public domain) · Access: public · Site scope: slug-scoped · Refresh: annual, last 2026-07-04
 
 Regenerate: `watermark rsei`
 

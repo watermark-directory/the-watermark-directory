@@ -25,7 +25,11 @@ storage:
   media_type: application/x-yaml
   lfs: false
 refresh:
-  cadence: on-demand
+  # On a clock since #2420. The committed roster prints the trustees' schedule verbatim: "1st &
+  # 3rd Tuesday, 6:30 PM" (data/reference/subdivisions/subdivisions.yaml). A body that meets at
+  # least monthly publishes at least monthly, so `monthly` is the slowest clock its own schedule
+  # allows. `last_refreshed` is the download manifest's own `meta.generated_at`.
+  cadence: monthly
   last_refreshed: '2026-06-08'
 provenance: connector
 tags:
