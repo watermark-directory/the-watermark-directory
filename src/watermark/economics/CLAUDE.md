@@ -16,6 +16,15 @@ costs, plus the stylized facility→price-pressure sensitivity. Defers to the ro
   **`watermark.states`**'s `STATE_NAME` map (the three series are templated by state code). That
   module is the one home for per-state jurisdiction facts — the readable name and the retail PUC —
   shared with the grid stack, which used to keep its own copies (H2/#1645).
+- **`odod_local_incentives.py` + `local_incentives.py` — Ohio's CRA / EZ / TIF registers.** A
+  Tableau guest session, not an API, and its failures look like answers: an unknown filter name is
+  ignored (statewide rows come back), the EZ view defaults to report year 2021, EZ terms **sum over
+  report years** unless one is selected, and CRA annual figures carry no year. Every pull checks
+  each; don't add a filtered pull without its check. Scope is the registered Ohio sites' counties,
+  read off `SITES`. Which row is a site's own instrument is a reviewed judgement in
+  `data/reference/odd-local-incentives/site-instruments.yaml`, re-tested on every
+  `watermark local-incentives`: a lost match refuses the write. An exempted value is never turned
+  into tax forgone; the "foregone" fields are the filings' own. It feeds no bundle feed.
 - **`baseline.py` → `EconomicBaseline`.** QCEW across two trend years (default 2018/2023) folded
   with an optional ACS5 population series → the newest year's full sector mix (`latest`), the
   employment `trend`, `population` (omitted, not faked, when no Census key/fixture), and a
