@@ -53,7 +53,11 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   drift, so the gate, its `corpus-index.updated` exemption and the weekly re-export are gone.
   CI's `bundles` job still exports every site — as a required "does it still export" gate and as
   the artifact the frontend jobs build against. `corpus-index.updated` is a git date, so any job
-  that exports needs full history (`fetch-depth: 0`).
+  whose bundle is published or built against needs full history (`fetch-depth: 0` — `bundles`
+  here, the build job in `pages.yml`). A shallow clone does not fail the date walk, it dates
+  every row to HEAD, so `corpus_index._git_commit_dates` refuses one: `updated: null` on every
+  row plus an ERROR log (`corpus_index.shallow_clone`). It does not raise, because the test
+  shards check out at depth 1 and export through the shared fixtures.
 - **`objectstore.py`** backs the object-store CLI (serving real source bytes from R2), not the
   bundle.
 - The legacy Python SSG (`build.py` / `render.py` / `nav` / `templates/` / `assets/`, the

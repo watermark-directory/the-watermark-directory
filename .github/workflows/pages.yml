@@ -77,6 +77,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+        # Full history, no blobs — load-bearing, the same trade ci.yml's `bundles` job makes.
+        # `corpus-index.updated` (the wiki node index's "Updated" column) comes from `git log --
+        # data`, and the default depth-1 checkout does not fail that walk: its boundary commit
+        # lists every path in the tree, so every row reads HEAD's date. Production published
+        # exactly that — every dated row carried the day of the deploy. The exporter now
+        # refuses to date anything from a shallow clone (null + an ERROR log, see
+        # watermark.site.corpus_index._git_commit_dates), so dropping these two lines blanks
+        # the column instead of faking it. `filter: blob:none` keeps the clone to commits and
+        # trees; the walk runs `--no-renames`, so it never asks for a historical blob.
+        #
         # No LFS (intentional — don't add `lfs: true`): the site builds from the JSON
         # bundle emitted by the watermarkBundle Vite plugin (`uv run watermark --site
         # <slug> export`) and never serves source bytes, so the 3,586 MiB corpus isn't
