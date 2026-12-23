@@ -110,3 +110,14 @@ def test_county_slug() -> None:
     assert oww.county_slug("Allen") == "allen"
     assert oww.county_slug("Allen County, OH") == "allen"
     assert oww.county_slug("Van Wert County, OH") == "van-wert"
+
+
+def test_census_path_is_an_ohio_county_only(tmp_path) -> None:
+    # The files are named for the bare county, and "Allen" names a county in Ohio AND in Indiana.
+    # The slug cannot tell them apart, so the FIPS has to: this is an Ohio DNR dataset.
+    assert oww.county_slug("Allen County, IN") == oww.county_slug("Allen County, OH")
+    ohio = oww.census_path("Allen County, OH", "39003", tmp_path)
+    assert ohio == tmp_path / "ohio-waterwells" / "allen.csv"
+    assert oww.census_path("Allen County, IN", "18003", tmp_path) is None
+    # An Ohio county that has not been pulled still resolves: that absence is the caller's to see.
+    assert oww.census_path("Putnam County, OH", "39137", tmp_path) is not None

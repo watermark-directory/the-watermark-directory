@@ -2054,6 +2054,23 @@ export interface OpenQuestionItem {
   signal?: string | null; // the cell's signal strength ("anchor"|"strong"|"moderate"|"watch")
 }
 
+/**
+ * The open questions that are `slug`'s OWN, out of a site's `open-questions` feed.
+ *
+ * A peer's feed is already its own. The reference build's is not, on purpose: Lima hosts the
+ * network's hypothesis matrix, so its feed carries every site's `[open]` cell, and the
+ * network-global `/wiki/open-questions` board reads exactly that. A per-site page reading the same
+ * feed raw publishes those threads under Lima's URL: `/network/lima/study/missing` listed "Open
+ * thread — H1 Water & Coercion @ van-wert" as one of "the site's open questions", with eight more.
+ *
+ * So a per-site reader filters here and the wiki does not. A matrix thread says whose it is in its
+ * id (`hyp:<hypothesis>:<site>`, minted by `watermark.site.open_questions`); a lead comes from the
+ * site's own leads store and is always its own.
+ */
+export function siteOpenQuestions(rows: readonly OpenQuestionItem[], slug: string): OpenQuestionItem[] {
+  return rows.filter((q) => q.origin !== "hypothesis" || q.id === `hyp:${q.hypothesis ?? ""}:${slug}`);
+}
+
 // --- corpus-index feed (`bosc.site.feeds.CorpusNodeItem`, issue #1573, epic #1560 wk C) ------
 /** The BOSC display kind of a corpus node — the yidam `class` folds several of these into one. */
 export type CorpusNodeKind =
