@@ -182,7 +182,49 @@
         }
       ],
       "caveats": []
-    }
+    },
+    "modules": [
+      {
+        "id": "campus-floodplain",
+        "title": "The campus and the mapped floodplain",
+        "dek": "FEMA's flood map marks a hazard zone on or beside this campus's recorded land. This reads which zones, from the map itself.",
+        "trigger": {
+          "basis": "FEMA's flood map places a Special Flood Hazard Area on the recorded campus parcels (zone A).",
+          "sources": [
+            "FEMA NFHL — ArcGIS REST, public/NFHL/MapServer/28 'Flood Hazard Zones' intersected with the recorded parcel footprints (reference/troy-piqua/parcel-assemblage.geojson). source: connector."
+          ]
+        },
+        "status": "data",
+        "statusReasons": [],
+        "stats": [
+          {
+            "label": "Flood zones on the campus parcels",
+            "value": "A",
+            "unit": null,
+            "evidence": "verified",
+            "basis": "grounded",
+            "sub": "39109C_STUDY4",
+            "source": null,
+            "warn": null
+          },
+          {
+            "label": "Flood zones within 50 m",
+            "value": "A",
+            "unit": null,
+            "evidence": "verified",
+            "basis": "grounded",
+            "sub": "39109C_STUDY4",
+            "source": null,
+            "warn": null
+          }
+        ],
+        "gaps": [],
+        "caveats": [
+          "This reads the recorded parcel footprints against FEMA's effective flood map. It says where the mapped hazard lies, not where a building stands or whether fill was placed in it.",
+          "Only Special Flood Hazard Area zones are counted. Shaded-X and unmapped land are not."
+        ]
+      }
+    ]
   },
   {
     "chapter": "air",

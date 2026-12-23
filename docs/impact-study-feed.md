@@ -96,6 +96,19 @@ There is no `na`. Rules the build enforces:
   derivation, because no bundle that predates the feed can carry a module. The parity suite
   does not apply; the guardrail sweep does.
 
+The registered classes:
+
+| module | host | triggered by | screened from |
+|---|---|---|---|
+| `reservoir-drawdown` | `water-supply` | the supply file's `meta.site` | the `water-budget` feed |
+| `enclave-water-supply` | `water-supply` | the committed enclave profile | the `enclave` feed |
+| `campus-floodplain` | `stormwater` | a hazard zone in the campus flood overlay | the overlay itself |
+| `waters-fill` | `stormwater` | a certification extraction stating impacts | the extraction itself |
+
+A module screened from its own trigger record declares no feed and no ask: its trigger is
+its screen, so it is either `data` or absent. An overlay that found no hazard zone triggers
+nothing — "nothing mapped here" is not a local finding.
+
 Add a class by appending a `ModuleDef` to `MODULES`. Never special-case a site.
 
 ## 6. What deliberately did not change

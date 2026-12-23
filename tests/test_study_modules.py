@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -21,8 +22,11 @@ from watermark.config import Settings
 from watermark.site import study_modules
 from watermark.site.impact_study import _CHAPTER_IDS, build_impact_study
 from watermark.site.study_modules import (
+    CAMPUS_FLOODPLAIN,
+    ENCLAVE_WATER,
     MODULES,
     RESERVOIR_DRAWDOWN,
+    WATERS_FILL,
     ModuleTrigger,
     build_study_modules,
     module_triggers,
@@ -85,6 +89,10 @@ def test_every_module_hangs_off_a_real_chapter_under_a_unique_id() -> None:
 def test_module_gap_copy_keeps_the_panel_grammar() -> None:
     """The ask completes "Computing it requires ___" — a noun phrase, like every chapter gap."""
     for d in MODULES:
+        if d.gap is None:
+            # Only a module screened from its own trigger record can never be a gap.
+            assert d.feed is None, f"{d.id}: a feed-screened module needs an ask"
+            continue
         assert d.gap.would_screen
         assert not d.gap.missing_record.lower().startswith("no ")
 
@@ -99,9 +107,11 @@ def test_no_trigger_means_no_module_at_all() -> None:
 
 def test_a_triggered_module_with_no_screen_is_a_gap_that_asks() -> None:
     (m,) = _modules({}, {"reservoir-drawdown": _TRIGGER})["water-supply"]
+    ask = RESERVOIR_DRAWDOWN.gap
+    assert ask is not None
     assert m.status == "gap"
-    assert m.gaps == [RESERVOIR_DRAWDOWN.gap]
-    assert m.status_reasons == [RESERVOIR_DRAWDOWN.gap.missing_record]
+    assert m.gaps == [ask]
+    assert m.status_reasons == [ask.missing_record]
     assert m.stats == [] and m.caveats == []
     assert m.trigger.basis == _TRIGGER.basis and m.trigger.sources == ["utility page"]
 
@@ -140,6 +150,106 @@ def test_a_failing_drought_screen_is_flagged() -> None:
     wb["refill"]["scenarios"][1]["survives"] = False
     (m,) = _modules({"water-budget": wb}, {"reservoir-drawdown": _TRIGGER})["water-supply"]
     assert next(s for s in m.stats if "drought" in s.label).warn is True
+
+
+# --- modules screened from their own trigger record -----------------------------------------
+
+
+def test_the_floodplain_module_reads_the_overlay_it_was_triggered_by() -> None:
+    trigger = ModuleTrigger(
+        basis="FEMA marks zone AE on the parcels.",
+        sources=("FEMA NFHL",),
+        record={
+            "in_parcels_zones": ["AE"],
+            "nearby_zones": ["A", "AE"],
+            "nearby_buffer_m": 50,
+            "firm": "39149C",
+        },
+    )
+    (m,) = _modules({}, {"campus-floodplain": trigger})["stormwater"]
+    assert m.status == "data" and m.gaps == []
+    assert [(s.label, s.value) for s in m.stats] == [
+        ("Flood zones on the campus parcels", "AE"),
+        ("Flood zones within 50 m", "A, AE"),
+    ]
+    # A map overlay is the map's own statement — grounded, never modelled.
+    assert {(s.evidence, s.basis) for s in m.stats} == {("verified", "grounded")}
+
+
+def test_a_hazard_beside_the_campus_says_none_is_on_it() -> None:
+    trigger = ModuleTrigger(
+        basis="near",
+        sources=("FEMA NFHL",),
+        record={"in_parcels_zones": [], "nearby_zones": ["AE"], "nearby_buffer_m": 50},
+    )
+    (m,) = _modules({}, {"campus-floodplain": trigger})["stormwater"]
+    assert m.stats[0].value == "None" and m.stats[1].value == "AE"
+
+
+def test_the_waters_fill_module_sums_what_the_certification_states() -> None:
+    trigger = ModuleTrigger(
+        basis="A certification states impacts.",
+        sources=("approval.pdf",),
+        record={
+            "permit": "WQC-1",
+            "status": "issued",
+            "contested": True,
+            "mitigation": ["2 acres of credits"],
+            "impacts": {
+                "ditch": {"permanent_relocation_lf": 3000, "fill_cubic_yards": 10},
+                "wetland_a": {"fill_acres": 0.5},
+                "wetland_b": {"fill_acres": 0.34},
+            },
+        },
+    )
+    (m,) = _modules({}, {"waters-fill": trigger})["stormwater"]
+    assert m.status == "data"
+    assert {s.label: (s.value, s.unit) for s in m.stats} == {
+        "Wetland filled": ("0.84", "acres"),
+        "Stream permanently relocated": ("3,000", "linear ft"),
+    }
+    assert all(s.evidence == "verified" and "WQC-1" in (s.sub or "") for s in m.stats)
+    assert "Mitigation the certification requires: 2 acres of credits." in m.caveats
+    assert any("issued over organized public opposition" in c for c in m.caveats)
+
+
+def test_an_enclave_with_no_disclosed_withdrawal_is_partial_and_asks_for_it() -> None:
+    enclave = {
+        "water": {
+            "systems": [{"pwsid": "A"}, {"pwsid": "B"}],
+            "population_served": 27585,
+            "supply_wells": 17,
+            "well_fields": 3,
+            "aquifer": "Buried Valley Aquifer",
+            "withdrawal_mgd": None,
+        }
+    }
+    (m,) = _modules({"enclave": enclave}, {"enclave-water-supply": _TRIGGER})["water-supply"]
+    assert m.status == "partial"
+    assert m.gaps == [ENCLAVE_WATER.gap]
+    assert [s.value for s in m.stats] == ["27,585", "17"]
+    # The count is never turned into a quantity.
+    assert all(s.unit != "MGD" for s in m.stats)
+    enclave["water"]["withdrawal_mgd"] = 4.2
+    enclave["water"]["withdrawal_citation"] = "state registration"
+    (m,) = _modules({"enclave": enclave}, {"enclave-water-supply": _TRIGGER})["water-supply"]
+    assert m.status == "data" and m.gaps == []
+    assert m.stats[-1].value == "4.2" and m.stats[-1].unit == "MGD"
+
+
+def test_a_module_that_says_nothing_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    mute = replace(CAMPUS_FLOODPLAIN, compose=lambda _p, _t: None)
+    monkeypatch.setattr(study_modules, "MODULES", (mute,))
+    with pytest.raises(ValueError, match="must say something or be absent"):
+        _modules({}, {"campus-floodplain": _TRIGGER})
+
+
+def test_two_modules_on_one_host_keep_registry_order() -> None:
+    record = {"in_parcels_zones": ["AE"], "nearby_zones": [], "nearby_buffer_m": 50}
+    flood = ModuleTrigger(basis="b", sources=("s",), record=record)
+    fill = ModuleTrigger(basis="b", sources=("s",), record={"impacts": {"w": {"fill_acres": 1}}})
+    hosted = _modules({}, {"waters-fill": fill, "campus-floodplain": flood})["stormwater"]
+    assert [m.id for m in hosted] == [CAMPUS_FLOODPLAIN.id, WATERS_FILL.id]
 
 
 # --- the writes it refuses ------------------------------------------------------------------
@@ -218,37 +328,61 @@ def test_a_module_on_an_unknown_chapter_fails_the_export() -> None:
 # --- the committed record -------------------------------------------------------------------
 
 
-def test_the_reservoir_trigger_fires_only_where_the_supply_file_names_the_site() -> None:
-    lima = module_triggers(Settings(site="lima"))
-    assert "5 reservoirs" in lima["reservoir-drawdown"].basis
-    assert lima["reservoir-drawdown"].sources
-    assert module_triggers(Settings(site="urbana")) == {}
+def test_triggers_fire_only_where_the_committed_record_puts_the_subject() -> None:
+    def fired(slug: str) -> set[str]:
+        return set(module_triggers(Settings(site=slug)))
+
+    # Lima: its own reservoirs, and a flood zone beside (not on) the campus.
+    assert fired("lima") == {"reservoir-drawdown", "campus-floodplain"}
+    assert "5 reservoirs" in module_triggers(Settings(site="lima"))["reservoir-drawdown"].basis
+    assert fired("wpafb") == {"enclave-water-supply"}
+    assert fired("fort-wayne") == {"waters-fill"}
+    assert fired("sidney") == {"campus-floodplain"}
+    # An overlay that found no hazard zone triggers nothing — and neither does no overlay.
+    assert fired("findlay") == set()
+    assert fired("urbana") == set()
 
 
-def test_lima_ships_the_reservoir_drawdown_module(lima_bundle: Path) -> None:
-    rows = json.loads((lima_bundle / "feeds" / "impact-study.json").read_text(encoding="utf-8"))
-    hosted = {r["chapter"]: [m["id"] for m in r["modules"]] for r in rows if "modules" in r}
-    assert hosted == {"water-supply": ["reservoir-drawdown"]}
-    module = next(r for r in rows if r["chapter"] == "water-supply")["modules"][0]
-    assert module["status"] == "data"
-    assert module["trigger"]["sources"]
+def test_every_fired_trigger_cites_its_record() -> None:
+    for slug in ("lima", "wpafb", "fort-wayne", "sidney"):
+        for module_id, trigger in module_triggers(Settings(site=slug)).items():
+            assert trigger.sources, f"{slug}/{module_id}"
 
 
-def test_a_peer_ships_no_module(site_bundle: Callable[[str], Path]) -> None:
-    rows = json.loads(
-        (site_bundle("urbana") / "feeds" / "impact-study.json").read_text(encoding="utf-8")
-    )
-    assert all("modules" not in r for r in rows)
+def _hosted(bundle: Path) -> dict[str, list[str]]:
+    rows = json.loads((bundle / "feeds" / "impact-study.json").read_text(encoding="utf-8"))
+    return {r["chapter"]: [m["id"] for m in r["modules"]] for r in rows if "modules" in r}
 
 
-def test_committed_bundles_carry_a_module_only_where_its_feed_is_committed() -> None:
-    """The fleet-wide statement of the trigger rule, over what is actually committed."""
-    feed_of = {d.id: d.feed for d in MODULES}
+def test_lima_ships_its_two_local_assessments(lima_bundle: Path) -> None:
+    assert _hosted(lima_bundle) == {
+        "water-supply": ["reservoir-drawdown"],
+        "stormwater": ["campus-floodplain"],
+    }
+
+
+def test_a_peer_with_no_triggering_record_ships_no_module(
+    site_bundle: Callable[[str], Path],
+) -> None:
+    assert _hosted(site_bundle("urbana")) == {}
+
+
+def test_committed_bundles_carry_only_registered_modules_on_their_declared_hosts() -> None:
+    """The fleet-wide statement of the registry, over what is actually committed."""
+    by_id = {d.id: d for d in MODULES}
+    seen: set[str] = set()
     for path in sorted((REPO_ROOT / "web" / "sites").glob("*/feeds/impact-study.json")):
         slug = path.parents[1].name
-        rows = json.loads(path.read_text(encoding="utf-8"))
-        for row in rows:
+        for row in json.loads(path.read_text(encoding="utf-8")):
             for module in row.get("modules", []):
-                assert module["id"] in feed_of, f"{slug}: unregistered module {module['id']}"
-                screened = (path.parent / f"{feed_of[module['id']]}.json").is_file()
-                assert screened == (module["status"] != "gap"), f"{slug}/{module['id']}"
+                where = f"{slug}/{module['id']}"
+                d = by_id.get(module["id"])
+                assert d is not None, f"{where}: unregistered module"
+                assert row["chapter"] == d.host, where
+                assert row["model"]["status"] != "na", f"{where}: hosted by a watch state"
+                if d.feed is not None:
+                    screened = (path.parent / f"{d.feed}.json").is_file()
+                    assert screened == (module["status"] != "gap"), where
+                seen.add(module["id"])
+    # Every registered class is exercised by at least one committed site.
+    assert seen == set(by_id)

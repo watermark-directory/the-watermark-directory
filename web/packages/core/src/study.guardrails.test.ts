@@ -99,13 +99,30 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     }
   });
 
-  it("local assessments appear only where their record does — Lima's reservoirs, nowhere else", () => {
-    const hosting = bundled.flatMap((slug) =>
-      studyToc(slug)
-        .flatMap((p) => p.chapters)
-        .flatMap((ch) => ch.modules.map((m) => `${slug}/${ch.def.id}/${m.id}`)),
-    );
-    expect(hosting).toEqual(["lima/water-supply/reservoir-drawdown"]);
+  it("local assessments appear only where their record does", () => {
+    const hosting = new Map<string, string[]>();
+    for (const slug of bundled) {
+      for (const ch of studyToc(slug).flatMap((p) => p.chapters)) {
+        for (const m of ch.modules) {
+          hosting.set(`${ch.def.id}/${m.id}`, [...(hosting.get(`${ch.def.id}/${m.id}`) ?? []), slug]);
+        }
+      }
+    }
+    // One-site classes: the subject exists in exactly one place in the fleet.
+    expect(hosting.get("water-supply/reservoir-drawdown")).toEqual(["lima"]);
+    expect(hosting.get("water-supply/enclave-water-supply")).toEqual(["wpafb"]);
+    expect(hosting.get("stormwater/waters-fill")).toEqual(["fort-wayne"]);
+    // A several-site class is still a minority — most campuses are not in a mapped hazard zone.
+    const flooded = hosting.get("stormwater/campus-floodplain") ?? [];
+    expect(flooded).toContain("sidney");
+    expect(flooded).not.toContain("findlay");
+    expect(flooded.length).toBeLessThan(bundled.length / 2);
+    expect([...hosting.keys()].sort()).toEqual([
+      "stormwater/campus-floodplain",
+      "stormwater/waters-fill",
+      "water-supply/enclave-water-supply",
+      "water-supply/reservoir-drawdown",
+    ]);
     const [row] = studyToc("lima")
       .flatMap((p) => p.chapters)
       .filter((ch) => ch.def.id === "water-supply");

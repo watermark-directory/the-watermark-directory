@@ -25,6 +25,7 @@ depends_on:
 - gleif
 - greenops-footprint
 - hydrology
+- hydrology-campus-floodzone
 - hydrology-low-flow-7q10
 - hydrology-reaches
 - hydrology-routing
@@ -385,6 +386,14 @@ notes: >-
   and a screen feed with no trigger behind it. A module never moves its host chapter's verdict.
   Adds no new committed upstream — it reads feeds this export already assembled plus the
   supply system `water-budget` is itself built from.
+  Three more local assessments ride the same `modules` field (no contract change):
+  `campus-floodplain` on `stormwater` (the FEMA hazard zones on or within 50 m of the recorded
+  campus parcels, read from the committed `hydrology-campus-floodzone` overlay — a new declared
+  upstream — and absent where the overlay found none), `waters-fill` on `stormwater` (the stream
+  and wetland impacts a committed water-quality certification extraction states, under
+  `extracted/<idem|oepa|usace>/<slug>/`), and `enclave-water-supply` on `water-supply` (a
+  federal enclave's own public water systems, from the `enclave` feed already published; its
+  undisclosed withdrawal ships as the module's ask, never as an inferred quantity).
   `watermark export` pre-flights this chain and warns when an upstream is downstream-stale;
   regenerate with `watermark catalog run bundle-records --site <slug>`.
   This dataset now has a SECOND, committed form (issue 2025): `web/sites/<slug>/`, the lean
