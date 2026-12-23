@@ -281,18 +281,30 @@ def compute_aquifer_parameters(
     )
 
 
-def load_aquifer_parameters(*, settings: Settings | None = None) -> AquiferParameters | None:
-    """Compute the active site's aquifer parameters from its committed census CSV, or ``None``.
+def site_census_path(settings: Settings) -> Path | None:
+    """The active site's committed county well census, or ``None`` when it has none.
 
-    Reads ``data/reference/ohio-waterwells/<county>.csv`` (the county of the active site).
+    The one place a site becomes a census file. It is ``None`` both for an Ohio county that has
+    not been pulled and for a county outside Ohio, which this Ohio DNR dataset cannot describe:
+    see :func:`watermark.hydrology.connectors.ohio_waterwells.census_path` for the Allen County,
+    Indiana collision that made the second case a leak. Every reader of the census goes through
+    here, so no caller can rebuild the path from the county name again.
     """
-    settings = settings or get_settings()
     from watermark.sites import active_profile
 
     profile = active_profile(settings)
-    slug = oww.county_slug(profile.county_name)
-    path = settings.data_dir / "reference" / "ohio-waterwells" / f"{slug}.csv"
-    if not path.is_file():
+    path = oww.census_path(profile.county_name, profile.rsei_fips, settings.reference_dir)
+    return path if path is not None and path.is_file() else None
+
+
+def load_aquifer_parameters(*, settings: Settings | None = None) -> AquiferParameters | None:
+    """Compute the active site's aquifer parameters from its committed census CSV, or ``None``.
+
+    Reads ``data/reference/ohio-waterwells/<county>.csv`` (the active site's own Ohio county).
+    """
+    settings = settings or get_settings()
+    path = site_census_path(settings)
+    if path is None:
         return None
     inventory = oww.read_inventory(path, settings=settings)
     return compute_aquifer_parameters(inventory, settings=settings)
