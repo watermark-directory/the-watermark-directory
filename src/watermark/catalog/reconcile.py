@@ -26,6 +26,7 @@ import hashlib
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
@@ -88,6 +89,34 @@ def _parse_date(text: str) -> date | None:
     return None
 
 
+# Where a dataset stands against its own clock (#2420). The four are exhaustive and exclusive:
+#   current      on a clock, dated, inside its allowance
+#   overdue      on a clock, dated, past it — the one state `stale: true` ever meant
+#   undated      on a clock with no date to read it against; nobody can say
+#   uncheckable  on no clock at all (`on-demand` / `static` with no `ttl_days`)
+# `stale: false` covered the first, third and fourth alike, and every reader took it for the
+# first. The words are `watermark.staleness.Standing`'s where the meaning is the same.
+ClockStanding = Literal["current", "overdue", "undated", "uncheckable"]
+
+
+def clock_standing(
+    cadence: str, ttl_days: int | None, ref: str | None, today: date
+) -> ClockStanding:
+    """Reduce a dataset's cadence and its reference date to one :data:`ClockStanding`.
+
+    ``ref`` is the data's own ``meta.asof`` when it carries one, else the entry's declared
+    ``refresh.last_refreshed``. A date that does not parse measures nothing, so it is ``undated``
+    exactly as an absent one is.
+    """
+    allowance = allowed_days(cadence, ttl_days)
+    if allowance is None:
+        return "uncheckable"
+    ref_date = _parse_date(ref) if ref else None
+    if ref_date is None:
+        return "undated"
+    return "overdue" if (today - ref_date).days > allowance else "current"
+
+
 def _read_asof(path: Path) -> str | None:
     """The data's own timestamp — ``meta.asof`` or ``meta.last_refreshed`` — if it carries one."""
     if path.suffix.lower() not in (".yaml", ".yml"):
@@ -130,6 +159,7 @@ class ObservedSite(BaseModel):
     file_count: int
     asof: str | None = None  # this site's data timestamp — not the network's newest
     stale: bool = False
+    standing: ClockStanding | None = None  # this site's copy against the clock; see ObservedEntry
 
 
 class ObservedEntry(BaseModel):
@@ -151,7 +181,12 @@ class ObservedEntry(BaseModel):
     file_count: int  # materialized member count (a {site} template fans out)
     missing: list[str] = Field(default_factory=list)  # declared concrete relpaths absent on disk
     asof: str | None = None  # the data's own meta.asof/last_refreshed
-    stale: bool = False  # past refresh.ttl_days vs asof/last_refreshed (False when unknowable)
+    stale: bool = False  # past its allowance vs asof/last_refreshed (False when unknowable)
+    # What `stale: false` cannot say (#2420): whether the dataset was checked and is current, is
+    # on a clock with no date to read, or is on no clock at all. `stale` is exactly
+    # `standing == "overdue"`. ``None`` only in a snapshot written before the field existed, and
+    # a reader must treat that as unknown, never as current.
+    standing: ClockStanding | None = None
     # The entry's declared ``site_scope``, persisted so a consumer (e.g. ``catalog diff --site``)
     # can scope an entry whose catalog YAML no longer exists — a ``removed`` entry can't be
     # re-classified from the live catalog, so the last-observed ownership is the only record.
@@ -248,12 +283,7 @@ def _summarize(
     ref = asof or entry.refresh.last_refreshed
     # The cadence's own allowance when no `ttl_days` is typed (#2420): a scheduled entry is held
     # to its schedule by declaring it, not only when a second field happens to be filled in.
-    ttl = allowed_days(entry.refresh.cadence, entry.refresh.ttl_days)
-    stale = False
-    if ttl is not None and ref is not None:
-        ref_date = _parse_date(ref)
-        if ref_date is not None:
-            stale = (now - ref_date).days > ttl
+    standing = clock_standing(entry.refresh.cadence, entry.refresh.ttl_days, ref, now)
 
     return {
         "exists": member_exists(found, missing, has_storage=has_storage),
@@ -265,7 +295,8 @@ def _summarize(
         "lfs_materialized": not pointers,
         "file_count": len(found),
         "asof": asof,
-        "stale": stale,
+        "stale": standing == "overdue",
+        "standing": standing,
     }
 
 

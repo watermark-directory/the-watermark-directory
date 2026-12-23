@@ -44,14 +44,29 @@ describe("catalogFreshness", () => {
     lfs_materialized: true,
     file_count: 1,
     stale: false,
+    standing: "current",
     ...over,
   });
 
   it("reduces the snapshot to one state, worst-first", () => {
     expect(catalogFreshness(observed())).toBe("fresh");
-    expect(catalogFreshness(observed({ stale: true }))).toBe("stale");
+    expect(catalogFreshness(observed({ stale: true, standing: "overdue" }))).toBe("stale");
     expect(catalogFreshness(observed({ lfs_materialized: false, stale: true }))).toBe("unmaterialized");
     expect(catalogFreshness(null)).toBe("unknown");
+  });
+
+  it("calls a dataset fresh only when its age was measured (#2420)", () => {
+    // `stale: false` used to be enough. It is what all three of these carry, and none of them
+    // was checked: one has a schedule and no date, one has no schedule, one has no verdict.
+    expect(catalogFreshness(observed({ standing: "undated" }))).toBe("undated");
+    expect(catalogFreshness(observed({ standing: "uncheckable" }))).toBe("unscheduled");
+    expect(catalogFreshness(observed({ standing: null }))).toBe("unknown");
+    const pre219: CatalogObserved = { ...observed() };
+    delete pre219.standing;
+    expect(catalogFreshness(pre219)).toBe("unknown"); // a bundle from before the field
+    // Either signal of lateness is enough, so a reader never under-reports one.
+    expect(catalogFreshness(observed({ stale: true, standing: null }))).toBe("stale");
+    expect(catalogFreshness(observed({ stale: false, standing: "overdue" }))).toBe("stale");
   });
 
   it("separates a per-site dataset the site never pulled from a missing file (#2066)", () => {

@@ -875,7 +875,15 @@ from watermark.sites import (
 #   it ran (its plotfiles' MODELING OPTIONS USED line), never the deck's request;
 #   `run.warning_tally` lists its warnings by message code, and `run.plotfiles[].statistic` is
 #   each plotfile's own header.
-CONTRACT_VERSION = "2.18.0"
+# 2.19.0: `catalog[].observed.standing` (#2420) — where a dataset stands against its own clock:
+#   `current` (dated, inside its allowance), `overdue` (dated, past it), `undated` (on a schedule
+#   with no date to measure) or `uncheckable` (`on-demand` / `static`: on no schedule at all).
+#   `stale` is unchanged and equals `standing == "overdue"`. It exists because `stale: false`
+#   meant all of the other three, and the catalog pages rendered every one of them as "fresh":
+#   14 of 311 datasets could ever have read otherwise. `null` on a copy the site does not hold.
+#   Additive for feed readers; a pre-2.19 schema rejects the new key — MINOR, schema refresh
+#   required. A reader that finds no `standing` must show unknown, never fresh.
+CONTRACT_VERSION = "2.19.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1861,6 +1869,11 @@ class CatalogObserved(BaseModel):
     file_count: int = 0
     stale: bool = False
     asof: str | None = None
+    # Where this copy stands against its own clock (2.19.0, #2420). `stale: false` could not
+    # tell "checked and current" from "on a clock, undated" or "on no clock at all", and a reader
+    # showed all three as fresh. `None` = no verdict (an absent copy, or a snapshot written before
+    # the field); render that as unknown, never as current.
+    standing: Literal["current", "overdue", "undated", "uncheckable"] | None = None
 
 
 class CatalogNetworkObserved(BaseModel):

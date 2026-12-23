@@ -246,6 +246,24 @@
           ],
           "default": null,
           "title": "Asof"
+        },
+        "standing": {
+          "anyOf": [
+            {
+              "enum": [
+                "current",
+                "overdue",
+                "undated",
+                "uncheckable"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standing"
         }
       },
       "required": [

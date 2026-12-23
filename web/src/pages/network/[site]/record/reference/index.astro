@@ -38,6 +38,10 @@ const rows = (hasFeed("catalog", slug) ? loadFeed<CatalogItem[]>("catalog", slug
 const FRESHNESS_LABEL: Record<string, string> = {
   fresh: "current",
   stale: "past its cadence",
+  // Present is not current (#2420). These two were both counted as "current" until the bundle
+  // could say which datasets had actually been measured against a schedule.
+  undated: "on a schedule, no date to check",
+  unscheduled: "not on a schedule",
   // `unpulled` is NOT `missing` (#2066): the site has no copy of a per-site dataset, which is a
   // connector not yet run here — not a file gone from the checkout. Before the per-site
   // observation landed, a site published the network's aggregate and could never report either.

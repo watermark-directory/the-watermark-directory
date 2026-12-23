@@ -411,6 +411,79 @@ def test_not_stale_within_ttl_and_unknowable_without_date(tmp_path: Path) -> Non
     snap = reconcile(settings=settings, now=_FIXED)
     assert snap.entries["echo-fresh"].stale is False  # within ttl
     assert snap.entries["echo-undated"].stale is False  # no asof/last_refreshed -> unknowable
+    # ...and those two `False`s are different facts, which `standing` now carries (#2420).
+    assert snap.entries["echo-fresh"].standing == "current"
+    assert snap.entries["echo-undated"].standing == "undated"
+
+
+def test_clock_standing_is_exhaustive_and_stale_is_exactly_overdue() -> None:
+    """Four standings, one per case, and ``stale`` is never anything but ``overdue``.
+
+    ``stale: false`` used to cover three of the four. A reader that keys on ``stale`` alone must
+    stay correct, so the two fields cannot be allowed to disagree.
+    """
+    from datetime import date
+
+    from watermark.catalog.reconcile import clock_standing
+
+    today = date(2026, 6, 24)
+    cases = {
+        ("quarterly", None, "2026-06-01"): "current",  # 23 days into a 120-day allowance
+        ("quarterly", None, "2025-06-01"): "overdue",
+        ("quarterly", None, None): "undated",
+        ("quarterly", None, "summer 2026"): "undated",  # a date in English measures nothing
+        ("on-demand", None, "2020-01-01"): "uncheckable",  # no clock, however old
+        ("static", None, None): "uncheckable",
+        ("on-demand", 30, "2020-01-01"): "overdue",  # a typed ttl puts it on a clock
+        ("annual", 30, "2026-06-01"): "current",  # the typed ttl wins over the cadence's 400
+        ("annual", 10, "2026-06-01"): "overdue",
+    }
+    for (cadence, ttl, ref), want in cases.items():
+        assert clock_standing(cadence, ttl, ref, today) == want, (cadence, ttl, ref)
+
+
+def test_every_observed_record_states_its_standing_and_agrees_with_stale(tmp_path: Path) -> None:
+    """The entry record and each per-site record carry a standing, consistent with ``stale``."""
+    settings = _settings(tmp_path)
+    _data(settings, "reference/lima/own.yaml", "meta:\n  asof: '2020-01-01'\n")
+    _entry(
+        settings,
+        "own",
+        """\
+        id: own
+        title: T
+        scope: reference
+        site_scope: slug-scoped
+        producer:
+          kind: connector
+          source: x
+        storage:
+        - relpath: reference/{site}/own.yaml
+          media_type: application/x-yaml
+        refresh:
+          cadence: annual
+        """,
+    )
+    obs = reconcile(settings=settings, now=_FIXED).entries["own"]
+    assert obs.standing == "overdue" and obs.stale is True
+    assert obs.sites, "a slug-scoped entry with a copy must carry a per-site record"
+    for record in obs.sites.values():
+        assert record.standing == "overdue" and record.stale is True
+
+
+def test_the_committed_snapshot_carries_a_standing_for_every_entry() -> None:
+    """No committed record may fall back to "unrecorded", which a reader shows as unknown."""
+    from watermark.catalog.reconcile import load_observed
+
+    snapshot = load_observed()
+    assert snapshot is not None
+    unstated = [eid for eid, obs in snapshot.entries.items() if obs.standing is None]
+    assert not unstated, f"re-run `watermark catalog reconcile`: {unstated[:5]}"
+    for eid, obs in snapshot.entries.items():
+        assert obs.stale == (obs.standing == "overdue"), eid
+        for slug, record in obs.sites.items():
+            assert record.standing is not None, (eid, slug)
+            assert record.stale == (record.standing == "overdue"), (eid, slug)
 
 
 # --- determinism + round-trip --------------------------------------------------------------

@@ -92,6 +92,7 @@ def _observed_for_site(
             file_count=obs.file_count,
             stale=obs.stale,
             asof=obs.asof,
+            standing=obs.standing,
         )
     record = obs.sites.get(slug)
     if record is None:
@@ -104,6 +105,7 @@ def _observed_for_site(
         file_count=record.file_count,
         stale=record.stale,
         asof=record.asof,
+        standing=record.standing,
     )
 
 

@@ -71,6 +71,12 @@ subsystem audits). Driven by `watermark catalog …` (`cli/catalog.py`).
     **`undated`**, always a warning (`--strict` fails what is known to be late, not what cannot
     be told). Give an `undated` entry a `meta.asof` in its data or a `refresh.last_refreshed`
     taken from the pull, never a date typed to quiet the warning.
+    Reconcile states all of this once, as **`standing`** on every entry and per-site record
+    (`clock_standing`: `current` · `overdue` · `undated` · `uncheckable`), and `stale` is exactly
+    `standing == "overdue"`. It travels to each site's `catalog.json` (contract 2.19.0), where
+    the frontend's `catalogFreshness` calls a dataset **fresh only when it is `current`**. Before
+    this every present, non-stale dataset rendered as fresh: 297 of 311, of which 14 could ever
+    have read otherwise. Never compute a freshness label from `stale` alone, on either side.
   - `backfill` (`backfill.py`) — scaffold entries from committed `reference/` + `extracted/` data,
     grouping files into datasets and templating per-site paths. **Idempotent and prose-preserving**:
     it refreshes mechanical fields (`storage`, `producer`) but never overwrites reviewer-curated

@@ -2145,6 +2145,10 @@ export interface CatalogObserved {
   file_count: number;
   stale: boolean;
   asof?: string | null;
+  /** Where this copy stands against its own clock (contract 2.19.0, #2420). `stale` only ever
+   *  meant `overdue`; the other three all arrived as `stale: false` and were all shown as fresh.
+   *  Absent or null = no verdict (a copy the site does not hold, or a pre-2.19 bundle). */
+  standing?: "current" | "overdue" | "undated" | "uncheckable" | null;
 }
 /** How widely a `slug-scoped` dataset is held across the network (#2066).
  *  Carried by the REFERENCE BUILD ONLY — it is the one figure the network-global
@@ -2182,11 +2186,21 @@ export interface CatalogItem {
 }
 
 /** A dataset's freshness state, derived from its reconcile snapshot.
+ *  `undated` and `unscheduled` are the two ways a dataset can be present and unmeasured (#2420):
+ *  the first is on a schedule nobody can check, the second was never on one.
  *  `unpulled` is distinct from `missing` on purpose (#2066): a `slug-scoped` dataset the site has
  *  no copy of is not a gap in the checkout, it is a connector that has not been run here yet. The
  *  two used to be indistinguishable because a site published its siblings' aggregate and so never
  *  reported absence at all. */
-export type CatalogFreshness = "fresh" | "stale" | "missing" | "unpulled" | "unmaterialized" | "unknown";
+export type CatalogFreshness =
+  | "fresh"
+  | "stale"
+  | "undated"
+  | "unscheduled"
+  | "missing"
+  | "unpulled"
+  | "unmaterialized"
+  | "unknown";
 
 /** Reduce the observed snapshot to a single freshness state for display.
  *  Pass the row's `site_scope` to separate `unpulled` from `missing`; without it a per-site
@@ -2198,8 +2212,21 @@ export function catalogFreshness(
   if (!o) return "unknown";
   if (!o.exists) return siteScope === "slug-scoped" ? "unpulled" : "missing";
   if (!o.lfs_materialized) return "unmaterialized"; // LFS pointer in this checkout — expected
-  if (o.stale) return "stale";
-  return "fresh";
+  if (o.stale || o.standing === "overdue") return "stale";
+  // `fresh` is a claim: someone measured this copy's age and it is inside its allowance. A
+  // dataset that exists and is not stale is NOT thereby fresh (#2420) — 297 of 311 used to read
+  // that way while only 14 could ever have read otherwise. Python decides the standing
+  // (`watermark.catalog.reconcile.clock_standing`); this only names it for display.
+  switch (o.standing) {
+    case "current":
+      return "fresh";
+    case "undated":
+      return "undated"; // on a schedule, with no date to measure it against
+    case "uncheckable":
+      return "unscheduled"; // pulled on demand, or a fixed snapshot: on no clock at all
+    default:
+      return "unknown"; // no verdict in the bundle — never rounded up to fresh
+  }
 }
 
 // --- greenops: Watermark's own compute footprint (`bosc.greenops.model.GreenopsReport`) ---
