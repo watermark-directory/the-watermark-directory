@@ -1,6 +1,6 @@
 {
   "site": "xenia",
-  "catalog_version": "0fb9b82e786c369624a6869a9cbd293636aee4066466042e7bf4d1f1326677cf",
+  "catalog_version": "4a5e49adf32b7545da6e438ee5017000b8f6d16bdc1cc2a9fc968a103fa9bf4d",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -945,6 +945,22 @@
       "site": "xenia",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:xenia:odd-local-incentives",
+      "kind": "dataset",
+      "site": "xenia",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:xenia:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "xenia",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

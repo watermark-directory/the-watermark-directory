@@ -1,6 +1,6 @@
 {
   "site": "troy-piqua",
-  "catalog_version": "04877e6c043025f16fc8e3980cd75e44c0253d3bbef345c7a0f7ce5f397c9583",
+  "catalog_version": "8fe5fdc4f0b84c86f419b4d3fb81d976a642fc3ecd7655a5a9b98b8961735d08",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -953,6 +953,22 @@
       "site": "troy-piqua",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:odd-local-incentives",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:troy-piqua:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "troy-piqua",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

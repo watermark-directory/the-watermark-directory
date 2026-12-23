@@ -1,0 +1,21 @@
+{
+  "params": {
+    "connector": "odod_local_incentives",
+    "workbook": "DSA-LocalTaxIncentives-EZPROD",
+    "view": "DSATaxIncentives-EZDrillThrough",
+    "filters": {
+      "Agreement Number": "046-24-001",
+      "Report Year": "2024"
+    },
+    "sheets": [
+      "Tax Information",
+      "Report Year",
+      "TIRC",
+      "DSA Tax Incentives - EZ Drill Through-Export"
+    ]
+  },
+  "fetched_at": "2026-12-23T19:28:26.863293+00:00",
+  "payload": {
+    "sheets": {}
+  }
+}

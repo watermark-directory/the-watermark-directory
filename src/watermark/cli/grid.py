@@ -771,6 +771,52 @@ def usaspending_cmd(
     wrote(path)
 
 
+@app.command(name="local-incentives")
+def local_incentives(
+    offline: bool = typer.Option(
+        False, "--offline", help="Use cached register pulls only; never touch the network."
+    ),
+    out_dir: str | None = typer.Option(
+        None, "--out", help="Output directory (default: data/reference/odd-local-incentives)."
+    ),
+) -> None:
+    """Pull Ohio's CRA / enterprise zone / TIF registers for the network's counties -> CSV.
+
+    Reads the Ohio Department of Development's three public registers whole, keeps the rows in
+    counties that hold a registered site, and re-tests the reviewed site matches in
+    `site-instruments.yaml`. A match whose row is gone refuses the write.
+    """
+    from watermark.economics import local_incentives as li
+
+    settings = offline_settings("econ", offline)
+    home = li.dataset_dir(settings)
+    try:
+        matches = li.load_matches(home / li.MATCH_FILE)
+        registers = li.pull_registers(matches, settings=settings)
+        news = li.check_matches(registers, matches)
+    except li.MatchError as exc:
+        console.print(f"[red]Not written:[/] {escape(str(exc))}")
+        raise typer.Exit(1) from exc
+    paths = li.write_dataset(registers, Path(out_dir) if out_dir else home)
+
+    table = Table("register", "data date", "statewide", "workbook count", "shortfall")
+    for name, pull in registers.pulls.items():
+        table.add_row(
+            name,
+            pull.data_date,
+            str(pull.rows_returned),
+            f"{pull.workbook_count} {pull.workbook_count_of}",
+            str(pull.shortfall),
+        )
+    console.print(table)
+    for match in matches:
+        console.print(f"  {match.site}: {escape(match.instrument)} -> {match.status}")
+    for line in news:
+        console.print(f"[yellow]Re-review:[/] {escape(line)}")
+    for path in paths:
+        wrote(path)
+
+
 @app.command(name="lsc")
 def lsc(
     ga: str = typer.Option(

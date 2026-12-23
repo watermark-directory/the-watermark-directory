@@ -1,6 +1,6 @@
 {
   "site": "portsmouth",
-  "catalog_version": "c00f8690ddb64043fba61b46af3418786288c082bb48266259ad654ee23ff0a9",
+  "catalog_version": "878611612d8b6d50db77285d4b0ad208b4e694ac16ca219db343ddcd4784dcc8",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -945,6 +945,22 @@
       "site": "portsmouth",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:odd-local-incentives",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:portsmouth:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "portsmouth",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

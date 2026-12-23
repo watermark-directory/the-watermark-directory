@@ -1,6 +1,6 @@
 {
   "site": "wilmington",
-  "catalog_version": "df3461632f7603f596d9bd203076824bf8ce9cf10f5f43e65bdeb4b50e87ceb5",
+  "catalog_version": "4024582f3c1bc8cb1f521ab87d94e9f5f9f3508ae0e257f8876abe44efac8ea8",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -945,6 +945,22 @@
       "site": "wilmington",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:odd-local-incentives",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:wilmington:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "wilmington",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

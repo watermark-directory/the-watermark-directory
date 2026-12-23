@@ -1,6 +1,6 @@
 {
   "site": "bowling-green",
-  "catalog_version": "492aab3ad7b1d8a46fd16dd019a71ca4ebfd61a22c94ff6763ccacaf6a0b89ea",
+  "catalog_version": "0b58be4266d612a048350eddfc8ef8054fa3b8c33a306515e9ddece6f7dff448",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -985,6 +985,22 @@
       "site": "bowling-green",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:odd-local-incentives",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:bowling-green:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "bowling-green",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

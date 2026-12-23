@@ -1,6 +1,6 @@
 {
   "site": "canton",
-  "catalog_version": "0af1d1a4af11325b66a9c366502afc150e6bc5ce9459516056c10c243f9eac68",
+  "catalog_version": "a8020fae3f5b8472d6fa346402304b75f49ce67bece24ba68c5f01587f62cffe",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -945,6 +945,22 @@
       "site": "canton",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:odd-local-incentives",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:canton:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "canton",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

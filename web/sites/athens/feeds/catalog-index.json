@@ -1,6 +1,6 @@
 {
   "site": "athens",
-  "catalog_version": "f90d2379322b73c7c4cb78669d60922429ffed4b8d32492034bcf4d58518eaa6",
+  "catalog_version": "7708088df175fe86caa1c455d539379535803cd3b160d400c7f74b667bbe2798",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -945,6 +945,22 @@
       "site": "athens",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:athens:odd-local-incentives",
+      "kind": "dataset",
+      "site": "athens",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:athens:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "athens",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

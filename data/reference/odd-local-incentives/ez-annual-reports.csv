@@ -1,0 +1,3 @@
+agreement_number,report_year,tax_paid_cy_real_property,tax_forgone_cy_real_property,tax_paid_ytd_real_property,tax_forgone_ytd_real_property,tax_paid_cy_personal_property,tax_forgone_cy_personal_property,tax_paid_ytd_personal_property,tax_forgone_ytd_personal_property,project_investment_real_property,total_investment_real_property,project_investment_personal_property,total_investment_personal_property,site_employed,ohio_employed,agreement_ftp_created,agreement_ftp_payroll_created,agreement_ftp_payroll_retained,agreement_ftp_retained,tirc_recommendation,tirc_date
+046-24-001,2025,90671,0,90671,0,,,,,15100000,,100000,,180000,,100,12688000,,,N/A,
+046-24-001,2026,,,,,,,,,,,,,,,100,,100,,,

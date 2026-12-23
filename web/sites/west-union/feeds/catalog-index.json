@@ -1,6 +1,6 @@
 {
   "site": "west-union",
-  "catalog_version": "092d2a785a23da5202b0f0257870d887e7f85a94795a23eb5ea383910ca00035",
+  "catalog_version": "46921358e2720ad1a293ddd8d8fc6c5b38a3c009ab5b9407fb091c483de906b2",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -953,6 +953,22 @@
       "site": "west-union",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:odd-local-incentives",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:west-union:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "west-union",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {

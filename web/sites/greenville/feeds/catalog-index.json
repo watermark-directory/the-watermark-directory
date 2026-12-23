@@ -1,6 +1,6 @@
 {
   "site": "greenville",
-  "catalog_version": "b86f610d5ecb0ca647480550688ad2bd1025c4a6836aee7adeb6f3d425410420",
+  "catalog_version": "a81993035bbca96ba3d5d742f6a6367781f0a0866bf681c604a22953826ada0f",
   "contract_version": "2.17.0",
   "atoms": [
     {
@@ -953,6 +953,22 @@
       "site": "greenville",
       "local_id": "odd-grants-loans",
       "title": "Ohio Department of Development — Grants and Loans disbursements (statewide)",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:greenville:odd-local-incentives",
+      "kind": "dataset",
+      "site": "greenville",
+      "local_id": "odd-local-incentives",
+      "title": "Ohio Department of Development — Local Tax-Incentive Registers (CRA / Enterprise Zone / TIF), network counties",
+      "feed": "catalog"
+    },
+    {
+      "handle": "dataset:greenville:odd-local-incentives-matches",
+      "kind": "dataset",
+      "site": "greenville",
+      "local_id": "odd-local-incentives-matches",
+      "title": "Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers",
       "feed": "catalog"
     },
     {
