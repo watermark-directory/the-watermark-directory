@@ -105,7 +105,8 @@ def _auxiliary_units(
     out: list[AuxiliaryUnits] = []
     for group in limits.groups:
         ids, count, note = group.unit_ids or group.key, group.count, ""
-        if group is fleet_group:
+        surplus = group is fleet_group
+        if surplus:
             if fleet_count is None or count is None or count <= fleet_count:
                 continue
             ids, count = _surplus_ids(group, fleet_count), count - fleet_count
@@ -134,7 +135,15 @@ def _auxiliary_units(
             )
             per_hr[pol] = make(round(value, 4), "lb/hr", citation=f"{limits.citation}: {why_text}")
         if per_hr:
-            out.append(AuxiliaryUnits(unit_ids=ids, count=count, per_engine_hour=per_hr, note=note))
+            out.append(
+                AuxiliaryUnits(
+                    unit_ids=ids,
+                    count=count,
+                    per_engine_hour=per_hr,
+                    note=note,
+                    shares_fleet_rate=surplus,
+                )
+            )
     return out
 
 

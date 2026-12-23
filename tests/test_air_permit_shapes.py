@@ -5,11 +5,11 @@ Five committed permits, two ways of counting tons against a synthetic-minor cap:
 - hours at load — Lima P0138965 (the worked shape) and Portsmouth P0140356;
 - fuel use — Sandusky P0137086, Springfield P0137676, Fort Wayne 003-47378-00530.
 
-Every test below reads the COMMITTED extraction. Where an extraction does not carry a figure the
-model needs, the test pins that the model says so and supplies nothing: no other site's rate, no
-AP-42 stand-in, no burn rate. Two tests exercise arithmetic the committed data cannot reach yet
-(a three-group rate table, a fuel burn rate); they copy the committed extraction to ``tmp_path``
-and add figures marked SYNTHETIC, which are test inputs and not the permit's.
+Every test below reads the COMMITTED extraction. Where a permit does not state a figure the model
+needs, the test pins that the model says so and supplies nothing: no other site's rate, no AP-42
+stand-in, no burn rate. Two tests exercise arithmetic no committed permit reaches (a fuel burn
+rate stated on the record); they build an extraction under ``tmp_path`` with figures marked
+SYNTHETIC, which are test inputs and not any permit's.
 """
 
 from __future__ import annotations
@@ -90,10 +90,18 @@ def _wire(monkeypatch: pytest.MonkeyPatch, slug: str, permit_path: Path) -> Sett
     return _settings(slug)
 
 
-def _copy_with(tmp_path: Path, source: Path, extra_limits: dict[str, Any]) -> Path:
-    """Copy a committed extraction under ``tmp_path/extracted/`` with fields added to its limits."""
+def _copy_with(
+    tmp_path: Path, source: Path, extra_limits: dict[str, Any], *, drop: tuple[str, ...] = ()
+) -> Path:
+    """Copy a committed extraction under ``tmp_path/extracted/``, its limits block edited.
+
+    ``extra_limits`` adds fields; ``drop`` removes them (how a test asks what the model says of
+    a permit whose table has not been transcribed).
+    """
     data = safe_load(source.read_text(encoding="utf-8"))
     data["facility_wide_limits"].update(extra_limits)
+    for key in drop:
+        del data["facility_wide_limits"][key]
     out = tmp_path / "extracted" / source.relative_to(EXTRACTED)
     out.parent.mkdir(parents=True)
     out.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
@@ -154,29 +162,150 @@ def test_lima_factor_citations_keep_their_committed_wording() -> None:
     )
 
 
-# --- Portsmouth: hours at load, three ratings ----------------------------------------------
+# --- Portsmouth: hours at load, three ratings (wired) ----------------------------------------
 
 
-def test_portsmouth_extraction_states_the_caps_and_no_rate_table() -> None:
-    # The permit's Tables 1 and 2 (lb/hr per unit group, printed p. 54) are in the PDF and not
-    # in the committed extraction. Until a reviewed re-extraction adds them the model has a cap
-    # and nothing to count against it — and must say that, not rate the fleet some other way.
+def test_portsmouth_reads_its_own_three_row_rate_table() -> None:
+    # Tables 1 and 2 of term B.4.b)(1), printed p. 54, transcribed off the page image.
     limits = read_permit_limits(PORTSMOUTH)
     assert {p: c.value for p, c in limits.caps.items()} == {"NOx": 225.70, "CO": 126.20}
+    assert limits.mechanism == "hours_at_load" and limits.gaps == []
+    assert limits.citation == "OEPA Air PTI (data/extracted/oepa/portsmouth/P0140356.pti.yaml)"
+    assert [(g.unit_ids, g.count) for g in limits.groups] == [
+        ("P001-P186", 186),
+        ("P187-P192", 6),
+        ("P193-P197", 5),
+    ]
+    halls, mid, small = limits.groups
+    nox, co = halls.lb_per_hr["NOx"], halls.lb_per_hr["CO"]
+    # The permit's own figures: 76.22 lb/hr at load, where Lima's P001-P114 is 75.78.
+    assert (nox.idle, nox.load, co.idle, co.load) == (12.15, 76.22, 7.08, 17.62)
+    assert (mid.lb_per_hr["NOx"].idle, mid.lb_per_hr["NOx"].load) == (6.58, 37.30)
+    assert (mid.lb_per_hr["CO"].idle, mid.lb_per_hr["CO"].load) == (3.88, 5.53)
+    # P193-P197 print the same figure in both columns; both are kept, as a split, as printed.
+    assert (small.lb_per_hr["NOx"].idle, small.lb_per_hr["NOx"].load) == (32.18, 32.18)
+    assert (small.lb_per_hr["CO"].idle, small.lb_per_hr["CO"].load) == (7.38, 7.38)
+    assert small.lb_per_hr["NOx"].single_point is False
+
+
+def test_portsmouth_models_every_unit_the_cap_covers_at_its_own_rate() -> None:
+    load = permit_factors(_mw(2.75), permit_path=PORTSMOUTH, load_regime="load", fleet_count=94)
+    assert load.not_computable == {}
+    assert load.factors["NOx"].per_engine_hour.value == 76.22
+    assert load.factors["NOx"].per_engine_hour.source == "document"
+    # The 92 units of the fleet's own rate row the profile does not count, then the two
+    # smaller ratings — so the modeled scope is the cap's "P001 through P197 combined".
+    assert [
+        (a.unit_ids, a.count, a.per_engine_hour["NOx"].value, a.shares_fleet_rate)
+        for a in load.auxiliary
+    ] == [
+        ("P095-P186", 92, 76.22, True),
+        ("P187-P192", 6, 37.30, False),
+        ("P193-P197", 5, 32.18, False),
+    ]
+
+
+def test_portsmouth_is_wired_and_its_scenarios_follow_from_the_permits_table() -> None:
+    settings = _settings("portsmouth")
+    campus = SITES["portsmouth"].campus
+    assert campus is not None
+    assert campus.air_permit_relpath == "oepa/portsmouth/P0140356.pti.yaml"
+
+    base = evaluate(baseline_scenario(settings=settings), settings=settings)
+    assert (base.fleet_size, base.auxiliary_units, base.modeled_units) == (94, 103, 197)
+    # Testing hours are the permit's own 100 hr/yr (p. 63), not the generic fallback.
+    assert base.scenario.runtime_hours.source == "derived"
+    assert base.scenario.runtime_hours.value == 100.0
+    # Idle NOx: 186 x 12.15 + 6 x 6.58 + 5 x 32.18 = 2,460.28 lb/hr x 100 hr / 2000 = 123.014 t.
+    # Idle CO: 186 x 7.08 + 6 x 3.88 + 5 x 7.38 = 1,377.06 lb/hr -> 68.853 t.
+    assert _rates(base)["NOx"].tpy.value == pytest.approx(123.014)
+    assert _rates(base)["CO"].tpy.value == pytest.approx(68.853)
+    assert base.any_cap_exceeded is False
+    assert {e.pollutant for e in base.emissions} == {"NOx", "CO"}  # no PM standard is structured
+
+    # Load NOx: 186 x 76.22 + 6 x 37.30 + 5 x 32.18 = 14,561.62 lb/hr. 10 hr -> 72.808 t; with
+    # testing 195.822 t, under the 225.70 cap. 18 hr -> 131.055 + 123.014 = 254.069 t, over it.
+    ten = _rates(evaluate(reliability_dispatch_scenario(10.0), settings=settings))["NOx"]
+    assert ten.tpy.value == pytest.approx(72.808)
+    assert ten.annual_tpy is not None and ten.annual_tpy.value == pytest.approx(195.822)
+    assert ten.cap_status == "within"
+    eighteen = evaluate(reliability_dispatch_scenario(18.0), settings=settings)
+    nox = _rates(eighteen)["NOx"]
+    assert nox.annual_tpy is not None and nox.annual_tpy.value == pytest.approx(254.069)
+    assert nox.cap_status == "exceeded" and _rates(eighteen)["CO"].cap_status == "within"
+    assert eighteen.breached_pollutants == ["NOx"]
+    # (225.70 - 123.014) x 2000 / 14,561.62 = 14.1 hr of dispatch on top of testing.
+    assert cap_breach_runtime("NOx", settings=settings) == pytest.approx(14.1, abs=0.05)
+
+
+def test_portsmouth_note_says_the_tonnage_is_the_permitted_build_out() -> None:
+    # The cap covers 197 units; the profile's fleet is the 94 in the two planned buildings. The
+    # scope decides the 18-hour verdict on its own, so the note states it and puts the 94 beside
+    # it: 94 x 12.15 x 100 / 2000 + 94 x 76.22 x 18 / 2000 = 57.105 + 64.482 = 121.6 t.
+    settings = _settings("portsmouth")
+    note = evaluate(reliability_dispatch_scenario(18.0), settings=settings).note
+    assert "94 gensets in the site profile's fleet + 103 more the permit's cap covers" in note
+    assert "92 x P095-P186 at the fleet's own rate" in note
+    assert "6 x P187-P192, 5 x P193-P197 rated separately" in note
+    assert "the permitted build-out at the stated hours, not what is installed" in note
+    assert (
+        "The profile's 94 units alone, with readiness testing: NOx 121.6 tpy (53.9% of cap)" in note
+    )
+    # Lima's fleet IS its permit's first row, so its note keeps its committed wording.
+    lima = evaluate(reliability_dispatch_scenario(18.0), settings=_settings()).note
+    assert lima.startswith(
+        "Modeled units = 114 identical gensets + 1 rated separately by the permit"
+    )
+
+
+@pytest.mark.parametrize(
+    "name", ["baseline", "reliability_dispatch_event_central", "reliability_dispatch_event_high"]
+)
+def test_portsmouth_committed_scenario_artifacts_read_as_the_report_says(name: str) -> None:
+    doc = safe_load(
+        (REPO_ROOT / "data" / "scenarios" / f"portsmouth.air-{name}.scenario.yaml").read_text(
+            encoding="utf-8"
+        )
+    )
+    status = {e["pollutant"]: e["cap_status"] for e in doc["emissions"]}
+    expected = {
+        "baseline": {"NOx": "within", "CO": "within"},
+        "reliability_dispatch_event_central": {"NOx": "exceeded", "CO": "within"},
+        "reliability_dispatch_event_high": {"NOx": "exceeded", "CO": "exceeded"},
+    }[name]
+    assert status == expected
+    assert (doc["fleet_size"], doc["modeled_units"], doc["caps_known"]) == (94, 197, True)
+
+
+def test_the_ledger_does_not_call_same_rate_units_rated_separately() -> None:
+    from watermark import ledger
+
+    item = ledger._burden_air(_settings("portsmouth"))
+    assert item is not None
+    assert item.headline.startswith(
+        "197 diesel emergency gensets (94 in the site profile's fleet, + 103 more the permit's "
+        "cap covers: P095-P186 at the same rate; P187-P192, P193-P197 rated separately)"
+    )
+    lima = ledger._burden_air(_settings())
+    assert lima is not None and "+ 1 rated separately (P115)" in lima.headline
+
+
+def test_a_cap_whose_rate_table_is_not_transcribed_is_undetermined_never_compliant(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Portsmouth as its extraction stood before the tables were transcribed: a cap, the
+    # mechanism in prose, and nothing to count with. The model must say that, and pass nothing.
+    permit = _copy_with(tmp_path, PORTSMOUTH, {}, drop=("per_engine_rates_lb_per_hr",))
+    limits = read_permit_limits(permit)
     assert limits.mechanism is None and limits.groups == []
     assert len(limits.gaps) == 1 and "per_engine_rates_lb_per_hr" in limits.gaps[0]
     assert limits.mechanism_text.startswith("An hours-of-operation formula")
-
     for regime in ("idle", "load"):
-        f = permit_factors(_mw(2.75), permit_path=PORTSMOUTH, load_regime=regime, fleet_count=94)
+        f = permit_factors(_mw(2.75), permit_path=permit, load_regime=regime, fleet_count=94)
         assert f.factors == {} and f.auxiliary == []
         assert set(f.not_computable) == {"NOx", "CO"}
 
-
-def test_portsmouth_wired_as_it_stands_is_undetermined_never_compliant(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    settings = _wire(monkeypatch, "portsmouth", PORTSMOUTH)
+    settings = _wire(monkeypatch, "portsmouth", permit)
     for scenario in (
         baseline_scenario(settings=settings),
         reliability_dispatch_scenario(72.0),
@@ -190,75 +319,9 @@ def test_portsmouth_wired_as_it_stands_is_undetermined_never_compliant(
     assert cap_breach_runtime("NOx", settings=settings) is None
 
 
-# SYNTHETIC rates — round numbers chosen for hand arithmetic. NOT the permit's Table 1 / 2.
-_SYNTHETIC_HOURLY = {
-    "P001-P186": {
-        "nox_le_25pct_load": 10.0,
-        "nox_gt_25pct_load": 80.0,
-        "co_le_25pct_load": 5.0,
-        "co_gt_25pct_load": 20.0,
-    },
-    "P187-P192": {
-        "nox_le_25pct_load": 6.0,
-        "nox_gt_25pct_load": 40.0,
-        "co_le_25pct_load": 3.0,
-        "co_gt_25pct_load": 10.0,
-    },
-    "P193-P197": {"nox": 30.0, "co": 7.0},
-}
-
-
-def test_a_three_group_rate_table_models_every_unit_the_cap_covers(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    # Portsmouth's unit structure (186 + 6 + 5, the profile's fleet being 94 of the first group)
-    # with SYNTHETIC rates in the shape Lima's extraction already uses.
-    permit = _copy_with(tmp_path, PORTSMOUTH, {"per_engine_rates_lb_per_hr": _SYNTHETIC_HOURLY})
-    limits = read_permit_limits(permit)
-    assert limits.mechanism == "hours_at_load" and limits.gaps == []
-    assert [(g.unit_ids, g.count) for g in limits.groups] == [
-        ("P001-P186", 186),
-        ("P187-P192", 6),
-        ("P193-P197", 5),
-    ]
-    assert limits.citation == "OEPA Air PTI (data/extracted/oepa/portsmouth/P0140356.pti.yaml)"
-
-    load = permit_factors(_mw(2.75), permit_path=permit, load_regime="load", fleet_count=94)
-    assert load.factors["NOx"].per_engine_hour.value == 80.0
-    # The 92 units of the fleet's own rate group the profile does not count, then the two
-    # smaller ratings — each at its own rate, so the modeled scope is the cap's P001-P197.
-    assert [(a.unit_ids, a.count, a.per_engine_hour["NOx"].value) for a in load.auxiliary] == [
-        ("P095-P186", 92, 80.0),
-        ("P187-P192", 6, 40.0),
-        ("P193-P197", 5, 30.0),
-    ]
-    assert "single-point" in load.auxiliary[2].note
-
-    settings = _wire(monkeypatch, "portsmouth", permit)
-    base = evaluate(baseline_scenario(settings=settings), settings=settings)
-    assert (base.fleet_size, base.auxiliary_units, base.modeled_units) == (94, 103, 197)
-    # No hour condition is structured in this extraction, so testing is the labelled 100 hr
-    # federal fallback. Idle NOx: 186 x 10 + 6 x 6 + 5 x 30 = 2,046 lb/hr -> 102.3 tpy.
-    assert base.scenario.runtime_hours.source == "assumption"
-    assert _rates(base)["NOx"].tpy.value == pytest.approx(102.3)
-
-    # Load NOx: 186 x 80 + 6 x 40 + 5 x 30 = 15,270 lb/hr. 10 hr -> 76.35 tpy; with testing
-    # 178.65 tpy, under the 225.70 cap. 20 hr -> 152.7 + 102.3 = 255.0 tpy, over it.
-    ten = _rates(evaluate(reliability_dispatch_scenario(10.0), settings=settings))["NOx"]
-    assert ten.tpy.value == pytest.approx(76.35)
-    assert ten.annual_tpy is not None and ten.annual_tpy.value == pytest.approx(178.65)
-    assert ten.cap_status == "within"
-    twenty = evaluate(reliability_dispatch_scenario(20.0), settings=settings)
-    assert _rates(twenty)["NOx"].cap_status == "exceeded"
-    assert twenty.any_cap_exceeded is True
-    # (225.70 - 102.3) x 2000 / 15,270 = 16.2 hr of dispatch on top of testing.
-    assert cap_breach_runtime("NOx", settings=settings) == pytest.approx(16.2)
-
-
-def test_a_fleet_that_fits_no_single_rate_group_is_refused(tmp_path: Path) -> None:
-    permit = _copy_with(tmp_path, PORTSMOUTH, {"per_engine_rates_lb_per_hr": _SYNTHETIC_HOURLY})
+def test_a_fleet_that_fits_no_single_rate_group_is_refused() -> None:
     with pytest.raises(ValueError, match="fits no single rate group"):
-        permit_factors(_mw(2.75), permit_path=permit, fleet_count=190)
+        permit_factors(_mw(2.75), permit_path=PORTSMOUTH, fleet_count=190)
 
 
 # --- Sandusky: a fuel-use formula ------------------------------------------------------------
@@ -288,18 +351,40 @@ def test_sandusky_reads_as_a_fuel_use_formula_with_its_committed_nox_factors() -
     assert alt_scr.lb_per_gal["NOx"].bounds("load") == (0.030, 0.034)
 
 
-def test_sandusky_gaps_name_what_the_extraction_and_the_permit_do_not_state() -> None:
+def test_sandusky_co_factors_are_its_own_tables_3_and_4() -> None:
+    # Tables 3-4 (lb CO/gal, printed pp. 28-29), transcribed off the page images. Unlike NOx,
+    # the CO tables print one factor for Group 3 and one for Group 4, not one per engine model.
+    scr, plain, alt_plain, alt_scr, house = read_permit_limits(SANDUSKY).groups
+    assert (scr.lb_per_gal["CO"].fixed("idle"), scr.lb_per_gal["CO"].fixed("load")) == (
+        0.091,
+        0.047,
+    )
+    assert (plain.lb_per_gal["CO"].fixed("idle"), plain.lb_per_gal["CO"].fixed("load")) == (
+        0.124,
+        0.056,
+    )
+    for group in (alt_plain, alt_scr):
+        assert (group.lb_per_gal["CO"].fixed("idle"), group.lb_per_gal["CO"].fixed("load")) == (
+            0.311,
+            0.056,
+        )
+    assert house.lb_per_gal["CO"].fixed("idle") is None  # still split by model (3512C / C32)
+    assert house.lb_per_gal["CO"].bounds("idle") == (0.126, 0.222)
+    assert house.lb_per_gal["CO"].bounds("load") == (0.011, 0.040)
+
+
+def test_sandusky_gap_is_what_the_permit_itself_does_not_state() -> None:
     limits = read_permit_limits(SANDUSKY)
-    # Tables 3-4 (CO lb/gal, printed pp. 28-29) are in the PDF and not in the extraction.
-    assert any("caps CO but carries no CO rate or factor" in g for g in limits.gaps)
-    # The permit counts gallons; it states no gal/hr for any unit.
-    assert any("states no hourly fuel burn" in g for g in limits.gaps)
+    # With Tables 3-4 transcribed, one gap is left and it is the permit's, not the extraction's:
+    # the formula counts gallons and no term gives a gal/hr for any unit.
+    assert len(limits.gaps) == 1 and "states no hourly fuel burn" in limits.gaps[0]
     assert all(g.fuel_gal_per_hr is None for g in limits.groups)
     for group in limits.groups:
         assert group.hourly_rate("NOx", "load") is None
+        assert group.hourly_rate("CO", "load") is None
     assert "no hourly fuel burn" in limits.groups[0].why_not("NOx", "load")
     assert "alternate engine models" in limits.groups[2].why_not("NOx", "load")
-    assert "no CO rate or factor" in limits.groups[0].why_not("CO", "load")
+    assert "no hourly fuel burn" in limits.groups[2].why_not("CO", "load")
 
 
 def test_the_fuel_formula_is_evaluated_in_gallons_as_the_permit_counts_it() -> None:
@@ -314,7 +399,8 @@ def test_the_fuel_formula_is_evaluated_in_gallons_as_the_permit_counts_it() -> N
     assert fuel_formula_tons(scr, "NOx", gallons_load=100_000) == pytest.approx((1.7, 1.7))
     # Group 3's alternates bound the answer; the permit does not pick one.
     assert fuel_formula_tons(alt_plain, "NOx", gallons_load=100_000) == pytest.approx((14.9, 16.8))
-    assert fuel_formula_tons(plain, "CO", gallons_load=100_000) is None  # no CO factor extracted
+    # CO through the same Group 2 gallons: 100,000 gal x 0.056 lb/gal / 2000 = 2.8 t.
+    assert fuel_formula_tons(plain, "CO", gallons_load=100_000) == pytest.approx((2.8, 2.8))
 
 
 def test_sandusky_profile_fleet_spans_rate_groups_and_is_not_rated_at_one(
@@ -388,28 +474,65 @@ def test_a_fully_stated_fuel_use_permit_is_computable_and_derived(tmp_path: Path
     assert f.not_computable == {} and f.auxiliary == []
 
 
-# --- Springfield and Fort Wayne: a cap, and no per-unit figure in the extraction -------------
+# --- Fort Wayne: a fuel-use formula, and a burn rate the record gives only as a range --------
 
 
-@pytest.mark.parametrize(
-    ("permit", "cap", "label", "rating"),
-    [
-        (SPRINGFIELD, 99.1, "OEPA Air PTIO", 2.0),
-        (FORT_WAYNE, 240.0, "Indiana DEM, Office of Air Quality air permit", 3.0),
-    ],
-)
-def test_a_cap_with_no_rate_table_is_read_and_nothing_is_borrowed(
-    permit: Path, cap: float, label: str, rating: float
-) -> None:
+def test_fort_wayne_reads_as_condition_d13s_fuel_formula() -> None:
+    limits = read_permit_limits(FORT_WAYNE)
+    assert {p: c.value for p, c in limits.caps.items()} == {"NOx": 240.0}  # no CO limit
+    assert limits.mechanism == "fuel_use"
+    assert limits.mechanism_text.startswith("A fuel-use formula (D.1.3)")
+    (gens,) = limits.groups
+    assert (gens.unit_ids, gens.count) == ("Gen 1-Gen 34", 34)
+    # D.1.3 as the CONDITION states it: 0.6 lb/gal at or below 25% electric load, 0.3 above.
+    nox = gens.lb_per_gal["NOx"]
+    assert (nox.fixed("idle"), nox.fixed("load")) == (0.6, 0.3)
+    # 100,000 gal above 25% load x 0.3 / 2000 = 15 t; the same gallons at low load, 30 t.
+    assert fuel_formula_tons(gens, "NOx", gallons_load=100_000) == pytest.approx((15.0, 15.0))
+    assert fuel_formula_tons(gens, "NOx", gallons_idle=100_000) == pytest.approx((30.0, 30.0))
+
+
+def test_fort_wayne_vendor_fuel_tables_are_recorded_and_not_used_as_a_burn_rate() -> None:
+    data = safe_load(FORT_WAYNE.read_text(encoding="utf-8"))
+    tsd = data["tsd_appendix_a"]
+    # The TSD's vendor tables are on the record as printed: two candidate engines, five loads.
+    assert tsd["fuel_consumption_gal_per_hr_by_load_pct"] == {
+        "vendor_1": {100: 192.9, 75: 147.3, 50: 107.5, 25: 62.9, 10: 36.1},
+        "vendor_2": {100: 186, 75: 146, 50: 104, 25: 51.4, 10: 20.5},
+    }
+    # The TSD prints the compliance factors under the opposite headings from Condition D.1.3;
+    # the extraction keeps both and follows the condition.
+    assert tsd["compliance_factor_table_as_printed"]["values"] == [0.6, 0.3]
+    assert "[open]" in tsd["compliance_factor_discrepancy"]
+    # Which engine is installed, and which load row stands for a whole bin, is not stated — so
+    # no burn rate is in the field the model reads, and the tonnage stays not computable.
+    assert "fuel_use_gal_per_hr" not in data["limits"]
+    limits = read_permit_limits(FORT_WAYNE)
+    assert len(limits.gaps) == 1 and "states no hourly fuel burn" in limits.gaps[0]
+    for regime in ("idle", "load"):
+        f = permit_factors(_mw(3.0), permit_path=FORT_WAYNE, load_regime=regime, fleet_count=34)
+        assert f.factors == {} and f.auxiliary == []
+        assert "no hourly fuel burn" in f.not_computable["NOx"]
+        dumped = yaml.safe_dump(f.model_dump(mode="json"))
+        assert not any(f"{r:g}" in dumped for r in _LIMA_NOX_RATES)
+        # Nor any vendor row: 192.9 x 0.3, 62.9 x 0.6, the TSD's 55.0 lb/hr ceiling.
+        assert not any(v in dumped for v in ("57.87", "37.74", "55 lb/hr"))
+
+
+# --- Springfield: a cap, and no per-unit figure in the permit ---------------------------------
+
+
+def test_a_cap_with_no_rate_table_is_read_and_nothing_is_borrowed() -> None:
+    permit = SPRINGFIELD
     limits = read_permit_limits(permit)
-    assert {p: c.value for p, c in limits.caps.items()} == {"NOx": cap}  # neither permit caps CO
+    assert {p: c.value for p, c in limits.caps.items()} == {"NOx": 99.1}  # the permit caps no CO
     assert limits.caps["NOx"].source == "document"
-    assert limits.citation.startswith(f"{label} (data/extracted/")
+    assert limits.citation.startswith("OEPA Air PTIO (data/extracted/")
     assert limits.mechanism is None and limits.groups == []
     assert nsr_caps(permit).keys() == {"NOx"}
 
     for regime in ("idle", "load"):
-        f = permit_factors(_mw(rating), permit_path=permit, load_regime=regime)
+        f = permit_factors(_mw(2.0), permit_path=permit, load_regime=regime)
         assert f.basis == "permit"
         assert f.factors == {} and f.auxiliary == []
         assert set(f.not_computable) == {"NOx"}
@@ -459,20 +582,22 @@ def test_ap42_stays_a_labelled_cross_check_and_passes_no_cap(
 # --- The registry: which fleets are wired, and that the rest refuse ---------------------------
 
 
-def test_only_lima_is_wired_and_every_peer_permit_reads_without_error() -> None:
+def test_the_wired_fleets_are_lima_and_portsmouth_and_each_unwired_permit_states_why() -> None:
     wired = {
         slug
         for slug, p in SITES.items()
         if p.campus is not None and p.campus.air_permit_relpath is not None
     }
-    assert wired == {"lima"}
-    for permit in (PORTSMOUTH, SANDUSKY, SPRINGFIELD, FORT_WAYNE):
+    assert wired == {"lima", "portsmouth"}
+    for permit in (LIMA, PORTSMOUTH):
+        assert read_permit_limits(permit).gaps == []  # a wired permit's formula evaluates
+    for permit in (SANDUSKY, SPRINGFIELD, FORT_WAYNE):
         limits = read_permit_limits(permit)
         assert isinstance(limits, PermitLimits)
         assert limits.caps and limits.gaps  # a cap on the record, and a stated reason
 
 
-@pytest.mark.parametrize("slug", ["portsmouth", "sandusky", "springfield", "fort-wayne"])
+@pytest.mark.parametrize("slug", ["sandusky", "springfield", "fort-wayne"])
 def test_an_unwired_peer_still_reports_unknown_not_within(slug: str) -> None:
     settings = _settings(slug)
     with pytest.raises(NotImplementedError, match="air_permit_relpath"):

@@ -75,6 +75,22 @@ def test_same_cooling_tower_pm_listing_contradicts_a_dry_claim() -> None:
     assert "not itself the [verified] instrument" in sig.finding
 
 
+def test_towers_filed_at_the_top_level_are_read_and_an_unknown_claim_is_not_judged() -> None:
+    # Portsmouth's P0140356 files its 32 towers beside ``action``, not under it, and the
+    # profile pins the cooling archetype UNKNOWN. Reading only Lima's shape would report a
+    # [verified] absence of towers the permit lists; judging an unknown pin as a dry claim
+    # would report a contradiction of a claim nobody made.
+    fac = SITES["portsmouth"].campus
+    assert fac is not None and fac.cooling_model is CoolingModelType.UNKNOWN
+    sig = cc.air_permit_corroborator(fac, settings=Settings(site="portsmouth"))
+    assert sig.state is cc.AirPermitState.PM_SOURCE_LISTED
+    assert sig.tower_count == 32
+    assert sig.stance is cc.CorroboratorStance.SILENT
+    assert sig.tag == "[verified]"
+    assert "neither corroborates nor contradicts" in sig.finding
+    assert "AUTHORIZED, not that any is installed" in sig.finding
+
+
 def test_no_air_permit_on_file_is_not_on_record_and_silent() -> None:
     sig = cc.air_permit_corroborator(_dry_facility(), settings=Settings())
     assert sig.state is cc.AirPermitState.NOT_ON_RECORD

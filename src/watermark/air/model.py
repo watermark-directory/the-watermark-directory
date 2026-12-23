@@ -70,6 +70,11 @@ class AuxiliaryUnits(BaseModel):
     count: int
     per_engine_hour: dict[Pollutant, ProvenancedValue]
     note: str = ""
+    # True for units of the identical fleet's OWN rate row that the site profile does not count
+    # (Portsmouth: the permit rates P001-P186 alike, the profile models 94 of them). They are
+    # covered by the cap and counted, but they are not "rated separately" and must not be
+    # described so.
+    shares_fleet_rate: bool = False
 
 
 class GensetEmissionFactors(BaseModel):

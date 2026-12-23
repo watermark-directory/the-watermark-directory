@@ -191,16 +191,22 @@ def _stance_for_absence(claim_runs_tower: bool) -> CorroboratorStance:
 
 def _cooling_tower_block(
     action: dict[str, Any],
+    data: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
     """The permit's cooling-tower emission-unit group + limit block, if either is present.
 
     The extraction's air-specific capture (``EpaPermitAction`` is ``extra=allow``) puts the
     cooling-tower emission units under ``emission_unit_groups.cooling_towers`` and their PM limits
     under ``cooling_tower_limits`` (see ``data/extracted/permits/4132514.epa.yaml``). Either one
-    present ⇒ the permit lists cooling towers as PM (drift) sources.
+    present ⇒ the permit lists cooling towers as PM (drift) sources. The later Ohio EPA
+    transcriptions file the towers at the TOP level instead (``cooling_towers`` beside
+    ``action`` — Portsmouth's P0140356, 32 towers); reading only the first shape would turn a
+    permit that lists towers into a ``[verified]`` absence.
     """
     groups = action.get("emission_unit_groups")
     towers = groups.get("cooling_towers") if isinstance(groups, dict) else None
+    if not isinstance(towers, dict) and data is not None:
+        towers = data.get("cooling_towers")
     limits = action.get("cooling_tower_limits")
     return (
         towers if isinstance(towers, dict) else None,
@@ -261,7 +267,7 @@ def air_permit_corroborator(
     data = safe_load(path.read_text(encoding="utf-8"))
     action = data.get("action", {}) if isinstance(data, dict) else {}
     permit_no = action.get("permit_no") or action.get("permit_number") or fac.air_permit_relpath
-    towers, limits = _cooling_tower_block(action)
+    towers, limits = _cooling_tower_block(action, data if isinstance(data, dict) else None)
 
     if towers is None and limits is None:
         return AirPermitCorroborator(
@@ -279,6 +285,28 @@ def air_permit_corroborator(
 
     count = towers.get("count") if towers is not None else None
     tower_count = int(count) if isinstance(count, (int, float)) else None
+    if fac.cooling_model is CoolingModelType.UNKNOWN:
+        # No archetype is claimed, so there is nothing for the listing to corroborate or
+        # contradict. The listing itself is still a [verified] fact about the permit; a PTI
+        # authorizes installation, so it does not establish that a tower is built or runs.
+        n = f"{tower_count} cooling tower(s)" if tower_count is not None else "cooling tower(s)"
+        return AirPermitCorroborator(
+            state=AirPermitState.PM_SOURCE_LISTED,
+            stance=CorroboratorStance.SILENT,
+            tower_count=tower_count,
+            citation=(
+                f"{fac.air_permit_relpath}: air permit {permit_no} lists {n} as PM (drift) "
+                "emission units"
+            ),
+            tag="[verified]",
+            confidence="high",
+            finding=(
+                f"Air permit {permit_no} lists {n} as permitted PM (drift) sources. The cooling "
+                f"archetype of {fac.name} is pinned unknown, so this neither corroborates nor "
+                "contradicts a claim; it shows evaporative towers are AUTHORIZED, not that any "
+                "is installed."
+            ),
+        )
     pm10_parsed = _approx_float(limits.get("combined_pm10_tpy")) if limits is not None else None
     pm25_parsed = _approx_float(limits.get("combined_pm25_tpy")) if limits is not None else None
     pm10, pm10_approx = pm10_parsed if pm10_parsed is not None else (None, False)

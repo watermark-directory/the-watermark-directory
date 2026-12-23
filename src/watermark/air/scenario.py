@@ -330,6 +330,57 @@ def _testing_baseline_tpy(settings: Settings, fleet: int) -> dict[Pollutant, flo
     return out
 
 
+def _build_out_note(
+    scenario: AirScenario,
+    factors: GensetEmissionFactors,
+    auxiliary: list[AuxiliaryUnits],
+    fleet: int,
+    caps: dict[str, ProvenancedValue],
+    runtime: float,
+    testing_hours: float,
+    settings: Settings,
+) -> str:
+    """The units note for a permit whose cap covers more of the fleet's own rate row than the
+    site profile counts (Portsmouth: 197 permitted, 94 in the two planned buildings).
+
+    The cap is written for every permitted unit, so the cap check counts them all (rule 2). But
+    that makes the tonnage the PERMITTED build-out's, which can decide the verdict on its own, so
+    the note says so and puts the profile's fleet alone beside it — same hours, same rates.
+    """
+    same = "; ".join(f"{a.count} x {a.unit_ids}" for a in auxiliary if a.shares_fleet_rate)
+    other = ", ".join(f"{a.count} x {a.unit_ids}" for a in auxiliary if not a.shares_fleet_rate)
+    n_aux = sum(a.count for a in auxiliary)
+    note = (
+        f"Modeled units = {fleet} gensets in the site profile's fleet + {n_aux} more the permit's "
+        f"cap covers ({same} at the fleet's own rate"
+        + (f"; {other} rated separately" if other else "")
+        + f"), at each unit's own rate. The cap is written for all {fleet + n_aux} permitted "
+        "units, so these tonnages are the permitted build-out at the stated hours, not what is "
+        "installed."
+    )
+    idle = (
+        load_emission_factors(basis="permit", load_regime="idle", settings=settings)
+        if scenario.role == "dispatch"
+        else None
+    )
+    alone: list[str] = []
+    for pol, cap in caps.items():
+        ef = factors.factor(cast("Pollutant", pol))
+        if ef is None or not cap.value:
+            continue
+        tons = runtime * ef.per_engine_hour.value * fleet / LB_PER_TON
+        if scenario.role == "dispatch":
+            ief = idle.factor(cast("Pollutant", pol)) if idle is not None else None
+            if ief is None:
+                continue
+            tons += testing_hours * ief.per_engine_hour.value * fleet / LB_PER_TON
+        alone.append(f"{pol} {tons:.1f} tpy ({tons / cap.value * 100.0:.1f}% of cap)")
+    if alone:
+        basis = "with readiness testing" if scenario.role == "dispatch" else "testing alone"
+        note += f" The profile's {fleet} units alone, {basis}: {', '.join(alone)}."
+    return note
+
+
 def _check_injected_factors(factors: GensetEmissionFactors, settings: Settings) -> None:
     """Refuse an injected factor set rated for another site's engines (AQ-25).
 
@@ -535,13 +586,20 @@ def evaluate(
         any_exceeded = None if undecided else False
 
     aux_desc = ", ".join(f"{a.count} x {a.unit_ids}" for a in auxiliary)
-    units_note = (
-        f"Modeled units = {fleet} identical gensets + {n_aux} rated separately by the permit "
-        f"({aux_desc}), at each unit's own rate."
-        if auxiliary
-        else f"Modeled units = {fleet} gensets at the standard-unit factor (the site's disclosed "
-        "count); the permit rates no other unit separately."
-    )
+    if any(a.shares_fleet_rate for a in auxiliary):
+        units_note = _build_out_note(
+            scenario, factors, auxiliary, fleet, caps, runtime, testing_hours, settings
+        )
+    elif auxiliary:
+        units_note = (
+            f"Modeled units = {fleet} identical gensets + {n_aux} rated separately by the permit "
+            f"({aux_desc}), at each unit's own rate."
+        )
+    else:
+        units_note = (
+            f"Modeled units = {fleet} gensets at the standard-unit factor (the site's disclosed "
+            "count); the permit rates no other unit separately."
+        )
     if not caps_known:
         cap_note = (
             "No air permit is wired for this site, so no cap is known: the cap check is UNKNOWN, "

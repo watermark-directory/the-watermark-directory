@@ -797,14 +797,15 @@ _FORT_WAYNE = SiteProfile(
             # [inference] the rating is back-derived from heat input — the permit states no
             # electrical rating at all, so any backup total resting on it is an inference too.
             genset_rating_basis=GensetRatingBasis.DERIVED,
-            # air_permit_relpath stays unwired: the committed extraction (idem/fort-wayne/
-            # 47378f.idem.yaml, written for the power basis) carries the 240 tpy NOx cap and the
-            # heat input and nothing the cap is counted with. The permit PDF does carry it —
-            # condition D.1.3 is a fuel-use formula (0.6 lb NOx/gal at <=25% electric load, 0.3
-            # above), and the TSD's Appendix A tabulates vendor fuel burn (gal/hr) and lb/hr by
-            # load for two candidate engines. `watermark.air.permit` models that shape; getting
-            # the figures into the extraction is a reviewed re-extraction, and which vendor row
-            # stands for each load bin is a choice to record there, not here.
+            # air_permit_relpath stays unwired, for a reason that is now the record's and not
+            # the extraction's. Condition D.1.3 counts NOx by fuel: 0.6 lb/gal at or below 25%
+            # electric load, 0.3 above (extracted, `limits.nox_emission_factors_lb_per_gal`). A
+            # fuel formula turns hours into tons only through an hourly fuel burn, and no
+            # CONDITION states one. The TSD's Appendix A tabulates vendor gal/hr at five loads
+            # for two candidate engines (extracted verbatim, `tsd_appendix_a`): from 20.5 to
+            # 62.9 gal/hr inside the low-load bin and 104 to 192.9 above it. Which engine is
+            # installed, and which load row stands for a whole bin, is not stated — choosing is
+            # an assumption held for review, so no tonnage is modeled and the cap reads unknown.
             # No genset_total_mw: unlike Lima's ~313 MW, no backup TOTAL is stated on this record
             # (the ~102 MW below is this profile's own arithmetic). A consumer that needs one
             # derives it from the components and must label it derived — never [verified].
@@ -4199,12 +4200,11 @@ _SANDUSKY = SiteProfile(
     # press statement, [reference]), the end use (no tenant is named), and the redundancy
     # configuration behind the IT load. `air_permit_relpath` is deliberately NOT wired. The reader
     # (`watermark.air.permit`) now takes this permit's fuel-use formula and its lb/gal NOx factors
-    # as stated; three things still stop a faithful scenario. (1) The extraction carries Tables
-    # 1-2 (NOx) and not Tables 3-4 (CO lb/gal, printed pp. 28-29, in the PDF) — a re-extraction
-    # step, so the 207.9 tpy CO cap has nothing to count against it. (2) The permit counts
-    # gallons and states no hourly fuel burn; heat input is given for Groups 1, 2 and 5 only and
-    # turning it into gal/hr needs a fuel heating value the permit does not state — an
-    # assumption held for review. (3) Groups 3-4 (140 of the 182 hall units) are licensed against
+    # as stated — Tables 1-2 (NOx) and, since the 2026-12-23 re-extraction, Tables 3-4 (CO) —
+    # and two things, both the permit's own, still stop a faithful scenario. (1) The permit
+    # counts gallons and states no hourly fuel burn; heat input is given for Groups 1, 2 and 5
+    # only and turning it into gal/hr needs a fuel heating value the permit does not state — an
+    # assumption held for review. (2) Groups 3-4 (140 of the 182 hall units) are licensed against
     # three alternate engine models whose NOx factors differ, and the profile's 182-unit fleet
     # spans Groups 1-4, whose factors run from 0.011 to 0.474 lb/gal at low load — the model
     # refuses to rate that fleet at one group's figure.
@@ -5006,16 +5006,15 @@ _PORTSMOUTH = SiteProfile(
     # wired permit makes `is_instrument_grounded` True, so the facility domain reads `live`.
     # Cooling is deliberately left UNKNOWN: the regulator's account is hedged ("expected to be
     # air-cooled", "Ohio EPA's understanding") and the permit authorizes 32 towers for DC3/DC4.
-    # air_permit_relpath stays unwired for ONE reason: the committed extraction does not carry the
-    # permit's rate tables. P0140356 counts tons exactly as Lima's permit does — hours at <=25%
-    # and >25% load x a per-unit lb/hr rate (B.4.b)(1)) — and its Tables 1 and 2 (printed p. 54)
-    # rate the three groups P001-P186 / P187-P192 / P193-P197. The air model reads a three-group
-    # table (`watermark.air.permit`, tests/test_air_permit_shapes.py); the extraction states the
-    # caps and the mechanism in prose and no `per_engine_rates_lb_per_hr` block. Transcribing the
-    # six rows off the page image is a reviewed re-extraction, then this is a one-line wire. One
-    # scope note for that day: the cap covers P001-P197, so the model counts the 92 Group-1 units
-    # beyond this profile's 94 and the two smaller ratings as well — the permitted build-out, not
-    # the two planned buildings alone.
+    # air_permit_relpath IS wired. P0140356 counts tons exactly as Lima's permit does — hours at
+    # <=25% and >25% load x a per-unit lb/hr rate (B.4.b)(1)) — and its Tables 1 and 2 (printed
+    # p. 54, read off the page image into the extraction's `per_engine_rates_lb_per_hr`) rate the
+    # three groups P001-P186 / P187-P192 / P193-P197. SCOPE, and it differs from the power basis
+    # above: the cap is "P001 through P197 combined", so the air model counts every permitted
+    # unit — this profile's 94, the 92 other Group-1 units at the same rate, and the two smaller
+    # ratings at theirs (197 modeled). That is the PERMITTED build-out the cap was written for,
+    # not the two planned buildings; a scenario's tonnage is what the full authorized fleet
+    # would emit at the stated hours, and says nothing about what is installed.
     facilities=(
         SiteFacility(
             name="Tilted Gate LLC / Project Dazzler (Green Township)",
@@ -5046,6 +5045,7 @@ _PORTSMOUTH = SiteProfile(
                 "planned DC1/DC2 only (P001-P094); not current demand and not the four-building "
                 'permitted build-out (DC3/DC4 "entirely speculative", Response 15)'
             ),  # [verified] P0140356 authorization list + Response 15
+            air_permit_relpath="oepa/portsmouth/P0140356.pti.yaml",
             air_permit_citation=(
                 "Ohio EPA Air PTI P0140356 (Facility 0773000253), FINAL, issued 2026-11-17 by the "
                 "Director, administered by the Portsmouth Local Air Agency; committed "
