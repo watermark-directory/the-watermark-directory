@@ -1,22 +1,26 @@
 # Watermark
 
-> **A PUBLIC RECORD OF THE BUILD-OUT** · `watermark.directory`
+> **THE PUBLIC RECORD, BY WATERSHED** · `watermark.directory`
 
-**The build-out, on the public record.** Watermark is an agentic research
-platform that assembles the paper trail behind a contested hyperscale
-data-center build-out — the deeds, permits, cost estimates, and meeting minutes
+**A place, on the public record.** Watermark is an agentic research platform
+that assembles the paper trail of a place where a public decision is reshaping
+land, water, and power — the deeds, permits, cost estimates, and meeting minutes
 the developers didn't write — and turns it into browsable, citable, structured
-evidence.
+evidence. Most of that record today follows one subject: contested hyperscale
+data-center build-outs.
 
 It reads what's on the page. Degraded scans, OCR'd permits, recorder filings,
 and county minutes are deconstructed into reviewed structured data, and Claude
 runs analysis across the result. Land is moving and shells are forming; the
 record was often made thin on purpose. This is the tool that reassembles it.
 
-The subject is a network of **watershed-point sites** across the Ohio River
-basin — each a point where compute meets ground, water, and power. **Lima, OH**
-(American Sugar Creek, Allen County) is the live reference build; 22 more sites
-are registered and coming online as contributions land.
+The subject is a network of **watershed-point sites** across the Lake Erie and
+Ohio River basins — each a point where a public decision meets ground, water,
+and power. Most are followed for a data-center project; a site can also be
+there on other grounds, such as a federal installation or its position on the
+river. **Lima, OH** (American Sugar Creek, Allen County) is the live reference
+build; the rest are registered in [`data/sites.yaml`](data/sites.yaml) and come
+online as contributions land.
 
 ---
 
@@ -132,20 +136,14 @@ and gaps in a per-folder `README.md`:
 
 ### The site network
 
-**23 sites registered across 7 basins.** Lima is the live reference; the rest
-are registered profiles at varying readiness — *registered is not live.*
+The registry is [`data/sites.yaml`](data/sites.yaml): every registered site,
+its basin, and its status. `watermark sites list` prints the ones that carry a
+profile. This README does not repeat the count, because a count written here
+goes stale with the next registration. Lima is the live reference; the rest are
+registered at varying readiness — *registered is not live.* Which places qualify
+is in [docs/onboarding.md](docs/onboarding.md#which-places-get-registered).
 
-| Basin | Sites |
-|---|---|
-| Maumee | **Lima**, Findlay, Fort Wayne, Van Wert, Toledo, Defiance, Bryan, Ottawa |
-| Great Miami | Urbana, Springfield, Wright-Patterson AFB, Hamilton·Middletown, Troy·Piqua, Sidney, Greenville |
-| Little Miami | Xenia, Wilmington |
-| Scioto | New Albany, Columbus, Piketon |
-| Muskingum | Coshocton |
-| Sandusky | Sandusky |
-| Ohio Brush Creek | West Union |
-
-Each site is a `SiteProfile` in
+Each site with a profile is a `SiteProfile` in
 [`watermark.sites.SITES`](src/watermark/sites/) carrying every per-site knob
 (USGS gages, county FIPS, GIS URLs, EIA utility number, output relpaths). The
 frontend registry mirrors it in [`web/packages/core/src/sites.ts`](web/packages/core/src/sites.ts).

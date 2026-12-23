@@ -1,8 +1,8 @@
-"""The boom-origin hypotheses — the third axis, as first-class data.
+"""The boom-origin hypotheses — the network's first research program, as first-class data.
 
-BOSC asks one question across a network of watershed-point sites: *what explains the
-data-center boom?* The platform holds several competing readings of that question — the
-**hypotheses**:
+The platform's subject is the place (#2416). Its first research program asks one question
+across the network's watershed-point sites: *what explains the data-center boom?* The platform
+holds several competing readings of that question — the **hypotheses**:
 
 * **H1 Water & Coercion** — compute lands where it can pull power and water; the CWA
   discharge backstop structurally compels municipal acceptance. The reference thesis,
