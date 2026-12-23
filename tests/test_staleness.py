@@ -7,6 +7,7 @@ reports a clean one. So the assertions are mostly negative: *not* ``current``.
 
 from __future__ import annotations
 
+import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -16,6 +17,7 @@ import yaml
 from watermark.config import Settings
 from watermark.staleness import (
     UNCHECKABLE_CADENCES,
+    StalenessReport,
     _git_last_commit_date,
     build_report,
     parse_prose_status_date,
@@ -430,6 +432,95 @@ def test_a_watch_that_does_not_parse_is_unknown_and_does_not_crash_the_report(
     (subject,) = report.subjects
     assert subject.standing == "unknown"
     assert any("does not parse as YAML" in r for r in subject.reasons)
+
+
+# --- a shallow clone: git answers, and the answer is HEAD's date for every path --------------
+def _git(cwd: Path, *args: str, when: str = "2026-01-01T00:00:00+00:00") -> None:
+    env = {
+        "GIT_AUTHOR_NAME": "t",
+        "GIT_AUTHOR_EMAIL": "t@example.invalid",
+        "GIT_COMMITTER_NAME": "t",
+        "GIT_COMMITTER_EMAIL": "t@example.invalid",
+        "GIT_AUTHOR_DATE": when,
+        "GIT_COMMITTER_DATE": when,
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin",
+    }
+    subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, env=env)
+
+
+def _aged_register_repo(tmp_path: Path) -> Path:
+    """An undated weekly register committed 107 days before TODAY, under a commit from yesterday."""
+    origin = tmp_path / "origin"
+    data = origin / "data"
+    _mkcorpus(data)
+    _register(data, "undated", None)  # no status date: its age can only come from git
+    _entry(
+        data,
+        eid="data-centers-undated",
+        relpath="extracted/undated/data-centers.md",
+        cadence="weekly",
+        ttl=7,
+    )
+    _git(origin, "init", "-q")
+    _git(origin, "add", ".")
+    _git(origin, "commit", "-q", "-m", "register", when="2026-06-01T12:00:00+00:00")
+    (origin / "README.md").write_text("unrelated\n")
+    _git(origin, "add", ".")
+    _git(origin, "commit", "-q", "-m", "unrelated", when="2026-09-15T12:00:00+00:00")
+    return origin
+
+
+def _clone(origin: Path, dest: Path, *args: str) -> Path:
+    # `file://` — a plain local path makes git hardlink the object store and ignore `--depth`.
+    _git(origin.parent, "clone", "-q", *args, origin.as_uri(), str(dest))
+    return dest
+
+
+def test_a_shallow_clone_has_no_commit_date_rather_than_heads(tmp_path: Path) -> None:
+    """Depth 1 is where "git could not answer" looks like an answer: every path dated to HEAD."""
+    origin = _aged_register_repo(tmp_path)
+    rel = Path("data") / "extracted" / "undated" / "data-centers.md"
+
+    full = _clone(origin, tmp_path / "full")
+    assert _git_last_commit_date(full / rel, repo_root=full) == date(2026, 6, 1)
+
+    shallow = _clone(origin, tmp_path / "shallow", "--depth", "1")
+    # The hazard is real, not assumed: asked directly, git dates the June file to yesterday.
+    lie = subprocess.run(
+        ["git", "-C", str(shallow), "log", "-1", "--format=%aI", "--", str(rel)],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert lie.startswith("2026-09-15")
+    assert _git_last_commit_date(shallow / rel, repo_root=shallow) is None
+
+
+def test_a_shallow_clone_never_makes_an_aged_register_current(tmp_path: Path) -> None:
+    """The inversion this guards: an undated register, 107 days old, read as one day old.
+
+    On the full clone it is ``overdue`` by its commit date. On the depth-1 clone the unguarded
+    read aged it from HEAD and called it ``current``; it must be ``unknown``, and the report must
+    say why the axis is empty.
+    """
+    origin = _aged_register_repo(tmp_path)
+
+    def report(repo: Path) -> StalenessReport:
+        return build_report(settings=Settings(data_dir=repo / "data"), today=TODAY, repo_root=repo)
+
+    full = report(_clone(origin, tmp_path / "full"))
+    (subject,) = full.subjects
+    assert not full.shallow_history
+    assert (subject.standing, subject.age_days) == ("overdue", 107)
+
+    shallow = report(_clone(origin, tmp_path / "shallow", "--depth", "1"))
+    (subject,) = shallow.subjects
+    assert shallow.shallow_history
+    assert subject.committed is None
+    assert subject.standing == "unknown"
+    assert subject.age_days is None
 
 
 # --- against the live corpus: the acceptance criterion itself --------------------------------
