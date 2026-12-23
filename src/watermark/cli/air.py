@@ -233,6 +233,47 @@ def aermet_cmd(
         wrote(path)
 
 
+@air_app.command(name="met")
+def met_cmd(
+    nlcd_dir: str = typer.Option(
+        ..., "--nlcd-dir", help="Directory holding the unpacked NLCD GeoTIFFs for the tower."
+    ),
+    asos_dir: str = typer.Option(
+        "", "--asos-dir", help="Directory holding the year's 12 monthly 1-minute ASOS files."
+    ),
+    work: str = typer.Option("", "--work", help="Scratch dir (default: <cache>/air/met/<site>)."),
+) -> None:
+    """Build this site's AERMET meteorology with the pinned toolchain (AERMINUTE, AERSURFACE,
+    AERMET) and write it, with how it was made, to data/reference/air/<site>/met/.
+
+    Every modelling input comes from the site's committed `met-inputs.yaml`; this verb takes
+    none. Needs `mise run aermod-build` and the network (or a warm cache) for the NOAA pulls.
+    """
+    from watermark.air import metbuild
+    from watermark.air.connectors.aermet import InsufficientMetCoverageError
+
+    settings = _air_settings(False)
+    work_dir = Path(work) if work else settings.air_cache_dir / "met" / settings.site
+    try:
+        built = metbuild.build_met(
+            settings,
+            work_dir=work_dir,
+            asos_dir=Path(asos_dir) if asos_dir else None,
+            nlcd_dir=Path(nlcd_dir),
+        )
+    except (metbuild.MetBuildError, InsufficientMetCoverageError, ValueError) as exc:
+        console.print(f"[red]refused:[/] {exc}")
+        raise typer.Exit(1) from exc
+    console.print(
+        f"[bold]AERMET {built.aermet_version}[/] {settings.site}: {built.hours} hours → "
+        f"{built.directory.relative_to(settings.data_dir.parent)}"
+    )
+    console.print(built.sfc_header)
+    if built.one_minute_hours is not None:
+        console.print(f"AERMINUTE supplied {built.one_minute_hours} hourly wind records")
+    console.print(f"AERMET messages: {built.warnings or 'none'}")
+
+
 @air_app.command(name="aermap")
 def aermap_cmd(
     center_lat: float = typer.Option(

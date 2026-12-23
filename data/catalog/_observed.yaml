@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-23T17:39:36.372267+00:00'
+reconciled_at: '2026-12-23T19:11:25.476283+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -49,6 +49,33 @@ entries:
     asof: null
     stale: false
     site_scope: lima-legacy
+  air-aermet-met:
+    exists: true
+    sha256: a81f067bd8c162d9d2b4ef10cff390bd72f6a7fa66e4180bc98b19067dbb4eb8
+    size_bytes: 4384808
+    lfs_materialized: true
+    file_count: 16
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      lima:
+        exists: true
+        sha256: 2e75fbf7aab9e90dc5c22f272fde00d9d69c8e869668c04a98d1c0ec9f6583f7
+        size_bytes: 2192450
+        lfs_materialized: true
+        file_count: 8
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: 8c1c6c81e7760fa4cf27a1a9eae04d8d47557cd10931988a269968ab010b2f8e
+        size_bytes: 2192358
+        lfs_materialized: true
+        file_count: 8
+        asof: null
+        stale: false
   air-emission-factors:
     exists: true
     sha256: 942c0aebcb1442054eba4b822bd02f47134c33cc71cc6d763f915fb02f2e175a
@@ -59,6 +86,33 @@ entries:
     asof: null
     stale: false
     site_scope: basin-shared
+  air-met-inputs:
+    exists: true
+    sha256: a3af2108f033de27963e87c41847a6ea30285a85cf8b54735f7fe3f4784e2b0f
+    size_bytes: 7175
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    site_scope: slug-scoped
+    sites:
+      lima:
+        exists: true
+        sha256: 9a6c96b3ad958c78f6e80db4cbc7d893e1899eb3b9b9f76525f75e9595f4e2bc
+        size_bytes: 3650
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+      portsmouth:
+        exists: true
+        sha256: 7c733d7391d684658769fab975f50b1008aba5237dd6c8ab88d4bf5bdefcff3f
+        size_bytes: 3525
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
   air-met-stations:
     exists: true
     sha256: 2540c35a5da7b26661ddb2ba95335bb39acac9c218dae0c79f9f871f86c97a2c

@@ -180,12 +180,13 @@ backup fleet into runtime, what is the air burden — and does forced generation
   the AERMET SURFACE/ISHD input), `igra.py` (NOAA IGRA v2 upper-air soundings, the AERMET
   UPPERAIR input), `ned.py` (USGS 3DEP/NED DEM raster, the AERMAP terrain input; a raster, so
   it follows `gis/raster.py`'s fixture-GeoTIFF discipline, **not** the JSON cache) — and two
-  emitters, `aermet.py` (surface + upper-air → AERMET-ready files + a Stage-1→MERGE runstream)
+  emitters, `aermet.py` (surface + upper-air → AERMET-ready files + a two-stage runstream)
   and `aermap.py` (DEM → bilinearly-sampled receptor/source elevations + an AERMAP control
   file). CLI: `watermark air aermet` / `watermark air aermap`. **No fabricated meteorology:** the
-  AERMET runstream stops at MERGE — the METPREP surface characteristics (albedo/Bowen/
-  roughness) are the modeller's land-use inputs, emitted only as a commented template; the
-  `.SFC`/`.PFL` and the AERMAP hill-height scale come from the **binaries** (#1178). Sampled
+  staged runstream stops after Stage 1 — the METPREP surface characteristics (albedo/Bowen/
+  roughness) are a modelling choice, so METPREP is a commented template unless the caller
+  passes a `MetPrep` naming an AERSURFACE table; the `.SFC`/`.PFL` and the AERMAP hill-height
+  scale come from the **binaries** (#1178). Sampled
   elevations are a deterministic DEM read, tagged `[derived]`. Per-site station IDs are
   `SiteProfile.air_surface_station` / `air_upperair_station` (**#1180**, `PROFILE_SETTINGS_FIELDS`
   → the `air_*` `Settings` knobs), and **every fleet site pins both** (AQ-16, test-enforced),
@@ -212,6 +213,18 @@ backup fleet into runtime, what is the air burden — and does forced generation
   DEM rather than staging one AERMAP can't read (AQ-19). `watermark air aermap --screening` stages the screening deck's own receptors and sources for
   AERMAP, and `air dispersion --terrain-dir` models ELEV terrain from the binary's output (AQ-17;
   see `aermod/CLAUDE.md`). Without one the run is flat terrain + the committed or canned met.
+- **`watermark air met` makes a site's meteorology** (`metbuild.py`): AERMINUTE → AERSURFACE →
+  AERMET with the pinned tools, written to `data/reference/air/<site>/met/` with a `met.yaml`
+  that hashes every input. It takes **no modelling option**: the tower position, anemometer
+  height, ice-free-wind date, AERSURFACE settings and AERMET options are read from the committed,
+  cited `data/reference/air/<site>/met-inputs.yaml`, and a site without one is refused. Add a
+  site by writing that file from sources, never by copying another site's values. Two silent
+  failures are refused in code: AERMET compares the 1-minute file's station id with the surface
+  id **as text**, so a WBAN with a leading zero (KAOH 04850) drops the 1-minute winds with only
+  a `W56` (the runstream writes the id without the zero, and `build_met` fails on `W56`); and
+  AERSURFACE's table must not be named `aersurface.out`, its own echo file. The suite never
+  sees the developer's `data/cache/air` (`conftest._no_local_air_cache`): the connectors read
+  the cache before a fixture, so a real pull would otherwise replace the trimmed fixtures.
 - **Feeds / CLI / ledger** (**#1181**, wired): the bundle exports `air-scenarios` (Tier-0) +
   `air-dispersion` (Tier-1) feeds (`site/export.py`, contract 1.17.0, facility+permit-gated);
   `watermark air scenarios|calibrate|dispersion` (`cli/air.py`, alongside `aermet`/`aermap`)
@@ -220,6 +233,9 @@ backup fleet into runtime, what is the air burden — and does forced generation
 - **Status.** The epic's threads have landed: the Tier-0 inventory + dispatch + event-anchored
   calibration, the #1179 AERMET/AERMAP connectors, the #1182 NAAQS dispersion screen, the #1180
   profile stack/permit/met knobs, the #1181 feeds/CLI/ledger wiring, and the committed-run path
-  with its pinned toolchain (`mise run aermod-build`). CI still runs no engine, by design: it
-  reads committed runs. **No site has a committed run yet** — the AERMET output is not produced,
-  and how its surface characteristics are chosen is an open decision (`docs/AERMOD.md`).
+  with its pinned toolchain (`mise run aermod-build`, checked against EPA's test cases by
+  `mise run aermod-validate`). CI still runs no engine, by design: it reads committed runs.
+  **Lima and Portsmouth each have a committed NOx and CO run**, on 2023 AERMET meteorology with
+  AERSURFACE characteristics at the met tower (`docs/AERMOD.md`). A change to a permit, the
+  fleet, a profile's stack or parcels, or the meteorology marks the run stale; re-run it with
+  `watermark --site <slug> air run` on a machine with the build.

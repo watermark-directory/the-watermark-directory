@@ -1,9 +1,9 @@
 # AERMOD — engine provenance & binary sourcing
 
 **Status:** live. Deck generation and output parsing (#1178), the committed-run path the bundle
-reads, and a pinned toolchain build (`mise run aermod-build`). **No run is committed yet** for
-any site: the meteorology is not produced, and how its surface characteristics are chosen is an
-open decision (see [What a run still needs](#what-a-run-still-needs)).
+reads, and a pinned toolchain build (`mise run aermod-build`). **Lima and Portsmouth each carry a
+committed run** for NOx and CO, on AERMET meteorology made with the same toolchain (see
+[How a site's meteorology is made](#how-a-sites-meteorology-is-made)).
 
 The Tier-1 air-dispersion engine behind [`watermark.air.aermod`](../src/watermark/air/aermod/) —
 the air sibling of the SWMM5 integration in [`watermark.hydrology.swmm`](../src/watermark/hydrology/swmm/).
@@ -45,8 +45,8 @@ git-ignored.
 | --- | --- | --- |
 | `aermod` | the dispersion model | yes |
 | `aermet` | the met preprocessor that writes the `.sfc` / `.pfl` pair | yes |
-| `aersurface` | derives surface characteristics from NLCD land cover | no — depends on an open decision |
-| `aerminute` | folds 1-minute ASOS winds into the hourly record | no |
+| `aersurface` | derives surface characteristics from NLCD land cover | yes |
+| `aerminute` | folds 1-minute ASOS winds into the hourly record | yes |
 
 - **Why a hash.** EPA serves these under unversioned names (`aermod_source.zip`), overwrites
   them at each release, and publishes no checksum, so the URL pins nothing. A pin with an empty
@@ -58,13 +58,21 @@ git-ignored.
   is a *different model*, not a refresh of the old one. The stamp is checked in the source before
   anything is compiled, and the banner AERMOD prints is recorded in every committed run.
 - **Compile order** is read from EPA's own gfortran batch file inside the zip, so it follows the
-  release. The flags are EPA's minus `-static`, which macOS cannot link.
-- **The build is not EPA's executable.** A gfortran build on another architecture can differ
-  from EPA's reference executable in the last digits. EPA publishes test cases with expected
-  output (`aermod_test_cases.zip`, 489 MB); running them is the only evidence a local build
-  reproduces the reference.
+  release. The flags are each component's own, as its EPA batch file gives them, minus
+  `-static`, which macOS cannot link.
+- **The build is not EPA's executable, so it is checked against it.** A gfortran build on
+  another architecture can differ from EPA's reference executable in the last digits.
+  `mise run aermod-validate` (`scripts/aermod_validate.py`) fetches EPA's AERMOD test cases
+  (`aermod_test_cases.zip`, 489 MB, pinned by hash like the sources), runs every case with the
+  local binary, and compares each plotfile value with the one EPA's executable wrote. The
+  result goes into `.aermod/build.json` beside the binary's hash. The build that made the
+  committed runs (gfortran 16.2.0, macOS arm64) ran all 53 cases with no failure: 60 of 62
+  plotfiles identical, 6,782 of 6,808 values identical, and a largest relative difference of
+  1.9e-4 (375.116 against 375.044 µg/m³, in `CAPPED_STACK1C_01H.PLT`). That is agreement to
+  four significant figures, not bit-identity, and a committed run says so in its manifest.
+  Only AERMOD is checked this way: AERMET's test cases are a separate archive that was not run.
 - `.aermod/build.json` records what was built (version, source hash, compiler, flags, binary
-  hash). A committed run copies that block into its manifest.
+  hash, validation result). A committed run copies that block into its manifest.
 
 CI never builds any of this. The export calls no engine.
 
@@ -138,8 +146,7 @@ both; what reaches the deck so far:
   `data/reference/air/<site>/met-stations.yaml` (`watermark air stations`), and the deck's `ME`
   pathway names them — `SURFDATA` (WBAN), `UAIRDATA` (WMO), the met year, `PROFBASE` (the
   surface station's elevation) and METPREP's `<site>.sfc` / `<site>.pfl`. The `.sfc`/`.pfl`
-  themselves are AERMET output the modeller produces: METPREP needs land-use surface
-  characteristics that are not modeled here.
+  themselves are AERMET output, made by `watermark air met` (below).
 - **Terrain follows AERMAP's output** (AQ-17). `watermark air aermap --screening` stages an
   AERMAP run over the screening deck's own receptors (grid and fenceline) and sources. The deck's
   frame is true-north metres about the facility, and UTM grid north is about 2° off that at
@@ -156,27 +163,54 @@ both; what reaches the deck so far:
   by the pinned AERMET from NOAA observations is not that; where it is kept and what must sit
   beside it is the next section.
 
-## What a run still needs
+## How a site's meteorology is made
 
-Beyond the binary, a run for a site needs one year of AERMET output for its committed stations
-(`data/reference/air/<site>/met-stations.yaml`). Lima and Portsmouth both use 2023.
+`watermark --site <slug> air met --nlcd-dir <dir> [--asos-dir <dir>]`
+(`watermark.air.metbuild`) runs the pinned tools in order and writes
+`data/reference/air/<slug>/met/`:
+
+1. **AERMINUTE** folds the year's 1-minute ASOS winds into hourly averages (Appendix W
+   8.4.2(a) says they "should be used, in most cases"). Without them each hour is one
+   two-minute observation: at Lima that left 604 calm hours in 2023, against 106 with them.
+2. **AERSURFACE** derives albedo, Bowen ratio and roughness length at the met tower from NLCD
+   land cover, impervious surface and tree canopy.
+3. **AERMET** runs both of its stages in one pass (the pinned version has two: the old `MERGE`
+   stage is gone) and writes `<slug>.sfc` and `<slug>.pfl`.
+
+The command takes **no modelling option**. Everything that is a choice is read from the
+committed `data/reference/air/<slug>/met-inputs.yaml`, where each value carries its citation or
+its basis: the tower position, the anemometer height, the ice-free-wind commission date, each
+AERSURFACE setting, and the AERMET options. A site without that file is refused. The two
+directories it does take are raw downloads that are too large to commit and are pinned by hash
+in `met.yaml` instead: the unpacked EPA NLCD archive named in the inputs file, and the monthly
+`asos-1min-pg1-<ICAO>-<YYYYMM>.dat` files from NCEI.
 
 | Input | Lima | Portsmouth | Source |
 | --- | --- | --- | --- |
-| Hourly surface (ISHD) | KAOH, WBAN 04850 | KHTS, WBAN 03860 (Huntington WV, 36.6 km) | NCEI ISD, `pub/data/noaa/2023/` |
-| Upper air (IGRA v2) | Wilmington OH, WMO 72426 | same | NCEI IGRA `data-por` |
-| 1-minute ASOS winds (optional) | KAOH | KHTS | NCEI DSI-6405, via AERMINUTE |
-| Surface characteristics | at the KAOH tower | at the KHTS tower | **undecided — see below** |
+| Hourly surface (ISHD), 2023 | KAOH, WBAN 04850 (13 km) | KHTS, WBAN 03860 (Huntington WV, 36.6 km) | NCEI ISD |
+| Upper air (IGRA v2), 2023 | Wilmington OH, WMO 72426 | same | NCEI IGRA |
+| 1-minute ASOS winds | KAOH | KHTS | NCEI DSI-6405 |
+| Land cover | NLCD 2021, EPA region 5 archive | NLCD 2021, EPA region 3 archive | EPA `Air/aqmg/nlcd` |
 
-`watermark air aermet` already pulls the surface and upper-air files and stages a runstream. That
-runstream was written for the three-stage AERMET (it ends at `MERGE`); AERMET 21112 and later
-have two stages, so it has to be brought to the pinned version's layout before it can run.
+Two things in the build are easy to get silently wrong, and both are refused rather than
+written:
+
+- **AERMET matches the 1-minute file to the surface station by comparing ids as text.**
+  AERMINUTE prints the WBAN as a bare integer, so a WBAN with a leading zero (KAOH is 04850)
+  never matches: AERMET warns (`W40`, `W56`) and processes no 1-minute winds, while the run
+  still finishes. The runstream therefore writes the surface id without the zero when a
+  1-minute file is named, and the build fails on `W56`.
+- **AERSURFACE's table must not be named `aersurface.out`.** That is the name AERSURFACE gives
+  its own echo file, so the table AERMET includes is `aersurface-sfcchar.txt`.
+
+## Surface characteristics: the choice made
 
 AERMET's second stage needs three values for the land around the measurement site, by wind
 sector and by month or season: **albedo**, **Bowen ratio** and **surface roughness length**.
 Roughness drives mechanical turbulence, so for a low release like a generator stack it moves the
 near-field peak directly. Nothing in the permit record supplies them. They are a modelling
-choice, and whichever way it is made is recorded in `met.yaml` and printed in the run's caveats.
+choice, recorded in `met.yaml` and printed in the run's caveats. **Option A was chosen** (project
+owner, 2026-12-23) from these four:
 
 | Option | What it is | Standing of the choice |
 | --- | --- | --- |
@@ -185,15 +219,24 @@ choice, and whichever way it is made is recorded in `met.yaml` and printed in th
 | C. Published table values | the seasonal values EPA tabulates per land-use class, picked by reading the land use around the tower; one sector | values `[reference]`, their selection an `assumption`. No NLCD and no AERSURFACE build, and the weakest footing: the first question is why AERSURFACE was not used |
 | D. A bracket | two runs, a low-roughness and a high-roughness set, published as a range | `[inference]`, but robust to the choice: the reader sees how much the answer depends on it. Doubles the run time |
 
-Whatever is chosen, the published concentration stays `[inference]`: the stack geometry is
+Option A's own settings are in each site's `met-inputs.yaml`. For 2023 both towers are run as
+airport sites, with dry surface moisture (each county's 2023 precipitation was under the 30th
+percentile of 1991-2020), no continuous snow cover, twelve 30° sectors, monthly values and
+AERSURFACE's default seasons. Three of those are weaker than the rest and say so in the file:
+moisture is classed on the annual total where the guide recommends seasonal or monthly; the
+airport reading is applied to every sector; and no state season assignment was found, so
+November is read as autumn with unharvested cropland.
+
+Under every option the published concentration stays `[inference]`: the stack geometry is
 assumed and no background is added. The choice decides something narrower, which is whether the
 meteorology under that concentration follows EPA's prescribed method or stands on a judgement.
 
 Three limits hold under every option and are stated in the caveats. One met year is modeled,
 where a regulatory demonstration takes five years of NWS data (Appendix W 8.4.2(e)). Whether an
-airport 13 km (Lima) or 37 km (Portsmouth) away represents the facility is `[open]`. The
-published deck is flat terrain, which is a larger simplification at Portsmouth, in the Ohio
-River valley, than at Lima.
+airport 13 km (Lima) or 37 km (Portsmouth) away represents the facility is `[open]`; Ohio EPA's
+own default meteorology for Allen County is Dayton, not Lima (Engineering Guide 69, Table 1),
+while Huntington is its default for Scioto County. The published deck is flat terrain, which is
+a larger simplification at Portsmouth, in the Ohio River valley, than at Lima.
 
 ## Provenance discipline (stack geometry)
 

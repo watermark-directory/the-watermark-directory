@@ -1,0 +1,26 @@
+id: air-met-inputs
+title: AERMET Modelling Inputs (per site)
+scope: reference
+status: needs-review
+producer:
+  kind: manual
+  source: Hand-authored from NCEI HOMR station records, the NWS ASOS equipment and ice-free-wind lists, AERMET 26135's own ASOS table, NOAA NCEI Climate at a Glance county precipitation, ACIS snow depth, and the AERSURFACE User's Guide (EPA-454/B-26-007); each value carries its citation or its basis in the file.
+license: U.S. public domain (NOAA / NWS / EPA sources)
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: reference/air/{site}/met-inputs.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: reference
+schema_ref: watermark.air.metbuild.MetInputs
+tags:
+- air
+- aermet
+- aersurface
+- meteorology
+- dispersion
+- reference
+notes: 'Everything a site''s AERMET meteorology needs that no NOAA observation supplies: the met tower position, the anemometer height, the ice-free-wind commission date, how the surface characteristics are derived and each AERSURFACE setting under that, and the AERMET options. Read by `watermark --site <slug> air met`, which takes no modelling option of its own. A modelling choice with evidentiary weight: the method (AERSURFACE at the met tower) was decided by the project owner on 2026-12-23; the settings under it are stated with their basis. See data/reference/air/README.md and docs/AERMOD.md.'

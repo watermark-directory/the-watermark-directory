@@ -48,6 +48,16 @@ _NOX_1H_PEAK = 250.0  # over the 188 ug/m3 1-hr NO2 standard
 _IN_PROPERTY = 999.0  # planted at the array's centre, which the screen must leave out
 
 
+@pytest.fixture(autouse=True)
+def _no_site_meteorology(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A synthetic run read a synthetic met pair, so the site's real one is kept out of view.
+
+    A committed run is re-checked against the pair kept under ``data/reference/air/<site>/met``;
+    once a site has one, every synthetic run here would read as superseded by it.
+    """
+    monkeypatch.setattr(runs, "met_dir", lambda _settings=None: tmp_path / "no-site-met")
+
+
 def _settings(tmp_path: Path, site: str = "lima") -> Settings:
     return Settings(
         site=site,

@@ -1,0 +1,27 @@
+STARTEND  01 2023  12 2023
+IFWGROUP  Y  09 19 2006
+
+DATAFILE STARTING
+asos-1min-pg1-KAOH-202301.dat
+asos-1min-pg1-KAOH-202302.dat
+asos-1min-pg1-KAOH-202303.dat
+asos-1min-pg1-KAOH-202304.dat
+asos-1min-pg1-KAOH-202305.dat
+asos-1min-pg1-KAOH-202306.dat
+asos-1min-pg1-KAOH-202307.dat
+asos-1min-pg1-KAOH-202308.dat
+asos-1min-pg1-KAOH-202309.dat
+asos-1min-pg1-KAOH-202310.dat
+asos-1min-pg1-KAOH-202311.dat
+asos-1min-pg1-KAOH-202312.dat
+DATAFILE FINISHED
+
+SURFDATA STARTING
+724298-04850.ishd
+SURFDATA FINISHED
+
+OUTFILES STARTING
+HOURFILE  aerminute_hourly.dat
+SUMMFILE  aerminute_summary.csv
+COMPFILE  aerminute_compare.csv
+OUTFILES FINISHED

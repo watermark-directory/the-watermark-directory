@@ -50,12 +50,26 @@ test holds the two in agreement and requires a record for every fleet site.
 The meteorology a **committed** AERMOD run reads (`watermark --site <site> air run`,
 `data/scenarios/air-dispersion/`). It is the output of EPA's AERMET preprocessor over NOAA
 observations for the stations in `met-stations.yaml`, produced with the pinned toolchain
-(`mise run aermod-build`). **No site has one yet.**
+(`mise run aermod-build`) by `watermark --site <site> air met`. **Lima and Portsmouth have
+one**, both for 2023.
 
 | File | What | Source |
 |---|---|---|
-| `<site>.sfc`, `<site>.pfl` | AERMET's surface and profile files for the met year. | The pinned AERMET, from NOAA ISD hourly surface observations and IGRA v2 soundings. |
+| `<site>.sfc`, `<site>.pfl` | AERMET's surface and profile files for the met year. | The pinned AERMET, from NOAA ISD hourly surface observations, IGRA v2 soundings and 1-minute ASOS winds. |
 | `met.yaml` | How the pair was made: the AERMET version, the raw inputs and their hashes, and the **surface-characteristics method** (albedo, Bowen ratio, roughness) with its evidence standing and citation. | Written with the run that produced the pair. |
+| `aersurface-sfcchar.txt`, `aersurface.inp` | The surface characteristics AERMET read, by month and 30° sector, and the AERSURFACE control file that produced them. | The pinned AERSURFACE over NLCD 2021 at the met tower. |
+| `aermet.inp`, `aermet_report.txt`, `aerminute.inp` | The runstream AERMET ran, its own report (hours, calms, missing data, substitutions), and the AERMINUTE control file. | Written by the same run. |
+
+## Met inputs, per site (`<site>/met-inputs.yaml`)
+
+Hand-authored and reviewed: what the meteorology needs that no NOAA observation supplies. The
+met tower's position, the anemometer height, the ice-free-wind commission date, each
+AERSURFACE setting (airport, surface moisture, snow cover, sectors, seasons) and the AERMET
+options, each with its citation or its basis. `air met` reads this file and takes no modelling
+option of its own, so a choice cannot be made on a command line and lost. The method
+(AERSURFACE at the met tower) was decided by the project owner on 2026-12-23; the settings
+under it are stated with what each rests on, and three say plainly that they are the weaker
+reading (see [`docs/AERMOD.md`](../../../docs/AERMOD.md)).
 
 - **Never hand-edit and never invent.** A `.sfc`/`.pfl` pair is evidence only as AERMET's
   output from observations. `watermark air run` refuses a directory with no `met.yaml`, and a
@@ -70,6 +84,23 @@ observations for the stations in `met-stations.yaml`, produced with the pinned t
 
 **Cataloged datasets** — generated from `data/catalog/reference/`; run `watermark catalog render --apply` after editing an entry.
 
+### `air-aermet-met` — AERMET Meteorology for AERMOD (per site)
+
+Source: EPA AERMET 26135 output (with AERMINUTE and AERSURFACE 26135, built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml. · License: U.S. public domain (NOAA / EPA / USGS) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark air met`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/air/{site}/met/{site}.sfc` | text/plain | no |
+| `reference/air/{site}/met/{site}.pfl` | text/plain | no |
+| `reference/air/{site}/met/met.yaml` | application/x-yaml | no |
+| `reference/air/{site}/met/aermet.inp` | text/plain | no |
+| `reference/air/{site}/met/aermet_report.txt` | text/plain | no |
+| `reference/air/{site}/met/aersurface.inp` | text/plain | no |
+| `reference/air/{site}/met/aersurface-sfcchar.txt` | text/plain | no |
+| `reference/air/{site}/met/aerminute.inp` | text/plain | no |
+
 ### `air-emission-factors` — Genset Emission Factors (EPA AP-42 §3.4)
 
 Source: EPA AP-42, 5th ed., Vol. I, Ch. 3.4 (Large Stationary Diesel Engines, 10/96) — verbatim transcription of Table 3.4-1 (gaseous) and Table 3.4-2 (particle sizing) from the cited EPA PDF · License: U.S. public domain (EPA publication) · Access: public · Site scope: basin-shared · Refresh: on-demand
@@ -77,6 +108,14 @@ Source: EPA AP-42, 5th ed., Vol. I, Ch. 3.4 (Large Stationary Diesel Engines, 10
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/air/emission-factors/ap42-3.4.yaml` | application/x-yaml | no |
+
+### `air-met-inputs` — AERMET Modelling Inputs (per site)
+
+Source: Hand-authored from NCEI HOMR station records, the NWS ASOS equipment and ice-free-wind lists, AERMET 26135's own ASOS table, NOAA NCEI Climate at a Glance county precipitation, ACIS snow depth, and the AERSURFACE User's Guide (EPA-454/B-26-007); each value carries its citation or its basis in the file. · License: U.S. public domain (NOAA / NWS / EPA sources) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/air/{site}/met-inputs.yaml` | application/x-yaml | no |
 
 ### `air-met-stations` — AERMET Met-Station Selection (per site)
 

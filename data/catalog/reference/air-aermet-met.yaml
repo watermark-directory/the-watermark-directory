@@ -1,0 +1,50 @@
+id: air-aermet-met
+title: AERMET Meteorology for AERMOD (per site)
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: air met
+  connector_ref: watermark.air.metbuild
+  source: EPA AERMET 26135 output (with AERMINUTE and AERSURFACE 26135, built from EPA SCRAM source by `mise run aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds and NLCD 2021, for the stations in the site's met-stations.yaml.
+license: U.S. public domain (NOAA / EPA / USGS)
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: reference/air/{site}/met/{site}.sfc
+  media_type: text/plain
+  lfs: false
+- relpath: reference/air/{site}/met/{site}.pfl
+  media_type: text/plain
+  lfs: false
+- relpath: reference/air/{site}/met/met.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: reference/air/{site}/met/aermet.inp
+  media_type: text/plain
+  lfs: false
+- relpath: reference/air/{site}/met/aermet_report.txt
+  media_type: text/plain
+  lfs: false
+- relpath: reference/air/{site}/met/aersurface.inp
+  media_type: text/plain
+  lfs: false
+- relpath: reference/air/{site}/met/aersurface-sfcchar.txt
+  media_type: text/plain
+  lfs: false
+- relpath: reference/air/{site}/met/aerminute.inp
+  media_type: text/plain
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.air.aermod.runs.MetProvenance
+tags:
+- air
+- aermet
+- aersurface
+- aerminute
+- meteorology
+- dispersion
+- reference
+notes: 'The surface (.sfc) and profile (.pfl) files a committed AERMOD run reads, with each tool''s control file, AERMET''s report, AERSURFACE''s surface-characteristics table and met.yaml (how the pair was made: tool versions and builds, every input by sha256, the surface-characteristics method and its standing). Regenerated with `watermark --site <slug> air met`; never hand-edited. A committed run under data/scenarios/air-dispersion/ records these files'' hashes and is marked stale when they change. Station representativeness is [open]; one met year, where a regulatory demonstration takes five.'

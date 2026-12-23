@@ -1,0 +1,74 @@
+# The modelling inputs to lima's AERMET meteorology that no NOAA observation supplies.
+# Hand-authored and reviewed: every value carries its citation or its basis. Read by
+# `watermark --site lima air met`, which takes no options of its own.
+site: lima
+year: 2023
+tower:
+  latitude: 40.70806
+  longitude: -84.0214
+  datum: NAD83
+  citation: >-
+    NCEI HOMR station record for WBAN 04850, location from 2021-11-22 ("ASOS CM", WGS84,
+    updated "to match the primary DCP sensor equipment"); the NWS "ASOS Sites by Equipment"
+    list (sheet "DCP LatLong": 40.708062, -84.021403) agrees. It is the sensor group's
+    position, not the anemometer mast's, and is entered as NAD83, which differs from WGS84
+    by about a metre
+anemometer:
+  height_m: 10.05
+  citation: >-
+    33 ft: AERMET 26135's own ASOS table (mod_surface.f90, KAOH: 33.00 ft / 10.05 m), which
+    AERMET checks NWS_HGT against (W71); the NWS "ASOS Sites by Equipment" list of 2025-03-18
+    (sheet "Wind Tower Height") agrees
+ifw:
+  commissioned: 2006-09-19
+  citation: >-
+    NWS "Ice Free Wind Installation Dates for NWS and FAA owned ASOS sites" (IFW_stat.pdf, data
+    as of 2009-10-27): AOH LIMA OH 9/19/2006; NCEI HOMR shows the same change of sensor
+surface_characteristics:
+  method: aersurface-at-met-tower
+  standing: '[derived]'
+  decided: 'project owner, 2026-12-23: option A of docs/AERMOD.md'
+  nlcd_year: 2021
+  nlcd_archive: https://gaftp.epa.gov/Air/aqmg/nlcd/2011-2021_2021ed/2021/2021_R05_IN-OH.zip
+  roughness_radius_km: 1.0
+  sectors: 12
+  temporal: MONTHLY
+  airport: true
+  airport_basis: >-
+    the tower stands on the airfield of Lima Allen County Airport, so developed land within
+    1 km is read as runway and apron rather than buildings; applied to every sector, not
+    sector by sector - an assumption
+  moisture: DRY
+  moisture_basis: >-
+    2023 precipitation for Allen County OH was 34.06 in, below the 30th percentile (35.74 in)
+    of 1991-2020, which the AERSURFACE User's Guide (EPA-454/B-26-007, 3.2.8) classes as DRY;
+    NOAA NCEI Climate at a Glance county series OH-003. Classed on the annual total, where the
+    guide recommends seasonal or monthly
+  snow: false
+  snow_basis: >-
+    no winter month of 2023 had snow on the ground more than half the time (the User's Guide's
+    criterion, 3.2.8): days with snow depth of 1 in or more at Lima WWTP (USC00334551) were
+    3 / 0 / 0 for Jan / Feb / Dec 2023 (ACIS)
+  arid: false
+  arid_basis: northwest Ohio is not an arid region
+  seasons_basis: >-
+    winter Dec-Feb, spring Mar-May, summer Jun-Aug, autumn Sep-Nov (User's Guide Table 3-2).
+    No Ohio EPA assignment was found. November is therefore read as autumn with unharvested
+    cropland; if the fields around the tower are harvested by then, that month's roughness is
+    on the high side
+aermet:
+  adj_ustar: true
+  adj_ustar_basis: >-
+    EPA's regulatory option for the stable boundary layer since AERMET 16216 and the 2017
+    revision of Appendix W; it addresses over-prediction for low-level releases in light winds
+  one_minute_winds: true
+  thresh_1min_m_s: 0.5
+  one_minute_basis: >-
+    Appendix W 8.4.2(a): 1-minute ASOS winds "should be used, in most cases"; 0.5 m/s is the
+    threshold EPA recommends for them (AERMINUTE User's Guide; EPA memo of 2013-03-08)
+notes:
+- >-
+  Ohio EPA's default meteorology for Allen County is Dayton surface data with Wilmington
+  mixing heights (Engineering Guide 69, rev. 2018-11-14, Table 1), not Lima Allen County
+  Airport. This file follows the site's station record, which takes the nearest station with a
+  full 2023 record; whether either represents the facility is [open].
