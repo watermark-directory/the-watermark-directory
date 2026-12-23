@@ -118,29 +118,46 @@ jobs:
   # --- Backend legs (#682) -------------------------------------------------------------
   # Three parallel legs, each gated on the backend filter, rolled up by `check` below.
   # Lint/types need no git history, so they take the default shallow checkout; only the
-  # `test` leg fetches history (for the producer-drift merge-base). Each leg carries only
-  # the incremental tool cache it uses (ruff / mypy / pytest), keyed per-leg so they don't
+  # `test` leg fetches history (for the producer-drift merge-base). `types` and `test` each
+  # carry the incremental tool cache they use (mypy / pytest), keyed per-leg so they don't
   # clobber each other. github.sha in the key saves a fresh cache each run; restore-keys
-  # fall back to the most recent prior one. Cache dirs are set in pyproject.toml.
+  # fall back to the most recent prior one. Cache dirs are set in pyproject.toml. `lint`
+  # carries no cache and no Python environment at all — see the leg.
   lint:
     needs: changes
     if: ${{ needs.changes.outputs.code == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup-python-env
-      - name: Cache ruff
-        uses: actions/cache@v4
+      # ruff is one static binary that reads pyproject.toml and the source tree — it needs no
+      # interpreter and none of the project's dependencies. This leg used to install all 155 of
+      # them (torch and its CUDA wheels included) to run a check that takes under a second.
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
         with:
-          path: .cache/ruff
-          key: ruffcache-${{ runner.os }}-py311-${{ hashFiles('uv.lock') }}-${{ github.sha }}
-          restore-keys: |
-            ruffcache-${{ runner.os }}-py311-${{ hashFiles('uv.lock') }}-
-            ruffcache-${{ runner.os }}-py311-
+          enable-cache: false
+      # The version comes from uv.lock, so this is the same ruff `uv run ruff` resolves locally
+      # and a lockfile bump moves both. An empty answer fails here: `uvx ruff@` with no version
+      # would quietly run the newest release, which is the drift the lock exists to prevent.
+      #
+      # uv.lock is repository content and `pull_request` runs the SUBMITTED revision of it, so
+      # the value is shape-checked by the `sed` (digits, lower-case letters and dots, nothing
+      # else) and handed on through the environment rather than interpolated into a `run:` body.
+      - name: Read the locked ruff version
+        run: |
+          version=$(uv export --frozen --extra dev --no-hashes --no-emit-project \
+                    | sed -n 's/^ruff==\([0-9][0-9a-z.]*\)$/\1/p')
+          if [ -z "$version" ]; then
+            echo "::error::could not read a ruff version out of uv.lock"
+            exit 1
+          fi
+          echo "RUFF_VERSION=$version" >> "$GITHUB_ENV"
+      # No ruff cache either: a cold run is under a second, and the per-commit cache this leg
+      # used to save was one of ~2,200 entries pushing the repository past its 10 GB limit.
       - name: Lint
-        run: uv run ruff check .
+        run: uvx "ruff@$RUFF_VERSION" check . --no-cache
       - name: Format check
-        run: uv run ruff format --check .
+        run: uvx "ruff@$RUFF_VERSION" format --check . --no-cache
 
   types:
     needs: changes
