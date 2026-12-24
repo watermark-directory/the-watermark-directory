@@ -8,7 +8,7 @@
 // link — they are simply not links to a page. Hiding them would understate what the custodian
 // produced.
 import { folderPathOf } from "@watermark/core/docBrowse";
-import { extractionMark, RECORD_ROUTE_BASE, siteExtractions } from "@watermark/core/docExtraction";
+import { extractionMark, siteExtractions } from "@watermark/core/docExtraction";
 import { nonRoutableReason } from "@watermark/core/docRouting";
 import { docPermalinkForRel } from "@watermark/core/documentId";
 import { docAccess, docApiUrl } from "@watermark/core/docView";
@@ -35,10 +35,10 @@ const NON_ROUTABLE_LABEL = {
 } as const;
 
 // The client filter re-renders rows from `catalog.json` and needs the same site-prefixed
-// permalink bases this SSR pass uses — the document handle base, and the record base its
-// extraction chips link through (#1898).
+// permalink bases this SSR pass uses — the document handle base, and the site root its
+// extraction chips resolve a record's href against (#1898).
 const docBase = withSite("/doc/");
-const recBase = withSite(RECORD_ROUTE_BASE);
+const siteRoot = withSite("/");
 
 // Rows carry no `data-folder`: on a deep production the trail runs ~200 bytes, and the row
 // already prints it in its own cell — which the no-catalog fallback in `doc-catalog.ts` reads
@@ -58,7 +58,7 @@ const rows = entries.map((entry) => ({
 ---
 
 <div class="dtable doccat">
-  <table data-doc-base={docBase} data-rec-base={recBase}>
+  <table data-doc-base={docBase} data-site-base={siteRoot}>
     <thead>
       <tr>
         <th data-sort="name" aria-sort="none">File</th>

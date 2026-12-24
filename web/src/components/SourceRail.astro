@@ -1,0 +1,51 @@
+---
+/**
+ * The pipeline rail — how far one source document has travelled through ingest → extract →
+ * analyze. The visible form of the coupling the platform is built on: the same three stages the
+ * pipeline runs, each lit only by a fact the bundle holds (`@watermark/core/sourceReads`).
+ *
+ * Three independent cells, not a progress bar. A document can be cited by an exhibit without
+ * ever having been extracted, so a cell is lit or unlit on its own evidence and an unlit one
+ * says what is absent instead of vanishing — "not yet read" is a position on the rail.
+ *
+ * Forest marks a reached stage and nothing else on the rail: the one signal, spent on the one
+ * thing the reader came to learn. Square corners, hairlines, no elevation.
+ */
+import type { SourceStage } from "@watermark/core/sourceReads";
+
+interface Props {
+  stages: SourceStage[];
+}
+const { stages } = Astro.props;
+---
+
+<ol class="srail" aria-label="Where this document stands in the pipeline">
+  {
+    stages.map((stage, i) => {
+      const body = (
+        <Fragment>
+          <span class="srail-step">
+            <span class="srail-mark" aria-hidden="true">
+              {stage.reached ? "●" : "○"}
+            </span>
+            <span class="srail-num">{i + 1}</span>
+            <span class="srail-label">{stage.label}</span>
+            <span class="srail-sr">{stage.reached ? " — done" : " — not yet"}</span>
+          </span>
+          <span class="srail-fact">{stage.fact}</span>
+        </Fragment>
+      );
+      return (
+        <li class:list={["srail-cell", stage.reached && "is-reached"]}>
+          {stage.anchor ? (
+            <a class="srail-link" href={`#${stage.anchor}`}>
+              {body}
+            </a>
+          ) : (
+            <div class="srail-link">{body}</div>
+          )}
+        </li>
+      );
+    })
+  }
+</ol>

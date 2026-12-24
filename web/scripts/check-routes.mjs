@@ -41,6 +41,13 @@ const MAX_DEPTH_BELOW_SITE_ROOT = 6;
 const DOC_CONTENT_BUDGET = 200 * 1024;
 
 /**
+ * Where a site's documents landing and its `catalog.json` are built, under `/network/<site>/`.
+ * One spelling for the two guards that need it (page weight, permalink coverage): #2359 moved
+ * this address and the copy that was not updated went on passing by matching nothing.
+ */
+const DOCS_LANDING = "record/documents";
+
+/**
  * Filenames that must never appear as a URL segment. These are files a records custodian swept
  * up with the responsive records — Windows thumbnail caches and the sidecars Office writes when
  * a document is saved as a web page. They stay in the corpus, stay listed in their production's
@@ -188,6 +195,28 @@ function routes() {
 const failures = [];
 const all = routes();
 
+/**
+ * Forwarding stubs — a record's old leaf (`/record/records/<group>/<id>/`), now an anchor on its
+ * source document's page. Declared by the page itself: a `<meta http-equiv="refresh"
+ * data-forward="record">` in its head (`pages/network/[site]/record/records/[group]/[id].astro`).
+ *
+ * Collected once, up here, because two guards need the set. Guard 9 has to know these routes are
+ * unlinked ON PURPOSE — and unlike `UNLINKED_BY_DESIGN` that cannot be said with a pattern, since
+ * a record with no source document keeps a real, linked page at the very same route shape. Guard
+ * 10 then proves each stub earns the exemption: it forwards somewhere that exists.
+ *
+ * Maps the stub's route → the root-relative URL it forwards to (with its `#anchor`).
+ */
+const FORWARD_META = /<meta\b[^>]*\bdata-forward="record"[^>]*>/i;
+const forwardStubs = new Map();
+for (const { file, route } of all) {
+  if (!/^network\/[^/]+\/record\/records\/[^/]+\/[^/]+$/.test(route)) continue;
+  const meta = FORWARD_META.exec(readFileSync(file, "utf-8"));
+  if (!meta) continue;
+  const url = /\bcontent="\s*0\s*;\s*url=([^"]*)"/i.exec(meta[0]);
+  forwardStubs.set(route, url ? url[1] : null);
+}
+
 // ---------------------------------------------------------------- 1. depth
 {
   const deep = [];
@@ -246,10 +275,17 @@ const all = routes();
   // `min` collapses the floor and every document page looks megabytes over budget. That is a
   // false CI failure waiting for whoever adds the next lightweight route, and it showed up the
   // first time this guard was exercised against a synthetic tree.
-  const sizes = sitePages.map(({ file }) => statSync(file).size).sort((a, b) => a - b);
+  //
+  // Forwarding stubs are left out of the sample altogether: they are bare ~1 KB signposts with no
+  // chrome at all, and there are hundreds of them, so they are not an outlier the percentile can
+  // shrug off — enough of them would BECOME the tenth percentile and collapse the floor.
+  const sizes = sitePages
+    .filter(({ route }) => !forwardStubs.has(route))
+    .map(({ file }) => statSync(file).size)
+    .sort((a, b) => a - b);
   const floor = sizes[Math.floor(sizes.length * 0.1)] ?? 0;
   const docPages = sitePages.filter(
-    ({ route }) => route.includes("/record/documents") || /\/doc\/[^/]+$/.test(route),
+    ({ route }) => route.includes(`/${DOCS_LANDING}`) || /\/doc\/[^/]+$/.test(route),
   );
   const over = docPages
     .map(({ file, route }) => ({ route, content: statSync(file).size - floor }))
@@ -299,7 +335,10 @@ const all = routes();
   for (const { file, route } of all) {
     const html = readFileSync(file, "utf-8");
     if (!sawCanonical && html.includes('<link rel="canonical"')) sawCanonical = true;
-    if (TRAILLESS_ROUTES.has(route)) continue;
+    // A forwarding stub carries no chrome, so no trail — and needs none: the condition this guard
+    // exists to remove is a page that cannot tell a reader where they are, and a stub's entire
+    // content is where the record went. Guard 10 proves it says so truthfully.
+    if (TRAILLESS_ROUTES.has(route) || forwardStubs.has(route)) continue;
     if (!html.includes('<nav class="trail"')) missingTrail.push(`/${route}`);
     else {
       trailed++;
@@ -331,12 +370,33 @@ const all = routes();
 // a site's catalog says how many of its files are routable, and exactly that many permalink
 // pages must exist. Too few means a cited document lost its page; too many means the routing
 // filter let machine exhaust back into the URL space.
+//
+// This guard finds its sites by the documents landing, so it is only as good as the address it
+// looks for. #2359 moved that landing from `/site/documents` to `/record/documents`; the pattern
+// here kept the old one, matched no route, looped zero times and reported nothing — a pass
+// indistinguishable from a clean build. Two things now keep that from recurring: the address is
+// `DOCS_LANDING`, shared with the page-weight guard above so the two cannot disagree about where
+// the document layer lives; and the guard is checked from BOTH ends — a site with permalink
+// pages and no catalog it was counted against is a failure, and so is a build that carries
+// permalink pages while this guard counted none.
 function checkPermalinkCoverage() {
+  const landing = new RegExp(`^network/([^/]+)/${DOCS_LANDING}$`);
+  const builtPages = (site) => {
+    const docDir = join(DIST, "network", site, "doc");
+    return existsSync(docDir)
+      ? readdirSync(docDir).filter((d) => existsSync(join(docDir, d, "index.html"))).length
+      : 0;
+  };
+  const checked = new Set();
+  let matched = 0;
+  let pages = 0;
+  let unrouted = 0;
   for (const { route } of all) {
-    const m = /^network\/([^/]+)\/site\/documents$/.exec(route);
+    const m = landing.exec(route);
     if (!m) continue;
     const site = m[1];
-    const catalogPath = join(DIST, "network", site, "site", "documents", "catalog.json");
+    checked.add(site);
+    const catalogPath = join(DIST, "network", site, DOCS_LANDING, "catalog.json");
     if (!existsSync(catalogPath)) {
       failures.push(`${site}: documents landing built but no catalog.json beside it`);
       continue;
@@ -344,10 +404,7 @@ function checkPermalinkCoverage() {
     const { rows } = JSON.parse(readFileSync(catalogPath, "utf-8"));
     // `x` carries the non-routable reason; "" means this file gets a page.
     const expected = rows.filter((r) => r.x === "").length;
-    const docDir = join(DIST, "network", site, "doc");
-    const built = existsSync(docDir)
-      ? readdirSync(docDir).filter((d) => existsSync(join(docDir, d, "index.html"))).length
-      : 0;
+    const built = builtPages(site);
     if (built !== expected) {
       failures.push(
         `${site}: ${expected.toLocaleString("en-US")} routable documents but ` +
@@ -355,12 +412,30 @@ function checkPermalinkCoverage() {
           (built < expected ? "a cited document lost its page" : "a non-routable file gained one"),
       );
     } else {
-      console.log(
-        `check-routes: ${site} — ${built.toLocaleString("en-US")} documents, ` +
-          `${(rows.length - expected).toLocaleString("en-US")} catalogued but not routed`,
-      );
+      matched++;
+      pages += built;
+      unrouted += rows.length - expected;
     }
   }
+
+  // The other end: every site that built permalink pages must have been counted above. This is
+  // the half that would have caught the stale address — it starts from the pages, which exist
+  // whatever the landing is called.
+  const networkDir = join(DIST, "network");
+  const uncounted = existsSync(networkDir)
+    ? readdirSync(networkDir).filter((site) => !checked.has(site) && builtPages(site) > 0)
+    : [];
+  if (uncounted.length > 0) {
+    failures.push(
+      `${uncounted.length} site(s) built document permalink pages but no documents landing at ` +
+        `/network/<site>/${DOCS_LANDING}/ to count them against — if the landing moved, move ` +
+        `DOCS_LANDING with it: ${uncounted.slice(0, 5).join(", ")}`,
+    );
+  }
+  console.log(
+    `check-routes: ${pages.toLocaleString("en-US")} document permalink pages match their catalogs ` +
+      `on ${matched} of ${checked.size} site(s) · ${unrouted.toLocaleString("en-US")} catalogued but not routed`,
+  );
 }
 checkPermalinkCoverage();
 
@@ -727,7 +802,25 @@ checkContextualLeaves();
     .filter(([, n]) => n === 0)
     .map(([r]) => r)
     .sort();
-  const undeclared = orphans.filter((r) => !UNLINKED_BY_DESIGN.some((d) => d.pattern.test(r)));
+  // A forwarding stub is an orphan by construction — every internal link to a record goes through
+  // `recordHref` and lands on the record itself. That is declared by the stub's own markup rather
+  // than by a pattern here (see `forwardStubs`), and guard 10 is what makes it safe to excuse.
+  const undeclared = orphans.filter(
+    (r) => !forwardStubs.has(r) && !UNLINKED_BY_DESIGN.some((d) => d.pattern.test(r)),
+  );
+  // The converse is a defect, and only this guard can see it: a page that LINKS to a stub is
+  // sending a reader through a client-side forward to reach a record it could have named directly.
+  const linkedStubs = [...forwardStubs.keys()].filter((r) => (inbound.get(key(r)) ?? 0) > 0).sort();
+  if (linkedStubs.length > 0) {
+    failures.push(
+      `${linkedStubs.length} forwarding stub(s) are linked from another page — link the record ` +
+        "through `recordHref` (`@watermark/core/recordRoute`) instead of its old leaf:\n" +
+        linkedStubs
+          .slice(0, 10)
+          .map((r) => `      /${r}`)
+          .join("\n"),
+    );
+  }
   if (undeclared.length > 0) {
     failures.push(
       `${undeclared.length} built route(s) are linked from no other page. Link them, stop building ` +
@@ -749,9 +842,69 @@ checkContextualLeaves();
     );
   }
   if (undeclared.length === 0 && stale.length === 0) {
+    const byRule = orphans.filter((r) => !forwardStubs.has(r)).length;
     console.log(
-      `check-routes: every route reachable · ${orphans.length} declared unlinked ` +
-        `(${UNLINKED_BY_DESIGN.length} rule${UNLINKED_BY_DESIGN.length === 1 ? "" : "s"})`,
+      `check-routes: every route reachable · ${byRule} declared unlinked ` +
+        `(${UNLINKED_BY_DESIGN.length} rule${UNLINKED_BY_DESIGN.length === 1 ? "" : "s"}) · ` +
+        `${orphans.length - byRule} forwarding stubs unlinked by construction`,
+    );
+  }
+}
+
+// ------------------------------- 10. every forwarding stub lands on a real anchor
+//
+// A record's old leaf forwards to the record's anchor on its source document's page. The forward
+// is a `<meta refresh>` — not a 301 — because Cloudflare Pages caps `_redirects` at 2,000 static
+// rules and, unlike a document handle, a record → document mapping cannot be recomputed at the
+// edge. So the stub is the only thing keeping a citation printed before the unified page alive,
+// and `check-links.mjs` cannot vouch for it: that script resolves the PATH of an href and stops at
+// the `#`. A stub that forwarded to a real page with no such anchor would pass every other guard
+// and silently drop the reader at the top of an 800-page bundle.
+//
+// So this checks the whole address: the page exists, the anchor is an element id on it, and the
+// stub's visible link (what a reader without the refresh clicks) names the same URL.
+{
+  const BASE = (process.env.BASE_PATH || "").replace(/\/+$/, "");
+  const bad = [];
+  for (const [route, url] of forwardStubs) {
+    if (!url) {
+      bad.push(`/${route} — declares a forward but its <meta refresh> carries no url`);
+      continue;
+    }
+    const [path, anchor = ""] = url.split("#");
+    let sitePath = path;
+    if (BASE && (sitePath === BASE || sitePath.startsWith(`${BASE}/`)))
+      sitePath = sitePath.slice(BASE.length);
+    const target = join(DIST, sitePath.replace(/^\//, ""), "index.html");
+    if (!/^\/network\/[^/]+\/doc\/[^/]+\/$/.test(sitePath) || !existsSync(target)) {
+      bad.push(`/${route} → ${url} — not a built document page`);
+      continue;
+    }
+    if (anchor === "" || !readFileSync(target, "utf-8").includes(` id="${anchor}"`)) {
+      bad.push(`/${route} → ${url} — the document page has no element with that id`);
+      continue;
+    }
+    const own = readFileSync(join(DIST, route, "index.html"), "utf-8");
+    const link = /<a\b[^>]*\bdata-forward-to\b[^>]*>/i.exec(own);
+    const href = link ? /\bhref="([^"]*)"/i.exec(link[0]) : null;
+    if (!href) {
+      bad.push(`/${route} — no visible link to its forward target (a reader with refresh off is stranded)`);
+    } else if (href[1] !== url) {
+      bad.push(`/${route} — its visible link (${href[1]}) and its <meta refresh> (${url}) disagree`);
+    }
+  }
+  if (bad.length > 0) {
+    failures.push(
+      `${bad.length} forwarding stub(s) do not land on their record:\n` +
+        bad
+          .slice(0, 10)
+          .map((b) => `      ${b}`)
+          .join("\n"),
+    );
+  } else {
+    console.log(
+      `check-routes: ${forwardStubs.size.toLocaleString("en-US")} forwarding stubs, ` +
+        "each landing on its record's anchor",
     );
   }
 }

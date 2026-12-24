@@ -111,7 +111,23 @@ describe(`study chapter evidence — every committed bundle (${bundled.length} s
       facetAvailable(slug, "records") && hasFeed("records", slug)
         ? loadFeed<RecordItem[]>("records", slug)
         : [];
-    const recordHrefs = new Set(records.map((r) => `/record/records/${r.group}/${slugify(r.rel)}`));
+    // A record renders on its source document's page when that page is built, and on its own
+    // leaf otherwise. Derived here from the two feeds directly — NOT through `recordRoute` — so
+    // the resolver can't vouch for itself.
+    const routable = new Set(
+      facetAvailable(slug, "documents") && hasFeed("documents", slug)
+        ? loadFeed<DocumentCollectionItem[]>("documents", slug).flatMap((c) =>
+            c.entries.filter(isRoutableDoc).map((e) => e.rel),
+          )
+        : [],
+    );
+    const recordHrefs = new Set(
+      records.map((r) =>
+        r.source_doc_rel && routable.has(r.source_doc_rel)
+          ? `${docPermalink(documentId(r.source_doc_rel))}#${slugify(r.rel)}`
+          : `/record/records/${r.group}/${slugify(r.rel)}/`,
+      ),
+    );
     const groupHrefs = new Set(records.map((r) => `/record/records/${r.group}/`));
     const documents =
       facetAvailable(slug, "documents") && hasFeed("documents", slug)
