@@ -56,7 +56,9 @@ leads:
       ordinary browser, so these are now unread rather than out of reach. The Staff
       Report says only "Several public comments"; the "14 opposition comments" figure in
       circulation is press, and must not be conflated with the 42 comments answered in the Ohio
-      EPA air permit months later.
+      EPA air permit months later. The pattern repeated on the South pipeline (26-0624-GA-BLN): a farm
+      family petitioned to intervene on 2026-06-30 and asked for a hearing, and the full docket list
+      read 2026-12-24 shows no ruling on that petition and no hearing.
     source: data/extracted/bowling-green/power-watch.yaml · data/extracted/grid/bowling-green/apollo-power-generation-facility.yaml
     issue: 1437
     note: UNREAD, not empty — nothing is inferred from documents on the docket that were not opened.
@@ -65,15 +67,16 @@ leads:
     kind: question
     status: unanswered
     tag: open
-    title: Who supplies the gas for Apollo's north pipeline?
+    title: Apollo's two gas sources are now named. Who sells the gas, and how much, is not
     detail: >-
-      HALF ANSWERED 2026-12-24. The two pipelines were filed as their own siting cases: Apollo North
-      (26-0275-GA-BLN, certificate granted 2026-06-24) and Apollo South (26-0624-GA-BLN, filed
-      2026-05-27). The Staff Report on the South line says it would run about 23.72 miles from an
-      interconnection with Rover Pipeline in Henry Township and "would create a redundant gas supply"
-      for the plant. So one supply is Rover's. The North line's supplier is stated in case documents
-      that have not been read, and must not be inferred from the South line's. TC Energy / Columbia Gas
-      and Nexus lines cross the route or the site, and a crossing is NOT a supply.
+      THE SOURCES ARE ANSWERED, 2026-12-24. The two pipelines were filed as their own siting cases.
+      Apollo North (26-0275-GA-BLN, certificate granted 2026-06-24) is about 0.31 mile long and ties
+      into Nexus Gas Transmission's 36-inch Line 1 in Middleton Township. Apollo South
+      (26-0624-GA-BLN, filed 2026-05-27) would run about 23.72 miles from Rover Pipeline in Henry
+      Township and "would create a redundant gas supply" for the plant. What is still open is the
+      commercial side: no filing read names who sells the gas, how much is contracted, or on what
+      terms, and the North line's cost is redacted. TC Energy / Columbia Gas lines cross the route and
+      the site, and a crossing is NOT a supply.
     source: data/extracted/bowling-green/power-watch.yaml
     issue: 1437
 

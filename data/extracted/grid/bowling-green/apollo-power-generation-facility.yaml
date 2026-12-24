@@ -216,6 +216,11 @@ generation_equipment:
       as photovoltaic would manufacture a third one. The same footnote records that
       the applicant had initially specified Baker Hughes LT16 turbines and switched
       to the PGM 130 "due to supply chain issues."
+    clarified_2026_12_24: >-
+      The applicant corrected that footnote's source in a filing of 2026-03-10 (25-0973, DocID
+      631035c8-9e79-4a68-827d-49a7c36aea89, read on the docket, not in the vault). The units first
+      intended were third-party RPS M170 packages on the NovaLT16 core, and the change came from lead
+      times for the electrical equipment they needed.
   portable_generator:
     tag: '[verified]'
     statement: >-
@@ -363,6 +368,10 @@ timeline:
       table is not established, and Condition 3 requires the applicant to docket the
       actual construction-start date — which is in the access-blocked docket. Do not
       infer that construction has or has not begun. Lead APOLLO-CONSTRUCTION-START.
+    answered_2026_12_24: >-
+      [verified] The Condition 3 notice of 2026-01-30 gives a start on or about 2026-02-09 (25-0973,
+      DocID 15bca63c-f02a-4d35-82a6-f20c603bd783), and Staff wrote on 2026-06-11 that construction began
+      in February 2026 (26-0236 Staff Report, p. 1). Read on the docket, not in the vault.
 
 # --- Land, siting and impacts -------------------------------------------------
 land:
@@ -636,6 +645,10 @@ gas_supply:
       the plausible tap and marks it unconfirmed; that remains the right posture, and
       the TC Energy mention must not be pressed into service as the answer. The
       laterals' own filings will name the source. Lead APOLLO-GAS-SUPPLIER.
+    answered_2026_12_24: >-
+      [verified] They did. The North line ties into Nexus Gas Transmission (26-0275 Staff Report, p. 1)
+      and the South line into Rover Pipeline (26-0624 Staff Report, p. 1). Who sells the gas is still
+      [open]. Detail in data/extracted/bowling-green/power-watch.yaml, pass_2026_12_24.gas_supply.
   lateral_filings:
     tag: '[open]'
     statement: >-
@@ -647,6 +660,9 @@ gas_supply:
       data/extracted/bowling-green/water-watch.yaml, which places a north lateral in
       construction even though no siting case for it has surfaced. Registered as a
       standing watch in data/extracted/bowling-green/power-watch.yaml.
+    filed_2026_12_24: >-
+      [verified] Both cases exist: 26-0275-GA-BLN (North, opened 2026-03-26) and 26-0624-GA-BLN (South,
+      opened 2026-05-27). Both lines were filed as 20-inch pipe, not 16-inch.
 
 laydown_yard:
   tag: '[verified]'

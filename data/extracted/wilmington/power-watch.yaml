@@ -277,7 +277,7 @@ open_filings:
       an accelerated Letter of Notification track. The tension is real and
       unresolved; see fayette-clinton-345kv.project.yaml, opsb_case.track_note.
     blocked_by: the PUCO DIS route below (it opened in a rendered browser on 2026-12-24)
-    confirmed_2026_12_24: '[verified] The Board''s Finding and Order was entered 2026-08-20. See pass_2026_12_24.OPSB-DOCKET-OPENED.'
+    confirmed_2026_12_24: '[verified] The Board''s Finding and Order was entered 2026-08-20. It granted the interventions and adopted 17 conditions. See pass_2026_12_24.OPSB-DOCKET-OPENED.'
     answered_2026_10_27:
       tag: '[verified]'
       statement: >-
@@ -322,8 +322,9 @@ blocked_routes:
       bare origin returns the same 244 bytes. Still blocked. Applies equally to the new
       26-0462-EL-BLN (Clinton Substation Expansion 1), which is therefore also UNSEARCHED.
     opened_2026_12_24: >-
-      READABLE in a rendered browser. The scripted block stands. The two dockets are no longer
-      unsearched, though most of what they hold is unread. See pass_2026_12_24.OPSB-DOCKET-OPENED.
+      READABLE in a rendered browser. The scripted block stands. The deciding documents in both
+      dockets have been read, and most of the supporting filings have not. See
+      pass_2026_12_24.OPSB-DOCKET-OPENED.
   - route: FERC eLibrary document download (elibrary.ferc.gov)
     tag: '[verified]'
     probed: '2026-10-27'
@@ -558,23 +559,79 @@ pass_2026_12_24:
     how: >-
       dis.puc.state.oh.us opened in the app's rendered browser on 2026-12-24. Scripted requests are
       still rejected. Documents were read on screen and are cited by DocID. None is in the vault.
+      A second sitting the same day read the order in full, the substation application and Staff's
+      report on it. No challenge appeared in that sitting.
     line_25_0871: >-
       THE BOARD'S OWN ORDER, no longer a press bulletin. The Finding and Order in 25-0871-EL-BLN was
       entered 2026-08-20 and approves the Fayette-Clinton 345 kV line subject to conditions (22 pp.,
-      DocID 943b8e1e-1cee-4a75-a7ae-f824c0b9f8fa). Only p. 1 was read. The previous pass could only
-      infer that the bulletin meant this case. That inference is now confirmed.
-    line_still_open: >-
-      [open] The conditions, and what the order says about the seven intervention petitions. The
-      Staff Report (2026-07-23) and a Condition 5 notice (2026-11-03) are also on the docket, unread.
+      DocID 943b8e1e-1cee-4a75-a7ae-f824c0b9f8fa), read in full. The previous pass could only infer
+      that the bulletin meant this case. That inference is now confirmed.
+    line_intervenors: >-
+      All seven petitions of 2026-04-03 were granted on 2026-04-30: the villages of Sabina and
+      Milledgeville, Jasper Township, East Clinton Local School District and three landowner petitions
+      (para. 7). An eighth party, a landowner near the route, was admitted in the order itself (paras.
+      29-30). The case was decided on written comments. The order's procedural history records no
+      hearing. AES asked for the 90-day suspension itself, after finding that some notice letters had
+      not reached affected addresses in time (para. 8).
+    line_objections: >-
+      The intervenors "expressly state that they do not challenge the electrical need for the Project"
+      (para. 35). They asked for a 150-foot right-of-way instead of 200, a study of lower-profile
+      structures, and a route along Interstate 71. The Board overruled each (paras. 40 and 45). It also
+      overruled AES's request to narrow Condition 15 (para. 49), and adopted Staff's 17 conditions as
+      written (para. 54).
+    line_need_and_cost: >-
+      Staff's need finding, as the order restates it, is "growing demand associated with large customer
+      projects in the area". No customer is named and no megawatts are given. Estimated capital cost
+      $187.1 million, about 195 steel monopoles, designed to take a second circuit later (paras. 17-19).
+      This agrees with PJM's $187M for s3898.6.
+    line_dates_disagree: >-
+      The order carries two schedules. Para. 5 repeats the 2025 pre-application letter: about 30 miles,
+      construction from 2028, complete in 2030. Para. 18 restates Staff: construction from September
+      2027, in service January 2030. Para. 17 gives about 29 miles. The Staff figures match the PUCO
+      bulletin. The line has not started construction on either.
+    line_condition_5: >-
+      AES's notice of 2026-11-03 (13 pp., DocID 41e90734-25e0-4ac8-949e-c9ef180fd9a8; the letter and
+      first slides read) gives the PJM supplemental ID as s3898.6 and attaches the 2026-07-07 deck. The
+      siting case and the PJM line item are now joined by the applicant's own filing.
+    sabina_water: >-
+      A water fact in a grid order, and it is SABINA's supply, not Wilmington's. Sabina says the
+      right-of-way crosses the main raw-water pipeline between its wellfield and treatment plant and
+      overlaps the planned sites of two future wells (para. 46). Staff did not expect the foundations to
+      affect future wells. Condition 15 requires AES, before construction, to submit a plan prepared in
+      coordination with the village to minimize impacts on its future water supply. The Board noted the
+      condition does not require Sabina's approval of that plan (para. 49).
     substation_26_0462: >-
       Clinton Substation Expansion 1 was filed 2026-07-02. Staff's report of 2026-09-23 recommended
       automatic approval on 2026-09-30 (DocID 456923a3-0a76-416d-a45f-04f30a537614). AES's notice of
-      2026-10-09 moves the start of construction from about 2026-11-02 to May 2027. No separate
-      approval entry was seen, so approval is [inference].
+      2026-10-09 moves the start of construction from about 2026-11-02 to May 2027. The complete list
+      holds seven filings and no approval entry, so approval is [inference].
+    substation_scope_and_cost: >-
+      Nine 345 kV breakers, the ring bus rebuilt as a four-bay breaker-and-a-half, the fence taken from
+      7.0 to about 8.9 acres, all on AES land, for about $20.4 million (Staff Report, pp. 1-2). AES's
+      notice of 2026-09-15 gives the PJM ID as s3898.5 (DocID eb4bb5cd-a7b2-4d09-a186-f16901cc4cb0). That
+      joins this case to Dayton-2025-002. PJM prices s3898.5 at $65.4M because it also carries a capacitor and a
+      STATCOM [inference]. The application says "the current load does not justify the need for a
+      STATCOM yet" (p. 5).
+    substation_date_conflict: >-
+      The application gives an in-service date of January 2028 (p. 6), as does AES's project page.
+      Staff's report gives January 2027 (p. 2). A two-month build is not plausible, so Staff's year is
+      probably a slip [inference]. Both dates predate the move to a May 2027 start, and no revised
+      in-service date has been read.
+    application_does_not_name_the_customer: >-
+      [verified negative] The application (123 pp., DocID 6d41c7ff-0f4a-4728-b3e3-b1d36e4d7ce8) was the
+      likeliest document to describe the customer, and it does not. Its 15-page narrative says only
+      "large customer projects in the area". Attachment E is PJM's own February and April 2025 decks,
+      already read on 2026-10-27, which show the same 500 MW request. The two customer feed lines are
+      not part of this case. The narrative, the figures and Attachment E were read. The agency letters
+      and the wetland report between them were paged past, not read.
     what_the_delay_does_not_say: The notice was read for the dates. No reason for the change is asserted here, and none is attributed to the customer.
-    highest_value_unread: >-
-      The substation's Letter of Notification (123 pp.). It covers the terminations for the two
-      customer feeds and is the likeliest document on the docket to describe the customer.
+    highest_value_next: >-
+      AES's 2026 Long-Term Forecast Report, PUCO case 26-0505-EL-FOR, filed 2026-04-22. Staff cites its
+      form FE-T10, p. 131, for this substation (Staff Report, p. 2, footnote 4). Not opened.
+    still_unread: >-
+      In 25-0871: the twelve-part application, Staff's report itself, the comments and AES's replies,
+      and Sabina's 66-page engineering filing of 2026-07-17. In 26-0462: the 108-page notice package of
+      2026-07-09 and the wildlife letter of 2026-08-05. Nothing is inferred from them.
   SWOAQA-AIR-PTI:
     tag: '[verified negative] on the state portal only'
     statement: Clinton County air permits number 309, up one, and the new row is unrelated. No campus entity.
@@ -637,9 +694,10 @@ next_check:
       side route; it cannot show what the Board did.
   - date: '2027-01-20'
     what: >-
-      The January TEAC postings and the routine sweep of the Clinton County parcel layer. Also read,
-      in a rendered browser, the 26-0462-EL-BLN Letter of Notification for the customer feeds, and the
-      conditions and intervention rulings in the 25-0871-EL-BLN order.
+      The January TEAC postings and the routine sweep of the Clinton County parcel layer. Also, in a
+      rendered browser, AES's 2026 Long-Term Forecast Report (26-0505-EL-FOR, form FE-T10, p. 131) and a
+      search for a siting case for the Clinton customer feeds. The 26-0462 application and the 25-0871
+      order were read on 2026-12-24 and name no customer.
     route: PJM TEAC page; the parcel layer; dis.puc.state.oh.us in a RENDERED browser
   - date: '2027-04-20'
     what: The following TEAC cycle.
@@ -683,7 +741,7 @@ next_check:
     SWOAQA.
   - >-
     Read an OPSB silence as a disposition. Scripts are still blocked. A rendered browser opened the
-    docket on 2026-12-24, but only a few of its documents have been read.
+    docket on 2026-12-24, and the documents still unread are listed in pass_2026_12_24.
   - Smuggle the zoning and litigation thread into this file. It belongs to #1471.
   - >-
     Trust a search-engine summary on the load figures. On 2026-10-27 they repeatedly put 1.5 GW in

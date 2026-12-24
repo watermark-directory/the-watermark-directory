@@ -119,6 +119,7 @@ pass_2026_12_24:
       case pages and PDFs opened in the app's rendered browser with no challenge. They were read on
       screen. Late in the session one PDF returned the site's own error page
       (DISError.aspx?CaptchaValidation=False), and reading stopped there. No workaround was tried.
+      A SECOND SITTING the same day read the filings the first had left, with no challenge.
     consequence: >-
       Every OPSB document below is cited by case and DocID. NONE is in the vault, because no byte
       copy was taken. The record page for a document is
@@ -136,28 +137,48 @@ pass_2026_12_24:
       outcome: >-
         Second certificate issued 2026-06-18, adding 11.55 acres of permanent workspace and
         realigning the generation tie line (26-0624 Staff Report, p. 1, footnote 2).
-      staff_report: {date: '2026-06-11', docid: 6ed66fc8-8dae-411a-b9f0-9853a2ee7769}
+      staff_report: {date: '2026-06-11', docid: 6ed66fc8-8dae-411a-b9f0-9853a2ee7769, read: in full}
+      what_it_adds: >-
+        The gen-tie change adds 5.52 acres, taking the project from about 146.84 to 161.03 acres.
+        Output stays 350 MW net. The schedule is unchanged: about 150 MW around July 2027, the rest
+        around August 2027, construction complete by December 2027 (p. 2).
     - case: 26-0274-GA-BLN
       subject: Apollo North Pipeline Project laydown yard
       opened: '2026-03-23'
       outcome: Certificated 2026-04-24 (26-0624 Staff Report, p. 2, footnote 6).
-      staff_report: {date: '2026-04-17', docid: d070e868-2c0e-4d5a-942d-aeb18ccf9272, read: false}
+      staff_report: {date: '2026-04-17', docid: d070e868-2c0e-4d5a-942d-aeb18ccf9272, read: 'pp. 1-3'}
+      what_it_adds: >-
+        The filing calls it a PERMANENT laydown yard, on about 62 acres at Getz and Mercer Roads. The
+        first Staff Report had called it temporary. A neighbouring residential owner objected on
+        2026-04-14 to its scale and proximity. The applicant said it has no active plan for the yard
+        after construction, and Staff recommended a condition that it file one (pp. 1-2).
     - case: 26-0275-GA-BLN
       subject: Apollo North Pipeline Project
       opened: '2026-03-26'
       outcome: Certificate granted 2026-06-24 (26-0624 Staff Report, p. 1, footnote 1).
-      staff_report: {date: '2026-06-17', docid: 1c8c624e-cb3d-4b46-8e97-8c7e6a040c4d, read: 'pp. 1-2 only'}
+      staff_report: {date: '2026-06-17', docid: 1c8c624e-cb3d-4b46-8e97-8c7e6a040c4d, read: 'pp. 1-7'}
+      application: {date: '2026-06-04', docid: 303b617b-4a0f-4025-add1-b152ad379702, read: 'pp. 1-10 of the public narrative'}
+      construction_notice: >-
+        Construction scheduled to begin on or about 2026-07-13 (letter of 2026-07-06, DocID
+        1136f8af-2a86-4c3f-9dd5-0869718bb961).
     - case: 26-0624-GA-BLN
       subject: Apollo South Pipeline Project
       opened: '2026-05-27'
       outcome: >-
         Staff recommended automatic approval on 2026-08-25, with conditions. The applicant's
         2026-09-08 letter files notice of upcoming construction under those conditions (DocID
-        1e0c5e53-8383-411d-bb2f-9cc42706e4ec). No separate approval entry was seen, so approval is
-        [inference].
-      staff_report: {date: '2026-08-18', docid: 28f86143-62c9-42b3-89b2-6299a715db0e, read: 'pp. 1-3 of 17'}
+        1e0c5e53-8383-411d-bb2f-9cc42706e4ec) and says construction "has or will begin on or about
+        September 18, 2026". The complete list of 30 filings holds no separate approval entry, so
+        approval is [inference].
+      staff_report: {date: '2026-08-18', docid: 28f86143-62c9-42b3-89b2-6299a715db0e, read: in full}
+      what_it_adds: >-
+        22 conditions. No construction may start until all easements or land rights are secured (16).
+        Work in Stream 12 (North Branch Portage River) and Stream 15 (Needles Creek) needs ODNR
+        authorization, after a July survey found evidence of mussels (12). No in-water work in
+        perennial streams from March 15 through June 30 (10). About 0.1 acre of forested wetland would
+        be permanently converted (pp. 7-12).
   gas_supply:
-    tag: '[verified] for the South line; [open] for the North line'
+    tag: '[verified] for both lines'
     south_line: >-
       Rover Pipeline. The South line is about 23.72 miles of 20-inch pipe, maximum operating
       pressure 1,750 psig, from an interconnection with Rover Pipeline, LLC in Henry Township north
@@ -166,21 +187,45 @@ pass_2026_12_24:
       (26-0624 Staff Report, p. 1). Construction from the third quarter of 2026, in service in the
       first quarter of 2027, restoration complete by the end of 2027 (p. 3).
     north_line: >-
-      Its supplier is stated in case documents that were not read. Do not fill it in from the South
-      line, and do not infer it from the word "redundant".
+      Nexus Gas Transmission. The North line is about 0.31 mile of 20-inch pipe, maximum operating
+      pressure 1,750 psig, plus a 200-foot, 16-inch interconnect at 1,440 psig. It "would interconnect
+      with Nexus Gas Transmission, LLC's existing 36-inch (Line 1) transmission pipeline in Middleton
+      Township" (26-0275 Staff Report, p. 1). Nexus builds the mainline tap, which is outside the
+      application, and operates the metering on the applicant's site.
     corrects: >-
-      The Apollo Staff Report described two 16-inch laterals. The South line as filed is 20-inch.
-      The North line's diameter was not read.
+      The Apollo Staff Report described two 16-inch laterals. Both lines as filed are 20-inch. Only the
+      North interconnect piping is 16-inch. An earlier note in this block, written before the 26-0275
+      filings were read, treated Nexus as a crossing only. That was true of the South line and wrong
+      for the plant.
     crossings_are_not_supply: >-
-      The South line crosses two Nexus Pipeline lines and one TC Energy line (p. 2). Those are
-      crossings, the same trap this file already names for the TC Energy driveway crossing.
+      The South line separately crosses two Nexus lines and one TC Energy line (26-0624 Staff Report,
+      p. 2). Those crossings supply nothing. Nexus is a source because of the North interconnection,
+      not because of them. TC Energy is not a source on any filing read.
+    interconnect_agreement: >-
+      By 2026-06-26 the applicant said it had "obtained an interconnect agreement with Rover Pipeline"
+      (26-0624 first data responses, question 6, DocID 154aef18-a42a-4e5a-86b7-6bd7acf96029).
+    still_open: >-
+      [open] Who sells the gas, how much is contracted, and on what terms. An interconnection names the
+      pipe, not the shipper or the volume. The capital cost is redacted.
   land_and_objection:
     tag: '[verified]'
     statement: >-
       The South route crosses 90 parcels. On 2026-06-30 Luidhardt Farms petitioned to intervene,
       objecting to eminent domain. The applicant answered on 2026-07-02 that it would not use that
-      property and had voluntary agreements for every easement it needed (Staff Report, p. 3). What
-      the Board did with the petition is [open].
+      property and had voluntary agreements for every easement it needed (Staff Report, p. 3).
+    the_petition: >-
+      The petitioners' argument, not a finding (DocID c14ac1db-7ffe-4388-b130-8a9b9de86157): a private
+      pipeline to one data center is neither a "need" nor a "public necessity", and the application
+      listed 193 parcels without saying which had agreements. They asked for a briefing schedule, a
+      hearing date and suspension of the automatic approval. The petition names the customer as Meta.
+      That is the petitioners' statement, and the Staff Report does not repeat it.
+    the_answer: >-
+      The applicant said the farm is not on the route, that it had been listed because access was once
+      sought there, and that eminent domain is outside the Board's jurisdiction (DocID
+      fef2f892-dbf6-4ba4-945e-afbcf083e4ad, pp. 1-7). It filed a revised parcel list on 2026-07-27.
+    ruling: >-
+      [verified negative] The complete list of 30 filings in 26-0624, read 2026-12-24, holds no entry
+      ruling on the petition, no hearing and no suspension. Nothing here says why.
   end_customer:
     tag: '[verified] as Staff states it'
     statement: '"The electric power to be generated is intended for a nearby data center customer" (26-0624 Staff Report, p. 1, footnote 2). Staff does not name it.'
@@ -190,9 +235,26 @@ pass_2026_12_24:
     statement: >-
       Filed on time. The third-quarter report of 2026-10-26 says "the Project reports no complaints
       were submitted during the third quarter of 2026" (DocID
-      a15e5917-bebc-410c-8b13-e2a6fcdc1e86). First- and second-quarter logs were filed 2026-04-29 and
-      2026-07-23 and were not opened. A zero in the operator's own log is what the operator received,
-      not a finding that nobody objected.
+      a15e5917-bebc-410c-8b13-e2a6fcdc1e86). The second quarter also reports none (2026-07-23, DocID
+      989350a0-a29e-46dd-8f44-4dc28331ee02). The FIRST quarter logs one: a neighbouring landowner, by
+      email, property value concerns; action "Met with landowner and reached agreement"; status "Open,
+      in resolution" (2026-04-29, DocID d748ccb2-188a-4bfd-a4e6-23705480291a). The two later reports do
+      not say how it closed. A zero in the operator's own log is what the operator received, not a
+      finding that nobody objected.
+  plant_construction_start:
+    tag: '[verified]'
+    statement: >-
+      The Condition 3 notice of 2026-01-30 says construction "will start on or about February 9, 2026"
+      (25-0973, DocID 15bca63c-f02a-4d35-82a6-f20c603bd783). Staff later wrote that construction "began
+      in February 2026 and is still ongoing" (26-0236 Staff Report, 2026-06-11, p. 1).
+  turbine_change_corrected:
+    tag: '[verified]'
+    statement: >-
+      The applicant corrected its own record on 2026-03-10 (25-0973, DocID
+      631035c8-9e79-4a68-827d-49a7c36aea89). The units first intended were RPS M170 packages built on
+      the NovaLT16 core by a third party, not LT16 units bought from Baker Hughes. The move to PGM 130
+      units came from long lead times for the electrical equipment the M170 needed, not the general
+      "supply chain" reason it had given Staff.
   ownership:
     tag: '[verified]'
     statement: >-
@@ -229,9 +291,12 @@ pass_2026_12_24:
       retrieved. That is a federal data change, not a termination. See water-watch.yaml,
       pass_2026_12_24.construction_stormwater_route.
   still_open:
-  - The North line's supplier and diameter, and the three staff reports not read in full.
-  - The construction-start date Condition 3 requires. The docket lists the filings; that one was not found in the pages read. 25-0973-EL-BLN holds 40 documents and pages 2 and 3 of its list were not opened.
-  - The Board's ruling on the Luidhardt petition.
+  - Who sells the gas and how much is contracted, on either line.
+  - How the first-quarter 2026 complaint was closed.
+  - >-
+    UNREAD ON THE DOCKET, and nothing is inferred from them: the plant's application narrative and its
+    appendices, the four data-response sets in 25-0973, the 26-0236 narrative, the South line's
+    application narrative, and the large condition-compliance packages (up to 394 pages).
 
 # ── Watches: filings the record itself says are coming ────────────────────────
 promised_filings:
@@ -289,6 +354,7 @@ promised_filings:
     where_to_look: Ohio EPA eDocument search, Entity Name "WILL-POWER", facility ID 0387022027
   - id: APOLLO-CONSTRUCTION-DATES
     tag: '[open]'
+    status: The START date is filed (on or about 2026-02-09). The completion and in-service dates are not due yet. See pass_2026_12_24.
     watch: The docketed construction-start, construction-complete and in-service dates
     what_the_record_says: >-
       OPSB Condition 3 requires the applicant to file each of those dates on the public docket as
@@ -401,7 +467,10 @@ open_leads:
   - id: APOLLO-SOS-REGISTRATIONS
     statement: Ohio SOS registrations for Will-Power OH, LLC and Liames, LLC — see blocked_routes/OHIO-SOS.
   - id: APOLLO-GAS-SUPPLIER
-    half_answered_2026_12_24: The South line draws on Rover Pipeline [verified]. The North line's supplier is [open].
+    answered_2026_12_24: >-
+      [verified] The North line ties into Nexus Gas Transmission's 36-inch Line 1 (26-0275) and the
+      South line into Rover Pipeline (26-0624). Who sells the gas, and how much, is still [open]. See
+      pass_2026_12_24.gas_supply.
     statement: >-
       Who actually supplies the two 16-inch laterals. The permit record says only "third
       parties" and, negatively, that the pipelines serving Williams "are not owned by Williams"
@@ -456,6 +525,7 @@ open_leads:
       Whether anyone appealed the final PTI to the Environmental Review Appeals Commission within
       the 30-day window under R.C. 3745.04 (i.e. by roughly 2026-07-02).
   - id: APOLLO-CONSTRUCTION-START
+    answered_2026_12_24: '[verified] On or about 2026-02-09, by the Condition 3 notice of 2026-01-30. See pass_2026_12_24.plant_construction_start.'
     statement: >-
       The actual construction-start date, which Condition 3 requires to be docketed and which
       the OPSB gas case table's missing "Under Construction" footnote neither confirms nor denies.
@@ -494,9 +564,10 @@ next_check:
     note: The complaint summary lands on the access-blocked docket; the check is whether that route has opened, not whether the filing exists.
   - date: '2027-02-05'
     what: >-
-      The Condition 13 quarterly complaint summary due 2027-01-31. Also the North pipeline staff
-      report (26-0275) for its gas supplier, pages 2 and 3 of the 25-0973 filing list for a
-      construction-start notice, and the Board's ruling on the Luidhardt petition in 26-0624.
+      The Condition 13 quarterly complaint summary due 2027-01-31, and whether it closes the one
+      complaint logged in the first quarter of 2026. Also any new filing in 26-0624 (a ruling on the
+      Luidhardt petition, an in-service date) and in 26-0275, whose line was due in commercial
+      operation in the fourth quarter of 2026.
     route: OPSB docket in a RENDERED browser, a few documents per sitting; eDoc facility 0387022027
   - date: '2027-07-15'
     what: >-
@@ -540,5 +611,5 @@ next_check:
     Staff Report. That names the owner of a pipeline the site DRIVEWAY crosses — adjacency, not
     supply.
   - Treat the absence of a Title V permit before mid-2028 as a gap. It is the correct state.
-  - Name a supplier for the North pipeline from the South line's interconnection with Rover.
+  - Read an interconnection with Nexus or Rover as a gas contract. It names the pipe, not who sells the gas or how much.
   - Read Milton or Jackson Township road agreements as Apollo's. The county's resolutions do not say which facility.

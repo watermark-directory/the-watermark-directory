@@ -282,7 +282,7 @@ entities:
   - 1958
   sources:
   - extracted/findlay/data-centers.md:145
-  - site/findlay/leads.yaml:256
+  - site/findlay/leads.yaml:264
   question: 'Ohio foreign qualification and agent. NOT Marathon Petroleum Corporation: never match the
     two.'
   status: unsearched
@@ -312,7 +312,7 @@ entities:
   - 1958
   sources:
   - extracted/findlay/governance/allen-twp-rezoning-interstate-capital-2026.yaml:168
-  - site/findlay/leads.yaml:446
+  - site/findlay/leads.yaml:454
   question: 'The Allen Twp rezoning applicant: registration and agent; test the shared-agent question
     against MARA and One Power, and record the answer either way.'
   status: unsearched
@@ -352,7 +352,7 @@ entities:
   - 1959
   sources:
   - extracted/bowling-green/land-assembly.yaml:386
-  - extracted/bowling-green/power-watch.yaml:227
+  - extracted/bowling-green/power-watch.yaml:431
   question: 'Land-holding entity in the Middleton Twp assembly: agent, formation date, jurisdiction.'
   status: unsearched
 - id: will-power-oh
@@ -366,7 +366,7 @@ entities:
   - 1959
   sources:
   - extracted/bowling-green/land-assembly.yaml:382
-  - extracted/grid/bowling-green/apollo-power-generation-facility.yaml:801
+  - extracted/grid/bowling-green/apollo-power-generation-facility.yaml:817
   question: Second holding entity; confirm or discard the power nexus the name suggests.
   status: unsearched
 - id: liames
@@ -381,12 +381,12 @@ entities:
   issue:
   - 1959
   sources:
-  - site/bowling-green/leads.yaml:154
+  - site/bowling-green/leads.yaml:158
   - extracted/bowling-green/land-assembly.yaml:411
   - extracted/bowling-green/data-centers.md:49
   - extracted/bowling-green/bosc-site-footprint.yaml:33
-  - extracted/bowling-green/record-watch.yaml:550
-  - extracted/bowling-green/power-watch.yaml:263
+  - extracted/bowling-green/record-watch.yaml:606
+  - extracted/bowling-green/power-watch.yaml:467
   - site/bowling-green/leads.yaml:52
   covers:
   - path: extracted/bowling-green/data-centers.md
