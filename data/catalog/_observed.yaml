@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-24T00:49:34.977659+00:00'
+reconciled_at: '2026-12-24T02:56:34.304632+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4467,6 +4467,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:xenia
+  ohio-water-withdrawal-adams:
+    exists: true
+    sha256: 3b1f75adfb8959e9135730899c36775293dd4245143539a43c0c05cae0e90f3d
+    size_bytes: 29667
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:west-union
   ohio-water-withdrawal-allen:
     exists: true
     sha256: 3b275c411aa9c537fad498f81a9d5690ca7c4bd1f3a582f2381efc5e3a41210c
@@ -4477,6 +4487,36 @@ entries:
     asof: null
     stale: false
     site_scope: site:lima
+  ohio-water-withdrawal-athens:
+    exists: true
+    sha256: 1f59c814aa7f3cf86e53affa65826a58256b5b207010b601280c3598684dfa42
+    size_bytes: 38001
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:athens
+  ohio-water-withdrawal-auglaize:
+    exists: true
+    sha256: ce3f4262fdbc50a81c7e66bd7deb609b801651e5f9a6b83e60899a27e1cc59c8
+    size_bytes: 73134
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wapakoneta
+  ohio-water-withdrawal-butler:
+    exists: true
+    sha256: 390cb1ceb55568a26397a98e7e223da6352be577f053a14144722ab9f17d550f
+    size_bytes: 174812
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:hamilton-middletown
   ohio-water-withdrawal-champaign:
     exists: true
     sha256: 52636cb5e14b20e64a4b2309689d6a88ab255087b34c2b1019c8bd104076d158
@@ -4487,6 +4527,116 @@ entries:
     asof: null
     stale: false
     site_scope: site:urbana
+  ohio-water-withdrawal-clark:
+    exists: true
+    sha256: 8e36c021500648f1cef1a1d065a34f73d0a36c4974480c33b2bc89b6a46ac582
+    size_bytes: 107904
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:springfield
+  ohio-water-withdrawal-clinton:
+    exists: true
+    sha256: 5649586477910cbd857354dc9a38243958ba614278166bcf4700404d5bc879a6
+    size_bytes: 44202
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wilmington
+  ohio-water-withdrawal-coshocton:
+    exists: true
+    sha256: 96cfa4fe0eec3e9d8a5d005f619fb2f9c0eaaca51499f650f15bc2a2ee3b4e74
+    size_bytes: 65647
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:coshocton
+  ohio-water-withdrawal-cuyahoga:
+    exists: true
+    sha256: cb01ba6d02bce29db3254877f17cd8043d2b6eb812b5a495996360f31b1b1165
+    size_bytes: 114224
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:cleveland
+  ohio-water-withdrawal-darke:
+    exists: true
+    sha256: cca7cdcb0c6affc7edd3679916d343ef37d9d545214d62991c147ccf46944a3b
+    size_bytes: 107788
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:greenville
+  ohio-water-withdrawal-defiance:
+    exists: true
+    sha256: 0f19fd2c5ea9a05af6d9401e6bf9ffdff8601740afaeae91d6fd6badaa525fe6
+    size_bytes: 64339
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:defiance
+  ohio-water-withdrawal-erie:
+    exists: true
+    sha256: a1465184cdbbd103b925f3f66d5e75ada6f04315f5e9a4616e2d75ec3be282be
+    size_bytes: 83946
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:sandusky
+  ohio-water-withdrawal-fairfield:
+    exists: true
+    sha256: f442c16a5e3bd3f2524c46addca307990baa35bcadd9dd146866ca13d1e199b5
+    size_bytes: 99890
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:lancaster
+  ohio-water-withdrawal-franklin:
+    exists: true
+    sha256: 84ea6560204f3056da40ed394b849d8f145ac9d0ae7dacea9a5339d19fac83eb
+    size_bytes: 351043
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:columbus
+  ohio-water-withdrawal-greene:
+    exists: true
+    sha256: 4db910723886f307741a0fc33fa13cb28e979370ff2b09e4bb9a46ac20610fcc
+    size_bytes: 133272
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:xenia
+  ohio-water-withdrawal-hancock:
+    exists: true
+    sha256: 2a1942d9e18b1e46677007d2e5dc411ece61853a0ae50ffd0a547f6563732af5
+    size_bytes: 79398
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:findlay
   ohio-water-withdrawal-licking:
     exists: true
     sha256: 8cf34a86b64849217841531050a6f1b92c83a3be72a44859fbaf5c7b73c144af
@@ -4497,6 +4647,196 @@ entries:
     asof: null
     stale: false
     site_scope: site:new-albany
+  ohio-water-withdrawal-lucas:
+    exists: true
+    sha256: 88fb39af0f041f29ee797f20f7bb9197eb7f92c6e4a43976dfc3ed9f3bb9d205
+    size_bytes: 170317
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:toledo
+  ohio-water-withdrawal-mahoning:
+    exists: true
+    sha256: f103c84dcd3dcb36300f8a50f891bba085648976a1799022fcad6dea93ba9c55
+    size_bytes: 66976
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:youngstown
+  ohio-water-withdrawal-mercer:
+    exists: true
+    sha256: 0ca7e9c4b6b24af94780ce41ec8a1ffa9afb3b6205b6dce9eeaa2539abd4167a
+    size_bytes: 73303
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:fort-recovery
+  ohio-water-withdrawal-miami:
+    exists: true
+    sha256: 624d7d2c6d7a2d0a02146f773e4d8c028618ed712c307e12720ed9ec25052e0f
+    size_bytes: 95525
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:troy-piqua
+  ohio-water-withdrawal-montgomery:
+    exists: true
+    sha256: 0e6b4b19cb92d5d01f43de8f4eb819dd048ba0ef99d3b74abd6e7d337c523b7e
+    size_bytes: 248911
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wpafb
+  ohio-water-withdrawal-pickaway:
+    exists: true
+    sha256: 87c73d00ff6ef92e9fda6658b5f8ba2e47bc77ab92386040fde9f73116c187f8
+    size_bytes: 129991
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:ashville
+  ohio-water-withdrawal-pike:
+    exists: true
+    sha256: 668cacb46bc6d2d628d0e3ca745d4516f07b7995c0dabd8d7e7efbe1120b054a
+    size_bytes: 46603
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:piketon
+  ohio-water-withdrawal-portage:
+    exists: true
+    sha256: 37ef745697a3fb6252c58d6d58718ee3ab323c940113148e867dc364f5cfb55c
+    size_bytes: 192579
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:shalersville
+  ohio-water-withdrawal-putnam:
+    exists: true
+    sha256: ee77a5bb645f81998880b8a4fe3037f39925a6932d00763b452ea8edf57b5b37
+    size_bytes: 95450
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:ottawa
+  ohio-water-withdrawal-richland:
+    exists: true
+    sha256: 27dce23b143f53f052ea8be6b0407d149a378092bc0f1107c2104fc237ee087e
+    size_bytes: 129715
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:mansfield
+  ohio-water-withdrawal-sandusky:
+    exists: true
+    sha256: 806431ac486f12c21b964aa2d5fdd6d87c4d3a33ccb83e92fa0428276d5de24f
+    size_bytes: 89690
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:fremont
+  ohio-water-withdrawal-scioto:
+    exists: true
+    sha256: f951e4242c4d8eef5e62cf1001bb096db210ff780211f479da80e9734990843a
+    size_bytes: 45171
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:portsmouth
+  ohio-water-withdrawal-seneca:
+    exists: true
+    sha256: 4da58802a2897c3e111df30a25b5ae2bff14bb55fb2b68362a575e519e6c4b21
+    size_bytes: 78606
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:tiffin
+  ohio-water-withdrawal-shelby:
+    exists: true
+    sha256: a95c34e94b53613648b6631ad614f4b502ad5623980821441af91db37eb1e35e
+    size_bytes: 80575
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:sidney
+  ohio-water-withdrawal-stark:
+    exists: true
+    sha256: 04f1ca4999f00366a3ca8ae42223deee9796b7abd2fd9a94ca77a721ec0c569e
+    size_bytes: 242852
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:canton
+  ohio-water-withdrawal-summit:
+    exists: true
+    sha256: e9f498bea6e636b25b190d12603fc21b310d469c0e551967744a0ac0cb939fdc
+    size_bytes: 118887
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:akron
+  ohio-water-withdrawal-trumbull:
+    exists: true
+    sha256: 82fd36f6f0893c7dede6bbf6a92eaa71636f978a9572f559c6cc32b50f3c155d
+    size_bytes: 112747
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:lordstown
+  ohio-water-withdrawal-van-wert:
+    exists: true
+    sha256: f8aec2d041592d903bbd8b15d3520f0e83b1f637246eebf406b07e64fad817e7
+    size_bytes: 61006
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:van-wert
+  ohio-water-withdrawal-williams:
+    exists: true
+    sha256: 0bb9d0a5e2e72319f3fce5330f5ff3e023c0c22f15148933dbc982e88372b260
+    size_bytes: 135857
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:bryan
   ohio-water-withdrawal-wood:
     exists: true
     sha256: 14e6f196d33f3dab09010c4e945f152fb7c92135f3b4863b3da73e3eac504e2d
