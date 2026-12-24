@@ -10,7 +10,9 @@ import {
   citedSourcesIn,
   corpusPathsIn,
 } from "./cite";
-import { slugify } from "./feeds";
+import { loadFeed } from "./bundle";
+import { docPermalinkForRel } from "./documentId";
+import { slugify, type RecordItem } from "./feeds";
 
 /**
  * The citation resolver (#1885). Pinned against the committed fixture pair the readiness tests
@@ -27,14 +29,19 @@ const LIMA_PERMIT = "permits/4132514.epa.yaml";
 const LIMA_DOC = "oepa/2DP00130.pdf";
 
 describe("citeRecord", () => {
-  it("resolves a rel on the site's own record to its record screen", () => {
+  it("resolves a rel on the site's own record to where that record renders", () => {
     const cited = citeRecord(LIMA_PERMIT, "lima");
     expect(cited).not.toBeNull();
     expect(cited?.kind).toBe("record");
     expect(cited?.key).toBe(LIMA_PERMIT);
-    // The SAME address the record screen mints (`[group]/[id].astro` keys on `slugify(rel)`) —
-    // a second spelling of the id here would 404 silently.
-    expect(cited?.href).toBe(`/record/records/permits-epa/${slugify(LIMA_PERMIT)}`);
+    // The permit was read from a catalogued PDF, so it renders on THAT document's page, at the
+    // anchor the Record Block prints (`slugify(rel)`). Derived from the feed's own join rather
+    // than from the resolver — a second spelling of either half would 404 silently.
+    const source = loadFeed<RecordItem[]>("records", "lima").find(
+      (r) => r.rel === LIMA_PERMIT,
+    )?.source_doc_rel;
+    expect(source).toBeTruthy();
+    expect(cited?.href).toBe(`${docPermalinkForRel(source as string)}#${slugify(LIMA_PERMIT)}`);
     expect(cited?.label.length).toBeGreaterThan(0);
     expect(cited?.detail).toBe("Permits");
   });

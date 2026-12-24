@@ -1,65 +1,107 @@
 ---
 import { withSitePaths } from "@watermark/core/sites";
 /**
- * The Record Screen (design "Record Screen", #193): the per-record leaf at
- * /record/records/<group>/<id>. It opens with the reference Record Block (the
- * library's packed unit) and, when the record is a curated walk anchor, runs the
- * Record Teardown on the same id below it (the walk's teaching flow) — one feed,
- * never a fork. A `verify` link, a group-index row, or a walk chip all land here,
- * on the block, with the teardown one scroll down. The per-page TOC rail is #195.
+ * The record leaf at `/record/records/<group>/<id>/` — one of two things, decided per record by
+ * `@watermark/core/recordRoute`:
+ *
+ *  • a **forwarding stub**, for a record that now renders on its source document's page
+ *    (`/doc/<handle>/#<id>`). This address was the record's citation target before the unified
+ *    page, so it has to keep answering: the stub forwards a reader, tells a crawler not to index
+ *    it, and — because a static host cannot issue the redirect itself — still says in plain HTML
+ *    where the record went. It is NOT a 301. Cloudflare Pages caps `_redirects` at 2,000 static
+ *    rules across the whole network, and unlike a document handle a record → document mapping
+ *    cannot be recomputed at the edge without the feed.
+ *
+ *  • the **record itself**, for a record with no source page to stand beside: one whose
+ *    extraction names no catalogued file (3 of Lima's 190 — a connector pull, and the two OPC
+ *    estimates, whose YAML carries no resolvable `source_path`), or a source this site does not
+ *    route. Same read panel and teardown flow as the unified page, with the source pane replaced
+ *    by a plain statement that the record is not JOINED to a source. Deliberately not "no source
+ *    exists": the OPC estimates were read from a bundle the corpus holds, and the page must not
+ *    assert an absence the join merely failed to establish.
+ *
+ * Nothing links to a stub: every internal link goes through `recordHref` and lands on the record
+ * directly. `check-routes.mjs` proves each stub's target and anchor really exist.
  */
 import type { GetStaticPaths } from "astro";
 import Base from "~/layouts/Base.astro";
-import RecordBlock from "~/components/RecordBlock.astro";
-import RecordTeardown from "~/components/RecordTeardown.astro";
+import ReadPanel from "~/components/ReadPanel.astro";
+import RecordTeardownFlow from "~/components/RecordTeardownFlow.astro";
 import SiblingNav from "~/components/SiblingNav.astro";
 import { activeSite, hasFeed, loadFeed } from "@watermark/core/bundle";
 import { slugify, type RecordItem } from "@watermark/core/feeds";
+import { recordGroupPath, recordHref, unifiedDocRel } from "@watermark/core/recordRoute";
 import { groupLabel } from "@watermark/core/records";
-import { recordToBlock } from "@watermark/core/recordBlock";
 import { siteBase } from "@watermark/core/routes";
+import { withBase } from "@watermark/core/site";
 import { teardownForRel } from "@watermark/core/teardowns";
 
+/** A neighbour in the group, with the href it actually renders at (pre-deploy-base). */
+type Sibling = { title: string; href: string };
+
 export const getStaticPaths: GetStaticPaths = () =>
-  withSitePaths(() => {
+  withSitePaths((slug: string) => {
     const records = hasFeed("records") ? loadFeed<RecordItem[]>("records") : [];
+    const base = siteBase(slug);
+    // Where a record renders, resolved HERE — inside `withSitePaths`' `runWithSite(slug)` — and
+    // handed down as a prop, so the render never has to ask the ambient site which bundle to read.
+    const sibling = (r: RecordItem | undefined): Sibling | null =>
+      r ? { title: r.title, href: `${base}${recordHref(r, slug)}` } : null;
     return records.map((r) => {
       // Siblings are the record's neighbours WITHIN ITS GROUP, in the order the group index
       // lists them (that index renders `records.filter(group)` in feed order, so this is the
-      // same sequence — "next" here is the row below there). Resolved once per record here
-      // rather than re-scanning the feed at render.
+      // same sequence — "next" here is the row below there).
       const siblings = records.filter((s) => s.group === r.group);
       const at = siblings.findIndex((s) => s.rel === r.rel);
       return {
         params: { group: r.group, id: slugify(r.rel) },
-        props: { record: r, prev: siblings[at - 1] ?? null, next: siblings[at + 1] ?? null },
+        props: {
+          record: r,
+          // Pre-deploy-base; `null` when the record keeps this leaf as its own page.
+          forwardTo: unifiedDocRel(r, slug) ? `${base}${recordHref(r, slug)}` : null,
+          prev: sibling(siblings[at - 1]),
+          next: sibling(siblings[at + 1]),
+        },
       };
     });
   });
 
 interface Props {
   record: RecordItem;
-  prev: RecordItem | null;
-  next: RecordItem | null;
+  forwardTo: string | null;
+  prev: Sibling | null;
+  next: Sibling | null;
 }
-const { record, prev, next } = Astro.props as Props;
+const { record, forwardTo, prev, next } = Astro.props as Props;
 // Trail + sibling hrefs are pre-deploy-base — the components apply it.
 const sitePath = (path: string): string => `${siteBase(activeSite())}${path}`;
-const recordPath = (r: RecordItem): string => sitePath(`/record/records/${r.group}/${slugify(r.rel)}/`);
-const prevSib = prev ? { label: prev.title, href: recordPath(prev) } : undefined;
-const nextSib = next ? { label: next.title, href: recordPath(next) } : undefined;
-const block = recordToBlock(record);
-const teardown = teardownForRel(record.rel);
-const hasAnnotated = Boolean(teardown?.pins?.length);
+const prevSib = prev ? { label: prev.title, href: prev.href } : undefined;
+const nextSib = next ? { label: next.title, href: next.href } : undefined;
 // The group crumb carries the FULL label, not the head of it: three groups share the head
 // "Permits", so "Permits — NPDES" and "Permits — Ohio EPA / USACE" would climb to the same
 // word and the trail would stop saying which index it lands on.
 const groupName = groupLabel(record.group);
+const groupHref = sitePath(recordGroupPath(record.group));
 
-// The rail is this record's own anchors (#195, design "Record Screen"): the block,
-// then the teardown's five beats. The beat ids live on the DEFAULT (split) teardown
-// instance only — see RecordTeardown `anchors`. A record with no teardown is just the
-// block, so it needs no rail.
+const forwardHref = forwardTo ? withBase(forwardTo) : null;
+// A crawler that still holds the old address is told the record's real one — absolute, so only
+// when the build knows its origin (the same condition `SEO.astro` emits a canonical under).
+const forwardCanonical = forwardHref && Astro.site ? new URL(forwardHref, Astro.site).href : null;
+// Inline and tiny on purpose: the stub links no stylesheet and fetches no font. The three colours
+// are the design system's bone surface, ink and forest (`design/tokens/colors.css`), spelled out
+// because the token sheet is exactly the weight this page exists to avoid.
+const FORWARD_CSS =
+  "body{margin:0;background:#f5f2ea;color:#16201a;font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}" +
+  "main{max-width:38rem;padding:3.5rem 1.5rem}" +
+  "h1{font-size:1.25rem;line-height:1.3;margin:.35rem 0 1rem}" +
+  ".kind{font:600 .6875rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:#566159;margin:0}" +
+  "a{color:#1f6f4a;font-weight:700}" +
+  ".up a{font-weight:400}";
+const teardown = forwardTo ? undefined : teardownForRel(record.rel);
+
+// The rail is this record's own anchors (#195, design "Record Screen"): the block, then the
+// teardown's five beats. The beat ids live on the DEFAULT (split) teardown instance only — see
+// RecordTeardown `anchors`. A record with no teardown is just the block, so it needs no rail.
 const toc = teardown
   ? [
       { anchor: "the-record", label: "The record", num: "·" },
@@ -72,77 +114,66 @@ const toc = teardown
   : [];
 ---
 
-<Base
-  title={record.title}
-  section="site"
-  toc={toc}
-  tocTitle="On this record"
-  description={`${record.title} — the record, read in the open with provenance on every figure.`}
-  trailLabels={{ [record.group]: groupName }}
-  prevHref={prevSib?.href}
-  nextHref={nextSib?.href}
->
-  <div class="rec">
-    <div class="rec-part" id="the-record">The record</div>
-    <div class="rb-list"><RecordBlock record={block} density="full" /></div>
-
-    {
-      teardown && (
-        <Fragment>
-          <div class="rec-handoff">
-            <span class="rec-handoff-mark" aria-hidden="true">↓</span>
-            <p class="rec-handoff-text">
-              <strong>How we read it.</strong> The block above is the answer; the teardown
-              below is the working — the same record, slowed down so the figure can be checked.
-            </p>
-          </div>
-
-          <div class="rec-flow" id="the-teardown">
-            <input class="rec-flow-radio" type="radio" id="flow-split" name="rec-flow" checked />
-            <input class="rec-flow-radio" type="radio" id="flow-scroll" name="rec-flow" />
-            {hasAnnotated && (
-              <input class="rec-flow-radio" type="radio" id="flow-annotated" name="rec-flow" />
-            )}
-            <div class="rec-flow-head">
-              <span class="rec-part is-forest">The teardown · run on this id</span>
-              <div class="rec-flow-seg" role="group" aria-label="Teardown layout">
-                <span class="rec-flow-flow">flow</span>
-                <label for="flow-split">Split</label>
-                <label for="flow-scroll">Scroll</label>
-                {hasAnnotated && <label for="flow-annotated">Annotated</label>}
-              </div>
-            </div>
-            <div class="rec-flow-panel rec-flow-panel--split">
-              <RecordTeardown record={teardown} layout="split" anchors />
-            </div>
-            <div class="rec-flow-panel rec-flow-panel--scroll">
-              <RecordTeardown record={teardown} layout="scroll" />
-            </div>
-            {hasAnnotated && (
-              <div class="rec-flow-panel rec-flow-panel--annotated">
-                <RecordTeardown record={teardown} layout="annotated" />
-              </div>
-            )}
-          </div>
-          <p class="rec-flow-note">
-            Same five beats, {hasAnnotated ? "three" : "two"} shapes: <b>split</b> for a clean
-            two-column source, <b>scroll</b> for the vertical reflow
-            {hasAnnotated ? ", and " : ". "}
-            {hasAnnotated && (
-              <Fragment>
-                <b>annotated</b> for the redaction-heavy artifact.{" "}
-              </Fragment>
-            )}
-            The flow is a choice on the screen — the record data never changes.
+{
+  forwardHref ? (
+    /* A bare document, deliberately outside `Base`: a stub is a signpost, not a page. The site
+       chrome is ~83 KB a page, and wrapping 324 forwards in it cost the artifact 27 MB for
+       markup a reader is on screen for a fraction of a second. `check-routes.mjs` knows a stub
+       by its `data-forward` meta and holds it to its own guard instead of the chrome's. */
+    <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{`${record.title} — moved`}</title>
+        <meta name="robots" content="noindex, follow" />
+        <meta http-equiv="refresh" content={`0; url=${forwardHref}`} data-forward="record" />
+        {forwardCanonical && <link rel="canonical" href={forwardCanonical} />}
+        <style is:inline>{FORWARD_CSS}</style>
+      </head>
+      <body>
+        <main>
+          <p class="kind">Record · moved</p>
+          <h1>{record.title}</h1>
+          <p>
+            This record now sits on the page of the document it was read from, beside the pages the
+            extraction consulted. Nothing about the record changed — only where it is shown.
           </p>
-        </Fragment>
-      )
-    }
+          <p>
+            <a href={forwardHref} data-forward-to>
+              Open the record with its source →
+            </a>
+          </p>
+          <p class="up">
+            <a href={withBase(groupHref)}>{groupName}</a>
+          </p>
+        </main>
+      </body>
+    </html>
+  ) : (
+    <Base
+      title={record.title}
+      section="site"
+      toc={toc}
+      tocTitle="On this record"
+      description={`${record.title} — the record, read in the open with provenance on every figure.`}
+      trailLabels={{ [record.group]: groupName }}
+      prevHref={prevSib?.href}
+      nextHref={nextSib?.href}
+    >
+      <div class="rec">
+        <div class="rec-part" id="the-record">The record</div>
+        <p class="srcpage-absent">
+          <strong>Not joined to a source document.</strong> This record's extraction does not name a
+          file in the document catalog, so there is no source to place beside it here. That is a gap
+          in the join, not a statement that no source exists: the record's own fields and the
+          citation in the footer of the block below say where it was read from.
+        </p>
+        <ReadPanel record={record} />
 
-    <SiblingNav
-      prev={prevSib}
-      next={nextSib}
-      within={{ label: groupName, href: sitePath(`/record/records/${record.group}/`) }}
-    />
-  </div>
-</Base>
+        {teardown && <RecordTeardownFlow teardown={teardown} />}
+
+        <SiblingNav prev={prevSib} next={nextSib} within={{ label: groupName, href: groupHref }} />
+      </div>
+    </Base>
+  )
+}

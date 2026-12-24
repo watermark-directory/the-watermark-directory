@@ -15,6 +15,7 @@ import {
   type DocFilters,
   inCatalogScope,
   matchesCatalogRow,
+  READS_ANCHOR,
   matchesDoc,
 } from "@watermark/core/docCatalog";
 import { documentId } from "@watermark/core/documentId";
@@ -103,8 +104,8 @@ if (tools && table) {
   /** The document's permalink — the handle is derived, so no lookup table rides along. */
   const pagePath = (rel: string): string => `${table.dataset.docBase ?? ""}${documentId(rel)}/`;
 
-  /** The record screen for a row's single extraction (#1898); `r` is stored base-relative. */
-  const recordPath = (row: CatalogRow): string => `${table.dataset.recBase ?? ""}${row.r ?? ""}`;
+  /** Where a row's single record renders (#1898); `r` is stored relative to the site root. */
+  const recordPath = (row: CatalogRow): string => `${table.dataset.siteBase ?? "/"}${row.r ?? ""}`;
 
   const renderRow = (row: CatalogRow): HTMLTableRowElement => {
     const rel = relOf(row);
@@ -152,15 +153,15 @@ if (tools && table) {
     tr.appendChild(access);
 
     // Extraction (#1898) — mirrors DocTable.astro: a chip linking to the record, or a bare dash.
-    // With more than one record the chip lands on the document's page, which lists them all,
-    // rather than picking one of them and calling it the extraction.
+    // With more than one record the chip lands on the reads section of the document's page, which
+    // shows them all, rather than picking one of them and calling it the extraction.
     const extraction = document.createElement("td");
     if (row.e) {
       extraction.className = "doccat-extraction";
       const chipLink = document.createElement("a");
       chipLink.className = "dchip dchip--extracted";
       chipLink.textContent = row.e === 1 ? "extracted" : `extracted · ${row.e} records`;
-      chipLink.href = row.r ? recordPath(row) : pagePath(rel);
+      chipLink.href = row.r ? recordPath(row) : `${pagePath(rel)}#${READS_ANCHOR}`;
       extraction.appendChild(chipLink);
     } else {
       extraction.className = "doccat-none";

@@ -31,6 +31,7 @@ import {
 } from "./feeds";
 import { legalBySlug } from "./legal";
 import { type BlockField, recordToBlock } from "./recordBlock";
+import { recordHref } from "./recordRoute";
 import { formatScalar } from "./records";
 import { withBase, withSite } from "./site";
 import type { TeardownConnect, TeardownRecord, TeardownRow, TeardownUnit } from "./teardown";
@@ -157,7 +158,7 @@ export function resolveTeardown(t: TeardownRecord): ResolvedTeardown {
     liveCitation = row.citation;
     check = {
       ...check,
-      verifyHref: withSite(`/record/records/${row.group}/${slugify(t.recordRel)}`),
+      verifyHref: withSite(recordHref(row)),
     };
     verifyResolved = true;
     extraction = t.extraction.map((r) => bindRow(r, row));

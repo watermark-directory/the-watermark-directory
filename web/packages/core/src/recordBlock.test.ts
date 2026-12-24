@@ -56,8 +56,10 @@ describe("recordToBlock", () => {
     expect(b.warnings).toEqual(["one warning"]);
   });
 
-  it("links the compact row at the record screen and pre-fills the correction deep link", () => {
-    expect(b.href).toBe("/network/lima/record/records/permits/permits-4132514-epa-yaml");
+  it("links the compact row at the record's own leaf when it names no source document", () => {
+    // `baseRecord` carries no `source_doc_rel`, so there is no source page to render beside —
+    // the leaf is the record's page. The unified address is pinned in `recordRoute.test.ts`.
+    expect(b.href).toBe("/network/lima/record/records/permits/permits-4132514-epa-yaml/");
     expect(b.correctHref).toContain("/network/lima/submit?ref_kind=record&ref_id=permits%2F4132514.epa.yaml");
     expect(b.kind.startsWith("Record · ")).toBe(true);
   });

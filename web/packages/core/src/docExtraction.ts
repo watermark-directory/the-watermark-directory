@@ -31,20 +31,14 @@
  * pages resolve at build and hand the client script the plain strings via `catalog.json`.
  */
 import { activeSite, hasFeed, loadFeed } from "./bundle";
+import { READS_ANCHOR } from "./docCatalog";
 import { docPermalinkForRel } from "./documentId";
-import { slugify, type DocumentEntry, type RecordItem } from "./feeds";
+import type { DocumentEntry, RecordItem } from "./feeds";
 import { facetAvailable } from "./readiness";
+import { recordAnchor, recordHrefIn, routableDocRels } from "./recordRoute";
 
 /** Whether a catalogued document has been through the extract stage. */
 export type ExtractionStatus = "extracted" | "catalogued";
-
-/**
- * The prefix every record screen shares, site-relative and pre-deploy-base. Exported because
- * `catalog.json` stores each row's record path with this trimmed off and the client script
- * re-applies it from the table's `data-rec-base` — a shared constant is what keeps the asset from
- * repeating 15 bytes 52 times, without letting the two halves invent different routes.
- */
-export const RECORD_ROUTE_BASE = "/record/records/";
 
 /** One record read from a document — enough to name it and open it. */
 export interface ExtractionRef {
@@ -53,19 +47,33 @@ export interface ExtractionRef {
   /** The record group, e.g. `permits-epa` — the index it is filed under. */
   group: string;
   title: string;
-  /** The record screen, site-relative and pre-deploy-base. Callers wrap it in `withSite`. */
+  /**
+   * Where the record renders, site-relative and pre-deploy-base (callers wrap it in `withSite`):
+   * an anchor on its source document's page where that page is built, its own leaf otherwise.
+   * Minted by `recordRoute` — never spelled out here.
+   */
   href: string;
+  /** The record's anchor id on whichever page it renders on. */
+  anchor: string;
 }
 
 /**
  * Doc rel → the records read from it, in feed order. Pure: the caller supplies the records, so a
  * test can drive it from a fixture and the build drives it from the bundle.
  *
- * Records with no `source_doc_rel` are skipped — 4 of Lima's 56 today. Those are real extractions
+ * Records with no `source_doc_rel` are skipped — 3 of Lima's 190 today. Those are real extractions
  * whose source is a connector pull rather than a file in `data/documents/`, so they belong to no
  * document and must not be attributed to one.
+ *
+ * `routable` is the set of document rels that have a page on the site being rendered: a record
+ * whose source is in it links to its anchor on that page, and one whose source is not keeps its
+ * own leaf. It defaults to empty — the conservative answer, every record on its leaf — so a caller
+ * that forgets it gets a link that resolves rather than one that might not.
  */
-export function extractionIndex(records: readonly RecordItem[]): Map<string, ExtractionRef[]> {
+export function extractionIndex(
+  records: readonly RecordItem[],
+  routable: ReadonlySet<string> = new Set(),
+): Map<string, ExtractionRef[]> {
   const index = new Map<string, ExtractionRef[]>();
   for (const record of records) {
     const docRel = record.source_doc_rel;
@@ -74,7 +82,8 @@ export function extractionIndex(records: readonly RecordItem[]): Map<string, Ext
       rel: record.rel,
       group: record.group,
       title: record.title,
-      href: `${RECORD_ROUTE_BASE}${record.group}/${slugify(record.rel)}/`,
+      href: recordHrefIn(record, routable),
+      anchor: recordAnchor(record.rel),
     };
     const bucket = index.get(docRel);
     if (bucket) bucket.push(ref);
@@ -97,7 +106,7 @@ export function siteExtractions(slug: string = activeSite()): Map<string, Extrac
     facetAvailable(slug, "records") && hasFeed("records", slug)
       ? loadFeed<RecordItem[]>("records", slug)
       : [];
-  const index = extractionIndex(records);
+  const index = extractionIndex(records, routableDocRels(slug));
   cached.set(slug, index);
   return index;
 }
@@ -148,11 +157,12 @@ export interface ExtractionMark {
    * Site-relative destination, pre-deploy-base; `null` for a catalogued-only document, which has
    * nothing to open.
    *
-   * One record is the whole corpus today (52 documents, 52 records, no document backing two), so
-   * the chip lands directly on the record — one click from a listing row to the structured read.
-   * The model does not forbid a second, though: a single bundle can hold six OPC estimates from
-   * one PDF. Where that happens the chip lands on the *document's* page instead, which lists every
-   * record read from it, rather than picking one of them and calling it the extraction.
+   * One record per document is nearly the whole corpus (180 of Lima's 183 extracted documents), so
+   * the chip lands directly on the record — one click from a listing row to the structured read,
+   * which since the unified page is an anchor on the document's own page. Three documents back
+   * more than one record (the PRR bundle backs three). There the chip lands on the top of the
+   * reads section instead, which shows every record read from the file, rather than picking one
+   * of them and calling it the extraction.
    */
   href: string | null;
 }
@@ -166,6 +176,6 @@ export function extractionMark(rel: string, refs: readonly ExtractionRef[] | und
   return {
     status: "extracted",
     label: `extracted · ${refs.length} records`,
-    href: docPermalinkForRel(rel),
+    href: `${docPermalinkForRel(rel)}#${READS_ANCHOR}`,
   };
 }

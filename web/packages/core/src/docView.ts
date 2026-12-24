@@ -57,3 +57,16 @@ export function docAccess(entry: Pick<DocumentEntry, "available" | "published">)
 export function viewerTier(entry: Pick<DocumentEntry, "available" | "render_class">): RenderClass {
   return entry.available ? entry.render_class : "other";
 }
+
+/**
+ * The event a "pages read" mark dispatches on `window` to move an open in-browser reader to a
+ * page. Declared here, in the dependency-free module, because the page script that fires it and
+ * the `PdfViewer` island that hears it are built separately and must agree on the name.
+ */
+export const DOC_PAGE_EVENT = "docview:page";
+
+/** `src` is the document's byte URL, so two readers on one page don't both scroll. */
+export interface DocPageEventDetail {
+  src: string;
+  page: number;
+}

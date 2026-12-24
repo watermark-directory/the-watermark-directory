@@ -5,8 +5,9 @@
  * `records`-feed row so the library and the walk read the same feed.
  */
 import type { TagKind } from "./teardown";
-import { evidenceKind, slugify, type RecordItem } from "./feeds";
+import { evidenceKind, type RecordItem } from "./feeds";
 import { formatScalar, groupLabel, isApproximate, isStructured, withApproxMark } from "./records";
+import { recordAnchor, recordGroupPath, recordHref } from "./recordRoute";
 import { activeWalkAnchorFor } from "./walk";
 import { withSite, withStory } from "./site";
 
@@ -110,7 +111,7 @@ export function recordToBlock(r: RecordItem): LibraryRecord {
     {
       kind: "records",
       label: groupName,
-      href: withSite(`/record/records/${r.group}/`),
+      href: withSite(recordGroupPath(r.group)),
     },
   ];
   if (anchor) {
@@ -121,7 +122,7 @@ export function recordToBlock(r: RecordItem): LibraryRecord {
     });
   }
   return {
-    id: slugify(r.rel),
+    id: recordAnchor(r.rel),
     kind: `Record · ${groupName}`,
     title: r.title,
     recordId: relRecordId(r.rel),
@@ -142,9 +143,10 @@ export function recordToBlock(r: RecordItem): LibraryRecord {
       pages: c.page ? `p.${c.page}` : "—",
       collection: relCollection(r.rel),
     },
-    // The record's own screen (/network/lima/record/records/<group>/<id>) — the compact row links
-    // here; the full block ignores it (it IS the screen).
-    href: withSite(`/record/records/${r.group}/${slugify(r.rel)}`),
+    // Where the record renders (`recordRoute`): its anchor on the source document's page, or its
+    // own leaf when it has no source page. The compact row links here; the full block ignores it
+    // (it IS the destination).
+    href: withSite(recordHref(r)),
     correctHref: withSite(
       `/submit?ref_kind=record&ref_id=${encodeURIComponent(r.rel)}&ref_label=${encodeURIComponent(r.title)}`,
     ),

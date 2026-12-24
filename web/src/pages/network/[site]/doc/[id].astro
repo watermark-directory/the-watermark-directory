@@ -1,5 +1,18 @@
 ---
-// A source document's permanent address (#1887, epic #1884 phase 3) — `/network/<site>/doc/<id>/`.
+// A source document's permanent address (#1887, epic #1884 phase 3) — `/network/<site>/doc/<id>/`
+// — and, since the unified page, the address of every record read from it.
+//
+// The pipeline is ingest → extract → analyze, and this page is one document's trip through it:
+// the source as received on one side, the records the extract stage read out of it on the other,
+// tied together by the pages each read came from, with what the rest of the site built on those
+// reads below. A record is an anchored section here (`#<record-slug>`), not a page of its own —
+// `@watermark/core/recordRoute` mints that address and the old record leaf forwards to it.
+//
+// Three states of one template:
+//   • document only — nothing extracted yet (3,243 of Lima's 3,430). The read pane states the
+//     absence; the viewer takes the full width.
+//   • document with reads — the two panes, the source opened at the first page read.
+//   • a record with NO source page is not here at all: it keeps its leaf under `/record/records/`.
 //
 // Replaces `…/record/documents/<rel>/`, which mirrored the corpus directory tree one-to-one and
 // reached sixteen URL segments. The handle is derived from the rel (`@watermark/core/documentId`)
@@ -16,18 +29,23 @@
 import { withSitePaths } from "@watermark/core/sites";
 import Base from "~/layouts/Base.astro";
 import DocViewer from "~/components/DocViewer.astro";
+import ReadPanel from "~/components/ReadPanel.astro";
+import RecordTeardown from "~/components/RecordTeardown.astro";
+import RecordTeardownFlow from "~/components/RecordTeardownFlow.astro";
 import SiblingNav from "~/components/SiblingNav.astro";
+import SourceRail from "~/components/SourceRail.astro";
 import { activeSite, hasFeed, loadFeed } from "@watermark/core/bundle";
 import { collectionLayout, containerOf, folderPathOf, summarizeCollections } from "@watermark/core/docBrowse";
-import { siteExtractions } from "@watermark/core/docExtraction";
+import { READS_ANCHOR } from "@watermark/core/docCatalog";
 import { isRoutableDoc } from "@watermark/core/docRouting";
 import { documentId } from "@watermark/core/documentId";
 import { docAccess } from "@watermark/core/docView";
 import { type DocumentCollectionItem, type DocumentEntry, formatBytes } from "@watermark/core/feeds";
 import { facetAvailable } from "@watermark/core/readiness";
-import { groupLabel } from "@watermark/core/records";
 import { siteBase } from "@watermark/core/routes";
 import { withSite } from "@watermark/core/site";
+import { citedPages, sourceReadsFor, sourceStages } from "@watermark/core/sourceReads";
+import { teardownForRel } from "@watermark/core/teardowns";
 
 type DocProps = {
   entry: DocumentEntry;
@@ -81,8 +99,8 @@ export function getStaticPaths() {
     });
   });
 }
-const { entry, collectionTitle, collectionSlug, containerSlug, containerRouted, prev, next } =
-  Astro.props as unknown as DocProps;
+const { entry, collectionTitle, collectionSlug, containerSlug, containerRouted, prev, next, slug } =
+  Astro.props as unknown as DocProps & { slug: string };
 
 const access = docAccess(entry);
 const accessChip = {
@@ -93,11 +111,43 @@ const accessChip = {
 
 const folder = folderPathOf(entry.rel);
 
-// Extraction (#1898): the records read from this document, via the `records` feed's
-// `source_doc_rel` join. The reverse direction — a record naming its source — already existed;
-// this is the one that was missing, and it is the difference between "we hold this file" and
-// "we have read this file".
-const records = siteExtractions().get(entry.rel) ?? [];
+// What the site has done with this file: the records read from it (the `source_doc_rel` join,
+// #276/#1898), and the timeline events and exhibits built on it. The slug is passed explicitly —
+// see the #2005 note in `record/exhibits.astro` on why a page never trusts the ambient site.
+const reads = sourceReadsFor(entry.rel, slug);
+const { records, timeline, exhibits } = reads;
+const USES_ANCHOR = "uses";
+const CUSTODY_ANCHOR = "custody";
+const stages = sourceStages(entry, collectionTitle, reads, {
+  reads: READS_ANCHOR,
+  uses: USES_ANCHOR,
+  custody: CUSTODY_ANCHOR,
+});
+
+// The source opens at the first page the first record was read from, so it arrives showing what
+// the extraction saw. `undefined` when no read recorded a page — the viewer opens at the top.
+const openAt = records.map((record) => citedPages(record.citation)[0]).find((page) => page !== undefined);
+
+// A page mark is a link only where the bytes can actually be opened from THIS build: public
+// documents everywhere, everything in dev/preview. A gated source still prints its pages, as text.
+const openableRel = entry.available && (entry.published || import.meta.env.DEV) ? entry.rel : undefined;
+
+// Curated teardowns ("how we read it") for the records that are walk anchors. The switcher is
+// keyed on fixed ids, so only the first gets it; a second renders in the plain scroll layout.
+const teardowns = records
+  .map((record) => ({ record, teardown: teardownForRel(record.rel) }))
+  .filter((t): t is { record: (typeof records)[number]; teardown: NonNullable<typeof t.teardown> } =>
+    Boolean(t.teardown),
+  );
+
+const timelineHref = timeline.length > 0 ? withSite("/timeline") : null;
+const exhibitsHref = exhibits.length > 0 ? withSite("/record/exhibits") : null;
+const hasUses = timeline.length + exhibits.length > 0;
+
+const description =
+  records.length > 0
+    ? `${entry.name} — the source document and the ${records.length === 1 ? "record" : `${records.length} records`} read from it, page by page.`
+    : `${entry.name} — a source document in ${collectionTitle}, catalogued and not yet extracted.`;
 
 // The permalink is flat by design, so the trail has to be told where the file sits: the two
 // levels the URL drops are exactly the ones a reader needs to climb back to (#1889). Trail hrefs
@@ -129,29 +179,25 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
 
 <Base
   title={entry.name}
+  description={description}
   section="site"
   trailInsert={trailInsert}
   prevHref={prevSib?.href}
   nextHref={nextSib?.href}
 >
-  <article class="docpage">
-    <h1 class="docpage-title">{entry.name}</h1>
+  <article class="srcpage">
+    <header class="srcpage-head">
+      <div class="srcpage-eyebrow">Source document · {collectionTitle}</div>
+      <h1 class="docpage-title">{entry.name}</h1>
+      <p class="docpage-meta">
+        <span class="dchip dchip--type">{entry.render_class}</span>
+        <span class={`dchip ${accessChip.cls}`}>{accessChip.label}</span>
+        <span class="docpage-dim">{entry.media_type}</span>
+        <span class="docpage-dim">{formatBytes(entry.size_bytes)}</span>
+      </p>
+    </header>
 
-    <p class="docpage-meta">
-      <span class="dchip dchip--type">{entry.render_class}</span>
-      <span class={`dchip ${accessChip.cls}`}>{accessChip.label}</span>
-      {
-        records.length > 0 ? (
-          <a class="dchip dchip--extracted" href="#extraction">
-            extracted
-          </a>
-        ) : (
-          <span class="dchip dchip--lfs">not extracted</span>
-        )
-      }
-      <span class="docpage-dim">{entry.media_type}</span>
-      <span class="docpage-dim">{formatBytes(entry.size_bytes)}</span>
-    </p>
+    <SourceRail stages={stages} />
 
     {
       access === "dev-only" && (
@@ -162,41 +208,93 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
       )
     }
 
-    <DocViewer entry={entry} />
+    <div class:list={["srcpage-panes", records.length === 0 && "srcpage-panes--solo"]}>
+      <section class="srcpage-source" id="source" aria-labelledby="source-head">
+        <h2 class="srcpage-part" id="source-head">The source · as received</h2>
+        <DocViewer entry={entry} page={openAt} />
+      </section>
 
-    <section class="docpage-extraction" id="extraction">
-      <h2 class="docpage-custody-head">What has been read from it</h2>
-      {
-        records.length > 0 ? (
-          <>
-            <p class="docpage-prov">
-              {records.length === 1
-                ? "This document has been through the extract stage. The structured record read from it:"
-                : `This document has been through the extract stage. The ${records.length} structured records read from it:`}
+      <section class="srcpage-reads" id={READS_ANCHOR} aria-labelledby="reads-head">
+        <h2 class="srcpage-part" id="reads-head">
+          {records.length > 1 ? `What was read from it · ${records.length} records` : "What was read from it"}
+        </h2>
+        {
+          records.length > 0 ? (
+            records.map((record, i) => (
+              <ReadPanel
+                record={record}
+                position={records.length > 1 ? { index: i + 1, total: records.length } : undefined}
+                openableRel={openableRel}
+              />
+            ))
+          ) : (
+            <p class="srcpage-absent">
+              <strong>Catalogued, not yet extracted.</strong> The file is held, served and citable,
+              but nothing has been read out of it into a structured record — so nothing on this site
+              asserts anything sourced to it. That is a statement about our reading of the corpus,
+              not about the document: it may be routine, or it may be the one nobody has opened yet.
             </p>
-            <ul class="docpage-records">
-              {records.map((record) => (
-                <li>
-                  <a href={withSite(record.href)}>{record.title}</a>
-                  <span class="docpage-dim">{groupLabel(record.group)}</span>
-                  <code>data/extracted/{record.rel}</code>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <p class="docpage-prov">
-            <strong>Catalogued, not yet extracted.</strong> The file is held, served and citable,
-            but nothing has been read out of it into a structured record — so nothing on this site
-            asserts anything sourced to it. That is a statement about our reading of the corpus, not
-            about the document: it may be routine, or it may be the one nobody has opened yet.
-          </p>
-        )
-      }
-    </section>
+          )
+        }
+      </section>
+    </div>
 
-    <section class="docpage-custody">
-      <h2 class="docpage-custody-head">Where this came from</h2>
+    {
+      teardowns.map(({ teardown }, i) =>
+        i === 0 ? (
+          <section class="srcpage-teardown rec">
+            <RecordTeardownFlow teardown={teardown} />
+          </section>
+        ) : (
+          <section class="srcpage-teardown rec">
+            <RecordTeardown record={teardown} layout="scroll" />
+          </section>
+        ),
+      )
+    }
+
+    {
+      hasUses && (
+        <section class="srcpage-uses" id={USES_ANCHOR} aria-labelledby="uses-head">
+          <h2 class="srcpage-part" id="uses-head">Where it is used</h2>
+          {timeline.length > 0 && (
+            <div class="srcpage-use">
+              <h3 class="srcpage-use-head">
+                {timelineHref ? <a href={timelineHref}>Timeline</a> : "Timeline"}
+                <span class="docpage-dim"> · {timeline.length} dated {timeline.length === 1 ? "event" : "events"}</span>
+              </h3>
+              <ul class="srcpage-use-list">
+                {timeline.map((event) => (
+                  <li>
+                    <span class="srcpage-use-date">{event.date || "undated"}</span>
+                    <span>{event.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {exhibits.length > 0 && (
+            <div class="srcpage-use">
+              <h3 class="srcpage-use-head">
+                {exhibitsHref ? <a href={exhibitsHref}>Exhibits</a> : "Exhibits"}
+                <span class="docpage-dim"> · {exhibits.length} curated {exhibits.length === 1 ? "slice" : "slices"}</span>
+              </h3>
+              <ul class="srcpage-use-list">
+                {exhibits.map((exhibit) => (
+                  <li>
+                    <span class="srcpage-use-date">{exhibit.pages ? `pages ${exhibit.pages}` : "full document"}</span>
+                    <span>{exhibit.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )
+    }
+
+    <section class="docpage-custody" id={CUSTODY_ANCHOR}>
+      <h2 class="srcpage-part">Where this came from</h2>
       {
         folder.length > 0 && (
           <p class="docpage-folder">
@@ -220,3 +318,40 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
     <SiblingNav prev={prevSib} next={nextSib} within={{ label: listingLabel, href: listingHref }} />
   </article>
 </Base>
+
+<script>
+  // "Pages read" marks: move the viewer on this page to the page a record was read from.
+  //
+  // Progressive enhancement over a real link. With JS off — or a modifier held, or a source the
+  // inline viewer can't page through — the mark simply opens the bytes at that page in a new tab.
+  import { DOC_PAGE_EVENT, type DocPageEventDetail } from "@watermark/core/docView";
+
+  const marks = document.querySelectorAll<HTMLAnchorElement>("a.pgmark[data-doc-page]");
+  for (const mark of marks) {
+    mark.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const page = Number(mark.dataset.docPage);
+      const src = mark.dataset.docUrl;
+      const view = document.querySelector<HTMLElement>("#source .docview");
+      if (!src || !Number.isInteger(page) || view?.dataset.tier !== "pdf" || view.dataset.docUrl !== src) return;
+      event.preventDefault();
+
+      // The native embed only honours `#page=` when the element loads, so swap in a fresh one.
+      const embed = view.querySelector<HTMLObjectElement>("object.docview-object");
+      if (embed) {
+        const next = embed.cloneNode(true) as HTMLObjectElement;
+        next.data = `${src}#page=${page}`;
+        embed.replaceWith(next);
+      }
+      // …and the in-browser reader, if the reader opened it, scrolls itself.
+      const detail: DocPageEventDetail = { src, page };
+      window.dispatchEvent(new CustomEvent(DOC_PAGE_EVENT, { detail }));
+
+      for (const other of marks) other.removeAttribute("aria-current");
+      mark.setAttribute("aria-current", "true");
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      view.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+    });
+  }
+</script>
