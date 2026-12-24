@@ -147,3 +147,41 @@ describe("openQuestionBacklinks — prose backlinks (#1569)", () => {
     expect(wiki.openQuestionAnchor("OEPA-2DP00130")).toBe("oepa-2dp00130");
   });
 });
+
+// The reference build's feed hosts the WHOLE network's open hypothesis cells (the wiki board reads
+// them), so a per-site page has to take its own out of it. `/network/lima/study/missing` did not,
+// and listed nine other sites' threads under "the site's open questions".
+describe("siteOpenQuestions", () => {
+  const hyp = (hypothesis: string, site: string): OpenQuestionItem => ({
+    id: `hyp:${hypothesis}:${site}`,
+    origin: "hypothesis",
+    question: `Open thread — ${hypothesis} @ ${site}`,
+    detail: "",
+    source: `data/hypotheses/${hypothesis}/${site}.yaml`,
+    hypothesis,
+  });
+  const feed: OpenQuestionItem[] = [
+    q("DEWATERING-DRYWELL-NW", "Where did the dewatering water go?", ""),
+    hyp("water", "lima"),
+    hyp("water", "van-wert"),
+    hyp("surveillance", "columbus"),
+  ];
+
+  it("keeps the site's leads and its own matrix threads, and drops every other site's", async () => {
+    const { siteOpenQuestions } = await import("./feeds");
+    expect(siteOpenQuestions(feed, "lima").map((r) => r.id)).toEqual([
+      "DEWATERING-DRYWELL-NW",
+      "hyp:water:lima",
+    ]);
+    expect(siteOpenQuestions(feed, "van-wert").map((r) => r.id)).toEqual([
+      "DEWATERING-DRYWELL-NW",
+      "hyp:water:van-wert",
+    ]);
+  });
+
+  it("does not match one slug as the tail of another", async () => {
+    const { siteOpenQuestions } = await import("./feeds");
+    const rows = [hyp("water", "fort-wayne"), hyp("water", "wayne")];
+    expect(siteOpenQuestions(rows, "wayne").map((r) => r.id)).toEqual(["hyp:water:wayne"]);
+  });
+});

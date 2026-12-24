@@ -1,0 +1,42 @@
+id: ohio-water-withdrawal-williams
+title: Williams County, OH water-withdrawal registry (Ohio DNR WWFRP)
+scope: reference
+status: reviewed
+producer:
+  kind: connector
+  command: water-withdrawal --county Williams
+  connector_ref: watermark.hydrology.connectors.ohio_water_withdrawal
+  source: >-
+    Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration
+    Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports)
+  external_url: https://ohiodnr.gov/wwfacilitylocator
+license: Ohio public record
+access_tier: public
+# The Williams-County registry is bryan's (its county); a peer site adds its own county
+# sibling rather than sharing this one.
+site_scope: site:bryan
+storage:
+- relpath: reference/ohio-water-withdrawal/williams.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: annual
+  ttl_days: 365
+provenance: connector
+schema_ref: watermark.hydrology.connectors.ohio_water_withdrawal.WithdrawalRegistry
+tags:
+- water-withdrawal
+- wwfrp
+- ohio-dnr
+notes: >-
+  Every WWFRP-registered facility in Williams County, OH, each joined to its ground-water,
+  surface-water, and water-return annual totals (million gallons, verbatim from the DNR
+  FeatureServer; a blank month is null). Pulled as the county register behind the bryan
+  site's water-supply place baseline (#2419): what is registered to withdraw from waters of
+  the state here, whether or not a project is disclosed. A bulk pull, not a reviewed reading:
+  this entry's source, license and access tier are the register's own, the same as its four
+  reviewed county siblings, but no facility in the file has been examined and none of its
+  figures is a finding yet. Read caveat 6 before treating an absence or a ~0 as a dry loop: a
+  facility that buys its water from a public system is invisible to this register. The
+  facility registry is kept in full; annual series are floored at 2015. Ohio only. See
+  data/reference/ohio-water-withdrawal/README.md.

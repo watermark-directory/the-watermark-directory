@@ -160,9 +160,10 @@ backup fleet into runtime, what is the air burden — and does forced generation
   standard is a lower bound, not a clearance; a peak over it flags a full demonstration.
   The calibration run is event-anchored (permit load-point rate, cited to the captured order);
   the window is `[verified]`, facility dispatch stays `[open]`. **The bundle reads a committed
-  run, never the engine** (`aermod/runs.py`, contract 2.18.0): `watermark air run` writes one
-  where the engine exists, and the export publishes it only while its deck hash still equals the
-  deck the current permit, fleet and profile generate. No run, or a stale one ⇒
+  run, never the engine** (`aermod/runs.py`, contract 2.18.0; `run.parts`, 2.19.0):
+  `watermark air run` writes one where the engine exists, and the export publishes it only
+  while its deck hash still equals the deck the current permit, fleet and profile generate. No
+  run, or a stale one ⇒
   `available=False`, empty screens, and `any_naaqs_exceeded=None` — the deck + NAAQS basis are
   real, no concentration is fabricated, and nothing screened is never a pass (`False` means a
   period was compared and none is over; per-period `exceeds_naaqs` obeys the same rule on both
@@ -240,4 +241,6 @@ backup fleet into runtime, what is the air burden — and does forced generation
   **Lima and Portsmouth each have a committed NOx and CO run**, on 2023 AERMET meteorology with
   AERSURFACE characteristics at the met tower (`docs/AERMOD.md`). A change to a permit, the
   fleet, a profile's stack or parcels, or the meteorology marks the run stale; re-run it with
-  `watermark --site <slug> air run` on a machine with the build.
+  `watermark --site <slug> air run` on a machine with the build. `air run` splits a deck's
+  receptors across several AERMOD executions by default (`--parts`, `aermod/split.py`) and
+  commits the same artifact one execution would; the four committed runs were each made as one.

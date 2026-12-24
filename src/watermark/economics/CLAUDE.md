@@ -24,7 +24,11 @@ costs, plus the stylized facility→price-pressure sensitivity. Defers to the ro
   read off `SITES`. Which row is a site's own instrument is a reviewed judgement in
   `data/reference/odd-local-incentives/site-instruments.yaml`, re-tested on every
   `watermark local-incentives`: a lost match refuses the write. An exempted value is never turned
-  into tax forgone; the "foregone" fields are the filings' own. It feeds no bundle feed.
+  into tax forgone; the "foregone" fields are the filings' own. The reviewed matches publish as the **`local-incentives`**
+  bundle feed (`watermark.site.local_incentives`, contract 2.20.0), which the impact study's fiscal
+  chapter reads: `data` needs a matched agreement whose annual report names its year and files a
+  forgone figure, and a filed `0` counts only once the site's own register states (a `[verified]`
+  `TERM` entry, `begins: "tax year YYYY"`) that the exemption had begun. A blank is never a zero.
 - **`baseline.py` → `EconomicBaseline`.** QCEW across two trend years (default 2018/2023) folded
   with an optional ACS5 population series → the newest year's full sector mix (`latest`), the
   employment `trend`, `population` (omitted, not faked, when no Census key/fixture), and a

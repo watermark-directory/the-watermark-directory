@@ -1855,6 +1855,14 @@ def drawdown_cmd(
     scen = dd.site_cooling_makeup_scenario(
         params, settings=settings, makeup_mgd=makeup_mgd, material=material
     )
+    if scen is None:
+        console.print(
+            "\n[yellow]No drawdown screen:[/] this site's record states no cooling makeup and "
+            "its cooling basis gives none to pump (no disclosed facility, an undisclosed method, "
+            "an IT load that is open or that no instrument states, or a dry loop). Pass "
+            "--makeup-mgd for a sensitivity sweep."
+        )
+        return
     result = dd.load_drawdown(scenario=scen, settings=settings)
     if result is None:
         return
