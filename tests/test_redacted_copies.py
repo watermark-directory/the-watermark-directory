@@ -43,7 +43,7 @@ def _pdf(pages: int = 2, *, footer: str = "blue") -> bytes:
     return out.getvalue()
 
 
-def _entry(source: bytes, **over: object) -> Redaction:
+def _entry(source: bytes, /, **over: object) -> Redaction:
     row = {
         "source": SOURCE,
         "copy": COPY,
@@ -94,6 +94,28 @@ def test_a_malformed_manifest_stops_the_build(tmp_path: Path, text: str) -> None
     (tmp_path / "redactions.yaml").write_text(text, encoding="utf-8")
     with pytest.raises(RedactionError):
         load_policy(tmp_path / "published-documents.yaml")
+
+
+def test_a_repeated_key_cannot_empty_the_manifest(tmp_path: Path) -> None:
+    manifest = tmp_path / "redactions.yaml"
+    _manifest(manifest)
+    text = manifest.read_text(encoding="utf-8")
+    assert len(load_redactions(manifest)) == 1  # the control
+    for repeated in (
+        text + "redactions: []\n",
+        text.replace("  reason:", "  reason: x\n  reason:"),
+    ):
+        manifest.write_text(repeated, encoding="utf-8")
+        with pytest.raises(RedactionError, match="repeated"):
+            load_redactions(manifest)
+
+
+@pytest.mark.parametrize(
+    "source", [f"./{SOURCE}", "town//minutes/x.pdf", f"/{SOURCE}", "a/../b/c/x.pdf"]
+)
+def test_a_source_the_gate_could_not_match_is_refused(source: str) -> None:
+    with pytest.raises(ValueError, match="not a plain"):
+        _entry(b"", source=source)
 
 
 def test_both_halves_carry_the_label_in_the_feed(tmp_path: Path) -> None:
@@ -157,6 +179,39 @@ def test_an_orphaned_original_page_is_refused() -> None:
         verify_copy(source, out.getvalue(), entry)
 
 
+def _shared_resources(*, page_one_draws_it: bool) -> bytes:
+    """Two pages sharing one ``/XObject`` dictionary, as many PDF writers lay them out."""
+    from pypdf.generic import DictionaryObject, NameObject, StreamObject
+
+    writer = pypdf.PdfWriter(clone_from=io.BytesIO(_pdf()))
+    images = [next(iter(p["/Resources"]["/XObject"].values())) for p in writer.pages]  # type: ignore[index]
+    shared = DictionaryObject(
+        {
+            NameObject("/XObject"): DictionaryObject(
+                {NameObject(f"/I{i}"): image.indirect_reference for i, image in enumerate(images)}
+            )
+        }
+    )
+    for i, page in enumerate(writer.pages):
+        draw = StreamObject()
+        extra = b" q 50 0 0 50 0 0 cm /I1 Do Q" if i == 0 and page_one_draws_it else b""
+        draw.set_data(b"q 612 0 0 792 0 0 cm /I%d Do Q" % i + extra)
+        page[NameObject("/Resources")] = shared
+        page[NameObject("/Contents")] = writer._add_object(draw)
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
+
+
+def test_a_redacted_image_listed_by_a_kept_page_is_refused() -> None:
+    source = _shared_resources(page_one_draws_it=False)
+    with pytest.raises(RedactionError, match="still in the file"):
+        make_copy(source, _entry(source))
+    # An image the kept page really draws is part of that page, not a leak from the other one.
+    source = _shared_resources(page_one_draws_it=True)
+    make_copy(source, _entry(source))
+
+
 def test_a_missed_box_or_a_changed_page_is_refused() -> None:
     source = _pdf()
     copy = make_copy(source, _entry(source))
@@ -170,6 +225,11 @@ def test_a_missed_box_or_a_changed_page_is_refused() -> None:
 def test_a_copy_is_only_made_from_the_bytes_the_entry_names() -> None:
     with pytest.raises(RedactionError, match="not the ones"):
         make_copy(_pdf(3), _entry(_pdf()))
+
+
+def test_a_page_listed_twice_is_refused() -> None:
+    with pytest.raises(ValueError, match="listed twice"):
+        _entry(b"", pages=[{"page": 2, "boxes": [BOX]}, {"page": 2, "boxes": [(0, 0, 0.1, 0.1)]}])
 
 
 def test_an_entry_must_place_the_copy_beside_its_source() -> None:

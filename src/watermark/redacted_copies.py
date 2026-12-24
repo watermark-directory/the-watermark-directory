@@ -27,6 +27,7 @@ from collections.abc import Iterator, Sequence
 from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Any
 
+import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from watermark.yamlio import safe_load
@@ -81,6 +82,24 @@ class Redaction(BaseModel):
     copy_sha256: str | None = None  # null until the copy is made
     review: dict[str, Any]  # who decided to publish it, and when
 
+    @field_validator("source")
+    @classmethod
+    def _is_the_catalogued_rel(cls, source: str) -> str:
+        # The publish gate compares this string with the catalog's rel, so `./a/b/c.pdf` would
+        # name the right file and withhold nothing.
+        path = PurePosixPath(source)
+        if path.is_absolute() or ".." in path.parts or str(path) != source:
+            raise ValueError(f"{source!r} is not a plain data/documents-relative path")
+        return source
+
+    @field_validator("pages")
+    @classmethod
+    def _one_row_per_page(cls, pages: list[RedactedPage]) -> list[RedactedPage]:
+        numbers = [page.page for page in pages]
+        if len(set(numbers)) != len(numbers):
+            raise ValueError("a page is listed twice; put all of its boxes in one row")
+        return pages
+
     @model_validator(mode="after")
     def _copy_is_beside_its_source(self) -> Redaction:
         if self.copy_rel != redacted_rel(self.source):
@@ -99,12 +118,27 @@ def redacted_rel(source_rel: str) -> str:
     return str(parent.with_name(parent.name + REDACTED_DIR_SUFFIX) / name)
 
 
+def _refuse_repeated_keys(node: yaml.Node | None) -> None:
+    """YAML keeps the last of two equal keys, so a second ``redactions:`` would drop the first."""
+    if isinstance(node, yaml.MappingNode):
+        keys = [key.value for key, _ in node.value]
+        if len(set(keys)) != len(keys):
+            raise ValueError(f"a key is repeated{node.start_mark}")
+        for _, value in node.value:
+            _refuse_repeated_keys(value)
+    elif isinstance(node, yaml.SequenceNode):
+        for value in node.value:
+            _refuse_repeated_keys(value)
+
+
 def load_redactions(path: Path) -> list[Redaction]:
     """The declared redactions, or ``[]`` when there is no manifest. Raises on a malformed one."""
     if not path.is_file():
         return []
     try:
-        data = safe_load(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        _refuse_repeated_keys(yaml.compose(text, Loader=yaml.SafeLoader))
+        data = safe_load(text)
         items = [Redaction.model_validate(row) for row in data["redactions"]]
     except Exception as exc:
         raise RedactionError(f"{path}: {exc}") from exc
@@ -197,8 +231,8 @@ def make_copy(source: bytes, redaction: Redaction) -> bytes:
 
 
 # --- checking one -------------------------------------------------------------------------------
-def _streams(root: Any) -> Iterator[bytes]:
-    """The raw data of every stream reachable from *root*, not following a page's parent."""
+def _streams(root: Any) -> Iterator[Any]:
+    """Every stream object reachable from *root*, not following a page's parent."""
     from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject, StreamObject
 
     seen: set[int] = set()
@@ -211,11 +245,42 @@ def _streams(root: Any) -> Iterator[bytes]:
             seen.add(item.idnum)
             item = item.get_object()
         if isinstance(item, StreamObject):
-            yield bytes(item._data)
+            yield item
         if isinstance(item, DictionaryObject):
             stack.extend(v for k, v in dict.items(item) if k not in ("/Parent", "/P"))
         elif isinstance(item, ArrayObject):
             stack.extend(list.__iter__(item))
+
+
+def _painted(container: Any, content: Any) -> Iterator[Any]:
+    """The image and form streams that *content* draws, with whatever each of those needs."""
+    from pypdf.generic import ContentStream
+
+    if content is None:
+        return
+    resources = container.get("/Resources")
+    xobjects = resources.get_object().get("/XObject") if resources is not None else None
+    if xobjects is None:
+        return
+    names = {args[0] for args, op in ContentStream(content, None).operations if op == b"Do"}
+    for name in names & set(xobjects.get_object()):
+        drawn = xobjects.get_object()[name].get_object()
+        if drawn.get("/Subtype") == "/Form":
+            yield drawn
+            yield from _painted(drawn, drawn)
+        else:
+            yield from _streams(drawn)
+
+
+def _kept_data(page: Any) -> set[bytes]:
+    """The stream data a page left as it was may bring with it.
+
+    Pages often share one resource dictionary, so a page can list an image it never draws. An image
+    or form counts only if this page draws it: otherwise a redacted page's scan would pass as part
+    of its neighbour.
+    """
+    listed = (s for s in _streams(page) if s.get("/Subtype") not in ("/Image", "/Form"))
+    return {bytes(s._data) for s in (*listed, *_painted(page, page.get_contents()))}
 
 
 def verify_copy(source: bytes, copy: bytes, redaction: Redaction) -> None:
@@ -232,7 +297,10 @@ def verify_copy(source: bytes, copy: bytes, redaction: Redaction) -> None:
     lost: set[bytes] = set()
     kept: set[bytes] = set()
     for number, page in enumerate(original.pages, start=1):
-        (lost if number in redacted else kept).update(_streams(page))
+        if number in redacted:
+            lost.update(bytes(stream._data) for stream in _streams(page))
+        else:
+            kept |= _kept_data(page)
     # Every object in the file, reachable or not: an orphan is still there to be recovered.
     carried = {
         bytes(obj._data)
