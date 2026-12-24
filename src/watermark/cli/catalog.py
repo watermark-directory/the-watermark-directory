@@ -138,6 +138,73 @@ def catalog_show(
         console.print(table)
 
 
+@catalog_app.command("floor")
+def catalog_floor_cmd(
+    site: str = typer.Option("", "--site", help="Pull one site only. Default: every site."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Print the plan; execute nothing."),
+    force: bool = typer.Option(
+        False, "--force", help="Ignore the clock; pull every floor dataset that has its key."
+    ),
+    markdown: str = typer.Option(
+        "", "--markdown", help="Also write the run as Markdown to this path (a PR body)."
+    ),
+) -> None:
+    """Pull the always-pull floor for every registered site (#2420).
+
+    The floor is the four datasets keyed only by a site's county, state or utility number:
+    the economics baseline, consumer energy, the grid profile and the toxics inventory. They
+    carry no curation, which is what makes them safe to regenerate unattended;
+    ``.github/workflows/floor-refresh.yml`` runs this on a timer and opens a pull request.
+
+    A dataset is pulled when its clock says so (overdue, undated, or never pulled for that
+    site). One whose API key is not set is **skipped and named**, never pulled without it.
+    Every site is attempted. **Exits 1 if any pull failed**, after reporting all of them.
+    """
+    from pathlib import Path
+
+    from watermark.catalog.floor import floor_plan, floor_run, render_markdown
+
+    if site and site not in SITES:
+        raise typer.BadParameter(
+            f"unknown site {site!r}; known: {sorted(SITES)}", param_hint="--site"
+        )
+    report = floor_plan(sites=[site] if site else None, force=force)
+    if not dry_run:
+        report = floor_run(report)
+
+    colors = {
+        "planned": "green",
+        "ran": "green",
+        "fresh": "dim",
+        "no-key": "yellow",
+        "not-floor": "yellow",
+        "failed": "bold red",
+        "aborted": "red",
+    }
+    for step in report.steps:
+        label = step.action if dry_run else step.status
+        console.print(
+            f"  [{colors.get(label, colors[step.status])}]{label:<10}[/] "
+            f"{step.site:<22} {step.entry_id:<22} [dim]{step.reason}[/]"
+        )
+    for field, entries in report.missing_keys.items():
+        console.print(
+            f"[yellow]no key[/] WATERMARK_{field.upper()} is not set — skipped: "
+            + ", ".join(entries)
+        )
+    if markdown:
+        Path(markdown).write_text(render_markdown(report), encoding="utf-8")
+    if dry_run:
+        console.print("[dim]dry-run — nothing executed.[/]")
+        return
+    console.print(
+        f"\nran {len(report.with_status('ran'))} · current {len(report.with_status('fresh'))} · "
+        f"no key {len(report.with_status('no-key'))} · failed {len(report.failures)}"
+    )
+    if report.failures:
+        raise typer.Exit(1)
+
+
 @catalog_app.command("run")
 def catalog_run_cmd(
     entry_id: str = typer.Argument(..., help="Catalog entry id to (re)produce."),
