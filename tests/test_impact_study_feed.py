@@ -32,7 +32,7 @@ from watermark.site.impact_study import (
 )
 from watermark.site.readiness import State
 
-_CV = "2.21.0"
+_CV = "2.22.0"
 
 _CHAPTER_IDS = [
     "method",
@@ -376,6 +376,19 @@ def test_feed_emitted_at_contract_version(lima_bundle: Path) -> None:
     assert manifest["contract_version"] == _CV
     rows = _impact_study(lima_bundle)
     assert [r["chapter"] for r in rows] == _CHAPTER_IDS
+
+
+def test_the_shipped_feed_carries_the_place_baseline_beside_the_model(lima_bundle: Path) -> None:
+    """#2419 on a real export: the air chapter ships its place baseline next to an untouched
+    screen, and no other chapter grows a key (their rows stay byte-identical)."""
+    by = {r["chapter"]: r for r in _impact_study(lima_bundle)}
+    air = by["air"]
+    assert air["model"]["status"] == "data"  # Lima's dispersion screen is what it was
+    baseline = air["baseline"]
+    assert baseline["status"] == "partial"
+    assert baseline["sources"] and "Allen County" in baseline["sources"][0]
+    assert all(s["evidence"] == "verified" for s in baseline["stats"])
+    assert [c for c, r in by.items() if "baseline" in r] == ["air"]
 
 
 def test_lima_reads_data_dominant_with_fiscal_the_one_partial(lima_bundle: Path) -> None:

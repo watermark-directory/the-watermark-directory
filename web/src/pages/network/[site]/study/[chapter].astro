@@ -16,6 +16,7 @@ import Base from "~/layouts/Base.astro";
 import ChapterRecord from "~/components/study/ChapterRecord.astro";
 import ReferenceAnnex from "~/components/study/ReferenceAnnex.astro";
 import StudyGap from "~/components/study/StudyGap.astro";
+import StudyBaselineSection from "~/components/study/StudyBaselineSection.astro";
 import StudyModuleSection from "~/components/study/StudyModuleSection.astro";
 import StudyNoteFrame from "~/components/study/StudyNoteFrame.astro";
 import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
@@ -31,6 +32,7 @@ import {
   studyChapterEvidence,
   readerChapterModel,
   studyChapterModel,
+  studyBaseline,
   studyModules,
 } from "@watermark/core/study";
 import { withSite } from "@watermark/core/site";
@@ -47,6 +49,10 @@ const def = studyChapter(chapterId);
 const model = readerChapterModel(studyChapterModel(chapterId, slug));
 // The local assessments this chapter hosts HERE — usually none, and then nothing renders.
 const modules = studyModules(slug, chapterId);
+// The place baseline (#2419): what the record says about the place with or without a project.
+// On a Watch page the watch panel mounts it itself, between its two halves, so it is skipped
+// here; everywhere else it follows the chapter's own screen.
+const baseline = model.status === "na" ? null : studyBaseline(slug, chapterId);
 const part = STUDY_PARTS.find((p) => p.id === def.part)!;
 const num = chapterNumber(chapterId);
 const total = STUDY_CHAPTERS.length;
@@ -116,6 +122,8 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
     </header>
 
     <Section def={def} model={model} slug={slug} />
+
+    {baseline && <StudyBaselineSection baseline={baseline} slug={slug} chapterId={chapterId} />}
 
     {modules.map((m) => <StudyModuleSection module={m} />)}
 

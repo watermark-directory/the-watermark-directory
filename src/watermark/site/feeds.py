@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, computed_field
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, computed_field, model_validator
 
 from watermark.provenance import Confidence as Confidence
 from watermark.provenance import EvidenceRegister, source_is_verified
@@ -907,7 +907,13 @@ from watermark.sites import (
 #   A reader that switches on `status` must handle the four new members; one that floors an
 #   unrecognized stage to `investigation` would show a rejected project as never disclosed.
 #   Additive fields, a widened enum — MINOR, schema refresh required.
-CONTRACT_VERSION = "2.21.0"
+# 2.22.0: a study chapter can carry its PLACE BASELINE (#2419). `impact-study[].baseline` is a
+#   new optional block beside `model`: what the record says about the place itself, from feeds
+#   that exist whether or not a project is disclosed. It never touches `model`, so every
+#   verdict, the `na` watch state and the `inquiry` readiness domain are unchanged. One chapter
+#   defines a baseline today, `air` (the county's TRI air releases, from the `rsei` feed); the
+#   other chapters' rows are byte-identical. Additive field — MINOR, schema refresh required.
+CONTRACT_VERSION = "2.22.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1701,6 +1707,86 @@ class StudyModule(BaseModel):
     caveats: list[str] = Field(default_factory=list)
 
 
+StudyBaselineStatus = Literal["data", "partial", "gap"]
+
+
+class StudyBaselineColumn(BaseModel):
+    """One column of a baseline's supporting table."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    label: str
+    numeric: bool = False  # right-aligned, tabular figures
+
+
+class StudyBaselineTable(BaseModel):
+    """The rows behind a baseline's headline figures (the top reporters, the largest users).
+
+    Pre-formatted strings, like :class:`StudyStat.value`: the frontend renders the cells as
+    written and computes nothing from them. ``caption`` says what the rows are and how many of
+    how many are shown, so a top-five list never reads as the whole inventory.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    caption: str
+    columns: list[StudyBaselineColumn] = Field(min_length=1)
+    rows: list[list[str]] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _rows_match_columns(self) -> StudyBaselineTable:
+        width = len(self.columns)
+        if any(len(r) != width for r in self.rows):
+            raise ValueError(f"every baseline table row must have {width} cells")
+        return self
+
+
+class StudyBaseline(BaseModel):
+    """A chapter's PLACE BASELINE (#2419): what the record says about this place, project or not.
+
+    A study chapter asks two questions that used to be one. The **project screen** (the
+    chapter's ``model``) asks what a disclosed load would do; it cannot answer without a
+    project, and reads ``na``. The **place baseline** asks what the state of the place is now,
+    from records that exist whatever is or is not proposed there. This block is the second
+    answer. It rides beside ``model`` and never inside it, so a chapter's verdict is exactly
+    what it was: a baseline cannot raise a ``na`` chapter, and the ``inquiry`` readiness
+    domain, which counts verdicts, does not move on baseline content.
+
+    Composed once, in Python (:mod:`watermark.site.study_baseline`), from the bundle's own
+    feeds; the frontend is a thin reader with no second derivation, as for
+    :class:`StudyModule`. There is no ``na``: a chapter with no baseline DEFINED carries no
+    block at all, and that absence means "not built yet", never "nothing here". A defined
+    baseline whose record is thin at this site is a ``gap``, in the three-line gap grammar.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: str
+    dek: str
+    status: StudyBaselineStatus
+    status_reasons: list[str] = Field(default_factory=list, serialization_alias="statusReasons")
+    stats: list[StudyStat] = Field(default_factory=list)
+    table: StudyBaselineTable | None = None
+    gaps: list[StudyGap] = Field(default_factory=list)
+    caveats: list[str] = Field(default_factory=list)
+    # The records the figures are read from. Empty only on a `gap`, where there is none.
+    sources: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _shape_follows_status(self) -> StudyBaseline:
+        if self.status == "gap":
+            if self.stats or self.table is not None:
+                raise ValueError("a gap baseline carries no figures — it is the absence of them")
+            if not self.gaps:
+                raise ValueError("a gap baseline must name the missing record (a StudyGap)")
+        else:
+            if not self.stats:
+                raise ValueError(f"a {self.status} baseline must carry at least one figure")
+            if not self.sources:
+                raise ValueError(f"a {self.status} baseline must cite the record it reads")
+        return self
+
+
 class ImpactStudyItem(BaseModel):
     """One `impact-study` feed row — a chapter's model, keyed ``(chapter, facility_key)``.
 
@@ -1721,6 +1807,10 @@ class ImpactStudyItem(BaseModel):
     # The local assessments hosted by this chapter. Omitted when empty: a site with none
     # ships byte-identical rows, and absence is the statement that none applies.
     modules: list[StudyModule] = Field(default_factory=list, exclude_if=lambda v: not v)
+    # The chapter's place baseline (2.22.0, #2419). Omitted where no baseline is defined for
+    # the chapter, so those rows ship byte-identical. Unlike `modules` it rides a `na` row too:
+    # the place has a state whether or not a project is disclosed, which is the point.
+    baseline: StudyBaseline | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 # --- corpus-index feed (issue #1573, epic #1560 workstream C) ------------------

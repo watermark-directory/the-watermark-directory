@@ -120,7 +120,49 @@ The network hub (`/network`) lists every class against the sites that carry it, 
 class no site triggers is not listed, and its denominator is the number of sites with an
 exported study — a site without one was not looked at.
 
-## 6. What deliberately did not change
+## 6. Place baselines (contract 2.22.0)
+
+Seven of the fifteen chapters are project screens. With no disclosed project they read `na`,
+the watch state, and say nothing. That is honest about the screen. It also left the study
+silent about the place, which has an air shed, a water supply and a receiving stream whatever
+is proposed there.
+
+A **place baseline** (`watermark.site.study_baseline`) is the other answer such a chapter can
+give: what the record says about the place now, from feeds that exist with or without a
+project. It rides the chapter's row as `baseline`, beside `model`, and is omitted where no
+baseline is defined for the chapter.
+
+- **It never reads the facility.** `build_study_baselines` drops the `facility` feed before
+  any composer runs. The block is the same for a site with a project, a site without one, and
+  a site whose project ended, and it renders in all three: under the screen, or under the
+  watch panel.
+- **It never moves a verdict.** The chapter `model` is untouched, so the parity suite still
+  compares exactly what it compared. A `na` chapter stays `na` with a baseline under it, and
+  the `inquiry` readiness domain, which counts verdicts, cannot rise on baseline content.
+  `test_inquiry_does_not_rise_on_baseline_content` gives every chapter a substantive baseline
+  at a site with no project and no records, and requires the verdicts not to move.
+- **No fabricated baseline.** A baseline is `data`, `partial` or `gap`. There is no `na`. A
+  defined baseline whose record is thin at a site is a `gap`, in the same three-line grammar
+  as a chapter's. A chapter with no baseline **defined** ships no block, and that absence
+  means "not built yet". It must not be written as a gap: several of the records a later
+  baseline will read are already committed and not yet wired into a feed, and calling them
+  missing would be false.
+- **Composed in Python only**, like a local assessment. `study.ts` carries the type and a
+  reader (`studyBaseline`) and no composer; `study.guardrails.test.ts` sweeps every bundle's
+  blocks for the grammar.
+
+One baseline is defined: `air`, the county's reported toxic air releases from the `rsei` feed.
+It is `partial` at every site by its own scope, since it reads the Toxics Release Inventory
+and no ambient measurement. It replaced a read of the same feed the watch panel made for
+itself at render time, which appeared only where no project was disclosed.
+
+The other six are open. `water-supply`, `groundwater`, `stormwater`, `heat` and `fiscal` each
+have a plausible baseline, and each needs a per-site feed the bundle does not carry yet (state
+water-withdrawal registrations, well logs, Atlas-14 rainfall, low-flow statistics, local
+incentive registers). `balance` synthesizes the screens and has no state of its own; a test
+keeps a baseline off it.
+
+## 7. What deliberately did not change
 
 - **No readiness coupling.** The study never locks; the projector consults the facility
   domain state only for the probes the frontend already ran (`facilityState`,

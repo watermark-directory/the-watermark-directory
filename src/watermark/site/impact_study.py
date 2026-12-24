@@ -53,6 +53,7 @@ from watermark.site.feeds import (
     StudyStat,
 )
 from watermark.site.readiness import State
+from watermark.site.study_baseline import build_study_baselines
 from watermark.sites import FACILITY_ENDED
 
 # --- JS-parity primitives ---------------------------------------------------------------
@@ -1714,6 +1715,12 @@ def build_impact_study(
     )
     facility = _resolve_facility(ctx)
     key = facility.get("key") if facility is not None else None
+    # The place baselines (#2419) are built from the feeds alone and attached to every row
+    # that defines one, whatever its verdict: the place has a state with or without a project.
+    baselines = build_study_baselines(payloads_by_feed)
+    unhosted = set(baselines) - _CHAPTER_IDS
+    if unhosted:
+        raise ValueError(f"impact-study: baselines for unknown chapter(s) {sorted(unhosted)}")
 
     items: list[ImpactStudyItem] = []
     for d in _CHAPTERS:
@@ -1747,6 +1754,7 @@ def build_impact_study(
                     caveats=list(composed.caveats),
                 ),
                 modules=[] if status == "na" else list((modules or {}).get(d.id, ())),
+                baseline=baselines.get(d.id),
             )
         )
     return items

@@ -38,6 +38,17 @@
         },
         "title": "Modules",
         "type": "array"
+      },
+      "baseline": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/StudyBaseline"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
       }
     },
     "required": [
@@ -48,6 +59,138 @@
     "type": "object"
   },
   "$defs": {
+    "StudyBaseline": {
+      "additionalProperties": false,
+      "description": "A chapter's PLACE BASELINE (#2419): what the record says about this place, project or not.\n\nA study chapter asks two questions that used to be one. The **project screen** (the\nchapter's ``model``) asks what a disclosed load would do; it cannot answer without a\nproject, and reads ``na``. The **place baseline** asks what the state of the place is now,\nfrom records that exist whatever is or is not proposed there. This block is the second\nanswer. It rides beside ``model`` and never inside it, so a chapter's verdict is exactly\nwhat it was: a baseline cannot raise a ``na`` chapter, and the ``inquiry`` readiness\ndomain, which counts verdicts, does not move on baseline content.\n\nComposed once, in Python (:mod:`watermark.site.study_baseline`), from the bundle's own\nfeeds; the frontend is a thin reader with no second derivation, as for\n:class:`StudyModule`. There is no ``na``: a chapter with no baseline DEFINED carries no\nblock at all, and that absence means \"not built yet\", never \"nothing here\". A defined\nbaseline whose record is thin at this site is a ``gap``, in the three-line gap grammar.",
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "dek": {
+          "title": "Dek",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "data",
+            "partial",
+            "gap"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "statusReasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Statusreasons",
+          "type": "array"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/$defs/StudyStat"
+          },
+          "title": "Stats",
+          "type": "array"
+        },
+        "table": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudyBaselineTable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/StudyGap"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "dek",
+        "status"
+      ],
+      "title": "StudyBaseline",
+      "type": "object"
+    },
+    "StudyBaselineColumn": {
+      "additionalProperties": false,
+      "description": "One column of a baseline's supporting table.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "numeric": {
+          "default": false,
+          "title": "Numeric",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "StudyBaselineColumn",
+      "type": "object"
+    },
+    "StudyBaselineTable": {
+      "additionalProperties": false,
+      "description": "The rows behind a baseline's headline figures (the top reporters, the largest users).\n\nPre-formatted strings, like :class:`StudyStat.value`: the frontend renders the cells as\nwritten and computes nothing from them. ``caption`` says what the rows are and how many of\nhow many are shown, so a top-five list never reads as the whole inventory.",
+      "properties": {
+        "caption": {
+          "title": "Caption",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/StudyBaselineColumn"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "caption",
+        "columns",
+        "rows"
+      ],
+      "title": "StudyBaselineTable",
+      "type": "object"
+    },
     "StudyChapterModel": {
       "additionalProperties": false,
       "description": "One chapter's plain-JSON model — the exact shape every study surface renders.\n\nThe Python realization of the frontend's `StudyChapterModel` (the seam #1795 reserved):\n`studyChapterModel` returns a shipped row's ``model`` untransformed, so this serializes\nwith the interface's own camelCase keys.",

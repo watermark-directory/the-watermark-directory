@@ -261,6 +261,66 @@ export interface ImpactStudyFeedRow {
   model: StudyChapterModel;
   /** The local assessments this chapter hosts — omitted when the site carries none. */
   modules?: StudyModuleModel[];
+  /** The chapter's place baseline (2.22.0) — omitted where no baseline is defined for it. */
+  baseline?: StudyBaselineModel | null;
+}
+
+/**
+ * A chapter's PLACE BASELINE (#2419) — what the record says about the place itself, from feeds
+ * that exist whether or not a project is disclosed. It answers the question a project screen
+ * cannot: the chapter `model` asks what a load would do, this asks what is there now.
+ *
+ * Composed once, in Python (`watermark.site.study_baseline`), like a local assessment; there is
+ * no TS composer and this module is a thin reader. It rides beside `model` and never inside
+ * it, so a baseline cannot change a verdict: a `na` chapter stays `na` with a baseline under
+ * it. It has no `na` of its own. A chapter with no baseline defined ships no block, and a
+ * reader of an absent baseline renders NOTHING — that absence means "not built yet".
+ */
+export interface StudyBaselineModel {
+  title: string;
+  dek: string;
+  status: Exclude<ChapterStatus, "na">;
+  statusReasons: string[];
+  stats: FigureStatData[];
+  /** The rows behind the headline figures, pre-formatted. `caption` says how many of how many. */
+  table?: {
+    caption: string;
+    columns: { label: string; numeric?: boolean }[];
+    rows: string[][];
+  } | null;
+  gaps: StudyGapFinding[];
+  caveats: string[];
+  /** The records the figures are read from; empty only on a `gap`. */
+  sources: string[];
+}
+
+/** The in-page anchor of a chapter's place baseline. */
+export const STUDY_BASELINE_ANCHOR = "place-baseline";
+
+/**
+ * A chapter's place baseline at a site, as the READER sees it (prose through `readerText`).
+ * `null` for a chapter with none defined and for a bundle predating the field. Deliberately
+ * takes no facility key: the baseline is the same whichever project the row is keyed to, so it
+ * is read off the chapter's first row.
+ */
+export function studyBaseline(slug: string, chapterId: string): StudyBaselineModel | null {
+  if (!hasFeed(IMPACT_STUDY_FEED, slug)) return null;
+  const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
+  const b = rows.find((r) => r.chapter === chapterId)?.baseline;
+  if (!b) return null;
+  return {
+    ...b,
+    dek: readerText(b.dek),
+    statusReasons: b.statusReasons.map((r) => readerText(r)),
+    stats: b.stats.map((s) => ({ ...s, sub: s.sub ? readerText(s.sub) : undefined })),
+    gaps: b.gaps.map((g) => ({
+      ...g,
+      wouldScreen: readerText(g.wouldScreen),
+      missingRecord: readerText(g.missingRecord),
+      producer: g.producer ? readerText(g.producer) : undefined,
+    })),
+    caveats: b.caveats.map((c) => readerText(c)),
+  };
 }
 
 /**
@@ -565,6 +625,21 @@ function modelledCampusDraw(slug: string): boolean {
 }
 
 const NA_REASON = "No disclosed project — this chapter is computed the day one is on the record.";
+
+/**
+ * The sentence a Watch chapter carries when its project ENDED (#2418), else `undefined`.
+ *
+ * A Watch has two causes: no project is disclosed, or one was and it was withdrawn, rejected or
+ * decommissioned. The second names the ending and its citation (`studyNaReason`), and the panel
+ * prints it as written; "no project is disclosed" over a rejected one would deny a record the
+ * site holds. Accepts the raw model or the reader's (`readerChapterModel`), whose prose pass
+ * may reword the standard reason.
+ */
+export function endedWatchReason(model: StudyChapterModel): string | undefined {
+  if (model.status !== "na") return undefined;
+  const standard = new Set([NA_REASON, readerText(NA_REASON)]);
+  return model.statusReasons.find((r) => !standard.has(r));
+}
 
 /** The facility-less predicate for project-dependent chapters. */
 const needsProject = (_slug: string, facility: FacilityItem | null): boolean => facility === null;
