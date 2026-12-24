@@ -633,6 +633,12 @@ export type RegisterRow = Pick<LocalIncentiveItem, "status" | "reports"> &
       LocalIncentiveItem,
       | "register"
       | "matched_on"
+      | "search_area"
+      | "search_text"
+      | "search_scope"
+      | "search_county"
+      | "county_newest_date"
+      | "instrument_adopted"
       | "register_data_date"
       | "rate_pct"
       | "term_years"
@@ -708,16 +714,43 @@ const figuresText = (report: AnnualReport): string => {
 };
 
 /**
+ * What a miss rests on, by kind of key (`_searched`). The name terms themselves are the reviewer's
+ * search fragments, so the sentence names the column they were looked for in. A search with one
+ * kind of key says `only`: a name search cannot see an agreement filed under another name.
+ */
+const searched = (row: RegisterRow): string => {
+  const name = row.register === "tif" ? "project name" : "company name";
+  const county = row.search_scope === "county" ? row.search_county : null;
+  if (!row.search_area) {
+    return county
+      ? `searched by ${name} only, and only within ${county} County`
+      : `searched statewide by ${name} only`;
+  }
+  const byArea = `searched statewide by area number ${row.search_area}`;
+  if (!row.search_text?.length) return `${byArea} only`;
+  return `${byArea} and${county ? `, within ${county} County only,` : ""} by ${name}`;
+};
+
+/** Said only when the county's newest row predates the instrument, which weakens the miss
+ *  (`_county_quiet`). */
+const countyQuiet = (row: RegisterRow, instrument: string): string => {
+  const { county_newest_date: newest, instrument_adopted: adopted } = row;
+  if (!newest || !adopted || newest >= adopted) return "";
+  return `; the newest row there for ${row.search_county} County is dated ${newest}, before the ${instrument}'s adoption on ${adopted}`;
+};
+
+/**
  * What the State's register adds about one instrument (`_register_sentence`). Every sentence is
- * dated, and says no more than the review did: a match is stated with the key it rests on, and a
- * miss is a fact about the register on that date whose reason is open.
+ * dated, and says no more than the review did: a match is stated with the key it rests on, a miss
+ * with what was searched, and a miss is a fact about the register on that date whose reason is
+ * open.
  */
 const registerSentence = (row: RegisterRow): string | null => {
   if (!row.register || (row.status !== "matched" && row.status !== "not_found")) return null;
   const [register, instrument, article] = REGISTER_WORDS[row.register];
   const asof = row.register_data_date;
   if (row.status === "not_found") {
-    return `the ${instrument} is not on the State's ${register} [reference] as of ${asof}; why it is absent is [open]`;
+    return `no row for the ${instrument} is on the State's ${register} [reference] as of ${asof}, ${searched(row)}${countyQuiet(row, instrument)}; why it is absent is [open]`;
   }
 
   // The key alone: what follows the semicolon is the reviewer's note on the source.

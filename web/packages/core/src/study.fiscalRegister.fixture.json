@@ -642,7 +642,7 @@
       ]
     },
     {
-      "name": "not on the register",
+      "name": "not on the register, searched by area number and by name",
       "standing": "executed",
       "rows": [
         {
@@ -650,6 +650,14 @@
           "register": "cra",
           "status": "not_found",
           "matched_on": null,
+          "search_area": "001-00000-01",
+          "search_text": [
+            "acme"
+          ],
+          "search_scope": "statewide",
+          "search_county": "Example",
+          "county_newest_date": "2026-01-15",
+          "instrument_adopted": "2025-07-10",
           "register_data_date": "2026-12-17",
           "rate_pct": null,
           "term_years": null,
@@ -660,7 +668,156 @@
       "status": "partial",
       "reasons": [
         "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
-        "the CRA agreement is not on the State's community reinvestment area register [reference] as of 2026-12-17; why it is absent is [open]"
+        "no row for the CRA agreement is on the State's community reinvestment area register [reference] as of 2026-12-17, searched statewide by area number 001-00000-01 and by company name; why it is absent is [open]"
+      ]
+    },
+    {
+      "name": "not on the register, searched by name only",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "X",
+          "register": "cra",
+          "status": "not_found",
+          "matched_on": null,
+          "search_area": null,
+          "search_text": [
+            "acme",
+            "j9"
+          ],
+          "search_scope": "statewide",
+          "search_county": "Example",
+          "county_newest_date": "2025-07-10",
+          "instrument_adopted": "2025-07-10",
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": null,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "no row for the CRA agreement is on the State's community reinvestment area register [reference] as of 2026-12-17, searched statewide by company name only; why it is absent is [open]"
+      ]
+    },
+    {
+      "name": "not on the register, the name searched in one county",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "X",
+          "register": "cra",
+          "status": "not_found",
+          "matched_on": null,
+          "search_area": "001-00000-01",
+          "search_text": [
+            "acme"
+          ],
+          "search_scope": "county",
+          "search_county": "Example",
+          "county_newest_date": "2025-10-06",
+          "instrument_adopted": null,
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": null,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "no row for the CRA agreement is on the State's community reinvestment area register [reference] as of 2026-12-17, searched statewide by area number 001-00000-01 and, within Example County only, by company name; why it is absent is [open]"
+      ]
+    },
+    {
+      "name": "not on the register, searched by name only in one county",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "X",
+          "register": "cra",
+          "status": "not_found",
+          "matched_on": null,
+          "search_area": null,
+          "search_text": [
+            "acme"
+          ],
+          "search_scope": "county",
+          "search_county": "Example",
+          "county_newest_date": "2025-10-06",
+          "instrument_adopted": null,
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": null,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "no row for the CRA agreement is on the State's community reinvestment area register [reference] as of 2026-12-17, searched by company name only, and only within Example County; why it is absent is [open]"
+      ]
+    },
+    {
+      "name": "not on the register, searched by area number only",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "X",
+          "register": "cra",
+          "status": "not_found",
+          "matched_on": null,
+          "search_area": "001-00000-01",
+          "search_text": null,
+          "search_scope": "statewide",
+          "search_county": "Example",
+          "county_newest_date": "2025-10-06",
+          "instrument_adopted": null,
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": null,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "no row for the CRA agreement is on the State's community reinvestment area register [reference] as of 2026-12-17, searched statewide by area number 001-00000-01 only; why it is absent is [open]"
+      ]
+    },
+    {
+      "name": "not on the register, and the county's newest row is older than the instrument",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "X",
+          "register": "tif",
+          "status": "not_found",
+          "matched_on": null,
+          "search_area": null,
+          "search_text": [
+            "acme"
+          ],
+          "search_scope": "statewide",
+          "search_county": "Example",
+          "county_newest_date": "2025-10-06",
+          "instrument_adopted": "2025-11-03",
+          "register_data_date": "2026-12-23",
+          "rate_pct": null,
+          "term_years": null,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "no row for the TIF is on the State's TIF register [reference] as of 2026-12-23, searched statewide by project name only; the newest row there for Example County is dated 2025-10-06, before the TIF's adoption on 2025-11-03; why it is absent is [open]"
       ]
     },
     {
@@ -734,6 +891,14 @@
           "register": "cra",
           "status": "not_found",
           "matched_on": null,
+          "search_area": null,
+          "search_text": [
+            "acme"
+          ],
+          "search_scope": "statewide",
+          "search_county": "Example",
+          "county_newest_date": "2025-10-06",
+          "instrument_adopted": null,
           "register_data_date": "2026-12-17",
           "rate_pct": null,
           "term_years": null,
@@ -745,7 +910,7 @@
       "reasons": [
         "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
         "the State's TIF register [reference], as of 2026-12-23, lists a TIF matched to this site's on project name and date, at an incentive rate of 100% for 30 years; that register publishes no dollar figure for any TIF",
-        "the CRA agreement is not on the State's community reinvestment area register [reference] as of 2026-12-17; why it is absent is [open]"
+        "no row for the CRA agreement is on the State's community reinvestment area register [reference] as of 2026-12-17, searched statewide by company name only; why it is absent is [open]"
       ]
     },
     {
@@ -939,6 +1104,14 @@
           "register": "tif",
           "status": "not_found",
           "matched_on": null,
+          "search_area": null,
+          "search_text": [
+            "acme"
+          ],
+          "search_scope": "statewide",
+          "search_county": "Example",
+          "county_newest_date": "2025-10-06",
+          "instrument_adopted": null,
           "register_data_date": "2026-12-23",
           "rate_pct": null,
           "term_years": null,
@@ -949,7 +1122,7 @@
       "status": "gap",
       "reasons": [
         "no fiscal accounting and no incentive instrument is on the record",
-        "the TIF is not on the State's TIF register [reference] as of 2026-12-23; why it is absent is [open]"
+        "no row for the TIF is on the State's TIF register [reference] as of 2026-12-23, searched statewide by project name only; why it is absent is [open]"
       ]
     }
   ]

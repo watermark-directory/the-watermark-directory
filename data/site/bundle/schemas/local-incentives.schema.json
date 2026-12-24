@@ -4,7 +4,7 @@
   "type": "array",
   "items": {
     "additionalProperties": false,
-    "description": "What the State's register says about one of a site's incentive instruments.\n\n``instrument`` is the id (or title) the site's own register uses. ``status`` is a reviewed\njudgement: ``not_found`` is a fact about the register on ``register_data_date`` and never\nevidence that the instrument does not exist or was not filed. ``rate_pct`` and ``term_years``\nare the listed real-property terms; the CRA register publishes no rate and the TIF register\nno dollar figure. ``reports`` holds filings, not audits.",
+    "description": "What the State's register says about one of a site's incentive instruments.\n\n``instrument`` is the id (or title) the site's own register uses. ``status`` is a reviewed\njudgement: ``not_found`` is a fact about the register on ``register_data_date`` and never\nevidence that the instrument does not exist or was not filed. The ``search_*`` fields say what\na miss rests on, and are null on every other status: ``search_area`` was looked up statewide,\nand ``search_text`` in the register's one name column (the company on ``cra`` / ``ez``, the\nproject on ``tif``), statewide or, on a ``county`` scope, in ``search_county`` alone.\n``county_newest_date`` is the latest date on any row placed in that county and\n``instrument_adopted`` the date the site's own register gives. ``rate_pct`` and ``term_years``\nare the listed real-property terms; the CRA register publishes no rate and the TIF register\nno dollar figure. ``reports`` holds filings, not audits.",
     "properties": {
       "instrument": {
         "title": "Instrument",
@@ -48,6 +48,85 @@
         ],
         "default": null,
         "title": "Matched On"
+      },
+      "search_area": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Search Area"
+      },
+      "search_text": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Search Text"
+      },
+      "search_scope": {
+        "anyOf": [
+          {
+            "enum": [
+              "statewide",
+              "county"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Search Scope"
+      },
+      "search_county": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Search County"
+      },
+      "county_newest_date": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "County Newest Date"
+      },
+      "instrument_adopted": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Instrument Adopted"
       },
       "register_data_date": {
         "anyOf": [

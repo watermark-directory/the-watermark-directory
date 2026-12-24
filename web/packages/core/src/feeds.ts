@@ -805,6 +805,17 @@ export interface LocalIncentiveItem {
   register?: "cra" | "ez" | "tif" | null;
   status: "matched" | "not_found" | "not_expected" | "outside_register";
   matched_on?: string | null;
+  /** What a `not_found` rests on (contract 2.21.0); null on every other status. The area number
+   *  was looked up statewide, the text in the register's name column, statewide or, on a `county`
+   *  scope, in `search_county` alone. */
+  search_area?: string | null;
+  search_text?: string[] | null;
+  search_scope?: "statewide" | "county" | null;
+  search_county?: string | null;
+  /** The latest date on any row the register holds for `search_county`. */
+  county_newest_date?: string | null;
+  /** The adoption date the site's own register gives the instrument. */
+  instrument_adopted?: string | null;
   register_data_date?: string | null;
   listed_name?: string | null;
   agreement_number?: string | null;

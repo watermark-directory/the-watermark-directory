@@ -140,8 +140,13 @@ A blank figure counts for nothing.
 A State listing never substitutes for the site's own record, which is why the second row stops at
 `partial`. Each `matched` or `not_found` instrument adds one dated sentence; `not_expected` and
 `outside_register` add none. "Not on the register" is a fact about the register on that date, and
-why is `[open]`. A filed figure is the local government's, not an auditor's, and is never called a
-cost. Fiscal stays outside the balance chapter's aggregate at every verdict.
+why is `[open]`. That sentence says what was searched (contract 2.21.0), because misses are not
+equally strong: the CRA area number where the site's record states one, the register's name column
+(company, or project for a TIF), and the one county if the name search was held to it. A search by
+name only says so, as it cannot see an agreement filed under another name. Where the county's
+newest row on that register is older than the instrument, the sentence gives both dates. A filed
+figure is the local government's, not an auditor's, and is never called a cost. Fiscal stays
+outside the balance chapter's aggregate at every verdict.
 
 Both languages are held to `web/packages/core/src/study.fiscalRegister.fixture.json`.
 

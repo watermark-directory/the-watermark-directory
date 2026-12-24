@@ -712,11 +712,46 @@ def _figures_text(report: Mapping[str, Any]) -> str:
     return " and ".join([", ".join(parts[:-1]), parts[-1]])
 
 
+def _searched(row: Mapping[str, Any]) -> str:
+    """What a miss rests on, by kind of key (`study.ts` ``searched``).
+
+    The name terms themselves are the reviewer's search fragments, so the sentence names the
+    column they were looked for in. A search with one kind of key says ``only``: a name search
+    cannot see an agreement filed under another name.
+    """
+    name = "project name" if row["register"] == "tif" else "company name"
+    county = row.get("search_county") if row.get("search_scope") == "county" else None
+    area = row.get("search_area")
+    if not area:
+        if county:
+            return f"searched by {name} only, and only within {county} County"
+        return f"searched statewide by {name} only"
+    by_area = f"searched statewide by area number {area}"
+    if not row.get("search_text"):
+        return f"{by_area} only"
+    return f"{by_area} and{f', within {county} County only,' if county else ''} by {name}"
+
+
+def _county_quiet(row: Mapping[str, Any], instrument: str) -> str:
+    """Said only when the county's newest row predates the instrument (`study.ts` ``countyQuiet``).
+
+    The register then shows that county nothing so recent, which weakens the miss.
+    """
+    newest, adopted = row.get("county_newest_date"), row.get("instrument_adopted")
+    if not newest or not adopted or newest >= adopted:
+        return ""
+    return (
+        f"; the newest row there for {row['search_county']} County is dated {newest}, before the "
+        f"{instrument}'s adoption on {adopted}"
+    )
+
+
 def _register_sentence(row: Mapping[str, Any]) -> str | None:
     """What the State's register adds about one instrument (`study.ts` ``registerSentence``).
 
     Every sentence is dated, and says no more than the review did: a match is stated with the key
-    it rests on, and a miss is a fact about the register on that date whose reason is open.
+    it rests on, a miss with what was searched, and a miss is a fact about the register on that date
+    whose reason is open.
     """
     if row["status"] not in ("matched", "not_found"):
         return None
@@ -724,8 +759,8 @@ def _register_sentence(row: Mapping[str, Any]) -> str | None:
     asof = row["register_data_date"]
     if row["status"] == "not_found":
         return (
-            f"the {instrument} is not on the State's {register} [reference] as of {asof}; why it is "
-            "absent is [open]"
+            f"no row for the {instrument} is on the State's {register} [reference] as of {asof}, "
+            f"{_searched(row)}{_county_quiet(row, instrument)}; why it is absent is [open]"
         )
 
     # The key alone: what follows the semicolon is the reviewer's note on the source.
