@@ -217,6 +217,21 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     expect(JSON.stringify(fortWayne)).not.toContain("LIMA");
   });
 
+  it("the groundwater baseline reads a county's well logs only where they are that county's", () => {
+    for (const slug of bundled) expect(studyBaseline(slug, "groundwater"), slug).not.toBeNull();
+    for (const slug of ["lima", "sidney"]) {
+      const b = studyBaseline(slug, "groundwater");
+      expect(b?.status, slug).toBe("partial");
+      // Counts restate the logs; a median across them is tagged as the inference it is.
+      expect(b?.stats[0]?.evidence, slug).toBe("verified");
+      for (const s of b?.stats.slice(1) ?? []) expect(s.evidence, `${slug}/${s.label}`).toBe("inference");
+    }
+    // Allen County, Indiana is not Allen County, Ohio.
+    const fortWayne = studyBaseline("fort-wayne", "groundwater");
+    expect(fortWayne?.status).toBe("gap");
+    expect(fortWayne?.stats).toEqual([]);
+  });
+
   it("local assessments appear only where their record does", () => {
     const hosting = new Map<string, string[]>();
     for (const slug of bundled) {

@@ -401,8 +401,11 @@ def test_the_shipped_feed_carries_the_place_baseline_beside_the_model(lima_bundl
     baseline = air["baseline"]
     assert baseline["status"] == "partial"
     assert baseline["sources"] and "Allen County" in baseline["sources"][0]
-    assert all(s["evidence"] == "verified" for s in baseline["stats"])
-    assert [c for c, r in by.items() if "baseline" in r] == ["water-supply", "air"]
+    assert all(s["evidence"] == "verified" for s in baseline["stats"])  # the air block
+    assert [c for c, r in by.items() if "baseline" in r] == ["water-supply", "groundwater", "air"]
+    ground = by["groundwater"]["baseline"]
+    assert ground["status"] == "partial" and ground["table"]["rows"][0][0] == "Limestone"
+    assert {s["evidence"] for s in ground["stats"]} == {"verified", "inference"}
     water = by["water-supply"]["baseline"]
     assert water["status"] == "partial" and "Allen County, OH" in water["sources"][0]
     assert water["table"]["rows"][0][0] == "LIMA CITY PWS-AUGLAIZE"

@@ -26,7 +26,7 @@ Three rules, each enforced here or in the model and not left to convention:
 Composed in Python only, like :mod:`watermark.site.study_modules`. There is no ``study.ts``
 mirror; the frontend renders the block as shipped.
 
-Two baselines are defined today.
+Three baselines are defined today.
 
 ``air`` reads the county's Toxics Release Inventory rows in the ``rsei`` feed. It replaces a
 render-time read of the same feed that the frontend's Watch panel made for itself, which showed
@@ -38,13 +38,25 @@ the ground and the streams, and what they reported taking. ⚠️ The register i
 AND county. Fort Wayne sits in Allen County, Indiana, whose name resolves to the same file as
 Allen County, Ohio; :func:`load_place_records` refuses a register whose state is not the
 site's, and a test pins that Fort Wayne reads a gap and never Lima's county.
+
+``groundwater`` reads the county's census of logged water wells
+(``data/reference/ohio-waterwells/<county>.csv``): how many wells are on file, how deep they
+go, where the water stood when each was finished, and which aquifer materials they tap. The
+same state gate applies, and a census whose rows name any other county is treated as absent.
+Its counts are ``[verified]`` and its medians ``[inference]``, the tag
+:mod:`watermark.hydrology.aquifer` gives the same statistic: a log states one well on one day,
+and a median across decades of them characterizes a water table that no log states.
 """
 
 from __future__ import annotations
 
+import csv
+import io
 import math
+import statistics
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -76,6 +88,9 @@ class PlaceRecords:
     # The county's Ohio DNR water-withdrawal register, as committed (`meta` + `facilities`).
     # None where it is not committed, and for every site outside Ohio.
     withdrawals: Mapping[str, Any] | None = None
+    # The county's Ohio DNR water-well log census, one mapping per CSV row, cells verbatim.
+    # None where it is not committed, and for every site outside Ohio.
+    wells: tuple[Mapping[str, str], ...] | None = None
 
     @property
     def county(self) -> str:
@@ -91,26 +106,45 @@ def load_place_records(profile: SiteProfile, data_dir: Path) -> PlaceRecords:
     ``meta`` names the same county in Ohio. A register that disagrees is treated as absent.
     """
     state_fips = (profile.rsei_fips or "")[:2]
-    records = PlaceRecords(county_name=profile.county_name, state_fips=state_fips)
     if state_fips != _OHIO_FIPS:
-        return records
-    path = (
-        data_dir
-        / "reference"
-        / "ohio-water-withdrawal"
-        / f"{county_slug(profile.county_name)}.yaml"
+        return PlaceRecords(county_name=profile.county_name, state_fips=state_fips)
+    slug = county_slug(profile.county_name)
+    reference = data_dir / "reference"
+    return PlaceRecords(
+        county_name=profile.county_name,
+        state_fips=state_fips,
+        withdrawals=_read_withdrawals(reference / "ohio-water-withdrawal" / f"{slug}.yaml", slug),
+        wells=_read_wells(reference / "ohio-waterwells" / f"{slug}.csv", slug),
     )
+
+
+def _read_withdrawals(path: Path, slug: str) -> Mapping[str, Any] | None:
+    """An Ohio county's withdrawal register, or None when absent or filed for another county."""
     if not path.is_file():
-        return records
+        return None
     doc = safe_load(path.read_text(encoding="utf-8"))
     meta = doc.get("meta") if isinstance(doc, Mapping) else None
     if (
         not isinstance(meta, Mapping)
         or str(meta.get("state") or "") != "OH"
-        or county_slug(str(meta.get("county") or "")) != county_slug(profile.county_name)
+        or county_slug(str(meta.get("county") or "")) != slug
     ):
-        return records
-    return PlaceRecords(county_name=profile.county_name, state_fips=state_fips, withdrawals=doc)
+        return None
+    return dict(doc)
+
+
+def _read_wells(path: Path, slug: str) -> tuple[Mapping[str, str], ...] | None:
+    """An Ohio county's well-log census, or None when absent, empty or not wholly that county's.
+
+    Every row carries its own ``county``. A census in which any row names another county is
+    refused whole: a file that is partly someone else's cannot describe this place.
+    """
+    if not path.is_file():
+        return None
+    rows = tuple(csv.DictReader(io.StringIO(path.read_text(encoding="utf-8"))))
+    if not rows or any(county_slug(str(r.get("county") or "")) != slug for r in rows):
+        return None
+    return rows
 
 
 # How many of the largest reporters the supporting table lists.
@@ -457,11 +491,229 @@ def _water_baseline(payloads: Mapping[str, Any], records: PlaceRecords) -> Study
     )
 
 
+# --- groundwater: the county's logged water wells ------------------------------------------
+
+# How many of the most-tapped aquifer materials the supporting table lists.
+_TOP_AQUIFERS = 5
+
+# A lone log this far outside every other is left out of the date span the baseline prints.
+# The two ends differ because the logs do. Before Ohio required logs, a county's earliest ones
+# are scattered: up to 21 years separate the first log from the second in the 38 committed
+# counties, so the early bound is a wide one. The recent end of a register is continuous up to
+# its last refresh, so a single log more than a year past the one before it stands alone.
+# The census carries both kinds: 1199 at Defiance, 2098 and 2099 at Montgomery and Stark, and
+# one log each at Auglaize and Portage dated more than a year after its county's census stops.
+_EARLY_GAP_DAYS = 50 * 365
+_LATE_GAP_DAYS = 365
+# Below this many dated logs there is no body for a log to stand outside.
+_SPAN_BODY = 10
+
+_WELLS_TITLE = "What the well logs say about the ground here"
+_WELLS_DEK = (
+    "The water wells drilled in this county and what each driller recorded: how deep, into "
+    "what, and where the water stood. A new well field draws on the same ground."
+)
+_WELLS_SOURCE = "Ohio DNR water-well log database"
+_WELLS_CAVEATS = (
+    "Each log is one driller's record on the day a well was finished. It is not a measurement "
+    "of today's water table.",
+    "The figures are what the logs state. A log with a blank depth, water level or aquifer is "
+    "left out of that figure, not counted as zero.",
+    "The logs give a rest level and a test yield but no pumping level, so they do not show "
+    "how far a well draws down the water around it.",
+    "The census is county-wide. It says nothing about any one parcel.",
+)
+_WELLS_SCOPE = (
+    "well logs only — this baseline reads what was recorded when each well was finished, and "
+    "no repeat measurement of the water table"
+)
+_WELLS_WOULD_SCREEN = (
+    "how deep the wells in this county go and where the water stood in them, before any new "
+    "well field."
+)
+
+
+def _cell(row: Mapping[str, str], key: str) -> float | None:
+    """A numeric CSV cell, or None for a blank or unreadable one."""
+    try:
+        value = float((row.get(key) or "").strip())
+    except ValueError:
+        return None
+    return value if math.isfinite(value) else None
+
+
+def _log_date(row: Mapping[str, str]) -> date | None:
+    """The log's completion date, or None for a blank or unreadable one."""
+    try:
+        return date.fromisoformat((row.get("completion_date") or "").strip()[:10])
+    except ValueError:
+        return None
+
+
+def _dated_span(wells: tuple[Mapping[str, str], ...]) -> tuple[list[date], list[date]]:
+    """(the dated logs the span runs over, the lone logs left out of it), each in date order.
+
+    A left-out log is still a well: it stays in every count. Only the span drops it, and the
+    span says so, naming the year, so the rule cannot hide a log it was wrong about.
+    """
+    dates = sorted(d for w in wells if (d := _log_date(w)) is not None)
+    left_out: list[date] = []
+    while len(dates) > _SPAN_BODY and (dates[1] - dates[0]).days > _EARLY_GAP_DAYS:
+        left_out.append(dates.pop(0))
+    while len(dates) > _SPAN_BODY and (dates[-1] - dates[-2]).days > _LATE_GAP_DAYS:
+        left_out.append(dates.pop())
+    return dates, sorted(left_out)
+
+
+def _span_words(wells: tuple[Mapping[str, str], ...]) -> str | None:
+    dates, left_out = _dated_span(wells)
+    if not dates:
+        return None
+    words = f"logs dated {dates[0].year}{_EN_DASH}{dates[-1].year}"
+    if left_out:
+        years = ", ".join(str(d.year) for d in left_out)
+        words += f" ({len(left_out)} dated {years} left out)"
+    return words
+
+
+def _ft(n: float) -> str:
+    """Feet, whole where it is whole, else to the tenth."""
+    return f"{n:,.0f}" if n == int(n) else f"{n:,.1f}"
+
+
+def _middle(values: list[float]) -> tuple[float, float, float]:
+    """(p25, median, p75), linearly interpolated: the method `hydrology.aquifer` uses."""
+    if len(values) == 1:
+        return values[0], values[0], values[0]
+    low, mid, high = statistics.quantiles(values, n=4, method="inclusive")
+    return low, mid, high
+
+
+def _median_stat(label: str, values: list[float]) -> StudyStat:
+    low, mid, high = _middle(values)
+    return StudyStat(
+        label=label,
+        value=_ft(mid),
+        unit="ft, median",
+        # A median across the logs is a characterization no single log states.
+        evidence="inference",
+        sub=f"middle half {_ft(low)}{_EN_DASH}{_ft(high)} ft · {len(values):,} logs",
+        source=_WELLS_SOURCE,
+    )
+
+
+def _wells_gap(records: PlaceRecords) -> StudyBaseline:
+    if records.state_fips == _OHIO_FIPS:
+        gap = StudyGap(
+            would_screen=_WELLS_WOULD_SCREEN,
+            missing_record=(
+                "the county's entries in Ohio's water-well log database, which have not been "
+                "pulled into this site's record"
+            ),
+            producer="Ohio DNR, Division of Water Resources, which publishes the well logs",
+        )
+    else:
+        gap = StudyGap(
+            would_screen=_WELLS_WOULD_SCREEN,
+            missing_record=(
+                "a state census of water-well logs for this county; the one this baseline "
+                "reads covers Ohio only"
+            ),
+            producer="the state agency that keeps water-well logs here",
+        )
+    return StudyBaseline(
+        title=_WELLS_TITLE,
+        dek=_WELLS_DEK,
+        status="gap",
+        status_reasons=[gap.missing_record],
+        gaps=[gap],
+    )
+
+
+def _wells_baseline(payloads: Mapping[str, Any], records: PlaceRecords) -> StudyBaseline:
+    """The county's logged water wells, from Ohio DNR's well-log census."""
+    wells = records.wells
+    if not wells:
+        return _wells_gap(records)
+
+    county = records.county_name or f"{records.county} County, OH"
+    domestic = sum(1 for w in wells if (w.get("well_use") or "").strip().upper() == "DOMESTIC")
+    span = _span_words(wells)
+    stats = [
+        StudyStat(
+            label="Water wells on file",
+            value=f"{len(wells):,}",
+            unit="well logs",
+            evidence="verified",
+            basis="grounded",
+            sub=" · ".join(p for p in (f"{domestic:,} domestic", county, span) if p),
+            source=_WELLS_SOURCE,
+        )
+    ]
+    levels = [v for w in wells if (v := _cell(w, "static_water_level_ft")) is not None]
+    # A total depth of zero is a non-standard log (a dry hole, a sealing), not a zero-foot well.
+    depths = [v for w in wells if (v := _cell(w, "total_depth_ft")) is not None and v > 0]
+    if levels:
+        stats.append(_median_stat("Depth to water when the well was finished", levels))
+    if depths:
+        stats.append(_median_stat("Depth of the well", depths))
+
+    by_material: dict[str, list[Mapping[str, str]]] = {}
+    for w in wells:
+        material = (w.get("aquifer_type") or "").strip().upper()
+        if material:
+            by_material.setdefault(material, []).append(w)
+    ranked = sorted(by_material.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    shown = ranked[:_TOP_AQUIFERS]
+    table = None
+    if shown:
+        rows = []
+        for material, tapped in shown:
+            tapped_levels = [
+                v for w in tapped if (v := _cell(w, "static_water_level_ft")) is not None
+            ]
+            rows.append(
+                [
+                    material.capitalize(),
+                    f"{len(tapped):,}",
+                    _ft(_middle(tapped_levels)[1]) if tapped_levels else "—",
+                ]
+            )
+        table = StudyBaselineTable(
+            caption=(
+                f"The {len(shown)} most-tapped of {len(ranked)} aquifer materials named on the logs"
+                if len(ranked) > len(shown)
+                else "Every aquifer material named on the logs"
+            ),
+            columns=[
+                StudyBaselineColumn(label="Aquifer material"),
+                StudyBaselineColumn(label="Wells", numeric=True),
+                StudyBaselineColumn(label="Median depth to water (ft)", numeric=True),
+            ],
+            rows=rows,
+        )
+
+    return StudyBaseline(
+        title=_WELLS_TITLE,
+        dek=_WELLS_DEK,
+        status="partial",
+        status_reasons=[_WELLS_SCOPE],
+        stats=stats,
+        table=table,
+        caveats=list(_WELLS_CAVEATS),
+        sources=[
+            "Ohio DNR, Division of Water Resources — water-well log database "
+            f"(R.C. 1521.05) — {county}"
+        ],
+    )
+
+
 # chapter id → its baseline composer, in chapter order. A chapter absent from this map has no
 # baseline DEFINED and ships no block. Add one by registering a composer; never by adding a
 # placeholder that says a record is missing.
 BASELINES: dict[str, Callable[[Mapping[str, Any], PlaceRecords], StudyBaseline]] = {
     "water-supply": _water_baseline,
+    "groundwater": _wells_baseline,
     "air": _air_baseline,
 }
 

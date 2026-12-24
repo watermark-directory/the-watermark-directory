@@ -27,6 +27,11 @@ withdrawal implicates — the "area well concerns" that surface in the PAAC boar
 record (2026-03-30). It is **not** a withdrawal registry: for who is *licensed* to
 withdraw >100,000 gpd, see the sibling `data/reference/ohio-water-withdrawal/`.
 
+The same files carry the impact study's **groundwater baseline** (#2419,
+`watermark.site.study_baseline`): the county's logged wells, their depths and rest levels and
+the aquifer materials they tap, shown for the place whether or not a project is disclosed
+there. A site whose county has no census here reads a stated gap.
+
 ## Source
 
 The DNR publishes the well-log database as a public **ArcGIS MapServer**:

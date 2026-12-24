@@ -185,7 +185,7 @@ baseline is defined for the chapter.
   reader (`studyBaseline`) and no composer; `study.guardrails.test.ts` sweeps every bundle's
   blocks for the grammar.
 
-Two baselines are defined.
+Three baselines are defined.
 
 `air` is the county's reported toxic air releases from the `rsei` feed. It is `partial` at
 every site by its own scope, since it reads the Toxics Release Inventory and no ambient
@@ -202,16 +202,40 @@ scope too: it reads what is taken, and no measure of what the sources can yield.
   would total a fraction of the county and read as a drop in its withdrawals.
 - **A county not yet pulled is a gap that says so.** The register is public, so the gap says
   it "has not been pulled into this site's record" and does not read as a record someone
-  withheld. `watermark water-withdrawal --county <name>` pulls one. Four counties are
-  committed today.
+  withheld. `watermark water-withdrawal --county <name>` pulls one. Every Ohio county on
+  the network is committed, so only a site outside Ohio reads the gap.
 - ⚠️ **The register is keyed by state and county.** Fort Wayne is in Allen County, Indiana,
   whose name resolves to the same file as Allen County, Ohio. `load_place_records` reads the
   file only for an Ohio site and only when the register's own `meta` names that county; a
   test pins that Fort Wayne reads a gap and never Lima's county.
 
-The other five are open. `groundwater`, `stormwater`, `heat` and `fiscal` each have a
-plausible baseline, and each needs a per-site record the bundle does not read yet (well logs,
-Atlas-14 rainfall, low-flow statistics, local incentive registers). `balance` synthesizes the
+`groundwater` is the county's census of logged water wells
+(`data/reference/ohio-waterwells/<county>.csv`): how many wells are on file, the median depth
+to water when each was finished, the median well depth, and the aquifer materials the logs
+name, ranked by how many wells tap each. It is `partial` by scope: it reads what drillers
+recorded, and no repeat measurement of the water table.
+
+- **Counts are `[verified]`; medians are `[inference]`.** A log states one well on one day.
+  A median across decades of logs characterizes a water table no log states, and
+  `watermark.hydrology.aquifer` tags the same statistic the same way. The percentile method is
+  that module's, and a test pins the two together.
+- **A blank cell is not a zero**, and a total depth of zero is a non-standard log. Both are
+  left out of the figure they would distort, and each figure says how many logs it used.
+- **A lone log does not set the date span.** The census carries a log dated 1199, two dated
+  in the 2090s, and two dated more than a year after their county's census stops. A single log more than 50
+  years before the next, or more than a year after the one before it, is left out of the
+  span, and the span names it: "logs dated 1942–2020 (1 dated 1199 left out)". It stays in
+  every count. The early bound is wide because a county's earliest logs are scattered; the
+  late one is narrow because a register is continuous up to its last refresh.
+- **Aquifer names are the logs' own.** "Sand & gravel" and "Gravel & sand" stay separate;
+  merging them would be a reading of the logs, not a count of them.
+- **The same state gate as the register**, plus one the CSV allows: a census in which any row
+  names another county is refused whole. Every Ohio county on the network is committed, so
+  only a site outside Ohio reads the gap.
+
+The other four are open. `stormwater`, `heat` and `fiscal` each have a plausible baseline, and
+each needs a per-site record the bundle does not read yet (Atlas-14 rainfall, low-flow
+statistics, local incentive registers). `balance` synthesizes the
 screens and has no state of its own; a test keeps a baseline off it.
 
 ## 8. What deliberately did not change
