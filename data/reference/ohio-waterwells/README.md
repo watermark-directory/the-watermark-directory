@@ -177,10 +177,21 @@ modeled by `watermark.hydrology.dewatering` (per-well Cooper-Jacob cones superim
 - **Source:** Ohio DNR Water Well Locator (`waterwells.ohiodnr.gov`) — the well-log
   export (`WaterWell_CSV`) reconciled with the **sealing-report export**
   (`SealingReport_CSV`), both pulled **2026-07-28**. **Not connector-regenerable:** the
-  live ArcGIS MapServer the `ohio_waterwells` connector reads now shows only the **1 active**
-  `DEWATERING WELL` in Allen County — the 43 sealed wells have dropped off the active layer,
-  so only this manual export preserves the full operation. Owner is the operator company
+  ArcGIS MapServer layer the `ohio_waterwells` connector reads carries **none of the 44**,
+  the unsealed well (`3027949`) included, so only this manual export holds the operation.
+  The one `DEWATERING WELL` row in `allen.csv` is object id `396233`: a 66 ft limestone well
+  in Marion Township completed **1999-09-03**, about 11 miles from the campus and no part of
+  it. No row of `allen.csv` is dated after 2020-04-20 (caveat 7) and the campus wells were
+  completed from 2025-12-16 on, so the layer's cut-off excludes all 44, sealed or not, and
+  their absence from it says nothing about which are sealed. Owner is the operator company
   ("LMA"), not a private resident; no personal PII.
+- **Checked against the live layer on 2026-12-24** (layer 0, through the connector's query,
+  nothing written here): no feature has `WELL_NO` or `OBJECTID` `3027949`, or either one
+  anywhere in the campus record range `3027940`–`3029174`; Allen County has no American
+  Township log completed in 2025 or later; and the Allen County rows whose `WELL_USE`
+  contains `DEWATER` are the single row `396233`. Whether the Locator's record number is the
+  layer's `WELL_NO` is not established, which is why the date and township queries are the
+  ones this rests on.
 - **Method:** each well is matched to its sealing record by nearest coordinate (≤ 50 ft);
   the one well with no sealing within 50 ft (`3027949`, 58 ft to the nearest) is the active
   one. `sealed_date` is that nearest sealing's date; empty = active.
@@ -199,7 +210,7 @@ modeled by `watermark.hydrology.dewatering` (per-well Cooper-Jacob cones superim
 
 ### `lima-campus-dewatering` — Lima campus construction-dewatering wellfield (Ohio DNR)
 
-Source: Ohio DNR Water Well Locator (waterwells.ohiodnr.gov) — well-log export reconciled with the sealing-report export, both pulled 2026-07-28. Not connector-regenerable: the live MapServer now shows only the 1 active DEWATERING WELL (the 43 sealed wells dropped off the active layer). · License: Ohio public record · Access: public · Site scope: site:lima · Refresh: on-demand, last 2026-07-28
+Source: Ohio DNR Water Well Locator (waterwells.ohiodnr.gov) — well-log export reconciled with the sealing-report export, both pulled 2026-07-28. Not connector-regenerable: the public MapServer layer the ohio_waterwells connector reads carries none of the 44 wells. It holds no Allen County log completed after 2020-04-20, and its only Allen DEWATERING WELL row is object id 396233 (Marion Township, completed 1999-09-03), which is not a campus well. Checked live 2026-12-24: no feature for record 3027949. · License: Ohio public record · Access: public · Site scope: site:lima · Refresh: on-demand, last 2026-07-28
 
 | file | type | lfs |
 | --- | --- | --- |
