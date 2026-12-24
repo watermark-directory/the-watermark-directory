@@ -140,7 +140,7 @@ the city, and not GIS-mapped. `[verified: data/reference/lima-gis/parcels.zoning
 Surface Water thread runs **2025-07 → 2026-02** — a Level-1 Isolated Wetland
 Permit (DSW401251760W: application → incomplete → approved), a mitigation-bank
 credit purchase, then a Level-2 IWP (DSW401252260W: application → incomplete →
-comments). `[verified: data/extracted/permits/*.epa.yaml]`
+comments → withdrawn by the applicant 2026-02-18). `[verified: data/extracted/permits/*.epa.yaml]`
 
 **Sanitary sewer:** Surface Water Permit-to-Install **DSWPTI-260294**, "BOSC-1A
 Private Sanitary Sewer Improvement Plan," 4110 N Cole St — application 2026-03-17,
