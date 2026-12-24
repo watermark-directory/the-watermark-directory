@@ -1842,7 +1842,7 @@ export interface DispersionField {
   note: string;
 }
 
-// --- air-dispersion NAAQS screen (the committed-run path, contract 2.18.0) -----------------
+// --- air-dispersion NAAQS screen (committed-run path, contract 2.18.0; `run.parts` 2.19.0) ---
 // Mirrors `watermark.air.aermod.dispersion.DispersionResult`, the parts the pages read. A row
 // carries screens only when a committed AERMOD run is published; `run` says which run and
 // whether it is still `current` (a `stale` one publishes no screens).
@@ -1884,6 +1884,18 @@ export interface DispersionRun {
   warnings: number;
   /** `warnings`, by AERMOD message code (`aermod.out` itself is not committed). */
   warning_tally: { code: string; pathway: string; count: number; first: string }[];
+  /**
+   * How the run was executed (contract 2.19.0): empty for one AERMOD execution, else one entry
+   * per execution, each over a subset of the deck's receptors. The committed plotfiles are the
+   * same artifact either way; for a run made in parts `warnings` is the whole deck's count.
+   */
+  parts: {
+    receptors: number;
+    deck_sha256: string;
+    output_sha256: string;
+    warnings: number;
+    plotfiles: Record<string, string>; // averaging period → sha256 of the part's own plotfile
+  }[];
   synthetic: boolean;
 }
 

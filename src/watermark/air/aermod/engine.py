@@ -27,6 +27,9 @@ import re
 import shutil
 import subprocess
 import tempfile
+from collections.abc import Iterator, Sequence
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -171,24 +174,35 @@ class MessageTally:
     first: str  # the first message's text, whitespace collapsed
 
 
-def parse_warning_tally(out_text: str) -> list[MessageTally]:
-    """Every warning in ``aermod.out``'s last message listing, grouped by code.
+# One warning as AERMOD listed it: ``(pathway, code, text)``, the text with whitespace collapsed.
+# The listing's third column (the deck line or the hour the message is about) is left out: it is
+# where two executions of one deck with different receptor lists differ.
+WarningMessage = tuple[str, str, str]
 
-    The listing is repeated under each summary; the last is the complete one. A count alone
-    hides what was warned about — a deck option AERMOD overrode reads the same as a default it
-    filled in — so a committed run records the codes.
+
+def parse_warning_messages(out_text: str) -> list[WarningMessage]:
+    """Every warning in ``aermod.out``'s last message listing, one entry per message, in order.
+
+    The listing is repeated under each summary; the last is the complete one.
     """
     start = out_text.rfind("WARNING MESSAGES")
     if start < 0:
         return []
-    found: dict[str, MessageTally] = {}
+    found: list[WarningMessage] = []
     for line in out_text[start:].splitlines()[1:]:
         m = _MESSAGE_RE.match(line)
         if m is None:
             if line.strip().startswith("***"):
                 break  # the listing's closing rule
             continue
-        pathway, code, text = m.group(1), m.group(2), " ".join(m.group(3).split())
+        found.append((m.group(1), m.group(2), " ".join(m.group(3).split())))
+    return found
+
+
+def tally_warnings(messages: list[WarningMessage]) -> list[MessageTally]:
+    """``messages`` grouped by code: how often each was raised, and the first one's words."""
+    found: dict[str, MessageTally] = {}
+    for pathway, code, text in messages:
         seen = found.get(code)
         found[code] = (
             MessageTally(code=code, pathway=pathway, count=1, first=text)
@@ -198,6 +212,15 @@ def parse_warning_tally(out_text: str) -> list[MessageTally]:
             )
         )
     return sorted(found.values(), key=lambda t: t.code)
+
+
+def parse_warning_tally(out_text: str) -> list[MessageTally]:
+    """Every warning in ``aermod.out``'s last message listing, grouped by code.
+
+    A count alone hides what was warned about — a deck option AERMOD overrode reads the same as
+    a default it filled in — so a committed run records the codes.
+    """
+    return tally_warnings(parse_warning_messages(out_text))
 
 
 def parse_out_banner(out_text: str) -> str:
@@ -383,6 +406,69 @@ def execute(
         stderr=proc.stderr,
         plotfile_texts=texts,
     )
+
+
+@contextmanager
+def met_snapshot(met_paths: dict[str, Path] | None) -> Iterator[dict[str, Path]]:
+    """One private copy of each met file, held for as long as the ``with`` block runs.
+
+    Nothing coordinates a run with ``watermark air met``, which replaces a site's met pair in
+    place. Whatever has to read **one generation** of the files therefore reads this copy and
+    never the originals again: every part of a split run, and the committed run's record of what
+    the engine read. A snapshot taken while a replacement is half written holds those bytes, and
+    the run recorded from it reads stale against the finished files, which is the true answer.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        held = Path(tmp)
+        snapshot: dict[str, Path] = {}
+        for name, src in (met_paths or {}).items():
+            snapshot[name] = _scratch_path(held, name)
+            shutil.copyfile(src, snapshot[name])
+        yield snapshot
+
+
+def execute_parts(
+    inp_texts: Sequence[str],
+    *,
+    plotfiles: dict[str, str],
+    met_files: dict[str, str] | None = None,
+    met_paths: dict[str, Path] | None = None,
+    timeout_s: int = 600,
+    settings: Settings | None = None,
+) -> list[RawRun] | None:
+    """Run several decks side by side, one :func:`execute` each; ``None`` with no engine.
+
+    AERMOD is single-threaded, so the decks of one receptor split
+    (:mod:`watermark.air.aermod.split`) each take a core. Every execution has its own scratch
+    directory; ``timeout_s`` applies to each. The result is in the order of ``inp_texts``.
+
+    The met files are copied **once**, before any execution starts (:func:`met_snapshot`), and
+    every part reads that copy. Each part copying the originals as it started would let a
+    replacement landing between two of those copies give the parts different meteorology, and
+    the merged rows would then come from two generations with nothing in them to show it.
+    """
+    settings = settings or get_settings()
+    if aermod_bin(settings) is None:
+        return None
+    if not inp_texts:
+        return []
+
+    with met_snapshot(met_paths) as held:
+
+        def one(inp_text: str) -> RawRun | None:
+            return execute(
+                inp_text,
+                plotfiles=plotfiles,
+                met_files=met_files,
+                met_paths=held,
+                timeout_s=timeout_s,
+                settings=settings,
+            )
+
+        with ThreadPoolExecutor(max_workers=len(inp_texts)) as pool:
+            raws = list(pool.map(one, inp_texts))
+    done = [raw for raw in raws if raw is not None]
+    return done if len(done) == len(raws) else None  # the binary vanished under a part
 
 
 def result_from_raw(
