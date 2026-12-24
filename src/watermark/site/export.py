@@ -108,6 +108,7 @@ from watermark.site import gleif as gleif_mod
 from watermark.site import graph as graph_mod
 from watermark.site import greenops as greenops_mod
 from watermark.site import leads as leads_mod
+from watermark.site import local_incentives as local_incentives_mod
 from watermark.site import meetings as meetings_mod
 from watermark.site import people as people_mod
 from watermark.site import places as places_mod
@@ -144,6 +145,7 @@ from watermark.site.feeds import (
     GeoFeatureCollection,
     ImpactStudyItem,
     LeadItem,
+    LocalIncentiveItem,
     Manifest,
     MeetingItem,
     OpenQuestionItem,
@@ -962,6 +964,14 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
                 if econ_scenarios is not None and econ_scenarios.has_material_content
                 else None
             ),
+        ),
+        # What Ohio's CRA / enterprise zone / TIF registers say about the site's own incentive
+        # instruments: the reviewed matches, with each annual report as filed. `or None` skips the
+        # feed for a site with no reviewed entry, so its absence claims nothing about a register.
+        (
+            "local-incentives",
+            LocalIncentiveItem,
+            lambda: local_incentives_mod.export_local_incentives(settings) or None,
         ),
         # The disclosed data-center facilities (#1628, epic #1626 F2): one row per campus with its
         # lifecycle status / operator / end-use / IT-load bracket / disclosure / cooling / geometry.

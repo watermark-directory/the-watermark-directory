@@ -357,6 +357,7 @@ _CHAPTERS: tuple[_ChapterDef, ...] = (
     ),
     _ChapterDef(
         id="fiscal",
+        optional_feeds=("local-incentives",),
         gap=StudyGap(
             would_screen=(
                 "what tax revenue is being traded away and for how long, "
@@ -380,7 +381,7 @@ _CHAPTERS: tuple[_ChapterDef, ...] = (
             ),
         ),
         project_dependent=True,
-        # Curated-only, gap-first by design: no fiscal feed exists, and none is fabricated.
+        # The verdict is the site's own instruments first, the State's registers beside them.
         derive="fiscal",
     ),
     _ChapterDef(
@@ -638,6 +639,190 @@ def _fiscal_standing(ctx: _Ctx) -> FiscalStanding | None:
 _FISCAL_NO_ACCOUNTING = (
     "no auditor's abatement report and no exemption ledger says what the trade cost"
 )
+_FISCAL_EXECUTED_HEAD = "the incentive instruments are on the record"
+_FISCAL_AUTHORIZED_HEAD = (
+    "the acts that authorize the incentives are on the record, but no executed agreement is"
+)
+
+# --- the State's registers (`local-incentives`, contract 2.20.0) ----------------------------
+# register -> (what the State calls the list, the instrument it lists, its article)
+_REGISTER_WORDS = {
+    "cra": ("community reinvestment area register", "CRA agreement", "a"),
+    "ez": ("enterprise zone register", "enterprise zone agreement", "an"),
+    "tif": ("TIF register", "TIF", "a"),
+}
+
+
+def _usd(amount: float) -> str:
+    """A filed amount: whole dollars bare, cents kept (`study.ts` ``usd``)."""
+    return f"${amount:,.0f}" if amount == int(amount) else f"${amount:,.2f}"
+
+
+def _filed(
+    report: Mapping[str, Any], measure: str, prop: str | None = None
+) -> list[dict[str, Any]]:
+    """The report's non-blank figures of one measure. A null is a blank, never a zero."""
+    return [
+        f
+        for f in report["figures"]
+        if f["measure"] == measure
+        and f["amount_usd"] is not None
+        and (prop is None or f["property"] == prop)
+    ]
+
+
+def _all_zero(report: Mapping[str, Any]) -> bool:
+    forgone = _filed(report, "forgone")
+    return bool(forgone) and all(f["amount_usd"] == 0 for f in forgone)
+
+
+def _report_qualifies(report: Mapping[str, Any], first_tax_year: int | None) -> bool:
+    """Whether one annual report states what an exemption forgave (`study.ts` ``reportQualifies``).
+
+    It must name its year and carry a forgone figure. A figure above zero is enough. A zero counts
+    only once the exemption had begun by the year the zero is about, because a zero filed before
+    that reads as "no cost" and says nothing. A "previous year" figure is about the year before
+    its report.
+    """
+    year = report.get("report_year")
+    forgone = _filed(report, "forgone")
+    if year is None or not forgone:
+        return False
+    if any(f["amount_usd"] > 0 for f in forgone):
+        return True
+    lag = 1 if any(f["column"] == "previous year" for f in forgone) else 0
+    return _all_zero(report) and first_tax_year is not None and first_tax_year <= year - lag
+
+
+def _figures_text(report: Mapping[str, Any]) -> str:
+    """The filed figures in the source's words; its column is named wherever it is not ``cy``."""
+    parts: list[str] = []
+    for measure in ("paid", "forgone"):
+        if not _filed(report, measure):
+            parts.append(f"tax {measure} left blank")
+            continue
+        for prop in ("real", "personal"):
+            seen: list[float] = []
+            for f in _filed(report, measure, prop):
+                if f["amount_usd"] in seen:
+                    continue  # the year and running columns agree: one figure, said once
+                seen.append(f["amount_usd"])
+                column = "" if f["column"] == "cy" else f' (its "{f["column"]}" column)'
+                parts.append(f"{_usd(f['amount_usd'])} {prop} property tax {measure}{column}")
+    return " and ".join([", ".join(parts[:-1]), parts[-1]])
+
+
+def _register_sentence(row: Mapping[str, Any]) -> str | None:
+    """What the State's register adds about one instrument (`study.ts` ``registerSentence``).
+
+    Every sentence is dated, and says no more than the review did: a match is stated with the key
+    it rests on, and a miss is a fact about the register on that date whose reason is open.
+    """
+    if row["status"] not in ("matched", "not_found"):
+        return None
+    register, instrument, article = _REGISTER_WORDS[row["register"]]
+    asof = row["register_data_date"]
+    if row["status"] == "not_found":
+        return (
+            f"the {instrument} is not on the State's {register} [reference] as of {asof}; why it is "
+            "absent is [open]"
+        )
+
+    # The key alone: what follows the semicolon is the reviewer's note on the source.
+    key = row["matched_on"].split(";")[0]
+    rate, term = row.get("rate_pct"), row.get("term_years")
+    terms = f", at an incentive rate of {_js_num(rate)}%" if rate is not None else ""
+    if term is not None:
+        terms += f"{'' if terms else ','} for {_js_num(term)} years"
+    listed = (
+        f"the State's {register} [reference], as of {asof}, lists {article} {instrument} matched to this "
+        f"site's on {key}{terms}"
+    )
+    if row["register"] == "tif":
+        return f"{listed}; that register publishes no dollar figure for any TIF"
+
+    first = row.get("exemption_first_tax_year")
+    dated = [
+        r
+        for r in row["reports"]
+        if r["report_year"] is not None and (_filed(r, "paid") or _filed(r, "forgone"))
+    ]
+    if not dated:
+        return f"{listed}; no annual report on it names a year and states a tax figure"
+    qualifying = [r for r in dated if _report_qualifies(r, first)]
+    report = max(qualifying or dated, key=lambda r: r["report_year"])
+    sentence = (
+        f"{listed}; the {report['report_year']} report on it shows {_figures_text(report)}, as "
+        "the local government filed them, not as an auditor reported them"
+    )
+    if not _all_zero(report):
+        return sentence
+    if qualifying:
+        return f"{sentence}, and the exemption began with tax year {first}"
+    began = (
+        "is not established on this record"
+        if first is None
+        else f"is {first}, too late for that report to cover it"
+    )
+    return (
+        f"{sentence}; the exemption's first tax year {began}, so the $0 does not show that the "
+        "exemption forgoes nothing"
+    )
+
+
+def fiscal_verdict(
+    standing: FiscalStanding | None, register_rows: Sequence[Mapping[str, Any]]
+) -> tuple[StudyChapterStatus, list[str]]:
+    """The fiscal verdict: the site's own record first, then the State's registers beside it.
+
+    Pure over the standing and the feed rows, so ``study.ts`` ``fiscalVerdict`` is held to the same
+    cases (``web/packages/core/src/study.fiscalRegister.fixture.json``).
+
+    ``data`` needs a reviewed match whose annual report qualifies (:func:`_report_qualifies`) AND
+    an instrument, or the act that authorized one, in the site's own record. A State row never
+    stands in for that record: where the site holds only a draft, or nothing, a listing leaves the
+    chapter a ``gap`` and a qualifying report lifts it to ``partial``, because a filed figure is on
+    the record even though the trade's terms are not.
+    """
+    matched = [r for r in register_rows if r["status"] == "matched"]
+    qualifies = any(
+        _report_qualifies(report, row.get("exemption_first_tax_year"))
+        for row in matched
+        for report in row["reports"]
+    )
+    register = [s for s in (_register_sentence(r) for r in register_rows) if s is not None]
+    status: StudyChapterStatus
+    if standing == "executed":
+        status = "data" if qualifies else "partial"
+        head = _FISCAL_EXECUTED_HEAD
+        if not qualifies:
+            head += f", but the accounting is not — {_FISCAL_NO_ACCOUNTING}"
+    elif standing == "authorized":
+        status = "data" if qualifies else "partial"
+        head = _FISCAL_AUTHORIZED_HEAD
+        if not qualifies:
+            head += f", and neither is the accounting — {_FISCAL_NO_ACCOUNTING}"
+    elif standing == "unadopted":
+        # A draft is not a trade. The register is real and stays citable, but nothing in it
+        # shows an incentive granted, so the chapter is still the finding.
+        status = "partial" if qualifies else "gap"
+        head = "an incentive instrument is on the record only as a proposed or unexecuted text" + (
+            ", and no auditor's abatement report is on the record"
+            if matched
+            else " — nothing held shows it adopted, and no fiscal accounting is on the record"
+        )
+    else:
+        # No register, or a register that names instruments and holds none of them (`absent`):
+        # either way the record has no instrument text to point at. Beside a matched State row
+        # "no fiscal accounting and no incentive instrument" would deny what the row shows.
+        status = "partial" if qualifies else "gap"
+        head = (
+            "no incentive instrument's own text is on the record, and no auditor's abatement "
+            "report is"
+            if matched
+            else "no fiscal accounting and no incentive instrument is on the record"
+        )
+    return (status, [head, *register])
 
 
 def _resolve_facility(ctx: _Ctx) -> dict[str, Any] | None:
@@ -965,8 +1150,7 @@ def _derive(
     if d.derive == "data":
         return ("data", [])
     if d.derive == "fiscal":
-        # Gap-first by design — no fiscal FEED exists and none is fabricated — but not blind to the
-        # record any more (#1993). `incentive-package` is the one group whose definition is
+        # Not blind to the record (#1993). `incentive-package` is the one group whose definition is
         # sufficient on its own: a per-site register of the incentive and development instruments
         # for one campus. `agreements` deliberately does NOT gate here even though Lima's CRA
         # agreement sits in it, because that group also holds an NDA and an intergovernmental
@@ -974,38 +1158,9 @@ def _derive(
         # `agreements` row was an NDA would flip on nothing.
         #
         # The sentence then follows what the register says the record HOLDS, never the row's mere
-        # existence: an executed agreement, the act that authorized one, or only a draft.
-        standing = _fiscal_standing(ctx)
-        if standing == "executed":
-            return (
-                "partial",
-                [
-                    "the incentive instruments are on the record, but the accounting is not — "
-                    + _FISCAL_NO_ACCOUNTING
-                ],
-            )
-        if standing == "authorized":
-            return (
-                "partial",
-                [
-                    "the acts that authorize the incentives are on the record, but no executed "
-                    "agreement is, and neither is the accounting — " + _FISCAL_NO_ACCOUNTING
-                ],
-            )
-        if standing == "unadopted":
-            # A draft is not a trade. The register is real and stays citable, but nothing in it
-            # shows an incentive granted, so the chapter is still the finding.
-            return (
-                "gap",
-                [
-                    "an incentive instrument is on the record only as a proposed or unexecuted "
-                    "text — nothing held shows it adopted, and no fiscal accounting is on the "
-                    "record"
-                ],
-            )
-        # No register, or a register that names instruments and holds none of them (`absent`):
-        # either way the record has no instrument text to point at.
-        return ("gap", ["no fiscal accounting and no incentive instrument is on the record"])
+        # existence: an executed agreement, the act that authorized one, or only a draft. Beside
+        # it, what the State's own registers say about each instrument (`local-incentives`).
+        return fiscal_verdict(_fiscal_standing(ctx), _rows(ctx, "local-incentives"))
     # balance: an aggregate verdict over the screened chapters (never fiscal's designed gap,
     # never itself): all data ⇒ data; anything on the record ⇒ partial; nothing ⇒ gap.
     statuses = [
@@ -1507,7 +1662,13 @@ def _compose_fiscal(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
     if investment is not None:
         disclosed = f"Disclosed investment: ${_js_to_fixed(investment / 1e9, 1)}B"
         standing = _fiscal_standing(ctx)
-        if standing == "executed":
+        if fiscal_verdict(standing, _rows(ctx, "local-incentives"))[0] == "data":
+            # The accounting clauses below would deny the filed figure the verdict just stated.
+            caveats.append(
+                f"{disclosed} — the operator's own figure, separate from the tax paid and tax "
+                "forgone filed with the State."
+            )
+        elif standing == "executed":
             # No claim that the instruments RECITE this figure: that is a per-instrument fact
             # this gate cannot see, and at Troy-Piqua the register says outright that none of
             # the seven instruments carries the announced number.

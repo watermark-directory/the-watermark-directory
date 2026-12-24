@@ -120,7 +120,32 @@ The network hub (`/network`) lists every class against the sites that carry it, 
 class no site triggers is not listed, and its denominator is the number of sites with an
 exported study — a site without one was not looked at.
 
-## 6. What deliberately did not change
+## 6. The fiscal chapter and the State's registers (contract 2.20.0)
+
+The fiscal verdict starts from the site's own record: whether an executed agreement, the act that
+authorized one, only a draft, or nothing is held. Beside it the chapter reads the
+`local-incentives` feed, the reviewed match of each instrument to Ohio's CRA, enterprise zone and
+TIF registers (`data/reference/odd-local-incentives/`).
+
+| the site's own record | no qualifying report | a qualifying report |
+|---|---|---|
+| an executed agreement, or the act authorizing one | `partial` | `data` |
+| only a draft, or nothing | `gap` | `partial` |
+
+A report qualifies when its instrument is a reviewed match, it names its year, and its tax-forgone
+figure is above zero. A zero qualifies only if the site's own register states a first tax year at
+or before the year the zero is about. Before that, a zero would read as "no cost" and say nothing.
+A blank figure counts for nothing.
+
+A State listing never substitutes for the site's own record, which is why the second row stops at
+`partial`. Each `matched` or `not_found` instrument adds one dated sentence; `not_expected` and
+`outside_register` add none. "Not on the register" is a fact about the register on that date, and
+why is `[open]`. A filed figure is the local government's, not an auditor's, and is never called a
+cost. Fiscal stays outside the balance chapter's aggregate at every verdict.
+
+Both languages are held to `web/packages/core/src/study.fiscalRegister.fixture.json`.
+
+## 7. What deliberately did not change
 
 - **No readiness coupling.** The study never locks; the projector consults the facility
   domain state only for the probes the frontend already ran (`facilityState`,

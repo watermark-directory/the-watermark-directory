@@ -1,0 +1,956 @@
+{
+  "_comment": "Shared by tests/test_local_incentives_feed.py and web/packages/core/src/study.test.ts: the fiscal verdict and its sentences must be identical in both languages for the same standing and the same local-incentives rows. Expected strings are written by hand, never copied from either implementation's output. The figures are invented.",
+  "cases": [
+    {
+      "name": "a report with a nonzero forgone figure",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "EZ-AGREEMENT",
+          "register": "ez",
+          "status": "matched",
+          "matched_on": "company name, city and date; the ordinance states no agreement number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 15,
+          "exemption_first_tax_year": null,
+          "reports": [
+            {
+              "report_year": 2028,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": 412500
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": 412500
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            },
+            {
+              "report_year": 2029,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": null
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": null
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": null
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "data",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is",
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2028 report on it shows $90,671 real property tax paid and $412,500 real property tax forgone, as the local government filed them, not as an auditor reported them"
+      ]
+    },
+    {
+      "name": "zero forgone, no first tax year on record",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "EZ-AGREEMENT",
+          "register": "ez",
+          "status": "matched",
+          "matched_on": "company name, city and date; the ordinance states no agreement number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 15,
+          "exemption_first_tax_year": null,
+          "reports": [
+            {
+              "report_year": 2025,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": 0
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": 0
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            },
+            {
+              "report_year": 2026,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": null
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": null
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": null
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2025 report on it shows $90,671 real property tax paid and $0 real property tax forgone, as the local government filed them, not as an auditor reported them; the exemption's first tax year is not established on this record, so the $0 does not show that the exemption forgoes nothing"
+      ]
+    },
+    {
+      "name": "zero forgone, the exemption had begun",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "EZ-AGREEMENT",
+          "register": "ez",
+          "status": "matched",
+          "matched_on": "company name, city and date; the ordinance states no agreement number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 15,
+          "exemption_first_tax_year": 2025,
+          "reports": [
+            {
+              "report_year": 2025,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": 0
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": 0
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "data",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is",
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2025 report on it shows $90,671 real property tax paid and $0 real property tax forgone, as the local government filed them, not as an auditor reported them, and the exemption began with tax year 2025"
+      ]
+    },
+    {
+      "name": "zero forgone, the exemption begins later",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "EZ-AGREEMENT",
+          "register": "ez",
+          "status": "matched",
+          "matched_on": "company name, city and date; the ordinance states no agreement number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 15,
+          "exemption_first_tax_year": 2028,
+          "reports": [
+            {
+              "report_year": 2025,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": 0
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": 0
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2025 report on it shows $90,671 real property tax paid and $0 real property tax forgone, as the local government filed them, not as an auditor reported them; the exemption's first tax year is 2028, too late for that report to cover it, so the $0 does not show that the exemption forgoes nothing"
+      ]
+    },
+    {
+      "name": "every figure blank, even with a first tax year",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "EZ-AGREEMENT",
+          "register": "ez",
+          "status": "matched",
+          "matched_on": "company name, city and date; the ordinance states no agreement number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 15,
+          "exemption_first_tax_year": 2025,
+          "reports": [
+            {
+              "report_year": 2026,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": null
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": null
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": null
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; no annual report on it names a year and states a tax figure"
+      ]
+    },
+    {
+      "name": "tax paid filed, tax forgone blank",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "EZ-AGREEMENT",
+          "register": "ez",
+          "status": "matched",
+          "matched_on": "company name, city and date; the ordinance states no agreement number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 15,
+          "exemption_first_tax_year": 2025,
+          "reports": [
+            {
+              "report_year": 2025,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": null
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2025 report on it shows $90,671 real property tax paid and tax forgone left blank, as the local government filed them, not as an auditor reported them"
+      ]
+    },
+    {
+      "name": "a forgone figure on a report that names no year",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "CRA-AGREEMENT",
+          "register": "cra",
+          "status": "matched",
+          "matched_on": "area number and company name",
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": 15,
+          "exemption_first_tax_year": null,
+          "reports": [
+            {
+              "report_year": null,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "previous year",
+                  "amount_usd": 100
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "previous year",
+                  "amount_usd": 200
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's community reinvestment area register [reference], as of 2026-12-17, lists a CRA agreement matched to this site's on area number and company name, for 15 years; no annual report on it names a year and states a tax figure"
+      ]
+    },
+    {
+      "name": "the running column carries the forgone figure",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "EZ-AGREEMENT",
+          "register": "ez",
+          "status": "matched",
+          "matched_on": "company name, city and date; the ordinance states no agreement number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 15,
+          "exemption_first_tax_year": null,
+          "reports": [
+            {
+              "report_year": 2028,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": 100.5
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": 100.5
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": 0
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": 50000
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "data",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is",
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2028 report on it shows $100.50 real property tax paid, $0 real property tax forgone and $50,000 real property tax forgone (its \"ytd\" column), as the local government filed them, not as an auditor reported them"
+      ]
+    },
+    {
+      "name": "a CRA report with a nonzero forgone figure",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "CRA-AGREEMENT",
+          "register": "cra",
+          "status": "matched",
+          "matched_on": "area number and company name",
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": 15,
+          "exemption_first_tax_year": null,
+          "reports": [
+            {
+              "report_year": 2027,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "previous year",
+                  "amount_usd": 24847
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "previous year",
+                  "amount_usd": 12423
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "data",
+      "reasons": [
+        "the incentive instruments are on the record",
+        "the State's community reinvestment area register [reference], as of 2026-12-17, lists a CRA agreement matched to this site's on area number and company name, for 15 years; the 2027 report on it shows $24,847 real property tax paid (its \"previous year\" column) and $12,423 real property tax forgone (its \"previous year\" column), as the local government filed them, not as an auditor reported them"
+      ]
+    },
+    {
+      "name": "a previous-year zero from before the exemption began",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "CRA-AGREEMENT",
+          "register": "cra",
+          "status": "matched",
+          "matched_on": "area number and company name",
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": 15,
+          "exemption_first_tax_year": 2027,
+          "reports": [
+            {
+              "report_year": 2027,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "previous year",
+                  "amount_usd": 24847
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "previous year",
+                  "amount_usd": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's community reinvestment area register [reference], as of 2026-12-17, lists a CRA agreement matched to this site's on area number and company name, for 15 years; the 2027 report on it shows $24,847 real property tax paid (its \"previous year\" column) and $0 real property tax forgone (its \"previous year\" column), as the local government filed them, not as an auditor reported them; the exemption's first tax year is 2027, too late for that report to cover it, so the $0 does not show that the exemption forgoes nothing"
+      ]
+    },
+    {
+      "name": "terms only: a TIF, with its first tax year on record",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "TIF",
+          "register": "tif",
+          "status": "matched",
+          "matched_on": "project name and date; the register carries no ordinance number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 30,
+          "exemption_first_tax_year": 2026,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's TIF register [reference], as of 2026-12-23, lists a TIF matched to this site's on project name and date, at an incentive rate of 100% for 30 years; that register publishes no dollar figure for any TIF"
+      ]
+    },
+    {
+      "name": "terms only, on a weaker key",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "TIF",
+          "register": "tif",
+          "status": "matched",
+          "matched_on": "party name and date (a weaker key); no resolution number is on the row",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 30,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's TIF register [reference], as of 2026-12-23, lists a TIF matched to this site's on party name and date (a weaker key), at an incentive rate of 100% for 30 years; that register publishes no dollar figure for any TIF"
+      ]
+    },
+    {
+      "name": "not on the register",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "X",
+          "register": "cra",
+          "status": "not_found",
+          "matched_on": null,
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": null,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the CRA agreement is not on the State's community reinvestment area register [reference] as of 2026-12-17; why it is absent is [open]"
+      ]
+    },
+    {
+      "name": "not expected on the register",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "X",
+          "register": "cra",
+          "status": "not_expected",
+          "matched_on": null,
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": null,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — no auditor's abatement report and no exemption ledger says what the trade cost"
+      ]
+    },
+    {
+      "name": "outside the State's registers",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "X",
+          "register": null,
+          "status": "outside_register",
+          "matched_on": null,
+          "register_data_date": null,
+          "rate_pct": null,
+          "term_years": null,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — no auditor's abatement report and no exemption ledger says what the trade cost"
+      ]
+    },
+    {
+      "name": "no feed",
+      "standing": "executed",
+      "rows": [],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost"
+      ]
+    },
+    {
+      "name": "two instruments, one listed and one missing",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "TIF",
+          "register": "tif",
+          "status": "matched",
+          "matched_on": "project name and date",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 30,
+          "exemption_first_tax_year": null,
+          "reports": []
+        },
+        {
+          "instrument": "X",
+          "register": "cra",
+          "status": "not_found",
+          "matched_on": null,
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": null,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's TIF register [reference], as of 2026-12-23, lists a TIF matched to this site's on project name and date, at an incentive rate of 100% for 30 years; that register publishes no dollar figure for any TIF",
+        "the CRA agreement is not on the State's community reinvestment area register [reference] as of 2026-12-17; why it is absent is [open]"
+      ]
+    },
+    {
+      "name": "listed by the State, no instrument text held",
+      "standing": "absent",
+      "rows": [
+        {
+          "instrument": "TIF",
+          "register": "tif",
+          "status": "matched",
+          "matched_on": "project name and date",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 30,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "gap",
+      "reasons": [
+        "no incentive instrument's own text is on the record, and no auditor's abatement report is",
+        "the State's TIF register [reference], as of 2026-12-23, lists a TIF matched to this site's on project name and date, at an incentive rate of 100% for 30 years; that register publishes no dollar figure for any TIF"
+      ]
+    },
+    {
+      "name": "a qualifying report, no instrument text held",
+      "standing": "absent",
+      "rows": [
+        {
+          "instrument": "EZ-AGREEMENT",
+          "register": "ez",
+          "status": "matched",
+          "matched_on": "company name, city and date; the ordinance states no agreement number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 15,
+          "exemption_first_tax_year": null,
+          "reports": [
+            {
+              "report_year": 2028,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": 412500
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": 412500
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "no incentive instrument's own text is on the record, and no auditor's abatement report is",
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2028 report on it shows $90,671 real property tax paid and $412,500 real property tax forgone, as the local government filed them, not as an auditor reported them"
+      ]
+    },
+    {
+      "name": "listed by the State, no register of the site's own",
+      "standing": null,
+      "rows": [
+        {
+          "instrument": "TIF",
+          "register": "tif",
+          "status": "matched",
+          "matched_on": "project name and date",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 30,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "gap",
+      "reasons": [
+        "no incentive instrument's own text is on the record, and no auditor's abatement report is",
+        "the State's TIF register [reference], as of 2026-12-23, lists a TIF matched to this site's on project name and date, at an incentive rate of 100% for 30 years; that register publishes no dollar figure for any TIF"
+      ]
+    },
+    {
+      "name": "a qualifying report, no register of the site's own",
+      "standing": null,
+      "rows": [
+        {
+          "instrument": "EZ-AGREEMENT",
+          "register": "ez",
+          "status": "matched",
+          "matched_on": "company name, city and date; the ordinance states no agreement number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 15,
+          "exemption_first_tax_year": null,
+          "reports": [
+            {
+              "report_year": 2028,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": 412500
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": 412500
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "no incentive instrument's own text is on the record, and no auditor's abatement report is",
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2028 report on it shows $90,671 real property tax paid and $412,500 real property tax forgone, as the local government filed them, not as an auditor reported them"
+      ]
+    },
+    {
+      "name": "listed by the State, held only as a draft",
+      "standing": "unadopted",
+      "rows": [
+        {
+          "instrument": "TIF",
+          "register": "tif",
+          "status": "matched",
+          "matched_on": "project name and date",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 30,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "gap",
+      "reasons": [
+        "an incentive instrument is on the record only as a proposed or unexecuted text, and no auditor's abatement report is on the record",
+        "the State's TIF register [reference], as of 2026-12-23, lists a TIF matched to this site's on project name and date, at an incentive rate of 100% for 30 years; that register publishes no dollar figure for any TIF"
+      ]
+    },
+    {
+      "name": "not on the register, no instrument text held",
+      "standing": "absent",
+      "rows": [
+        {
+          "instrument": "X",
+          "register": "tif",
+          "status": "not_found",
+          "matched_on": null,
+          "register_data_date": "2026-12-23",
+          "rate_pct": null,
+          "term_years": null,
+          "exemption_first_tax_year": null,
+          "reports": []
+        }
+      ],
+      "status": "gap",
+      "reasons": [
+        "no fiscal accounting and no incentive instrument is on the record",
+        "the TIF is not on the State's TIF register [reference] as of 2026-12-23; why it is absent is [open]"
+      ]
+    }
+  ]
+}
