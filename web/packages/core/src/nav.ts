@@ -462,6 +462,13 @@ export function networkTabs(hypotheses: HypothesisItem[] = []): NavItem[] {
           blurb: "What running Watermark costs — energy, water, carbon",
         },
         { divider: true as const },
+        // Who keeps the record, where it is stored and what a reader may reuse (#2422): the
+        // three answers a reader is entitled to, including the parts not finished.
+        {
+          label: "How it's kept",
+          href: "/about/keeping",
+          blurb: "Who keeps it, where, and what you may reuse",
+        },
         { label: "Contributing", href: "/about/contributing" },
         { label: "Privacy", href: "/privacy", blurb: "What we do and don't collect" },
       ],

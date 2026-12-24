@@ -391,6 +391,13 @@ web/                     # @watermark/site — the Astro app
   sites/                 # GENERATED per-site offline bundles (git-ignored; `mise run //web:bundles`)
 ```
 
+## Licence
+
+The site's own content and the bundle feeds it reads are CC BY 4.0, and the code is MIT.
+See [`LICENSE-DATA.md`](../LICENSE-DATA.md) and [`LICENSE`](../LICENSE) at the repository
+root. Source documents and reference datasets keep their source's terms. The reader-facing
+statement is `/about/keeping`.
+
 ## Status / roadmap
 
 **Shipped — the two-tier site (Epic [#54](https://github.com/watermark-directory/the-watermark-directory/issues/54)) is
