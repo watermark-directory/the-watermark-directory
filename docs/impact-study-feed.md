@@ -161,8 +161,9 @@ silent about the place, which has an air shed, a water supply and a receiving st
 is proposed there.
 
 A **place baseline** (`watermark.site.study_baseline`) is the other answer such a chapter can
-give: what the record says about the place now, from feeds that exist with or without a
-project. It rides the chapter's row as `baseline`, beside `model`, and is omitted where no
+give: what the record says about the place now, from records that exist with or without a
+project. Those are the bundle's feeds and the site's `PlaceRecords`, which are committed
+records keyed to the place that no feed carries. It rides the chapter's row as `baseline`, beside `model`, and is omitted where no
 baseline is defined for the chapter.
 
 - **It never reads the facility.** `build_study_baselines` drops the `facility` feed before
@@ -184,16 +185,34 @@ baseline is defined for the chapter.
   reader (`studyBaseline`) and no composer; `study.guardrails.test.ts` sweeps every bundle's
   blocks for the grammar.
 
-One baseline is defined: `air`, the county's reported toxic air releases from the `rsei` feed.
-It is `partial` at every site by its own scope, since it reads the Toxics Release Inventory
-and no ambient measurement. It replaced a read of the same feed the watch panel made for
-itself at render time, which appeared only where no project was disclosed.
+Two baselines are defined.
 
-The other six are open. `water-supply`, `groundwater`, `stormwater`, `heat` and `fiscal` each
-have a plausible baseline, and each needs a per-site feed the bundle does not carry yet (state
-water-withdrawal registrations, well logs, Atlas-14 rainfall, low-flow statistics, local
-incentive registers). `balance` synthesizes the screens and has no state of its own; a test
-keeps a baseline off it.
+`air` is the county's reported toxic air releases from the `rsei` feed. It is `partial` at
+every site by its own scope, since it reads the Toxics Release Inventory and no ambient
+measurement. It replaced a read of the same feed the watch panel made for itself at render
+time, which appeared only where no project was disclosed.
+
+`water-supply` is the county's entries in Ohio's register of large water withdrawals
+(`data/reference/ohio-water-withdrawal/<county>.yaml`): how many facilities are registered,
+what they reported taking from the ground and the streams in the latest filed year, how much
+of that was public water systems, and the largest withdrawals by name. It is `partial` by
+scope too: it reads what is taken, and no measure of what the sources can yield.
+
+- **The year is the latest one most registrants have filed for.** A year still being filed
+  would total a fraction of the county and read as a drop in its withdrawals.
+- **A county not yet pulled is a gap that says so.** The register is public, so the gap says
+  it "has not been pulled into this site's record" and does not read as a record someone
+  withheld. `watermark water-withdrawal --county <name>` pulls one. Four counties are
+  committed today.
+- ⚠️ **The register is keyed by state and county.** Fort Wayne is in Allen County, Indiana,
+  whose name resolves to the same file as Allen County, Ohio. `load_place_records` reads the
+  file only for an Ohio site and only when the register's own `meta` names that county; a
+  test pins that Fort Wayne reads a gap and never Lima's county.
+
+The other five are open. `groundwater`, `stormwater`, `heat` and `fiscal` each have a
+plausible baseline, and each needs a per-site record the bundle does not read yet (well logs,
+Atlas-14 rainfall, low-flow statistics, local incentive registers). `balance` synthesizes the
+screens and has no state of its own; a test keeps a baseline off it.
 
 ## 8. What deliberately did not change
 

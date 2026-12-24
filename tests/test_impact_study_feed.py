@@ -402,7 +402,10 @@ def test_the_shipped_feed_carries_the_place_baseline_beside_the_model(lima_bundl
     assert baseline["status"] == "partial"
     assert baseline["sources"] and "Allen County" in baseline["sources"][0]
     assert all(s["evidence"] == "verified" for s in baseline["stats"])
-    assert [c for c, r in by.items() if "baseline" in r] == ["air"]
+    assert [c for c, r in by.items() if "baseline" in r] == ["water-supply", "air"]
+    water = by["water-supply"]["baseline"]
+    assert water["status"] == "partial" and "Allen County, OH" in water["sources"][0]
+    assert water["table"]["rows"][0][0] == "LIMA CITY PWS-AUGLAIZE"
 
 
 def test_lima_reads_data_dominant_with_fiscal_the_one_partial(lima_bundle: Path) -> None:

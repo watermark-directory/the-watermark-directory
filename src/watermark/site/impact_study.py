@@ -53,7 +53,7 @@ from watermark.site.feeds import (
     StudyStat,
 )
 from watermark.site.readiness import State
-from watermark.site.study_baseline import build_study_baselines
+from watermark.site.study_baseline import PlaceRecords, build_study_baselines
 from watermark.sites import FACILITY_ENDED
 
 # --- JS-parity primitives ---------------------------------------------------------------
@@ -1907,6 +1907,7 @@ def build_impact_study(
     feed_counts: Mapping[str, int],
     facility_domain: State,
     modules: Mapping[str, Sequence[StudyModule]] | None = None,
+    place: PlaceRecords | None = None,
 ) -> list[ImpactStudyItem]:
     """Project the assembled feeds into the ``impact-study`` rows — 15 chapters, always.
 
@@ -1932,7 +1933,7 @@ def build_impact_study(
     key = facility.get("key") if facility is not None else None
     # The place baselines (#2419) are built from the feeds alone and attached to every row
     # that defines one, whatever its verdict: the place has a state with or without a project.
-    baselines = build_study_baselines(payloads_by_feed)
+    baselines = build_study_baselines(payloads_by_feed, place)
     unhosted = set(baselines) - _CHAPTER_IDS
     if unhosted:
         raise ValueError(f"impact-study: baselines for unknown chapter(s) {sorted(unhosted)}")

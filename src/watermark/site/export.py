@@ -178,6 +178,7 @@ from watermark.site.readiness import (
     compute_readiness,
     domain_states,
 )
+from watermark.site.study_baseline import load_place_records
 from watermark.site.study_modules import build_study_modules, module_triggers
 from watermark.sites import (
     active_profile,
@@ -1210,6 +1211,8 @@ def _impact_study_feed(feeds: Sequence[_Feed], settings: Settings) -> _Feed:
         feed_counts=feed_counts,
         facility_domain=states["facility"],
         modules=modules,
+        # The committed records a place baseline reads that are not feeds (#2419).
+        place=load_place_records(active_profile(settings), settings.data_dir),
     )
     return _collection_feed("impact-study", ImpactStudyItem, rows)
 

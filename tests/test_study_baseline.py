@@ -8,6 +8,7 @@ domain cannot rise on it), and a thin record is a stated gap with no figures.
 from __future__ import annotations
 
 from collections.abc import Mapping
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -23,7 +24,15 @@ from watermark.site.feeds import (
 )
 from watermark.site.impact_study import build_impact_study
 from watermark.site.readiness import _inquiry_state
-from watermark.site.study_baseline import BASELINES, build_study_baselines
+from watermark.site.study_baseline import (
+    BASELINES,
+    PlaceRecords,
+    build_study_baselines,
+    load_place_records,
+)
+from watermark.sites import SITES
+
+_DATA = Path(__file__).resolve().parents[1] / "data"
 
 _PROJECT_CHAPTERS = (
     "water-supply",
@@ -125,6 +134,168 @@ def test_air_baseline_without_the_inventory_is_a_stated_gap(payloads: dict[str, 
     assert b.status_reasons == [gap.missing_record]
 
 
+# --- the water-supply baseline -------------------------------------------------------------
+
+
+def _series(**by_year: float | None) -> list[dict[str, Any]]:
+    return [
+        {"year": int(y[1:]), "total_mg": v, "count": 1, "monthly_mg": {}}
+        for y, v in by_year.items()
+    ]
+
+
+def _withdrawer(
+    name: str,
+    *,
+    use: str = "Industry",
+    status: str = "Active",
+    ground: list[dict[str, Any]] | None = None,
+    surface: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    return {
+        "name": name,
+        "primary_use_type": use,
+        "status": status,
+        "ground_water": ground or [],
+        "surface_water": surface or [],
+        "returns": [],
+    }
+
+
+def _register(*facilities: dict[str, Any]) -> dict[str, Any]:
+    rows = facilities or (
+        _withdrawer("CITY PWS", use="Public", surface=_series(y2023=900.0, y2024=1000.04)),
+        _withdrawer("QUARRY", ground=_series(y2023=200.0, y2024=250.5)),
+        _withdrawer("CLOSED PLANT", status="Inactive"),
+    )
+    return {"meta": {"county": "Test", "state": "OH"}, "facilities": list(rows)}
+
+
+def _water(register: dict[str, Any] | None, *, state_fips: str = "39") -> StudyBaseline:
+    place = PlaceRecords(county_name="Test County, OH", state_fips=state_fips, withdrawals=register)
+    return build_study_baselines({}, place)["water-supply"]
+
+
+def test_water_baseline_reads_the_countys_registered_withdrawals() -> None:
+    b = _water(_register())
+
+    assert b.status == "partial"  # what is taken, never what the source can yield
+    assert len(b.status_reasons) == 1 and "withdrawals only" in b.status_reasons[0]
+    by = {s.label: s for s in b.stats}
+    assert list(by) == [
+        "Facilities registered to withdraw water",
+        "Reported withdrawal, 2024",
+        "Public water systems, 2024",
+    ]
+    assert by["Facilities registered to withdraw water"].value == "2"
+    assert by["Facilities registered to withdraw water"].unit == "active, of 3 registered"
+    assert by["Reported withdrawal, 2024"].value == "1,250.5"
+    assert by["Reported withdrawal, 2024"].sub == (
+        "ground 250.5 · surface 1,000.0 · 2 facilities reporting"
+    )
+    assert by["Public water systems, 2024"].value == "1,000.0"
+    assert by["Public water systems, 2024"].sub == "1 system · ground 0.0 · surface 1,000.0"
+    assert all(s.evidence == "verified" and s.basis == "grounded" for s in b.stats)
+    assert b.sources and "R.C. 1521.16" in b.sources[0] and "Test County, OH" in b.sources[0]
+    assert b.table is not None
+    assert b.table.caption == "Every withdrawal reported for 2024"
+    assert b.table.rows == [
+        ["CITY PWS", "Public", "surface", "1,000.0"],
+        ["QUARRY", "Industry", "ground", "250.5"],
+    ]
+    assert b.gaps == [] and b.caveats
+
+
+def test_water_baseline_does_not_total_a_year_still_being_filed() -> None:
+    # Three registrants filed for 2023; one has filed for 2024 so far. 2024's total would
+    # read as a two-thirds drop in the county's withdrawals, so the baseline stays on 2023.
+    register = _register(
+        _withdrawer("A", ground=_series(y2023=100.0, y2024=110.0)),
+        _withdrawer("B", ground=_series(y2023=100.0)),
+        _withdrawer("C", surface=_series(y2023=100.0)),
+    )
+    labels = [s.label for s in _water(register).stats]
+    assert "Reported withdrawal, 2023" in labels
+    assert not any("2024" in label for label in labels)
+
+
+def test_water_baseline_treats_a_blank_report_as_no_report() -> None:
+    register = _register(
+        _withdrawer("FILED", ground=_series(y2024=40.0)),
+        _withdrawer("BLANK", ground=_series(y2024=None)),
+    )
+    by = {s.label: s for s in _water(register).stats}
+    assert by["Reported withdrawal, 2024"].sub.endswith("1 facility reporting")  # type: ignore[union-attr]
+
+
+def test_water_baseline_with_registrations_and_no_reports_states_the_count_only() -> None:
+    b = _water(_register(_withdrawer("NEVER FILED")))
+
+    assert b.status == "partial"
+    assert [s.label for s in b.stats] == ["Facilities registered to withdraw water"]
+    assert b.table is None
+
+
+def test_water_baseline_names_the_largest_withdrawers_and_says_how_many() -> None:
+    register = _register(
+        *(_withdrawer(f"W{i}", ground=_series(y2024=float(i * 10))) for i in range(1, 8)),
+        _withdrawer("ZERO", ground=_series(y2024=0.0)),
+    )
+    table = _water(register).table
+
+    assert table is not None
+    assert table.caption == "The 5 largest of 7 withdrawals reported for 2024"  # ZERO took none
+    assert [r[0] for r in table.rows] == ["W7", "W6", "W5", "W4", "W3"]
+
+
+@pytest.mark.parametrize(
+    "register", [None, {"meta": {}, "facilities": []}], ids=["absent", "empty"]
+)
+def test_water_baseline_for_an_ohio_county_not_yet_pulled_says_the_register_is_public(
+    register: dict[str, Any] | None,
+) -> None:
+    b = _water(register)
+
+    assert b.status == "gap" and b.stats == [] and b.table is None
+    gap = b.gaps[0]
+    assert "have not been pulled" in gap.missing_record
+    assert not gap.missing_record.lower().startswith("no ")
+    # The record exists and is public; the gap is this repository's, and the copy says so.
+    assert gap.producer is not None
+    assert "publishes the register" in gap.producer
+    assert "watermark" not in gap.producer  # reader copy carries no command
+
+
+def test_water_baseline_outside_ohio_does_not_promise_a_pull_that_cannot_run() -> None:
+    b = _water(None, state_fips="18")
+
+    assert b.status == "gap"
+    assert "covers Ohio only" in b.gaps[0].missing_record
+    assert "watermark" not in (b.gaps[0].producer or "")
+
+
+def test_a_county_name_shared_across_states_never_reads_the_other_states_register() -> None:
+    """Fort Wayne is in Allen County, Indiana. Its county name resolves to the same file as
+    Allen County, Ohio, which is Lima's. Reading it would put Lima's water on Fort Wayne's page."""
+    fort_wayne = load_place_records(SITES["fort-wayne"], _DATA)
+    lima = load_place_records(SITES["lima"], _DATA)
+
+    assert (_DATA / "reference" / "ohio-water-withdrawal" / "allen.yaml").is_file()
+    assert fort_wayne.state_fips == "18" and fort_wayne.withdrawals is None
+    assert lima.withdrawals is not None and lima.withdrawals["meta"]["county"] == "Allen"
+    assert build_study_baselines({}, fort_wayne)["water-supply"].status == "gap"
+    assert build_study_baselines({}, lima)["water-supply"].status == "partial"
+
+
+def test_a_register_filed_under_the_wrong_county_is_treated_as_absent(tmp_path: Path) -> None:
+    folder = tmp_path / "reference" / "ohio-water-withdrawal"
+    folder.mkdir(parents=True)
+    (folder / "allen.yaml").write_text(
+        "meta:\n  county: Wood\n  state: OH\nfacilities:\n- name: X\n", encoding="utf-8"
+    )
+    assert load_place_records(SITES["lima"], tmp_path).withdrawals is None
+
+
 # --- rule 1: a baseline never reads the facility -------------------------------------------
 
 
@@ -133,16 +304,20 @@ def test_a_baseline_is_the_same_with_a_project_without_one_and_with_one_that_end
     facility = {"key": "campus", "primary": True, "kind": "data_center", "status": "construction"}
     ended = {**facility, "status": "rejected", "status_reached": "investigation"}
 
-    alone = build_study_baselines({"rsei": rsei})
-    assert build_study_baselines({"rsei": rsei, "facility": [facility]}) == alone
-    assert build_study_baselines({"rsei": rsei, "facility": [ended]}) == alone
+    place = PlaceRecords(county_name="Test County, OH", state_fips="39", withdrawals=_register())
+    alone = build_study_baselines({"rsei": rsei}, place)
+    assert all(b.status == "partial" for b in alone.values())
+    assert build_study_baselines({"rsei": rsei, "facility": [facility]}, place) == alone
+    assert build_study_baselines({"rsei": rsei, "facility": [ended]}, place) == alone
 
 
 def test_no_composer_is_handed_the_facility_feed(monkeypatch: pytest.MonkeyPatch) -> None:
     seen: list[set[str]] = []
 
-    def spy(payloads: Mapping[str, Any]) -> StudyBaseline:
+    def spy(payloads: Mapping[str, Any], records: PlaceRecords) -> StudyBaseline:
         seen.append(set(payloads))
+        # The place records have no field a facility could ride in on.
+        assert set(vars(records)) == {"county_name", "state_fips", "withdrawals"}
         return StudyBaseline(title="T", dek="D", status="partial", stats=[_stat()], sources=["S"])
 
     monkeypatch.setattr(study_baseline, "BASELINES", {"air": spy})
@@ -165,6 +340,9 @@ def test_a_watching_chapter_carries_its_baseline_and_stays_a_watch() -> None:
     rsei = _rsei(_reporter("BIG", 2000.0))
     by = _rows({"rsei": rsei}, {"rsei": 1})
 
+    # A defined baseline rides the row even as a stated gap: no place records were handed in.
+    assert by["water-supply"].model.status == "na"
+    assert by["water-supply"].baseline is not None and by["water-supply"].baseline.status == "gap"
     air = by["air"]
     assert air.model.status == "na"
     assert air.model.stats == [] and air.model.gaps == []  # the screen still says nothing
@@ -187,7 +365,7 @@ def test_inquiry_does_not_rise_on_baseline_content(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(study_baseline, "BASELINES", {})
     before = statuses()
 
-    def substantive(_: Mapping[str, Any]) -> StudyBaseline:
+    def substantive(_: Mapping[str, Any], __: PlaceRecords) -> StudyBaseline:
         return StudyBaseline(title="T", dek="D", status="data", stats=[_stat()], sources=["S"])
 
     monkeypatch.setattr(study_baseline, "BASELINES", dict.fromkeys(before, substantive))

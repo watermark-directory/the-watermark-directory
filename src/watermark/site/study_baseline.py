@@ -9,10 +9,11 @@ this place now, from records that exist regardless of any project?
 Three rules, each enforced here or in the model and not left to convention:
 
 - **A baseline never reads the facility.** :func:`build_study_baselines` takes the bundle's
-  feed payloads and nothing else. It is the same for a site with a project, a site without
-  one, and a site whose project ended. A composer that reached for the ``facility`` feed
-  would be a project screen under another name, and a test builds every baseline with that
-  feed present and absent and requires the two to be equal.
+  feed payloads, with ``facility`` removed, and the site's :class:`PlaceRecords`: committed
+  records keyed to the place that are not bundle feeds. It is the same for a site with a
+  project, a site without one, and a site whose project ended. A composer that reached for
+  the ``facility`` feed would be a project screen under another name, and a test builds every
+  baseline with that feed present and absent and requires the two to be equal.
 - **A baseline never moves a verdict.** It rides beside the chapter model on the
   ``impact-study`` row (:class:`~watermark.site.feeds.StudyBaseline`). The chapter's status,
   the ``na`` watch state and the ``inquiry`` readiness domain read the model alone.
@@ -25,18 +26,29 @@ Three rules, each enforced here or in the model and not left to convention:
 Composed in Python only, like :mod:`watermark.site.study_modules`. There is no ``study.ts``
 mirror; the frontend renders the block as shipped.
 
-One baseline is defined today: ``air``, from the county's Toxics Release Inventory rows in the
-``rsei`` feed. It replaces a render-time read of the same feed that the frontend's Watch panel
-made for itself, which showed only where no project was disclosed and carried no tag or
-citation of its own.
+Two baselines are defined today.
+
+``air`` reads the county's Toxics Release Inventory rows in the ``rsei`` feed. It replaces a
+render-time read of the same feed that the frontend's Watch panel made for itself, which showed
+only where no project was disclosed and carried no tag or citation of its own.
+
+``water-supply`` reads the county's entries in Ohio's register of large water withdrawals
+(``data/reference/ohio-water-withdrawal/<county>.yaml``): who is registered to take water from
+the ground and the streams, and what they reported taking. ⚠️ The register is keyed by state
+AND county. Fort Wayne sits in Allen County, Indiana, whose name resolves to the same file as
+Allen County, Ohio; :func:`load_place_records` refuses a register whose state is not the
+site's, and a test pins that Fort Wayne reads a gap and never Lima's county.
 """
 
 from __future__ import annotations
 
 import math
 from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
+from watermark.hydrology.connectors.ohio_water_withdrawal import county_slug
 from watermark.site.feeds import (
     StudyBaseline,
     StudyBaselineColumn,
@@ -44,8 +56,63 @@ from watermark.site.feeds import (
     StudyGap,
     StudyStat,
 )
+from watermark.sites import SiteProfile
+from watermark.yamlio import safe_load
 
 _EN_DASH = "\u2013"
+_OHIO_FIPS = "39"
+
+
+@dataclass(frozen=True)
+class PlaceRecords:
+    """The committed, place-keyed records a baseline reads that are not bundle feeds.
+
+    Loaded once per export by :func:`load_place_records`. It carries no field of the site's
+    facility, by construction: what a project is or is not has no bearing on a baseline.
+    """
+
+    county_name: str = ""  # as the profile cites it ("Allen County, OH")
+    state_fips: str = ""  # two digits ("39" is Ohio); "" when the caller has no site
+    # The county's Ohio DNR water-withdrawal register, as committed (`meta` + `facilities`).
+    # None where it is not committed, and for every site outside Ohio.
+    withdrawals: Mapping[str, Any] | None = None
+
+    @property
+    def county(self) -> str:
+        """The bare county name ("Allen")."""
+        return self.county_name.split(" County")[0].strip()
+
+
+def load_place_records(profile: SiteProfile, data_dir: Path) -> PlaceRecords:
+    """Read the place-keyed records committed for ``profile``'s county.
+
+    The withdrawal register is Ohio's, filed by county name. A county name is not unique
+    across states, so the file is read only for an Ohio site, and only when the register's own
+    ``meta`` names the same county in Ohio. A register that disagrees is treated as absent.
+    """
+    state_fips = (profile.rsei_fips or "")[:2]
+    records = PlaceRecords(county_name=profile.county_name, state_fips=state_fips)
+    if state_fips != _OHIO_FIPS:
+        return records
+    path = (
+        data_dir
+        / "reference"
+        / "ohio-water-withdrawal"
+        / f"{county_slug(profile.county_name)}.yaml"
+    )
+    if not path.is_file():
+        return records
+    doc = safe_load(path.read_text(encoding="utf-8"))
+    meta = doc.get("meta") if isinstance(doc, Mapping) else None
+    if (
+        not isinstance(meta, Mapping)
+        or str(meta.get("state") or "") != "OH"
+        or county_slug(str(meta.get("county") or "")) != county_slug(profile.county_name)
+    ):
+        return records
+    return PlaceRecords(county_name=profile.county_name, state_fips=state_fips, withdrawals=doc)
+
+
 # How many of the largest reporters the supporting table lists.
 _TOP_REPORTERS = 5
 
@@ -75,7 +142,7 @@ _AIR_GAP = StudyGap(
         "the county's Toxics Release Inventory rows (EPA RSEI), which this site's bundle "
         "does not carry"
     ),
-    producer="EPA's RSEI public data set, pulled by county (`watermark rsei`)",
+    producer="EPA, which publishes the RSEI public data set by county",
 )
 _AIR_CAVEATS = (
     "These are reported pounds. They are not a concentration, and they are not the dispersion "
@@ -93,7 +160,7 @@ _AIR_SCOPE = (
 )
 
 
-def _air_baseline(payloads: Mapping[str, Any]) -> StudyBaseline:
+def _air_baseline(payloads: Mapping[str, Any], records: PlaceRecords) -> StudyBaseline:
     """The county's reported toxic air releases, from the ``rsei`` feed."""
     rsei = payloads.get("rsei")
     facilities = rsei.get("facilities") if isinstance(rsei, Mapping) else None
@@ -180,23 +247,238 @@ def _air_baseline(payloads: Mapping[str, Any]) -> StudyBaseline:
     )
 
 
-# chapter id → its baseline composer. A chapter absent from this map has no baseline DEFINED
-# and ships no block. Add one by registering a composer over feed payloads; never by adding a
+# --- water supply: the county's registered withdrawals -------------------------------------
+
+# How many of the largest withdrawers the supporting table lists.
+_TOP_WITHDRAWERS = 5
+# A reporting year counts as filed once this share of the prior years' registrants have
+# reported for it. Below it the year is still being filed, and its total would understate.
+_FILED_SHARE = 0.75
+
+_WATER_TITLE = "What is already taken from the ground and the streams here"
+_WATER_DEK = (
+    "The large water withdrawals registered in this county and what each reported taking. A "
+    "new user draws on the same sources."
+)
+_WATER_SOURCE = "Ohio DNR Water Withdrawal Facilities Registration Program"
+_WATER_CAVEATS = (
+    "Only a facility able to withdraw more than 100,000 gallons a day has to register. "
+    "Household wells and other small withdrawals are not counted.",
+    "A withdrawal is not consumption. The register also records water returned to its "
+    "source, and this baseline does not net that out.",
+    "The total adds each registration's own report. A system with more than one registered "
+    "intake files for each, and the register does not say whether water moves between them.",
+    "The figures are county-wide and self-reported. A customer on a public water system is "
+    "inside that system's total, not listed under its own name.",
+)
+_WATER_SCOPE = (
+    "withdrawals only — this baseline reads what is taken from the ground and the streams, "
+    "and no measure of what those sources can yield"
+)
+_WATER_WOULD_SCREEN = (
+    "what is already withdrawn from the ground and the streams in this county, before any new user."
+)
+
+
+def _mg(n: float) -> str:
+    """Million gallons to the tenth, with thousands separators."""
+    return f"{n:,.1f}"
+
+
+def _year_totals(facility: Mapping[str, Any], series: str) -> dict[int, float]:
+    """One facility's reported totals by year for ``series``; a blank report is not a zero."""
+    out: dict[int, float] = {}
+    for row in facility.get(series) or []:
+        if not isinstance(row, Mapping):
+            continue
+        year, total = row.get("year"), row.get("total_mg")
+        if isinstance(year, int) and isinstance(total, int | float) and math.isfinite(total):
+            out[year] = out.get(year, 0.0) + float(total)
+    return out
+
+
+def _filed_year(reporting: Mapping[int, int]) -> int | None:
+    """The latest year most registrants have filed for (``reporting``: year → facilities)."""
+    for year in sorted(reporting, reverse=True):
+        prior = max(reporting.get(year - 1, 0), reporting.get(year - 2, 0))
+        if reporting[year] >= _FILED_SHARE * prior:
+            return year
+    return None
+
+
+def _source_words(ground: float, surface: float) -> str:
+    if ground > 0 and surface > 0:
+        return "ground and surface"
+    return "surface" if surface > 0 else "ground"
+
+
+def _water_gap(records: PlaceRecords) -> StudyBaseline:
+    if records.state_fips == _OHIO_FIPS:
+        gap = StudyGap(
+            would_screen=_WATER_WOULD_SCREEN,
+            missing_record=(
+                "the county's entries in Ohio's register of large water withdrawals, which "
+                "have not been pulled into this site's record"
+            ),
+            # Reader copy: the pull command lives in the reference README, not on the page.
+            producer="Ohio DNR, Division of Water Resources, which publishes the register",
+        )
+    else:
+        gap = StudyGap(
+            would_screen=_WATER_WOULD_SCREEN,
+            missing_record=(
+                "a state register of large water withdrawals for this county; the one this "
+                "baseline reads covers Ohio only"
+            ),
+            producer="the state agency that registers water withdrawals here",
+        )
+    return StudyBaseline(
+        title=_WATER_TITLE,
+        dek=_WATER_DEK,
+        status="gap",
+        status_reasons=[gap.missing_record],
+        gaps=[gap],
+    )
+
+
+def _water_baseline(payloads: Mapping[str, Any], records: PlaceRecords) -> StudyBaseline:
+    """The county's registered water withdrawals, from Ohio DNR's register."""
+    doc = records.withdrawals
+    facilities = [f for f in (doc or {}).get("facilities") or [] if isinstance(f, Mapping)]
+    if not facilities:
+        return _water_gap(records)
+
+    county = records.county_name or f"{records.county} County, OH"
+    active = sum(1 for f in facilities if f.get("status") == "Active")
+    stats = [
+        StudyStat(
+            label="Facilities registered to withdraw water",
+            value=str(active),
+            unit=f"active, of {len(facilities)} registered",
+            evidence="verified",
+            basis="grounded",
+            sub=county,
+            source=_WATER_SOURCE,
+        )
+    ]
+
+    # (ground, surface) reported by each facility, by year.
+    ground = [_year_totals(f, "ground_water") for f in facilities]
+    surface = [_year_totals(f, "surface_water") for f in facilities]
+    reporting: dict[int, int] = {}
+    for g, s in zip(ground, surface, strict=True):
+        for reported in set(g) | set(s):
+            reporting[reported] = reporting.get(reported, 0) + 1
+    year = _filed_year(reporting)
+
+    table = None
+    if year is not None:
+        rows = [
+            (f, g.get(year, 0.0), s.get(year, 0.0))
+            for f, g, s in zip(facilities, ground, surface, strict=True)
+            if year in g or year in s
+        ]
+        total_ground = sum(g for _, g, _ in rows)
+        total_surface = sum(s for _, _, s in rows)
+        stats.append(
+            StudyStat(
+                label=f"Reported withdrawal, {year}",
+                value=_mg(total_ground + total_surface),
+                unit="million gal",
+                evidence="verified",
+                basis="grounded",
+                sub=(
+                    f"ground {_mg(total_ground)} · surface {_mg(total_surface)} · "
+                    f"{len(rows)} {'facility' if len(rows) == 1 else 'facilities'} reporting"
+                ),
+                source=_WATER_SOURCE,
+            )
+        )
+        public = [(g, s) for f, g, s in rows if f.get("primary_use_type") == "Public"]
+        if public:
+            public_ground = sum(g for g, _ in public)
+            public_surface = sum(s for _, s in public)
+            stats.append(
+                StudyStat(
+                    label=f"Public water systems, {year}",
+                    value=_mg(public_ground + public_surface),
+                    unit="million gal",
+                    evidence="verified",
+                    basis="grounded",
+                    sub=(
+                        f"{len(public)} {'system' if len(public) == 1 else 'systems'} · "
+                        f"ground {_mg(public_ground)} · surface {_mg(public_surface)}"
+                    ),
+                    source=_WATER_SOURCE,
+                )
+            )
+        withdrawers = sorted(
+            ((f, g, s) for f, g, s in rows if g + s > 0),
+            key=lambda r: (-(r[1] + r[2]), str(r[0].get("name") or "")),
+        )
+        shown = withdrawers[:_TOP_WITHDRAWERS]
+        if shown:
+            table = StudyBaselineTable(
+                caption=(
+                    f"The {len(shown)} largest of {len(withdrawers)} withdrawals reported "
+                    f"for {year}"
+                    if len(withdrawers) > len(shown)
+                    else f"Every withdrawal reported for {year}"
+                ),
+                columns=[
+                    StudyBaselineColumn(label="Registration"),
+                    StudyBaselineColumn(label="Use"),
+                    StudyBaselineColumn(label="Source"),
+                    StudyBaselineColumn(label=f"Withdrawn {year} (million gal)", numeric=True),
+                ],
+                rows=[
+                    [
+                        str(f.get("name") or "—"),
+                        str(f.get("primary_use_type") or "—"),
+                        _source_words(g, s),
+                        _mg(g + s),
+                    ]
+                    for f, g, s in shown
+                ],
+            )
+
+    return StudyBaseline(
+        title=_WATER_TITLE,
+        dek=_WATER_DEK,
+        status="partial",
+        status_reasons=[_WATER_SCOPE],
+        stats=stats,
+        table=table,
+        caveats=list(_WATER_CAVEATS),
+        sources=[
+            "Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration "
+            f"Program (R.C. 1521.16) — {county}"
+        ],
+    )
+
+
+# chapter id → its baseline composer, in chapter order. A chapter absent from this map has no
+# baseline DEFINED and ships no block. Add one by registering a composer; never by adding a
 # placeholder that says a record is missing.
-BASELINES: dict[str, Callable[[Mapping[str, Any]], StudyBaseline]] = {
+BASELINES: dict[str, Callable[[Mapping[str, Any], PlaceRecords], StudyBaseline]] = {
+    "water-supply": _water_baseline,
     "air": _air_baseline,
 }
 
 
-def build_study_baselines(payloads_by_feed: Mapping[str, Any]) -> dict[str, StudyBaseline]:
+def build_study_baselines(
+    payloads_by_feed: Mapping[str, Any], records: PlaceRecords | None = None
+) -> dict[str, StudyBaseline]:
     """Every defined baseline for one site, keyed by its host chapter.
 
     ``payloads_by_feed`` is what :func:`~watermark.site.impact_study.build_impact_study` is
     handed. The ``facility`` feed is dropped before any composer runs, so a baseline cannot
-    read the project even by accident.
+    read the project even by accident. ``records`` are the site's committed place records;
+    without them a baseline that needs one states its gap.
     """
     place_only = {k: v for k, v in payloads_by_feed.items() if k != "facility"}
-    return {chapter: compose(place_only) for chapter, compose in BASELINES.items()}
+    place = records or PlaceRecords()
+    return {chapter: compose(place_only, place) for chapter, compose in BASELINES.items()}
 
 
-__all__ = ["BASELINES", "build_study_baselines"]
+__all__ = ["BASELINES", "PlaceRecords", "build_study_baselines", "load_place_records"]
