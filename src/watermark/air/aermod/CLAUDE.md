@@ -76,6 +76,31 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   configuration — the writer and both feeds call it, and `air run` takes no modelling options,
   so it cannot write a run the export would not read. `run_dispersion` /
   `watermark air dispersion` stay the exploratory live path; nothing they compute is committed.
+- **A run may be made in parts; the artifact does not change** (`split.py`, `air run --parts`).
+  AERMOD is single-threaded, so `air run` runs a deck as several executions at once, each over a
+  subset of the receptors, and merges the plotfile rows back into the unsplit order.
+  `plan_split` changes **only** the `RE` pathway: part `k` of `N` takes grid rows `k, k+N, …` as
+  one `GRIDCART` under the deck's own network id (a `DISCCART` rewrite would blank the
+  plotfile's `NET ID` column), and the fenceline `DISCCART` lines are dealt in contiguous runs
+  to whichever part holds fewest. The met pair is copied **once**, before any part starts
+  (`engine.met_snapshot`), and both the parts and the manifest's record of the pair read that
+  copy: `air met` replaces the files in place, and parts that each copied the originals could
+  merge rows from two generations with nothing to show it. What is committed is still
+  `run.yaml`, the **unsplit** deck (staleness is judged by the same hash) and one plotfile per
+  period, so the reader and the resolver have one path. The data rows are the parts' own, verbatim; the header is part 1's
+  with `FOR A TOTAL OF n RECEPTORS` restated, **the one number no execution printed**, and the
+  manifest's `parts` (empty for one execution) and its header comment say so. `stale_reasons`
+  cuts the committed deck again and compares part deck hashes and receptor counts with
+  `parts`. That a receptor subset reproduces the whole deck's rows is **measured, not
+  documented by AERMOD** (`docs/AERMOD.md` has the comparison against the four committed runs),
+  so `plan_split` refuses every `RE` shape it was not measured on (ELEV decks, a second or polar
+  network) and `--parts 1` stays the fallback. **Never loosen that refusal to get a deck
+  split, and never widen the merge's header or coordinate checks**: re-measure instead, at a
+  re-pin and whenever `MODELOPT`, the source types or `OU` change. `--parts` is an operator
+  option (the rows do not depend on it), which is why `air run` can take it and still take no
+  modelling option. Merged warnings: a message every part repeats is counted as in the part
+  with most of it, `RE`-pathway messages are summed (`merge_warning_messages`, built on
+  `engine.parse_warning_messages`).
 - **A committed run states its meteorology or is not written.** `write_committed_run` refuses a
   met directory with no `met.yaml` (`MetProvenance`: the surface-characteristics method, its
   evidence standing and citation), a `.sfc` whose header names other stations than the deck,

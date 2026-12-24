@@ -41,6 +41,21 @@ DURATIONS_PATH = REPO_ROOT / ".test_durations"
 # and well below the point where a shard can invert.
 MAX_UNRECORDED_SHARE = 0.10
 
+# Ceilings on what one test, and one module, may cost — read off the same manifest, because a
+# slow test never fails anything: the suite just takes longer, and `check` waits on whichever
+# shard drew it. Two went unnoticed that way until they were measured. One test re-parsed the
+# whole extracted tree twelve times (45 s recorded, 99 s on a busy runner) and set CI's wall
+# clock by itself; one module rebuilt the Lima mirror before each of its 139 tests (376 s, a
+# third of the suite) while no single test in it ran over three seconds — which is why the
+# module needs a ceiling of its own.
+#
+# Both are loose on purpose, about 1.7x the worst case today (18 s: the test that pays for the
+# shared Lima export; 84 s: `test_site_bundle.py`, which grows with every registered site). A
+# ceiling that trips on ordinary growth is one somebody raises without reading it. Crossing
+# either means a cost worth a look, and usually a fixture built once instead of once per test.
+MAX_TEST_SECONDS = 30.0
+MAX_MODULE_SECONDS = 150.0
+
 _REGEN = (
     "Regenerate with `mise run test:durations` "
     "(`uv run pytest -n0 --store-durations --clean-durations`)."
@@ -76,6 +91,53 @@ def test_durations_manifest_covers_the_collected_suite(
     share = len(unrecorded) / len(collected_node_ids)
 
     assert share <= MAX_UNRECORDED_SHARE, _report(len(collected_node_ids), unrecorded, share)
+
+
+def test_no_recorded_test_or_module_is_over_its_time_budget() -> None:
+    """Nothing in the manifest costs more than ``MAX_TEST_SECONDS`` / ``MAX_MODULE_SECONDS``.
+
+    It reads recorded durations, so it sees a slow test only once that test has been timed —
+    the coverage gate above is what bounds how much can sit untimed. And it judges the machine
+    that recorded the number: a ceiling crossed by a few percent on a slow laptop is noise, one
+    crossed by half is not. If a cost is real and deliberate, raise the constant and say why
+    in the comment above it; do not delete the entry from the manifest to get under it. (An
+    entry for a test that no longer exists is different: it is counted here like any other, and
+    ``--clean-durations`` is the right way to drop it.)
+    """
+    recorded: dict[str, float] = json.loads(DURATIONS_PATH.read_text(encoding="utf-8"))
+
+    slow_tests = sorted(
+        ((seconds, nodeid) for nodeid, seconds in recorded.items() if seconds > MAX_TEST_SECONDS),
+        reverse=True,
+    )
+    by_module: Counter[str] = Counter()
+    for nodeid, seconds in recorded.items():
+        by_module[nodeid.split("::", 1)[0]] += seconds
+    slow_modules = sorted(
+        (
+            (seconds, module)
+            for module, seconds in by_module.items()
+            if seconds > MAX_MODULE_SECONDS
+        ),
+        reverse=True,
+    )
+
+    lines = [
+        f"  {seconds:>6.1f} s  {name}  (test, ceiling {MAX_TEST_SECONDS:.0f} s)"
+        for seconds, name in slow_tests
+    ]
+    lines += [
+        f"  {seconds:>6.1f} s  {name}  (module, ceiling {MAX_MODULE_SECONDS:.0f} s)"
+        for seconds, name in slow_modules
+    ]
+    assert not lines, (
+        "`.test_durations` records a cost over its budget:\n"
+        + "\n".join(lines)
+        + "\n\nThe usual cause is work repeated per test that could be done once: an uncached "
+        "whole-corpus parse, or a fixture that rebuilds what a module- or session-scoped one "
+        "could share (`tests/conftest.py` has the shared-export pattern). If the cost is real "
+        "and deliberate, raise the ceiling in tests/test_split_durations.py and say why."
+    )
 
 
 def _report(collected: int, unrecorded: list[str], share: float) -> str:

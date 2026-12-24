@@ -5,14 +5,14 @@ from __future__ import annotations
 import json
 import os
 import shutil
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
 from filelock import FileLock
 
-from watermark.config import Settings, get_settings
+from watermark.config import Settings, _shared_checkout_root, get_settings
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EXTRACTED = REPO_ROOT / "data" / "extracted"
@@ -37,23 +37,104 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 # unpassable for anyone who had filled in `.env`.
 #
 # Both routes are closed for the session so the local gate means what CI means. Route 1 is
-# closed by name, using `.env`'s own keys as the definition of "what mise injected", so a
-# shell-exported override is scrubbed too rather than only the file's copy.
+# closed by name, and "which names" has TWO definitions, unioned:
+#
+#   a. **What a `.env` declares** — the keys of every `.env` mise can inject from here. That is
+#      this checkout's own file AND, in a linked git worktree, the MAIN checkout's: mise resolves
+#      config by walking up, a worktree nested under its main checkout
+#      (`<main>/.claude/worktrees/<name>`) therefore inherits the parent's `_.file`, and a
+#      worktree has no `.env` of its own. Reading only `REPO_ROOT / ".env"` gave an empty name
+#      set there, scrubbed nothing, and left the same three tests red in every worktree.
+#   b. **What `Settings` reads** — every variable carrying the settings prefix, plus the
+#      non-prefixed SDK-convention aliases the model declares (`ANTHROPIC_API_KEY`,
+#      `AWS_REGION`, `GITHUB_TOKEN`, …), derived from the model so a new alias is covered the
+#      day it is added.
+#
+# (b) was added because (a) defines the leak by *where it came from*, and the file is only one
+# source: a shell `export`, a CI step's `env:`, or a `mise.toml` in some other ancestor reach
+# `Settings` just the same and no file here names them. (a) stays because it is wider in the
+# other direction — a `.env` also carries names `Settings` never reads (a model-hub or deploy
+# token, say) that libraries and subprocesses in the suite do. Neither set contains the other,
+# so the union is the only definition that does not scrub less than before.
+#
+# ``XDG_CACHE_HOME`` is the one alias (b) leaves alone. `Settings` reads it only to place the
+# vault cache, but it is an OS-wide convention every third-party library in the process
+# resolves its own cache from; unsetting it would move those (a cached embedding model, say)
+# for the whole session. A `.env` that names it still gets it scrubbed under (a), as before.
+_ENV_KEPT = frozenset({"XDG_CACHE_HOME"})
+
+
+def _dotenv_names(dotenv: Path) -> set[str]:
+    """The variable NAMES one dotenv file declares — never a value, which is never read out."""
+    names: set[str] = set()
+    if not dotenv.is_file():
+        return names
+    for raw in dotenv.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if line and not line.startswith("#") and "=" in line:
+            # `export FOO=bar` is valid dotenv and shell-sourceable, so a developer's file
+            # may carry it. Without the strip the name would read `export FOO` and the real
+            # `FOO` would survive the scrub — the leak this fixture exists to close.
+            key = line.split("=", 1)[0].strip().removeprefix("export ").strip()
+            if key:
+                names.add(key)
+    return names
+
+
+def _injectable_dotenvs(repo_root: Path) -> list[Path]:
+    """Every `.env` mise can inject into a process started in ``repo_root``.
+
+    The checkout's own, then the main checkout's when ``repo_root`` is a linked worktree.
+    `_shared_checkout_root` reads the `.git` file and `commondir` git itself writes, so no
+    subprocess runs, and it answers ``repo_root`` for a plain clone (one file, as before).
+    """
+    roots = [repo_root]
+    shared = _shared_checkout_root(repo_root)
+    if shared != repo_root:
+        roots.append(shared)
+    return [root / ".env" for root in roots]
+
+
+def _settings_env_names(environ: Mapping[str, str]) -> set[str]:
+    """Every name in ``environ`` that `Settings` would read, plus its declared aliases.
+
+    Matched case-insensitively, as pydantic-settings matches (``case_sensitive`` is off, so a
+    lower-case ``watermark_model`` is read too). The prefix rule is applied to the environment
+    rather than to the model's fields because the prefix is also read outside the model:
+    `watermark.github._permissions` takes ``WATERMARK_SITE_ADMIN_<SITE>`` straight from
+    ``os.environ``. The aliases are returned whether or not they are set, so teardown removes
+    one a test leaked.
+    """
+    prefix = str(Settings.model_config.get("env_prefix") or "").upper()
+    aliases = {
+        alias
+        for field in Settings.model_fields.values()
+        for alias in (field.alias, field.validation_alias)
+        if isinstance(alias, str)
+    } - _ENV_KEPT
+    upper = {alias.upper() for alias in aliases}
+    present = {
+        name
+        for name in environ
+        if (prefix and name.upper().startswith(prefix)) or name.upper() in upper
+    }
+    return aliases | present
+
+
+def _scrubbed_env_names(
+    repo_root: Path = REPO_ROOT, environ: Mapping[str, str] | None = None
+) -> set[str]:
+    """The names `_hermetic_settings_env` removes for the session: (a) and (b) above."""
+    names = _settings_env_names(os.environ if environ is None else environ)
+    for dotenv in _injectable_dotenvs(repo_root):
+        names |= _dotenv_names(dotenv)
+    return names
+
+
 @pytest.fixture(autouse=True, scope="session")
 def _hermetic_settings_env() -> Iterator[None]:
-    """Neutralize the repo-root `.env` for the whole session (both routes), then restore it."""
-    dotenv = REPO_ROOT / ".env"
-    names: set[str] = set()
-    if dotenv.exists():
-        for raw in dotenv.read_text(encoding="utf-8").splitlines():
-            line = raw.strip()
-            if line and not line.startswith("#") and "=" in line:
-                # `export FOO=bar` is valid dotenv and shell-sourceable, so a developer's file
-                # may carry it. Without the strip the name would read `export FOO` and the real
-                # `FOO` would survive the scrub — the leak this fixture exists to close.
-                key = line.split("=", 1)[0].strip().removeprefix("export ").strip()
-                if key:
-                    names.add(key)
+    """Neutralize every reachable `.env` for the whole session (both routes), then restore it."""
+    names = _scrubbed_env_names()
 
     # ``None`` records "absent before the session" so teardown can delete a name a test added,
     # rather than only restoring the ones that happened to exist — a true restore, not a merge.

@@ -211,7 +211,12 @@ def test_no_collision_across_the_committed_corpus(lima_rels: list[str]) -> None:
     # bundle. Committed, NOT published: both shelves are default-deny.
     # Reviewed: 3431 rels, 3431 distinct rels, 3431 distinct handles — the new handles are
     # `12emwx6e`, `3avybtjy`, `f5p6m0n3`, `ngj2ka35` and `tx2w8x4p`. Checked as a set.
-    assert len(rels) == 3431, "a corpus change belongs in review, not a silent collision"
+    # 3431 → 3430: `permits/bistrozzi-permits/sos-tilted-gate-llc-2025-09-29.pdf` LEFT this bundle.
+    # Tilted Gate LLC is the Portsmouth campus holder, so the registration and its extraction are
+    # read as Portsmouth's record (an exact-path `corpus_relpaths` entry on that profile); the byte
+    # did not move. Reviewed: 3430 rels, 3430 distinct handles; the handle that left is in
+    # Portsmouth's bundle, so nothing was dropped from the network.
+    assert len(rels) == 3430, "a corpus change belongs in review, not a silent collision"
     assert len({document_id(rel) for rel in rels}) == len(rels)
     # The count alone is a weak proxy: a delete-one-add-one leaves it unmoved. Name all four
     # committed BOSC-1A eDocs. The two plan sets were DEFERRED on the Git-LFS budget until #2090,

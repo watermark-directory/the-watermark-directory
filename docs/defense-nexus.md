@@ -159,9 +159,8 @@ PILOT, or public-benefit agreement** tied to the JSMC footprint has been searche
 or found `[open]` — unlike the campus's own CRA, which is on record. The prime's
 federal dollars are real but are the wrong scale to attribute here: General Dynamics
 Corp's **$301B** in all-time prime-award obligations (88% defense-agency) is a
-_national_ total resolved by UEI, not a Lima figure `[verified: data/reference/usaspending/awards.yaml]`,
-and the same graph overlay that surfaces it appears on every site in the network. It
-is a cross-reference to follow, not a local finding.
+_national_ total resolved by UEI, not a Lima figure `[verified: data/reference/usaspending/awards.yaml]`.
+It is a cross-reference to follow, not a local finding.
 
 ## where this stops
 

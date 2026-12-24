@@ -17,7 +17,7 @@ import csv
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, TypeVar
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -37,6 +37,8 @@ from watermark.yamlio import safe_load
 
 DATASET_DIR = "odd-local-incentives"
 MATCH_FILE = "site-instruments.yaml"
+
+RowT = TypeVar("RowT", bound=CraRow | EzRow | TifRow)
 
 MatchStatus = Literal["matched", "not_found", "not_expected", "outside_register"]
 
@@ -190,9 +192,14 @@ def _name_of(row: CraRow | EzRow | TifRow) -> str:
 def find_row(registers: Registers, match: InstrumentMatch) -> CraRow | EzRow | TifRow:
     """The one register row a ``matched`` entry names. Any other count is an error."""
     assert match.register_name is not None
+    return one_row(_rows(registers, match.register_name), match)
+
+
+def one_row(rows: Sequence[RowT], match: InstrumentMatch) -> RowT:
+    """The one row of ``rows`` that ``match.row`` identifies, from a pull or the committed CSV."""
     hits = [
         row
-        for row in _rows(registers, match.register_name)
+        for row in rows
         if all(getattr(row, field) == value for field, value in match.row.items())
     ]
     if len(hits) != 1:

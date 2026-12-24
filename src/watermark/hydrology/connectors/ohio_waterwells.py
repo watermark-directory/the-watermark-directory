@@ -294,6 +294,27 @@ def county_slug(county: str) -> str:
     return "-".join(bare.lower().split())
 
 
+#: Ohio's two-digit state FIPS. Every county this census can describe starts with it.
+OHIO_STATE_FIPS = "39"
+
+
+def census_path(county: str, county_fips: str, reference_dir: Path) -> Path | None:
+    """Where an **Ohio** county's committed census lives, or ``None`` for any other state's county.
+
+    The files are named for the bare county (``allen.csv``) and a county name is not unique across
+    states: Fort Wayne sits in Allen County, **Indiana**, and :func:`county_slug` gives it the same
+    ``allen`` as Lima's Allen County, Ohio. Resolved on the name alone, Fort Wayne's groundwater
+    screen was computed from Lima's wells and published under its own URL. The FIPS says which
+    state the county is in, so it decides whether this Ohio DNR dataset can describe it at all.
+
+    The path is returned whether or not the file exists: an Ohio county with no pull yet is the
+    caller's ``is_file()`` to answer, and is a different absence from "not an Ohio county".
+    """
+    if not county_fips.startswith(OHIO_STATE_FIPS):
+        return None
+    return reference_dir / "ohio-waterwells" / f"{county_slug(county)}.csv"
+
+
 def _well_row(well: WaterWell) -> dict[str, Any]:
     return {col: getattr(well, col) for col in _CSV_COLUMNS}
 

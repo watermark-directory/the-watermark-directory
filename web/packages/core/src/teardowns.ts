@@ -174,37 +174,44 @@ export const DEED_TEARDOWN: TeardownRecord = {
 };
 
 /**
- * Delaware shell cluster — Ch. 1 anchor part 2. Grounded in the three Ohio SoS
- * foreign-LLC registrations in the corpus (`sos-tilted-gate-llc`,
- * `sos-magenta-capital-llc`, `sos-bistrozzi-addition-llc`): Tilted Gate and
- * Magenta share the same registered agent (CSC) AND organizer (Michael
- * Montfort); all are Delaware; Bistrozzi/Bistrozzi Addition tie in through Vorys
- * and the Wilmington PMB. The overlaps are SIGNALS of common-control plumbing —
- * the check is honestly tagged [inference], not a verdict on ownership.
+ * Delaware shell cluster — Ch. 1 anchor part 2. Grounded in the Ohio SoS
+ * foreign-LLC registrations in the corpus (`sos-magenta-capital-llc`,
+ * `sos-bistrozzi-addition-llc`, and `sos-tilted-gate-llc`): Magenta and Tilted
+ * Gate share the same registered agent (CSC) AND organizer (Michael Montfort);
+ * all are Delaware; Bistrozzi/Bistrozzi Addition tie in through Vorys and the
+ * Wilmington PMB. The overlaps are SIGNALS of common-control plumbing — the
+ * check is honestly tagged [inference], not a verdict on ownership.
+ *
+ * Anchored on MAGENTA's filing, not Tilted Gate's. Tilted Gate LLC holds the
+ * Scioto County campus, so its registration is read as the Portsmouth site's
+ * record and is no longer a row in this site's `records` feed: a `recordRel`
+ * pointing at it resolved to nothing here. Magenta's filing is this site's own
+ * and carries the same agent and organizer, so it is the one this teardown
+ * opens. Tilted Gate stays in the teardown as the cross-site sibling it is.
  */
 export const SHELL_TEARDOWN: TeardownRecord = {
   title: "Delaware shell cluster — SoS filings",
   docName: "Ohio Secretary of State · foreign-LLC registrations · 2025–2026",
   source: {
-    file: "sos-tilted-gate-llc-2025-09-29.pdf",
-    pages: "Form 617 · read with Magenta + Bistrozzi Addition",
+    file: "sos-magenta-capital-llc-2025-10-17.pdf",
+    pages: "Form 617 · read with Bistrozzi Addition + Tilted Gate",
     collection: "Ohio Secretary of State · foreign-LLC filings",
     kind: "State filings · text-native",
     badge: "SoS",
-    note: "Three public SoS registrations read together; committed as provenance and available on request.",
+    note: "Three public SoS registrations read together; committed as provenance and available on request. Tilted Gate's is filed with the Portsmouth site's record.",
   },
   extraction: [
     { label: "Bistrozzi LLC", value: "Delaware · Wilmington PMB" },
     { label: "Bistrozzi Addition LLC", value: "DE · CT Corp · Ziance" },
-    { label: "Tilted Gate LLC", value: "DE · CSC · Montfort" },
     { label: "Magenta Capital LLC", value: "DE · CSC · Montfort" },
-    { label: "Shared agent + organizer", value: "Tilted Gate = Magenta" },
+    { label: "Tilted Gate LLC (Scioto Co. campus)", value: "DE · CSC · Montfort" },
+    { label: "Shared agent + organizer", value: "Magenta = Tilted Gate" },
     { label: "Common counsel", value: "Vorys · Ziance / Tangeman" },
   ],
   reveal: {
-    lead: "Four Delaware LLCs orbit the project, and two of them — Tilted Gate and Magenta Capital — share both the ",
+    lead: "Three Delaware LLCs orbit the project, and one of them — Magenta Capital — has the ",
     key: "same agent and organizer",
-    tail: ". That is a signal of common-control plumbing, not proof of beneficial ownership: it shows coordination, and it marks exactly where to look next. The story's entity graph draws the overlaps so you can see them at once.",
+    tail: " as Tilted Gate LLC, which holds a second campus in Scioto County. That is a signal of common-control plumbing, not proof of beneficial ownership: it shows coordination, and it marks exactly where to look next. The story's entity graph draws this site's side of the overlap.",
   },
   check: {
     tag: "inference",
@@ -215,12 +222,12 @@ export const SHELL_TEARDOWN: TeardownRecord = {
     methodHref: withBase("/methodology"),
   },
   connect: [
-    { kind: "entity", label: "Tilted Gate LLC", href: withBase("/wiki/entities/") },
+    { kind: "entity", label: "Magenta Capital LLC", href: withBase("/wiki/entities/") },
     { kind: "entity", label: "Michael Montfort", href: withBase("/wiki/entities/") },
     { kind: "concept", label: "[[common-control-plumbing]]", href: withBase("/wiki/concepts/") },
     { kind: "graph", label: "the cluster", href: withBase("/wiki/graph") },
   ],
-  recordRel: "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml",
+  recordRel: "permits/sos-magenta-capital-llc-2025-10-17.sos.yaml",
 };
 
 /** Tetra Tech Opinion of Probable Cost — Ch. 4 anchor ("What it costs the public"). */

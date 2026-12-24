@@ -75,15 +75,67 @@ run = "uv run watermark"
 
 [tasks.check]
 description = "Backend gate: ruff + format-check + Markdown lint + mypy + catalog gate + pytest"
-run = [
-  "uv run ruff check .",
-  "uv run ruff format --check .",
-  "pnpm exec markdownlint-cli2",   # repo-wide Markdown (config: .markdownlint-cli2.yaml)
-  "uv run mypy",
-  "uv run watermark catalog check",   # data-catalog gate: schema · missing · orphan · drift (#631)
-  "uv run watermark sites check",     # sites-registry gate: YAML ↔ Python ↔ JSON in sync (#1027)
-  "uv run pytest -n auto",   # pytest-xdist: parallelize across cores (override with `-n0` to debug)
-]
+# Every step RUNS, concurrently, and failures are aggregated at the end — the same contract as
+# `//web:check` (#2026), for the same reason. This was a `run = [...]` list, which mise aborts at
+# the first non-zero step: a formatting nit ended the gate before mypy or pytest had said
+# anything, so one run reported one problem and the next run reported the next. The seven steps
+# share nothing but the tree they read, so there is no order to keep; pytest is the long pole
+# (`-n auto` already uses every core) and the other six finish inside it.
+#
+# Each step's output is captured and printed whole, in the fixed order below, so the report
+# reads the same on every run. To debug one step, run it on its own (`mise run test`,
+# `mise run lint`, `mise run types`); `uv run pytest -n0` turns xdist off.
+run = '''
+set -u
+failures=""
+logs=$(mktemp -d)
+trap 'rm -rf "$logs"' EXIT
+
+# start <key> <cmd...> — run a step in the background, capturing its output.
+start() {
+  key="$1"; shift
+  "$@" >"$logs/$key.log" 2>&1 &
+  eval "pid_$key=$!"
+}
+
+# finish <key> <label> — wait for a started step, print its output, record a failure.
+finish() {
+  key="$1"; label="$2"
+  eval "pid=\$pid_$key"
+  rc=0
+  wait "$pid" || rc=$?
+  printf '\n\033[1m── %s\033[0m\n' "$label"
+  cat "$logs/$key.log"
+  if [ "$rc" -eq 0 ]; then
+    return 0
+  fi
+  failures="${failures}  - ${label}
+"
+  return 1
+}
+
+start lint     uv run ruff check .
+start format   uv run ruff format --check .
+start markdown pnpm exec markdownlint-cli2
+start types    uv run mypy
+start catalog  uv run watermark catalog check
+start sites    uv run watermark sites check
+start tests    uv run pytest -n auto
+
+finish lint     "lint (ruff check)"                     || true
+finish format   "format (ruff format --check)"          || true
+finish markdown "markdown (markdownlint-cli2)"          || true
+finish types    "types (mypy)"                          || true
+finish catalog  "catalog gate (#631)"                   || true
+finish sites    "sites registry (#1027)"                || true
+finish tests    "tests (pytest -n auto)"                || true
+
+if [ -n "$failures" ]; then
+  printf '\n\033[31mcheck FAILED\033[0m\n%s' "$failures"
+  exit 1
+fi
+printf '\n\033[32mcheck passed\033[0m — all 7 steps.\n'
+'''
 
 [tasks.test]
 description = "Backend tests only (pytest)"
