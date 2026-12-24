@@ -47,4 +47,10 @@ notes: topology.yaml is curated/cited; basin-network.yaml is the computed, regen
   campuses only (issue 1664) — it reads `SiteProfile.campus`, not `.facility`, so a `federal_installation`
   facility (WPAFB's enclave) is excluded rather than reported as "disclosed data-center facility" with an
   open IT load. A node's `facility_count` is therefore its campus count, not its facility count; the
-  enclave surfaces through the site bundle's own `enclave` feed instead.
+  enclave surfaces through the site bundle's own `enclave` feed instead. An ENDED data-center
+  project (issue 2418 — `facility_status` withdrawn / rejected / decommissioned) is the one case where
+  the block reads past `campus` — it is still the node's disclosed data-center activity, so
+  `has_disclosed_facility` stays true and `facility_status` / `operator` / `end_use` carry it, while
+  `it_load_mw` is null and `summary` prints no load, because there is no campus left to size. The
+  lifecycle vocabulary itself widened in the same change (`operating`, and the three ended stages); no
+  registered profile uses a new stage, so basin-network.yaml is unchanged by it.
