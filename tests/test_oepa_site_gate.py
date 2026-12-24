@@ -16,6 +16,7 @@ import asyncio
 from pathlib import Path
 from typing import Any
 
+import click
 import pytest
 from typer.testing import CliRunner
 
@@ -31,8 +32,12 @@ runner = CliRunner()
 
 
 def _flat(output: str) -> str:
-    """CLI output with the usage-error box and its line wraps removed."""
-    return " ".join(output.replace("│", " ").split())
+    """CLI output with its colour codes, the usage-error box and its line wraps removed.
+
+    The colour codes matter: under CI's forced colour rich styles an option name inside the
+    message, which puts an escape sequence in the middle of ``--county``.
+    """
+    return " ".join(click.unstyle(output).replace("│", " ").split())
 
 
 def _no_search(*_a: Any, **_k: Any) -> Any:
