@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Project BOSC — an agentic research platform for ingesting, extracting, and analyzing public-records source documents."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Proprietary" }
+license = { text = "MIT" }
 authors = [{ name = "Shawnee Smart Systems" }]
 keywords = ["research", "agentic", "document-extraction", "claude", "watermark"]
 

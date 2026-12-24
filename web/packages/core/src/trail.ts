@@ -267,6 +267,7 @@ const ROOT: TrailNode = {
         catalog: { label: "Data catalog" },
         contributing: { label: "Contributing" },
         data: { label: "The data tier" },
+        keeping: { label: "How it's kept" },
         mission: { label: "Mission" },
         sustainability: { label: "Sustainability" },
       },

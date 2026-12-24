@@ -234,6 +234,14 @@ mirrored from the Watermark Design System.
 
 ---
 
+## Licence
+
+- **Code:** MIT. See [`LICENSE`](LICENSE).
+- **Our structured data and site content:** CC BY 4.0. See
+  [`LICENSE-DATA.md`](LICENSE-DATA.md), which also says what neither licence covers.
+- **Source documents and reference datasets:** the source's own terms, named per entry in
+  the data catalog (`data/catalog/**`, the `license:` field).
+
 ## Naming
 
 The platform is **Watermark**; `watermark` is the only installed command. **BOSC**
