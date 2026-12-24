@@ -74,6 +74,17 @@ values instead of baking in Lima's. Defers to the root [`CLAUDE.md`](../../../CL
   A `FederalInstallation` carries **identifiers, not figures**: its documented water/toxics
   numbers are *projected* from `record_relpath` (a filed federal instrument) by
   `watermark.enclave`, so a profile literal can never drift from the record.
+- **A kind is added when an instrument puts one on the record, and it takes the instrument's
+  name for the thing** (#2418). `paper_mill` is Defiance's First Quality Tissue Midwest, grounded
+  by its issued NPDES permit (`oepa/defiance/edoc-3919577.npdes.yaml`). Its `PaperMill` block
+  requires `classification` (the instrument's own words, here "SIC 2621, Papermills") with the
+  page it is printed on, and `record_relpath`, the committed extraction. Like an installation it
+  holds identifiers, not figures: the intake, the discharge and the limits stay in the record,
+  and `tests/test_paper_mill.py` checks the profile against that record. The campus dimensions
+  are forbidden for it and the cooling archetype is pinned `off`. That includes `makeup_mgd`: a
+  mill's river intake is process water, and `buildout_scenario` would read it as cooling makeup.
+  Do not widen the kind to fit the next plant. A fab or a foundry gets its own kind on its own
+  instrument, and a facility known only from an incentive register or the press gets none.
 - **Only `PROFILE_SETTINGS_FIELDS` (`_model.py`) crosses into `Settings`.** `Settings`
   copies each of those knobs (`nwis_sites`, `rsei_fips`, `econ_fips`, `eia861_utility_number`,
   `eia_state`, the GIS URLs, `nasa_power_lat/lon`, `gnis_default_state`, `hydro_utm_epsg`,

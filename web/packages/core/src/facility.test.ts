@@ -3,8 +3,12 @@ import {
   campusToSize,
   FACILITY_ENDED,
   FACILITY_PROGRESS,
+  facilityKind,
+  facilityKindLabel,
   isEndedFacilityStatus,
+  otherKindPrimary,
   primaryFacility,
+  STUDY_PROJECT_KINDS,
 } from "./facility";
 import type { FacilityItem, FacilityStatus } from "./feeds";
 import { studyNaReason } from "./study";
@@ -62,6 +66,63 @@ describe("campusToSize — the one place a page takes a facility to size", () =>
     const ended = row({ status: "rejected", status_reached: "confirmed" });
     const other = row({ key: "b", is_primary: false });
     expect(campusToSize([ended, other])).toBeNull();
+  });
+});
+
+describe("a facility that is not a campus (#2418)", () => {
+  // A paper mill as the feed carries it: the model forbids every campus column, so they are null.
+  const mill = row({
+    key: "mill",
+    name: "First Quality Tissue Midwest",
+    kind: "paper_mill",
+    it_load_mw: null,
+    it_load_low_mw: null,
+    it_load_high_mw: null,
+    cooling_model: "off",
+    cooling_model_source: "assumption",
+  });
+
+  it("is never handed to a page that sizes a campus, and stays on the record", () => {
+    expect(campusToSize([mill])).toBeNull();
+    expect(primaryFacility([mill])).toBe(mill);
+    expect(otherKindPrimary([mill])).toBe(mill);
+  });
+
+  it("is refused by kind, not by its columns being empty", () => {
+    // Even a row that somehow carried a load would not be sized: the refusal reads `kind`.
+    const loaded = row({ kind: "paper_mill" });
+    expect(loaded.it_load_mw).toBe(250);
+    expect(campusToSize([loaded])).toBeNull();
+  });
+
+  it("does not fall through to a data center listed after it", () => {
+    const campus = row({ key: "b", is_primary: false });
+    expect(campusToSize([mill, campus])).toBeNull();
+  });
+
+  it("leaves the kinds the study takes exactly as they were", () => {
+    expect(STUDY_PROJECT_KINDS).toEqual(["data_center", "federal_installation"]);
+    const base = row({ kind: "federal_installation", it_load_mw: null });
+    expect(campusToSize([base])).toBe(base);
+    expect(otherKindPrimary([base])).toBeNull();
+    // A row written before `kind` existed is a data center.
+    expect(facilityKind(BASE)).toBe("data_center");
+    expect(campusToSize([BASE])).toBe(BASE);
+    expect(otherKindPrimary([BASE])).toBeNull();
+  });
+
+  it("is not reported as a kind question once its project has ended", () => {
+    // An ended mill is an ended project first; that sentence carries the citation.
+    const ended = row({ kind: "paper_mill", status: "withdrawn", status_reached: "construction" });
+    expect(otherKindPrimary([ended])).toBeNull();
+    expect(campusToSize([ended])).toBeNull();
+  });
+
+  it("names the kind in the sentence a reader sees", () => {
+    expect(facilityKindLabel("paper_mill")).toBe("a paper mill");
+    expect(studyNaReason([mill])).toBe(
+      "The facility on this site's record, First Quality Tissue Midwest, is a paper mill, not a data center. This chapter is computed for a data-center campus. What the facility's own instruments state is on the facility record.",
+    );
   });
 });
 

@@ -1697,9 +1697,12 @@ def build_screen(
 
     screens: list[ThermalDischargeScreen] = []
     for fac in prof.facilities:
-        if fac.is_ended:
+        if fac.is_ended or not fac.is_data_center:
             # No row at all for a withdrawn, rejected or decommissioned project (#2418). A
             # zero-heat row would read as "screened and clean"; it was not screened.
+            # None for a federal installation or a paper mill either: every row this loop
+            # writes is a MODELLED `data_center` row, and neither is one. A mill's heat reaches
+            # the screen as a `permitted_discharger` row, from its own reported record.
             continue
         model = cooling_models.resolve_cooling_model(fac)
         reject = cooling_models.reject_heat_load(fac)

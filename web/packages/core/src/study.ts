@@ -44,7 +44,14 @@ import {
   type CitedGroup,
   type CitedSource,
 } from "./cite";
-import { campusToSize, isEndedFacilityStatus, primaryFacility } from "./facility";
+import {
+  campusToSize,
+  facilityKind,
+  facilityKindLabel,
+  isEndedFacilityStatus,
+  otherKindPrimary,
+  primaryFacility,
+} from "./facility";
 import type {
   CampusFloodzoneFeed,
   CoolingModel,
@@ -455,8 +462,9 @@ function feedRows(slug: string, name: string): number {
  *
  * An ended primary (withdrawn / rejected / decommissioned, #2418) resolves to `null`: the study
  * computes what a project would draw, and that one is not coming. Its project-dependent chapters
- * read `na` with {@link studyNaReason}. Asking for a facility by `key` is an explicit request and
- * returns the row whatever its stage.
+ * read `na` with {@link studyNaReason}. A primary facility that is not a campus (a paper mill)
+ * resolves to `null` the same way. Asking for a facility by `key` is an explicit request and
+ * returns the row whatever its stage or kind.
  */
 export function resolveStudyFacility(slug: string, facilityKey?: string): FacilityItem | null {
   const rows = studyFacilityRows(slug);
@@ -471,13 +479,21 @@ function studyFacilityRows(slug: string): FacilityItem[] {
 /**
  * Why a project-dependent chapter is not applicable. A site with no disclosed project and a
  * site whose project ended are different facts, and the first sentence would be false of the
- * second: a rejected project is very much on the record. Mirrors `impact_study._na_reason`.
+ * second: a rejected project is very much on the record. So is a paper mill, which is the third
+ * case. Mirrors `impact_study._na_reason`.
  */
 export function studyNaReason(rows: readonly FacilityItem[]): string {
   const ended = endedPrimary(rows);
-  if (!ended) return NA_REASON;
-  const cited = ended.status_citation ? `: ${ended.status_citation}` : "";
-  return `The project was ${ended.status}${cited}. There is no load to compute this chapter for; what was proposed stays on the facility record.`;
+  if (ended) {
+    const cited = ended.status_citation ? `: ${ended.status_citation}` : "";
+    return `The project was ${ended.status}${cited}. There is no load to compute this chapter for; what was proposed stays on the facility record.`;
+  }
+  const other = otherKindPrimary(rows);
+  if (other) {
+    const label = facilityKindLabel(facilityKind(other));
+    return `The facility on this site's record, ${other.name}, is ${label}, not a data center. This chapter is computed for a data-center campus. What the facility's own instruments state is on the facility record.`;
+  }
+  return NA_REASON;
 }
 
 /** The primary facility row when its project has ended, else `null`. */
@@ -630,15 +646,16 @@ function modelledCampusDraw(slug: string): boolean {
 const NA_REASON = "No disclosed project — this chapter is computed the day one is on the record.";
 
 /**
- * The sentence a Watch chapter carries when its project ENDED (#2418), else `undefined`.
+ * The sentence a Watch chapter carries when a facility IS on the record (#2418), else
+ * `undefined`.
  *
- * A Watch has two causes: no project is disclosed, or one was and it was withdrawn, rejected or
- * decommissioned. The second names the ending and its citation (`studyNaReason`), and the panel
- * prints it as written; "no project is disclosed" over a rejected one would deny a record the
- * site holds. Accepts the raw model or the reader's (`readerChapterModel`), whose prose pass
- * may reword the standard reason.
+ * A Watch has three causes: no project is disclosed; one was and it was withdrawn, rejected or
+ * decommissioned; or the facility on the record is not a data center (a paper mill). The last
+ * two each carry their own sentence (`studyNaReason`), and the panel prints it as written; "no
+ * project is disclosed" over either would deny a record the site holds. Accepts the raw model
+ * or the reader's (`readerChapterModel`), whose prose pass may reword the standard reason.
  */
-export function endedWatchReason(model: StudyChapterModel): string | undefined {
+export function statedWatchReason(model: StudyChapterModel): string | undefined {
   if (model.status !== "na") return undefined;
   const standard = new Set([NA_REASON, readerText(NA_REASON)]);
   return model.statusReasons.find((r) => !standard.has(r));
@@ -1490,8 +1507,10 @@ export function chapterAvailability(
     return { status: "na", reasons: [studyNaReason(studyFacilityRows(slug))] };
   }
   // The project chapter takes no `notApplicable` (with no project, it IS the gap). With an ended
-  // one it would read `data` over an empty composition. Mirrors `impact_study._availability`.
-  if (def.id === "project" && !facilityKey && endedPrimary(studyFacilityRows(slug))) {
+  // one it would read `data` over an empty composition, and with a paper mill it would read
+  // "no project" over a permitted one. Mirrors `impact_study._availability`.
+  const rows = studyFacilityRows(slug);
+  if (def.id === "project" && !facilityKey && (endedPrimary(rows) || otherKindPrimary(rows))) {
     return { status: "na", reasons: [studyNaReason(studyFacilityRows(slug))] };
   }
   if (def.derive) return def.derive(slug, facility);
@@ -2211,6 +2230,12 @@ export interface StudyPreview {
   summary: { data: number; partial: number; gap: number; na: number; total: number };
   /** Whether a project is on the record here — the preview's framing turns on it, as the cover's does. */
   hasFacility: boolean;
+  /**
+   * The facility on the record when it is not one the study takes (a paper mill, #2418), else
+   * `null`. `hasFacility` is false for it, and "no project on record" would be false too, so
+   * the landing page names it.
+   */
+  otherFacility: { name: string; label: string } | null;
 }
 
 /**
@@ -2258,7 +2283,13 @@ export function studyPreview(slug: string): StudyPreview | null {
     }
     toc.push({ part, chapters });
   }
-  return { toc, summary, hasFacility: facility !== null };
+  const other = otherKindPrimary(studyFacilityRows(slug));
+  return {
+    toc,
+    summary,
+    hasFacility: facility !== null,
+    otherFacility: other ? { name: other.name, label: facilityKindLabel(facilityKind(other)) } : null,
+  };
 }
 
 /** The verdict rollup for home cards: "N on the record · n partial · n gaps named". */

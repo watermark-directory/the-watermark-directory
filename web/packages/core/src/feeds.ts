@@ -1773,8 +1773,10 @@ export interface NodeActivity {
  *  to `data_center` — every row before the enclave seam — so this discriminates rather than
  *  reclassifies. A `federal_installation` carries NONE of the data-center columns (they are
  *  forbidden at the model level): read its land/water/wastewater/toxics off the `enclave` feed,
- *  and never read its absent `it_load_mw` as a campus whose MW is merely undisclosed. */
-export type FacilityKind = "data_center" | "federal_installation";
+ *  and never read its absent `it_load_mw` as a campus whose MW is merely undisclosed.
+ *  A `paper_mill` (2.27.0, #2418) is a mill grounded by its own issued discharge permit. It
+ *  carries none of those columns either, and `campusToSize` refuses it. */
+export type FacilityKind = "data_center" | "federal_installation" | "paper_mill";
 
 /** How a facility's PER-ENGINE genset rating is grounded (`bosc.sites.GensetRatingBasis`, #1771).
  *

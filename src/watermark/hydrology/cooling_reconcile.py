@@ -2137,9 +2137,10 @@ def reconcile_bowling_green(*, settings: Settings | None = None) -> Reconciliati
 #    `cooling_models` is IT-load-parameterized (load x WUE), and a fab's cooling is driven by
 #    process heat, not by servers — so the harness has no derivable prediction for it, and a
 #    makeup-per-MW band read off a fab and applied to a hyperscale campus would be a category
-#    error. `SiteFacility.kind` admits `data_center` and `federal_installation` and neither fits,
-#    which is why New Albany still carries no pinned facility: pinning Intel as a data center would
-#    size a chip fab as a campus, the exact failure #1664 refuses at the type level.
+#    error. `SiteFacility.kind` admits `data_center`, `federal_installation` and `paper_mill`
+#    (#2418) and none fits, which is why New Albany still carries no pinned facility: pinning
+#    Intel as a data center would size a chip fab as a campus, the exact failure #1664 refuses at
+#    the type level. A fab would be its own kind, added when its own instrument is held.
 # 2. It is NOT OPERATING. Mod 1 construction completes 2030 with operations 2030-31 (Mod 2 in
 #    2032). The 125 towers are permitted, not running; there is no operating water account to
 #    reconcile yet.

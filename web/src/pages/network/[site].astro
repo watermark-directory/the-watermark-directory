@@ -214,12 +214,15 @@ const doors = [
           <p class="netsite-study-dek">
             {study.hasFacility
               ? `An impact study looks at water, land, power, and money before a town grants a tax break or a rezoning. Ours has ${study.summary.total} chapters. This is how much of each one the records can fill in.`
-              : `We have no project on record here. An impact study has ${study.summary.total} chapters. Some can be filled in now, and the rest wait until there is a project to study.`}
+              : study.otherFacility
+                ? `The facility on record here, ${study.otherFacility.name}, is ${study.otherFacility.label}, not a data center. An impact study has ${study.summary.total} chapters, and most are computed for a data-center campus. Some can be filled in now, and the rest wait until a data-center project is on the record.`
+                : `We have no project on record here. An impact study has ${study.summary.total} chapters. Some can be filled in now, and the rest wait until there is a project to study.`}
           </p>
           <p class="netsite-study-count">
             {study.summary.data} filled in · {study.summary.partial} partly filled in ·{" "}
             {study.summary.gap} with a gap{
-              study.summary.na > 0 && ` · ${study.summary.na} waiting on a project`
+              study.summary.na > 0 &&
+                ` · ${study.summary.na} waiting on a ${study.otherFacility ? "data-center project" : "project"}`
             }
           </p>
           <StudyVerdictStrip toc={study.toc} linked={false} />

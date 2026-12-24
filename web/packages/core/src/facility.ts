@@ -11,8 +11,11 @@
  * facility). This module is the frontend's one place. Every reader that sizes a campus takes its
  * facility from {@link campusToSize}; a reader that only reports who and what is on the record
  * takes {@link primaryFacility}.
+ *
+ * The same place refuses a facility that is not a campus at all (#2418). A paper mill is on the
+ * record with a permit behind it, and none of the campus columns describes it.
  */
-import type { FacilityItem, FacilityStatus } from "./feeds";
+import type { FacilityItem, FacilityKind, FacilityStatus } from "./feeds";
 
 /** The stages a project moves forward through, in order. The status rail walks these. Peer of
  *  `watermark.sites.FACILITY_PROGRESS`; a Python test reads this file to hold the two together. */
@@ -43,6 +46,45 @@ export function isEndedFacilityStatus(
   return status != null && ENDED.has(status);
 }
 
+/**
+ * The facility kinds whose primary row a page may take from {@link campusToSize}. Peer of
+ * `impact_study._STUDY_PROJECT_KINDS`; a Python test reads this file to hold the two together.
+ *
+ * `data_center` is the campus. `federal_installation` is listed for a recorded reason, and not
+ * because a base is a campus: the study hosts the enclave's own modules on that row (#1664), and
+ * its campus columns are null because the model forbids them. Any other kind is refused, so a
+ * kind added to `FacilityKind` is not sized until someone lists it here on purpose.
+ */
+export const STUDY_PROJECT_KINDS = [
+  "data_center",
+  "federal_installation",
+] as const satisfies readonly FacilityKind[];
+
+const PROJECT_KINDS: ReadonlySet<string> = new Set(STUDY_PROJECT_KINDS);
+
+/** How a refused kind is named in a sentence a reader sees. */
+const KIND_LABELS: Partial<Record<FacilityKind, string>> = { paper_mill: "a paper mill" };
+
+/** A row's kind. A row written before `kind` existed is a data center. */
+export function facilityKind(row: FacilityItem): FacilityKind {
+  return row.kind ?? "data_center";
+}
+
+/** "a paper mill", for the sentence that says why a chapter is not computed. */
+export function facilityKindLabel(kind: FacilityKind): string {
+  return KIND_LABELS[kind] ?? `a ${kind.replaceAll("_", " ")}`;
+}
+
+/**
+ * The primary facility when it is a live project of a kind no campus model takes, else `null`.
+ * A reader that needs to say why nothing was sized asks this; it never sizes from the answer.
+ */
+export function otherKindPrimary(rows: readonly FacilityItem[]): FacilityItem | null {
+  const primary = primaryFacility(rows);
+  if (!primary || isEndedFacilityStatus(primary.status)) return null;
+  return PROJECT_KINDS.has(facilityKind(primary)) ? null : primary;
+}
+
 /** The site's primary facility as the record has it, ended or not. For naming and status. */
 export function primaryFacility(rows: readonly FacilityItem[]): FacilityItem | null {
   return rows.find((f) => f.is_primary) ?? rows[0] ?? null;
@@ -50,10 +92,12 @@ export function primaryFacility(rows: readonly FacilityItem[]): FacilityItem | n
 
 /**
  * The facility a page may compute a load, a fleet or a water demand from: the primary one,
- * unless its project has ended. `null` then, exactly as for a site with no disclosed facility,
- * so a caller's existing "nothing to size" branch is the one that runs.
+ * unless its project has ended or it is a kind no campus model takes (a paper mill). `null`
+ * then, exactly as for a site with no disclosed facility, so a caller's existing "nothing to
+ * size" branch is the one that runs.
  */
 export function campusToSize(rows: readonly FacilityItem[]): FacilityItem | null {
   const primary = primaryFacility(rows);
-  return primary && !isEndedFacilityStatus(primary.status) ? primary : null;
+  if (!primary || isEndedFacilityStatus(primary.status)) return null;
+  return PROJECT_KINDS.has(facilityKind(primary)) ? primary : null;
 }

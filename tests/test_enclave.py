@@ -138,12 +138,16 @@ def test_cooling_resolves_off_and_rejects_no_heat_for_an_enclave() -> None:
     assert cooling_models.reject_heat_load(fac) is None
 
 
-def test_every_other_registered_site_is_a_data_center_kind() -> None:
-    """The kind is additive: WPAFB is the only non-campus facility in the registry today."""
+def test_wpafb_is_the_only_registered_enclave() -> None:
+    """The kind is additive: WPAFB is the only federal installation in the registry today.
+
+    It is no longer the only non-campus facility (#2418 registered a paper mill at Defiance);
+    ``tests/test_paper_mill.py`` holds the whole list of non-data-center kinds.
+    """
     enclaves = {
         slug
         for slug, p in SITES.items()
-        if p.facility is not None and not p.facility.is_data_center
+        if p.facility is not None and p.facility.installation is not None
     }
     assert enclaves == {WPAFB}
 

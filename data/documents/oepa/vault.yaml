@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-22T13:44:25+00:00'
+  generated_at: '2026-12-24T15:31:12+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 328
-    bytes: 1671760251
-    distinct_addresses: 320
+    artifacts: 330
+    bytes: 1675669629
+    distinct_addresses: 322
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -130,6 +130,16 @@ artifacts:
 - rel: documents/oepa/defiance/2PD00013.usepa-r5-proposed-review.pdf
   sha256: 8578a5458d9185efd21ade5cbc053f94dea9a8dd4595e452e4195e56a2d37df3
   bytes: 151730
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/defiance/edoc-3919574.pdf
+  sha256: 77ffa5de4e2ed639665a4ff17a1167f011a617b9ed5e341adb3e863db4377143
+  bytes: 1700733
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/defiance/edoc-3919577.pdf
+  sha256: 2a6d513e06efe0fa0cd88c16a802470589f9c05c3a127a3483194a4429984ca1
+  bytes: 2208645
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/findlay/2PD00008.1abaf306.pdf

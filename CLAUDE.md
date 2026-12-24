@@ -303,7 +303,17 @@ questions where the binary saw 2, and nothing could detect the gap.
   and `.campus` is `None` for it, so no model sizes a load that is not coming. The frontend's
   one seam for the same refusal is `campusToSize` in `@watermark/core`'s `facility.ts` — a page
   that sizes a campus never reads the primary `facility` row directly. A stage is set on what
-  an instrument says; adding `operating` re-graded no profile. Its land comes from the DoD **MIRTA** register (`watermark.connectors.federal`)
+  an instrument says; adding `operating` re-graded no profile. **A kind is added on an
+  instrument too, and named in that instrument's words** (#2418): `paper_mill` is the second
+  non-data-center kind, registered at Defiance on Ohio EPA's issued NPDES permit 2IA00004\*AD,
+  whose fact sheet calls the works a paper mill (SIC 2621). It carries a `PaperMill` block that
+  must quote that classification and name the committed permit extraction, and it is refused the
+  same campus dimensions as an installation. A register row, an announcement or a press report
+  does not add a kind or a facility. Both tiers refuse to size it: `SiteProfile.campus` is
+  `None`, and `campusToSize` returns `null` for any kind not in `STUDY_PROJECT_KINDS`, so the
+  study's project chapters read `na` with a sentence naming the mill. A federal installation
+  stays in that list because WPAFB's study hosts the enclave's modules on its row. An
+  installation's land comes from the DoD **MIRTA** register (`watermark.connectors.federal`)
   because a federal enclave is off the county tax rolls and will never appear in a CAMA parcel
   layer, and its toxics row is reduced against **its own reporting county**, which for a
   straddling base is not the site's `rsei_fips` — `watermark enclave` writes the committed set,

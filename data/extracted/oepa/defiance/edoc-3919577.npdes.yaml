@@ -1,0 +1,219 @@
+doc_id: edoc-3919577-78f6cd1c
+source_path: data/documents/oepa/defiance/edoc-3919577.pdf
+kind: npdes
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+image_pages_read:
+- 0
+dpi: 150
+source_text_excerpt: "Ohio EPA Permit No.: 2IA00004*AD \nApplication No: OH0151754\
+  \ \nAction Date: December 1, 2025\nEffective Date: January 1, 2026\nExpiration Date:\
+  \ December 31, 2030 \nOhio E\nnvironmental Protection Agency \nAuthorization to\
+  \ Discharge Under the \nNational Pollutant Discharge Elimination System \nIn compliance\
+  \ with the provisions of the Federal Water Pollution Control Act, as amended (33\
+  \ U.S.C. \n1251 et. seq., hereinafter referred to as the \"Act\"), and the Ohio\
+  \ Water Pollution Control Act (Ohio \nRevised Code Section 6111), \nFirs\nt Quality\
+  \ Tissue Midwest, LLC \nis authorized by the Ohio Environmental Protect"
+permit:
+  confidence: high
+  warnings:
+  - No public notice number, public notice date, or comment period end date found
+    in the document.
+  - OCR rendered permit number as '2IA00004*AD' — verified against image and consistent.
+  - Permit action inferred as 'renewal' based on context (action date, effective/expiration
+    dates, existing permit number format); not explicitly stated.
+  - Outfalls 2IA00004801 (upstream), 2IA00004802 (intake), and 2IA00004901 (downstream)
+    are monitoring stations, not discharge outfalls; only 2IA00004001 is the effluent
+    discharge outfall.
+  facility_name: First Quality Tissue Midwest, LLC
+  permit_no: 2IA00004*AD
+  permit_action: renewal
+  applicant: First Quality Tissue Midwest, LLC
+  application_no: OH0151754
+  public_notice_no: null
+  public_notice_date: null
+  comment_period_end: null
+  facility_address: 12050 Ashwood Road, Defiance, Ohio, Defiance County
+  discharge_address: null
+  receiving_water: Maumee River, River Mile 70.8
+  stream_network: null
+  outfalls:
+  - 2IA00004001
+  - 2IA00004801
+  - 2IA00004802
+  - 2IA00004901
+  note: null
+
+# --- reviewed augmentation (#2418 / #1446) ----------------------------------------------------
+# Fields the six-page text-primary read does not reach, and two corrections to it. Every value is
+# transcribed from the page named in its own `page` key (1-based; the permit's printed "Page N"
+# equals the PDF page for pp. 1-45). The `permit:` block above is `watermark extract --kind npdes`
+# output produced by claude-sonnet-4-6 on 2026-12-24.
+
+review:
+  issues: [2418, 1446]
+  reviewed_on: '2026-12-24'
+  method: >-
+    Verbatim transcription from the PDF's embedded text layer (pypdf), page by page; this is a
+    digitally generated Ohio EPA document, not a scan. Every figure below was also checked
+    against a 108-dpi render of its page (pp. 1, 2, 8, 11). Nothing is derived or rounded.
+  pipeline_block_corrections: >-
+    Two readings in the `permit:` block above are the model's, not the document's, and are
+    corrected here rather than edited there (the block is the pipeline's own read of record).
+    (1) `permit_action: renewal` is not printed anywhere in the permit; the block's own warning
+    says it was inferred. The permit does not say whether it is a first issuance or a renewal.
+    Its fact sheet (edoc-3919574.pdf) describes a mill under construction with "proposed"
+    outfalls and an application on Form 2D, while its running head reads "Permit Renewal"; see
+    that file. Treat the action as not stated. (2) `outfalls` lists 001 with three instream
+    monitoring stations (801, 802, 901) and omits the two stormwater outfalls the permit
+    authorizes on p. 8 (102, 103). The `outfalls:` block below is the page's own table.
+  document_structure: >-
+    69 PDF pages. The permit is pp. 1-45 (p. 1 prints "Total Pages: 45"). Pages 46-69 are an
+    appended copy of the 24-page fact sheet, each printed "Page N of 24"; the stand-alone fact
+    sheet is edoc-3919574.pdf.
+
+issuance:
+  page: 1
+  permit_no: 2IA00004*AD
+  application_no: OH0151754
+  action_date: '2025-12-01'
+  effective_date: '2026-01-01'
+  expiration_date: '2030-12-31'
+  signed_by: John Logue, Director
+  signature: present (an image on the page render; the text layer carries only the rule)
+  permittee: First Quality Tissue Midwest, LLC
+  quote: >-
+    "First Quality Tissue Midwest, LLC is authorized by the Ohio Environmental Protection Agency
+    ... to discharge from the First Quality Tissue Midwest, LLC wastewater treatment works,
+    located at 12050 Ashwood Road, Defiance, Ohio, Defiance County, to the Maumee River, River
+    Mile 70.8 in accordance with the conditions specified in Parts I, II, III, IV, and V of this
+    permit."
+  antidegradation_quote: >-
+    "I have determined that a lowering of water quality in the Maumee River is necessary."
+
+discharge_location:
+  page: 1
+  receiving_water: Maumee River
+  river_mile: 70.8
+  final_effluent_station:
+    page: 8
+    station: 2IA00004001
+    latitude: 41.2792
+    longitude: -84.4583
+    quote: "Final effluent (Lat/Long: 41.2792 N, 84.4583 W)"
+
+outfalls:
+  page: 8
+  process:
+  - station: 2IA00004001
+    description: Final effluent
+  stormwater:
+  - station: 2IA00004102
+    description: Stormwater discharge from Northwest area to unnamed tributary of Maumee River
+  - station: 2IA00004103
+    description: Stormwater discharge from Southeast area to Stevens Ditch
+  monitoring_stations:
+  - station: 2IA00040801
+    description: Upstream monitoring
+  - station: 2IA00040802
+    description: Intake monitoring
+  - station: 2IA00040901
+    description: Downstream monitoring located downstream of the intake
+  note: >-
+    The three monitoring station numbers are transcribed as the Part II.B table prints them
+    (2IA000408xx / 2IA000409xx). Part I.B (pp. 4-6) prints the same stations as 2IA00004801,
+    2IA00004802 and 2IA00004901. The table's form is probably a transposition; it is kept as
+    printed and not corrected.
+
+effluent_limits_outfall_001:
+  pages: [2, 3]
+  period: '2026-01-01 to 2030-12-31'
+  loading_basis_flow_mgd: 4.8
+  loading_basis_quote: "* Effluent loadings based on flow of 4.8 MGD."
+  limits:
+  - parameter: Dissolved Oxygen
+    minimum_mg_l: 5.0
+  - parameter: Biochemical Oxygen Demand, 5 Day
+    daily_max_mg_l: 130
+    monthly_avg_mg_l: 65
+    daily_max_kg_day: 2400
+    monthly_avg_kg_day: 1200
+  - parameter: Total Suspended Solids
+    daily_max_mg_l: 105
+    monthly_avg_mg_l: 53
+    daily_max_kg_day: 1900
+    monthly_avg_kg_day: 960
+  - parameter: Oil and Grease, Hexane Extr Method
+    daily_max_mg_l: 10.0
+  - parameter: Phosphorus, Total (P)
+    daily_max_mg_l: 0.75
+    monthly_avg_mg_l: 0.50
+    daily_max_kg_day: 14
+    monthly_avg_kg_day: 9.1
+  - parameter: pH, Maximum
+    maximum_su: 9.0
+  - parameter: pH, Minimum
+    minimum_su: 6.5
+  note: >-
+    Every parameter carrying a numeric limit is transcribed. The table's "Maximum" and "Monthly"
+    concentration columns are rendered here as daily_max and monthly_avg, and its "Daily" and
+    "Monthly" loading columns likewise. Temperature, ammonia, total Kjeldahl nitrogen, nitrite
+    plus nitrate, dissolved orthophosphate, flow rate, acute toxicity (two species) and total
+    filterable residue are monitor-only on pp. 2-3.
+
+phosphorus_allocation:
+  page: 11
+  part: II.O
+  tmdl_future_growth_allocation_kg: 1400
+  critical_season: March through July
+  facility_allocation_kg: 440
+  quote: >-
+    "Compliance with this wasteload allocation will be regulated through the Maumee Watershed
+    Total Phosphorus NPDES General Permit, under which First Quality Tissue has been granted
+    coverage with an allocation of 440 kg from the future growth allocation."
+
+cooling_water_intake:
+  pages: [11, 12]
+  part: II.P
+  design_intake_mgd: 8.3
+  expected_actual_intake_mgd: 6.4
+  cooling_use_gpd: ~264000
+  cooling_share_of_actual_intake: ~4 percent
+  through_screen_velocity: less than 0.5 feet per second
+  quote: >-
+    "The permittee has proposed to operate a cooling water intake structure which is designed to
+    withdraw 8.3 MGD, with an expected actual intake flow rate of 6.4 MGD. Approximately 264,000
+    gpd is proposed to be used for cooling, around 4 percent of actual total intake flow."
+  note: >-
+    The `~` marks are the permit's own "approximately" and "around". Page 12 gives the
+    entrainment basis as a withdrawal "less than one-percent of the Maumee River's mean annual
+    flow".
+
+public_water_supply_notification:
+  pages: [9, 10]
+  part: II.L
+  operator_as_printed: Joe Ewers, WTP Superintendent, 13569 Baltimore Street, Defiance, OH 43512
+  rule: OAC 3745-33-08(F)
+  due: within 6 months of the effective date
+  note: >-
+    The permit lists the operator under "Public water supply operators meeting the criteria above
+    for the permittee" and does not itself say which criterion is met or name the waterworks.
+    The fact sheet (edoc-3919574.pdf, p. 13) states that the City of Defiance operates a public
+    water supply intake within ten miles downstream of the discharge.
+
+open_questions:
+- >-
+  Electrical load, gas use, steam, investment and employment are not stated in this permit or
+  its fact sheet.
+- >-
+  The general-permit coverage number is not printed. EPA ECHO lists secondary id OHGP00044 and
+  the Ohio EPA portal lists five documents under 2GP00044 for this entity; those documents are
+  not held, so the link to the phosphorus general permit is [inference].
+- >-
+  No air permit, and no Ohio DNR water-withdrawal registration, is held for this facility. The
+  8.3 / 6.4 MGD intake figures are what the permittee proposed to Ohio EPA, not a registration.

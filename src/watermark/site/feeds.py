@@ -950,7 +950,16 @@ from watermark.sites import (
 #   one of the three does not match; the `*_matches` flags say which) or `open` (no later record
 #   is held; `holder` names who has the number). No field is a verdict. A site with no ledger
 #   ships no feed, and no other feed or readiness domain reads this one. MINOR: one additive feed.
-CONTRACT_VERSION = "2.26.0"
+# 2.27.0: a second non-data-center facility kind (#2418). `FacilityKind` — the `kind` of
+#   `facility[]` — gains `paper_mill`: a mill grounded by its own issued discharge permit
+#   (Defiance's First Quality Tissue Midwest, Ohio EPA NPDES 2IA00004*AD). Like a
+#   `federal_installation` row it carries none of the data-center columns, which the model
+#   forbids for it. No field is added. A reader that switches on `kind` must handle the new
+#   member, and one that sizes a campus must refuse it: the frontend's `campusToSize` returns
+#   null for a `paper_mill` primary, and the study's project-dependent chapters read `na` with
+#   a sentence that names the kind. A pre-2.27 schema rejects the new value — MINOR, schema
+#   refresh required.
+CONTRACT_VERSION = "2.27.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1140,8 +1149,10 @@ class FacilityItem(BaseModel):
     # `data_center`, which is the default, so this discriminates rather than reclassifies. A
     # `federal_installation` row carries none of the data-center columns below (they are forbidden
     # at the model level, not merely absent) — its land/water/wastewater/toxics live in the
-    # `enclave` feed. A consumer must branch on this rather than reading an all-null IT load as
-    # "a campus that hasn't disclosed its MW yet".
+    # `enclave` feed. A `paper_mill` row (2.27.0, #2418) carries none of them either: what its
+    # discharge permit states is in the committed extraction `operator_citation` names. A
+    # consumer must branch on this rather than reading an all-null IT load as "a campus that
+    # hasn't disclosed its MW yet".
     kind: FacilityKind = FacilityKind.DATA_CENTER
     operator: str | None = None
     operator_citation: str | None = None
