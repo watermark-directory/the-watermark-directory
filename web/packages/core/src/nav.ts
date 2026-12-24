@@ -259,7 +259,7 @@ export function sections(): Section[] {
       tab: "Directory",
       href: "/",
       blurb:
-        "Data-center development across Ohio's Maumee watershed, point by point — Lima is the reference build.",
+        "Every place in the network and its public record, point by point — most are followed for a data-center project today, and Lima is the reference build.",
       toc: [],
     },
     {
@@ -274,7 +274,7 @@ export function sections(): Section[] {
       tab: "Compare sites",
       href: "/lens/",
       blurb:
-        "Five standing ways to read a buildout — the land it takes, the power it pulls, what it draws from the ground and air, what it costs the public, and how the decision was made.",
+        "Five standing ways to read a place — the land a project takes, the power it pulls, what it draws from the ground and air, what it costs the public, and how the decision was made.",
       toc: LENS_ORDER.map((id) => ({ label: LENSES[id].name, anchor: id })),
     },
     {
@@ -284,7 +284,7 @@ export function sections(): Section[] {
       tab: "Research",
       href: "/research/hypotheses",
       blurb:
-        "The three open questions about why the build-out is happening where it is — each with a candidate answer under test, scored against every site.",
+        "The network's first research program — three open questions about why data centers land where they do, each with a candidate answer under test, scored site by site.",
       toc: [],
     },
     {
@@ -449,7 +449,7 @@ export function networkTabs(hypotheses: HypothesisItem[] = []): NavItem[] {
         {
           label: "The bigger picture",
           href: "/docs/bigger-picture",
-          blurb: "Placed against the national data-center build-out",
+          blurb: "Project BOSC, placed against the national data-center build-out",
         },
         { divider: true as const },
         { label: "Data catalog", href: "/about/catalog", blurb: "Every dataset: source, license, freshness" },
