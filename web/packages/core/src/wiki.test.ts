@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { norm, renderBody, type WikiTarget } from "./wiki";
+import { norm, renderBody, renderInline, type WikiTarget } from "./wiki";
 
 // An explicit index so the markdown rendering is tested in isolation (no feed loading).
 const index = new Map<string, WikiTarget>([
@@ -56,5 +56,68 @@ describe("renderBody — light markdown", () => {
     expect(renderBody("a <script>x</script> & b", index)).toBe(
       "<p>a &lt;script&gt;x&lt;/script&gt; &amp; b</p>",
     );
+  });
+});
+
+describe("renderInline — one line, no block wrapper", () => {
+  it("renders a README-sourced collection description instead of printing its markdown", () => {
+    expect(renderInline("**Collection:** `aedg/` · immutable source evidence")).toBe(
+      "<strong>Collection:</strong> <code>aedg/</code> · immutable source evidence",
+    );
+  });
+
+  it("escapes HTML before any markdown is applied", () => {
+    expect(renderInline("**a** <b>x</b> & `<i>`")).toBe(
+      "<strong>a</strong> &lt;b&gt;x&lt;/b&gt; &amp; <code>&lt;i&gt;</code>",
+    );
+  });
+
+  it("resolves wiki links only against an index it is given", () => {
+    expect(renderInline("see [[Cynthia Leis]]", index)).toBe(
+      'see <a href="/network/lima/record/people/cynthia-leis/">Cynthia Leis</a>',
+    );
+  });
+});
+
+describe("inline markdown — what it refuses and what it leaves alone", () => {
+  it("keeps a code span literal: emphasis markers inside it are not markdown", () => {
+    expect(renderInline("`**Collection**` and **bold**")).toBe(
+      "<code>**Collection**</code> and <strong>bold</strong>",
+    );
+    expect(renderInline("`a*b*c` `[x](y)` `[[Cynthia Leis]]`", index)).toBe(
+      "<code>a*b*c</code> <code>[x](y)</code> <code>[[Cynthia Leis]]</code>",
+    );
+  });
+
+  it("still renders a code span used as link text", () => {
+    expect(renderInline("[`x.yaml`](../x.yaml)")).toBe('<a href="../x.yaml"><code>x.yaml</code></a>');
+  });
+
+  it("keeps balanced parentheses inside a link destination", () => {
+    expect(renderInline("[the report](https://example.org/report_(2020).pdf) is out")).toBe(
+      '<a href="https://example.org/report_(2020).pdf">the report</a> is out',
+    );
+  });
+
+  it("links relative, http(s) and mailto destinations", () => {
+    expect(renderInline("[a](../x.yaml) [b](#frag) [c](http://e.org/) [d](mailto:a@e.org)")).toBe(
+      '<a href="../x.yaml">a</a> <a href="#frag">b</a> <a href="http://e.org/">c</a> <a href="mailto:a@e.org">d</a>',
+    );
+  });
+
+  it("renders the text alone when a destination carries any other scheme", () => {
+    expect(renderInline("[click](javascript:alert`1`) now")).toBe("click now");
+    expect(renderInline("[click](JavaScript:void(0))")).toBe("click");
+    expect(renderInline("[x](data:text/html;base64,AAAA)")).toBe("x");
+    expect(renderBody("see [it](vbscript:x)", index)).toBe("<p>see it</p>");
+  });
+
+  it("refuses a destination a browser would read as a scheme once it drops control characters", () => {
+    expect(renderInline("[click](\u0001javascript:alert)")).toBe("click");
+    expect(renderInline("[click](java\u0000script:alert)")).toBe("click");
+  });
+
+  it("refuses a destination that holds a code span rather than nest a tag in the attribute", () => {
+    expect(renderInline("[x](a`b`c)")).toBe("x");
   });
 });

@@ -25,6 +25,7 @@ import { countExtracted, extractionSummary, siteExtractions } from "@watermark/c
 import { formatBytes, type DocumentCollectionItem, type DocumentEntry } from "@watermark/core/feeds";
 import { facetAvailable } from "@watermark/core/readiness";
 import { withSite } from "@watermark/core/site";
+import { renderInline } from "@watermark/core/wiki";
 
 export function getStaticPaths() {
   return withSitePaths((slug: string) => {
@@ -67,7 +68,7 @@ const extracted = countExtracted(collection.entries, siteExtractions());
         class="doccat-extracted-count">{extractionSummary(extracted, summary.count)}</span
       > · catalogued from <code>data/documents/{collection.slug}/</code>
     </p>
-    {collection.description && <p class="doccoll-desc">{collection.description}</p>}
+    {collection.description && <p class="doccoll-desc" set:html={renderInline(collection.description)} />}
   </article>
 
   {

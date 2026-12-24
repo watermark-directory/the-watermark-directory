@@ -93,27 +93,70 @@ export function wikiIndex(): Map<string, WikiTarget> {
   return index;
 }
 
+/** Holds a code span's place while the other inline rules run — a private-use character. */
+const CODE_SLOT = "\uE000";
+
+/**
+ * Whether a markdown link destination may become an `href`. Relative paths, fragments and
+ * queries carry no scheme and pass; of the schemes, only `http(s)` and `mailto` do. Anything
+ * else — `javascript:`, `data:`, `vbscript:` — is refused, because this HTML goes out through
+ * `set:html` and a README or a wiki body is text someone typed, not markup someone reviewed.
+ */
+function safeHref(url: string): boolean {
+  // A browser drops control characters from the front of a URL before it reads the scheme, so
+  // `\u0001javascript:` would pass a check that only looks for letters at the start. No real
+  // destination holds one; nor a code-span slot, which would put a tag inside the attribute.
+  for (const ch of url) {
+    const c = ch.charCodeAt(0);
+    if (c <= 0x20 || c === 0x7f || ch === CODE_SLOT) return false;
+  }
+  const scheme = url.match(/^([a-z][a-z0-9+.-]*):/i);
+  return !scheme || /^(?:https?|mailto)$/i.test(scheme[1]);
+}
+
 /**
  * Inline markdown on an already-HTML-escaped string: code spans, `[[wiki links]]`,
- * `[text](url)` links, then `**bold**` and `*italic*`. Code spans are resolved first
- * so emphasis markers inside them are left alone; wiki links before markdown links so
- * `[[x]]` isn't mistaken for a `[x](y)`. The order is load-bearing — don't reshuffle.
+ * `[text](url)` links, then `**bold**` and `*italic*`. Code spans are lifted out first and
+ * put back last, so their contents stay literal: resolving them to `<code>` up front is not
+ * enough, since the emphasis rules that run afterwards would still match inside the tag.
+ * Wiki links run before markdown links so `[[x]]` isn't mistaken for a `[x](y)`. The order is
+ * load-bearing — don't reshuffle.
+ *
+ * A link destination may hold one level of balanced parentheses (`report_(2020).pdf`); one
+ * whose scheme `safeHref` refuses renders as its text alone, with no anchor.
  */
 function inlineMd(escaped: string, index: Map<string, WikiTarget>): string {
-  let h = escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
+  const code: string[] = [];
+  let h = escaped.replaceAll(CODE_SLOT, "").replace(/`([^`]+)`/g, (_m, inner: string) => {
+    code.push(inner);
+    return `${CODE_SLOT}${code.length - 1}${CODE_SLOT}`;
+  });
   h = h.replace(/\[\[([^\]]+)\]\]/g, (_m, inner: string) => {
     const t = index.get(norm(inner));
     return t
       ? `<a href="${t.url}">${inner}</a>`
       : `<span class="wikilink-missing" title="unresolved wiki link">${inner}</span>`;
   });
-  h = h.replace(
-    /\[([^\]]+)\]\(([^)\s]+)\)/g,
-    (_m, text: string, url: string) => `<a href="${url}">${text}</a>`,
+  h = h.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (_m, text: string, url: string) =>
+    safeHref(url) ? `<a href="${url}">${text}</a>` : text,
   );
   h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   h = h.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
-  return h;
+  return h.replace(
+    new RegExp(`${CODE_SLOT}(\\d+)${CODE_SLOT}`, "g"),
+    (_m, i: string) => `<code>${code[Number(i)]}</code>`,
+  );
+}
+
+/**
+ * Inline markdown for a one-line string — escaped, then `inlineMd`, with no block wrapper.
+ * For text that is markdown at its source but sits inside an element the page already owns:
+ * a collection description is the first paragraph of that collection's README, and printed
+ * raw it shows its `**bold**` and backticks. The index defaults to empty because such a line
+ * is not a wiki body; pass `wikiIndex()` to resolve `[[links]]`.
+ */
+export function renderInline(text: string, index: Map<string, WikiTarget> = new Map()): string {
+  return inlineMd(escapeHtml(text), index);
 }
 
 /**
