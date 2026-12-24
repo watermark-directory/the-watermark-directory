@@ -1,0 +1,47 @@
+id: ohio-waterwells-franklin
+title: Ohio DNR water-well-log census — Franklin
+scope: reference
+status: reviewed
+producer:
+  kind: connector
+  command: waterwells --county Franklin
+  connector_ref: watermark.hydrology.connectors.ohio_waterwells
+  source: >-
+    Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05
+    (contractor completion/sealing logs), public ArcGIS MapServer (layer 0)
+  external_url: https://waterwells.ohiodnr.gov/
+license: Ohio public record
+access_tier: public
+# The Franklin-County census is columbus's (its county); a peer site adds its own county
+# sibling rather than sharing this one.
+site_scope: site:columbus
+storage:
+- relpath: reference/ohio-waterwells/franklin.csv
+  media_type: text/csv
+  lfs: false
+refresh:
+  cadence: annual
+  ttl_days: 365
+provenance: connector
+schema_ref: watermark.hydrology.connectors.ohio_waterwells.WaterWellInventory
+tags:
+- waterwells
+- groundwater
+- ohio-dnr
+- aquifer
+- columbus
+notes: >-
+  Every ODNR-logged water well in Franklin County, OH (the columbus watershed point) — 23,151
+  wells, one CSV row each: use type, aquifer, total depth, static water level, reported test
+  yield, casing, coordinates (verbatim from the DNR MapServer; a blank field is an empty
+  cell). 4,306 are coded DOMESTIC and 14,704 carry no use code. Pulled as the county census
+  behind the columbus site's groundwater place baseline (#2419): what the well logs say about
+  the ground here, whether or not a project is disclosed. A bulk pull, not a reviewed reading:
+  this entry's source, license and access tier are the census's own, the same as its two
+  reviewed county siblings, but no well in the file has been examined and none of its figures
+  is a finding yet. The census alone publishes no drawdown screen: that needs a cooling makeup
+  the site's own record stands behind (watermark.hydrology.drawdown). Same discipline as the
+  Allen sibling: a driller figure is [verified] for WHAT THE LOG STATES and no more, there is
+  NO pumping-water-level column so specific capacity / transmissivity / a drawdown cone are
+  [inference], and owner/name/street columns are not ingested (private-resident PII). The logs
+  in the file stop at 2020-04-24. Ohio only. See data/reference/ohio-waterwells/README.md.

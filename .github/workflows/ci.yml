@@ -8,6 +8,23 @@ on:
     branches: [main, 'epic/*']
   pull_request:
 
+# A push to a PR makes the run on its previous commit worthless: the required checks attach to
+# the head SHA, and that run is no longer on it. Cancel it rather than finish it — a branch that
+# gets three fix-up pushes in ten minutes was running three full matrices, two of them for
+# nobody.
+#
+# The group is the PR number for a pull request and the RUN id for a push, on purpose. Keying a
+# push by its ref would put every commit on `main` in one group, and a group holds at most one
+# pending run: three quick merges would leave the middle one cancelled, and `main` would carry a
+# commit CI never judged. A run id is unique, so a push run never shares a group and is never
+# cancelled or queued behind another.
+#
+# A cancelled run still ends with `check` reporting failure (it is `if: always()`, and a
+# cancelled leg is not a pass). That lands on the superseded commit, not on the PR's head.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 # Path filtering is done at the JOB level (the `changes` gate below), NOT with a
 # trigger-level `paths:` filter — deliberately. The `check` job is a REQUIRED
 # status check on `main` (see .github/config/index.ts `requiredChecks`). A
@@ -118,29 +135,46 @@ jobs:
   # --- Backend legs (#682) -------------------------------------------------------------
   # Three parallel legs, each gated on the backend filter, rolled up by `check` below.
   # Lint/types need no git history, so they take the default shallow checkout; only the
-  # `test` leg fetches history (for the producer-drift merge-base). Each leg carries only
-  # the incremental tool cache it uses (ruff / mypy / pytest), keyed per-leg so they don't
-  # clobber each other. github.sha in the key saves a fresh cache each run; restore-keys
-  # fall back to the most recent prior one. Cache dirs are set in pyproject.toml.
+  # `test` leg fetches history (for the producer-drift merge-base). `types` is the one leg
+  # with a tool cache (mypy): restored on every run through restore-keys, which fall back to
+  # the most recent prior one, and saved only on `main`. The cache dir is set in
+  # pyproject.toml. `lint` carries no cache and no Python environment at all, and `test` no
+  # cache — see each leg.
   lint:
     needs: changes
     if: ${{ needs.changes.outputs.code == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup-python-env
-      - name: Cache ruff
-        uses: actions/cache@v4
+      # ruff is one static binary that reads pyproject.toml and the source tree — it needs no
+      # interpreter and none of the project's dependencies. This leg used to install all 155 of
+      # them (torch and its CUDA wheels included) to run a check that takes under a second.
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
         with:
-          path: .cache/ruff
-          key: ruffcache-${{ runner.os }}-py311-${{ hashFiles('uv.lock') }}-${{ github.sha }}
-          restore-keys: |
-            ruffcache-${{ runner.os }}-py311-${{ hashFiles('uv.lock') }}-
-            ruffcache-${{ runner.os }}-py311-
+          enable-cache: false
+      # The version comes from uv.lock, so this is the same ruff `uv run ruff` resolves locally
+      # and a lockfile bump moves both. An empty answer fails here: `uvx ruff@` with no version
+      # would quietly run the newest release, which is the drift the lock exists to prevent.
+      #
+      # uv.lock is repository content and `pull_request` runs the SUBMITTED revision of it, so
+      # the value is shape-checked by the `sed` (digits, lower-case letters and dots, nothing
+      # else) and handed on through the environment rather than interpolated into a `run:` body.
+      - name: Read the locked ruff version
+        run: |
+          version=$(uv export --frozen --extra dev --no-hashes --no-emit-project \
+                    | sed -n 's/^ruff==\([0-9][0-9a-z.]*\)$/\1/p')
+          if [ -z "$version" ]; then
+            echo "::error::could not read a ruff version out of uv.lock"
+            exit 1
+          fi
+          echo "RUFF_VERSION=$version" >> "$GITHUB_ENV"
+      # No ruff cache either: a cold run is under a second, and the per-commit cache this leg
+      # used to save was one of ~2,200 entries pushing the repository past its 10 GB limit.
       - name: Lint
-        run: uv run ruff check .
+        run: uvx "ruff@$RUFF_VERSION" check . --no-cache
       - name: Format check
-        run: uv run ruff format --check .
+        run: uvx "ruff@$RUFF_VERSION" format --check . --no-cache
 
   types:
     needs: changes
@@ -149,9 +183,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-python-env
-      # mypy is the big cache win — on a warm cache it only re-checks changed files.
-      - name: Cache mypy
-        uses: actions/cache@v4
+      # mypy is the big cache win — on a warm cache it only re-checks changed files (measured
+      # locally: ~38 s cold, ~1.5 s warm).
+      #
+      # Restored on every run, SAVED only on `main`. A pull request can read the default
+      # branch's caches, so it starts from main's and re-checks just its own diff; saving one
+      # more 14 MB copy per PR commit bought nothing a later run could not get from main, and
+      # those copies were most of the ~2,200 entries holding the repository over its 10 GB
+      # cache limit — where GitHub evicts by age, including the entries worth keeping.
+      - name: Restore the mypy cache
+        uses: actions/cache/restore@v4
         with:
           path: .cache/mypy
           key: mypycache-${{ runner.os }}-py311-${{ hashFiles('uv.lock') }}-${{ github.sha }}
@@ -160,6 +201,12 @@ jobs:
             mypycache-${{ runner.os }}-py311-
       - name: Type check
         run: uv run mypy
+      - name: Save the mypy cache (main only)
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/mypy
+          key: mypycache-${{ runner.os }}-py311-${{ hashFiles('uv.lock') }}-${{ github.sha }}
 
   # The two data-catalog gates (#631) run ONCE, in their own job — not duplicated per
   # test shard. The producer-drift gate is the only leg that needs the full commit graph
@@ -240,14 +287,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-python-env
-      - name: Cache pytest
-        uses: actions/cache@v4
-        with:
-          path: .cache/pytest
-          key: pytestcache-${{ runner.os }}-py311-${{ hashFiles('uv.lock') }}-g${{ matrix.group }}-${{ github.sha }}
-          restore-keys: |
-            pytestcache-${{ runner.os }}-py311-${{ hashFiles('uv.lock') }}-g${{ matrix.group }}-
-            pytestcache-${{ runner.os }}-py311-${{ hashFiles('uv.lock') }}-
+      # No pytest cache. `.cache/pytest` holds only what `--lf` / `--ff` / `--sw` read, and no
+      # CI run passes any of them — six caches were saved per commit, one per shard, for nothing
+      # to restore them into.
       - name: Test (shard ${{ matrix.group }}/6)
         run: uv run pytest -n auto --splits 6 --group ${{ matrix.group }}
 

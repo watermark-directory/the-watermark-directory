@@ -351,7 +351,14 @@ def enrich_with_lei(graph: EntityGraph, *, settings: Settings | None = None) -> 
     settings = settings or get_settings()
     from watermark.gleif import load_inventory as load_lei_inventory
 
-    inv = load_lei_inventory(settings.reference_dir)
+    # The SITE'S OWN records (#762), the same path `watermark.site.export` publishes as the `lei`
+    # feed. This read the reference build's flat file for every site, so the operator chain below
+    # (General Dynamics Land Systems, its GLEIF parent, and the `owned_by` edge between them) was
+    # folded into all 38 peer graphs: Fort Wayne, Portsmouth and the rest each published General
+    # Dynamics as an entity of their own record, and the defense cross-match then reported it as a
+    # matched contractor there. A watchlist is pinned per corridor (`data/reference/gleif/README.md`),
+    # and a site that has pinned none gets no LEI overlay.
+    inv = load_lei_inventory(site_scoped_path(settings.reference_dir, settings.site, is_dir=True))
     if inv is None:
         return graph
 

@@ -10,7 +10,7 @@
  * `studyGapLeads`) — the inventory can never disagree with the panels it aggregates.
  */
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
-import type { OpenQuestionItem } from "@watermark/core/feeds";
+import { type OpenQuestionItem, siteOpenQuestions } from "@watermark/core/feeds";
 import { withBase, withSite } from "@watermark/core/site";
 import {
   type StudyChapterDef,
@@ -66,8 +66,13 @@ const gapTotal = rows.reduce((s, r) => s + r.gaps.length, 0);
 
 // The open questions the chapters DON'T claim — the site's board beyond this study's scope.
 const claimed = new Set(rows.flatMap((r) => [...r.leadIds, ...r.gaps.flatMap((g) => g.leadIds ?? [])]));
+// `siteOpenQuestions`, not the raw feed: the reference build's feed also carries every other
+// site's open hypothesis threads (it hosts the network matrix for the wiki board), and this
+// section is headed "the site's open questions".
 const openQuestions = hasFeed("open-questions", slug)
-  ? loadFeed<OpenQuestionItem[]>("open-questions", slug).filter((q) => !claimed.has(q.id))
+  ? siteOpenQuestions(loadFeed<OpenQuestionItem[]>("open-questions", slug), slug).filter(
+      (q) => !claimed.has(q.id),
+    )
   : [];
 ---
 

@@ -32,6 +32,8 @@ depends_on:
 - hydrology-thermal-discharge-screen
 - hydrology-wbd
 - lima-campus-dewatering
+- odd-local-incentives
+- odd-local-incentives-matches
 - oepa-cooling-reconciliation
 - ohio-waterwells-allen
 - padus-protected-areas
@@ -250,6 +252,13 @@ notes: >-
   path. It is a parcel overlay, never a building footprint. The impact study's stormwater chapter
   reads it as baseline context and carries it as a cited caveat; a site with no committed finding
   ships no feed.
+  The `local-incentives` collection feed (contract 2.20.0) publishes the reviewed match of each of a
+  site's incentive instruments to Ohio's CRA, enterprise zone and TIF registers, with the listed rate
+  and term and every annual report as filed, and for an instrument not found, what was searched
+  (contract 2.21.0). It reads the two committed `odd-local-incentives` entries
+  and the site's own instrument register, pulls nothing, and computes no figure: a blank stays null and
+  an exempted value is never turned into tax forgone. The impact study's fiscal chapter reads it. A
+  site with no reviewed entry ships no feed.
   The `enclave` object feed and the `geo/enclave` layer (issue 1664, epic 1659 ME-E, contract 1.42.0)
   publish a FEDERAL INSTALLATION's own land / water / wastewater / power / toxics — the dimensions the
   county-scoped instruments the rest of the bundle rests on structurally cannot see. Both lift committed
