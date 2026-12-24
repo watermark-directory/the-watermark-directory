@@ -217,6 +217,21 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     expect(JSON.stringify(fortWayne)).not.toContain("LIMA");
   });
 
+  it("the heat baseline reads published low flow at a site's own gages, or says which it lacks", () => {
+    for (const slug of bundled) {
+      const b = studyBaseline(slug, "heat");
+      expect(b, slug).not.toBeNull();
+      // Figures and a table of gages, or a stated gap. Never one without the other.
+      expect(b?.status === "gap", slug).toBe(b?.table == null);
+    }
+    const lima = studyBaseline("lima", "heat");
+    expect(lima?.status).toBe("partial");
+    expect(lima?.table?.rows[0]?.[0]).toContain("04187100");
+    // Indiana gages are outside the Ohio report; a placeholder is not a gage.
+    expect(studyBaseline("fort-wayne", "heat")?.gaps[0]?.missingRecord).toContain("Ohio only");
+    expect(studyBaseline("athens", "heat")?.gaps[0]?.missingRecord).toContain("a stream gage");
+  });
+
   it("every place answers for its rain, and a missing storm table is said beside the figure", () => {
     for (const slug of bundled) {
       const b = studyBaseline(slug, "stormwater");
