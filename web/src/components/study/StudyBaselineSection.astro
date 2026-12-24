@@ -1,0 +1,214 @@
+---
+/**
+ * A chapter's PLACE BASELINE (#2419) — what the record says about the place itself, whether or
+ * not a project is disclosed there. Rendered under the chapter's own screen, and under the
+ * Watch panel where there is no screen: the place has an air shed either way.
+ *
+ * Generic, like `StudyModuleSection`: the title, dek, verdict, figures, rows, caveats and
+ * sources all come off the feed row (`@watermark/core/study` `studyBaseline`). A chapter with
+ * no baseline defined renders nothing at all; the caller does not mount this.
+ */
+import { siteRouteOffered } from "@watermark/core/readiness";
+import { withSite } from "@watermark/core/site";
+import { STUDY_BASELINE_ANCHOR, type StudyBaselineModel } from "@watermark/core/study";
+import FigureStat from "~/components/FigureStat.astro";
+import StudyGap from "./StudyGap.astro";
+import StudyStatusChip from "./StudyStatusChip.astro";
+
+interface Props {
+  baseline: StudyBaselineModel;
+  slug: string;
+  chapterId: string;
+}
+const { baseline: b, slug, chapterId } = Astro.props as Props;
+
+// Where the full record behind a baseline can be read on this site. A route is the frontend's
+// to know, so it lives here and not on the feed row; it is offered only where the page builds.
+const ANNEX: Record<string, { route: string; label: string }> = {
+  air: { route: "/environment/rsei", label: "The full inventory and its reading caveats" },
+};
+const annex =
+  b.status !== "gap" && ANNEX[chapterId] && siteRouteOffered(slug, ANNEX[chapterId].route)
+    ? ANNEX[chapterId]
+    : null;
+---
+
+<section class="studybase" id={STUDY_BASELINE_ANCHOR}>
+  <header class="studybase-head">
+    <div class="studybase-eyebrow">The place, before any project</div>
+    <h2 class="studybase-title">{b.title}</h2>
+    <p class="studybase-dek">{b.dek}</p>
+    <StudyStatusChip status={b.status} reasons={b.status === "gap" ? [] : b.statusReasons} />
+  </header>
+
+  {
+    b.stats.length > 0 && (
+      <div class="studybase-stats">
+        {b.stats.map((s) => (
+          <FigureStat stat={s} />
+        ))}
+      </div>
+    )
+  }
+
+  {
+    b.table && (
+      <div class="studybase-tablewrap">
+        <table class="studybase-table">
+          <caption>{b.table.caption}</caption>
+          <thead>
+            <tr>
+              {b.table.columns.map((c) => (
+                <th class:list={{ "studybase-num": c.numeric }} scope="col">
+                  {c.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {b.table.rows.map((row) => (
+              <tr>
+                {row.map((cell, i) => (
+                  <td class:list={{ "studybase-num": b.table?.columns[i]?.numeric }}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+
+  {b.gaps.map((gap) => <StudyGap gap={gap} />)}
+
+  {
+    b.caveats.length > 0 && (
+      <ul class="studybase-caveats">
+        {b.caveats.map((c) => (
+          <li>{c}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    b.sources.length > 0 && (
+      <p class="studybase-sources">
+        <span class="studybase-sourcelabel">Read from</span> {b.sources.join(" · ")}
+      </p>
+    )
+  }
+
+  {
+    annex && (
+      <p class="studybase-annex">
+        <a href={withSite(annex.route)}>{annex.label} →</a>
+      </p>
+    )
+  }
+</section>
+
+<style>
+  /* A section of its chapter, set off by a rule: square, flat, no evidence color. */
+  .studybase {
+    border-top: 2px solid var(--bosc-ink);
+    margin-top: 2.4rem;
+    padding-top: 1.2rem;
+    scroll-margin-top: 5rem;
+  }
+  .studybase-eyebrow {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--bosc-muted);
+  }
+  .studybase-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin: 0.2rem 0 0;
+  }
+  .studybase-dek {
+    font-size: var(--fs-body-rel);
+    line-height: 1.6;
+    color: #3a4036;
+    max-width: 640px;
+    margin: 0.6rem 0 0.4rem;
+  }
+  .studybase-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 1.4rem 0;
+  }
+  .studybase-tablewrap {
+    overflow-x: auto;
+    margin: 1.2rem 0 0;
+  }
+  .studybase-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-sm-rel);
+  }
+  .studybase-table caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-muted);
+    padding-bottom: 0.5rem;
+  }
+  .studybase-table th {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--bosc-muted);
+    text-align: left;
+    border-bottom: 1px solid var(--bosc-ink);
+    padding: 6px 10px 6px 0;
+  }
+  .studybase-table td {
+    border-bottom: 1px solid var(--bosc-rule);
+    padding: 8px 10px 8px 0;
+    vertical-align: top;
+  }
+  .studybase-table .studybase-num {
+    text-align: right;
+    padding-right: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .studybase-caveats {
+    font-size: var(--fs-sm-rel);
+    line-height: 1.55;
+    color: var(--bosc-muted);
+    max-width: 660px;
+    margin: 1rem 0 0;
+    padding-left: 1.1rem;
+  }
+  .studybase-caveats li {
+    margin-bottom: 0.35rem;
+  }
+  .studybase-sources {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-muted);
+    margin: 1rem 0 0;
+  }
+  .studybase-annex {
+    font-size: var(--fs-sm-rel);
+    margin: 0.6rem 0 0;
+  }
+  .studybase-annex a {
+    color: var(--bosc-forest);
+    font-weight: 600;
+  }
+  .studybase-sourcelabel {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+</style>

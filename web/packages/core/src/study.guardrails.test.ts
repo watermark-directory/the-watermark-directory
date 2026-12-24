@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { hasFeed, manifestOrNull } from "./bundle";
+import { hasFeed, loadFeed, manifestOrNull } from "./bundle";
 import { SITES } from "./sites";
 import {
   IMPACT_STUDY_FEED,
+  type ImpactStudyFeedRow,
+  endedWatchReason,
   localAssessmentIndex,
   type ChapterStatus,
+  readerChapterModel,
   resolveStudyFacility,
   STUDY_CHAPTERS,
+  studyBaseline,
   studyChapterModel,
   studyModules,
   studyStatusSummary,
@@ -99,6 +103,101 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
         expect(JSON.parse(JSON.stringify(m))).toEqual(m);
       }
     }
+  });
+
+  it("a Watch names an ended project, and only an ended project", () => {
+    // No bundle carries an ended project today, so every real Watch reads the standard line,
+    // through the reader's prose pass as well as raw.
+    for (const slug of bundled) {
+      for (const def of STUDY_CHAPTERS) {
+        const m = studyChapterModel(def.id, slug);
+        expect(endedWatchReason(m), `${slug}/${def.id}`).toBeUndefined();
+        expect(endedWatchReason(readerChapterModel(m)), `${slug}/${def.id}`).toBeUndefined();
+      }
+    }
+    const ended = "The project was rejected: Council vote, 2026-01-12. There is no load to compute.";
+    const watch = {
+      id: "air",
+      facilityKey: null,
+      status: "na" as const,
+      statusReasons: [ended],
+      stats: [],
+      gaps: [],
+      caveats: [],
+    };
+    expect(endedWatchReason(watch)).toBe(ended);
+    expect(endedWatchReason({ ...watch, status: "gap" })).toBeUndefined();
+  });
+
+  // Place baselines (`watermark.site.study_baseline`, #2419) — what a chapter says about the
+  // place itself. Composed in Python only, so this sweep is the frontend's whole check on them.
+  it.each(bundled)("%s — every place baseline is cited, coherent, and beside the verdict", (slug) => {
+    const rows = hasFeed(IMPACT_STUDY_FEED, slug)
+      ? loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug)
+      : [];
+    for (const def of STUDY_CHAPTERS) {
+      const where = `${slug}/${def.id}`;
+      const b = studyBaseline(slug, def.id);
+      const shipped = rows.find((r) => r.chapter === def.id)?.baseline ?? null;
+      // The reader invents nothing and drops nothing: a block exactly where the row ships one.
+      expect(b === null, where).toBe(shipped === null);
+      if (!b) continue;
+
+      // No `na`: a chapter with no baseline defined ships no block.
+      expect(["data", "partial", "gap"], where).toContain(b.status);
+      expect(b.title.length, where).toBeGreaterThan(0);
+      expect(b.dek.length, where).toBeGreaterThan(0);
+      if (b.status === "gap") {
+        // A thin record is the absence of figures, stated in the gap grammar.
+        expect(b.stats, where).toEqual([]);
+        expect(b.table ?? null, where).toBeNull();
+        expect(b.gaps.length, where).toBeGreaterThan(0);
+      } else {
+        expect(b.stats.length, where).toBeGreaterThan(0);
+        expect(b.sources.length, `${where}: an uncited baseline`).toBeGreaterThan(0);
+      }
+      if (b.status === "partial") expect(b.statusReasons.length, where).toBeGreaterThan(0);
+      for (const g of b.gaps) {
+        expect(g.wouldScreen.length, where).toBeGreaterThan(0);
+        expect(g.missingRecord, `${where}: gap copy must be a noun phrase`).not.toMatch(/^no /i);
+      }
+      for (const s of b.stats) {
+        expect(["verified", "inference", "open"], where).toContain(s.evidence);
+        expect(s.label.length, where).toBeGreaterThan(0);
+        expect(s.value.length, where).toBeGreaterThan(0);
+      }
+      if (b.table) {
+        expect(b.table.rows.length, where).toBeGreaterThan(0);
+        for (const row of b.table.rows) expect(row.length, where).toBe(b.table.columns.length);
+      }
+      expect(JSON.parse(JSON.stringify(b))).toEqual(b);
+
+      // Beside the verdict, never in it: a Watch row still carries nothing of its own, so a
+      // baseline cannot be what makes a chapter count as answered.
+      const m = studyChapterModel(def.id, slug);
+      if (m.status === "na") {
+        expect(m.stats, where).toEqual([]);
+        expect(m.gaps, where).toEqual([]);
+      }
+    }
+  });
+
+  it("a place with no disclosed project still answers for its air shed", () => {
+    // The point of #2419, read off the real cohort: where the project screen is a Watch, the
+    // chapter is no longer silent about the place.
+    const watching = bundled.filter(
+      (slug) => resolveStudyFacility(slug) === null && studyChapterModel("air", slug).status === "na",
+    );
+    expect(watching.length).toBeGreaterThan(0);
+    const answered = watching.filter((slug) => {
+      const b = studyBaseline(slug, "air");
+      return b !== null && b.status !== "gap";
+    });
+    // Every one of them carries a block, figures or a stated gap, and most carry figures.
+    for (const slug of watching) expect(studyBaseline(slug, "air"), slug).not.toBeNull();
+    expect(answered.length).toBeGreaterThan(watching.length / 2);
+    // And a site WITH a project shows the same baseline under its screen.
+    expect(studyBaseline("lima", "air")?.status).toBe("partial");
   });
 
   it("local assessments appear only where their record does", () => {

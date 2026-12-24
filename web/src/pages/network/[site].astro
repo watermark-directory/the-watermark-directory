@@ -9,13 +9,14 @@ import FacilityStatusRail from "~/components/FacilityStatusRail.astro";
 import Icon from "~/components/Icon.astro";
 import SiteLocked from "~/components/SiteLocked.astro";
 import StoryTeaser from "~/components/story/StoryTeaser.astro";
+import FigureStat from "~/components/FigureStat.astro";
 import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
 import StudyVerdictStrip from "~/components/study/StudyVerdictStrip.astro";
 import Base from "~/layouts/Base.astro";
 import { siteHref, walkUrl } from "@watermark/core/base";
 import { LIMA_SLUG } from "@watermark/core/routes";
 import { type NetworkSite, comingSoonSites, comingSoonWalks } from "@watermark/core/sites";
-import { studyPreview } from "@watermark/core/study";
+import { studyBaseline, studyPreview } from "@watermark/core/study";
 
 export function getStaticPaths() {
   return comingSoonSites().map((site) => ({ params: { site: site.slug }, props: { site } }));
@@ -45,6 +46,13 @@ const study = site.locked ? null : studyPreview(site.slug);
 const studyChapters = study?.toc.flatMap((p) => p.chapters) ?? [];
 const studyRows = studyChapters.filter((ch) => ch.status !== "na");
 const studyWatching = studyChapters.filter((ch) => ch.status === "na");
+// The place baselines of the watching chapters (#2419): a chapter that cannot screen a project
+// here can still say what the record holds about the place. Only baselines with figures are
+// shown on this preview; a stated gap belongs on the chapter page, with its ask.
+const studyBaselines = studyWatching.flatMap((ch) => {
+  const baseline = studyBaseline(site.slug, ch.def.id);
+  return baseline && baseline.status !== "gap" ? [{ ch, baseline }] : [];
+});
 const pad = (n: number): string => String(n).padStart(2, "0");
 
 // The build phase, in this page's vocabulary. A `tracking` site is the earliest phase — a
@@ -225,6 +233,20 @@ const doors = [
               </p>
             )
           }
+          {studyBaselines.map(({ ch, baseline }) => (
+            <div class="netsite-study-base">
+              <div class="netsite-study-basekicker">
+                {pad(ch.num)} {ch.def.title} · the place, before any project
+              </div>
+              <h3 class="netsite-study-baseh">{baseline.title}</h3>
+              <div class="netsite-study-basestats">
+                {baseline.stats.map((s) => (
+                  <FigureStat stat={s} />
+                ))}
+              </div>
+              {baseline.caveats[0] && <p class="netsite-study-watch">{baseline.caveats[0]}</p>}
+            </div>
+          ))}
           <p class="netsite-study-note">
             The chapters themselves — figures, sources and the records still to be requested — open
             when {site.place} is published. Nothing above is a verdict on a project; it is a count of
@@ -360,6 +382,31 @@ const doors = [
     font-size: var(--fs-caption-rel);
     line-height: 1.45;
     color: var(--bosc-muted);
+  }
+  .netsite-study-base {
+    border-top: 1px solid var(--bosc-rule);
+    margin-top: 1.4rem;
+    padding-top: 0.9rem;
+  }
+  .netsite-study-basekicker {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--bosc-muted);
+  }
+  .netsite-study-baseh {
+    font-size: var(--fs-lg-rel);
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    margin: 0.2rem 0 0;
+  }
+  .netsite-study-basestats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 0.9rem 0 0;
   }
   .netsite-study-watch,
   .netsite-study-note {

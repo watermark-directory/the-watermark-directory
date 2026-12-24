@@ -46,6 +46,14 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   triggers it; a site without one ships no row, and that silence is the claim — never add an
   `na` state, a profile flag, or a per-site branch. Composed in Python only: there is no
   `study.ts` mirror, so the parity suite does not cover it. See `docs/impact-study-feed.md` §5.
+- **`study_baseline.py`** holds the study's **place baselines** (#2419): what a chapter says
+  about the place itself, with or without a project. A baseline rides the `impact-study` row as
+  `baseline`, **beside** `model` and never in it, so it cannot move a verdict or raise
+  `inquiry`. It is handed the feeds with `facility` removed, so it cannot read the project.
+  Python only, like a module. ⚠️ **A chapter with no baseline defined ships no block. Never
+  register a placeholder that says a record is missing**: the absence means "not built yet",
+  and most of the records a later baseline needs are committed and simply not in a feed. One
+  is defined today (`air`, from `rsei`). See `docs/impact-study-feed.md` §7.
 - **`offline.py`** writes the offline `web/sites/<slug>/` bundles (`export --offline [--all]`):
   the lean export — no vectors, no per-site `schemas/` — the web gate builds and tests against.
   **Generated and git-ignored; never commit one.** They were committed (as `committed.py`, with an

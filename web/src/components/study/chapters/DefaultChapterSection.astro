@@ -7,7 +7,7 @@
  * Bespoke chapter sections land incrementally in `CHAPTER_SECTIONS` (./index.ts) and replace
  * this one chapter at a time; gap panels are the shell's job, not this section's.
  */
-import type { StudyChapterDef, StudyChapterModel } from "@watermark/core/study";
+import { endedWatchReason, type StudyChapterDef, type StudyChapterModel } from "@watermark/core/study";
 import FigureStat from "~/components/FigureStat.astro";
 import WatchBaseline from "../WatchBaseline.astro";
 
@@ -18,17 +18,31 @@ interface Props {
   slug: string;
 }
 const { def, model, slug } = Astro.props as Props;
+
+// A Watch has two causes (#2418). No project is disclosed, or one was and it ended. The second
+// carries its own sentence on the row, naming the ending and its citation; printing "no project
+// is disclosed" over a rejected one would deny a record the site holds.
+const endedReason = endedWatchReason(model);
 ---
 
 {
   model.status === "na" ? (
     <>
       <div class="studyna">
-        <p class="studyna-line">
-          No project is disclosed at this site yet — nothing is screened here, and nothing is
-          fabricated to fill the page.
-        </p>
-        <p class="studyna-would">The day one is on the record, this chapter reports {def.gap.wouldScreen}</p>
+        {endedReason ? (
+          <>
+            <p class="studyna-line">{endedReason}</p>
+            <p class="studyna-would">For a project in progress, this chapter reports {def.gap.wouldScreen}</p>
+          </>
+        ) : (
+          <>
+            <p class="studyna-line">
+              No project is disclosed at this site yet — nothing is screened here, and nothing is
+              fabricated to fill the page.
+            </p>
+            <p class="studyna-would">The day one is on the record, this chapter reports {def.gap.wouldScreen}</p>
+          </>
+        )}
       </div>
       <WatchBaseline def={def} slug={slug} />
     </>
