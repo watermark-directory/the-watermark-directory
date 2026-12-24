@@ -116,6 +116,7 @@ const RECORD_CHILDREN: Record<string, TrailNode> = {
       },
     },
   },
+  commitments: { label: "Commitments" },
   exhibits: { label: "Exhibits" },
   legal: { label: "Legal history", slash: true, children: { [PARAM]: { label: humanize, fromTitle: true } } },
   people: { label: "People", slash: true, children: { [PARAM]: { label: humanize, fromTitle: true } } },

@@ -292,6 +292,12 @@ export const LENSES: Record<LensId, Lens> = {
         route: "/economy/economics-baseline",
         blurb: "Local jobs and wages, from federal data (BLS QCEW and Census)",
       },
+      {
+        label: "Commitments",
+        route: "/record/commitments",
+        blurb: "What each party promised in the incentive instruments, and what a later record shows",
+        facet: "commitments",
+      },
     ],
     accent: { mark: "#8fbca0", token: "--data-4" },
   },

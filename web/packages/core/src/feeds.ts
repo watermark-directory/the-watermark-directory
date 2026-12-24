@@ -830,6 +830,72 @@ export interface LocalIncentiveItem {
   citation: Citation;
 }
 
+// --- the commitments ledger (`commitments` feed, contract 2.26.0, #2421) ------------------------
+
+/** The standing of a promise or of a later record, as the ledger tags it. */
+export type CommitmentEvidence = "verified" | "reference" | "inference" | "open";
+
+/** How a promise stands against the later records joined to it. `matched` means the same
+ *  measure, place and period; `inference` that a later record bears on it and one of the three
+ *  does not match; `open` that no later record is held. None of the three is a verdict. */
+export type CommitmentStanding = "matched" | "inference" | "open";
+
+/** One later record joined to a promise. `quantity` is a number the source prints and `value` a
+ *  reading that is not a number. A record with neither prints no figure, and a reader supplies
+ *  none. */
+export interface CommitmentRecord {
+  id: string;
+  what: string;
+  quantity?: number | null;
+  value?: string | null;
+  unit?: string | null;
+  period: string;
+  evidence: CommitmentEvidence;
+  source: string;
+  page?: string | null;
+  vintage: string;
+  note?: string | null;
+}
+
+/** One promise from a site's commitments ledger (`CommitmentItem`). A `commitment` is a term
+ *  read on an instrument's page; a `claim` is a party's own account. `instrument_held` is what
+ *  the record holds of that instrument, and travels with every row read from it. */
+export interface CommitmentItem {
+  id: string;
+  kind: "commitment" | "claim";
+  party: string;
+  owed_to?: string | null;
+  promise: string;
+  quantity?: number | null;
+  unit: string;
+  place: string;
+  period: {
+    text: string;
+    due?: string | null;
+    start?: string | null;
+    end?: string | null;
+    recurs: "once" | "annual";
+  };
+  evidence: CommitmentEvidence;
+  instrument: string;
+  instrument_kind?: string | null;
+  instrument_held?: string | null;
+  instrument_held_note?: string | null;
+  source: string;
+  page?: string | null;
+  standing: CommitmentStanding;
+  /** Null on an `open` row; stated on every row that joins a record. */
+  unit_matches?: boolean | null;
+  geography_matches?: boolean | null;
+  period_matches?: boolean | null;
+  basis: string;
+  holder?: string | null;
+  records: CommitmentRecord[];
+  note?: string | null;
+  as_of: string;
+  ledger: string;
+}
+
 // --- the thermal / CWA §316(a) screen (`thermal` feed, contract 1.41.0) ------------------------
 // The third cooling axis: the platform publishes cooling VOLUME (`hydrology-scenarios`) and
 // discharge CHEMISTRY (the toxics screen); these carry the discharge's HEAT

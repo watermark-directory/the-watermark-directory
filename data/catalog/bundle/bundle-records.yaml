@@ -413,6 +413,11 @@ notes: >-
   `padus-protected-areas` inventory (a new declared upstream): it triggers only on a unit the
   reviewed overlay classes as groundwater-fed, reports the measured distance, carries the
   classification as tagged context, and always ships the untested effect on the habitat as its ask.
+  The `commitments` feed (issue 2421, contract 2.26.0) publishes a site's commitments ledger
+  (`data/extracted/<slug>/commitments.yaml`): each promise in its incentive register as one
+  row, the later records joined to it and the comparison's standing. It reads committed
+  extractions only, so it declares no new upstream here, and it is absent for a site with no
+  ledger.
   `watermark export` pre-flights this chain and warns when an upstream is downstream-stale;
   regenerate with `watermark catalog run bundle-records --site <slug>`.
   This dataset has a SECOND generated form: `web/sites/<slug>/`, the lean offline bundle the web

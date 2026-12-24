@@ -25,7 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 COMMITTED_SCHEMAS = REPO_ROOT / "data" / "site" / "bundle" / "schemas"
 # The expected bundle contract version (kept in step with `watermark.site.feeds.CONTRACT_VERSION`);
 # the fresh-export assertions below pin it so a bump lands here in one place.
-_CV = "2.25.0"
+_CV = "2.26.0"
 
 
 @pytest.fixture(scope="session")
@@ -103,7 +103,7 @@ def test_all_schemas_are_valid_draft_2020_12(bundle: Path) -> None:
 
 
 def test_committed_schemas_match_generated(
-    bundle: Path, wpafb_bundle: Path, urbana_bundle: Path
+    bundle: Path, wpafb_bundle: Path, urbana_bundle: Path, site_bundle: Callable[[str], Path]
 ) -> None:
     """The committed schemas/ must equal what the models generate — else `watermark export`.
 
@@ -111,13 +111,14 @@ def test_committed_schemas_match_generated(
     `schemas/` are the *network's* shared contract, and a feed can be gated on evidence only some
     sites have: `enclave` exists only where a `federal_installation` facility is registered
     (wpafb), and `cooling-reconciliation` (#1805) only where the cooling-cycling cohort has a
-    candidate row (urbana; Lima is not in the cohort) — so a Lima-only comparison would force an
+    candidate row (urbana; Lima is not in the cohort), and `commitments` (#2421) only where a
+    commitments ledger is committed (fort-wayne) — so a Lima-only comparison would force an
     evidence-gated contract to go uncommitted. Adding producing bundles keeps the guard's real
     job — catching drift between a model and its committed schema — intact.
     """
     produced = {
         p.name: p
-        for b in (bundle, wpafb_bundle, urbana_bundle)
+        for b in (bundle, wpafb_bundle, urbana_bundle, site_bundle("fort-wayne"))
         for p in (b / "schemas").glob("*.json")
     }
     committed = {p.name for p in COMMITTED_SCHEMAS.glob("*.json")}

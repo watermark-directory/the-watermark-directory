@@ -941,7 +941,16 @@ from watermark.sites import (
 #   verdict, the `na` watch state and the `inquiry` readiness domain are unchanged. One chapter
 #   defines a baseline today, `air` (the county's TRI air releases, from the `rsei` feed); the
 #   other chapters' rows are byte-identical. Additive field — MINOR, schema refresh required.
-CONTRACT_VERSION = "2.25.0"
+# 2.26.0: adds the `commitments` collection feed (#2421): a site's commitments ledger, one row per
+#   promise read off one of its incentive instruments (`data/extracted/<slug>/commitments.yaml`,
+#   `watermark.site.commitments`). A row carries the party, quantity, unit, place and period, its
+#   own evidence tag, what the record holds of the instrument (`instrument_held`, read from the
+#   site's register), every later record joined to it, and the comparison's `standing`:
+#   `matched` (the same measure, place and period), `inference` (a later record bears on it and
+#   one of the three does not match; the `*_matches` flags say which) or `open` (no later record
+#   is held; `holder` names who has the number). No field is a verdict. A site with no ledger
+#   ships no feed, and no other feed or readiness domain reads this one. MINOR: one additive feed.
+CONTRACT_VERSION = "2.26.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1927,6 +1936,105 @@ class LocalIncentiveItem(BaseModel):
             for where in (self.search_scope, self.search_county)
         ):
             raise ValueError(f"{self.instrument}: a miss, and only a miss, names where it searched")
+        return self
+
+
+# --- commitments feed (contract 2.26.0, #2421) ---------------------------------
+# A site's commitments ledger as the frontend reads it. The ledger's own models and rules are in
+# `watermark.commitments`; these are the published row, with each joined record and what the
+# register holds of the instrument written out, so a reader needs no second feed to render one.
+CommitmentEvidence = Literal["verified", "reference", "inference", "open"]
+CommitmentStanding = Literal["matched", "inference", "open"]
+
+
+class CommitmentPeriod(BaseModel):
+    """The period a promise covers. ``text`` is the instrument's wording; a date is set only
+    where the instrument prints one."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    text: str
+    due: str | None = None
+    start: str | None = None
+    end: str | None = None
+    recurs: Literal["once", "annual"] = "once"
+
+
+class CommitmentRecord(BaseModel):
+    """One later record joined to a promise. ``quantity`` is a number the source prints and
+    ``value`` a reading that is not a number; a list of names carries neither a count nor a
+    figure, and no reader may supply one."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    what: str
+    quantity: int | float | None = None
+    value: str | None = None
+    unit: str | None = None
+    period: str
+    evidence: CommitmentEvidence
+    source: str  # repo-relative path of the source document
+    page: str | None = None
+    vintage: str
+    note: str | None = None
+
+
+class CommitmentItem(BaseModel):
+    """One promise from a site's commitments ledger, and how it stands against later records.
+
+    ``kind`` separates a ``commitment`` (a term read on an instrument's page, always
+    ``verified``) from a ``claim`` (a party's own account, never ``verified``).
+    ``instrument_held`` says what the record holds of that instrument (an executed copy, an
+    unexecuted form, a bill as introduced): a commitment read off an unsigned form is a term of
+    the form. ``standing`` is the comparison's, not the promise's. The three ``*_matches`` flags
+    are null on an ``open`` row and stated on every other. Nothing here says a covenant was kept
+    or broken.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    kind: Literal["commitment", "claim"]
+    party: str
+    owed_to: str | None = None
+    promise: str
+    quantity: int | float | None = None
+    unit: str
+    place: str
+    period: CommitmentPeriod
+    evidence: CommitmentEvidence
+    instrument: str  # the id the site's own register uses
+    instrument_kind: str | None = None  # the register's own word for it, e.g. taxpayer_agreement
+    instrument_held: str | None = None
+    instrument_held_note: str | None = None
+    source: str  # repo-relative path of the source document
+    page: str | None = None
+    standing: CommitmentStanding
+    unit_matches: bool | None = None
+    geography_matches: bool | None = None
+    period_matches: bool | None = None
+    basis: str
+    holder: str | None = None
+    records: list[CommitmentRecord] = Field(default_factory=list)
+    note: str | None = None
+    as_of: str
+    ledger: str  # repo-relative path of the reviewed ledger file the row is from
+
+    @model_validator(mode="after")
+    def _standing_is_carried_by_the_row(self) -> CommitmentItem:
+        flags = (self.unit_matches, self.geography_matches, self.period_matches)
+        if self.standing == "open":
+            if self.records or not self.holder or any(f is not None for f in flags):
+                raise ValueError(f"{self.id}: an open row joins no record and names its holder")
+        elif not self.records or any(f is None for f in flags):
+            raise ValueError(
+                f"{self.id}: a {self.standing} row joins a record and states its flags"
+            )
+        elif (self.standing == "matched") != all(flags):
+            raise ValueError(f"{self.id}: matched means unit, geography and period all match")
+        if (self.kind == "commitment") != (self.evidence == "verified"):
+            raise ValueError(f"{self.id}: a commitment is verified and a claim never is")
         return self
 
 

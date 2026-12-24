@@ -228,6 +228,7 @@ class InstrumentStanding(_Model):
     """What the corpus holds of an instrument, read from the site's register."""
 
     instrument: str
+    kind: str | None = None  # the register's own word for what the instrument is
     held: str | None
     held_note: str | None = None
     counterparty: str | None = None
@@ -286,6 +287,7 @@ class CommitmentLedger(_Model):
                 continue
             out[row.register_ref.instrument] = InstrumentStanding(
                 instrument=row.register_ref.instrument,
+                kind=_text(entry.get("kind")),
                 held=_text(entry.get("held")),
                 held_note=_text(entry.get("held_note")),
                 counterparty=_text(entry.get("counterparty")),

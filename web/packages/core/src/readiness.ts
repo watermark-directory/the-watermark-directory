@@ -322,7 +322,8 @@ export type RecordFacet =
   | "people"
   | "places"
   | "legal"
-  | "reference";
+  | "reference"
+  | "commitments";
 
 /**
  * How a facet's *content* is scoped across the network.
@@ -426,7 +427,28 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
     scope: "per-site",
     note: "External datasets the site OWNS, via the catalog `site_scope` seam (#1260).",
   },
+  // The one facet the reference build does not open (#2421). A ledger exists only where one has
+  // been written and reviewed against that site's own instrument register, so its absence means
+  // "not written yet" and is never filled from another site's promises.
+  commitments: {
+    route: "/record/commitments",
+    label: "Commitments",
+    section: "record",
+    domain: "record",
+    scope: "per-site",
+    note:
+      "What each party promised in the site's own incentive instruments, and what a later record " +
+      "shows (`commitments` feed, from the site's reviewed ledger).",
+  },
 };
+
+/**
+ * Facets the reference build does not open. Every other facet opens on Lima because its record
+ * carries the content. A commitments ledger is written and reviewed one site at a time, and
+ * Lima's has not been written, so its page and door are withheld there like anywhere else.
+ * The tests hold this both ways: adding Lima's ledger means deleting the entry.
+ */
+export const FACETS_NOT_ON_REFERENCE: ReadonlySet<RecordFacet> = new Set<RecordFacet>(["commitments"]);
 
 /** Whether this site's own corpus puts anything behind the facet (the content half of the gate). */
 function facetHasContent(slug: string, facet: RecordFacet): boolean {
@@ -447,6 +469,8 @@ function facetHasContent(slug: string, facet: RecordFacet): boolean {
       return scopedLegal(slug).length > 0;
     case "reference":
       return scopedReference(slug).length > 0;
+    case "commitments":
+      return feedCount(slug, "commitments") > 0;
   }
 }
 

@@ -410,7 +410,13 @@ questions where the binary saw 2, and nothing could detect the gap.
   does not, and `open` (with the holder named) when no later record is held. **No field
   carries a verdict.** A row records a difference; whether it breaks a covenant is the
   instrument's own question. What the corpus holds of the instrument (`held`) is read from the
-  register at load, never restated. Fort Wayne's is the first.
+  register at load, never restated. Fort Wayne's is the first. It is **published** as the
+  `commitments` bundle feed (`watermark.site.commitments`, contract 2.26.0) and read by
+  `/network/<site>/record/commitments`, a record facet that opens only where a ledger is
+  committed. The reference build has none, so it is listed in `readiness.ts`'s
+  `FACETS_NOT_ON_REFERENCE`: writing Lima's ledger means deleting that entry. The page shows
+  every row with its standing and derives nothing. It prints the feed's figures and never
+  computes one.
 - **Chain of custody — the corpus is litigation evidence.** Never alter a source
   byte under `data/documents/**`, and don't rename or "fix" malformed/typo'd
   source filenames in place: keep the as-received name and record the canonical
