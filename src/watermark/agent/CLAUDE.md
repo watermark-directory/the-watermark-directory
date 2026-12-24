@@ -116,3 +116,39 @@ Wraps the Claude Agent SDK and the Anthropic Messages API. Defers to the root
   for bulk extraction) — never hardcode a model id here.
 - Figures come from the rendered **image**, not the OCR text layer; the extractor
   passes OCR text only as a hint.
+
+## The method layer and the corpus mirror
+
+Moved from the root `CLAUDE.md`.
+
+The **investigative-method layer** is the methodology the platform's analysis and
+prose are held to: `.claude/skills/` carries six abstract, agent-discoverable
+skills (evidentiary-discipline is the spine; the rest defer to it), and
+`docs/investigative-method/` carries the candidate agent system prompt plus the
+`ENRICHMENT.md` that binds those skills to this repo's artifacts (the `[verified]`/
+`[inference]`/`[reference]`/`[open]` tag vocabulary, the `EntityGraph`,
+`ProvenancedValue`, `docs/legal/`, the corpus audit). The in-app `watermark.agent`
+research agent already loads the discipline system prompt + the read-only research
+skill subset; **#1563 completed the method-layer → in-app-agent wiring** by serving
+the **yidam corpus mirror** (Epic #1560 E1/E3 — the committed corpus projected into
+`yidam://corpus/*` nodes by `watermark corpus-mirror`) to it as a second in-process
+MCP backend (`watermark.agent.yidam_tools`, BOSC's Python realization of
+`yidam serve --mcp`), so the agent can list / read / query those nodes and run
+open-questions over the projected graph. **#1564 (E4)** added a LanceDB **vector index**
+over the mirror (`watermark.site.yidam_index`, `.yidam/index/` — `watermark corpus-mirror
+--index`, lazily rebuilt by the MCP server) powering a `semantic_search` tool; it reuses the
+**same** all-MiniLM-L6-v2 backend as the `/ask` embeddings (`watermark.retrieval.get_provider`),
+so it is *reconciled* with them, not a competing index (the `/ask` feed stays canonical for
+`/api/ask`). The skills are usable by repo-working agents now.
+
+## The MCP tool contract
+
+- **The MCP surface implements the frozen tool contract** (RFC-0005) at **0.30.0**, vendored as
+  `src/watermark/agent/mcp_contract.json` and re-vendored with `mise run yidam-contract-sync`
+  (which also vendors `commit_vocabulary.json`, the closed commit list `check_subject` serves);
+  CI proves both copies match the pin. Tool names, descriptions and schemas come **from that
+  file** — never hand-written, and the served list is **derived** from it, so a tool added
+  upstream is an `ImportError` rather than a tool that quietly does not exist. BOSC serves 13 of
+  18 and declines five, each by a capability it honestly lacks: `check_citation`
+  (`dependencies` — no tonpa dependency), `search_sources` / `resolve_source` (`sources`), and
+  `propose` / `cycle` (`act` — they author into a working yidam repo).

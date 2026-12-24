@@ -24,3 +24,27 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   `settings or get_settings()` idiom used everywhere else is the fix. Passing `scope` alone
   is not enough — scope picks the files, the profile picks what they're read *for*.
 - Figures come from the image, never the garbled OCR digits.
+
+## The extract stage
+
+Moved from the root `CLAUDE.md`.
+
+The extract stage is **implemented as a hybrid, profile-driven read**
+(`watermark.pipeline.extract`): OCR text layer (pypdf, hint only) + 300 DPI render
+(pypdfium2) → resolve a format `Profile` (`watermark.profiles`, auto-detected from the
+OCR text or `--profile`) → forced-tool-use vision extraction
+(`watermark.agent.extractor.StructuredExtractor`) → Pydantic-validated, contractor-
+agnostic `Estimate` (dynamic `sections` + `markups`) with provenance
+(`PageExtraction`). The OCR text layer is badly garbled (e.g. `$109,307.69` →
+`$108.307.89`); **never trust its digits — figures come from the image.**
+
+**Generality (important):** the extract entrypoint is not tied to one contractor.
+`extract_page(doc, i, kind="opc", profile="auto", detail=...)` dispatches by
+document kind, and within OPC by `Profile` (Tetra Tech is profile #1; `generic`
+is the fallback). The `Estimate` model and `analyze.reconcile_estimate` are
+format-agnostic — section taxonomy and markup rate come from the data/profile,
+**not hardcoded**. Add a contractor by registering a `Profile`; don't add fixed
+section fields. `watermark extract --detail` adds per-section `LineItem`s (rolled up
+by `reconcile_estimate`). `Number` (`models._coerce_number_keep`) preserves
+int-vs-float for quantities/rates and tolerates the `~` marker. `watermark reconcile`
+(legacy `OPCSummary`, 25% convention) still covers the assembled summary artifact.

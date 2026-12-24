@@ -31,46 +31,18 @@ reconciling against upstream **refuses the write** instead of overriding it sile
 
 The **public site** is built in two tiers. The Python data tier (`src/watermark/site/`)
 emits a typed **content bundle** — JSON feeds + a manifest with a `CONTRACT_VERSION`,
-Pydantic models in `watermark.site.feeds`, written by `watermark export`. The presentation tier lives
-in **`web/`**: an Astro + MDX static site that reads that bundle at build time
-(Epic #54). It's pure Node (pnpm) and its gate builds against the **offline bundles** under
-`web/sites/<slug>/` — a lean export of every registered site, **generated and git-ignored**
-(`watermark export --offline --all`; `mise run //web:check` rebuilds them first, a few seconds
-for the network). **Never commit a bundle**: they were committed while an export took minutes,
-and a committed build artifact is recomputed by nothing — the drift gate, the weekly re-export
-bot and a re-export in three of every four commits all existed to chase it. Production never
-read that tree (`pages.yml` exports fresh). See `web/sites/README.md`. deck.gl map/graph
-visualizations are the only React islands. **`web/` is a pnpm workspace of focused packages, not one flat
-package** (Epic #1549): the Astro app is **`@watermark/site`** (`web/` itself —
-pages, layouts, residual components, plugins, config, middleware, content), depending on
-**`@watermark/core`** (`web/packages/core` — DOM-free domain logic: feeds, catalog, sites,
-nav, readiness, evidence, dilution, storyCompile, …), **`@watermark/charts`**
-(`web/packages/charts` — the SVG chart geometry `charts.ts`), **`@watermark/viz`**
-(`web/packages/viz` — the deck.gl/MapLibre React island cluster), and **`@watermark/functions`**
-(`web/functions` — the Pages Functions; stays physically at the project root so Cloudflare
-discovers them). Dependency order `core → {functions, charts, viz} → site`; the `@fn/*`
-alias is retired (workspace packages resolve via `node_modules`) and the surviving `~/*`
-is **site-internal only** (`web/src/*`). Each package owns its `tsconfig.json`; one
-shared-root `web/vitest.config.ts` scopes each package's tests via `projects` (site / core /
-charts / viz / functions — the Functions tests live under `web/functions/_test`). The
-frontend is structured as **the BOSC network** (Epic #308):
-one build hosting a network of watershed-point sites — every site lives at
-**`/network/<slug>`** (Lima, the live reference build, at `/network/lima`; it was `/bosc`, then
-`/network/american-sugar-creek-allen-co`, both 301'd) so sites are clean siblings, with
-cross-cutting pages (about, wiki, ask, search, the `/network/*` hub) global at the root
-and a topbar switcher (`@watermark/core`'s `sites.ts`) between them. Charts are a hand-rolled SVG
-library (`@watermark/charts` + `web/src/components/charts/`) — indigo encodes data, the evidence
-palette only encodes evidence. The legacy Python SSG was retired at the parity cutover —
-the Astro `web/` is now the sole presentation tier. Production is
-**Cloudflare Pages** (`.github/workflows/pages.yml` + `web/wrangler.toml`,
-where the `web/functions/api/*` Pages Functions — `/api/submit`, `/api/ask` —
-also deploy), **not** GitHub Pages: that deploy was never flipped and Cloudflare
-supersedes it. See
-`web/README.md` for the architecture; **don't edit `docs/**` to fix the new
-site's cross-links** — they're rewritten at build time (`@watermark/core`'s `rehype-doc-links.ts`,
-base-aware: Lima routes get the `/bosc` prefix, network-global ones don't), keeping the
-`docs/**` source canonical. After a base/`LINK_MAP` change, clear
-`node_modules/.astro` (Astro caches markdown rehype output there).
+Pydantic models in `watermark.site.feeds`, written by `watermark export`. The presentation
+tier is **`web/`**: an Astro + MDX pnpm workspace that reads that bundle at build time and
+hosts **the BOSC network**, every site at **`/network/<slug>`**. Its architecture, package
+split, offline bundles and deploy are in **`web/CLAUDE.md`** (loaded when you work under
+`web/`) and `web/README.md`. Three rules hold from anywhere in the repo:
+
+- **Never commit a bundle.** The offline bundles under `web/sites/<slug>/` are generated and
+  git-ignored (`watermark export --offline --all`; `mise run //web:check` rebuilds them first).
+- **Don't edit `docs/**` to fix the new site's cross-links** — they're rewritten at build
+  time (`@watermark/core`'s `rehype-doc-links.ts`), keeping the `docs/**` source canonical.
+- Production is **Cloudflare Pages** (`.github/workflows/pages.yml` + `web/wrangler.toml`),
+  **not** GitHub Pages.
 
 The **investigative-method layer** is the methodology the platform's analysis and
 prose are held to: `.claude/skills/` carries six abstract, agent-discoverable
@@ -78,19 +50,10 @@ skills (evidentiary-discipline is the spine; the rest defer to it), and
 `docs/investigative-method/` carries the candidate agent system prompt plus the
 `ENRICHMENT.md` that binds those skills to this repo's artifacts (the `[verified]`/
 `[inference]`/`[reference]`/`[open]` tag vocabulary, the `EntityGraph`,
-`ProvenancedValue`, `docs/legal/`, the corpus audit). The in-app `watermark.agent`
-research agent already loads the discipline system prompt + the read-only research
-skill subset; **#1563 completed the method-layer → in-app-agent wiring** by serving
-the **yidam corpus mirror** (Epic #1560 E1/E3 — the committed corpus projected into
-`yidam://corpus/*` nodes by `watermark corpus-mirror`) to it as a second in-process
-MCP backend (`watermark.agent.yidam_tools`, BOSC's Python realization of
-`yidam serve --mcp`), so the agent can list / read / query those nodes and run
-open-questions over the projected graph. **#1564 (E4)** added a LanceDB **vector index**
-over the mirror (`watermark.site.yidam_index`, `.yidam/index/` — `watermark corpus-mirror
---index`, lazily rebuilt by the MCP server) powering a `semantic_search` tool; it reuses the
-**same** all-MiniLM-L6-v2 backend as the `/ask` embeddings (`watermark.retrieval.get_provider`),
-so it is *reconciled* with them, not a competing index (the `/ask` feed stays canonical for
-`/api/ask`). The skills are usable by repo-working agents now.
+`ProvenancedValue`, `docs/legal/`, the corpus audit). The skills are usable by
+repo-working agents now. How the in-app `watermark.agent` research agent loads them, and how
+the yidam corpus mirror and its vector index are served to it, is in
+`src/watermark/agent/CLAUDE.md`.
 
 **The yidam split — projection is ours, reports are upstream's.** BOSC is a *non-vendoring*
 derived repo: no `yidam/` · `sadhana/` · `samudaya/` overlay, no vendored prelude. It owns the
@@ -105,156 +68,35 @@ build retired that (no protoc, no lancedb, ~1 min to compile) and the replica wa
 because it had silently drifted: over the same mirror the replica reported 20 open
 questions where the binary saw 2, and nothing could detect the gap.
 
-- **Install:** `mise run yidam-build` — clones the pinned commit and installs to **`.yidam/bin/`**,
-  upstream's convention (its own `mise.yidam.toml` and the VS Code extension both resolve that
-  path as "this repository's own build"), never the shared `~/.cargo/bin`, which any other yidam
-  checkout silently overwrites. mise puts it on `PATH`. Rust is scoped to that task, not a
-  repo-wide `[tools]` entry. The build is the **default feature set** plus `.yidam.toml`'s
-  `[build] features` — *not* `--no-default-features --features reports`, which upstream now
-  names as a mistake (`reports` gates nothing, and the flag drops `tonpa`, `vault-s3` and
-  `export-graph`).
-- **Run:** `mise run yidam-reports`. Locally the binary is *optional* — `watermark corpus-mirror`
-  projects and says so when it cannot report. CI installs it and **gates** (the `corpus` job).
-  That job also runs **`watermark corpus-peers`** (#2137), which runs the reports over **every
-  registered site's** mirror (27, ~50 s), not just the selectable ones: an unpublished site's
-  `[verified]` claim is no more sourced for waiting on promotion, and #2137's last four gaps sat
-  on exactly such sites. Without it, a peer is checked only when someone lints it by hand,
-  which is how 23 `verified-unsourced` findings accumulated unseen. Any accepted `[verified]`
-  gap goes in `corpus_peers.KNOWN_UNSOURCED` (empty since #2137 closed the last three). That
-  list ratchets both ways: closing a gap means deleting its entry. ⚠️ The binary resolves its root **upward**, so a workdir inside
-  the repo reports on Lima's mirror for every site; the default is a temp dir, and a guard
-  refuses a mismatched root. A leftover in-repo workdir (`.yidam/peers/`, git-ignored, so
-  local-only) also poisons Lima's *own* `lint`: the binary walks its copied mirror as authored
-  prose, so a generator-owned broken link there surfaces as an introduced `broken-prose-link`.
-  Delete the directory; never bless it into the baseline.
-- **The pin is `.yidam.toml`**, on upstream's schema (`origin`/`commit`/`template`/`committed`;
-  the old `cli`/`cli_ref` names are dead and fail `yidam-build`), currently **`cli/v0.23.0`**.
-  `mise run yidam-vendor-status` reports drift — a report, never a gate.
-  **At a re-pin, read upstream's `docs/upgrading.md` first.** It is the one file that records
-  what stops working without anyone having changed it, and it is filed per tag — cheaper and
-  more reliable than re-deriving the delta from the commit log. Then *measure*: build the
-  candidate out-of-tree (so `.yidam/bin` stays at the pin, since `usable()` compares the two and
-  an un-rebuilt binary makes the graph-export conformance tests **skip silently**) and run it
-  over the live mirror. Upstream's notes are written for every derived repo, not this one — at
-  the v0.10.0 re-pin four of its five applied to nobody here, and its headline (`node-too-long`
-  re-bless) would have **loosened this baseline for nothing**: the check counts `.md` prose and
-  BOSC's mirror nodes are YAML, so it reports zero at both pins. Blessing on advice rather than
-  on a measurement is how a ratchet quietly stops ratcheting.
-- ⚠️ **`[build] features` is the one part of that file BOSC writes, and it is load-bearing.**
-  It declares what this repo's gates need beyond the released default set — today
-  `export-graph`, which makes `export --format rdf` available. Its absence is **silent**: the
-  RDF half of the #2053 conformance check *skips* on a binary that cannot answer, so a build
-  without the feature does not fail, it stops checking. Through `cli/v0.7.0` the released
-  binary carried no `export-graph`, so adopting upstream's download channel would have deleted
-  half that gate unnoticed; reported from here and fixed in v0.8.0 (goedelsoup/yidam#532), which
-  put it in `default` **and** added this table. It is redundant at the current pin and written
-  anyway — it costs nothing until it would cost a capability. Both `mise run yidam-build` and
-  the CI `corpus` job read it, so the feature set is stated in exactly one place.
-- **`lint` gates against `.yidam/lint-baseline.yml`**, the one committed file under `.yidam/`
-  (the rest is regenerable and ignored). It enumerates accepted inherited debt so only a
-  *regression* fails; `orphan-in` is `info` upstream and never gates. Re-bless deliberately
-  (`yidam lint --bless`) and review the diff, like an extraction.
-- **The corpus bytes live in a yidam artifact vault** (epic #2141, RFC-0023): one content-addressed
-  store, `.yidam/config.toml`'s lone `[vault.default]`, holding 3,662 files at 3,186 distinct
-  addresses. The load-bearing equivalence is that **a Git-LFS oid IS the sha256 of the content**,
-  so `data/*/*/vault.yaml` (`watermark documents manifest`) is derivable without materializing
-  3.5 GiB — which is what lets the record be written and checked on an `lfs: false` checkout.
-  `watermark documents pull` fills the local cache from the store and `watermark documents hydrate`
-  restores bytes into the working tree. `pull` reads `vault.yaml`, not yidam's catalog:
-  `yidam vault pull` is a silent no-op until `watermark corpus-mirror` has projected `.yidam/catalog/`
-  (#2267). ⚠️ **A committed record does not prove the bytes were pushed.** #2267 found 14 recorded
-  addresses the store lacked. After recording a new document, run
-  `watermark documents manifest --check --remote`, which HEADs every address (not gated in CI).
-  ⚠️ **BOSC declines `yidam vault materialize`, and this is the one upstream capability it
-  refuses.** That command writes `.yidam/vault/<entry-slug>/<slug>-<hash8>.<ext-from-media_type>`,
-  which is right for its question — give a person a real file to open — and wrong here, where the
-  **filename is evidence**: three sources carry no extension and several carry upper-case ones
-  because a received name is never "fixed". Measured on `cli/v0.8.0`, `1-12-26 minutes.docx`
-  materialized as `multi-527ba1ba.bin`. So `hydrate` places files under their as-received names,
-  and **refuses to overwrite anything that disagrees with the record** — a tool that settled a
-  divergence by writing over it would destroy the evidence there was one.
-  ⚠️ **`VAULTED_SUFFIXES` is the definition of what belongs in the vault, and `.gitattributes` is
-  its second copy only until #2147 deletes those lines.** A test proves the two agree while git can
-  still answer. `check` reads the filesystem *and* Git-LFS for the same reason: an LFS-only
-  inventory does not degrade at the untrack, it **inverts** — `tracked - recorded` goes empty and
-  the gate reports a clean corpus because nobody was asked.
-- **The graph exports (`graph_exports.py`) are the one surviving renderer replica**, and they
-  stay: they are rendered inside `watermark export` (under the bundle's `exports/`), so sourcing
-  them from the binary would put Rust back in the export path. Their fidelity is enforced instead — CI runs the real binary over the
-  same mirror and compares structurally (#2053). **Never "fix" a divergence by changing the
-  expectation**; the renderers must agree, or the difference must be a deliberate, recorded
-  decision. Re-measured at the `cli/v0.10.0` re-pin: RDF subject IRIs, the `yidam:` predicate
-  vocabulary, and GraphML nodes / edges / key schema are all identical to the previous pin's
-  (GraphML byte-identical; the Turtle byte diff is statement/prefix ORDER only, which is why
-  the check is structural — `diff` on these files fails on serialization and teaches everyone
-  to ignore it). **At `cli/v0.23.0` the RDF identity changed, deliberately, on both sides**: a
-  subject is `urn:yidam:<genesis[:12]>/node/<class>/<name>` (a catalog citation
-  `…/catalog/<entry>`), named by the corpus's **own root commit**, because the old
-  `yidam://corpus/<id>` minted the same subject for `concept/foo` in every corpus and merging
-  two corpora's triples conflated them; the `yidam:` namespace moved to
-  `https://goedelsoup.github.io/yidam/ontology#`. A checkout with no identity of its own — a
-  **shallow clone** (its boundary commit looks like a root) or a directory nested in another
-  repo — gets **no RDF**, only GraphML, never a substituted name. The conformance tests build
-  a full-history repo in `tmp_path` for this reason, so CI's depth-1 checkout cannot make the
-  RDF half skip.
-- **The MCP surface implements the frozen tool contract** (RFC-0005) at **0.30.0**, vendored as
-  `src/watermark/agent/mcp_contract.json` and re-vendored with `mise run yidam-contract-sync`
-  (which also vendors `commit_vocabulary.json`, the closed commit list `check_subject` serves);
-  CI proves both copies match the pin. Tool names, descriptions and schemas come **from that
-  file** — never hand-written, and the served list is **derived** from it, so a tool added
-  upstream is an `ImportError` rather than a tool that quietly does not exist. BOSC serves 13 of
-  18 and declines five, each by a capability it honestly lacks: `check_citation`
-  (`dependencies` — no tonpa dependency), `search_sources` / `resolve_source` (`sources`), and
-  `propose` / `cycle` (`act` — they author into a working yidam repo). See
-  `src/watermark/agent/CLAUDE.md`.
-- **The mirror's classes declare a contract** (#2132): each `<class>.ont.yml` names the
-  properties its instances carry and the relationships it licenses, `edge_policy: exhaustive`,
-  with the genuinely optional properties in `.yidam/corpus/universal.yml`. Declared as data in
-  `corpus_mirror.ONTOLOGY` and rendered from there, so the MCP tools read the same object the
-  binary reads a rendering of. **An instance's provenance nests under `properties:`** — yidam
-  reads properties from that mapping and nowhere else, and the bare top-level keys this
-  projection wrote until #2132 were invisible to the whole ontology layer. Four
-  `missing-property` warnings are deliberate and documented in the declaration; every other
-  ontology check reports zero, and now that means something.
-  ⚠️ **Declare every relationship the projection CAN author, not just the ones it did.** Two of
-  them (`concept -in-corpus->`, `relation -in-site->`) are fallback links no instance writes
-  against today's corpus, so a vocabulary read off the emitted mirror looks complete and is not
-  — and under `exhaustive` the first isolated glossary term or unresolved entity key is an
-  **ERROR**, not a warning. Such an edge is marked `fallback=True` (a fact about the projection,
-  never rendered into the YAML), which is what keeps "declared for a path not yet taken" apart
-  from "the ontology reached past its corpus". `test_every_relationship_the_projection_can_author_is_licensed`
-  reads the relationship literals out of the **source** for exactly this reason.
-- **The mirror carries a catalog, and a record class (#2134).** `.yidam/catalog/` is projected
-  from BOSC's own `data/catalog/**` (199 reviewed `CatalogEntry` records) by
-  `watermark.site.corpus_catalog`; `.yidam/corpus/record/` is one node per committed extraction
-  in the site's scope (`watermark.site.corpus_records`). Together they make **`verified-unsourced`
-  answerable**: a node cites a source by linking to `../../catalog/<slug>.md`, and a `[verified]`
-  claim with no such link is a standing the corpus cannot demonstrate. Before this the mirror
-  held **zero** `[verified]` claims while `data/extracted/**` held 2,145, so the check returned
-  early at zero — the same false green #2132 was filed to end.
-  ⚠️ **`rests-on` is deliberately undeclared in every `<class>.ont.yml`.** yidam's
-  `unlicensed-edge` / `edge-target-class` walk `instance_links`, which pairs a link with the
-  *node* it resolves to; a catalog entry is a **file**, so citations are invisible to the class
-  contract and fully visible to `linked_paths` (what the evidence checks read). That split is
-  what lets an `exhaustive` edge policy coexist with citing sources. Declaring it would need a
-  `target:` class, and an empty target licenses every class for every edge.
-  ⚠️ **A record carries its claim profile, not its prose** — `claim_standings` (one bracketed
-  token per standing, so yidam counts the record once) plus `claim_counts` (the true totals).
-  Excerpting the assertion a tag belongs to is an editorial act with no mechanical answer, and
-  the flattering direction is exactly what the check exists to catch. `README.md` /
-  `ONBOARDING.md` / `COMPLETENESS.md` are **not records**: they carry tag legends, which would
-  manufacture six ungrounded `[verified]` claims out of prose about filing.
-- ⚠️ **The five baselined `broken-prose-link` findings are LINK_MAP pages — do not "fix" them.**
-  `entities.md`, `candidates.md`, `gis-map.md` and `economics-baseline.md` (×2) are legacy
-  generated pages that no longer exist as files; `@watermark/core`'s `rehype-doc-links.ts`
-  rewrites them to their new-IA routes at build time, matching by basename so a wrong-depth
-  `../economics-baseline.md` resolves too. They are dead only as raw files, which is the
-  documented cost of keeping the `docs/**` source canonical. Repointing them at real files
-  would break the rewrite and lose the route. Everything else that check found was genuine rot
-  and is fixed.
-- **`broken-prose-link` walks `docs/**`, not just the corpus.** Its baselined findings include
-  15 in `docs/reference/periplus/` — a **frozen, unmodified import**, which must not be edited
-  to satisfy a linter.
+The operating detail loads where it is used. These rules hold everywhere:
+
+- **Never bless on advice, and never bless a leftover.** `lint` gates against
+  `.yidam/lint-baseline.yml`; re-bless deliberately (`yidam lint --bless`), on a measurement
+  of this repo's mirror, and review the diff. A leftover in-repo workdir (`.yidam/peers/`)
+  poisons Lima's own `lint`: delete the directory, never bless it into the baseline.
+- **Do not "fix" the baselined `broken-prose-link` findings.** Five are LINK_MAP pages that
+  `rehype-doc-links.ts` rewrites at build time, and 15 sit in `docs/reference/periplus/`, a
+  frozen, unmodified import that must not be edited to satisfy a linter.
+- **Never "fix" a graph-export divergence by changing the expectation** (#2053): the
+  `graph_exports.py` renderers must agree with the binary, or the difference must be a
+  deliberate, recorded decision.
+- **`[build] features` in `.yidam.toml` is load-bearing.** Its absence makes the RDF
+  conformance check skip silently, so it stays written even where it looks redundant.
+- **`corpus_peers.KNOWN_UNSOURCED` ratchets both ways**: closing a gap means deleting its entry.
+- **BOSC declines `yidam vault materialize`.** The filename is evidence: `watermark documents
+  hydrate` places files under their as-received names and refuses to overwrite a divergence.
+- **MCP tool names, descriptions and schemas come from the vendored contract file**
+  (`src/watermark/agent/mcp_contract.json`), never hand-written.
+- **Declare every relationship the projection CAN author** in `corpus_mirror.ONTOLOGY`, and
+  leave `rests-on` undeclared in every `<class>.ont.yml`.
+
+Where the rest lives:
+
+- Install, run, re-pin, the lint baseline, `corpus-peers`, and the mirror's class contract,
+  catalog, record class and graph exports: `src/watermark/site/CLAUDE.md`. **Read it before
+  touching `.yidam.toml`, `.yidam/`, or a failing `corpus` CI job.**
+- The artifact vault: `src/watermark/documents/CLAUDE.md`.
+- The MCP tool contract: `src/watermark/agent/CLAUDE.md`.
 
 ## Conventions
 
@@ -291,82 +133,31 @@ questions where the binary saw 2, and nothing could detect the gap.
   and `bosc-`-prefixed reference/extracted filenames are Lima-specific by convention — a
   new site supplies its own paths. (The `--site` callback writes `WATERMARK_SITE` to the env
   before the first `get_settings()`; that's the one sanctioned `os.environ` write.)
-  **A site's facility is not always a data center** (#1664): `SiteFacility.kind` also admits a
-  `federal_installation` (WPAFB), which carries a `FederalInstallation` block and has the
-  IT-load / genset / cooling dimensions **forbidden at the type level** so a base can't be sized
-  as a campus. Anything that models a campus reads the narrower `SiteProfile.campus`, not
-  `.facility`. **The lifecycle does not end at `live`** (#2418): `FacilityLifecycle` runs
-  `investigation → confirmed → construction → live → operating` (`live` is in service in whole
-  or in part; `operating` is the disclosed build complete), and a project can end as
-  `withdrawn`, `rejected` or `decommissioned`. An ended facility must state `status_reached`
-  and cite the ending in `status_citation`; it stays on the record with its disclosed figures,
-  and `.campus` is `None` for it, so no model sizes a load that is not coming. The frontend's
-  one seam for the same refusal is `campusToSize` in `@watermark/core`'s `facility.ts` — a page
-  that sizes a campus never reads the primary `facility` row directly. A stage is set on what
-  an instrument says; adding `operating` re-graded no profile. **A kind is added on an
-  instrument too, and named in that instrument's words** (#2418): `paper_mill` is the second
-  non-data-center kind, registered at Defiance on Ohio EPA's issued NPDES permit 2IA00004\*AD,
-  whose fact sheet calls the works a paper mill (SIC 2621). It carries a `PaperMill` block that
-  must quote that classification and name the committed permit extraction, and it is refused the
-  same campus dimensions as an installation. A register row, an announcement or a press report
-  does not add a kind or a facility. Both tiers refuse to size it: `SiteProfile.campus` is
-  `None`, and `campusToSize` returns `null` for any kind not in `STUDY_PROJECT_KINDS`, so the
-  study's project chapters read `na` with a sentence naming the mill. A federal installation
-  stays in that list because WPAFB's study hosts the enclave's modules on its row. An
-  installation's land comes from the DoD **MIRTA** register (`watermark.connectors.federal`)
-  because a federal enclave is off the county tax rolls and will never appear in a CAMA parcel
-  layer, and its toxics row is reduced against **its own reporting county**, which for a
-  straddling base is not the site's `rsei_fips` — `watermark enclave` writes the committed set,
-  `watermark.enclave` assembles it, and every documented figure is *projected* from the enclave's
-  grounding record rather than re-keyed into the profile.
+  **A site's facility is not always a data center** (#1664, #2418): `SiteFacility.kind` also
+  admits a `federal_installation` and a `paper_mill`, and a facility's lifecycle can end
+  (`withdrawn`, `rejected`, `decommissioned`). Anything that models a campus reads the narrower
+  `SiteProfile.campus` (frontend: `campusToSize` in `@watermark/core`'s `facility.ts`), never
+  `.facility` or the primary `facility` row directly. A stage is set on what an instrument says,
+  and a kind or a facility is added on an instrument and named in its words; a register row, an
+  announcement or a press report adds neither. The kinds, the lifecycle and the enclave data
+  path are in `src/watermark/sites/CLAUDE.md`.
   Onboard a registered site with `watermark onboard <slug>` (`watermark.onboard`; runbook
   `docs/onboarding.md`): it scaffolds the per-site data dirs, runs the portable reach
   connectors (per-site point outputs are slug-scoped so Lima is never clobbered; basin-level
   outputs stay shared), and prints a **blocking review checklist** — promotion to
   `live`/`selectable` in `data/sites.yaml` (then `watermark sites sync`) stays a manual,
   parity-gated edit.
-  **Registered ≠ selectable, and a thin peer is still engageable** (#781/#782): a
-  non-reference `/network/<site>` page **degrades, doesn't break**. Readiness is **domain
-  activation, not Lima-shape-matching** (#1220): a site is defined by the **domains that
-  actually have a story there**, not by its deficits against Lima's taxonomy. It is computed
-  **in Python at export** (`watermark.site.readiness`) and written into `manifest.json` as a
-  `readiness` block — the five domains (**backdrop, facility, places, record, inquiry**), each
-  `absent | seeded | live`, plus a derived **tier** (`stub → backdrop → case → reference`). It
-  is a **standing property recomputed at every `watermark export`**: it rises when a source
-  lands and falls when one dries up — never an onboard-time snapshot. The **floor is always
-  pulled** (backdrop = the coordinate/FIPS/state-keyed connectors — economics-baseline,
-  consumer-energy, RSEI); **above the floor triggers on evidence, never scaffolds** (facility on
-  a disclosed permit + its feed, places on committed campus/footprint **or federal-enclave**
-  geometry, record on extracted `records`/`documents`, inquiry on the site's own **`impact-study`
-  verdicts**). **`inquiry` was `story` until #1971 (epic #1968), and the rename is the point:** its
-  predicate was a registered MDX walk + a leads feed — the only domain whose signal was *authored
-  prose* — so van-wert read `absent` while carrying three merged investigations, and findlay read
-  `live` for a walk that was `comingSoon` and could not be opened. It now asks whether the site's
-  study **answers**: a substantive chapter count **and** at least one of the two corpus-keyed
-  chapters (`assembly`/`governance`) substantive, because most chapters derive from connector pulls
-  and a count alone lets a zero-record site out-score a worked corpus. **The tier is derived from
-  the four record-bearing domains only** — `inquiry` is reported and never gates, so a walk is no
-  longer the price of a site's tier and a guided walk is never a "need" on a peer's board. Lima's
-  `project-bosc` is the network's ONE surviving walk, kept as a method demo, not a per-site
-  obligation. The frontend
-  (`web/packages/core/src/readiness.ts`) is a **thin reader** of the block: primary sections gate on their
-  parent domain, leaf facets add a feed/registry check so an active domain never opens an empty
-  page, and it surfaces a needs/leads board for the locked ones. `is_reference_site` survives
-  **only** for the **network-global-host role** (routed-hydrograph, the hypothesis matrix, the
-  catalog, concepts, the `docs/` long-form) — it is **not** a readiness backdoor: Lima renders
-  as available because its manifest says every domain is `live`. Chrome is **two-tier by the
-  current path** — site-level tabs when standing on a site (locked tabs render non-navigable),
-  network tabs otherwise; a non-`selectable` site gets registry-only locked tabs. So **never
-  fake a value to make a partial site look complete** — let it lock and ask for the source.
-  Onboarding only needs the verifiable knobs; the page is useful before parity. (Leads are a
-  per-site `leads` bundle feed, #796 — Lima's live in `data/site/leads.yaml`, a peer ships its own.)
+  **Registered ≠ selectable, and a thin peer is still engageable** (#781/#782): a non-reference
+  `/network/<site>` page **degrades, doesn't break**. Readiness is **domain activation, not
+  Lima-shape-matching** (#1220), computed in Python at every `watermark export`
+  (`watermark.site.readiness`), and `is_reference_site` is **not** a readiness backdoor. So
+  **never fake a value to make a partial site look complete** — let it lock and ask for the
+  source. The domains and the tier are in `src/watermark/site/CLAUDE.md`; the frontend reader
+  and the two-tier chrome are in `web/CLAUDE.md`.
 - **Models:** structured extractions are validated with the Pydantic models in
   `watermark.models`. Scan transcriptions may be **approximate**, written `~12345`
   in YAML; `ApproxInt`/`_coerce_number` handle that — preserve the marker in
   source data, don't silently drop it.
-- **CLI options:** a `typer.Option` default trips ruff `B008` when the parameter
-  is annotated `Path` (but not for `bool`/`int`/`float`); type the option `str`
-  and convert to `Path` in the body.
 - **YAML reads:** `watermark.yamlio.safe_load`, never `yaml.safe_load` (ruff `TID251`) —
   same safe loader on libyaml, ~8× faster, and parsing dominated every export before it.
   Writers stay on `yaml.safe_dump`/the custom dumpers: output bytes are committed.
@@ -461,22 +252,8 @@ left in place on chain-of-custody grounds, not a precedent. One of them, Tilted 
 Portsmouth's campus holder: its extraction is read as Portsmouth's record by an exact-path
 `corpus_relpaths` entry, which is how a legacy shelf is corrected without moving a byte.
 
-The extract stage is **implemented as a hybrid, profile-driven read**
-(`watermark.pipeline.extract`): OCR text layer (pypdf, hint only) + 300 DPI render
-(pypdfium2) → resolve a format `Profile` (`watermark.profiles`, auto-detected from the
-OCR text or `--profile`) → forced-tool-use vision extraction
-(`watermark.agent.extractor.StructuredExtractor`) → Pydantic-validated, contractor-
-agnostic `Estimate` (dynamic `sections` + `markups`) with provenance
-(`PageExtraction`). The OCR text layer is badly garbled (e.g. `$109,307.69` →
-`$108.307.89`); **never trust its digits — figures come from the image.**
-
-**Generality (important):** the extract entrypoint is not tied to one contractor.
-`extract_page(doc, i, kind="opc", profile="auto", detail=...)` dispatches by
-document kind, and within OPC by `Profile` (Tetra Tech is profile #1; `generic`
-is the fallback). The `Estimate` model and `analyze.reconcile_estimate` are
-format-agnostic — section taxonomy and markup rate come from the data/profile,
-**not hardcoded**. Add a contractor by registering a `Profile`; don't add fixed
-section fields. `watermark extract --detail` adds per-section `LineItem`s (rolled up
-by `reconcile_estimate`). `Number` (`models._coerce_number_keep`) preserves
-int-vs-float for quantities/rates and tolerates the `~` marker. `watermark reconcile`
-(legacy `OPCSummary`, 25% convention) still covers the assembled summary artifact.
+The extract stage (`watermark.pipeline.extract`) is a hybrid, profile-driven read; its
+mechanics are in `src/watermark/pipeline/CLAUDE.md`. Two rules hold for any extraction work.
+The OCR text layer is badly garbled (e.g. `$109,307.69` → `$108.307.89`), so **never trust
+its digits — figures come from the image.** And the entrypoint is not tied to one contractor:
+**add a contractor by registering a `Profile`; don't add fixed section fields.**

@@ -35,3 +35,33 @@ Read-only source-document access. Defers to the root [`CLAUDE.md`](../../../CLAU
   cache (`watermark documents pull`). It writes **only** to the cache, hashing each object before
   it becomes reachable, and never writes under `data/documents/**`.
 - New backends should stay permissively licensed (this is a proprietary project).
+
+## The artifact vault
+
+Moved from the root `CLAUDE.md`, whose Data discipline section keeps the rules for
+`data/documents/**`.
+
+- **The corpus bytes live in a yidam artifact vault** (epic #2141, RFC-0023): one content-addressed
+  store, `.yidam/config.toml`'s lone `[vault.default]`, holding 3,662 files at 3,186 distinct
+  addresses. The load-bearing equivalence is that **a Git-LFS oid IS the sha256 of the content**,
+  so `data/*/*/vault.yaml` (`watermark documents manifest`) is derivable without materializing
+  3.5 GiB — which is what lets the record be written and checked on an `lfs: false` checkout.
+  `watermark documents pull` fills the local cache from the store and `watermark documents hydrate`
+  restores bytes into the working tree. `pull` reads `vault.yaml`, not yidam's catalog:
+  `yidam vault pull` is a silent no-op until `watermark corpus-mirror` has projected `.yidam/catalog/`
+  (#2267). ⚠️ **A committed record does not prove the bytes were pushed.** #2267 found 14 recorded
+  addresses the store lacked. After recording a new document, run
+  `watermark documents manifest --check --remote`, which HEADs every address (not gated in CI).
+  ⚠️ **BOSC declines `yidam vault materialize`, and this is the one upstream capability it
+  refuses.** That command writes `.yidam/vault/<entry-slug>/<slug>-<hash8>.<ext-from-media_type>`,
+  which is right for its question — give a person a real file to open — and wrong here, where the
+  **filename is evidence**: three sources carry no extension and several carry upper-case ones
+  because a received name is never "fixed". Measured on `cli/v0.8.0`, `1-12-26 minutes.docx`
+  materialized as `multi-527ba1ba.bin`. So `hydrate` places files under their as-received names,
+  and **refuses to overwrite anything that disagrees with the record** — a tool that settled a
+  divergence by writing over it would destroy the evidence there was one.
+  ⚠️ **`VAULTED_SUFFIXES` is the definition of what belongs in the vault, and `.gitattributes` is
+  its second copy only until #2147 deletes those lines.** A test proves the two agree while git can
+  still answer. `check` reads the filesystem *and* Git-LFS for the same reason: an LFS-only
+  inventory does not degrade at the untrack, it **inverts** — `tracked - recorded` goes empty and
+  the gate reports a clean corpus because nobody was asked.
