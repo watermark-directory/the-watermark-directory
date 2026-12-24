@@ -5,16 +5,36 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-09-03T12:25:50+00:00'
+  generated_at: '2026-12-24T18:44:29+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 15
-    bytes: 21193681
-    distinct_addresses: 15
+    artifacts: 20
+    bytes: 24455967
+    distinct_addresses: 20
 artifacts:
 - rel: documents/bowling-green/commissioners/10032023.pdf
   sha256: 2eef46dea0fe97c751c77dcf689409456288ca1c079555af8c9f0cf19a05e16c
   bytes: 421228
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/bowling-green/commissioners/10202026-678.pdf
+  sha256: d7eee474e72097f21a3840e0ef124a9a700b159ca038f9f2ab9cf1627edf0bf8
+  bytes: 569716
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/bowling-green/commissioners/11032026-689.pdf
+  sha256: 03f5119d969e73e70b3b298377a44a938653978e2baa3febf673ab048024f9c9
+  bytes: 531537
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/bowling-green/commissioners/11052026-692.pdf
+  sha256: bcc91f805648afc77aa3e397fc2203adb24c3250866d1eb1967fef37e18d76e7
+  bytes: 1257326
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/bowling-green/commissioners/11102026-695.pdf
+  sha256: 253c89f3830d133e4267239457c6259bfc11409535a8d954a8571f9302557809
+  bytes: 480485
   media_type: application/pdf
   redistributable: true
 - rel: documents/bowling-green/drinking-water/2025-Drinking-Water-Consumer-Confidence-Report.pdf
@@ -60,6 +80,11 @@ artifacts:
 - rel: documents/bowling-green/middleton-township/09202023.pdf
   sha256: 93a637d43ed3e0151c0775b9fd479461929cae9a5f919207f06bcfa6d3a3b464
   bytes: 211149
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/bowling-green/middleton-township/10212026.pdf
+  sha256: 92427ea810134ada63394b9c758bb0866c3de59beaa643c7a513b0f29c1176cb
+  bytes: 423222
   media_type: application/pdf
   redistributable: true
 - rel: documents/bowling-green/middleton-township/11202024_special_rezone_Busch.pdf

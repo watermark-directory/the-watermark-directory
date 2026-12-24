@@ -111,3 +111,11 @@ notes: >-
   a possible reconciliation (operational consumption vs contractual reservation) is stated as a
   hypothesis to test, not as an answer. Nine open threads are recorded in the digest's own
   `open_leads` block.
+
+  2026-12-24 PASS, which overtakes two notes above. Note (8) is no longer true: Ohio EPA cited PWS
+  OH8700311 on 2026-08-11 for a corrosion-control violation (orthophosphate out of range 29 days in
+  January and February 2026). It is not a lead exceedance. Note (4)'s federal rows can no longer be
+  retrieved: every Ohio permit number beginning OHGC left ICIS, statewide. That is a data change, not
+  a set of terminations. Also new: the NPDES renewal was filed 2026-10-07, and in it the City
+  attributes interference with phosphorus removal to industrial slugs of phosphorus and surfactants,
+  naming no user.

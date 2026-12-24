@@ -20,14 +20,14 @@ meta:
   site: sidney
   captured_for: issue 1383 (epic 1275, readiness(sidney))
   extracted_at: '2026-07-31'
-  # ⚠️ checked_on is the date EVERY route was last run, and it stays 2026-12-10 although the eDoc
-  # rows were answered 2026-12-18. `watermark corpus staleness` reads this one date against every
-  # dated trigger, so advancing it on an eDoc-only pass would silently satisfy the two 2026-12-15
-  # ECHO triggers no one has run. Advance it only on a pass that runs ECHO, FERC, PUCO and
-  # Envirofacts too.
-  checked_on: '2026-12-10'
-  edoc_checked_on: '2026-12-18'     # pass_2026_12_18 — the eDoc rows only (the portal had moved)
-  previous_check: '2026-10-27'      # 2026-12-10 itself was partial (eDoc unreachable). Before it 2026-09-16, 2026-08-11 (the #1998 re-check), the 2026-07-31 capture and 2026-07-02 (data-centers.md)
+  # checked_on is the date the routes were last run together. `watermark corpus staleness` reads
+  # this one date against every dated trigger, so it must never advance past a trigger no one has
+  # run. On 2026-12-24 it could: both lapsed triggers were ECHO's and both were run. PUCO is the one
+  # route that pass did not run, and its trigger (2027-01-04) is still ahead and still open.
+  checked_on: '2026-12-24'
+  checked_on_scope: eDoc, ECHO, Envirofacts and FERC by description. NOT PUCO 25-0958-EL-AIR, last opened 2026-12-10.
+  edoc_checked_on: '2026-12-24'     # pass_2026_12_24
+  previous_check: '2026-12-18'      # eDoc rows only. Before it 2026-12-10 (partial), 2026-10-27, 2026-09-16, 2026-08-11 (the #1998 re-check), the 2026-07-31 capture and 2026-07-02 (data-centers.md)
   recheck_2026_08_11: >-
     Five routes re-run and adversarially verified (#1998). ONE FLIPPED: an Ohio EPA air
     PTI/PTIO application was RECEIVED 2026-08-03 — three days after the previous check — and
@@ -719,6 +719,83 @@ newly_surfaced:
       - data/documents/grid/sidney/4184081.pdf
 
 # ── What the next check should do ─────────────────────────────────────────────
+# ── 2026-12-24: the two ECHO triggers, and a permit class that left the federal data ──
+pass_2026_12_24:
+  ran_on: '2026-12-24'
+  previous_pass: '2026-12-20'
+  answers_trigger: '2026-12-15 (two)'
+  days_late: 9
+  triggers_answered:
+  - trigger: The first ECHO compliance rollup for OHGC16923 that could contain construction
+    tag: '[open]'
+    answer: >-
+      UNANSWERABLE from the federal data, and more so than before. get_dfr still calls the ID
+      invalid. Envirofacts, which answered on it on 2026-10-27, now holds no Ohio permit number
+      beginning OHGC at all.
+    evidence: >-
+      The Amazon Data Services permittee search returned 46 rows on 2026-10-27, 16 of them Ohio's. It
+      now returns 30, none of them Ohio's. The same table still returns 69 numbers beginning OHGH and
+      377 beginning OHGR, so the query works. Bowling Green lost its coverages the same way.
+    do_not_read_it_as: A termination of the campus's coverage. The state coverage is 1GC10596, and it is read on eDoc.
+    corrects_a_do_not: >-
+      The standing advice to test the "Ohio flatline" against the newest created_date no longer
+      applies. There are no Ohio rows left to be flat.
+  - trigger: Sidney WWTP OH0027421, Q3 2026
+    tag: '[verified]'
+    extract: ICIS-NPDES 2026-12-18, compliance window end 2026-09-30
+    answer: >-
+      STILL IN SIGNIFICANT NONCOMPLIANCE, NOW A SECOND QUARTER. Q3 2026 reads "Significant/Category I
+      Noncompliance" on permit-schedule violations. The open event is 3601275641, "Achieve Final
+      Compliance With Emission or Discharge Limits", due 2026-01-01. Ten of twelve quarters in
+      noncompliance, two significant. No formal action.
+    e_coli: >-
+      Weekly and monthly limits were exceeded in July, August and October 2026. September was clean.
+    dehp: >-
+      The plasticizer DEHP ran over its limit by 14 percent in January, 87 percent in April and 16
+      percent in May 2026.
+    flow_mgd_average_and_maximum: {jul: [3.95, 5.09], aug: [7.306, 13.91], sep: [5.411, 10.93], oct: [3.97, 5.21]}
+  local_limits_filed:
+    tag: '[verified]'
+    statement: >-
+      On 2026-12-17 the City reported "Eff Limits For Pollutants" complete, ahead of a scheduled date
+      of 2027-01-01, and filed its local-limit calculations (data/documents/oepa/sidney/4462401.pdf
+      and 4462403.pdf, 28 pp.). They were signed for the City on 2026-11-16 and sealed 2026-12-14.
+    proposed: >-
+      Copper 2.78 mg/L daily; nickel 1.66 daily and 0.45 monthly; zinc 6.87 daily and 4.41 monthly;
+      oil and grease 100. Users discharging molybdenum, mercury or DEHP above set concentrations would
+      owe pollutant reduction plans. Read from the scanned pages.
+    the_citys_own_admission: '"The City has violated the NPDES permit on three occasions in 2026" (on DEHP, p. 2)'
+    industrial_users_named: >-
+      The zinc mass balance names six dischargers. Amazon is not one of them. That is a statement about
+      zinc in 2022-2025 data, before the campus discharged anything, and not about the campus.
+    relation_to_the_open_violation:
+      tag: '[open]'
+      statement: >-
+        This filing carries a 2027-01-01 date. The federal violation is on a 2026-01-01 event. Whether
+        one closes the other is not stated by either record. Do not report the violation as cured.
+  edoc_standing_queries:
+    tag: '[verified]'
+    rows:
+    - {query: SHELBY x AIR PERMIT x CMH, was: 2, now: 2}
+    - {query: Secondary ID 0375015024, was: 2, now: 2}
+    - {query: SHELBY x AIR PERMIT, was: 959, now: 961, finding: neither new row is the campus}
+    - {query: Entity SIDNEY DATA, was: 9, now: 9}
+    - {query: Entity CMH-232, was: 65, now: 65}
+    - {query: Secondary ID DSW401262560W, was: 35, now: 35}
+    reading: >-
+      No final air permit and no answer to the after-the-fact wetland application. Six days after the
+      last read, that is what the publication lag predicts, so neither 2027-01-04 trigger is answered.
+  ferc:
+    tag: '[verified negative], by filing description only'
+    statement: >-
+      No new AES Ohio agreement naming Sidney. The control returned ER26-2303 accessions 20260424-5179
+      and 20260424-5180. Piqua, NOT Sidney: FERC rejected ER26-3752 on 2026-12-16 (20261216-3045), and
+      AES filed a replacement as ER27-852 on 2026-12-17. That settles the last question in the
+      2027-01-04 FERC trigger.
+  puco_not_run: >-
+    25-0958-EL-AIR was not opened. The docket site opened in the rendered browser for other cases the
+    same day, then returned its captcha error page, and reading stopped. The 2027-01-04 trigger stands.
+
 # ── 2026-12-20: no route re-run; one grounding decision, one failed PUCO read ──
 pass_2026_12_20:
   ran_on: '2026-12-20'
@@ -2071,7 +2148,7 @@ pass_2026_09_16:
 next_check:
   set_on: '2026-12-18'
   supersedes: the next_check written 2026-12-10
-  last_actually_checked: '2026-12-10'   # every route; the eDoc rows alone were re-answered 2026-12-18 (meta.edoc_checked_on)
+  last_actually_checked: '2026-12-24'   # every route but PUCO; see meta.checked_on_scope
   cadence: >-
     MONTHLY while the air PTI is pending and while APP262560W could go to public notice, then
     quarterly. ⚠️ The portal MOVED (pass_2026_12_18): run eDoc rows through watermark.oepa.portal,
@@ -2113,6 +2190,7 @@ next_check:
       Retry with the browser pane on screen.
     route: dis.puc.state.oh.us in a RENDERED browser (pass_2026_12_10). curl and httpx stay blocked.
   - date: '2026-12-15'
+    answered_on: '2026-12-24'
     what: >-
       The first ECHO compliance rollup that can contain construction on OHGC16923 (quarter ended
       2026-09-30).
@@ -2121,6 +2199,7 @@ next_check:
       2026-10-27). Envirofacts ICIS_PERMIT answers on the permit number, but it carries posture,
       not compliance.
   - date: '2026-12-15'
+    answered_on: '2026-12-24'
     what: >-
       Sidney WWTP OH0027421: the Q3 2026 quarter, whether the C40 schedule violation (final-compliance
       event due 2026-01-01) clears, whether formal enforcement follows, and the Q13 E. coli limit
@@ -2132,6 +2211,12 @@ next_check:
       checked about four weeks later for publication lag. It may be a new construction-stormwater NOI
       for the parking-lot parcel, or a modification of 1GC10596.
     route: eDoc County=SHELBY, Entity "SIDNEY DATA" and "CMH" (all programs); Envirofacts ICIS_PERMIT Amazon Data Services
+  - date: '2027-03-15'
+    what: >-
+      Sidney WWTP OH0027421, the Q4 2026 quarter: whether the schedule violation (event 3601275641)
+      clears after the 2026-12-17 filing, whether a formal action follows a second significant quarter,
+      and the E. coli results.
+    route: ECHO get_dfr p_id OH0027421, reading the window END; eDoc Secondary ID 1PD00009 (187 at 2026-12-24)
   - date: '2027-07-04'
     what: >-
       The OH0027421 renewal application, due ~180 days before the 2027-12-31 expiry. The permittee
@@ -2144,6 +2229,7 @@ next_check:
     - eDoc, County=SHELBY, Program=AIR PERMIT, no entity, newest-first (959 docs as of 2026-12-18, was 956; newest row 2026-11-19)
     - eDoc, County=SHELBY, Entity "SIDNEY DATA" — DSW instruments (9 docs as of 2026-12-18, was 7; +2 = the 2026-10-29 NOV/ROV)
     - eDoc, County=SHELBY, Entity "CMH-232" — 401/wetland instruments (65 docs as of 2026-12-18, was 62; +3 = the 2026-11-16 incompleteness letter and the 2026-12-09 after-the-fact resubmission)
+    - ⚠️ Since 2026-12-24 the next query returns NO Ohio rows (30 nationwide). The OHGC class left the table; see pass_2026_12_24
     - Envirofacts ICIS_PERMIT, PERMIT_NAME/CONTAINING/Amazon Data Services — check the newest created_date first (46 nationwide / 16 Ohio as of 2026-10-27; newest created 2026-10-02, control FIRED)
     - ECHO dfr_rest_services.get_dfr, OH0027421 — Category-I SNC on permit-schedule violation C40 (extract 2026-10-23)
     - FERC eLibrary AdvancedSearch (JSON POST, recorded in pass_2026_10_27) — ER26-2303 accessions 20260424-3101, 20260424-5179, 20260424-5180, 20260430-5161, 20260515-5240, 20260623-3083 (6, unchanged); cite accessions, never hit counts

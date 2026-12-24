@@ -43,11 +43,11 @@ meta:
   site: van-wert
   captured_for: issue 1406 (epic 1267, readiness(van-wert)); effluent record added by issue 1860
   extracted_at: '2026-08-01'
-  checked_on: '2026-10-27'
-  previous_check: '2026-09-16'      # before it the 1860 effluent-chart pass of 2026-08-04 and the 1406 pass of 2026-08-01
+  checked_on: '2026-12-24'
+  previous_check: '2026-10-27'      # before it 2026-09-16, the 1860 effluent-chart pass of 2026-08-04 and the 1406 pass of 2026-08-01
   federal_extract_dates:
-    ICIS-NPDES: '2026-10-23'        # was 2026-09-11 at the previous check; compliance window END still 2026-06-30
-    SDWIS: '2026-10-07'             # MOVED — first re-extract since 2026-07-09; see pass_2026_10_27
+    ICIS-NPDES: '2026-12-18'        # was 2026-10-23; compliance window END moved to 2026-09-30
+    SDWIS: '2026-10-07'             # unchanged since the previous check, so its rows are the same reading
   method: >-
     Five routes, run independently and recorded separately. (1) The controlling Ohio EPA
     instruments — the 2PD00006*WD modification package and its draft public notice — pulled from
@@ -1473,10 +1473,152 @@ pass_2026_10_27:
       standard by 0.001 mg/L on the running average; it says nothing about the inoperable intake
       sluice gates, and this file's mechanism (depth selection vs DBP precursors) remains an
       [inference] to test, not a finding.
+    corrected_2026_12_24: >-
+      Q2 2026 was already an MCL violation (0.083 mg/L), so "OEL exceedance (Q2)" in the headline
+      above is incomplete. The DFFO question below is answered: Order No. 13 reaches TTHM. See
+      pass_2026_12_24.drinking_water_2026_12_24.
     ties_to_the_dffo: >-
       [open] Whether the 2024-06-17 DFFO (still not in the corpus) reaches DBPs. Its order set is
       exactly what would say whether this MCL violation is a new track or an escalation on an old
       one.
+
+# ── The 2026-12-24 pass ──────────────────────────────────────────────────────
+# Four dated triggers and the routine pass, all lapsed. The oldest was 53 days late.
+pass_2026_12_24:
+  ran_on: '2026-12-24'
+  previous_pass: '2026-10-27'
+  declared_next_check: '2026-11-01'
+  days_late: 53
+  routes_run:
+  - Ohio EPA eDocument portal through watermark.oepa.portal (the host is now h14221.hylandcloudgov.com)
+  - EPA ECHO dfr_rest_services.get_dfr, OH0027910 and OH8100611
+  - EPA ECHO eff_rest_services.get_effluent_chart, OH0027910, one request per parameter code
+  route_status: UP. Control docid 3940058 served its 241,518 bytes.
+  queries_rerun:
+  - {query: eDoc Secondary ID 2PD00006, count_at_last_check: 169, count_now: 170, delta: 1, tag: '[verified]', finding: 'The construction schedule update, docid 4325481'}
+  - {query: eDoc Secondary ID OH8100611, count_at_last_check: 610, count_now: 619, delta: 9, tag: '[verified]', finding: 'See drinking_water_2026_12_24'}
+  - {query: eDoc VAN WERT x SURFACE WATER PERMIT TO INSTALL, count_at_last_check: 294, count_now: 301, delta: 7, tag: '[open]', finding: 'Seven new rows, counted and not read'}
+  triggers_answered:
+  - trigger_date: '2026-11-01'
+    days_late: 53
+    what_it_asked: Whether the revised PCCM plan (event 1299, due 2026-10-01) was filed.
+    tag: '[verified negative]'
+    answer: >-
+      Not filed. Twelve weeks after the due date, nothing under 2PD00006 on the state portal is a
+      PCCM plan, and ECHO now carries the event as an unreported schedule violation (event
+      3601456379).
+  - trigger_date: '2026-11-15'
+    days_late: 39
+    what_it_asked: Whether CSO construction (event 3099, due 2026-08-01) has started, been rescheduled or drawn an NOV.
+    tag: '[verified] that the City reports it; the start itself is not independently confirmed'
+    answer: >-
+      The City reports that it has. Its schedule update of 2026-10-15 still marks the event
+      Overdue and says "Contractor has started on 10/5/26 and going to move in two crews to finish
+      on time". The stated cause of delay is "Contractor finishing other job". That puts the start
+      about nine weeks after the milestone. No NOV for the milestone is on the portal. ECHO carries
+      it as a schedule violation (event 3601456373).
+    source: data/documents/oepa/van-wert/edoc-4325481.pdf
+  - trigger_date: '2026-11-16'
+    days_late: 38
+    what_it_asked: Whether the TTHM notice was delivered to customers directly and certified to Ohio EPA.
+    tag: '[verified]'
+    answer: >-
+      Yes. The verification form gives a mailing date of 2026-10-26, ten days after the deadline
+      Ohio EPA had cited, with a web post on 2026-10-15. Customers were sent two notices, for the
+      second and third quarters. See drinking_water_2026_12_24.
+    source: eDoc docid 4322636, read and deliberately not shelved
+  - trigger_date: '2026-12-01'
+    days_late: 23
+    what_it_asked: Whether the total-phosphorus local-limits review (event 52599) was filed, and whether Q3 2026 is scored.
+    tag: '[open] on the review; [verified] on the quarter'
+    answer: >-
+      No review is on the portal, but only 23 days have passed, inside the publication lag. Q3 2026
+      is scored "Violation Identified": total suspended solids ran 10 percent over the 30-day
+      average in August. No phosphorus exceedance. Twelve quarters in noncompliance, none
+      significant, no formal action.
+  discharge_october_2026:
+    tag: '[verified]'
+    received: '2026-11-16'
+    total_phosphorus: {monthly_average_mg_l: 0.36, weekly_maximum_mg_l: 0.44, monthly_average_kg_d: 2.3, limits: '1.0 and 1.5 mg/L; 15 kg/d', upstream_mg_l: 0.07, downstream_mg_l: 0.11}
+    flow_mgd: {average: 1.655, maximum: 2.667}
+    overflows: None reported at any of the five CSOs or station 300 (NODI C).
+    november: Not posted when read.
+  drinking_water_2026_12_24:
+    tag: '[verified]'
+    subject: Van Wert City PWS OH8100611
+    headline: >-
+      THREE CONSECUTIVE QUARTERS OVER THE TTHM STANDARD, AND A SECOND VIOLATION TRACK. The running
+      annual average was 0.083 mg/L in Q2, 0.081 in Q3 and 0.082 in Q4 2026, against 0.080. On
+      2026-12-07 Ohio EPA separately cited the City for missing a construction deadline in its 2024
+      enforcement orders.
+    corrects_2026_10_27: >-
+      The previous pass recorded Q2 as an operational-evaluation exceedance only and Q3 as the first
+      MCL violation. Q2 WAS ALREADY AN MCL VIOLATION: 0.083 mg/L, federal violation ID 8760940,
+      state notice dated 2026-06-09. The City's own Q2 customer notice, enclosed with docid 4322636,
+      states the same figure.
+    documents:
+    - docid: '4410446'
+      date: '2026-12-07'
+      says: >-
+        Notice of violation. Order No. 13 of the 2024-06-17 Director's Final Findings and Orders
+        required construction of the approved TTHM alternative to start by 2026-11-07, extended to
+        2026-11-09. The City answered that contracts had been executed. Ohio EPA replied that
+        "Executing contracts does not meet the requirement". It asked for a start date within 14
+        days and cited penalties of up to $25,000 per day per violation.
+    - docid: '4438452'
+      date: '2026-12-15'
+      says: Notice of violation for the Q4 running annual average, 0.082 mg/L. Customer notice is due within 30 days, about 2027-01-14.
+    - docid: '4424096'
+      date: '2026-12-11'
+      says: Q4 operational-evaluation exceedance letter, the third in a row.
+    - docid: '4463429'
+      date: '2026-12-14'
+      says: >-
+        The Q4 evaluation report. Samples of 2026-11-10 were 62.2, 44.6, 56.1 and 59.5 ug/L. Spray
+        aeration is planned for March 2027. Ohio EPA accepted it 2026-12-18 (docid 4450168).
+    - docid: '4328287'
+      date: '2026-10-05'
+      says: >-
+        The Q3 evaluation report. Samples of 2026-08-11 were 98.5, 80.7, 94.1 and 92.6. The form
+        prints mg/l, plainly an error for ug/L. Accepted 2026-11-10 (docid 4335482).
+    the_dffo_question_answered:
+      tag: '[verified]'
+      statement: >-
+        The 2024 orders DO reach disinfection by-products. Order No. 13 requires the TTHM
+        alternative to be built. The previous pass left this [open]. The orders themselves are still
+        not in the corpus, so the rest of the order set and any stipulated penalties stay [open].
+    source_water_sections_read:
+      tag: '[verified] as the City reported it'
+      method: The checkbox page of each evaluation report was rendered and read. The Q2 page had never been read.
+      q2_2026: >-
+        Yes to a change in source water, unusual rainfall, river or reservoir levels different from
+        normal, and raw water stored before treatment. NO to a change in intake level, turnover,
+        algae bloom and drought. (data/documents/oepa/van-wert/edoc-4253933.pdf, p. 2)
+      q2_the_citys_own_cause: >-
+        The reservoirs stood at about 50 to 60 percent of capacity in March 2026. Rain from late
+        March into April let the plant pump heavily to fill them. "We speculate that this heavy
+        pumping into our resevoirs is at least partially responsible for the elevated TTHM results."
+        (same report, p. 3)
+      q3_and_q4_2026: No to every source-water change. Yes only to raw water being stored before treatment.
+    what_this_does_to_the_sluice_gate_idea:
+      tag: '[inference]'
+      statement: >-
+        It weakens it. This file proposed that the inoperable intake gates might bear on the TTHM
+        results. In all three reports the City answers that intake level did not change, and it names
+        heavy pumping (Q2) and warm water (Q3) instead. A gate that cannot move would also report no
+        change, so the answer does not rule the gates out. One filing keeps the question alive: asked
+        about Order No. 13, the City answered on 2026-11-11 that it had executed contracts for "the
+        spray aeration system and the sluice gates" (docid 4410446, p. 1). That puts the gate work beside
+        the TTHM project. It does not say the gates caused the exceedances.
+    federal_side: >-
+      SDWIS (extract 2026-10-07) shows eight quarters in noncompliance, two of them serious, 37
+      informal actions and two formal state orders (2023-12-28 and 2024-06-17) with no penalty.
+    not_shelved: >-
+      Docid 4322636, the notice verification form, reproduces a water bill with a named person's home
+      address and account number. It is cited by docid and was not filed in the vault.
+  what_is_not_claimed:
+  - A health effect. The notices establish a violation of a long-term-average standard and say there is no immediate risk.
+  - That CSO construction is on schedule, or that it was independently observed.
 
 instruments_to_pull:
 - item: Whether CSO construction began by the 2026-08-01 milestone, and the 14-day notification.
@@ -1536,6 +1678,7 @@ instruments_to_pull:
   why: The empty public-access-area table and the eight SDWA quarters in noncompliance.
   route: City of Van Wert Utilities; Ohio EPA DDAGW.
 - item: The June 17, 2024 Director's Final Findings and Orders, City of Van Wert (SDWA).
+  update_2026_12_24: Order No. 13 is now known to require the TTHM alternative to be built, and Ohio EPA has cited the City for missing it. The orders themselves are still not held.
   why: >-
     NEW 2026-09-16, and the highest-value pull this pass surfaced. Ohio EPA's 2026-08-19 NOV cites
     "Order No. 15" of a DFFO this corpus does not hold and did not know existed. It is formal
@@ -1545,6 +1688,7 @@ instruments_to_pull:
   route: Ohio EPA DDAGW Northwest District Office; R.C. 149.43 to Ohio EPA; the City of Van Wert.
   priority: 1
 - item: The Q2 2026 OEL report's source-water section, read from the RENDERED page.
+  status: ANSWERED 2026-12-24. Intake level did not change; the City points to heavy pumping. See pass_2026_12_24.
   why: >-
     The report is committed (edoc-4253933.pdf) and its checkboxes are unreadable from the text
     layer. The questions it answers — change in intake level, turnover event, algae bloom,
@@ -1564,37 +1708,42 @@ instruments_to_pull:
   priority: 2
 
 - item: The City's TTHM MCL public notice (as posted and as directly delivered) and its certification of delivery to Ohio EPA.
+  status: READ 2026-12-24 (docid 4322636). Mailed 2026-10-26. Not shelved, because it reproduces a named person's water bill.
   why: NEW 2026-10-27. The City's own statement of the violation to customers; the cure the 4292250 NOV requires.
   route: City of Van Wert Utilities website (web posting); eDoc Secondary ID OH8100611 for the certification.
   priority: 2
 
 # ── When to run this again, and what will have moved ─────────────────────────
 next_check:
-  set_on: '2026-10-27'
-  supersedes: the next_check written 2026-09-16, whose 2026-10-16 routine pass ran 11 days late
+  set_on: '2026-12-24'
+  supersedes: the next_check written 2026-10-27, whose first four triggers ran 23 to 53 days late
   cadence: >-
     MONTHLY while CSO event 3099 stays open and the TTHM violation track is live, then quarterly to
     match the ICIS-NPDES and SDWIS extract cycles. Dated triggers sit ~4 weeks after the event they
-    ask about (eDoc publication lag). Next routine pass: 2026-11-24.
+    ask about (eDoc publication lag). Next routine pass: 2027-01-19.
   dated_triggers:
   - date: '2026-11-01'
+    answered_on: '2026-12-24'
     what: >-
       The revised 2020 PCCM Plan (CSO schedule event 1299, due 2026-10-01) leaves the lag window.
       From this date an eDoc silence is a negative.
     route: eDoc Secondary ID 2PD00006 (169 as of 2026-10-27)
   - date: '2026-11-15'
+    answered_on: '2026-12-24'
     what: >-
       CSO event 3099 — already a verified negative on the report as of 2026-10-27. Ask now whether a
       commencement notice, a revised schedule, or an Ohio EPA NOV for the missed milestone has
       appeared.
     route: eDoc Secondary ID 2PD00006
   - date: '2026-11-16'
+    answered_on: '2026-12-24'
     what: >-
       ~4 weeks after the 2026-10-19 public-notification NOV: the City's TTHM MCL public notice as
       directly delivered, and its certification/verification of delivery to Ohio EPA; any further
       NOV or escalation.
     route: eDoc Secondary ID OH8100611 (610 as of 2026-10-27); City of Van Wert Utilities website
   - date: '2026-12-01'
+    answered_on: '2026-12-24'
     what: >-
       The local-limits review for total phosphorus (event code 52599) is due. Also the earliest
       plausible appearance of Q3 2026 in the DFR compliance window (window END must pass
@@ -1605,13 +1754,22 @@ next_check:
       Deadline for returning to compliance on backflow-preventer testing, OAC 3745-95-06(C)(2) and
       (3) — already extended once from 2026-04-01.
     route: eDoc Secondary ID OH8100611
+  - date: '2027-01-19'
+    what: >-
+      The City's answer to the 2026-12-07 NOV: the date construction of the TTHM alternative will
+      start (due about 2026-12-21). Also the local-limits review for phosphorus (event 52599, due
+      2026-12-01), which leaves the lag window here, and the Q4 customer notice (due about
+      2027-01-14).
+    route: eDoc Secondary IDs OH8100611 (619 as of 2026-12-24) and 2PD00006 (170)
   - date: '2027-01-15'
+    partly_answered_on: '2026-12-24'   # Q4 TTHM is in: 0.082 mg/L, a third violation. The DMRs are still owed.
     what: >-
       Q4 2026 TTHM — the next locational running annual average after the Q3 0.081 mg/L MCL
       violation, and whether a third consecutive OEL letter issues. Also the October–December DMRs
       (CSO occurrences, TP) for the full-year 2026 count.
     route: eDoc Secondary ID OH8100611; ECHO eff_rest_services.get_effluent_chart OH0027910
   - date: '2027-01-19'
+    answered_on: '2026-12-24'   # the Q3 report was filed and its rendered page read
     what: >-
       ~4 weeks after the Q3 2026 OEL report (Form 5031) falls due (≈ 2026-12-22, 90 days from the
       2026-09-23 letter — [inference]). The report is the City's own account of cause; read its
@@ -1623,10 +1781,10 @@ next_check:
       regains depth selection.
     route: eDoc Secondary ID OH8100611
   queries:
-  - eDoc Secondary ID 2PD00006 (169 as of 2026-10-27, unchanged since 2026-09-16 — the count IS the signal)
-  - eDoc Secondary ID OH8100611 (610 as of 2026-10-27, was 607)
-  - eDoc County = VAN WERT × Program = SURFACE WATER PERMIT TO INSTALL (294 as of 2026-10-27, unchanged) — the PTI route, since DSW-6320 is not a Secondary ID
-  - ECHO dfr_rest_services.get_dfr, OH0027910 — read the WINDOW END, not the extract date (ICIS 2026-10-23 / SDWIS 2026-10-07 as of 2026-10-27)
+  - eDoc Secondary ID 2PD00006 (170 as of 2026-12-24, was 169 — the count IS the signal)
+  - eDoc Secondary ID OH8100611 (619 as of 2026-12-24, was 610)
+  - eDoc County = VAN WERT × Program = SURFACE WATER PERMIT TO INSTALL (301 as of 2026-12-24, was 294; the seven new rows are unread) — the PTI route, since DSW-6320 is not a Secondary ID
+  - ECHO dfr_rest_services.get_dfr, OH0027910 — read the WINDOW END, not the extract date (ICIS 2026-12-18 / SDWIS 2026-10-07 as of 2026-12-24; window end 2026-09-30)
   - ECHO eff_rest_services.get_effluent_chart, OH0027910 — one parameter_code per request; 00665, 74062, 74063, 50050
   do_not:
   - >-

@@ -32,8 +32,11 @@ meta:
   site: wilmington
   captured_for: issue 1469 (epic 1277, readiness(wilmington) — the power instruments)
   extracted_at: '2026-08-06'
-  checked_on: '2026-10-27'
+  checked_on: '2026-12-24'
   checked_on_scope: >-
+    The 2026-12-24 pass (pass_2026_12_24 below) ran the PJM TEAC postings of November and December,
+    the M-3 needs tracker, the FERC description search, the OPSB docket (which opened in a rendered
+    browser) and the eDoc Clinton air sweep. It did NOT run the parcel layer. Before it:
     The 2026-10-27 pass (pass_2026_10_27 below) re-ran: every 2026 PJM TEAC Dayton deck plus the
     2026-10-06 Dayton Local Plan submission, the AES Ohio response to OCC, and the three M-3 needs
     trackers; the 2025 Need/Solution decks; one PUCO DIS probe; the City of Wilmington post feed;
@@ -41,7 +44,7 @@ meta:
     the Ohio EPA eDocument portal (Clinton x AIR PERMIT). It did NOT re-run the Clinton County
     parcel layer, so the parcel facts (Clinton Substation and East Fork parcels, the 52.7 m /
     1,655.8 m distances) still stand as of 2026-08-06.
-  previous_check: '2026-08-06'
+  previous_check: '2026-10-27'      # before it 2026-08-06
   previous_previous_check: '2026-07-11'      # the research refresh recorded in the issue body
   method: >-
     Four routes. (1) PJM's own TEAC "Dayton Supplemental Projects" decks for all
@@ -273,7 +276,8 @@ open_filings:
       Seven intervenors within the ten-day window is contested-case behaviour on
       an accelerated Letter of Notification track. The tension is real and
       unresolved; see fayette-clinton-345kv.project.yaml, opsb_case.track_note.
-    blocked_by: the PUCO DIS route below
+    blocked_by: the PUCO DIS route below (it opened in a rendered browser on 2026-12-24)
+    confirmed_2026_12_24: '[verified] The Board''s Finding and Order was entered 2026-08-20. See pass_2026_12_24.OPSB-DOCKET-OPENED.'
     answered_2026_10_27:
       tag: '[verified]'
       statement: >-
@@ -317,6 +321,9 @@ blocked_routes:
       "Request Rejected" body (support ID <9281071327677848436>); identical over HTTP/1.1, and the
       bare origin returns the same 244 bytes. Still blocked. Applies equally to the new
       26-0462-EL-BLN (Clinton Substation Expansion 1), which is therefore also UNSEARCHED.
+    opened_2026_12_24: >-
+      READABLE in a rendered browser. The scripted block stands. The two dockets are no longer
+      unsearched, though most of what they hold is unread. See pass_2026_12_24.OPSB-DOCKET-OPENED.
   - route: FERC eLibrary document download (elibrary.ferc.gov)
     tag: '[verified]'
     probed: '2026-10-27'
@@ -517,6 +524,62 @@ pass_2026_10_27:
   - {what: 'The 26-0462-EL-BLN Letter of Notification', url: 'PUCO DIS — blocked; manual retrieval'}
   - {what: 'The Clinton CSA that AES says is filed at FERC', url: 'FERC eLibrary — not located by description; download blocked'}
 
+# ── The 2026-12-24 pass ──────────────────────────────────────────────────────
+pass_2026_12_24:
+  ran_on: '2026-12-24'
+  previous_pass: '2026-10-27'
+  answers_trigger: '2026-11-17'
+  days_late: 37
+  TEAC-NOVEMBER-AND-DECEMBER:
+    tag: '[verified negative]'
+    statement: >-
+      No Dayton Supplemental deck was posted for the meetings of 2026-11-03, 2026-12-01, 2026-12-08
+      or 2026-12-21. The 11-03 minutes list the Dayton Local Plan submission as informational only.
+      The 500 MW and the 2028 to 2030 ramp are unchanged because nothing newer has been published.
+  M3-TRACKER:
+    tag: '[verified]'
+    statement: >-
+      The trackers posted with the 11-03 and 12-01 meetings are the same file, byte for byte. For
+      Dayton-2025-002 the Local Plan posting date, plan year, upgrade ID and withdrawn date are all
+      blank, and the load reads 500 MW.
+  FERC-CSA-FOR-CLINTON:
+    tag: '[verified negative], by filing description only'
+    statement: >-
+      No Dayton Power and Light or AES Ohio filing through 2026-12-24 names Clinton or Wilmington.
+      The control fired: the "Amazon" search returned the Sidney agreement in ER26-2303. A Clinton
+      agreement filed under another description would still be invisible.
+    neighbouring_docket: >-
+      Piqua, not Wilmington: FERC rejected that service agreement (ER26-3752) by order of 2026-12-16
+      (accession 20261216-3045), and AES filed a replacement the next day as ER27-852 (20261217-5158).
+      It is worth reading for the form AES's large-load agreements must take. It says nothing about
+      this load.
+  OPSB-DOCKET-OPENED:
+    tag: '[verified]'
+    how: >-
+      dis.puc.state.oh.us opened in the app's rendered browser on 2026-12-24. Scripted requests are
+      still rejected. Documents were read on screen and are cited by DocID. None is in the vault.
+    line_25_0871: >-
+      THE BOARD'S OWN ORDER, no longer a press bulletin. The Finding and Order in 25-0871-EL-BLN was
+      entered 2026-08-20 and approves the Fayette-Clinton 345 kV line subject to conditions (22 pp.,
+      DocID 943b8e1e-1cee-4a75-a7ae-f824c0b9f8fa). Only p. 1 was read. The previous pass could only
+      infer that the bulletin meant this case. That inference is now confirmed.
+    line_still_open: >-
+      [open] The conditions, and what the order says about the seven intervention petitions. The
+      Staff Report (2026-07-23) and a Condition 5 notice (2026-11-03) are also on the docket, unread.
+    substation_26_0462: >-
+      Clinton Substation Expansion 1 was filed 2026-07-02. Staff's report of 2026-09-23 recommended
+      automatic approval on 2026-09-30 (DocID 456923a3-0a76-416d-a45f-04f30a537614). AES's notice of
+      2026-10-09 moves the start of construction from about 2026-11-02 to May 2027. No separate
+      approval entry was seen, so approval is [inference].
+    what_the_delay_does_not_say: The notice was read for the dates. No reason for the change is asserted here, and none is attributed to the customer.
+    highest_value_unread: >-
+      The substation's Letter of Notification (123 pp.). It covers the terminations for the two
+      customer feeds and is the likeliest document on the docket to describe the customer.
+  SWOAQA-AIR-PTI:
+    tag: '[verified negative] on the state portal only'
+    statement: Clinton County air permits number 309, up one, and the new row is unrelated. No campus entity.
+  not_rerun: The Clinton County parcel layer (due 2027-01-20), and the feeds and East Fork threads beyond the searches above.
+
 # ── When to run this again ───────────────────────────────────────────────────
 # ⚠️ ADDED 2026-09-16. This file had NO next_check block, so nothing could ever report it
 # overdue. `meta.checked_on` deliberately stays at 2026-08-06: the watch was NOT re-run on
@@ -525,7 +588,7 @@ pass_2026_10_27:
 next_check:
   declared_on: '2026-09-16'
   declared_by: the standing-check-in sweep; the watch itself was not re-run
-  last_actually_checked: '2026-10-27'
+  last_actually_checked: '2026-12-24'
   dormant: false
   cadence: >-
     KEYED TO THE PJM TEAC CALENDAR, not to a fixed interval. This watch's live thread is
@@ -533,7 +596,7 @@ next_check:
     Supplemental Projects" deck. TEAC meets roughly every three months; the need was at Solution
     Meeting stage on 2026-07-07 and the M-3 process gives stakeholders ten days from each meeting
     to comment. So: check within two weeks after each TEAC meeting, plus one routine pass a
-    quarter for the OPSB and parcel threads. Next: 2026-11-17. ⚠️ Since 2026-10-27 the need has
+    quarter for the OPSB and parcel threads. Next: 2027-01-20. ⚠️ Since 2026-10-27 the need has
     LEFT the Solutions stage (Local Plan submission 09/15/2026), so a TEAC cycle may legitimately
     post no Dayton deck; each pass therefore also reads the M-3 needs tracker (Local Plan Posting
     Date) and FERC eLibrary (the Clinton CSA AES says is filed).
@@ -546,6 +609,7 @@ next_check:
       Dayton deck published in the year to date, not just the newest.
   dated_triggers:
   - date: '2026-11-17'
+    answered_on: '2026-12-24'
     what: >-
       Two weeks after TEAC 2026-11-03: any Dayton Supplemental deck or Local Plan item touching
       Dayton-2025-002; the M-3 needs tracker's Local Plan Posting Date for the need; and a FERC
@@ -572,17 +636,20 @@ next_check:
       Wilmington's own site publishes the statutory service copy of the LON and is the applicant-
       side route; it cannot show what the Board did.
   - date: '2027-01-20'
-    what: The TEAC cycle after next, plus the routine quarterly sweep of the Clinton County parcel layer.
-    route: as above
+    what: >-
+      The January TEAC postings and the routine sweep of the Clinton County parcel layer. Also read,
+      in a rendered browser, the 26-0462-EL-BLN Letter of Notification for the customer feeds, and the
+      conditions and intervention rulings in the 25-0871-EL-BLN order.
+    route: PJM TEAC page; the parcel layer; dis.puc.state.oh.us in a RENDERED browser
   - date: '2027-04-20'
     what: The following TEAC cycle.
     route: as above
   undated_triggers:
     statement: >-
-      Four threads have no date because no instrument gives them one.
+      Three threads have no date because no instrument gives them one. A fourth, the substation's case
+      number, was answered on 2026-10-27 (26-0462-EL-BLN).
     items:
     - {id: SWOAQA-AIR-PTI, signal: 'a Southwest Ohio Air Quality Agency PTI for the 252 Tier-4 gensets — ⚠️ Clinton County air permitting is SWOAQA, NOT the statewide Ohio EPA eSuite, though eDoc is worth a second pass by entity name because some delegated-agency documents still land in the state system'}
-    - {id: CLINTON-SUBSTATION-CASE-NUMBER, signal: an OPSB case number attaching to the unnumbered Clinton substation expansion}
     - {id: CLINTON-CUSTOMER-FEED-CASES, signal: OPSB cases for the Clinton customer feeds}
     - {id: EAST-FORK-SUBSTATION, signal: 'any project page, PJM deck or OPSB case naming the East Fork substation — 9.582 ac at King Rd, Clark Township, conveyed to Dayton Power & Light 2024-07-30, purpose and voltage unknown'}
   # ⚠️ ─────────────────────────────────────────────────────────────────────────
@@ -615,8 +682,8 @@ next_check:
     Look for the campus air permit in the statewide Ohio EPA eSuite alone. Clinton County is
     SWOAQA.
   - >-
-    Read an OPSB silence as a disposition. The docket is access-blocked, re-confirmed 2026-09-16
-    over both protocols; it is UNSEARCHED, not empty.
+    Read an OPSB silence as a disposition. Scripts are still blocked. A rendered browser opened the
+    docket on 2026-12-24, but only a few of its documents have been read.
   - Smuggle the zoning and litigation thread into this file. It belongs to #1471.
   - >-
     Trust a search-engine summary on the load figures. On 2026-10-27 they repeatedly put 1.5 GW in
