@@ -427,9 +427,9 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
     scope: "per-site",
     note: "External datasets the site OWNS, via the catalog `site_scope` seam (#1260).",
   },
-  // The one facet the reference build does not open (#2421). A ledger exists only where one has
-  // been written and reviewed against that site's own instrument register, so its absence means
-  // "not written yet" and is never filled from another site's promises.
+  // A ledger exists only where one has been written and reviewed against that site's own
+  // instrument register (#2421), so its absence means "not written yet" and is never filled from
+  // another site's promises.
   commitments: {
     route: "/record/commitments",
     label: "Commitments",
@@ -443,12 +443,12 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
 };
 
 /**
- * Facets the reference build does not open. Every other facet opens on Lima because its record
- * carries the content. A commitments ledger is written and reviewed one site at a time, and
- * Lima's has not been written, so its page and door are withheld there like anywhere else.
- * The tests hold this both ways: adding Lima's ledger means deleting the entry.
+ * Facets the reference build does not open. Empty now that Lima carries its own reviewed
+ * commitments ledger (#2421), so every record facet opens on the reference build. Kept as a
+ * named set so `readiness.test.ts` and `facets.test.ts` continue to hold both directions if a
+ * future per-site facet lands before Lima's own content for it does.
  */
-export const FACETS_NOT_ON_REFERENCE: ReadonlySet<RecordFacet> = new Set<RecordFacet>(["commitments"]);
+export const FACETS_NOT_ON_REFERENCE: ReadonlySet<RecordFacet> = new Set<RecordFacet>();
 
 /** Whether this site's own corpus puts anything behind the facet (the content half of the gate). */
 function facetHasContent(slug: string, facet: RecordFacet): boolean {

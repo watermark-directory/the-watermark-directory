@@ -23,6 +23,7 @@ import { SITES } from "./sites";
 // feed is built and refused; these hold what the page does with a row it is handed (#2421).
 
 const FW = siteCommitments("fort-wayne");
+const LIMA = siteCommitments("lima");
 const row = (id: string): CommitmentItem => {
   const found = FW.find((r) => r.id === id);
   if (!found) throw new Error(`no row ${id}`);
@@ -31,9 +32,28 @@ const row = (id: string): CommitmentItem => {
 
 describe("reading a site's ledger", () => {
   it("is empty for a site with no ledger, and never another site's", () => {
-    expect(siteCommitments("lima")).toEqual([]);
+    expect(siteCommitments("urbana")).toEqual([]);
     const withLedger = SITES.filter((s) => s.selectable && siteCommitments(s.slug).length > 0);
-    expect(withLedger.map((s) => s.slug)).toEqual(["fort-wayne"]);
+    expect(withLedger.map((s) => s.slug)).toEqual(["lima", "fort-wayne"]);
+  });
+
+  it("carries Lima's seven rows over executed instruments, with every standing and reason", () => {
+    expect(LIMA).toHaveLength(7);
+    const standings = new Set(STANDINGS.map((s) => s.standing));
+    for (const r of LIMA) {
+      expect(standings.has(r.standing), r.id).toBe(true);
+      expect(r.basis.length, r.id).toBeGreaterThan(0);
+      expect(r.instrument_held, r.id).toBe("executed");
+      expect(r.page, r.id).toBeTruthy();
+    }
+    const tally = standingTally(LIMA);
+    expect(tally.map((t) => t.count)).toEqual([0, 1, 6]);
+    const groups = byInstrument(LIMA);
+    expect(groups.map((g) => g.instrument)).toEqual([
+      "COUNTY-CRA-AGREEMENT",
+      "ROADWORK-DEVELOPMENT-AGREEMENT",
+    ]);
+    expect(groups.every((g) => g.held === "held as an executed copy")).toBe(true);
   });
 
   it("carries Fort Wayne's twelve rows, every one with a standing and its reason", () => {
