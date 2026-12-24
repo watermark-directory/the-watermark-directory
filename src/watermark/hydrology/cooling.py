@@ -42,7 +42,42 @@ __all__ = [
     "_WUE_CITE",
     "_WUE_L_PER_KWH",
     "derive_cooling_basis",
+    "underivable_reason",
 ]
+
+
+def underivable_reason(
+    settings: Settings | None = None,
+    *,
+    cooling_model: CoolingModelType | str | None = None,
+    it_load_mw: float | None = None,
+) -> str | None:
+    """Why the active site's cooling basis cannot be derived, or ``None`` when it can.
+
+    Only ``off`` is derivable without a resolvable IT load — whether the site has no facility at
+    all, OR a facility whose load is entirely ``[open]`` (a rezoning-only campus, representable
+    per #1628). There is nothing to fall back to: since #1634 this subsystem carries no site's
+    constants, so an unresolvable load is refused rather than filled from another site's air
+    permit. A keyword ``it_load_mw`` override (sensitivity sweeps) supplies the load and is exempt.
+
+    :func:`derive_cooling_basis` raises this reason. A caller for whom "no basis" is an ordinary
+    outcome (a feed that is simply absent at such a site) asks here first instead of catching a
+    bare ``ValueError`` around the whole derivation.
+    """
+    settings = settings or get_settings()
+    facility = active_profile(settings).facility
+    model = cooling_models.resolve_cooling_model(facility, override=cooling_model)
+    if (
+        model is not CoolingModelType.OFF
+        and it_load_mw is None
+        and (facility is None or facility.it_load_mw is None)
+    ):
+        return (
+            f"cooling model {model.value!r} for site {settings.site!r} has no resolvable IT load "
+            "(no facility, or the facility's load is entirely [open]) — only `off` is derivable "
+            "without one; another site's constants (the Lima air-permit basis) are never substituted"
+        )
+    return None
 
 
 def derive_cooling_basis(
@@ -72,21 +107,9 @@ def derive_cooling_basis(
     settings = settings or get_settings()
     facility = active_profile(settings).facility
     model = cooling_models.resolve_cooling_model(facility, override=cooling_model)
-    # Only `off` is derivable without a resolvable IT load — whether the site has no facility at
-    # all, OR a facility whose load is entirely `[open]` (a rezoning-only campus, representable
-    # per #1628). There is nothing to fall back to: since #1634 this subsystem carries no site's
-    # constants, so an unresolvable load is refused rather than filled from another site's air
-    # permit. A keyword ``it_load_mw`` override (sensitivity sweeps) supplies the load and is exempt.
-    if (
-        model is not CoolingModelType.OFF
-        and it_load_mw is None
-        and (facility is None or facility.it_load_mw is None)
-    ):
-        raise ValueError(
-            f"cooling model {model.value!r} for site {settings.site!r} has no resolvable IT load "
-            "(no facility, or the facility's load is entirely [open]) — only `off` is derivable "
-            "without one; another site's constants (the Lima air-permit basis) are never substituted"
-        )
+    refusal = underivable_reason(settings, cooling_model=cooling_model, it_load_mw=it_load_mw)
+    if refusal is not None:
+        raise ValueError(refusal)
     spec = cooling_models.get(model)
     params = CoolingParams(
         it_load_mw=it_load_mw,

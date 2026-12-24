@@ -17,6 +17,7 @@ from pathlib import Path
 
 import pytest
 
+from watermark import yamlio
 from watermark.config import Settings
 from watermark.economics.baseline import load_baseline
 from watermark.economics.energy import load_consumer_energy
@@ -109,6 +110,40 @@ def test_effective_corpus_scope_defaults_to_own_slug_not_lima() -> None:
     assert lima.contains("legal/prr-mandamus/cra-agreement.cra.yaml")
 
 
+def test_tilted_gates_registration_is_portsmouths_record_not_limas() -> None:
+    """One file, homed by its exact path, and nothing beside it moves.
+
+    Tilted Gate LLC is Portsmouth's campus holder. Its Ohio registration was received with the
+    Lima pull and its extraction sits flat in ``permits/``, where Lima's whole-tree scope claimed
+    it, so the LLC was a party in Lima's records and entity graph. The source byte stays put; the
+    read is Portsmouth's. The two filings shelved beside it are not Portsmouth's and stay Lima's.
+    """
+    from watermark.sites import SITES, effective_corpus_scope
+
+    tilted_gate = "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml"
+    assert (REPO_ROOT / "data" / "extracted" / tilted_gate).is_file()
+
+    # The source PDF travels with its read: the same scope bounds the `documents` catalog, so a
+    # document left behind would sit in Lima's catalog as a permit nobody had read.
+    source = "permits/bistrozzi-permits/sos-tilted-gate-llc-2025-09-29.pdf"
+    for rel in (tilted_gate, source):
+        claimed_by = [s for s in SITES if effective_corpus_scope(SITES[s]).contains(rel)]
+        assert claimed_by == ["portsmouth"], rel
+    # ...and it is one document, not the shelf: the rest of the Bistrozzi folder stays Lima's.
+    assert effective_corpus_scope(SITES["lima"]).contains(
+        "permits/bistrozzi-permits/sos-magenta-capital-llc-2025-10-17.pdf"
+    )
+
+    lima = effective_corpus_scope(SITES["lima"])
+    portsmouth = effective_corpus_scope(SITES["portsmouth"])
+    for beside in (
+        "permits/sos-magenta-capital-llc-2025-10-17.sos.yaml",
+        "permits/sos-bistrozzi-addition-llc-2026-04-08.sos.yaml",
+    ):
+        assert lima.contains(beside)
+        assert not portsmouth.contains(beside)
+
+
 def test_site_attributed_subtrees_reach_their_own_site() -> None:
     """#1405 — no ``<collection>/<slug>`` directory may fall outside its eponymous site's scope.
 
@@ -171,7 +206,7 @@ def test_extraction_reaches_the_site_its_source_is_filed_under() -> None:
     offenders: list[str] = []
     for path in sorted(extracted.rglob("*.yaml")):
         try:
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            doc = yamlio.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             continue  # schema validity is test_extracted_yaml_valid.py's job, not this one's
         if not isinstance(doc, dict):
@@ -245,7 +280,7 @@ def test_star_slug_exclusions_are_real_attribution_not_name_collision() -> None:
         slug = rel_segments[1]
         examined += 1
         try:
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            doc = yamlio.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             continue  # schema validity is test_extracted_yaml_valid.py's job, not this one's
         if not isinstance(doc, dict):

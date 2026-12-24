@@ -4,7 +4,7 @@ scope: reference
 status: reviewed
 producer:
   kind: derived
-  command: network
+  command: basin-network --write
   connector_ref: watermark.network
   source: Registered watermark.sites SiteProfiles + per-node committed artifacts (economics, grid, RSEI, low-flow
     screen) joined over a curated cited basin topology

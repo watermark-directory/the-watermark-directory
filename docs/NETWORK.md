@@ -31,14 +31,14 @@ Bryan (Tiffin), or Fort Wayne (upper Maumee) passes through Defiance → Toledo 
 
 | Node | Subtree → down | Receiving-water regime | Low-flow screen | Serving utility (¢/kWh) | County jobs Δ | mfg / info LQ | RSEI | DC |
 |---|---|---|---|---|---|---|---|---|
-| **Lima** | Auglaize → Defiance | effluent-dominated tributary | **violation 0.01:1** | AEP Ohio (18.6¢) | −0.2% | 2.15 / 0.00 | 49 | **✔ disclosed** (275 MW) |
-| Van Wert | Auglaize → Defiance | effluent-dominated tributary | **violation 0.03:1** | AEP Ohio (18.6¢) | +3.7% | 3.14 / 0.09 | 15 | **✔ disclosed** (500 MW) |
-| Findlay | Auglaize → Defiance | gaged tributary river | **violation 0.009:1**³ | AEP Ohio (18.6¢) | −2.9% | 2.92 / 0.28 | 29 | **✔ disclosed** (150 MW) |
-| Ottawa | Auglaize → Defiance | gaged tributary river | unscreened²’³ | AEP Ohio (18.6¢) | +4.1% | 3.72 / 0.21 | 15 | — |
-| Bryan | Tiffin → Defiance | effluent-dominated tributary | **violation 0.035:1**⁵ | **City of Bryan (muni, 10.8¢)** | −5.1% | 4.54 / 0.19 | 40 | — |
-| Fort Wayne | upper Maumee → Defiance | diluted mainstem | unscreened¹ | I&M / AEP (11.6¢) | +4.6% | 1.78 / 0.44 | 140 | **✔ disclosed** (90 MW) |
-| Defiance | Maumee mainstem → Toledo | diluted mainstem | ok 10.14:1⁴ | FirstEnergy / ATSI (16.8¢) | −2.8% | 2.32 / 0.55 | 19 | — |
-| Toledo | Maumee mainstem → Lake Erie | tidal / lake outlet | unscreened² | FirstEnergy / ATSI (16.8¢) | −6.4% | 1.50 / 0.49 | 124 | — |
+| **Lima** | Auglaize → Defiance | effluent-dominated tributary | **violation 0.01:1** | AEP Ohio (18.6¢) | −0.2% | 2.15 / withheld | 49 | **✔ disclosed** (275 MW) |
+| Van Wert | Auglaize → Defiance | effluent-dominated tributary | **violation 0.03:1** | AEP Ohio (18.6¢) | +7.7% | 3.19 / 0.09 | 15 | **✔ disclosed** (500 MW) |
+| Findlay | Auglaize → Defiance | gaged tributary river | **violation 0.009:1**³ | AEP Ohio (18.6¢) | +1.2% | 2.95 / 0.28 | 29 | **✔ disclosed** (150 MW) |
+| Ottawa | Auglaize → Defiance | gaged tributary river | unscreened²’³ | AEP Ohio (18.6¢) | +9.4% | 3.91 / 0.20 | 15 | — |
+| Bryan | Tiffin → Defiance | effluent-dominated tributary | **violation 0.035:1**⁵ | **City of Bryan (muni, 10.8¢)** | −2.5% | 4.47 / 0.17 | 40 | — |
+| Fort Wayne | upper Maumee → Defiance | diluted mainstem | unscreened¹ | I&M / AEP (11.6¢) | +11.7% | 1.79 / 0.42 | 140 | **✔ disclosed** (90 MW) |
+| Defiance | Maumee mainstem → Toledo | diluted mainstem | ok 10.14:1⁴ | FirstEnergy / ATSI (16.8¢) | −3.2% | 2.41 / 0.58 | 19 | — |
+| Toledo | Maumee mainstem → Lake Erie | tidal / lake outlet | unscreened² | FirstEnergy / ATSI (16.8¢) | −4.8% | 1.43 / 0.42 | 124 | — |
 
 ¹ ungaged tributary / ECHO lists an outfall ditch as the primary receiver → no matchable 7Q10.
 ² no receiving water in the ECHO record.
@@ -48,7 +48,9 @@ Findlay screens against Ohio EPA's own at-outfall design 7Q10 (0.21 cfs at RM 56
 plant's own outfall and downstream of the Findlay Reservoir low-flow augmentation return. Where the
 Blanchard is unregulated, USGS publishes a 7Q10 of 0-0.03 cfs. See
 `data/reference/network/findlay-ottawa-comparison.yaml`.
-*LQ = location quotient (county sector share ÷ national); >1 = over-represented. RSEI = TRI/RSEI
+*County jobs Δ = change in total covered employment, 2014 → 2024 (BLS QCEW). LQ = location quotient
+(county sector share ÷ national), 2024; >1 = over-represented; "withheld" = BLS suppressed the cell to
+protect an employer, which is not a zero (#2250). RSEI = TRI/RSEI
 reporting facilities in the county, **EPA RSEI v2.3.12 (TRI reporting years 1988–2022)** — one
 vintage network-wide, so the counts are cross-site comparable (#436). ¢/kWh = EIA-861 bundled
 SSO-cohort price. Dilution ratios are screening-grade; every screened node runs on its permit's own cited design low flow — Findlay's and Defiance's are Ohio EPA's at-outfall values, not gage proxies (see ³, ⁴). DC MW is disclosed IT load.*
@@ -81,10 +83,12 @@ flow (#408). It was unscreened before, and its effluent-dominated label was an i
    under-monitored, and a defensible basin-wide answer needs each tributary's own cited/gaged 7Q10
    (tracked in the per-site onboarding sub-issues).
 
-3. **The economic shape is universal, not a Lima quirk.** Every node is a **manufacturing-
-   concentrated** county (mfg LQ 1.5–4.5) with a **near-absent information sector** (info LQ
-   0.09–0.55, all < 1). The boom's "regulated compute load, not jobs, onto a shrinking industrial
-   base" lands the same way across the whole network.
+3. **The sector mix is shared, not a Lima quirk; the direction of employment is not shared.** Every
+   node is a **manufacturing-concentrated** county (mfg LQ 1.4–4.5), and the seven whose information
+   sector BLS publishes are all **under-represented** in it (info LQ 0.09–0.58; Lima's is withheld).
+   But total jobs from 2014 to 2024 fell in four counties (Lima, Bryan, Defiance, Toledo) and rose in
+   four (Van Wert, Findlay, Ottawa, Fort Wayne). So a "shrinking" base is not a network-wide finding,
+   and these baselines carry no manufacturing trend that would show one county by county.
 
 4. **The grid is where the nodes genuinely differ:** AEP Ohio's bundled SSO (~18.6¢) vs Indiana &
    Michigan Power (~11.6¢) vs FirstEnergy/ATSI (~16.8¢) vs Bryan's **municipal** system (~10.8¢, the

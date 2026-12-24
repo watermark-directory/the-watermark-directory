@@ -23,6 +23,7 @@ import { COOLING_MODEL_LABELS } from "@watermark/core/study";
 import { buildThermal } from "@watermark/core/thermal";
 import { buildWaterBudget } from "@watermark/core/waterBudget";
 import StudyAnnexBanner from "~/components/study/StudyAnnexBanner.astro";
+import { clauseSentence, groundwaterClauses } from "~/lib/groundwater";
 
 // The memo cross-link below is a deep link into the legal facet, which is now corpus-scoped
 // (#1886) — a peer must not link into the reference build's filings, so it is gated on THIS
@@ -95,7 +96,16 @@ const drawRatio = showScreen ? Math.round((drawV!.value as number) / (lowV!.valu
 
 // The groundwater thread (drawdown cone, documented dewatering, discharge screen) moved to its own
 // page (#well-drawdown) so each topic has room; link across when that page has content.
-const hasGroundwater = hasFeed("drawdown") || hasFeed("dewatering");
+// The link names only what THIS site's groundwater page holds: the fixed sentence it replaced
+// promised a documented wellfield and a discharge screen on every site, and both are Lima's.
+const groundwater = groundwaterClauses({
+  cone: hasFeed("drawdown", slug),
+  dewatering: hasFeed("dewatering", slug),
+  discharge:
+    hasFeed("dewatering", slug) &&
+    loadFeed<{ discharge_screen?: unknown }>("dewatering", slug).discharge_screen != null,
+});
+const hasGroundwater = groundwater.length > 0;
 
 // The third cooling axis (#1719): this page screens the cooling load's VOLUME against the low
 // flow; the thermal page screens the same load's HEAT against Ohio's temperature criterion. Read
@@ -186,13 +196,11 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
       hasGroundwater && (
         <div class="cross-link">
           <p class="card-meta">
-            The screen above is the <em>surface-water</em> constraint. Its groundwater peer — the
-            <strong> area well concerns</strong>: the hypothetical drawdown cone, the documented
-            construction-dewatering wellfield and the domestic wells it drew down, and a screen of
-            the river record for where that pumped water went — has its own page.
+            The screen above is the <em>surface-water</em> constraint. Its groundwater peer has its
+            own page: {clauseSentence(groundwater)}
           </p>
           <p class="card-meta">
-            <a href={withSite("/environment/groundwater")}>Groundwater — the area well concerns →</a>
+            <a href={withSite("/environment/groundwater")}>Groundwater →</a>
           </p>
         </div>
       )
