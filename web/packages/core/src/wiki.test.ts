@@ -78,3 +78,37 @@ describe("renderInline — one line, no block wrapper", () => {
     );
   });
 });
+
+describe("inline markdown — what it refuses and what it leaves alone", () => {
+  it("keeps a code span literal: emphasis markers inside it are not markdown", () => {
+    expect(renderInline("`**Collection**` and **bold**")).toBe(
+      "<code>**Collection**</code> and <strong>bold</strong>",
+    );
+    expect(renderInline("`a*b*c` `[x](y)` `[[Cynthia Leis]]`", index)).toBe(
+      "<code>a*b*c</code> <code>[x](y)</code> <code>[[Cynthia Leis]]</code>",
+    );
+  });
+
+  it("still renders a code span used as link text", () => {
+    expect(renderInline("[`x.yaml`](../x.yaml)")).toBe('<a href="../x.yaml"><code>x.yaml</code></a>');
+  });
+
+  it("keeps balanced parentheses inside a link destination", () => {
+    expect(renderInline("[the report](https://example.org/report_(2020).pdf) is out")).toBe(
+      '<a href="https://example.org/report_(2020).pdf">the report</a> is out',
+    );
+  });
+
+  it("links relative, http(s) and mailto destinations", () => {
+    expect(renderInline("[a](../x.yaml) [b](#frag) [c](http://e.org/) [d](mailto:a@e.org)")).toBe(
+      '<a href="../x.yaml">a</a> <a href="#frag">b</a> <a href="http://e.org/">c</a> <a href="mailto:a@e.org">d</a>',
+    );
+  });
+
+  it("renders the text alone when a destination carries any other scheme", () => {
+    expect(renderInline("[click](javascript:alert`1`) now")).toBe("click now");
+    expect(renderInline("[click](JavaScript:void(0))")).toBe("click");
+    expect(renderInline("[x](data:text/html;base64,AAAA)")).toBe("x");
+    expect(renderBody("see [it](vbscript:x)", index)).toBe("<p>see it</p>");
+  });
+});
