@@ -84,9 +84,12 @@ def test_layer_is_part_of_the_cache_key() -> None:
 
 
 def test_offline_unknown_county_raises(hydro_settings: Settings) -> None:
-    # No committed fixture for a county nobody pulled -> an actionable offline miss.
+    # No committed fixture and no cached response -> an actionable offline miss. The name is
+    # one no pull can ever have cached: ``hydro_settings`` reads the developer's own git-ignored
+    # ``data/cache``, so a real county (this was "Cuyahoga") stops missing the moment someone
+    # regenerates its committed dataset on that machine. Same fix as the withdrawal sibling.
     with pytest.raises(HydroOfflineError):
-        oww.fetch_county("Cuyahoga", settings=hydro_settings)
+        oww.fetch_county("No Such County", settings=hydro_settings)
 
 
 def test_inventory_csv_is_deterministic_and_headed(hydro_settings: Settings) -> None:
