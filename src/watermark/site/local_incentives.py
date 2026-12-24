@@ -69,6 +69,8 @@ _CRA_FIGURES: tuple[_FigureField, ...] = (
 # whole: a calendar date, a limit or a sentence about a tax year is not a stated first year.
 _FIRST_TAX_YEAR = re.compile(r"(?:the first day of )?tax year (\d{4})")
 
+_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
 _FILED_NOTE = (
     "The local government's filing as the Ohio Department of Development publishes it. Which row "
     f"is this site's instrument is a review, recorded in data/reference/{DATASET_DIR}/{MATCH_FILE}."
@@ -91,25 +93,31 @@ def _figures(row: BaseModel, fields: Sequence[_FigureField]) -> list[FiledTaxFig
     ]
 
 
+def _own_entry(match: InstrumentMatch, settings: Settings) -> dict[str, Any]:
+    """The instrument's entry in the site's own register; empty where that file lists none by id."""
+    path = settings.data_dir / match.instrument_file
+    doc = safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
+    instruments = doc.get("incentive_instruments") if isinstance(doc, dict) else None
+    for entry in instruments if isinstance(instruments, list) else []:
+        if entry.get("id") == match.instrument:
+            return dict(entry)
+    return {}
+
+
 def _first_tax_year(match: InstrumentMatch, settings: Settings) -> tuple[int, str] | None:
     """The first tax year the site's own instrument states for its exemption, and its cite.
 
     Read off the instrument's ``[verified]`` ``TERM`` entry (``begins:``) in the site's register,
     never off the State's: no register column carries it.
     """
-    path = settings.data_dir / match.instrument_file
-    doc = safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
-    instruments = doc.get("incentive_instruments") if isinstance(doc, dict) else None
-    for entry in instruments if isinstance(instruments, list) else []:
-        if entry.get("id") != match.instrument:
+    entry = _own_entry(match, settings)
+    for term in entry.get("terms") or []:
+        if term.get("id") != "TERM" or term.get("tag") != "[verified]":
             continue
-        for term in entry.get("terms") or []:
-            if term.get("id") != "TERM" or term.get("tag") != "[verified]":
-                continue
-            stated = _FIRST_TAX_YEAR.fullmatch(str(term.get("begins", "")).strip())
-            if stated:
-                cite = ", ".join(str(p) for p in (entry.get("adopting_act"), term.get("cite")) if p)
-                return int(stated.group(1)), cite
+        stated = _FIRST_TAX_YEAR.fullmatch(str(term.get("begins", "")).strip())
+        if stated:
+            cite = ", ".join(str(p) for p in (entry.get("adopting_act"), term.get("cite")) if p)
+            return int(stated.group(1)), cite
     return None
 
 
@@ -170,6 +178,30 @@ def _matched_fields(match: InstrumentMatch, root: Path) -> dict[str, Any]:
     }
 
 
+def _county_newest_date(match: InstrumentMatch, root: Path) -> str | None:
+    """The latest date on a row placed in the miss's county: how recent that county's rows are."""
+    if match.register_name == "tif":
+        dated = [(row.date, raw) for row, raw in _read(root / "tif.csv", TifRow)]
+    elif match.register_name == "cra":
+        dated = [(row.agreement_date, raw) for row, raw in _read(root / "cra.csv", CraRow)]
+    else:
+        dated = [(row.agreement_date, raw) for row, raw in _read(root / "ez.csv", EzRow)]
+    return max((d for d, raw in dated if d and raw["network_county"] == match.county), default=None)
+
+
+def _searched_fields(match: InstrumentMatch, root: Path, settings: Settings) -> dict[str, Any]:
+    """What a miss was searched for, and where (see ``economics.local_incentives.search_hits``)."""
+    adopted = str(_own_entry(match, settings).get("adopted", ""))
+    return {
+        "search_area": match.search_area,
+        "search_text": match.search_text or None,
+        "search_scope": match.search_scope,
+        "search_county": match.county,
+        "county_newest_date": _county_newest_date(match, root),
+        "instrument_adopted": adopted if _ISO_DATE.fullmatch(adopted) else None,
+    }
+
+
 def _item(
     match: InstrumentMatch, root: Path, registers: dict[str, Any], settings: Settings
 ) -> LocalIncentiveItem:
@@ -191,6 +223,7 @@ def _item(
             note=_FILED_NOTE,
         ),
         **(_matched_fields(match, root) if match.status == "matched" else {}),
+        **(_searched_fields(match, root, settings) if match.status == "not_found" else {}),
     )
 
 

@@ -96,6 +96,30 @@ def test_every_reviewed_entry_ships_as_a_reference_and_no_site_ships_anothers() 
     assert _items("van-wert") == []
 
 
+def test_a_miss_carries_what_was_searched_and_nothing_else_does() -> None:
+    def searched(item: LocalIncentiveItem) -> tuple[Any, ...]:
+        return (item.search_area, item.search_text, item.search_scope, item.search_county)
+
+    (lima,) = _items("lima")
+    assert searched(lima) == ("003-99003-396", ["bistrozzi"], "statewide", "Allen")
+    (sidney,) = _items("sidney")
+    assert searched(sidney) == ("149-72424-06", ["amazon"], "county", "Shelby")
+    # Allen County has rows newer than the agreement; Sidney's register gives no date by id.
+    assert (lima.county_newest_date, lima.instrument_adopted) == ("2025-12-15", "2025-07-10")
+    assert (sidney.county_newest_date, sidney.instrument_adopted) == ("2026-02-25", None)
+    # The site's record states no area number, so its own miss is the weaker one.
+    assert _items("bowling-green")[0].search_area is None
+    for site in ("springfield", "wilmington", "urbana", "fort-wayne"):
+        assert {searched(i) for i in _items(site)} == {(None, None, None, None)}
+
+    row = sidney.model_dump(exclude={"citation"}) | {"citation": {}}
+    LocalIncentiveItem.model_validate(row)
+    with pytest.raises(ValueError, match="a miss names what was searched"):
+        LocalIncentiveItem.model_validate(row | {"search_area": None, "search_text": None})
+    with pytest.raises(ValueError, match="names where it searched"):
+        LocalIncentiveItem.model_validate(row | {"search_county": None})
+
+
 def _copy(tmp_path: Path, site: str) -> Path:
     shutil.copytree(DATA / "reference" / DATASET_DIR, tmp_path / "reference" / DATASET_DIR)
     shutil.copytree(DATA / "extracted" / site, tmp_path / "extracted" / site)
@@ -161,13 +185,14 @@ def test_a_match_that_names_no_single_row_refuses_the_export(tmp_path: Path) -> 
         ("springfield", "$90,671 real property tax paid and $0 real property tax forgone"),
         ("wilmington", "at an incentive rate of 100% for 30 years"),
         ("sandusky", "on party name and date (a weaker key)"),
+        ("lima", "searched statewide by area number 003-99003-396 and by company name; why"),
+        ("bowling-green", "searched statewide by company name only; why it is absent is [open]"),
+        ("sidney", "area number 149-72424-06 and, within Shelby County only, by company name; why"),
         (
-            "lima",
-            "is not on the State's community reinvestment area register [reference] as of 2026-12-17",
+            "troy-piqua",
+            "searched statewide by project name only; the newest row there for Miami County is dated "
+            "2025-10-06, before the TIF's adoption on 2025-11-03; why it is absent is [open]",
         ),
-        ("bowling-green", "is not on the State's community reinvestment area register"),
-        ("sidney", "is not on the State's community reinvestment area register"),
-        ("troy-piqua", "the TIF is not on the State's TIF register [reference] as of 2026-12-23"),
         ("urbana", None),
         ("fort-wayne", None),
         ("van-wert", None),

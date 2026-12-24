@@ -254,7 +254,8 @@ notes: >-
   ships no feed.
   The `local-incentives` collection feed (contract 2.20.0) publishes the reviewed match of each of a
   site's incentive instruments to Ohio's CRA, enterprise zone and TIF registers, with the listed rate
-  and term and every annual report as filed. It reads the two committed `odd-local-incentives` entries
+  and term and every annual report as filed, and for an instrument not found, what was searched
+  (contract 2.21.0). It reads the two committed `odd-local-incentives` entries
   and the site's own instrument register, pulls nothing, and computes no figure: a blank stays null and
   an exempted value is never turned into tax forgone. The impact study's fiscal chapter reads it. A
   site with no reviewed entry ships no feed.

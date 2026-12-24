@@ -896,7 +896,14 @@ from watermark.sites import (
 #   source's own column names, a blank kept null. The impact study's `fiscal` chapter reads it, and
 #   can now reach `data`. A site with no reviewed entry ships no feed. MINOR: one additive feed; a
 #   pre-2.20 bundle has no register reading and its fiscal chapter reads as it did.
-CONTRACT_VERSION = "2.20.0"
+# 2.21.0: a `local-incentives` row for a miss (`not_found`) gains what the miss rests on:
+#   `search_area`, `search_text`, `search_scope` and `search_county` as reviewed, plus
+#   `county_newest_date` (the latest date on any row the register holds for that county) and
+#   `instrument_adopted` (the date in the site's own register). All six are null on every other
+#   status. The fiscal chapter's sentence for a miss now says what was searched, and gives both
+#   dates where the county's newest row is the older. No verdict moves. Additive for feed READERS; a
+#   pre-2.21 local-incentives.schema.json rejects the new keys — MINOR, schema refresh required.
+CONTRACT_VERSION = "2.21.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1701,7 +1708,7 @@ class ImpactStudyItem(BaseModel):
     modules: list[StudyModule] = Field(default_factory=list, exclude_if=lambda v: not v)
 
 
-# --- local-incentives feed (contract 2.20.0) -----------------------------------
+# --- local-incentives feed (contract 2.20.0; `search_*` 2.21.0) ----------------
 IncentiveRegister = Literal["cra", "ez", "tif"]
 IncentiveMatchStatus = Literal["matched", "not_found", "not_expected", "outside_register"]
 
@@ -1736,7 +1743,12 @@ class LocalIncentiveItem(BaseModel):
 
     ``instrument`` is the id (or title) the site's own register uses. ``status`` is a reviewed
     judgement: ``not_found`` is a fact about the register on ``register_data_date`` and never
-    evidence that the instrument does not exist or was not filed. ``rate_pct`` and ``term_years``
+    evidence that the instrument does not exist or was not filed. The ``search_*`` fields say what
+    a miss rests on, and are null on every other status: ``search_area`` was looked up statewide,
+    and ``search_text`` in the register's one name column (the company on ``cra`` / ``ez``, the
+    project on ``tif``), statewide or, on a ``county`` scope, in ``search_county`` alone.
+    ``county_newest_date`` is the latest date on any row placed in that county and
+    ``instrument_adopted`` the date the site's own register gives. ``rate_pct`` and ``term_years``
     are the listed real-property terms; the CRA register publishes no rate and the TIF register
     no dollar figure. ``reports`` holds filings, not audits.
     """
@@ -1747,6 +1759,12 @@ class LocalIncentiveItem(BaseModel):
     register_kind: IncentiveRegister | None = Field(default=None, serialization_alias="register")
     status: IncentiveMatchStatus
     matched_on: str | None = None
+    search_area: str | None = None
+    search_text: list[str] | None = None
+    search_scope: Literal["statewide", "county"] | None = None
+    search_county: str | None = None  # the instrument's county, whatever the scope
+    county_newest_date: str | None = None
+    instrument_adopted: str | None = None
     register_data_date: str | None = None
     listed_name: str | None = None  # the company or project, as the register prints it
     agreement_number: str | None = None
@@ -1769,6 +1787,13 @@ class LocalIncentiveItem(BaseModel):
             raise ValueError(f"{self.instrument}: {self.status} names its register and data date")
         if self.status == "matched" and not self.matched_on:
             raise ValueError(f"{self.instrument}: a match names what it was matched on")
+        if self.status == "not_found" and not (self.search_area or self.search_text):
+            raise ValueError(f"{self.instrument}: a miss names what was searched")
+        if any(
+            (self.status == "not_found") != (where is not None)
+            for where in (self.search_scope, self.search_county)
+        ):
+            raise ValueError(f"{self.instrument}: a miss, and only a miss, names where it searched")
         return self
 
 
