@@ -17,18 +17,18 @@ console, invoice or bucket was inspected, so nothing below says what an account 
 
 ## Summary
 
-| Question | Standing |
-|---|---|
-| Third-party deposit of bundles and corpus | Not yet |
-| Second copy of the source bytes under different custody | Not yet |
-| Who can deploy, rotate secrets and pay | Decided: kept privately, not in this repository |
-| Written hand-over | Partly: procedures are written; the list of holders is not yet |
-| What a year costs | Decided: kept privately, not in this repository |
-| Static record unaffected if model spend stops | Answered: it is unaffected |
-| Plan when a pinned model is retired | Decided: extractions may be re-run; the work is #2469 |
-| Hardest upstream to replace | Not written down until now; a first reading is below |
-| Can someone else onboard a site end to end | The maintainer's to answer |
-| Licence for the structured data | Decided: CC BY 4.0 for our data, MIT for the code |
+| Question | Standing | Tracked in |
+|---|---|---|
+| Third-party deposit of bundles and corpus | Not yet | #2471 |
+| Second copy of the source bytes under different custody | Not yet | #2472 |
+| Who can deploy, rotate secrets and pay | Decided: kept privately, not in this repository | #2473 |
+| Written hand-over | Partly: procedures are written; the list of holders is not yet | #2473 |
+| What a year costs | Decided: kept privately, not in this repository | none needed |
+| Static record unaffected if model spend stops | Answered: it is unaffected | none needed |
+| Plan when a pinned model is retired | Decided: extractions may be re-run | #2469 |
+| Hardest upstream to replace | Not written down until now; a first reading is below | none needed |
+| Can someone else onboard a site end to end | The maintainer's to answer | #2474 |
+| Licence for the structured data | Decided: CC BY 4.0 for our data, MIT for the code | none needed |
 
 ## Archive
 
@@ -250,14 +250,17 @@ maintains this. `/about/keeping` now carries all three, with the unfinished part
 
 ## Still open
 
-These need work, and none has an issue yet except the first:
+Each gap has an issue. #2422 closed on 2026-12-24 with the questions answered, not with the
+gaps closed.
 
-1. Record the producing model on each extraction and write the re-run rule: #2469.
-2. Deposit the published bundles and the corpus with a third party that outlives the project.
-   The licence decision removes the blocker.
-3. Keep a second copy of the source bytes under different custody.
-4. Write the private hand-over list, then add one line here saying it exists and who to ask.
-5. Find out whether the Git-LFS objects pushed before the vault are still held, and decide
-   whether to keep them as a stopgap copy before any purge is requested.
-6. Have someone other than the maintainer onboard a site from `docs/onboarding.md`, and record
-   what they could not do.
+| Gap | Issue |
+|---|---|
+| Record the producing model on each extraction and write the re-run rule | #2469 |
+| Deposit the published bundles and the corpus with a third party that outlives the project | #2471 |
+| Keep a second copy of the source bytes under different custody | #2472 |
+| Write the private hand-over list, then add one line here saying it exists and who to ask | #2473 |
+| Have someone other than the maintainer onboard a site from `docs/onboarding.md` | #2474 |
+| Find out whether the Git-LFS objects pushed before the vault are still held, before any purge | #2475 |
+
+Update this document when one closes: change the question's standing above and say what
+changed. A closed issue with a stale answer here is the drift this document exists to prevent.
