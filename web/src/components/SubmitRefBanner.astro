@@ -1,0 +1,27 @@
+---
+// The ref-context banner — surfaces the record a correction is about when the submit page is
+// reached from a per-record "✎ Suggest a correction" deep-link
+// (?ref_kind=…&ref_id=…&ref_label=…). Rendered hidden; submitRef.ts fills and reveals it
+// client-side, and pre-fills the GitHub-issue fallback link in the not-yet-live state.
+//
+// The banner and its script are a component of their own, and must stay one. This file holds
+// exactly ONE <script>, so its index cannot be confused with another's. While the script lived
+// in SubmitForm.astro beside the three form scripts in the `enabled` branch, Astro numbered the
+// four in one order and served them in another: with the endpoint on, all four rendered and the
+// disagreement cancelled out; with it off, only this script rendered, and the page was handed
+// submit.ts in its place. The banner never revealed and the fallback was never pre-filled.
+---
+
+<div id="submit-ref" class="submit-ref" hidden>
+  <span class="submit-ref-mark" aria-hidden="true">✎</span>
+  <div class="submit-ref-body">
+    <span class="submit-ref-eyebrow">You're correcting a specific record</span>
+    <span class="submit-ref-label" id="submit-ref-label"></span>
+    <span class="submit-ref-id" id="submit-ref-id"></span>
+  </div>
+  <button type="button" class="submit-ref-clear" id="submit-ref-clear">
+    Not this record? <span aria-hidden="true">✕</span>
+  </button>
+</div>
+
+<script>import "../scripts/submitRef.ts";</script>

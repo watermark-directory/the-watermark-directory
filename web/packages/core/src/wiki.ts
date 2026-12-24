@@ -117,6 +117,17 @@ function inlineMd(escaped: string, index: Map<string, WikiTarget>): string {
 }
 
 /**
+ * Inline markdown for a one-line string — escaped, then `inlineMd`, with no block wrapper.
+ * For text that is markdown at its source but sits inside an element the page already owns:
+ * a collection description is the first paragraph of that collection's README, and printed
+ * raw it shows its `**bold**` and backticks. The index defaults to empty because such a line
+ * is not a wiki body; pass `wikiIndex()` to resolve `[[links]]`.
+ */
+export function renderInline(text: string, index: Map<string, WikiTarget> = new Map()): string {
+  return inlineMd(escapeHtml(text), index);
+}
+
+/**
  * Render a markdown-ish body to a block of HTML — `##`–`######` headings, `- `/`* `
  * bullet lists (soft-wrapped items folded into one `<li>`), and paragraphs (soft wraps
  * collapsed to spaces) — with inline markdown via `inlineMd`. Blocks are split on blank

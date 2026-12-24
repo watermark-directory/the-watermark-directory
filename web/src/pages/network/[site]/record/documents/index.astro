@@ -16,6 +16,7 @@ import { countExtracted, extractionSummary, siteExtractions } from "@watermark/c
 import { formatBytes, type DocumentCollectionItem } from "@watermark/core/feeds";
 import { RECORD_FACETS, facetAvailable } from "@watermark/core/readiness";
 import { withSite } from "@watermark/core/site";
+import { renderInline } from "@watermark/core/wiki";
 
 // The declared facet gate (#1886) — the catalog mirrors THIS site's `data/documents/` subtree, so
 // a site with none of its own gets the lock and the ask rather than an empty table.
@@ -101,7 +102,7 @@ const extractionLede =
                   {extractionSummary(extractedBy.get(collection.slug) ?? 0, collection.count)}
                 </span>
               </p>
-              {collection.description && <p class="doccoll-desc">{collection.description}</p>}
+              {collection.description && <p class="doccoll-desc" set:html={renderInline(collection.description)} />}
               {collectionLayout(collection) === "containers" && (
                 <p class="doccoll-containers">
                   {collection.containers.length} productions —{" "}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { norm, renderBody, type WikiTarget } from "./wiki";
+import { norm, renderBody, renderInline, type WikiTarget } from "./wiki";
 
 // An explicit index so the markdown rendering is tested in isolation (no feed loading).
 const index = new Map<string, WikiTarget>([
@@ -55,6 +55,26 @@ describe("renderBody — light markdown", () => {
   it("escapes HTML in body text (no injection through prose)", () => {
     expect(renderBody("a <script>x</script> & b", index)).toBe(
       "<p>a &lt;script&gt;x&lt;/script&gt; &amp; b</p>",
+    );
+  });
+});
+
+describe("renderInline — one line, no block wrapper", () => {
+  it("renders a README-sourced collection description instead of printing its markdown", () => {
+    expect(renderInline("**Collection:** `aedg/` · immutable source evidence")).toBe(
+      "<strong>Collection:</strong> <code>aedg/</code> · immutable source evidence",
+    );
+  });
+
+  it("escapes HTML before any markdown is applied", () => {
+    expect(renderInline("**a** <b>x</b> & `<i>`")).toBe(
+      "<strong>a</strong> &lt;b&gt;x&lt;/b&gt; &amp; <code>&lt;i&gt;</code>",
+    );
+  });
+
+  it("resolves wiki links only against an index it is given", () => {
+    expect(renderInline("see [[Cynthia Leis]]", index)).toBe(
+      'see <a href="/network/lima/record/people/cynthia-leis/">Cynthia Leis</a>',
     );
   });
 });
