@@ -11,8 +11,8 @@
 It assembles the public record behind a contested hyperscale **data-center build-out** —
 **32 sites across 9 basins** in Ohio — each a point where compute meets ground, water,
 and power. This effort is internally called **The Watershed Project**. The product is
-assembled entirely from documents the developer didn't write (deeds, permits, transfers,
-filings), and built in the open with the people who live near each site.
+assembled from public records and published sources (deeds, permits, transfers, filings,
+including the developer's own), and built in the open with the people who live near each site.
 
 The platform has two tiers:
 

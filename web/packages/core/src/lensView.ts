@@ -97,13 +97,13 @@ export const LENS_METRICS: Record<LensId, readonly LensMetric[]> = {
       label: "Places",
       feeds: ["places"],
       kind: "count",
-      gloss: "profiled parcels and sites in the site's own `places` feed",
+      gloss: "properties and sites we've written up",
     },
     {
       label: "Enclave",
       feeds: ["enclave"],
       kind: "presence",
-      gloss: "a DoD MIRTA federal-enclave record, where the land is off the county tax rolls",
+      gloss: "federal land on the DoD's MIRTA list, which is off the county tax rolls",
     },
   ],
   power: [
@@ -111,13 +111,13 @@ export const LENS_METRICS: Record<LensId, readonly LensMetric[]> = {
       label: "Grid backdrop",
       feeds: ["grid"],
       kind: "presence",
-      gloss: "a cited balancing-authority / fuel-mix read for the grid the load lands on",
+      gloss: "who runs the local grid and where its power comes from",
     },
     {
       label: "Consumer energy",
       feeds: ["consumer-energy", "energy-burden"],
       kind: "presence",
-      gloss: "what households on the same grid already pay, and the burden that represents",
+      gloss: "what households on the same grid already pay, and how much of their income that takes",
     },
   ],
   environment: [
@@ -125,19 +125,19 @@ export const LENS_METRICS: Record<LensId, readonly LensMetric[]> = {
       label: "Scenarios",
       feeds: ["hydrology-scenarios"],
       kind: "count",
-      gloss: "modelled water-balance scenarios screened against the receiving reach",
+      gloss: "modeled water-use cases compared with the river that receives the discharge",
     },
     {
       label: "Air fields",
       feeds: ["air-dispersion-field"],
       kind: "count",
-      gloss: "AERMOD screening fields",
+      gloss: "screening models of how emissions spread (AERMOD)",
     },
     {
       label: "Toxics",
       feeds: ["rsei"],
       kind: "presence",
-      gloss: "an EPA RSEI toxic-release read for the site's reporting county",
+      gloss: "toxic releases reported to the EPA for the county (RSEI)",
     },
   ],
   economy: [
@@ -145,13 +145,7 @@ export const LENS_METRICS: Record<LensId, readonly LensMetric[]> = {
       label: "Labor baseline",
       feeds: ["economics-baseline"],
       kind: "presence",
-      gloss: "the localized BLS QCEW / Census employment baseline a jobs claim is measured against",
-    },
-    {
-      label: "Carbon & water use",
-      feeds: ["greenops"],
-      kind: "presence",
-      gloss: "the GreenOps sustainability read",
+      gloss: "local jobs and wages from federal data (BLS QCEW and Census)",
     },
   ],
   disclosure: [
@@ -159,19 +153,19 @@ export const LENS_METRICS: Record<LensId, readonly LensMetric[]> = {
       label: "Documents",
       feeds: ["documents"],
       kind: "count",
-      gloss: "source-document collections in the site's own corpus",
+      gloss: "collections of source documents",
     },
     {
       label: "Records",
       feeds: ["records"],
       kind: "count",
-      gloss: "structured extractions reviewed out of those documents",
+      gloss: "filings with the key facts pulled out",
     },
     {
       label: "Meetings",
       feeds: ["meetings"],
       kind: "count",
-      gloss: "public-body meeting records the corpus carries",
+      gloss: "public meetings we have records for",
     },
   ],
 };
@@ -256,10 +250,10 @@ function lensColumns(metrics: readonly LensMetric[]): { cols: readonly ColumnSpe
 /** The footer note: what each column counts, plus the standing dash-vs-zero rule. */
 export function lensFootNote(id: LensId): string {
   const parts = LENS_METRICS[id].map((m) => `${m.label} — ${m.gloss}`);
-  return `${parts.join(". ")}. Every figure is read from the site's own exported bundle at build time. A dash means no bundle is committed yet — nothing measured; a zero means the export ran and the site carries none. A lens reaches no verdict, so none of these columns ranks a site.`;
+  return `${parts.join(". ")}. Every number comes from that place's own records and updates when we rebuild the site. A zero means we have none on file. A dash means we have nothing to show there yet. These numbers don't rank a place or reach a verdict.`;
 }
 
-/** How many sites sit in each state — the framing panel's axis chips and the card count line. */
+/** How many sites sit in each state — the framing panel's axis chips and the topic cards' count line. */
 export function lensNetworkCounts(
   sites: readonly NetworkSite[],
   r: LensResolvers,
@@ -267,12 +261,6 @@ export function lensNetworkCounts(
   const out: Record<LensSiteState, number> = { "on-record": 0, unrecorded: 0, unmeasured: 0 };
   for (const s of sites) out[lensSiteState(s.slug, r)] += 1;
   return out;
-}
-
-/** The lens card's count line — how much of the network this reading actually reaches. */
-export function lensCount(sites: readonly NetworkSite[], r: LensResolvers): string {
-  const n = lensNetworkCounts(sites, r);
-  return `${n["on-record"]} on the record · ${sites.length - n["on-record"]} to assemble`;
 }
 
 /** A lens view is the shared scorecard shape plus the id of the reading it renders. */
@@ -337,7 +325,7 @@ export function buildLensView(id: LensId, sites: readonly NetworkSite[], r: Lens
   const axisGroups: AxisGroup[] = [
     {
       chips: [
-        { name: "On the record", count: counts["on-record"] },
+        { name: "Records on file", count: counts["on-record"] },
         { name: TAIL_META.unrecorded.label, count: counts.unrecorded },
         { name: TAIL_META.unmeasured.label, count: counts.unmeasured },
       ],

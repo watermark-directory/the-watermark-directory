@@ -96,6 +96,9 @@ Everything the other two registers forbid still applies here. Plain does not mea
 |---|---|
 | the homepage hero, section intros, and Start-here doors | `web/src/pages/index.astro` |
 | the network hub hero | `web/src/pages/network/index.astro` |
+| the topics index, where the homepage's main button lands, and each topic's network page | `web/src/pages/lens/index.astro`, `web/src/pages/lens/[id].astro` |
+| the topic descriptions shared by those pages and a site's own topic pages | `LENSES` and `LENS_METRICS` in `@watermark/core` |
+| the page for a place that isn't open yet | `web/src/pages/network/[site].astro` |
 | a site home's Start-here path and researcher row | `web/src/pages/network/[site]/index.astro` |
 | a thinner site's home: its fallback lead, early-build note, study door, ask card | `web/src/components/PartialSiteHome.astro` |
 | the opening of About | `web/src/pages/about.mdx` (the paragraphs above the method strip) |
