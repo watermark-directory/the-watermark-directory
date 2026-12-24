@@ -532,8 +532,7 @@ def export_dewatering_geo(settings: Settings | None = None) -> GeoFeatureCollect
     """
     settings = settings or get_settings()
     from watermark.hydrology import dewatering as dw
-    from watermark.hydrology.aquifer import site_census_path
-    from watermark.hydrology.connectors import ohio_waterwells as oww
+    from watermark.hydrology.aquifer import load_site_census
 
     wells = dw.load_dewatering_wells(settings=settings)
     if not wells:
@@ -573,10 +572,10 @@ def export_dewatering_geo(settings: Settings | None = None) -> GeoFeatureCollect
 
     # The impacted domestic wells: join the census coordinates back by object_id (the composite
     # cone is computed in `load_dewatering_impact`; here we only re-attach the point geometry).
-    census_path = site_census_path(settings)
+    census = load_site_census(settings)
     coords_by_id: dict[str, tuple[float, float]] = {}
-    if census_path is not None:
-        for c in oww.read_inventory(census_path, settings=settings).wells:
+    if census is not None:
+        for c in census.wells:
             if c.latitude is not None and c.longitude is not None:
                 coords_by_id[str(c.object_id)] = (c.longitude, c.latitude)
     for iw in impact.impacted_wells:

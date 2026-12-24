@@ -338,6 +338,20 @@ def test_feed_emitted_at_contract_version(lima_bundle: Path) -> None:
     assert [r["chapter"] for r in rows] == _CHAPTER_IDS
 
 
+def test_a_groundwater_verdict_never_rests_on_another_states_wells(
+    site_bundle: Callable[[str], Path],
+) -> None:
+    # Fort Wayne is in Allen County, INDIANA. Found by county name it read Lima's Allen County,
+    # OHIO well census, shipped Lima's limestone aquifer as a `drawdown` feed and read `data` on
+    # it. The well logs are Ohio DNR's, so Fort Wayne has no groundwater screen and says so.
+    fort_wayne = site_bundle("fort-wayne")
+    feeds = {f["name"] for f in json.loads((fort_wayne / "manifest.json").read_text())["feeds"]}
+    assert not {"drawdown", "dewatering"} & feeds
+    groundwater = next(r for r in _impact_study(fort_wayne) if r["chapter"] == "groundwater")
+    assert groundwater["model"]["status"] == "gap"
+    assert groundwater["model"]["stats"] == []
+
+
 def test_lima_reads_data_dominant_with_fiscal_the_one_partial(lima_bundle: Path) -> None:
     rows = _impact_study(lima_bundle)
     statuses = {r["chapter"]: r["model"]["status"] for r in rows}

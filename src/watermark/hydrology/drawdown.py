@@ -446,15 +446,14 @@ def load_drawdown(
 ) -> DrawdownResult | None:
     """Screen the active site's aquifer + census against a scenario (default: cooling makeup)."""
     settings = settings or get_settings()
-    from watermark.hydrology.aquifer import load_aquifer_parameters, site_census_path
+    from watermark.hydrology.aquifer import load_aquifer_parameters, load_site_census
     from watermark.sites import active_profile
 
     params = load_aquifer_parameters(settings=settings)
     if params is None:
         return None
     profile = active_profile(settings)
-    path = site_census_path(settings)
-    inventory = oww.read_inventory(path, settings=settings) if path is not None else None
+    inventory = load_site_census(settings)
     scen = scenario or site_cooling_makeup_scenario(params, settings=settings)
     return compute_drawdown(
         params,
