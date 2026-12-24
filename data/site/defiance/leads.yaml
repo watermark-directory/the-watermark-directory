@@ -19,15 +19,24 @@ leads:
   kind: claim
   status: review
   tag: open
-  title: The tissue mill's water and emission promises have no permit behind them yet
+  title: The tissue mill's discharge permit is held; its air permit and withdrawal record are not
   detail: >-
     First Quality Tissue Midwest ($984M, two paper machines, first operational 2028) will draw raw
-    Maumee water behind an on-site low-flow reservoir and discharge back to the river. Today that
-    is documented only by county economic-development promotional claims — that the water returns
-    "better than when they withdrew it", that emissions are "only water vapor", that there is no
-    PFAS. No air PTI, NPDES permit or ODNR withdrawal registration is on record. Each claim gets
-    tested against the instrument when it lands, never carried on the promoter's word.
-  source: readiness(defiance) research sweep 2026-07-10, recorded in #1446 and #1445
+    Maumee water behind an on-site low-flow reservoir and discharge back to the river. Those
+    figures and the promises beside them come from county economic-development promotional
+    claims: that the water returns "better than when they withdrew it", that emissions are "only
+    water vapor", that there is no PFAS. One instrument has landed. Ohio EPA issued NPDES permit
+    2IA00004*AD on 2025-12-01, and it and its fact sheet are now held. They state a 4.8 MGD design
+    discharge to the Maumee at River Mile 70.8, an intake designed for 8.3 MGD, limits on BOD,
+    suspended solids, oil and grease and phosphorus, and Ohio EPA's finding that a lowering of
+    water quality in the river is necessary. Neither document mentions PFAS or a reservoir, and
+    neither is an air permit. No air PTI or ODNR withdrawal registration is held, and the
+    antidegradation analysis and the application are on the Ohio EPA portal and not held. Each
+    claim gets tested against its instrument, never carried on the promoter's word.
+  source: >-
+    readiness(defiance) research sweep 2026-07-10, recorded in #1446 and #1445 ·
+    data/extracted/oepa/defiance/edoc-3919577.npdes.yaml (the issued permit) ·
+    data/extracted/oepa/defiance/edoc-3919574.npdes.yaml (its fact sheet)
   issue: 1446
 
 - id: DEF-SHARED-WLA-SEGMENT

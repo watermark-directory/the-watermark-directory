@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-24T13:49:23.498380+00:00'
+reconciled_at: '2026-12-24T16:08:21.438531+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1433,6 +1433,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: basin-shared
+  defiance-first-quality-npdes:
+    exists: true
+    sha256: 07efd705a8986fe817bc18af5098e32d876630d2adcb9552e390ff3610adc7dd
+    size_bytes: 21649
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:defiance
   defiance-wwtp-record:
     exists: true
     sha256: acfc1d40f49eb4082a3f3f0b81d647513b680e6d59929addd1d0de754d2b5dc0

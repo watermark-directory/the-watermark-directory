@@ -196,15 +196,27 @@ class FacilityKind(StrEnum):
     genset / cooling dimensions, and the data-center math refuses it by construction rather than
     modeling a base as if it were a campus: the IT-load triple must be ``[open]``, the cooling
     archetype must be ``off`` (there is no IT-load-driven cooling-water demand to derive), and the
-    per-archetype overrides must be unset. See :meth:`SiteFacility._installation_kind_consistent`.
+    per-archetype overrides must be unset. See :meth:`SiteFacility._kind_block_consistent`.
+
+    ``paper_mill`` (#2418) is the second non-data-center kind, added the same way and for the
+    same reason: an instrument puts one on the record at a registered site. Ohio EPA's NPDES
+    permit 2IA00004*AD authorizes First Quality Tissue Midwest to discharge to the Maumee at
+    Defiance, and its fact sheet calls the works "a paper mill", SIC 2621 "Papermills". The kind
+    is named in the instrument's words and no wider: an ``industrial_plant`` would be this
+    repo's generalization, and the next plant a permit grounds gets its own kind on its own
+    instrument. It carries a :class:`PaperMill` block and is refused the data-center dimensions
+    exactly as an installation is. A mill has no IT load, and the river water it takes in is
+    process water, not cooling makeup, so no campus model has anything of its to size.
 
     This is a **kind**, not a grade: an installation is graded on the same documentary-depth
     rule as a campus (:attr:`SiteFacility.is_instrument_grounded`) — a filed federal instrument
-    (a CERCLA §120 Federal Facility Agreement) grounds it the way an air permit grounds Lima.
+    (a CERCLA §120 Federal Facility Agreement) grounds it the way an air permit grounds Lima,
+    and an issued discharge permit grounds a mill.
     """
 
     DATA_CENTER = "data_center"  # the network's default subject (every campus)
     FEDERAL_INSTALLATION = "federal_installation"  # a federal enclave (WPAFB)
+    PAPER_MILL = "paper_mill"  # a paper mill grounded by its own discharge permit (Defiance)
 
 
 class ItLoadGrounding(StrEnum):
@@ -433,6 +445,63 @@ class FederalInstallation(BaseModel):
         return self
 
 
+class PaperMill(BaseModel):
+    """A paper mill's identity on the public record (#2418).
+
+    The block a :class:`SiteFacility` of kind ``paper_mill`` carries in place of the data-center
+    dimensions. Like :class:`FederalInstallation` it holds **identifiers, not figures**: it says
+    which instrument names the facility a paper mill and where the committed extraction of that
+    instrument is. The intake, the discharge, the limits and the low flows are in the record at
+    ``record_relpath`` and are read from there. Copying them into a profile would make a second
+    copy that nothing reconciles.
+
+    ``classification`` is required because the kind is a claim. It is the instrument's own
+    words for what the facility is, with the page they are printed on. A mill known only from
+    an announcement, a register row or a press report has no such words to quote, and it is not
+    this kind: it stays off the profile until an instrument is held.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    # What the instrument calls the facility, as printed (a SIC or NAICS line, or the body's own
+    # description), and where. This is the basis for `kind=paper_mill`.
+    classification: str
+    classification_citation: str
+
+    # --- The grounding instrument ---------------------------------------------
+    # The committed extraction the mill's documented water facts are READ from (relative to
+    # ``settings.extracted_dir``): the issued discharge permit. Its provenance class is the
+    # facility's instrument grounding (:attr:`SiteFacility.is_instrument_grounded`).
+    record_relpath: str
+    record_citation: str
+    record_source: Literal["document", "connector", "reference", "assumption"] = "document"
+
+    # --- Wastewater identity --------------------------------------------------
+    # The mill's own NPDES permits, by the federal id. Empty = ``[open]``, never "no discharge".
+    npdes_permits: tuple[str, ...] = ()
+    npdes_citation: str | None = None
+
+    @model_validator(mode="after")
+    def _citations_present(self) -> PaperMill:
+        for name in (
+            "classification",
+            "classification_citation",
+            "record_relpath",
+            "record_citation",
+        ):
+            if not getattr(self, name).strip():
+                raise ValueError(
+                    f"{name} is empty — a paper_mill is named and grounded by an instrument, "
+                    f"and each of the four says which one"
+                )
+        if bool(self.npdes_permits) != (self.npdes_citation is not None):
+            raise ValueError(
+                "npdes_permits and npdes_citation must be set together (or both left empty/None "
+                "— the mill's outfalls are [open], which is not the same as 'no discharge')"
+            )
+        return self
+
+
 class SiteFacility(BaseModel):
     """A site's disclosed data-center facility power basis.
 
@@ -460,7 +529,10 @@ class SiteFacility(BaseModel):
       The base's water, wastewater and land are documented by federal instruments the campus
       models never read (a CERCLA §120 agreement, the DoD MIRTA land register, EPA TRI), and its
       load is ``[open]``. The data-center math refuses it by construction rather than sizing a
-      base as a campus — see :meth:`_installation_kind_consistent`.
+      base as a campus — see :meth:`_kind_block_consistent`.
+    * **Paper mill** (First Quality Tissue Midwest at Defiance, #2418): ``kind = paper_mill``
+      and a :class:`PaperMill` block, grounded by the mill's own issued NPDES permit. Refused
+      the same dimensions for the same reason.
 
     A site with no identified facility leaves ``SiteProfile.facility = None`` — the grid stack
     then emits the per-site grid backdrop (utility / BA / state denominators) **without**
@@ -493,6 +565,8 @@ class SiteFacility(BaseModel):
     # dimensions for the ``installation`` block below.
     kind: FacilityKind = FacilityKind.DATA_CENTER
     installation: FederalInstallation | None = None
+    # The ``paper_mill`` block (#2418). Set exactly when ``kind`` is ``paper_mill``.
+    mill: PaperMill | None = None
     operator: str | None = None
     operator_citation: str | None = None
     end_use: DcEndUse | None = None
@@ -656,27 +730,32 @@ class SiteFacility(BaseModel):
         return data
 
     @model_validator(mode="after")
-    def _installation_kind_consistent(self) -> SiteFacility:
-        """A ``federal_installation`` carries its enclave block and **none** of the data-center
-        dimensions; a ``data_center`` carries no enclave block (#1664).
+    def _kind_block_consistent(self) -> SiteFacility:
+        """Each non-data-center kind carries its own block and **none** of the data-center
+        dimensions; a ``data_center`` carries no such block (#1664, #2418).
 
-        This is the structural half of the refusal. A base is a large power and water user, so
-        the tempting failure is to let it inherit the campus math and emit a plausible number:
-        an IT load standing in for the installation's load, the ``unknown`` cooling archetype
-        bracketing a nonexistent cooling-water demand, a genset fleet dispatched through AERMOD.
-        Every one of those would be fabricated. Forbidding the fields makes the enclave's load
-        ``[open]`` at the type level, which is what the record actually says, and pins the
-        cooling archetype to ``off`` so :func:`watermark.hydrology.cooling.derive_cooling_basis`
-        reports an explicit zero data-center cooling load rather than a bracket over silence.
+        This is the structural half of the refusal. A base or a mill is a large power and water
+        user, so the tempting failure is to let it inherit the campus math and emit a plausible
+        number: an IT load standing in for the facility's load, the ``unknown`` cooling
+        archetype bracketing a nonexistent cooling-water demand, a genset fleet dispatched
+        through AERMOD, a mill's river intake read as cooling makeup. Every one of those would
+        be fabricated. Forbidding the fields makes the load ``[open]`` at the type level, which
+        is what the record actually says, and pins the cooling archetype to ``off`` so
+        :func:`watermark.hydrology.cooling.derive_cooling_basis` reports an explicit zero
+        data-center cooling load rather than a bracket over silence.
         """
-        if (self.kind is FacilityKind.FEDERAL_INSTALLATION) != (self.installation is not None):
-            raise ValueError(
-                f"kind={self.kind.value} and installation="
-                f"{'set' if self.installation is not None else 'None'} disagree — a "
-                f"`federal_installation` carries a FederalInstallation block and a `data_center` "
-                f"carries none"
-            )
-        if self.kind is not FacilityKind.FEDERAL_INSTALLATION:
+        blocks: tuple[tuple[FacilityKind, str, object], ...] = (
+            (FacilityKind.FEDERAL_INSTALLATION, "installation", self.installation),
+            (FacilityKind.PAPER_MILL, "mill", self.mill),
+        )
+        for kind, field_name, block in blocks:
+            if (self.kind is kind) != (block is not None):
+                raise ValueError(
+                    f"kind={self.kind.value} and {field_name}="
+                    f"{'set' if block is not None else 'None'} disagree — a `{kind.value}` "
+                    f"carries its `{field_name}` block and no other kind carries one"
+                )
+        if self.kind is FacilityKind.DATA_CENTER:
             return self
         # The data-center dimensions, by the name a profile would set them under.
         dc_only: tuple[tuple[str, object], ...] = (
@@ -685,6 +764,7 @@ class SiteFacility(BaseModel):
             ("it_load_high_mw", self.it_load_high_mw),
             ("it_load_citation", self.it_load_citation),
             ("it_load_source", self.it_load_source),
+            ("load_scope", self.load_scope),
             ("air_permit_citation", self.air_permit_citation),
             ("air_permit_relpath", self.air_permit_relpath),
             ("genset_count", self.genset_count),
@@ -704,15 +784,21 @@ class SiteFacility(BaseModel):
             ("heat_reject_multiplier", self.heat_reject_multiplier),
         )
         set_fields = [n for n, v in dc_only if v is not None]
+        kind_name = self.kind.value
         if set_fields:
+            where = (
+                "an installation's load lives in installation.load_mw (or stays [open]), and "
+                "its water in the record at installation.record_relpath"
+                if self.kind is FacilityKind.FEDERAL_INSTALLATION
+                else "a mill has no IT load, and what its permit states about its water is in "
+                "the record at mill.record_relpath"
+            )
             raise ValueError(
-                f"a federal_installation facility carries no data-center dimensions; got "
-                f"{set_fields} — an installation's load lives in installation.load_mw (or stays "
-                f"[open]), and its water in the record at installation.record_relpath"
+                f"a {kind_name} facility carries no data-center dimensions; got {set_fields} — {where}"
             )
         if self.cooling_model is not CoolingModelType.OFF:
             raise ValueError(
-                f"a federal_installation facility must pin cooling_model=off (got "
+                f"a {kind_name} facility must pin cooling_model=off (got "
                 f"{self.cooling_model.value}) — there is no IT load to derive a cooling-water "
                 f"demand from, and `unknown` would publish a bracketed range over an absence"
             )
@@ -1002,10 +1088,13 @@ class SiteFacility(BaseModel):
         documenting the base's extent, supply wells and contaminant mass — grounds it exactly as an
         air permit grounds a campus. The grade is the *record's* provenance class, so an enclave
         seeded from a press description (``record_source="reference"``) still only SEEDS.
+
+        A **paper mill** (#2418) is graded the same way, on the record its block points at: an
+        issued discharge permit, committed and extracted.
         """
-        inst = self.installation
-        if inst is not None:
-            return inst.record_source in ("document", "connector")
+        block = self.installation or self.mill
+        if block is not None:
+            return block.record_source in ("document", "connector")
         return self.it_load_grounding in (
             ItLoadGrounding.PERMIT,
             ItLoadGrounding.DISCLOSURE,

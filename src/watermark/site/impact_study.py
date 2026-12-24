@@ -54,7 +54,7 @@ from watermark.site.feeds import (
 )
 from watermark.site.readiness import State
 from watermark.site.study_baseline import PlaceRecords, build_study_baselines
-from watermark.sites import FACILITY_ENDED
+from watermark.sites import FACILITY_ENDED, FacilityKind
 
 # --- JS-parity primitives ---------------------------------------------------------------
 # The frontend formats every display string with JS semantics (`format.ts`, template
@@ -159,6 +159,17 @@ class _ChapterDef:
 
 
 _NA_REASON = "No disclosed project — this chapter is computed the day one is on the record."
+# The facility kinds whose primary row the study takes as its project (`STUDY_PROJECT_KINDS` in
+# `web/packages/core/src/facility.ts`; a test holds the two together). A kind not listed here
+# is refused: the chapters compute what a data-center campus would draw, and their gap sentences
+# ask for a campus's records. `federal_installation` is listed for a recorded reason and not
+# because a base is a campus: WPAFB's study hosts the enclave's own modules on that row
+# (#1664). A kind added to `FacilityKind` is refused until someone lists it here on purpose.
+_STUDY_PROJECT_KINDS = frozenset(
+    {FacilityKind.DATA_CENTER.value, FacilityKind.FEDERAL_INSTALLATION.value}
+)
+# How a refused kind is named in the sentence a reader sees.
+_KIND_LABELS = {FacilityKind.PAPER_MILL.value: "a paper mill"}
 # The ended lifecycle stages (#2418), as the `facility` feed spells them. Read from the model so
 # a stage added there cannot be missed here.
 _ENDED_STATUSES = frozenset(s.value for s in FACILITY_ENDED)
@@ -895,27 +906,55 @@ def _resolve_facility(ctx: _Ctx) -> dict[str, Any] | None:
     ``None`` when that project has ENDED (#2418). The study computes what a project would draw,
     and a withdrawn, rejected or decommissioned one draws nothing: its project-dependent
     chapters read ``na`` (:func:`_na_reason`) and no composer is handed its disclosed load.
+
+    A primary facility that is not a campus is refused too (#2418, :func:`_other_kind_row`). A
+    paper mill is on the record, and none of these chapters describes it.
     """
     row = _primary_row(ctx)
     if row is not None and row.get("status") in _ENDED_STATUSES:
         return None
+    if row is not None and _row_kind(row) not in _STUDY_PROJECT_KINDS:
+        return None
     return row
+
+
+def _row_kind(row: dict[str, Any]) -> str:
+    """A facility row's kind; a row written before `kind` existed is a data center."""
+    return str(row.get("kind") or FacilityKind.DATA_CENTER.value)
 
 
 def _na_reason(ctx: _Ctx) -> str:
     """Why a project-dependent chapter is not applicable (`studyNaReason` in ``study.ts``).
 
     "No disclosed project" would be false of a project that ended: it is on the record, with a
-    citation for its ending. The two cases share a verdict and not a sentence.
+    citation for its ending. It would be false of a paper mill for the same reason. The three
+    cases share a verdict and not a sentence.
     """
     row = _ended_row(ctx)
-    if row is None:
-        return _NA_REASON
-    cited = f": {row['status_citation']}" if row.get("status_citation") else ""
-    return (
-        f"The project was {row['status']}{cited}. There is no load to compute this chapter "
-        "for; what was proposed stays on the facility record."
-    )
+    if row is not None:
+        cited = f": {row['status_citation']}" if row.get("status_citation") else ""
+        return (
+            f"The project was {row['status']}{cited}. There is no load to compute this chapter "
+            "for; what was proposed stays on the facility record."
+        )
+    other = _other_kind_row(ctx)
+    if other is not None:
+        kind = _row_kind(other)
+        label = _KIND_LABELS.get(kind, f"a {kind.replace('_', ' ')}")
+        return (
+            f"The facility on this site's record, {other['name']}, is {label}, not a data "
+            "center. This chapter is computed for a data-center campus. What the facility's "
+            "own instruments state is on the facility record."
+        )
+    return _NA_REASON
+
+
+def _other_kind_row(ctx: _Ctx) -> dict[str, Any] | None:
+    """The primary facility row when it is a live project of a kind the study does not take."""
+    row = _primary_row(ctx)
+    if row is None or row.get("status") in _ENDED_STATUSES:
+        return None
+    return row if _row_kind(row) not in _STUDY_PROJECT_KINDS else None
 
 
 def _ended_row(ctx: _Ctx) -> dict[str, Any] | None:
@@ -1291,7 +1330,7 @@ def _availability(d: _ChapterDef, ctx: _Ctx) -> tuple[StudyChapterStatus, list[s
     # The project chapter is not project-dependent (with no project, it IS the gap). With an
     # ended one it would otherwise read `data` over an empty composition, since the facility
     # feed is present and the composer is handed nothing. Say what happened instead (#2418).
-    if d.id == "project" and _ended_row(ctx) is not None:
+    if d.id == "project" and (_ended_row(ctx) is not None or _other_kind_row(ctx) is not None):
         return ("na", [_na_reason(ctx)])
     if d.derive is not None:
         return _derive(d, ctx, facility)

@@ -225,6 +225,8 @@
     "oepa/defiance/2PD00013.rtc.pdf",
     "oepa/defiance/2PD00013.usepa-r5-draft-review.pdf",
     "oepa/defiance/2PD00013.usepa-r5-proposed-review.pdf",
+    "oepa/defiance/edoc-3919574.pdf",
+    "oepa/defiance/edoc-3919577.pdf",
     "oepa/findlay/2PD00008.1abaf306.pdf",
     "oepa/findlay/2PD00008.fs.pdf",
     "oepa/findlay/2PD00008.pdf",
@@ -655,6 +657,6 @@
     "west-union/county/12-7-26-minutes.pdf",
     "west-union/county/development-agreement.pdf"
   ],
-  "documents_with_passages": 522,
-  "passage_count": 12368
+  "documents_with_passages": 524,
+  "passage_count": 12461
 }

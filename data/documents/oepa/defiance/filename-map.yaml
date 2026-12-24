@@ -3,7 +3,7 @@ meta:
     Ohio EPA eDocument portal download manifest — City of Defiance Water Pollution Control
     (Defiance WPC / "DEFIANCE WWTP"), Ohio EPA NPDES permit 2PD00013 / application OH0024899
     (issue 392)
-  generated_at: '2026-08-05'
+  generated_at: '2026-12-24'
   source_route: >-
     https://edocpub.epa.ohio.gov/publicportal/edochome.aspx — the Ohio EPA eDocument public
     portal, searched by Entity Name "DEFIANCE WWTP" (1,097 documents; 950 carry Secondary ID
@@ -99,3 +99,38 @@ documents:
     recorded here so either portal reference resolves to this file. This letter IS the informal
     enforcement action ECHO counts for OH0024899 (EnfIdentifier OH-I00108252) — see
     data/extracted/defiance/wwtp-enforcement.yaml.
+- filename: edoc-3919577.pdf
+  docid: 3919577
+  canonical_name: >-
+    NPDES permit 2IA00004*AD as issued to First Quality Tissue Midwest, LLC (12050 Ashwood Road,
+    Defiance) — "Authorization to Discharge Under the National Pollutant Discharge Elimination
+    System", Application No. OH0151754, Action Date December 1, 2025, Effective January 1, 2026,
+    Expires December 31, 2030, signed by John Logue, Director. The permit is pp. 1-45 ("Total
+    Pages: 45"); the PDF then appends its own copy of the fact sheet as pp. 46-69. 69 pp.
+  content_verified_date: '2025-12-01'   # "Action Date: December 1, 2025" printed on p. 1
+  doc_type: Permit — Long Term (APPROVAL OR ACKNOWLEDGEMENT - PTF281414120)
+  permit_id: 2IA00004
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3919577
+  sha256: 2a6d513e06efe0fa0cd88c16a802470589f9c05c3a127a3483194a4429984ca1
+  bytes: 2208645
+  content_type: application/pdf
+  fetched_at: '2026-12-24T15:30:28.303459+00:00'
+  status: downloaded
+  note: null
+- filename: edoc-3919574.pdf
+  docid: 3919574
+  canonical_name: >-
+    Fact Sheet "Regarding an NPDES Permit to Discharge to Waters of the State of Ohio for First
+    Quality Midwest Tissue, LLC" — Ohio EPA Permit No. 2IA00004*AD, Application No. OH0151754,
+    Public Notice No. 215699, comment period ending 11/26/2025. Its running head reads "Fact Sheet
+    for NPDES Permit Renewal" although the permit is a first issuance (*AD); kept as printed. 24 pp.
+  content_verified_date: '2025-10-27'   # "Public Notice Date: 10/27/2025" printed on p. 1
+  doc_type: Permit — Long Term (APPROVAL OR ACKNOWLEDGEMENT - PTF281414120)
+  permit_id: 2IA00004
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3919574
+  sha256: 77ffa5de4e2ed639665a4ff17a1167f011a617b9ed5e341adb3e863db4377143
+  bytes: 1700733
+  content_type: application/pdf
+  fetched_at: '2026-12-24T15:30:30.449473+00:00'
+  status: downloaded
+  note: null

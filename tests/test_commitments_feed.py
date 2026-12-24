@@ -46,7 +46,7 @@ def test_fort_wayne_ships_its_ledger_at_the_current_contract(
 ) -> None:
     bundle = site_bundle("fort-wayne")
     manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["contract_version"] == CONTRACT_VERSION == "2.26.0"
+    assert manifest["contract_version"] == CONTRACT_VERSION == "2.27.0"
     (ref,) = [f for f in manifest["feeds"] if f["name"] == "commitments"]
     rows = _feed(bundle)
     assert rows is not None

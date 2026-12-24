@@ -4,7 +4,7 @@ import { SITES } from "./sites";
 import {
   IMPACT_STUDY_FEED,
   type ImpactStudyFeedRow,
-  endedWatchReason,
+  statedWatchReason,
   localAssessmentIndex,
   type ChapterStatus,
   readerChapterModel,
@@ -105,16 +105,24 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     }
   });
 
-  it("a Watch names an ended project, and only an ended project", () => {
-    // No bundle carries an ended project today, so every real Watch reads the standard line,
+  it("a Watch names a facility only where one is on the record and is not sized", () => {
+    // No bundle carries an ended project today, and one carries a facility that is not a data
+    // center: Defiance's paper mill (#2418). Every other real Watch reads the standard line,
     // through the reader's prose pass as well as raw.
+    const named: string[] = [];
     for (const slug of bundled) {
       for (const def of STUDY_CHAPTERS) {
         const m = studyChapterModel(def.id, slug);
-        expect(endedWatchReason(m), `${slug}/${def.id}`).toBeUndefined();
-        expect(endedWatchReason(readerChapterModel(m)), `${slug}/${def.id}`).toBeUndefined();
+        const reason = statedWatchReason(m);
+        expect(statedWatchReason(readerChapterModel(m)) !== undefined, `${slug}/${def.id}`).toBe(
+          reason !== undefined,
+        );
+        if (reason === undefined) continue;
+        named.push(slug);
+        expect(reason, `${slug}/${def.id}`).toMatch(/is a paper mill, not a data center\./);
       }
     }
+    expect([...new Set(named)]).toEqual(bundled.includes("defiance") ? ["defiance"] : []);
     const ended = "The project was rejected: Council vote, 2026-01-12. There is no load to compute.";
     const watch = {
       id: "air",
@@ -125,8 +133,8 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
       gaps: [],
       caveats: [],
     };
-    expect(endedWatchReason(watch)).toBe(ended);
-    expect(endedWatchReason({ ...watch, status: "gap" })).toBeUndefined();
+    expect(statedWatchReason(watch)).toBe(ended);
+    expect(statedWatchReason({ ...watch, status: "gap" })).toBeUndefined();
   });
 
   // Place baselines (`watermark.site.study_baseline`, #2419) — what a chapter says about the

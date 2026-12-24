@@ -49,6 +49,7 @@ from watermark.sites._model import (
     FederalInstallation,
     GensetRatingBasis,
     ItLoadGrounding,
+    PaperMill,
     SanitaryTieIn,
     SiteFacility,
     SiteProfile,
@@ -1402,8 +1403,71 @@ _DEFIANCE = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
-    # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
-    facilities=(),  # [open] the data-center dimension onboarding doesn't capture (no disclosed facility)
+    # grid / facility. No data-center facility is on the record here, so the grid stack still emits
+    # the backdrop with no campus share. What IS on the record is a paper mill (#2418, #1446):
+    # Ohio EPA issued First Quality Tissue Midwest an individual NPDES permit on 2025-12-01. It is
+    # registered on that instrument and on nothing else. The enterprise zone agreement
+    # (060-26-01) is a register row whose text is not held, so no investment or job figure is
+    # carried, and no air permit or Ohio DNR withdrawal registration is held either. A data
+    # center found here later would be a SECOND facility, of kind `data_center`.
+    facilities=(
+        SiteFacility(
+            name="First Quality Tissue Midwest",
+            key="first-quality-tissue-midwest",
+            kind=FacilityKind.PAPER_MILL,
+            # [verified] the fact sheet, printed p. 6: "First Quality Tissue is constructing a
+            # paper mill in Defiance, OH." The fact sheet does not date the sentence; its public
+            # notice date is 2025-10-27. Nothing held says the mill has started up, and the
+            # permit's own conditions run from when "the discharge has commenced".
+            status=FacilityLifecycle.CONSTRUCTION,
+            operator="First Quality Tissue Midwest, LLC",
+            operator_citation=(
+                "Ohio EPA NPDES permit 2IA00004*AD (Application No. OH0151754), action date "
+                "2025-12-01, p. 1: the permittee authorized to discharge from its wastewater "
+                "treatment works at 12050 Ashwood Road, Defiance — data/extracted/oepa/defiance/"
+                "edoc-3919577.npdes.yaml [verified]"
+            ),
+            # Pinned `off` because there is no IT load to derive a cooling-water demand from. It
+            # is a statement about the MODEL's scope, not about the mill, so it travels as an
+            # assumption; the SiteFacility validator requires `off` for a paper mill. The mill
+            # does take cooling water (about 0.264 MGD of a 6.4 MGD expected intake, permit
+            # p. 11), and that figure is read from the record, never from this archetype.
+            cooling_model=CoolingModelType.OFF,
+            cooling_model_source="assumption",
+            cooling_model_citation=(
+                "not a data-center facility: a paper mill has no IT-load-driven cooling-water "
+                "demand to derive, so the data-center cooling model reports an explicit zero "
+                "rather than a bracket. The mill's own intake and discharge are stated in its "
+                "NPDES permit — see data/extracted/oepa/defiance/edoc-3919577.npdes.yaml"
+            ),
+            mill=PaperMill(
+                classification="SIC 2621, Papermills",
+                classification_citation=(
+                    "Ohio EPA fact sheet for NPDES permit 2IA00004*AD (Public Notice No. 215699, "
+                    '2025-10-27), printed p. 7: "The process operations at First Quality Tissue '
+                    "are classified in the Standard Industrial Classification (SIC) category "
+                    '2621, Papermills", regulated under 40 CFR 430 Subpart L; and p. 6: "First '
+                    'Quality Tissue is constructing a paper mill in Defiance, OH" — '
+                    "data/extracted/oepa/defiance/edoc-3919574.npdes.yaml [verified]"
+                ),
+                record_relpath="oepa/defiance/edoc-3919577.npdes.yaml",
+                record_citation=(
+                    "Ohio EPA NPDES permit 2IA00004*AD, Authorization to Discharge issued to First "
+                    "Quality Tissue Midwest, LLC, action date 2025-12-01, effective 2026-01-01, "
+                    "expires 2030-12-31, signed by the Director: discharge to the Maumee River at "
+                    "River Mile 70.8 (p. 1), final effluent limits on a 4.8 MGD basis (pp. 2-3), a "
+                    "cooling water intake structure designed to withdraw 8.3 MGD (p. 11) "
+                    "[verified]"
+                ),
+                npdes_permits=("OH0151754",),
+                npdes_citation=(
+                    'Ohio EPA NPDES permit 2IA00004*AD, p. 1: "Application No: OH0151754" — the '
+                    "same id EPA ECHO carries for the facility "
+                    "(data/reference/echo/maumee-wwtp.all-npdes.yaml) [verified]"
+                ),
+            ),
+        ),
+    ),
     serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (The Toledo Edison Co #18997, a FirstEnergy operating "

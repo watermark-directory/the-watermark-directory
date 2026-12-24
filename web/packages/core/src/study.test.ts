@@ -18,6 +18,7 @@ import {
   type RegisterRow,
   IMPACT_STUDY_FEED,
   type ImpactStudyFeedRow,
+  resolveStudyFacility,
   STUDY_CHAPTERS,
   STUDY_PARTS,
   statDecimals,
@@ -35,7 +36,8 @@ import {
 // The study reads the committed per-site bundles (`web/sites/<slug>/`), so these verdicts run
 // against real reference data — the three pinned fixtures already exercise data / partial /
 // gap (fort-wayne's zero-row hydrology-scenarios and unknown cooling; urbana's screening-only
-// facility), and defiance is the facility-less backdrop case. No synthetic fixtures needed.
+// facility), and defiance is the backdrop case with no campus: its one facility is a paper mill
+// (#2418), which the study does not take as its project. No synthetic fixtures needed.
 
 const statusOf = (id: string, slug: string): ChapterStatus =>
   chapterAvailability(studyChapter(id), slug).status;
@@ -254,10 +256,12 @@ describe("fiscal — the sentence follows what the register holds, never the row
   });
 });
 
-describe("study verdicts — defiance (facility-less backdrop: the study still exists)", () => {
+describe("study verdicts — defiance (a paper mill and no campus: the study still exists)", () => {
   it.each([
     ["method", "data"],
-    ["project", "gap"], // "no disclosed project" IS the front-matter finding
+    // A mill is on the record under its own permit, so "no disclosed project" (a gap) would be
+    // false. The chapter is a Watch that names the mill (#2418).
+    ["project", "na"],
     ["water-supply", "na"], // project-dependent ⇒ watch state, not a scolding gap
     ["discharge", "partial"], // the receiving water's existing burden is real content
     ["heat", "na"],
@@ -278,6 +282,19 @@ describe("study verdicts — defiance (facility-less backdrop: the study still e
     expect(m.stats.find((s) => s.label === "Serving utility")).toBeTruthy();
     expect(m.stats.find((s) => s.label.startsWith("Campus share"))).toBeUndefined();
     expect(m.gaps).toEqual([]); // no facility ⇒ no instrument ask either
+  });
+
+  it("names the mill in every Watch, and sizes nothing from it", () => {
+    expect(resolveStudyFacility("defiance")).toBeNull();
+    const { status, reasons } = chapterAvailability(studyChapter("project"), "defiance");
+    expect(status).toBe("na");
+    expect(reasons).toEqual([
+      "The facility on this site's record, First Quality Tissue Midwest, is a paper mill, not a data center. This chapter is computed for a data-center campus. What the facility's own instruments state is on the facility record.",
+    ]);
+    for (const id of ["water-supply", "heat", "air", "fiscal"]) {
+      expect(chapterAvailability(studyChapter(id), "defiance").reasons).toEqual(reasons);
+      expect(studyChapterModel(id, "defiance").stats).toEqual([]);
+    }
   });
 });
 
@@ -415,6 +432,12 @@ describe("studyPreview — a not-yet-promoted site's study, from the shipped row
     expect(preview?.summary).toEqual(studyStatusSummary("defiance"));
     expect(preview?.toc.flatMap((p) => p.chapters)).toHaveLength(STUDY_CHAPTERS.length);
     expect(preview?.hasFacility).toBe(false);
+    // Not a campus, and not nothing: the landing page names what is on the record.
+    expect(preview?.otherFacility).toEqual({
+      name: "First Quality Tissue Midwest",
+      label: "a paper mill",
+    });
+    expect(studyPreview("wpafb")?.otherFacility ?? null).toBeNull();
   });
 
   it("agrees with the shipped feed chapter by chapter, for every non-selectable bundle", () => {
