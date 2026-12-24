@@ -230,7 +230,7 @@ scope: it reads how little water the stream carries, and no measure of how warm 
 - **A gage the report leaves out is named, never read as a dry stream.** The report does not
   list every gage, and its README records that absence is not evidence about the stream. A
   caveat names each registered gage it lacks; a site none of whose gages it lists reads a gap
-  that says so (7 sites), as does a site with no registered gage (11) and Fort Wayne, whose
+  that says so (6 sites), as does a site with no registered gage (11) and Fort Wayne, whose
   gages are Indiana's.
 - **Not the regulatory figure.** Ohio EPA's fact sheets cite their own low flows for the same
   streams, and the thermal screen divides by those. The two differ because the years differ,
