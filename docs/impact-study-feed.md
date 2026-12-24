@@ -152,7 +152,7 @@ baseline is defined for the chapter.
   reader (`studyBaseline`) and no composer; `study.guardrails.test.ts` sweeps every bundle's
   blocks for the grammar.
 
-Three baselines are defined.
+Four baselines are defined.
 
 `air` is the county's reported toxic air releases from the `rsei` feed. It is `partial` at
 every site by its own scope, since it reads the Toxics Release Inventory and no ambient
@@ -199,9 +199,26 @@ recorded, and no repeat measurement of the water table.
 - **The same state gate as the register**, plus one the CSV allows: a census in which any row
   names another county is refused whole. Two counties are committed today.
 
-The other four are open. `stormwater`, `heat` and `fiscal` each have a plausible baseline, and
-each needs a per-site record the bundle does not read yet (Atlas-14 rainfall, low-flow
-statistics, local incentive registers). `balance` synthesizes the
+`stormwater` is the rain the place gets: NOAA's Atlas 14 design-storm table (the 24-hour
+storm that comes once in 2 years and once in 100, with every duration and period on file in
+the table) and the precipitation of an average year from NASA POWER's climate averages. It is
+`partial` by scope: it reads how much rain falls, and no measure of where it runs.
+
+- **Keyed by the site's own point, in any state.** Both files are point queries at the
+  profile's registered coordinate (`corridor_ddf_relpath`, `climatology_relpath`). The guard
+  is the point: a file whose recorded point sits more than 0.01° from the site's is treated
+  as absent. There is no state gate, because both sources are federal.
+- **A site with the average and no storm table says so.** Seven sites have no Atlas 14 pull.
+  They show the yearly figure with a stated gap beside it, and stay `partial`.
+- **The yearly figure is a conversion**, from NASA's millimetres a day to inches a year, and
+  its `sub` prints the source value. The committed file does not record which years the
+  average covers, and a caveat says so.
+- **"Once in N years" is NOAA's average recurrence interval** (the partial-duration series),
+  which is why the label does not say "a 1-in-N chance each year".
+
+The other three are open. `heat` and `fiscal` each have a plausible baseline, and each needs a
+per-site record the bundle does not read yet (low-flow statistics, local incentive
+registers). `balance` synthesizes the
 screens and has no state of its own; a test keeps a baseline off it.
 
 ## 7. What deliberately did not change

@@ -388,7 +388,14 @@ def test_the_shipped_feed_carries_the_place_baseline_beside_the_model(lima_bundl
     assert baseline["status"] == "partial"
     assert baseline["sources"] and "Allen County" in baseline["sources"][0]
     assert all(s["evidence"] == "verified" for s in baseline["stats"])  # the air block
-    assert [c for c, r in by.items() if "baseline" in r] == ["water-supply", "groundwater", "air"]
+    assert [c for c, r in by.items() if "baseline" in r] == [
+        "water-supply",
+        "groundwater",
+        "stormwater",
+        "air",
+    ]
+    rain = by["stormwater"]["baseline"]
+    assert rain["status"] == "partial" and rain["table"]["rows"][-1][0] == "24 hours"
     ground = by["groundwater"]["baseline"]
     assert ground["status"] == "partial" and ground["table"]["rows"][0][0] == "Limestone"
     assert {s["evidence"] for s in ground["stats"]} == {"verified", "inference"}
