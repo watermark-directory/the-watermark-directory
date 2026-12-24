@@ -26,7 +26,7 @@ Three rules, each enforced here or in the model and not left to convention:
 Composed in Python only, like :mod:`watermark.site.study_modules`. There is no ``study.ts``
 mirror; the frontend renders the block as shipped.
 
-Three baselines are defined today.
+Four baselines are defined today.
 
 ``air`` reads the county's Toxics Release Inventory rows in the ``rsei`` feed. It replaces a
 render-time read of the same feed that the frontend's Watch panel made for itself, which showed
@@ -46,6 +46,13 @@ same state gate applies, and a census whose rows name any other county is treate
 Its counts are ``[verified]`` and its medians ``[inference]``, the tag
 :mod:`watermark.hydrology.aquifer` gives the same statistic: a log states one well on one day,
 and a median across decades of them characterizes a water table that no log states.
+
+``stormwater`` reads the rain the place gets: NOAA's Atlas 14 design-storm table and NASA
+POWER's climate average, each a point query at the site's own registered coordinate
+(``corridor_ddf_relpath`` / ``climatology_relpath``). Both are federal products keyed by
+latitude and longitude, so there is no state gate; the guard is the point itself. A file whose
+recorded point is not the site's is treated as absent. A site with the average and no storm
+table says so beside the figure it has.
 """
 
 from __future__ import annotations
@@ -91,6 +98,10 @@ class PlaceRecords:
     # The county's Ohio DNR water-well log census, one mapping per CSV row, cells verbatim.
     # None where it is not committed, and for every site outside Ohio.
     wells: tuple[Mapping[str, str], ...] | None = None
+    # NOAA Atlas 14 design-storm depths at the site's design point. None where not committed.
+    design_storms: Mapping[str, Any] | None = None
+    # NASA POWER climate averages at the site's climate point. None where not committed.
+    climate: Mapping[str, Any] | None = None
 
     @property
     def county(self) -> str:
@@ -106,16 +117,56 @@ def load_place_records(profile: SiteProfile, data_dir: Path) -> PlaceRecords:
     ``meta`` names the same county in Ohio. A register that disagrees is treated as absent.
     """
     state_fips = (profile.rsei_fips or "")[:2]
+    storms = _read_point_file(
+        data_dir, profile.corridor_ddf_relpath, profile.design_lat, profile.design_lon
+    )
+    climate = _read_point_file(
+        data_dir, profile.climatology_relpath, profile.nasa_power_lat, profile.nasa_power_lon
+    )
     if state_fips != _OHIO_FIPS:
-        return PlaceRecords(county_name=profile.county_name, state_fips=state_fips)
+        return PlaceRecords(
+            county_name=profile.county_name,
+            state_fips=state_fips,
+            design_storms=storms,
+            climate=climate,
+        )
     slug = county_slug(profile.county_name)
     reference = data_dir / "reference"
     return PlaceRecords(
         county_name=profile.county_name,
         state_fips=state_fips,
+        design_storms=storms,
+        climate=climate,
         withdrawals=_read_withdrawals(reference / "ohio-water-withdrawal" / f"{slug}.yaml", slug),
         wells=_read_wells(reference / "ohio-waterwells" / f"{slug}.csv", slug),
     )
+
+
+# How far a file's recorded point may sit from the site's registered one and still be read as
+# the site's: about a kilometre, which absorbs the rounding the two are written with.
+_POINT_TOLERANCE_DEG = 0.01
+
+
+def _read_point_file(
+    data_dir: Path, relpath: str | None, lat: float | None, lon: float | None
+) -> Mapping[str, Any] | None:
+    """A point-query dataset, or None when absent or recorded for some other point."""
+    if not relpath or lat is None or lon is None:
+        return None
+    path = data_dir / relpath
+    if not path.is_file():
+        return None
+    doc = safe_load(path.read_text(encoding="utf-8"))
+    meta = doc.get("meta") if isinstance(doc, Mapping) else None
+    point = meta.get("point") if isinstance(meta, Mapping) else None
+    if not isinstance(point, Mapping):
+        return None
+    at_lat, at_lon = point.get("latitude"), point.get("longitude")
+    if not isinstance(at_lat, int | float) or not isinstance(at_lon, int | float):
+        return None
+    if abs(at_lat - lat) > _POINT_TOLERANCE_DEG or abs(at_lon - lon) > _POINT_TOLERANCE_DEG:
+        return None
+    return dict(doc)
 
 
 def _read_withdrawals(path: Path, slug: str) -> Mapping[str, Any] | None:
@@ -708,12 +759,205 @@ def _wells_baseline(payloads: Mapping[str, Any], records: PlaceRecords) -> Study
     )
 
 
+# --- stormwater: the rain this place gets --------------------------------------------------
+
+_RAIN_TITLE = "How hard it rains here"
+_RAIN_DEK = (
+    "The storms this place should expect, from NOAA's rainfall estimates, and the "
+    "precipitation it gets in an average year. Whatever is built here has to manage the "
+    "same storms."
+)
+_RAIN_SCOPE = (
+    "rainfall only — this baseline reads how much rain falls, and no measure of where it "
+    "runs once it lands"
+)
+_RAIN_CAVEAT_ESTIMATE = (
+    "The storm depths are NOAA's statistical estimates for one point. They are not a record "
+    "of storms that happened here, and NOAA publishes a range around each that this table "
+    "leaves out."
+)
+_RAIN_CAVEAT_AVERAGE = (
+    "\u201cOnce in 100 years\u201d is an average. A storm that size can come in back-to-back years."
+)
+_RAIN_CAVEAT_NORMAL = (
+    "The yearly figure is NASA's gridded estimate for the area around this point, not a rain "
+    "gauge, and this site's file does not record which years it averages."
+)
+_RAIN_CAVEAT_RUNOFF = (
+    "How much of the rain runs off depends on soil and ground cover, which this section does "
+    "not read."
+)
+_STORM_GAP = StudyGap(
+    would_screen=(
+        "the storm depths NOAA estimates for this place, by how long a storm lasts and how "
+        "often one that size comes."
+    ),
+    missing_record=(
+        "NOAA's design-storm table for this site's point, which has not been pulled into "
+        "this site's record"
+    ),
+    producer="NOAA, which publishes the Atlas 14 rainfall estimates",
+)
+_NORMAL_GAP = StudyGap(
+    would_screen="the precipitation this place gets in an average year.",
+    missing_record=(
+        "NASA's climate averages for this site's point, which have not been pulled into "
+        "this site's record"
+    ),
+    producer="NASA, which publishes the POWER climate data",
+)
+
+# The storm the headline figures read, and the two return periods that bracket it: the
+# ordinary large storm and the rare one. The table carries every duration and period on file.
+_HEADLINE_DURATION = "24-hr"
+_HEADLINE_PERIODS = (2, 100)
+_DURATION_WORDS = {"60-min": "1 hour", "6-hr": "6 hours", "12-hr": "12 hours", "24-hr": "24 hours"}
+_MM_PER_INCH = 25.4
+_DAYS_PER_YEAR = 365.25
+
+
+def _point_words(doc: Mapping[str, Any]) -> str:
+    point = doc["meta"]["point"]
+    return f"{float(point['latitude']):.3f}, {float(point['longitude']):.3f}"
+
+
+def _depth(depths: Mapping[str, Any], duration: str, period: int) -> float | None:
+    """One design-storm depth in inches, or None where the table has no such cell."""
+    row = depths.get(duration)
+    value = row.get(str(period), row.get(period)) if isinstance(row, Mapping) else None
+    return float(value) if isinstance(value, int | float) and math.isfinite(value) else None
+
+
+def _storm_table(doc: Mapping[str, Any] | None) -> dict[str, Any] | None:
+    """The site's design-storm table, or None when it cannot carry the headline storm."""
+    ddf = doc.get("ddf") if doc else None
+    if not isinstance(ddf, Mapping) or not isinstance(ddf.get("depths_in"), Mapping):
+        return None
+    depths = ddf["depths_in"]
+    if not any(_depth(depths, _HEADLINE_DURATION, p) is not None for p in _HEADLINE_PERIODS):
+        return None
+    return {
+        "durations": [str(d) for d in ddf.get("durations") or [] if str(d) in depths],
+        "periods": [int(p) for p in ddf.get("return_periods") or []],
+        "depths": depths,
+    }
+
+
+def _annual_precip(doc: Mapping[str, Any] | None) -> float | None:
+    """NASA POWER's annual-average corrected precipitation in mm a day, or None."""
+    climatology = doc.get("climatology") if doc else None
+    parameters = climatology.get("parameters") if isinstance(climatology, Mapping) else None
+    for p in parameters or []:
+        if isinstance(p, Mapping) and p.get("parameter") == "PRECTOTCORR":
+            value = p.get("annual")
+            if p.get("units") == "mm/day" and isinstance(value, int | float) and value > 0:
+                return float(value)
+    return None
+
+
+def _rain_baseline(payloads: Mapping[str, Any], records: PlaceRecords) -> StudyBaseline:
+    """The rain this place gets: NOAA's design storms and NASA's climate average."""
+    storms = _storm_table(records.design_storms)
+    annual = _annual_precip(records.climate)
+    if storms is None and annual is None:
+        return StudyBaseline(
+            title=_RAIN_TITLE,
+            dek=_RAIN_DEK,
+            status="gap",
+            status_reasons=[_STORM_GAP.missing_record, _NORMAL_GAP.missing_record],
+            gaps=[_STORM_GAP, _NORMAL_GAP],
+        )
+
+    stats: list[StudyStat] = []
+    sources: list[str] = []
+    caveats: list[str] = []
+    reasons = [_RAIN_SCOPE]
+    gaps: list[StudyGap] = []
+    table = None
+    if storms is not None and records.design_storms is not None:
+        at = _point_words(records.design_storms)
+        for period in _HEADLINE_PERIODS:
+            depth = _depth(storms["depths"], _HEADLINE_DURATION, period)
+            if depth is not None:
+                stats.append(
+                    StudyStat(
+                        label=f"24-hour storm, once in {period} years",
+                        value=f"{depth:.2f}",
+                        unit="in",
+                        evidence="verified",
+                        basis="grounded",
+                        sub=f"NOAA's estimate at {at}",
+                        source="NOAA Atlas 14",
+                    )
+                )
+        table = StudyBaselineTable(
+            caption=(
+                "Rain depth in inches, by how long the storm lasts and how often one that "
+                "size comes"
+            ),
+            columns=[
+                StudyBaselineColumn(label="Storm lasts"),
+                *(
+                    StudyBaselineColumn(label=f"Once in {p} years", numeric=True)
+                    for p in storms["periods"]
+                ),
+            ],
+            rows=[
+                [
+                    _DURATION_WORDS.get(duration, duration),
+                    *(
+                        f"{d:.2f}"
+                        if (d := _depth(storms["depths"], duration, p)) is not None
+                        else "—"
+                        for p in storms["periods"]
+                    ),
+                ]
+                for duration in storms["durations"]
+            ],
+        )
+        sources.append(f"NOAA Atlas 14 — precipitation-frequency estimates, point query at {at}")
+        caveats += [_RAIN_CAVEAT_ESTIMATE, _RAIN_CAVEAT_AVERAGE]
+    else:
+        gaps.append(_STORM_GAP)
+        reasons.append(_STORM_GAP.missing_record)
+
+    if annual is not None and records.climate is not None:
+        at = _point_words(records.climate)
+        stats.append(
+            StudyStat(
+                label="Precipitation in an average year",
+                value=f"{annual * _DAYS_PER_YEAR / _MM_PER_INCH:.0f}",
+                unit="in",
+                evidence="verified",
+                basis="grounded",
+                sub=f"from {annual:g} mm a day · NASA's estimate at {at}",
+                source="NASA POWER",
+            )
+        )
+        sources.append(f"NASA POWER — climate averages, point query at {at}")
+        caveats.append(_RAIN_CAVEAT_NORMAL)
+    caveats.append(_RAIN_CAVEAT_RUNOFF)
+
+    return StudyBaseline(
+        title=_RAIN_TITLE,
+        dek=_RAIN_DEK,
+        status="partial",
+        status_reasons=reasons,
+        stats=stats,
+        table=table,
+        gaps=gaps,
+        caveats=caveats,
+        sources=sources,
+    )
+
+
 # chapter id → its baseline composer, in chapter order. A chapter absent from this map has no
 # baseline DEFINED and ships no block. Add one by registering a composer; never by adding a
 # placeholder that says a record is missing.
 BASELINES: dict[str, Callable[[Mapping[str, Any], PlaceRecords], StudyBaseline]] = {
     "water-supply": _water_baseline,
     "groundwater": _wells_baseline,
+    "stormwater": _rain_baseline,
     "air": _air_baseline,
 }
 

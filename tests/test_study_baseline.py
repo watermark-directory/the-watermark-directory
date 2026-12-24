@@ -515,6 +515,161 @@ def test_a_census_that_is_not_wholly_this_countys_is_treated_as_absent(
     assert load_place_records(SITES["lima"], tmp_path).wells is None
 
 
+# --- the stormwater baseline ---------------------------------------------------------------
+
+_POINT = {"latitude": 41.2868, "longitude": -84.3621}
+
+
+def _storms(**rows: dict[str, float]) -> dict[str, Any]:
+    depths = rows or {
+        "60-min": {"2": 1.26, "100": 2.73},
+        "24-hr": {"2": 2.48, "100": 5.4},
+    }
+    return {
+        "meta": {"point": dict(_POINT)},
+        "ddf": {
+            "durations": ["60-min", "24-hr"],
+            "return_periods": [2, 100],
+            "depths_in": {k.replace("_", "-"): v for k, v in depths.items()},
+        },
+    }
+
+
+def _climate(annual: float = 2.5, units: str = "mm/day") -> dict[str, Any]:
+    return {
+        "meta": {"point": dict(_POINT)},
+        "climatology": {
+            "parameters": [
+                {"parameter": "T2M", "units": "C", "annual": 9.94},
+                {"parameter": "PRECTOTCORR", "units": units, "annual": annual},
+            ]
+        },
+    }
+
+
+def _rain(
+    storms: dict[str, Any] | None, climate: dict[str, Any] | None, *, state_fips: str = "39"
+) -> StudyBaseline:
+    place = PlaceRecords(
+        county_name="Test County, OH", state_fips=state_fips, design_storms=storms, climate=climate
+    )
+    return build_study_baselines({}, place)["stormwater"]
+
+
+def test_stormwater_baseline_reads_the_sites_design_storms_and_its_average_year() -> None:
+    b = _rain(_storms(), _climate())
+
+    assert b.status == "partial"  # rainfall, never where it runs
+    assert len(b.status_reasons) == 1 and b.status_reasons[0].startswith("rainfall only")
+    assert [(s.label, s.value, s.unit) for s in b.stats] == [
+        ("24-hour storm, once in 2 years", "2.48", "in"),
+        ("24-hour storm, once in 100 years", "5.40", "in"),
+        ("Precipitation in an average year", "36", "in"),  # 2.5 mm a day
+    ]
+    assert b.stats[0].sub == "NOAA's estimate at 41.287, -84.362"
+    assert b.stats[2].sub == "from 2.5 mm a day · NASA's estimate at 41.287, -84.362"
+    assert all(s.evidence == "verified" and s.basis == "grounded" for s in b.stats)
+    assert [s.split(" — ")[0] for s in b.sources] == ["NOAA Atlas 14", "NASA POWER"]
+    assert b.gaps == [] and len(b.caveats) == 4
+
+
+def test_stormwater_table_carries_every_duration_and_period_on_file() -> None:
+    table = _rain(_storms(), None).table
+
+    assert table is not None
+    assert [c.label for c in table.columns] == [
+        "Storm lasts",
+        "Once in 2 years",
+        "Once in 100 years",
+    ]
+    assert [c.numeric for c in table.columns] == [False, True, True]
+    assert table.rows == [["1 hour", "1.26", "2.73"], ["24 hours", "2.48", "5.40"]]
+
+
+def test_a_missing_cell_is_a_dash_and_a_missing_headline_storm_is_no_figure() -> None:
+    b = _rain(_storms(**{"60_min": {"2": 1.26}, "24_hr": {"2": 2.48}}), None)
+
+    assert [s.label for s in b.stats] == ["24-hour storm, once in 2 years"]
+    assert b.table is not None
+    assert b.table.rows == [["1 hour", "1.26", "—"], ["24 hours", "2.48", "—"]]
+
+
+def test_a_site_with_the_average_and_no_storm_table_says_so_beside_its_figure() -> None:
+    b = _rain(None, _climate())
+
+    assert b.status == "partial" and b.table is None
+    assert [s.label for s in b.stats] == ["Precipitation in an average year"]
+    assert len(b.status_reasons) == 2 and "has not been pulled" in b.status_reasons[1]
+    assert len(b.gaps) == 1 and "design-storm table" in b.gaps[0].missing_record
+    assert b.gaps[0].producer is not None and "watermark" not in b.gaps[0].producer
+    assert all("NOAA" not in s for s in b.sources)
+
+
+@pytest.mark.parametrize(
+    "storms",
+    [None, {"meta": {"point": dict(_POINT)}}, _storms(**{"60_min": {"2": 1.26}})],
+    ids=["absent", "no-table", "no-24-hour-storm"],
+)
+def test_a_storm_table_that_cannot_carry_the_headline_storm_is_treated_as_absent(
+    storms: dict[str, Any] | None,
+) -> None:
+    b = _rain(storms, _climate())
+
+    assert b.table is None and len(b.gaps) == 1
+
+
+@pytest.mark.parametrize(
+    "climate",
+    [None, _climate(units="in/day"), _climate(annual=0.0)],
+    ids=["absent", "other-units", "zero"],
+)
+def test_an_average_it_cannot_read_is_no_figure(climate: dict[str, Any] | None) -> None:
+    b = _rain(_storms(), climate)
+
+    assert [s.source for s in b.stats] == ["NOAA Atlas 14", "NOAA Atlas 14"]
+    assert all("NASA" not in s for s in b.sources) and all("NASA" not in c for c in b.caveats)
+
+
+def test_stormwater_baseline_with_neither_record_is_a_stated_gap() -> None:
+    b = _rain(None, None)
+
+    assert b.status == "gap" and b.stats == [] and b.table is None
+    assert len(b.gaps) == 2 and len(b.status_reasons) == 2
+
+
+def test_rainfall_is_read_at_the_sites_own_point_in_any_state() -> None:
+    """Both sources are federal and keyed by coordinate: Indiana is covered like Ohio."""
+    fort_wayne = load_place_records(SITES["fort-wayne"], _DATA)
+    lima = load_place_records(SITES["lima"], _DATA)
+
+    assert fort_wayne.design_storms is not None and fort_wayne.climate is not None
+    assert fort_wayne.design_storms["meta"]["point"]["longitude"] == pytest.approx(-85.14, abs=0.01)
+    assert lima.design_storms is not None
+    assert lima.design_storms["meta"]["point"]["longitude"] == pytest.approx(-84.12, abs=0.01)
+    assert build_study_baselines({}, fort_wayne)["stormwater"].status == "partial"
+
+
+@pytest.mark.parametrize(
+    "point",
+    [{"latitude": 41.09, "longitude": -85.14}, {"latitude": "40.797"}, None],
+    ids=["another-point", "unreadable", "none"],
+)
+def test_a_rainfall_file_recorded_for_another_point_is_treated_as_absent(
+    tmp_path: Path, point: dict[str, Any] | None
+) -> None:
+    import yaml
+
+    lima = SITES["lima"]
+    assert lima.corridor_ddf_relpath is not None
+    path = tmp_path / lima.corridor_ddf_relpath
+    path.parent.mkdir(parents=True)
+    doc = _storms()
+    doc["meta"] = {"point": point} if point is not None else {}
+    path.write_text(yaml.safe_dump(doc), encoding="utf-8")
+
+    assert load_place_records(lima, tmp_path).design_storms is None
+
+
 # --- rule 1: a baseline never reads the facility -------------------------------------------
 
 
@@ -524,7 +679,12 @@ def test_a_baseline_is_the_same_with_a_project_without_one_and_with_one_that_end
     ended = {**facility, "status": "rejected", "status_reached": "investigation"}
 
     place = PlaceRecords(
-        county_name="Test County, OH", state_fips="39", withdrawals=_register(), wells=_census()
+        county_name="Test County, OH",
+        state_fips="39",
+        withdrawals=_register(),
+        wells=_census(),
+        design_storms=_storms(),
+        climate=_climate(),
     )
     alone = build_study_baselines({"rsei": rsei}, place)
     assert all(b.status == "partial" for b in alone.values())
@@ -538,7 +698,14 @@ def test_no_composer_is_handed_the_facility_feed(monkeypatch: pytest.MonkeyPatch
     def spy(payloads: Mapping[str, Any], records: PlaceRecords) -> StudyBaseline:
         seen.append(set(payloads))
         # The place records have no field a facility could ride in on.
-        assert set(vars(records)) == {"county_name", "state_fips", "withdrawals", "wells"}
+        assert set(vars(records)) == {
+            "county_name",
+            "state_fips",
+            "withdrawals",
+            "wells",
+            "design_storms",
+            "climate",
+        }
         return StudyBaseline(title="T", dek="D", status="partial", stats=[_stat()], sources=["S"])
 
     monkeypatch.setattr(study_baseline, "BASELINES", {"air": spy})

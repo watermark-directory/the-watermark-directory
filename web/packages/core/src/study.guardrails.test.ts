@@ -217,6 +217,18 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     expect(JSON.stringify(fortWayne)).not.toContain("LIMA");
   });
 
+  it("every place answers for its rain, and a missing storm table is said beside the figure", () => {
+    for (const slug of bundled) {
+      const b = studyBaseline(slug, "stormwater");
+      // Rainfall is keyed by coordinate, so no site is left with a bare gap.
+      expect(b?.status, slug).toBe("partial");
+      expect(b?.stats.length, slug).toBeGreaterThan(0);
+      // The storm table and the stated gap are two sides of one fact.
+      expect(b?.table == null, slug).toBe((b?.gaps.length ?? 0) > 0);
+    }
+    expect(studyBaseline("fort-wayne", "stormwater")?.table).not.toBeNull();
+  });
+
   it("the groundwater baseline reads a county's well logs only where they are that county's", () => {
     for (const slug of bundled) expect(studyBaseline(slug, "groundwater"), slug).not.toBeNull();
     for (const slug of ["lima", "sidney"]) {
