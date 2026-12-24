@@ -231,6 +231,35 @@ def test_a_shared_dataset_keeps_one_record_for_every_site(tmp_path: Path) -> Non
     assert row("lima").observed_network is None
 
 
+def test_a_present_dataset_publishes_where_it_stands_against_its_clock() -> None:
+    """The feed says which present datasets were measured, not only that none is stale (#2420).
+
+    ``stale: false`` reached the page for 297 of 311 datasets and rendered as "fresh" for all of
+    them. A reader can only tell the measured from the unmeasured if every present copy carries
+    a standing, so a present row with none would put the false green back.
+    """
+    items = export_catalog(Settings())
+    present = [i for i in items if i.observed is not None and i.observed.exists]
+    assert present
+    unstated = [i.id for i in present if i.observed is not None and i.observed.standing is None]
+    assert not unstated, unstated[:5]
+    for item in present:
+        assert item.observed is not None
+        assert item.observed.stale == (item.observed.standing == "overdue"), item.id
+    # A cadence on no clock is never called current, whatever its file's age.
+    for item in present:
+        assert item.observed is not None
+        if item.cadence in {"on-demand", "static"} and item.ttl_days is None:
+            assert item.observed.standing == "uncheckable", item.id
+
+
+def test_a_site_without_the_file_states_no_standing(tmp_path: Path) -> None:
+    """An absent copy has nothing to measure, so it carries no verdict at all."""
+    row = _row(_per_site_tree(tmp_path), "lima")
+    assert row.observed is not None and row.observed.exists is False
+    assert row.observed.standing is None
+
+
 def test_every_entry_is_projected() -> None:
     from watermark.catalog import load_entries
 

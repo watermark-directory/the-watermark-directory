@@ -97,7 +97,7 @@ def test_reference_export_emits_the_field_feed(lima_bundle: Path) -> None:
     current, and are empty when there is none or it has gone stale; either state is legal here,
     because a permit correction must be able to land on a machine with no engine."""
     manifest = json.loads((lima_bundle / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["contract_version"] == "2.21.0"
+    assert manifest["contract_version"] == "2.22.0"
     ref = next((f for f in manifest["feeds"] if f["name"] == "air-dispersion-field"), None)
     assert ref is not None, "reference build must emit the air-dispersion-field feed"
 

@@ -28,9 +28,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from watermark.catalog import CatalogEntry, allowed_days, load_entries, validate_entries
+from watermark.catalog import CatalogEntry, load_entries, validate_entries
 from watermark.catalog.backfill import BACKFILL_SCOPES, _is_data_file
-from watermark.catalog.reconcile import ObservedEntry, _parse_date, load_observed, reconcile
+from watermark.catalog.reconcile import ObservedEntry, load_observed, reconcile
 from watermark.catalog.resolve import resolved_for_site
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
@@ -66,20 +66,6 @@ class CheckFinding(BaseModel):
     severity: Severity
     subject: str  # the entry id or the orphan file's relpath
     detail: str = ""
-
-
-def _is_undated(entry: CatalogEntry, ref: str | None) -> bool:
-    """A dataset on a clock that has nothing to read the clock against (#2420).
-
-    ``reconcile`` can only call a dataset stale when it has both an allowance and a date. With
-    an allowance and no date, ``stale`` is ``False`` because the answer is unknowable, and every
-    reader downstream took that ``False`` as "fresh" — the #2148 inversion: an inventory that
-    cannot see its subject must not report a clean one. ``on-demand`` and ``static`` run on no
-    clock, so having no date is not a gap for them and they are not reported here.
-    """
-    if allowed_days(entry.refresh.cadence, entry.refresh.ttl_days) is None:
-        return False
-    return ref is None or _parse_date(ref) is None
 
 
 def _covered_relpaths(entries: list[CatalogEntry]) -> set[str]:
@@ -198,7 +184,10 @@ def check(
                     detail=f"past its refresh allowance (last {ref})",
                 )
             )
-        elif entry is not None and obs.exists and _is_undated(entry, ref):
+        # `undated` is reconcile's own verdict (`ObservedEntry.standing`), the #2148 inversion
+        # named: an inventory that cannot see its subject must not report a clean one. `on-demand`
+        # and `static` run on no clock, so a missing date is not a gap for them.
+        elif entry is not None and obs.exists and obs.standing == "undated":
             # Always a warning, `--strict` included: `--strict` fails what is KNOWN to be late,
             # and this is the other thing — a clock with nothing to read it against.
             findings.append(

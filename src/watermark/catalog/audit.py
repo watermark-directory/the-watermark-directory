@@ -105,6 +105,10 @@ class AuditReport(BaseModel):
     missing: int
     unobserved: int
     reviewed: int
+    # How many datasets stand where against their own clock (#2420), keyed by
+    # `ClockStanding` plus `unrecorded` for a snapshot record that predates the field. `present`
+    # says the bytes are here; only `current` says anyone checked their age.
+    clock: dict[str, int] = Field(default_factory=dict)
     collections: list[CollectionAudit] = Field(default_factory=list)
     datasets: list[DatasetState] = Field(default_factory=list)
     sites: list[SiteCoverage] = Field(default_factory=list)
@@ -132,6 +136,27 @@ def _site_coverage(
             )
         )
     return out
+
+
+_CLOCK_ORDER = ("current", "overdue", "undated", "uncheckable", "unrecorded")
+_CLOCK_LABEL = {
+    "current": "current",
+    "overdue": "overdue",
+    "undated": "on a schedule but undated",
+    "uncheckable": "on no schedule",
+    "unrecorded": "not recorded by this snapshot",
+}
+
+
+def _clock_tally(entries: list[CatalogEntry], observed: dict[str, ObservedEntry]) -> dict[str, int]:
+    """Count the observed datasets by where they stand against their clock, in a fixed order."""
+    tally = dict.fromkeys(_CLOCK_ORDER, 0)
+    for entry in entries:
+        obs = observed.get(entry.id)
+        if obs is None:
+            continue  # counted under `unobserved`; it has no standing to report
+        tally[obs.standing or "unrecorded"] += 1
+    return {k: v for k, v in tally.items() if v or k != "unrecorded"}
 
 
 def build_audit(*, settings: Settings | None = None) -> AuditReport:
@@ -176,6 +201,7 @@ def build_audit(*, settings: Settings | None = None) -> AuditReport:
         missing=n("missing"),
         unobserved=n("unobserved"),
         reviewed=sum(1 for e in entries if e.status == "reviewed"),
+        clock=_clock_tally(entries, observed),
         collections=collections,
         datasets=datasets,
         sites=_site_coverage(entries, snapshot, settings),
@@ -202,8 +228,11 @@ def render_audit(report: AuditReport) -> str:
         "## Headline",
         "",
         f"- **{report.total}** catalogued datasets — **{report.reviewed}** reviewed.",
-        f"- **{report.present}** present and fresh · **{report.stale}** stale · "
+        f"- **{report.present}** present · **{report.stale}** stale · "
         f"**{report.unmaterialized}** LFS pointer (not materialized in this checkout).",
+        "- Against the clock: "
+        + " · ".join(f"**{n}** {_CLOCK_LABEL[k]}" for k, n in report.clock.items())
+        + ". Present is not fresh: only *current* was measured and found inside its allowance.",
         f"- **{report.missing}** missing (declared files absent) · "
         f"**{report.unobserved}** unobserved (no snapshot record).",
         "",

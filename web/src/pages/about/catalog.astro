@@ -12,7 +12,12 @@ const items = hasFeed("catalog") ? loadFeed<CatalogItem[]>("catalog") : [];
 const total = items.length;
 const collectionCount = new Set(items.map((i) => i.collection)).size;
 const reviewed = items.filter((i) => i.status === "reviewed").length;
-const stale = items.filter((i) => stateAttr(i) === "stale").length;
+// Three figures, because "not fresh" was never one thing (#2420). `measured` is the datasets
+// whose age someone can actually check; `overdue` is the subset found past its allowance. The
+// rest are present and unmeasured, which the old single "Stale" count could not say: it filed
+// every non-fresh state together, and `fresh` itself included everything merely present.
+const measured = items.filter((i) => ["fresh", "stale"].includes(freshness(i))).length;
+const overdue = items.filter((i) => freshness(i) === "stale").length;
 const countPublic = items.filter((i) => i.access_tier === "public").length;
 const countKeyed = items.filter((i) => i.access_tier === "keyed").length;
 const countThrottled = items.filter((i) => i.access_tier === "throttled").length;
@@ -30,11 +35,24 @@ function freshness(item: CatalogItem) {
   return catalogFreshness(item.observed, item.site_scope);
 }
 
-// `data-state` attribute: filter bucket ("fresh" vs everything else → "stale"). A per-site
-// dataset the reference build simply does not hold is not a gap, so it is not filed as stale.
+// `data-state` attribute: the filter bucket. Three, not two:
+//   fresh      measured, and inside its allowance
+//   stale      needs attention — past its allowance, or its file is absent or an LFS pointer
+//   unmeasured present, and nobody can say how old: on a schedule with no date, on no schedule,
+//              a per-site dataset the reference build does not hold, or no verdict at all
+// The third bucket used to be split between the other two (`unpulled` filed as fresh, the rest
+// as stale), which made "Fresh" a list of things that had not been checked.
 function stateAttr(item: CatalogItem): string {
-  const f = freshness(item);
-  return f === "fresh" || f === "unpulled" ? "fresh" : "stale";
+  switch (freshness(item)) {
+    case "fresh":
+      return "fresh";
+    case "stale":
+    case "missing":
+    case "unmaterialized":
+      return "stale";
+    default:
+      return "unmeasured";
+  }
 }
 
 // Chip class + label for the State column
@@ -47,6 +65,10 @@ function stateChip(item: CatalogItem): { cls: string; label: string } {
       return { cls: "c-fresh", label: "fresh" };
     case "stale":
       return { cls: "c-stale", label: "stale" };
+    case "undated":
+      return { cls: "c-unknown", label: "undated" };
+    case "unscheduled":
+      return { cls: "c-unknown", label: "no schedule" };
     case "missing":
       return { cls: "c-missing", label: "missing" };
     case "unmaterialized":
@@ -113,8 +135,12 @@ function siteScopeLabel(scope: string): string {
               <span class="stat-l">Reviewed</span>
             </div>
             <div class="stat stat-div">
-              <span class="stat-n stat-ghost">{stale}</span>
-              <span class="stat-l">Stale</span>
+              <span class="stat-n">{measured}</span>
+              <span class="stat-l">Measured</span>
+            </div>
+            <div class="stat stat-div">
+              <span class="stat-n stat-ghost">{overdue}</span>
+              <span class="stat-l">Overdue</span>
             </div>
           </div>
 
@@ -148,6 +174,7 @@ function siteScopeLabel(scope: string): string {
             <div class="fbtn-group" role="group" aria-label="Filter by freshness">
               <button type="button" class="fbtn" data-filter-state="fresh">Fresh</button>
               <button type="button" class="fbtn" data-filter-state="stale">Stale</button>
+              <button type="button" class="fbtn" data-filter-state="unmeasured">Unmeasured</button>
             </div>
             <span id="cat-count" class="cat-count" aria-live="polite" />
           </div>
@@ -236,7 +263,10 @@ function siteScopeLabel(scope: string): string {
           </div>
 
           <p class="cat-foot">
-            <code>fresh</code> = within refresh cadence · <code>LFS</code> = Git LFS pointer not
+            <code>fresh</code> = its age was measured and is within its refresh cadence ·{" "}
+            <code>undated</code> = on a schedule, but carries no date to measure ·{" "}
+            <code>no schedule</code> = pulled on demand or a fixed snapshot, so never measured
+            against a clock · <code>LFS</code> = Git LFS pointer not
             materialized (expected in CI, not missing) · reconcile snapshot from{" "}
             <code>watermark catalog reconcile</code> · drift gated by <code>watermark catalog check</code>
           </p>
