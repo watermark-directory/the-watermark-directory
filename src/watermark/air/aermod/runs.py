@@ -18,6 +18,11 @@ One run is one directory, ``data/scenarios/air-dispersion/<site>/<pollutant>/``:
   these with the same :func:`watermark.air.aermod.engine.parse_plotfile` a live run uses, so a
   committed run and a live one cannot be read differently.
 
+A run may be made as **several executions**, each over a subset of the deck's receptors
+(:mod:`watermark.air.aermod.split`). The artifact is the same three things: the unsplit deck and
+one plotfile per period, whose data rows are the parts' own rows in the unsplit order. The
+manifest's ``parts`` says how it was made, and is empty for one execution.
+
 **A run never outlives its inputs.** The export rebuilds the deck from the current permit, fleet,
 profile, parcels, station record and NAAQS forms and compares its hash with the manifest's. A
 mismatch makes the run **stale**: the row keeps the run's provenance and says why, but publishes
@@ -35,6 +40,7 @@ import datetime as dt
 import hashlib
 import json
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, cast
@@ -45,18 +51,27 @@ from pydantic import BaseModel, ConfigDict, Field
 from watermark import config as _config
 from watermark.air.aermod.engine import (
     AermodResult,
+    MessageTally,
     PlotfileError,
     PlotfileLabels,
     RawRun,
     parse_message_summary,
     parse_out_banner,
     parse_plotfile,
-    parse_warning_tally,
+    parse_warning_messages,
     plotfile_label_problems,
     read_plotfile_labels,
+    tally_warnings,
 )
 from watermark.air.aermod.naaqs import naaqs_for, naaqs_periods
 from watermark.air.aermod.screening import ScreeningDeck, build_screening_run
+from watermark.air.aermod.split import (
+    SplitError,
+    SplitRun,
+    merge_plotfiles,
+    merge_warning_messages,
+    plan_split,
+)
 from watermark.air.model import FactorBasis, LoadRegime, Pollutant
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
@@ -117,6 +132,25 @@ class WarningTally(BaseModel):
     pathway: str
     count: int
     first: str  # the first message of that code, as AERMOD printed it
+
+
+class RunPart(BaseModel):
+    """One execution of a run that was made as several, each over a subset of the receptors.
+
+    None of a part's own files is committed. What is kept is enough to say which execution it
+    was: the deck it ran (re-derivable from the committed deck by
+    :func:`watermark.air.aermod.split.plan_split`, which is how staleness checks it) and the
+    hashes of what it wrote.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    receptors: int  # the receptors this part's deck holds, and the rows of each of its plotfiles
+    deck_sha256: str  # the part's own aermod.inp: the committed deck with a narrower RE pathway
+    output_sha256: str  # the part's own aermod.out
+    warnings: int  # the part's own message-summary count
+    # The plotfiles this part wrote, by averaging period: sha256 of each, as AERMOD left it.
+    plotfiles: dict[str, str] = Field(default_factory=dict)
 
 
 class SurfaceCharacteristics(BaseModel):
@@ -201,9 +235,21 @@ class CommittedRun(BaseModel):
     met: RunMet
     plotfiles: list[PlotfileIdentity]
     fatal_errors: int
+    # AERMOD's message-summary count. For a run made in parts, the count one execution of the
+    # whole deck reports, worked out from the parts' listings: a message every part repeats is
+    # counted once per occurrence in the part that has most of it, and an RE-pathway message
+    # (about one receptor line, which one part holds) is summed. Each part's own count is in
+    # ``parts``.
     warnings: int
     warning_tally: list[WarningTally] = Field(default_factory=list)  # ``warnings``, by code
-    output_sha256: str  # aermod.out, which is not committed (megabytes of receptor tables)
+    # aermod.out, which is not committed (megabytes of receptor tables). For a run made in
+    # parts: the parts' aermod.out texts concatenated in part order.
+    output_sha256: str
+    # How the run was executed: empty for one execution of the deck. Otherwise one entry per
+    # execution, in part order, each over a subset of the deck's receptors; the committed
+    # plotfiles then hold the parts' own data rows in the unsplit deck's order, under part 1's
+    # header with the receptor total restated — the one number no single execution printed.
+    parts: list[RunPart] = Field(default_factory=list)
     # True ONLY for a test fixture. Honoured from an explicit ``air_runs_dir`` override, never
     # from the repository's own data tree, and a repo test forbids committing one.
     synthetic: bool = False
@@ -388,15 +434,166 @@ def engine_pin_drift(run: CommittedRun) -> str | None:
     )
 
 
+def parts_problems(parts: Sequence[RunPart], deck_text: str, *, periods: list[str]) -> list[str]:
+    """Every way ``parts`` is not the split of ``deck_text`` into that many executions.
+
+    The part decks are not committed, so they are cut again from the committed deck and compared
+    by hash: a manifest can only name executions of decks this deck generates.
+    """
+    n = len(parts)
+    try:
+        plan = plan_split(deck_text, n)
+    except SplitError as exc:
+        return [
+            f"the manifest records a run made in {n} part(s), which is not a split of the "
+            f"committed deck: {exc}"
+        ]
+    problems: list[str] = []
+    for k, (part, inp_text, coords) in enumerate(
+        zip(parts, plan.inp_texts, plan.coords, strict=True), start=1
+    ):
+        derived = sha256_bytes(inp_text.encode("utf-8"))
+        if part.deck_sha256 != derived:
+            problems.append(
+                f"part {k} of {n} ran a deck (sha256 {part.deck_sha256[:12]}) that is not that "
+                f"part of the committed deck's split ({derived[:12]})"
+            )
+        if part.receptors != len(coords):
+            problems.append(
+                f"part {k} of {n} records {part.receptors} receptors; that part of the committed "
+                f"deck's split holds {len(coords)}"
+            )
+        if sorted(part.plotfiles) != periods:
+            problems.append(
+                f"part {k} of {n} records plotfiles for averaging periods "
+                f"{sorted(part.plotfiles)}; the deck asks for {periods}"
+            )
+    return problems
+
+
 def _same_station(header_id: str | None, deck_id: str) -> bool:
     if header_id is None or not deck_id.strip("0"):
         return True  # nothing to compare: the header did not parse, or the deck names no station
     return header_id.lstrip("0") == deck_id.lstrip("0")
 
 
+@dataclass(frozen=True)
+class _Executed:
+    """What one execution, or the parts of a split run put back together, hands the writer."""
+
+    binary: Path
+    banner: str
+    warnings: int
+    tally: list[MessageTally]
+    plotfile_texts: dict[str, str]
+    output_sha256: str
+    parts: list[RunPart]
+
+
+def _clean_execution(raw: RawRun, who: str = "") -> tuple[int, str]:
+    """``(warnings, banner)`` of an execution AERMOD reported clean; any other is refused."""
+    if raw.timed_out:
+        raise RunRefusedError(f"{who}AERMOD timed out — no result to commit")
+    if raw.returncode != 0:
+        raise RunRefusedError(f"{who}AERMOD exited {raw.returncode}: {raw.stderr.strip()[:200]}")
+    summary = parse_message_summary(raw.out_text)
+    if summary is None:
+        raise RunRefusedError(
+            f"{who}aermod.out carries no message summary — completion is unconfirmed"
+        )
+    fatal, warnings = summary
+    if fatal:
+        raise RunRefusedError(f"{who}AERMOD reported {fatal} fatal error(s) — see aermod.out")
+    banner = parse_out_banner(raw.out_text)
+    if not banner:
+        raise RunRefusedError(
+            f"{who}aermod.out carries no version banner — the engine is unidentified"
+        )
+    return warnings, banner
+
+
+def _one_execution(raw: RawRun) -> _Executed:
+    warnings, banner = _clean_execution(raw)
+    return _Executed(
+        binary=raw.binary,
+        banner=banner,
+        warnings=warnings,
+        tally=tally_warnings(parse_warning_messages(raw.out_text)),
+        plotfile_texts=dict(raw.plotfile_texts),
+        output_sha256=sha256_bytes(raw.out_text.encode("utf-8")),
+        parts=[],
+    )
+
+
+def _split_execution(deck: ScreeningDeck, split: SplitRun) -> _Executed:
+    """The parts of a split run as the one result they add up to; refuse it if they do not.
+
+    Each part passes the checks one execution passes, and is named when it does not. The merged
+    plotfiles then go through the same label, receptor-count and finite-value checks as a single
+    execution's, in :func:`write_committed_run`.
+    """
+    plan, raws = split.plan, split.parts
+    n = plan.parts
+    if plan.inp_text != deck.inp_text:
+        raise RunRefusedError("the split was planned for another deck than the one being committed")
+    if len(raws) != n:
+        raise RunRefusedError(f"{len(raws)} executions for a split into {n} parts")
+    checked = [_clean_execution(raw, f"part {k} of {n}: ") for k, raw in enumerate(raws, start=1)]
+    if len({raw.binary for raw in raws}) != 1:
+        raise RunRefusedError("the parts were not all run by the same AERMOD binary")
+    merged: dict[str, str] = {}
+    for ave in deck.plotfiles:
+        texts: list[str] = []
+        for k, raw in enumerate(raws, start=1):
+            text = raw.plotfile_texts.get(ave)
+            if text is None:
+                raise RunRefusedError(
+                    f"part {k} of {n}: AERMOD wrote no plotfile for averaging period {ave}"
+                )
+            texts.append(text)
+        try:
+            merged[ave] = merge_plotfiles(plan, texts)
+        except SplitError as exc:
+            raise RunRefusedError(
+                f"the parts' {ave} plotfiles do not add up to one result: {exc}"
+            ) from exc
+    listings = [parse_warning_messages(raw.out_text) for raw in raws]
+    for k, (listing, (warnings, _)) in enumerate(zip(listings, checked, strict=True), start=1):
+        if len(listing) != warnings:
+            raise RunRefusedError(
+                f"part {k} of {n}: aermod.out lists {len(listing)} warning(s) where its summary "
+                f"counts {warnings}, so the whole deck's warnings cannot be worked out from the "
+                "parts — run it as one execution (--parts 1)"
+            )
+    messages = merge_warning_messages(listings)
+    return _Executed(
+        binary=raws[0].binary,
+        banner=checked[0][1],
+        warnings=len(messages),
+        tally=tally_warnings(messages),
+        plotfile_texts=merged,
+        output_sha256=sha256_bytes("".join(raw.out_text for raw in raws).encode("utf-8")),
+        parts=[
+            RunPart(
+                receptors=len(coords),
+                deck_sha256=sha256_bytes(inp_text.encode("utf-8")),
+                output_sha256=sha256_bytes(raw.out_text.encode("utf-8")),
+                warnings=warnings,
+                plotfiles={
+                    ave: sha256_bytes(raw.plotfile_texts[ave].encode("utf-8"))
+                    for ave in deck.plotfiles
+                },
+            )
+            for raw, inp_text, coords, (warnings, _) in zip(
+                raws, plan.inp_texts, plan.coords, checked, strict=True
+            )
+        ],
+    )
+
+
 def write_committed_run(
     deck: ScreeningDeck,
-    raw: RawRun,
+    raw: RawRun | SplitRun,
     *,
     pollutant: Pollutant,
     surface_path: Path,
@@ -406,32 +603,26 @@ def write_committed_run(
     synthetic: bool = False,
     settings: Settings | None = None,
 ) -> tuple[CommittedRun, Path]:
-    """Cut a committed run from one execution of ``deck``; refuse anything that is not a result.
+    """Cut a committed run from one execution of ``deck``, or from the parts of a split one.
 
     Refused (:class:`RunRefusedError`, nothing written): a non-zero exit, no message summary, a
     fatal error, a missing or short plotfile, a plotfile whose own labels are not the statistic
     or the terrain the deck asks for, a non-finite concentration, an unreadable version banner,
     or a met file whose header names other stations than the deck does.
+
+    A :class:`~watermark.air.aermod.split.SplitRun` is held to the same list part by part, with
+    the part named, and is refused as well when its parts do not add up to the deck: a part that
+    wrote other rows than its receptors, or a different header from the others. What is written
+    is the same artifact either way — the unsplit deck and one plotfile per period.
     """
     settings = settings or get_settings()
-    if raw.timed_out:
-        raise RunRefusedError("AERMOD timed out — no result to commit")
-    if raw.returncode != 0:
-        raise RunRefusedError(f"AERMOD exited {raw.returncode}: {raw.stderr.strip()[:200]}")
-    summary = parse_message_summary(raw.out_text)
-    if summary is None:
-        raise RunRefusedError("aermod.out carries no message summary — completion is unconfirmed")
-    fatal, warnings = summary
-    if fatal:
-        raise RunRefusedError(f"AERMOD reported {fatal} fatal error(s) — see aermod.out")
-    banner = parse_out_banner(raw.out_text)
-    if not banner:
-        raise RunRefusedError("aermod.out carries no version banner — the engine is unidentified")
+    done = _split_execution(deck, raw) if isinstance(raw, SplitRun) else _one_execution(raw)
+    banner, warnings = done.banner, done.warnings
     want = expected_receptors(deck)
     plot_rows: dict[str, int] = {}
     plot_labels: dict[str, PlotfileLabels] = {}
     for ave in deck.plotfiles:
-        text = raw.plotfile_texts.get(ave)
+        text = done.plotfile_texts.get(ave)
         if text is None:
             raise RunRefusedError(f"AERMOD wrote no plotfile for averaging period {ave}")
         labels, problems = plotfile_problems(
@@ -472,7 +663,7 @@ def write_committed_run(
     (out / DECK_NAME).write_bytes(deck_bytes)
     plotfiles: list[PlotfileIdentity] = []
     for ave, fname in deck.plotfiles.items():
-        data = raw.plotfile_texts[ave].encode("utf-8")
+        data = done.plotfile_texts[ave].encode("utf-8")
         (out / fname).write_bytes(data)
         plotfiles.append(
             PlotfileIdentity(
@@ -495,8 +686,8 @@ def write_committed_run(
         run_date=run_date or dt.datetime.now(dt.UTC).date(),
         engine=EngineIdentity(
             version=banner,
-            binary_sha256=sha256_file(raw.binary) if raw.binary.is_file() else "",
-            build=_engine_build(raw.binary),
+            binary_sha256=sha256_file(done.binary) if done.binary.is_file() else "",
+            build=_engine_build(done.binary),
         ),
         deck=FileIdentity(name=DECK_NAME, sha256=sha256_bytes(deck_bytes), bytes=len(deck_bytes)),
         met=RunMet(
@@ -513,13 +704,14 @@ def write_committed_run(
             notes=met.notes,
         ),
         plotfiles=plotfiles,
-        fatal_errors=fatal,
+        fatal_errors=0,  # a fatal error in any execution was refused above
         warnings=warnings,
         warning_tally=[
             WarningTally(code=t.code, pathway=t.pathway, count=t.count, first=t.first)
-            for t in parse_warning_tally(raw.out_text)
+            for t in done.tally
         ],
-        output_sha256=sha256_bytes(raw.out_text.encode("utf-8")),
+        output_sha256=done.output_sha256,
+        parts=done.parts,
         synthetic=synthetic,
     )
     header = (
@@ -528,6 +720,13 @@ def write_committed_run(
         "# Regenerate; never hand-edit. The export publishes it only while aermod.inp still "
         "matches\n# the deck the current permit, fleet and profile generate.\n"
     )
+    if run.parts:
+        header += (
+            f"# Made as {len(run.parts)} executions, each over a subset of the deck's receptors "
+            "(`parts`, below).\n# The plotfiles hold the parts' own rows in the unsplit order; "
+            "the receptor total in their\n# header is restated for the whole deck, and is the one "
+            "number no single execution printed.\n"
+        )
     (out / MANIFEST_NAME).write_text(
         header + yaml.safe_dump(run.model_dump(mode="json"), sort_keys=False, allow_unicode=True),
         encoding="utf-8",
@@ -578,6 +777,10 @@ def stale_reasons(
     deck_file = directory / run.deck.name
     if not deck_file.is_file() or sha256_file(deck_file) != run.deck.sha256:
         reasons.append(f"the committed {run.deck.name} does not match the hash recorded for it")
+    elif run.parts:
+        reasons += parts_problems(
+            run.parts, deck_file.read_text(encoding="utf-8"), periods=sorted(deck.plotfiles)
+        )
     recorded = {p.averaging_period: p for p in run.plotfiles}
     if set(recorded) != set(deck.plotfiles):
         reasons.append(

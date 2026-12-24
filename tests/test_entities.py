@@ -457,6 +457,30 @@ def test_lei_enrichment_folds_in_ownership_chain(hydro_settings: Settings) -> No
     )
 
 
+def test_the_jsmc_operator_chain_stays_on_the_site_that_pinned_it(
+    hydro_settings_for: Callable[[str], Settings],
+) -> None:
+    """A peer's graph carries no LEI overlay it did not pin.
+
+    The enrichment read the reference build's flat ``reference/gleif/lei-records.yaml`` for every
+    site, so General Dynamics Land Systems, its GLEIF parent and the edge between them were folded
+    into all 38 peer graphs and published as entities of each peer's own record. Fort Wayne and
+    Portsmouth pin no watchlist, so they get none; Lima, which pinned it, keeps it.
+    """
+    for slug in ("fort-wayne", "portsmouth"):
+        peer = build_entity_graph(
+            enrich_parcels=True, enrich_lei=True, settings=hydro_settings_for(slug)
+        )
+        assert peer.get("General Dynamics Land Systems Inc.") is None, slug
+        assert peer.get("GENERAL DYNAMICS CORPORATION") is None, slug
+        assert all(e.lei is None for e in peer.entities.values()), slug
+
+    lima = build_entity_graph(
+        enrich_parcels=True, enrich_lei=True, settings=hydro_settings_for("lima")
+    )
+    assert lima.get("General Dynamics Land Systems Inc.") is not None
+
+
 def test_lei_enrichment_is_idempotent(hydro_settings: Settings) -> None:
     graph = build_entity_graph(enrich_parcels=True, enrich_lei=True, settings=hydro_settings)
     n_ent, n_rel = len(graph.entities), len(graph.relationships)

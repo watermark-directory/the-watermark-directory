@@ -705,6 +705,13 @@
           "title": "Output Sha256",
           "type": "string"
         },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/RunPart"
+          },
+          "title": "Parts",
+          "type": "array"
+        },
         "synthetic": {
           "default": false,
           "title": "Synthetic",
@@ -1066,6 +1073,43 @@
         "surface_characteristics"
       ],
       "title": "RunMet",
+      "type": "object"
+    },
+    "RunPart": {
+      "additionalProperties": false,
+      "description": "One execution of a run that was made as several, each over a subset of the receptors.\n\nNone of a part's own files is committed. What is kept is enough to say which execution it\nwas: the deck it ran (re-derivable from the committed deck by\n:func:`watermark.air.aermod.split.plan_split`, which is how staleness checks it) and the\nhashes of what it wrote.",
+      "properties": {
+        "receptors": {
+          "title": "Receptors",
+          "type": "integer"
+        },
+        "deck_sha256": {
+          "title": "Deck Sha256",
+          "type": "string"
+        },
+        "output_sha256": {
+          "title": "Output Sha256",
+          "type": "string"
+        },
+        "warnings": {
+          "title": "Warnings",
+          "type": "integer"
+        },
+        "plotfiles": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Plotfiles",
+          "type": "object"
+        }
+      },
+      "required": [
+        "receptors",
+        "deck_sha256",
+        "output_sha256",
+        "warnings"
+      ],
+      "title": "RunPart",
       "type": "object"
     },
     "ScreenStandard": {

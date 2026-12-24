@@ -27,12 +27,15 @@ Each site is projected into its own throwaway root, and the pinned binary report
 
 from __future__ import annotations
 
+import functools
 import shutil
 from collections.abc import Iterable
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from watermark.config import Settings, get_settings
+from watermark.logging import configure_logging
 from watermark.site import yidam_cli
 from watermark.site.corpus_mirror import regenerate_mirror
 from watermark.site.offline import site_settings
@@ -126,7 +129,33 @@ def check_site(slug: str, workdir: Path, base: Settings | None = None) -> PeerVe
 
 
 def check_sites(
-    workdir: Path, slugs: Iterable[str] | None = None, base: Settings | None = None
+    workdir: Path,
+    slugs: Iterable[str] | None = None,
+    base: Settings | None = None,
+    *,
+    workers: int = 1,
 ) -> list[PeerVerdict]:
-    """:func:`check_site` over ``slugs``, defaulting to every registered site."""
-    return [check_site(slug, workdir, base) for slug in (slugs or SITES)]
+    """:func:`check_site` over ``slugs``, defaulting to every registered site.
+
+    Sites are independent: each is projected into its own ``<workdir>/<slug>/`` root and the
+    binary is pointed at that root alone, so with ``workers > 1`` the sweep fans out across
+    processes. Verdicts come back in ``slugs`` order at any worker count. One worker stays
+    in-process, which is what a debugger, a profiler and a test that patches
+    :func:`check_site` all need.
+    """
+    names = list(slugs or SITES)
+    if workers <= 1 or len(names) <= 1:
+        return [check_site(slug, workdir, base) for slug in names]
+    # Resolved once here rather than in each child: a worker process must judge the same
+    # settings the caller holds, not whatever it would read from its own environment.
+    settings = base or get_settings()
+    judge = functools.partial(check_site, workdir=workdir, base=settings)
+    # A spawned worker (macOS, Windows) starts with structlog unconfigured, which prints every
+    # debug event; a forked one (Linux) inherits the parent's. Configuring it either way keeps
+    # the log level the caller chose, whichever start method the platform uses.
+    with ProcessPoolExecutor(
+        max_workers=min(workers, len(names)),
+        initializer=configure_logging,
+        initargs=(settings.log_level,),
+    ) as pool:
+        return list(pool.map(judge, names))

@@ -53,7 +53,7 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   Python only, like a module. ⚠️ **A chapter with no baseline defined ships no block. Never
   register a placeholder that says a record is missing**: the absence means "not built yet",
   and most of the records a later baseline needs are committed and simply not in a feed. One
-  is defined today (`air`, from `rsei`). See `docs/impact-study-feed.md` §6.
+  is defined today (`air`, from `rsei`). See `docs/impact-study-feed.md` §7.
 - **`offline.py`** writes the offline `web/sites/<slug>/` bundles (`export --offline [--all]`):
   the lean export — no vectors, no per-site `schemas/` — the web gate builds and tests against.
   **Generated and git-ignored; never commit one.** They were committed (as `committed.py`, with an

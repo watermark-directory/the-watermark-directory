@@ -81,6 +81,13 @@ read by every `watermark export` after it. The export never runs AERMOD.
 | `aermod.inp` | The deck that ran, verbatim. |
 | `<period>.plt` | AERMOD's own `PLOTFILE` per averaging period, verbatim. |
 
+`air run` may make a run as several AERMOD executions, each over a subset of the deck's
+receptors (`--parts`). The files are the same three. `aermod.inp` is the whole deck, every data
+row of a plotfile is still AERMOD's own, and the manifest's `parts` lists the executions. One
+number in such a plotfile was printed by no execution: the receptor total in its header, restated
+for the whole deck. The four runs committed here were each made as one execution (`parts` is
+absent). See [A run made in parts](../../docs/AERMOD.md#a-run-made-in-parts).
+
 **Regenerate, never hand-edit.** The export publishes a run only while `aermod.inp` still hashes
 to the deck the current permit, fleet and profile generate; otherwise the run is marked `stale`
 and its concentrations are withheld. `watermark --site <slug> air run --check` reports which,
