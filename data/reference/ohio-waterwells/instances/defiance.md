@@ -10,10 +10,12 @@ fabricated, inferred, or estimated by BOSC.
 
 ## Headline (last pull)
 
-**2,462** logged wells (all record type `W`, well). Completion dates span **1199 → 2020** (2,441
-dated; the newest log is 2020-03-18). All 2,462 carry coordinates (NAD83); by how the point was
-located: 954 GLOBAL POSITIONING SYSTEM · 695 DGS SURFICIAL MAPPING · 75 GEOCODE · 38 DIGITAL MAP
-· 3 under 1 other label · 697 unrecorded.
+**2,462** logged wells (all record type `W`, well). Completion dates span **1942 → 2020** (2,441
+dated; the newest log is 2020-03-18). 1 row carries a date outside that span (1199-01-20, which
+cannot be a completion date). It is kept as the service returned it and counted in every other
+figure here. All 2,462 carry coordinates (NAD83); by how the point was located: 954 GLOBAL
+POSITIONING SYSTEM · 695 DGS SURFICIAL MAPPING · 75 GEOCODE · 38 DIGITAL MAP · 3 under 1 other
+label · 697 unrecorded.
 
 By **use**, as the logs code it: 1,419 DOMESTIC · 97 AGRIC/IRRIG · 38 TEST WELL · 38 MONITOR ·
 15 PUBLIC/SEMI-PUB · 7 OTHER · 6 DRY/NO WATER · 4 TEST BORING · 22 under 9 other labels · 816

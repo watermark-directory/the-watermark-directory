@@ -110,8 +110,11 @@ export const REFERENCE: ReferenceDataset[] = [
     repo: "ohio-waterwells/README.md",
     slug: "ohio-waterwells",
     title: "Ohio water-well-log census (Ohio DNR)",
+    // The blurb is one string for every site that owns a county census, so it says only what
+    // every one of them holds. Lima's dewatering wellfield is Lima's alone: it is described in
+    // the README's own section and listed among Lima's files, not promised on 37 other cards.
     blurb:
-      "The R.C. 1521.05 contractor well logs — the county well census and the campus construction-dewatering wellfield behind the groundwater screens.",
+      "The R.C. 1521.05 contractor well logs — the county's census of logged water wells: use, aquifer, depth, static water level and reported test yield.",
     catalogIds: [
       // One entry per county census, each scoped to the one site whose county it is.
       "ohio-waterwells-adams",

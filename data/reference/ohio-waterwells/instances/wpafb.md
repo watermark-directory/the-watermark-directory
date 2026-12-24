@@ -11,10 +11,11 @@ is fabricated, inferred, or estimated by BOSC.
 ## Headline (last pull)
 
 **9,969** logged wells (all record type `W`, well). Completion dates span **1913 → 2020** (9,932
-dated; the newest log is 2020-04-30). 1 row carries a later date (2098-01-19), kept as the
-service returned it and left out of that span. All 9,969 carry coordinates (NAD83); by how the
-point was located: 5,106 DIGITIZED · 2,415 GEOCODE · 1,174 GLOBAL POSITIONING SYSTEM · 699
-DIGITAL MAP · 204 under 3 other labels · 371 unrecorded.
+dated; the newest log is 2020-04-30). 1 row carries a date outside that span (2098-01-19, which
+cannot be a completion date). It is kept as the service returned it and counted in every other
+figure here. All 9,969 carry coordinates (NAD83); by how the point was located: 5,106 DIGITIZED
+· 2,415 GEOCODE · 1,174 GLOBAL POSITIONING SYSTEM · 699 DIGITAL MAP · 204 under 3 other labels ·
+371 unrecorded.
 
 By **use**, as the logs code it: 1,566 MONITOR · 1,423 DOMESTIC · 209 AGRIC/IRRIG · 58
 DEWATERING WELL · 56 PIEZOMETER · 46 PRESSURE RELIEF · 43 TEST WELL · 42 VAPOR EXTRACTIO · 284

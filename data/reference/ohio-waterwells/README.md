@@ -116,16 +116,20 @@ screened.
    code filters on `record_type` / non-null fields rather than mutating the census.
 
 7. **The public layer stops in spring 2020.** This file and the connector describe the
-   database as refreshed nightly. The layer the connector reads does not bear that out: in
-   every one of the 38 committed counties the newest completion date falls between
-   2019-12-05 and 2020-05-04, on pulls made in December 2026. A census is therefore the
-   wells logged up to then. A well drilled or sealed since is not in it, and a count of
-   logged wells is not a count of the wells in the ground today.
+   database as refreshed nightly. The layer the connector reads does not bear that out. Set
+   aside the five stray rows in item 8 and the newest completion date in every one of the 38
+   committed counties falls between 2019-12-05 and 2020-05-04, on pulls made in December
+   2026. In the four counties with a later-dated row, the next-newest log is inside that same
+   window. A census is therefore the wells logged up to spring 2020. A well drilled or sealed
+   since is not in it, and a count of logged wells is not a count of the wells in the ground
+   today.
 
-8. **Four rows carry a later date, two of them in the 2090s** — `2021-07-21`, `2024-10-17`,
-   `2098-01-19` and `2099-12-13`, one each in the Auglaize, Portage, Montgomery and Stark
-   files. Preserved verbatim like every other cell; anything that reads `completion_date`
-   has to bound it.
+8. **Five rows carry a date outside their county's span, and three of them cannot be a
+   completion date** — `1199-01-20` (Defiance), `2098-01-19` (Montgomery) and `2099-12-13`
+   (Stark). The other two are `2021-07-21` (Auglaize) and `2024-10-17` (Portage), each the
+   only row in its file dated after May 2020. All five are preserved verbatim like every
+   other cell and counted as wells; each site's note leaves its own out of the date span it
+   reports. Anything that reads `completion_date` has to bound it at both ends.
 
 9. **`well_use` is blank on more than half the rows of the 36-county pull** (142,425 of
    265,587). Counting the rows coded `DOMESTIC` therefore gives a floor on a county's
