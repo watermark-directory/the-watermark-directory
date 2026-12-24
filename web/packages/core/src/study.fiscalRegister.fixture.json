@@ -188,7 +188,7 @@
       ]
     },
     {
-      "name": "zero forgone, the exemption had begun",
+      "name": "zero forgone in the exemption's first tax year",
       "standing": "authorized",
       "rows": [
         {
@@ -239,10 +239,68 @@
           ]
         }
       ],
+      "status": "partial",
+      "reasons": [
+        "the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2025 report on it shows $90,671 real property tax paid and $0 real property tax forgone, as the local government filed them, not as an auditor reported them; the exemption's first tax year is 2025, the same year as that figure, and the State does not define which tax year its figure covers, so the $0 does not show that the exemption forgoes nothing"
+      ]
+    },
+    {
+      "name": "zero forgone, a year after the exemption began",
+      "standing": "authorized",
+      "rows": [
+        {
+          "instrument": "EZ-AGREEMENT",
+          "register": "ez",
+          "status": "matched",
+          "matched_on": "company name, city and date; the ordinance states no agreement number",
+          "register_data_date": "2026-12-23",
+          "rate_pct": 100,
+          "term_years": 15,
+          "exemption_first_tax_year": 2025,
+          "reports": [
+            {
+              "report_year": 2026,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "cy",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "ytd",
+                  "amount_usd": 90671
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": 0
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "ytd",
+                  "amount_usd": 0
+                },
+                {
+                  "property": "personal",
+                  "measure": "forgone",
+                  "column": "cy",
+                  "amount_usd": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "status": "data",
       "reasons": [
         "the acts that authorize the incentives are on the record, but no executed agreement is",
-        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2025 report on it shows $90,671 real property tax paid and $0 real property tax forgone, as the local government filed them, not as an auditor reported them, and the exemption began with tax year 2025"
+        "the State's enterprise zone register [reference], as of 2026-12-23, lists an enterprise zone agreement matched to this site's on company name, city and date, at an incentive rate of 100% for 15 years; the 2026 report on it shows $90,671 real property tax paid and $0 real property tax forgone, as the local government filed them, not as an auditor reported them, and the exemption began with tax year 2025"
       ]
     },
     {
@@ -595,6 +653,86 @@
       "reasons": [
         "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
         "the State's community reinvestment area register [reference], as of 2026-12-17, lists a CRA agreement matched to this site's on area number and company name, for 15 years; the 2027 report on it shows $24,847 real property tax paid (its \"previous year\" column) and $0 real property tax forgone (its \"previous year\" column), as the local government filed them, not as an auditor reported them; the exemption's first tax year is 2027, too late for that report to cover it, so the $0 does not show that the exemption forgoes nothing"
+      ]
+    },
+    {
+      "name": "a previous-year zero for the exemption's first tax year",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "CRA-AGREEMENT",
+          "register": "cra",
+          "status": "matched",
+          "matched_on": "area number and company name",
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": 15,
+          "exemption_first_tax_year": 2026,
+          "reports": [
+            {
+              "report_year": 2027,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "previous year",
+                  "amount_usd": 24847
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "previous year",
+                  "amount_usd": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "partial",
+      "reasons": [
+        "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
+        "the State's community reinvestment area register [reference], as of 2026-12-17, lists a CRA agreement matched to this site's on area number and company name, for 15 years; the 2027 report on it shows $24,847 real property tax paid (its \"previous year\" column) and $0 real property tax forgone (its \"previous year\" column), as the local government filed them, not as an auditor reported them; the exemption's first tax year is 2026, the same year as that figure, and the State does not define which tax year its figure covers, so the $0 does not show that the exemption forgoes nothing"
+      ]
+    },
+    {
+      "name": "a previous-year zero, a year after the exemption began",
+      "standing": "executed",
+      "rows": [
+        {
+          "instrument": "CRA-AGREEMENT",
+          "register": "cra",
+          "status": "matched",
+          "matched_on": "area number and company name",
+          "register_data_date": "2026-12-17",
+          "rate_pct": null,
+          "term_years": 15,
+          "exemption_first_tax_year": 2025,
+          "reports": [
+            {
+              "report_year": 2027,
+              "figures": [
+                {
+                  "property": "real",
+                  "measure": "paid",
+                  "column": "previous year",
+                  "amount_usd": 24847
+                },
+                {
+                  "property": "real",
+                  "measure": "forgone",
+                  "column": "previous year",
+                  "amount_usd": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "data",
+      "reasons": [
+        "the incentive instruments are on the record",
+        "the State's community reinvestment area register [reference], as of 2026-12-17, lists a CRA agreement matched to this site's on area number and company name, for 15 years; the 2027 report on it shows $24,847 real property tax paid (its \"previous year\" column) and $0 real property tax forgone (its \"previous year\" column), as the local government filed them, not as an auditor reported them, and the exemption began with tax year 2025"
       ]
     },
     {

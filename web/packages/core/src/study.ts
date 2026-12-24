@@ -678,18 +678,29 @@ const allZero = (report: AnnualReport): boolean => {
 };
 
 /**
+ * The year a report's forgone figure is about (`_figure_year`): a "previous year" figure is about
+ * the year before its report. `null` where the report names no year.
+ */
+const figureYear = (report: AnnualReport): number | null => {
+  if (report.report_year === null) return null;
+  const lag = filed(report, "forgone").some((f) => f.column === "previous year") ? 1 : 0;
+  return report.report_year - lag;
+};
+
+/**
  * Whether one annual report states what an exemption forgave (`_report_qualifies`). It must name
- * its year and carry a forgone figure. A figure above zero is enough. A zero counts only once the
- * exemption had begun by the year the zero is about, because a zero filed before that reads as
- * "no cost" and says nothing. A "previous year" figure is about the year before its report.
+ * its year and carry a forgone figure. A figure above zero is enough. A zero counts only for a
+ * year AFTER the exemption's first tax year, because a zero filed before the exemption began reads
+ * as "no cost" and says nothing. The first tax year itself does not count: the State does not
+ * define which tax year its figure covers, and Ohio real property tax is generally paid a year in
+ * arrears, so a zero filed for that year can still describe the year before it.
  */
 const reportQualifies = (report: AnnualReport, firstTaxYear: number | null): boolean => {
-  const year = report.report_year;
+  const year = figureYear(report);
   const forgone = filed(report, "forgone");
   if (year === null || forgone.length === 0) return false;
   if (forgone.some((f) => f.amount_usd > 0)) return true;
-  const lag = forgone.some((f) => f.column === "previous year") ? 1 : 0;
-  return allZero(report) && firstTaxYear !== null && firstTaxYear <= year - lag;
+  return allZero(report) && firstTaxYear !== null && firstTaxYear < year;
 };
 
 /** The filed figures in the source's words; its column is named wherever it is not `cy`. */
@@ -775,7 +786,9 @@ const registerSentence = (row: RegisterRow): string | null => {
   const began =
     first === null
       ? "is not established on this record"
-      : `is ${first}, too late for that report to cover it`;
+      : first === figureYear(report)
+        ? `is ${first}, the same year as that figure, and the State does not define which tax year its figure covers`
+        : `is ${first}, too late for that report to cover it`;
   return `${sentence}; the exemption's first tax year ${began}, so the $0 does not show that the exemption forgoes nothing`;
 };
 
