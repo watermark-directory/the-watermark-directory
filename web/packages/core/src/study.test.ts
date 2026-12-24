@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadFeed } from "./bundle";
 import AIR_FLAG_CASES from "./study.airFlags.fixture.json";
+import FISCAL_REGISTER_CASES from "./study.fiscalRegister.fixture.json";
 import {
   type DispersionRow,
   chapterAvailability,
@@ -12,6 +13,9 @@ import {
   dispersionNotRun,
   hasDispersionRun,
   type ChapterStatus,
+  type FiscalStanding,
+  fiscalVerdict,
+  type RegisterRow,
   IMPACT_STUDY_FEED,
   type ImpactStudyFeedRow,
   STUDY_CHAPTERS,
@@ -137,7 +141,9 @@ describe("study verdicts — fort-wayne (live campus, thin water record)", () =>
     ["project", "data"], // Title V permit grounds the load
     ["discharge", "partial"], // baseline burden (rsei) only — no project discharge screen
     ["heat", "gap"],
-    ["groundwater", "data"], // the drawdown screen is on the record
+    // No screen: the only census this network holds is ODNR's, and Allen County, INDIANA is not
+    // in it. This read "data" while the site borrowed Allen County, OHIO's wells by county name.
+    ["groundwater", "gap"],
     // §II·7 un-gated by #1806: fort-wayne committed its own navigated reach network (the
     // Three Rivers confluence), so the chapter reads its geometry instead of the designed
     // gap. The routed-hydrograph stays absent (geometry-grade table, no cited catchments).
@@ -169,8 +175,7 @@ describe("study verdicts — urbana (confirmed project, screening-only record)",
   it("fiscal carries the disclosed investment as a [reference]-register caveat, not a stat", () => {
     const m = studyChapterModel("fiscal", "urbana");
     // `gap` -> `partial` at #1993, which publishes Urbana's incentive register as
-    // `incentive-package`. The chapter is still gap-FIRST — no fiscal feed exists and none is
-    // fabricated — but it can no longer assert "no fiscal instrument is on the record" beside a
+    // `incentive-package`. The chapter is still gap-FIRST, but it can no longer assert "no fiscal instrument is on the record" beside a
     // records feed showing exactly that instrument. What it now says is missing is the
     // ACCOUNTING: no auditor's abatement report, no exemption ledger. Still no stat: the
     // disclosed investment stays a [reference]-register caveat.
@@ -218,8 +223,20 @@ describe("fiscal — the sentence follows what the register holds, never the row
   ] as const)("%s → %s", (slug, status, reason) => {
     const m = studyChapterModel("fiscal", slug);
     expect(m.status).toBe(status);
-    expect(m.statusReasons).toHaveLength(1);
     expect(m.statusReasons[0]).toMatch(reason);
+  });
+
+  // The State's registers follow, in the same words as `impact_study.py` (one shared fixture).
+  it.each(FISCAL_REGISTER_CASES.cases.map((c) => [c.name, c] as const))("register: %s", (_name, c) => {
+    const got = fiscalVerdict(c.standing as FiscalStanding | null, c.rows as RegisterRow[]);
+    expect(got).toEqual({ status: c.status, reasons: c.reasons });
+  });
+
+  it("no site reads `data`: the one filed report shows $0 and no first tax year is on record", () => {
+    const m = studyChapterModel("fiscal", "springfield");
+    expect(m.status).toBe("partial");
+    expect(m.statusReasons[1]).toMatch(/\$90,671 real property tax paid and \$0 real property tax forgone/);
+    expect(m.statusReasons[1]).toMatch(/does not show that the exemption forgoes nothing$/);
   });
 
   it("the caveat never claims an instrument recites the operator's figure", () => {

@@ -202,7 +202,7 @@ describe("the join, against the committed Lima bundle", () => {
   // `data/extracted/oepa/lima/2dp00130-surrogate-characterization.yaml`, which is deliberately
   // shaped so `corpus._classify` DECLINES it — it is a reading, not a record, and must never
   // count here.
-  it("extracts 184 of 3,431 documents — 5.4% of the corpus", () => {
+  it("extracts 183 of 3,430 documents — 5.3% of the corpus", () => {
     const entries = documents.flatMap((c) => c.entries);
     // 3,362 -> 3,382 (City of Lima PRR, #1536): the twenty committed files of the City's first
     // public-records production, under `legal/prr-mandamus/prr-production-2026-08-{22,24}-lima/`.
@@ -262,7 +262,9 @@ describe("the join, against the committed Lima bundle", () => {
     // 3,426 -> 3,431: five sources of the network incentive registers that reach the Lima bundle —
     // two Apollo Career Center board proceedings (`lima/apollo-career-center/`) and three Ohio Tax
     // Credit Authority minutes (`odd/tca/`). Committed, NOT published; ordinary routable PDFs.
-    expect(entries.length).toBe(3431);
+    // 3,431 -> 3,430 and 184 -> 183 below: Tilted Gate LLC's SOS registration, document and read
+    // together, is Portsmouth's record now (the campus holder's filing, received with the Lima pull).
+    expect(entries.length).toBe(3430);
     // 159 -> 160 (the American Township CUP): ONE join, from TWO records. Both the BZA decision
     // and the 2018 deed name the SAME packet as their `source.file`, and the join is per-`rel`,
     // so the numerator moves by one while `records.length` moves by two. That asymmetry is the
@@ -274,7 +276,7 @@ describe("the join, against the committed Lima bundle", () => {
     // `counts.legal` below predicted when it landed.
     // 182 -> 184 (#2090): each plan set has its own `kind: plan` read naming its own source, so
     // the numerator moves with the denominator — one to one, unlike the `record:` reads of #2088.
-    expect(countExtracted(entries, index)).toBe(184);
+    expect(countExtracted(entries, index)).toBe(183);
   });
 
   it("is near-complete on the small instrument collections, and thin across the big holdings", () => {
@@ -299,7 +301,11 @@ describe("the join, against the committed Lima bundle", () => {
     // permits [30, 49] -> [32, 51] (#2090): the two BOSC-1A plan sets, both committed and both
     // read — `4230061.plan.yaml` / `4230062.plan.yaml` publish into `plans`, so they DO join,
     // unlike `4230068.sanitary.yaml` above.
-    expect(counts.permits).toEqual([32, 51]);
+    // permits [32, 51] -> [31, 50]: one document and its read LEAVE together. Tilted Gate LLC's
+    // SOS registration is the Portsmouth campus holder's, so both the PDF and its extraction are
+    // read as Portsmouth's record. Both sides move by one, which is the check that the pair
+    // travelled: a numerator-only drop would mean the PDF stayed behind as an unread permit.
+    expect(counts.permits).toEqual([31, 50]);
     expect(counts.recorder).toEqual([7, 7]);
     // plans 4 -> 5 (#2072 follow-on): `4091285.pdf`, the NOI completing the `2GC08747` set.
     expect(counts.plans).toEqual([2, 5]);
@@ -398,7 +404,8 @@ describe("the join, against the committed Lima bundle", () => {
     // 190 -> 191: Lima's incentive register (`lima/incentive-instruments.yaml`), ONE record over
     // several instruments. It names the CRA agreement as its first source, a document the join
     // already held, so the record count moves and the numerator does not.
-    expect(records.length).toBe(191);
+    // 191 -> 190: Tilted Gate LLC's SOS registration, now read as Portsmouth's record.
+    expect(records.length).toBe(190);
     // 5 -> 3, and this is the deliberate change the note below predicted. `_source_ref` now
     // resolves three further committed provenance shapes — `provenance.source_path` /
     // `provenance.sources`, the connector read's `meta.sources` (a dict of NAMED lists, so every
@@ -427,6 +434,7 @@ describe("the join, against the committed Lima bundle", () => {
     // 160 -> 182: each of the twenty-two names its own source document, so the join gains a key
     // per record — the one-to-one case, as at #2089.
     // 182 -> 184 (#2090): both plan-set records name their own source, so the join gains two keys.
-    expect(index.size).toBe(184);
+    // 184 -> 183: the Tilted Gate registration's key left with it.
+    expect(index.size).toBe(183);
   });
 });

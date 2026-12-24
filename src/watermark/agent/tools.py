@@ -666,6 +666,7 @@ async def retrieve_corpus(args: dict[str, Any]) -> dict[str, Any]:
 async def discover_oepa_permits(args: dict[str, Any]) -> dict[str, Any]:
     from pathlib import Path as _Path
 
+    from watermark.oepa import not_ohio_notice, site_in_ohio
     from watermark.oepa.discovery import discover_dam_documents
     from watermark.sites import SITES
 
@@ -676,6 +677,13 @@ async def discover_oepa_permits(args: dict[str, Any]) -> dict[str, Any]:
         return _text(f"[discover_oepa_permits] Unknown site {slug!r}.")
 
     prof = SITES[slug]
+    # The strip below drops the state, and a bare county name is not unique across states —
+    # say so and search nothing, rather than hand back another state's permits as this site's.
+    if not site_in_ohio(prof):
+        return _text(
+            f"[discover_oepa_permits] {not_ohio_notice(prof)} No search was run; "
+            "this site's permits are with its own state's agency."
+        )
     county = prof.county_name.split(",")[0].strip()
     extra = [args["extra_terms"]] if args.get("extra_terms") else None
 

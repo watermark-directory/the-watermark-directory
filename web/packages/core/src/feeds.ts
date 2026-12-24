@@ -786,6 +786,50 @@ export interface CampusFloodzoneFeed {
   source_path: string;
 }
 
+// --- the State's incentive registers (`local-incentives` feed, contract 2.20.0) -----------------
+
+/** One tax figure on an annual report, as the local government filed it. `column` is the source's
+ *  own field name (it does not define `cy` or `ytd`); a null amount is a blank, never a zero. */
+export interface FiledTaxFigure {
+  property: "real" | "personal";
+  measure: "paid" | "forgone";
+  column: "cy" | "ytd" | "previous year" | "total";
+  amount_usd: number | null;
+}
+
+/** What Ohio's CRA / enterprise zone / TIF registers say about one of the site's own incentive
+ *  instruments (`LocalIncentiveItem`). `status` is a reviewed judgement; `not_found` is a fact
+ *  about the register on `register_data_date`, not evidence that nothing was filed. */
+export interface LocalIncentiveItem {
+  instrument: string;
+  register?: "cra" | "ez" | "tif" | null;
+  status: "matched" | "not_found" | "not_expected" | "outside_register";
+  matched_on?: string | null;
+  /** What a `not_found` rests on (contract 2.21.0); null on every other status. The area number
+   *  was looked up statewide, the text in the register's name column, statewide or, on a `county`
+   *  scope, in `search_county` alone. */
+  search_area?: string | null;
+  search_text?: string[] | null;
+  search_scope?: "statewide" | "county" | null;
+  search_county?: string | null;
+  /** The latest date on any row the register holds for `search_county`. */
+  county_newest_date?: string | null;
+  /** The adoption date the site's own register gives the instrument. */
+  instrument_adopted?: string | null;
+  register_data_date?: string | null;
+  listed_name?: string | null;
+  agreement_number?: string | null;
+  listed_date?: string | null;
+  rate_pct?: number | null;
+  term_years?: number | null;
+  /** The first tax year the site's own instrument states for its exemption; null if none does. */
+  exemption_first_tax_year?: number | null;
+  exemption_first_tax_year_cite?: string | null;
+  reports: { report_year: number | null; figures: FiledTaxFigure[] }[];
+  source_url?: string | null;
+  citation: Citation;
+}
+
 // --- the thermal / CWA §316(a) screen (`thermal` feed, contract 1.41.0) ------------------------
 // The third cooling axis: the platform publishes cooling VOLUME (`hydrology-scenarios`) and
 // discharge CHEMISTRY (the toxics screen); these carry the discharge's HEAT
@@ -1842,7 +1886,7 @@ export interface DispersionField {
   note: string;
 }
 
-// --- air-dispersion NAAQS screen (the committed-run path, contract 2.18.0) -----------------
+// --- air-dispersion NAAQS screen (committed-run path, contract 2.18.0; `run.parts` 2.19.0) ---
 // Mirrors `watermark.air.aermod.dispersion.DispersionResult`, the parts the pages read. A row
 // carries screens only when a committed AERMOD run is published; `run` says which run and
 // whether it is still `current` (a `stale` one publishes no screens).
@@ -1884,6 +1928,18 @@ export interface DispersionRun {
   warnings: number;
   /** `warnings`, by AERMOD message code (`aermod.out` itself is not committed). */
   warning_tally: { code: string; pathway: string; count: number; first: string }[];
+  /**
+   * How the run was executed (contract 2.19.0): empty for one AERMOD execution, else one entry
+   * per execution, each over a subset of the deck's receptors. The committed plotfiles are the
+   * same artifact either way; for a run made in parts `warnings` is the whole deck's count.
+   */
+  parts: {
+    receptors: number;
+    deck_sha256: string;
+    output_sha256: string;
+    warnings: number;
+    plotfiles: Record<string, string>; // averaging period → sha256 of the part's own plotfile
+  }[];
   synthetic: boolean;
 }
 
@@ -2054,6 +2110,23 @@ export interface OpenQuestionItem {
   signal?: string | null; // the cell's signal strength ("anchor"|"strong"|"moderate"|"watch")
 }
 
+/**
+ * The open questions that are `slug`'s OWN, out of a site's `open-questions` feed.
+ *
+ * A peer's feed is already its own. The reference build's is not, on purpose: Lima hosts the
+ * network's hypothesis matrix, so its feed carries every site's `[open]` cell, and the
+ * network-global `/wiki/open-questions` board reads exactly that. A per-site page reading the same
+ * feed raw publishes those threads under Lima's URL: `/network/lima/study/missing` listed "Open
+ * thread — H1 Water & Coercion @ van-wert" as one of "the site's open questions", with eight more.
+ *
+ * So a per-site reader filters here and the wiki does not. A matrix thread says whose it is in its
+ * id (`hyp:<hypothesis>:<site>`, minted by `watermark.site.open_questions`); a lead comes from the
+ * site's own leads store and is always its own.
+ */
+export function siteOpenQuestions(rows: readonly OpenQuestionItem[], slug: string): OpenQuestionItem[] {
+  return rows.filter((q) => q.origin !== "hypothesis" || q.id === `hyp:${q.hypothesis ?? ""}:${slug}`);
+}
+
 // --- corpus-index feed (`bosc.site.feeds.CorpusNodeItem`, issue #1573, epic #1560 wk C) ------
 /** The BOSC display kind of a corpus node — the yidam `class` folds several of these into one. */
 export type CorpusNodeKind =
@@ -2145,9 +2218,9 @@ export interface CatalogObserved {
   file_count: number;
   stale: boolean;
   asof?: string | null;
-  /** Where this copy stands against its own clock (contract 2.19.0, #2420). `stale` only ever
+  /** Where this copy stands against its own clock (contract 2.22.0, #2420). `stale` only ever
    *  meant `overdue`; the other three all arrived as `stale: false` and were all shown as fresh.
-   *  Absent or null = no verdict (a copy the site does not hold, or a pre-2.19 bundle). */
+   *  Absent or null = no verdict (a copy the site does not hold, or a pre-2.22 bundle). */
   standing?: "current" | "overdue" | "undated" | "uncheckable" | null;
 }
 /** How widely a `slug-scoped` dataset is held across the network (#2066).
@@ -2175,7 +2248,7 @@ export interface CatalogItem {
   license?: string | null;
   access_tier: string;
   site_scope: string;
-  /** Whether the dataset is this site's own (contract 2.20.0). False only on the reference
+  /** Whether the dataset is this site's own (contract 2.23.0). False only on the reference
    *  build, which also carries every other site's rows for the network catalog page. A bundle
    *  that predates the field carries only owned rows, so absent reads as owned. */
   own?: boolean;
@@ -2184,7 +2257,7 @@ export interface CatalogItem {
   /** The DECLARED pull date: typed into the catalog entry, one value for every site holding
    *  the dataset. The standing is measured against it; it is not this site's own date. */
   last_refreshed?: string | null;
-  /** The date THIS SITE's copy last changed in the repository, read from git (contract 2.20.0,
+  /** The date THIS SITE's copy last changed in the repository, read from git (contract 2.23.0,
    *  #2420). A floor, not a check date: a pull that returned identical data leaves no commit.
    *  Null when git has no answer (an uncommitted file, a shallow clone). Never show today. */
   last_changed?: string | null;

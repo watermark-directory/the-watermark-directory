@@ -40,6 +40,7 @@ const run: DispersionRun = {
   model_options: ["NonDFAULT", "CONC", "FLAT", "RURAL"],
   warnings: 2,
   warning_tally: [],
+  parts: [],
   synthetic: false,
 };
 

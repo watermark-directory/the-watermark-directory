@@ -65,6 +65,21 @@ campus dewatering wellfield. Which counties are committed, and what each census 
 is in the per-site notes under `instances/` — this file is about the source, not about a
 place.
 
+A file is named for the **county**, not the site that reads it: `sandusky.csv` is Sandusky
+County's and belongs to the `fremont` site, while the `sandusky` site sits in Erie County and
+reads `erie.csv`. Each site's note is named for the site.
+
+Every registered Ohio site has its own county's census on file. Two were pulled for a reviewed
+groundwater question; the other 36 were pulled in one pass on 2026-12-24 (#2419) so that a
+site's groundwater **place baseline** has a record to read whether or not a project is
+disclosed. Those 36 are **bulk pulls, not reviewed readings**: 265,587 wells of which none has
+been examined against a site's record. Their notes carry counts taken off the CSV and say so.
+
+A committed census does not by itself publish a groundwater screen for its site. The
+drawdown screen also needs a pumping stress the site's own cooling record stands behind
+(`watermark.hydrology.drawdown`); without one the county's wells are on file and nothing is
+screened.
+
 ## Known gaps & caveats (read before using)
 
 1. **Ohio only.** This is Ohio's well-log service. A non-Ohio watershed point (Fort
@@ -99,6 +114,27 @@ place.
 6. **`TOTAL_DEPTH = 0` and blank aquifers appear** for some non-standard logs
    (dry holes, sealings, incomplete transcriptions). Preserved verbatim; downstream
    code filters on `record_type` / non-null fields rather than mutating the census.
+
+7. **The public layer stops in spring 2020.** This file and the connector describe the
+   database as refreshed nightly. The layer the connector reads does not bear that out. Set
+   aside the five stray rows in item 8 and the newest completion date in every one of the 38
+   committed counties falls between 2019-12-05 and 2020-05-04, on pulls made in December
+   2026. In the four counties with a later-dated row, the next-newest log is inside that same
+   window. A census is therefore the wells logged up to spring 2020. A well drilled or sealed
+   since is not in it, and a count of logged wells is not a count of the wells in the ground
+   today.
+
+8. **Five rows carry a date outside their county's span, and three of them cannot be a
+   completion date** — `1199-01-20` (Defiance), `2098-01-19` (Montgomery) and `2099-12-13`
+   (Stark). The other two are `2021-07-21` (Auglaize) and `2024-10-17` (Portage), each the
+   only row in its file dated after May 2020. All five are preserved verbatim like every
+   other cell and counted as wells; each site's note leaves its own out of the date span it
+   reports. Anything that reads `completion_date` has to bound it at both ends.
+
+9. **`well_use` is blank on more than half the rows of the 36-county pull** (142,425 of
+   265,587). Counting the rows coded `DOMESTIC` therefore gives a floor on a county's
+   private wells, not their number, and the share that is blank varies widely by county —
+   each site's note gives its own.
 
 ## Field reference
 
@@ -141,10 +177,21 @@ modeled by `watermark.hydrology.dewatering` (per-well Cooper-Jacob cones superim
 - **Source:** Ohio DNR Water Well Locator (`waterwells.ohiodnr.gov`) — the well-log
   export (`WaterWell_CSV`) reconciled with the **sealing-report export**
   (`SealingReport_CSV`), both pulled **2026-07-28**. **Not connector-regenerable:** the
-  live ArcGIS MapServer the `ohio_waterwells` connector reads now shows only the **1 active**
-  `DEWATERING WELL` in Allen County — the 43 sealed wells have dropped off the active layer,
-  so only this manual export preserves the full operation. Owner is the operator company
+  ArcGIS MapServer layer the `ohio_waterwells` connector reads carries **none of the 44**,
+  the unsealed well (`3027949`) included, so only this manual export holds the operation.
+  The one `DEWATERING WELL` row in `allen.csv` is object id `396233`: a 66 ft limestone well
+  in Marion Township completed **1999-09-03**, about 11 miles from the campus and no part of
+  it. No row of `allen.csv` is dated after 2020-04-20 (caveat 7) and the campus wells were
+  completed from 2025-12-16 on, so the layer's cut-off excludes all 44, sealed or not, and
+  their absence from it says nothing about which are sealed. Owner is the operator company
   ("LMA"), not a private resident; no personal PII.
+- **Checked against the live layer on 2026-12-24** (layer 0, through the connector's query,
+  nothing written here): no feature has `WELL_NO` or `OBJECTID` `3027949`, or either one
+  anywhere in the campus record range `3027940`–`3029174`; Allen County has no American
+  Township log completed in 2025 or later; and the Allen County rows whose `WELL_USE`
+  contains `DEWATER` are the single row `396233`. Whether the Locator's record number is the
+  layer's `WELL_NO` is not established, which is why the date and township queries are the
+  ones this rests on.
 - **Method:** each well is matched to its sealing record by nearest coordinate (≤ 50 ft);
   the one well with no sealing within 50 ft (`3027949`, 58 ft to the nearest) is the active
   one. `sealed_date` is that nearest sealing's date; empty = active.
@@ -163,11 +210,21 @@ modeled by `watermark.hydrology.dewatering` (per-well Cooper-Jacob cones superim
 
 ### `lima-campus-dewatering` — Lima campus construction-dewatering wellfield (Ohio DNR)
 
-Source: Ohio DNR Water Well Locator (waterwells.ohiodnr.gov) — well-log export reconciled with the sealing-report export, both pulled 2026-07-28. Not connector-regenerable: the live MapServer now shows only the 1 active DEWATERING WELL (the 43 sealed wells dropped off the active layer). · License: Ohio public record · Access: public · Site scope: site:lima · Refresh: on-demand, last 2026-07-28
+Source: Ohio DNR Water Well Locator (waterwells.ohiodnr.gov) — well-log export reconciled with the sealing-report export, both pulled 2026-07-28. Not connector-regenerable: the public MapServer layer the ohio_waterwells connector reads carries none of the 44 wells. It holds no Allen County log completed after 2020-04-20, and its only Allen DEWATERING WELL row is object id 396233 (Marion Township, completed 1999-09-03), which is not a campus well. Checked live 2026-12-24: no feature for record 3027949. · License: Ohio public record · Access: public · Site scope: site:lima · Refresh: on-demand, last 2026-07-28
 
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/ohio-waterwells/lima-campus-dewatering.csv` | text/csv | no |
+
+### `ohio-waterwells-adams` — Ohio DNR water-well-log census — Adams
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:west-union · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Adams`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/adams.csv` | text/csv | no |
 
 ### `ohio-waterwells-allen` — Ohio DNR water-well-log census — Allen
 
@@ -179,6 +236,296 @@ Regenerate: `watermark waterwells --county Allen`
 | --- | --- | --- |
 | `reference/ohio-waterwells/allen.csv` | text/csv | no |
 
+### `ohio-waterwells-athens` — Ohio DNR water-well-log census — Athens
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:athens · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Athens`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/athens.csv` | text/csv | no |
+
+### `ohio-waterwells-auglaize` — Ohio DNR water-well-log census — Auglaize
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:wapakoneta · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Auglaize`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/auglaize.csv` | text/csv | no |
+
+### `ohio-waterwells-butler` — Ohio DNR water-well-log census — Butler
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:hamilton-middletown · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Butler`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/butler.csv` | text/csv | no |
+
+### `ohio-waterwells-champaign` — Ohio DNR water-well-log census — Champaign
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:urbana · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Champaign`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/champaign.csv` | text/csv | no |
+
+### `ohio-waterwells-clark` — Ohio DNR water-well-log census — Clark
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:springfield · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Clark`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/clark.csv` | text/csv | no |
+
+### `ohio-waterwells-clinton` — Ohio DNR water-well-log census — Clinton
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:wilmington · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Clinton`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/clinton.csv` | text/csv | no |
+
+### `ohio-waterwells-coshocton` — Ohio DNR water-well-log census — Coshocton
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:coshocton · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Coshocton`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/coshocton.csv` | text/csv | no |
+
+### `ohio-waterwells-cuyahoga` — Ohio DNR water-well-log census — Cuyahoga
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:cleveland · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Cuyahoga`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/cuyahoga.csv` | text/csv | no |
+
+### `ohio-waterwells-darke` — Ohio DNR water-well-log census — Darke
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:greenville · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Darke`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/darke.csv` | text/csv | no |
+
+### `ohio-waterwells-defiance` — Ohio DNR water-well-log census — Defiance
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:defiance · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Defiance`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/defiance.csv` | text/csv | no |
+
+### `ohio-waterwells-erie` — Ohio DNR water-well-log census — Erie
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:sandusky · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Erie`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/erie.csv` | text/csv | no |
+
+### `ohio-waterwells-fairfield` — Ohio DNR water-well-log census — Fairfield
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:lancaster · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Fairfield`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/fairfield.csv` | text/csv | no |
+
+### `ohio-waterwells-franklin` — Ohio DNR water-well-log census — Franklin
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:columbus · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Franklin`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/franklin.csv` | text/csv | no |
+
+### `ohio-waterwells-greene` — Ohio DNR water-well-log census — Greene
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:xenia · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Greene`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/greene.csv` | text/csv | no |
+
+### `ohio-waterwells-hancock` — Ohio DNR water-well-log census — Hancock
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:findlay · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Hancock`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/hancock.csv` | text/csv | no |
+
+### `ohio-waterwells-licking` — Ohio DNR water-well-log census — Licking
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:new-albany · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Licking`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/licking.csv` | text/csv | no |
+
+### `ohio-waterwells-lucas` — Ohio DNR water-well-log census — Lucas
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:toledo · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Lucas`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/lucas.csv` | text/csv | no |
+
+### `ohio-waterwells-mahoning` — Ohio DNR water-well-log census — Mahoning
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:youngstown · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Mahoning`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/mahoning.csv` | text/csv | no |
+
+### `ohio-waterwells-mercer` — Ohio DNR water-well-log census — Mercer
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:fort-recovery · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Mercer`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/mercer.csv` | text/csv | no |
+
+### `ohio-waterwells-miami` — Ohio DNR water-well-log census — Miami
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:troy-piqua · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Miami`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/miami.csv` | text/csv | no |
+
+### `ohio-waterwells-montgomery` — Ohio DNR water-well-log census — Montgomery
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:wpafb · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Montgomery`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/montgomery.csv` | text/csv | no |
+
+### `ohio-waterwells-pickaway` — Ohio DNR water-well-log census — Pickaway
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:ashville · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Pickaway`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/pickaway.csv` | text/csv | no |
+
+### `ohio-waterwells-pike` — Ohio DNR water-well-log census — Pike
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:piketon · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Pike`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/pike.csv` | text/csv | no |
+
+### `ohio-waterwells-portage` — Ohio DNR water-well-log census — Portage
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:shalersville · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Portage`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/portage.csv` | text/csv | no |
+
+### `ohio-waterwells-putnam` — Ohio DNR water-well-log census — Putnam
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:ottawa · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Putnam`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/putnam.csv` | text/csv | no |
+
+### `ohio-waterwells-richland` — Ohio DNR water-well-log census — Richland
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:mansfield · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Richland`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/richland.csv` | text/csv | no |
+
+### `ohio-waterwells-sandusky` — Ohio DNR water-well-log census — Sandusky
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:fremont · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Sandusky`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/sandusky.csv` | text/csv | no |
+
+### `ohio-waterwells-scioto` — Ohio DNR water-well-log census — Scioto
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:portsmouth · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Scioto`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/scioto.csv` | text/csv | no |
+
+### `ohio-waterwells-seneca` — Ohio DNR water-well-log census — Seneca
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:tiffin · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Seneca`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/seneca.csv` | text/csv | no |
+
 ### `ohio-waterwells-shelby` — Ohio DNR water-well-log census — Shelby
 
 Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:sidney · Refresh: annual (ttl 365d)
@@ -188,5 +535,65 @@ Regenerate: `watermark waterwells --county Shelby`
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/ohio-waterwells/shelby.csv` | text/csv | no |
+
+### `ohio-waterwells-stark` — Ohio DNR water-well-log census — Stark
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:canton · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Stark`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/stark.csv` | text/csv | no |
+
+### `ohio-waterwells-summit` — Ohio DNR water-well-log census — Summit
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:akron · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Summit`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/summit.csv` | text/csv | no |
+
+### `ohio-waterwells-trumbull` — Ohio DNR water-well-log census — Trumbull
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:lordstown · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Trumbull`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/trumbull.csv` | text/csv | no |
+
+### `ohio-waterwells-van-wert` — Ohio DNR water-well-log census — Van Wert
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:van-wert · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county "Van Wert"`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/van-wert.csv` | text/csv | no |
+
+### `ohio-waterwells-williams` — Ohio DNR water-well-log census — Williams
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:bryan · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Williams`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/williams.csv` | text/csv | no |
+
+### `ohio-waterwells-wood` — Ohio DNR water-well-log census — Wood
+
+Source: Ohio DNR, Division of Water Resources — water-well-log database, R.C. 1521.05 (contractor completion/sealing logs), public ArcGIS MapServer (layer 0) · License: Ohio public record · Access: public · Site scope: site:bowling-green · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark waterwells --county Wood`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-waterwells/wood.csv` | text/csv | no |
 
 <!-- catalog:end -->

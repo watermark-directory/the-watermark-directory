@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, computed_field
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, computed_field, model_validator
 
 from watermark.provenance import Confidence as Confidence
 from watermark.provenance import EvidenceRegister, source_is_verified
@@ -875,15 +875,43 @@ from watermark.sites import (
 #   it ran (its plotfiles' MODELING OPTIONS USED line), never the deck's request;
 #   `run.warning_tally` lists its warnings by message code, and `run.plotfiles[].statistic` is
 #   each plotfile's own header.
-# 2.19.0: `catalog[].observed.standing` (#2420) — where a dataset stands against its own clock:
+# 2.19.0: an `air-dispersion` row's `run` gains `parts`: how the committed run was executed.
+#   AERMOD is single-threaded, so `watermark air run` can run a deck as several executions at
+#   once, each over a subset of its receptors, and put the plotfile rows back in the order one
+#   execution writes them (`watermark.air.aermod.split`). The committed artifact is the same
+#   either way (the unsplit deck and one plotfile per period). `parts` is empty for one
+#   execution; otherwise it lists, per execution, its receptor count, the sha256 of the part deck
+#   it ran, of its own `aermod.out` and of each plotfile it wrote, and its own warning count. For
+#   such a run `run.output_sha256` is over the parts' `aermod.out` texts concatenated in part
+#   order, and `run.warnings` / `run.warning_tally` are the whole deck's as worked out from the
+#   parts' listings (a message every part repeats is counted as in the part that has most of it;
+#   an `RE`-pathway message, which one part holds, is summed). No value a reader renders moves.
+#   Additive for feed READERS; a pre-2.19 air-dispersion.schema.json rejects the new key — MINOR,
+#   schema refresh required.
+# 2.20.0: adds the `local-incentives` collection feed: what Ohio's CRA, enterprise zone and TIF
+#   registers say about each of a site's incentive instruments, one row per reviewed entry in
+#   `data/reference/odd-local-incentives/site-instruments.yaml` (`watermark.site.local_incentives`).
+#   A row carries the review status and the key it was matched on, the register's data date, the
+#   rate and term as listed, and every annual report as filed: tax paid and tax forgone under the
+#   source's own column names, a blank kept null. The impact study's `fiscal` chapter reads it, and
+#   can now reach `data`. A site with no reviewed entry ships no feed. MINOR: one additive feed; a
+#   pre-2.20 bundle has no register reading and its fiscal chapter reads as it did.
+# 2.21.0: a `local-incentives` row for a miss (`not_found`) gains what the miss rests on:
+#   `search_area`, `search_text`, `search_scope` and `search_county` as reviewed, plus
+#   `county_newest_date` (the latest date on any row the register holds for that county) and
+#   `instrument_adopted` (the date in the site's own register). All six are null on every other
+#   status. The fiscal chapter's sentence for a miss now says what was searched, and gives both
+#   dates where the county's newest row is the older. No verdict moves. Additive for feed READERS; a
+#   pre-2.21 local-incentives.schema.json rejects the new keys — MINOR, schema refresh required.
+# 2.22.0: `catalog[].observed.standing` (#2420) — where a dataset stands against its own clock:
 #   `current` (dated, inside its allowance), `overdue` (dated, past it), `undated` (on a schedule
 #   with no date to measure) or `uncheckable` (`on-demand` / `static`: on no schedule at all).
 #   `stale` is unchanged and equals `standing == "overdue"`. It exists because `stale: false`
 #   meant all of the other three, and the catalog pages rendered every one of them as "fresh":
 #   14 of 311 datasets could ever have read otherwise. `null` on a copy the site does not hold.
-#   Additive for feed readers; a pre-2.19 schema rejects the new key — MINOR, schema refresh
+#   Additive for feed readers; a pre-2.22 schema rejects the new key — MINOR, schema refresh
 #   required. A reader that finds no `standing` must show unknown, never fresh.
-# 2.20.0: `catalog[].last_changed` (#2420) — the date this site's own copy of a dataset last
+# 2.23.0: `catalog[].last_changed` (#2420) — the date this site's own copy of a dataset last
 #   changed in the repository, from git (the newest commit over the site's files of it). Before
 #   it a site had no date of its own for any source: `last_refreshed` is one hand-typed value for
 #   the whole network and `observed.asof` is null on every row, because no committed dataset
@@ -893,9 +921,9 @@ from watermark.sites import (
 #   Also `catalog[].own`: whether the dataset is the site's own. It is false only on the
 #   reference build, which carries every site's rows for the network-global `/about/catalog`
 #   page; a per-site listing of "this site's sources" there had no way to leave out another
-#   site's parcel layer. Both additive for feed readers; a pre-2.20 schema rejects the new
+#   site's parcel layer. Both additive for feed readers; a pre-2.23 schema rejects the new
 #   keys — MINOR, schema refresh required.
-CONTRACT_VERSION = "2.20.0"
+CONTRACT_VERSION = "2.23.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1700,6 +1728,95 @@ class ImpactStudyItem(BaseModel):
     modules: list[StudyModule] = Field(default_factory=list, exclude_if=lambda v: not v)
 
 
+# --- local-incentives feed (contract 2.20.0; `search_*` 2.21.0) ----------------
+IncentiveRegister = Literal["cra", "ez", "tif"]
+IncentiveMatchStatus = Literal["matched", "not_found", "not_expected", "outside_register"]
+
+
+class FiledTaxFigure(BaseModel):
+    """One tax figure on an annual report, as the local government filed it.
+
+    ``column`` is the source's own name for the field. It does not define ``cy`` or ``ytd``, so
+    neither is spelled out here. ``amount_usd`` is null where the source is blank: a blank is not
+    a zero, and no reader may treat it as one.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    property: Literal["real", "personal"]
+    measure: Literal["paid", "forgone"]
+    column: Literal["cy", "ytd", "previous year", "total"]
+    amount_usd: int | float | None
+
+
+class IncentiveAnnualReport(BaseModel):
+    """One year's report on an agreement. ``report_year`` is null where the source names none."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    report_year: int | None
+    figures: list[FiledTaxFigure]
+
+
+class LocalIncentiveItem(BaseModel):
+    """What the State's register says about one of a site's incentive instruments.
+
+    ``instrument`` is the id (or title) the site's own register uses. ``status`` is a reviewed
+    judgement: ``not_found`` is a fact about the register on ``register_data_date`` and never
+    evidence that the instrument does not exist or was not filed. The ``search_*`` fields say what
+    a miss rests on, and are null on every other status: ``search_area`` was looked up statewide,
+    and ``search_text`` in the register's one name column (the company on ``cra`` / ``ez``, the
+    project on ``tif``), statewide or, on a ``county`` scope, in ``search_county`` alone.
+    ``county_newest_date`` is the latest date on any row placed in that county and
+    ``instrument_adopted`` the date the site's own register gives. ``rate_pct`` and ``term_years``
+    are the listed real-property terms; the CRA register publishes no rate and the TIF register
+    no dollar figure. ``reports`` holds filings, not audits.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    instrument: str
+    register_kind: IncentiveRegister | None = Field(default=None, serialization_alias="register")
+    status: IncentiveMatchStatus
+    matched_on: str | None = None
+    search_area: str | None = None
+    search_text: list[str] | None = None
+    search_scope: Literal["statewide", "county"] | None = None
+    search_county: str | None = None  # the instrument's county, whatever the scope
+    county_newest_date: str | None = None
+    instrument_adopted: str | None = None
+    register_data_date: str | None = None
+    listed_name: str | None = None  # the company or project, as the register prints it
+    agreement_number: str | None = None
+    listed_date: str | None = None
+    rate_pct: int | float | None = None
+    term_years: int | float | None = None
+    # The first tax year the site's own instrument states for its exemption, with its cite.
+    # Null means no instrument on the record states one, which is not a finding that none began.
+    exemption_first_tax_year: int | None = None
+    exemption_first_tax_year_cite: str | None = None
+    reports: list[IncentiveAnnualReport] = Field(default_factory=list)
+    source_url: str | None = None
+    citation: Citation
+
+    @model_validator(mode="after")
+    def _dated(self) -> LocalIncentiveItem:
+        if self.status in ("matched", "not_found") and not (
+            self.register_kind and self.register_data_date
+        ):
+            raise ValueError(f"{self.instrument}: {self.status} names its register and data date")
+        if self.status == "matched" and not self.matched_on:
+            raise ValueError(f"{self.instrument}: a match names what it was matched on")
+        if self.status == "not_found" and not (self.search_area or self.search_text):
+            raise ValueError(f"{self.instrument}: a miss names what was searched")
+        if any(
+            (self.status == "not_found") != (where is not None)
+            for where in (self.search_scope, self.search_county)
+        ):
+            raise ValueError(f"{self.instrument}: a miss, and only a miss, names where it searched")
+        return self
+
+
 # --- corpus-index feed (issue #1573, epic #1560 workstream C) ------------------
 # One row per node of the yidam corpus mirror (`watermark.site.corpus_mirror`): the at-a-glance map
 # of the whole corpus. `kind` is the BOSC display kind (site/entity/person/concept/hypothesis/lead/
@@ -1928,7 +2045,7 @@ class CatalogItem(BaseModel):
     license: str | None = None
     access_tier: str  # public | keyed | throttled
     site_scope: str  # lima-legacy | slug-scoped | basin-shared
-    # Whether the dataset is this site's own (2.20.0). False only on the reference build, which
+    # Whether the dataset is this site's own (2.23.0). False only on the reference build, which
     # carries the whole catalog as the network host: a row there for another site's parcel layer
     # or another basin's dischargers is in the feed and is not one of Lima's sources. Decided by
     # `watermark.catalog.sites.owner_matches`, so the frontend does not re-derive ownership.
@@ -1939,7 +2056,7 @@ class CatalogItem(BaseModel):
     # the dataset. It is what the standing is measured against, and it is not this site's own.
     last_refreshed: str | None = None
     # THIS SITE's copy: the date (YYYY-MM-DD) of the newest commit that changed any of its files
-    # (2.20.0, #2420). Read from git, so nobody typed it. A floor, not a check date: a pull that
+    # (2.23.0, #2420). Read from git, so nobody typed it. A floor, not a check date: a pull that
     # returned identical bytes leaves no commit. `None` when git has no answer (an uncommitted
     # file, a site holding no copy, a shallow clone); render that as no date, never as today.
     last_changed: str | None = None

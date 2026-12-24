@@ -132,6 +132,12 @@ def corpus_peers(
         "(default: a fresh temp dir). Must sit OUTSIDE the repository: the binary resolves its "
         "root upward and would report on the repository's own mirror instead.",
     ),
+    jobs: int = typer.Option(
+        0,
+        "--jobs",
+        "-j",
+        help="Sites to check in parallel (0 = one per core, capped at 8; 1 = serial).",
+    ),
 ) -> None:
     """Run the yidam reports over every registered site's mirror and fail on a regression.
 
@@ -148,10 +154,17 @@ def corpus_peers(
         )
         raise typer.Exit(code=1)
 
+    import os
     import tempfile
 
+    if jobs < 0:
+        console.print("[red]--jobs must be 0 (auto) or a positive count[/].")
+        raise typer.Exit(code=1)
+    # The same default the `export --offline --all` sweep uses: one per core, capped at 8.
+    workers = jobs or min(os.cpu_count() or 1, 8)
+
     base = Path(workdir) if workdir else Path(tempfile.mkdtemp(prefix="watermark-corpus-peers-"))
-    verdicts = check_sites(base, base=get_settings())
+    verdicts = check_sites(base, base=get_settings(), workers=workers)
     for v in verdicts:
         mark = "[green]ok[/]" if v.passed else "[red]FAIL[/]"
         console.print(f"{mark} {v.site} — {v.graph_check.summary()}")
