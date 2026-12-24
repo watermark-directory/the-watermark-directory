@@ -340,6 +340,38 @@ def documents_hydrate_cmd(
         raise typer.Exit(1)
 
 
+@documents_app.command("redact")
+def documents_redact_cmd(
+    check: Annotated[
+        bool,
+        typer.Option("--check", help="Verify the committed redacted copies; write nothing."),
+    ] = False,
+) -> None:
+    """Make (or verify) the redacted public copies declared in `data/site/redactions.yaml`."""
+    from watermark.redacted_copies import MANIFEST_RELPATH, load_redactions, write_missing
+    from watermark.redacted_copies import check as check_copies
+
+    data_dir = get_settings().data_dir
+    if check:
+        findings = check_copies(data_dir)
+        for finding in findings:
+            console.print(f"[red]✗[/] {finding}", soft_wrap=True)
+        if findings:
+            raise typer.Exit(1)
+        console.print("[green]every redacted copy matches its entry[/]")
+        return
+    made = write_missing(data_dir, load_redactions(data_dir / MANIFEST_RELPATH))
+    for item, sha in made:
+        console.print(f"{item.copy_rel}\n  copy_sha256: {sha}", soft_wrap=True)
+    if made:
+        console.print(
+            f"Look at each redacted page, record copy_sha256 in {MANIFEST_RELPATH}, then run "
+            "`watermark documents manifest`, push the bytes, and `watermark documents redact --check`."
+        )
+    else:
+        console.print("no entry is waiting for a copy")
+
+
 @documents_app.command("sos-manifest")
 def documents_sos_manifest_cmd(
     check: Annotated[

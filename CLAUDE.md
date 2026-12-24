@@ -183,7 +183,11 @@ Where the rest lives:
   surveys) and nests **by site** (`history/allen-oh/`, `history/allen-in/`, …) so
   books for different watershed points don't collide. All claims from `history/`
   sources are tagged `[reference]`, never `[verified]`.
-  A directory named `<dir>-text/` is the one derived thing that tree admits (#1757): committed
+  Two derived things are admitted to that tree, each in a sibling of its source directory.
+  A directory named `<dir>-redacted/` holds the **redacted public copies** declared in
+  `data/site/redactions.yaml` (`watermark documents redact`): the entry keeps its source off the
+  public site, and a copy is never cited as the record.
+  A directory named `<dir>-text/` is the other (#1757): committed
   **text sidecars** for the legacy binaries (`.doc/.dot/.xls/.rtf`) in its `<dir>/` sibling,
   which have no in-process reader and would otherwise be unsearchable. They mirror the source
   layout, keep the source's full name plus `.txt`, and are pinned to their source's sha256 by a

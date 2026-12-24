@@ -183,7 +183,7 @@ const plural = (n: number, one: string, many = `${one}s`): string =>
  * envelope records none of them, so the rail cannot show them without making them up.
  */
 export function sourceStages(
-  entry: Pick<DocumentEntry, "available">,
+  entry: Pick<DocumentEntry, "available" | "redaction">,
   collectionTitle: string,
   reads: SourceReads,
   anchors: { reads: string; uses: string; custody: string },
@@ -199,7 +199,9 @@ export function sourceStages(
       label: "Ingested",
       reached: true,
       fact: entry.available
-        ? `Held as received · ${collectionTitle}`
+        ? entry.redaction?.role === "copy"
+          ? `Redacted copy, made by Watermark · ${collectionTitle}`
+          : `Held as received · ${collectionTitle}`
         : `Catalogued · bytes not held · ${collectionTitle}`,
       anchor: anchors.custody,
     },

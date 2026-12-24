@@ -50,7 +50,8 @@ For each document (or a representative sweep of the collection):
       below.
 - [ ] **Hold** — leave off the allowlist (default-deny; still dev/preview-viewable).
 - [ ] **Redacted derivative** — if there's public value, publish a clearly-labeled
-      redacted *copy* as a separate exhibit; never overwrite the source byte.
+      redacted *copy*, declared in [`redactions.yaml`](../../data/site/redactions.yaml) and made
+      with `watermark documents redact`; never overwrite the source byte.
 
 ## Recording the review
 

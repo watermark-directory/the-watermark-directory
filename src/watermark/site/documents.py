@@ -30,8 +30,15 @@ import yaml
 
 from watermark.logging import get_logger
 from watermark.pipeline.corpus import relpath_in_scope
+from watermark.redacted_copies import MANIFEST_RELPATH as REDACTIONS_RELPATH
+from watermark.redacted_copies import Redaction, load_redactions
 from watermark.site import exhibits as exhibits_mod
-from watermark.site.feeds import DocumentCollectionItem, DocumentItem, RenderClass
+from watermark.site.feeds import (
+    DocumentCollectionItem,
+    DocumentItem,
+    DocumentRedaction,
+    RenderClass,
+)
 from watermark.sites import CorpusScopeArg
 from watermark.text_sidecars import in_sidecar_tree
 from watermark.yamlio import safe_load
@@ -464,6 +471,7 @@ def export_documents(
     result = build_documents(
         documents_dir, exhibits=exhibits, mirror_base_url=mirror_base_url, allowlist=allowlist
     )
+    redactions = _redaction_index(allowlist.redactions if allowlist is not None else ())
     items: list[DocumentCollectionItem] = []
     for c in result.collections:
         entries = [
@@ -477,6 +485,7 @@ def export_documents(
                 published=e.published,
                 available=e.available,
                 download_url=e.download_url,
+                redaction=redactions.get(e.rel),
                 # duplicate_cluster / canonical_document_id / version / supersedes default here;
                 # apply_document_versions stamps them onto the clustered items afterward (#1590).
             )
@@ -491,6 +500,19 @@ def export_documents(
             )
         )
     return items
+
+
+def _redaction_index(redactions: Iterable[Redaction]) -> dict[str, DocumentRedaction]:
+    """``rel -> redaction`` for both halves of each pair, so either page can name the other."""
+    index: dict[str, DocumentRedaction] = {}
+    for r in redactions:
+        index[r.source] = DocumentRedaction(
+            role="original", counterpart=r.copy_rel, removed=r.removed, reason=r.reason
+        )
+        index[r.copy_rel] = DocumentRedaction(
+            role="copy", counterpart=r.source, removed=r.removed, reason=r.reason
+        )
+    return index
 
 
 @dataclass(frozen=True)
@@ -534,14 +556,19 @@ class PublishAllowlist:
       glob) back out of a cleared boundary. Withhold **wins over everything**, including the
       auto-included exhibits, so it is the authoritative way to keep a specific file off the
       public surface.
+    * **Redacted** — a source with a redacted copy (``data/site/redactions.yaml``) is refused the
+      same way, with no withhold rule needed. The copy publishes in its place.
     """
 
     collections: frozenset[str] = frozenset()
     globs: tuple[str, ...] = ()
     documents: frozenset[str] = frozenset()  # cleared exact rels, incl. auto-included exhibits
     withhold: PublishScope = PublishScope()  # declarative opt-out; wins over the cleared scope
+    redactions: tuple[Redaction, ...] = ()  # each one's source is never public; its copy may be
 
     def is_published(self, rel: str) -> bool:
+        if any(rel == r.source for r in self.redactions):
+            return False
         cleared = PublishScope(self.collections, self.globs, self.documents)
         return cleared.matches(rel) and not self.withhold.matches(rel)
 
@@ -585,6 +612,10 @@ def load_publish_allowlist(path: Path, *, exhibit_sources: Iterable[str] = ()) -
     file means nothing is cleared **except** the exhibits — which are always allowed because
     they're already published downloads. A boundary is cleared by hand only after the C2
     redaction pass; a withhold rule then carves individual files back out.
+
+    The redactions manifest beside it is read here rather than by each caller, so no build can
+    apply the policy without it. Unlike the policy file it raises when malformed: a dropped entry
+    would publish the original.
     """
     collections: list[str] = []
     globs: list[str] = []
@@ -618,6 +649,7 @@ def load_publish_allowlist(path: Path, *, exhibit_sources: Iterable[str] = ()) -
         globs=tuple(globs),
         documents=frozenset(documents),
         withhold=withhold,
+        redactions=tuple(load_redactions(path.with_name(Path(REDACTIONS_RELPATH).name))),
     )
 
 
