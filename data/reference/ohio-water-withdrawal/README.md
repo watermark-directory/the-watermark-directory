@@ -16,6 +16,11 @@ withdrawal is spending that water on evaporation + blowdown — so the reported
 withdrawal is the single strongest tell of over-cycling, and the reported **return**
 is its discharge peer (makeup − return ≈ consumptive).
 
+The same files carry the impact study's **water-supply baseline** (#2419,
+`watermark.site.study_baseline`): the county's registered withdrawals and what each reported
+taking, shown for the place whether or not a project is disclosed there. A site whose county
+has no file here reads a stated gap that names the pull.
+
 ## Source
 
 The DNR publishes the registry as a public **ArcGIS FeatureServer**:

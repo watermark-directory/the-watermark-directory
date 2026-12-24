@@ -12,7 +12,6 @@ import { siteRouteOffered } from "@watermark/core/readiness";
 import { withSite } from "@watermark/core/site";
 import { STUDY_BASELINE_ANCHOR, type StudyBaselineModel } from "@watermark/core/study";
 import FigureStat from "~/components/FigureStat.astro";
-import StudyGap from "./StudyGap.astro";
 import StudyStatusChip from "./StudyStatusChip.astro";
 
 interface Props {
@@ -79,7 +78,20 @@ const annex =
     )
   }
 
-  {b.gaps.map((gap) => <StudyGap gap={gap} />)}
+  {
+    /* Not the chapter's gap panel. That panel asks a reader to submit a withheld record and
+       links the gap inventory; a baseline's missing record is usually a public one this site
+       has not read yet, so it is stated plainly, with no ask. */
+    b.gaps.map((gap) => (
+      <div class="studybase-gap">
+        <p class="studybase-gapline">
+          <strong>Not on this site's record yet.</strong> This section would report {gap.wouldScreen}
+        </p>
+        <p class="studybase-gapneeds">It needs {gap.missingRecord}.</p>
+        {gap.producer && <p class="studybase-gapwho">Where it comes from: {gap.producer}.</p>}
+      </div>
+    ))
+  }
 
   {
     b.caveats.length > 0 && (
@@ -180,6 +192,24 @@ const annex =
     text-align: right;
     padding-right: 0;
     font-variant-numeric: tabular-nums;
+  }
+  .studybase-gap {
+    border-left: 3px solid var(--bosc-rule);
+    padding: 2px 0 2px 16px;
+    margin: 1.2rem 0 0;
+    max-width: 660px;
+  }
+  .studybase-gapline,
+  .studybase-gapneeds {
+    font-size: var(--fs-body-rel);
+    line-height: 1.55;
+    margin: 0 0 0.4rem;
+  }
+  .studybase-gapwho {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-muted);
+    margin: 0;
   }
   .studybase-caveats {
     font-size: var(--fs-sm-rel);

@@ -200,6 +200,23 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     expect(studyBaseline("lima", "air")?.status).toBe("partial");
   });
 
+  it("the water-supply baseline reads a county's register only where it is that county's", () => {
+    // Every site carries the block: figures where the county's register is committed, a
+    // stated gap where it is not.
+    for (const slug of bundled) expect(studyBaseline(slug, "water-supply"), slug).not.toBeNull();
+    for (const slug of ["lima", "urbana", "bowling-green"]) {
+      const b = studyBaseline(slug, "water-supply");
+      expect(b?.status, slug).toBe("partial");
+      expect(b?.table?.rows.length, slug).toBeGreaterThan(0);
+    }
+    // Fort Wayne is in Allen County, INDIANA. Ohio's Allen County register is Lima's, and the
+    // two county names resolve to one file. Fort Wayne must read a gap, never Lima's water.
+    const fortWayne = studyBaseline("fort-wayne", "water-supply");
+    expect(fortWayne?.status).toBe("gap");
+    expect(fortWayne?.stats).toEqual([]);
+    expect(JSON.stringify(fortWayne)).not.toContain("LIMA");
+  });
+
   it("local assessments appear only where their record does", () => {
     const hosting = new Map<string, string[]>();
     for (const slug of bundled) {
