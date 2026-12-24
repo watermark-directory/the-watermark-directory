@@ -736,6 +736,11 @@ pass_2026_12_24:
       The Amazon Data Services permittee search returned 46 rows on 2026-10-27, 16 of them Ohio's. It
       now returns 30, none of them Ohio's. The same table still returns 69 numbers beginning OHGH and
       377 beginning OHGR, so the query works. Bowling Green lost its coverages the same way.
+    requests: # all read 2026-12-24
+    - GET https://data.epa.gov/efservice/ICIS_PERMIT/EXTERNAL_PERMIT_NMBR/BEGINNING/OHGC/COUNT/JSON (0, the statewide count; the prefix is the whole class, not one permittee)
+    - the same request for BEGINNING/OHGH (69) and BEGINNING/OHGR (377)
+    - GET https://data.epa.gov/efservice/ICIS_PERMIT/PERMIT_NAME/CONTAINING/Amazon%20Data%20Services/JSON (30)
+    - GET https://echodata.epa.gov/echo/dfr_rest_services.get_dfr?output=JSON&p_id=OHGC16923 ("invalid")
     do_not_read_it_as: A termination of the campus's coverage. The state coverage is 1GC10596, and it is read on eDoc.
     corrects_a_do_not: >-
       The standing advice to test the "Ohio flatline" against the newest created_date no longer
@@ -743,6 +748,11 @@ pass_2026_12_24:
   - trigger: Sidney WWTP OH0027421, Q3 2026
     tag: '[verified]'
     extract: ICIS-NPDES 2026-12-18, compliance window end 2026-09-30
+    source: >-
+      EPA ECHO, read 2026-12-24. Status, schedule event, E. coli (parameter 31648) and DEHP (39100):
+      dfr_rest_services.get_dfr, p_id OH0027421. Flow: eff_rest_services.get_effluent_chart, p_id
+      OH0027421, parameter_code 50050, 07/01/2026 to 12/24/2026, outfall 001. No response file is
+      committed; raw API responses are not kept in this repository.
     answer: >-
       STILL IN SIGNIFICANT NONCOMPLIANCE, NOW A SECOND QUARTER. Q3 2026 reads "Significant/Category I
       Noncompliance" on permit-schedule violations. The open event is 3601275641, "Achieve Final

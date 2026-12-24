@@ -49,7 +49,8 @@ meta:
     (data/documents/oepa/bowling-green/filename-map.yaml). (2) EPA ECHO for both statutes:
     dfr_rest_services.get_dfr and eff_rest_services.get_effluent_chart for the CWA side
     (OH0024139, FRS 110002321005), get_dfr for the SDWA side (OH8700311 and OH8752212), all read
-    2026-08-01 against the ICIS-NPDES and SDWIS extract dates above. (3) ECHO's CWA facility
+    2026-08-01 against the extracts current then (ICIS-NPDES 2026-07-24, SDWIS 2026-07-09), which are
+    not the later ones in federal_extract_dates above. (3) ECHO's CWA facility
     index for Wood County (FIPS 39173), swept for construction general permit coverages under
     master permit OHC000000 — the route that answered the construction-stormwater question the
     issue had carried as open. (4) The City's own Utilities Department publications for the
@@ -968,9 +969,9 @@ next_check:
       BEFORE reading any figure, read SystemExtractDates. On 2026-09-16 the Ottawa watch found
       SDWIS still at its 2026-07-09 extract — ten weeks unchanged — which meant every SDWA figure
       ECHO returned was the SAME READING that file already held, not a fresh confirmation of it.
-      This file records the identical pair of extract dates (ICIS-NPDES 2026-07-24, SDWIS
-      2026-07-09), so the same trap is waiting here. If SDWIS has not moved, the drinking-water
-      side is UNANSWERABLE and must be recorded as unknown, not as unchanged.
+      Compare against meta.federal_extract_dates, which holds the extracts this file was last read
+      against. If SDWIS has not moved past the date there, the drinking-water side is UNANSWERABLE
+      and must be recorded as unknown, not as unchanged.
     and_check_the_state_portal: >-
       The same Ottawa pass found a Director's Final Findings and Orders on the Ohio EPA eDocument
       portal that ECHO did not know about, thirteen days after it issued. For anything about

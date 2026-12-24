@@ -549,11 +549,12 @@ next_check:
     operation — so the first week of the following month is when there is something new to look
     for. Next: 2027-02-05.
   why_not_monthly: >-
-    Every dated obligation this watch tracks is quarterly or slower, and its single most
-    informative route (the OPSB docket) is access-blocked, so a monthly pass would re-confirm a
-    block eleven more times a year without reaching a new instrument. The eDoc air route moves
-    only when a permit action occurs, and the next scheduled one is the Title V application in
-    mid-2028.
+    Every dated obligation this watch tracks is quarterly or slower. The most informative route, the
+    OPSB docket, still rejects scripts, so no automated monthly check can read it. A rendered browser
+    has reached it since 2026-12-24 and can find new filings, but that is a manual read of a few
+    documents per sitting, and the quarterly filing schedule is what gives it something to find. The
+    eDoc air route moves only when a permit action occurs, and the next scheduled one is the Title V
+    application in mid-2028.
   dated_triggers:
   - date: '2026-11-05'
     answered_on: '2026-12-24'
@@ -577,7 +578,7 @@ next_check:
       and Condition 31 requires the BESS decommissioning plan, cost estimate and performance bond
       at least 30 days BEFORE the batteries are commissioned — so the bond filing precedes the
       in-service date and is the earlier signal.
-    route: OPSB docket (blocked); OPSB's own gas case-status table; eDoc
+    route: OPSB docket in a RENDERED browser (scripts are blocked); OPSB's own gas case-status table; eDoc
   - date: '2028-08-01'
     what: >-
       The Title V operating permit application. Final PTI P0139272 Standard Term 12 gives twelve

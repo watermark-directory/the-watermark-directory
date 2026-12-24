@@ -221,6 +221,19 @@ pass_2026_12_24:
   routes_run:
   - Ohio EPA eDocument portal, Secondary ID 2PD00008 (173 documents; control docid 3940058 served its 241,518 bytes)
   - EPA ECHO get_dfr and get_effluent_chart (74062, 74063) for OH0025135, ICIS-NPDES extract 2026-12-18
+  echo_source:
+    pulled: '2026-12-24'
+    extract: ICIS-NPDES 2026-12-18
+    compliance_report: >-
+      https://echodata.epa.gov/echo/dfr_rest_services.get_dfr?output=JSON&p_id=OH0025135. Supplies
+      federal_record_lags, including the event IDs and the compliance_window counts.
+    effluent_charts: >-
+      https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0025135&start_date=07/01/2026&end_date=12/24/2026,
+      once with parameter_code=74062 (occurrences) and once with 74063 (volume). Supplies
+      overflow_series_extended, including the NODI codes.
+    captured_file: >-
+      None committed. Raw API responses are not kept in this repository, so the requests above are the
+      citation. ECHO serves only its current extract, so a later pull may differ.
   ltcp_addendum:
     tag: '[verified]'
     answer: FILED. The City submitted the LTCP Amendment on 2026-10-29, three days before it was due.
