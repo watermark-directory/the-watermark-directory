@@ -41,6 +41,13 @@ const MAX_DEPTH_BELOW_SITE_ROOT = 6;
 const DOC_CONTENT_BUDGET = 200 * 1024;
 
 /**
+ * Where a site's documents landing and its `catalog.json` are built, under `/network/<site>/`.
+ * One spelling for the two guards that need it (page weight, permalink coverage): #2359 moved
+ * this address and the copy that was not updated went on passing by matching nothing.
+ */
+const DOCS_LANDING = "record/documents";
+
+/**
  * Filenames that must never appear as a URL segment. These are files a records custodian swept
  * up with the responsive records — Windows thumbnail caches and the sidecars Office writes when
  * a document is saved as a web page. They stay in the corpus, stay listed in their production's
@@ -278,7 +285,7 @@ for (const { file, route } of all) {
     .sort((a, b) => a - b);
   const floor = sizes[Math.floor(sizes.length * 0.1)] ?? 0;
   const docPages = sitePages.filter(
-    ({ route }) => route.includes("/record/documents") || /\/doc\/[^/]+$/.test(route),
+    ({ route }) => route.includes(`/${DOCS_LANDING}`) || /\/doc\/[^/]+$/.test(route),
   );
   const over = docPages
     .map(({ file, route }) => ({ route, content: statSync(file).size - floor }))
@@ -363,12 +370,33 @@ for (const { file, route } of all) {
 // a site's catalog says how many of its files are routable, and exactly that many permalink
 // pages must exist. Too few means a cited document lost its page; too many means the routing
 // filter let machine exhaust back into the URL space.
+//
+// This guard finds its sites by the documents landing, so it is only as good as the address it
+// looks for. #2359 moved that landing from `/site/documents` to `/record/documents`; the pattern
+// here kept the old one, matched no route, looped zero times and reported nothing — a pass
+// indistinguishable from a clean build. Two things now keep that from recurring: the address is
+// `DOCS_LANDING`, shared with the page-weight guard above so the two cannot disagree about where
+// the document layer lives; and the guard is checked from BOTH ends — a site with permalink
+// pages and no catalog it was counted against is a failure, and so is a build that carries
+// permalink pages while this guard counted none.
 function checkPermalinkCoverage() {
+  const landing = new RegExp(`^network/([^/]+)/${DOCS_LANDING}$`);
+  const builtPages = (site) => {
+    const docDir = join(DIST, "network", site, "doc");
+    return existsSync(docDir)
+      ? readdirSync(docDir).filter((d) => existsSync(join(docDir, d, "index.html"))).length
+      : 0;
+  };
+  const checked = new Set();
+  let matched = 0;
+  let pages = 0;
+  let unrouted = 0;
   for (const { route } of all) {
-    const m = /^network\/([^/]+)\/site\/documents$/.exec(route);
+    const m = landing.exec(route);
     if (!m) continue;
     const site = m[1];
-    const catalogPath = join(DIST, "network", site, "site", "documents", "catalog.json");
+    checked.add(site);
+    const catalogPath = join(DIST, "network", site, DOCS_LANDING, "catalog.json");
     if (!existsSync(catalogPath)) {
       failures.push(`${site}: documents landing built but no catalog.json beside it`);
       continue;
@@ -376,10 +404,7 @@ function checkPermalinkCoverage() {
     const { rows } = JSON.parse(readFileSync(catalogPath, "utf-8"));
     // `x` carries the non-routable reason; "" means this file gets a page.
     const expected = rows.filter((r) => r.x === "").length;
-    const docDir = join(DIST, "network", site, "doc");
-    const built = existsSync(docDir)
-      ? readdirSync(docDir).filter((d) => existsSync(join(docDir, d, "index.html"))).length
-      : 0;
+    const built = builtPages(site);
     if (built !== expected) {
       failures.push(
         `${site}: ${expected.toLocaleString("en-US")} routable documents but ` +
@@ -387,12 +412,30 @@ function checkPermalinkCoverage() {
           (built < expected ? "a cited document lost its page" : "a non-routable file gained one"),
       );
     } else {
-      console.log(
-        `check-routes: ${site} — ${built.toLocaleString("en-US")} documents, ` +
-          `${(rows.length - expected).toLocaleString("en-US")} catalogued but not routed`,
-      );
+      matched++;
+      pages += built;
+      unrouted += rows.length - expected;
     }
   }
+
+  // The other end: every site that built permalink pages must have been counted above. This is
+  // the half that would have caught the stale address — it starts from the pages, which exist
+  // whatever the landing is called.
+  const networkDir = join(DIST, "network");
+  const uncounted = existsSync(networkDir)
+    ? readdirSync(networkDir).filter((site) => !checked.has(site) && builtPages(site) > 0)
+    : [];
+  if (uncounted.length > 0) {
+    failures.push(
+      `${uncounted.length} site(s) built document permalink pages but no documents landing at ` +
+        `/network/<site>/${DOCS_LANDING}/ to count them against — if the landing moved, move ` +
+        `DOCS_LANDING with it: ${uncounted.slice(0, 5).join(", ")}`,
+    );
+  }
+  console.log(
+    `check-routes: ${pages.toLocaleString("en-US")} document permalink pages match their catalogs ` +
+      `on ${matched} of ${checked.size} site(s) · ${unrouted.toLocaleString("en-US")} catalogued but not routed`,
+  );
 }
 checkPermalinkCoverage();
 
