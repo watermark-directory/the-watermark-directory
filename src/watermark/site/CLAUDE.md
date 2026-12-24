@@ -52,11 +52,13 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   `inquiry`. It is handed the feeds with `facility` removed, so it cannot read the project.
   Python only, like a module. ⚠️ **A chapter with no baseline defined ships no block. Never
   register a placeholder that says a record is missing**: the absence means "not built yet",
-  and most of the records a later baseline needs are committed and simply not in a feed. Five
+  and most of the records a later baseline needs are committed and simply not in a feed. Six
   are defined today: `air` (from `rsei`), `water-supply` (the county's Ohio DNR withdrawal
   register), `heat` (USGS's published low flows at the site's registered gages),
-  `groundwater` (the county's Ohio DNR well-log census) and `stormwater` (NOAA Atlas 14 and
-  NASA POWER at the site's own point), the last four read through `PlaceRecords`. ⚠️ **A county-keyed record must be checked
+  `groundwater` (the county's Ohio DNR well-log census), `stormwater` (NOAA Atlas 14 and
+  NASA POWER at the site's own point) and `fiscal` (the State's local property-tax
+  registers, keyed by county FIPS), the last five read through `PlaceRecords`. Only
+  `balance` has none, by design. ⚠️ **A county-keyed record must be checked
   against the site's state.** "Allen County" is Lima's in Ohio and Fort Wayne's in Indiana, and
   `county_slug` gives both the same file name. See `docs/impact-study-feed.md` §7.
 - **`offline.py`** writes the offline `web/sites/<slug>/` bundles (`export --offline [--all]`):

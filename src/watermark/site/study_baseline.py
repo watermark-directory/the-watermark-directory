@@ -26,7 +26,7 @@ Three rules, each enforced here or in the model and not left to convention:
 Composed in Python only, like :mod:`watermark.site.study_modules`. There is no ``study.ts``
 mirror; the frontend renders the block as shipped.
 
-Five baselines are defined today.
+Six baselines are defined today.
 
 ``air`` reads the county's Toxics Release Inventory rows in the ``rsei`` feed. It replaces a
 render-time read of the same feed that the frontend's Watch panel made for itself, which showed
@@ -60,6 +60,14 @@ key is the gage number, which no two streams share, so there is no name to confu
 covers Ohio gages, and not all of them: a registered gage it leaves out is named in a caveat,
 and a site none of whose gages it lists reads a gap that says so. The figures are the
 publisher's own strings.
+
+``fiscal`` reads the local property-tax deals already filed for the county: the Ohio
+Department of Development's community reinvestment area, enterprise zone and tax increment
+financing registers (``data/reference/odd-local-incentives/``). The key is the county's FIPS
+code as the pull record states it, never the county's name, so Fort Wayne cannot read Allen
+County, Ohio. It counts deals and prints no dollar figure: that folder's README is plain that
+an exempted value is not tax forgone. A county the registers hold nothing for reads zero, which
+is a finding about what was filed, with caveats for what a filing register cannot show.
 """
 
 from __future__ import annotations
@@ -95,6 +103,25 @@ _OHIO_FIPS = "39"
 
 
 @dataclass(frozen=True)
+class CountyIncentives:
+    """One county's rows in the State's three local property-tax registers, cells verbatim."""
+
+    county: str
+    cra: tuple[Mapping[str, str], ...]
+    ez: tuple[Mapping[str, str], ...]
+    tif: tuple[Mapping[str, str], ...]
+    # register key -> the State's own data date for it
+    data_dates: Mapping[str, str]
+    # TIF projects the State's map counts for this county beyond what its export returned.
+    tif_shortfall: int = 0
+    # TIF rows statewide that name no county, so are filed under none.
+    tif_unplaced: int = 0
+
+    def rows(self, register: str) -> tuple[Mapping[str, str], ...]:
+        return {"cra": self.cra, "ez": self.ez, "tif": self.tif}[register]
+
+
+@dataclass(frozen=True)
 class PlaceRecords:
     """The committed, place-keyed records a baseline reads that are not bundle feeds.
 
@@ -119,6 +146,9 @@ class PlaceRecords:
     # USGS's published low-flow statistics for those of the gages its Ohio report lists, in
     # the same order. None where the report is not committed, and for every site outside Ohio.
     low_flows: tuple[GageLowFlow, ...] | None = None
+    # The county's rows in Ohio's local property-tax registers. None where the county is not in
+    # the pull, which is every site outside Ohio.
+    incentives: CountyIncentives | None = None
 
     @property
     def county(self) -> str:
@@ -141,6 +171,9 @@ def load_place_records(profile: SiteProfile, data_dir: Path) -> PlaceRecords:
         data_dir, profile.climatology_relpath, profile.nasa_power_lat, profile.nasa_power_lon
     )
     gages = tuple(g for g in profile.nwis_sites if g.isdigit())
+    incentives = _read_incentives(
+        data_dir / "reference" / "odd-local-incentives", profile.rsei_fips or ""
+    )
     if state_fips != _OHIO_FIPS:
         return PlaceRecords(
             county_name=profile.county_name,
@@ -148,6 +181,7 @@ def load_place_records(profile: SiteProfile, data_dir: Path) -> PlaceRecords:
             design_storms=storms,
             climate=climate,
             gages=gages,
+            incentives=incentives,
         )
     slug = county_slug(profile.county_name)
     reference = data_dir / "reference"
@@ -158,6 +192,7 @@ def load_place_records(profile: SiteProfile, data_dir: Path) -> PlaceRecords:
         climate=climate,
         gages=gages,
         low_flows=_read_low_flows(table_path(data_dir), gages),
+        incentives=incentives,
         withdrawals=_read_withdrawals(reference / "ohio-water-withdrawal" / f"{slug}.yaml", slug),
         wells=_read_wells(reference / "ohio-waterwells" / f"{slug}.csv", slug),
     )
@@ -188,6 +223,61 @@ def _read_point_file(
     if abs(at_lat - lat) > _POINT_TOLERANCE_DEG or abs(at_lon - lon) > _POINT_TOLERANCE_DEG:
         return None
     return dict(doc)
+
+
+def _read_incentives(folder: Path, fips: str) -> CountyIncentives | None:
+    """The county's rows in the three registers, or None when the pull does not hold it.
+
+    The pull record names every county it covers with its FIPS code, and that code is the key.
+    A register whose rows for the county do not add up to the pull record's own count is out of
+    step with it, and the whole county is treated as absent.
+    """
+    record = folder / "pull.yaml"
+    if not fips or not record.is_file():
+        return None
+    pull = safe_load(record.read_text(encoding="utf-8"))
+    counties = pull.get("counties") if isinstance(pull, Mapping) else None
+    if not isinstance(counties, Mapping):
+        return None
+    named = [
+        (str(name), entry)
+        for name, entry in counties.items()
+        if isinstance(entry, Mapping) and str(entry.get("fips") or "") == fips
+    ]
+    if len(named) != 1:
+        return None
+    county, counts = named[0]
+    registers = pull.get("registers")
+    registers = registers if isinstance(registers, Mapping) else {}
+    filed: dict[str, tuple[Mapping[str, str], ...]] = {}
+    dates: dict[str, str] = {}
+    for key in ("cra", "ez", "tif"):
+        path = folder / f"{key}.csv"
+        if not path.is_file():
+            return None
+        rows = tuple(
+            r
+            for r in csv.DictReader(io.StringIO(path.read_text(encoding="utf-8")))
+            if (r.get("network_county") or "") == county
+        )
+        if len(rows) != counts.get(key):
+            return None
+        filed[key] = rows
+        meta = registers.get(key)
+        if isinstance(meta, Mapping) and meta.get("source_data_date"):
+            dates[key] = str(meta["source_data_date"])
+    tif = registers.get("tif")
+    tif = tif if isinstance(tif, Mapping) else {}
+    shortfall = tif.get("shortfall_by_county")
+    return CountyIncentives(
+        county=county,
+        cra=filed["cra"],
+        ez=filed["ez"],
+        tif=filed["tif"],
+        data_dates=dates,
+        tif_shortfall=int(shortfall.get(county, 0)) if isinstance(shortfall, Mapping) else 0,
+        tif_unplaced=int(tif.get("rows_without_a_county") or 0),
+    )
 
 
 def _read_low_flows(path: Path, gages: tuple[str, ...]) -> tuple[GageLowFlow, ...] | None:
@@ -1128,6 +1218,174 @@ def _low_flow_baseline(payloads: Mapping[str, Any], records: PlaceRecords) -> St
     )
 
 
+# --- fiscal: the local tax deals already on file -------------------------------------------
+
+_DEALS_TITLE = "The tax deals already on file in this county"
+_DEALS_DEK = (
+    "Three kinds of local property-tax deal that Ohio's local governments file with the "
+    "State. Community reinvestment area and enterprise zone agreements exempt new investment "
+    "from tax. Tax increment financing (TIF) redirects it. A new deal joins these."
+)
+_DEALS_SOURCE = "Ohio Department of Development"
+_DEALS_SCOPE = (
+    "counts only — this baseline reads how many deals are on file, and no figure for the "
+    "tax they exempt"
+)
+_DEALS_WOULD_SCREEN = (
+    "how many local property-tax deals are already on file in this county, before any new one."
+)
+_DEALS_CAVEAT_FILED = (
+    "These registers hold what local governments filed with the State. A deal that was never "
+    "filed is not here, and the registers do not say which are missing."
+)
+_DEALS_CAVEAT_SIZE = (
+    "A count of deals says nothing about their size. The registers publish no dollar figure "
+    "for a TIF, and an exempted value is not the tax forgone."
+)
+_DEALS_CAVEAT_AREAS = (
+    "The community reinvestment area register lists agreements, not areas. An area with no "
+    "agreement, or an older one where owners claim the exemption by application, does not "
+    "appear."
+)
+# register key -> (stat label, the column its agreement date sits in)
+_REGISTERS = {
+    "cra": ("Community reinvestment area agreements", "agreement_date"),
+    "ez": ("Enterprise zone agreements", "agreement_date"),
+    "tif": ("Tax increment financing projects", "date"),
+}
+_REGISTER_WORDS = {
+    "cra": "Community reinvestment area",
+    "ez": "Enterprise zone",
+    "tif": "Tax increment financing",
+}
+
+
+def _deals_gap(records: PlaceRecords) -> StudyBaseline:
+    if records.state_fips == _OHIO_FIPS:
+        gap = StudyGap(
+            would_screen=_DEALS_WOULD_SCREEN,
+            missing_record=(
+                "the county's entries in Ohio's registers of local property-tax deals, which "
+                "have not been pulled into this site's record"
+            ),
+            producer="the Ohio Department of Development, which publishes the registers",
+        )
+    else:
+        gap = StudyGap(
+            would_screen=_DEALS_WOULD_SCREEN,
+            missing_record=(
+                "a state register of local property-tax deals for this county; the ones this "
+                "baseline reads cover Ohio only"
+            ),
+            producer="the state agency that registers local tax deals here",
+        )
+    return StudyBaseline(
+        title=_DEALS_TITLE,
+        dek=_DEALS_DEK,
+        status="gap",
+        status_reasons=[gap.missing_record],
+        gaps=[gap],
+    )
+
+
+def _active(rows: tuple[Mapping[str, str], ...]) -> int | None:
+    """How many rows the register marks Active, or None where it carries no status at all."""
+    if not any("status" in r for r in rows):
+        return None
+    return sum(1 for r in rows if (r.get("status") or "").strip().lower() == "active")
+
+
+def _year_span(rows: tuple[Mapping[str, str], ...], column: str) -> tuple[str, str]:
+    """(earliest, latest) agreement year, each a dash where no row carries a date."""
+    years = sorted(y for r in rows if (y := (r.get(column) or "").strip()[:4]).isdigit())
+    return (years[0], years[-1]) if years else ("—", "—")
+
+
+def _deals_baseline(payloads: Mapping[str, Any], records: PlaceRecords) -> StudyBaseline:
+    """The local property-tax deals filed for the county, from the State's three registers."""
+    deals = records.incentives
+    if deals is None:
+        return _deals_gap(records)
+
+    place = f"{deals.county} County, OH"
+    stats: list[StudyStat] = []
+    rows: list[list[str]] = []
+    for key, (label, date_column) in _REGISTERS.items():
+        filed = deals.rows(key)
+        active = _active(filed)
+        sub = place if active is None or not filed else f"{active:,} marked active · {place}"
+        stats.append(
+            StudyStat(
+                label=label,
+                value=f"{len(filed):,}",
+                unit="on the register",
+                evidence="verified",
+                basis="grounded",
+                sub=sub,
+                source=_DEALS_SOURCE,
+            )
+        )
+        earliest, latest = _year_span(filed, date_column)
+        rows.append(
+            [
+                _REGISTER_WORDS[key],
+                f"{len(filed):,}",
+                "—" if active is None else f"{active:,}",
+                earliest,
+                latest,
+                deals.data_dates.get(key, "—"),
+            ]
+        )
+
+    caveats = [_DEALS_CAVEAT_FILED, _DEALS_CAVEAT_SIZE, _DEALS_CAVEAT_AREAS]
+    numbers = [n for r in deals.ez if (n := (r.get("agreement_number") or "").strip())]
+    repeated = len(numbers) - len(set(numbers))
+    if repeated:
+        caveats.append(
+            f"The enterprise zone list repeats {repeated} agreement "
+            f"{'number' if repeated == 1 else 'numbers'} here. Some are one agreement listed "
+            "twice, so the count may run high."
+        )
+    if deals.tif_shortfall:
+        caveats.append(
+            f"The State's own map counts {deals.tif_shortfall} more TIF "
+            f"{'project' if deals.tif_shortfall == 1 else 'projects'} in this county than its "
+            "export returned."
+        )
+    if deals.tif_unplaced:
+        caveats.append(
+            f"{deals.tif_unplaced} TIF projects on the register name no county. They are "
+            "counted in no county, and one could belong here."
+        )
+    return StudyBaseline(
+        title=_DEALS_TITLE,
+        dek=_DEALS_DEK,
+        status="partial",
+        status_reasons=[_DEALS_SCOPE],
+        stats=stats,
+        table=StudyBaselineTable(
+            caption=(
+                "What each register holds for this county. The enterprise zone list carries "
+                "no status."
+            ),
+            columns=[
+                StudyBaselineColumn(label="Register"),
+                StudyBaselineColumn(label="On file", numeric=True),
+                StudyBaselineColumn(label="Marked active", numeric=True),
+                StudyBaselineColumn(label="Earliest", numeric=True),
+                StudyBaselineColumn(label="Latest", numeric=True),
+                StudyBaselineColumn(label="State's data date", numeric=True),
+            ],
+            rows=rows,
+        ),
+        caveats=caveats,
+        sources=[
+            "Ohio Department of Development — community reinvestment area, enterprise zone "
+            f"and tax increment financing registers — {place}"
+        ],
+    )
+
+
 # chapter id → its baseline composer, in chapter order. A chapter absent from this map has no
 # baseline DEFINED and ships no block. Add one by registering a composer; never by adding a
 # placeholder that says a record is missing.
@@ -1137,6 +1395,7 @@ BASELINES: dict[str, Callable[[Mapping[str, Any], PlaceRecords], StudyBaseline]]
     "groundwater": _wells_baseline,
     "stormwater": _rain_baseline,
     "air": _air_baseline,
+    "fiscal": _deals_baseline,
 }
 
 
@@ -1155,4 +1414,10 @@ def build_study_baselines(
     return {chapter: compose(place_only, place) for chapter, compose in BASELINES.items()}
 
 
-__all__ = ["BASELINES", "PlaceRecords", "build_study_baselines", "load_place_records"]
+__all__ = [
+    "BASELINES",
+    "CountyIncentives",
+    "PlaceRecords",
+    "build_study_baselines",
+    "load_place_records",
+]

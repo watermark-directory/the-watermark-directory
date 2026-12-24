@@ -217,6 +217,26 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     expect(JSON.stringify(fortWayne)).not.toContain("LIMA");
   });
 
+  it("the fiscal baseline counts a county's filed tax deals and prints no dollar figure", () => {
+    for (const slug of bundled) {
+      const b = studyBaseline(slug, "fiscal");
+      expect(b, slug).not.toBeNull();
+      expect(JSON.stringify(b), slug).not.toContain("$");
+      if (b?.status === "gap") continue;
+      // Three registers, three counts, in one order.
+      expect(
+        b?.stats.map((s) => s.unit),
+        slug,
+      ).toEqual(Array(3).fill("on the register"));
+      expect(b?.table?.rows.length, slug).toBe(3);
+    }
+    // Allen County, Indiana is not Allen County, Ohio.
+    expect(studyBaseline("lima", "fiscal")?.status).toBe("partial");
+    expect(studyBaseline("fort-wayne", "fiscal")?.status).toBe("gap");
+    // A county the pull covers and found nothing for reads zero, not a gap.
+    expect(studyBaseline("west-union", "fiscal")?.stats.map((s) => s.value)).toEqual(["0", "0", "0"]);
+  });
+
   it("the heat baseline reads published low flow at a site's own gages, or says which it lacks", () => {
     for (const slug of bundled) {
       const b = studyBaseline(slug, "heat");
