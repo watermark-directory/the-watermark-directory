@@ -7,10 +7,16 @@ description: Install uv (with its wheel cache), Python 3.11, and the project's d
 runs:
   using: composite
   steps:
+    # No uv cache, deliberately. `setup-uv` prunes the cache before saving it, on the reasoning
+    # that a pre-built wheel is quicker to download than to restore — so what it restored here
+    # was 2.7 GB that held none of the wheels: ~42 s of download + untar per job, after which
+    # `uv sync` fetched all 155 packages from PyPI anyway, in ~12 s. Nothing in this project
+    # builds from source (the one thing a pruned cache keeps), so there is nothing worth
+    # restoring. Measured on eleven jobs a run; the restore was about a third of all runner time.
     - name: Install uv
       uses: astral-sh/setup-uv@v5
       with:
-        enable-cache: true
+        enable-cache: false
 
     - name: Set up Python
       shell: bash

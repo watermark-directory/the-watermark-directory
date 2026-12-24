@@ -88,6 +88,19 @@ Water-balance / stormwater modeling of the Lima municipal loop. Defers to the ro
   Add an archetype by registering a `CoolingModelSpec`, mirroring `watermark.profiles`.
   Lima's evaporative figures are regression-locked against the committed
   `data/scenarios/buildout.scenario.yaml` (`tests/test_hydro_cooling.py`).
+- **A county's well census is not a screen of the site** (`drawdown.py`, #2419). The Ohio DNR
+  census is county data and committing one changes nothing a site publishes on its own. The
+  `drawdown` feed needs a pumping stress the site's record stands behind as well:
+  `_screenable_makeup` takes a **stated** makeup first, else the cooling basis's
+  `headline_makeup()`, and returns `None` (no feed) for a site with no cooling-water load
+  (no facility, or archetype `off`), a load that cannot be derived (`cooling.underivable_reason`
+  — West Union's open IT load, which used to raise through the export), an undisclosed method
+  (the bracket envelope is not an estimate), a makeup of zero (a dry loop) or a derived makeup
+  whose IT load no instrument states (Wilmington's 312 MW screening bracket gave 1.86 MGD and a
+  "cannot sustain" verdict, beside a FAQ projecting about 6M gal/yr). The radius of influence
+  does not depend on `Q`, so a zero-stress cone still counted "affected" wells, and the study's
+  `groundwater` chapter reads `data` on the feed's presence alone. `--makeup-mgd` on the CLI is
+  the sweep and always runs.
 - **Closed-loop cycling reconciliation (epic #1676).** To test a "closed-loop" cooling
   claim against records, two harness pieces live here. (1) `connectors.echo_dmr.flow_seasonality`
   reduces a DMR flow outfall's monthly series to a **warm/cool ratio** — a temperature-driven

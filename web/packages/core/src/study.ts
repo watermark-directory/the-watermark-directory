@@ -50,6 +50,8 @@ import type {
   CoolingModel,
   EconomicBaseline,
   FacilityItem,
+  FiledTaxFigure,
+  LocalIncentiveItem,
   ProvenancedValue,
   RecordItem,
   ScenarioResult,
@@ -204,7 +206,8 @@ export interface StudyChapterDef {
   /** Project-dependent chapters return `na` (watch state) for a facility-less site. */
   notApplicable?: (slug: string, facility: FacilityItem | null) => boolean;
   /** Full status override for the chapters whose verdict is not feed-shaped: `method`
-   *  (front matter, never gaps), `fiscal` (curated-only, gap-first by design), `balance`
+   *  (front matter, never gaps), `fiscal` (what the site's own instruments and the State's
+   *  registers say), `balance`
    *  (an aggregate over the screened chapters), `missing` (the annex, always renders). */
   derive?: (slug: string, facility: FacilityItem | null) => { status: ChapterStatus; reasons: string[] };
 }
@@ -604,7 +607,7 @@ const FISCAL_HELD_AUTHORIZED: readonly string[] = [
 ];
 /** The instrument's TEXT is held, as a draft or a form; nothing held shows it adopted. */
 const FISCAL_HELD_UNADOPTED: readonly string[] = ["bill-as-introduced", "unexecuted-form", "proposed-text"];
-type FiscalStanding = "executed" | "authorized" | "unadopted" | "absent";
+export type FiscalStanding = "executed" | "authorized" | "unadopted" | "absent";
 
 /**
  * The best standing any registered instrument holds (`impact_study._fiscal_standing`); `null`
@@ -645,40 +648,239 @@ const fiscalStanding = (slug: string): FiscalStanding | null => {
 
 const FISCAL_NO_ACCOUNTING = "no auditor's abatement report and no exemption ledger says what the trade cost";
 
-/** The fiscal verdict and its sentence, by standing (`impact_study._derive`, the `fiscal` arm). */
-const fiscalVerdict = (slug: string): { status: ChapterStatus; reasons: string[] } => {
-  switch (fiscalStanding(slug)) {
+const FISCAL_EXECUTED_HEAD = "the incentive instruments are on the record";
+const FISCAL_AUTHORIZED_HEAD =
+  "the acts that authorize the incentives are on the record, but no executed agreement is";
+
+// --- the State's registers (`local-incentives`, contract 2.20.0) — mirrors `impact_study.py` ---
+
+/** The slice of a `local-incentives` row the verdict reads (what the shared fixture states). */
+export type RegisterRow = Pick<LocalIncentiveItem, "status" | "reports"> &
+  Partial<
+    Pick<
+      LocalIncentiveItem,
+      | "register"
+      | "matched_on"
+      | "search_area"
+      | "search_text"
+      | "search_scope"
+      | "search_county"
+      | "county_newest_date"
+      | "instrument_adopted"
+      | "register_data_date"
+      | "rate_pct"
+      | "term_years"
+      | "exemption_first_tax_year"
+    >
+  >;
+type AnnualReport = LocalIncentiveItem["reports"][number];
+type FiledFigure = FiledTaxFigure & { amount_usd: number };
+
+/** Register → [what the State calls the list, the instrument it lists, its article]. */
+const REGISTER_WORDS = {
+  cra: ["community reinvestment area register", "CRA agreement", "a"],
+  ez: ["enterprise zone register", "enterprise zone agreement", "an"],
+  tif: ["TIF register", "TIF", "a"],
+} as const;
+
+/** A filed amount: whole dollars bare, cents kept. */
+const usd = (amount: number): string => {
+  const digits = Number.isInteger(amount) ? 0 : 2;
+  return `$${amount.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+};
+
+/** The report's non-blank figures of one measure. A null is a blank, never a zero. */
+const filed = (
+  report: AnnualReport,
+  measure: FiledTaxFigure["measure"],
+  prop?: FiledTaxFigure["property"],
+): FiledFigure[] =>
+  report.figures.filter(
+    (f): f is FiledFigure =>
+      f.measure === measure && f.amount_usd !== null && (prop === undefined || f.property === prop),
+  );
+
+const allZero = (report: AnnualReport): boolean => {
+  const forgone = filed(report, "forgone");
+  return forgone.length > 0 && forgone.every((f) => f.amount_usd === 0);
+};
+
+/**
+ * The year a report's forgone figure is about (`_figure_year`): a "previous year" figure is about
+ * the year before its report. `null` where the report names no year.
+ */
+const figureYear = (report: AnnualReport): number | null => {
+  if (report.report_year === null) return null;
+  const lag = filed(report, "forgone").some((f) => f.column === "previous year") ? 1 : 0;
+  return report.report_year - lag;
+};
+
+/**
+ * Whether one annual report states what an exemption forgave (`_report_qualifies`). It must name
+ * its year and carry a forgone figure. A figure above zero is enough. A zero counts only for a
+ * year AFTER the exemption's first tax year, because a zero filed before the exemption began reads
+ * as "no cost" and says nothing. The first tax year itself does not count: the State does not
+ * define which tax year its figure covers, and Ohio real property tax is generally paid a year in
+ * arrears, so a zero filed for that year can still describe the year before it.
+ */
+const reportQualifies = (report: AnnualReport, firstTaxYear: number | null): boolean => {
+  const year = figureYear(report);
+  const forgone = filed(report, "forgone");
+  if (year === null || forgone.length === 0) return false;
+  if (forgone.some((f) => f.amount_usd > 0)) return true;
+  return allZero(report) && firstTaxYear !== null && firstTaxYear < year;
+};
+
+/** The filed figures in the source's words; its column is named wherever it is not `cy`. */
+const figuresText = (report: AnnualReport): string => {
+  const parts: string[] = [];
+  for (const measure of ["paid", "forgone"] as const) {
+    if (filed(report, measure).length === 0) {
+      parts.push(`tax ${measure} left blank`);
+      continue;
+    }
+    for (const prop of ["real", "personal"] as const) {
+      const seen = new Set<number>();
+      for (const f of filed(report, measure, prop)) {
+        if (seen.has(f.amount_usd)) continue; // the year and running columns agree: said once
+        seen.add(f.amount_usd);
+        const column = f.column === "cy" ? "" : ` (its "${f.column}" column)`;
+        parts.push(`${usd(f.amount_usd)} ${prop} property tax ${measure}${column}`);
+      }
+    }
+  }
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+};
+
+/**
+ * What a miss rests on, by kind of key (`_searched`). The name terms themselves are the reviewer's
+ * search fragments, so the sentence names the column they were looked for in. A search with one
+ * kind of key says `only`: a name search cannot see an agreement filed under another name.
+ */
+const searched = (row: RegisterRow): string => {
+  const name = row.register === "tif" ? "project name" : "company name";
+  const county = row.search_scope === "county" ? row.search_county : null;
+  if (!row.search_area) {
+    return county
+      ? `searched by ${name} only, and only within ${county} County`
+      : `searched statewide by ${name} only`;
+  }
+  const byArea = `searched statewide by area number ${row.search_area}`;
+  if (!row.search_text?.length) return `${byArea} only`;
+  return `${byArea} and${county ? `, within ${county} County only,` : ""} by ${name}`;
+};
+
+/** Said only when the county's newest row predates the instrument, which weakens the miss
+ *  (`_county_quiet`). */
+const countyQuiet = (row: RegisterRow, instrument: string): string => {
+  const { county_newest_date: newest, instrument_adopted: adopted } = row;
+  if (!newest || !adopted || newest >= adopted) return "";
+  return `; the newest row there for ${row.search_county} County is dated ${newest}, before the ${instrument}'s adoption on ${adopted}`;
+};
+
+/**
+ * What the State's register adds about one instrument (`_register_sentence`). Every sentence is
+ * dated, and says no more than the review did: a match is stated with the key it rests on, a miss
+ * with what was searched, and a miss is a fact about the register on that date whose reason is
+ * open.
+ */
+const registerSentence = (row: RegisterRow): string | null => {
+  if (!row.register || (row.status !== "matched" && row.status !== "not_found")) return null;
+  const [register, instrument, article] = REGISTER_WORDS[row.register];
+  const asof = row.register_data_date;
+  if (row.status === "not_found") {
+    return `no row for the ${instrument} is on the State's ${register} [reference] as of ${asof}, ${searched(row)}${countyQuiet(row, instrument)}; why it is absent is [open]`;
+  }
+
+  // The key alone: what follows the semicolon is the reviewer's note on the source.
+  const key = (row.matched_on ?? "").split(";")[0];
+  let terms = row.rate_pct == null ? "" : `, at an incentive rate of ${row.rate_pct}%`;
+  if (row.term_years != null) terms += `${terms ? "" : ","} for ${row.term_years} years`;
+  const listed = `the State's ${register} [reference], as of ${asof}, lists ${article} ${instrument} matched to this site's on ${key}${terms}`;
+  if (row.register === "tif") return `${listed}; that register publishes no dollar figure for any TIF`;
+
+  const first = row.exemption_first_tax_year ?? null;
+  const dated = row.reports.filter(
+    (r) => r.report_year !== null && (filed(r, "paid").length > 0 || filed(r, "forgone").length > 0),
+  );
+  if (dated.length === 0) return `${listed}; no annual report on it names a year and states a tax figure`;
+  const qualifying = dated.filter((r) => reportQualifies(r, first));
+  const report = (qualifying.length > 0 ? qualifying : dated).reduce((a, b) =>
+    (b.report_year ?? 0) > (a.report_year ?? 0) ? b : a,
+  );
+  const sentence = `${listed}; the ${report.report_year} report on it shows ${figuresText(report)}, as the local government filed them, not as an auditor reported them`;
+  if (!allZero(report)) return sentence;
+  if (qualifying.length > 0) return `${sentence}, and the exemption began with tax year ${first}`;
+  const began =
+    first === null
+      ? "is not established on this record"
+      : first === figureYear(report)
+        ? `is ${first}, the same year as that figure, and the State does not define which tax year its figure covers`
+        : `is ${first}, too late for that report to cover it`;
+  return `${sentence}; the exemption's first tax year ${began}, so the $0 does not show that the exemption forgoes nothing`;
+};
+
+/**
+ * The fiscal verdict: the site's own record first, then the State's registers beside it
+ * (`impact_study.fiscal_verdict`). Pure over the standing and the feed rows, so both languages are
+ * held to `study.fiscalRegister.fixture.json`.
+ *
+ * `data` needs a reviewed match whose annual report qualifies AND an instrument, or the act that
+ * authorized one, in the site's own record. A State row never stands in for that record: where the
+ * site holds only a draft, or nothing, a listing leaves the chapter a `gap` and a qualifying
+ * report lifts it to `partial`.
+ */
+export const fiscalVerdict = (
+  standing: FiscalStanding | null,
+  registerRows: readonly RegisterRow[],
+): { status: ChapterStatus; reasons: string[] } => {
+  const matched = registerRows.filter((r) => r.status === "matched");
+  const qualifies = matched.some((row) =>
+    row.reports.some((report) => reportQualifies(report, row.exemption_first_tax_year ?? null)),
+  );
+  const register = registerRows.map(registerSentence).filter((s): s is string => s !== null);
+  const verdict = (status: ChapterStatus, head: string) => ({ status, reasons: [head, ...register] });
+  switch (standing) {
     case "executed":
-      return {
-        status: "partial",
-        reasons: [
-          `the incentive instruments are on the record, but the accounting is not — ${FISCAL_NO_ACCOUNTING}`,
-        ],
-      };
+      return qualifies
+        ? verdict("data", FISCAL_EXECUTED_HEAD)
+        : verdict("partial", `${FISCAL_EXECUTED_HEAD}, but the accounting is not — ${FISCAL_NO_ACCOUNTING}`);
     case "authorized":
-      return {
-        status: "partial",
-        reasons: [
-          `the acts that authorize the incentives are on the record, but no executed agreement is, and neither is the accounting — ${FISCAL_NO_ACCOUNTING}`,
-        ],
-      };
+      return qualifies
+        ? verdict("data", FISCAL_AUTHORIZED_HEAD)
+        : verdict(
+            "partial",
+            `${FISCAL_AUTHORIZED_HEAD}, and neither is the accounting — ${FISCAL_NO_ACCOUNTING}`,
+          );
     case "unadopted":
       // A draft is not a trade: the register stays citable, the chapter is still the finding.
-      return {
-        status: "gap",
-        reasons: [
-          "an incentive instrument is on the record only as a proposed or unexecuted text — nothing held shows it adopted, and no fiscal accounting is on the record",
-        ],
-      };
+      return verdict(
+        qualifies ? "partial" : "gap",
+        `an incentive instrument is on the record only as a proposed or unexecuted text${
+          matched.length > 0
+            ? ", and no auditor's abatement report is on the record"
+            : " — nothing held shows it adopted, and no fiscal accounting is on the record"
+        }`,
+      );
     default:
-      // No register, or one that names instruments and holds none of them (`absent`): either
-      // way the record has no instrument text to point at.
-      return {
-        status: "gap",
-        reasons: ["no fiscal accounting and no incentive instrument is on the record"],
-      };
+      // No register, or one that names instruments and holds none of them (`absent`): either way
+      // the record has no instrument text to point at. Beside a matched State row "no fiscal
+      // accounting and no incentive instrument" would deny what the row shows.
+      return verdict(
+        qualifies ? "partial" : "gap",
+        matched.length > 0
+          ? "no incentive instrument's own text is on the record, and no auditor's abatement report is"
+          : "no fiscal accounting and no incentive instrument is on the record",
+      );
   }
 };
+
+/** The site's `local-incentives` rows; none where the bundle ships no feed. */
+const registerRows = (slug: string): LocalIncentiveItem[] =>
+  feedRows(slug, "local-incentives") === 0 ? [] : loadFeed<LocalIncentiveItem[]>("local-incentives", slug);
+
+const siteFiscalVerdict = (slug: string): { status: ChapterStatus; reasons: string[] } =>
+  fiscalVerdict(fiscalStanding(slug), registerRows(slug));
 
 // --- the chapter registry ----------------------------------------------------------------
 
@@ -991,6 +1193,7 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     title: "The fiscal trade",
     dek: "What tax revenue is being traded away, for how long, and what the paper trail says.",
     requiredFeeds: [],
+    optionalFeeds: ["local-incentives"],
     gap: {
       wouldScreen: "what tax revenue is being traded away and for how long, before the trade is approved.",
       // Reworded at #1993, in the same change that made it false — see `impact_study.py`.
@@ -1007,12 +1210,12 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     // stay this chapter's named gap and are never scaffolded from the authorization.
     recordGroups: ["finance", "local-legislation"],
     notApplicable: needsProject,
-    // Gap-first by design — no fiscal FEED exists and none is fabricated — but not blind to the
-    // record any more (#1993). `incentive-package` is the one group whose definition is sufficient
+    // Not blind to the record (#1993). `incentive-package` is the one group whose definition is sufficient
     // on its own; `agreements` deliberately does not gate here, because it also holds an NDA and an
     // intergovernmental treatment agreement. The sentence follows what the register says the
-    // record HOLDS (an executed agreement, the act that authorized one, or only a draft).
-    derive: (slug) => fiscalVerdict(slug),
+    // record HOLDS (an executed agreement, the act that authorized one, or only a draft), and what
+    // the State's own registers say about each instrument (`local-incentives`) follows it.
+    derive: (slug) => siteFiscalVerdict(slug),
   },
   {
     id: "governance",
@@ -1643,13 +1846,16 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
       // agreement the verdict just said is missing.
       const standing = fiscalStanding(slug);
       caveats.push(
-        standing === "executed"
-          ? // No claim that the instruments RECITE this figure: a per-instrument fact this gate
-            // cannot see (Troy-Piqua's register says none of its seven instruments carries it).
-            `${disclosed} — the operator's own figure. The incentive instruments ARE on the record; what is not is the accounting that would price what the trade cost the taxing bodies.`
-          : standing === "authorized"
-            ? `${disclosed} — the operator's own figure. The acts that authorize the incentives are on the record; the executed agreement that would fix the trade's terms is not, and neither is the accounting that would price it.`
-            : `${disclosed} — the operator's own announcement, not an instrument; the abatement agreement that would price the trade is not on the record.`,
+        siteFiscalVerdict(slug).status === "data"
+          ? // The accounting clauses below would deny the filed figure the verdict just stated.
+            `${disclosed} — the operator's own figure, separate from the tax paid and tax forgone filed with the State.`
+          : standing === "executed"
+            ? // No claim that the instruments RECITE this figure: a per-instrument fact this gate
+              // cannot see (Troy-Piqua's register says none of its seven instruments carries it).
+              `${disclosed} — the operator's own figure. The incentive instruments ARE on the record; what is not is the accounting that would price what the trade cost the taxing bodies.`
+            : standing === "authorized"
+              ? `${disclosed} — the operator's own figure. The acts that authorize the incentives are on the record; the executed agreement that would fix the trade's terms is not, and neither is the accounting that would price it.`
+              : `${disclosed} — the operator's own announcement, not an instrument; the abatement agreement that would price the trade is not on the record.`,
       );
     }
     return { stats: [], gaps: [], caveats };
