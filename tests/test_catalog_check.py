@@ -131,6 +131,138 @@ def test_stale_warns_by_default_and_fails_under_strict(tmp_path: Path) -> None:
     assert errors(strict)  # now it fails
 
 
+# --- a declared cadence is a clock (#2420) ------------------------------------------------------
+def test_a_scheduled_cadence_is_held_to_its_own_allowance_without_a_ttl(tmp_path: Path) -> None:
+    """Declaring ``quarterly`` is enough to be late.
+
+    The allowance table lived in ``watermark.staleness`` alone, so reconcile read a scheduled
+    entry with no typed ``ttl_days`` as having no clock. This entry is four years old.
+    """
+    settings = _settings(tmp_path)
+    _data(settings, "reference/echo/x.yaml", "meta:\n  asof: '2022-06-24'\n")
+    _entry(
+        settings,
+        "echo-x",
+        _basic("echo-x", "reference/echo/x.yaml", refresh="  cadence: quarterly\n"),
+    )
+    findings = check(settings=settings, now=_FIXED)
+    assert _kinds(findings) == {"stale"}
+    assert "2022-06-24" in findings[0].detail
+
+
+def test_a_scheduled_cadence_within_its_allowance_is_clean(tmp_path: Path) -> None:
+    settings = _settings(tmp_path)
+    _data(settings, "reference/echo/x.yaml", "meta:\n  asof: '2026-06-01'\n")
+    _entry(
+        settings,
+        "echo-x",
+        _basic("echo-x", "reference/echo/x.yaml", refresh="  cadence: quarterly\n"),
+    )
+    assert check(settings=settings, now=_FIXED) == []
+
+
+def test_an_explicit_ttl_still_wins_over_the_cadence_allowance(tmp_path: Path) -> None:
+    """A reviewer's ``ttl_days`` is a decision about one dataset; the table is only a default."""
+    settings = _settings(tmp_path)
+    _data(settings, "reference/echo/x.yaml", "meta:\n  asof: '2026-01-01'\n")  # 174 days old
+    _entry(
+        settings,
+        "echo-x",
+        _basic(
+            "echo-x", "reference/echo/x.yaml", refresh="  cadence: quarterly\n  ttl_days: 365\n"
+        ),
+    )
+    assert check(settings=settings, now=_FIXED) == []  # past 120, within the typed 365
+
+
+def test_a_scheduled_dataset_with_no_date_is_undated_not_fresh(tmp_path: Path) -> None:
+    """A clock with nothing to read it against is reported, in both modes, as a warning.
+
+    ``stale`` is ``False`` here because the answer is unknowable, and a ``False`` that means
+    "cannot tell" must not be the same value as one that means "checked, and current".
+    """
+    settings = _settings(tmp_path)
+    _data(settings, "reference/echo/x.yaml")  # no meta.asof
+    _entry(
+        settings,
+        "echo-x",
+        _basic("echo-x", "reference/echo/x.yaml", refresh="  cadence: annual\n  ttl_days: 365\n"),
+    )
+    for strict in (False, True):
+        findings = check(settings=settings, now=_FIXED, strict=strict)
+        assert _kinds(findings) == {"undated"}
+        assert findings[0].severity == "warn"  # never promoted: unknown is not late
+        assert errors(findings) == []
+
+
+def test_a_declared_last_refreshed_dates_a_dataset_that_carries_no_asof(tmp_path: Path) -> None:
+    settings = _settings(tmp_path)
+    _data(settings, "reference/echo/x.yaml")
+    _entry(
+        settings,
+        "echo-x",
+        _basic(
+            "echo-x",
+            "reference/echo/x.yaml",
+            refresh="  cadence: annual\n  last_refreshed: '2026-06-01'\n",
+        ),
+    )
+    assert check(settings=settings, now=_FIXED) == []
+
+
+def test_an_unparseable_date_is_undated(tmp_path: Path) -> None:
+    """A date written in English measures nothing, so it is the same finding as no date."""
+    settings = _settings(tmp_path)
+    _data(settings, "reference/echo/x.yaml")
+    _entry(
+        settings,
+        "echo-x",
+        _basic(
+            "echo-x",
+            "reference/echo/x.yaml",
+            refresh="  cadence: annual\n  last_refreshed: 'summer 2026'\n",
+        ),
+    )
+    assert _kinds(check(settings=settings, now=_FIXED)) == {"undated"}
+
+
+def test_a_cadence_on_no_clock_is_never_undated(tmp_path: Path) -> None:
+    """``on-demand`` and ``static`` have no allowance, so a missing date is not a gap for them."""
+    settings = _settings(tmp_path)
+    for cadence in ("on-demand", "static"):
+        _data(settings, f"reference/echo/{cadence}.yaml")
+        _entry(
+            settings,
+            f"echo-{cadence}",
+            _basic(
+                f"echo-{cadence}",
+                f"reference/echo/{cadence}.yaml",
+                refresh=f"  cadence: {cadence}\n",
+            ),
+        )
+    assert check(settings=settings, now=_FIXED) == []
+
+
+def test_every_scheduled_cadence_has_an_allowance() -> None:
+    """A cadence added to the vocabulary must be given a clock, or be named as having none.
+
+    Without this a new ``Cadence`` literal would fall through ``allowed_days`` as ``None`` and
+    read as un-checkable by accident, which is the silent default #2420 exists to end.
+    """
+    from typing import get_args
+
+    from watermark.catalog import CADENCE_DAYS, UNCHECKABLE_CADENCES, Cadence, allowed_days
+
+    cadences = set(get_args(Cadence))
+    assert set(CADENCE_DAYS) | UNCHECKABLE_CADENCES == cadences
+    assert not set(CADENCE_DAYS) & UNCHECKABLE_CADENCES
+    for cadence in CADENCE_DAYS:
+        assert allowed_days(cadence, None) == CADENCE_DAYS[cadence]
+        assert allowed_days(cadence, 7) == 7
+    for cadence in UNCHECKABLE_CADENCES:
+        assert allowed_days(cadence, None) is None
+
+
 # --- checksum drift --------------------------------------------------------------------------
 def test_checksum_drift_against_a_pin_is_an_error(tmp_path: Path) -> None:
     settings = _settings(tmp_path)

@@ -10,7 +10,10 @@ CI-enforced invariant. Wired into ``mise run check`` and the CI ``check`` job, i
   Git-LFS *pointer* counts as present-but-unmaterialized (reported distinctly, not missing).
 * **orphan-file** — a file under a catalogued scope (``reference``/``extracted``) with **no**
   catalog entry: the "we added data but never catalogued it" leak this gate exists to catch.
-* **stale** — an entry past ``refresh.ttl_days`` (warn by default; ``--strict`` makes it fail).
+* **stale** — an entry past its refresh allowance: ``refresh.ttl_days``, or the cadence's own
+  allowance when none is typed (warn by default; ``--strict`` makes it fail).
+* **undated** — an entry on a clock with no date to read the clock against, so it can never
+  read as stale. Always a warning: it is what the gate does not know, not what it found late.
 * **checksum-drift** — a pinned single-file entry whose observed sha256 ≠ its pin.
 
 Offline and hermetic (it observes the filesystem via :func:`watermark.catalog.reconcile.reconcile`;
@@ -25,9 +28,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from watermark.catalog import CatalogEntry, load_entries, validate_entries
+from watermark.catalog import CatalogEntry, allowed_days, load_entries, validate_entries
 from watermark.catalog.backfill import BACKFILL_SCOPES, _is_data_file
-from watermark.catalog.reconcile import ObservedEntry, load_observed, reconcile
+from watermark.catalog.reconcile import ObservedEntry, _parse_date, load_observed, reconcile
 from watermark.catalog.resolve import resolved_for_site
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
@@ -42,6 +45,7 @@ CheckKind = Literal[
     "missing-files",
     "orphan-file",
     "stale",
+    "undated",
     "checksum-drift",
     "render-drift",
     "audit-drift",
@@ -62,6 +66,20 @@ class CheckFinding(BaseModel):
     severity: Severity
     subject: str  # the entry id or the orphan file's relpath
     detail: str = ""
+
+
+def _is_undated(entry: CatalogEntry, ref: str | None) -> bool:
+    """A dataset on a clock that has nothing to read the clock against (#2420).
+
+    ``reconcile`` can only call a dataset stale when it has both an allowance and a date. With
+    an allowance and no date, ``stale`` is ``False`` because the answer is unknowable, and every
+    reader downstream took that ``False`` as "fresh" — the #2148 inversion: an inventory that
+    cannot see its subject must not report a clean one. ``on-demand`` and ``static`` run on no
+    clock, so having no date is not a gap for them and they are not reported here.
+    """
+    if allowed_days(entry.refresh.cadence, entry.refresh.ttl_days) is None:
+        return False
+    return ref is None or _parse_date(ref) is None
 
 
 def _covered_relpaths(entries: list[CatalogEntry]) -> set[str]:
@@ -149,6 +167,7 @@ def check(
 
     # 2 + 3. missing files / unmaterialized LFS / staleness — from a live observation.
     snapshot = reconcile(settings=settings, now=now)
+    by_id = {e.id: e for e in entries}
     for eid, obs in snapshot.entries.items():
         if not obs.exists:
             findings.append(
@@ -168,13 +187,30 @@ def check(
                     detail="present but Git-LFS bytes not materialized (expected in a no-LFS checkout)",
                 )
             )
+        entry = by_id.get(eid)
+        ref = obs.asof or (entry.refresh.last_refreshed if entry else None)
         if obs.stale:
             findings.append(
                 CheckFinding(
                     kind="stale",
                     severity="error" if strict else "warn",
                     subject=eid,
-                    detail=f"past refresh.ttl_days (asof {obs.asof})",
+                    detail=f"past its refresh allowance (last {ref})",
+                )
+            )
+        elif entry is not None and obs.exists and _is_undated(entry, ref):
+            # Always a warning, `--strict` included: `--strict` fails what is KNOWN to be late,
+            # and this is the other thing — a clock with nothing to read it against.
+            findings.append(
+                CheckFinding(
+                    kind="undated",
+                    severity="warn",
+                    subject=eid,
+                    detail=(
+                        f"declares cadence {entry.refresh.cadence!r} but carries no date to "
+                        "measure it against (no meta.asof in the data, no refresh.last_refreshed)"
+                        " — it can never read as overdue"
+                    ),
                 )
             )
 

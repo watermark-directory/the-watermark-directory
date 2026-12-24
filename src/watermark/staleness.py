@@ -50,25 +50,15 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from watermark.catalog import CatalogEntry, load_entries
+from watermark.catalog import CADENCE_DAYS as CADENCE_DAYS
+from watermark.catalog import UNCHECKABLE_CADENCES as UNCHECKABLE_CADENCES
+from watermark.catalog import CatalogEntry, allowed_days, load_entries
 from watermark.config import Settings, get_settings
 from watermark.yamlio import safe_load
 
-# A cadence that can never be overdue. Declared, valid, and un-checkable — named as such rather
-# than silently satisfied. `static` is a vendored snapshot; `on-demand` is a standing decision that
-# the upstream does not move on a clock.
-UNCHECKABLE_CADENCES = frozenset({"on-demand", "static"})
-
-# Days a cadence allows before its subject is overdue, when the entry declares no explicit
-# `ttl_days`. Deliberately generous — this is a report, and a false overdue costs a reader's
-# attention, which is the only thing it has.
-CADENCE_DAYS: dict[str, int] = {
-    "daily": 2,
-    "weekly": 10,
-    "monthly": 45,
-    "quarterly": 120,
-    "annual": 400,
-}
+# `UNCHECKABLE_CADENCES` and `CADENCE_DAYS` live in `watermark.catalog` (#2420): the catalog's own
+# reconcile reads the same table, so a cadence means one allowance on every surface. Re-exported
+# here because this module's callers and tests name them from it.
 
 # A watch with an unlapsed future trigger is current until that trigger passes; there is no
 # interval to compare against, so the allowance is "not yet".
@@ -314,9 +304,7 @@ def _reduce(
 
 def _allowed_days(entry_cadence: str, ttl_days: int | None) -> int | None:
     """The day allowance for a cadence — an explicit ``ttl_days`` wins over the default table."""
-    if ttl_days is not None:
-        return ttl_days
-    return CADENCE_DAYS.get(entry_cadence)
+    return allowed_days(entry_cadence, ttl_days)
 
 
 class _CatalogIndex:

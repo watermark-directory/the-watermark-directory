@@ -62,6 +62,15 @@ subsystem audits). Driven by `watermark catalog …` (`cli/catalog.py`).
   - `check` (`check.py`) — **the gate**: schema validity, missing/orphan files, staleness,
     checksum drift, render drift, audit drift, DAG integrity. LFS-aware (an unmaterialized pointer
     is not "missing"); staleness warns unless `--strict`.
+    ⚠️ **`stale: false` does not mean fresh** (#2420). Reconcile can call a dataset stale only
+    when it has an allowance **and** a date, so `false` covers three different things: checked
+    and current, on no clock at all (`on-demand` / `static`), and on a clock with no date to read
+    it against. The allowance is `allowed_days(cadence, ttl_days)` — a typed `ttl_days`, else the
+    cadence's own entry in `CADENCE_DAYS`, the one table `watermark.staleness` also reads — so
+    declaring `quarterly` is enough to be held to a quarter. The third case is reported as
+    **`undated`**, always a warning (`--strict` fails what is known to be late, not what cannot
+    be told). Give an `undated` entry a `meta.asof` in its data or a `refresh.last_refreshed`
+    taken from the pull, never a date typed to quiet the warning.
   - `backfill` (`backfill.py`) — scaffold entries from committed `reference/` + `extracted/` data,
     grouping files into datasets and templating per-site paths. **Idempotent and prose-preserving**:
     it refreshes mechanical fields (`storage`, `producer`) but never overwrites reviewer-curated

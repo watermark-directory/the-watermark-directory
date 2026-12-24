@@ -30,7 +30,7 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
-from watermark.catalog import CatalogEntry, SiteScope, load_entries
+from watermark.catalog import CatalogEntry, SiteScope, allowed_days, load_entries
 from watermark.catalog.resolve import member_exists, site_members
 from watermark.config import Settings, get_settings
 from watermark.sites import SITES
@@ -266,7 +266,9 @@ def _summarize(
 
     asof = next((a for a in (_read_asof(p) for _, p in found) if a), None)
     ref = asof or entry.refresh.last_refreshed
-    ttl = entry.refresh.ttl_days
+    # The cadence's own allowance when no `ttl_days` is typed (#2420): a scheduled entry is held
+    # to its schedule by declaring it, not only when a second field happens to be filled in.
+    ttl = allowed_days(entry.refresh.cadence, entry.refresh.ttl_days)
     stale = False
     if ttl is not None and ref is not None:
         ref_date = _parse_date(ref)
