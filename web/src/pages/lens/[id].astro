@@ -15,13 +15,7 @@
 import type { GetStaticPaths } from "astro";
 import Base from "~/layouts/Base.astro";
 import { LENS_ORDER, LENSES, type LensId } from "@watermark/core/lenses";
-import {
-  buildLensView,
-  lensFootNote,
-  LENS_METRICS,
-  type LensResolvers,
-  lensNetworkCounts,
-} from "@watermark/core/lensView";
+import { buildLensView, lensFootNote, type LensResolvers, lensNetworkCounts } from "@watermark/core/lensView";
 import { facetOfferedAt, lensStatus } from "@watermark/core/readiness";
 import { LIMA_SLUG, siteBase } from "@watermark/core/routes";
 import { TAIL_META } from "@watermark/core/scorecard";
@@ -55,15 +49,15 @@ const withheld = lens.facets.length - facets.length;
 ---
 
 <Base
-  title={`${lens.name} — the network on one lens`}
+  title={`${lens.name}, place by place`}
   section="lens"
   rail={false}
-  description={`${lens.question} — every registered watershed point in the Watermark network read on the ${lens.name.toLowerCase()} dimension, measured from each site's own exported record. A lens describes; it never reaches a verdict.`}
+  description={`${lens.question} Compare every place Watermark follows on this one topic, and see where we have records and where we don't.`}
 >
   <div class="ln" style={`--mark:${lens.accent.mark}`}>
     <div class="ln-head">
       <div class="ln-eyebrow">
-        <a href={withBase("/lens/")}>Lenses</a> · {lens.number} of {LENS_ORDER.length}
+        <a href={withBase("/lens/")}>All topics</a> · {lens.number} of {LENS_ORDER.length}
       </div>
       <h1>{lens.name}</h1>
       <p class="ln-q">{lens.question}</p>
@@ -73,8 +67,8 @@ const withheld = lens.facets.length - facets.length;
       <div class="ln-frame-l">
         <p class="ln-blurb">{lens.blurb}</p>
         <p class="ln-note">
-          A lens is a standing view, not a thesis: it has no verdict to reach, so nothing below scores or
-          ranks a site. Every column counts rows in that site's own exported bundle.
+          The numbers below show how much we have on file. They don't score a place, rank it, or decide
+          who's right.
         </p>
       </div>
       <div class="ln-frame-r">
@@ -91,27 +85,21 @@ const withheld = lens.facets.length - facets.length;
             </div>
           ))
         }
-        <div class="ln-feeds">
-          <span class="ln-feeds-l">Reads</span>
-          {lens.feeds.map((f) => <code class="ln-feed">{f}</code>)}
-        </div>
       </div>
     </div>
 
     {/* What this lens gathers on a site — existing leaf routes, never new destinations (#1911). */}
     <section class="ln-sec">
-      <h2 class="ln-h2">What this lens gathers on a site</h2>
+      <h2 class="ln-h2">What you can read on this topic</h2>
       <p class="ln-sub">
-        {facets.length} existing {facets.length === 1 ? "page" : "pages"}, shown here against the
-        reference build. A lens is a view over these routes, not a new store — the URLs are unchanged,
-        and each still gates on its own section's readiness.
+        {facets.length === 1 ? "This page is" : `These ${facets.length} pages are`} for Lima, our most
+        complete example. Other places have the same pages where we have the records for them.
         {
           withheld > 0 && (
             <Fragment>
               {" "}
-              {withheld} more {withheld === 1 ? "leaf is" : "leaves are"} declared by this lens and
-              open only where a site's record carries {withheld === 1 ? "it" : "them"} — the
-              reference build is not one of those sites.
+              {withheld} more {withheld === 1 ? "page opens" : "pages open"} only where a place's records
+              call for {withheld === 1 ? "it" : "them"}, and Lima's don't.
             </Fragment>
           )
         }
@@ -132,12 +120,12 @@ const withheld = lens.facets.length - facets.length;
     <section class="ln-sec">
       <div class="ln-score-head">
         <div>
-          <div class="ln-score-eyebrow">Cross-site scorecard</div>
-          <h2 class="ln-h2">Every site, on this dimension</h2>
+          <div class="ln-score-eyebrow">Place by place</div>
+          <h2 class="ln-h2">Every place we follow</h2>
         </div>
         <span class="ln-score-note">
-          {counts["on-record"]} of {SITES.length} registered sites carry a record on this lens. The rest
-          are named below rather than omitted.
+          We have records on this topic for {counts["on-record"]} of {SITES.length} places, listed with
+          the most complete first. The rest are named at the bottom.
         </span>
       </div>
 
@@ -206,13 +194,10 @@ const withheld = lens.facets.length - facets.length;
 
         <div class="ln-foot">{lensFootNote(id)}</div>
       </div>
-      <p class="ln-metrics">
-        Columns: {LENS_METRICS[id].map((m) => m.label).join(" · ")}.
-      </p>
     </section>
 
-    <nav class="ln-more" aria-label="The other lenses">
-      <span class="ln-more-l">The other lenses</span>
+    <nav class="ln-more" aria-label="Other topics">
+      <span class="ln-more-l">Other topics</span>
       {
         others.map((o) => (
           <a class="ln-more-a" href={withBase(`/lens/${o.id}`)} style={`--mark:${o.accent.mark}`}>
@@ -267,11 +252,11 @@ const withheld = lens.facets.length - facets.length;
   }
   .ln-frame-l {
     flex: 1 1 380px;
-    min-width: 300px;
+    min-width: min(300px, 100%);
   }
   .ln-frame-r {
     flex: 1 1 280px;
-    min-width: 260px;
+    min-width: min(260px, 100%);
   }
   .ln-blurb {
     font-size: var(--fs-sm-rel);
@@ -287,8 +272,7 @@ const withheld = lens.facets.length - facets.length;
     margin: 0.7rem 0 0;
     max-width: 38rem;
   }
-  .ln-axis-title,
-  .ln-feeds-l {
+  .ln-axis-title {
     font-size: var(--fs-nano-rel);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -316,21 +300,6 @@ const withheld = lens.facets.length - facets.length;
     font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
     font-family: var(--bosc-mono);
-  }
-  .ln-feeds {
-    margin-top: 0.9rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem;
-  }
-  .ln-feed {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    color: var(--bosc-muted);
-    background: var(--bosc-surface);
-    border: 1px solid var(--bosc-rule);
-    padding: 1px 6px;
   }
   .ln-sec {
     margin-top: 2rem;
@@ -566,12 +535,6 @@ const withheld = lens.facets.length - facets.length;
     font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
     line-height: 1.45;
-  }
-  .ln-metrics {
-    font-size: var(--fs-caption-rel);
-    color: var(--bosc-faint);
-    margin: 0.55rem 0 0;
-    font-family: var(--bosc-mono);
   }
   .ln-more {
     margin-top: 2.2rem;

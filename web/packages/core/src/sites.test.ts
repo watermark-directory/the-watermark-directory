@@ -44,16 +44,17 @@ describe("sites registry — the Watermark network (#304)", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     const selectable = SITES.filter((s) => s.selectable);
     expect(selectable.some((s) => s.slug === ACTIVE_SITE_SLUG)).toBe(true);
-    // Lima moved to an early build state (#1256): still selectable, now `building` (not `live`).
     // A selectable site is either `live` or `building` — never `queued`/`tracking`.
     for (const s of selectable) expect(["live", "building"]).toContain(s.status);
     expect(activeSite().slug).toBe(ACTIVE_SITE_SLUG);
   });
 
-  it("keeps Lima selectable in its early build state (#1256): status `building`", () => {
+  it("keeps Lima selectable and `live`", () => {
     const lima = SITES.find((s) => s.slug === ACTIVE_SITE_SLUG);
     expect(lima?.selectable).toBe(true);
-    expect(lima?.status).toBe("building");
+    // `building` was a hold (#1256) while its story was hidden. The story surfaces again and every
+    // readiness domain is live, so the front door no longer calls the most complete site a draft.
+    expect(lima?.status).toBe("live");
   });
 
   it("promotes Fort Wayne to selectable (live facility + story ready, #741)", () => {

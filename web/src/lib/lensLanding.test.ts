@@ -60,7 +60,7 @@ describe("the lens landing gates on lensStatus", () => {
     expect(source).toMatch(/facetOffered\(slug, f\)/);
     expect(source).toMatch(/lens\.facets\.filter\(offered\)/);
     // …and what is withheld is named, not silently dropped.
-    expect(source).toContain("Still awaiting a source here");
+    expect(source).toContain("Not open here yet");
   });
 });
 

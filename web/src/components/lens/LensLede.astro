@@ -48,7 +48,7 @@ const figures: FigureStatData[] = readings
     label: r.label,
     value: r.text,
     evidence: "verified" as const,
-    sub: "rows in this site's bundle",
+    sub: "on file for this place",
   }));
 // Presence metrics both ways: what is on file, and what is not. Showing only the hits would make
 // an empty lens look like a short one.
@@ -56,20 +56,19 @@ const presence = readings.filter((r) => r.kind === "presence");
 ---
 
 <HubLede
-  label="What the record carries here"
+  label="What we have on file here"
   absent={carried.length === 0
-    ? `Nothing on this dimension has been exported for ${site?.place ?? "this site"} yet, so this lens has no reading of its own — and it will not borrow another site's. The doors below open what the bundle does carry; each of ${lens.feeds.join(", ")} turns this on when it lands.`
+    ? `We don't have records on this topic for ${site?.place ?? "this place"} yet, and we won't fill the gap with another place's. The pages below open what we do have.`
     : null}
-  cite={`Row counts read from ${site?.place ?? "this site"}'s own exported bundle manifest at build time — ${readings.map((r) => `${r.label.toLowerCase()}: ${r.gloss}`).join("; ")}.`}
+  cite={`Counted from ${site?.place ?? "this place"}'s own records when the site was built — ${readings.map((r) => `${r.label.toLowerCase()}: ${r.gloss}`).join("; ")}.`}
   href={withBase(`/lens/${id}`)}
-  cta={`See every site on the ${lens.name} lens`}
+  cta={`Compare every place on ${lens.name.toLowerCase()}`}
 >
   <p class="hublede-say">
-    {lens.question} On {site?.place ?? "this site"} the record answers on
-    <span class="num"> {carried.length}</span> of this lens's <span class="num">{readings.length}</span>
-    {readings.length === 1 ? " measure" : " measures"} — the figures below. Across the network,
-    <span class="num"> {counts["on-record"]}</span> of {SITES.length} sites carry this lens at all,
-    which is a measure of the corpus and not of the places.
+    We track <span class="num">{readings.length}</span>
+    {readings.length === 1 ? " kind" : " kinds"} of record on this topic. For
+    {site?.place ?? "this place"}, we have <span class="num">{carried.length}</span>. Across the
+    network, <span class="num">{counts["on-record"]}</span> of {SITES.length} places have records on it.
   </p>
   {
     figures.length > 0 && (
@@ -85,7 +84,7 @@ const presence = readings.filter((r) => r.kind === "presence");
       <div class="hublede-chips">
         {presence.map((r) => (
           <span class="hublede-chip">
-            {r.label} <span class="hublede-chip-n">{r.present ? "on file" : "not on the record here"}</span>
+            {r.label} <span class="hublede-chip-n">{r.present ? "on file" : "nothing on file yet"}</span>
           </span>
         ))}
       </div>
