@@ -108,6 +108,7 @@ from watermark.site import gleif as gleif_mod
 from watermark.site import graph as graph_mod
 from watermark.site import greenops as greenops_mod
 from watermark.site import leads as leads_mod
+from watermark.site import local_incentives as local_incentives_mod
 from watermark.site import meetings as meetings_mod
 from watermark.site import people as people_mod
 from watermark.site import places as places_mod
@@ -144,6 +145,7 @@ from watermark.site.feeds import (
     GeoFeatureCollection,
     ImpactStudyItem,
     LeadItem,
+    LocalIncentiveItem,
     Manifest,
     MeetingItem,
     OpenQuestionItem,
@@ -964,6 +966,14 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
                 else None
             ),
         ),
+        # What Ohio's CRA / enterprise zone / TIF registers say about the site's own incentive
+        # instruments: the reviewed matches, with each annual report as filed. `or None` skips the
+        # feed for a site with no reviewed entry, so its absence claims nothing about a register.
+        (
+            "local-incentives",
+            LocalIncentiveItem,
+            lambda: local_incentives_mod.export_local_incentives(settings) or None,
+        ),
         # The disclosed data-center facilities (#1628, epic #1626 F2): one row per campus with its
         # lifecycle status / operator / end-use / IT-load bracket / disclosure / cooling / geometry.
         # Facility-gated — None (feed skipped) for a site with no disclosed facility.
@@ -1016,9 +1026,11 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
         # centerline file is missing (the frontend degrades to the routed-hydrograph table).
         ("reach-network", None, lambda: _reach_network(settings)),
         # The groundwater well-drawdown screen (the "area well concerns" thread) — a Theis cone of
-        # depression over the ODNR well-log census + literature aquifer parameters. Reference-gated
-        # by construction: `load_drawdown` returns None unless the site has a committed well-log
-        # census + a resolvable cooling basis (only Lima today), so the feed self-skips elsewhere.
+        # depression over the ODNR well-log census + literature aquifer parameters. Site-gated by
+        # construction: `load_drawdown` returns None unless the site has its own committed
+        # well-log census AND a cooling makeup its record can stand behind (stated, or derived
+        # from a disclosed method and load, and above zero). A census alone ships nothing: a
+        # county's wells are not a screen of a campus that is absent, dry, or undisclosed.
         # All [inference], bracketed; the headline is that the aquifer dewaters under the load.
         ("drawdown", None, lambda: load_drawdown(settings=settings)),
         # The DOCUMENTED peer of `drawdown` (the "area well concerns" made concrete) — the

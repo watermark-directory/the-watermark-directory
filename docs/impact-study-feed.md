@@ -120,7 +120,40 @@ The network hub (`/network`) lists every class against the sites that carry it, 
 class no site triggers is not listed, and its denominator is the number of sites with an
 exported study — a site without one was not looked at.
 
-## 6. Place baselines (contract 2.22.0)
+## 6. The fiscal chapter and the State's registers (contract 2.20.0)
+
+The fiscal verdict starts from the site's own record: whether an executed agreement, the act that
+authorized one, only a draft, or nothing is held. Beside it the chapter reads the
+`local-incentives` feed, the reviewed match of each instrument to Ohio's CRA, enterprise zone and
+TIF registers (`data/reference/odd-local-incentives/`).
+
+| the site's own record | no qualifying report | a qualifying report |
+|---|---|---|
+| an executed agreement, or the act authorizing one | `partial` | `data` |
+| only a draft, or nothing | `gap` | `partial` |
+
+A report qualifies when its instrument is a reviewed match, it names its year, and its tax-forgone
+figure is above zero. A zero qualifies only if the site's own register states a first tax year
+earlier than the year the zero is about. Before the exemption begins, a zero would read as "no
+cost" and say nothing. The first tax year itself does not qualify either: the State does not define
+which tax year its figure covers, and Ohio real property tax is generally paid a year in arrears,
+so a zero filed for that year can still describe the year before it. A blank figure counts for
+nothing.
+
+A State listing never substitutes for the site's own record, which is why the second row stops at
+`partial`. Each `matched` or `not_found` instrument adds one dated sentence; `not_expected` and
+`outside_register` add none. "Not on the register" is a fact about the register on that date, and
+why is `[open]`. That sentence says what was searched (contract 2.21.0), because misses are not
+equally strong: the CRA area number where the site's record states one, the register's name column
+(company, or project for a TIF), and the one county if the name search was held to it. A search by
+name only says so, as it cannot see an agreement filed under another name. Where the county's
+newest row on that register is older than the instrument, the sentence gives both dates. A filed
+figure is the local government's, not an auditor's, and is never called a cost. Fiscal stays
+outside the balance chapter's aggregate at every verdict.
+
+Both languages are held to `web/packages/core/src/study.fiscalRegister.fixture.json`.
+
+## 7. Place baselines (contract 2.25.0)
 
 Seven of the fifteen chapters are project screens. With no disclosed project they read `na`,
 the watch state, and say nothing. That is honest about the screen. It also left the study
@@ -169,8 +202,8 @@ scope too: it reads what is taken, and no measure of what the sources can yield.
   would total a fraction of the county and read as a drop in its withdrawals.
 - **A county not yet pulled is a gap that says so.** The register is public, so the gap says
   it "has not been pulled into this site's record" and does not read as a record someone
-  withheld. `watermark water-withdrawal --county <name>` pulls one. Four counties are
-  committed today.
+  withheld. `watermark water-withdrawal --county <name>` pulls one. Every Ohio county on
+  the network is committed, so only a site outside Ohio reads the gap.
 - ⚠️ **The register is keyed by state and county.** Fort Wayne is in Allen County, Indiana,
   whose name resolves to the same file as Allen County, Ohio. `load_place_records` reads the
   file only for an Ohio site and only when the register's own `meta` names that county; a
@@ -197,7 +230,8 @@ recorded, and no repeat measurement of the water table.
 - **Aquifer names are the logs' own.** "Sand & gravel" and "Gravel & sand" stay separate;
   merging them would be a reading of the logs, not a count of them.
 - **The same state gate as the register**, plus one the CSV allows: a census in which any row
-  names another county is refused whole. Two counties are committed today.
+  names another county is refused whole. Every Ohio county on the network is committed, so
+  only a site outside Ohio reads the gap.
 
 `stormwater` is the rain the place gets: NOAA's Atlas 14 design-storm table (the 24-hour
 storm that comes once in 2 years and once in 100, with every duration and period on file in
@@ -208,8 +242,9 @@ the table) and the precipitation of an average year from NASA POWER's climate av
   profile's registered coordinate (`corridor_ddf_relpath`, `climatology_relpath`). The guard
   is the point: a file whose recorded point sits more than 0.01° from the site's is treated
   as absent. There is no state gate, because both sources are federal.
-- **A site with the average and no storm table says so.** Seven sites have no Atlas 14 pull.
-  They show the yearly figure with a stated gap beside it, and stay `partial`.
+- **A site with the average and no storm table says so.** It shows the yearly figure with a
+  stated gap beside it, and stays `partial`. Every site has the table today; the path is kept
+  for a site onboarded before its Atlas 14 pull lands.
 - **The yearly figure is a conversion**, from NASA's millimetres a day to inches a year, and
   its `sub` prints the source value. The committed file does not record which years the
   average covers, and a caveat says so.
@@ -260,12 +295,15 @@ It is `partial` by scope: it counts deals, and reads no figure for the tax they 
   apply.
 - **It reads the county's register, not the site's instrument.** `site-instruments.yaml`, the
   reviewed match of a project's own deal to a row, is not read. A project's deal is counted
-  only if its local government filed it, like any other.
+  only if its local government filed it, like any other. That match belongs to
+  the chapter's screen (§6), which reads it through the `local-incentives` feed. The two sit on
+  one page and answer different questions: the screen, what the State lists for this project's
+  instruments; the baseline, how many deals the county already has on file.
 
 Every project-dependent chapter but `balance` now has a baseline. `balance` synthesizes the
 screens and has no state of its own; a test keeps a baseline off it.
 
-## 7. What deliberately did not change
+## 8. What deliberately did not change
 
 - **No readiness coupling.** The study never locks; the projector consults the facility
   domain state only for the probes the frontend already ran (`facilityState`,

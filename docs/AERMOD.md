@@ -88,6 +88,10 @@ watermark --site lima air run            # needs the engine and the met pair; wr
 ```
 
 ```bash
+watermark --site lima air run --parts 1  # the same artifact from one execution (see "A run made in parts")
+```
+
+```bash
 watermark --site lima air run --check    # no engine: is each committed run still current?
 ```
 
@@ -99,11 +103,12 @@ One run is one directory, `data/scenarios/air-dispersion/<site>/<pollutant>/`:
   own message summary, and the date.
 - `aermod.inp` — the deck it ran, verbatim.
 - `<period>.plt` — AERMOD's `PLOTFILE` for each averaging period, verbatim. The export parses
-  these with the same code a live run uses.
+  these with the same code a live run uses. For a run made as several executions the data rows
+  are verbatim and one header number is restated ([A run made in parts](#a-run-made-in-parts)).
 
 `aermod.out` is not committed (megabytes of receptor tables); its hash is.
 
-**What is refused at write time.** A non-zero exit, no message summary (AERMOD writes one after
+**What is refused at write time.** A timeout, a non-zero exit, no message summary (AERMOD writes one after
 reading the deck and one after executing; a clean first with no second is a run that stopped
 part-way), any fatal error, a missing or short plotfile, a plotfile whose own `AVE` and `RANK`
 columns or header are not the statistic the deck asks that period for, a non-finite
@@ -178,6 +183,152 @@ takes no modelling options, so it cannot write a run the export would not read.
 Tests build runs from **synthetic plotfiles** written to a temp directory. A manifest marked
 `synthetic: true` is honoured only from an explicit `WATERMARK_AIR_RUNS_DIR` override, and a
 test fails if one is ever committed under `data/`.
+
+### A run made in parts
+
+AERMOD is single-threaded, and a published deck is long: 115 sources at Lima and 197 at
+Portsmouth, against 2,855 and 3,213 receptors, for 8,760 hours. All of that time is the
+calculation for one source and one receptor at a time. `watermark air run` therefore runs a deck
+as several executions at once, each holding a subset of the receptors, and puts the plotfile
+rows back in the order one execution writes them (`watermark.air.aermod.split`). `--parts N`
+sets how many; the default is 8, or the machine's core count if that is fewer, and `--parts 1`
+is one execution of the whole deck. It is an operator option, not a modelling one: the rows do
+not depend on it, so `air run` still takes no option that changes a result.
+
+**What is split is the receptor list and nothing else.** Every line outside `RE STARTING` …
+`RE FINISHED` is copied byte for byte, so each execution reads the same sources, meteorology
+and options. The met pair is copied once, before any execution starts
+(`engine.met_snapshot`): every part reads that copy, and the manifest's record of the pair is
+taken from it. `watermark air met` replaces a site's met files in place and nothing coordinates
+it with a run, so without the one copy a replacement during a run could give two parts
+different meteorology, or put a file in the record that no part read.
+
+- Part `k` of `N` takes grid rows `k`, `k+N`, `k+2N`, … as one `GRIDCART` under the deck's own
+  network id, with a Y increment `N` times as wide. The id is kept so that the plotfile's
+  `NET ID` column is unchanged; writing grid nodes as `DISCCART` would compute the same numbers
+  and blank that column.
+- The rows are interleaved, not cut into bands, so every part holds receptors at every distance
+  from the stacks and the parts take about as long as each other.
+- The fenceline `DISCCART` receptors are dealt in contiguous runs, each next one to the part
+  holding fewest receptors so far. The parts then hold equal counts (Lima in 8 parts: seven of
+  357 and one of 356), and the runs concatenated in part order are the deck's own list.
+
+**The committed artifact is the same one an unsplit run writes**: `run.yaml`, the unsplit
+`aermod.inp` (so staleness is judged by the same hash) and one plotfile per period. Every data
+row of a plotfile is a part's own row, verbatim. The header is part 1's, so its first two lines
+carry that execution's date and time. **One number in the file was printed by no execution**:
+the header's `FOR A TOTAL OF n RECEPTORS`, which each part prints for its own receptors and the
+merge restates for the whole deck. The reader, the resolver and the feeds need no second path,
+and the plotfile still answers for itself (its `AVE` and `RANK` columns, statistic header and
+options line are AERMOD's).
+
+`run.yaml` says how the run was made. `parts` is empty for one execution. Otherwise it lists
+each execution in part order: its receptor count, the sha256 of the part deck it ran, of its own
+`aermod.out` and of each plotfile it wrote, and its own warning count. For such a run
+`output_sha256` is over the parts' `aermod.out` texts concatenated in part order. No part's file
+is committed. The part decks do not need to be: they are cut again from the committed deck, and
+a manifest whose `parts` are not that split (another deck hash, another receptor count, a
+missing period) makes the run stale.
+
+**Warnings are worked out from the parts' listings.** Every part repeats the warnings about the
+deck and the meteorology, so a message is counted as often as the part that reports it most. A
+warning on the `RE` pathway is about one receptor line, which one part holds, so those are
+summed. `warnings` and `warning_tally` are that result; each part's own count is in `parts`. A
+part whose listing does not hold as many messages as its summary counts is refused, because the
+whole deck's count could not then be derived.
+
+**That a subset of the receptors reproduces the whole deck's rows is measured. AERMOD does not
+document it.** In this configuration (`POINT` sources, `NonDFAULT CONC FLAT`, ARM2 for NO2, no
+background, no `MAXDCONT` or `EVENT` output) a receptor's hourly value, its ARM2 conversion, its
+daily maxima and its ranked values come out the same whether or not the other receptors are in
+the run. What was compared, on 2026-12-23 with the pinned build, is a split run made through
+`watermark air run --parts 8` (into a scratch `WATERMARK_AIR_RUNS_DIR`) against each of the four
+committed runs, which were each made as one execution:
+
+| Run | Plotfile | Data rows | Values compared | Values differing |
+| --- | --- | --- | --- | --- |
+| Lima NOx | `1.plt` | 2,855 | 34,006 | 0 |
+| Lima NOx | `annual.plt` | 2,855 | 28,296 | 0 |
+| Lima CO | `1.plt` | 2,855 | 31,151 | 0 |
+| Lima CO | `8.plt` | 2,855 | 31,151 | 0 |
+| Portsmouth NOx | `1.plt` | 3,213 | 37,944 | 0 |
+| Portsmouth NOx | `annual.plt` | 3,213 | 31,518 | 0 |
+| Portsmouth CO | `1.plt` | 3,213 | 34,731 | 0 |
+| Portsmouth CO | `8.plt` | 3,213 | 34,731 | 0 |
+
+A value is one column of one data row: the coordinates, the concentration, the labels, and the
+per-year value and date where the plotfile has them. That is 263,528 values in 24,272 rows, and
+none differs. The comparison is of the text AERMOD wrote, with no tolerance: in all eight files
+the data rows are byte for byte the committed ones, and the whole file is too once its first two
+header lines (the run's date and time) are left out, the restated receptor total included.
+
+The merged warnings equal the committed manifests': 3 on each NOx run and 51 on each CO run,
+with the same `warning_tally`. Every part reported the whole deck's count (3, or 51), which is
+the case the merge's rule is written for; no deck here raises a warning on the `RE` pathway, so
+the summing of those is covered by tests on synthetic listings and by no real run.
+
+The four committed runs were left as they are: each is still the single execution its manifest
+describes.
+
+**What it buys**, measured on one machine (Apple M4 Pro, 8 performance and 4 efficiency cores)
+that was busy with other work throughout, so the load average is given beside each figure and
+the CPU seconds are the steadier comparison:
+
+| Run | One execution: wall clock | user CPU | load average, start → end | 8 parts: wall clock | user CPU | load average, start → end |
+| --- | --- | --- | --- | --- | --- | --- |
+| Lima NOx | 3,989 s (66.5 min) | 1,670 s | 63.9 → 42.3 | 242 s (4.0 min) | 1,698 s | 23.1 → 14.4 |
+| Lima CO | 3,981 s (66.3 min) | 1,667 s | 63.9 → 40.7 | 570 s (9.5 min) | 1,764 s | 12.4 → 23.1 |
+| Portsmouth NOx | 5,636 s (93.9 min) | 3,066 s | 63.9 → 10.8 | 410 s (6.8 min) | 3,075 s | 12.9 → 12.9 |
+| Portsmouth CO | 5,686 s (94.8 min) | 3,109 s | 63.9 → 14.4 | 400 s (6.7 min) | 3,045 s | 14.4 → 12.9 |
+
+The two sides were not run under the same conditions, and the table should not be read as if
+they were. The one-execution figures are the committed decks run by the engine alone, all four
+at once and at lowered priority (`nice 5`), on a machine whose load average was 64 when they
+started and still about 40 when the Lima runs ended: each held a core for between 42% and 55% of
+its wall clock, which is therefore far above what the same run takes alone. The eight-part
+figures are the whole `watermark air run` command (deck, eight executions, merge, write), one
+run at a time, with the load average between 12 and 23 at each run's start and end. The Lima CO
+run took more than twice as long as the Lima NOx run for the same work; the load rose while it
+ran.
+
+What holds across those conditions is the CPU time. A single-threaded execution cannot finish
+in less wall clock than the CPU seconds it uses, so one execution takes at least 28 minutes for
+a Lima deck and 51 for a Portsmouth one, however idle the machine; in eight parts those decks
+took 4.0 to 9.5 and 6.7 to 6.8 minutes on a machine that was not idle. No unsplit run was timed
+alone on a quiet machine, so no speed-up factor is claimed beyond that. The split costs almost
+no extra work: summed over the eight executions the CPU time is within 6% of one execution's
+(1,698 and 1,764 s against 1,670 and 1,667 s at Lima; 3,075 and 3,045 s against 3,066 and
+3,109 s at Portsmouth).
+
+**What is refused.** At planning (`air run` then stops and names `--parts 1`): an `RE` pathway
+that is anything other than one `GRIDCART … XYINC` network followed by `DISCCART x y` lines, so
+an `ELEV` deck (every receptor a `DISCCART` with its elevation and hill height), a second
+network, a polar network or an `ELEVUNIT` line; and a part count that would leave a part fewer
+than two grid rows. At write: each part must pass every check a single execution passes (no
+timeout, exit 0, a message summary, no fatal error, a version banner), and the refusal names
+the part. The parts must then add up to the deck: each wrote exactly its receptors (the row
+count, the header's own total, and every row's X and Y against the part deck), under a header
+that differs from part 1's only in the run date, the run time and that total. The merged
+plotfiles go through the same label, receptor-count and finite-value checks as a single
+execution's. None of this was measured for an `ELEV` deck, building downwash, or any option
+the published deck does not use, which is why those are refused and not assumed.
+
+**When to measure again.** At an engine re-pin, and whenever `MODELOPT`, the source types or
+the `OU` pathway change: make the run both ways into two scratch directories and compare the
+plotfiles.
+
+```bash
+WATERMARK_AIR_RUNS_DIR=/tmp/one watermark --site lima air run --pollutant CO --parts 1
+```
+
+```bash
+WATERMARK_AIR_RUNS_DIR=/tmp/parts watermark --site lima air run --pollutant CO --parts 8
+```
+
+The files differ only in their first two header lines (the run's date and time). An NO2 deck
+can only be checked on the full year: AERMOD refuses a shorter met period for it (`MX E480 …
+Less than 1yr for MULTYEAR, MAXDCONT or ANNUAL Ave`), so a quick check on a few days has to use
+the CO deck.
 
 ## Met & terrain inputs (#1179)
 

@@ -44,10 +44,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # No uv cache: it restores ~2.7 GB that holds none of the wheels, after which `uv sync`
+      # downloads every package anyway. Measured in ci.yml (#2429): setup 56 s -> 26 s per job.
+      # See .github/actions/setup-python-env/action.yml.
       - name: Set up uv + Python
         uses: astral-sh/setup-uv@v5
         with:
-          enable-cache: true
+          enable-cache: false
 
       - name: Install dependencies
         run: uv sync --extra dev

@@ -6,6 +6,8 @@ here replays the committed Allen County (Lima) fixture; nothing touches the netw
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from watermark.config import Settings
@@ -148,9 +150,83 @@ def test_fetch_facility_by_registration_number(hydro_settings: Settings) -> None
 
 
 def test_offline_unknown_county_raises(hydro_settings: Settings) -> None:
-    # No committed fixture for a county nobody pulled -> an actionable offline miss.
+    # No committed fixture and no cached response -> an actionable offline miss. The name is
+    # one no pull can ever have cached: ``hydro_settings`` reads the developer's own git-ignored
+    # ``data/cache``, so a real county (this was "Cuyahoga") stops missing the moment someone
+    # regenerates its committed dataset on that machine.
     with pytest.raises(HydroOfflineError):
-        oww.fetch_county("Cuyahoga", settings=hydro_settings)
+        oww.fetch_county("No Such County", settings=hydro_settings)
+
+
+def _bare_facility(registration_number: str) -> oww.WithdrawalFacility:
+    fields = dict.fromkeys(oww.WithdrawalFacility.model_fields)
+    for series in ("ground_water", "surface_water", "returns"):
+        fields.pop(series, None)
+    return oww.WithdrawalFacility.model_validate(
+        {**fields, "registration_number": registration_number}
+    )
+
+
+def _record_series_queries(
+    monkeypatch: pytest.MonkeyPatch, settings: Settings, count: int
+) -> tuple[list[oww.WithdrawalFacility], dict[int, list[str]]]:
+    """Attach series to ``count`` facilities against a fake service; return the queries made."""
+    asked: dict[int, list[str]] = {}
+
+    def fake_query_all(
+        layer: int, where: str, out_fields: str, *, settings: Settings
+    ) -> list[dict[str, object]]:
+        asked.setdefault(layer, []).append(where)
+        regs = re.findall(r"'(\d+)'", where)
+        return [{"RegistrationNumber": r, "Year": 2024, "Total": 1.0} for r in regs]
+
+    monkeypatch.setattr(oww, "_query_all", fake_query_all)
+    facilities = [_bare_facility(f"{i:05d}") for i in range(1, count + 1)]
+    oww._attach_series(facilities, since_year=2015, settings=settings)
+    return facilities, asked
+
+
+def test_a_long_registration_list_is_split_across_requests(
+    monkeypatch: pytest.MonkeyPatch, hydro_settings: Settings
+) -> None:
+    """Franklin County: 159 registrations in one ``IN (...)`` overran the GET URL and 404'd.
+
+    Every registration must be asked for exactly once per table, in requests no longer than
+    the limit, and every facility must still get its series.
+    """
+    count = oww._REGS_PER_QUERY * 2 + 9
+    facilities, asked = _record_series_queries(monkeypatch, hydro_settings, count)
+
+    assert set(asked) == {
+        oww.OHIO_WWFRP_GW_TABLE,
+        oww.OHIO_WWFRP_SW_TABLE,
+        oww.OHIO_WWFRP_RETURN_TABLE,
+    }
+    for wheres in asked.values():
+        assert len(wheres) == 3
+        per_request = [re.findall(r"'(\d+)'", w) for w in wheres]
+        assert all(len(regs) <= oww._REGS_PER_QUERY for regs in per_request)
+        assert all(w.endswith(" AND Year >= 2015") for w in wheres)
+        flat = [r for regs in per_request for r in regs]
+        assert flat == [f.registration_number for f in facilities]  # each once, none dropped
+    for fac in facilities:
+        assert [a.year for a in fac.ground_water] == [2024]
+        assert [a.year for a in fac.surface_water] == [2024]
+        assert [a.year for a in fac.returns] == [2024]
+
+
+def test_a_county_within_the_limit_keeps_its_single_request(
+    monkeypatch: pytest.MonkeyPatch, hydro_settings: Settings
+) -> None:
+    """The ``where`` clause is the cache key: a county that fit before must not move."""
+    _, asked = _record_series_queries(monkeypatch, hydro_settings, oww._REGS_PER_QUERY)
+    for wheres in asked.values():
+        assert len(wheres) == 1
+
+    _, asked = _record_series_queries(monkeypatch, hydro_settings, 2)
+    assert asked[oww.OHIO_WWFRP_GW_TABLE] == [
+        "RegistrationNumber IN ('00001', '00002') AND Year >= 2015"
+    ]
 
 
 def test_write_registry_is_deterministic(hydro_settings: Settings, tmp_path) -> None:
