@@ -5,6 +5,21 @@ Ohio EPA document acquisition. Defers to the root [`CLAUDE.md`](../../../CLAUDE.
 Three modules, and the order matters: `portal` finds the **state permit number**,
 `fetch` turns that number into a committed PDF, `discovery` is the older keyword route.
 
+## A site-keyed search is refused for a site outside Ohio
+
+Every site-keyed entry (`oepa discover <slug>`, `oepa portal --site`, the agent's
+`discover_oepa_permits`) reduces the profile's `county_name` to a bare county, and a county
+name is not unique across states: Fort Wayne's Allen County, **IN** searches as the same
+`ALLEN` as Lima's. `watermark.oepa.site_in_ohio(profile)` — the county FIPS against
+`ohio_waterwells.OHIO_STATE_FIPS` — is the one predicate all three ask, **before** any
+search; a new site-keyed entry asks it too. `oepa portal --county` is the operator naming an
+Ohio county and is never gated.
+
+`discovery._echo_reference_ids` keys the state a second time, on the NPDES id's postal
+prefix, because the basin inventory it reads crosses state lines and its rows carry no state
+column: the Maumee file's 19 `ALLEN` rows are 15 Ohio and 4 Indiana, Fort Wayne's WWTP among
+them.
+
 ## The federal→state permit-id gap (why `portal.py` exists)
 
 ECHO knows a facility by its **federal** NPDES id (`OH0021806`) and by name. The DAM

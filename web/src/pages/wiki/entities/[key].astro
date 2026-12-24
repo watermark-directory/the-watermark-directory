@@ -79,9 +79,9 @@ if (degree.total)
   });
 if (entity.parcels.length)
   stats.push({ label: "Parcels", value: String(entity.parcels.length), evidence: "verified" });
-// Role counts are per-site tallies and are NOT additive (the merge rule's point 6 — one
-// network-global reference source is read into every site's graph, so a sum would multiply one
-// appearance by the number of watershed points). A single-site party prints its own total; a
+// Role counts are per-site tallies and are NOT additive (the merge rule's point 6 — one source
+// can be read into more than one site's graph, so a sum can count one appearance once per
+// watershed point that reads it). A single-site party prints its own total; a
 // cross-site one prints no network figure at all and shows the tallies per site below.
 if (!multiSite && merged.readings[0].roleTotal)
   stats.push({
@@ -285,8 +285,8 @@ const roleLine = (roles: Record<string, number>): string =>
           <p class="card-meta">
             This party is on the record at {merged.sites.length} sites. Each row is that site's own
             reading of it. Role tallies count appearances in that site's record and are deliberately
-            not added together — one network-global reference source is read into every site's
-            graph, so a sum would report the same appearance once per watershed point.
+            not added together: one source can be read into more than one site's graph, so a sum
+            could report the same appearance once per watershed point.
           </p>
           <ul class="neighborhood">
             {merged.readings.map((r) => (

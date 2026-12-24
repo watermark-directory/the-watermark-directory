@@ -58,7 +58,7 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   Atlas 14 and NASA POWER at the site's own point), the last three read through
   `PlaceRecords`. ⚠️ **A county-keyed record must be checked
   against the site's state.** "Allen County" is Lima's in Ohio and Fort Wayne's in Indiana, and
-  `county_slug` gives both the same file name. See `docs/impact-study-feed.md` §6.
+  `county_slug` gives both the same file name. See `docs/impact-study-feed.md` §7.
 - **`offline.py`** writes the offline `web/sites/<slug>/` bundles (`export --offline [--all]`):
   the lean export — no vectors, no per-site `schemas/` — the web gate builds and tests against.
   **Generated and git-ignored; never commit one.** They were committed (as `committed.py`, with an

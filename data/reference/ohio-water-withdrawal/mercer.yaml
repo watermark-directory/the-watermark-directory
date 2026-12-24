@@ -1,0 +1,4409 @@
+meta:
+  subject: Ohio DNR Water Withdrawal Facilities Registration Program — Mercer County,
+    OH
+  source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration
+    Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports)
+  source_url: https://services5.arcgis.com/ajRlmtxbNBjZggOT/arcgis/rest/services/Water_Withdrawal_Facility/FeatureServer/0
+  county: Mercer
+  state: OH
+  since_year: 2015
+  facility_count: 20
+  active_count: 17
+  reporting_count: 17
+  use_type_counts:
+    Agriculture: 7
+    Golf Course: 4
+    Industry: 1
+    Mineral Extraction: 2
+    Public: 6
+  units: annual/monthly withdrawal + return values are million gallons (MG)
+  caveats:
+  - Withdrawal/return amounts are verbatim from the WWFRP annual-total tables; nothing
+    is inferred, normalized, or backfilled — a blank month is null.
+  - Capacities (total_capacity_mgd, *_capacity_mgd) are the REGISTERED capacity, not
+    the reported withdrawal (which lives on the annual series).
+  - Annual series are floored at 2015; the facility registry is kept in full. Older
+    years remain live at the source.
+  - Registration is self-reported; a use type is the registrant's declared primary
+    use. Any IT-load inversion from a withdrawal is [inference], never [verified].
+facilities:
+- registration_number: '00047'
+  name: COLDWATER VILLAGE PWS
+  county: MERCER
+  primary_use_type: Public
+  status: Active
+  total_capacity_mgd: 2.71
+  gw_wells: 14
+  gw_capacity_mgd: 2.71
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '051201010203'
+  latitude: 40.477607
+  longitude: -84.62693
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 226.7
+    count: 14
+    monthly_mg:
+      JAN: 17.42
+      FEB: 16.66
+      MAR: 18.06
+      APR: 17.61
+      MAY: 20.29
+      JUN: 20.59
+      JUL: 21.71
+      AUG: 22.83
+      SEP: 20.76
+      OCT: 18.01
+      NOV: 15.92
+      DEC: 16.84
+  - year: 2023
+    total_mg: 205.01
+    count: 14
+    monthly_mg:
+      JAN: 16.39
+      FEB: 13.04
+      MAR: 15.38
+      APR: 14.59
+      MAY: 18.57
+      JUN: 18.16
+      JUL: 19.79
+      AUG: 20.32
+      SEP: 17.62
+      OCT: 17.75
+      NOV: 15.85
+      DEC: 17.55
+  - year: 2022
+    total_mg: 164.7
+    count: 14
+    monthly_mg:
+      JAN: 11.12
+      FEB: 11.23
+      MAR: 12.46
+      APR: 11.72
+      MAY: 14.06
+      JUN: 16.11
+      JUL: 14.19
+      AUG: 17.22
+      SEP: 15.34
+      OCT: 14.51
+      NOV: 12.73
+      DEC: 14.01
+  - year: 2021
+    total_mg: 160.61
+    count: 1
+    monthly_mg:
+      JAN: 13.22
+      FEB: 10.89
+      MAR: 11.29
+      APR: 10.39
+      MAY: 10.52
+      JUN: 16.24
+      JUL: 15.18
+      AUG: 17.23
+      SEP: 16.54
+      OCT: 14.19
+      NOV: 12.32
+      DEC: 12.6
+  - year: 2020
+    total_mg: 178.2
+    count: 1
+    monthly_mg:
+      JAN: 11.66
+      FEB: 10.82
+      MAR: 11.7
+      APR: 12.14
+      MAY: 16.24
+      JUN: 18.91
+      JUL: 19.48
+      AUG: 17.84
+      SEP: 16.41
+      OCT: 15.11
+      NOV: 12.84
+      DEC: 15.05
+  - year: 2019
+    total_mg: 181.05
+    count: 1
+    monthly_mg:
+      JAN: 13.87
+      FEB: 12.58
+      MAR: 13.43
+      APR: 14.62
+      MAY: 16.84
+      JUN: 16.73
+      JUL: 18.98
+      AUG: 17.1
+      SEP: 16.84
+      OCT: 14.21
+      NOV: 13.14
+      DEC: 12.71
+  - year: 2018
+    total_mg: 172.82
+    count: 1
+    monthly_mg:
+      JAN: 12.53
+      FEB: 12.68
+      MAR: 14.01
+      APR: 14.76
+      MAY: 15.49
+      JUN: 14.37
+      JUL: 15.93
+      AUG: 16.58
+      SEP: 16.36
+      OCT: 14.83
+      NOV: 12.47
+      DEC: 12.81
+  - year: 2017
+    total_mg: 164.55
+    count: 1
+    monthly_mg:
+      JAN: 13.14
+      FEB: 12.6
+      MAR: 12.5
+      APR: 13.2
+      MAY: 14.23
+      JUN: 14.05
+      JUL: 12.96
+      AUG: 16.19
+      SEP: 14.45
+      OCT: 17.27
+      NOV: 12.05
+      DEC: 11.91
+  - year: 2016
+    total_mg: 176.64
+    count: 1
+    monthly_mg:
+      JAN: 18.72
+      FEB: 12.89
+      MAR: 13.33
+      APR: 14.71
+      MAY: 14.59
+      JUN: 15.19
+      JUL: 16.21
+      AUG: 16.51
+      SEP: 14.51
+      OCT: 13.38
+      NOV: 12.54
+      DEC: 14.06
+  - year: 2015
+    total_mg: 163.37
+    count: 1
+    monthly_mg:
+      JAN: 12.33
+      FEB: 11.14
+      MAR: 12.61
+      APR: 12.63
+      MAY: 14.31
+      JUN: 12.65
+      JUL: 14.35
+      AUG: 15.21
+      SEP: 15.33
+      OCT: 13.99
+      NOV: 13.33
+      DEC: 15.49
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2023
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: '00127'
+  name: CELINA CITY PWS
+  county: MERCER
+  primary_use_type: Public
+  status: Active
+  total_capacity_mgd: 3.0
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 3.0
+  huc12: '051201010204'
+  latitude: 40.5430555
+  longitude: -84.5708333
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 424.39
+    count: 1
+    monthly_mg:
+      JAN: 34.07
+      FEB: 31.47
+      MAR: 31.74
+      APR: 32.84
+      MAY: 36.16
+      JUN: 39.4
+      JUL: 40.87
+      AUG: 42.1
+      SEP: 36.62
+      OCT: 35.11
+      NOV: 32.25
+      DEC: 31.76
+  - year: 2023
+    total_mg: 419.78
+    count: 1
+    monthly_mg:
+      JAN: 32.63
+      FEB: 28.63
+      MAR: 31.67
+      APR: 31.15
+      MAY: 37.83
+      JUN: 39.47
+      JUL: 39.36
+      AUG: 39.31
+      SEP: 37.56
+      OCT: 36.09
+      NOV: 33.45
+      DEC: 32.63
+  - year: 2022
+    total_mg: 417.1
+    count: 1
+    monthly_mg:
+      JAN: 33.3
+      FEB: 31.1
+      MAR: 32.4
+      APR: 31.9
+      MAY: 34.4
+      JUN: 39.5
+      JUL: 41.1
+      AUG: 38.4
+      SEP: 35.1
+      OCT: 34.8
+      NOV: 31.8
+      DEC: 33.3
+  - year: 2021
+    total_mg: 403.46
+    count: 1
+    monthly_mg:
+      JAN: 31.06
+      FEB: 29.45
+      MAR: 31.62
+      APR: 32.39
+      MAY: 35.99
+      JUN: 36.29
+      JUL: 38.34
+      AUG: 40.55
+      SEP: 35.02
+      OCT: 33.09
+      NOV: 29.83
+      DEC: 29.83
+  - year: 2020
+    total_mg: 417.57
+    count: 1
+    monthly_mg:
+      JAN: 33.84
+      FEB: 30.44
+      MAR: 30.98
+      APR: 27.9
+      MAY: 32.89
+      JUN: 39.69
+      JUL: 44.78
+      AUG: 42.38
+      SEP: 37.48
+      OCT: 34.44
+      NOV: 31.78
+      DEC: 30.97
+  - year: 2019
+    total_mg: 451.25
+    count: 1
+    monthly_mg:
+      JAN: 36.61
+      FEB: 33.75
+      MAR: 35.29
+      APR: 34.26
+      MAY: 37.85
+      JUN: 38.41
+      JUL: 43.31
+      AUG: 45.63
+      SEP: 40.42
+      OCT: 38.67
+      NOV: 33.97
+      DEC: 33.08
+  - year: 2018
+    total_mg: 456.2
+    count: 1
+    monthly_mg:
+      JAN: 38.65
+      FEB: 33.37
+      MAR: 35.91
+      APR: 35.31
+      MAY: 40.71
+      JUN: 41.22
+      JUL: 42.87
+      AUG: 40.06
+      SEP: 41.04
+      OCT: 37.7
+      NOV: 34.66
+      DEC: 34.7
+  - year: 2017
+    total_mg: 459.72
+    count: 1
+    monthly_mg:
+      JAN: 38.38
+      FEB: 33.97
+      MAR: 36.54
+      APR: 35.02
+      MAY: 38.34
+      JUN: 42.73
+      JUL: 43.86
+      AUG: 43.13
+      SEP: 39.41
+      OCT: 38.16
+      NOV: 35.15
+      DEC: 35.03
+  - year: 2016
+    total_mg: 465.86
+    count: 1
+    monthly_mg:
+      JAN: 36.06
+      FEB: 33.8
+      MAR: 35.43
+      APR: 37.05
+      MAY: 38.35
+      JUN: 41.19
+      JUL: 45.49
+      AUG: 46.61
+      SEP: 39.11
+      OCT: 38.38
+      NOV: 35.93
+      DEC: 38.46
+  - year: 2015
+    total_mg: 479.65
+    count: 1
+    monthly_mg:
+      JAN: 38.96
+      FEB: 36.98
+      MAR: 39.31
+      APR: 36.14
+      MAY: 41.75
+      JUN: 43.07
+      JUL: 46.69
+      AUG: 42.97
+      SEP: 43.42
+      OCT: 39.98
+      NOV: 35.92
+      DEC: 34.46
+  returns:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: '00130'
+  name: MENDON VILLAGE PWS
+  county: MERCER
+  primary_use_type: Public
+  status: Active
+  total_capacity_mgd: 0.65
+  gw_wells: 4
+  gw_capacity_mgd: 0.65
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '041000040204'
+  latitude: 40.6722222
+  longitude: -84.5125
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 21.1
+    count: 4
+    monthly_mg:
+      JAN: 2.1
+      FEB: 2.0
+      MAR: 2.06
+      APR: 1.86
+      MAY: 2.42
+      JUN: 1.62
+      JUL: 1.58
+      AUG: 1.66
+      SEP: 1.46
+      OCT: 1.14
+      NOV: 1.62
+      DEC: 1.58
+  - year: 2023
+    total_mg: 21.58
+    count: 4
+    monthly_mg:
+      JAN: 2.06
+      FEB: 1.8
+      MAR: 1.46
+      APR: 0.8
+      MAY: 2.0
+      JUN: 1.98
+      JUL: 2.04
+      AUG: 1.74
+      SEP: 1.76
+      OCT: 1.86
+      NOV: 2.08
+      DEC: 2.0
+  - year: 2022
+    total_mg: 23.94
+    count: 4
+    monthly_mg:
+      JAN: 2.43
+      FEB: 2.28
+      MAR: 2.04
+      APR: 1.74
+      MAY: 2.2
+      JUN: 1.98
+      JUL: 1.6
+      AUG: 1.61
+      SEP: 2.47
+      OCT: 1.82
+      NOV: 1.86
+      DEC: 1.91
+  - year: 2021
+    total_mg: 26.6
+    count: 1
+    monthly_mg:
+      JAN: 1.82
+      FEB: 1.8
+      MAR: 2.15
+      APR: 2.01
+      MAY: 2.4
+      JUN: 2.7
+      JUL: 2.9
+      AUG: 2.37
+      SEP: 2.47
+      OCT: 2.88
+      NOV: 1.23
+      DEC: 1.87
+  - year: 2020
+    total_mg: 22.79
+    count: 1
+    monthly_mg:
+      JAN: 2.05
+      FEB: 1.61
+      MAR: 1.61
+      APR: 1.72
+      MAY: 2.04
+      JUN: 2.37
+      JUL: 2.57
+      AUG: 2.82
+      SEP: 1.39
+      OCT: 1.36
+      NOV: 1.55
+      DEC: 1.7
+  - year: 2019
+    total_mg: 19.8
+    count: 1
+    monthly_mg:
+      JAN: 1.5
+      FEB: 1.7
+      MAR: 1.5
+      APR: 1.6
+      MAY: 1.9
+      JUN: 1.5
+      JUL: 1.6
+      AUG: 1.6
+      SEP: 1.6
+      OCT: 1.8
+      NOV: 1.7
+      DEC: 1.8
+  - year: 2018
+    total_mg: 23.3
+    count: 1
+    monthly_mg:
+      JAN: 2.2
+      FEB: 1.4
+      MAR: 1.6
+      APR: 1.7
+      MAY: 1.8
+      JUN: 2.0
+      JUL: 2.5
+      AUG: 2.5
+      SEP: 2.5
+      OCT: 2.6
+      NOV: 1.2
+      DEC: 1.3
+  - year: 2017
+    total_mg: 21.1
+    count: 1
+    monthly_mg:
+      JAN: 1.9
+      FEB: 1.3
+      MAR: 1.6
+      APR: 1.9
+      MAY: 2.2
+      JUN: 1.9
+      JUL: 1.6
+      AUG: 1.9
+      SEP: 1.6
+      OCT: 1.7
+      NOV: 1.7
+      DEC: 1.8
+  - year: 2016
+    total_mg: 23.6
+    count: 1
+    monthly_mg:
+      JAN: 2.39
+      FEB: 1.76
+      MAR: 1.25
+      APR: 1.43
+      MAY: 1.99
+      JUN: 2.19
+      JUL: 3.88
+      AUG: 2.79
+      SEP: 1.68
+      OCT: 1.55
+      NOV: 1.11
+      DEC: 1.58
+  - year: 2015
+    total_mg: 24.66
+    count: 1
+    monthly_mg:
+      JAN: 2.03
+      FEB: 2.15
+      MAR: 1.95
+      APR: 2.09
+      MAY: 2.04
+      JUN: 2.15
+      JUL: 2.15
+      AUG: 1.82
+      SEP: 2.02
+      OCT: 2.16
+      NOV: 2.06
+      DEC: 2.04
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 1.07
+    count: 1
+    monthly_mg:
+      JAN: 0.07
+      FEB: 0.07
+      MAR: 0.07
+      APR: 0.06
+      MAY: 0.07
+      JUN: 0.12
+      JUL: 0.1
+      AUG: 0.12
+      SEP: 0.1
+      OCT: 0.1
+      NOV: 0.09
+      DEC: 0.1
+  - year: 2023
+    total_mg: 0.85
+    count: 1
+    monthly_mg:
+      JAN: 0.09
+      FEB: 0.08
+      MAR: 0.07
+      APR: 0.08
+      MAY: 0.07
+      JUN: 0.07
+      JUL: 0.06
+      AUG: 0.07
+      SEP: 0.06
+      OCT: 0.06
+      NOV: 0.07
+      DEC: 0.07
+  - year: 2022
+    total_mg: 1.04
+    count: 1
+    monthly_mg:
+      JAN: 0.1
+      FEB: 0.1
+      MAR: 0.09
+      APR: 0.09
+      MAY: 0.1
+      JUN: 0.09
+      JUL: 0.07
+      AUG: 0.07
+      SEP: 0.09
+      OCT: 0.08
+      NOV: 0.08
+      DEC: 0.08
+  - year: 2021
+    total_mg: 1.93
+    count: 1
+    monthly_mg:
+      JAN: 0.1
+      FEB: 0.08
+      MAR: 0.09
+      APR: 0.08
+      MAY: 0.1
+      JUN: 0.11
+      JUL: 0.1
+      AUG: 0.1
+      SEP: 0.86
+      OCT: 0.1
+      NOV: 0.11
+      DEC: 0.1
+  - year: 2020
+    total_mg: 5.69
+    count: 1
+    monthly_mg:
+      JAN: 0.19
+      FEB: 0.11
+      MAR: 0.1
+      APR: 0.11
+      MAY: 0.11
+      JUN: 0.12
+      JUL: 0.11
+      AUG: 0.12
+      SEP: 1.01
+      OCT: 1.1
+      NOV: 1.26
+      DEC: 1.35
+  - year: 2019
+    total_mg: 1.6
+    count: 1
+    monthly_mg:
+      JAN: 0.12
+      FEB: 0.14
+      MAR: 0.17
+      APR: 0.14
+      MAY: 0.14
+      JUN: 0.12
+      JUL: 0.12
+      AUG: 0.17
+      SEP: 0.1
+      OCT: 0.17
+      NOV: 0.1
+      DEC: 0.11
+  - year: 2018
+    total_mg: 1.85
+    count: 1
+    monthly_mg:
+      JAN: 0.17
+      FEB: 0.12
+      MAR: 0.13
+      APR: 0.14
+      MAY: 0.15
+      JUN: 0.15
+      JUL: 0.18
+      AUG: 0.21
+      SEP: 0.18
+      OCT: 0.19
+      NOV: 0.11
+      DEC: 0.12
+  - year: 2017
+    total_mg: 1.7
+    count: 1
+    monthly_mg:
+      JAN: 0.11
+      FEB: 0.11
+      MAR: 0.13
+      APR: 0.14
+      MAY: 0.17
+      JUN: 0.16
+      JUL: 0.18
+      AUG: 0.15
+      SEP: 0.13
+      OCT: 0.14
+      NOV: 0.14
+      DEC: 0.14
+  - year: 2016
+    total_mg: 1.33
+    count: 1
+    monthly_mg:
+      JAN: 0.12
+      FEB: 0.09
+      MAR: 0.05
+      APR: 0.11
+      MAY: 0.08
+      JUN: 0.09
+      JUL: 0.13
+      AUG: 0.15
+      SEP: 0.11
+      OCT: 0.18
+      NOV: 0.11
+      DEC: 0.11
+  - year: 2015
+    total_mg: 1.31
+    count: 1
+    monthly_mg:
+      JAN: 0.11
+      FEB: 0.1
+      MAR: 0.11
+      APR: 0.12
+      MAY: 0.12
+      JUN: 0.1
+      JUL: 0.11
+      AUG: 0.14
+      SEP: 0.1
+      OCT: 0.12
+      NOV: 0.08
+      DEC: 0.1
+- registration_number: '00210'
+  name: FORT RECOVERY VILLAGE PWS
+  county: MERCER
+  primary_use_type: Public
+  status: Active
+  total_capacity_mgd: 0.68
+  gw_wells: 2
+  gw_capacity_mgd: 0.68
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '051201010102'
+  latitude: 40.4111111
+  longitude: -84.7847222
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 71.54
+    count: 2
+    monthly_mg:
+      JAN: 6.27
+      FEB: 5.49
+      MAR: 6.02
+      APR: 5.77
+      MAY: 5.98
+      JUN: 6.01
+      JUL: 6.24
+      AUG: 6.58
+      SEP: 6.08
+      OCT: 6.41
+      NOV: 5.26
+      DEC: 5.43
+  - year: 2023
+    total_mg: 75.9
+    count: 2
+    monthly_mg:
+      JAN: 7.35
+      FEB: 6.14
+      MAR: 6.78
+      APR: 6.24
+      MAY: 6.6
+      JUN: 6.14
+      JUL: 6.44
+      AUG: 6.89
+      SEP: 5.73
+      OCT: 5.86
+      NOV: 5.57
+      DEC: 6.16
+  - year: 2022
+    total_mg: null
+    count: 2
+    monthly_mg:
+      JAN: 5.02
+      FEB: 4.77
+      MAR: 5.0
+      APR: 5.05
+      MAY: 5.33
+      JUN: 5.45
+      JUL: 5.06
+      AUG: 5.84
+      SEP: 4.88
+      OCT: 5.81
+      NOV: 6.73
+      DEC: 6.65
+  - year: 2021
+    total_mg: 56.94
+    count: 1
+    monthly_mg:
+      JAN: 4.19
+      FEB: 4.22
+      MAR: 4.44
+      APR: 4.31
+      MAY: 5.01
+      JUN: 4.88
+      JUL: 4.65
+      AUG: 5.09
+      SEP: 4.69
+      OCT: 5.12
+      NOV: 5.28
+      DEC: 5.06
+  - year: 2020
+    total_mg: 52.51
+    count: 1
+    monthly_mg:
+      JAN: 3.95
+      FEB: 3.94
+      MAR: 3.94
+      APR: 4.04
+      MAY: 4.05
+      JUN: 4.89
+      JUL: 4.98
+      AUG: 4.68
+      SEP: 4.68
+      OCT: 4.63
+      NOV: 4.18
+      DEC: 4.55
+  - year: 2019
+    total_mg: 51.9
+    count: 1
+    monthly_mg:
+      JAN: 4.09
+      FEB: 3.87
+      MAR: 4.3
+      APR: 4.03
+      MAY: 4.54
+      JUN: 4.26
+      JUL: 5.03
+      AUG: 4.86
+      SEP: 4.26
+      OCT: 4.6
+      NOV: 4.02
+      DEC: 4.04
+  - year: 2018
+    total_mg: 49.95
+    count: 1
+    monthly_mg:
+      JAN: 4.33
+      FEB: 3.76
+      MAR: 4.07
+      APR: 4.07
+      MAY: 5.0
+      JUN: 4.31
+      JUL: 4.67
+      AUG: 4.11
+      SEP: 3.7
+      OCT: 4.16
+      NOV: 3.84
+      DEC: 3.93
+  - year: 2017
+    total_mg: 46.53
+    count: 1
+    monthly_mg:
+      JAN: 3.34
+      FEB: 3.09
+      MAR: 3.93
+      APR: 3.78
+      MAY: 4.36
+      JUN: 4.23
+      JUL: 4.17
+      AUG: 4.04
+      SEP: 3.78
+      OCT: 4.02
+      NOV: 3.78
+      DEC: 4.01
+  - year: 2016
+    total_mg: 46.66
+    count: 1
+    monthly_mg:
+      JAN: 3.6
+      FEB: 3.26
+      MAR: 3.85
+      APR: 3.95
+      MAY: 4.54
+      JUN: 4.47
+      JUL: 4.29
+      AUG: 4.19
+      SEP: 3.64
+      OCT: 3.6
+      NOV: 3.6
+      DEC: 3.67
+  - year: 2015
+    total_mg: 41.47
+    count: 1
+    monthly_mg:
+      JAN: 3.46
+      FEB: 3.1
+      MAR: 3.42
+      APR: 3.15
+      MAY: 3.8
+      JUN: 3.42
+      JUL: 3.68
+      AUG: 3.74
+      SEP: 3.43
+      OCT: 3.61
+      NOV: 3.23
+      DEC: 3.43
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.6
+    count: 1
+    monthly_mg:
+      JAN: 0.05
+      FEB: 0.05
+      MAR: 0.05
+      APR: 0.05
+      MAY: 0.05
+      JUN: 0.05
+      JUL: 0.05
+      AUG: 0.05
+      SEP: 0.05
+      OCT: 0.05
+      NOV: 0.05
+      DEC: 0.05
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.41
+    count: 1
+    monthly_mg:
+      JAN: 0.03
+      FEB: 0.02
+      MAR: 0.03
+      APR: 0.04
+      MAY: 0.04
+      JUN: 0.04
+      JUL: 0.04
+      AUG: 0.04
+      SEP: 0.04
+      OCT: 0.03
+      NOV: 0.03
+      DEC: 0.03
+  - year: 2020
+    total_mg: 0.44
+    count: 1
+    monthly_mg:
+      JAN: 0.03
+      FEB: 0.03
+      MAR: 0.03
+      APR: 0.04
+      MAY: 0.04
+      JUN: 0.05
+      JUL: 0.04
+      AUG: 0.04
+      SEP: 0.04
+      OCT: 0.03
+      NOV: 0.03
+      DEC: 0.04
+  - year: 2019
+    total_mg: 0.4
+    count: 1
+    monthly_mg:
+      JAN: 0.03
+      FEB: 0.03
+      MAR: 0.04
+      APR: 0.03
+      MAY: 0.03
+      JUN: 0.04
+      JUL: 0.04
+      AUG: 0.03
+      SEP: 0.03
+      OCT: 0.03
+      NOV: 0.04
+      DEC: 0.03
+  - year: 2018
+    total_mg: 0.49
+    count: 1
+    monthly_mg:
+      JAN: 0.04
+      FEB: 0.03
+      MAR: 0.04
+      APR: 0.05
+      MAY: 0.06
+      JUN: 0.05
+      JUL: 0.05
+      AUG: 0.04
+      SEP: 0.03
+      OCT: 0.04
+      NOV: 0.03
+      DEC: 0.03
+  - year: 2017
+    total_mg: 0.1
+    count: 1
+    monthly_mg:
+      JAN: 0.05
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.05
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.34
+    count: 1
+    monthly_mg:
+      JAN: 0.06
+      FEB: 0.05
+      MAR: 0.02
+      APR: 0.03
+      MAY: 0.02
+      JUN: 0.03
+      JUL: 0.03
+      AUG: 0.02
+      SEP: 0.02
+      OCT: 0.02
+      NOV: 0.02
+      DEC: 0.02
+  - year: 2015
+    total_mg: 1.16
+    count: 1
+    monthly_mg:
+      JAN: 0.09
+      FEB: 0.09
+      MAR: 0.1
+      APR: 0.1
+      MAY: 0.1
+      JUN: 0.1
+      JUL: 0.09
+      AUG: 0.09
+      SEP: 0.1
+      OCT: 0.1
+      NOV: 0.1
+      DEC: 0.1
+- registration_number: 00299
+  name: NORTHMOOR COUNTRY CLUB
+  county: MERCER
+  primary_use_type: Golf Course
+  status: Active
+  total_capacity_mgd: 0.29
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 0.29
+  huc12: '051201010204'
+  latitude: 40.5444444
+  longitude: -84.4833333
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 25.3
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 2.2
+      JUN: 4.2
+      JUL: 4.5
+      AUG: 6.0
+      SEP: 4.2
+      OCT: 4.2
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.63
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.06
+      MAY: 0.07
+      JUN: 0.09
+      JUL: 0.14
+      AUG: 0.14
+      SEP: 0.07
+      OCT: 0.06
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 1.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.25
+      JUL: 0.25
+      AUG: 0.25
+      SEP: 0.25
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 1.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.2
+      JUN: 0.2
+      JUL: 0.2
+      AUG: 0.2
+      SEP: 0.2
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 1.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.2
+      JUN: 0.2
+      JUL: 0.2
+      AUG: 0.2
+      SEP: 0.2
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 1.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.2
+      JUN: 0.2
+      JUL: 0.2
+      AUG: 0.2
+      SEP: 0.2
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.8
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.1
+      JUN: 0.2
+      JUL: 0.2
+      AUG: 0.2
+      SEP: 0.1
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '00563'
+  name: ROCKFORD VILLAGE PWS
+  county: MERCER
+  primary_use_type: Public
+  status: Active
+  total_capacity_mgd: 0.96
+  gw_wells: 3
+  gw_capacity_mgd: 0.96
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '041000040303'
+  latitude: 40.6902777
+  longitude: -84.6472222
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 70.9
+    count: 3
+    monthly_mg:
+      JAN: 6.3
+      FEB: 5.9
+      MAR: 5.8
+      APR: 5.7
+      MAY: 5.8
+      JUN: 6.2
+      JUL: 6.2
+      AUG: 6.4
+      SEP: 5.7
+      OCT: 6.3
+      NOV: 5.1
+      DEC: 5.5
+  - year: 2023
+    total_mg: 72.9
+    count: 3
+    monthly_mg:
+      JAN: 6.0
+      FEB: 5.4
+      MAR: 7.0
+      APR: 6.6
+      MAY: 6.8
+      JUN: 6.3
+      JUL: 5.6
+      AUG: 6.2
+      SEP: 5.4
+      OCT: 5.8
+      NOV: 6.0
+      DEC: 5.8
+  - year: 2022
+    total_mg: 92.84
+    count: 3
+    monthly_mg:
+      JAN: 7.1
+      FEB: 8.1
+      MAR: 7.6
+      APR: 7.3
+      MAY: 7.24
+      JUN: 8.04
+      JUL: 8.7
+      AUG: 8.44
+      SEP: 7.9
+      OCT: 7.66
+      NOV: 7.54
+      DEC: 7.22
+  - year: 2021
+    total_mg: 98.34
+    count: 1
+    monthly_mg:
+      JAN: 8.66
+      FEB: 7.24
+      MAR: 8.5
+      APR: 8.51
+      MAY: 8.99
+      JUN: 8.88
+      JUL: 9.2
+      AUG: 8.55
+      SEP: 7.86
+      OCT: 7.48
+      NOV: 7.34
+      DEC: 7.13
+  - year: 2020
+    total_mg: 71.94
+    count: 1
+    monthly_mg:
+      JAN: 5.58
+      FEB: 5.42
+      MAR: 4.88
+      APR: 5.28
+      MAY: 5.52
+      JUN: 6.18
+      JUL: 6.76
+      AUG: 7.41
+      SEP: 6.25
+      OCT: 6.4
+      NOV: 5.96
+      DEC: 6.3
+  - year: 2019
+    total_mg: 98.9
+    count: 1
+    monthly_mg:
+      JAN: 6.7
+      FEB: 7.8
+      MAR: 8.4
+      APR: 7.6
+      MAY: 7.8
+      JUN: 8.3
+      JUL: 8.7
+      AUG: 9.6
+      SEP: 8.3
+      OCT: 8.5
+      NOV: 8.9
+      DEC: 8.3
+  - year: 2018
+    total_mg: 73.9
+    count: 1
+    monthly_mg:
+      JAN: 6.0
+      FEB: 5.3
+      MAR: 5.7
+      APR: 5.4
+      MAY: 6.5
+      JUN: 6.5
+      JUL: 6.7
+      AUG: 6.7
+      SEP: 6.6
+      OCT: 6.3
+      NOV: 6.3
+      DEC: 5.9
+  - year: 2017
+    total_mg: 62.8
+    count: 1
+    monthly_mg:
+      JAN: 6.5
+      FEB: 5.9
+      MAR: 4.7
+      APR: 5.3
+      MAY: 5.6
+      JUN: 5.7
+      JUL: 4.7
+      AUG: 4.9
+      SEP: 4.8
+      OCT: 4.9
+      NOV: 4.3
+      DEC: 5.5
+  - year: 2016
+    total_mg: 78.73
+    count: 1
+    monthly_mg:
+      JAN: 5.86
+      FEB: 5.73
+      MAR: 5.81
+      APR: 5.29
+      MAY: 6.73
+      JUN: 7.47
+      JUL: 7.61
+      AUG: 7.01
+      SEP: 5.91
+      OCT: 6.79
+      NOV: 7.03
+      DEC: 7.49
+  - year: 2015
+    total_mg: 62.01
+    count: 1
+    monthly_mg:
+      JAN: 5.23
+      FEB: 5.16
+      MAR: 4.32
+      APR: 5.02
+      MAY: 5.13
+      JUN: 5.31
+      JUL: 5.11
+      AUG: 5.13
+      SEP: 5.55
+      OCT: 5.54
+      NOV: 5.11
+      DEC: 5.4
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 82.9
+    count: 1
+    monthly_mg:
+      JAN: 9.5
+      FEB: 8.0
+      MAR: 9.4
+      APR: 13.6
+      MAY: 8.7
+      JUN: 6.8
+      JUL: 0.0
+      AUG: 6.1
+      SEP: 0.9
+      OCT: 6.9
+      NOV: 5.4
+      DEC: 7.6
+  - year: 2023
+    total_mg: 80.3
+    count: 1
+    monthly_mg:
+      JAN: 8.0
+      FEB: 8.7
+      MAR: 11.2
+      APR: 8.1
+      MAY: 8.7
+      JUN: 2.4
+      JUL: 6.5
+      AUG: 6.3
+      SEP: 6.2
+      OCT: 2.5
+      NOV: 5.6
+      DEC: 6.1
+  - year: 2022
+    total_mg: 79.65
+    count: 1
+    monthly_mg:
+      JAN: 7.07
+      FEB: 10.1
+      MAR: 9.64
+      APR: 7.8
+      MAY: 9.36
+      JUN: 6.0
+      JUL: 8.52
+      AUG: 5.81
+      SEP: 5.5
+      OCT: 0.0
+      NOV: 4.76
+      DEC: 5.09
+  - year: 2021
+    total_mg: 73.24
+    count: 1
+    monthly_mg:
+      JAN: 5.87
+      FEB: 6.31
+      MAR: 5.56
+      APR: 6.95
+      MAY: 9.11
+      JUN: 6.51
+      JUL: 7.21
+      AUG: 4.92
+      SEP: 4.0
+      OCT: 0.0
+      NOV: 7.23
+      DEC: 9.57
+  - year: 2020
+    total_mg: 88.3
+    count: 1
+    monthly_mg:
+      JAN: 11.3
+      FEB: 9.8
+      MAR: 13.4
+      APR: 6.4
+      MAY: 9.3
+      JUN: 2.0
+      JUL: 1.9
+      AUG: 4.7
+      SEP: 6.1
+      OCT: 7.4
+      NOV: 7.9
+      DEC: 8.1
+  - year: 2019
+    total_mg: 50.7
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 1.3
+      MAR: 0.0
+      APR: 0.0
+      MAY: 15.8
+      JUN: 9.3
+      JUL: 3.7
+      AUG: 0.0
+      SEP: 2.7
+      OCT: 3.9
+      NOV: 7.0
+      DEC: 7.0
+  - year: 2018
+    total_mg: 61.3
+    count: 1
+    monthly_mg:
+      JAN: 5.9
+      FEB: 7.6
+      MAR: 6.5
+      APR: 7.8
+      MAY: 4.5
+      JUN: 5.1
+      JUL: 1.3
+      AUG: 0.0
+      SEP: 4.7
+      OCT: 7.2
+      NOV: 8.0
+      DEC: 2.7
+  - year: 2016
+    total_mg: 64.65
+    count: 1
+    monthly_mg:
+      JAN: 7.62
+      FEB: 6.2
+      MAR: 10.47
+      APR: 8.04
+      MAY: 6.31
+      JUN: 2.84
+      JUL: 4.83
+      AUG: 2.25
+      SEP: 5.67
+      OCT: 4.84
+      NOV: 0.0
+      DEC: 5.58
+  - year: 2015
+    total_mg: 54.52
+    count: 1
+    monthly_mg:
+      JAN: 4.1
+      FEB: 4.0
+      MAR: 4.21
+      APR: 4.41
+      MAY: 4.5
+      JUN: 4.3
+      JUL: 4.61
+      AUG: 4.51
+      SEP: 4.8
+      OCT: 4.77
+      NOV: 5.0
+      DEC: 5.31
+- registration_number: 00591
+  name: SAINT HENRY VILLAGE PWS
+  county: MERCER
+  primary_use_type: Public
+  status: Active
+  total_capacity_mgd: 1.88
+  gw_wells: 10
+  gw_capacity_mgd: 1.88
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '051201010203'
+  latitude: 40.422213
+  longitude: -84.623123
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 290.81
+    count: 10
+    monthly_mg:
+      JAN: 23.33
+      FEB: 21.77
+      MAR: 20.53
+      APR: 23.01
+      MAY: 26.52
+      JUN: 27.24
+      JUL: 26.53
+      AUG: 28.9
+      SEP: 26.83
+      OCT: 24.8
+      NOV: 20.97
+      DEC: 20.38
+  - year: 2023
+    total_mg: 314.39
+    count: 9
+    monthly_mg:
+      JAN: 24.62
+      FEB: 21.85
+      MAR: 22.92
+      APR: 21.53
+      MAY: 25.36
+      JUN: 27.24
+      JUL: 28.98
+      AUG: 31.22
+      SEP: 29.35
+      OCT: 28.67
+      NOV: 25.76
+      DEC: 26.89
+  - year: 2022
+    total_mg: 309.48
+    count: 9
+    monthly_mg:
+      JAN: 23.67
+      FEB: 21.04
+      MAR: 25.15
+      APR: 22.84
+      MAY: 27.02
+      JUN: 29.89
+      JUL: 28.95
+      AUG: 32.25
+      SEP: 27.35
+      OCT: 26.26
+      NOV: 22.17
+      DEC: 22.89
+  - year: 2021
+    total_mg: 300.15
+    count: 1
+    monthly_mg:
+      JAN: 21.48
+      FEB: 20.8
+      MAR: 24.45
+      APR: 23.08
+      MAY: 24.93
+      JUN: 27.43
+      JUL: 28.3
+      AUG: 31.51
+      SEP: 28.98
+      OCT: 24.63
+      NOV: 21.91
+      DEC: 22.65
+  - year: 2020
+    total_mg: 319.16
+    count: 1
+    monthly_mg:
+      JAN: 26.21
+      FEB: 22.86
+      MAR: 26.4
+      APR: 25.98
+      MAY: 26.78
+      JUN: 30.35
+      JUL: 32.5
+      AUG: 30.14
+      SEP: 29.19
+      OCT: 25.04
+      NOV: 20.58
+      DEC: 23.13
+  - year: 2019
+    total_mg: 308.27
+    count: 1
+    monthly_mg:
+      JAN: 24.37
+      FEB: 23.59
+      MAR: 24.84
+      APR: 24.2
+      MAY: 26.47
+      JUN: 25.82
+      JUL: 29.66
+      AUG: 28.26
+      SEP: 26.99
+      OCT: 27.94
+      NOV: 22.64
+      DEC: 23.49
+  - year: 2018
+    total_mg: 312.81
+    count: 1
+    monthly_mg:
+      JAN: 28.33
+      FEB: 24.15
+      MAR: 25.26
+      APR: 26.52
+      MAY: 28.9
+      JUN: 26.64
+      JUL: 28.28
+      AUG: 28.22
+      SEP: 25.97
+      OCT: 26.03
+      NOV: 22.44
+      DEC: 22.07
+  - year: 2017
+    total_mg: 325.76
+    count: 1
+    monthly_mg:
+      JAN: 23.94
+      FEB: 22.53
+      MAR: 27.06
+      APR: 24.06
+      MAY: 26.76
+      JUN: 29.59
+      JUL: 27.85
+      AUG: 31.58
+      SEP: 29.35
+      OCT: 32.02
+      NOV: 25.58
+      DEC: 25.44
+  - year: 2016
+    total_mg: 290.55
+    count: 1
+    monthly_mg:
+      JAN: 22.18
+      FEB: 22.5
+      MAR: 23.57
+      APR: 23.13
+      MAY: 26.01
+      JUN: 27.54
+      JUL: 26.56
+      AUG: 26.35
+      SEP: 24.93
+      OCT: 23.71
+      NOV: 21.57
+      DEC: 22.5
+  - year: 2015
+    total_mg: 282.27
+    count: 1
+    monthly_mg:
+      JAN: 21.87
+      FEB: 20.25
+      MAR: 23.33
+      APR: 22.17
+      MAY: 23.51
+      JUN: 24.25
+      JUL: 24.47
+      AUG: 27.44
+      SEP: 26.52
+      OCT: 25.25
+      NOV: 21.83
+      DEC: 21.38
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2023
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2022
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: '00725'
+  name: LINK FARM (CARL)
+  county: MERCER
+  primary_use_type: Agriculture
+  status: Inactive
+  total_capacity_mgd: 0.11
+  gw_wells: 3
+  gw_capacity_mgd: 0.11
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '051201010102'
+  latitude: 40.3916666
+  longitude: -84.7291666
+  registration_date: '1990-01-01'
+  inactive_date: '1995-01-02'
+  last_annual_report_year: 1991
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '00736'
+  name: FORT RECOVERY INDUSTRIES
+  county: MERCER
+  primary_use_type: Industry
+  status: Active
+  total_capacity_mgd: 0.0
+  gw_wells: 4
+  gw_capacity_mgd: null
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '051201010102'
+  latitude: 40.4222222
+  longitude: -84.7833333
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 124.05
+    count: 4
+    monthly_mg:
+      JAN: 7.63
+      FEB: 9.82
+      MAR: 12.48
+      APR: 11.47
+      MAY: 10.23
+      JUN: 10.5
+      JUL: 11.46
+      AUG: 10.83
+      SEP: 10.02
+      OCT: 10.02
+      NOV: 9.63
+      DEC: 9.96
+  - year: 2023
+    total_mg: 125.28
+    count: 4
+    monthly_mg:
+      JAN: 7.68
+      FEB: 9.84
+      MAR: 12.57
+      APR: 11.49
+      MAY: 10.59
+      JUN: 10.66
+      JUL: 11.59
+      AUG: 10.96
+      SEP: 10.09
+      OCT: 10.12
+      NOV: 9.73
+      DEC: 9.96
+  - year: 2022
+    total_mg: 127.47
+    count: 4
+    monthly_mg:
+      JAN: 9.63
+      FEB: 9.9
+      MAR: 12.72
+      APR: 11.61
+      MAY: 10.39
+      JUN: 10.56
+      JUL: 11.59
+      AUG: 10.99
+      SEP: 10.13
+      OCT: 10.14
+      NOV: 9.79
+      DEC: 10.02
+  - year: 2021
+    total_mg: 127.77
+    count: 1
+    monthly_mg:
+      JAN: 10.5
+      FEB: 9.74
+      MAR: 12.56
+      APR: 11.49
+      MAY: 10.29
+      JUN: 10.55
+      JUL: 11.57
+      AUG: 10.95
+      SEP: 10.16
+      OCT: 10.12
+      NOV: 9.78
+      DEC: 10.06
+  - year: 2020
+    total_mg: 124.53
+    count: 1
+    monthly_mg:
+      JAN: 10.65
+      FEB: 10.1
+      MAR: 10.58
+      APR: 10.14
+      MAY: 10.68
+      JUN: 10.61
+      JUL: 10.7
+      AUG: 10.47
+      SEP: 10.31
+      OCT: 10.6
+      NOV: 10.26
+      DEC: 9.43
+  - year: 2019
+    total_mg: 121.29
+    count: 1
+    monthly_mg:
+      JAN: 10.0
+      FEB: 8.95
+      MAR: 10.45
+      APR: 10.91
+      MAY: 11.27
+      JUN: 9.58
+      JUL: 9.71
+      AUG: 10.26
+      SEP: 9.82
+      OCT: 10.04
+      NOV: 9.68
+      DEC: 10.62
+  - year: 2018
+    total_mg: 102.3
+    count: 1
+    monthly_mg:
+      JAN: 7.9
+      FEB: 8.5
+      MAR: 7.7
+      APR: 7.61
+      MAY: 7.46
+      JUN: 7.18
+      JUL: 7.43
+      AUG: 8.96
+      SEP: 9.71
+      OCT: 9.82
+      NOV: 9.85
+      DEC: 10.18
+  - year: 2017
+    total_mg: 101.92
+    count: 1
+    monthly_mg:
+      JAN: 8.47
+      FEB: 8.26
+      MAR: 8.85
+      APR: 9.19
+      MAY: 9.84
+      JUN: 8.05
+      JUL: 9.28
+      AUG: 9.62
+      SEP: 8.04
+      OCT: 8.33
+      NOV: 7.49
+      DEC: 6.5
+  - year: 2016
+    total_mg: 106.13
+    count: 1
+    monthly_mg:
+      JAN: 9.92
+      FEB: 8.67
+      MAR: 7.88
+      APR: 9.14
+      MAY: 9.22
+      JUN: 9.0
+      JUL: 10.18
+      AUG: 10.13
+      SEP: 8.52
+      OCT: 8.44
+      NOV: 7.75
+      DEC: 7.28
+  - year: 2015
+    total_mg: 94.79
+    count: 1
+    monthly_mg:
+      JAN: 7.35
+      FEB: 6.89
+      MAR: 7.69
+      APR: 7.51
+      MAY: 8.31
+      JUN: 7.94
+      JUL: 7.79
+      AUG: 7.91
+      SEP: 7.67
+      OCT: 8.44
+      NOV: 8.44
+      DEC: 8.85
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 118.95
+    count: 1
+    monthly_mg:
+      JAN: 7.25
+      FEB: 9.4
+      MAR: 12.04
+      APR: 11.05
+      MAY: 9.81
+      JUN: 10.08
+      JUL: 11.02
+      AUG: 10.39
+      SEP: 9.59
+      OCT: 9.58
+      NOV: 9.22
+      DEC: 9.52
+  - year: 2023
+    total_mg: 120.08
+    count: 1
+    monthly_mg:
+      JAN: 7.21
+      FEB: 9.45
+      MAR: 12.15
+      APR: 11.08
+      MAY: 10.15
+      JUN: 10.22
+      JUL: 11.16
+      AUG: 10.52
+      SEP: 9.66
+      OCT: 9.67
+      NOV: 9.29
+      DEC: 9.52
+  - year: 2022
+    total_mg: 122.33
+    count: 1
+    monthly_mg:
+      JAN: 9.19
+      FEB: 9.52
+      MAR: 12.29
+      APR: 11.19
+      MAY: 9.96
+      JUN: 10.14
+      JUL: 11.14
+      AUG: 10.54
+      SEP: 9.7
+      OCT: 9.72
+      NOV: 9.36
+      DEC: 9.58
+  - year: 2021
+    total_mg: 123.06
+    count: 1
+    monthly_mg:
+      JAN: 10.1
+      FEB: 9.39
+      MAR: 12.16
+      APR: 11.09
+      MAY: 9.89
+      JUN: 10.15
+      JUL: 11.18
+      AUG: 10.56
+      SEP: 9.77
+      OCT: 9.72
+      NOV: 9.4
+      DEC: 9.65
+  - year: 2020
+    total_mg: 119.81
+    count: 1
+    monthly_mg:
+      JAN: 10.26
+      FEB: 9.71
+      MAR: 10.18
+      APR: 9.76
+      MAY: 10.28
+      JUN: 10.21
+      JUL: 10.31
+      AUG: 10.07
+      SEP: 9.92
+      OCT: 10.21
+      NOV: 9.86
+      DEC: 9.04
+  - year: 2019
+    total_mg: 116.52
+    count: 1
+    monthly_mg:
+      JAN: 9.59
+      FEB: 8.59
+      MAR: 10.05
+      APR: 10.52
+      MAY: 10.86
+      JUN: 9.19
+      JUL: 9.3
+      AUG: 9.84
+      SEP: 9.44
+      OCT: 9.65
+      NOV: 9.28
+      DEC: 10.21
+  - year: 2018
+    total_mg: 97.57
+    count: 1
+    monthly_mg:
+      JAN: 7.49
+      FEB: 8.15
+      MAR: 7.29
+      APR: 7.22
+      MAY: 7.07
+      JUN: 6.79
+      JUL: 7.02
+      AUG: 8.55
+      SEP: 9.31
+      OCT: 9.42
+      NOV: 9.47
+      DEC: 9.79
+  - year: 2017
+    total_mg: 100.93
+    count: 1
+    monthly_mg:
+      JAN: 8.39
+      FEB: 8.17
+      MAR: 8.77
+      APR: 9.11
+      MAY: 9.75
+      JUN: 7.96
+      JUL: 9.2
+      AUG: 9.53
+      SEP: 7.96
+      OCT: 8.25
+      NOV: 7.42
+      DEC: 6.42
+  - year: 2016
+    total_mg: 105.13
+    count: 1
+    monthly_mg:
+      JAN: 9.84
+      FEB: 8.58
+      MAR: 7.8
+      APR: 9.05
+      MAY: 9.14
+      JUN: 8.91
+      JUL: 10.1
+      AUG: 10.04
+      SEP: 8.43
+      OCT: 8.36
+      NOV: 7.67
+      DEC: 7.21
+  - year: 2015
+    total_mg: 93.8
+    count: 1
+    monthly_mg:
+      JAN: 7.27
+      FEB: 6.81
+      MAR: 7.61
+      APR: 7.43
+      MAY: 8.23
+      JUN: 7.85
+      JUL: 7.71
+      AUG: 7.83
+      SEP: 7.58
+      OCT: 8.35
+      NOV: 8.36
+      DEC: 8.77
+- registration_number: 00850
+  name: STONECO-ROCKFORD QUARRY (000369)
+  county: MERCER
+  primary_use_type: Mineral Extraction
+  status: Active
+  total_capacity_mgd: 5.04
+  gw_wells: 2
+  gw_capacity_mgd: 5.04
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '041000040303'
+  latitude: 40.7069444
+  longitude: -84.6666666
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 00960
+  name: STONECO-CELINA PLANT 7
+  county: MERCER
+  primary_use_type: Mineral Extraction
+  status: Active
+  total_capacity_mgd: 0.0
+  gw_wells: 3
+  gw_capacity_mgd: null
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '051201010301'
+  latitude: 40.5375
+  longitude: -84.6527777
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 390.5
+    count: 3
+    monthly_mg:
+      JAN: 37.2
+      FEB: 28.9
+      MAR: 32.6
+      APR: 39.0
+      MAY: 38.8
+      JUN: 32.2
+      JUL: 37.8
+      AUG: 32.6
+      SEP: 24.9
+      OCT: 32.8
+      NOV: 23.9
+      DEC: 29.8
+  - year: 2023
+    total_mg: 325.36
+    count: 3
+    monthly_mg:
+      JAN: 45.6
+      FEB: 40.6
+      MAR: 42.92
+      APR: 20.16
+      MAY: 27.84
+      JUN: 21.06
+      JUL: 22.44
+      AUG: 27.0
+      SEP: 11.4
+      OCT: 11.4
+      NOV: 10.92
+      DEC: 44.02
+  - year: 2022
+    total_mg: 719.16
+    count: 3
+    monthly_mg:
+      JAN: 52.2
+      FEB: 49.8
+      MAR: 59.16
+      APR: 70.89
+      MAY: 73.41
+      JUN: 70.44
+      JUL: 78.57
+      AUG: 58.35
+      SEP: 54.9
+      OCT: 53.55
+      NOV: 50.4
+      DEC: 47.49
+  - year: 2021
+    total_mg: 621.43
+    count: 1
+    monthly_mg:
+      JAN: 42.75
+      FEB: 37.8
+      MAR: 33.3
+      APR: 48.75
+      MAY: 57.55
+      JUN: 52.35
+      JUL: 61.48
+      AUG: 61.2
+      SEP: 55.95
+      OCT: 60.3
+      NOV: 50.9
+      DEC: 59.1
+  - year: 2020
+    total_mg: 693.97
+    count: 1
+    monthly_mg:
+      JAN: 49.35
+      FEB: 52.49
+      MAR: 62.93
+      APR: 49.84
+      MAY: 73.65
+      JUN: 71.25
+      JUL: 68.7
+      AUG: 56.0
+      SEP: 67.95
+      OCT: 59.4
+      NOV: 41.16
+      DEC: 41.25
+  - year: 2019
+    total_mg: 741.92
+    count: 1
+    monthly_mg:
+      JAN: 57.6
+      FEB: 54.2
+      MAR: 59.7
+      APR: 57.6
+      MAY: 80.29
+      JUN: 75.45
+      JUL: 74.7
+      AUG: 63.15
+      SEP: 56.4
+      OCT: 50.53
+      NOV: 55.8
+      DEC: 56.5
+  - year: 2018
+    total_mg: 603.94
+    count: 1
+    monthly_mg:
+      JAN: 51.05
+      FEB: 44.99
+      MAR: 49.95
+      APR: 49.8
+      MAY: 48.0
+      JUN: 48.3
+      JUL: 52.35
+      AUG: 53.25
+      SEP: 48.75
+      OCT: 49.05
+      NOV: 51.3
+      DEC: 57.15
+  - year: 2017
+    total_mg: 474.84
+    count: 1
+    monthly_mg:
+      JAN: 43.8
+      FEB: 35.55
+      MAR: 33.3
+      APR: 36.72
+      MAY: 52.19
+      JUN: 38.7
+      JUL: 43.05
+      AUG: 34.9
+      SEP: 31.68
+      OCT: 41.04
+      NOV: 31.86
+      DEC: 52.05
+  - year: 2016
+    total_mg: 559.42
+    count: 1
+    monthly_mg:
+      JAN: 46.5
+      FEB: 40.6
+      MAR: 45.0
+      APR: 39.3
+      MAY: 48.15
+      JUN: 34.02
+      JUL: 57.78
+      AUG: 44.98
+      SEP: 42.15
+      OCT: 44.4
+      NOV: 42.74
+      DEC: 73.8
+  - year: 2015
+    total_mg: 509.26
+    count: 1
+    monthly_mg:
+      JAN: 37.2
+      FEB: 33.75
+      MAR: 37.35
+      APR: 37.2
+      MAY: 36.0
+      JUN: 26.55
+      JUL: 67.2
+      AUG: 60.76
+      SEP: 47.4
+      OCT: 42.75
+      NOV: 38.25
+      DEC: 44.85
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 390.5
+    count: 1
+    monthly_mg:
+      JAN: 37.2
+      FEB: 28.9
+      MAR: 32.6
+      APR: 39.0
+      MAY: 38.8
+      JUN: 32.2
+      JUL: 37.8
+      AUG: 32.6
+      SEP: 24.9
+      OCT: 32.8
+      NOV: 23.9
+      DEC: 29.8
+  - year: 2023
+    total_mg: 325.36
+    count: 1
+    monthly_mg:
+      JAN: 45.6
+      FEB: 40.6
+      MAR: 42.92
+      APR: 20.16
+      MAY: 27.84
+      JUN: 21.06
+      JUL: 22.44
+      AUG: 27.0
+      SEP: 11.4
+      OCT: 11.4
+      NOV: 10.92
+      DEC: 44.02
+  - year: 2022
+    total_mg: 719.66
+    count: 1
+    monthly_mg:
+      JAN: 52.2
+      FEB: 49.8
+      MAR: 59.16
+      APR: 70.89
+      MAY: 73.41
+      JUN: 70.44
+      JUL: 78.57
+      AUG: 58.85
+      SEP: 54.9
+      OCT: 53.55
+      NOV: 50.4
+      DEC: 47.49
+  - year: 2021
+    total_mg: 621.43
+    count: 1
+    monthly_mg:
+      JAN: 42.75
+      FEB: 37.8
+      MAR: 33.3
+      APR: 48.75
+      MAY: 57.55
+      JUN: 52.35
+      JUL: 61.48
+      AUG: 61.2
+      SEP: 55.95
+      OCT: 60.3
+      NOV: 50.9
+      DEC: 59.1
+  - year: 2020
+    total_mg: 693.97
+    count: 1
+    monthly_mg:
+      JAN: 49.35
+      FEB: 52.49
+      MAR: 62.93
+      APR: 49.84
+      MAY: 73.65
+      JUN: 71.25
+      JUL: 68.7
+      AUG: 56.0
+      SEP: 67.95
+      OCT: 59.4
+      NOV: 41.16
+      DEC: 41.25
+  - year: 2019
+    total_mg: 741.92
+    count: 1
+    monthly_mg:
+      JAN: 57.6
+      FEB: 54.2
+      MAR: 59.7
+      APR: 57.6
+      MAY: 80.29
+      JUN: 75.45
+      JUL: 74.7
+      AUG: 63.15
+      SEP: 56.4
+      OCT: 50.53
+      NOV: 55.8
+      DEC: 56.5
+  - year: 2018
+    total_mg: 603.94
+    count: 1
+    monthly_mg:
+      JAN: 51.05
+      FEB: 44.99
+      MAR: 49.95
+      APR: 49.8
+      MAY: 48.0
+      JUN: 48.3
+      JUL: 52.35
+      AUG: 53.25
+      SEP: 48.75
+      OCT: 49.05
+      NOV: 51.3
+      DEC: 57.15
+  - year: 2017
+    total_mg: 474.84
+    count: 1
+    monthly_mg:
+      JAN: 43.8
+      FEB: 35.55
+      MAR: 33.3
+      APR: 36.72
+      MAY: 52.19
+      JUN: 38.7
+      JUL: 43.05
+      AUG: 34.9
+      SEP: 31.68
+      OCT: 41.04
+      NOV: 31.86
+      DEC: 52.05
+  - year: 2016
+    total_mg: 559.42
+    count: 1
+    monthly_mg:
+      JAN: 46.5
+      FEB: 40.6
+      MAR: 45.0
+      APR: 39.3
+      MAY: 48.15
+      JUN: 34.02
+      JUL: 57.78
+      AUG: 44.98
+      SEP: 42.15
+      OCT: 44.4
+      NOV: 42.74
+      DEC: 73.8
+  - year: 2015
+    total_mg: 509.26
+    count: 1
+    monthly_mg:
+      JAN: 37.2
+      FEB: 33.75
+      MAR: 37.35
+      APR: 37.2
+      MAY: 36.0
+      JUN: 26.55
+      JUL: 67.2
+      AUG: 60.76
+      SEP: 47.4
+      OCT: 42.75
+      NOV: 38.25
+      DEC: 44.85
+- registration_number: '01456'
+  name: LAKEFRONT RACQUET CLUB
+  county: MERCER
+  primary_use_type: Golf Course
+  status: Inactive
+  total_capacity_mgd: 0.14
+  gw_wells: 1
+  gw_capacity_mgd: 0.14
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '051201010204'
+  latitude: 40.5458333
+  longitude: -84.5652777
+  registration_date: '1991-06-28'
+  inactive_date: '2014-12-02'
+  last_annual_report_year: 2013
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '01571'
+  name: MERCER COUNTY ELKS 2170 GOLF COURSE
+  county: MERCER
+  primary_use_type: Golf Course
+  status: Active
+  total_capacity_mgd: 1.42
+  gw_wells: 3
+  gw_capacity_mgd: 0.27
+  sw_intakes: 1
+  sw_capacity_mgd: 1.15
+  huc12: '051201010202'
+  latitude: 40.4416666
+  longitude: -84.5680555
+  registration_date: '1991-11-07'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 27.02
+    count: 3
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 6.26
+      AUG: 6.19
+      SEP: 7.4
+      OCT: 5.95
+      NOV: 1.22
+      DEC: 0.0
+  - year: 2023
+    total_mg: 22.36
+    count: 3
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 9.8
+      JUL: 3.88
+      AUG: 5.28
+      SEP: 3.4
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 21.39
+    count: 3
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 4.8
+      JUL: 7.13
+      AUG: 1.7
+      SEP: 1.37
+      OCT: 6.39
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 17.93
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 1.81
+      JUN: 1.77
+      JUL: 4.08
+      AUG: 5.14
+      SEP: 5.13
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 18.6
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 6.2
+      JUL: 6.2
+      AUG: 6.2
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 5.57
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 2.64
+      SEP: 1.41
+      OCT: 1.52
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 8.26
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 1.36
+      JUL: 2.01
+      AUG: 4.89
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 8.01
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.29
+      JUN: 1.43
+      JUL: 0.4
+      AUG: 3.68
+      SEP: 2.21
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 23.23
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.5
+      JUN: 6.83
+      JUL: 6.22
+      AUG: 5.02
+      SEP: 3.9
+      OCT: 0.76
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 15.55
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 1.32
+      JUN: 0.72
+      JUL: 0.0
+      AUG: 5.75
+      SEP: 6.15
+      OCT: 1.61
+      NOV: 0.0
+      DEC: 0.0
+  surface_water:
+  - year: 2024
+    total_mg: 17.01
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.02
+      MAY: 0.43
+      JUN: 3.22
+      JUL: 3.66
+      AUG: 4.22
+      SEP: 3.84
+      OCT: 1.62
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 14.34
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.02
+      MAY: 1.94
+      JUN: 3.29
+      JUL: 2.18
+      AUG: 2.62
+      SEP: 4.27
+      OCT: 0.02
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 15.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.01
+      MAY: 0.36
+      JUN: 4.15
+      JUL: 3.1
+      AUG: 2.61
+      SEP: 1.5
+      OCT: 2.7
+      NOV: 0.57
+      DEC: 0.0
+  - year: 2021
+    total_mg: 11.17
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.01
+      APR: 0.1
+      MAY: 1.13
+      JUN: 2.22
+      JUL: 3.64
+      AUG: 3.48
+      SEP: 0.57
+      OCT: 0.02
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 14.4
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 2.4
+      JUN: 2.4
+      JUL: 2.4
+      AUG: 2.4
+      SEP: 2.4
+      OCT: 2.4
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 16.6
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 3.32
+      JUN: 3.32
+      JUL: 3.32
+      AUG: 3.32
+      SEP: 3.32
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 26.54
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.23
+      MAY: 3.18
+      JUN: 5.35
+      JUL: 7.14
+      AUG: 2.24
+      SEP: 6.72
+      OCT: 1.68
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 22.91
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.14
+      APR: 0.67
+      MAY: 1.53
+      JUN: 2.12
+      JUL: 0.86
+      AUG: 5.41
+      SEP: 11.56
+      OCT: 0.62
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 4.2
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.29
+      MAY: 1.27
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 1.48
+      NOV: 1.16
+      DEC: 0.0
+  - year: 2015
+    total_mg: 4.03
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.27
+      MAY: 0.75
+      JUN: 0.0
+      JUL: 1.65
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.86
+      NOV: 0.5
+      DEC: 0.0
+  returns: []
+- registration_number: 01863
+  name: CELINA LYNX GOLF CLUB
+  county: MERCER
+  primary_use_type: Golf Course
+  status: Active
+  total_capacity_mgd: 2.29
+  gw_wells: 2
+  gw_capacity_mgd: 0.86
+  sw_intakes: 1
+  sw_capacity_mgd: 1.43
+  huc12: '041000040203'
+  latitude: 40.5744444
+  longitude: -84.5258333
+  registration_date: '1995-11-03'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 22.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 4.0
+      JUL: 4.0
+      AUG: 5.0
+      SEP: 7.0
+      OCT: 2.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 30.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 5.0
+      JUL: 10.0
+      AUG: 10.0
+      SEP: 5.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 36.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 7.2
+      JUL: 10.8
+      AUG: 10.8
+      SEP: 7.2
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 10.32
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 1.76
+      JUL: 2.93
+      AUG: 4.4
+      SEP: 1.23
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 9.74
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 2.73
+      JUL: 5.27
+      AUG: 1.74
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 17.28
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 1.98
+      JUL: 4.2
+      AUG: 8.6
+      SEP: 2.5
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 28.86
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 4.8
+      JUN: 9.62
+      JUL: 10.24
+      AUG: 4.2
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  surface_water:
+  - year: 2024
+    total_mg: 37.2
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 1.2
+      JUN: 6.0
+      JUL: 7.5
+      AUG: 9.0
+      SEP: 4.5
+      OCT: 9.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 20.45
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 4.5
+      JUN: 1.6
+      JUL: 3.25
+      AUG: 4.7
+      SEP: 4.0
+      OCT: 2.4
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 60.08
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 5.7
+      JUL: 8.3
+      AUG: 8.3
+      SEP: 0.03
+      OCT: 37.75
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 8.03
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 1.58
+      JUL: 2.42
+      AUG: 3.02
+      SEP: 1.01
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 7.85
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 2.23
+      JUL: 4.2
+      AUG: 1.42
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 13.73
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 1.52
+      JUL: 3.65
+      AUG: 6.72
+      SEP: 1.84
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 30.82
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 5.17
+      JUL: 10.12
+      AUG: 10.63
+      SEP: 4.9
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: 01982
+  name: LeFEVRE GRAIN FARM
+  county: MERCER
+  primary_use_type: Agriculture
+  status: Inactive
+  total_capacity_mgd: 0.07
+  gw_wells: 1
+  gw_capacity_mgd: 0.07
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '051201010102'
+  latitude: 40.3763888
+  longitude: -84.7875
+  registration_date: '1998-09-17'
+  inactive_date: '1998-09-17'
+  last_annual_report_year: null
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 01988
+  name: East Creek Farm, LLC
+  county: MERCER
+  primary_use_type: Agriculture
+  status: Active
+  total_capacity_mgd: 0.25
+  gw_wells: 4
+  gw_capacity_mgd: 0.25
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '051201010201'
+  latitude: 40.4361111
+  longitude: -84.4625
+  registration_date: '1998-10-21'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 11.04
+    count: 4
+    monthly_mg:
+      JAN: 0.92
+      FEB: 0.92
+      MAR: 0.92
+      APR: 0.92
+      MAY: 0.92
+      JUN: 0.92
+      JUL: 0.92
+      AUG: 0.92
+      SEP: 0.92
+      OCT: 0.92
+      NOV: 0.92
+      DEC: 0.92
+  - year: 2023
+    total_mg: 11.04
+    count: 4
+    monthly_mg:
+      JAN: 0.92
+      FEB: 0.92
+      MAR: 0.92
+      APR: 0.92
+      MAY: 0.92
+      JUN: 0.92
+      JUL: 0.92
+      AUG: 0.92
+      SEP: 0.92
+      OCT: 0.92
+      NOV: 0.92
+      DEC: 0.92
+  - year: 2022
+    total_mg: 9.12
+    count: 4
+    monthly_mg:
+      JAN: 0.76
+      FEB: 0.76
+      MAR: 0.76
+      APR: 0.76
+      MAY: 0.76
+      JUN: 0.76
+      JUL: 0.76
+      AUG: 0.76
+      SEP: 0.76
+      OCT: 0.76
+      NOV: 0.76
+      DEC: 0.76
+  - year: 2021
+    total_mg: 5.28
+    count: 1
+    monthly_mg:
+      JAN: 0.44
+      FEB: 0.44
+      MAR: 0.44
+      APR: 0.44
+      MAY: 0.44
+      JUN: 0.44
+      JUL: 0.44
+      AUG: 0.44
+      SEP: 0.44
+      OCT: 0.44
+      NOV: 0.44
+      DEC: 0.44
+  - year: 2020
+    total_mg: 6.48
+    count: 1
+    monthly_mg:
+      JAN: 0.54
+      FEB: 0.54
+      MAR: 0.54
+      APR: 0.54
+      MAY: 0.54
+      JUN: 0.54
+      JUL: 0.54
+      AUG: 0.54
+      SEP: 0.54
+      OCT: 0.54
+      NOV: 0.54
+      DEC: 0.54
+  - year: 2019
+    total_mg: 6.48
+    count: 1
+    monthly_mg:
+      JAN: 0.54
+      FEB: 0.54
+      MAR: 0.54
+      APR: 0.54
+      MAY: 0.54
+      JUN: 0.54
+      JUL: 0.54
+      AUG: 0.54
+      SEP: 0.54
+      OCT: 0.54
+      NOV: 0.54
+      DEC: 0.54
+  - year: 2018
+    total_mg: 6.48
+    count: 1
+    monthly_mg:
+      JAN: 0.54
+      FEB: 0.54
+      MAR: 0.54
+      APR: 0.54
+      MAY: 0.54
+      JUN: 0.54
+      JUL: 0.54
+      AUG: 0.54
+      SEP: 0.54
+      OCT: 0.54
+      NOV: 0.54
+      DEC: 0.54
+  - year: 2017
+    total_mg: 6.48
+    count: 1
+    monthly_mg:
+      JAN: 0.54
+      FEB: 0.54
+      MAR: 0.54
+      APR: 0.54
+      MAY: 0.54
+      JUN: 0.54
+      JUL: 0.54
+      AUG: 0.54
+      SEP: 0.54
+      OCT: 0.54
+      NOV: 0.54
+      DEC: 0.54
+  - year: 2016
+    total_mg: 6.48
+    count: 1
+    monthly_mg:
+      JAN: 0.54
+      FEB: 0.54
+      MAR: 0.54
+      APR: 0.54
+      MAY: 0.54
+      JUN: 0.54
+      JUL: 0.54
+      AUG: 0.54
+      SEP: 0.54
+      OCT: 0.54
+      NOV: 0.54
+      DEC: 0.54
+  - year: 2015
+    total_mg: 6.36
+    count: 1
+    monthly_mg:
+      JAN: 0.53
+      FEB: 0.53
+      MAR: 0.53
+      APR: 0.53
+      MAY: 0.53
+      JUN: 0.53
+      JUL: 0.53
+      AUG: 0.53
+      SEP: 0.53
+      OCT: 0.53
+      NOV: 0.53
+      DEC: 0.53
+  surface_water: []
+  returns: []
+- registration_number: '02077'
+  name: BRIAN KREMER POULTRY
+  county: MERCER
+  primary_use_type: Agriculture
+  status: Active
+  total_capacity_mgd: 0.09
+  gw_wells: 2
+  gw_capacity_mgd: 0.09
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '051201010201'
+  latitude: 40.4263888
+  longitude: -84.4958333
+  registration_date: '2001-02-12'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 0.93
+    count: 2
+    monthly_mg:
+      JAN: 0.06
+      FEB: 0.1
+      MAR: 0.08
+      APR: 0.1
+      MAY: 0.04
+      JUN: 0.06
+      JUL: 0.09
+      AUG: 0.05
+      SEP: 0.07
+      OCT: 0.1
+      NOV: 0.07
+      DEC: 0.11
+  - year: 2023
+    total_mg: 0.78
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.01
+      MAR: 0.04
+      APR: 0.06
+      MAY: 0.09
+      JUN: 0.03
+      JUL: 0.01
+      AUG: 0.04
+      SEP: 0.1
+      OCT: 0.14
+      NOV: 0.1
+      DEC: 0.16
+  - year: 2022
+    total_mg: 2.01
+    count: 2
+    monthly_mg:
+      JAN: 0.18
+      FEB: 0.16
+      MAR: 0.18
+      APR: 0.17
+      MAY: 0.18
+      JUN: 0.18
+      JUL: 0.18
+      AUG: 0.17
+      SEP: 0.17
+      OCT: 0.18
+      NOV: 0.18
+      DEC: 0.08
+  - year: 2021
+    total_mg: 2.78
+    count: 1
+    monthly_mg:
+      JAN: 0.26
+      FEB: 0.2
+      MAR: 0.26
+      APR: 0.25
+      MAY: 0.26
+      JUN: 0.24
+      JUL: 0.14
+      AUG: 0.22
+      SEP: 0.27
+      OCT: 0.3
+      NOV: 0.21
+      DEC: 0.17
+  - year: 2020
+    total_mg: 3.01
+    count: 1
+    monthly_mg:
+      JAN: 0.15
+      FEB: 0.2
+      MAR: 0.27
+      APR: 0.26
+      MAY: 0.27
+      JUN: 0.27
+      JUL: 0.28
+      AUG: 0.27
+      SEP: 0.26
+      OCT: 0.24
+      NOV: 0.27
+      DEC: 0.27
+  - year: 2019
+    total_mg: 2.82
+    count: 1
+    monthly_mg:
+      JAN: 0.24
+      FEB: 0.26
+      MAR: 0.23
+      APR: 0.26
+      MAY: 0.26
+      JUN: 0.24
+      JUL: 0.25
+      AUG: 0.25
+      SEP: 0.14
+      OCT: 0.2
+      NOV: 0.24
+      DEC: 0.25
+  - year: 2018
+    total_mg: 2.83
+    count: 1
+    monthly_mg:
+      JAN: 0.05
+      FEB: 0.15
+      MAR: 0.22
+      APR: 0.25
+      MAY: 0.28
+      JUN: 0.27
+      JUL: 0.28
+      AUG: 0.27
+      SEP: 0.27
+      OCT: 0.27
+      NOV: 0.25
+      DEC: 0.27
+  - year: 2017
+    total_mg: 1.73
+    count: 1
+    monthly_mg:
+      JAN: 0.27
+      FEB: 0.24
+      MAR: 0.25
+      APR: 0.25
+      MAY: 0.26
+      JUN: 0.26
+      JUL: 0.2
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 3.22
+    count: 1
+    monthly_mg:
+      JAN: 0.25
+      FEB: 0.25
+      MAR: 0.27
+      APR: 0.26
+      MAY: 0.28
+      JUN: 0.29
+      JUL: 0.29
+      AUG: 0.29
+      SEP: 0.28
+      OCT: 0.29
+      NOV: 0.19
+      DEC: 0.28
+  - year: 2015
+    total_mg: 3.01
+    count: 1
+    monthly_mg:
+      JAN: 0.22
+      FEB: 0.3
+      MAR: 0.28
+      APR: 0.27
+      MAY: 0.29
+      JUN: 0.26
+      JUL: 0.28
+      AUG: 0.27
+      SEP: 0.25
+      OCT: 0.11
+      NOV: 0.23
+      DEC: 0.25
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: null
+    count: 2
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2023
+    total_mg: null
+    count: 2
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2022
+    total_mg: null
+    count: 2
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 02838
+  name: LEFEVRE FARMS - FARM
+  county: MERCER
+  primary_use_type: Agriculture
+  status: Active
+  total_capacity_mgd: 0.58
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 0.58
+  huc12: '051201010102'
+  latitude: 40.379189
+  longitude: -84.752441
+  registration_date: '2014-09-05'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 19.54
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 2.44
+      JUL: 7.33
+      AUG: 7.33
+      SEP: 2.44
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 21.17
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 4.07
+      JUL: 7.33
+      AUG: 7.33
+      SEP: 2.44
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 19.54
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 2.44
+      JUL: 7.33
+      AUG: 7.33
+      SEP: 2.44
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 17.1
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 7.33
+      AUG: 7.33
+      SEP: 2.44
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 4.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 1.0
+      AUG: 2.0
+      SEP: 1.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 11.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 1.0
+      JUL: 5.0
+      AUG: 5.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 1.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 1.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 8.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 4.0
+      SEP: 4.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 11.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 4.0
+      AUG: 4.0
+      SEP: 3.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 7.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 3.5
+      SEP: 3.5
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: 02839
+  name: LEFEVRE FARMS - MILL
+  county: MERCER
+  primary_use_type: Agriculture
+  status: Active
+  total_capacity_mgd: 0.58
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 0.58
+  huc12: '051201010102'
+  latitude: 40.377751
+  longitude: -84.78257
+  registration_date: '2014-09-05'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 7.29
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 2.43
+      AUG: 2.43
+      SEP: 2.43
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 8.91
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.81
+      JUL: 2.43
+      AUG: 4.86
+      SEP: 0.81
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 6.48
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.81
+      JUL: 2.43
+      AUG: 2.43
+      SEP: 0.81
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 5.67
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 2.43
+      AUG: 2.43
+      SEP: 0.81
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 3.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.5
+      AUG: 1.5
+      SEP: 1.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 9.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 1.0
+      AUG: 4.0
+      SEP: 4.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 1.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 1.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 4.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 2.0
+      SEP: 2.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 8.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 3.0
+      AUG: 3.0
+      SEP: 2.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 5.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 3.0
+      SEP: 2.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: 03496
+  name: MVP DAIRY, LLC
+  county: MERCER
+  primary_use_type: Agriculture
+  status: Active
+  total_capacity_mgd: 0.78
+  gw_wells: 2
+  gw_capacity_mgd: 0.78
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '041000040204'
+  latitude: 40.625609
+  longitude: -84.530328
+  registration_date: '2022-09-02'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 89.7
+    count: 2
+    monthly_mg:
+      JAN: 6.76
+      FEB: 4.86
+      MAR: 5.12
+      APR: 6.94
+      MAY: 7.6
+      JUN: 8.08
+      JUL: 12.26
+      AUG: 9.76
+      SEP: 9.04
+      OCT: 7.74
+      NOV: 5.36
+      DEC: 6.18
+  - year: 2023
+    total_mg: 62.73
+    count: 2
+    monthly_mg:
+      JAN: 3.79
+      FEB: 3.82
+      MAR: 4.46
+      APR: 4.15
+      MAY: 4.88
+      JUN: 5.58
+      JUL: 6.31
+      AUG: 7.42
+      SEP: 5.85
+      OCT: 5.12
+      NOV: 5.95
+      DEC: 5.4
+  - year: 2022
+    total_mg: 54.4
+    count: 2
+    monthly_mg:
+      JAN: 2.51
+      FEB: 2.15
+      MAR: 3.62
+      APR: 3.61
+      MAY: 3.84
+      JUN: 6.44
+      JUL: 7.62
+      AUG: 6.64
+      SEP: 5.22
+      OCT: 4.5
+      NOV: 4.15
+      DEC: 4.1
+  surface_water: []
+  returns: []

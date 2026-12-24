@@ -5094,7 +5094,27 @@ _PORTSMOUTH = SiteProfile(
     # Home the Dazzler filings here and off Lima: the relocated `permits/dazzler-permits/`
     # collection is filed by PROJECT, not by site, so no rule derives it (subtracted from Lima by
     # `_peer_scope_prefixes`, #1505). This site's own `portsmouth/` subtree is eponymous (#1405).
-    corpus_relpaths=("permits/dazzler-permits",),
+    #
+    # The second entry is ONE file, by its exact path: Tilted Gate LLC's Ohio foreign-LLC
+    # registration (DOC ID 202527204518, filed 2025-09-29). Its source PDF was received with the
+    # Lima pull and sits in `data/documents/permits/bistrozzi-permits/`, so the extraction landed
+    # flat in `permits/` and read as Lima's record: Tilted Gate LLC was a party in Lima's records,
+    # entities and corpus nodes. It is this site's campus holder (the applicant on PTI P0140356 and
+    # every Dazzler wetland filing, the owner of the 26-parcel holding), and this site's register
+    # says so in terms: "a sibling shell of the Lima Bistrozzi cluster, not evidence about Lima".
+    # The byte stays where it was received (chain of custody); the read moves here, and
+    # `_peer_scope_prefixes` takes it off Lima. Exact paths, never the `permits/sos-*` prefix:
+    # the Magenta Capital and Bistrozzi Addition filings beside it are not this site's.
+    #
+    # BOTH trees are named, because the same prefixes scope both: the extraction (which feeds
+    # records and the entity graph) and its source PDF (which the `documents` catalog lists).
+    # Homing only the extraction left Lima's catalog holding a permit document with no read,
+    # and this site holding a read with no document.
+    corpus_relpaths=(
+        "permits/dazzler-permits",
+        "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml",
+        "permits/bistrozzi-permits/sos-tilted-gate-llc-2025-09-29.pdf",
+    ),
     county_name="Scioto County, OH",  # [verified] FIPS 39145
 )
 
