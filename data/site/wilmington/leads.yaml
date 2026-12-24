@@ -116,7 +116,9 @@ leads:
     TAC or a parcel. The Clinton Substation parcel sits 53 m from the nearest Ardent/TAC tract and
     1.03 mi from the Amazon holding. The substation's own siting application (OPSB 26-0462-EL-BLN, read
     2026-12-24) says only "large customer projects in the area", and the Board's order approving the
-    connecting line names no customer either. Close with an instrument that joins the load to a campus (a
+    connecting line names no customer either. AES's 2026 load forecast (PUCO 26-0505-EL-FOR) gives
+    only a system-wide data-center total, but its witness says signed construction agreements are
+    filed at FERC. Close with an instrument that joins the load to a campus (a
     Clinton construction service agreement at FERC, an OPSB case, or a PJM deck naming the customer).
   source: 'data/extracted/wilmington/power-watch.yaml · data/extracted/wilmington/data-centers.md §4'
   issue: 1469

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-24T19:28:34.466853+00:00'
+reconciled_at: '2026-12-24T19:35:29.069822+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -7371,8 +7371,8 @@ entries:
     site_scope: site:wilmington
   wilmington-power-instruments:
     exists: true
-    sha256: b319e1962821eb7799045ce5aa2a774f05f7bf24cd5429e4a650d68d7aa545cd
-    size_bytes: 104501
+    sha256: 5cdbeb7da6a47957e8038898253d5c9f1e1cd7814b0a597be09889defcc1bc49
+    size_bytes: 109308
     lfs_materialized: true
     file_count: 4
     missing: []

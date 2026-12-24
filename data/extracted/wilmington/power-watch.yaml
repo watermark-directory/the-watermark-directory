@@ -560,7 +560,8 @@ pass_2026_12_24:
       dis.puc.state.oh.us opened in the app's rendered browser on 2026-12-24. Scripted requests are
       still rejected. Documents were read on screen and are cited by DocID. None is in the vault.
       A second sitting the same day read the order in full, the substation application and Staff's
-      report on it. No challenge appeared in that sitting.
+      report on it. No challenge appeared in that sitting. A third read the forecast case, and ended
+      when a PDF returned the site's error page (DISError.aspx?CaptchaValidation=False).
     line_25_0871: >-
       THE BOARD'S OWN ORDER, no longer a press bulletin. The Finding and Order in 25-0871-EL-BLN was
       entered 2026-08-20 and approves the Fayette-Clinton 345 kV line subject to conditions (22 pp.,
@@ -626,12 +627,58 @@ pass_2026_12_24:
       and the wetland report between them were paged past, not read.
     what_the_delay_does_not_say: The notice was read for the dates. No reason for the change is asserted here, and none is attributed to the customer.
     highest_value_next: >-
-      AES's 2026 Long-Term Forecast Report, PUCO case 26-0505-EL-FOR, filed 2026-04-22. Staff cites its
-      form FE-T10, p. 131, for this substation (Staff Report, p. 2, footnote 4). Not opened.
+      The Clinton construction service agreement at FERC. AES's forecast case was read on 2026-12-24 and
+      does not name the customer either. See AES-LOAD-FORECAST.
     still_unread: >-
       In 25-0871: the twelve-part application, Staff's report itself, the comments and AES's replies,
       and Sabina's 66-page engineering filing of 2026-07-17. In 26-0462: the 108-page notice package of
       2026-07-09 and the wildlife letter of 2026-08-05. Nothing is inferred from them.
+  AES-LOAD-FORECAST:
+    tag: '[verified]'
+    case: 26-0505-EL-FOR, AES Ohio's 2026 Long-Term Forecast Report. Opened 2026-01-02 and contested.
+    names_no_customer: >-
+      [verified negative], on the pages read. The report gives one large-load total for the whole AES
+      Ohio system. It does not split it by site, substation or customer, so what share is Clinton's is
+      [open].
+    system_total: >-
+      Large-load additions of 25 MW in 2026, 189 MW in 2027 and 872 MW in 2028, reaching 3,525 MW by
+      2032 and flat to 2036 (report filed 2026-04-22, p. iv, DocID ace4f7ce-7e21-45b3-8fe9-7405964e2e1e).
+      The report says it counts loads "committed to the AES Ohio system by 12/31/2025". The company's
+      witness says these are all data centers above 25 MW, backed by written agreements, and that some
+      of those are non-binding memoranda of understanding (Adams testimony, pp. 5-6, DocID
+      78eee9fb-3b3f-46fa-b4ed-7031bcd4ed97).
+    two_totals_unreconciled: >-
+      AES told PJM 4,435 MW by 2032, which is 910 MW more. The Ohio Consumers' Counsel witness says the
+      two match through 2028 and then diverge, and that AES has not reconciled them (Henning testimony,
+      pp. 13-14, DocID e967ab70-9db3-487a-bd6d-1b713ffba032).
+    requested_capacity_is_not_forecast_demand: >-
+      AES's submission to PJM of 2026-01-06 lists both, year by year: 6,335 MW of capacity against 4,435
+      MW of demand in 2032 (Henning testimony, Attachment MDH-2, p. 3 of 7). That is 70 percent, and the
+      ratio holds in every year from 2027.
+    what_that_implies_here:
+      tag: '[inference]'
+      statement: >-
+        If the 500 MW requested at Clinton were treated the same way, AES's planning demand for it would
+        be about 350 MW (500 x 0.70). The ratio is system-wide and no record applies it to this load, so
+        it does not replace the 500 MW and is not adopted into any power basis.
+    substation_form: >-
+      Form FE-T10, p. 131, lists the Clinton Substation expansion only "to accommodate new line to
+      Fayette", with construction from 2030-04-01 and operation 2031-12-01, and names no customer feed.
+      The Fayette form (p. 122) does list customer lines 1 to 4. The planned-lines form has no
+      Fayette-Clinton entry on pp. 90-100. The Clinton dates match PJM's superseded 2025 schedule and
+      conflict with AES's own siting filings, so do not take a date from this report.
+    route_to_the_customer: >-
+      The company's witness says construction service agreements with data centers, "Once executed", are
+      "filed with the Federal Energy Regulatory Commission" (Adams testimony, pp. 6-7). With AES's
+      2026-09-23 statement that the Clinton schedule rests on such an agreement, FERC remains the place
+      to look. The filing itself has still not been located.
+    where_the_case_stands: >-
+      A stipulation was filed 2026-12-10. Staff testimony is due 2027-01-05. The hearing is set for
+      2027-01-26, moved there by an entry of 2026-12-08 (docket list).
+    unread: >-
+      The stipulation (DocID 37268a4a-1e0e-4847-aed9-0dcb16b443a7), AES's supplement of 2026-12-04, the
+      Fields testimony, and most of the 158-page report. Reading stopped at the captcha error. The
+      161-page data filing of 2026-09-28 is confidential.
   SWOAQA-AIR-PTI:
     tag: '[verified negative] on the state portal only'
     statement: Clinton County air permits number 309, up one, and the new row is unrelated. No campus entity.
@@ -695,10 +742,15 @@ next_check:
   - date: '2027-01-20'
     what: >-
       The January TEAC postings and the routine sweep of the Clinton County parcel layer. Also, in a
-      rendered browser, AES's 2026 Long-Term Forecast Report (26-0505-EL-FOR, form FE-T10, p. 131) and a
-      search for a siting case for the Clinton customer feeds. The 26-0462 application and the 25-0871
-      order were read on 2026-12-24 and name no customer.
+      rendered browser, a search for a siting case for the Clinton customer feeds, and in 26-0505-EL-FOR
+      the stipulation of 2026-12-10 and the supplement of 2026-12-04. The 26-0462 application, the
+      25-0871 order and the forecast report's Clinton form were read on 2026-12-24 and name no customer.
     route: PJM TEAC page; the parcel layer; dis.puc.state.oh.us in a RENDERED browser
+  - date: '2027-02-09'
+    what: >-
+      Two weeks after the 2027-01-26 hearing in AES's forecast case (26-0505-EL-FOR): whether the
+      stipulation was adopted, and whether it makes AES publish large loads by project or location.
+    route: dis.puc.state.oh.us in a RENDERED browser
   - date: '2027-04-20'
     what: The following TEAC cycle.
     route: as above
@@ -748,3 +800,5 @@ next_check:
     Clinton County; the primary records put it at Fayette.
   - >-
     Read the M-3 needs tracker's solution text as current. It lagged the decks.
+  - >-
+    Assign any part of AES's 3,525 MW or 4,435 MW to Wilmington. Both are system-wide totals.
