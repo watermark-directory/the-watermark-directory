@@ -1025,9 +1025,11 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
         # centerline file is missing (the frontend degrades to the routed-hydrograph table).
         ("reach-network", None, lambda: _reach_network(settings)),
         # The groundwater well-drawdown screen (the "area well concerns" thread) — a Theis cone of
-        # depression over the ODNR well-log census + literature aquifer parameters. Reference-gated
-        # by construction: `load_drawdown` returns None unless the site has a committed well-log
-        # census + a resolvable cooling basis (only Lima today), so the feed self-skips elsewhere.
+        # depression over the ODNR well-log census + literature aquifer parameters. Site-gated by
+        # construction: `load_drawdown` returns None unless the site has its own committed
+        # well-log census AND a cooling makeup its record can stand behind (stated, or derived
+        # from a disclosed method and load, and above zero). A census alone ships nothing: a
+        # county's wells are not a screen of a campus that is absent, dry, or undisclosed.
         # All [inference], bracketed; the headline is that the aquifer dewaters under the load.
         ("drawdown", None, lambda: load_drawdown(settings=settings)),
         # The DOCUMENTED peer of `drawdown` (the "area well concerns" made concrete) — the
