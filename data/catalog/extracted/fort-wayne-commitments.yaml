@@ -1,0 +1,40 @@
+id: fort-wayne-commitments
+title: Fort Wayne — Google Project Zodiac / Hatchworks commitments ledger (promised, and what a later record shows)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    A restatement of the reviewed register data/extracted/fort-wayne/incentive-instruments.yaml,
+    one row per promise: the company's on the SB-1 statement of benefits and in the Taxpayer
+    Agreement form, and the City's in the same agreement. Nothing was read from a source afresh;
+    every row names the register term it restates and cites the same Common Council documents,
+    whose bytes and provenance are in data/documents/fort-wayne/common-council/filename-map.yaml.
+    The later records joined are the annual CF-1 compliance bills of 2024, 2025 and 2026.
+license: Public record (Indiana Access to Public Records Act, I.C. 5-14-3)
+access_tier: public
+site_scope: site:fort-wayne
+storage:
+- relpath: extracted/fort-wayne/commitments.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- commitments-ledger
+- incentive-package
+- tax-abatement
+- cf-1
+- taxpayer-agreement
+- hatchworks
+- google
+- project-zodiac
+- allen-county-in
+- fort-wayne
+notes: >-
+  Eleven commitments and one claim, each with a party, quantity, unit, period and tag. Three are
+  compared, as inference, with the annual lists of owners in substantial compliance; the other
+  nine are open and name who holds the number. No row is matched: no later record held prints a
+  job count, payroll or tax figure. watermark.commitments refuses the file if it disagrees with
+  the register. Regenerate by re-reading the register; nothing here is machine-derived.

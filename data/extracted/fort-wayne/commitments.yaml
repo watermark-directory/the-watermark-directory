@@ -1,0 +1,442 @@
+# Fort Wayne — Google "Project Zodiac" / Hatchworks LLC: the commitments ledger (what was promised, and what a later record shows)
+#
+# ⚠️ The first line above is read VERBATIM as this record's label in the yidam corpus mirror.
+#
+# WHAT THIS IS: each promise in the Hatchworks incentive package restated as one row, with a
+# party, a quantity, a unit and a period, so that a later record can be set beside it. Issue
+# #2421 (P6 of epic #2415).
+#
+# WHERE IT COMES FROM: nothing here was read from a source afresh. Every row restates one term
+# of the reviewed register beside this file, incentive-instruments.yaml, and names that term.
+# `watermark.commitments.reconcile` refuses this file if a row names a term the register does
+# not carry, or a figure the term does not print. The register's own header says what each
+# instrument IS: the December 2023 bills are held as introduced and the Taxpayer Agreement as
+# an unexecuted form, so every commitment below is a term of the form as posted before the
+# vote. The executed agreement may differ and is not held.
+#
+# THE HEADLINE, so it is not mis-read downstream: eleven commitments and one claim, and no later
+# number for any of them. The only later records held are three annual lists of property owners that city
+# staff put forward as in substantial compliance. Hatchworks is absent from the 2024 list and
+# on the 2025 and 2026 lists. A list prints no job count, payroll or tax figure. The agreement
+# requires annual reports that would carry them, and says those reports are not confidential.
+#
+# HOW A ROW STANDS:
+#   tag        — the standing of the promise. A commitment is a term read on an instrument's
+#                page and is verified. A claim is a party's own account and is reference.
+#   comparison — matched: a later record states the same measure, for the same place and the
+#                same period. inference: a later record bears on the promise, and one of the
+#                three does not match; the flags say which, and are true only where the record
+#                establishes it. open: no later record is held, and `holder` names who has it.
+#   Nothing here is a verdict. A row records a difference. Whether a difference breaks a
+#   covenant is answered by the agreement's own Section 2.04, not by this file.
+#
+# Page numbers are 0-based PDF pages, as in the register; a printed page follows where one exists.
+
+as_of: "2026-12-24"
+site: fort-wayne
+subject: >-
+  Google "Project Zodiac" (Hatchworks LLC), 5801 Adams Center Road — what the company and the
+  City promised in the December 2023 incentive package, and what a later public record shows
+strengthens: [record]
+issue: "watermark-directory/the-watermark-directory#2421"
+register: data/extracted/fort-wayne/incentive-instruments.yaml
+
+# =============================================================================================
+# LATER RECORDS — each reading once; a commitment joins one by id.
+# =============================================================================================
+records:
+  - id: CF1-2024
+    what: Hatchworks is not on the 2024 list of owners in substantial compliance
+    value: not listed
+    period: "2024"
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2024-06-21/R-24-06-08.pdf
+      page: "pp. 2-3 (Exhibit A, '2024 COMPLIANT WITH STATEMENT OF BENEFITS')"
+    register: {instrument: CF-1-COMPLIANCE-2024}
+    vintage: Bill No. R-24-06-08 as introduced, unsigned; its adoption is not held
+    note: >-
+      The agreement's Term starts January 1, 2025, so a first filing may not have been due. The
+      bill does not say why a company is absent, and absence from a list of the compliant is
+      not a finding against it.
+
+  - id: CF1-2025
+    what: Hatchworks is on the 2025 list of owners in substantial compliance
+    value: "listed; the CF-1RE cell reads 4/28/2025 and the CF-1PP cell is blank"
+    period: "2025"
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2025-06-06/R-25-06-09.pdf
+      page: "p. 2 (Exhibit A, '2025 COMPLIANT WITH STATEMENT OF BENEFITS')"
+    register: {instrument: CF-1-COMPLIANCE-2025}
+    vintage: Bill No. R-25-06-09 as introduced, unsigned; its adoption is not held
+    note: >-
+      The row is the whole of what the bill says about Hatchworks. The exhibit has no column
+      for jobs, payroll, assessed value or tax saved, and does not say what its dates are.
+
+  - id: CF1-2026
+    what: Hatchworks is on the 2026 list of owners in substantial compliance
+    value: "listed; the CF-1RE cell reads 4/24/2026 and the CF-1PP cell is blank"
+    period: "2026"
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2026-06-05/R-26-06-27.pdf
+      page: "p. 2 (Exhibit A, '2026 COMPLIANT WITH STATEMENT OF BENEFITS')"
+    register: {instrument: CF-1-COMPLIANCE-2026}
+    vintage: Bill No. R-26-06-27 as introduced, unsigned; its adoption is not held
+    note: >-
+      The same exhibit layout as 2025. The bill's recitals (p. 0) define substantial compliance
+      as 75% or more of the jobs and of the payroll stated in the original SB-1.
+
+# =============================================================================================
+# THE COMPANY'S PROMISES ON THE STATE FORM (SB-1) — signed by the taxpayer, December 6, 2023.
+# =============================================================================================
+commitments:
+  - id: SB1-JOBS
+    party: Hatchworks LLC
+    owed_to: Common Council of the City of Fort Wayne, as designating body
+    promise: Thirty additional employees at the site
+    quantity: 30
+    unit: jobs
+    place: 5801 Adams Center Road, Fort Wayne
+    period:
+      text: >-
+        The form sets no date for the jobs. It estimates the project as starting 1/1/2024 and
+        finishing 12/31/2064.
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-08/R-23-12-01.pdf
+      page: "p. 33"
+    register: {instrument: SB-1-STATEMENT-OF-BENEFITS, term: EMPLOYMENT}
+    actuals: [CF1-2024, CF1-2025, CF1-2026]
+    comparison:
+      standing: "[inference]"
+      unit_matches: false
+      geography_matches: true
+      period_matches: false
+      basis: >-
+        The lists are for the same address. They give a finding and no count: being listed in
+        2025 and 2026 means staff put the company among owners in substantial compliance, which
+        the 2026 bill defines as 75% or more of the form's jobs. That is 22.5 of 30. How many
+        people the company reported is not printed. The form sets no date for the 30 jobs, so
+        no year's list can be held against it. Both bills are held as introduced.
+      holder: >-
+        The Allen County Auditor, the Allen County Assessor and the City's Community
+        Development Division hold the company's CF-1 forms (State Form 51766), which state the
+        count.
+
+  - id: SB1-PAYROLL
+    party: Hatchworks LLC
+    owed_to: Common Council of the City of Fort Wayne, as designating body
+    promise: Salaries of $1,949,800 for the thirty additional employees
+    quantity: 1949800
+    unit: USD of salaries, as the form prints it
+    place: 5801 Adams Center Road, Fort Wayne
+    period:
+      text: >-
+        The form prints one salaries figure beside the 30 additional employees and does not say
+        what period it covers.
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-08/R-23-12-01.pdf
+      page: "p. 33"
+    register: {instrument: SB-1-STATEMENT-OF-BENEFITS, term: EMPLOYMENT}
+    actuals: [CF1-2024, CF1-2025, CF1-2026]
+    comparison:
+      standing: "[inference]"
+      unit_matches: false
+      geography_matches: true
+      period_matches: false
+      basis: >-
+        The lists are for the same address. Being listed in 2025 and 2026 means staff put the
+        company among owners in substantial compliance, which the 2026 bill defines as 75% or
+        more of the form's payroll. That is $1,462,350 of $1,949,800. The payroll the company
+        reported is not printed, and the form does not say what period its figure covers.
+      holder: >-
+        The Allen County Auditor, the Allen County Assessor and the City's Community
+        Development Division hold the company's CF-1 forms (State Form 51766), which state the
+        payroll.
+
+  - id: SB1-REAL-ESTATE-INVESTMENT
+    party: Hatchworks LLC
+    owed_to: Common Council of the City of Fort Wayne, as designating body
+    promise: Real estate improvements costing $400,000,000
+    quantity: 400000000
+    unit: USD of real estate improvements
+    place: 5801 Adams Center Road, Fort Wayne
+    period:
+      text: The form estimates the project as starting 1/1/2024 and finishing 12/31/2064.
+      start: "2024-01-01"
+      end: "2064-12-31"
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-08/R-23-12-01.pdf
+      page: "p. 33"
+    register: {instrument: SB-1-STATEMENT-OF-BENEFITS, term: COST}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        No record held states what has been built or what it is assessed at. The form's own
+        assessed-value column reads N/A on every line. The confirming resolution requires an
+        annual report of project cost; none is held.
+      holder: >-
+        The Allen County Assessor holds the assessed value of the improvements. The City's
+        Community Development Division holds the annual reports and the CF-1 forms.
+
+  - id: SB1-RENEWABLE-ENERGY-AND-WATER-GOALS
+    kind: claim
+    party: Hatchworks LLC
+    promise: >-
+      The company describes itself as having sustainability initiatives that include goals of
+      100% renewable energy and of water replenishment
+    unit: none stated
+    place: not stated; the form is for 5801 Adams Center Road
+    period:
+      text: None stated.
+    tag: "[reference]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-08/R-23-12-01.pdf
+      page: "p. 33"
+    register: {instrument: SB-1-STATEMENT-OF-BENEFITS, term: OTHER-BENEFITS}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        The sentence is the taxpayer's description of the company, written in the form's box
+        for other benefits. It names goals, with no amount, no date and no place, and no term
+        of the agreement repeats it. There is nothing a record could be set against.
+      holder: Hatchworks LLC and its parent hold whatever measures the goals.
+    note: >-
+      The register tags this sentence as read on the form. It is a claim here because the form
+      binds the company to nothing by it.
+
+# =============================================================================================
+# THE COMPANY'S PROMISES IN THE TAXPAYER AGREEMENT — the unexecuted form attached to R-23-12-03.
+# =============================================================================================
+  - id: TA-CAPITAL-INVESTMENT
+    party: Hatchworks LLC
+    owed_to: City of Fort Wayne and its Common Council
+    promise: Invest at least $845,000,000 by December 31, 2028
+    quantity: 845000000
+    unit: USD of capital investment, excluding offsite public infrastructure
+    place: the Development Site, 5801 Adams Center Road, Fort Wayne
+    period:
+      text: By no later than December 31, 2028.
+      due: "2028-12-31"
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-19/R-23-12-03.pdf
+      page: "p. 4 (printed 3), Section 2.01(a)"
+    register: {instrument: TAXPAYER-AGREEMENT, term: INVESTMENT-AND-JOB-MILESTONES}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        The deadline has not passed. The agreement requires a performance report by December 31
+        of each year from 2025; none is held. It says the reports are not confidential, and
+        that cost information in them stays confidential as far as the law allows, which may
+        cover this figure.
+      holder: >-
+        The City's Community Development Division holds the annual performance reports
+        (Exhibit D of the agreement).
+
+  - id: TA-JOBS
+    party: Hatchworks LLC
+    owed_to: City of Fort Wayne and its Common Council
+    promise: Directly employ at least 30 full-time employees at the site by December 31, 2028, and keep them for the Term
+    quantity: 30
+    unit: full-time employees
+    place: the Development Site, 5801 Adams Center Road, Fort Wayne
+    period:
+      text: By no later than December 31, 2028, then kept through December 31, 2064.
+      due: "2028-12-31"
+      end: "2064-12-31"
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-19/R-23-12-03.pdf
+      page: "p. 4 (printed 3), Sections 2.01(a) and 2.01(c)"
+    register: {instrument: TAXPAYER-AGREEMENT, term: INVESTMENT-AND-JOB-MILESTONES}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        The deadline has not passed, and no record held states a headcount. The annual lists of
+        compliant owners are measured against the state form and print no count, so they are
+        not joined to this row.
+      holder: >-
+        The City's Community Development Division holds the annual performance reports, which
+        the agreement says are not confidential.
+
+  - id: TA-WAGE
+    party: Hatchworks LLC
+    owed_to: City of Fort Wayne and its Common Council
+    promise: Pay those employees an average wage of at least 125% of the Allen County average wage
+    quantity: 125
+    unit: percent of the Allen County, Indiana average wage as the U.S. Bureau of Labor Statistics publishes it
+    place: the Development Site, 5801 Adams Center Road, Fort Wayne
+    period:
+      text: By no later than December 31, 2028, then kept through December 31, 2064.
+      due: "2028-12-31"
+      end: "2064-12-31"
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-19/R-23-12-03.pdf
+      page: "p. 4 (printed 3), Section 2.01(a)"
+    register: {instrument: TAXPAYER-AGREEMENT, term: INVESTMENT-AND-JOB-MILESTONES}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        The benchmark is a public series. The wage the company pays is not on any record held.
+        A county average says nothing about one employer's wage, so the public series alone
+        cannot stand in for it.
+      holder: >-
+        The City's Community Development Division holds the annual performance reports, which
+        the agreement says are not confidential.
+
+  - id: TA-TAX-FLOOR
+    party: Hatchworks LLC
+    owed_to: City of Fort Wayne
+    promise: >-
+      Each year from 2025, make up any shortfall between the real property tax the site
+      generates and a floor of $1,000,000, or $300,000 for each data center building if that is
+      more
+    quantity: 1000000
+    unit: USD per year, as a floor on real property tax and supplemental payment together
+    place: the Development Site, 5801 Adams Center Road, Fort Wayne
+    period:
+      text: Each calendar year from January 1, 2025 to the end of the Term; payment due by December 1.
+      start: "2025-01-01"
+      end: "2064-12-31"
+      recurs: annual
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-19/R-23-12-03.pdf
+      page: "pp. 4-5 (printed 3-4), Section 2.02(a)"
+    register: {instrument: TAXPAYER-AGREEMENT, term: SUPPLEMENTAL-PAYMENTS}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        Two due dates have passed, December 1 of 2025 and of 2026. No record held shows a
+        payment, the tax billed on the site, or that no payment was due.
+      holder: >-
+        The City of Fort Wayne holds its record of supplemental payments. The Allen County
+        Auditor holds the real property tax billed on the parcels.
+
+  - id: TA-ANNUAL-REPORT
+    party: Hatchworks LLC
+    owed_to: City of Fort Wayne and its Common Council
+    promise: File a performance report by December 31 of each year from 2025
+    unit: annual report
+    place: the Development Site, 5801 Adams Center Road, Fort Wayne
+    period:
+      text: >-
+        By December 31 of 2025 through 2028 on the agreement's Exhibit D form, then each
+        December 31 from 2029 on its Exhibit E form.
+      start: "2025-12-31"
+      recurs: annual
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-19/R-23-12-03.pdf
+      page: "p. 5 (printed 4), Section 2.03"
+    register: {instrument: TAXPAYER-AGREEMENT, term: REPORTING}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        The first report was due December 31, 2025. No report is held, and no record held says
+        whether one was filed.
+      holder: The City's Community Development Division receives the reports.
+
+  - id: TA-CF1-FILING
+    party: Hatchworks LLC
+    owed_to: City of Fort Wayne and its Common Council
+    promise: File a CF-1 compliance form by May 15 of each year an abatement is received
+    unit: filing date
+    place: the Development Site, 5801 Adams Center Road, Fort Wayne
+    period:
+      text: By May 15 of each year in which an abatement is received.
+      recurs: annual
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-19/R-23-12-03.pdf
+      page: "p. 5 (printed 4), Section 2.03"
+    register: {instrument: TAXPAYER-AGREEMENT, term: REPORTING}
+    actuals: [CF1-2025, CF1-2026]
+    comparison:
+      standing: "[inference]"
+      unit_matches: false
+      geography_matches: true
+      period_matches: false
+      basis: >-
+        The 2025 and 2026 lists print a date beside Hatchworks in a column headed CF-1RE:
+        4/28/2025 and 4/24/2026. Both fall before May 15. The exhibit does not say the column
+        is a filing date, and no record held says an abatement was received in either year.
+      holder: >-
+        The Allen County Auditor and the City's Community Development Division hold the filed
+        forms, which carry their own filing dates.
+
+# =============================================================================================
+# THE CITY'S PROMISES IN THE SAME AGREEMENT.
+# =============================================================================================
+  - id: TA-REAL-PROPERTY-ABATEMENT
+    party: City of Fort Wayne
+    owed_to: Hatchworks LLC
+    promise: Abate 50% of real property tax for ten years on each data center building
+    quantity: 50
+    unit: percent of real property tax, for ten years on each data center building
+    place: the Development Site, 5801 Adams Center Road, Fort Wayne
+    period:
+      text: >-
+        Ten years for each data center building; every abatement ends with the Term on
+        December 31, 2064.
+      end: "2064-12-31"
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-19/R-23-12-03.pdf
+      page: "p. 7 (printed 6), Section 3.01"
+    register: {instrument: TAXPAYER-AGREEMENT, term: REAL-PROPERTY-ABATEMENT}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        No record held shows a deduction applied or an amount of tax abated. The one cost
+        figure on the record, $55,500,000, is a 2023 staff projection on a $400,000,000 basis.
+        It is no instrument's term and is not an amount abated.
+      holder: >-
+        The Allen County Auditor holds the deduction and tax-bill record for the parcels. The
+        confirming resolution requires an annual report of the assessed value deducted and the
+        tax saved, which the City's Community Development Division receives.
+
+  - id: TA-DATA-CENTER-EXEMPTION
+    party: Common Council of the City of Fort Wayne
+    owed_to: Hatchworks LLC
+    promise: Exempt qualifying data center equipment on the site from personal property tax in full for the Term
+    quantity: 100
+    unit: percent of personal property tax on qualifying enterprise information technology equipment
+    place: the Development Site, 5801 Adams Center Road, Fort Wayne
+    period:
+      text: The forty-year Term, January 1, 2025 to December 31, 2064.
+      start: "2025-01-01"
+      end: "2064-12-31"
+    tag: "[verified]"
+    cite:
+      file: data/documents/fort-wayne/common-council/2023-12-19/R-23-12-03.pdf
+      page: "p. 7 (printed 6), Section 3.02"
+    register: {instrument: TAXPAYER-AGREEMENT, term: DATA-CENTER-EXEMPTION}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        No document held puts a value on the exemption, in prospect or for any year. No
+        estimate is derived here: the assessed value of depreciable equipment is not
+        its cost, and no document gives a replacement schedule.
+      holder: >-
+        The Allen County Assessor holds the company's personal property returns, and the Allen
+        County Auditor the exemption as applied.
+
+open_items:
+  - >-
+    The executed Taxpayer Agreement. Every agreement row above is a term of the unexecuted
+    form, and the approving bill allowed changes before signing.
+  - >-
+    Hatchworks' CF-1 forms for 2025 and 2026, which state the jobs and payroll the annual lists
+    only summarize. Route: an Access to Public Records Act request to the City's Community
+    Development Division or the Allen County Auditor.
+  - >-
+    The performance report due December 31, 2025, and the City's record of supplemental
+    payments for 2025 and 2026.
+  - The adoption and votes of the three CF-1 compliance resolutions.

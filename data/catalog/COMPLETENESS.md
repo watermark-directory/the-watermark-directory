@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-24T11:56:33.933283+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-24T13:49:23.498380+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **381** catalogued datasets — **327** reviewed.
-- **367** present · **7** stale · **7** LFS pointer (not materialized in this checkout).
-- Against the clock: **22** current · **7** overdue · **93** on a schedule but undated · **259** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **382** catalogued datasets — **328** reviewed.
+- **368** present · **7** stale · **7** LFS pointer (not materialized in this checkout).
+- Against the clock: **22** current · **7** overdue · **93** on a schedule but undated · **260** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -33,7 +33,7 @@ Snapshot reconciled: **2026-12-24T11:56:33.933283+00:00**. Regenerate with `wate
 | extracted | extracted | 2 | 2 | 0 | 0 |
 | extracted | findlay | 6 | 4 | 2 | 0 |
 | extracted | fort-recovery | 1 | 1 | 0 | 0 |
-| extracted | fort-wayne | 3 | 3 | 0 | 0 |
+| extracted | fort-wayne | 4 | 4 | 0 | 0 |
 | extracted | fremont | 1 | 1 | 0 | 0 |
 | extracted | greenville | 1 | 1 | 0 | 0 |
 | extracted | grid | 8 | 8 | 0 | 0 |
@@ -136,7 +136,7 @@ Snapshot reconciled: **2026-12-24T11:56:33.933283+00:00**. Regenerate with `wate
 | defiance | 81 | 56 | 25 |
 | findlay | 91 | 71 | 20 |
 | fort-recovery | 79 | 54 | 25 |
-| fort-wayne | 66 | 47 | 19 |
+| fort-wayne | 67 | 48 | 19 |
 | fremont | 79 | 53 | 26 |
 | greenville | 80 | 55 | 25 |
 | hamilton-middletown | 80 | 56 | 24 |

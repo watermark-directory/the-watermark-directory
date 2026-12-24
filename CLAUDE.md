@@ -398,6 +398,19 @@ questions where the binary saw 2, and nothing could detect the gap.
 - When transcribing figures: dollar totals/subtotals are high-confidence; mark
   uncertain quantities `~`. **Never fabricate line items or sources.** Prefer
   omission over invention. Cite source page/file.
+- **A commitments ledger restates a register; it is never a second reading** (#2421).
+  `data/extracted/<slug>/commitments.yaml` holds each promise in a site's incentive register as
+  one row (party, quantity, unit, period, tag), beside the later records that bear on it. It is
+  hand-authored and reviewed like the register, and `watermark.commitments.load_ledger`
+  **refuses** it when a row names a term the register does not carry, rests a commitment on a
+  term the register does not tag `[verified]`, or states a figure the term does not print. So
+  correct a figure in the register first. The models hold the rest: a **commitment** is
+  `[verified]` with a page, anything else is a **claim**; a comparison is `matched` only when
+  unit, geography and period all match, `inference` when a later record bears on it and one
+  does not, and `open` (with the holder named) when no later record is held. **No field
+  carries a verdict.** A row records a difference; whether it breaks a covenant is the
+  instrument's own question. What the corpus holds of the instrument (`held`) is read from the
+  register at load, never restated. Fort Wayne's is the first.
 - **Chain of custody — the corpus is litigation evidence.** Never alter a source
   byte under `data/documents/**`, and don't rename or "fix" malformed/typo'd
   source filenames in place: keep the as-received name and record the canonical

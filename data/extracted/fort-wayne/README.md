@@ -7,6 +7,8 @@ Per-site onboarding tree for the Fort Wayne watershed point (basin: maumee), sca
 - `ONBOARDING.md` — living onboarding record + review gate.
 - `datacenter-facility.md` — public-record discovery of the disclosed data-center facility (Google "Project Zodiac", #360).
 - `wwtp-receiving-water.md` — reviewed receiving-water characterization of the Fort Wayne WWTP (IN0032191) against the derived headwaters 7Q10 (#358/#359).
+- `incentive-instruments.yaml` — the reviewed register of the incentive instruments for the Hatchworks campus (#1452).
+- `commitments.yaml` — the commitments ledger (#2421): each promise in that register restated as one row, with what a later record shows. It restates the register and is checked against it; it is not a second reading of the sources.
 - `wwtp-in0032191.dmr.yaml` — the plant's reported effluent record (EPA ECHO DMR), regenerable via `watermark dmr IN0032191`.
 
 ## Source
