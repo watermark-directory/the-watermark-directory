@@ -351,6 +351,75 @@ def test_groundwater_baseline_reads_the_countys_well_logs() -> None:
     assert b.gaps == [] and b.caveats
 
 
+def _dated(*days: str, body: int = 12) -> tuple[dict[str, str], ...]:
+    """A census with a steady body of logs through the 1990s, plus the given dates."""
+    steady = tuple(_well(done=f"{1990 + i % 10}-06-01") for i in range(body))
+    return (*steady, *(_well(done=d) for d in days))
+
+
+def _span(wells: tuple[dict[str, str], ...]) -> str:
+    sub = _ground(wells).stats[0].sub
+    assert sub is not None
+    return sub.split(" · ")[-1]
+
+
+@pytest.mark.parametrize(
+    ("days", "span"),
+    [
+        # Defiance: a log dated 1199 is not the census's first year.
+        (("1199-01-20",), "logs dated 1990\u20131999 (1 dated 1199 left out)"),
+        # Montgomery and Stark: a completion date in the future.
+        (("2098-01-19",), "logs dated 1990\u20131999 (1 dated 2098 left out)"),
+        # Auglaize: one log, fourteen months after every other.
+        (("2000-05-01", "2001-07-21"), "logs dated 1990\u20132000 (1 dated 2001 left out)"),
+        (
+            ("1199-01-20", "2099-12-13"),
+            "logs dated 1990\u20131999 (2 dated 1199, 2099 left out)",
+        ),
+    ],
+    ids=["early", "future", "lone-late", "both-ends"],
+)
+def test_a_lone_log_outside_every_other_does_not_set_the_date_span(
+    days: tuple[str, ...], span: str
+) -> None:
+    wells = _dated(*days)
+
+    assert _span(wells) == span
+    # It is still a well. Only the span leaves it out.
+    assert _ground(wells).stats[0].value == str(len(wells))
+
+
+@pytest.mark.parametrize(
+    ("days", "span"),
+    [
+        # Clinton: 21 years between the first log and the second. Early logs are scattered.
+        (("1969-03-01",), "logs dated 1969\u20131999"),
+        # Adams: the newest log seven months after the one before it.
+        (("2000-01-10",), "logs dated 1990\u20132000"),
+    ],
+    ids=["early-scattered", "late-within-a-year"],
+)
+def test_a_sparse_end_of_the_census_stays_in_the_date_span(
+    days: tuple[str, ...], span: str
+) -> None:
+    assert _span(_dated(*days)) == span
+
+
+def test_a_census_too_small_to_have_a_body_keeps_every_date() -> None:
+    wells = (_well(done="1199-01-20"), _well(done="1990-06-01"), _well(done="2098-01-19"))
+
+    assert _span(wells) == "logs dated 1199\u20132098"
+
+
+def test_an_unreadable_completion_date_is_left_out_like_a_blank_one() -> None:
+    wells = (_well(done=""), _well(done="not a date"), _well(done="1990-06-01"))
+    b = _ground(wells)
+
+    assert _span(wells) == "logs dated 1990\u20131990"
+    assert b.stats[0].value == "3"
+    assert _ground((_well(done=""),)).stats[0].sub == "1 domestic · Test County, OH"
+
+
 def test_groundwater_medians_are_inference_and_leave_blank_and_zero_logs_out() -> None:
     by = {s.label: s for s in _ground(_census()).stats}
 

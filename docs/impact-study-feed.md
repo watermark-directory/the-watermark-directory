@@ -188,6 +188,12 @@ recorded, and no repeat measurement of the water table.
   that module's, and a test pins the two together.
 - **A blank cell is not a zero**, and a total depth of zero is a non-standard log. Both are
   left out of the figure they would distort, and each figure says how many logs it used.
+- **A lone log does not set the date span.** The census carries a log dated 1199, two dated
+  in the 2090s, and two dated more than a year after their county's census stops. A single log more than 50
+  years before the next, or more than a year after the one before it, is left out of the
+  span, and the span names it: "logs dated 1942–2020 (1 dated 1199 left out)". It stays in
+  every count. The early bound is wide because a county's earliest logs are scattered; the
+  late one is narrow because a register is continuous up to its last refresh.
 - **Aquifer names are the logs' own.** "Sand & gravel" and "Gravel & sand" stay separate;
   merging them would be a reading of the logs, not a count of them.
 - **The same state gate as the register**, plus one the CSV allows: a census in which any row
