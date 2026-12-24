@@ -272,7 +272,10 @@ export interface DatasetInstance {
   files: string[];
   command: string | null;
   cadence: string;
+  /** The declared pull date: one value for every site that holds the dataset. */
   lastRefreshed: string | null;
+  /** When this site's own copy last changed in the repository (from git); null if unknown. */
+  lastChanged: string | null;
   freshness: CatalogFreshness;
 }
 
@@ -341,6 +344,7 @@ export function referenceForSite(slug: string): SiteReferenceEntry[] {
         command: row.command ?? null,
         cadence: row.cadence,
         lastRefreshed: row.last_refreshed ?? null,
+        lastChanged: row.last_changed ?? null,
         freshness: catalogFreshness(row.observed, row.site_scope),
       })),
     note: instanceNoteId(dataset.slug, slug),

@@ -21,6 +21,7 @@
  * DOM-free and feed-reader-free (plain inputs in, plain data out) so it stays vitest-native.
  */
 import { sumEmployment } from "./econBaseline";
+import { type CatalogFreshness, catalogFreshness } from "./feeds";
 import type {
   CatalogItem,
   EconSector,
@@ -135,6 +136,80 @@ export function roleTally(people: readonly PersonItem[], n = 5): Tally[] {
 export function newestRefresh(items: readonly CatalogItem[]): string | null {
   const dates = items.map((c) => c.last_refreshed).filter((d): d is string => Boolean(d));
   return dates.length > 0 ? dates.reduce((a, b) => (a > b ? a : b)) : null;
+}
+
+/**
+ * One pulled source as the site holding it reads it (#2420): its schedule, the two dates the
+ * record has for it, and where it stands.
+ *
+ * The two dates answer different questions and are kept apart on purpose. `pulled` is the
+ * declared one: typed into the catalog entry, one value for every site that holds the dataset,
+ * and the date the standing is measured against. `changed` is this site's own: when its copy
+ * last changed in the repository, read from git. Neither is "last checked". A pull that returns
+ * identical data changes nothing and is recorded nowhere, so `changed` is a floor.
+ */
+export interface SourceClock {
+  id: string;
+  title: string;
+  /** The upstream, as the catalog names it. */
+  source: string;
+  cadence: string;
+  pulled: string | null;
+  changed: string | null;
+  freshness: CatalogFreshness;
+}
+
+/**
+ * The sources a site pulls and holds, most recently changed first, so the top of the list is
+ * what moved lately. Undated rows sort last, by title.
+ *
+ * Three filters, each one a claim the list makes. **Pulled**: only `connector` rows have an
+ * upstream a pull can re-read; a hand transcription or a derived table has nothing to check.
+ * **Held**: a dataset the site has no copy of has no date and is not one of its sources yet.
+ * **Its own**: the reference build's feed also carries every other site's rows, and another
+ * county's parcel layer is not this site's source.
+ */
+export function sourceClocks(items: readonly CatalogItem[]): SourceClock[] {
+  return items
+    .filter((c) => c.producer_kind === "connector" && c.own !== false && c.observed?.exists === true)
+    .map((c) => ({
+      id: c.id,
+      title: c.title,
+      source: c.source,
+      cadence: c.cadence,
+      pulled: isoDate(c.last_refreshed),
+      changed: isoDate(c.last_changed),
+      freshness: catalogFreshness(c.observed, c.site_scope),
+    }))
+    .sort((a, b) => (b.changed ?? "").localeCompare(a.changed ?? "") || a.title.localeCompare(b.title));
+}
+
+const FRESHNESS_LABEL: Record<CatalogFreshness, string> = {
+  fresh: "current",
+  stale: "past its cadence",
+  // Present is not current (#2420). These two were both counted as "current" until the bundle
+  // could say which datasets had actually been measured against a schedule.
+  undated: "on a schedule, no date to check",
+  unscheduled: "not on a schedule",
+  // `unpulled` is NOT `missing` (#2066): the site has no copy of a per-site dataset, which is a
+  // connector not yet run here — not a file gone from the checkout. Before the per-site
+  // observation landed, a site published the network's aggregate and could never report either.
+  unpulled: "not pulled for this site",
+  missing: "not in this checkout",
+  unmaterialized: "LFS pointer",
+  unknown: "unreconciled",
+};
+
+/** A freshness state in the words a site page uses — one wording for the tally and the table. */
+export function freshnessLabel(freshness: CatalogFreshness): string {
+  return FRESHNESS_LABEL[freshness] ?? "unreconciled";
+}
+
+/** How a cadence reads in a sentence. The two off-clock ones are named for what they are. */
+export function cadenceLabel(cadence: string): string {
+  if (cadence === "on-demand") return "on demand";
+  if (cadence === "static") return "fixed snapshot";
+  return cadence;
 }
 
 /** An ISO timestamp as a plain `2026-08-04` date, or null — never a fabricated fallback. */

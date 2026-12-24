@@ -12,12 +12,22 @@ different file per site, and the snapshot's entry-level record is the network-wi
 all of them; copying that into every bundle made each site assert its siblings' bytes as its own,
 including ``exists: true`` for sites holding no such file. The reference build alone additionally
 carries the network membership figure, for the network-global ``/about/catalog`` page.
+
+Each row also carries ``last_changed`` (#2420): the date the site's own copy last changed in the
+repository, read from git. It is the one date about a site's copy that nobody typed. The declared
+``last_refreshed`` is one hand-entered date for the whole network, and no committed dataset
+states its own ``meta.asof``, so before this a site could show no date of its own for any source.
+It is a floor and not a check date: a pull that returned identical bytes leaves no commit, so a
+source may have been looked at since.
 """
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from watermark.catalog import CatalogEntry, ProducerKind, load_entries
-from watermark.catalog.reconcile import ObservedEntry, load_observed
+from watermark.catalog.reconcile import ObservedEntry, _members, load_observed
+from watermark.catalog.resolve import site_members
 from watermark.catalog.sites import owner_matches, site_title
 from watermark.config import Settings, get_settings
 from watermark.site.feeds import (
@@ -127,19 +137,61 @@ def _observed_network(
     )
 
 
-def export_catalog(settings: Settings | None = None) -> list[CatalogItem]:
+def _site_paths(entry: CatalogEntry, slug: str, settings: Settings) -> list[str]:
+    """Repo-relative paths of the files this site's copy of ``entry`` is made of, on disk.
+
+    The site's own files for a per-site dataset, and the shared files otherwise: the same split
+    :func:`_observed_for_site` makes, so the date and the observation describe the same bytes.
+    Vaulted source bytes are left out on purpose. They are not in git, so git has no date for
+    them, and their collection manifest records when they were received.
+    """
+    if _has_site_axis(entry):
+        found, _ = site_members(entry, slug, settings)
+    else:
+        found, _ = _members(entry, settings, {})
+    repo_root = settings.data_dir.parent.resolve()
+    out: list[str] = []
+    for _, path in found:
+        try:
+            out.append(path.resolve().relative_to(repo_root).as_posix())
+        except ValueError:  # a data dir outside the repository: nothing git could date
+            continue
+    return out
+
+
+def _last_changed(paths: list[str], dates: Mapping[str, str]) -> str | None:
+    """The newest commit date over ``paths`` as ``YYYY-MM-DD``, or ``None`` when git has none.
+
+    ``None`` is the answer for an uncommitted file and for every file on a shallow clone. It is
+    never replaced with today, the export time or the declared ``last_refreshed``.
+    """
+    known = [dates[p] for p in paths if p in dates]
+    return max(known)[:10] if known else None
+
+
+def export_catalog(
+    settings: Settings | None = None, *, git_dates: Mapping[str, str] | None = None
+) -> list[CatalogItem]:
     """Project every catalog entry to a :class:`CatalogItem`, joined to the observed snapshot.
 
     Per-site (#762): a sibling site's bundle carries only the entries in its own scope; the
     reference build (Lima, the network host the root ``/about/data`` page reads) keeps the whole
     inventory. See :func:`_in_site_scope`.
+
+    ``git_dates`` (``{repo-relative path: commit date}``) is injectable so a test needs no
+    repository. Omitted, it is read from git in one walk, which refuses a shallow clone.
     """
     settings = settings or get_settings()
     snapshot = load_observed(settings=settings)
+    entries = [e for e in load_entries(settings=settings) if _in_site_scope(e, settings.site)]
+    paths = {e.id: _site_paths(e, settings.site, settings) for e in entries}
+    if git_dates is None:
+        from watermark.site.corpus_index import _git_commit_dates
+
+        wanted = sorted({p for members in paths.values() for p in members})
+        git_dates = _git_commit_dates(wanted, settings.data_dir.parent)
     items: list[CatalogItem] = []
-    for entry in load_entries(settings=settings):
-        if not _in_site_scope(entry, settings.site):
-            continue
+    for entry in entries:
         obs = snapshot.entries.get(entry.id) if snapshot else None
         items.append(
             CatalogItem(
@@ -158,9 +210,11 @@ def export_catalog(settings: Settings | None = None) -> list[CatalogItem]:
                 license=entry.license,
                 access_tier=entry.access_tier,
                 site_scope=entry.site_scope,
+                own=owner_matches(entry.site_scope, settings.site),
                 cadence=entry.refresh.cadence,
                 ttl_days=entry.refresh.ttl_days,
                 last_refreshed=entry.refresh.last_refreshed,
+                last_changed=_last_changed(paths[entry.id], git_dates),
                 tags=list(entry.tags),
                 storage=[
                     CatalogStorageFile(relpath=s.relpath, media_type=s.media_type, lfs=s.lfs)

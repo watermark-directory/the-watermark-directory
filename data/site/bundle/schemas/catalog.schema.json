@@ -90,6 +90,11 @@
         "title": "Site Scope",
         "type": "string"
       },
+      "own": {
+        "default": true,
+        "title": "Own",
+        "type": "boolean"
+      },
       "cadence": {
         "title": "Cadence",
         "type": "string"
@@ -117,6 +122,18 @@
         ],
         "default": null,
         "title": "Last Refreshed"
+      },
+      "last_changed": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Last Changed"
       },
       "tags": {
         "items": {

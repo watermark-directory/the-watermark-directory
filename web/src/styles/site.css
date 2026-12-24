@@ -2905,6 +2905,26 @@ a.walk-dot:hover { opacity: 0.82; }
 .hublede-go { margin-left: auto; font-family: var(--bosc-mono); font-size: var(--fs-caption); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--bosc-ink); text-decoration: none; }
 .hublede-go:hover { color: var(--bosc-forest); text-decoration: underline; }
 .hublede-absent { font-size: var(--fs-meta); line-height: 1.55; color: var(--bosc-muted); margin: 0.6rem 0 0; max-width: 44rem; }
+/* ---- when each source last moved (#2420): the per-site source table on the reference hub.
+   Mono for the dates so they scan as a column; a missing date is faint, never a dash that
+   could read as a value. Square, ruled, no fill: it states dates, it does not rank them. */
+.srcclock { margin-top: 2.4rem; }
+.srcclock-say { font-size: var(--fs-meta); line-height: 1.55; color: var(--bosc-muted); margin: 0.8rem 0 0; max-width: 46rem; }
+.srcclock-say .num { font-family: var(--bosc-mono); font-weight: 600; color: var(--bosc-ink); }
+.srcclock-say strong { color: var(--bosc-ink); font-weight: 700; }
+.srcclock-scroll { overflow-x: auto; margin-top: 1rem; }
+.srcclock-table { width: 100%; min-width: 42rem; border-collapse: collapse; border-top: 1px solid var(--bosc-rule); font-size: var(--fs-meta); }
+.srcclock-table thead th { font-family: var(--bosc-mono); font-size: var(--fs-micro); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bosc-faint); text-align: left; white-space: nowrap; padding: var(--sp-2) var(--sp-3); border-bottom: 2px solid var(--bosc-ink); }
+.srcclock-table tbody th, .srcclock-table td { padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--bosc-rule); text-align: left; vertical-align: top; }
+.srcclock-table tbody th { font-weight: 600; color: var(--bosc-ink); }
+.srcclock-table tbody th a { color: inherit; }
+.srcclock-table tbody th a:hover { color: var(--bosc-forest); }
+/* The catalog's source line can run to a paragraph; two lines here, the whole of it on hover
+   and on the dataset's own page. */
+.srcclock-from { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-weight: 400; font-size: var(--fs-caption); line-height: 1.45; color: var(--bosc-faint); max-width: 34rem; }
+.srcclock-date { font-family: var(--bosc-mono); white-space: nowrap; }
+.srcclock-none { color: var(--bosc-faint); }
+
 .hublede-cite { font-family: var(--bosc-mono); font-size: var(--fs-micro); line-height: 1.5; color: var(--bosc-faint); margin: 0.9rem 0 0; }
 
 /* The sentence — what the section says, in one line, before any door. */

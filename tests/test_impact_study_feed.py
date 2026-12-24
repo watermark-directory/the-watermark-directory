@@ -32,7 +32,7 @@ from watermark.site.impact_study import (
 )
 from watermark.site.readiness import State
 
-_CV = "2.19.0"
+_CV = "2.20.0"
 
 _CHAPTER_IDS = [
     "method",

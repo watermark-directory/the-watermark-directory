@@ -58,6 +58,17 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   every row to HEAD, so `corpus_index._git_commit_dates` refuses one: `updated: null` on every
   row plus an ERROR log (`corpus_index.shallow_clone`). It does not raise, because the test
   shards check out at depth 1 and export through the shared fixtures.
+- **`catalog[].last_changed` is the bundle's second git date** (#2420), read through the same
+  walk and under the same rules: the day a site's **own** copy of a dataset last changed in the
+  repository. It exists because nothing else dated a site's copy. `last_refreshed` is one
+  hand-typed value for every site that holds a dataset, and `observed.asof` is null on every
+  row because no committed dataset states its own date. It is a **floor, never a check date**:
+  a pull that returned identical bytes leaves no commit. So the pages label it "last changed"
+  and keep it apart from the declared "pull date"; do not merge the two into a "last checked".
+  It is computed at export and deliberately kept **out of `_observed.yaml`**, which
+  `catalog check` compares on depth-1 checkouts where git has no answer. `catalog[].own` rides
+  along: false only on the reference build's rows for other sites' datasets, so a per-site
+  listing there does not have to re-derive `owner_matches` in TypeScript.
 - **`objectstore.py`** backs the object-store CLI (serving real source bytes from R2), not the
   bundle.
 - The legacy Python SSG (`build.py` / `render.py` / `nav` / `templates/` / `assets/`, the
