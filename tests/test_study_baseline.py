@@ -296,6 +296,156 @@ def test_a_register_filed_under_the_wrong_county_is_treated_as_absent(tmp_path: 
     assert load_place_records(SITES["lima"], tmp_path).withdrawals is None
 
 
+# --- the groundwater baseline --------------------------------------------------------------
+
+
+def _well(
+    *,
+    depth: str = "100",
+    level: str = "30",
+    aquifer: str = "LIMESTONE",
+    use: str = "DOMESTIC",
+    done: str = "1990-06-01",
+    county: str = "TEST",
+) -> dict[str, str]:
+    return {
+        "county": county,
+        "well_use": use,
+        "completion_date": done,
+        "total_depth_ft": depth,
+        "static_water_level_ft": level,
+        "aquifer_type": aquifer,
+    }
+
+
+def _census(*wells: dict[str, str]) -> tuple[dict[str, str], ...]:
+    return wells or (
+        _well(depth="60", level="20", done="1950-01-01"),
+        _well(depth="80", level="30"),
+        _well(depth="100", level="40", aquifer="GRAVEL", use="MONITOR", done="2019-03-04"),
+        _well(depth="0", level="", aquifer="", use=""),  # a non-standard log
+    )
+
+
+def _ground(wells: tuple[dict[str, str], ...] | None, *, state_fips: str = "39") -> StudyBaseline:
+    place = PlaceRecords(county_name="Test County, OH", state_fips=state_fips, wells=wells)
+    return build_study_baselines({}, place)["groundwater"]
+
+
+def test_groundwater_baseline_reads_the_countys_well_logs() -> None:
+    b = _ground(_census())
+
+    assert b.status == "partial"  # what drillers recorded, never today's water table
+    assert len(b.status_reasons) == 1 and "well logs only" in b.status_reasons[0]
+    by = {s.label: s for s in b.stats}
+    assert list(by) == [
+        "Water wells on file",
+        "Depth to water when the well was finished",
+        "Depth of the well",
+    ]
+    on_file = by["Water wells on file"]
+    assert on_file.value == "4" and on_file.unit == "well logs"
+    assert on_file.sub == "2 domestic · Test County, OH · logs dated 1950\u20132019"
+    assert on_file.evidence == "verified" and on_file.basis == "grounded"
+    assert b.sources and "R.C. 1521.05" in b.sources[0] and "Test County, OH" in b.sources[0]
+    assert b.gaps == [] and b.caveats
+
+
+def test_groundwater_medians_are_inference_and_leave_blank_and_zero_logs_out() -> None:
+    by = {s.label: s for s in _ground(_census()).stats}
+
+    level = by["Depth to water when the well was finished"]
+    assert level.value == "30" and level.unit == "ft, median"
+    assert level.sub == "middle half 25\u201335 ft · 3 logs"  # the blank level is not a zero
+    depth = by["Depth of the well"]
+    assert depth.value == "80"
+    assert depth.sub == "middle half 70\u201390 ft · 3 logs"  # the zero-depth log is left out
+    # A count restates the logs; a median across them is a characterization no log states.
+    assert level.evidence == depth.evidence == "inference"
+    assert level.basis is None and depth.basis is None
+
+
+def test_groundwater_percentiles_use_the_aquifer_modules_method() -> None:
+    from watermark.hydrology.aquifer import _pctl
+    from watermark.site.study_baseline import _middle
+
+    values = [3.0, 9.0, 20.0, 41.0, 77.5, 80.0, 81.0]
+    assert _middle(values) == pytest.approx(tuple(_pctl(values, p) for p in (0.25, 0.5, 0.75)))
+    assert _middle([12.0]) == (12.0, 12.0, 12.0)
+
+
+def test_groundwater_table_ranks_the_aquifer_materials_as_the_logs_name_them() -> None:
+    wells = (
+        *(_well(aquifer="LIMESTONE", level="10") for _ in range(3)),
+        *(_well(aquifer="SAND & GRAVEL", level="21") for _ in range(2)),
+        _well(aquifer="GRAVEL & SAND", level=""),  # a different name on the logs: not merged
+        _well(aquifer=""),
+    )
+    table = _ground(wells).table
+
+    assert table is not None
+    assert table.caption == "Every aquifer material named on the logs"
+    assert table.rows == [
+        ["Limestone", "3", "10"],
+        ["Sand & gravel", "2", "21"],
+        ["Gravel & sand", "1", "—"],
+    ]
+
+
+def test_groundwater_table_says_how_many_materials_it_leaves_out() -> None:
+    wells = tuple(_well(aquifer=f"M{i}") for i in range(7) for _ in range(i + 1))
+    table = _ground(wells).table
+
+    assert table is not None
+    assert table.caption == "The 5 most-tapped of 7 aquifer materials named on the logs"
+    assert [r[0] for r in table.rows] == ["M6", "M5", "M4", "M3", "M2"]
+
+
+@pytest.mark.parametrize("wells", [None, ()], ids=["absent", "empty"])
+def test_groundwater_baseline_for_an_ohio_county_not_yet_pulled_is_a_stated_gap(
+    wells: tuple[dict[str, str], ...] | None,
+) -> None:
+    b = _ground(wells)
+
+    assert b.status == "gap" and b.stats == [] and b.table is None
+    gap = b.gaps[0]
+    assert "have not been pulled" in gap.missing_record
+    assert not gap.missing_record.lower().startswith("no ")
+    assert gap.producer is not None and "watermark" not in gap.producer
+
+
+def test_groundwater_baseline_outside_ohio_says_the_census_is_ohios() -> None:
+    b = _ground(None, state_fips="18")
+
+    assert b.status == "gap" and "covers Ohio only" in b.gaps[0].missing_record
+
+
+def test_fort_wayne_never_reads_ohios_allen_county_wells() -> None:
+    """The same shared county name as the withdrawal register, and the same refusal."""
+    fort_wayne = load_place_records(SITES["fort-wayne"], _DATA)
+    lima = load_place_records(SITES["lima"], _DATA)
+
+    assert (_DATA / "reference" / "ohio-waterwells" / "allen.csv").is_file()
+    assert fort_wayne.wells is None
+    assert lima.wells is not None and {w["county"] for w in lima.wells} == {"ALLEN"}
+    assert build_study_baselines({}, fort_wayne)["groundwater"].status == "gap"
+    assert build_study_baselines({}, lima)["groundwater"].status == "partial"
+
+
+@pytest.mark.parametrize(
+    "rows",
+    ["object_id,county\n1,WOOD\n", "object_id,county\n1,ALLEN\n2,WOOD\n", "object_id,county\n"],
+    ids=["another-county", "mixed", "empty"],
+)
+def test_a_census_that_is_not_wholly_this_countys_is_treated_as_absent(
+    tmp_path: Path, rows: str
+) -> None:
+    folder = tmp_path / "reference" / "ohio-waterwells"
+    folder.mkdir(parents=True)
+    (folder / "allen.csv").write_text(rows, encoding="utf-8")
+    assert load_place_records(SITES["lima"], tmp_path).wells is None
+
+
 # --- rule 1: a baseline never reads the facility -------------------------------------------
 
 
@@ -304,7 +454,9 @@ def test_a_baseline_is_the_same_with_a_project_without_one_and_with_one_that_end
     facility = {"key": "campus", "primary": True, "kind": "data_center", "status": "construction"}
     ended = {**facility, "status": "rejected", "status_reached": "investigation"}
 
-    place = PlaceRecords(county_name="Test County, OH", state_fips="39", withdrawals=_register())
+    place = PlaceRecords(
+        county_name="Test County, OH", state_fips="39", withdrawals=_register(), wells=_census()
+    )
     alone = build_study_baselines({"rsei": rsei}, place)
     assert all(b.status == "partial" for b in alone.values())
     assert build_study_baselines({"rsei": rsei, "facility": [facility]}, place) == alone
@@ -317,7 +469,7 @@ def test_no_composer_is_handed_the_facility_feed(monkeypatch: pytest.MonkeyPatch
     def spy(payloads: Mapping[str, Any], records: PlaceRecords) -> StudyBaseline:
         seen.append(set(payloads))
         # The place records have no field a facility could ride in on.
-        assert set(vars(records)) == {"county_name", "state_fips", "withdrawals"}
+        assert set(vars(records)) == {"county_name", "state_fips", "withdrawals", "wells"}
         return StudyBaseline(title="T", dek="D", status="partial", stats=[_stat()], sources=["S"])
 
     monkeypatch.setattr(study_baseline, "BASELINES", {"air": spy})

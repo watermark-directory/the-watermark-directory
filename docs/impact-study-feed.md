@@ -152,7 +152,7 @@ baseline is defined for the chapter.
   reader (`studyBaseline`) and no composer; `study.guardrails.test.ts` sweeps every bundle's
   blocks for the grammar.
 
-Two baselines are defined.
+Three baselines are defined.
 
 `air` is the county's reported toxic air releases from the `rsei` feed. It is `partial` at
 every site by its own scope, since it reads the Toxics Release Inventory and no ambient
@@ -176,9 +176,26 @@ scope too: it reads what is taken, and no measure of what the sources can yield.
   file only for an Ohio site and only when the register's own `meta` names that county; a
   test pins that Fort Wayne reads a gap and never Lima's county.
 
-The other five are open. `groundwater`, `stormwater`, `heat` and `fiscal` each have a
-plausible baseline, and each needs a per-site record the bundle does not read yet (well logs,
-Atlas-14 rainfall, low-flow statistics, local incentive registers). `balance` synthesizes the
+`groundwater` is the county's census of logged water wells
+(`data/reference/ohio-waterwells/<county>.csv`): how many wells are on file, the median depth
+to water when each was finished, the median well depth, and the aquifer materials the logs
+name, ranked by how many wells tap each. It is `partial` by scope: it reads what drillers
+recorded, and no repeat measurement of the water table.
+
+- **Counts are `[verified]`; medians are `[inference]`.** A log states one well on one day.
+  A median across decades of logs characterizes a water table no log states, and
+  `watermark.hydrology.aquifer` tags the same statistic the same way. The percentile method is
+  that module's, and a test pins the two together.
+- **A blank cell is not a zero**, and a total depth of zero is a non-standard log. Both are
+  left out of the figure they would distort, and each figure says how many logs it used.
+- **Aquifer names are the logs' own.** "Sand & gravel" and "Gravel & sand" stay separate;
+  merging them would be a reading of the logs, not a count of them.
+- **The same state gate as the register**, plus one the CSV allows: a census in which any row
+  names another county is refused whole. Two counties are committed today.
+
+The other four are open. `stormwater`, `heat` and `fiscal` each have a plausible baseline, and
+each needs a per-site record the bundle does not read yet (Atlas-14 rainfall, low-flow
+statistics, local incentive registers). `balance` synthesizes the
 screens and has no state of its own; a test keeps a baseline off it.
 
 ## 7. What deliberately did not change
