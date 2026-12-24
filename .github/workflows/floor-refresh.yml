@@ -55,6 +55,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Always the default branch. The refresh branch is cut from this checkout and its PR
+          # targets the default branch, so a manual dispatch from a feature branch would carry
+          # that branch's commits into a PR the path check below calls data-only. (Empty on an
+          # event with no repository block, where checkout falls back to the triggering ref:
+          # the default branch on a schedule.)
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Set up uv + Python
         uses: astral-sh/setup-uv@v5
@@ -99,7 +106,21 @@ jobs:
         id: diff
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- data/reference)" ]; then
+          refuse_outside() {
+            git add -A
+            outside=$(git diff --cached --name-only \
+              | grep -vE '^(data/reference/|data/catalog/_observed\.yaml$|data/catalog/COMPLETENESS\.md$)' \
+              || true)
+            if [ -n "$outside" ]; then
+              echo "::error::Refusing — changes outside the floor's own files:"
+              echo "$outside"
+              exit 1
+            fi
+          }
+          # Before the no-change exit, not after it: a pull that wrote only outside its own
+          # files changed no reference data, and would otherwise leave here as a clean run.
+          refuse_outside
+          if git diff --cached --quiet -- data/reference; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No reference data changed — nothing to open."
             exit 0
@@ -109,15 +130,8 @@ jobs:
           # its own timestamp, and would open a PR about nothing every month.
           uv run watermark catalog reconcile
           uv run watermark catalog audit --apply
-          git add -A
-          outside=$(git diff --cached --name-only \
-            | grep -vE '^(data/reference/|data/catalog/_observed\.yaml$|data/catalog/COMPLETENESS\.md$)' \
-            || true)
-          if [ -n "$outside" ]; then
-            echo "::error::Refusing — changes outside the floor's own files:"
-            echo "$outside"
-            exit 1
-          fi
+          # Again, over what the two commands above wrote.
+          refuse_outside
           echo "changed=true" >> "$GITHUB_OUTPUT"
           git diff --cached --stat
 

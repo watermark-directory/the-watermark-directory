@@ -235,7 +235,9 @@ def render_markdown(report: FloorReport) -> str:
         lines += [
             "### Failures",
             "",
-            "These did not refresh. The committed copy of each is unchanged.",
+            "These did not refresh. An aborted pull was never started and wrote nothing. A "
+            "failed pull can have written some of its files before it stopped, so read the "
+            "diff for these datasets before merging.",
             "",
             "| Site | Dataset | Outcome | Command |",
             "| --- | --- | --- | --- |",

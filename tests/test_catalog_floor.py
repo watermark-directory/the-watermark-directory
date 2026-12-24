@@ -199,6 +199,16 @@ def test_the_report_names_each_failure_and_each_missing_key_by_its_variable() ->
     assert "_A plan. Nothing was executed._" in render_markdown(planned)
 
 
+def test_the_report_does_not_promise_that_a_failed_pull_wrote_nothing() -> None:
+    """A command that writes two files and fails on the second leaves the first rewritten, and
+    the workflow stages everything under data/reference/. The report must send the reader to
+    the diff, not tell them the committed copy is as it was."""
+    planned = FloorReport(steps=[_step("sidney", "eia-consumer-energy")])
+    body = render_markdown(floor_run(planned, execute=lambda argv: 2, upstream=_UPSTREAM))
+    assert "is unchanged" not in body
+    assert "can have written some of its files" in body and "read the diff" in body
+
+
 # --- the command and the workflow -------------------------------------------------------------
 def test_the_command_exits_non_zero_when_a_pull_failed(monkeypatch, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
     """Loud on purpose: an upstream that changed shape must be a red run, not a quiet month."""
@@ -228,4 +238,17 @@ def test_the_workflow_passes_exactly_the_keys_the_floor_asks_for() -> None:
     assert "catalog floor" in job
     assert "data/documents" in job  # the chain-of-custody abort
     assert "gh pr create" in job and "git push origin main" not in job
+
+
+def test_the_workflow_cuts_its_branch_from_the_default_branch_and_checks_paths_first() -> None:
+    job = (_WORKFLOWS / "floor-refresh.yml").read_text()
+    # A manual run from a feature branch must not carry that branch's commits into the PR.
+    checkout = job[job.index("uses: actions/checkout@v4") : job.index("- name: Set up uv")]
+    assert "ref: ${{ github.event.repository.default_branch }}" in checkout
+    # The path check runs before the no-change exit, and again after the snapshot is rebuilt.
+    step = job[job.index("id: diff") : job.index("- name: Open a PR")]
+    body = step[step.index("}\n", step.index("refuse_outside() {")) :]
+    first, early_exit = body.index("refuse_outside"), body.index('echo "changed=false"')
+    rebuilt, second = body.index("catalog audit --apply"), body.rindex("refuse_outside")
+    assert first < early_exit < rebuilt < second
     assert "catalog floor" not in (_WORKFLOWS / "ci.yml").read_text()

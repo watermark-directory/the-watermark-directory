@@ -100,7 +100,12 @@ runs the command on the 2nd of each month and opens a pull request with whatever
   workflow reads `WATERMARK_CENSUS_API_KEY` and `WATERMARK_EIA_API_KEY` from repository
   secrets of the same names.
 - **A failure is loud.** Every site is attempted, the report lists each failure, and the
-  command exits 1. The workflow opens its pull request with what succeeded and then fails.
+  command exits 1. The workflow opens its pull request with what succeeded and then fails. A
+  pull that failed partway can have written some of its files, so the report sends the reader
+  to the diff for those datasets.
+- **Always from the default branch.** The workflow checks out the default branch even when a
+  manual run is started from another one, and refuses any change outside `data/reference/`
+  and the two catalog files, whether or not reference data changed.
 - **It does not advance a clock.** A pull rewrites data. It writes no `last_refreshed`.
 
 ### Staleness — a report, never a gate
