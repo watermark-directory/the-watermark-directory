@@ -9,6 +9,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
+from watermark import yamlio
 from watermark.config import Settings
 from watermark.models import (
     BusinessFiling,
@@ -297,7 +298,7 @@ def test_every_loaded_opc_summary_is_actually_an_opc_summary() -> None:
     summaries = load_corpus(settings).summaries
     assert summaries, "the reference build must still load its one real OPC summary"
     for rel, _ in summaries:
-        raw = yaml.safe_load((settings.extracted_dir / rel).read_text(encoding="utf-8"))
+        raw = yamlio.safe_load((settings.extracted_dir / rel).read_text(encoding="utf-8"))
         assert "sub_estimates" in raw, f"{rel} is not an OPC summary"
 
 
@@ -470,7 +471,7 @@ def test_no_committed_hand_read_carries_a_render_receipt() -> None:
         text = path.read_text(encoding="utf-8", errors="replace")
         if not _HAND_READ_DECLARED.search(_leading_comment(text)):
             continue
-        data = yaml.safe_load(text)
+        data = yamlio.safe_load(text)
         if not isinstance(data, dict):
             continue
         if claimed := [k for k in _RENDER_RECEIPT_KEYS if k in data]:
@@ -712,7 +713,7 @@ def test_the_committed_compliance_genres_all_load() -> None:
     # Every declined file that keys one of these blocks is a declared manual read or a
     # `resolution:` — never a render extraction that quietly fell out of the loader.
     for rel in corpus.declined:
-        raw = yaml.safe_load((REPO_ROOT / "data" / "extracted" / rel).read_text(encoding="utf-8"))
+        raw = yamlio.safe_load((REPO_ROOT / "data" / "extracted" / rel).read_text(encoding="utf-8"))
         if not isinstance(raw, dict):
             continue
         for block in ("order", "inspection", "progress_report", "record"):
@@ -743,7 +744,7 @@ def test_every_committed_extraction_parses() -> None:
     extracted = REPO_ROOT / "data" / "extracted"
     for path in sorted(extracted.rglob("*.yaml")):
         try:
-            yaml.safe_load(path.read_text(encoding="utf-8"))
+            yamlio.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError as exc:
             rel = path.relative_to(extracted)
             unparseable.append(f"  {rel}\n      {str(exc).splitlines()[0]}")

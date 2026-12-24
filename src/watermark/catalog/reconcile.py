@@ -88,18 +88,38 @@ def _parse_date(text: str) -> date | None:
     return None
 
 
+#: The ``meta`` keys a dataset states its own date under, in the order they are preferred.
+_ASOF_KEYS = ("asof", "last_refreshed")
+
+
 def _read_asof(path: Path) -> str | None:
-    """The data's own timestamp — ``meta.asof`` or ``meta.last_refreshed`` — if it carries one."""
+    """The data's own timestamp — ``meta.asof`` or ``meta.last_refreshed`` — if it carries one.
+
+    A member that cannot spell either key cannot carry one, so it is refused on its text and
+    never parsed. That was the whole cost of a reconcile: measured over the committed catalog,
+    961 YAML members were parsed in full to find the two that state a date, and parsing was 56 s
+    of a 59 s run.
+
+    Two things send a member to the parser. It names a key literally — or it contains a
+    backslash, because a double-quoted YAML scalar can spell a key with an escape
+    (``"\\x61sof"``) and the text would never show it. Refusing such a member would not be a
+    harmless miss: it would read as undated, freshness would fall back to the entry's own
+    ``refresh.last_refreshed``, and a dataset past its TTL by its own date would report fresh.
+    An escape is the only way a key can hide from the text, so the backslash rule closes it.
+    """
     if path.suffix.lower() not in (".yaml", ".yml"):
         return None
     try:
-        data = safe_load(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        if "\\" not in text and not any(key in text for key in _ASOF_KEYS):
+            return None
+        data = safe_load(text)
     except Exception:  # a malformed/huge member is not worth crashing reconcile over
         return None
     if isinstance(data, dict):
         meta = data.get("meta")
         if isinstance(meta, dict):
-            for key in ("asof", "last_refreshed"):
+            for key in _ASOF_KEYS:
                 val = meta.get(key)
                 if isinstance(val, str):
                     return val

@@ -13,6 +13,7 @@ import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { DewateringReport, DrawdownReport, ProvenancedValue } from "@watermark/core/feeds";
 import { withSite } from "@watermark/core/site";
 import { fmtRanged } from "@watermark/core/format";
+import { clauseJoin, groundwaterClauses } from "~/lib/groundwater";
 
 const fmt = (v: ProvenancedValue): string => fmtRanged(v);
 
@@ -41,7 +42,10 @@ const ddWells = [
 const ddCaption =
   drawdown == null
     ? ""
-    : `${ddWellsN?.toLocaleString("en-US") ?? "—"} domestic census wells within the ${ddRadius?.toLocaleString("en-US") ?? "—"} ft radius of influence, for a hypothetical ${ddPumping ?? "—"} MGD groundwater stress. The campus draws municipal surface water; no groundwater withdrawal is on record.`;
+    : // The caption describes the SCREEN. Where the campus's water actually comes from is a per-site
+      // fact this page does not hold, so it is not asserted here: the figure's source line carries
+      // the feed's own statement.
+      `${ddWellsN?.toLocaleString("en-US") ?? "—"} domestic census wells within the ${ddRadius?.toLocaleString("en-US") ?? "—"} ft radius of influence, for a hypothetical ${ddPumping ?? "—"} MGD groundwater stress. The stress is a screening input, not a documented withdrawal.`;
 
 // The DOCUMENTED wellfield (#well-drawdown): a superposition of Cooper-Jacob cones over the census.
 const dewatering = hasFeed("dewatering", slug) ? loadFeed<DewateringReport>("dewatering", slug) : null;
@@ -62,6 +66,13 @@ const pct = (f: number | null | undefined): string => (f == null ? "—" : `${Ma
 // (contract 1.39.0), read off the same `dewatering` feed. Both absent for a site with no reach.
 const discharge = dewatering?.discharge_screen ?? null;
 const recharge = dewatering?.reservoir_recharge ?? null;
+// What THIS site's page holds. The intro below is built from it, so a site with only a cone is
+// never told about a wellfield or a discharge screen that are another site's record.
+const holdings = groundwaterClauses({
+  cone: drawdown != null,
+  dewatering: dewatering != null,
+  discharge: discharge != null,
+});
 const VERDICT: Record<string, string> = {
   not_separable: "Not separable",
   elevated_gain: "Elevated reach gain",
@@ -77,15 +88,21 @@ const VERDICT: Record<string, string> = {
       {hasFeed("thermal", slug) && <a href={withSite("/environment/thermal")}>Thermal · §316(a)</a>}
     </nav>
 
-    <h1>Groundwater — the area well concerns</h1>
+    <h1>Groundwater</h1>
     <StudyAnnexBanner chapters={["groundwater"]} />
     <p class="section-lead">
-      The record trail shows residents raised <em>well-drawdown</em> concerns as the campus was
-      built. This page holds the groundwater evidence three ways: a <strong>hypothetical</strong>
-      cone (what a well field supplying the campus would do to the aquifer), the
-      <strong>documented</strong> construction-dewatering wellfield the developer actually installed,
-      and a screen of the river record for where that pumped water went. The surface-water dilution
-      screen lives on the <a href={withSite("/environment/hydrology")}>water balance</a> page.
+      {
+        holdings.length > 0 && (
+          <Fragment>
+            This page holds the groundwater evidence on this site's record:{" "}
+            {holdings.map((c, i) => (
+              <Fragment>{`${clauseJoin(i, holdings.length)}${c.lead}`}<strong>{c.register}</strong>{`${c.rest}${i === holdings.length - 1 ? ". " : ""}`}</Fragment>
+            ))}
+          </Fragment>
+        )
+      }
+      The surface-water dilution screen lives on the{" "}
+      <a href={withSite("/environment/hydrology")}>water balance</a> page.
     </p>
 
     {
@@ -108,7 +125,7 @@ const VERDICT: Record<string, string> = {
           />
           <p class="card-meta">
             {drawdown.dewaters
-              ? `At the low-transmissivity end of the bracket the cone exceeds the ${drawdown.saturated_thickness_ft ?? "—"} ft saturated thickness — the aquifer cannot sustain this rate, which is exactly why the campus is on municipal surface water.`
+              ? `The cone reaches the ${drawdown.saturated_thickness_ft ?? "—"} ft saturated thickness — the aquifer cannot sustain this rate.`
               : "The cone stays within the saturated thickness at this stress."}{" "}
             Pumping is a hypothetical <strong>[inference]</strong> stress, bracketed by the aquifer's
             transmissivity uncertainty; it is not a documented groundwater withdrawal.
@@ -203,8 +220,8 @@ const VERDICT: Record<string, string> = {
           <h2>Where did the pumped water go?</h2>
           <p class="card-meta">
             The wellfield pumped up to <strong>{fmt(discharge.expected_discharge_cfs)}</strong> of
-            groundwater. If it was discharged to surface water it would ride in the Ottawa River's
-            reach gain between the <strong>{discharge.upstream_name}</strong> gage (upstream) and the{" "}
+            groundwater. If it was discharged to surface water it would ride in the river's reach
+            gain between the <strong>{discharge.upstream_name}</strong> gage (upstream) and the{" "}
             <strong>{discharge.downstream_name}</strong> gage (downstream). We screened that gain over
             the pumping window against the prior year, restricted to baseflow days.
           </p>

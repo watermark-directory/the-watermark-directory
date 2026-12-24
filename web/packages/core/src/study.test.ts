@@ -137,7 +137,9 @@ describe("study verdicts — fort-wayne (live campus, thin water record)", () =>
     ["project", "data"], // Title V permit grounds the load
     ["discharge", "partial"], // baseline burden (rsei) only — no project discharge screen
     ["heat", "gap"],
-    ["groundwater", "data"], // the drawdown screen is on the record
+    // No screen: the only census this network holds is ODNR's, and Allen County, INDIANA is not
+    // in it. This read "data" while the site borrowed Allen County, OHIO's wells by county name.
+    ["groundwater", "gap"],
     // §II·7 un-gated by #1806: fort-wayne committed its own navigated reach network (the
     // Three Rivers confluence), so the chapter reads its geometry instead of the designed
     // gap. The routed-hydrograph stays absent (geometry-grade table, no cited catchments).

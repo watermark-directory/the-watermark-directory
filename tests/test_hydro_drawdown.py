@@ -7,6 +7,7 @@ headline outcome: a hyperscale groundwater pumping stress dewaters the limestone
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from math import isclose
 from pathlib import Path
 
@@ -171,6 +172,24 @@ def test_load_drawdown_via_active_profile(hydro_settings: Settings) -> None:
     assert r is not None and r.county == "Allen"
     assert r.dewaters is True  # Lima -> Allen limestone, cooling-makeup scenario
     assert len(r.profile) > 2  # a cone profile for the AquiferSection figure
+
+
+def test_a_same_named_county_in_another_state_gets_no_census(
+    hydro_settings_for: Callable[[str], Settings],
+) -> None:
+    # Fort Wayne is in Allen County, INDIANA. Resolved on the county name alone it read Lima's
+    # Allen County, OHIO well census and published Lima's limestone aquifer (T = 141 ft^2/day,
+    # 47 ft saturated, "dewaters") as its own groundwater screen. No census, no screen.
+    from watermark.hydrology.aquifer import load_aquifer_parameters, site_census_path
+
+    fort_wayne = hydro_settings_for("fort-wayne")
+    assert site_census_path(fort_wayne) is None
+    assert load_aquifer_parameters(settings=fort_wayne) is None
+    assert dd.load_drawdown(settings=fort_wayne) is None
+    # The Ohio sites that own a census still resolve it, each to its own county.
+    assert site_census_path(hydro_settings_for("lima")).name == "allen.csv"  # type: ignore[union-attr]
+    sidney = dd.load_drawdown(settings=hydro_settings_for("sidney"))
+    assert sidney is not None and sidney.county == "Shelby"
 
 
 def test_profile_is_a_declining_cone_capped_only_near_the_well(hydro_settings: Settings) -> None:

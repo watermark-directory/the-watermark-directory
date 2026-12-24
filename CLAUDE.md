@@ -419,8 +419,10 @@ an extraction shelved flat lands in Lima's reference record instead of its own s
 and that site's record domain can never rise from permit ingest. Other sub-nesting
 (`permits/bistrozzi-permits/` → `permits/`) carries no such meaning and need not mirror.
 Ohio SOS business filings shelve under **`sos/<slug>/`** (#1952, `data/documents/sos/README.md`)
-for the same reason. Lima's three `permits/bistrozzi-permits/sos-*.pdf` are legacy placement,
-left in place on chain-of-custody grounds, not a precedent.
+for the same reason. The three `permits/bistrozzi-permits/sos-*.pdf` are legacy placement,
+left in place on chain-of-custody grounds, not a precedent. One of them, Tilted Gate LLC's, is
+Portsmouth's campus holder: its extraction is read as Portsmouth's record by an exact-path
+`corpus_relpaths` entry, which is how a legacy shelf is corrected without moving a byte.
 
 The extract stage is **implemented as a hybrid, profile-driven read**
 (`watermark.pipeline.extract`): OCR text layer (pypdf, hint only) + 300 DPI render
