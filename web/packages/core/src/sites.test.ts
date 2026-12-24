@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { loadFeed, loadManifest } from "./bundle";
+import { FACILITY_ENDED, FACILITY_PROGRESS } from "./facility";
 import type { DocumentCollectionItem } from "./feeds";
 import { placementViolations } from "./placement";
 import {
@@ -10,6 +11,8 @@ import {
   comingSoonSites,
   comingSoonWalks,
   FACILITY_STAGES,
+  FACILITY_STATUS_META,
+  facilityReached,
   facilityStageIndex,
   facilityStatus,
   facilityStatusOrNull,
@@ -404,14 +407,44 @@ describe("grouped selector — State / Basin lenses (#307/#308)", () => {
   });
 });
 
-describe("facility-status rail — the 4-stage facility clock (#401)", () => {
-  it("orders the lifecycle investigation → confirmed → construction → live", () => {
+describe("facility-status rail — the facility clock (#401, five stages since #2418)", () => {
+  it("orders the progress line investigation → confirmed → construction → live → operating", () => {
     expect(FACILITY_STAGES.map((s) => s.status)).toEqual([
       "investigation",
       "confirmed",
       "construction",
       "live",
+      "operating",
     ]);
+    expect(FACILITY_STAGES.map((s) => s.status)).toEqual([...FACILITY_PROGRESS]);
+  });
+
+  it("captions `live` as in service, now that `operating` follows it", () => {
+    const short = Object.fromEntries(FACILITY_STAGES.map((s) => [s.status, s.short]));
+    expect(short.live).toBe("In service");
+    expect(short.operating).toBe("Operating");
+  });
+
+  it("has a label for every stage, the ended ones included", () => {
+    for (const status of [...FACILITY_PROGRESS, ...FACILITY_ENDED]) {
+      expect(FACILITY_STATUS_META[status].label).toBeTruthy();
+    }
+    // An ended stage takes the ink: not the forest signal, and not a warning color.
+    for (const status of FACILITY_ENDED) {
+      expect(FACILITY_STATUS_META[status].color).not.toBe(FACILITY_STATUS_META.live.color);
+      expect(FACILITY_STATUS_META[status].color).not.toBe(FACILITY_STATUS_META.construction.color);
+    }
+  });
+
+  it("gives an ended stage no step of its own on the rail", () => {
+    for (const status of FACILITY_ENDED) expect(facilityStageIndex(status)).toBe(-1);
+    expect(facilityStageIndex(null)).toBe(-1);
+    expect(facilityStageIndex("operating")).toBe(4);
+  });
+
+  it("reports no stage reached for a project that has not ended", () => {
+    expect(facilityReached("lima")).toBeNull(); // under construction
+    expect(facilityReached("toledo")).toBeNull(); // no disclosed facility
   });
 
   it("places each known facility on the right step of the rail", () => {

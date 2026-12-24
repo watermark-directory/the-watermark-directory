@@ -44,6 +44,7 @@ import {
   type CitedGroup,
   type CitedSource,
 } from "./cite";
+import { campusToSize, isEndedFacilityStatus, primaryFacility } from "./facility";
 import type {
   CampusFloodzoneFeed,
   CoolingModel,
@@ -388,11 +389,38 @@ function feedRows(slug: string, name: string): number {
 /**
  * The facility a study reads — defaulted to the primary campus (the same idiom every
  * existing page uses), resolvable by `key` the day a site hosts more than one project.
+ *
+ * An ended primary (withdrawn / rejected / decommissioned, #2418) resolves to `null`: the study
+ * computes what a project would draw, and that one is not coming. Its project-dependent chapters
+ * read `na` with {@link studyNaReason}. Asking for a facility by `key` is an explicit request and
+ * returns the row whatever its stage.
  */
 export function resolveStudyFacility(slug: string, facilityKey?: string): FacilityItem | null {
-  const rows = hasFeed("facility", slug) ? loadFeed<FacilityItem[]>("facility", slug) : [];
+  const rows = studyFacilityRows(slug);
   if (facilityKey) return rows.find((f) => f.key === facilityKey) ?? null;
-  return rows.find((f) => f.is_primary) ?? rows[0] ?? null;
+  return campusToSize(rows);
+}
+
+function studyFacilityRows(slug: string): FacilityItem[] {
+  return hasFeed("facility", slug) ? loadFeed<FacilityItem[]>("facility", slug) : [];
+}
+
+/**
+ * Why a project-dependent chapter is not applicable. A site with no disclosed project and a
+ * site whose project ended are different facts, and the first sentence would be false of the
+ * second: a rejected project is very much on the record. Mirrors `impact_study._na_reason`.
+ */
+export function studyNaReason(rows: readonly FacilityItem[]): string {
+  const ended = endedPrimary(rows);
+  if (!ended) return NA_REASON;
+  const cited = ended.status_citation ? `: ${ended.status_citation}` : "";
+  return `The project was ${ended.status}${cited}. There is no load to compute this chapter for; what was proposed stays on the facility record.`;
+}
+
+/** The primary facility row when its project has ended, else `null`. */
+function endedPrimary(rows: readonly FacilityItem[]): FacilityItem | null {
+  const primary = primaryFacility(rows);
+  return primary && isEndedFacilityStatus(primary.status) ? primary : null;
 }
 
 /** Whether the resolved facility's cooling method is on the record. Reads BOTH the scenario
@@ -1180,7 +1208,14 @@ export function chapterAvailability(
   facilityKey?: string,
 ): { status: ChapterStatus; reasons: string[] } {
   const facility = resolveStudyFacility(slug, facilityKey);
-  if (def.notApplicable?.(slug, facility)) return { status: "na", reasons: [NA_REASON] };
+  if (def.notApplicable?.(slug, facility)) {
+    return { status: "na", reasons: [studyNaReason(studyFacilityRows(slug))] };
+  }
+  // The project chapter takes no `notApplicable` (with no project, it IS the gap). With an ended
+  // one it would read `data` over an empty composition. Mirrors `impact_study._availability`.
+  if (def.id === "project" && !facilityKey && endedPrimary(studyFacilityRows(slug))) {
+    return { status: "na", reasons: [studyNaReason(studyFacilityRows(slug))] };
+  }
   if (def.derive) return def.derive(slug, facility);
 
   const present = def.requiredFeeds.filter((f) => feedRows(slug, f) > 0);

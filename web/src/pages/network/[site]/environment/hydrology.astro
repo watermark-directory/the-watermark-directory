@@ -7,6 +7,7 @@ import FigureStat from "~/components/FigureStat.astro";
 import DrawdownBudget from "~/components/DrawdownBudget.astro";
 import BulletChart from "~/components/charts/BulletChart.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import { campusToSize } from "@watermark/core/facility";
 import type {
   AssimilativeCheck,
   CoolingModel,
@@ -40,7 +41,7 @@ const scenarios = hasFeed("hydrology-scenarios") ? loadFeed<ScenarioResult[]>("h
 // range is the power-side uncertainty the consumptive bracket now reflects; it lives on the
 // `facility` feed (the same figure the load report and /basin source).
 const facilities = hasFeed("facility") ? loadFeed<FacilityItem[]>("facility") : [];
-const primaryFacility = facilities.find((f) => f.is_primary) ?? facilities[0];
+const primaryFacility = campusToSize(facilities);
 const itLoadRange =
   primaryFacility?.it_load_low_mw != null && primaryFacility?.it_load_high_mw != null
     ? `${primaryFacility.it_load_low_mw}–${primaryFacility.it_load_high_mw}`

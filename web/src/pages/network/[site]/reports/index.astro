@@ -8,6 +8,7 @@ import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { type GridItLoad, buildBalanceSheet } from "@watermark/core/balanceSheet";
 import { buildDilution } from "@watermark/core/dilution";
 import { netSubsidyOutcomeFromFeed } from "@watermark/core/econScenarios";
+import { campusToSize } from "@watermark/core/facility";
 import type { FacilityItem } from "@watermark/core/feeds";
 import { fmtUsdM } from "@watermark/core/money";
 import { NARRATIVE } from "@watermark/core/narrative";
@@ -54,7 +55,7 @@ const reportHref = (docSlug: string): string =>
 // model that resolved from THIS site's feed. Quote it only when both priors are the site's own;
 // otherwise the lede says the bands can't be composed here rather than printing Lima's.
 const facilities = hasFeed("facility") ? loadFeed<FacilityItem[]>("facility") : [];
-const primaryFacility = facilities.find((f) => f.is_primary) ?? facilities[0];
+const primaryFacility = campusToSize(facilities);
 const gridItLoad: GridItLoad | null =
   primaryFacility?.it_load_mw != null
     ? {

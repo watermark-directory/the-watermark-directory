@@ -25,6 +25,7 @@
  * NOT client-safe (imports the node bundle loader) — islands consume the plain objects as props.
  */
 import { hasFeed, loadFeed } from "./bundle";
+import { campusToSize } from "./facility";
 import type { CitedFact, FacilityDemandPressure, FacilityItem, GridProfile, SourceKind } from "./feeds";
 import type { BackupRecord, GridBaseline } from "./gridLoad";
 
@@ -259,7 +260,8 @@ export function buildGridBaseline(slug?: string): GridBaseline | null {
 export function buildBackupRecord(slug?: string): BackupRecord | null {
   if (!hasFeed("facility", slug)) return null;
   const rows = loadFeed<FacilityItem[]>("facility", slug);
-  const primary = rows.find((f) => f.is_primary) ?? rows[0];
+  // `campusToSize`, not the primary row (#2418): an ended project's fleet is not standing by.
+  const primary = campusToSize(rows);
   // The three travel together in the model (count / rating / rating grade), so a half-set row
   // can't reach here — but read defensively: an older bundle predates these columns entirely.
   if (primary?.genset_count == null || primary.genset_mw == null || !primary.genset_rating_basis) {

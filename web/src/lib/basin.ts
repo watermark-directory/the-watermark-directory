@@ -11,6 +11,7 @@
  */
 import type { LinePoint, RankedBarDatum } from "@watermark/charts/charts";
 import type { EvidenceKind, TagKind } from "@watermark/core/evidence";
+import { isEndedFacilityStatus } from "@watermark/core/facility";
 import type { ReachRouting, RoutedHydrographNetwork, WatershedNode } from "@watermark/core/feeds";
 import {
   type FacilityStatus,
@@ -54,6 +55,9 @@ export function hucRange(nodes: readonly WatershedNode[]): string | null {
  *  - open: nothing filed — an open question, never a zero.
  */
 export function drawRecordKind(node: WatershedNode | undefined, facility: FacilityStatus): TagKind {
+  // An ended project draws nothing (#2418). Its record is on file, but the question this tag
+  // answers is the standing of a data-center draw here, and there is none to stand on.
+  if (isEndedFacilityStatus(facility)) return "open";
   if (node?.activity.has_disclosed_facility && node.screen.status === "screened") return "verified";
   if (node?.activity.has_disclosed_facility || facility !== "investigation") return "inference";
   return "open";

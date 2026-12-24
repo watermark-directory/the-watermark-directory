@@ -16,6 +16,7 @@ import {
   facilityStatus,
   siteBadge,
 } from "@watermark/core/sites";
+import type { FacilityStatus } from "@watermark/core/feeds";
 import { withBase } from "@watermark/core/site";
 
 interface Props {
@@ -36,11 +37,17 @@ const acc = ACCESS_META[s.status];
 
 const fac = facilityStatus(s.slug);
 const facMeta = FACILITY_STATUS_META[fac];
-const FAC_SHORT: Record<string, string> = {
+// Typed on the status union, so a stage added to the lifecycle fails the build here instead of
+// rendering an empty caption (it was `Record<string, string>` and would have).
+const FAC_SHORT: Record<FacilityStatus, string> = {
   investigation: "Investigating",
   confirmed: "Confirmed",
   construction: "Under construction",
-  live: "Operational",
+  live: "In service",
+  operating: "Operating",
+  withdrawn: "Withdrawn",
+  rejected: "Rejected",
+  decommissioned: "Decommissioned",
 };
 ---
 

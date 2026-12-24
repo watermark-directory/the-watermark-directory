@@ -21,6 +21,29 @@
       "status": {
         "$ref": "#/$defs/FacilityLifecycle"
       },
+      "status_reached": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FacilityLifecycle"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "status_citation": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Status Citation"
+      },
       "kind": {
         "$ref": "#/$defs/FacilityKind",
         "default": "data_center"
@@ -345,12 +368,16 @@
       "type": "string"
     },
     "FacilityLifecycle": {
-      "description": "A disclosed facility's real-world lifecycle stage (#1628) — the four-stage clock the\nfrontend's facility-status rail walks (``investigation → confirmed → construction → live``).\n\nThe 1:1 Python peer of the TS ``FacilityStatus`` in ``web/packages/core/src/sites.ts``; the\nfrontend now reads this off the bundle instead of a hand-maintained per-slug dict. Distinct\nfrom the SITE-BUILD status (how far along OUR website is) and from\n:class:`watermark.facility.candidate.CandidateStatus` (the richer discovery-stage vocabulary a\nswept candidate carries — mapped to this at promotion). ``investigation`` is the honest floor\nfor a site with **no** disclosed facility; a site that *has* a :class:`SiteFacility` is at least\n``confirmed`` (a project is on the record).",
+      "description": "A disclosed facility's real-world lifecycle stage (#1628, extended in #2418).\n\nFive stages form the **progress line** the frontend's facility-status rail walks\n(:data:`FACILITY_PROGRESS`): ``investigation → confirmed → construction → live →\noperating``. Three more are **ended** stages (:data:`FACILITY_ENDED`): the project stopped,\nand the stage says how. Until #2418 the line ended at ``live``, so the record had no way to\nsay a project was refused, pulled, or shut down, and a rejected project could only be left\noff the model entirely.\n\n``live`` and ``operating`` are different claims. ``live`` is *in service*: energized and\nrunning, in whole or in part (Findlay's 30 MW of a contracted 150). ``operating`` is the\ndisclosed build *complete* and in service, which is the point from which what was promised\nat approval can be held against what happened (#2421). A stage is set on what an instrument\nsays; no profile was re-graded when ``operating`` was added.\n\nAn ended stage is one value in this enum and not a separate flag on purpose. Every reader\nswitches on ``status``, and a flag beside it is a field a reader can ignore: a rejected\nproject would go on rendering as ``confirmed`` wherever nobody thought to check. What the\nflag would have preserved, how far the project got, is carried by\n:attr:`SiteFacility.status_reached`, which an ended facility must state.\n\nThe 1:1 Python peer of the TS ``FacilityStatus`` in ``web/packages/core/src/feeds.ts``; the\nfrontend reads this off the bundle. Distinct from the SITE-BUILD status (how far along OUR\nwebsite is) and from :class:`watermark.facility.candidate.CandidateStatus` (the discovery\nvocabulary a swept candidate carries). ``investigation`` is the honest floor for a site with\n**no** disclosed facility; a site that *has* a :class:`SiteFacility` is at least\n``confirmed`` (a project is on the record).",
       "enum": [
         "investigation",
         "confirmed",
         "construction",
-        "live"
+        "live",
+        "operating",
+        "withdrawn",
+        "rejected",
+        "decommissioned"
       ],
       "title": "FacilityLifecycle",
       "type": "string"

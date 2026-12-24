@@ -39,6 +39,7 @@
  */
 import type { SiteTier } from "./bundle";
 import { PHASE_PILL, TIER_DEPTH_ORDER, TIER_PILL } from "./directory";
+import { FACILITY_ENDED } from "./facility";
 import type { FacilityStatus } from "./feeds";
 import { BASINS, basinForSlug, STATE_NAMES } from "./placement";
 import {
@@ -316,8 +317,10 @@ export function networkFacets(rows: readonly NetworkIndexRow[]): Facet[] {
     count: count((r) => r.status === s),
   })).filter(keep);
 
+  // Progress stages in rail order, then the ended ones (#2418). `keep` drops a stage no site is
+  // at, so the three ended options appear only once a project has ended somewhere.
   const facilities: FacetOption[] = [
-    ...FACILITY_STAGES.map(({ status }) => ({
+    ...[...FACILITY_STAGES.map((s) => s.status), ...FACILITY_ENDED].map((status) => ({
       value: status,
       label: FACILITY_STATUS_META[status].label,
       dot: FACILITY_STATUS_META[status].dot,
