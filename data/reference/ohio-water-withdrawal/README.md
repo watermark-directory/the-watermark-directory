@@ -47,7 +47,10 @@ is the human front-end over the same service.
 `fetch_county(county)` runs four queries: the facility layer filtered to
 `CountyName = '<county>'` (fields selected **by name**, never index), then each
 annual-total table filtered to `RegistrationNumber IN (…) AND Year >= <since_year>` —
-three fetches for the whole county, not three per facility. The layer id is part of
+three fetches for the whole county, not three per facility. A county with more than 100
+registrations is asked for in runs of 100: the `where` clause travels in a GET URL, and the
+service answers a bare **404** once it is too long (Franklin's 159 registrations failed in
+one request where Stark's 109 went through). The layer id is part of
 the cache key (it lives in the URL path, not the query string, so the three totals
 tables share a `where` clause and would otherwise collide). Amounts are passed
 through verbatim; a blank month is `null`. The facility **registry is kept in full**;
@@ -75,6 +78,59 @@ genuine empty cell (never an estimate).
   Accordion" campus and the Apollo generating plant, both in Middleton Township). 36
   registered facilities, 26 active, 31 with a 2015+ report. Pulled for the B5 (#1685)
   dry-cooler review; see the blind-spot caveat below and caveat 7.
+
+### The network pull (2026-12-23, #2419)
+
+The four files above were each pulled for a reviewed cooling-water question. The 34 below
+were pulled in one pass so that every registered Ohio site has its own county's register on
+file — the record behind a site's water-supply **place baseline** (#2419), which reads what
+is registered here whether or not a project is disclosed. They are a **bulk pull, not a
+reviewed reading**: no facility in them has been examined and none of their figures is a
+finding yet. (Their catalog entries carry the register's source, license and access tier,
+which are the same for every county; that is all `reviewed` means on them.) Counts are each
+file's own `meta:` block. Across the 34: **1,385** registered facilities, **762** active,
+**943** with a 2015+ annual report.
+
+| file | county | site | registered | active | with a 2015+ report |
+|------|--------|------|-----------:|-------:|--------------------:|
+| [`adams.yaml`](adams.yaml) | Adams | `west-union` | 8 | 4 | 6 |
+| [`athens.yaml`](athens.yaml) | Athens | `athens` | 13 | 7 | 7 |
+| [`auglaize.yaml`](auglaize.yaml) | Auglaize | `wapakoneta` | 20 | 16 | 16 |
+| [`butler.yaml`](butler.yaml) | Butler | `hamilton-middletown` | 59 | 33 | 41 |
+| [`clark.yaml`](clark.yaml) | Clark | `springfield` | 33 | 23 | 24 |
+| [`clinton.yaml`](clinton.yaml) | Clinton | `wilmington` | 25 | 8 | 9 |
+| [`coshocton.yaml`](coshocton.yaml) | Coshocton | `coshocton` | 31 | 12 | 19 |
+| [`cuyahoga.yaml`](cuyahoga.yaml) | Cuyahoga | `cleveland` | 41 | 28 | 29 |
+| [`darke.yaml`](darke.yaml) | Darke | `greenville` | 35 | 26 | 27 |
+| [`defiance.yaml`](defiance.yaml) | Defiance | `defiance` | 26 | 20 | 21 |
+| [`erie.yaml`](erie.yaml) | Erie | `sandusky` | 27 | 19 | 19 |
+| [`fairfield.yaml`](fairfield.yaml) | Fairfield | `lancaster` | 42 | 19 | 26 |
+| [`franklin.yaml`](franklin.yaml) | Franklin | `columbus` | 159 | 68 | 90 |
+| [`greene.yaml`](greene.yaml) | Greene | `xenia` | 50 | 26 | 30 |
+| [`hancock.yaml`](hancock.yaml) | Hancock | `findlay` | 27 | 17 | 21 |
+| [`lucas.yaml`](lucas.yaml) | Lucas | `toledo` | 53 | 35 | 43 |
+| [`mahoning.yaml`](mahoning.yaml) | Mahoning | `youngstown` | 28 | 13 | 18 |
+| [`mercer.yaml`](mercer.yaml) | Mercer | `fort-recovery` | 20 | 17 | 17 |
+| [`miami.yaml`](miami.yaml) | Miami | `troy-piqua` | 27 | 19 | 19 |
+| [`montgomery.yaml`](montgomery.yaml) | Montgomery | `wpafb` | 94 | 49 | 56 |
+| [`pickaway.yaml`](pickaway.yaml) | Pickaway | `ashville` | 51 | 28 | 36 |
+| [`pike.yaml`](pike.yaml) | Pike | `piketon` | 16 | 8 | 11 |
+| [`portage.yaml`](portage.yaml) | Portage | `shalersville` | 75 | 30 | 47 |
+| [`putnam.yaml`](putnam.yaml) | Putnam | `ottawa` | 27 | 21 | 23 |
+| [`richland.yaml`](richland.yaml) | Richland | `mansfield` | 40 | 29 | 32 |
+| [`sandusky.yaml`](sandusky.yaml) | Sandusky | `fremont` | 31 | 16 | 20 |
+| [`scioto.yaml`](scioto.yaml) | Scioto | `portsmouth` | 12 | 8 | 11 |
+| [`seneca.yaml`](seneca.yaml) | Seneca | `tiffin` | 25 | 13 | 21 |
+| [`shelby.yaml`](shelby.yaml) | Shelby | `sidney` | 25 | 16 | 21 |
+| [`stark.yaml`](stark.yaml) | Stark | `canton` | 109 | 41 | 66 |
+| [`summit.yaml`](summit.yaml) | Summit | `akron` | 50 | 23 | 32 |
+| [`trumbull.yaml`](trumbull.yaml) | Trumbull | `lordstown` | 50 | 20 | 32 |
+| [`van-wert.yaml`](van-wert.yaml) | Van Wert | `van-wert` | 14 | 13 | 13 |
+| [`williams.yaml`](williams.yaml) | Williams | `bryan` | 42 | 37 | 40 |
+
+A file is named for its **county**, not its site: [`sandusky.yaml`](sandusky.yaml) is
+Sandusky County (the `fremont` site), while the `sandusky` site — the City of Sandusky — sits
+in Erie County and reads [`erie.yaml`](erie.yaml).
 
 ## Headline (Allen County, last pull)
 
@@ -253,6 +309,16 @@ Each entry under `facilities:` (`null` = the service returned nothing):
 
 **Cataloged datasets** — generated from `data/catalog/reference/`; run `watermark catalog render --apply` after editing an entry.
 
+### `ohio-water-withdrawal-adams` — Adams County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:west-union · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Adams`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/adams.yaml` | application/x-yaml | no |
+
 ### `ohio-water-withdrawal-allen` — Allen County, OH water-withdrawal registry (Ohio DNR WWFRP)
 
 Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:lima · Refresh: annual (ttl 365d)
@@ -262,6 +328,36 @@ Regenerate: `watermark water-withdrawal --county Allen`
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/ohio-water-withdrawal/allen.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-athens` — Athens County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:athens · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Athens`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/athens.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-auglaize` — Auglaize County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:wapakoneta · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Auglaize`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/auglaize.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-butler` — Butler County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:hamilton-middletown · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Butler`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/butler.yaml` | application/x-yaml | no |
 
 ### `ohio-water-withdrawal-champaign` — Champaign County, OH water-withdrawal registry (Ohio DNR WWFRP)
 
@@ -273,6 +369,116 @@ Regenerate: `watermark water-withdrawal --county Champaign`
 | --- | --- | --- |
 | `reference/ohio-water-withdrawal/champaign.yaml` | application/x-yaml | no |
 
+### `ohio-water-withdrawal-clark` — Clark County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:springfield · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Clark`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/clark.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-clinton` — Clinton County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:wilmington · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Clinton`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/clinton.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-coshocton` — Coshocton County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:coshocton · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Coshocton`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/coshocton.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-cuyahoga` — Cuyahoga County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:cleveland · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Cuyahoga`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/cuyahoga.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-darke` — Darke County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:greenville · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Darke`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/darke.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-defiance` — Defiance County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:defiance · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Defiance`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/defiance.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-erie` — Erie County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:sandusky · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Erie`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/erie.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-fairfield` — Fairfield County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:lancaster · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Fairfield`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/fairfield.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-franklin` — Franklin County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:columbus · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Franklin`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/franklin.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-greene` — Greene County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:xenia · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Greene`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/greene.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-hancock` — Hancock County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:findlay · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Hancock`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/hancock.yaml` | application/x-yaml | no |
+
 ### `ohio-water-withdrawal-licking` — Licking County, OH water-withdrawal registry (Ohio DNR WWFRP)
 
 Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:new-albany · Refresh: annual (ttl 365d)
@@ -282,6 +488,196 @@ Regenerate: `watermark water-withdrawal --county Licking`
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/ohio-water-withdrawal/licking.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-lucas` — Lucas County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:toledo · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Lucas`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/lucas.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-mahoning` — Mahoning County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:youngstown · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Mahoning`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/mahoning.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-mercer` — Mercer County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:fort-recovery · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Mercer`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/mercer.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-miami` — Miami County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:troy-piqua · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Miami`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/miami.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-montgomery` — Montgomery County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:wpafb · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Montgomery`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/montgomery.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-pickaway` — Pickaway County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:ashville · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Pickaway`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/pickaway.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-pike` — Pike County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:piketon · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Pike`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/pike.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-portage` — Portage County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:shalersville · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Portage`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/portage.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-putnam` — Putnam County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:ottawa · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Putnam`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/putnam.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-richland` — Richland County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:mansfield · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Richland`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/richland.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-sandusky` — Sandusky County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:fremont · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Sandusky`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/sandusky.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-scioto` — Scioto County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:portsmouth · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Scioto`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/scioto.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-seneca` — Seneca County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:tiffin · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Seneca`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/seneca.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-shelby` — Shelby County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:sidney · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Shelby`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/shelby.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-stark` — Stark County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:canton · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Stark`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/stark.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-summit` — Summit County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:akron · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Summit`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/summit.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-trumbull` — Trumbull County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:lordstown · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Trumbull`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/trumbull.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-van-wert` — Van Wert County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:van-wert · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county "Van Wert"`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/van-wert.yaml` | application/x-yaml | no |
+
+### `ohio-water-withdrawal-williams` — Williams County, OH water-withdrawal registry (Ohio DNR WWFRP)
+
+Source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports) · License: Ohio public record · Access: public · Site scope: site:bryan · Refresh: annual (ttl 365d)
+
+Regenerate: `watermark water-withdrawal --county Williams`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/ohio-water-withdrawal/williams.yaml` | application/x-yaml | no |
 
 ### `ohio-water-withdrawal-wood` — Wood County, OH water-withdrawal registry (Ohio DNR WWFRP)
 

@@ -28,7 +28,7 @@ from watermark.hydrology.model import (
 from watermark.pipeline.hydrology import load_supply_budget
 from watermark.site.feeds import CONTRACT_VERSION
 
-_CV = "2.22.0"
+_CV = "2.25.0"
 
 
 def _manifest(bundle: Path) -> dict[str, Any]:

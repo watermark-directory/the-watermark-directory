@@ -47,7 +47,7 @@ is itself a finding, surfaced rather than papered over.
 
 Source: Registered watermark.sites SiteProfiles + per-node committed artifacts (economics, grid, RSEI, low-flow screen) joined over a curated cited basin topology · License: BOSC-derived synthesis (per-attribute provenance inherited from each source artifact) · Access: public · Site scope: basin-shared · Refresh: on-demand
 
-Regenerate: `watermark network`
+Regenerate: `watermark basin-network --write`
 
 | file | type | lfs |
 | --- | --- | --- |
