@@ -111,4 +111,13 @@ describe("inline markdown — what it refuses and what it leaves alone", () => {
     expect(renderInline("[x](data:text/html;base64,AAAA)")).toBe("x");
     expect(renderBody("see [it](vbscript:x)", index)).toBe("<p>see it</p>");
   });
+
+  it("refuses a destination a browser would read as a scheme once it drops control characters", () => {
+    expect(renderInline("[click](\u0001javascript:alert)")).toBe("click");
+    expect(renderInline("[click](java\u0000script:alert)")).toBe("click");
+  });
+
+  it("refuses a destination that holds a code span rather than nest a tag in the attribute", () => {
+    expect(renderInline("[x](a`b`c)")).toBe("x");
+  });
 });

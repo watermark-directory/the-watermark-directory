@@ -103,6 +103,13 @@ const CODE_SLOT = "\uE000";
  * `set:html` and a README or a wiki body is text someone typed, not markup someone reviewed.
  */
 function safeHref(url: string): boolean {
+  // A browser drops control characters from the front of a URL before it reads the scheme, so
+  // `\u0001javascript:` would pass a check that only looks for letters at the start. No real
+  // destination holds one; nor a code-span slot, which would put a tag inside the attribute.
+  for (const ch of url) {
+    const c = ch.charCodeAt(0);
+    if (c <= 0x20 || c === 0x7f || ch === CODE_SLOT) return false;
+  }
   const scheme = url.match(/^([a-z][a-z0-9+.-]*):/i);
   return !scheme || /^(?:https?|mailto)$/i.test(scheme[1]);
 }
