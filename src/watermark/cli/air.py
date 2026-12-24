@@ -635,7 +635,13 @@ def run_cmd(
 
     from watermark.air.aermod import runs
     from watermark.air.aermod.dispersion import committed_calibration_dispersion
-    from watermark.air.aermod.engine import RawRun, aermod_bin, execute, execute_parts
+    from watermark.air.aermod.engine import (
+        RawRun,
+        aermod_bin,
+        execute,
+        execute_parts,
+        met_snapshot,
+    )
     from watermark.air.aermod.split import SplitError, SplitRun, default_parts, plan_split
     from watermark.air.model import POLLUTANTS
     from watermark.sites import active_profile
@@ -726,44 +732,49 @@ def run_cmd(
             )
             + f" [dim]({escape(str(binary))})[/] …"
         )
-        met_paths = {deck.surface_file: sfc, deck.profile_file: pfl}
-        began = time.monotonic()
-        executed: RawRun | SplitRun | None
-        if plan is None:
-            executed = execute(
-                deck.inp_text,
-                plotfiles=deck.plotfiles,
-                met_paths=met_paths,
-                timeout_s=timeout,
-                settings=settings,
+        # One copy of the met pair serves the whole run: every execution reads it, and the
+        # manifest's record of the pair is taken from it, so what is recorded is what was read
+        # even if `air met` replaces the site's files while AERMOD runs.
+        with met_snapshot({deck.surface_file: sfc, deck.profile_file: pfl}) as held:
+            began = time.monotonic()
+            executed: RawRun | SplitRun | None
+            if plan is None:
+                executed = execute(
+                    deck.inp_text,
+                    plotfiles=deck.plotfiles,
+                    met_paths=held,
+                    timeout_s=timeout,
+                    settings=settings,
+                )
+            else:
+                raws = execute_parts(
+                    plan.inp_texts,
+                    plotfiles=deck.plotfiles,
+                    met_paths=held,
+                    timeout_s=timeout,
+                    settings=settings,
+                )
+                executed = None if raws is None else SplitRun(plan=plan, parts=tuple(raws))
+            elapsed = time.monotonic() - began
+            if executed is None:  # the binary vanished between the probe and the run
+                console.print("[red]refused:[/] the AERMOD engine could not be located")
+                raise typer.Exit(1)
+            console.print(
+                f"  AERMOD ran for {elapsed:.0f} s of wall clock ({elapsed / 60:.1f} min)"
             )
-        else:
-            raws = execute_parts(
-                plan.inp_texts,
-                plotfiles=deck.plotfiles,
-                met_paths=met_paths,
-                timeout_s=timeout,
-                settings=settings,
-            )
-            executed = None if raws is None else SplitRun(plan=plan, parts=tuple(raws))
-        elapsed = time.monotonic() - began
-        if executed is None:  # the binary vanished between the probe and the run
-            console.print("[red]refused:[/] the AERMOD engine could not be located")
-            raise typer.Exit(1)
-        console.print(f"  AERMOD ran for {elapsed:.0f} s of wall clock ({elapsed / 60:.1f} min)")
-        try:
-            run, out = runs.write_committed_run(
-                deck,
-                executed,
-                pollutant=pol,
-                surface_path=sfc,
-                profile_path=pfl,
-                met=provenance,
-                settings=settings,
-            )
-        except runs.RunRefusedError as exc:
-            console.print(f"[red]refused:[/] {escape(str(exc))}")
-            raise typer.Exit(1) from exc
+            try:
+                run, out = runs.write_committed_run(
+                    deck,
+                    executed,
+                    pollutant=pol,
+                    surface_path=held[deck.surface_file],
+                    profile_path=held[deck.profile_file],
+                    met=provenance,
+                    settings=settings,
+                )
+            except runs.RunRefusedError as exc:
+                console.print(f"[red]refused:[/] {escape(str(exc))}")
+                raise typer.Exit(1) from exc
         console.print(
             f"  {escape(run.engine.version)} · {run.warnings} warning(s) · "
             f"AERMET {escape(run.met.aermet_version)}"

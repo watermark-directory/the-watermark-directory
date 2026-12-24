@@ -197,7 +197,11 @@ not depend on it, so `air run` still takes no option that changes a result.
 
 **What is split is the receptor list and nothing else.** Every line outside `RE STARTING` …
 `RE FINISHED` is copied byte for byte, so each execution reads the same sources, meteorology
-and options.
+and options. The met pair is copied once, before any execution starts
+(`engine.met_snapshot`): every part reads that copy, and the manifest's record of the pair is
+taken from it. `watermark air met` replaces a site's met files in place and nothing coordinates
+it with a run, so without the one copy a replacement during a run could give two parts
+different meteorology, or put a file in the record that no part read.
 
 - Part `k` of `N` takes grid rows `k`, `k+N`, `k+2N`, … as one `GRIDCART` under the deck's own
   network id, with a Y increment `N` times as wide. The id is kept so that the plotfile's

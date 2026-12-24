@@ -82,9 +82,12 @@ inventory (`watermark.air`). Defers to [`../CLAUDE.md`](../CLAUDE.md) and the ro
   `plan_split` changes **only** the `RE` pathway: part `k` of `N` takes grid rows `k, k+N, …` as
   one `GRIDCART` under the deck's own network id (a `DISCCART` rewrite would blank the
   plotfile's `NET ID` column), and the fenceline `DISCCART` lines are dealt in contiguous runs
-  to whichever part holds fewest. What is committed is still `run.yaml`, the **unsplit** deck
-  (staleness is judged by the same hash) and one plotfile per period, so the reader and the
-  resolver have one path. The data rows are the parts' own, verbatim; the header is part 1's
+  to whichever part holds fewest. The met pair is copied **once**, before any part starts
+  (`engine.met_snapshot`), and both the parts and the manifest's record of the pair read that
+  copy: `air met` replaces the files in place, and parts that each copied the originals could
+  merge rows from two generations with nothing to show it. What is committed is still
+  `run.yaml`, the **unsplit** deck (staleness is judged by the same hash) and one plotfile per
+  period, so the reader and the resolver have one path. The data rows are the parts' own, verbatim; the header is part 1's
   with `FOR A TOTAL OF n RECEPTORS` restated, **the one number no execution printed**, and the
   manifest's `parts` (empty for one execution) and its header comment say so. `stale_reasons`
   cuts the committed deck again and compares part deck hashes and receptor counts with

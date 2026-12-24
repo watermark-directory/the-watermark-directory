@@ -27,8 +27,9 @@ import re
 import shutil
 import subprocess
 import tempfile
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -407,6 +408,25 @@ def execute(
     )
 
 
+@contextmanager
+def met_snapshot(met_paths: dict[str, Path] | None) -> Iterator[dict[str, Path]]:
+    """One private copy of each met file, held for as long as the ``with`` block runs.
+
+    Nothing coordinates a run with ``watermark air met``, which replaces a site's met pair in
+    place. Whatever has to read **one generation** of the files therefore reads this copy and
+    never the originals again: every part of a split run, and the committed run's record of what
+    the engine read. A snapshot taken while a replacement is half written holds those bytes, and
+    the run recorded from it reads stale against the finished files, which is the true answer.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        held = Path(tmp)
+        snapshot: dict[str, Path] = {}
+        for name, src in (met_paths or {}).items():
+            snapshot[name] = _scratch_path(held, name)
+            shutil.copyfile(src, snapshot[name])
+        yield snapshot
+
+
 def execute_parts(
     inp_texts: Sequence[str],
     *,
@@ -420,8 +440,12 @@ def execute_parts(
 
     AERMOD is single-threaded, so the decks of one receptor split
     (:mod:`watermark.air.aermod.split`) each take a core. Every execution has its own scratch
-    directory and its own copy of the met files; ``timeout_s`` applies to each. The result is in
-    the order of ``inp_texts``.
+    directory; ``timeout_s`` applies to each. The result is in the order of ``inp_texts``.
+
+    The met files are copied **once**, before any execution starts (:func:`met_snapshot`), and
+    every part reads that copy. Each part copying the originals as it started would let a
+    replacement landing between two of those copies give the parts different meteorology, and
+    the merged rows would then come from two generations with nothing in them to show it.
     """
     settings = settings or get_settings()
     if aermod_bin(settings) is None:
@@ -429,18 +453,20 @@ def execute_parts(
     if not inp_texts:
         return []
 
-    def one(inp_text: str) -> RawRun | None:
-        return execute(
-            inp_text,
-            plotfiles=plotfiles,
-            met_files=met_files,
-            met_paths=met_paths,
-            timeout_s=timeout_s,
-            settings=settings,
-        )
+    with met_snapshot(met_paths) as held:
 
-    with ThreadPoolExecutor(max_workers=len(inp_texts)) as pool:
-        raws = list(pool.map(one, inp_texts))
+        def one(inp_text: str) -> RawRun | None:
+            return execute(
+                inp_text,
+                plotfiles=plotfiles,
+                met_files=met_files,
+                met_paths=held,
+                timeout_s=timeout_s,
+                settings=settings,
+            )
+
+        with ThreadPoolExecutor(max_workers=len(inp_texts)) as pool:
+            raws = list(pool.map(one, inp_texts))
     done = [raw for raw in raws if raw is not None]
     return done if len(done) == len(raws) else None  # the binary vanished under a part
 

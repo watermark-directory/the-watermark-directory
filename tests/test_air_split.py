@@ -11,6 +11,7 @@ runs here.
 from __future__ import annotations
 
 import datetime as dt
+import threading
 from collections import Counter
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -559,6 +560,100 @@ def test_the_parts_are_executed_side_by_side_and_returned_in_part_order(tmp_path
     assert all(raw.plotfile_texts == {"1": met.read_text(encoding="utf-8")} for raw in raws)
     none = Settings(data_dir=REPO_ROOT / "data", aermod_bin=str(tmp_path / "absent"))
     assert engine.execute_parts(plan.inp_texts, plotfiles={}, settings=none) is None
+
+
+def test_every_part_reads_one_copy_of_the_met_files_taken_before_any_part_starts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`air met` replaces a met pair in place; a part must not see the replacement."""
+    met = tmp_path / "met.sfc"
+    met.write_text("first generation\n", encoding="utf-8")
+    fake = tmp_path / "aermod"
+    fake.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    fake.chmod(0o755)
+    settings = Settings(data_dir=REPO_ROOT / "data", aermod_bin=str(fake))
+    one_at_a_time = threading.Lock()
+    read: list[tuple[Path, str]] = []
+
+    def stub(inp_text: str, *, met_paths: dict[str, Path], **_: Any) -> engine.RawRun:
+        with one_at_a_time:  # each part starts after the one before it replaced the original
+            read.append((met_paths["met.sfc"], met_paths["met.sfc"].read_text(encoding="utf-8")))
+            met.write_text(f"replaced under part {len(read)}\n", encoding="utf-8")
+        return engine.RawRun(binary=fake, returncode=0, out_text=inp_text)
+
+    monkeypatch.setattr(engine, "execute", stub)
+    raws = engine.execute_parts(
+        ["part 1", "part 2", "part 3"], plotfiles={}, met_paths={"met.sfc": met}, settings=settings
+    )
+    assert raws is not None and len(read) == 3
+    assert {text for _, text in read} == {"first generation\n"}
+    assert len({path for path, _ in read}) == 1 and read[0][0] != met
+    assert not read[0][0].exists()  # the copy lasts as long as the run and no longer
+
+    with engine.met_snapshot({"met.sfc": met}) as held:
+        assert held["met.sfc"].read_text(encoding="utf-8") == "replaced under part 3\n"
+        met.write_text("again\n", encoding="utf-8")
+        assert held["met.sfc"].read_text(encoding="utf-8") == "replaced under part 3\n"
+    with (
+        pytest.raises(ValueError, match="escapes the scratch dir"),
+        engine.met_snapshot({"../met.sfc": met}),
+    ):
+        pass
+
+
+@pytest.mark.parametrize("parts", ["1", "4"])
+def test_air_run_records_the_met_files_the_engine_read_not_what_is_there_afterwards(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, parts: str
+) -> None:
+    from watermark.cli import app
+
+    settings = _settings(tmp_path)
+    deck = _deck(tmp_path, "CO")
+    sfc, pfl, provenance = _met(tmp_path, deck)
+    (sfc.parent / runs.MET_MANIFEST_NAME).write_text(
+        yaml.safe_dump(provenance.model_dump(mode="json")), encoding="utf-8"
+    )
+    fake = tmp_path / "aermod"
+    fake.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    fake.chmod(0o755)
+    monkeypatch.setenv("WATERMARK_SITE", "lima")
+    monkeypatch.setenv("WATERMARK_AIR_RUNS_DIR", str(tmp_path / "runs"))
+    monkeypatch.setenv("WATERMARK_AERMOD_BIN", str(fake))
+    get_settings.cache_clear()
+    before = {path.name: runs.sha256_file(path) for path in (sfc, pfl)}
+    given: list[dict[str, str]] = []
+
+    def replace_the_pair(met_paths: dict[str, Path]) -> None:
+        """What a concurrent `air met` does, while AERMOD is running."""
+        given.append({name: runs.sha256_file(path) for name, path in met_paths.items()})
+        assert not any(path.parent == sfc.parent for path in met_paths.values())
+        for path in (sfc, pfl):
+            path.write_text("another generation of the meteorology\n", encoding="utf-8")
+
+    def parts_stub(
+        inp_texts: Sequence[str], *, met_paths: dict[str, Path], **_: Any
+    ) -> list[engine.RawRun]:
+        replace_the_pair(met_paths)
+        return list(_split_run(deck, "CO", tmp_path, len(inp_texts)).parts)
+
+    def one_stub(inp_text: str, *, met_paths: dict[str, Path], **_: Any) -> engine.RawRun:
+        replace_the_pair(met_paths)
+        return _raw(deck, "CO", tmp_path)
+
+    monkeypatch.setattr(engine, "execute_parts", parts_stub)
+    monkeypatch.setattr(engine, "execute", one_stub)
+    try:
+        result = CliRunner().invoke(
+            app, ["air", "run", "--pollutant", "CO", "--met-dir", str(sfc.parent), "--parts", parts]
+        )
+        assert result.exit_code == 0, result.output
+        made = runs.load_committed_run("CO", settings)
+    finally:
+        get_settings.cache_clear()
+    assert made is not None and given == [before]
+    recorded = {f.name: f.sha256 for f in (made[0].met.surface_file, made[0].met.profile_file)}
+    assert recorded == before
+    assert recorded != {path.name: runs.sha256_file(path) for path in (sfc, pfl)}
 
 
 def test_air_run_splits_by_default_and_takes_parts_as_an_operator_option(
