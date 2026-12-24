@@ -146,7 +146,9 @@ describe("isRoutableDoc — measured against the committed Lima corpus", () => {
     // 3,426 -> 3,431: five sources of the network incentive registers that reach the Lima bundle —
     // two Apollo Career Center board proceedings (`lima/apollo-career-center/`) and three Ohio Tax
     // Credit Authority minutes (`odd/tca/`). Committed, NOT published; ordinary routable PDFs.
-    expect(entries.length).toBe(3431);
+    // 3,431 -> 3,430: Tilted Gate LLC's SOS registration is read as Portsmouth's record (its campus
+    // holder), so the PDF left Lima's catalog with its extraction.
+    expect(entries.length).toBe(3430);
     expect(entries.filter((e) => !isRoutableDoc(e))).toHaveLength(54);
   });
 

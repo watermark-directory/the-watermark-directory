@@ -84,9 +84,12 @@ def test_layer_is_part_of_the_cache_key() -> None:
 
 
 def test_offline_unknown_county_raises(hydro_settings: Settings) -> None:
-    # No committed fixture for a county nobody pulled -> an actionable offline miss.
+    # No committed fixture and no cached response -> an actionable offline miss. The name is
+    # one no pull can ever have cached: ``hydro_settings`` reads the developer's own git-ignored
+    # ``data/cache``, so a real county (this was "Cuyahoga") stops missing the moment someone
+    # regenerates its committed dataset on that machine. Same fix as the withdrawal sibling.
     with pytest.raises(HydroOfflineError):
-        oww.fetch_county("Cuyahoga", settings=hydro_settings)
+        oww.fetch_county("No Such County", settings=hydro_settings)
 
 
 def test_inventory_csv_is_deterministic_and_headed(hydro_settings: Settings) -> None:
@@ -110,3 +113,14 @@ def test_county_slug() -> None:
     assert oww.county_slug("Allen") == "allen"
     assert oww.county_slug("Allen County, OH") == "allen"
     assert oww.county_slug("Van Wert County, OH") == "van-wert"
+
+
+def test_census_path_is_an_ohio_county_only(tmp_path) -> None:
+    # The files are named for the bare county, and "Allen" names a county in Ohio AND in Indiana.
+    # The slug cannot tell them apart, so the FIPS has to: this is an Ohio DNR dataset.
+    assert oww.county_slug("Allen County, IN") == oww.county_slug("Allen County, OH")
+    ohio = oww.census_path("Allen County, OH", "39003", tmp_path)
+    assert ohio == tmp_path / "ohio-waterwells" / "allen.csv"
+    assert oww.census_path("Allen County, IN", "18003", tmp_path) is None
+    # An Ohio county that has not been pulled still resolves: that absence is the caller's to see.
+    assert oww.census_path("Putnam County, OH", "39137", tmp_path) is not None
