@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-24T11:47:52.756379+00:00'
+reconciled_at: '2026-12-24T11:56:33.933283+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -457,8 +457,8 @@ entries:
     file_count: 4
     missing: []
     asof: null
-    stale: false
-    standing: uncheckable
+    stale: true
+    standing: overdue
     site_scope: site:findlay
   american-township-meetings:
     exists: true
@@ -468,8 +468,8 @@ entries:
     file_count: 4
     missing: []
     asof: null
-    stale: false
-    standing: uncheckable
+    stale: true
+    standing: overdue
     site_scope: lima-legacy
   american-township-zoning:
     exists: true
@@ -3029,7 +3029,7 @@ entries:
     missing: []
     asof: null
     stale: false
-    standing: uncheckable
+    standing: current
     site_scope: basin-shared
   greenops-footprint:
     exists: true
@@ -3072,8 +3072,8 @@ entries:
     file_count: 4
     missing: []
     asof: null
-    stale: false
-    standing: uncheckable
+    stale: true
+    standing: overdue
     site_scope: site:findlay
   history-allen-oh-leeson-1885-corpus-intersect:
     exists: true
@@ -4614,8 +4614,8 @@ entries:
     file_count: 2
     missing: []
     asof: null
-    stale: false
-    standing: uncheckable
+    stale: true
+    standing: overdue
     site_scope: slug-scoped
     sites:
       lima:
@@ -4625,8 +4625,8 @@ entries:
         lfs_materialized: true
         file_count: 2
         asof: null
-        stale: false
-        standing: uncheckable
+        stale: true
+        standing: overdue
   network:
     exists: true
     sha256: 962fdede94abf92a81decbf46ab38b480cf49edfa6cce687c1f0259ab04c5e04
@@ -6136,8 +6136,8 @@ entries:
     file_count: 4
     missing: []
     asof: null
-    stale: false
-    standing: uncheckable
+    stale: true
+    standing: overdue
     site_scope: lima-legacy
   piketon-grid:
     exists: true
@@ -6247,7 +6247,7 @@ entries:
     missing: []
     asof: null
     stale: false
-    standing: uncheckable
+    standing: current
     site_scope: slug-scoped
     sites:
       akron:
@@ -6258,7 +6258,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       ashville:
         exists: true
         sha256: 6ec42b113bae31b0a987459f10cc179a08e13b1ec0bcd5473c5ef7f99f8b7748
@@ -6267,7 +6267,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       athens:
         exists: true
         sha256: f0794834bce222436cae2ddb79caf8e262e177aee6be06dffbbfb4f42b51207a
@@ -6276,7 +6276,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       bowling-green:
         exists: true
         sha256: 2ba93c4187402e5ee018e846643e86126346fc3da602c1e352b5a662444074d4
@@ -6285,7 +6285,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       bryan:
         exists: true
         sha256: 8e76cef6e720596770f22ae56a8fb862c0f74ea82ed3625231a31b04944d4082
@@ -6294,7 +6294,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       canton:
         exists: true
         sha256: ce69cf706cd44e70815ff4aff53946af4c5acd1a8a0ec1308876c82d9910262e
@@ -6303,7 +6303,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       cleveland:
         exists: true
         sha256: 56498985a7736d72187c9f296594cc4a171f3b206eb5828dff7680be92b2de04
@@ -6312,7 +6312,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       columbus:
         exists: true
         sha256: db0876831e46f8fc25c60330833b66483b1b7517ff613d988a7376ce357c7e6f
@@ -6321,7 +6321,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       coshocton:
         exists: true
         sha256: 33e20ed9765c2e0319e064a4c81ad2ebb061366f4d71034cdf9232bdece9b808
@@ -6330,7 +6330,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       defiance:
         exists: true
         sha256: 475316c224d7667730b5c5f4e3df2465992a7deb36b5b158284df72e2b65149f
@@ -6339,7 +6339,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       findlay:
         exists: true
         sha256: e43b6ec0966a0f23bb650ac9319906685595949085518e11c3594ee1e5a080f2
@@ -6348,7 +6348,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       fort-recovery:
         exists: true
         sha256: 60ac49fb443b5739f63bb2832831c69a9616f6d84bf55fdafb7697a2b7766e17
@@ -6357,7 +6357,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       fort-wayne:
         exists: true
         sha256: d42a4aea8fb0b5ce01f99e6fd24d6251493a0637454a81d0fd3915d273e362df
@@ -6366,7 +6366,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       fremont:
         exists: true
         sha256: c7552d89c538ae9e9886d424f5b8246f9e30db52334b2322c6ce3b2eca2b64e1
@@ -6375,7 +6375,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       greenville:
         exists: true
         sha256: b6a9934e12d897944cc9e0f19a5b935db10a53219b1e763a0fbf56038451c8d9
@@ -6384,7 +6384,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       hamilton-middletown:
         exists: true
         sha256: 0ff79cfec5d0d2350867f93b2d581cf1884b5326fbc052d724a818c491aa3d4c
@@ -6393,7 +6393,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       lancaster:
         exists: true
         sha256: 65a14ed5452d6405f710e0b46331e6d179ad5f74110e566ff3e4b8ac36aef57b
@@ -6402,7 +6402,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       lima:
         exists: true
         sha256: 21344b5a9902453b8694a68b938f2c0f72cfbd8a482d3ea4df7cca9a18af0922
@@ -6411,7 +6411,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       lordstown:
         exists: true
         sha256: f6d6724116579537f15050bf18402b3e0dfacf73ead38b867633ac45ead8ea10
@@ -6420,7 +6420,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       mansfield:
         exists: true
         sha256: 15cf8ae485706cad5db798f80336f9ee533143c93022aea292c38c21434b6308
@@ -6429,7 +6429,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       new-albany:
         exists: true
         sha256: 7de6b8ca4174cb7233f16d0a9675d2d46c778be3586dda1cb08a97bc5f8b6314
@@ -6438,7 +6438,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       ottawa:
         exists: true
         sha256: d7121bb82b2ecc0d6de861a60ac60c19c13fa025303b2798a973fdfb9c323ded
@@ -6447,7 +6447,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       piketon:
         exists: true
         sha256: 1df71f8ce84806b6d3c9107a16b6353acea2dbda4db8e890dc48e9c4df8c3d85
@@ -6456,7 +6456,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       portsmouth:
         exists: true
         sha256: 2e660eebf3d48b754a43b2f59dbd76784d5d1b26a79e27b0b6b54956aa3192ea
@@ -6465,7 +6465,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       sandusky:
         exists: true
         sha256: afb0f2f289358100e5408115d5bdbad3151b55eea36cd0995ede7c2dc36453ca
@@ -6474,7 +6474,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       shalersville:
         exists: true
         sha256: 9ad0b5eb68710ad660a026c25425dc46e226c6671d21935f5f12144b6fba5d8a
@@ -6483,7 +6483,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       sidney:
         exists: true
         sha256: e0824b2500fdc16de59256f37d8d8af46b308dbab30ec4819c05c1c2490cb0a7
@@ -6492,7 +6492,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       springfield:
         exists: true
         sha256: f3765407fd96e6fa3f59f775efdeafdc9d98232acebae2fd72ea50d044e41e33
@@ -6501,7 +6501,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       tiffin:
         exists: true
         sha256: 97150ce69e0b59788d92af6a25e077d30c54dc540a3aa79322299d6c84298454
@@ -6510,7 +6510,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       toledo:
         exists: true
         sha256: 47141fcaa848cb0e1402f3a0f5343dd56e4b10f94b56bd944e0353e147c71a54
@@ -6519,7 +6519,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       troy-piqua:
         exists: true
         sha256: 488df6f17c0efdaa0736c1f406c5fa3871f5a42a231da443c0b5d95a3326009a
@@ -6528,7 +6528,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       urbana:
         exists: true
         sha256: f0e3d946cd8285bb8d4aa02b32af1ceac46dcf9f328e39c9b13534460922a4b8
@@ -6537,7 +6537,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       van-wert:
         exists: true
         sha256: ec4eb115a85e91fa4576bf84fb4619171f4d4b22964215d7e303e2af563214bd
@@ -6546,7 +6546,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       wapakoneta:
         exists: true
         sha256: 7c3bf0af721a20eb27d0b8f18508af9b9d9a545c43155fd5dbbb49e1fd9614a9
@@ -6555,7 +6555,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       west-union:
         exists: true
         sha256: 264a13fb12d3214ded310e7b6aa2e5796df13c497263ac078347b554ca6ae0ec
@@ -6564,7 +6564,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       wilmington:
         exists: true
         sha256: 90bba45926170f6c0b077948baf38eda00a0a485ba3658aaa39b1d525c21f5e6
@@ -6573,7 +6573,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       wpafb:
         exists: true
         sha256: d233212eabb1e184d517b1ad1c058c302f9ee1c4f47ff6641b47acf9eb2df4ef
@@ -6582,7 +6582,7 @@ entries:
         file_count: 2
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       xenia:
         exists: true
         sha256: 58a53b301fbcfade73d09268d7818fc73451fd62f9d7b80a4018fa4c34281d1f
@@ -6591,7 +6591,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
       youngstown:
         exists: true
         sha256: b053a6e2a96a71822787fe5ed547600403e561d191cb85fe2c9323d4100dc903
@@ -6600,7 +6600,7 @@ entries:
         file_count: 1
         asof: null
         stale: false
-        standing: uncheckable
+        standing: current
   sandusky-aligned-air:
     exists: true
     sha256: edb1d99b78e9d6ea09d002554f082d4292e57efe8fb81d6015d6b657f54ac474
@@ -6653,8 +6653,8 @@ entries:
     file_count: 4
     missing: []
     asof: null
-    stale: false
-    standing: uncheckable
+    stale: true
+    standing: overdue
     site_scope: lima-legacy
   sidney-groundwater:
     exists: true
@@ -7422,7 +7422,7 @@ entries:
     missing: []
     asof: null
     stale: false
-    standing: uncheckable
+    standing: current
     site_scope: lima-legacy
   wwtp-oh0027049-troy-piqua:
     exists: true
@@ -7433,7 +7433,7 @@ entries:
     missing: []
     asof: null
     stale: false
-    standing: uncheckable
+    standing: current
     site_scope: site:troy-piqua
   wwtp-oh0027421-sidney:
     exists: true
@@ -7444,7 +7444,7 @@ entries:
     missing: []
     asof: null
     stale: false
-    standing: uncheckable
+    standing: current
     site_scope: site:sidney
   wwtp-oh0027952-wapakoneta:
     exists: true
@@ -7455,7 +7455,7 @@ entries:
     missing: []
     asof: null
     stale: false
-    standing: uncheckable
+    standing: current
     site_scope: site:wapakoneta
   wwtp-oh0028088-west-union:
     exists: true
@@ -7466,7 +7466,7 @@ entries:
     missing: []
     asof: null
     stale: false
-    standing: uncheckable
+    standing: current
     site_scope: site:west-union
   youngstown-recorder-deeds:
     exists: true

@@ -23,7 +23,12 @@ storage:
   media_type: application/x-yaml
   lfs: false
 refresh:
-  cadence: on-demand
+  # On a clock since #2420. EPA publishes eGRID as yearly vintages (this is eGRID2023, pinned by
+  # `egrid_year` + `egrid_data_url`). `last_refreshed` is the day the vintage was pulled
+  # (739f2bb04). The two hand-curated tables in this entry follow no publisher's schedule; the
+  # clock is eGRID's.
+  cadence: annual
+  last_refreshed: '2026-07-04'
 provenance: reference
 tags:
 - greenops

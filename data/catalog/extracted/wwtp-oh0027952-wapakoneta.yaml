@@ -16,7 +16,13 @@ storage:
   media_type: application/x-yaml
   lfs: false
 refresh:
-  cadence: on-demand
+  # On a clock since #2420. EPA ECHO republishes discharge monitoring reports on a schedule, and
+  # the thirteen ECHO inventories in this catalog are already held to `quarterly` / 180 days;
+  # this is the same publisher, so it gets the same clock. `last_refreshed` is the date of the
+  # pull, the end of the window the file itself records (`permit.window`).
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2026-10-28'
 provenance: connector
 tags:
 - wwtp

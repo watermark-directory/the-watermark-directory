@@ -23,7 +23,12 @@ storage:
   media_type: application/x-yaml
   lfs: false
 refresh:
-  cadence: on-demand
+  # On a clock since #2420. EPA publishes RSEI as numbered yearly vintages, and every copy here
+  # is pinned to one (`meta.version: v2312`). `last_refreshed` is the day that vintage was
+  # adopted (b695fe8c3), not the day any one site's copy was cut from it: a later per-site pull
+  # reads the same pinned vintage and checks nothing upstream.
+  cadence: annual
+  last_refreshed: '2026-07-04'
 provenance: connector
 schema_ref: watermark.rsei.RseiInventory
 tags:

@@ -77,6 +77,13 @@ subsystem audits). Driven by `watermark catalog …` (`cli/catalog.py`).
     the frontend's `catalogFreshness` calls a dataset **fresh only when it is `current`**. Before
     this every present, non-stale dataset rendered as fresh: 297 of 311, of which 14 could ever
     have read otherwise. Never compute a freshness label from `stale` alone, on either side.
+    **A cadence is transcribed from the publisher, never inferred** (#2420). Move an entry off
+    `on-demand` only when something committed says the source runs on a schedule: a sibling
+    entry for the same publisher, a vintage the data pins, a roster's verbatim meeting schedule.
+    Write that basis as a comment in the entry's `refresh:` block. Two meeting records stayed
+    `on-demand` because their rosters print no schedule, and that is the rule working. The date
+    is the pull's: the file's own date where it has one, else the commit that landed the pull,
+    and the **earlier** of the two when they disagree, so a doubt never reads as freshness.
   - `backfill` (`backfill.py`) — scaffold entries from committed `reference/` + `extracted/` data,
     grouping files into datasets and templating per-site paths. **Idempotent and prose-preserving**:
     it refreshes mechanical fields (`storage`, `producer`) but never overwrites reviewer-curated
