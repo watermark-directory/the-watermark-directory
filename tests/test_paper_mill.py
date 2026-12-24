@@ -353,6 +353,21 @@ def test_the_facility_feed_carries_the_mill_and_no_campus_column(
     assert manifest["facility"]["status"] == "construction"
 
 
+def test_the_mill_carries_no_demand_pressure_feed(site_bundle: Callable[[str], Path]) -> None:
+    """A facility with no IT load carries no demand-pressure feed (#1446, decided 2026-12-24).
+
+    That feed is a demand-to-price sensitivity derived from a campus power basis. The mill has no
+    megawatt figure on the record, so nothing is written for it: not a zero row, not a bracket.
+    Its facility domain is still ``live``, because the domain is graded on the instrument.
+    """
+    bundle = site_bundle(DEFIANCE)
+    assert not (bundle / "feeds" / f"{readiness_mod.FACILITY_FEED}.json").exists()
+    manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
+    names = {f["name"] if isinstance(f, dict) else f for f in manifest["feeds"]}
+    assert readiness_mod.FACILITY_FEED not in names
+    assert manifest["readiness"]["domains"]["facility"] == "live"
+
+
 def test_the_study_computes_no_campus_chapter_for_the_mill(
     site_bundle: Callable[[str], Path],
 ) -> None:

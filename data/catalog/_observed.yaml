@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-24T16:21:15.153059+00:00'
+reconciled_at: '2026-12-24T17:23:34.106525+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1443,6 +1443,17 @@ entries:
     asof: null
     stale: false
     standing: uncheckable
+    site_scope: site:defiance
+  defiance-permit-watch:
+    exists: true
+    sha256: f4114d3f4a715717984d784f5f4a82f83f2f26a6e0cfc15cbe8563a01659586b
+    size_bytes: 12133
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
     site_scope: site:defiance
   defiance-wwtp-record:
     exists: true

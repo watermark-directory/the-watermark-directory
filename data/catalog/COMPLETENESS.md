@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-24T16:21:15.153059+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-24T17:23:34.106525+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **383** catalogued datasets — **329** reviewed.
-- **369** present · **7** stale · **7** LFS pointer (not materialized in this checkout).
-- Against the clock: **22** current · **7** overdue · **93** on a schedule but undated · **261** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **384** catalogued datasets — **330** reviewed.
+- **370** present · **7** stale · **7** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **261** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -29,7 +29,7 @@ Snapshot reconciled: **2026-12-24T16:21:15.153059+00:00**. Regenerate with `wate
 | extracted | cleveland | 1 | 1 | 0 | 0 |
 | extracted | commissioners | 3 | 3 | 0 | 0 |
 | extracted | coshocton | 1 | 1 | 0 | 0 |
-| extracted | defiance | 1 | 1 | 0 | 0 |
+| extracted | defiance | 2 | 2 | 0 | 0 |
 | extracted | extracted | 2 | 2 | 0 | 0 |
 | extracted | findlay | 6 | 4 | 2 | 0 |
 | extracted | fort-recovery | 1 | 1 | 0 | 0 |
@@ -133,7 +133,7 @@ Snapshot reconciled: **2026-12-24T16:21:15.153059+00:00**. Regenerate with `wate
 | cleveland | 79 | 53 | 26 |
 | columbus | 78 | 53 | 25 |
 | coshocton | 80 | 55 | 25 |
-| defiance | 82 | 57 | 25 |
+| defiance | 83 | 58 | 25 |
 | findlay | 91 | 71 | 20 |
 | fort-recovery | 79 | 54 | 25 |
 | fort-wayne | 67 | 48 | 19 |

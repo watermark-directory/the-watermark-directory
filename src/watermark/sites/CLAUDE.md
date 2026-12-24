@@ -85,6 +85,11 @@ values instead of baking in Lima's. Defers to the root [`CLAUDE.md`](../../../CL
   mill's river intake is process water, and `buildout_scenario` would read it as cooling makeup.
   Do not widen the kind to fit the next plant. A fab or a foundry gets its own kind on its own
   instrument, and a facility known only from an incentive register or the press gets none.
+  **A facility with no IT load carries no demand-pressure feed** (#1446, decided 2026-12-24).
+  `has_facility_power_basis` is false for a mill, so `economics-demand-pressure` is not written
+  for Defiance, and its facility domain is `live` anyway because the domain is graded on the
+  instrument. Do not write a zero row or an inferred megawatt figure to fill it. A water-first
+  load would need a new feed of its own design.
 - **Only `PROFILE_SETTINGS_FIELDS` (`_model.py`) crosses into `Settings`.** `Settings`
   copies each of those knobs (`nwis_sites`, `rsei_fips`, `econ_fips`, `eia861_utility_number`,
   `eia_state`, the GIS URLs, `nasa_power_lat/lon`, `gnis_default_state`, `hydro_utm_epsg`,

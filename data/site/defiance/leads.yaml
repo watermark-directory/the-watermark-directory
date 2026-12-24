@@ -19,7 +19,7 @@ leads:
   kind: claim
   status: review
   tag: open
-  title: The tissue mill's discharge permit is held; its air permit and withdrawal record are not
+  title: The tissue mill's discharge permit is held; its air permits are indexed as approvals and not held
   detail: >-
     First Quality Tissue Midwest ($984M, two paper machines, first operational 2028) will draw raw
     Maumee water behind an on-site low-flow reservoir and discharge back to the river. Those
@@ -30,13 +30,20 @@ leads:
     discharge to the Maumee at River Mile 70.8, an intake designed for 8.3 MGD, limits on BOD,
     suspended solids, oil and grease and phosphorus, and Ohio EPA's finding that a lowering of
     water quality in the river is necessary. Neither document mentions PFAS or a reservoir, and
-    neither is an air permit. No air PTI or ODNR withdrawal registration is held, and the
-    antidegradation analysis and the application are on the Ohio EPA portal and not held. Each
-    claim gets tested against its instrument, never carried on the promoter's word.
+    neither is an air permit. Air permit filings are on the portal. Ohio EPA's document index
+    lists rows it describes as approvals for P0138024, dated 2025-07-21, and P0138493, dated
+    2025-07-29, under air facility ID 0320012019, and a surface water permit to install,
+    DSWPTI-260150, with rows described as approvals dated 2026-03-18. None of those is held or
+    read, so what each one is stays open and the "only water vapor" claim is still untested. The
+    permit application, where the antidegradation analysis would be, is on the portal and not
+    held either. Queries of Ohio DNR's withdrawal register on 2026-12-24 found no registration
+    matching the mill. Each claim gets tested against its instrument, never carried on the
+    promoter's word.
   source: >-
     readiness(defiance) research sweep 2026-07-10, recorded in #1446 and #1445 ·
     data/extracted/oepa/defiance/edoc-3919577.npdes.yaml (the issued permit) ·
-    data/extracted/oepa/defiance/edoc-3919574.npdes.yaml (its fact sheet)
+    data/extracted/oepa/defiance/edoc-3919574.npdes.yaml (its fact sheet) ·
+    data/extracted/defiance/permit-watch.yaml (the standing watch, checked 2026-12-24)
   issue: 1446
 
 - id: DEF-SHARED-WLA-SEGMENT
