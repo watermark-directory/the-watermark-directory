@@ -154,6 +154,23 @@ no entry of their own — a template-only match resolves to `unknown`. And a wat
 **nested inside a thread** does not count: that is how `van-wert/water-watch.yaml` ran thirty days
 late against a trigger sitting on its first pull entry.
 
+### Producers: which model made an extraction
+
+```bash
+watermark corpus producers          # count committed extractions by the model each records
+watermark corpus producers --check  # exit 1 if they disagree with data/producer-unrecorded.yaml
+watermark corpus producers --json   # the same audit, machine-readable
+```
+
+Since #2469 the extract stage writes a `producer` block (model id + run date) on every
+extraction and refuses to save one without it. The 270 committed before that are listed in
+`data/producer-unrecorded.yaml`, with no model id attached to any. That list only shrinks and
+no command regenerates it. Unlike staleness this one has a `--check`, because its findings are
+not judgment calls: a new extraction with no producer, an entry whose file has since been
+re-run or removed, or a `producer` block that does not validate. `tests/test_producers.py`
+runs the same audit, so `mise run check` gates it. The re-run rule itself is in
+[`src/watermark/pipeline/CLAUDE.md`](src/watermark/pipeline/CLAUDE.md).
+
 ## CI
 
 `.github/workflows/ci.yml` uses a `changes` job to gate the two halves:

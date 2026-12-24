@@ -192,6 +192,12 @@ Where the rest lives:
   a reading aid, the source is the record. Everything else (`.txt/.htm/.docx/.xlsx`) is read in
   process by `watermark.documents.office`; no sidecar exists for a format that can be read.
 - `data/extracted/**` is the committed, reviewed artifact and what tests run on.
+  **Reviewed is not final** (#2469): an extraction may be re-run under a newer model, as its
+  own change whose diff against the reviewed file is what gets reviewed. Every new extraction
+  records its `producer` (model id + run date) and is refused at the write without one; the
+  270 that predate the field are listed in `data/producer-unrecorded.yaml`, which only
+  shrinks. **Never backfill a producer** from memory or from the configured default. The rule
+  and its two triggers are in `src/watermark/pipeline/CLAUDE.md`.
 - `data/reference/**` is committed **authoritative data from outside sources**
   (EPA ECHO, USGS/NOAA, parcels). Each folder carries a `README.md` naming its
   source and gaps; raw API responses stay cached under `data/cache/` (git-ignored)

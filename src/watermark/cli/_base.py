@@ -188,7 +188,7 @@ app.add_typer(air_app, name="air")
 
 corpus_app = typer.Typer(
     name="corpus",
-    help="Reports over the committed corpus itself — staleness of registers and watches.",
+    help="Reports over the committed corpus itself — staleness, and extraction producers.",
 )
 app.add_typer(corpus_app, name="corpus")
 

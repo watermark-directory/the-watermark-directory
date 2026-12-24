@@ -25,7 +25,7 @@ console, invoice or bucket was inspected, so nothing below says what an account 
 | Written hand-over | Partly: procedures are written; the list of holders is not yet | #2473 |
 | What a year costs | Decided: kept privately, not in this repository | none needed |
 | Static record unaffected if model spend stops | Answered: it is unaffected | none needed |
-| Plan when a pinned model is retired | Decided: extractions may be re-run | #2469 |
+| Plan when a pinned model is retired | Decided: extractions may be re-run. The producer is now recorded and the rule is written | #2469 |
 | Hardest upstream to replace | Not written down until now; a first reading is below | none needed |
 | Can someone else onboard a site end to end | The maintainer's to answer | #2474 |
 | Licence for the structured data | Decided: CC BY 4.0 for our data, MIT for the code | none needed |
@@ -152,19 +152,46 @@ The pins are in three places, all overridable without a code change:
 On 2026-12-24 Anthropic's documentation lists both pinned models under "Legacy models". No
 retirement date was read for either.
 
-Two things are not written anywhere:
+**Checked against the retirement schedule on 2026-12-24.** The "Model status" table on
+Anthropic's [model deprecations page](https://platform.claude.com/docs/en/about-claude/model-deprecations)
+read, on that date:
 
-1. **Whether a reviewed extraction is final.** `CLAUDE.md` calls `data/extracted/**` "the
-   committed, reviewed artifact". Nothing says whether it is ever re-run under a newer model.
-2. **Which model produced an extraction.** `PageExtraction` has no field for it, and no file
-   under `data/extracted/**` records one. So when a model is retired, the corpus cannot say
-   which extractions it made.
+| Pinned id | Used for | State | Deprecated | Tentative retirement |
+|---|---|---|---|---|
+| `claude-sonnet-4-6` | extraction (`extract_model`) | Active | N/A | Not sooner than February 17, 2027 |
+| `claude-opus-4-8` | research (`model`), `/api/ask` | Active | N/A | Not sooner than May 28, 2027 |
 
-**Risk.** The first is now decided, which makes the second matter. A re-run is only useful if
-it can be compared with what it replaces, and nothing already committed says what produced
-it. #2469 asks for the producer to be recorded on new extractions, for existing ones to be
-marked as unrecorded with none invented, and for the re-run rule and its trigger to be
-written.
+The table's own word for both is Active, which differs from the first reading above; that
+one is left as it was written. Neither is deprecated, so neither has a retirement date, only a
+date before which it will not be retired. The same page says a publicly released model gets at least 60 days' notice, and
+that a request to a retired model fails with a 404. The dates are for Anthropic's own API. This
+is one reading of one page on one day. It is not a watch, and nothing re-reads it on a timer.
+
+When this was first written, two things were not written anywhere. Both are now (#2469):
+
+1. **Whether a reviewed extraction is final.** It is not. A re-run is a new extraction that
+   goes through review as its own change, and the diff against the reviewed file is what gets
+   reviewed. Hand-authored artifacts (registers, ledgers, filename maps) are not model output
+   and are never re-run.
+2. **Which model produced an extraction.** The extract stage now writes a `producer` block
+   (model id and run date) on every extraction, and refuses to save one without it.
+
+**What is still not known, and stays that way.** The 270 render extractions committed before
+the field existed do not say what produced them. They are listed in
+`data/producer-unrecorded.yaml` as unrecorded, and no model id has been attached to any of
+them: none was written down at the time, and the default configured today is not evidence of
+what ran then. Some were never model output at all. The list only shrinks, as files are re-run
+or removed.
+
+**What triggers a re-run.** Two things, and nothing else: a retirement date announced for a
+model that committed extractions name as their producer, or a measured gain on the reference
+target (`data/extracted/aedg/roundabouts.*.opc.yaml`). A newer model existing is not a
+trigger. The rule is written where extractors read it, in `src/watermark/pipeline/CLAUDE.md`.
+
+**Risk that remains.** The first trigger can only fire for extractions that record a producer.
+For the 270 that do not, a retirement notice cannot say which of them the retired model made.
+And nothing yet measures the second trigger: there is no harness that reads the reference
+pages under two models and counts the differences.
 
 ### Which upstream would be hardest to replace, and is that written down?
 
@@ -255,7 +282,6 @@ gaps closed.
 
 | Gap | Issue |
 |---|---|
-| Record the producing model on each extraction and write the re-run rule | #2469 |
 | Deposit the published bundles and the corpus with a third party that outlives the project | #2471 |
 | Keep a second copy of the source bytes under different custody | #2472 |
 | Write the private hand-over list, then add one line here saying it exists and who to ask | #2473 |
