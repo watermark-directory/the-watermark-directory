@@ -1,9 +1,13 @@
 ---
 /**
- * Per-site "coming soon" page for an open Watermark-network site (#305). One parameterized
- * route renders any non-selectable registry site — the switcher routes here. Faithful to
- * the `Findlay - Coming Soon` design; pure no-JS (the notify-me is a real "watch the issue"
- * link, not a new capture path). Lima (the live build) is excluded — it's the root site.
+ * The page for a registered place that isn't open yet (#305). One parameterized route renders any
+ * non-selectable registry site; the switcher and the network index link here. No JS: "follow along"
+ * is a real GitHub issue link, not a capture path. Selectable sites build their own home instead.
+ *
+ * For most places in the network this is the FIRST page a visitor sees, so it takes the front-door
+ * register (`docs/investigative-method/STYLE-FRONT-DOOR.md`): what we have, what's missing, how to
+ * help. Every figure is a count off the site's own bundle. It used to open on a three-stage build
+ * gauge whose states were typed in, which read "0 of 3 stages started" over hundreds of documents.
  */
 import FacilityStatusRail from "~/components/FacilityStatusRail.astro";
 import Icon from "~/components/Icon.astro";
@@ -13,9 +17,9 @@ import FigureStat from "~/components/FigureStat.astro";
 import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
 import StudyVerdictStrip from "~/components/study/StudyVerdictStrip.astro";
 import Base from "~/layouts/Base.astro";
-import { siteHref, walkUrl } from "@watermark/core/base";
+import { siteHref, walkUrl, withBase } from "@watermark/core/base";
 import { LIMA_SLUG } from "@watermark/core/routes";
-import { type NetworkSite, comingSoonSites, comingSoonWalks } from "@watermark/core/sites";
+import { type NetworkSite, comingSoonSites, comingSoonWalks, siteRollup } from "@watermark/core/sites";
 import { studyBaseline, studyPreview } from "@watermark/core/study";
 
 export function getStaticPaths() {
@@ -23,8 +27,6 @@ export function getStaticPaths() {
 }
 
 const { site } = Astro.props as { site: NetworkSite };
-const building = site.status === "building";
-const tracking = site.status === "tracking";
 const issueUrl = site.issue
   ? `https://github.com/watermark-directory/the-watermark-directory/issues/${site.issue}`
   : undefined;
@@ -41,7 +43,7 @@ const heldStory = comingSoonWalks(site.slug)[0];
 // The impact study's verdicts, where this build carries the site's bundle (the committed
 // fixtures; production once the site is exported). The chapter PAGES stay behind promotion — this
 // is the cover's strip and contents with no doors in it. `null` (no bundle, a sealed site) keeps
-// the registry-only tease below, so the section degrades to exactly what it was.
+// the section off the page; the impact-study card below still says what it will be.
 const study = site.locked ? null : studyPreview(site.slug);
 const studyChapters = study?.toc.flatMap((p) => p.chapters) ?? [];
 const studyRows = studyChapters.filter((ch) => ch.status !== "na");
@@ -55,67 +57,64 @@ const studyBaselines = studyWatching.flatMap((ch) => {
 });
 const pad = (n: number): string => String(n).padStart(2, "0");
 
-// The build phase, in this page's vocabulary. A `tracking` site is the earliest phase — a
-// GitHub-tracked candidate with no scaffold yet, so this is a "watch" page rather than a build gauge.
-const phase = (
-  {
-    building: { label: "Building", cls: "is-building", lead: " a live facility, its build underway now." },
-    queued: { label: "Queued", cls: "is-queued", lead: " this site is in the build queue." },
-    tracking: { label: "Tracking", cls: "is-tracking", lead: " this site is tracked for a future build." },
-  } as const
-)[site.status as "building" | "queued" | "tracking"] ?? {
-  label: "Queued",
-  cls: "is-queued",
-  lead: " this site is in the build queue.",
-};
-
-// Build stages — the scaffold is underway for a building site, queued otherwise.
-const stages = [
-  {
-    title: "Site scaffold",
-    desc: `Routes and the forest chrome wired up for the ${site.place} record.`,
-    state: building ? "in progress" : "queued",
-  },
-  {
-    title: "Data tier",
-    desc: `${site.basin} sources ingested, structured, and provenance-linked.`,
-    state: "queued",
-  },
-  { title: "Frontend", desc: "Record screens, profiles, timeline, and the story.", state: "queued" },
+// What the site's own export holds. `documents === null` means no bundle at all: nothing has been
+// counted, which is a different claim from zero and gets its own sentence.
+const rollup = site.locked ? null : siteRollup(site.slug);
+const started = rollup !== null && rollup.documents !== null;
+const num = (n: number | null | undefined): string => (n ?? 0).toLocaleString("en-US");
+const have = [
+  { n: num(rollup?.documents), title: "Documents", desc: "Files we've gathered for this place." },
+  { n: num(rollup?.records), title: "Records", desc: "Filings with the key facts pulled out." },
+  ...(study
+    ? [
+        {
+          n: `${study.summary.data + study.summary.partial} of ${study.summary.total}`,
+          title: "Study chapters",
+          desc: "Parts of the impact study we can fill in, fully or partly.",
+        },
+      ]
+    : []),
 ];
-const startedCount = stages.filter((s) => s.state === "in progress").length;
+const chapters = (n: number): string => `${n} ${n === 1 ? "chapter" : "chapters"}`;
+const missing = study
+  ? [
+      ...(study.summary.gap > 0 ? [`${chapters(study.summary.gap)} with a gap in the records`] : []),
+      ...(study.summary.na > 0 ? [`${chapters(study.summary.na)} waiting on a project to study`] : []),
+    ]
+  : [];
+const tipHref = withBase("/submit");
 
 const doors = [
   {
-    kind: "Records",
-    title: "The source record",
-    desc: "Documents, structured records, and the external reference datasets behind them.",
+    kind: "Documents",
+    title: "The source documents",
+    desc: "The deeds, permits, and filings themselves, so you can read them yourself.",
   },
   {
-    kind: "Chronology",
+    kind: "Dates",
     title: "The timeline",
-    desc: `Events along the ${site.basin}, each tied back to its source.`,
+    desc: "What happened and when, with a source for each date.",
   },
   {
-    kind: "People & places",
-    title: "Profiles",
-    desc: "The entities, agencies, and sites that recur across the record.",
+    kind: "People and places",
+    title: "Who's involved",
+    desc: "The people, companies, agencies, and properties named in the records.",
   },
   {
-    kind: "Narrative",
-    title: "The story",
-    desc: "A reading path through the record for first-time visitors.",
+    kind: "Impact study",
+    title: "The impact study",
+    desc: "What the records say about water, land, power, and money, one chapter at a time.",
   },
 ];
 ---
 
 <Base
-  title={site.locked ? `${site.place} — locked` : `${site.place} — coming soon`}
+  title={site.locked ? `${site.place} — locked` : `${site.place} — what we have so far`}
   section="home"
   description={
     site.locked
-      ? `${site.place} is a restricted Watermark-network site — its record is sealed.`
-      : `A Watermark-network record site for the ${site.basin}, being assembled from the Lima reference build.`
+      ? `The records for ${site.place} are restricted. You can ask for access.`
+      : `Public records about land, water, and power in ${site.place}: what Watermark has so far, what's missing, and how you can help.`
   }
 >
   {
@@ -131,22 +130,26 @@ const doors = [
   <article class="netsite">
     <header class="netsite-hero">
       <div class="netsite-eyebrow">
-        Watermark network · {site.basin}{site.issue && <> · tracking issue #{site.issue}</>}
+        Watermark network{site.county && <> · {site.county}</>}
       </div>
-      <h1 class="netsite-h1">{site.place} is being assembled.</h1>
+      <h1 class="netsite-h1">
+        {started ? `We're gathering the records for ${site.place}.` : `We haven't started on ${site.place} yet.`}
+      </h1>
       <p class="netsite-lead">
-        A record site for the <strong>{site.basin}</strong>. We're generalizing the Watermark
-        platform from the Lima reference build out across the watershed network —{phase.lead}
+        {started
+          ? "This place isn't open to read yet. Here's what we have so far. If you know something about it, you can help."
+          : "It's on our list. If you know something about this place, you can help us start."}
       </p>
       <div class="netsite-chips">
-        <span class:list={["netsite-status", phase.cls]}>
+        <span class="netsite-status">
           <span class="netsite-dot" aria-hidden="true"></span>
-          Site: {phase.label}
+          Not open yet
         </span>
+        <a class="netsite-issue" href={tipHref}>Send a tip about {site.place} →</a>
         {
           issueUrl && (
             <a class="netsite-issue" href={issueUrl} rel="noopener noreferrer">
-              watermark-directory/the-watermark-directory · #{site.issue}
+              Follow our work on GitHub →
             </a>
           )
         }
@@ -156,32 +159,39 @@ const doors = [
       </div>
     </header>
 
-    <section class="netsite-stages" aria-label="Build status">
+    <section class="netsite-stages" aria-labelledby="netsite-have-h">
       <div class="netsite-stages-head">
-        <span class="netsite-kicker">Build status</span>
-        <span class="netsite-stages-count">{startedCount} of {stages.length} stages started</span>
+        <h2 class="netsite-kicker" id="netsite-have-h">What we have so far</h2>
       </div>
-      <div class="netsite-stages-grid">
-        {
-          stages.map((s, i) => (
-            <div class:list={["netsite-stage", { "is-active": s.state === "in progress" }]}>
-              <div class="netsite-stage-top">
-                <span class="netsite-stage-dot" aria-hidden="true">{s.state === "in progress" ? "●" : i + 1}</span>
-                <span class="netsite-stage-state">{s.state}</span>
+      {
+        started ? (
+          <div class="netsite-stages-grid" style={`--netsite-cols:${have.length}`}>
+            {have.map((h) => (
+              <div class="netsite-stage">
+                <div class="netsite-stage-n">{h.n}</div>
+                <div class="netsite-stage-title">{h.title}</div>
+                <div class="netsite-stage-desc">{h.desc}</div>
               </div>
-              <div class="netsite-stage-title">{s.title}</div>
-              <div class="netsite-stage-desc">{s.desc}</div>
-            </div>
-          ))
-        }
-      </div>
+            ))}
+          </div>
+        ) : (
+          <p class="netsite-none">
+            No records yet. A document or a name from you would be a real start.
+          </p>
+        )
+      }
+      {missing.length > 0 && (
+        <p class="netsite-missing">
+          <strong>Still missing:</strong> {missing.join(", and ")}. The list is below.
+        </p>
+      )}
     </section>
 
     {
       heldStory ? (
         <section class="netsite-story-wrap" aria-label="The story">
           <div class="netsite-kicker netsite-doors-kicker">
-            The story <span class="netsite-faint">— a guided walk over this record, coming soon</span>
+            The story <span class="netsite-faint">— a guided read through the records, coming soon</span>
           </div>
           <StoryTeaser
             title={heldStory.title}
@@ -195,21 +205,21 @@ const doors = [
     {
       study && (
         <section class="netsite-study" aria-labelledby="netsite-study-h">
-          <div class="netsite-kicker">The impact study — where the record stands today</div>
+          <div class="netsite-kicker">The impact study so far</div>
           <h2 class="netsite-study-h" id="netsite-study-h">
             {study.hasFacility
-              ? `What the public record can already answer about ${site.place}`
-              : `The baseline an impact study of ${site.place} would start from`}
+              ? `What the records can already tell you about ${site.place}`
+              : `Where an impact study of ${site.place} would start`}
           </h2>
           <p class="netsite-study-dek">
             {study.hasFacility
-              ? `The environmental and economic study that should precede any abatement or rezoning has ${study.summary.total} chapters. These are their verdicts from the record assembled so far.`
-              : `No project is disclosed here yet. An impact study has ${study.summary.total} chapters; these are the ones the public record can already fill in, and the ones that wait on a project.`}
+              ? `An impact study looks at water, land, power, and money before a town grants a tax break or a rezoning. Ours has ${study.summary.total} chapters. This is how much of each one the records can fill in.`
+              : `We have no project on record here. An impact study has ${study.summary.total} chapters. Some can be filled in now, and the rest wait until there is a project to study.`}
           </p>
           <p class="netsite-study-count">
-            {study.summary.data} of {study.summary.total} chapters on the record · {study.summary.partial} partial ·{" "}
-            {study.summary.gap} {study.summary.gap === 1 ? "gap" : "gaps"} named{
-              study.summary.na > 0 && ` · ${study.summary.na} watching`
+            {study.summary.data} filled in · {study.summary.partial} partly filled in ·{" "}
+            {study.summary.gap} with a gap{
+              study.summary.na > 0 && ` · ${study.summary.na} waiting on a project`
             }
           </p>
           <StudyVerdictStrip toc={study.toc} linked={false} />
@@ -228,8 +238,8 @@ const doors = [
           {
             studyWatching.length > 0 && (
               <p class="netsite-study-watch">
-                <strong>Watching — {studyWatching.length} chapters.</strong> Computed the day a project is
-                on the record here: {studyWatching.map((ch) => ch.def.title).join(", ")}.
+                <strong>Waiting on a project: {chapters(studyWatching.length)}.</strong> We'll fill these in once
+                there's a project on record here: {studyWatching.map((ch) => ch.def.title).join(", ")}.
               </p>
             )
           }
@@ -248,28 +258,17 @@ const doors = [
             </div>
           ))}
           <p class="netsite-study-note">
-            The chapters themselves — figures, sources and the records still to be requested — open
-            when {site.place} is published. Nothing above is a verdict on a project; it is a count of
-            what the record holds.
+            The full chapters, with their figures and sources, open when {site.place} does. Nothing
+            above is a verdict on a project. It only shows how much the records cover.
           </p>
         </section>
       )
     }
 
-    <section class="netsite-doors-wrap" aria-label="What will land here">
+    <section class="netsite-doors-wrap" aria-label="What you'll find here when it opens">
       <div class="netsite-kicker netsite-doors-kicker">
-        What will land here <span class="netsite-faint">— the same record grammar as Lima</span>
+        What you'll find here when it opens
       </div>
-      {/* The primary artifact. Without a bundle: copy only, never a door that 404s. */}
-      {
-        !study && (
-          <p class="netsite-study-tease">
-            The impact study — the environmental and economic study this community should receive
-            before any abatement or rezoning — opens with this site's record, chapter by chapter,
-            the day its bundle does.
-          </p>
-        )
-      }
       <div class="netsite-doors">
         {
           doors.map((d) => (
@@ -288,36 +287,35 @@ const doors = [
 
     <section class="netsite-cta">
       <div class="netsite-notify">
-        <span class="netsite-kicker netsite-kicker--dark">Get notified</span>
-        <div class="netsite-notify-h">Know when {site.place} goes live.</div>
+        <span class="netsite-kicker netsite-kicker--dark">Follow along</span>
+        <div class="netsite-notify-h">See the work on {site.place} as it happens.</div>
         <p class="netsite-notify-p">
-          Follow the tracking issue — one update when the {site.basin} record opens. No list, no noise.
+          We keep our notes on this place in a public GitHub issue. Follow it to see what changes.
         </p>
         {
           issueUrl ? (
             <a class="netsite-notify-btn" href={issueUrl} rel="noopener noreferrer">
-              <Icon name="repo" size={16} /> Watch #{site.issue} on GitHub
+              <Icon name="repo" size={16} /> Follow {site.place} on GitHub
             </a>
           ) : (
-            <span class="netsite-notify-btn is-disabled">Tracking issue pending</span>
+            <span class="netsite-notify-btn is-disabled">No GitHub issue yet</span>
           )
         }
       </div>
       <a class="netsite-lima" href={siteHref(LIMA_SLUG)}>
-        <span class="netsite-lima-pill"><span class="netsite-dot" aria-hidden="true"></span>Complete</span>
-        <div class="netsite-lima-h">See the Lima build</div>
+        <span class="netsite-lima-pill"><span class="netsite-dot" aria-hidden="true"></span>Open to read</span>
+        <div class="netsite-lima-h">See our most complete example</div>
         <p class="netsite-lima-p">
-          Watermark — the reference site on the Ottawa River, Lima OH. The complete record,
-          timeline, and story that {site.place} is modeled on.
+          Lima, Ohio has the documents, a timeline, an impact study, and a story that walks you
+          through them.
         </p>
-        <div class="netsite-lima-go">Explore the reference site ›</div>
+        <div class="netsite-lima-go">Start with Lima →</div>
       </a>
     </section>
 
     <p class="netsite-foot">
-      <strong>Provenance-first, from the first commit.</strong> Like every Watermark site, {site.place}
-      will carry a source for every figure, label its inferences, and show redactions rather than
-      hide them. Nothing here is a verdict.
+      <strong>Every fact will have a source.</strong> We mark what we haven't confirmed, and we show
+      where something was blacked out. Nothing here is a verdict.
     </p>
   </article>
     )
@@ -416,14 +414,22 @@ const doors = [
     max-width: 640px;
     margin: 0.9rem 0 0;
   }
-  /* The impact-study tease (registry-only; the missing-impact-study epic) — quiet, one line. */
-  .netsite-study-tease {
+  /* What we have so far: counts off the site's own bundle. */
+  .netsite-stage-n {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-h3-rel);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .netsite-none,
+  .netsite-missing {
+    margin: 0;
+    padding: var(--sp-4) var(--sp-6);
     font-size: var(--fs-sm-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
-    max-width: 640px;
-    border-left: 3px solid var(--bosc-rule);
-    padding-left: 14px;
-    margin: 0 0 14px;
+  }
+  .netsite-missing {
+    border-top: 1px solid var(--bosc-rule);
   }
 </style>

@@ -3361,10 +3361,7 @@ a.hublede-chip:hover { border-color: var(--bosc-forest); color: var(--bosc-fores
 .netsite-chips { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); margin-top: 1.4rem; flex-wrap: wrap; }
 .netsite-facrail { display: flex; justify-content: center; margin-top: 1.3rem; }
 /* Neutral ramp (no fill/pill/border) — see .phase-pill above. */
-.netsite-status { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-meta); font-weight: 700; }
-.netsite-status.is-building { color: var(--bosc-ink); }
-.netsite-status.is-queued { color: var(--bosc-muted); }
-.netsite-status.is-tracking { color: var(--bosc-faint); }
+.netsite-status { color: var(--bosc-muted); display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-meta); font-weight: 700; }
 .netsite-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .netsite-issue {
   display: inline-flex; align-items: center; font-size: var(--fs-meta); font-weight: 600; color: var(--bosc-muted);
@@ -3417,18 +3414,9 @@ a.hublede-chip:hover { border-color: var(--bosc-forest); color: var(--bosc-fores
 }
 .netsite-stages { background: var(--bosc-bg); border: 1px solid var(--bosc-rule); border-radius: 14px; box-shadow: 0 10px 30px rgba(20, 24, 40, 0.08); overflow: hidden; margin-bottom: 1.8rem; }
 .netsite-stages-head { padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid #ece8dc; display: flex; align-items: center; gap: var(--sp-3); }
-.netsite-stages-count { margin-left: auto; font-size: var(--fs-meta); color: var(--bosc-muted); font-family: var(--bosc-mono); }
-.netsite-stages-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.netsite-stages-grid { display: grid; grid-template-columns: repeat(var(--netsite-cols, 3), 1fr); }
 .netsite-stage { padding: var(--sp-5) var(--sp-6); border-right: 1px solid #ece8dc; }
 .netsite-stage:last-child { border-right: 0; }
-.netsite-stage-top { display: flex; align-items: center; gap: var(--sp-2); }
-.netsite-stage-dot {
-  width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
-  font-size: var(--fs-meta); font-weight: 800; background: #ece8dc; color: var(--bosc-muted); border: 1px solid var(--bosc-rule);
-}
-.netsite-stage.is-active .netsite-stage-dot { background: var(--bosc-forest); color: var(--bosc-bg); border-color: var(--bosc-forest); }
-.netsite-stage-state { font-size: var(--fs-micro); letter-spacing: 1px; text-transform: uppercase; font-weight: 700; color: var(--bosc-muted); }
-.netsite-stage.is-active .netsite-stage-state { color: var(--bosc-forest); }
 .netsite-stage-title { font-size: var(--fs-body); font-weight: 700; margin: 0.8rem 0 0.25rem; }
 .netsite-stage-desc { font-size: var(--fs-meta); color: var(--bosc-muted); line-height: 1.45; }
 .netsite-doors-wrap { margin-bottom: 2rem; }
