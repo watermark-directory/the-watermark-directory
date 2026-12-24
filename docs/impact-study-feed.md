@@ -133,9 +133,12 @@ TIF registers (`data/reference/odd-local-incentives/`).
 | only a draft, or nothing | `gap` | `partial` |
 
 A report qualifies when its instrument is a reviewed match, it names its year, and its tax-forgone
-figure is above zero. A zero qualifies only if the site's own register states a first tax year at
-or before the year the zero is about. Before that, a zero would read as "no cost" and say nothing.
-A blank figure counts for nothing.
+figure is above zero. A zero qualifies only if the site's own register states a first tax year
+earlier than the year the zero is about. Before the exemption begins, a zero would read as "no
+cost" and say nothing. The first tax year itself does not qualify either: the State does not define
+which tax year its figure covers, and Ohio real property tax is generally paid a year in arrears,
+so a zero filed for that year can still describe the year before it. A blank figure counts for
+nothing.
 
 A State listing never substitutes for the site's own record, which is why the second row stops at
 `partial`. Each `matched` or `not_found` instrument adds one dated sentence; `not_expected` and

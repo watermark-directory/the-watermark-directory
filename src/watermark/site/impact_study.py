@@ -680,18 +680,31 @@ def _report_qualifies(report: Mapping[str, Any], first_tax_year: int | None) -> 
     """Whether one annual report states what an exemption forgave (`study.ts` ``reportQualifies``).
 
     It must name its year and carry a forgone figure. A figure above zero is enough. A zero counts
-    only once the exemption had begun by the year the zero is about, because a zero filed before
-    that reads as "no cost" and says nothing. A "previous year" figure is about the year before
-    its report.
+    only for a year AFTER the exemption's first tax year, because a zero filed before the exemption
+    began reads as "no cost" and says nothing. The first tax year itself does not count: the State
+    does not define which tax year its figure covers, and Ohio real property tax is generally paid
+    a year in arrears, so a zero filed for that year can still describe the year before it.
     """
-    year = report.get("report_year")
+    year = _figure_year(report)
     forgone = _filed(report, "forgone")
     if year is None or not forgone:
         return False
     if any(f["amount_usd"] > 0 for f in forgone):
         return True
-    lag = 1 if any(f["column"] == "previous year" for f in forgone) else 0
-    return _all_zero(report) and first_tax_year is not None and first_tax_year <= year - lag
+    return _all_zero(report) and first_tax_year is not None and first_tax_year < year
+
+
+def _figure_year(report: Mapping[str, Any]) -> int | None:
+    """The year a report's forgone figure is about (`study.ts` ``figureYear``).
+
+    A "previous year" figure is about the year before its report. ``None`` where the report names
+    no year.
+    """
+    year = report.get("report_year")
+    if year is None:
+        return None
+    lag = 1 if any(f["column"] == "previous year" for f in _filed(report, "forgone")) else 0
+    return int(year) - lag
 
 
 def _figures_text(report: Mapping[str, Any]) -> str:
@@ -794,11 +807,17 @@ def _register_sentence(row: Mapping[str, Any]) -> str | None:
         return sentence
     if qualifying:
         return f"{sentence}, and the exemption began with tax year {first}"
-    began = (
-        "is not established on this record"
-        if first is None
-        else f"is {first}, too late for that report to cover it"
-    )
+    if first is None:
+        began = "is not established on this record"
+    elif first == _figure_year(report):
+        # The one year the tightened rule exists for: the exemption had begun, on paper, but the
+        # State does not say which tax year its figure covers.
+        began = (
+            f"is {first}, the same year as that figure, and the State does not define which tax "
+            "year its figure covers"
+        )
+    else:
+        began = f"is {first}, too late for that report to cover it"
     return (
         f"{sentence}; the exemption's first tax year {began}, so the $0 does not show that the "
         "exemption forgoes nothing"
