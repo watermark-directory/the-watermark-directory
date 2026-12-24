@@ -2248,9 +2248,19 @@ export interface CatalogItem {
   license?: string | null;
   access_tier: string;
   site_scope: string;
+  /** Whether the dataset is this site's own (contract 2.23.0). False only on the reference
+   *  build, which also carries every other site's rows for the network catalog page. A bundle
+   *  that predates the field carries only owned rows, so absent reads as owned. */
+  own?: boolean;
   cadence: string;
   ttl_days?: number | null;
+  /** The DECLARED pull date: typed into the catalog entry, one value for every site holding
+   *  the dataset. The standing is measured against it; it is not this site's own date. */
   last_refreshed?: string | null;
+  /** The date THIS SITE's copy last changed in the repository, read from git (contract 2.23.0,
+   *  #2420). A floor, not a check date: a pull that returned identical data leaves no commit.
+   *  Null when git has no answer (an uncommitted file, a shallow clone). Never show today. */
+  last_changed?: string | null;
   tags: string[];
   storage: CatalogStorageFile[];
   observed?: CatalogObserved | null;

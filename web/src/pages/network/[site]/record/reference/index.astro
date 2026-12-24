@@ -12,7 +12,7 @@ import Base from "~/layouts/Base.astro";
 import HubLede from "~/components/HubLede.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { type CatalogItem, catalogFreshness } from "@watermark/core/feeds";
-import { newestRefresh, tally } from "@watermark/core/hubLede";
+import { cadenceLabel, freshnessLabel, newestRefresh, sourceClocks, tally } from "@watermark/core/hubLede";
 import { refBySlug, scopedReference } from "@watermark/core/reference";
 import { withSite } from "@watermark/core/site";
 
@@ -32,28 +32,20 @@ const datasets = scopedReference(slug).filter((d) => present.has(d.slug) && refB
 // Read from the catalog rows behind the datasets ON SCREEN — the same already-site-scoped feed
 // `scopedReference` resolves against (#1260) — so the tally can't count another site's sets.
 const shown = new Set(datasets.flatMap((d) => d.catalogIds));
-const rows = (hasFeed("catalog", slug) ? loadFeed<CatalogItem[]>("catalog", slug) : []).filter((c) =>
-  shown.has(c.id),
-);
-const FRESHNESS_LABEL: Record<string, string> = {
-  fresh: "current",
-  stale: "past its cadence",
-  // Present is not current (#2420). These two were both counted as "current" until the bundle
-  // could say which datasets had actually been measured against a schedule.
-  undated: "on a schedule, no date to check",
-  unscheduled: "not on a schedule",
-  // `unpulled` is NOT `missing` (#2066): the site has no copy of a per-site dataset, which is a
-  // connector not yet run here — not a file gone from the checkout. Before the per-site
-  // observation landed, a site published the network's aggregate and could never report either.
-  unpulled: "not pulled for this site",
-  missing: "not in this checkout",
-  unmaterialized: "LFS pointer",
-  unknown: "unreconciled",
-};
-const states = tally(
-  rows.map((c) => FRESHNESS_LABEL[catalogFreshness(c.observed, c.site_scope)] ?? "unreconciled"),
-);
-const refreshed = newestRefresh(rows);
+const catalog = hasFeed("catalog", slug) ? loadFeed<CatalogItem[]>("catalog", slug) : [];
+const rows = catalog.filter((c) => shown.has(c.id));
+const states = tally(rows.map((c) => freshnessLabel(catalogFreshness(c.observed, c.site_scope))));
+// Only the rows this site holds: the declared date on a dataset it never pulled is another
+// site's pull, and "the most recent pull in this set" must not be one that never happened here.
+const refreshed = newestRefresh(rows.filter((c) => c.observed?.exists === true));
+
+// When each source last moved (#2420). The lede above counts states; this names the dates
+// behind them, one row per source the site pulls and holds. It reads the WHOLE site catalog and
+// not just the rows behind the documented datasets, which were 8 of Sidney's 26 pulled sources:
+// a source with no README of its own is still one the reader is relying on.
+const clocks = sourceClocks(catalog);
+const pageOf = new Map(datasets.flatMap((d) => d.catalogIds.map((id) => [id, d.slug] as const)));
+const anyChange = clocks.some((c) => c.changed !== null);
 ---
 
 <Base title="Reference data" section="site" rail={false}>
@@ -112,5 +104,59 @@ const refreshed = newestRefresh(rows);
         ))
       }
     </div>
+
+    {
+      clocks.length > 0 && (
+        <section class="srcclock" aria-labelledby="srcclock-head">
+          <h2 class="hub-subhead" id="srcclock-head">
+            When each source last moved
+          </h2>
+          <p class="srcclock-say">
+            The <span class="num">{clocks.length}</span> outside sources this site pulls, most
+            recently changed first. Two dates, kept apart. The <strong>pull date</strong> is
+            typed into the catalog when a source is pulled, and it is one date for every site
+            that holds the source. <strong>Last changed</strong> is this site's own copy: the
+            day it last changed in the repository.
+          </p>
+          <div class="srcclock-scroll">
+            <table class="srcclock-table">
+              <thead>
+                <tr>
+                  <th scope="col">Source</th>
+                  <th scope="col">Refreshes</th>
+                  <th scope="col">Pull date</th>
+                  <th scope="col">Last changed</th>
+                  <th scope="col">Standing</th>
+                </tr>
+              </thead>
+              <tbody>
+                {clocks.map((c) => (
+                  <tr>
+                    <th scope="row">
+                      {pageOf.has(c.id) ? (
+                        <a href={`${withSite("/record/reference/")}${pageOf.get(c.id)}`}>{c.title}</a>
+                      ) : (
+                        c.title
+                      )}
+                      <span class="srcclock-from" title={c.source}>{c.source}</span>
+                    </th>
+                    <td>{cadenceLabel(c.cadence)}</td>
+                    <td class="srcclock-date">{c.pulled ?? <span class="srcclock-none">none on file</span>}</td>
+                    <td class="srcclock-date">{c.changed ?? <span class="srcclock-none">no history</span>}</td>
+                    <td>{freshnessLabel(c.freshness)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hublede-cite">
+            Neither date is a check date. A pull that returns the same data changes nothing and is
+            recorded nowhere, so a source may have been looked at since its copy last changed.
+            {!anyChange &&
+              " This build had no repository history to read, so no change dates are shown."}
+          </p>
+        </section>
+      )
+    }
   </div>
 </Base>

@@ -10,7 +10,9 @@ import type {
 import {
   flaggedRecords,
   isoDate,
+  cadenceLabel,
   newestRefresh,
+  sourceClocks,
   recentEvents,
   recordSpan,
   roleTally,
@@ -213,6 +215,57 @@ describe("tally / roleTally / newestRefresh", () => {
     expect(newestRefresh([cat("a", "2026-02-01"), cat("b", "2026-05-14"), cat("c", null)])).toBe(
       "2026-05-14",
     );
+  });
+
+  const pulled = (id: string, over: Partial<CatalogItem> = {}): CatalogItem =>
+    ({
+      id,
+      title: id.toUpperCase(),
+      source: "upstream",
+      producer_kind: "connector",
+      site_scope: "slug-scoped",
+      cadence: "annual",
+      observed: { exists: true, lfs_materialized: true, stale: false, standing: "undated" },
+      ...over,
+    }) as CatalogItem;
+
+  it("lists a site's pulled sources newest change first, undated last", () => {
+    const rows = sourceClocks([
+      pulled("old", { last_changed: "2026-06-22" }),
+      pulled("never"),
+      pulled("new", { last_changed: "2026-12-22", last_refreshed: "2026-07-04" }),
+      pulled("also-never"),
+    ]);
+    expect(rows.map((r) => r.id)).toEqual(["new", "old", "also-never", "never"]);
+    expect(rows[0]).toMatchObject({ pulled: "2026-07-04", changed: "2026-12-22", freshness: "undated" });
+  });
+
+  it("keeps the declared date and the site's own date apart, and invents neither", () => {
+    // The declared date is one value for the whole network; it must never stand in for the
+    // date this site's copy changed, and a missing date stays missing.
+    const [row] = sourceClocks([pulled("a", { last_refreshed: "2026-07-04" })]);
+    expect(row.pulled).toBe("2026-07-04");
+    expect(row.changed).toBeNull();
+  });
+
+  it("leaves out what the site does not pull, does not hold, or does not own", () => {
+    const rows = sourceClocks([
+      pulled("mine"),
+      pulled("transcribed", { producer_kind: "manual" }),
+      pulled("computed", { producer_kind: "derived" }),
+      pulled("unpulled", {
+        observed: { exists: false, size_bytes: 0, file_count: 0, lfs_materialized: true, stale: false },
+      }),
+      pulled("unreconciled", { observed: null }),
+      pulled("another-sites", { own: false }),
+    ]);
+    expect(rows.map((r) => r.id)).toEqual(["mine"]);
+  });
+
+  it("names the two off-clock cadences for what they are", () => {
+    expect(cadenceLabel("on-demand")).toBe("on demand");
+    expect(cadenceLabel("static")).toBe("fixed snapshot");
+    expect(cadenceLabel("quarterly")).toBe("quarterly");
   });
 
   it("has no refresh date when no row carries one", () => {

@@ -3,6 +3,7 @@ import { siteForSlug, withSitePaths } from "@watermark/core/sites";
 import { getCollection, render } from "astro:content";
 import Base from "~/layouts/Base.astro";
 import { isAvailable } from "@watermark/core/readiness";
+import { cadenceLabel, freshnessLabel, isoDate } from "@watermark/core/hubLede";
 import { refBySlug, referenceForSite, type SiteReferenceEntry } from "@watermark/core/reference";
 import { withSite } from "@watermark/core/site";
 
@@ -61,6 +62,10 @@ const scopeLabel = scope.startsWith("basin:")
 const holding = site ? [site.place, site.county].filter(Boolean).join(" · ") : null;
 const files = view.instances.flatMap((i) => i.files);
 const commands = [...new Set(view.instances.map((i) => i.command).filter((c): c is string => !!c))];
+// When this site's copy last moved (#2420): one line per catalog row the site holds. The pull
+// date is the declared one, shared by every site holding the dataset; "last changed" is this
+// site's own copy, from git. Either can be absent and is then said to be, never filled in.
+const clocks = view.instances.filter((i) => i.files.length > 0);
 ---
 
 <Base title={dataset.title} section="site" description={dataset.blurb}>
@@ -90,6 +95,13 @@ const commands = [...new Set(view.instances.map((i) => i.command).filter((c): c 
             {commands.length > 0 && (
               <p class="refscope-regen">Regenerate: {commands.map((c) => `watermark ${c}`).join(" · ")}</p>
             )}
+            {clocks.map((i) => (
+              <p class="refscope-regen">
+                {clocks.length > 1 && `${i.id}: `}
+                refreshes {cadenceLabel(i.cadence)} · pull date {isoDate(i.lastRefreshed) ?? "none on file"} ·
+                this copy last changed {isoDate(i.lastChanged) ?? "unknown"} · {freshnessLabel(i.freshness)}
+              </p>
+            ))}
           </div>
         )
       }

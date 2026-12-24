@@ -226,7 +226,7 @@ def _git_commit_dates(paths: Sequence[str], repo_root: Path) -> dict[str, str]:
             undated_paths=len(wanted),
             detail=(
                 "git history is truncated, so `git log -- data` would date every source to "
-                "HEAD; exporting updated=null for every corpus-index row instead"
+                "HEAD; exporting null for every date read from git instead"
             ),
             fix="fetch full history (actions/checkout `fetch-depth: 0`, or `git fetch --unshallow`)",
         )

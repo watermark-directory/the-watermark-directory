@@ -260,6 +260,119 @@ def test_a_site_without_the_file_states_no_standing(tmp_path: Path) -> None:
     assert row.observed.standing is None
 
 
+# --- when a site's own copy last changed (#2420) ----------------------------------------------
+def _dated(settings: Settings, slug: str, dates: dict[str, str]) -> CatalogItem:
+    scoped = settings.model_copy(update={"site": slug})
+    return {i.id: i for i in export_catalog(scoped, git_dates=dates)}["parcel-assemblage"]
+
+
+def test_a_site_publishes_the_date_its_own_copy_last_changed(tmp_path: Path) -> None:
+    """The one date about a site's copy nobody typed, and never a sibling's.
+
+    ``last_refreshed`` is one hand-entered value for every site that holds a dataset, and no
+    committed dataset states its own ``meta.asof``, so a site had no date of its own to show.
+    """
+    settings = _per_site_tree(tmp_path)
+    dates = {
+        "data/reference/mansfield/parcel-assemblage.geojson": "2026-07-31T09:00:00-04:00",
+        "data/reference/fort-wayne/parcel-assemblage.geojson": "2026-11-02T18:30:00-05:00",
+    }
+    assert _dated(settings, "mansfield", dates).last_changed == "2026-07-31"
+    assert _dated(settings, "fort-wayne", dates).last_changed == "2026-11-02"
+
+
+def test_a_site_holding_no_copy_has_no_change_date(tmp_path: Path) -> None:
+    settings = _per_site_tree(tmp_path)
+    dates = {"data/reference/mansfield/parcel-assemblage.geojson": "2026-07-31T09:00:00-04:00"}
+    assert _dated(settings, "lima", dates).last_changed is None
+
+
+def test_no_git_answer_is_no_date_and_never_the_declared_one(tmp_path: Path) -> None:
+    """A shallow clone or an uncommitted file answers nothing. The row must not round that up."""
+    settings = _per_site_tree(tmp_path)
+    path = settings.catalog_dir / "reference" / "parcel-assemblage.yaml"
+    path.write_text(
+        path.read_text().replace(
+            "cadence: on-demand", "cadence: on-demand\n  last_refreshed: '2026-07-13'"
+        )
+    )
+    row = _dated(settings, "mansfield", {})
+    assert row.last_refreshed == "2026-07-13"
+    assert row.last_changed is None
+    # And with nothing injected: `tmp_path` is not a repository, so git itself has no answer.
+    scoped = settings.model_copy(update={"site": "mansfield"})
+    assert all(i.last_changed is None for i in export_catalog(scoped))
+
+
+def test_the_reference_build_marks_the_rows_it_only_hosts(lima_bundle: Path) -> None:
+    """Lima carries every site's rows for the network catalog page. They are not Lima's sources."""
+    import json
+
+    rows = {r["id"]: r for r in json.loads((lima_bundle / "feeds" / "catalog.json").read_text())}
+    assert rows["economics-baseline"]["own"] is True  # slug-scoped: every site has its own
+    assert rows["allen-gis-parcels"]["own"] is True  # the reference build's own county layer
+    assert rows["sidney-parking-lot-parcels"]["own"] is False  # `site:sidney`
+    assert rows["echo-great-miami-wwtp"]["own"] is False  # another basin's dischargers
+
+
+def test_a_peer_owns_every_row_in_its_feed(tmp_path: Path) -> None:
+    settings = _per_site_tree(tmp_path)
+    scoped = settings.model_copy(update={"site": "mansfield"})
+    assert all(i.own for i in export_catalog(scoped, git_dates={}))
+
+
+def test_a_multi_file_dataset_takes_its_newest_file(tmp_path: Path) -> None:
+    settings = _settings(tmp_path)
+    _entry(
+        settings,
+        "echo-shared",
+        "reference",
+        """\
+        id: echo-shared
+        title: T
+        scope: reference
+        producer:
+          kind: connector
+          source: x
+        refresh:
+          cadence: quarterly
+        storage:
+        - relpath: reference/echo/a.csv
+          media_type: text/csv
+        - relpath: reference/echo/b.csv
+          media_type: text/csv
+        """,
+    )
+    for name in ("a.csv", "b.csv"):
+        path = settings.data_dir / "reference" / "echo" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("x\n", encoding="utf-8")
+    dates = {
+        "data/reference/echo/a.csv": "2026-03-01T00:00:00+00:00",
+        "data/reference/echo/b.csv": "2026-09-15T00:00:00+00:00",
+    }
+    (row,) = export_catalog(settings, git_dates=dates)
+    assert row.last_changed == "2026-09-15"
+
+
+def test_the_committed_catalog_dates_every_copy_git_has_history_for(lima_bundle: Path) -> None:
+    """Against the real repository: a held, committed dataset is dated or the clone is shallow."""
+    import json
+    import subprocess
+
+    rows = json.loads((lima_bundle / "feeds" / "catalog.json").read_text())
+    shallow = subprocess.run(
+        ["git", "rev-parse", "--is-shallow-repository"], capture_output=True, text=True, check=False
+    ).stdout.strip()
+    dated = [r for r in rows if r["last_changed"]]
+    if shallow == "true":
+        assert dated == []  # refused, not dated to HEAD
+        return
+    assert len(dated) > 200
+    assert all(len(r["last_changed"]) == 10 for r in dated)
+    assert all(r["observed"]["exists"] for r in dated)  # a copy the site lacks is never dated
+
+
 def test_every_entry_is_projected() -> None:
     from watermark.catalog import load_entries
 

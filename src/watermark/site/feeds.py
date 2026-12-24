@@ -911,7 +911,19 @@ from watermark.sites import (
 #   14 of 311 datasets could ever have read otherwise. `null` on a copy the site does not hold.
 #   Additive for feed readers; a pre-2.22 schema rejects the new key — MINOR, schema refresh
 #   required. A reader that finds no `standing` must show unknown, never fresh.
-CONTRACT_VERSION = "2.22.0"
+# 2.23.0: `catalog[].last_changed` (#2420) — the date this site's own copy of a dataset last
+#   changed in the repository, from git (the newest commit over the site's files of it). Before
+#   it a site had no date of its own for any source: `last_refreshed` is one hand-typed value for
+#   the whole network and `observed.asof` is null on every row, because no committed dataset
+#   states its own date. It is a floor, not a check date (an identical re-pull leaves no commit),
+#   and it moves when a branch merges, like `corpus-index.updated`. `null` when git cannot say,
+#   including on a shallow clone, which is refused and not dated to HEAD.
+#   Also `catalog[].own`: whether the dataset is the site's own. It is false only on the
+#   reference build, which carries every site's rows for the network-global `/about/catalog`
+#   page; a per-site listing of "this site's sources" there had no way to leave out another
+#   site's parcel layer. Both additive for feed readers; a pre-2.23 schema rejects the new
+#   keys — MINOR, schema refresh required.
+CONTRACT_VERSION = "2.23.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -2033,9 +2045,21 @@ class CatalogItem(BaseModel):
     license: str | None = None
     access_tier: str  # public | keyed | throttled
     site_scope: str  # lima-legacy | slug-scoped | basin-shared
+    # Whether the dataset is this site's own (2.23.0). False only on the reference build, which
+    # carries the whole catalog as the network host: a row there for another site's parcel layer
+    # or another basin's dischargers is in the feed and is not one of Lima's sources. Decided by
+    # `watermark.catalog.sites.owner_matches`, so the frontend does not re-derive ownership.
+    own: bool = True
     cadence: str  # daily | weekly | monthly | quarterly | annual | on-demand | static
     ttl_days: int | None = None
+    # The DECLARED pull date: typed into the catalog entry, one value for every site that holds
+    # the dataset. It is what the standing is measured against, and it is not this site's own.
     last_refreshed: str | None = None
+    # THIS SITE's copy: the date (YYYY-MM-DD) of the newest commit that changed any of its files
+    # (2.23.0, #2420). Read from git, so nobody typed it. A floor, not a check date: a pull that
+    # returned identical bytes leaves no commit. `None` when git has no answer (an uncommitted
+    # file, a site holding no copy, a shallow clone); render that as no date, never as today.
+    last_changed: str | None = None
     tags: list[str] = Field(default_factory=list)
     storage: list[CatalogStorageFile] = Field(default_factory=list)
     # THIS SITE's observation (#2066). For a `slug-scoped` dataset that is the site's own file,
