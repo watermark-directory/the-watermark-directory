@@ -332,3 +332,20 @@ documents:
       IT CONTAINS NO PHASE-2 ANNOUNCEMENT. Issue #1438, issue #1441 and this repo's own
       register have all called it "Meta's 2026-01-07 Phase-2 letter"; the letter is a
       community-impact letter and the word does not appear in it. See the extraction.
+  - filename: 10212026.pdf
+    canonical: middleton-township-trustees-minutes-2026-10-21.pdf
+    title: "Middleton Township Trustees, regular meeting minutes, 2026-10-21"
+    issuer: Board of Trustees, Middleton Township, Wood County, Ohio
+    source_url: https://www.middletontownship.com/wp-content/uploads/2026/11/10212026.pdf
+    sha256: 92427ea810134ada63394b9c758bb0866c3de59beaa643c7a513b0f29c1176cb
+    bytes: 423222
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-24'
+    content_verified: '2026-10-21'
+    evidence: native_text
+    status: downloaded
+    note: >-
+      Campus items only: bomb-threat response asked about at the data center site, stone
+      berming on Mercer Road, trailer relocation permits, and joint economic development
+      district talks with Bowling Green. Read in record-watch.yaml, pass_2026_12_24.

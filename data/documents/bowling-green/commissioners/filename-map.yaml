@@ -82,3 +82,73 @@ documents:
       executed agreement, the CRA's legal description and boundary, and the three school
       compensation agreements are all still [open]; the route is a records request, and it
       is logged as such rather than left to read as absence.
+  - filename: 10202026-678.pdf
+    canonical: wood-county-commissioners-minutes-2026-10-20.pdf
+    title: "Board of County Commissioners, Wood County, minutes, 2026-10-20"
+    issuer: "Board of County Commissioners, Wood County, Ohio"
+    source_url: https://woodcountyohio.gov/AgendaCenter/ViewFile/Minutes/_10202026-678
+    sha256: d7eee474e72097f21a3840e0ef124a9a700b159ca038f9f2ab9cf1627edf0bf8
+    bytes: 569716
+    content_type: application/pdf
+    pages: 7
+    fetched_at: '2026-12-24'
+    content_verified: '2026-10-20'
+    evidence: ocr
+    status: downloaded
+    note: >-
+      The three commissioners each state that they did not sign a non-disclosure agreement
+      for the data center project. The server sends an empty filename, so this file is named
+      for its URL id. A copier scan with no text layer; read by OCR.
+  - filename: 11032026-689.pdf
+    canonical: wood-county-commissioners-minutes-2026-11-03.pdf
+    title: "Board of County Commissioners, Wood County, minutes, 2026-11-03"
+    issuer: "Board of County Commissioners, Wood County, Ohio"
+    source_url: https://woodcountyohio.gov/AgendaCenter/ViewFile/Minutes/_11032026-689
+    sha256: 03f5119d969e73e70b3b298377a44a938653978e2baa3febf673ab048024f9c9
+    bytes: 531537
+    content_type: application/pdf
+    pages: 6
+    fetched_at: '2026-12-24'
+    content_verified: '2026-11-03'
+    evidence: ocr
+    status: downloaded
+    note: >-
+      Resolution 26-01304: road use maintenance agreement with Liberty Township and
+      Will-Power, OH, LLC. The server sends an empty filename, so this file is named for its
+      URL id. A copier scan with no text layer; read by OCR.
+  - filename: 11052026-692.pdf
+    canonical: wood-county-commissioners-minutes-2026-11-05.pdf
+    title: "Board of County Commissioners, Wood County, minutes, 2026-11-05"
+    issuer: "Board of County Commissioners, Wood County, Ohio"
+    source_url: https://woodcountyohio.gov/AgendaCenter/ViewFile/Minutes/_11052026-692
+    sha256: bcc91f805648afc77aa3e397fc2203adb24c3250866d1eb1967fef37e18d76e7
+    bytes: 1257326
+    content_type: application/pdf
+    pages: 14
+    fetched_at: '2026-12-24'
+    content_verified: '2026-11-05'
+    evidence: ocr
+    status: downloaded
+    note: >-
+      Resolution 26-01324: road use maintenance agreement between the county and Will-Power,
+      OH, LLC, with the remark that several more are coming. The server sends an empty
+      filename, so this file is named for its URL id. A copier scan with no text layer; read
+      by OCR.
+  - filename: 11102026-695.pdf
+    canonical: wood-county-commissioners-minutes-2026-11-10.pdf
+    title: "Board of County Commissioners, Wood County, minutes, 2026-11-10"
+    issuer: "Board of County Commissioners, Wood County, Ohio"
+    source_url: https://woodcountyohio.gov/AgendaCenter/ViewFile/Minutes/_11102026-695
+    sha256: 253c89f3830d133e4267239457c6259bfc11409535a8d954a8571f9302557809
+    bytes: 480485
+    content_type: application/pdf
+    pages: 7
+    fetched_at: '2026-12-24'
+    content_verified: '2026-11-10'
+    evidence: ocr
+    status: downloaded
+    note: >-
+      Resolutions 26-01331 and 26-01332: road use maintenance agreements with Milton
+      Township and Jackson Township and Will-Power, OH, LLC. The server sends an empty
+      filename, so this file is named for its URL id. A copier scan with no text layer; read
+      by OCR.

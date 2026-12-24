@@ -49,30 +49,34 @@ leads:
       OPSB case 25-0973-EL-BLN was filed 2025-11-05 and approved 2026-02-03 by automatic approval
       under accelerated Letter-of-Notification review. BLN is the letter-of-notification track,
       which is the whole point — it does not hold adjudicatory hearings. What is open is the
-      record BEHIND that route, and it is open because it is access-blocked, not because it is
-      empty. The Staff Report of Investigation is captured (from a broadcaster's mirror); the
-      application, the ODNR review letter of 2025-11-03, the data-request responses, the public
-      comments and the Board's own approval entry could not be retrieved, because
-      dis.puc.state.oh.us serves an F5 JavaScript bot-challenge to automated requests. The Staff
+      record BEHIND that route. The Staff Report of Investigation is captured (from a broadcaster's
+      mirror); the application, the ODNR review letter of 2025-11-03, the data-request responses,
+      the public comments and the Board's own approval entry are not. dis.puc.state.oh.us rejects
+      automated requests, but on 2026-12-24 its 40-document list for this case opened in an
+      ordinary browser, so these are now unread rather than out of reach. The Staff
       Report says only "Several public comments"; the "14 opposition comments" figure in
       circulation is press, and must not be conflated with the 42 comments answered in the Ohio
-      EPA air permit months later.
+      EPA air permit months later. The pattern repeated on the South pipeline (26-0624-GA-BLN): a farm
+      family petitioned to intervene on 2026-06-30 and asked for a hearing, and the full docket list
+      read 2026-12-24 shows no ruling on that petition and no hearing.
     source: data/extracted/bowling-green/power-watch.yaml · data/extracted/grid/bowling-green/apollo-power-generation-facility.yaml
     issue: 1437
-    note: ACCESS-BLOCKED, not empty — nothing is inferred from what PUCO DIS would not serve.
+    note: UNREAD, not empty — nothing is inferred from documents on the docket that were not opened.
 
   - id: APOLLO-GAS-SUPPLY
     kind: question
     status: unanswered
     tag: open
-    title: Where does Apollo's gas come from, and under which unfiled lateral cases?
+    title: Apollo's two gas sources are now named. Who sells the gas, and how much, is not
     detail: >-
-      The Apollo Power Generation Facility's own siting record names two 16-inch natural-gas
-      laterals as separate filings still to be made. Neither has been located on a docket.
-      TC Energy / Columbia Gas infrastructure is adjacent to the site but is NOT established as
-      the supplier — #1437 corrected that reading. The construction-stormwater record shows an
-      APOLLO NORTH PIPELINE permit (OHGC19094) under the Ohio CGP master, which establishes that
-      a north lateral is being built, not who supplies it or under what certificate.
+      THE SOURCES ARE ANSWERED, 2026-12-24. The two pipelines were filed as their own siting cases.
+      Apollo North (26-0275-GA-BLN, certificate granted 2026-06-24) is about 0.31 mile long and ties
+      into Nexus Gas Transmission's 36-inch Line 1 in Middleton Township. Apollo South
+      (26-0624-GA-BLN, filed 2026-05-27) would run about 23.72 miles from Rover Pipeline in Henry
+      Township and "would create a redundant gas supply" for the plant. What is still open is the
+      commercial side: no filing read names who sells the gas, how much is contracted, or on what
+      terms, and the North line's cost is redacted. TC Energy / Columbia Gas lines cross the route and
+      the site, and a crossing is NOT a supply.
     source: data/extracted/bowling-green/power-watch.yaml
     issue: 1437
 
@@ -241,10 +245,11 @@ leads:
       identity on staying out of Toledo's regional system while wholesaling water outward. After
       the November 2025 flash drought it began studying an emergency interconnection with Toledo
       — while committing new industrial supply to the campus through the Northwestern Water and
-      Sewer District. The drinking-water record itself is clean and must be narrated as such
-      (PWS OH8700311 — no SDWA violation, lead 90th percentile 0 mg/L over five rounds, and the
-      2025 consumer confidence report reports no violation), so the stress is supply expansion
-      under drought, not tap quality. The interconnection study itself is not in the corpus.
+      Sewer District. The drinking-water record is not part of that story. Its one violation is
+      about corrosion-control dosing: Ohio EPA cited PWS OH8700311 on 2026-08-11 because
+      orthophosphate was outside its approved range for 29 days in January and February 2026. No
+      lead exceedance is on record (90th percentile 0 mg/L over five rounds). The stress this lead
+      concerns is supply expansion under drought, not tap quality. The interconnection study itself is not in the corpus.
     source: data/extracted/bowling-green/water-watch.yaml
     issue: 1439
 

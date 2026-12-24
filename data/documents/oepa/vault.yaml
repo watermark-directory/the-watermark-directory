@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-24T15:31:12+00:00'
+  generated_at: '2026-12-24T18:44:27+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 330
-    bytes: 1675669629
-    distinct_addresses: 322
+    artifacts: 351
+    bytes: 1814872760
+    distinct_addresses: 343
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -80,6 +80,46 @@ artifacts:
 - rel: documents/oepa/bowling-green/air/edoc-4139063.pdf
   sha256: c675c5d93d394d2d5e05d07be564a9c3f2507f0c597a00514b662fd5a2ed24b3
   bytes: 1320900
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/bowling-green/edoc-4225580.pdf
+  sha256: c14a2fdb9a43d56880b0f03f331b8788c6db0d2b4f87c44b5a067451db6118a7
+  bytes: 1221700
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/bowling-green/edoc-4260537.pdf
+  sha256: 8d9839642139d82abd9395b57e902f5efc6bb6b5ada8b288e5417a142e85fc01
+  bytes: 210105
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/bowling-green/edoc-4264733.pdf
+  sha256: b98e344403d1e2520de8c7dccd75a1fe5092bb4af8029f75a63b1a69f1b9676a
+  bytes: 1138804
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/bowling-green/edoc-4267186.pdf
+  sha256: d83ecee75035f202c12939becbe910ce56844d61a71ce48a578c19eb4a26e588
+  bytes: 3399052
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/bowling-green/edoc-4291117.pdf
+  sha256: 377ac648f894271d7c3040bf464111a36da84ff3a0c6cf09e80051dbd10d3d2b
+  bytes: 629994
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/bowling-green/edoc-4291124.pdf
+  sha256: fb1db4dcc0a42a98a98137b732d56c924c28cc1d8487a46e7462d34b44560753
+  bytes: 398389
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/bowling-green/edoc-4291126.pdf
+  sha256: ae964a379f8f97f172ccf45f45063674ac45c15df5daf403bbe0c8dec7ee370a
+  bytes: 2672637
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/bowling-green/edoc-4291127.pdf
+  sha256: 360c00f24935817c228689546e7f6191447cd0422bf5983718c58b3509d39eea
+  bytes: 3058166
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/bryan/2PD00018.pdf
@@ -160,6 +200,21 @@ artifacts:
 - rel: documents/oepa/findlay/edoc-4232502.pdf
   sha256: 7c1c30984d6f6805a5db0f45863b1a395a0ae0361339cb84c472bb433c480b63
   bytes: 382430
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/findlay/edoc-4371604.pdf
+  sha256: f90540d8ea682c3df2a3b0bf0f1ec178e703f0cb48299d8ce0b14e30331e1c7b
+  bytes: 12246
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/findlay/edoc-4442161.pdf
+  sha256: ae710ed1110d470aebbb1df1d8eae1bb6f379705d2a80c287506589f011ae225
+  bytes: 7746
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/findlay/edoc-4442163.pdf
+  sha256: f96b6578ca3e0642e5dd4b92fa0883fe60a39755234a55165c001f824df19de4
+  bytes: 109801446
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/greenville/1PD00005.pdf
@@ -1132,6 +1187,16 @@ artifacts:
   bytes: 97948376
   media_type: application/pdf
   redistributable: true
+- rel: documents/oepa/sidney/4462401.pdf
+  sha256: 241d5769e13c9cc15351788aeb858a93b0b0bd6b967c34c32fd582409f8f97da
+  bytes: 7626
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sidney/4462403.pdf
+  sha256: bd77aadae85f96c92e508140c1c1b51e18edd53784aac41f7a00ef300ff59d7e
+  bytes: 11662133
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/oepa/springfield/1PE00007.pdf
   sha256: 6f25f93b1cdfd561abc5761a3fb768ca2871ec84c27bfe0634e27494adba2a46
   bytes: 1977942
@@ -1300,6 +1365,46 @@ artifacts:
 - rel: documents/oepa/van-wert/edoc-4292250.pdf
   sha256: 5420e7b3dcc07de429ce229761eb0253af397a77d74a9b3da554ed3e5bbc835e
   bytes: 236673
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/van-wert/edoc-4325481.pdf
+  sha256: 811dcae74ecd5d956fe656626af8797697d5b5f5219cf15b7232c1f9bded5228
+  bytes: 7904
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/van-wert/edoc-4328287.pdf
+  sha256: 7acea6f43d8673647ea0d0526f5358fde5b2035935af9b6fb0ab1f6b8fe589a7
+  bytes: 216828
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/van-wert/edoc-4335482.pdf
+  sha256: 36696cbc11ef4283746407b2947b8118b5f498532522e086a7c3f754e45eab5c
+  bytes: 272680
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/van-wert/edoc-4410446.pdf
+  sha256: 9a74a0daa274c5e933cd362490d43b68228bf115c5295110bb4367a0b3d2ee77
+  bytes: 286767
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/van-wert/edoc-4424096.pdf
+  sha256: 802f028376c6cb0ee7b474d615862d0ac068a54c1ad6f93aacef605844948917
+  bytes: 398552
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/van-wert/edoc-4438452.pdf
+  sha256: f29e96bc3fad90f0e28ba6d0462fea1fdf57b1c6e8a0b1dd93b1d650fe667bd8
+  bytes: 717126
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/van-wert/edoc-4450168.pdf
+  sha256: 59ce15dbb8b3b83f3a9e727e99fb82d433f9705001c2e2d80c457019a3825fa2
+  bytes: 250594
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/van-wert/edoc-4463429.pdf
+  sha256: 01aabd2303072251e10981f8524e2fb8a508aa7013fafa7495737a9121f1f396
+  bytes: 2832636
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/van-wert/stormwater/edoc-4209395.pdf

@@ -25,9 +25,11 @@ meta:
   site: bowling-green
   captured_for: issue 1438 (epic 1433, readiness(bowling-green) — the record domain)
   extracted_at: '2026-08-05'
-  checked_on: '2026-10-27'
-  previous_check: '2026-08-05'
+  checked_on: '2026-12-24'
+  previous_check: '2026-10-27'
   checked_on_scope: >-
+    The 2026-12-24 pass ran routes (1) and (3) only: Middleton Township files posted after 2026-10-14
+    and the fourteen county commissioners' minutes of 2026-10-20 through 2026-12-15. Before it:
     The 2026-10-27 pass (pass_2026_10_27 below) RE-RAN routes (1) the Middleton Township minutes
     archive (every file posted after the 2026-07-07 capture), and (3) the Wood County CivicEngage
     Agenda Center (Planning Commission minutes + agendas, and the Board of County Commissioners'
@@ -373,6 +375,60 @@ pass_2026_10_27:
   - {what: 'Wood County Commissioners minutes 2026-10-13 (fifth-building plans; 26-01203 RUMA; blanket resolution declined)', url: 'https://woodcountyohio.gov/AgendaCenter/ViewFile/Minutes/_10132026-674'}
   - {what: 'Wood County Commissioners minutes 2026-10-08 (Harper request)', url: 'https://woodcountyohio.gov/AgendaCenter/ViewFile/Minutes/_10082026-673'}
 
+pass_2026_12_24:
+  ran_on: '2026-12-24'
+  previous_pass: '2026-10-27'
+  answers_trigger: '2026-12-05'
+  days_late: 19
+  routes:
+  - {route: Middleton Township minutes, result: 'two new files, 2026-10-21 and the 2026-11-04 special hearing'}
+  - {route: 'Wood County Agenda Center, Planning Commission', result: 'reached; minutes still only 2026-06-02'}
+  - {route: 'Wood County Agenda Center, commissioners', result: 'fourteen commissioners'' minutes, 2026-10-20 to 2026-12-15, all scans, OCRed and searched for the campus names and terms'}
+  findings:
+  - id: COMMISSIONERS-SAY-THEY-SIGNED-NO-NDA
+    tag: '[verified] as said'
+    finding: >-
+      On 2026-10-20 the commissioners were asked whether they had signed a non-disclosure agreement
+      for the data center project. "All three Commissioners stated that they did not sign an NDA
+      pertaining to the data center project." The statement covers those three people. It does not
+      cover county staff, the economic development office, the port authority or the township.
+    source: data/documents/bowling-green/commissioners/10202026-678.pdf
+  - id: FOUR-MORE-WILL-POWER-ROAD-AGREEMENTS
+    tag: '[verified]'
+    finding: >-
+      Resolutions 26-01304 (2026-11-03, with Liberty Township), 26-01324 (2026-11-05, the county
+      alone), 26-01331 and 26-01332 (2026-11-10, with Milton and Jackson Townships) authorize
+      road-use maintenance agreements with Will-Power, OH, LLC. The 2026-11-05 minutes say several
+      more are coming. What they may serve is discussed in power-watch.yaml, pass_2026_12_24.
+    source: data/documents/bowling-green/commissioners/11032026-689.pdf, 11052026-692.pdf and 11102026-695.pdf
+  - id: TOWNSHIP-MINUTES-2026-10-21
+    tag: '[verified] as said'
+    finding: >-
+      A resident asked how the fire department responds to a bomb threat at the data center. The
+      chief said the sheriff is in charge of such scenes. The minutes do not say one occurred. They
+      also note stone for berming on Mercer Road paid for by Williams, permits owed by JE Dunn for
+      relocated trailers, and continuing talks with Bowling Green on a joint economic development
+      district.
+    source: data/documents/bowling-green/middleton-township/10212026.pdf
+  negatives:
+  - tag: '[verified negative]'
+    statement: >-
+      The 2026-11-04 special hearing concerned an unrelated residential rezoning. Neither new
+      township file carries a Schaller re-application or a further Liames benefit-payment agreement.
+  - tag: '[verified negative], as far as OCR reads'
+    statement: >-
+      None of the fourteen county minutes carries a Liames, Meta, tax-abatement or tax-increment item
+      for the campus. The control is the Will-Power resolutions, which the same OCR found.
+  - tag: '[verified negative]'
+    statement: >-
+      The Planning Commission's 2026-07-07 minutes (the Schaller recommendation) are still not
+      published. Its Agenda Center section lists twelve 2026 agendas, through 2026-12-01, and one
+      minutes file, 2026-06-02. Five months on, these minutes will probably need to be asked for.
+  not_rerun: The Recorder and Secretary of State routes.
+  records_requests: >-
+    None was sent. The CRA agreement, the three school agreements and the fire-inspection agreement
+    still arrive only if someone asks for them. Sending is a decision for a person.
+
 # ── Instruments that exist and are not in the corpus ──────────────────────────
 open_instruments:
   - id: CRA-AGREEMENT
@@ -667,7 +723,7 @@ parties_on_the_record:
 next_check:
   declared_on: '2026-09-16'
   declared_by: the standing-check-in sweep; refreshed by the 2026-10-27 pass
-  last_actually_checked: '2026-10-27'
+  last_actually_checked: '2026-12-24'
   dormant: false
   resolved_lapsed_trigger:
     id: MIDDLETON-REFERENDUM
@@ -690,7 +746,7 @@ next_check:
     archive — the CRA agreement, the school compensation agreements, the Liames fire-inspection
     CBPA, the fifth-building plans, the Wood County TIF, the 2026-07-07 Planning Commission
     minutes — and none of them publishes on a schedule this file can anticipate. Next routine
-    pass: 2026-12-05.
+    pass: 2027-03-05.
   dated_triggers:
   - date: '2026-09-16'
     status: >-
@@ -704,6 +760,7 @@ next_check:
   # REMOVED: none was certified, so the date passes without event by construction. Not a watch
   # date any more.
   - date: '2026-12-05'
+    answered_on: '2026-12-24'
     what: >-
       Routine quarterly sweep — the Middleton Township minutes archive (anything after 10-14,
       incl. a Schaller re-application or appeal and the Liames CBPA), the Agenda Center's
@@ -711,7 +768,10 @@ next_check:
       (the still-unpublished 2026-07-07 set), and whether to send the 149.43 requests below.
     route: as recorded in meta.method and pass_2026_10_27.routes
   - date: '2027-03-05'
-    what: The next quarterly sweep.
+    what: >-
+      The next quarterly sweep: Middleton Township files after 2026-11-04, commissioners' minutes
+      after 2026-12-15, and the Planning Commission's 2026-07-07 minutes, still unpublished on
+      2026-12-24.
     route: as above
   undated_triggers:
     statement: >-

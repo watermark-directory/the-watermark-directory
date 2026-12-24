@@ -30,16 +30,18 @@ meta:
     Standing watch on the two sides of Bowling Green's water — the Water Pollution Control
     plant's Category-I significant noncompliance under NPDES 2PD00009*TD / OH0024139 on a
     surfactants limit that had been in force for one month, and the Maumee-sourced drinking
-    water system PWS OH8700311, which is in compliance
+    water system PWS OH8700311, which was in compliance when this file was written and drew a treatment
+    violation for January-June 2026 (pass_2026_12_24)
   kind: water-watch
   site: bowling-green
   captured_for: issue 1439 (epic 1433, readiness(bowling-green))
   extracted_at: '2026-08-01'
-  checked_on: '2026-08-01'
-  previous_check: '2026-07-10'      # the discovery-sweep research recorded in the issue body
+  checked_on: '2026-12-24'
+  previous_check: '2026-08-01'
+  previous_previous_check: '2026-07-10'      # the discovery-sweep research recorded in the issue body
   federal_extract_dates:
-    ICIS-NPDES: '2026-07-24'
-    SDWIS: '2026-07-09'
+    ICIS-NPDES: '2026-12-18'        # was 2026-07-24; compliance window END 2026-09-30
+    SDWIS: '2026-10-07'             # was 2026-07-09; compliance window END 2026-06-30
   method: >-
     Four routes, run independently and recorded separately. (1) The two controlling Ohio EPA
     instruments — permit 2PD00009*TD and its Fact Sheet — pulled from the Ohio EPA DAM on
@@ -47,13 +49,136 @@ meta:
     (data/documents/oepa/bowling-green/filename-map.yaml). (2) EPA ECHO for both statutes:
     dfr_rest_services.get_dfr and eff_rest_services.get_effluent_chart for the CWA side
     (OH0024139, FRS 110002321005), get_dfr for the SDWA side (OH8700311 and OH8752212), all read
-    2026-08-01 against the ICIS-NPDES and SDWIS extract dates above. (3) ECHO's CWA facility
+    2026-08-01 against the extracts current then (ICIS-NPDES 2026-07-24, SDWIS 2026-07-09), which are
+    not the later ones in federal_extract_dates above. (3) ECHO's CWA facility
     index for Wood County (FIPS 39173), swept for construction general permit coverages under
     master permit OHC000000 — the route that answered the construction-stormwater question the
     issue had carried as open. (4) The City's own Utilities Department publications for the
     Consumer Confidence Report. Each federal figure is stamped with the system extract date it
     was read against, because a quarter that reads clean today may only be a quarter whose DMRs
     have not landed.
+
+# ── The 2026-12-24 pass ──────────────────────────────────────────────────────
+pass_2026_12_24:
+  ran_on: '2026-12-24'
+  previous_pass: '2026-08-01'
+  declared_next_check: '2026-11-15'
+  days_late: 39
+  routes_run:
+  - EPA ECHO get_dfr for OH0024139, OH8700311 and OH8752212; get_effluent_chart for OH0024139 parameter 38260
+  - Ohio EPA eDocument portal, Secondary IDs 2PD00009 (180 documents) and OH8700311 (962)
+  - ECHO and Envirofacts for the construction-stormwater coverages, which no longer return them
+  correction_first:
+    tag: '[verified]'
+    was: This file said the drinking-water side "is clean and should stop being narrated as if it were at risk".
+    now: >-
+      IT DREW A VIOLATION. Ohio EPA issued a notice of violation on 2026-08-11, ten days after this
+      file was written, for January-June 2026. The statement was right on the record it read and is
+      no longer right. The entries it stands in are marked, not rewritten.
+  triggers_answered:
+  - trigger_date: '2026-11-15'
+    what_it_asked: Whether the plant's noncompliance continued, and which quarters.
+    tag: '[verified]'
+    answer: >-
+      Q2 2026 shows no violation. Q3 2026 reads "Violation Identified": carbonaceous BOD was 25
+      percent over its 30-day average in August. Q1 2026 carries phosphorus at 71 percent over
+      (weekly) and 45 percent over (monthly) in February. Q4 2025 is Category-I significant, on
+      surfactants at 143 percent over in October 2025. Eight of twelve quarters in noncompliance, two
+      significant.
+  - trigger_date: '2026-11-15'
+    what_it_asked: Whether the surfactants (MBAS) exceedances continued, and whether formal enforcement followed.
+    tag: '[verified]'
+    answer: >-
+      No exceedance from June through November 2026. Daily maximums were 0.36, 0.20, 0.235, 0.19,
+      0.35 and 0.29 mg/L against a limit of 0.51. No formal action. The one informal action is still
+      the 2025-02-19 letter.
+    influent_is_rising:
+      tag: '[verified] as reported; no cause is claimed'
+      monthly_average_mg_l: {jun: 1.46, jul: 2.15, aug: 1.47, sep: 2.75, oct: 2.51, nov: 3.99}
+      monthly_maximum_mg_l: {jun: 2.67, jul: 3.12, aug: 2.36, sep: 4.34, oct: 4.24, nov: 6.22}
+      statement: >-
+        The surfactant concentration arriving at the plant (station 601) was higher in November than
+        in any of the five months before it, while the effluent stayed under the limit.
+  - trigger_date: '2026-11-15'
+    what_it_asked: The drinking-water side, if SDWIS had been re-extracted past 2026-07-09.
+    tag: '[verified]'
+    answer: SDWIS moved to 2026-10-07, and it carries the violation. See drinking_water_violation.
+  drinking_water_violation:
+    tag: '[verified]'
+    subject: City of Bowling Green PWS OH8700311, the Maumee-side plant
+    what: >-
+      A treatment-technique violation under the lead and copper rules, OAC 3745-81-82(G), federal ID
+      8181372. Orthophosphate, the corrosion-control additive, was outside its approved range for 29
+      days in the first half of 2026, 18 in January and 11 in February.
+    the_citys_account: >-
+      A failed colorimeter. The excursions read 1.0 mg/L against a range that starts at 1.5
+      (2026-01-14 and 2026-02-11). Customers were notified by mail between 2026-08-12 and
+      2026-09-01. Ohio EPA accepted the City's excursion form on 2026-09-10.
+    consequence: Lead and copper sampling returned to a six-month schedule for July-December 2026, at least 60 samples.
+    what_it_is_not: >-
+      Not a lead exceedance. The federal record still gives a 90th-percentile lead result of 0 mg/L
+      for each year from 2021 to 2025. The results of the new sampling round are [open].
+    federal_side: Two quarters in noncompliance, was zero. The violation is marked Archived. OH8752212 is still at zero.
+    sources:
+    - data/documents/oepa/bowling-green/edoc-4225580.pdf
+    - data/documents/oepa/bowling-green/edoc-4264733.pdf
+    - data/documents/oepa/bowling-green/edoc-4260537.pdf
+    also_on_the_portal: >-
+      Three notices of 2026-12-16 for failing to submit November 2026 minimum-staffing times (docids
+      4445397, 4445398, 4445399), and plan approval for clarifier improvements at the water plant
+      (4205873, 2026-07-28).
+    deliberately_not_filed: >-
+      Service-line notices in the same query name residents and their home addresses. They are not
+      cited individually, quoted or shelved.
+  renewal_application:
+    tag: '[verified]'
+    statement: >-
+      The City filed its NPDES renewal, APP289992680, on 2026-10-07, ahead of the 2027-04-30 expiry
+      (edoc-4291117.pdf). It answers BG-PORTAGE-RESURVEY only in part: the application is in, and no
+      resurvey was seen.
+    the_city_names_industrial_slugs:
+      tag: '[verified] as the City states it'
+      statement: >-
+        The nutrient questionnaire says the plant has "experienced periodic industrial slug loadings
+        containing elevated phosphorus and surfactants that interfere" with biological phosphorus
+        removal, and that sewer sampling "identified industrial slug loadings and high-strength
+        discharges" (edoc-4291124.pdf). It names no industrial user. Do not supply one.
+      why_it_matters: It is the first statement by the City that ties the surfactants and the phosphorus to the same source.
+    phosphorus_medians_mg_l:
+      tag: '[verified]'
+      source: edoc-4291124.pdf
+      values: {'2021': 0.53, '2022': 0.45, '2023': 0.51, '2024': 0.57, '2025': 0.38}
+    treatment_plan:
+      tag: '[verified] as a consultant''s FINAL DRAFT, June 2026'
+      statement: >-
+        Donohue's phosphorus memorandum recommends its Alternative 1, at an initial $850,000. It uses
+        an average influent flow of 5.3 MGD and a 30-day maximum of 12.3 (edoc-4291127.pdf).
+    companion: A 172-page local limits report dated 2026-02-10 is filed with it (edoc-4291126.pdf) and was not read in full.
+  biosolids_inspection:
+    tag: '[verified]'
+    statement: >-
+      Ohio EPA inspected the biosolids programme on 2026-07-14 and wrote on 2026-09-18 with one
+      finding, on laboratory methods. It gives the 2025 average flow as 5.5969 MGD against a 10 MGD
+      design (edoc-4267186.pdf). It is not an effluent inspection.
+  construction_stormwater_route:
+    tag: '[open]'
+    statement: >-
+      UNANSWERABLE, AND THE REASON IS STATEWIDE. On 2026-08-01 ECHO returned 158 construction
+      coverages for Wood County. On 2026-12-24 it returned none, and Envirofacts ICIS_PERMIT holds no
+      permit number beginning OHGC anywhere in Ohio.
+    control: >-
+      The same table returns 69 numbers beginning OHGH and 377 beginning OHGR, and it still holds
+      the master permit OHC000000. So the query works and one class of permit is gone.
+    do_not_read_it_as: >-
+      Terminations. All nine coverages below stand as they read on 2026-08-01. Nothing here says a
+      site closed. Why the class was withdrawn is [open].
+    one_new_row: >-
+      OHGH00922, APOLLO NORTH PIPELINE, Will-Power Pipeline OH, LLC, effective 2026-09-01, under a
+      different general permit, OHH000000.
+    next_route: Ohio EPA's own permit search or eDoc by facility name. Neither was tried for these nine on this pass.
+  what_is_not_claimed:
+  - That the surfactant problem is solved. Six months under the limit is six months.
+  - Any link between an industrial slug and a named business.
 
 # ── What changed since the 2026-07-10 research ────────────────────────────────
 # Recorded first because a standing watch is worth having only if it says what moved. Four of
@@ -98,6 +223,7 @@ delta_since_previous_check:
     monitoring period ending 2025-05-31, the first full month the limit was in force. See
     `the_mbas_limit_is_one_month_old` below, which is the central finding of this watch.
 - item: The drinking-water side is clean and should stop being narrated as if it were at risk.
+  overtaken_2026_12_24: True on 2026-08-01, no longer true. A violation notice issued 2026-08-11. See pass_2026_12_24.correction_first.
   tag: '[verified]'
   detail: >-
     PWS OH8700311 carries ZERO quarters in noncompliance over 04/2023-03/2026, CurrentSNC "No,"
@@ -407,6 +533,7 @@ intake_side:
     read_on: '2026-08-01'
     sdwis_extract_date: '2026-07-09'
     window: 2023-04-01 .. 2026-03-31
+    overtaken_2026_12_24: The window now ends 2026-06-30 and holds two quarters in noncompliance. See pass_2026_12_24.drinking_water_violation.
     quarters_in_noncompliance: 0
     current_snc: 'No'
     violations_in_window: none
@@ -531,6 +658,7 @@ intake_side:
 construction_stormwater:
   tag: '[verified]'
   source: EPA ECHO CWA facility index for Wood County (FIPS 39173), read 2026-08-01, ICIS extract 2026-07-24
+  route_lost_2026_12_24: These rows can no longer be retrieved from any federal service. See pass_2026_12_24.construction_stormwater_route.
   master_permit: OHC000000
   master_permit_note: >-
     OHC000000 is the master external permit number Ohio's NPDES construction general permit
@@ -827,13 +955,13 @@ open_leads:
 next_check:
   declared_on: '2026-09-16'
   declared_by: the standing-check-in sweep; the watch itself was not re-run
-  last_actually_checked: '2026-08-01'
+  last_actually_checked: '2026-12-24'
   dormant: false
   cadence: >-
     QUARTERLY, keyed to the ICIS-NPDES and SDWIS extract cycles — the same cadence
     data/extracted/ottawa/water-watch.yaml uses, and for the same reason: both sides of this
     watch are federal-system reads, and the federal systems advance a quarter at a time. Next
-    routine pass: 2026-11-15.
+    routine pass: 2027-02-15.
   read_the_extract_date_first:
     tag: '[verified]'
     learned_from: the Ottawa pass of 2026-09-16
@@ -841,34 +969,40 @@ next_check:
       BEFORE reading any figure, read SystemExtractDates. On 2026-09-16 the Ottawa watch found
       SDWIS still at its 2026-07-09 extract — ten weeks unchanged — which meant every SDWA figure
       ECHO returned was the SAME READING that file already held, not a fresh confirmation of it.
-      This file records the identical pair of extract dates (ICIS-NPDES 2026-07-24, SDWIS
-      2026-07-09), so the same trap is waiting here. If SDWIS has not moved, the drinking-water
-      side is UNANSWERABLE and must be recorded as unknown, not as unchanged.
+      Compare against meta.federal_extract_dates, which holds the extracts this file was last read
+      against. If SDWIS has not moved past the date there, the drinking-water side is UNANSWERABLE
+      and must be recorded as unknown, not as unchanged.
     and_check_the_state_portal: >-
       The same Ottawa pass found a Director's Final Findings and Orders on the Ohio EPA eDocument
       portal that ECHO did not know about, thirteen days after it issued. For anything about
       ENFORCEMENT, query eDoc Secondary ID OH8700311 before trusting a federal zero.
   dated_triggers:
   - date: '2026-11-15'
+    answered_on: '2026-12-24'
     what: >-
       The first quarterly pass. Re-read ECHO for OH0024139 (the CWA side, Category-I significant
       noncompliance on the surfactants limit) — read the compliance WINDOW END, not the extract
       date, and note WHICH quarter rolled off the front as the new one arrived.
     route: ECHO dfr_rest_services.get_dfr and eff_rest_services.get_effluent_chart, OH0024139
   - date: '2026-11-15'
+    answered_on: '2026-12-24'
     what: >-
       Whether the MBAS/surfactants exceedances continued past the captured record, and whether any
       FORMAL enforcement has followed. The only action in five years is the 2025-02-19 warning
       letter OH-I00107014, which is informal and predates both Category-I quarters.
     route: ECHO FormalActions for OH0024139; eDoc Secondary ID 2PD00009
   - date: '2026-11-15'
+    answered_on: '2026-12-24'
     what: >-
       The drinking-water side, PWS OH8700311 — but ONLY if SDWIS has been re-extracted past
       2026-07-09. If it has not, stop and record that.
     route: ECHO dfr_rest_services.get_dfr, OH8700311 and OH8752212
   - date: '2027-02-15'
-    what: The next quarterly pass.
-    route: as above
+    what: >-
+      The next quarterly pass. Also the July-December 2026 lead and copper results (at least 60
+      samples), a public notice on renewal APP289992680, whether influent surfactants keep rising,
+      and a working route to the nine construction coverages.
+    route: ECHO for OH0024139 and OH8700311; eDoc Secondary IDs 2PD00009 (180) and OH8700311 (962)
   - date: '2027-05-01'
     what: >-
       The reservoir's cyanobacteria season opens. The HAB backdrop here is the weakest-footed part

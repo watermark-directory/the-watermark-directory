@@ -165,6 +165,20 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   # and left published. No lead-and-copper site is listed (each system points to its own plan).
   # Auto-published by this rule. ⚠️ NO `review:` LINE: the agent that shelved it applied the
   # precedent and did not stamp a review in the operator's name; add one, or a `withhold:`, on review.
+  #
+  # ⚠️ AMENDED 2026-12-24 — 21 documents from the overdue-watch pass: `oepa/van-wert/` (8),
+  # `oepa/bowling-green/` (8), `oepa/findlay/` (3) and `oepa/sidney/` (2). Screened over every page:
+  # text layer where there is one, OCR where there is not, then each address, telephone and e-mail
+  # hit read in context. What was found is official or business contact detail, plus unnamed points:
+  #   · Findlay's 785-page plan (edoc-4442163.pdf) places flow monitors by street address (pp. 48-50).
+  #     They are sewer locations, printed with no name.
+  #   · The Van Wert evaluation reports list TTHM sample points at 2115 and 800 N. Washington St., with
+  #     no name, as already examined in the 2026-09-16 withhold note.
+  #   · The Bowling Green renewal and biosolids inspection carry the business address, telephone and
+  #     e-mail of the City's sludge hauler, on the form's facility-contact line.
+  # NOT SHELVED, on the same screen: eDoc 4322636 (a Van Wert notice form reproducing a named person's
+  # water bill) and Bowling Green's lead and galvanized service-line notices, which name residents at
+  # their home addresses. ⚠️ NO `review:` LINE, as above: this was an agent's screen.
   # review: { by: goedelsoup, date: 2026-07-10, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-17, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-22, result: publish, basis: public-epa-agency-records }
@@ -274,6 +288,14 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   # protect a datum the County already published; the withhold mechanism operates on files, not
   # pages, so there is no narrower carve available. If that trade ever needs revisiting, add a
   # withhold rule rather than un-clearing the boundary.
+  #
+  # ⚠️ AMENDED 2026-12-24 — five minutes files: `commissioners/` 2026-10-20, 11-03, 11-05 and 11-10, and
+  # `middleton-township/10212026.pdf`. EACH COUNTY FILE ENDS IN A HANDWRITTEN ATTENDANCE ROSTER headed
+  # "NAME | DEPARTMENT or ADDRESS", which OCR cannot screen, so all four were rendered and read. Three
+  # carry only offices and affiliations and are published. The 11-05 roster carries two street
+  # addresses, and that file is in `withhold:` below. The township minutes give one speaker's name with a
+  # street and no number. ⚠️ NO `review:` LINE: this was an agent's screen.
+  # ⚠️ FOR THE NEXT COUNTY PULL: the roster is the last page. Render it.
   # review: { by: goedelsoup, date: 2026-08-14, result: publish, basis: disclosed-public-record }
   - bowling-green
   # The whole West Union collection — 34 files (#2047): the Adams County Regional Water District's
@@ -704,3 +726,16 @@ withhold:
     # irreversible direction. Reversing it is a one-line delete plus `watermark passages`.
     # review: PENDING — withheld by default until the operator confirms or reverses.
     - oepa/sidney/4298310.pdf
+    # Wood County Commissioners' minutes of 2026-11-05. Cleared boundary (the `bowling-green`
+    # collection), carved back out. The last page (p. 14) is a handwritten attendance roster on which two
+    # attendees gave a street address instead of a department. The minutes name one as a Wood County
+    # resident and the other as a solar developer's manager, so at least one address is probably a home.
+    #
+    # This is the same kind of entry as the roster in commissioners/10032023.pdf, which the operator
+    # cleared because that file is the only source for the CRA resolution. That reason does not carry
+    # over. This file is cited for one road agreement (26-01324) that is one of four, and nothing rests on
+    # the roster. Withhold is exposure control, not removal: the bytes stay vaulted and the citations
+    # stand. Applied fail-safe by the agent that shelved it. Reversing it is a one-line delete plus
+    # `watermark passages` (the file is a scan with no text layer, so it adds no passage either way).
+    # review: PENDING — withheld by default until the operator confirms or reverses.
+    - bowling-green/commissioners/11052026-692.pdf
