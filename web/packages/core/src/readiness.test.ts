@@ -7,6 +7,7 @@ import {
   availableFacetPaths,
   domainPresent,
   facetAvailable,
+  FACETS_NOT_ON_REFERENCE,
   facilityLoadAvailable,
   facilityState,
   isAvailable,
@@ -477,12 +478,11 @@ describe("availableFacetPaths (#1894)", () => {
     }
   });
 
-  it("still emits the reference build, which opens every facet", () => {
+  it("still emits the reference build, which opens every facet but the ones declared not yet there", () => {
     for (const facet of Object.keys(RECORD_FACETS) as RecordFacet[]) {
-      expect(
-        availableFacetPaths(facet).map((p) => p.props.slug),
-        facet,
-      ).toContain("lima");
+      const slugs = availableFacetPaths(facet).map((p) => p.props.slug);
+      if (FACETS_NOT_ON_REFERENCE.has(facet)) expect(slugs, facet).not.toContain("lima");
+      else expect(slugs, facet).toContain("lima");
     }
   });
 

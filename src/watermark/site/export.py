@@ -95,6 +95,7 @@ from watermark.poi import load_pois
 from watermark.rsei import load_inventory as load_rsei_inventory
 from watermark.site import candidates as candidates_mod
 from watermark.site import catalog as catalog_mod
+from watermark.site import commitments as commitments_mod
 from watermark.site import concepts as concepts_mod
 from watermark.site import contacts as contacts_mod
 from watermark.site import documents as documents_mod
@@ -127,6 +128,7 @@ from watermark.site.feeds import (
     CandidateItem,
     CatalogItem,
     Citation,
+    CommitmentItem,
     ConceptItem,
     ContactItem,
     CorpusNodeItem,
@@ -973,6 +975,14 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
             "local-incentives",
             LocalIncentiveItem,
             lambda: local_incentives_mod.export_local_incentives(settings) or None,
+        ),
+        # The commitments ledger (#2421): each promise in the site's incentive register as one
+        # row, with the later records that bear on it and the comparison's standing. `or None`
+        # skips the feed for a site with no ledger; the absence means none has been written.
+        (
+            "commitments",
+            CommitmentItem,
+            lambda: commitments_mod.export_commitments(settings) or None,
         ),
         # The disclosed data-center facilities (#1628, epic #1626 F2): one row per campus with its
         # lifecycle status / operator / end-use / IT-load bracket / disclosure / cooling / geometry.

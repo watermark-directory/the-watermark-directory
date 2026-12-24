@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { hasFeed, loadFeed } from "./bundle";
 import { LEGAL, scopedLegal } from "./legal";
-import { RECORD_FACETS, type RecordFacet, facetAvailable, facetStatus, sectionStatus } from "./readiness";
+import {
+  FACETS_NOT_ON_REFERENCE,
+  RECORD_FACETS,
+  type RecordFacet,
+  facetAvailable,
+  facetStatus,
+  sectionStatus,
+} from "./readiness";
 import { referenceContentKey } from "./reference";
 import { SITES } from "./sites";
 
@@ -42,6 +49,8 @@ function contentKey(slug: string, facet: RecordFacet): string {
       // their pages said. `referenceContentKey` is what actually renders — each README's declared
       // prose scope, the site's OWN resolved file paths, and its instance note.
       return referenceContentKey(slug);
+    case "commitments":
+      return feed("commitments");
   }
 }
 
@@ -129,8 +138,17 @@ describe("no two sites serve the same content at the same facet route", () => {
 });
 
 describe("facet gating on the committed bundles", () => {
-  it("opens every facet on the reference build", () => {
-    for (const facet of FACETS) expect(facetStatus("lima", facet)).toBe("available");
+  it("opens every facet on the reference build, but for the ones declared not yet there", () => {
+    for (const facet of FACETS) {
+      const want = FACETS_NOT_ON_REFERENCE.has(facet) ? "locked" : "available";
+      expect(facetStatus("lima", facet), facet).toBe(want);
+    }
+  });
+
+  it("opens the commitments facet only where a ledger is committed (#2421)", () => {
+    expect(facetAvailable("fort-wayne", "commitments")).toBe(true);
+    expect(facetAvailable("lima", "commitments")).toBe(false);
+    expect(facetAvailable("urbana", "commitments")).toBe(false);
   });
 
   it("locks legal on the peers that were serving Lima's filings", () => {

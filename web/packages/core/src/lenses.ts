@@ -291,6 +291,12 @@ export const LENSES: Record<LensId, Lens> = {
         route: "/economy/economics-baseline",
         blurb: "BLS QCEW · Census — the employment a jobs claim is measured against",
       },
+      {
+        label: "Commitments",
+        route: "/record/commitments",
+        blurb: "What each party promised in the incentive instruments, and what a later record shows",
+        facet: "commitments",
+      },
     ],
     accent: { mark: "#8fbca0", token: "--data-4" },
   },
