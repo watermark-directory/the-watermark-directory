@@ -166,3 +166,37 @@ values instead of baking in Lima's. Defers to the root [`CLAUDE.md`](../../../CL
   values still copied from Lima → run `watermark onboard <slug>` → **manual, parity-gated**
   promotion to `live`/`selectable` in `data/sites.yaml`, then `watermark sites sync`. Registered ≠
   selectable; a thin peer still degrades gracefully via the readiness layer.
+
+## Facility kinds and lifecycle
+
+Moved from the root `CLAUDE.md`, which keeps the rule: anything that models a campus reads
+`SiteProfile.campus` / `campusToSize`, and a kind or a facility is added on an instrument.
+
+**A site's facility is not always a data center** (#1664): `SiteFacility.kind` also admits a
+`federal_installation` (WPAFB), which carries a `FederalInstallation` block and has the
+IT-load / genset / cooling dimensions **forbidden at the type level** so a base can't be sized
+as a campus. Anything that models a campus reads the narrower `SiteProfile.campus`, not
+`.facility`. **The lifecycle does not end at `live`** (#2418): `FacilityLifecycle` runs
+`investigation → confirmed → construction → live → operating` (`live` is in service in whole
+or in part; `operating` is the disclosed build complete), and a project can end as
+`withdrawn`, `rejected` or `decommissioned`. An ended facility must state `status_reached`
+and cite the ending in `status_citation`; it stays on the record with its disclosed figures,
+and `.campus` is `None` for it, so no model sizes a load that is not coming. The frontend's
+one seam for the same refusal is `campusToSize` in `@watermark/core`'s `facility.ts` — a page
+that sizes a campus never reads the primary `facility` row directly. A stage is set on what
+an instrument says; adding `operating` re-graded no profile. **A kind is added on an
+instrument too, and named in that instrument's words** (#2418): `paper_mill` is the second
+non-data-center kind, registered at Defiance on Ohio EPA's issued NPDES permit 2IA00004\*AD,
+whose fact sheet calls the works a paper mill (SIC 2621). It carries a `PaperMill` block that
+must quote that classification and name the committed permit extraction, and it is refused the
+same campus dimensions as an installation. A register row, an announcement or a press report
+does not add a kind or a facility. Both tiers refuse to size it: `SiteProfile.campus` is
+`None`, and `campusToSize` returns `null` for any kind not in `STUDY_PROJECT_KINDS`, so the
+study's project chapters read `na` with a sentence naming the mill. A federal installation
+stays in that list because WPAFB's study hosts the enclave's modules on its row. An
+installation's land comes from the DoD **MIRTA** register (`watermark.connectors.federal`)
+because a federal enclave is off the county tax rolls and will never appear in a CAMA parcel
+layer, and its toxics row is reduced against **its own reporting county**, which for a
+straddling base is not the site's `rsei_fips` — `watermark enclave` writes the committed set,
+`watermark.enclave` assembles it, and every documented figure is *projected* from the enclave's
+grounding record rather than re-keyed into the profile.

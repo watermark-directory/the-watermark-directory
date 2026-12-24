@@ -1,0 +1,64 @@
+# CLAUDE.md — `web/`
+
+The presentation tier. Loaded when you work under `web/`; moved here from the root
+`CLAUDE.md`, which keeps the rules that hold repo-wide (never commit a bundle, don't edit
+`docs/**` to fix cross-links). `web/README.md` is the long-form architecture.
+
+## Two tiers, the workspace, the network
+
+The **public site** is built in two tiers. The Python data tier (`src/watermark/site/`)
+emits a typed **content bundle** — JSON feeds + a manifest with a `CONTRACT_VERSION`,
+Pydantic models in `watermark.site.feeds`, written by `watermark export`. The presentation tier lives
+in **`web/`**: an Astro + MDX static site that reads that bundle at build time
+(Epic #54). It's pure Node (pnpm) and its gate builds against the **offline bundles** under
+`web/sites/<slug>/` — a lean export of every registered site, **generated and git-ignored**
+(`watermark export --offline --all`; `mise run //web:check` rebuilds them first, a few seconds
+for the network). **Never commit a bundle**: they were committed while an export took minutes,
+and a committed build artifact is recomputed by nothing — the drift gate, the weekly re-export
+bot and a re-export in three of every four commits all existed to chase it. Production never
+read that tree (`pages.yml` exports fresh). See `web/sites/README.md`. deck.gl map/graph
+visualizations are the only React islands. **`web/` is a pnpm workspace of focused packages, not one flat
+package** (Epic #1549): the Astro app is **`@watermark/site`** (`web/` itself —
+pages, layouts, residual components, plugins, config, middleware, content), depending on
+**`@watermark/core`** (`web/packages/core` — DOM-free domain logic: feeds, catalog, sites,
+nav, readiness, evidence, dilution, storyCompile, …), **`@watermark/charts`**
+(`web/packages/charts` — the SVG chart geometry `charts.ts`), **`@watermark/viz`**
+(`web/packages/viz` — the deck.gl/MapLibre React island cluster), and **`@watermark/functions`**
+(`web/functions` — the Pages Functions; stays physically at the project root so Cloudflare
+discovers them). Dependency order `core → {functions, charts, viz} → site`; the `@fn/*`
+alias is retired (workspace packages resolve via `node_modules`) and the surviving `~/*`
+is **site-internal only** (`web/src/*`). Each package owns its `tsconfig.json`; one
+shared-root `web/vitest.config.ts` scopes each package's tests via `projects` (site / core /
+charts / viz / functions — the Functions tests live under `web/functions/_test`). The
+frontend is structured as **the BOSC network** (Epic #308):
+one build hosting a network of watershed-point sites — every site lives at
+**`/network/<slug>`** (Lima, the live reference build, at `/network/lima`; it was `/bosc`, then
+`/network/american-sugar-creek-allen-co`, both 301'd) so sites are clean siblings, with
+cross-cutting pages (about, wiki, ask, search, the `/network/*` hub) global at the root
+and a topbar switcher (`@watermark/core`'s `sites.ts`) between them. Charts are a hand-rolled SVG
+library (`@watermark/charts` + `web/src/components/charts/`) — indigo encodes data, the evidence
+palette only encodes evidence. The legacy Python SSG was retired at the parity cutover —
+the Astro `web/` is now the sole presentation tier. Production is
+**Cloudflare Pages** (`.github/workflows/pages.yml` + `web/wrangler.toml`,
+where the `web/functions/api/*` Pages Functions — `/api/submit`, `/api/ask` —
+also deploy), **not** GitHub Pages: that deploy was never flipped and Cloudflare
+supersedes it. See
+`web/README.md` for the architecture; **don't edit `docs/**` to fix the new
+site's cross-links** — they're rewritten at build time (`@watermark/core`'s `rehype-doc-links.ts`,
+base-aware: Lima routes get the `/bosc` prefix, network-global ones don't), keeping the
+`docs/**` source canonical. After a base/`LINK_MAP` change, clear
+`node_modules/.astro` (Astro caches markdown rehype output there).
+
+## Readiness on the frontend
+
+The readiness block is computed in Python at every `watermark export`; the domain model is
+in `src/watermark/site/CLAUDE.md`.
+
+The frontend (`web/packages/core/src/readiness.ts`) is a **thin reader** of the block: primary
+sections gate on their parent domain, leaf facets add a feed/registry check so an active domain
+never opens an empty page, and it surfaces a needs/leads board for the locked ones.
+`is_reference_site` survives **only** for the **network-global-host role** (routed-hydrograph,
+the hypothesis matrix, the catalog, concepts, the `docs/` long-form) — it is **not** a readiness
+backdoor: Lima renders as available because its manifest says every domain is `live`. Chrome is
+**two-tier by the current path** — site-level tabs when standing on a site (locked tabs render
+non-navigable), network tabs otherwise; a non-`selectable` site gets registry-only locked tabs.
