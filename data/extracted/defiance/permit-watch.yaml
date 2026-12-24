@@ -34,7 +34,8 @@ meta:
 
 # ── What changed since 2026-07-10 ─────────────────────────────────────────────────────────────
 # Issue 1446 recorded every permit instrument as [open]. That was a statement about what the
-# corpus held. On the portal, most of them had already been filed or issued.
+# corpus held. On the portal, most of them had already been filed, and several rows are
+# described there as approvals.
 summary:
   tag: '[verified]'
   finding: >-
@@ -43,7 +44,8 @@ summary:
     file under facility ID 0320012019 (8 rows, with approvals indexed on 2025-07-21 and
     2025-07-29), and a surface water permit to install (DSWPTI-260150, 3 rows, with approvals
     indexed on 2026-03-18). Two of the 38 documents are held: the issued individual NPDES
-    permit and its fact sheet. No Ohio DNR withdrawal registration exists under the mill's name.
+    permit and its fact sheet. The Ohio DNR queries recorded below found no registration
+    matching the mill on 2026-12-24.
   held: 2
   indexed_for_the_mill: 38
   indexed_in_all: 39                # one row is another entity — see naming.false_hits
@@ -177,8 +179,14 @@ instruments:
 
 - id: odnr-withdrawal-registration
   instrument: Ohio DNR water withdrawal facility registration (R.C. 1521.16)
-  status: verified-negative
-  tag: '[verified negative] on 2026-12-24'
+  status: no-match-found
+  tag: >-
+    [verified] as to the queries run on 2026-12-24 and what each returned; whether the mill is
+    registered under a name these queries do not match is [open]
+  scope: >-
+    The statewide queries match two name fragments, FIRST QUALITY and TISSUE. The county reading
+    covers every Defiance County row by name. Neither excludes a registration filed under
+    another party's name, such as a contractor or a landowner, or one in another county.
   checked:
   - route: >-
       Ohio DNR Water_Withdrawal_Facility feature service, live, statewide:
@@ -194,6 +202,14 @@ instruments:
       none is the mill or an industrial use
   - route: same service — count of Defiance County rows
     result: 26, the same count as the committed register (data/reference/ohio-water-withdrawal/defiance.yaml)
+  - route: >-
+      The committed county register, all 26 rows read by name
+      (data/reference/ohio-water-withdrawal/defiance.yaml)
+    result: >-
+      No row names First Quality, tissue or paper. The two rows with an Industry use are
+      01160 GENERAL MOTORS , LLC - DEFIANCE (1991) and 02032 RAITO-CEMENT (1999), both Inactive.
+      Two recent "Misc" rows, 03572 Harris Property (2024-06-20) and 03657 Stykemain Pond - Temp
+      (2025-07-23), both Inactive, do not say what they served; nothing ties either to the mill.
   control: >-
     UPPER(Name) LIKE '%GENERAL MOTORS%' returns a row, so the name filter works; the Defiance
     County count matches the committed pull, so the county filter works.
@@ -230,8 +246,8 @@ next_check:
       with data/research/oepa-portal-first-quality-2026-12-24/manifest.yaml.
   - date: '2027-03-24'
     what: >-
-      An Ohio DNR withdrawal registration for the mill. The permit describes an intake; no
-      registration exists yet.
+      An Ohio DNR withdrawal registration for the mill. The permit describes an intake; the
+      queries of 2026-12-24 found no matching registration.
     route: >-
       The Ohio DNR Water_Withdrawal_Facility feature service, by name statewide and by
       Defiance County registration date, with the control query.

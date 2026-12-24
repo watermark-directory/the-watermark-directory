@@ -49,6 +49,7 @@ notes: >-
   install DSWPTI-260150 with approvals indexed on 2026-03-18 (3 rows). Only the two NPDES
   documents are held. Every other row is recorded as an index row: its date, type and
   description are the portal's, and nothing is said about what the document contains. The Ohio
-  DNR withdrawal registration is a verified negative on that date, with a positive control.
+  DNR queries found no registration matching the mill on that date, with a positive control; a
+  registration under another party's name is not excluded.
   The wildcard also returns one unrelated business in Washington County, recorded as a false
   hit. Next check 2027-03-24, both routes whole.
