@@ -958,3 +958,41 @@ documents:
   note: >-
     Companion upload to the 2026-12-09 resubmission: CMH-232 Parking Lot site map, NWI map, historic
     aerials (1994-2021) and NRCS hydric-soil report. 19 pp., 97.9 MB.
+- filename: 4462403.pdf
+  edoc_id: '4462403'
+  permit_id: 1PD00009
+  canonical: >-
+    City of Sidney WWTP Local Limit Calculations, Industrial Pretreatment Program technical
+    documents, November 2026, 1PD00009. 28 pp.
+  content_verified_date: '2026-12-14'   # engineer's date beside the seal on p. 2, read from the rendered page; the City's own signature is dated 11-16-26
+  type: pretreatment-local-limits
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462403
+  sha256: bd77aadae85f96c92e508140c1c1b51e18edd53784aac41f7a00ef300ff59d7e
+  bytes: 11662133
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  content_verified: >-
+    image only, no text layer; pp. 1-4 read from the rendered pages, the calculation tables
+    skimmed and not transcribed.
+  note: >-
+    Proposed local limits. The mass-balance page names six zinc dischargers and Amazon is not
+    among them.
+- filename: 4462401.pdf
+  edoc_id: '4462401'
+  permit_id: 1PD00009
+  canonical: >-
+    NPDES Permit Compliance Schedule Update, Sidney WWTP, 1PD00009*SD: "Eff Limits For
+    Pollutants", scheduled 01/01/2027, reported complete 12/17/2026. 1 p.
+  content_verified_date: '2026-12-17'   # "Date: 12/17/2026" on p. 1 of the text layer
+  type: compliance-schedule-report
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462401
+  sha256: 241d5769e13c9cc15351788aeb858a93b0b0bd6b967c34c32fd582409f8f97da
+  bytes: 7626
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  content_verified: >-
+    native_text.
+  note: >-
+    Dates the filing of 4462403.

@@ -142,8 +142,9 @@ instance of 34099, superseded by a state action effective 2026-02-01. This stays
 only because the `*UD` permit as issued is not in the corpus — the DAM's document slot serves the
 `*VD` package instead — so the original due date is inferred from ICIS rather than read from the
 instrument. Obtaining those bytes (lead `UD-ISSUANCE-BYTES`) would settle it in one step. **Do not
-write that Findlay missed a CSO study-plan deadline.** On the state record that deadline is
-2026-11-01 and has not arrived.
+write that Findlay missed a CSO study-plan deadline.** On the state record that deadline was
+2026-11-01, and the City filed on 2026-10-29. ECHO's 2026-12-18 extract had not caught up and still
+listed the plan as unreported.
 
 **The second violation is live.** ICIS records event 52599 — due 2026-05-01 under the permit as it
 stands today — as "Schedule Event unachieved and not reported" as of the 2026-07-31 extract, three
@@ -182,6 +183,12 @@ reporting, biosolids reporting, and the facility carries both report flags) but 
 retrieved record selects among them. Lead `ICIS-RNC-QUARTERS-UNEXPLAINED`.
 
 ## The CSO clock, with a measurement under it
+
+**Update, 2026-12-24.** The amendment was filed on 2026-10-29, three days early. Its modelled result
+of four overflow events or fewer depends on keeping the river out of the interceptor, and its
+schedule assumes Ohio EPA approval by 2026-12-31. No approval is on the portal yet. The reading is in
+[`watch/cso-sso-overflow-record.watch.yaml`](watch/cso-sso-overflow-record.watch.yaml),
+`pass_2026_12_24`. The rest of this section is as written on 2026-08-02.
 
 **2026-11-01** is 91 days out at ingest. Due then: the LTCP Addendum — a list of projects and an
 implementation schedule that will meet the plan's goals — together with the milestone summary
@@ -329,7 +336,7 @@ Still open, with dates attached:
 |---|---|---|
 | The 2026 seasonal load hits the July eDMR | 2026-08-20 | `TP-SEASON-REPORTS` |
 | The 2026 Season Report is filed | 2026-09-01 | `TP-SEASON-REPORTS` |
-| The LTCP Addendum lands, or moves again | 2026-11-01 | `CSO-LTCP-2026-11-01` |
+| Ohio EPA's answer to the LTCP Amendment, filed 2026-10-29 | 2027-02-01 | `CSO-LTCP-2026-11-01` |
 | Ohio EPA's GP Annual Report — if one appears at all | 2026-11-01 | `GP-ANNUAL-REPORT-NOT-PUBLISHED` |
 | Termination notices under Part I, C.4.b | 2026-11-01 | `TP-SEASON-REPORTS` |
 | Was the 52599 local-limits justification submitted? | on demand | `PRETREATMENT-52599-SUBMITTAL` |
