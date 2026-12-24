@@ -4,6 +4,10 @@ A **report, not a gate**: it prints and, once its arguments validate, exits 0 wh
 ``mise run yidam-vendor-status`` precedent ("reports drift — a report, never a gate"). A bad
 ``--kind`` still raises ``typer.BadParameter`` like any other misuse; that is an invocation error,
 not a finding. The reduction lives in :mod:`watermark.staleness`; this module only renders it.
+
+``watermark corpus producers`` is the second report here (#2469): which committed extractions
+record the model that produced them. Unlike staleness it has a ``--check``, because its
+findings are not judgment calls. The reduction lives in :mod:`watermark.pipeline.producers`.
 """
 
 from __future__ import annotations
@@ -213,3 +217,77 @@ def corpus_staleness(
         + f"   of {len(subjects)} subject(s)"
     )
     console.print("[dim]A report, not a gate — findings never change this command's exit code.[/]")
+
+
+@corpus_app.command("producers")
+def corpus_producers(
+    check: bool = typer.Option(
+        False,
+        "--check",
+        help="Exit 1 when the committed extractions and the unrecorded list disagree.",
+    ),
+    as_json: bool = typer.Option(False, "--json", help="Emit the audit as JSON."),
+) -> None:
+    """Which extractions say what produced them, and which do not (#2469).
+
+    Counts the committed render extractions by the model id each records, and reconciles the
+    ones that record none against ``data/producer-unrecorded.yaml``. That list is the corpus
+    saying "not known" about a file, and it only shrinks: an entry leaves when its file is
+    re-run or removed. Three states are findings: an extraction with no producer that is not
+    listed, a listed file that now has one (or is gone), and a ``producer`` block that does
+    not validate.
+
+    Reads only committed files. It attaches no model id to anything.
+    """
+    from watermark.pipeline.producers import UNRECORDED_CEILING, audit
+
+    result = audit(get_settings())
+
+    if as_json:
+        print(
+            json.dumps(
+                {
+                    "ok": result.ok,
+                    "by_model": result.by_model(),
+                    "recorded": {
+                        rel: p.model_dump(mode="json") for rel, p in result.recorded.items()
+                    },
+                    "unrecorded": result.unrecorded,
+                    "unrecorded_ceiling": UNRECORDED_CEILING,
+                    "unlisted": result.unlisted,
+                    "stale": result.stale,
+                    "malformed": result.malformed,
+                },
+                indent=2,
+            )
+        )
+    else:
+        table = Table(title="extraction producers")
+        table.add_column("producer")
+        table.add_column("extractions", justify="right")
+        for model, count in result.by_model().items():
+            table.add_row(model, str(count))
+        table.add_row("[dim]unrecorded[/]", str(len(result.unrecorded)))
+        console.print(table)
+        for heading, rows in (
+            ("no producer, and not on the unrecorded list", result.unlisted),
+            ("listed as unrecorded, but recorded now or gone (delete the entry)", result.stale),
+            (
+                "producer block does not validate",
+                [f"{k}: {v}" for k, v in result.malformed.items()],
+            ),
+        ):
+            if rows:
+                console.print(f"\n[bold red]{heading}[/]  ({len(rows)})")
+                for row in rows:
+                    console.print(f"  {row}")
+        if result.over_ceiling:
+            console.print(
+                f"\n[bold red]the unrecorded list has grown[/]: {len(result.unrecorded)} files, "
+                f"ceiling {UNRECORDED_CEILING}. Nothing is ever added to it."
+            )
+        if result.ok:
+            console.print("[green]the list and the committed extractions agree[/]")
+
+    if check and not result.ok:
+        raise typer.Exit(code=1)

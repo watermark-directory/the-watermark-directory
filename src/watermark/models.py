@@ -10,6 +10,7 @@ not silently dropped at validation.
 
 from __future__ import annotations
 
+import datetime as dt
 from pathlib import Path, PurePosixPath
 from typing import Annotated, Any, ClassVar, Literal
 
@@ -361,6 +362,30 @@ class Estimate(ApproxModel):
         return abs(self.sections_total() - target) <= max(tolerance, round(target * 0.02))
 
 
+class Producer(BaseModel):
+    """What produced an extraction: the model that read the pages, and the day it ran (#2469).
+
+    A reviewed extraction may be re-run under a newer model, and a re-run is only worth making
+    if it can be compared with what it replaces. This is the half of that comparison the corpus
+    could not supply: before it, no committed extraction said what had produced it.
+
+    ``model`` is the id the request **asked for** — the one thing the extract stage knows for
+    certain, because it sent it. ``response_model`` is the id the API's response named, kept
+    only where it differs: an alias that resolved to a dated snapshot is the case it exists for.
+    Neither is ever filled from ``Settings`` after the fact. A default that happened to be set
+    when someone looked is not a record of what ran.
+
+    ``extra="forbid"``, unlike the envelopes that carry it: a misspelled key here would be a
+    producer that looks recorded and is not.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    model: str = Field(min_length=1)
+    response_model: str | None = None
+    run_on: dt.date  # UTC
+
+
 class PageExtraction(BaseModel):
     """One extracted estimate page, with provenance for review and audit."""
 
@@ -373,6 +398,10 @@ class PageExtraction(BaseModel):
     dpi: int
     estimate: Estimate
     source_text_excerpt: str = ""
+    # ``None`` means UNRECORDED, never "unknown, assume the default": every extraction
+    # committed before #2469 is in that state and is listed in
+    # ``data/producer-unrecorded.yaml``. The extract stage always writes one.
+    producer: Producer | None = None
 
     def to_yaml(self) -> str:
         """Serialize to YAML for writing under data/extracted (review artifact)."""
@@ -1093,6 +1122,8 @@ class DocExtraction(BaseModel):
     image_pages_read: list[int] = Field(default_factory=list)
     dpi: int
     source_text_excerpt: str = ""
+    # ``None`` means UNRECORDED (see :class:`Producer` and :class:`PageExtraction`).
+    producer: Producer | None = None
 
     def to_yaml(self) -> str:
         """Serialize to YAML for writing under data/extracted (review artifact)."""

@@ -39,3 +39,11 @@ notes: >-
   mirror, and these two artifacts are hand-assembled reads that carry no absolute path. The
   entry is touched because the producer is shared with every site's permit extraction, where
   both fixes do change the result.
+
+  PRODUCER CHANGED 2026-12-24, OUTPUT UNAFFECTED (issue 2469). The extract stage now writes a
+  `producer` block (model id + run date) on every `PageExtraction` and `DocExtraction` and
+  refuses to save one without it. Neither file here changes: both are assembled artifacts
+  that carry no render envelope, so they hold no `producer` and are outside the audit in
+  `watermark corpus producers`, which reads only files with that envelope. Nothing in this
+  dataset says which model read the pages, and none has been filled in. A fresh
+  `extract --kind opc --write` of a page would write a per-page file that does record one.

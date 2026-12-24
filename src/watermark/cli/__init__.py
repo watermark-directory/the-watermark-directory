@@ -8,6 +8,7 @@ Commands:
     watermark extract <doc-id> ...   # run an agentic extraction (seam for your data)
     watermark export                 # write the typed content bundle the frontend reads
     watermark corpus staleness       # which registers/watches have aged out (a report, not a gate)
+    watermark corpus producers       # which extractions record the model that produced them
     watermark corpus-mirror          # project the corpus into yidam node format (.yidam/corpus/)
     watermark wiki-lint              # audit the wiki [[link]] cross-reference graph (corpus-hygiene)
 """
