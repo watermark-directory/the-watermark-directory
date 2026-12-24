@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { CatalogRow } from "@watermark/core/docCatalog";
 import { containerOf, folderPathOf } from "@watermark/core/docBrowse";
-import { RECORD_ROUTE_BASE, siteExtractions } from "@watermark/core/docExtraction";
+import { siteExtractions } from "@watermark/core/docExtraction";
 import { nonRoutableReason } from "@watermark/core/docRouting";
 import { docAccess } from "@watermark/core/docView";
 import type { DocumentCollectionItem } from "@watermark/core/feeds";
@@ -44,10 +44,11 @@ export const GET: APIRoute = () => {
           a: docAccess(entry),
           s: entry.size_bytes,
           x: nonRoutableReason(entry) ?? "",
-          // The record screen minus the `RECORD_ROUTE_BASE` the client re-applies from the table's
-          // `data-rec-base` — sliced off the ref's own href so the two can't mint different routes.
+          // The record's href exactly as `recordRoute` minted it, minus the leading `/` the client
+          // re-applies with the site root from the table's `data-site-base` — taken off the ref
+          // itself so this asset and the SSR table can't come to link the same record differently.
           ...(refs?.length ? { e: refs.length } : {}),
-          ...(refs?.length === 1 ? { r: refs[0].href.slice(RECORD_ROUTE_BASE.length) } : {}),
+          ...(refs?.length === 1 ? { r: refs[0].href.replace(/^\//, "") } : {}),
         });
       }
     }

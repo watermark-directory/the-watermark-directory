@@ -44,7 +44,6 @@ import { docPermalinkForRel, documentId } from "./documentId";
 import { isRoutableDoc } from "./docRouting";
 import {
   evidenceKind,
-  slugify,
   type CandidateItem,
   type ConceptItem,
   type DefenseContractors,
@@ -76,6 +75,7 @@ import { networkEntities } from "./networkEntities";
 import { facetAvailable, facetOffered, RECORD_FACETS, sectionStatus, type RecordFacet } from "./readiness";
 import { scopedReference } from "./reference";
 import { REPORT_PAGES } from "./reports";
+import { recordGroupPath, recordHref } from "./recordRoute";
 import { groupLabel } from "./records";
 import { LIMA_SLUG, siteBase, walkBase } from "./routes";
 import { comingSoonWalks, SITES, siteBadge, siteForSlug, siteState, type NetworkSite } from "./sites";
@@ -477,10 +477,10 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
         const instrument = r.fields?.instrument_no;
         push({
           title: r.title,
-          // The record's OWN leaf (`/record/records/<group>/<id>`), not its group index. A result
-          // that lands on a 23-row index and leaves the reader to spot the row is a near miss;
-          // the leaf is where the record block and its citation actually are.
-          url: at(`/record/records/${r.group}/${slugify(r.rel)}/`),
+          // The record ITSELF, not its group index. A result that lands on a 23-row index and
+          // leaves the reader to spot the row is a near miss; `recordHref` is where the record
+          // block and its citation actually are — its anchor beside the source it was read from.
+          url: at(recordHref(r, slug)),
           section: RECORD,
           text: blob(r.group, r.confidence, ...r.warnings, String(instrument ?? "")),
           kind: "Record",
@@ -493,7 +493,7 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       for (const group of [...new Set(records.map((r) => r.group))]) {
         push({
           title: groupLabel(group),
-          url: at(`/record/records/${group}/`),
+          url: at(recordGroupPath(group)),
           section: RECORD,
           text: blob("record group", `${records.filter((r) => r.group === group).length} records`),
           kind: "Records",

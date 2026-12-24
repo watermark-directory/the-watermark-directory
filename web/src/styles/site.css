@@ -3139,11 +3139,95 @@ a.hublede-chip:hover { border-color: var(--bosc-forest); color: var(--bosc-fores
 .docpage-gatenote { font-size: var(--fs-meta); color: var(--bosc-muted); border-left: 3px solid var(--bosc-forest); padding: var(--sp-1) 0 var(--sp-1) var(--sp-3); margin: 0 0 1rem; }
 .docpage-prov { font-size: var(--fs-caption); color: var(--bosc-muted); margin-top: 1.1rem; }
 .docpage-prov code { overflow-wrap: anywhere; }
-/* The records read from this document (#1898) — one row per extraction, title then group then
-   the committed rel, so the link and the thing it cites are legible in the same line. */
-.docpage-records { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-direction: column; gap: var(--sp-2); }
-.docpage-records li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); }
-.docpage-records code { font-size: var(--fs-meta); color: var(--bosc-muted); overflow-wrap: anywhere; }
+/* ---------------------------------------------------------------------------
+   The unified source + reads page (/doc/<handle>/). One document's trip through
+   ingest → extract → analyze: the source as received beside the records read
+   out of it, tied by the pages each read came from.
+
+   Swiss 03 discipline held strictly here, because this is the page a citation
+   lands on: square corners, hairlines only, no elevation, and forest spent on
+   exactly one thing — a pipeline stage the document has actually reached.
+   --------------------------------------------------------------------------- */
+.srcpage { max-width: none; }
+.srcpage-head { margin: 0 0 var(--sp-4); }
+.srcpage-eyebrow, .srcpage-part { font-family: var(--bosc-mono); font-size: var(--fs-micro-rel); letter-spacing: 1px; text-transform: uppercase; color: var(--bosc-muted); font-weight: 600; }
+.srcpage-eyebrow { margin: 0; }
+.srcpage-part { margin: 0 0 var(--sp-3); padding-top: var(--sp-3); border-top: 2px solid var(--bosc-ink); }
+.srcpage-absent { max-width: 46rem; font-size: var(--fs-sm); line-height: 1.6; color: var(--bosc-ink); border-left: 3px solid var(--bosc-rule); padding: var(--sp-1) 0 var(--sp-1) var(--sp-4); margin: 0 0 var(--sp-5); }
+
+/* The pipeline rail — three cells, each lit by its own evidence. */
+.srail { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 var(--sp-5); padding: 0; border: 1px solid var(--bosc-rule); border-radius: 0; background: var(--bosc-bg); }
+.srail-cell { margin: 0; border-left: 1px solid var(--bosc-rule); border-top: 3px solid var(--bosc-rule); }
+.srail-cell:first-child { border-left: 0; }
+.srail-cell.is-reached { border-top-color: var(--bosc-forest); }
+.srail-link { display: flex; flex-direction: column; gap: var(--sp-1); height: 100%; padding: var(--sp-3) var(--sp-4); color: inherit; text-decoration: none; }
+a.srail-link:hover .srail-label, a.srail-link:focus-visible .srail-label { text-decoration: underline; }
+a.srail-link:focus-visible { outline: 2px solid var(--bosc-forest); outline-offset: -2px; }
+.srail-step { display: flex; align-items: baseline; gap: var(--sp-2); font-family: var(--bosc-mono); font-size: var(--fs-micro-rel); letter-spacing: 1px; text-transform: uppercase; color: var(--bosc-muted); font-weight: 600; }
+.srail-mark { color: var(--bosc-faint); }
+.srail-cell.is-reached .srail-mark, .srail-cell.is-reached .srail-label { color: var(--bosc-forest); }
+.srail-fact { font-size: var(--fs-sm); line-height: 1.4; color: var(--bosc-ink); }
+.srail-cell:not(.is-reached) .srail-fact { color: var(--bosc-muted); }
+.srail-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) {
+  .srail { grid-template-columns: 1fr; }
+  .srail-cell, .srail-cell:first-child { border-top: 1px solid var(--bosc-rule); border-left: 3px solid var(--bosc-rule); }
+  .srail-cell:first-child { border-top: 0; }
+  .srail-cell.is-reached { border-top-color: var(--bosc-rule); border-left-color: var(--bosc-forest); }
+}
+
+/* Two panes: the source holds still while the reads scroll past it. */
+.srcpage-panes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin: 0 0 var(--sp-6); }
+.srcpage-source, .srcpage-reads { min-width: 0; }
+@media (min-width: 1100px) {
+  .srcpage-panes:not(.srcpage-panes--solo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .srcpage-panes:not(.srcpage-panes--solo) .srcpage-source { position: sticky; top: calc(var(--topbar-h) + var(--sp-4)); }
+  .srcpage-panes:not(.srcpage-panes--solo) .docview-object,
+  .srcpage-panes:not(.srcpage-panes--solo) .docview-frame { height: calc(100vh - var(--topbar-h) - 9.5rem); min-height: 24rem; }
+  /* Half a column is too narrow for the Record Block's two-up field grid. */
+  .srcpage-panes:not(.srcpage-panes--solo) .rb-grid { grid-template-columns: 1fr; }
+}
+.srcpage-panes--solo .srcpage-source, .srcpage-panes--solo .srcpage-reads { max-width: 60rem; }
+.srcpage .docview { margin-top: 0; }
+.srcpage .docview-object, .srcpage .docview-frame, .srcpage .docview-img, .srcpage .docview-pre, .srcpage .docview-note { border-radius: 0; }
+.srcpage .pdfjs-page { box-shadow: none; }
+.srcpage .rb-list { max-width: none; }
+
+/* One read: the pages it came from, then the record. */
+.read { margin: 0 0 var(--sp-6); }
+.read:last-child { margin-bottom: 0; }
+.read-head { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0 0 var(--sp-3); }
+.read-eyebrow { font-family: var(--bosc-mono); font-size: var(--fs-micro-rel); letter-spacing: 1px; text-transform: uppercase; color: var(--bosc-muted); font-weight: 600; }
+.read-eyebrow a { color: var(--bosc-forest); text-decoration: none; }
+.read-eyebrow a:hover { text-decoration: underline; }
+.read-sep { margin: 0 var(--sp-1); color: var(--bosc-faint); }
+.read-pages { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: 0; font-family: var(--bosc-mono); font-size: var(--fs-meta-rel); color: var(--bosc-ink); }
+.read-pages--none { font-family: var(--bosc-sans); color: var(--bosc-muted); }
+.read-dim { color: var(--bosc-muted); }
+.read-marks { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.read-rel { font-size: var(--fs-caption-rel); color: var(--bosc-muted); overflow-wrap: anywhere; }
+/* A page mark — a page the extraction read. Mono, square, hairline; the current one inverts. */
+.pgmark { display: inline-block; min-width: 2.1em; padding: 0 var(--sp-2); border: 1px solid var(--bosc-ink); border-radius: 0; font-family: var(--bosc-mono); font-size: var(--fs-caption-rel); line-height: 1.7; text-align: center; color: var(--bosc-ink); background: transparent; text-decoration: none; }
+a.pgmark:hover { background: var(--bosc-ink); color: var(--bosc-bg); }
+a.pgmark:focus-visible { outline: 2px solid var(--bosc-forest); outline-offset: 2px; }
+.pgmark[aria-current="true"] { background: var(--bosc-ink); color: var(--bosc-bg); }
+.pgmark--inert { border-color: var(--bosc-rule); color: var(--bosc-muted); }
+/* A record arrived at by its anchor: mark which read the link meant. */
+.rb:target { outline: 2px solid var(--bosc-forest); outline-offset: 3px; }
+/* Land far enough down that the read's page locator, just above the block, is on screen too. */
+.srcpage .rb { scroll-margin-top: calc(var(--topbar-h) + 7rem); }
+
+.srcpage-teardown { max-width: none; margin: 0 0 var(--sp-6); }
+.srcpage-uses { margin: 0 0 var(--sp-6); }
+.srcpage-use { margin: 0 0 var(--sp-4); }
+.srcpage-use-head { font-size: var(--fs-sm); font-weight: 700; margin: 0 0 var(--sp-2); }
+.srcpage-use-list { list-style: none; margin: 0; padding: 0; max-width: 60rem; }
+.srcpage-use-list li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--bosc-rule); font-size: var(--fs-sm); line-height: 1.45; }
+.srcpage-use-date { font-family: var(--bosc-mono); font-size: var(--fs-meta-rel); color: var(--bosc-muted); }
+@media (max-width: 560px) { .srcpage-use-list li { grid-template-columns: 1fr; gap: 0; } }
+.docpage-custody { max-width: 60rem; margin: 0 0 var(--sp-5); }
+.docpage-folder { font-size: var(--fs-sm); color: var(--bosc-ink); margin: 0; }
+.docpage-folder-seg { font-family: var(--bosc-mono); font-size: var(--fs-meta-rel); }
 
 .docview { margin: 0.4rem 0 0.6rem; }
 .docview-figure { margin: 0; }

@@ -10,10 +10,19 @@ interface Props {
   entry: DocumentEntry;
   /** Constrain the embed height for an inline preview (e.g. the teardown card, #284). */
   compact?: boolean;
+  /**
+   * The 1-based page to open at — the first page a record was read from, so the source arrives
+   * showing what the extraction saw. PDF tier only; every other tier has no pages to open at.
+   */
+  page?: number;
 }
-const { entry, compact = false } = Astro.props;
+const { entry, compact = false, page } = Astro.props;
 const url = docApiUrl(entry.rel);
 const tier = viewerTier(entry); // unavailable (no servable bytes) → "other" (download-only)
+// `#page=N` is the PDF open parameter every desktop browser's built-in viewer honours. It is a
+// fragment, so it never reaches `/api/doc` — the bytes served are the same either way.
+const openAt = tier === "pdf" && page && page > 1 ? page : undefined;
+const viewUrl = openAt ? `${url}#page=${openAt}` : url;
 
 // A byte cap keeps a runaway text file from hanging the page; the raw link is always there.
 const TEXT_BYTE_CAP = 512 * 1024;
@@ -24,7 +33,7 @@ const TEXT_BYTE_CAP = 512 * 1024;
 const devServerNote = import.meta.env.DEV;
 ---
 
-<div class:list={["docview", compact && "docview--compact"]} data-tier={tier}>
+<div class:list={["docview", compact && "docview--compact"]} data-tier={tier} data-doc-url={url}>
   {
     devServerNote && (
       <p class="docview-note docview-devnote">
@@ -47,12 +56,12 @@ const devServerNote = import.meta.env.DEV;
   {
     tier === "pdf" && (
       <div class="docview-pdf">
-        <object class="docview-object" data={url} type="application/pdf">
+        <object class="docview-object" data={viewUrl} type="application/pdf">
           <p class="docview-note">Your browser can’t display this PDF inline.</p>
         </object>
         <details class="docview-pdfjs">
           <summary>Open the in-browser reader</summary>
-          <PdfViewer client:visible src={url} label={entry.name} />
+          <PdfViewer client:visible src={url} label={entry.name} initialPage={openAt} />
         </details>
       </div>
     )
@@ -92,7 +101,7 @@ const devServerNote = import.meta.env.DEV;
   <p class="docview-actions">
     <a class="docview-link" href={url} download={entry.name}>Download</a>
     <span class="docview-dot">·</span>
-    <a class="docview-link" href={url} target="_blank" rel="noopener noreferrer">Open in a new tab</a>
+    <a class="docview-link" href={viewUrl} target="_blank" rel="noopener noreferrer">Open in a new tab</a>
   </p>
 </div>
 

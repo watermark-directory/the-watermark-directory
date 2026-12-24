@@ -69,9 +69,21 @@ export interface CatalogRow {
    * three thousand times. Read it as a truthiness test, never as a defined number.
    */
   e?: number;
-  /** `<group>/<record-slug>/` under `RECORD_ROUTE_BASE` — present only when `e === 1`. */
+  /**
+   * Where the row's single record renders — present only when `e === 1`. The site-relative href
+   * `recordRoute` minted, with its leading `/` dropped; the glue re-applies the site root from the
+   * table's `data-site-base`. Stored whole rather than as a route-specific tail so the asset
+   * carries no knowledge of WHICH route a record lives at: that is `recordRoute`'s decision alone.
+   */
   r?: string;
 }
+
+/**
+ * The id of the reads section on a document's page — where a chip for a document backing more
+ * than one record lands. Declared here, in the client-safe module, because the page that prints
+ * the id, the SSR table and the client-rendered rows all have to agree on it.
+ */
+export const READS_ANCHOR = "reads";
 
 /** Which listing a row belongs to — the scope a landing's toolbar must not silently widen past. */
 export interface CatalogScope {

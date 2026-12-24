@@ -10,7 +10,8 @@
  * Three things a figure can cite, and exactly three:
  *
  *  - a **record** — a reviewed structured extraction, addressed by its `data/extracted/` rel and
- *    routed at `/record/records/<group>/<id>` (the same `slugify(rel)` the record screens mint);
+ *    rendered on its source document's page at `/doc/<handle>/#<id>`, or at its own leaf
+ *    `/record/records/<group>/<id>/` when it has no source page (`recordRoute` decides);
  *  - a **document** — a source file in the immutable corpus, addressed by its `data/documents/`
  *    rel and routed at `/doc/<handle>/` (`documentId`, #1887);
  *  - a **reference dataset** — an outside authoritative publication, addressed by its published
@@ -37,9 +38,10 @@ import { activeSite, hasFeed, loadFeed } from "./bundle";
 import { docPermalinkForRel } from "./documentId";
 import { isRoutableDoc } from "./docRouting";
 import type { EvidenceKind } from "./evidence";
-import { evidenceKind, slugify, type DocumentCollectionItem, type RecordItem } from "./feeds";
+import { evidenceKind, type DocumentCollectionItem, type RecordItem } from "./feeds";
 import { facetAvailable } from "./readiness";
 import { groupLabel } from "./records";
+import { recordGroupPath, recordHref } from "./recordRoute";
 import { scopedReference } from "./reference";
 
 /** What a citation points at. Exactly three kinds — see the module header. */
@@ -121,7 +123,7 @@ export function citeRecord(rel: string, slug?: string): CitedSource | null {
   return {
     kind: "record",
     key: rel,
-    href: `/record/records/${record.group}/${slugify(record.rel)}`,
+    href: recordHref(record, site(slug)),
     label: record.title,
     detail: groupLabel(record.group).replace(/ —.*$/, ""),
     evidence: evidenceKind(record.citation),
@@ -299,7 +301,7 @@ export function citeGroups(groups: readonly string[], slug?: string): CitedGroup
     .map((group) => ({
       group,
       label: groupLabel(group).replace(/ —.*$/, ""),
-      href: `/record/records/${group}/`,
+      href: recordGroupPath(group),
       count: records.filter((r) => r.group === group).length,
     }))
     .filter((g) => g.count > 0);

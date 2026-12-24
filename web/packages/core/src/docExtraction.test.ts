@@ -9,8 +9,8 @@ import {
   extractionStatus,
   extractionStatusesIn,
   extractionSummary,
-  RECORD_ROUTE_BASE,
 } from "./docExtraction";
+import { docPermalinkForRel } from "./documentId";
 import type { DocumentCollectionItem, DocumentEntry, RecordItem } from "./feeds";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
@@ -40,7 +40,16 @@ describe("extractionIndex", () => {
         group: "permits-epa",
         title: "PTI 4132514",
         href: "/record/records/permits-epa/permits-4132514-epa-yaml/",
+        anchor: "permits-4132514-epa-yaml",
       },
+    ]);
+  });
+
+  it("links a record to its anchor on the source's page when that page is built", () => {
+    const routable = new Set(["permits/4132514.pdf"]);
+    const refs = extractionIndex([record()], routable).get("permits/4132514.pdf") ?? [];
+    expect(refs.map((r) => r.href)).toEqual([
+      `${docPermalinkForRel("permits/4132514.pdf")}#permits-4132514-epa-yaml`,
     ]);
   });
 
@@ -57,9 +66,11 @@ describe("extractionIndex", () => {
     expect(index.get("aedg/bundle.pdf")?.map((r) => r.rel)).toEqual(["aedg/opc.a.yaml", "aedg/opc.b.yaml"]);
   });
 
-  it("mints hrefs under the base the catalog asset trims off", () => {
+  it("keeps a record on its own leaf when its source has no page — never a guessed link", () => {
+    // No routable set given is the conservative default: every record on its leaf, which always
+    // exists. A caller has to SAY a document page is built before anything links into one.
     const refs = extractionIndex([record()]).get("permits/4132514.pdf") ?? [];
-    expect(refs.map((r) => r.href.startsWith(RECORD_ROUTE_BASE))).toEqual([true]);
+    expect(refs.map((r) => r.href)).toEqual(["/record/records/permits-epa/permits-4132514-epa-yaml/"]);
   });
 });
 
@@ -96,7 +107,7 @@ describe("extractionMark", () => {
     });
   });
 
-  it("sends a multi-record document to its own page rather than picking one record", () => {
+  it("sends a multi-record document to its reads section rather than picking one record", () => {
     const refs = extractionIndex([
       record({ rel: "aedg/opc.a.yaml", source_doc_rel: "aedg/bundle.pdf" }),
       record({ rel: "aedg/opc.b.yaml", source_doc_rel: "aedg/bundle.pdf" }),
@@ -104,7 +115,7 @@ describe("extractionMark", () => {
     const mark = extractionMark("aedg/bundle.pdf", refs);
     expect(mark.status).toBe("extracted");
     expect(mark.label).toBe("extracted · 2 records");
-    expect(mark.href).toMatch(/^\/doc\/[0-9a-z]+\/$/);
+    expect(mark.href).toMatch(/^\/doc\/[0-9a-z]+\/#reads$/);
   });
 
   it("has nothing to open for a catalogued-only document", () => {
