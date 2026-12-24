@@ -152,7 +152,7 @@ baseline is defined for the chapter.
   reader (`studyBaseline`) and no composer; `study.guardrails.test.ts` sweeps every bundle's
   blocks for the grammar.
 
-Four baselines are defined.
+Five baselines are defined.
 
 `air` is the county's reported toxic air releases from the `rsei` feed. It is `partial` at
 every site by its own scope, since it reads the Toxics Release Inventory and no ambient
@@ -216,9 +216,28 @@ the table) and the precipitation of an average year from NASA POWER's climate av
 - **"Once in N years" is NOAA's average recurrence interval** (the partial-duration series),
   which is why the label does not say "a 1-in-N chance each year".
 
-The other three are open. `heat` and `fiscal` each have a plausible baseline, and each needs a
-per-site record the bundle does not read yet (low-flow statistics, local incentive
-registers). `balance` synthesizes the
+`heat` is how low the streams here run: USGS's published low-flow statistics (SIR 2024-5075,
+appendix 1, table 1.1) at the stream gages registered on the site's profile. It shows the
+lowest 7-day and 1-day flow expected once in 10 years and the average flow at the first
+registered gage the report lists, with every listed gage in the table. It is `partial` by
+scope: it reads how little water the stream carries, and no measure of how warm it runs.
+
+- **Keyed by gage number.** No two streams share one, so there is no name to confuse. The
+  reader is `watermark.hydrology.published_low_flow`, which keeps the April-March year only
+  and every figure as the publisher's own string (`0.00`, `1,280`).
+- **The reader is strict.** The bytes are pinned by sha256 in the folder's README, so a row it
+  cannot place raises. It finds 108 gages in the committed file.
+- **A gage the report leaves out is named, never read as a dry stream.** The report does not
+  list every gage, and its README records that absence is not evidence about the stream. A
+  caveat names each registered gage it lacks; a site none of whose gages it lists reads a gap
+  that says so (7 sites), as does a site with no registered gage (11) and Fort Wayne, whose
+  gages are Indiana's.
+- **Not the regulatory figure.** Ohio EPA's fact sheets cite their own low flows for the same
+  streams, and the thermal screen divides by those. The two differ because the years differ,
+  and a caveat says neither corrects the other.
+
+The other two are open. `fiscal` has a plausible baseline and needs a per-site record the
+bundle does not read yet (local incentive registers). `balance` synthesizes the
 screens and has no state of its own; a test keeps a baseline off it.
 
 ## 7. What deliberately did not change

@@ -14,6 +14,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
+from watermark.hydrology.published_low_flow import GageLowFlow
 from watermark.site import study_baseline
 from watermark.site.feeds import (
     StudyBaseline,
@@ -670,6 +671,116 @@ def test_a_rainfall_file_recorded_for_another_point_is_treated_as_absent(
     assert load_place_records(lima, tmp_path).design_storms is None
 
 
+# --- the heat baseline ---------------------------------------------------------------------
+
+
+def _gage(number: str, name: str = "Test Creek at Testville OH", **flows: str) -> GageLowFlow:
+    ten_year = {"1": "0", "7": "0.24", "30": "2.33", **{k.lstrip("d"): v for k, v in flows.items()}}
+    return GageLowFlow(
+        gage=number,
+        name=name,
+        water_years="1989\u20132020",
+        harmonic_mean_cfs="5.07",
+        average_cfs="1,280",
+        minimum_daily_cfs="0.00",
+        low_flow_cfs={days: {10: value} for days, value in ten_year.items()},
+    )
+
+
+def _flow(
+    gages: tuple[str, ...],
+    low_flows: tuple[GageLowFlow, ...] | None,
+    *,
+    state_fips: str = "39",
+) -> StudyBaseline:
+    place = PlaceRecords(
+        county_name="Test County, OH", state_fips=state_fips, gages=gages, low_flows=low_flows
+    )
+    return build_study_baselines({}, place)["heat"]
+
+
+def test_heat_baseline_reads_the_published_low_flow_at_the_sites_first_gage() -> None:
+    b = _flow(("01", "02"), (_gage("01"), _gage("02", "Other Run near Elsewhere OH")))
+
+    assert b.status == "partial"  # how little water, never how warm
+    assert len(b.status_reasons) == 1 and b.status_reasons[0].startswith("low flow only")
+    assert [(s.label, s.value, s.unit) for s in b.stats] == [
+        ("Lowest 7-day flow, once in 10 years", "0.24", "cfs"),
+        ("Lowest 1-day flow, once in 10 years", "0", "cfs"),  # a dry day is a figure
+        ("Average flow", "1,280", "cfs"),  # the publisher's string
+    ]
+    assert all(s.sub == "Test Creek at Testville OH · water years 1989\u20132020" for s in b.stats)
+    assert all(s.evidence == "verified" and s.basis == "grounded" for s in b.stats)
+    assert b.sources and "2024-5075" in b.sources[0]
+    assert b.gaps == [] and len(b.caveats) == 4
+
+
+def test_heat_table_lists_every_gage_the_report_has_in_profile_order() -> None:
+    table = _flow(("02", "01"), (_gage("02", "Other Run"), _gage("01", d30=""))).table
+
+    assert table is not None
+    assert [c.label for c in table.columns] == [
+        "Stream gage",
+        "Water years",
+        "1-day low",
+        "7-day low",
+        "30-day low",
+        "Average",
+    ]
+    assert table.rows == [
+        ["Other Run (02)", "1989\u20132020", "0", "0.24", "2.33", "1,280"],
+        ["Test Creek at Testville OH (01)", "1989\u20132020", "0", "0.24", "—", "1,280"],
+    ]
+
+
+def test_a_gage_the_report_leaves_out_is_named_and_not_read_as_a_dry_stream() -> None:
+    b = _flow(("01", "02", "03"), (_gage("02"),))
+
+    assert b.status == "partial" and len(b.caveats) == 5
+    assert b.caveats[0].startswith("2 of the 3 gages tied to this site are not in the report: ")
+    assert "01, 03" in b.caveats[0] and "says nothing about the stream" in b.caveats[0]
+    assert _flow(("01", "02"), (_gage("02"),)).caveats[0].startswith("1 of the 2 gages")
+
+
+@pytest.mark.parametrize(
+    ("gages", "low_flows", "state_fips", "says"),
+    [
+        ((), None, "39", "a stream gage tied to this site"),
+        ((), (), "18", "a stream gage tied to this site"),
+        (("01",), None, "18", "covers Ohio only"),
+        (("01",), None, "39", "has not been pulled"),
+        (("01", "02"), (), "39", "(01, 02); the USGS report this baseline reads lists none"),
+    ],
+    ids=["no-gage", "no-gage-elsewhere", "outside-ohio", "report-absent", "none-listed"],
+)
+def test_heat_baseline_without_a_published_figure_is_a_stated_gap(
+    gages: tuple[str, ...],
+    low_flows: tuple[GageLowFlow, ...] | None,
+    state_fips: str,
+    says: str,
+) -> None:
+    b = _flow(gages, low_flows, state_fips=state_fips)
+
+    assert b.status == "gap" and b.stats == [] and b.table is None
+    assert says in b.gaps[0].missing_record
+    assert b.gaps[0].producer is not None and b.gaps[0].producer.startswith("USGS")
+
+
+def test_low_flows_are_joined_on_the_gage_number_the_profile_registers() -> None:
+    lima = load_place_records(SITES["lima"], _DATA)
+    fort_wayne = load_place_records(SITES["fort-wayne"], _DATA)
+    athens = load_place_records(SITES["athens"], _DATA)
+
+    assert lima.gages == ("04187100", "04186500")
+    assert lima.low_flows is not None and [g.gage for g in lima.low_flows] == ["04187100"]
+    assert lima.low_flows[0].name == "Ottawa River at Lima OH"
+    # Indiana gages: registered, and outside the Ohio report.
+    assert fort_wayne.gages and fort_wayne.low_flows is None
+    assert build_study_baselines({}, fort_wayne)["heat"].status == "gap"
+    # A placeholder is not a gage.
+    assert athens.gages == () and athens.low_flows == ()
+
+
 # --- rule 1: a baseline never reads the facility -------------------------------------------
 
 
@@ -685,6 +796,8 @@ def test_a_baseline_is_the_same_with_a_project_without_one_and_with_one_that_end
         wells=_census(),
         design_storms=_storms(),
         climate=_climate(),
+        gages=("01", "02"),
+        low_flows=(_gage("01"),),
     )
     alone = build_study_baselines({"rsei": rsei}, place)
     assert all(b.status == "partial" for b in alone.values())
@@ -705,6 +818,8 @@ def test_no_composer_is_handed_the_facility_feed(monkeypatch: pytest.MonkeyPatch
             "wells",
             "design_storms",
             "climate",
+            "gages",
+            "low_flows",
         }
         return StudyBaseline(title="T", dek="D", status="partial", stats=[_stat()], sources=["S"])
 

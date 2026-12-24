@@ -26,7 +26,7 @@ Three rules, each enforced here or in the model and not left to convention:
 Composed in Python only, like :mod:`watermark.site.study_modules`. There is no ``study.ts``
 mirror; the frontend renders the block as shipped.
 
-Four baselines are defined today.
+Five baselines are defined today.
 
 ``air`` reads the county's Toxics Release Inventory rows in the ``rsei`` feed. It replaces a
 render-time read of the same feed that the frontend's Watch panel made for itself, which showed
@@ -53,6 +53,13 @@ POWER's climate average, each a point query at the site's own registered coordin
 latitude and longitude, so there is no state gate; the guard is the point itself. A file whose
 recorded point is not the site's is treated as absent. A site with the average and no storm
 table says so beside the figure it has.
+
+``heat`` reads how low the streams here run: USGS's published low-flow statistics (SIR
+2024-5075, appendix 1, table 1.1) for the stream gages registered on the site's profile. The
+key is the gage number, which no two streams share, so there is no name to confuse. The report
+covers Ohio gages, and not all of them: a registered gage it leaves out is named in a caveat,
+and a site none of whose gages it lists reads a gap that says so. The figures are the
+publisher's own strings.
 """
 
 from __future__ import annotations
@@ -68,6 +75,11 @@ from pathlib import Path
 from typing import Any
 
 from watermark.hydrology.connectors.ohio_water_withdrawal import county_slug
+from watermark.hydrology.published_low_flow import (
+    GageLowFlow,
+    read_published_low_flow,
+    table_path,
+)
 from watermark.site.feeds import (
     StudyBaseline,
     StudyBaselineColumn,
@@ -102,6 +114,11 @@ class PlaceRecords:
     design_storms: Mapping[str, Any] | None = None
     # NASA POWER climate averages at the site's climate point. None where not committed.
     climate: Mapping[str, Any] | None = None
+    # The USGS stream gages registered on the site's profile, in profile order.
+    gages: tuple[str, ...] = ()
+    # USGS's published low-flow statistics for those of the gages its Ohio report lists, in
+    # the same order. None where the report is not committed, and for every site outside Ohio.
+    low_flows: tuple[GageLowFlow, ...] | None = None
 
     @property
     def county(self) -> str:
@@ -123,12 +140,14 @@ def load_place_records(profile: SiteProfile, data_dir: Path) -> PlaceRecords:
     climate = _read_point_file(
         data_dir, profile.climatology_relpath, profile.nasa_power_lat, profile.nasa_power_lon
     )
+    gages = tuple(g for g in profile.nwis_sites if g.isdigit())
     if state_fips != _OHIO_FIPS:
         return PlaceRecords(
             county_name=profile.county_name,
             state_fips=state_fips,
             design_storms=storms,
             climate=climate,
+            gages=gages,
         )
     slug = county_slug(profile.county_name)
     reference = data_dir / "reference"
@@ -137,6 +156,8 @@ def load_place_records(profile: SiteProfile, data_dir: Path) -> PlaceRecords:
         state_fips=state_fips,
         design_storms=storms,
         climate=climate,
+        gages=gages,
+        low_flows=_read_low_flows(table_path(data_dir), gages),
         withdrawals=_read_withdrawals(reference / "ohio-water-withdrawal" / f"{slug}.yaml", slug),
         wells=_read_wells(reference / "ohio-waterwells" / f"{slug}.csv", slug),
     )
@@ -167,6 +188,14 @@ def _read_point_file(
     if abs(at_lat - lat) > _POINT_TOLERANCE_DEG or abs(at_lon - lon) > _POINT_TOLERANCE_DEG:
         return None
     return dict(doc)
+
+
+def _read_low_flows(path: Path, gages: tuple[str, ...]) -> tuple[GageLowFlow, ...] | None:
+    """The published statistics for those of ``gages`` the report lists, or None if absent."""
+    if not path.is_file():
+        return None
+    published = read_published_low_flow(path)
+    return tuple(published[g] for g in gages if g in published)
 
 
 def _read_withdrawals(path: Path, slug: str) -> Mapping[str, Any] | None:
@@ -951,11 +980,160 @@ def _rain_baseline(payloads: Mapping[str, Any], records: PlaceRecords) -> StudyB
     )
 
 
+# --- heat: how low the stream runs ---------------------------------------------------------
+
+_FLOW_TITLE = "How low the river runs here"
+_FLOW_DEK = (
+    "Heat sent to a stream is judged against the stream at its lowest. These are the low "
+    "flows USGS has published for the stream gages tied to this site."
+)
+_FLOW_SOURCE = "USGS SIR 2024-5075"
+_FLOW_SCOPE = (
+    "low flow only — this baseline reads how little water the stream carries, and no "
+    "measure of how warm it runs"
+)
+_FLOW_WOULD_SCREEN = (
+    "how little water the streams here carry at their lowest, which is what any heat sent "
+    "to them is judged against."
+)
+_FLOW_PRODUCER = "USGS, which publishes low-flow statistics for Ohio stream gages"
+_FLOW_CAVEATS = (
+    "These are USGS's published statistics for each gage's own years of record. A gage with "
+    "a short or broken record describes those years only.",
+    "Ohio EPA's permit fact sheets use their own low-flow figures for the same streams. The "
+    "two can differ because the years differ, and neither corrects the other.",
+    "A gage measures the stream where it stands. Flow at another point on the same stream "
+    "is different.",
+    "Upstream dams and withdrawals shape the low flow at some gages. USGS marks which in a "
+    "table this section does not read.",
+)
+# The statistic a thermal screen divides by, and the two beside it in the table.
+_LOW_FLOW_DAYS = (1, 7, 30)
+_LOW_FLOW_YEARS = 10
+
+
+def _flow_gap(missing_record: str, producer: str = _FLOW_PRODUCER) -> StudyBaseline:
+    gap = StudyGap(
+        would_screen=_FLOW_WOULD_SCREEN, missing_record=missing_record, producer=producer
+    )
+    return StudyBaseline(
+        title=_FLOW_TITLE,
+        dek=_FLOW_DEK,
+        status="gap",
+        status_reasons=[missing_record],
+        gaps=[gap],
+    )
+
+
+def _gage_words(gages: tuple[str, ...]) -> str:
+    return ", ".join(gages)
+
+
+def _low_flow_baseline(payloads: Mapping[str, Any], records: PlaceRecords) -> StudyBaseline:
+    """The published low flows at the site's own stream gages."""
+    if not records.gages:
+        return _flow_gap(
+            "a stream gage tied to this site, which its record does not have yet",
+            "USGS, which runs the stream gages",
+        )
+    if records.state_fips != _OHIO_FIPS:
+        return _flow_gap(
+            "published low-flow statistics for this site's stream gages; the USGS report "
+            "this baseline reads covers Ohio only",
+            "USGS, which publishes low-flow statistics by state",
+        )
+    if records.low_flows is None:
+        return _flow_gap(
+            "the USGS low-flow report for Ohio, which has not been pulled into this site's record"
+        )
+    if not records.low_flows:
+        return _flow_gap(
+            f"published low-flow statistics for this site's stream gages "
+            f"({_gage_words(records.gages)}); the USGS report this baseline reads lists none "
+            "of them"
+        )
+
+    lead = records.low_flows[0]
+    at = f"{lead.name} · water years {lead.water_years}"
+    stats = [
+        StudyStat(
+            label=f"Lowest {days}-day flow, once in {_LOW_FLOW_YEARS} years",
+            value=value,
+            unit="cfs",
+            evidence="verified",
+            basis="grounded",
+            sub=at,
+            source=_FLOW_SOURCE,
+        )
+        for days in (7, 1)
+        if (value := lead.low_flow(days, _LOW_FLOW_YEARS))
+    ]
+    stats.append(
+        StudyStat(
+            label="Average flow",
+            value=lead.average_cfs,
+            unit="cfs",
+            evidence="verified",
+            basis="grounded",
+            sub=at,
+            source=_FLOW_SOURCE,
+        )
+    )
+    table = StudyBaselineTable(
+        caption=(
+            "Published flows at this site's stream gages, in cubic feet per second. Each low "
+            f"flow is the lowest expected once in {_LOW_FLOW_YEARS} years."
+        ),
+        columns=[
+            StudyBaselineColumn(label="Stream gage"),
+            StudyBaselineColumn(label="Water years"),
+            *(
+                StudyBaselineColumn(label=f"{days}-day low", numeric=True)
+                for days in _LOW_FLOW_DAYS
+            ),
+            StudyBaselineColumn(label="Average", numeric=True),
+        ],
+        rows=[
+            [
+                f"{g.name} ({g.gage})",
+                g.water_years,
+                *(g.low_flow(days, _LOW_FLOW_YEARS) or "—" for days in _LOW_FLOW_DAYS),
+                g.average_cfs,
+            ]
+            for g in records.low_flows
+        ],
+    )
+    found = {g.gage for g in records.low_flows}
+    absent = tuple(g for g in records.gages if g not in found)
+    caveats = list(_FLOW_CAVEATS)
+    if absent:
+        caveats.insert(
+            0,
+            f"{len(absent)} of the {len(records.gages)} gages tied to this site "
+            f"{'is' if len(absent) == 1 else 'are'} not in the report: {_gage_words(absent)}. "
+            "A gage's absence says nothing about the stream.",
+        )
+    return StudyBaseline(
+        title=_FLOW_TITLE,
+        dek=_FLOW_DEK,
+        status="partial",
+        status_reasons=[_FLOW_SCOPE],
+        stats=stats,
+        table=table,
+        caveats=caveats,
+        sources=[
+            "USGS Scientific Investigations Report 2024-5075 — low-flow statistics for Ohio "
+            f"streamflow gages, water years 1975{_EN_DASH}2020, appendix 1, table 1.1"
+        ],
+    )
+
+
 # chapter id → its baseline composer, in chapter order. A chapter absent from this map has no
 # baseline DEFINED and ships no block. Add one by registering a composer; never by adding a
 # placeholder that says a record is missing.
 BASELINES: dict[str, Callable[[Mapping[str, Any], PlaceRecords], StudyBaseline]] = {
     "water-supply": _water_baseline,
+    "heat": _low_flow_baseline,
     "groundwater": _wells_baseline,
     "stormwater": _rain_baseline,
     "air": _air_baseline,

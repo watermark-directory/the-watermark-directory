@@ -390,10 +390,14 @@ def test_the_shipped_feed_carries_the_place_baseline_beside_the_model(lima_bundl
     assert all(s["evidence"] == "verified" for s in baseline["stats"])  # the air block
     assert [c for c, r in by.items() if "baseline" in r] == [
         "water-supply",
+        "heat",
         "groundwater",
         "stormwater",
         "air",
     ]
+    flow = by["heat"]["baseline"]
+    assert flow["status"] == "partial"
+    assert flow["table"]["rows"][0][0] == "Ottawa River at Lima OH (04187100)"
     rain = by["stormwater"]["baseline"]
     assert rain["status"] == "partial" and rain["table"]["rows"][-1][0] == "24 hours"
     ground = by["groundwater"]["baseline"]
