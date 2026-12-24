@@ -192,6 +192,89 @@ def test_a_same_named_county_in_another_state_gets_no_census(
     assert sidney is not None and sidney.county == "Shelby"
 
 
+def test_every_registered_site_opens_only_its_own_countys_census(
+    hydro_settings_for: Callable[[str], Settings], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The four census readers (aquifer, drawdown, dewatering, the map layer), run for EVERY
+    # registered site with the file opens recorded. A site outside Ohio opens nothing; an Ohio site
+    # opens only the file named for its own county, and every row in it is that county's.
+    from watermark.hydrology import aquifer, dewatering
+    from watermark.site import gismap
+    from watermark.sites import SITES
+
+    opened: dict[str, set[str]] = {}
+    active: list[str] = []
+    read_inventory = oww.read_inventory
+
+    def recording(path: Path, *, settings: Settings | None = None) -> oww.WaterWellInventory:
+        opened.setdefault(active[-1], set()).add(path.name)
+        return read_inventory(path, settings=settings)
+
+    monkeypatch.setattr(oww, "read_inventory", recording)
+    for slug, profile in SITES.items():
+        active.append(slug)
+        settings = hydro_settings_for(slug)
+        census = aquifer.load_site_census(settings)
+        aquifer.load_aquifer_parameters(settings=settings)
+        dd.load_drawdown(settings=settings)
+        dewatering.load_dewatering_impact(asof=dewatering.DATASET_ASOF, settings=settings)
+        gismap.export_dewatering_geo(settings)
+        if not profile.rsei_fips.startswith(oww.OHIO_STATE_FIPS):
+            assert census is None, f"{slug} is outside Ohio and read an Ohio DNR census"
+            assert slug not in opened, f"{slug} opened {opened[slug]}"
+        elif census is not None:
+            own = oww.county_slug(profile.county_name)
+            assert opened[slug] == {f"{own}.csv"}
+            assert {oww.county_slug(w.county or "") for w in census.wells} == {own}
+
+    assert "fort-wayne" not in opened  # Allen County, IN: never Lima's allen.csv
+    assert opened["lima"] == {"allen.csv"}
+    assert opened["sidney"] == {"shelby.csv"}
+
+
+def test_no_bare_county_name_is_shared_across_states() -> None:
+    # The census files are named for the bare county, so two sites collide exactly when their
+    # counties share a name. Within one state that is the same county; across states it is two.
+    # Today the only cross-state pair is Allen (Lima, OH / Fort Wayne, IN), which the FIPS gate
+    # separates. A second one is not a failure of this test's subject, but it must be looked at:
+    # every dataset named by county alone has to be re-checked for it.
+    from watermark.sites import SITES
+
+    states_by_county: dict[str, set[str]] = {}
+    for profile in SITES.values():
+        states_by_county.setdefault(oww.county_slug(profile.county_name), set()).add(
+            profile.rsei_fips[:2]
+        )
+    shared = {county for county, states in states_by_county.items() if len(states) > 1}
+    assert shared == {"allen"}
+
+
+@pytest.mark.parametrize(
+    "rows_from",
+    [("shelby.csv",), ("allen.csv", "shelby.csv")],
+    ids=["another-county", "two-counties"],
+)
+def test_a_census_whose_rows_are_not_the_sites_county_is_not_read(
+    rows_from: tuple[str, ...], tmp_path: Path
+) -> None:
+    # The FIPS gate picks the file; this pins that the file is what its name says. Lima's
+    # `allen.csv` filled with Shelby County's wells (or with both counties') is not Lima's record.
+    from watermark.hydrology.aquifer import load_aquifer_parameters, load_site_census
+
+    lines: list[str] = []
+    for name in rows_from:
+        header, *rows = (ALLEN_CSV.parent / name).read_text(encoding="utf-8").splitlines()
+        lines += [header] * (not lines) + rows[:25]
+    census = tmp_path / "reference" / "ohio-waterwells" / "allen.csv"
+    census.parent.mkdir(parents=True)
+    census.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    lima = Settings(data_dir=tmp_path, site="lima", hydro_offline=True)
+    assert load_site_census(lima) is None
+    assert load_aquifer_parameters(settings=lima) is None
+    assert dd.load_drawdown(settings=lima) is None
+
+
 def test_profile_is_a_declining_cone_capped_only_near_the_well(hydro_settings: Settings) -> None:
     """The cone profile declines with radius (Cooper-Jacob) and reaches 0 at r0, capped near the well."""
     r = dd.load_drawdown(settings=hydro_settings)

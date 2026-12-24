@@ -31,7 +31,7 @@ from pydantic import BaseModel, ConfigDict
 from watermark.config import Settings, get_settings
 from watermark.connectors import to_float, to_str
 from watermark.hydrology._geo import haversine_ft
-from watermark.hydrology.aquifer import load_aquifer_properties, site_census_path
+from watermark.hydrology.aquifer import load_aquifer_properties, load_site_census
 from watermark.hydrology.connectors import ohio_waterwells as oww
 from watermark.hydrology.dewatering_discharge import (
     DischargeScreen,
@@ -549,10 +549,8 @@ def load_dewatering_impact(
     wells = load_dewatering_wells(settings=settings)
     if not wells:
         return None
-    census_path = site_census_path(settings)
-    census = (
-        oww.read_inventory(census_path, settings=settings).wells if census_path is not None else []
-    )
+    inventory = load_site_census(settings)
+    census = inventory.wells if inventory is not None else []
     impact = compute_dewatering_impact(wells, asof=asof, census=census, settings=settings)
     # Attach the committed 'where did the water go?' report (offline read; None until it is
     # generated with `watermark dewatering-discharge --write`), so the feed carries the reach

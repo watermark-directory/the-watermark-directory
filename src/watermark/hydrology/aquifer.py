@@ -288,7 +288,8 @@ def site_census_path(settings: Settings) -> Path | None:
     not been pulled and for a county outside Ohio, which this Ohio DNR dataset cannot describe:
     see :func:`watermark.hydrology.connectors.ohio_waterwells.census_path` for the Allen County,
     Indiana collision that made the second case a leak. Every reader of the census goes through
-    here, so no caller can rebuild the path from the county name again.
+    :func:`load_site_census`, which opens only this path, so no caller can rebuild it from the
+    county name again.
     """
     from watermark.sites import active_profile
 
@@ -297,16 +298,45 @@ def site_census_path(settings: Settings) -> Path | None:
     return path if path is not None and path.is_file() else None
 
 
+def load_site_census(settings: Settings) -> oww.WaterWellInventory | None:
+    """The active site's own county well census, read and checked, or ``None``.
+
+    :func:`site_census_path` decides which file a site may open. This decides whether the file is
+    what its name says: every well in it must sit in the site's county, read off the rows' own
+    ``county`` column. A census whose rows name another county, more than one, or none is not this
+    site's record, so the site gets no census (and its screens lock) instead of a neighbour's
+    aquifer under its own name. That is a broken committed dataset, never a normal absence, so it
+    is logged as an error.
+    """
+    from watermark.sites import active_profile
+
+    path = site_census_path(settings)
+    if path is None:
+        return None
+    inventory = oww.read_inventory(path, settings=settings)
+    expected = oww.county_slug(active_profile(settings).county_name)
+    found = sorted({oww.county_slug(w.county) for w in inventory.wells if w.county})
+    if found != [expected]:
+        log.error(
+            "aquifer.census_county_mismatch",
+            site=settings.site,
+            path=str(path),
+            expected=expected,
+            found=found,
+        )
+        return None
+    return inventory
+
+
 def load_aquifer_parameters(*, settings: Settings | None = None) -> AquiferParameters | None:
     """Compute the active site's aquifer parameters from its committed census CSV, or ``None``.
 
     Reads ``data/reference/ohio-waterwells/<county>.csv`` (the active site's own Ohio county).
     """
     settings = settings or get_settings()
-    path = site_census_path(settings)
-    if path is None:
+    inventory = load_site_census(settings)
+    if inventory is None:
         return None
-    inventory = oww.read_inventory(path, settings=settings)
     return compute_aquifer_parameters(inventory, settings=settings)
 
 
