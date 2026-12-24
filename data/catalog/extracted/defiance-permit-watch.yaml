@@ -1,0 +1,54 @@
+id: defiance-permit-watch
+title: Defiance — Standing Permit Watch on the First Quality Tissue Mill (NPDES, air, surface water PTI, ODNR withdrawal)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Two routes run on 2026-12-24. The Ohio EPA eDocument public portal index
+    (h14221.hylandcloudgov.com/publicportal), swept with
+    `watermark oepa portal --entity "*FIRST QUALITY*" --program ""` across every program and
+    county; the manifest is committed at
+    data/research/oepa-portal-first-quality-2026-12-24/manifest.yaml (39 rows, a complete
+    walk). And the Ohio DNR Water Withdrawal Facility feature service
+    (services5.arcgis.com/ajRlmtxbNBjZggOT, Water_Withdrawal_Facility layer 0), queried live by
+    facility name statewide and by Defiance County, with a control query, and compared with
+    the committed county register data/reference/ohio-water-withdrawal/defiance.yaml. No
+    document was downloaded for this watch. It records index rows and query results.
+license: public record / public domain
+access_tier: public
+site_scope: site:defiance
+storage:
+- relpath: extracted/defiance/permit-watch.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  # The date both routes were last actually run: the watch's own `meta.checked_on`.
+  last_refreshed: '2026-12-24'
+provenance: document
+tags:
+- regulatory-watch
+- npdes
+- air-permit
+- permit-to-install
+- water-withdrawal
+- oepa
+- odnr
+- paper-mill
+- first-quality
+- defiance
+- defiance-county
+notes: >-
+  Issue 1446. The first standing watch for Defiance. Issue 1446 recorded every permit
+  instrument for the mill as [open] on 2026-07-10. That described the corpus. The portal index
+  on 2026-12-24 lists 38 documents for the mill under four sets of filings: the individual
+  NPDES permit 2IA00004 (22 rows, two held and extracted), a second NPDES number 2GP00044
+  (5 rows), an air permit file under facility ID 0320012019 with approvals indexed on
+  2025-07-21 (P0138024) and 2025-07-29 (P0138493) (8 rows), and a surface water permit to
+  install DSWPTI-260150 with approvals indexed on 2026-03-18 (3 rows). Only the two NPDES
+  documents are held. Every other row is recorded as an index row: its date, type and
+  description are the portal's, and nothing is said about what the document contains. The Ohio
+  DNR withdrawal registration is a verified negative on that date, with a positive control.
+  The wildcard also returns one unrelated business in Washington County, recorded as a false
+  hit. Next check 2027-03-24, both routes whole.

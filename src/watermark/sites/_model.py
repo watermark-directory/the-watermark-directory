@@ -1735,6 +1735,13 @@ class SiteProfile(BaseModel):
         like no facility for that purpose — never a fabricated Lima-scale load — so those commands
         skip cleanly instead of crashing. A ``federal_installation`` never has one: its IT load is
         forbidden at the type level (#1664), so it falls out here without a special case.
+
+        Neither does a ``paper_mill``, and that is a decision, not an accident (#1446, decided
+        2026-12-24): **a facility with no IT load carries no demand-pressure feed.** The feed is
+        a demand-to-price sensitivity derived from megawatts. A mill's load is water and gas
+        first, and those are read from its instruments in the record. Nothing is written to this
+        feed for it, neither a zero nor a bracket. A feed for a water-first load would be a new
+        feed with its own design, not a second meaning for this one.
         """
         fac = self.campus
         return fac is not None and fac.it_load_mw is not None

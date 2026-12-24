@@ -1,0 +1,237 @@
+# Defiance (Defiance County, OH) — standing permit watch on the First Quality Tissue mill.
+#
+# Provenance vocabulary (see docs/investigative-method/ENRICHMENT.md):
+#   [verified]  = stated in a captured primary record (cite file + page), or read from a named
+#                 public system on a named date (the row is verified; the document behind it is
+#                 not, until it is held and read)
+#   [reference] = secondary / self-published source, not a controlling record
+#   [inference] = reasoned from verified facts, labelled as such
+#   [open]      = not established by any captured source — do NOT assert
+#
+# A watch is only worth as much as its negatives. Every instrument below records what was
+# checked, by what route, on what date, and what came back. An index row is not the document:
+# where a permit is listed and not held, this file says what the index says and nothing about
+# what the permit contains.
+meta:
+  subject: >-
+    Standing watch on the permit surface of First Quality Tissue Midwest, LLC's paper mill at
+    12050 Ashwood Road, Defiance — the individual NPDES permit, the air permits, the surface
+    water permit to install, and the Ohio DNR water withdrawal registration
+  kind: permit-watch
+  site: defiance
+  captured_for: issue 1446 (epic 1264, readiness(defiance))
+  extracted_at: '2026-12-24'
+  checked_on: '2026-12-24'
+  previous_check: '2026-07-10'      # the research sweep recorded in the body of issue 1446; it found every permit instrument [open]
+  method: >-
+    Two routes, run on 2026-12-24 and recorded separately. (1) The Ohio EPA eDocument portal
+    index, swept by `watermark oepa portal --entity "*FIRST QUALITY*" --program ""` across
+    every program and county; the manifest is committed at
+    data/research/oepa-portal-first-quality-2026-12-24/manifest.yaml and reports a complete
+    walk (39 rows, 1 page of 1, not truncated). (2) The Ohio DNR Water Withdrawal Facility
+    feature service, queried live by facility name statewide and by county, with a control
+    query, and compared with the committed county register.
+
+# ── What changed since 2026-07-10 ─────────────────────────────────────────────────────────────
+# Issue 1446 recorded every permit instrument as [open]. That was a statement about what the
+# corpus held. On the portal, most of them had already been filed or issued.
+summary:
+  tag: '[verified]'
+  finding: >-
+    The portal index lists four sets of filings for the mill in Defiance County: an individual
+    NPDES permit (2IA00004, 22 rows), a second NPDES number (2GP00044, 5 rows), an air permit
+    file under facility ID 0320012019 (8 rows, with approvals indexed on 2025-07-21 and
+    2025-07-29), and a surface water permit to install (DSWPTI-260150, 3 rows, with approvals
+    indexed on 2026-03-18). Two of the 38 documents are held: the issued individual NPDES
+    permit and its fact sheet. No Ohio DNR withdrawal registration exists under the mill's name.
+  held: 2
+  indexed_for_the_mill: 38
+  indexed_in_all: 39                # one row is another entity — see naming.false_hits
+
+naming:
+  tag: '[verified]'
+  finding: >-
+    Ohio EPA files the mill under two spellings of one name, with and without a comma. A search
+    on either exact spelling misses rows; the wildcard `*FIRST QUALITY*` returns both.
+  keys_that_work:
+  - key: FIRST QUALITY TISSUE MIDWEST LLC
+    where: eDocument entity name — all 22 rows of 2IA00004, 4 of 2GP00044, 4 of the air file
+  - key: FIRST QUALITY TISSUE MIDWEST, LLC
+    where: eDocument entity name — 1 row of 2GP00044, 4 of the air file, all 3 of DSWPTI-260150
+  - key: '0320012019'
+    where: eDocument permit number on every AIR PERMIT row (the air facility ID)
+  - key: OH0151754
+    where: >-
+      the federal application number printed on the NPDES permit, p. 1, and the id EPA ECHO
+      carries (data/reference/echo/maumee-wwtp.all-npdes.yaml)
+  false_hits:
+  - entity: FIRST QUALITY COLLISION CENTER
+    row: eDoc 3895790, RCRA C - HAZARDOUS WASTE, OHD033948548, Washington County, 2002-08-05
+    why: an unrelated business in another county, returned by the wildcard. Not the mill.
+
+instruments:
+- id: npdes-individual
+  instrument: Individual NPDES permit 2IA00004*AD (Application No. OH0151754)
+  status: issued-and-held
+  tag: '[verified]'
+  held:
+  - data/documents/oepa/defiance/edoc-3919577.pdf   # the permit as issued, action date 2025-12-01
+  - data/documents/oepa/defiance/edoc-3919574.pdf   # the fact sheet, Public Notice 215699
+  extracted:
+  - data/extracted/oepa/defiance/edoc-3919577.npdes.yaml
+  - data/extracted/oepa/defiance/edoc-3919574.npdes.yaml
+  portal_rows: 22
+  not_held:
+  - rows: 5
+    doc_date: '2025-04-30'
+    doc_type: Permit - Short Term
+    docids: [3570689, 3570690, 3570691, 3570692, 3570693]
+  - rows: 13
+    doc_date: '2025-07-15'
+    doc_type: Permit - Long Term
+    description: APPLICATION AND SUPPORT - APP281414119
+    docids: [3721755, 3721758, 3721759, 3721760, 3721761, 3721768, 3721769, 3721770, 3721771,
+             3721772, 3721773, 3721774, 3721775]
+  - rows: 2
+    doc_date: '2025-07-18'
+    doc_type: Permit - Short Term
+    docids: [3728904, 3728906]
+  note: >-
+    The application rows are where the antidegradation analysis would be, since the permit
+    (p. 1) records the Director's finding that a lowering of water quality is necessary.
+    [inference] — the index does not title the individual files.
+
+- id: npdes-second-number
+  instrument: NPDES number 2GP00044
+  status: indexed-not-held
+  tag: '[verified] as to the index rows; what the number authorizes is [open]'
+  portal_rows: 5
+  not_held:
+  - rows: 5
+    doc_date: '2025-12-01'
+    doc_type: Permit - Short Term
+    docids: [3918421, 3918422, 3918423, 3919628, 3949773]
+  note: >-
+    Filed the same day as the individual permit's action date. Nothing held says what this
+    number is. Do not describe it until one of the five documents is read.
+
+- id: air
+  instrument: Ohio EPA air permits, facility ID 0320012019 (permit numbers P0138024 and P0138493)
+  status: indexed-not-held
+  tag: '[verified] as to the index rows; every term of the permits is [open]'
+  portal_rows: 8
+  not_held:
+  - docid: 3556523
+    doc_date: '2025-04-21'
+    doc_type: Trade Secret Correspondence
+  - docid: 3556524
+    doc_date: '2025-04-21'
+    doc_type: Trade Secret Correspondence
+  - docid: 3555339
+    doc_date: '2025-04-23'
+    doc_type: Permit - Long Term
+    description: CORRESPONDENCE - P0138024
+  - docid: 3556522
+    doc_date: '2025-04-24'
+    doc_type: Trade Secret Correspondence
+  - docid: 3676066
+    doc_date: '2025-06-13'
+    doc_type: Permit - Long Term
+    description: DRAFT FOR PUBLIC COMMENT - P0138024
+  - docid: 3730325
+    doc_date: '2025-07-21'
+    doc_type: Permit - Long Term
+    description: APPROVAL OR ACKNOWLEDGEMENT - P0138024
+  - docid: 3756579
+    doc_date: '2025-07-29'
+    doc_type: Permit - Long Term
+    description: APPROVAL OR ACKNOWLEDGEMENT - P0138493
+  - docid: 3756581
+    doc_date: '2025-07-29'
+    doc_type: Permit - Long Term
+    description: APPROVAL OR ACKNOWLEDGEMENT - P0138493
+  note: >-
+    Issue 1446 and the lead DEF-FIRST-QUALITY-PERMITS both recorded "no air permit". That was
+    true of the corpus and is not true of the portal. The promotional claim that the mill's
+    emissions are "only water vapor" is tested by these documents and by nothing held today.
+    Three trade-secret letters are indexed; whether any permit term is withheld is [open].
+
+- id: surface-water-pti
+  instrument: Surface water permit to install DSWPTI-260150
+  status: indexed-not-held
+  tag: '[verified] as to the index rows; what is to be installed is [open]'
+  portal_rows: 3
+  not_held:
+  - docid: 4048657
+    doc_date: '2025-12-23'
+    doc_type: Permit - Long Term
+    description: APPLICATION AND SUPPORT
+  - docid: 4048647
+    doc_date: '2026-03-18'
+    doc_type: Permit - Long Term
+    description: APPROVAL OR ACKNOWLEDGEMENT
+  - docid: 4048648
+    doc_date: '2026-03-18'
+    doc_type: Permit - Long Term
+    description: APPROVAL OR ACKNOWLEDGEMENT
+
+- id: odnr-withdrawal-registration
+  instrument: Ohio DNR water withdrawal facility registration (R.C. 1521.16)
+  status: verified-negative
+  tag: '[verified negative] on 2026-12-24'
+  checked:
+  - route: >-
+      Ohio DNR Water_Withdrawal_Facility feature service, live, statewide:
+      UPPER(Name) LIKE '%FIRST QUALITY%'
+    result: 0 rows
+  - route: same service, statewide — UPPER(Name) LIKE '%TISSUE%'
+    result: >-
+      1 row, and not the mill: registration 00544, CRYSTAL TISSUE COMPANY, Butler County,
+      registered 1990-01-01, Inactive
+  - route: same service — Defiance County registrations dated 2024-01-01 or later
+    result: >-
+      8 rows, the latest dated 2025-07-23 (03657). Six are agricultural and two are "Misc";
+      none is the mill or an industrial use
+  - route: same service — count of Defiance County rows
+    result: 26, the same count as the committed register (data/reference/ohio-water-withdrawal/defiance.yaml)
+  control: >-
+    UPPER(Name) LIKE '%GENERAL MOTORS%' returns a row, so the name filter works; the Defiance
+    County count matches the committed pull, so the county filter works.
+  note: >-
+    The NPDES permit (p. 11) states an intake designed to withdraw 8.3 MGD. That is what the
+    permittee proposed to Ohio EPA. It is not a registration, and no registered capacity is on
+    the record.
+
+# Not permits, and not on this watch's routes. Recorded so the next reader does not take their
+# absence here for a negative.
+not_on_this_watch:
+- what: Enterprise zone agreement 060-26-01 and its ordinance
+  standing: >-
+    A register row (data/reference/odd-local-incentives/ez.csv). The text is not held. Holders:
+    the City of Defiance Clerk of Council and the Ohio Department of Development.
+- what: The county journal and Ohio EPA's public-notice pages
+  standing: >-
+    Named in issue 1446. Not run on 2026-12-24. The eDocument index is the route that was run.
+
+next_check:
+  set_on: '2026-12-24'
+  last_actually_checked: '2026-12-24'
+  cadence: >-
+    Quarterly. Re-run both routes whole: the portal sweep with the wildcard entity, and the
+    four Ohio DNR queries above.
+  dated_triggers:
+  - date: '2027-03-24'
+    what: >-
+      New portal rows for the mill under any program, compared against the 38 recorded here;
+      in particular a modification of 2IA00004 and anything further under air facility ID
+      0320012019.
+    route: >-
+      `watermark oepa portal --entity "*FIRST QUALITY*" --program ""`, then compare docids
+      with data/research/oepa-portal-first-quality-2026-12-24/manifest.yaml.
+  - date: '2027-03-24'
+    what: >-
+      An Ohio DNR withdrawal registration for the mill. The permit describes an intake; no
+      registration exists yet.
+    route: >-
+      The Ohio DNR Water_Withdrawal_Facility feature service, by name statewide and by
+      Defiance County registration date, with the control query.
