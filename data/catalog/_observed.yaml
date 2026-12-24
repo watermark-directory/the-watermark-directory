@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-24T02:56:34.304632+00:00'
+reconciled_at: '2026-12-24T05:11:50.793913+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4847,6 +4847,16 @@ entries:
     asof: null
     stale: false
     site_scope: site:bowling-green
+  ohio-waterwells-adams:
+    exists: true
+    sha256: db123ba28bfcac7ae316b8da7fcf805d343063d9c8f03471b9d98a9bee79455c
+    size_bytes: 170369
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:west-union
   ohio-waterwells-allen:
     exists: true
     sha256: d4466bed897c8f0b96b0ab0bead9367ef6c905ff37bfc08be14e29e1b3c717ec
@@ -4857,6 +4867,296 @@ entries:
     asof: null
     stale: false
     site_scope: site:lima
+  ohio-waterwells-athens:
+    exists: true
+    sha256: f2437efbc1a1f98b8b2f8c569cd77c7c3673a353847fc4d097546457dc607c71
+    size_bytes: 158843
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:athens
+  ohio-waterwells-auglaize:
+    exists: true
+    sha256: c7131fda45508c531cc63890d25c2b5076208cf592fbd50ff378c34a03535de1
+    size_bytes: 385063
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wapakoneta
+  ohio-waterwells-butler:
+    exists: true
+    sha256: 5089d40ab2e30250d6466adb760899f64805de9c976629b6dac662b778bebf2e
+    size_bytes: 720917
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:hamilton-middletown
+  ohio-waterwells-champaign:
+    exists: true
+    sha256: 8f7c96bed27128883ccd767815ec1b563fcd1b07551b9559ba1aaf3bdeb29390
+    size_bytes: 614528
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:urbana
+  ohio-waterwells-clark:
+    exists: true
+    sha256: b397a73a24f9de4e7d7b16e63834baf3077576766659ec91729e3a179be42750
+    size_bytes: 1170821
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:springfield
+  ohio-waterwells-clinton:
+    exists: true
+    sha256: 5efe784fe400ff7cb92b5755a03f96cefaa415197ebc37db12a0d68cc26a9e07
+    size_bytes: 282345
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wilmington
+  ohio-waterwells-coshocton:
+    exists: true
+    sha256: 7f12df753ea0a2af493cf81ac515d1ca9ac25405f969312956d6d32cd1dfac60
+    size_bytes: 578317
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:coshocton
+  ohio-waterwells-cuyahoga:
+    exists: true
+    sha256: 80036e6d864a3dbf6939f97fe72a0534f861813ccf304171839f91c239cc0bca
+    size_bytes: 1100508
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:cleveland
+  ohio-waterwells-darke:
+    exists: true
+    sha256: e818222e8ea4b5142055ad8b2e4c5d8912f345b99fd68e46d87a99b55b54e44d
+    size_bytes: 808251
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:greenville
+  ohio-waterwells-defiance:
+    exists: true
+    sha256: 157357b15275ec202fe228210bfb38994a35dfb292856aa80eef8249fdc5f303
+    size_bytes: 353923
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:defiance
+  ohio-waterwells-erie:
+    exists: true
+    sha256: b73dc2de56eac4206108c1cd366e955d57bef54488f8a436209d24e04b669ac7
+    size_bytes: 230959
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:sandusky
+  ohio-waterwells-fairfield:
+    exists: true
+    sha256: 26f469c86c0d0d41f60ad0c0b0da2abe09efce6ab66119f0ee18c7b6acd884bc
+    size_bytes: 1626875
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:lancaster
+  ohio-waterwells-franklin:
+    exists: true
+    sha256: 42dac228e0e6c11c48893613d67f97b044b1481f720422ff8c6ce601b4d79bfe
+    size_bytes: 3040072
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:columbus
+  ohio-waterwells-greene:
+    exists: true
+    sha256: 3c516a9df28f9a42b57e6638b14bacfdf4f212791abda96871cec3e797fc12f4
+    size_bytes: 1309415
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:xenia
+  ohio-waterwells-hancock:
+    exists: true
+    sha256: a52d600908378891c36808c1607e94b3dcdf4550c66415e2884820d24ab406fd
+    size_bytes: 519447
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:findlay
+  ohio-waterwells-licking:
+    exists: true
+    sha256: a4c2f5fce2cc7d2046e32c4de4db2e24017a40f4084dee5675d27d7e1dc3d85d
+    size_bytes: 2158707
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:new-albany
+  ohio-waterwells-lucas:
+    exists: true
+    sha256: dd8d10ff57bfdc2adbe459a9d1ef54df07d2f6de4dea8dd4897430d6e7ebc1a7
+    size_bytes: 939134
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:toledo
+  ohio-waterwells-mahoning:
+    exists: true
+    sha256: 8016dc2ebcbc9887d0a9ec171e35e2636ffbce29bca40efc7770b29d4958cbde
+    size_bytes: 1604585
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:youngstown
+  ohio-waterwells-mercer:
+    exists: true
+    sha256: cd50fc738d6148ddac247ed280e8396dbfc38187bb9262be1c9cb77c1f968fdb
+    size_bytes: 565653
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:fort-recovery
+  ohio-waterwells-miami:
+    exists: true
+    sha256: 50df5d89a4124a48e769d5f5ee96283dc38d4b48190f318e5f03a2bf3558bc5b
+    size_bytes: 979245
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:troy-piqua
+  ohio-waterwells-montgomery:
+    exists: true
+    sha256: 74acc56a114aaa3fba85e65dcb28f3d45064e901f04436d3254decbb970f428c
+    size_bytes: 1327037
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:wpafb
+  ohio-waterwells-pickaway:
+    exists: true
+    sha256: 86da53c50041d510c73ab09eb2043c790434d75b5952a04121e2f11c77a1ec38
+    size_bytes: 771996
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:ashville
+  ohio-waterwells-pike:
+    exists: true
+    sha256: 05e1e265556d0a5f4d9532f411a444a00db31d1cef085b83b54acb6ade2c5591
+    size_bytes: 130323
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:piketon
+  ohio-waterwells-portage:
+    exists: true
+    sha256: 9cc3dd7952617fac3b6bc49f4f4e105e641024910973ebf704a697709f7be4f7
+    size_bytes: 2035678
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:shalersville
+  ohio-waterwells-putnam:
+    exists: true
+    sha256: c4aa2e93a0097b1fdb4edfb1208bc8b6b31c3ea0de7287f7af5a4d936c63c4b9
+    size_bytes: 507213
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:ottawa
+  ohio-waterwells-richland:
+    exists: true
+    sha256: ef2e135b12a1a3306f83b26b8af86f532d6c6dc8865850957b8810af90eac4be
+    size_bytes: 1601919
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:mansfield
+  ohio-waterwells-sandusky:
+    exists: true
+    sha256: 52d3a500012a60b210a667746015e2216a7fdbd318a878b2a3f10eae70236dfa
+    size_bytes: 880004
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:fremont
+  ohio-waterwells-scioto:
+    exists: true
+    sha256: 7e758b4661968dfd4d7c0c1d37d1d768b96050c5c3f89a756db367670b220a56
+    size_bytes: 253537
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:portsmouth
+  ohio-waterwells-seneca:
+    exists: true
+    sha256: b655bd6790b9b0e8738a34339416d0b15a05fbd9c812f1fd8c221fd3fbd7f800
+    size_bytes: 486356
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:tiffin
   ohio-waterwells-shelby:
     exists: true
     sha256: f912e493f7e395e6d429dc295b9da829a65096b1b5cf9e2b80a56e22ce9c2508
@@ -4867,6 +5167,66 @@ entries:
     asof: null
     stale: false
     site_scope: site:sidney
+  ohio-waterwells-stark:
+    exists: true
+    sha256: c1e7d712300002330ed71429c7ce1a9213c7b4b3f11c4cd3714c136a4be1531f
+    size_bytes: 2770467
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:canton
+  ohio-waterwells-summit:
+    exists: true
+    sha256: 7446f8685b25364c2fc6954501bc8d0136b26c67df8ceeb105f6db71070e88c3
+    size_bytes: 2945315
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:akron
+  ohio-waterwells-trumbull:
+    exists: true
+    sha256: 762a8e0879e0dd1a84a7ad884843bcb199c894ff3eec597d1b8772d8b712b2c5
+    size_bytes: 978572
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:lordstown
+  ohio-waterwells-van-wert:
+    exists: true
+    sha256: 56c93722b7360550d53d88a72a6121d43f70184e23ee84293ba8d2f0f28e0782
+    size_bytes: 314269
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:van-wert
+  ohio-waterwells-williams:
+    exists: true
+    sha256: f46fc57e3f2753149b299601eb2d619645e89721f039dfe7a61ed7beb337a1db
+    size_bytes: 536663
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:bryan
+  ohio-waterwells-wood:
+    exists: true
+    sha256: 39773da68c2750892503c7f24f6050c94d156912e13fcd7b1a5d4dd7b0483aa4
+    size_bytes: 808530
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    site_scope: site:bowling-green
   onboard-bundle:
     exists: true
     sha256: null

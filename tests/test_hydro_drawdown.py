@@ -15,7 +15,7 @@ import pytest
 
 from watermark.config import Settings
 from watermark.hydrology import drawdown as dd
-from watermark.hydrology.aquifer import compute_aquifer_parameters
+from watermark.hydrology.aquifer import AquiferParameters, compute_aquifer_parameters
 from watermark.hydrology.connectors import ohio_waterwells as oww
 
 REPO = Path(__file__).resolve().parents[1]
@@ -25,6 +25,12 @@ ALLEN_CSV = REPO / "data" / "reference" / "ohio-waterwells" / "allen.csv"
 def _params(hydro_settings: Settings):
     inv = oww.read_inventory(ALLEN_CSV, settings=hydro_settings)
     return compute_aquifer_parameters(inv, settings=hydro_settings), inv
+
+
+def _site_scenario(params: AquiferParameters, settings: Settings) -> dd.DrawdownScenario:
+    scen = dd.site_cooling_makeup_scenario(params, settings=settings)
+    assert scen is not None
+    return scen
 
 
 # --- pure analytic ----------------------------------------------------------------------
@@ -98,7 +104,9 @@ def test_scenario_pumping_is_an_assumption_bracketed_when_given(hydro_settings: 
 def test_site_scenario_resolves_makeup_from_cooling_basis(hydro_settings: Settings) -> None:
     """The site scenario pulls makeup from the active site's cooling basis — no baked-in value."""
     params, _ = _params(hydro_settings)
-    q = dd.site_cooling_makeup_scenario(params, settings=hydro_settings).pumping_mgd
+    scen = dd.site_cooling_makeup_scenario(params, settings=hydro_settings)
+    assert scen is not None
+    q = scen.pumping_mgd
     assert q.value == 3.92 and q.source == "assumption"  # Lima's derived cooling makeup
     assert not q.has_range  # the committed makeup carries no uncertainty band (none fabricated)
 
@@ -110,7 +118,7 @@ def test_allen_limestone_dewaters(hydro_settings: Settings) -> None:
     params, inv = _params(hydro_settings)
     r = dd.compute_drawdown(
         params,
-        dd.site_cooling_makeup_scenario(params, settings=hydro_settings),
+        _site_scenario(params, hydro_settings),
         inventory=inv,
         campus_lat=40.797,
         campus_lon=-84.123,
@@ -140,7 +148,7 @@ def test_dewatering_finding_is_surfaced(hydro_settings: Settings) -> None:
     params, inv = _params(hydro_settings)
     r = dd.compute_drawdown(
         params,
-        dd.site_cooling_makeup_scenario(params, settings=hydro_settings),
+        _site_scenario(params, hydro_settings),
         inventory=inv,
         campus_lat=40.797,
         campus_lon=-84.123,
@@ -190,6 +198,82 @@ def test_a_same_named_county_in_another_state_gets_no_census(
     assert site_census_path(hydro_settings_for("lima")).name == "allen.csv"  # type: ignore[union-attr]
     sidney = dd.load_drawdown(settings=hydro_settings_for("sidney"))
     assert sidney is not None and sidney.county == "Shelby"
+
+
+# The sites whose record gives the default scenario nothing to pump, one per reason.
+_NO_STRESS = {
+    "columbus": "no disclosed facility",
+    "wpafb": "a federal enclave: cooling archetype `off`",
+    "van-wert": "a sealed dry loop: makeup ~0",
+    "findlay": "method undisclosed and no stated makeup: only the bracket envelope",
+    "west-union": "method disclosed, IT load still open: the basis cannot be derived",
+    "wilmington": "method disclosed, load a screening bracket: the stress would be one too",
+}
+
+
+@pytest.mark.parametrize("slug", list(_NO_STRESS), ids=list(_NO_STRESS))
+def test_a_county_census_alone_ships_no_drawdown_screen(
+    slug: str,
+    hydro_settings: Settings,
+    hydro_settings_for: Callable[[str], Settings],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Committing a county's census used to publish this screen for every site in the county.
+    # Columbus (no campus) shipped a cone around "the campus" at 0 MGD; Van Wert's dry loop
+    # shipped 204 "affected" wells around a field pumping nothing and turned its groundwater
+    # chapter from `gap` to `data`; Findlay would have screened an upper-bound envelope its own
+    # basis labels "NOT an estimate"; West Union raised and took the export down; Wilmington
+    # read "the aquifer cannot sustain this rate" at 1.86 MGD derived from a load its own
+    # citation calls "NOT a disclosure". Each site is handed a census here, as though its
+    # county's were committed, and each gets no screen.
+    from watermark.hydrology import aquifer
+
+    params, stand_in = _params(hydro_settings)
+    monkeypatch.setattr(aquifer, "load_site_census", lambda _settings: stand_in)
+    settings = hydro_settings_for(slug)
+
+    assert aquifer.load_aquifer_parameters(settings=settings) is not None  # the census is read
+    assert dd.site_cooling_makeup_scenario(params, settings=settings) is None
+    assert dd.load_drawdown(settings=settings) is None
+    # A sensitivity sweep is the caller's own figure, labelled as one, and still runs.
+    sweep = dd.site_cooling_makeup_scenario(params, settings=settings, makeup_mgd=1.0)
+    assert sweep is not None and "sensitivity override" in sweep.pumping_mgd.citation
+
+
+def test_a_stated_makeup_is_screened_though_the_method_is_undisclosed(
+    hydro_settings: Settings, hydro_settings_for: Callable[[str], Settings]
+) -> None:
+    # Sidney's cooling method is `unknown`, the same archetype as Findlay's. What separates them
+    # is that Sidney's makeup is on the record, so the method test must not reach it.
+    params, _ = _params(hydro_settings)
+    scen = dd.site_cooling_makeup_scenario(params, settings=hydro_settings_for("sidney"))
+    assert scen is not None and scen.pumping_mgd.value == 0.0126
+    assert "STATED on the record" in scen.pumping_mgd.citation
+
+
+def test_every_shipped_drawdown_screen_pumps_a_figure_the_record_stands_behind(
+    hydro_settings_for: Callable[[str], Settings],
+) -> None:
+    # Over whichever counties are committed: no registered site raises, and a site that ships
+    # a screen pumps more than zero, from a stated makeup or from a disclosed method applied to
+    # a load an instrument states.
+    from watermark.hydrology.cooling import derive_cooling_basis
+    from watermark.hydrology.scenario import _stated_cooling_account
+    from watermark.sites import SITES
+
+    shipped = []
+    for slug in SITES:
+        settings = hydro_settings_for(slug)
+        result = dd.load_drawdown(settings=settings)
+        if result is None:
+            continue
+        shipped.append(slug)
+        assert result.scenario.pumping_mgd.value > 0, slug
+        if _stated_cooling_account(settings) is None:
+            assert derive_cooling_basis(settings).headline_makeup() is not None, slug
+            facility = SITES[slug].facility
+            assert facility is not None and facility.it_load_grounding in dd._INSTRUMENT_LOAD, slug
+    assert {"lima", "sidney"} <= set(shipped)
 
 
 def test_every_registered_site_opens_only_its_own_countys_census(
