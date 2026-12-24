@@ -786,6 +786,39 @@ export interface CampusFloodzoneFeed {
   source_path: string;
 }
 
+// --- the State's incentive registers (`local-incentives` feed, contract 2.20.0) -----------------
+
+/** One tax figure on an annual report, as the local government filed it. `column` is the source's
+ *  own field name (it does not define `cy` or `ytd`); a null amount is a blank, never a zero. */
+export interface FiledTaxFigure {
+  property: "real" | "personal";
+  measure: "paid" | "forgone";
+  column: "cy" | "ytd" | "previous year" | "total";
+  amount_usd: number | null;
+}
+
+/** What Ohio's CRA / enterprise zone / TIF registers say about one of the site's own incentive
+ *  instruments (`LocalIncentiveItem`). `status` is a reviewed judgement; `not_found` is a fact
+ *  about the register on `register_data_date`, not evidence that nothing was filed. */
+export interface LocalIncentiveItem {
+  instrument: string;
+  register?: "cra" | "ez" | "tif" | null;
+  status: "matched" | "not_found" | "not_expected" | "outside_register";
+  matched_on?: string | null;
+  register_data_date?: string | null;
+  listed_name?: string | null;
+  agreement_number?: string | null;
+  listed_date?: string | null;
+  rate_pct?: number | null;
+  term_years?: number | null;
+  /** The first tax year the site's own instrument states for its exemption; null if none does. */
+  exemption_first_tax_year?: number | null;
+  exemption_first_tax_year_cite?: string | null;
+  reports: { report_year: number | null; figures: FiledTaxFigure[] }[];
+  source_url?: string | null;
+  citation: Citation;
+}
+
 // --- the thermal / CWA §316(a) screen (`thermal` feed, contract 1.41.0) ------------------------
 // The third cooling axis: the platform publishes cooling VOLUME (`hydrology-scenarios`) and
 // discharge CHEMISTRY (the toxics screen); these carry the discharge's HEAT

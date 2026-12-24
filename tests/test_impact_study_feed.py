@@ -32,7 +32,7 @@ from watermark.site.impact_study import (
 )
 from watermark.site.readiness import State
 
-_CV = "2.19.0"
+_CV = "2.20.0"
 
 _CHAPTER_IDS = [
     "method",
@@ -734,6 +734,41 @@ def test_fiscal_sentence_is_true_of_each_committed_register(
     model = next(r for r in rows if r["chapter"] == "fiscal")["model"]
     assert model["status"] == status
     assert reason in model["statusReasons"][0]
+
+
+def test_fiscal_caveat_does_not_deny_a_filed_figure_the_verdict_states() -> None:
+    """At `data` the disclosed-investment caveat must not say the accounting is missing."""
+    report = {
+        "report_year": 2028,
+        "figures": [
+            {"property": "real", "measure": "forgone", "column": "cy", "amount_usd": 412500}
+        ],
+    }
+    row = {
+        "register": "ez",
+        "status": "matched",
+        "matched_on": "company name and date",
+        "register_data_date": "2026-12-23",
+        "reports": [report],
+    }
+    payloads = {
+        "facility": [_facility(disclosed_investment_usd=1.0e9)],
+        "records": [_register("executed")],
+        "local-incentives": [row],
+    }
+    counts = {"facility": 1, "records": 1, "local-incentives": 1}
+    by = _build(payloads, counts)
+    model = by["fiscal"].model
+    assert model.status == "data"
+    assert len(model.caveats) == 1
+    assert "separate from the tax paid and tax forgone filed with the State" in model.caveats[0]
+    assert "accounting" not in " ".join([*model.status_reasons, *model.caveats])
+    # The balance chapter still leaves fiscal out, at `data` as at `partial`.
+    without = _build(
+        {k: v for k, v in payloads.items() if k != "local-incentives"},
+        {"facility": 1, "records": 1},
+    )
+    assert by["balance"].model == without["balance"].model
 
 
 # --- the air chapter is `data` only on a dispersion RUN ---------------------------------------
