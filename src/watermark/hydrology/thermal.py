@@ -1697,6 +1697,10 @@ def build_screen(
 
     screens: list[ThermalDischargeScreen] = []
     for fac in prof.facilities:
+        if fac.is_ended:
+            # No row at all for a withdrawn, rejected or decommissioned project (#2418). A
+            # zero-heat row would read as "screened and clean"; it was not screened.
+            continue
         model = cooling_models.resolve_cooling_model(fac)
         reject = cooling_models.reject_heat_load(fac)
         discharge_mgd = _discharge_flow_mgd(fac, model, settings) if reject else 0.0

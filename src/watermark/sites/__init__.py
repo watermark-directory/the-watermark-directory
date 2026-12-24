@@ -117,6 +117,12 @@ from watermark.sites._gis_schemas import (
     WOOD_PARCEL_SCHEMA as WOOD_PARCEL_SCHEMA,
 )
 from watermark.sites._model import (
+    FACILITY_ENDED as FACILITY_ENDED,
+)
+from watermark.sites._model import (
+    FACILITY_PROGRESS as FACILITY_PROGRESS,
+)
+from watermark.sites._model import (
     PROFILE_SETTINGS_FIELDS as PROFILE_SETTINGS_FIELDS,
 )
 from watermark.sites._model import (

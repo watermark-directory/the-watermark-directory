@@ -1673,9 +1673,20 @@ export interface NodeToxics {
   top_emitter?: string | null;
   vintage_last_year?: number | null;
 }
-/** A disclosed facility's real-world lifecycle stage (`bosc.sites.FacilityLifecycle`, #1628) — the
- *  four-stage clock the facility-status rail walks. Read off the bundle, not a hardcoded dict. */
-export type FacilityStatus = "investigation" | "confirmed" | "construction" | "live";
+/** A disclosed facility's real-world lifecycle stage (`watermark.sites.FacilityLifecycle`, #1628,
+ *  extended in #2418). The first five are the progress line the status rail walks; `live` is in
+ *  service in whole or in part, `operating` is the disclosed build complete and in service. The
+ *  last three are ENDED stages: the project stopped, and the stage says how. Read off the bundle,
+ *  not a hardcoded dict. Member order is the Python enum's, and a Python test compares the two. */
+export type FacilityStatus =
+  | "investigation"
+  | "confirmed"
+  | "construction"
+  | "live"
+  | "operating"
+  | "withdrawn"
+  | "rejected"
+  | "decommissioned";
 
 /** The disclosed data-center end-use archetype (`bosc.sites.DcEndUse`) — the SAME vocabulary as the
  *  end-use explorer's `DcKey`, aliased (not re-typed) so the two can never drift (#1628 review).
@@ -1718,6 +1729,11 @@ export interface FacilityItem {
   name: string;
   is_primary: boolean;
   status: FacilityStatus;
+  /** Ended stages only (2.24.0): the furthest progress stage the project reached, and the
+   *  citation for the ending. An ended row keeps its disclosed figures as the record of what was
+   *  proposed; take a facility to size from `campusToSize`, never from this row directly. */
+  status_reached?: FacilityStatus | null;
+  status_citation?: string | null;
   kind?: FacilityKind;
   operator?: string | null;
   operator_citation?: string | null;
@@ -1760,6 +1776,8 @@ export interface FacilityItem {
  *  campus's lifecycle status + the facility count, the per-slug source the badge reads. */
 export interface FacilitySummary {
   status: FacilityStatus;
+  /** Set only when `status` is an ended stage (2.24.0): how far the project got. */
+  status_reached?: FacilityStatus | null;
   count: number;
   primary_name: string;
   primary_operator?: string | null;

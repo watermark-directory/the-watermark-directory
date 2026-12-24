@@ -19,6 +19,7 @@ import { type BalanceUnit, type GridItLoad, buildBalanceSheet } from "@watermark
 import { buildDilution } from "@watermark/core/dilution";
 import { netSubsidyOutcomeFromFeed } from "@watermark/core/econScenarios";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import { campusToSize } from "@watermark/core/facility";
 import type { FacilityItem } from "@watermark/core/feeds";
 import { fmtUsdM } from "@watermark/core/money";
 import { withSite } from "@watermark/core/site";
@@ -29,7 +30,7 @@ const effluentCfs = dc.wwtpCfs + dc.campusFm2Cfs;
 // #1632: source the grid row's IT-load from the facility feed so this sheet matches the load
 // report and /basin. Null ⇒ buildBalanceSheet falls back to the Lima GRID_PRIORS default.
 const facilities = hasFeed("facility") ? loadFeed<FacilityItem[]>("facility") : [];
-const primary = facilities.find((f) => f.is_primary) ?? facilities[0];
+const primary = campusToSize(facilities);
 const gridItLoad: GridItLoad | null =
   primary?.it_load_mw != null
     ? { central: primary.it_load_mw, low: primary.it_load_low_mw, high: primary.it_load_high_mw }

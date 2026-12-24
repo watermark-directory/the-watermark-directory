@@ -25,6 +25,12 @@
  *  earliest phase — it routes to a lightweight "watch" page). Only `live` is selectable. */
 import { loadFeed, manifestOrNull, runWithSite } from "./bundle";
 import type { SiteTier } from "./bundle";
+import {
+  FACILITY_ENDED,
+  FACILITY_PROGRESS,
+  type FacilityProgressStatus,
+  isEndedFacilityStatus,
+} from "./facility";
 import type { DocumentCollectionItem, FacilityStatus } from "./feeds";
 import { basinForSlug, basinsOfRegion, type MajorBasin, REGIONS, STATE_NAMES } from "./placement";
 import { DEFAULT_STORY_CODENAME, SITE_BASE, siteBase } from "./routes";
@@ -390,14 +396,13 @@ export function withSitePaths(
  * dict that silently drifted from the model. `"investigation"` (the inferential floor) when the
  * site has no disclosed facility OR no committed bundle yet — never a fabricated stage.
  */
-/** The four known facility lifecycle stages — the guard that keeps a foreign/newer-minor bundle's
+/** Every known facility lifecycle stage — the guard that keeps a foreign/newer-minor bundle's
  *  unrecognized `status` string from indexing `FACILITY_STATUS_META` (or the rail) to `undefined`
- *  and crashing the render (#1628 review). */
-const FACILITY_STATUSES: ReadonlySet<FacilityStatus> = new Set([
-  "investigation",
-  "confirmed",
-  "construction",
-  "live",
+ *  and crashing the render (#1628 review). Built from the two lists in `./facility`, so a stage
+ *  cannot be known to the rail and unknown to the guard. */
+const FACILITY_STATUSES: ReadonlySet<FacilityStatus> = new Set<FacilityStatus>([
+  ...FACILITY_PROGRESS,
+  ...FACILITY_ENDED,
 ]);
 
 export function facilityStatus(slug: string): FacilityStatus {
@@ -417,6 +422,19 @@ export function facilityStatus(slug: string): FacilityStatus {
 export function facilityStatusOrNull(slug: string): FacilityStatus | null {
   const status = manifestOrNull(slug)?.facility?.status;
   return status && FACILITY_STATUSES.has(status) ? status : null;
+}
+
+/**
+ * How far an ENDED project got (#2418): the furthest progress stage it reached before it was
+ * withdrawn, rejected or decommissioned. `null` for a project that has not ended, and for an
+ * ended one whose bundle does not say — the rail then fills no step, which is the honest
+ * reading of a stage nobody recorded.
+ */
+export function facilityReached(slug: string): FacilityProgressStatus | null {
+  const block = manifestOrNull(slug)?.facility;
+  if (!block || !isEndedFacilityStatus(block.status)) return null;
+  const reached = block.status_reached;
+  return FACILITY_PROGRESS.find((s) => s === reached) ?? null;
 }
 
 /**
@@ -528,23 +546,39 @@ export const FACILITY_STATUS_META: Record<
   confirmed: { label: "Confirmed", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
   construction: { label: "Under construction", color: "#855a0e", bg: "#efe6d0", dot: "#855a0e" },
   live: { label: "Live", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
+  operating: { label: "Operating", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
+  // Ended stages take the ink, not the forest signal and not a warning color: the project
+  // stopped, which is a fact about it and no verdict on it.
+  withdrawn: { label: "Withdrawn", color: "#2c332e", bg: "#dcd8cb", dot: "#2c332e" },
+  rejected: { label: "Rejected", color: "#2c332e", bg: "#dcd8cb", dot: "#2c332e" },
+  decommissioned: { label: "Decommissioned", color: "#2c332e", bg: "#dcd8cb", dot: "#2c332e" },
 };
 
 /**
- * The facility lifecycle in order — the stepped progress rail (#401). The 4-stage indicator
- * on a facility/record header walks this sequence: completed stages are filled, the current
- * stage is highlighted in its status color, and future stages are muted. The short labels are
- * the rail's tick captions (the long forms live in `FACILITY_STATUS_META`).
+ * The facility's progress line in order — the stepped rail (#401, five stages since #2418). The
+ * indicator on a facility/record header walks this sequence: completed stages are filled, the
+ * current stage is highlighted in its status color, and future stages are muted. The short labels
+ * are the rail's tick captions (the long forms live in `FACILITY_STATUS_META`).
+ *
+ * `live` was captioned "Operational" while it was the last stage. It is "In service" now that
+ * `operating` follows it: a campus running 30 of a contracted 150 MW is in service and is not
+ * yet the build that was approved. The ended stages are not on this line. The rail draws one
+ * after the step the project reached.
  */
-export const FACILITY_STAGES: readonly { status: FacilityStatus; short: string }[] = [
+export const FACILITY_STAGES: readonly { status: FacilityProgressStatus; short: string }[] = [
   { status: "investigation", short: "Investigation" },
   { status: "confirmed", short: "Confirmed" },
   { status: "construction", short: "Construction" },
-  { status: "live", short: "Operational" },
+  { status: "live", short: "In service" },
+  { status: "operating", short: "Operating" },
 ];
 
-/** The 0-based position of a facility status within `FACILITY_STAGES` — the rail's current step. */
-export function facilityStageIndex(status: FacilityStatus): number {
+/**
+ * The 0-based position of a facility status within `FACILITY_STAGES` — the rail's current step.
+ * `-1` for an ended stage, which has no position of its own: pass the stage the project
+ * reached ({@link facilityReached}) to place it.
+ */
+export function facilityStageIndex(status: FacilityStatus | null): number {
   return FACILITY_STAGES.findIndex((s) => s.status === status);
 }
 

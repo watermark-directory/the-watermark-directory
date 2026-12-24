@@ -3374,12 +3374,14 @@ a.hublede-chip:hover { border-color: var(--bosc-forest); color: var(--bosc-fores
 .netsite-kicker { font-size: var(--fs-micro); letter-spacing: 1.3px; text-transform: uppercase; color: var(--bosc-muted); font-weight: 700; }
 .netsite-kicker--dark { color: #bcd2c4; }
 
-/* Facility-status rail (#401) — the 4-stage facility-clock indicator on a facility/record
-   header. `--fsr-accent`/`--fsr-accent-bg` are set inline from FACILITY_STATUS_META (the
-   current stage's color); stages up to current are filled, future stages stay muted. */
-.fsr { display: inline-flex; flex-direction: column; gap: var(--sp-2); }
+/* Facility-status rail (#401) — the facility-clock indicator on a facility/record header.
+   `--fsr-accent`/`--fsr-accent-bg` are set inline from FACILITY_STATUS_META (the current
+   stage's color); stages up to current are filled, future stages stay muted. `--fsr-cols` is
+   the step count: the five progress stages, plus one closing marker on an ended project
+   (#2418), whose unreached steps are struck through. */
+.fsr { display: inline-flex; flex-direction: column; gap: var(--sp-2); max-width: 100%; }
 .fsr-kicker { font-size: var(--fs-nano); letter-spacing: 1.3px; text-transform: uppercase; color: var(--bosc-muted); font-weight: 700; }
-.fsr-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(64px, 1fr)); }
+.fsr-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--fsr-cols, 5), minmax(0, 1fr)); width: calc(var(--fsr-cols, 5) * 76px); max-width: 100%; }
 .fsr-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); text-align: center; }
 .fsr-step::before {
   content: ""; position: absolute; top: 13px; left: -50%; right: 50%; height: 2px; background: var(--bosc-rule); z-index: 0;
@@ -3398,9 +3400,21 @@ a.hublede-chip:hover { border-color: var(--bosc-forest); color: var(--bosc-fores
   box-shadow: 0 0 0 3px var(--fsr-accent-bg);
 }
 .fsr-step.is-current .fsr-label { color: var(--fsr-accent); font-weight: 800; }
+.fsr-step.is-unreached .fsr-label { text-decoration: line-through; }
+.fsr-step.is-unreached .fsr-node { border-style: dashed; }
+.fsr-step.is-end .fsr-node { background: var(--fsr-accent); color: var(--bosc-bg); border-color: var(--fsr-accent); }
+.fsr-step.is-end .fsr-label { color: var(--fsr-accent); font-weight: 800; }
 .fsr.is-compact .fsr-node { width: 22px; height: 22px; font-size: var(--fs-micro); }
 .fsr.is-compact .fsr-step::before { top: 11px; }
 .fsr.is-compact .fsr-label { font-size: var(--fs-micro); }
+/* On a phone the rail may run wider than its padded column, up to the viewport: six steps
+   (an ended project) need every pixel, and a caption broken mid-word reads worse than a rail
+   that sits a little proud of the text above it. */
+@media (max-width: 480px) {
+  .fsr { max-width: none; }
+  .fsr-track { width: min(calc(var(--fsr-cols, 5) * 76px), calc(100vw - 12px)); max-width: none; }
+  .fsr-label { font-size: var(--fs-nano); }
+}
 .netsite-stages { background: var(--bosc-bg); border: 1px solid var(--bosc-rule); border-radius: 14px; box-shadow: 0 10px 30px rgba(20, 24, 40, 0.08); overflow: hidden; margin-bottom: 1.8rem; }
 .netsite-stages-head { padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid #ece8dc; display: flex; align-items: center; gap: var(--sp-3); }
 .netsite-stages-count { margin-left: auto; font-size: var(--fs-meta); color: var(--bosc-muted); font-family: var(--bosc-mono); }

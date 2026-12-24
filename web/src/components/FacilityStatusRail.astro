@@ -1,17 +1,24 @@
 ---
 /**
- * Facility-status rail (#401) — the in-header, 4-stage progress indicator for the *facility*
- * clock (investigation → confirmed → construction → live), the in-context version of the
- * facility chip on the directory hub / coming-soon scorecard (#398). A facility/record header
- * uses it to show where that data-center campus sits in its real-world lifecycle.
+ * Facility-status rail (#401) — the in-header progress indicator for the *facility* clock
+ * (investigation → confirmed → construction → in service → operating), the in-context version
+ * of the facility chip on the directory hub / coming-soon scorecard (#398). A facility/record
+ * header uses it to show where that facility sits in its real-world lifecycle.
  *
- * The two clocks stay distinct: this is the data center in the ground, NOT our site-build
+ * The two clocks stay distinct: this is the facility in the ground, NOT our site-build
  * `status`. Pure SSR markup + CSS, no JS island. Stages up to the current one are filled in
  * the current stage's status color (FACILITY_STATUS_META); future stages are muted.
+ *
+ * A project that ENDED (#2418: withdrawn, rejected, decommissioned) is drawn as the line it
+ * walked and then a stop. The steps it reached stay filled, the ones it never reached are struck
+ * through, and a closing marker names how it ended. The rail does not shorten to the stages
+ * reached: the steps not taken are what the ending means.
  */
+import { isEndedFacilityStatus } from "@watermark/core/facility";
 import {
   FACILITY_STAGES,
   FACILITY_STATUS_META,
+  facilityReached,
   facilityStageIndex,
   facilityStatus,
 } from "@watermark/core/sites";
@@ -27,30 +34,51 @@ interface Props {
 const { slug, place, compact = false } = Astro.props;
 
 const status = facilityStatus(slug);
-const current = facilityStageIndex(status);
+const ended = isEndedFacilityStatus(status);
+// An ended project sits at the last step it reached; -1 when the bundle does not say, and then
+// no step is filled.
+const current = facilityStageIndex(ended ? facilityReached(slug) : status);
+// Each step's state, computed here and not in the template: the Astro compiler reads a bare
+// `<` comparison inside markup as the start of a tag.
+const stepState = (i: number): string => {
+  if (ended) return i <= current ? "is-done" : "is-unreached";
+  if (i === current) return "is-current";
+  return i < current ? "is-done" : "is-future";
+};
+const steps = FACILITY_STAGES.map((stage, i) => ({ short: stage.short, state: stepState(i) }));
 const meta = FACILITY_STATUS_META[status];
 const subject = place ? `${place}'s facility` : "This facility";
-const a11y = `Facility lifecycle: ${subject} is at stage ${current + 1} of ${FACILITY_STAGES.length} — ${meta.label}.`;
+const total = FACILITY_STAGES.length;
+const a11y = ended
+  ? current >= 0
+    ? `Facility lifecycle: ${subject} was ${meta.label.toLowerCase()} after reaching stage ${current + 1} of ${total}, ${FACILITY_STAGES[current].short}.`
+    : `Facility lifecycle: ${subject} was ${meta.label.toLowerCase()}. The stage it reached is not on record.`
+  : `Facility lifecycle: ${subject} is at stage ${current + 1} of ${total} — ${meta.label}.`;
 ---
 
 <div
-  class:list={["fsr", { "is-compact": compact }]}
-  style={`--fsr-accent:${meta.color};--fsr-accent-bg:${meta.bg}`}
+  class:list={["fsr", { "is-compact": compact, "is-ended": ended }]}
+  style={`--fsr-accent:${meta.color};--fsr-accent-bg:${meta.bg};--fsr-cols:${total + (ended ? 1 : 0)}`}
   role="img"
   aria-label={a11y}
 >
   <span class="fsr-kicker" aria-hidden="true">Facility</span>
   <ol class="fsr-track">
     {
-      FACILITY_STAGES.map((stage, i) => {
-        const state = i < current ? "is-done" : i === current ? "is-current" : "is-future";
-        return (
-          <li class:list={["fsr-step", state]}>
-            <span class="fsr-node" aria-hidden="true">{i < current ? "✓" : i + 1}</span>
-            <span class="fsr-label">{stage.short}</span>
-          </li>
-        );
-      })
+      steps.map((step, i) => (
+        <li class:list={["fsr-step", step.state]}>
+          <span class="fsr-node" aria-hidden="true">{step.state === "is-done" ? "✓" : i + 1}</span>
+          <span class="fsr-label">{step.short}</span>
+        </li>
+      ))
+    }
+    {
+      ended && (
+        <li class="fsr-step is-end">
+          <span class="fsr-node" aria-hidden="true">×</span>
+          <span class="fsr-label">{meta.label}</span>
+        </li>
+      )
     }
   </ol>
 </div>

@@ -32,7 +32,7 @@ from watermark.site.impact_study import (
 )
 from watermark.site.readiness import State
 
-_CV = "2.23.0"
+_CV = "2.24.0"
 
 _CHAPTER_IDS = [
     "method",
@@ -112,6 +112,46 @@ def _build(
 
 
 # --- verdicts: row counts + probes, never presence alone -----------------------------------
+def _ended_facility(status: str = "rejected") -> dict[str, Any]:
+    return {
+        "key": "campus",
+        "name": "Campus",
+        "is_primary": True,
+        "status": status,
+        "status_reached": "confirmed",
+        "status_citation": "Res. 26-101",
+        "it_load_mw": 250.0,
+        "it_load_low_mw": 250.0,
+        "it_load_high_mw": 300.0,
+        "cooling_model": "evaporative_tower",
+    }
+
+
+@pytest.mark.parametrize("status", ["withdrawn", "rejected", "decommissioned"])
+def test_an_ended_project_is_not_computed_and_says_why(status: str) -> None:
+    """#2418: the study computes what a project would draw, and an ended one draws nothing."""
+    by = _build({"facility": [_ended_facility(status)]}, {"facility": 1})
+    reason = (
+        f"The project was {status}: Res. 26-101. There is no load to compute this chapter "
+        "for; what was proposed stays on the facility record."
+    )
+    for chapter in ("project", "water-supply", "heat", "air", "balance"):
+        m = by[chapter].model
+        assert m.status == "na", chapter
+        # Not "No disclosed project": a rejected project is on the record.
+        assert m.status_reasons == [reason], chapter
+        assert m.stats == [] and m.gaps == []
+    # No row is keyed to the ended facility, so the frontend's null match holds.
+    assert all(r.facility_key is None for r in by.values())
+
+
+def test_a_project_still_under_way_is_computed_as_before() -> None:
+    row = _ended_facility("construction") | {"status_reached": None, "status_citation": None}
+    by = _build({"facility": [row]}, {"facility": 1})
+    assert by["project"].model.status != "na"
+    assert any(s.label == "IT load" for s in by["project"].model.stats)
+
+
 def test_facility_less_site_watches_instead_of_scolding() -> None:
     by = _build({}, {}, facility_domain="absent")
     # Project-dependent chapters are `na` (watch state) — never `gap` — and carry nothing.

@@ -53,6 +53,7 @@ from watermark.site.feeds import (
     StudyStat,
 )
 from watermark.site.readiness import State
+from watermark.sites import FACILITY_ENDED
 
 # --- JS-parity primitives ---------------------------------------------------------------
 # The frontend formats every display string with JS semantics (`format.ts`, template
@@ -157,6 +158,9 @@ class _ChapterDef:
 
 
 _NA_REASON = "No disclosed project — this chapter is computed the day one is on the record."
+# The ended lifecycle stages (#2418), as the `facility` feed spells them. Read from the model so
+# a stage added there cannot be missed here.
+_ENDED_STATUSES = frozenset(s.value for s in FACILITY_ENDED)
 
 # The chapters whose screens the balance chapter aggregates (feed-shaped verdicts only).
 # The record groups the two corpus-keyed chapters screen on (`study.ts` `ASSEMBLY_GROUPS` /
@@ -879,10 +883,44 @@ def fiscal_verdict(
     return (status, [head, *register])
 
 
-def _resolve_facility(ctx: _Ctx) -> dict[str, Any] | None:
-    """The primary campus row (`resolveStudyFacility` with no key — the v1 emission)."""
+def _primary_row(ctx: _Ctx) -> dict[str, Any] | None:
     rows = _rows(ctx, "facility")
     return next((r for r in rows if r.get("is_primary")), rows[0] if rows else None)
+
+
+def _resolve_facility(ctx: _Ctx) -> dict[str, Any] | None:
+    """The primary campus row (`resolveStudyFacility` with no key — the v1 emission).
+
+    ``None`` when that project has ENDED (#2418). The study computes what a project would draw,
+    and a withdrawn, rejected or decommissioned one draws nothing: its project-dependent
+    chapters read ``na`` (:func:`_na_reason`) and no composer is handed its disclosed load.
+    """
+    row = _primary_row(ctx)
+    if row is not None and row.get("status") in _ENDED_STATUSES:
+        return None
+    return row
+
+
+def _na_reason(ctx: _Ctx) -> str:
+    """Why a project-dependent chapter is not applicable (`studyNaReason` in ``study.ts``).
+
+    "No disclosed project" would be false of a project that ended: it is on the record, with a
+    citation for its ending. The two cases share a verdict and not a sentence.
+    """
+    row = _ended_row(ctx)
+    if row is None:
+        return _NA_REASON
+    cited = f": {row['status_citation']}" if row.get("status_citation") else ""
+    return (
+        f"The project was {row['status']}{cited}. There is no load to compute this chapter "
+        "for; what was proposed stays on the facility record."
+    )
+
+
+def _ended_row(ctx: _Ctx) -> dict[str, Any] | None:
+    """The primary facility row when its project has ended, else ``None``."""
+    row = _primary_row(ctx)
+    return row if row is not None and row.get("status") in _ENDED_STATUSES else None
 
 
 _AIR_PROGRAM = re.compile(r"\bair\b", re.IGNORECASE)
@@ -1248,7 +1286,12 @@ def _availability(d: _ChapterDef, ctx: _Ctx) -> tuple[StudyChapterStatus, list[s
     """A chapter's verdict — feed presence + row counts + content probes (`chapterAvailability`)."""
     facility = _resolve_facility(ctx)
     if d.project_dependent and facility is None:
-        return ("na", [_NA_REASON])
+        return ("na", [_na_reason(ctx)])
+    # The project chapter is not project-dependent (with no project, it IS the gap). With an
+    # ended one it would otherwise read `data` over an empty composition, since the facility
+    # feed is present and the composer is handed nothing. Say what happened instead (#2418).
+    if d.id == "project" and _ended_row(ctx) is not None:
+        return ("na", [_na_reason(ctx)])
     if d.derive is not None:
         return _derive(d, ctx, facility)
 

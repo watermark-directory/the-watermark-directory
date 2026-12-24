@@ -106,22 +106,62 @@ class CoolingModelType(StrEnum):
 
 
 class FacilityLifecycle(StrEnum):
-    """A disclosed facility's real-world lifecycle stage (#1628) — the four-stage clock the
-    frontend's facility-status rail walks (``investigation → confirmed → construction → live``).
+    """A disclosed facility's real-world lifecycle stage (#1628, extended in #2418).
 
-    The 1:1 Python peer of the TS ``FacilityStatus`` in ``web/packages/core/src/sites.ts``; the
-    frontend now reads this off the bundle instead of a hand-maintained per-slug dict. Distinct
-    from the SITE-BUILD status (how far along OUR website is) and from
-    :class:`watermark.facility.candidate.CandidateStatus` (the richer discovery-stage vocabulary a
-    swept candidate carries — mapped to this at promotion). ``investigation`` is the honest floor
-    for a site with **no** disclosed facility; a site that *has* a :class:`SiteFacility` is at least
+    Five stages form the **progress line** the frontend's facility-status rail walks
+    (:data:`FACILITY_PROGRESS`): ``investigation → confirmed → construction → live →
+    operating``. Three more are **ended** stages (:data:`FACILITY_ENDED`): the project stopped,
+    and the stage says how. Until #2418 the line ended at ``live``, so the record had no way to
+    say a project was refused, pulled, or shut down, and a rejected project could only be left
+    off the model entirely.
+
+    ``live`` and ``operating`` are different claims. ``live`` is *in service*: energized and
+    running, in whole or in part (Findlay's 30 MW of a contracted 150). ``operating`` is the
+    disclosed build *complete* and in service, which is the point from which what was promised
+    at approval can be held against what happened (#2421). A stage is set on what an instrument
+    says; no profile was re-graded when ``operating`` was added.
+
+    An ended stage is one value in this enum and not a separate flag on purpose. Every reader
+    switches on ``status``, and a flag beside it is a field a reader can ignore: a rejected
+    project would go on rendering as ``confirmed`` wherever nobody thought to check. What the
+    flag would have preserved, how far the project got, is carried by
+    :attr:`SiteFacility.status_reached`, which an ended facility must state.
+
+    The 1:1 Python peer of the TS ``FacilityStatus`` in ``web/packages/core/src/feeds.ts``; the
+    frontend reads this off the bundle. Distinct from the SITE-BUILD status (how far along OUR
+    website is) and from :class:`watermark.facility.candidate.CandidateStatus` (the discovery
+    vocabulary a swept candidate carries). ``investigation`` is the honest floor for a site with
+    **no** disclosed facility; a site that *has* a :class:`SiteFacility` is at least
     ``confirmed`` (a project is on the record).
     """
 
     INVESTIGATION = "investigation"  # no disclosed project yet — the inferential floor
     CONFIRMED = "confirmed"  # a project is on the record (announced / approved / disclosed)
     CONSTRUCTION = "construction"  # under construction (grading/build permit, groundbreaking)
-    LIVE = "live"  # operational / energized
+    LIVE = "live"  # in service: energized and running, in whole or in part
+    OPERATING = "operating"  # the disclosed build is complete and in service (#2421 applies)
+    # --- ended: the project stopped, and this says how ---
+    WITHDRAWN = "withdrawn"  # the proponent pulled it before it operated
+    REJECTED = "rejected"  # a public body refused it before it operated
+    DECOMMISSIONED = "decommissioned"  # it ran, and has been shut down
+
+
+# The progress line, in order: the stages a project moves forward through. The rail walks it.
+FACILITY_PROGRESS: tuple[FacilityLifecycle, ...] = (
+    FacilityLifecycle.INVESTIGATION,
+    FacilityLifecycle.CONFIRMED,
+    FacilityLifecycle.CONSTRUCTION,
+    FacilityLifecycle.LIVE,
+    FacilityLifecycle.OPERATING,
+)
+# The ended stages, each with the progress stages it can have ended FROM. A project that never
+# ran is withdrawn or rejected from `confirmed` or `construction`; only one that ran can be
+# decommissioned. `investigation` is on neither list: it means there is no facility to end.
+FACILITY_ENDED: dict[FacilityLifecycle, tuple[FacilityLifecycle, ...]] = {
+    FacilityLifecycle.WITHDRAWN: (FacilityLifecycle.CONFIRMED, FacilityLifecycle.CONSTRUCTION),
+    FacilityLifecycle.REJECTED: (FacilityLifecycle.CONFIRMED, FacilityLifecycle.CONSTRUCTION),
+    FacilityLifecycle.DECOMMISSIONED: (FacilityLifecycle.LIVE, FacilityLifecycle.OPERATING),
+}
 
 
 class DcEndUse(StrEnum):
@@ -441,6 +481,13 @@ class SiteFacility(BaseModel):
     name: str
     key: str = ""
     status: FacilityLifecycle
+    # For an ENDED facility only (#2418): the furthest progress stage it reached before it was
+    # withdrawn, rejected or decommissioned, and the citation for the ending itself. Both are
+    # required on an ended stage and forbidden on any other. "The county rejected it" is a
+    # claim about a public act, so it never rides on a code comment the way a progress stage's
+    # basis can; and without the stage reached, "rejected" would erase whether ground was broken.
+    status_reached: FacilityLifecycle | None = None
+    status_citation: str | None = None
     # What kind of facility this is (#1664). Defaults to ``data_center`` — every campus in the
     # network — so no existing profile changes. ``federal_installation`` swaps the data-center
     # dimensions for the ``installation`` block below.
@@ -672,6 +719,43 @@ class SiteFacility(BaseModel):
         return self
 
     @model_validator(mode="after")
+    def _ended_stage_consistent(self) -> SiteFacility:
+        """An ended facility states how far it got and cites its ending; no other one may.
+
+        The two fields exist only to qualify an ended stage. On a progress stage they would be
+        a second, unchecked opinion about where the project stands.
+        """
+        allowed = FACILITY_ENDED.get(self.status)
+        if allowed is None:
+            stray = [
+                name
+                for name, value in (
+                    ("status_reached", self.status_reached),
+                    ("status_citation", self.status_citation),
+                )
+                if value is not None
+            ]
+            if stray:
+                raise ValueError(
+                    f"{stray} qualify an ended stage (withdrawn / rejected / decommissioned); "
+                    f"status={self.status.value} is a progress stage and carries neither"
+                )
+            return self
+        if self.status_reached not in allowed:
+            got = self.status_reached.value if self.status_reached else None
+            raise ValueError(
+                f"a {self.status.value} facility must state status_reached, one of "
+                f"{[s.value for s in allowed]} (got {got}) — the furthest stage it reached "
+                f"before it ended"
+            )
+        if not (self.status_citation or "").strip():
+            raise ValueError(
+                f"a {self.status.value} facility must cite the ending in status_citation — the "
+                f"vote, letter, notice or filing that says so"
+            )
+        return self
+
+    @model_validator(mode="after")
     def _override_citations_paired(self) -> SiteFacility:
         # The IT-load triple moves together: all three set (a bracketed load) or all None (the
         # load is entirely [open] — a disclosed facility, e.g. a rezoning-only second campus,
@@ -870,6 +954,16 @@ class SiteFacility(BaseModel):
     def is_data_center(self) -> bool:
         """True for a data-center campus — the subject the power / cooling / air models size."""
         return self.kind is FacilityKind.DATA_CENTER
+
+    @property
+    def is_ended(self) -> bool:
+        """True once the project has stopped: withdrawn, rejected, or decommissioned (#2418).
+
+        An ended facility stays on the record, with everything the instruments said about it.
+        What it loses is a present tense: there is no load to size, so nothing that models a
+        campus may read it (:attr:`SiteProfile.campus`).
+        """
+        return self.status in FACILITY_ENDED
 
     @property
     def has_disclosed_stack(self) -> bool:
@@ -1529,9 +1623,17 @@ class SiteProfile(BaseModel):
         demand→price sensitivity, the basin activity summary) reads this; everything that asks
         "does this site have a documented facility at all" (readiness, the facility feed) keeps
         reading :attr:`facility`.
+
+        An **ended** data center is refused the same way (#2418). A rejected, withdrawn or
+        decommissioned project keeps its place on the record and its disclosed figures in the
+        facility feed, but a cooling demand, a genset dispatch or a demand-pressure estimate
+        for it would describe a load that is not coming. The refusal is here, in the one
+        accessor every campus model already reads, and not in each model.
         """
         fac = self.facility
-        return fac if fac is not None and fac.is_data_center else None
+        if fac is None or not fac.is_data_center or fac.is_ended:
+            return None
+        return fac
 
     @property
     def has_facility_power_basis(self) -> bool:

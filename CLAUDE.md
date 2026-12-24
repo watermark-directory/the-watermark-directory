@@ -295,7 +295,15 @@ questions where the binary saw 2, and nothing could detect the gap.
   `federal_installation` (WPAFB), which carries a `FederalInstallation` block and has the
   IT-load / genset / cooling dimensions **forbidden at the type level** so a base can't be sized
   as a campus. Anything that models a campus reads the narrower `SiteProfile.campus`, not
-  `.facility`. Its land comes from the DoD **MIRTA** register (`watermark.connectors.federal`)
+  `.facility`. **The lifecycle does not end at `live`** (#2418): `FacilityLifecycle` runs
+  `investigation → confirmed → construction → live → operating` (`live` is in service in whole
+  or in part; `operating` is the disclosed build complete), and a project can end as
+  `withdrawn`, `rejected` or `decommissioned`. An ended facility must state `status_reached`
+  and cite the ending in `status_citation`; it stays on the record with its disclosed figures,
+  and `.campus` is `None` for it, so no model sizes a load that is not coming. The frontend's
+  one seam for the same refusal is `campusToSize` in `@watermark/core`'s `facility.ts` — a page
+  that sizes a campus never reads the primary `facility` row directly. A stage is set on what
+  an instrument says; adding `operating` re-graded no profile. Its land comes from the DoD **MIRTA** register (`watermark.connectors.federal`)
   because a federal enclave is off the county tax rolls and will never appear in a CAMA parcel
   layer, and its toxics row is reduced against **its own reporting county**, which for a
   straddling base is not the site's `rsei_fips` — `watermark enclave` writes the committed set,

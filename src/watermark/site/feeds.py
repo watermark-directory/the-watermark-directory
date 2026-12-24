@@ -923,7 +923,19 @@ from watermark.sites import (
 #   page; a per-site listing of "this site's sources" there had no way to leave out another
 #   site's parcel layer. Both additive for feed readers; a pre-2.23 schema rejects the new
 #   keys — MINOR, schema refresh required.
-CONTRACT_VERSION = "2.23.0"
+# 2.24.0: the facility lifecycle does not end at `live` (#2418). `FacilityLifecycle` — the
+#   `status` of `facility[]`, `manifest.facility` and `network[].activity.facility_status` —
+#   gains `operating` (the disclosed build complete and in service; `live` now means in service
+#   in whole or in part) and three ENDED stages: `withdrawn`, `rejected`, `decommissioned`.
+#   `facility[].status_reached` / `status_citation` and `manifest.facility.status_reached` are
+#   set only on an ended stage: the furthest progress stage reached, and the citation for the
+#   ending. No committed profile uses a new stage yet, so no exported value changes.
+#   An ended data center is not a campus: `network[].activity.it_load_mw` is null for it while
+#   `has_disclosed_facility` stays true and `facility_status` carries the ended stage.
+#   A reader that switches on `status` must handle the four new members; one that floors an
+#   unrecognized stage to `investigation` would show a rejected project as never disclosed.
+#   Additive fields, a widened enum — MINOR, schema refresh required.
+CONTRACT_VERSION = "2.24.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1100,7 +1112,15 @@ class FacilityItem(BaseModel):
     key: str  # the facility's stable slug (unique within a site)
     name: str  # display identity, e.g. "Project BOSC"
     is_primary: bool  # the first/modeled campus (drives the water/power/air math)
-    status: FacilityLifecycle  # investigation | confirmed | construction | live
+    # The lifecycle stage (2.24.0 widened it): the progress line investigation | confirmed |
+    # construction | live | operating, or an ENDED stage withdrawn | rejected | decommissioned.
+    status: FacilityLifecycle
+    # Ended stages only (2.24.0, #2418): the furthest progress stage the project reached before
+    # it ended, and the citation for the ending. Both null on a progress stage. An ended row
+    # keeps its disclosed figures below as the record of what was proposed or once ran; no
+    # campus model reads them (`SiteProfile.campus` is None for it).
+    status_reached: FacilityLifecycle | None = None
+    status_citation: str | None = None
     # What KIND of facility this row is (#1664). Every row before the enclave seam was a
     # `data_center`, which is the default, so this discriminates rather than reclassifies. A
     # `federal_installation` row carries none of the data-center columns below (they are forbidden
@@ -1170,6 +1190,9 @@ class FacilitySummary(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     status: FacilityLifecycle  # the PRIMARY campus's lifecycle stage — drives the site badge
+    # Set only when `status` is an ended stage (2.24.0): how far the project got, so the status
+    # rail can fill the steps it reached and stop there.
+    status_reached: FacilityLifecycle | None = None
     count: int  # number of disclosed facilities on the site
     primary_name: str
     primary_operator: str | None = None

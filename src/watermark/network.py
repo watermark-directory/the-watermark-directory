@@ -346,6 +346,10 @@ def _activity_summary(facility: SiteFacility | None, count: int) -> str:
     a facility whose IT load is entirely ``[open]`` (never the primary today, but guarded)."""
     if facility is None:
         return "no disclosed data-center facility"
+    if facility.is_ended:
+        # No load figure beside an ended project: whatever was disclosed is what was proposed
+        # or what once ran, and printing it here would read as a present demand.
+        return f"data-center project {facility.status.value} — no load to model"
     load = (
         f"IT load ~{facility.it_load_mw:g} MW"
         if facility.it_load_mw is not None
@@ -385,6 +389,9 @@ def build_basin_network(
         # federal installation is a facility that is emphatically not that. Counting WPAFB's
         # enclave here would read as "disclosed data-center facility" on an Air Force base.
         facility = prof.campus
+        # The primary data center whether or not it is still a campus to size (#2418): an ended
+        # project has no load, but it has a stage, and "no disclosed facility" would be false.
+        subject = prof.facility if prof.facility and prof.facility.is_data_center else None
         dc_count = sum(1 for f in prof.facilities if f.is_data_center)
         nodes.append(
             WatershedNode(
@@ -402,13 +409,13 @@ def build_basin_network(
                 economy=_economy_of(base),
                 toxics=_toxics_of(inv),
                 activity=NodeActivity(
-                    has_disclosed_facility=facility is not None,
+                    has_disclosed_facility=subject is not None,
                     facility_count=dc_count,
-                    facility_status=facility.status if facility else None,
-                    operator=facility.operator if facility else None,
-                    end_use=facility.end_use if facility else None,
+                    facility_status=subject.status if subject else None,
+                    operator=subject.operator if subject else None,
+                    end_use=subject.end_use if subject else None,
                     it_load_mw=facility.it_load_mw if facility else None,
-                    summary=_activity_summary(facility, dc_count),
+                    summary=_activity_summary(subject, dc_count),
                 ),
             )
         )

@@ -248,10 +248,16 @@ def resolve_cooling_model(
 
     A facility that never set ``cooling_model`` carries the field default ``unknown`` —
     it must never silently inherit the water-intensive evaporative model (#1054).
+
+    An **ended** facility resolves to ``off`` (#2418). A rejected, withdrawn or decommissioned
+    project keeps the cooling method its record disclosed, but there is no load behind it, and
+    the archetype it once claimed would publish a water demand for a campus that is not coming.
+    An explicit override still wins: a sensitivity run asking "what if it had been built" is
+    a question someone asked, not a figure the record asserts.
     """
     if override is not None:
         return CoolingModelType(override)
-    if facility is None:
+    if facility is None or facility.is_ended:
         return CoolingModelType.OFF
     return facility.cooling_model
 
@@ -279,6 +285,10 @@ def _resolve_it_load(
     """
     if params.it_load_mw is not None:
         it = it_low = it_high = params.it_load_mw
+    elif facility is not None and facility.is_ended:
+        # The disclosed load of an ended project is what was proposed or what once ran (#2418).
+        # It is not a load to derive makeup, blowdown or rejected heat from.
+        return None
     elif facility is not None and facility.it_load_mw is not None:
         it = facility.it_load_mw
         it_low = facility.it_load_low_mw if facility.it_load_low_mw is not None else it

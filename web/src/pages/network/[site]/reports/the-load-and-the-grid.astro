@@ -31,6 +31,7 @@ import {
 import { buildBackupRecord, buildGridBaseline } from "@watermark/core/gridBackdrop";
 import { promisedJobs } from "@watermark/core/econScenarios";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import { campusToSize } from "@watermark/core/facility";
 import type { FacilityItem } from "@watermark/core/feeds";
 import { buildDilution } from "@watermark/core/dilution";
 import { round } from "@watermark/core/format";
@@ -42,7 +43,7 @@ import { withBase, withSite } from "@watermark/core/site";
 // same `it_load_mw` /basin sums — instead of a hardcoded band. Falls back to the Lima GRID_PRIORS
 // when a facility carries no disclosed load.
 const facilities = hasFeed("facility") ? loadFeed<FacilityItem[]>("facility") : [];
-const primary = facilities.find((f) => f.is_primary) ?? facilities[0];
+const primary = campusToSize(facilities);
 const priors =
   primary?.it_load_mw != null
     ? gridPriorsFromFacility(primary.it_load_mw, primary.it_load_low_mw, primary.it_load_high_mw)
