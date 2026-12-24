@@ -27,6 +27,7 @@ from watermark.site.impact_study import build_impact_study
 from watermark.site.readiness import _inquiry_state
 from watermark.site.study_baseline import (
     BASELINES,
+    CountyIncentives,
     PlaceRecords,
     build_study_baselines,
     load_place_records,
@@ -781,6 +782,215 @@ def test_low_flows_are_joined_on_the_gage_number_the_profile_registers() -> None
     assert athens.gages == () and athens.low_flows == ()
 
 
+# --- the fiscal baseline -------------------------------------------------------------------
+
+
+def _deals(
+    cra: tuple[dict[str, str], ...] | None = None,
+    ez: tuple[dict[str, str], ...] | None = None,
+    tif: tuple[dict[str, str], ...] | None = None,
+    **extra: int,
+) -> CountyIncentives:
+    return CountyIncentives(
+        county="Test",
+        cra=(
+            (
+                {"status": "Active", "agreement_date": "2011-12-28"},
+                {"status": "Active", "agreement_date": "2025-12-15"},
+            )
+            if cra is None
+            else cra
+        ),
+        ez=(
+            (
+                {"agreement_number": "003-17-01", "agreement_date": "2017-08-17"},
+                {"agreement_number": "003-22-01", "agreement_date": ""},
+            )
+            if ez is None
+            else ez
+        ),
+        tif=(
+            (
+                {"status": "Active", "date": "2000-10-23"},
+                {"status": "Expired", "date": "1998-01-05"},
+                {"status": "Terminate", "date": ""},
+            )
+            if tif is None
+            else tif
+        ),
+        data_dates={"cra": "2026-12-17", "ez": "2026-12-23", "tif": "2026-12-23"},
+        **extra,
+    )
+
+
+def _fiscal(deals: CountyIncentives | None, *, state_fips: str = "39") -> StudyBaseline:
+    place = PlaceRecords(county_name="Test County, OH", state_fips=state_fips, incentives=deals)
+    return build_study_baselines({}, place)["fiscal"]
+
+
+def test_fiscal_baseline_counts_the_deals_each_register_holds_for_the_county() -> None:
+    b = _fiscal(_deals())
+
+    assert b.status == "partial"  # how many deals, never what they cost
+    assert len(b.status_reasons) == 1 and b.status_reasons[0].startswith("counts only")
+    assert [(s.label, s.value, s.unit, s.sub) for s in b.stats] == [
+        (
+            "Community reinvestment area agreements",
+            "2",
+            "on the register",
+            "2 marked active · Test County, OH",
+        ),
+        # The enterprise zone list carries no status, so none is claimed.
+        ("Enterprise zone agreements", "2", "on the register", "Test County, OH"),
+        (
+            "Tax increment financing projects",
+            "3",
+            "on the register",
+            "1 marked active · Test County, OH",
+        ),
+    ]
+    assert all(s.evidence == "verified" and s.basis == "grounded" for s in b.stats)
+    assert b.sources and "Test County, OH" in b.sources[0]
+    assert b.gaps == [] and len(b.caveats) == 3
+
+
+def test_fiscal_baseline_prints_no_dollar_figure() -> None:
+    rich = (
+        {"status": "Active", "agreement_date": "2024-01-16", "investment_acquisition": "35188224"},
+    )
+    b = _fiscal(_deals(cra=rich))
+
+    assert "$" not in b.model_dump_json() and "35188224" not in b.model_dump_json()
+    assert any("not the tax forgone" in c for c in b.caveats)
+
+
+def test_fiscal_table_gives_each_registers_dates_and_the_states_data_date() -> None:
+    table = _fiscal(_deals()).table
+
+    assert table is not None
+    assert [c.label for c in table.columns] == [
+        "Register",
+        "On file",
+        "Marked active",
+        "Earliest",
+        "Latest",
+        "State's data date",
+    ]
+    assert table.rows == [
+        ["Community reinvestment area", "2", "2", "2011", "2025", "2026-12-17"],
+        ["Enterprise zone", "2", "—", "2017", "2017", "2026-12-23"],  # a blank date is skipped
+        ["Tax increment financing", "3", "1", "1998", "2000", "2026-12-23"],
+    ]
+
+
+def test_a_county_with_nothing_filed_reads_zero_and_not_a_gap() -> None:
+    """The pull covers the county and found no row: a finding about what was filed."""
+    b = _fiscal(_deals(cra=(), ez=(), tif=()))
+
+    assert b.status == "partial" and [s.value for s in b.stats] == ["0", "0", "0"]
+    assert all(s.sub == "Test County, OH" for s in b.stats)
+    assert b.table is not None
+    assert b.table.rows[0] == ["Community reinvestment area", "0", "—", "—", "—", "2026-12-17"]
+    assert any("never filed is not here" in c for c in b.caveats)
+
+
+def test_fiscal_caveats_say_what_this_countys_registers_cannot_be_trusted_for() -> None:
+    twice = (
+        {"agreement_number": "233-22-01", "agreement_date": "2022-03-01"},
+        {"agreement_number": "233-22-01", "agreement_date": "2022-03-01"},
+        {"agreement_number": "233-23-04", "agreement_date": "2023-06-01"},
+    )
+    caveats = _fiscal(_deals(ez=twice, tif_shortfall=1, tif_unplaced=16)).caveats
+
+    assert len(caveats) == 6
+    assert caveats[3].startswith("The enterprise zone list repeats 1 agreement number here.")
+    assert caveats[4].startswith("The State's own map counts 1 more TIF project in this county")
+    assert caveats[5].startswith("16 TIF projects on the register name no county.")
+    plural = _fiscal(_deals(ez=(*twice, twice[2]), tif_shortfall=2)).caveats
+    assert "repeats 2 agreement numbers" in plural[3] and "2 more TIF projects" in plural[4]
+
+
+def test_fiscal_baseline_for_a_county_outside_the_pull_is_a_stated_gap() -> None:
+    ohio = _fiscal(None)
+    elsewhere = _fiscal(None, state_fips="18")
+
+    assert ohio.status == "gap" and ohio.stats == [] and ohio.table is None
+    assert "have not been pulled" in ohio.gaps[0].missing_record
+    assert ohio.gaps[0].producer is not None and "watermark" not in ohio.gaps[0].producer
+    assert "cover Ohio only" in elsewhere.gaps[0].missing_record
+
+
+def test_the_registers_are_keyed_by_county_fips_so_fort_wayne_reads_no_ohio_county() -> None:
+    """Allen County, Indiana and Allen County, Ohio share a name and nothing else."""
+    lima = load_place_records(SITES["lima"], _DATA).incentives
+    fort_wayne = load_place_records(SITES["fort-wayne"], _DATA)
+    west_union = load_place_records(SITES["west-union"], _DATA).incentives
+
+    assert lima is not None and lima.county == "Allen"
+    assert {r["network_county"] for r in (*lima.cra, *lima.ez, *lima.tif)} == {"Allen"}
+    assert fort_wayne.incentives is None
+    assert build_study_baselines({}, fort_wayne)["fiscal"].status == "gap"
+    # Adams County is in the pull with no row in any register.
+    assert west_union is not None
+    assert (west_union.cra, west_union.ez, west_union.tif) == ((), (), ())
+
+
+def _register_folder(tmp_path: Path, *, fips: str = "39003", cra_count: int = 1) -> Path:
+    import yaml
+
+    folder = tmp_path / "reference" / "odd-local-incentives"
+    folder.mkdir(parents=True)
+    (folder / "pull.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "registers": {
+                    "cra": {"source_data_date": "2026-12-17"},
+                    "tif": {"shortfall_by_county": {"Allen": 2}, "rows_without_a_county": 16},
+                },
+                "counties": {"Allen": {"fips": fips, "cra": cra_count, "ez": 0, "tif": 1}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (folder / "cra.csv").write_text(
+        "network_county,status\nAllen,Active\nWood,Active\n", encoding="utf-8"
+    )
+    (folder / "ez.csv").write_text("network_county,agreement_number\n", encoding="utf-8")
+    (folder / "tif.csv").write_text(
+        "network_county,status\nAllen,Active\n,Active\n", encoding="utf-8"
+    )
+    return tmp_path
+
+
+def test_the_loader_reads_one_countys_rows_and_the_pull_records_own_notes(tmp_path: Path) -> None:
+    deals = load_place_records(SITES["lima"], _register_folder(tmp_path)).incentives
+
+    assert deals is not None and deals.county == "Allen"
+    assert (len(deals.cra), len(deals.ez), len(deals.tif)) == (1, 0, 1)  # Wood's row is not ours
+    assert deals.data_dates == {"cra": "2026-12-17"}
+    assert (deals.tif_shortfall, deals.tif_unplaced) == (2, 16)
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [{"fips": "18003"}, {"cra_count": 5}],
+    ids=["another-countys-fips", "rows-do-not-add-up"],
+)
+def test_a_register_that_is_not_this_countys_or_out_of_step_is_treated_as_absent(
+    tmp_path: Path, kwargs: dict[str, Any]
+) -> None:
+    assert (
+        load_place_records(SITES["lima"], _register_folder(tmp_path, **kwargs)).incentives is None
+    )
+
+
+def test_a_register_file_missing_from_the_folder_is_treated_as_absent(tmp_path: Path) -> None:
+    data_dir = _register_folder(tmp_path)
+    (data_dir / "reference" / "odd-local-incentives" / "ez.csv").unlink()
+
+    assert load_place_records(SITES["lima"], data_dir).incentives is None
+
+
 # --- rule 1: a baseline never reads the facility -------------------------------------------
 
 
@@ -798,6 +1008,7 @@ def test_a_baseline_is_the_same_with_a_project_without_one_and_with_one_that_end
         climate=_climate(),
         gages=("01", "02"),
         low_flows=(_gage("01"),),
+        incentives=_deals(),
     )
     alone = build_study_baselines({"rsei": rsei}, place)
     assert all(b.status == "partial" for b in alone.values())
@@ -820,6 +1031,7 @@ def test_no_composer_is_handed_the_facility_feed(monkeypatch: pytest.MonkeyPatch
             "climate",
             "gages",
             "low_flows",
+            "incentives",
         }
         return StudyBaseline(title="T", dek="D", status="partial", stats=[_stat()], sources=["S"])
 

@@ -394,7 +394,11 @@ def test_the_shipped_feed_carries_the_place_baseline_beside_the_model(lima_bundl
         "groundwater",
         "stormwater",
         "air",
+        "fiscal",
     ]
+    deals = by["fiscal"]["baseline"]
+    assert deals["status"] == "partial" and len(deals["stats"]) == 3
+    assert deals["table"]["rows"][0][0] == "Community reinvestment area"
     flow = by["heat"]["baseline"]
     assert flow["status"] == "partial"
     assert flow["table"]["rows"][0][0] == "Ottawa River at Lima OH (04187100)"

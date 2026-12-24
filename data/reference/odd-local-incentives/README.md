@@ -12,6 +12,11 @@ exemption) are a different export, in [`../odd/`](../odd/README.md).
 carries a tax paid or forgone figure, the local government filed it and the State published it under
 that label.
 
+The three registers also carry the impact study's **fiscal baseline** (#2419,
+`watermark.site.study_baseline`): how many deals of each kind are on file for a site's county,
+shown for the place whether or not a project is disclosed there. It is keyed on the county FIPS
+code in [`pull.yaml`](pull.yaml), counts rows, and prints no dollar figure.
+
 ## Files
 
 | File | One row is | Rows |

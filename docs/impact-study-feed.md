@@ -152,7 +152,7 @@ baseline is defined for the chapter.
   reader (`studyBaseline`) and no composer; `study.guardrails.test.ts` sweeps every bundle's
   blocks for the grammar.
 
-Five baselines are defined.
+Six baselines are defined.
 
 `air` is the county's reported toxic air releases from the `rsei` feed. It is `partial` at
 every site by its own scope, since it reads the Toxics Release Inventory and no ambient
@@ -236,8 +236,33 @@ scope: it reads how little water the stream carries, and no measure of how warm 
   streams, and the thermal screen divides by those. The two differ because the years differ,
   and a caveat says neither corrects the other.
 
-The other two are open. `fiscal` has a plausible baseline and needs a per-site record the
-bundle does not read yet (local incentive registers). `balance` synthesizes the
+`fiscal` is the local property-tax deals already filed for the county: the Ohio Department
+of Development's community reinvestment area (CRA), enterprise zone (EZ) and tax increment
+financing (TIF) registers (`data/reference/odd-local-incentives/`). It shows how many of each
+are on the register, with each register's date range and the State's data date in the table.
+It is `partial` by scope: it counts deals, and reads no figure for the tax they exempt.
+
+- **Keyed by county FIPS, never by name.** The pull record (`pull.yaml`) names every county
+  it covers with its FIPS code, and the loader matches the profile's `rsei_fips` against
+  that. Fort Wayne's `18003` matches nothing, so it reads a gap and never Allen County, Ohio.
+- **A register out of step with its pull record is treated as absent.** The loader counts a
+  county's rows in each CSV against the pull record's own count and refuses on a mismatch.
+- **Zero is a finding, not a gap.** The pull lists every network county, including those with
+  no row. Adams County reads three zeros, beside the caveat that a register holds only what
+  was filed.
+- **No dollar figure, by rule.** That folder's README says an exempted value is not tax
+  forgone, the TIF register publishes no dollar figure at all, and every CRA tax figure is a
+  2022 report. A test keeps a `$` out of the block.
+- **The caveats are the register's own limits**, each from that README: a deal never filed is
+  not there; the CRA register lists agreements and not areas; the enterprise zone list repeats
+  some agreement numbers; the State's map counts more TIF projects than its export returned
+  for a few counties; and some TIF rows name no county. The last three appear only where they
+  apply.
+- **It reads the county's register, not the site's instrument.** `site-instruments.yaml`, the
+  reviewed match of a project's own deal to a row, is not read. A project's deal is counted
+  only if its local government filed it, like any other.
+
+Every project-dependent chapter but `balance` now has a baseline. `balance` synthesizes the
 screens and has no state of its own; a test keeps a baseline off it.
 
 ## 7. What deliberately did not change
