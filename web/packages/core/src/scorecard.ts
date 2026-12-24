@@ -135,14 +135,14 @@ export const TAIL_META: Record<TailClaim, { label: string; note: string }> = {
     note: "Sites without an entry are not yet assessed under this thesis — that is not the same as cleared.",
   },
   unrecorded: {
-    label: "Not on the record here",
+    label: "Not enough on file yet",
     note:
-      "A statement about the corpus, not about the site: nothing on this dimension has been " +
-      "assembled here yet. A lens reaches no verdict, so this is never a finding about the place.",
+      "This is about our records, not the place. We don't have enough on this topic to open it " +
+      "here, and that doesn't mean nothing happened.",
   },
   unmeasured: {
-    label: "No bundle committed yet",
-    note: "Registered, but nothing has been exported for it — nothing measured, which is not a zero.",
+    label: "Not started",
+    note: "On our list, but we haven't put together any records yet. That is not the same as finding none.",
   },
 };
 

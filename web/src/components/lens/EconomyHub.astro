@@ -117,7 +117,7 @@ const related: { label: string; href: string; note: string }[] = [
   label="The ground, measured"
   absent={eb || grid
     ? null
-    : `${area} has neither a labor baseline nor a grid profile in its bundle yet, so this lens can't state what the deal would land on — and it won't state another county's. Both are connector-pulled from public series (BLS QCEW, US Census, EIA-861); they land the first time this site is exported with its FIPS and its serving utility resolved.`}
+    : `${area} has neither a labor baseline nor a grid profile in its bundle yet, so this page can't state what the deal would land on — and it won't state another county's. Both are connector-pulled from public series (BLS QCEW, US Census, EIA-861); they land the first time this site is exported with its FIPS and its serving utility resolved.`}
   cite={[
     eb && `Employment, pay, and location quotients: BLS QCEW + US Census, ${eb.latest.year}.`,
     // The DENOMINATOR's own citation (EIA-861), not `chain[0].cite` — a chain row's citation is

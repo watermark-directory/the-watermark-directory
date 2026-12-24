@@ -4,9 +4,8 @@
 
 **A place, on the public record.** Watermark is an agentic research platform
 that assembles the paper trail of a place where a public decision is reshaping
-land, water, and power — the deeds, permits, cost estimates, and meeting minutes
-the developers didn't write — and turns it into browsable, citable, structured
-evidence. Most of that record today follows one subject: contested hyperscale
+land, water, and power — the deeds, permits, cost estimates, and meeting minutes —
+and turns it into browsable, citable, structured evidence. Most of that record today follows one subject: contested hyperscale
 data-center build-outs.
 
 It reads what's on the page. Degraded scans, OCR'd permits, recorder filings,

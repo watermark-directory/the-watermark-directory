@@ -51,13 +51,13 @@ const others = LENS_ORDER.filter((k) => k !== id).map((k) => LENSES[k]);
   title={`${lens.name} — ${site?.place ?? "the site"}`}
   section="lens"
   rail={false}
-  description={`${lens.question} — read against ${site?.place ?? "this site"}'s own record.`}
+  description={`${lens.question} What the public records say about ${site?.place ?? "this place"}.`}
 >
   <div class="hub" style={`--mark:${lens.accent.mark}`}>
     <div class="hub-head">
       <div>
         <div class="hub-eyebrow">
-          Lens {lens.number} of {LENS_ORDER.length}
+          Topic {lens.number} of {LENS_ORDER.length}
         </div>
         <h1>{lens.name}</h1>
         <p class="hub-lead">{lens.question}</p>
@@ -70,8 +70,8 @@ const others = LENS_ORDER.filter((k) => k !== id).map((k) => LENSES[k]);
         <SectionLocked
           section={lens.lockSection}
           label={lens.name}
-          holds={lens.blurb}
-          note={`This lens opens when ${site?.place ?? "the site"}'s record carries it. Nothing here is borrowed from another site.`}
+          holds={`enough records on ${lens.name.toLowerCase()} to open this topic`}
+          note={lens.blurb}
         />
       ) : (
         <Fragment>
@@ -106,17 +106,16 @@ const others = LENS_ORDER.filter((k) => k !== id).map((k) => LENSES[k]);
 
           {awaited.length > 0 && (
             <p class="lens-awaited">
-              Still awaiting a source here: {awaited.map((f) => f.label).join(" · ")}. Each opens the
-              moment {site?.place ?? "this site"}'s own record carries it — none is filled in from
-              another site's.
+              Not open here yet: {awaited.map((f) => f.label).join(" · ")}. Each one opens when we have
+              the records for {site?.place ?? "this place"}. We never fill one in from another place.
             </p>
           )}
         </Fragment>
       )
     }
 
-    <nav class="lens-more" aria-label="The other lenses">
-      <span class="lens-more-l">Other lenses on {site?.place ?? "this site"}</span>
+    <nav class="lens-more" aria-label="Other topics">
+      <span class="lens-more-l">Other topics for {site?.place ?? "this place"}</span>
       {
         others.map((o) => (
           <a class="lens-more-a" href={withSite(`/lens/${o.id}`)} style={`--mark:${o.accent.mark}`}>
@@ -126,7 +125,7 @@ const others = LENS_ORDER.filter((k) => k !== id).map((k) => LENSES[k]);
         ))
       }
       <a class="lens-more-net" href={withBase(`/lens/${id}`)}>
-        Every site on the {lens.name} lens ›
+        Compare every place on {lens.name.toLowerCase()} ›
       </a>
     </nav>
   </div>
