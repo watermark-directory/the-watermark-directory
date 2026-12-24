@@ -81,14 +81,24 @@ watermark catalog check          # gate — must pass before committing
 
 ```bash
 watermark corpus staleness          # which registers/watches have aged out of their cadence
-watermark corpus staleness --json   # the same reduction, machine-readable
-watermark corpus staleness -v       # include the current subjects
+watermark corpus staleness --json       # the same reduction, machine-readable
+watermark corpus staleness --markdown   # the same reduction, as an issue body
+watermark corpus staleness -v           # include the current subjects
 ```
 
 Once its arguments validate it exits 0 whatever it finds, on the `mise run yidam-vendor-status`
 precedent: the answer to "this register is 86 days old" is a human deciding whether the world
-moved, not a failed build. Nothing in CI consumes it and nothing should. (A bad `--kind` still
-fails the way any Typer misuse does — that is an invocation error, not a finding.)
+moved, not a failed build. Nothing in `ci.yml` consumes it and nothing should. (A bad `--kind`
+still fails the way any Typer misuse does — that is an invocation error, not a finding.)
+
+**It runs on a timer** (#2420). [`staleness-report.yml`](.github/workflows/staleness-report.yml)
+runs `--markdown` every Monday and rewrites one tracking issue, "Staleness report: what is
+overdue", with the result. It is its own workflow and adds no required check. An edited issue
+body notifies nobody, so the job also comments on the issue when something is overdue that was
+not on the previous run; that comment is how a person hears about it.
+
+It also lists the **catalog datasets on a schedule** that are overdue or carry no date, read
+through the catalog's own rule (`clock_standing`) and never re-derived.
 
 It measures every data-center register and standing watch on **three independently authored
 axes** — the date the file claims for itself, the last commit touching its path (`git log %aI`,
