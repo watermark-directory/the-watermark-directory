@@ -26,11 +26,14 @@ leads:
     64 evaporative cooling towers, supplied by the City's Three Rivers Water Filtration Plant, with
     the used water sent back for treatment. They state no volume drawn, evaporated or discharged.
     The 6,000 gallons per minute per tower is water circulating inside the system, not a draw. The
+    City's 2024 tax-increment papers say a data center's water demands "are much greater than the
+    level of service provided at the present time", and plan a 16-inch main, but give no volume. The
     City Utilities service agreement, or the City's own capacity analysis for the campus, would
     state what was planned for.
   source: >-
     data/extracted/idem/fort-wayne/48840f.idem.yaml (cooling; permit p. 10 and state response
-    p. 135) · pledge per readiness(fort-wayne) research sweep 2026-07-10, recorded in #1454
+    p. 135) · data/documents/fort-wayne/common-council/2024-10-04/R-24-09-22.pdf (pp. 3, 18) ·
+    pledge per readiness(fort-wayne) research sweep 2026-07-10, recorded in #1454
   issue: 1454
   note: The single largest gap in this site's water account.
 
@@ -133,4 +136,49 @@ leads:
     clause is publication-significant and stays unpublished as fact until the executed sale
     agreement is read. An APRA request to the City Clerk is the route.
   source: readiness(fort-wayne) research sweep, recorded in #1452 (WANE 2025-11, [reference])
+  issue: 1452
+
+- id: FW-HATCHWORKS-DEED
+  kind: question
+  status: unanswered
+  tag: open
+  title: The deed that brought the campus land to Hatchworks has a number but has not been read
+  detail: >-
+    Three road deeds from 2024 say both campus tracts, 590.901 and 265.204 acres, came to Hatchworks
+    LLC by one recorded deed, Allen County Document Number 2024002585. That deed would show who
+    sold, when, and any covenant that runs with the land. Press says a company called DMI FW LLC
+    bought the City's parcels for Hatchworks. Next: request the document from the Allen County
+    Recorder.
+  source: >-
+    data/documents/fort-wayne/common-council/2024-06-07/R-24-05-08.pdf (pp. 7, 21, 28) · the buyer's
+    name is from press (WBOI 2025-12-05, [reference])
+  issue: 1452
+
+- id: FW-TIF-CONFIRMATION
+  kind: question
+  status: unanswered
+  tag: open
+  title: Was the tax-increment area over the campus finally confirmed, and what has it collected?
+  detail: >-
+    Council voted 8 to 1 on 2024-10-08 to approve enlarging a tax-increment area by about 418 acres
+    of campus land. That lets the Redevelopment Commission spend the growth in real-property tax
+    there across southeast Fort Wayne. The last step, the commission's own hearing and confirming
+    resolution, is not held, and neither is any figure for money collected.
+  source: >-
+    data/extracted/fort-wayne/incentive-instruments.yaml (TIF-AMENDMENT-I; bill R-24-09-22 pp. 11-12,
+    28; minutes of 2024-10-08 p. 3)
+  issue: 1452
+
+- id: FW-CULVERT-AFTER-VOTE
+  kind: question
+  status: unanswered
+  tag: open
+  title: What happened to the Adams Center Road culvert after Council voted it down?
+  detail: >-
+    The City's stormwater board signed a contract in October 2025 to pay Hatchworks $197,986.20
+    toward a new culvert at the campus. Council rejected it 9 to 0 on 2026-01-13. No record held says
+    whether the culvert was built or who paid.
+  source: >-
+    data/documents/fort-wayne/common-council/2026-01-09/S-25-11-38.pdf (pp. 2, 9) · minutes of
+    2026-01-13 p. 3
   issue: 1452

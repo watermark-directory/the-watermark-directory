@@ -16,7 +16,7 @@
 #
 # THE HEADLINE, so it is not mis-read downstream: eleven commitments and one claim, and no later
 # number for any of them. The only later records held are three annual lists of property owners that city
-# staff put forward as in substantial compliance. Hatchworks is absent from the 2024 list and
+# staff put forward as in substantial compliance and Council passed by resolution. Hatchworks is absent from the 2024 list and
 # on the 2025 and 2026 lists. A list prints no job count, payroll or tax figure. The agreement
 # requires annual reports that would carry them, and says those reports are not confidential.
 #
@@ -54,7 +54,7 @@ records:
       file: data/documents/fort-wayne/common-council/2024-06-21/R-24-06-08.pdf
       page: "pp. 2-3 (Exhibit A, '2024 COMPLIANT WITH STATEMENT OF BENEFITS')"
     register: {instrument: CF-1-COMPLIANCE-2024}
-    vintage: Bill No. R-24-06-08 as introduced, unsigned; its adoption is not held
+    vintage: Bill No. R-24-06-08 as introduced, unsigned; Council passed it 2024-06-25, 9 ayes
     note: >-
       The agreement's Term starts January 1, 2025, so a first filing may not have been due. The
       bill does not say why a company is absent, and absence from a list of the compliant is
@@ -69,7 +69,7 @@ records:
       file: data/documents/fort-wayne/common-council/2025-06-06/R-25-06-09.pdf
       page: "p. 2 (Exhibit A, '2025 COMPLIANT WITH STATEMENT OF BENEFITS')"
     register: {instrument: CF-1-COMPLIANCE-2025}
-    vintage: Bill No. R-25-06-09 as introduced, unsigned; its adoption is not held
+    vintage: Bill No. R-25-06-09 as introduced, unsigned; Council passed it 2025-06-24, 9 ayes
     note: >-
       The row is the whole of what the bill says about Hatchworks. The exhibit has no column
       for jobs, payroll, assessed value or tax saved, and does not say what its dates are.
@@ -83,7 +83,7 @@ records:
       file: data/documents/fort-wayne/common-council/2026-06-05/R-26-06-27.pdf
       page: "p. 2 (Exhibit A, '2026 COMPLIANT WITH STATEMENT OF BENEFITS')"
     register: {instrument: CF-1-COMPLIANCE-2026}
-    vintage: Bill No. R-26-06-27 as introduced, unsigned; its adoption is not held
+    vintage: Bill No. R-26-06-27 as introduced, unsigned; Council passed it 2026-06-23, 7 ayes
     note: >-
       The same exhibit layout as 2025. The bill's recitals (p. 0) define substantial compliance
       as 75% or more of the jobs and of the payroll stated in the original SB-1.
@@ -119,7 +119,7 @@ commitments:
         2025 and 2026 means staff put the company among owners in substantial compliance, which
         the 2026 bill defines as 75% or more of the form's jobs. That is 22.5 of 30. How many
         people the company reported is not printed. The form sets no date for the 30 jobs, so
-        no year's list can be held against it. Both bills are held as introduced.
+        no year's list can be held against it. Council passed both lists by resolution.
       holder: >-
         The Allen County Auditor, the Allen County Assessor and the City's Community
         Development Division hold the company's CF-1 forms (State Form 51766), which state the

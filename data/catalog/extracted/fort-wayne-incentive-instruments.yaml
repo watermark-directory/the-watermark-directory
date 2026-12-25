@@ -5,12 +5,14 @@ status: reviewed
 producer:
   kind: manual
   source: >-
-    Nine documents from the Fort Wayne Common Council's public document server, fetched
+    Nineteen documents from the Fort Wayne Common Council's public document server. Nine were fetched
     2026-12-23: the Economic Revitalization Area declaratory and confirming resolutions and the
     Taxpayer Agreement resolution of December 2023 (each a bill as introduced, unsigned, with the
     agreement form unexecuted), the special-session minutes of 2023-12-22 that record two of them
     adopted, the annual CF-1 compliance bills of 2024, 2025 and 2026, and two council members'
-    information-request bills of June 2026. Bytes and provenance:
+    information-request bills of June 2026. Ten were fetched 2026-12-25: the minutes of seven
+    sessions, 2023-2026, that carry the votes; and the bills for the 2024 road-parcel transfer, the
+    2024 tax-increment amendment and the 2025 culvert contract. Bytes and provenance:
     data/documents/fort-wayne/common-council/filename-map.yaml. The image-only scans were read by
     OCR at 300 DPI and every figure carried was verified against the rendered page image.
 license: Public record (Indiana Access to Public Records Act, I.C. 5-14-3)
@@ -38,5 +40,8 @@ notes: >-
   The per-site register the impact study's fiscal chapter reads. It carries a 50% / 10-year
   real-property abatement per data-center building and a 100% personal-property exemption on
   enterprise IT equipment for a 40-year term, both read from an unexecuted Taxpayer Agreement
-  form; adoption rests on the 2023-12-22 minutes. The one cost figure on the record is a staff
-  estimate. Regenerate by re-reading the cited source PDFs; nothing here is machine-derived.
+  form; adoption rests on the 2023-12-12 and 2023-12-22 minutes.
+  It also carries the 2024 tax-increment amendment over the campus land. The one cost figure for the
+  abatement is a staff estimate. Kept apart under related_instruments, because they are not incentives: the 2024 road
+  deeds from Hatchworks to the City and the 2025 culvert contract Council rejected.
+  Regenerate by re-reading the cited source PDFs; nothing here is machine-derived.

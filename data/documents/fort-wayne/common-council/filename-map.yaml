@@ -3,7 +3,9 @@ meta:
     Fort Wayne Common Council bills and minutes on the tax incentives for the Hatchworks LLC
     data-center campus at 5801 Adams Center Road (Google "Project Zodiac"): the December 2023
     abatement and Taxpayer Agreement bills, the minutes of the session that adopted two of them,
-    the three annual CF-1 compliance bills, and two 2026 information-request bills.
+    the three annual CF-1 compliance bills, and two 2026 information-request bills. Ten more were
+    added on 2026-12-25: the minutes that carry the votes on those bills, and the bills for the
+    2024 road-parcel transfer, the 2024 TIF amendment and the 2025 culvert contract.
   site_relation: >-
     Fort Wayne is the host city of the `fort-wayne` site. The `fort-wayne/` collection is the
     site attribution (#1405).
@@ -17,18 +19,18 @@ meta:
     them was 22 December 2023; the minutes of that session sit under 2023-12-28. "R-yy-mm-nn" in
     a filename is the BILL number, not the resolution number, which every bill held leaves
     blank.
-  retrieved: '2026-12-23'
+  retrieved: '2026-12-23 (nine files); 2026-12-25 (ten files)'
   source: >-
     citycouncildocuments.acfw.net, the Common Council's document server
     (https://citycouncildocuments.acfw.net/documents/download/<date>/<basename>), fetched
-    2026-12-23. Each sha256 below was recomputed from the filed bytes after fetch and matched.
+    2026-12-23 and 2026-12-25; `fetched_at` on each entry says which. Each sha256 below was recomputed from the filed bytes after fetch and matched.
   content_verified: >-
     Every date below is read from the document itself, never from the filename or the directory.
     Only the minutes print a meeting date. No bill held prints a date of introduction, passage
     or approval, so `act_date` is null for each and `dates_on_document` lists the dates the
-    pages do carry. The seven R-23/R-24/R-25/R-26-06-27 files are image-only scans (RICOH IM
-    C6000), read from rendered page images; the minutes and the two R-26-06-3x bills are
-    born-digital with a text layer. `pdf_created` is the PDF's own metadata, recorded as
+    pages do carry. Every bill except the two R-26-06-3x ones is an image-only scan, read
+    from rendered page images; the minutes and those two bills are born-digital with a text layer.
+    `fetched_at` for the 2026-12-25 files is the time of the batch, not of each file. `pdf_created` is the PDF's own metadata, recorded as
     metadata and not as a content date.
 documents:
 - filename: 2023-12-08/R-23-12-01.pdf
@@ -178,3 +180,163 @@ documents:
   pages: 2
   fetched_at: '2026-12-23T17:13:15Z'
   cites: Request for an account of the land-sale proceeds and TIF funds; cites R-52-24
+- filename: 2023-12-19/12-12-23 Minutes.pdf
+  canonical: fort-wayne-common-council-minutes-2023-12-12.pdf
+  meeting_date: '2023-12-12'
+  act_date: '2023-12-12'
+  dates_on_document: >-
+    The session date, 2023-12-12, printed on p. 0.
+  status_on_document: >-
+    Minutes as posted. No signature block; the passed bills sit under a heading that says signed by the Mayor.
+  pdf_created: '2023-12-19'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2023-12-19/12-12-23%20Minutes.pdf
+  sha256: 078bffecfdb084041e1ebd2bd2b60b33fbccb99e471cfabc8f6f982a10236a83
+  bytes: 105466
+  pages: 10
+  fetched_at: '2026-12-25T16:01:30Z'
+  cites: >-
+    Vote on the declaratory resolution, R-23-12-01 (7 ayes, 2 absent)
+- filename: 2024-08-14/6-11-24 Minutes.pdf
+  canonical: fort-wayne-common-council-minutes-2024-06-11.pdf
+  meeting_date: '2024-06-11'
+  act_date: '2024-06-11'
+  dates_on_document: >-
+    The session date, 2024-06-11, printed on p. 0.
+  status_on_document: >-
+    Minutes as posted. No signature block; the passed bills sit under a heading that says signed by the Mayor.
+  pdf_created: '2024-08-14'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2024-08-14/6-11-24%20Minutes.pdf
+  sha256: 0f74d9b442ce8143b4bc77f9655c9f71da0ad5afe9f42a1dfa0bbc965c75c299
+  bytes: 85629
+  pages: 5
+  fetched_at: '2026-12-25T16:01:30Z'
+  cites: >-
+    Vote on the road-parcel transfer, R-24-05-08 (7 ayes, 2 absent)
+- filename: 2024-08-14/6-25-24 Minutes.pdf
+  canonical: fort-wayne-common-council-minutes-2024-06-25.pdf
+  meeting_date: '2024-06-25'
+  act_date: '2024-06-25'
+  dates_on_document: >-
+    The session date, 2024-06-25, printed on p. 0.
+  status_on_document: >-
+    Minutes as posted. No signature block; the passed bills sit under a heading that says signed by the Mayor.
+  pdf_created: '2024-08-14'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2024-08-14/6-25-24%20Minutes.pdf
+  sha256: a5134f931fe085cfe9edbaa39514967698d573ac7e012ac90d125b163059f163
+  bytes: 91845
+  pages: 6
+  fetched_at: '2026-12-25T16:01:30Z'
+  cites: >-
+    Vote on the 2024 CF-1 compliance resolution, R-24-06-08 (9 ayes)
+- filename: 2024-10-10/10-08-24 Minutes.pdf
+  canonical: fort-wayne-common-council-minutes-2024-10-08.pdf
+  meeting_date: '2024-10-08'
+  act_date: '2024-10-08'
+  dates_on_document: >-
+    The session date, 2024-10-08, printed on p. 0.
+  status_on_document: >-
+    Minutes as posted. No signature block; the passed bills sit under a heading that says signed by the Mayor.
+  pdf_created: '2024-10-09'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2024-10-10/10-08-24%20Minutes.pdf
+  sha256: 9c7e6ddc7658ca94eff1c24dfcf3b0dace7cbeb2111d665f33b6a9d7bb6559e3
+  bytes: 89783
+  pages: 6
+  fetched_at: '2026-12-25T16:01:30Z'
+  cites: >-
+    Vote on the TIF amendment, R-24-09-22 (8 ayes, 1 nay)
+- filename: 2025-07-09/6-24-25 Minutes.pdf
+  canonical: fort-wayne-common-council-minutes-2025-06-24.pdf
+  meeting_date: '2025-06-24'
+  act_date: '2025-06-24'
+  dates_on_document: >-
+    The session date, 2025-06-24, printed on p. 0.
+  status_on_document: >-
+    Minutes as posted. No signature block; the passed bills sit under a heading that says signed by the Mayor.
+  pdf_created: '2025-07-09'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2025-07-09/6-24-25%20Minutes.pdf
+  sha256: 7678500c55eb5157ea4a115cdc4a6bc787200dc45bcddb673131402f25127fb6
+  bytes: 97399
+  pages: 8
+  fetched_at: '2026-12-25T16:01:30Z'
+  cites: >-
+    Vote on the 2025 CF-1 compliance resolution, R-25-06-09 (9 ayes)
+- filename: 2026-07-17/01-13-26 Minutes.pdf
+  canonical: fort-wayne-common-council-minutes-2026-01-13.pdf
+  meeting_date: '2026-01-13'
+  act_date: '2026-01-13'
+  dates_on_document: >-
+    The session date, 2026-01-13, printed on p. 0.
+  status_on_document: >-
+    Minutes as posted. No signature block; the passed bills sit under a heading that says signed by the Mayor.
+  pdf_created: '2026-07-17'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2026-07-17/01-13-26%20Minutes.pdf
+  sha256: 10b6119a0a6deef1088ead16617dacffa5d8191e7159697a7c6eb11c2330fb8b
+  bytes: 77143
+  pages: 4
+  fetched_at: '2026-12-25T16:01:30Z'
+  cites: >-
+    Vote rejecting the culvert contract, S-25-11-38 (9 nays)
+- filename: 2026-07-17/06-23-26 Minutes.pdf
+  canonical: fort-wayne-common-council-minutes-2026-06-23.pdf
+  meeting_date: '2026-06-23'
+  act_date: '2026-06-23'
+  dates_on_document: >-
+    The session date, 2026-06-23, printed on p. 0.
+  status_on_document: >-
+    Minutes as posted. No signature block; the passed bills sit under a heading that says signed by the Mayor.
+  pdf_created: '2026-07-17'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2026-07-17/06-23-26%20Minutes.pdf
+  sha256: c7e8378805a22dcd23e27757e32873d4cdc97ec1332bd458a4ab213966c6445b
+  bytes: 96069
+  pages: 8
+  fetched_at: '2026-12-25T16:01:30Z'
+  cites: >-
+    Vote on the 2026 CF-1 compliance resolution, R-26-06-27 (7 ayes, 2 absent)
+- filename: 2024-06-07/R-24-05-08.pdf
+  canonical: fort-wayne-common-council-bill-R-24-05-08-road-parcel-transfer-from-hatchworks.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: >-
+    Board of Public Works approval 5-14-2024; three deeds notarized 26 April 2024, execution date struck and rewritten 14 May 2024; City Engineer's letter May 14, 2024.
+  status_on_document: >-
+    Bill as introduced: resolution number blank, unsigned. The three deeds attached to it are signed and notarized.
+  pdf_created: '2024-05-17'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2024-06-07/R-24-05-08.pdf
+  sha256: f48a563899b7f4061711fb75d92d12e3e8f26f607abaf9fb9af8db3287b9733a
+  bytes: 3973537
+  pages: 34
+  fetched_at: '2026-12-25T16:01:30Z'
+  cites: >-
+    Transfer of 7.392 acres of road frontage to the City for $0.00; the recorder's document number for the deed into Hatchworks (2024002585)
+- filename: 2024-10-04/R-24-09-22.pdf
+  canonical: fort-wayne-common-council-bill-R-24-09-22-tif-amendment-adams-township.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: >-
+    Redevelopment Commission resolution adopted 12 February 2024; Plan Commission order Sept. 16, 2024; staff memorandum September 18, 2024.
+  status_on_document: >-
+    Bill as introduced: resolution number blank, unsigned. The commission resolution and the Plan Commission order attached to it are signed.
+  pdf_created: '2024-09-19'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2024-10-04/R-24-09-22.pdf
+  sha256: b96ed8fb53dc182d8295a182ac0f703c09fa6724553a64d120114d521e3f666d
+  bytes: 4558795
+  pages: 30
+  fetched_at: '2026-12-25T16:01:30Z'
+  cites: >-
+    Tax-increment area enlarged by about 418 acres for the data-center land; the redevelopment plan
+- filename: 2026-01-09/S-25-11-38.pdf
+  canonical: fort-wayne-common-council-bill-S-25-11-38-adams-center-road-culvert-contract.pdf
+  meeting_date: null
+  act_date: null
+  dates_on_document: >-
+    Contract dated 21 October 2025; contributor's notary 13 October 2025; staff memorandum November 12, 2025, signed 11/20/2025.
+  status_on_document: >-
+    Bill as introduced: ordinance number blank, unsigned. The contract attached to it is signed by both parties.
+  pdf_created: '2025-11-20'
+  source_url: https://citycouncildocuments.acfw.net/documents/download/2026-01-09/S-25-11-38.pdf
+  sha256: a7f75fd05348d9ae5af77a99063822e6927f32aa1b81fddc6f18a4a0310f4c72
+  bytes: 1577718
+  pages: 10
+  fetched_at: '2026-12-25T16:01:30Z'
+  cites: >-
+    Stormwater Drainage Contract No. 2025-ST-0395; the City's $197,986.20 share
