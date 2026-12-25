@@ -1,6 +1,6 @@
 /**
  * Follow-the-money island (#223) — the Cost chapter. The public's roadwork money
- * on one axis: the $14.5M "Company Contribution" collected up front, the Tetra
+ * on one axis: the $14.5M "Company Contribution" due under the agreement, the Tetra
  * Tech OPC estimate (six corridor segments — hover/focus to read each), and the
  * one construction award the minutes mention (Eagle Bridge, N. Cole, "upcoming"). The
  * §5.5 grant-refund routes any certified surplus back to the developer.
@@ -15,7 +15,7 @@ import type { MoneyFlowData } from "@watermark/core/moneyFlow";
 
 export default function MoneyFlow({ data }: { data: MoneyFlowData }): JSX.Element {
   const [active, setActive] = useState<number | null>(null);
-  const axis = Math.max(data.collectedUsd, data.opcTotalUsd, data.upcomingAward.usd, 1);
+  const axis = Math.max(data.contributionUsd, data.opcTotalUsd, data.upcomingAward.usd, 1);
   const pct = (n: number): string => `${Math.min((n / axis) * 100, 100)}%`;
   const item = active != null ? data.opcItems[active] : null;
 
@@ -23,16 +23,17 @@ export default function MoneyFlow({ data }: { data: MoneyFlowData }): JSX.Elemen
     <div
       className="mf"
       role="figure"
-      aria-label="Follow the money: the $14.5M Company Contribution collected, the Tetra Tech OPC estimate by corridor, and the upcoming Eagle Bridge construction award. The same figures are in the table on this page."
+      aria-label="Follow the money: the $14.5M Company Contribution due under the agreement, the Tetra Tech OPC estimate by corridor, and the upcoming Eagle Bridge construction award. The same figures are in the table on this page."
     >
       <div className="mf-stage">
         <div className="mf-stage-head">
-          <span>Collected · “Company Contribution”</span>
-          <strong>{fmtUsd(data.collectedUsd)}</strong>
+          <span>Due under the agreement · “Company Contribution”</span>
+          <strong>{fmtUsd(data.contributionUsd)}</strong>
         </div>
         <div className="mf-track">
-          <div className="mf-bar mf-bar--collected" style={{ width: pct(data.collectedUsd) }} />
+          <div className="mf-bar mf-bar--contribution" style={{ width: pct(data.contributionUsd) }} />
         </div>
+        <div className="mf-note card-meta">no record held shows whether or when it was paid in full</div>
       </div>
 
       <div className="mf-stage">

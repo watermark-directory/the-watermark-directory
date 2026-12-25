@@ -44,7 +44,7 @@ straight off the records `[verified: data/extracted/legal/prr-mandamus, CRA Res 
 | Capital investment (stated) | **~$500M** | `[verified]` (CRA §2 good-faith estimate — _not_ a cap) |
 | Jobs / payroll committed | **~50 jobs / ~$4M payroll** by 2030 | `[verified]` (non-binding) |
 | Roadwork, publicly routed | **$14.2M** via the Port Authority | `[verified]` |
-| Company Contribution | **$14.5M** up front | `[verified]` (RDA §3.2(a)) |
+| Company Contribution | **$14.5M**, one-time, due under the agreement | `[verified]` (RDA §3.2(a)) |
 | Abated tax base | **Elida Local School District** | `[verified]` |
 
 Those are real and fixed. Note already what they do _not_ settle: the $500M is a

@@ -1,7 +1,7 @@
 /**
  * Build-time data for the Cost chapter's follow-the-money flow (#222 → #223).
- * The public's roadwork money, traced: $14.5M "Company Contribution" collected up
- * front → the Tetra Tech OPC estimate (6 corridor line items) → the one construction
+ * The public's roadwork money, traced: the $14.5M "Company Contribution" due under
+ * the agreement → the Tetra Tech OPC estimate (6 corridor line items) → the one construction
  * award the minutes mention (Eagle Bridge, "upcoming", part of the program) → the §5.5
  * grant-refund arrow back to the developer. Plus the parallel abatement strand.
  *
@@ -36,9 +36,10 @@ export interface MoneyNode {
 }
 
 export interface MoneyFlowData {
-  /** "Company Contribution" collected up front (RDA §3.2(a)). */
-  collectedUsd: number;
-  collectedCite: string;
+  /** The "Company Contribution" RDA §3.2(a) requires. What the agreement sets, not what was
+   *  received: no held record shows whether or when it was paid in full. */
+  contributionUsd: number;
+  contributionCite: string;
   /** Tetra Tech OPC construction total (feed). */
   opcTotalUsd: number;
   /** The 6 OPC corridor line items (feed). */
@@ -182,8 +183,9 @@ export function buildMoneyFlow(): MoneyFlowData {
   const opcTotalUsd = meta?.summary_construction_total ?? opcItems.reduce((a, b) => a + b.usd, 0);
 
   return {
-    collectedUsd: 14_500_000,
-    collectedCite: "RDA §3.2(a) — one-time Company Contribution, due within 30 business days",
+    contributionUsd: 14_500_000,
+    contributionCite:
+      "RDA §3.2(a) — one-time Company Contribution, due within 30 business days; no record held shows it was paid in full",
     opcTotalUsd,
     opcItems,
     opcFromFeed: !!opc,
