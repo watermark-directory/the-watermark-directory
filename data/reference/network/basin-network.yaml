@@ -286,8 +286,8 @@ nodes:
     facility_status: live
     operator: Hatchworks LLC (Project Zodiac) — 'a stationary data center'
     end_use: null
-    it_load_mw: 90.0
-    summary: disclosed facility (live) — IT load ~90 MW
+    it_load_mw: 445.0
+    summary: disclosed facility (live) — IT load ~445 MW
 - slug: defiance
   place: Defiance
   county: Defiance County, OH

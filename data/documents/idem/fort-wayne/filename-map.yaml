@@ -77,6 +77,38 @@ aliases:
       November 17, 2025. This is the DRAFT/public-notice stage — the modification was later
       issued 2026-04-10 (003-48739) / 2026-06-01 (003-48840) per the IDEM permit table.
 
+  # The two FINAL permits (#1450), downloaded 2026-12-25 from https://permits.air.idem.in.gov/.
+  # PRIVACY: both bind the full public-comment record behind the permit: commenters' names, home and
+  # e-mail addresses, petition signatures, health details and mailing labels. Neither is cleared for
+  # public download, and neither may be without redaction.
+  - file: 48739f.pdf
+    canonical: idem-003-48739-00530-hatchworks-part70-ssm-2026-04-10.pdf
+    date: 2026-04-10
+    evidence: native_text
+    permit_number: 003-48739-00530
+    related_permit_number: 003-48840-00530
+    permit_level: TV Significant Source Modification (Minor PSD/EO)
+    stage: final
+    pages: 1440
+    note: >-
+      The approval to CONSTRUCT Gen 35-174, DEAG2-3, DEP2, tanks DST37-179 and cooling towers
+      CT16-64. The permit is 0-based pp. 5-46; the rest is an attached federal rule, the state's
+      responses and calculations, and the public-comment record. 52 pages (petition signatures) have
+      no text layer.
+
+  - file: 48840f.pdf
+    canonical: idem-003-48840-00530-hatchworks-part70-spm-2026-06-01.pdf
+    date: 2026-06-01
+    evidence: native_text
+    permit_number: 003-48840-00530
+    related_permit_number: 003-48739-00530
+    permit_level: TV Significant Permit Modification (Minor PSD/EO)
+    stage: final
+    pages: 1438
+    note: >-
+      The whole Part 70 OPERATING permit as modified, for all 174 generators and 64 cooling towers.
+      This is the instrument in force. Same layout as 48739f.pdf, and the same privacy limit.
+
   # --- Section 401 Water Quality Certification WQC001454 (the Phase 3 contested-permit record).
   # IDEM Office of Water Quality, Waterways Section. Applicant Marc Stern (Hatchworks LLC); agent
   # EMH&T (Heather Dardinger). USACE LRE-2023-00646-102. The documents name the applicant verbatim

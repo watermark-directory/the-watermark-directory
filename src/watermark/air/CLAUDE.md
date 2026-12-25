@@ -53,9 +53,9 @@ backup fleet into runtime, what is the air burden — and does forced generation
      `air_permit_relpath`.
 - **The permit's limits are read in the form the permit states them** (`permit.py`,
   `read_permit_limits`). A synthetic-minor permit caps tons and then says how tons are counted,
-  and the network's permits do that two ways. **Hours at load** (Lima, Portsmouth): a table of
+  and the network's permits do that two ways. **Hours at load** (Lima, Portsmouth, and Fort Wayne since its 2026 modification): a table of
   per-unit `lb/hr` at ≤25% and >25% load, one row per unit range, so a mixed-rating fleet is
-  several rows. **Fuel use** (Sandusky, Springfield, Fort Wayne): `lb/gal` factors times gallons
+  several rows. **Fuel use** (Sandusky, Springfield, Fort Wayne's superseded 2024 permit): `lb/gal` factors times gallons
   burned. A fuel-use permit counts gallons, not hours, so a tonnage per engine-hour exists only
   where the record **also states the unit's hourly fuel burn** and the permit fixes one factor
   (Sandusky licenses Groups 3-5 against alternate engine models: a range, not a factor). Then
@@ -85,7 +85,10 @@ backup fleet into runtime, what is the air burden — and does forced generation
   `tsd_appendix_a` — deliberately **not** under `fuel_use_gal_per_hr`, because picking the
   engine and the load row that stand for a whole bin is the assumption the model refuses to
   make. That TSD also prints the two compliance factors under the opposite headings from
-  Condition D.1.3; the extraction keeps both and follows the condition.
+  Condition D.1.3; the extraction keeps both and follows the condition. **All of that is the
+  2024 permit.** The one in force (`48840f.idem.yaml`, #1450) counts hours at load and reads with
+  no gap. It is still unwired: wiring it publishes Fort Wayne's air-scenario and dispersion feeds,
+  and that needs its own review.
 - **A cap the permit supports no tonnage for is undetermined, never passed.** `evaluate` leaves
   that pollutant out of `emissions`, says why in `note`, and reports `any_cap_exceeded=None`
   unless something that was computed is over. On the AP-42 cross-check of such a site the
@@ -135,7 +138,7 @@ backup fleet into runtime, what is the air burden — and does forced generation
   `ceiling_unlimited`, a mid-year station move is kept in `positions`, and an IGRA sounding
   with a missing hour has `time=None` (its `date` still drives AERMET's `XDATES`).
 - **Provenance follows the basis, not the citation.** The engine rating's tag comes from
-  `SiteFacility.genset_rating_basis` — Fort Wayne's heat-input-derived rating is an `assumption`
+  `SiteFacility.genset_rating_basis` — Fort Wayne's rating, derived from engine output, is an `assumption`
   though it cites an air permit (AQ-11). `reconcile()` refuses factor sets at different load
   points or ratings (AQ-10).
 - **Site-agnostic.** Engine rating, fleet count, permit rates, and caps resolve from the

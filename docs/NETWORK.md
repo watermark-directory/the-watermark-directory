@@ -36,7 +36,7 @@ Bryan (Tiffin), or Fort Wayne (upper Maumee) passes through Defiance → Toledo 
 | Findlay | Auglaize → Defiance | gaged tributary river | **violation 0.009:1**³ | AEP Ohio (18.6¢) | +1.2% | 2.95 / 0.28 | 29 | **✔ disclosed** (150 MW) |
 | Ottawa | Auglaize → Defiance | gaged tributary river | unscreened²’³ | AEP Ohio (18.6¢) | +9.4% | 3.91 / 0.20 | 15 | — |
 | Bryan | Tiffin → Defiance | effluent-dominated tributary | **violation 0.035:1**⁵ | **City of Bryan (muni, 10.8¢)** | −2.5% | 4.47 / 0.17 | 40 | — |
-| Fort Wayne | upper Maumee → Defiance | diluted mainstem | unscreened¹ | I&M / AEP (11.6¢) | +11.7% | 1.79 / 0.42 | 140 | **✔ disclosed** (90 MW) |
+| Fort Wayne | upper Maumee → Defiance | diluted mainstem | unscreened¹ | I&M / AEP (11.6¢) | +11.7% | 1.79 / 0.42 | 140 | **✔ disclosed** (445 MW⁶) |
 | Defiance | Maumee mainstem → Toledo | diluted mainstem | ok 10.14:1⁴ | FirstEnergy / ATSI (16.8¢) | −3.2% | 2.41 / 0.58 | 19 | — |
 | Toledo | Maumee mainstem → Lake Erie | tidal / lake outlet | unscreened² | FirstEnergy / ATSI (16.8¢) | −4.8% | 1.43 / 0.42 | 124 | — |
 
@@ -60,6 +60,9 @@ inventory corrects it by a cited curation overlay (#2371). It read "tight 6.15:1
 ⁵ **Bryan** screens on the 0.17 cfs 7Q10 its fact sheet (Table 11, printed p. 31) states for Prairie
 Creek at RM 11.01, transferred from USGS 04185000 (Tiffin River at Stryker), over the 3.1 MGD design
 flow (#408). It was unscreened before, and its effluent-dominated label was an inference.
+⁶ **Fort Wayne's** 445 MW is inferred, not disclosed. It is worked out from the 174 backup generators its
+operating air permit covers and describes the full permitted campus. The 34 generators approved in 2024
+account for about 87 MW of it, and how many of the rest are built is not on the record (#1450).
 
 ## What the network shows
 

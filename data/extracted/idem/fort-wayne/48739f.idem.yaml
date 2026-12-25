@@ -1,0 +1,61 @@
+# Structured extraction of IDEM Significant Source Modification 003-48739-00530, the approval to
+# CONSTRUCT the 2025 expansion at Hatchworks LLC / Project Zodiac (Fort Wayne, IN).
+# Source bytes: data/documents/idem/fort-wayne/48739f.pdf (see that directory's filename-map.yaml).
+#
+# This document authorizes construction. The paired operating permit, 48840f.idem.yaml, carries the
+# same unit list, limits and formulas, and is where they are recorded. This file holds what is
+# particular to the construction approval and where the two differ, so no term is kept twice.
+#
+# Tags and page cites follow 48840f.idem.yaml (0-based PDF pages). PRIVACY: like its pair, the PDF
+# carries residents' personal details and is not cleared for public download.
+meta:
+  subject: Hatchworks LLC (Project Zodiac) — IDEM approval to construct 140 more generators and 49 more cooling towers
+  kind: idem
+  source_path: data/documents/idem/fort-wayne/48739f.pdf
+  permit_number: 003-48739-00530
+  permit_level: Title V Significant Source Modification (Minor PSD/EO)
+  modifies_permit: T003-47378-00530
+  operating_permit: 003-48840-00530
+  issued: 2026-04-10
+  issuing_agency: Indiana DEM, Office of Air Quality
+  facility_ai_id: '133680'
+  extracted_at: '2026-12-25'
+  producer:
+    model: claude-opus-5-6
+    run_on: '2026-12-25'
+  method: >-
+    Read from the PDF text layer and compared page by page with 48840f.pdf. Pages 2 and 5 were also
+    read as rendered images.
+
+approved_for_construction:
+  tag: '[verified]'
+  source: Cover letter, p. 2 (read as an image), and Conditions A.2 and A.3, pp. 9-10
+  emergency_generators: {ids: Gen 35-Gen 174, count: 140}
+  ancillary_generators: {ids: DEAG2-DEAG3, count: 2}
+  fire_pumps: {ids: DEP2, count: 1}
+  diesel_tanks: {ids: DST37-DST179, count: 143, max_capacity_gal_each: 6000}
+  cooling_towers: {ids: CT16-CT64, count: 49, max_recirculation_gpm_each: 6000}
+
+construction_conditions:
+  tag: '[verified]'
+  source: Cover letter, p. 3
+  effective: On issuance.
+  start_deadline: >-
+    The state may revoke the approval if construction has not started within 18 months of receipt,
+    or stops for a year or more.
+  operation: >-
+    The new units could not operate until the operating permit was revised. That happened on
+    2026-06-01 (003-48840-00530).
+  not_stated: Whether construction has started, or on which units [open].
+
+differences_from_operating_permit:
+  - what: Hours records, D.1.6(a)
+    here: Names 174 generators.
+    operating_permit: Names 179 (Gen 1 through Gen 179), and splits the hours by load.
+  - what: Ratings in the cover letter
+    here: >-
+      The cover letter (p. 2) prints 3,019.30 HP for Gen 35-174 and 469 HP for DEP2. The permit
+      conditions in the same file (pp. 9-10) say 4,043 Bhp (3,015 kW) and 557 Bhp.
+    reading: >-
+      [inference] The cover letter carries an earlier draft's figures, and the first is kilowatts
+      labelled as horsepower. The conditions control.

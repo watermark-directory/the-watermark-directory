@@ -266,16 +266,19 @@ def test_bracketed_basis_has_no_headline_and_guards_data_tier(hydro_settings: Se
         scenario.buildout_scenario(basis=b)
 
 
-def test_fort_wayne_is_unknown_and_leaks_no_lima_figure() -> None:
+def test_fort_wayne_is_documented_evaporative_and_leaks_no_lima_figure() -> None:
     # hydro_settings is lima-pinned, so the site override needs its own Settings;
     # hydro_offline keeps it hermetic like the fixture (tests/conftest.py).
     fw = Settings(data_dir=Path("data"), site="fort-wayne", hydro_offline=True)
     b = derive_cooling_basis(fw)
-    assert b.cooling_model == CoolingModelType.UNKNOWN
-    assert b.is_bracketed and not b.method_disclosed
-    # Upper bound comes from Fort Wayne's own 90 MW power basis (no disclosed blowdown),
-    # not Lima's FM-2 discharge.
-    assert b.consumptive_high.value < 2.0
+    # The 2026 air permit lists 64 recirculating towers and the state describes them as
+    # evaporative (#1450), so the method is on the record and the range is no longer bracketed.
+    assert b.cooling_model == CoolingModelType.EVAPORATIVE_TOWER
+    assert b.method_disclosed and not b.is_bracketed
+    # No volume is on the record: the upper bound comes from Fort Wayne's own load estimate,
+    # not Lima's FM-2 discharge, and never from the towers' 6,000 gpm recirculation rate.
+    assert "no disclosed blowdown" in (b.consumptive_high.citation or "")
+    assert b.consumptive_high.value == pytest.approx(485 * 1.8 * 24000 / 3.785411784e6, rel=0.01)
 
 
 # ---------------------------------------------------------------------------------------
@@ -328,7 +331,8 @@ def test_lima_profile_is_explicit_evaporative() -> None:
     assert lima.cooling_model == CoolingModelType.EVAPORATIVE_TOWER
     assert lima.cooling_model_source == "assumption"  # asserted, not disclosed (CBI-withheld)
     fw = SITES["fort-wayne"].facility
-    assert fw is not None and fw.cooling_model == CoolingModelType.UNKNOWN
+    assert fw is not None and fw.cooling_model == CoolingModelType.EVAPORATIVE_TOWER
+    assert fw.cooling_model_source == "document"  # the 2026 IDEM permit lists the towers (#1450)
     # Findlay's disclosed One Power / MARA facility (#1459) carries UNKNOWN cooling (MARA's Findlay
     # cooling design is not on the record — a bracketed range, never the evaporative default).
     fnd = SITES["findlay"].facility

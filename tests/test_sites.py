@@ -1459,20 +1459,23 @@ def test_sidney_reads_its_fleet_from_a_draft_and_grades_it_pending() -> None:
 
 
 def test_fort_wayne_declares_a_derived_rating_and_no_cited_total() -> None:
-    """Fort Wayne's permit states heat input, not an electrical rating, and states no total.
+    """Fort Wayne's permit states engine output, not an electrical rating, and states no total.
 
     So its rating is graded ``derived`` and ``genset_total_mw`` stays None — a consumer that
-    needs a total derives it and must label it derived. Fabricating a "cited" 102 MW here would
+    needs a total derives it and must label it derived. Fabricating a "cited" 505 MW here would
     launder this platform's arithmetic into a disclosure.
     """
     from watermark.sites import GensetRatingBasis
 
     fw = SITES["fort-wayne"].facility
     assert fw is not None
-    assert fw.genset_count == 34 and fw.genset_mw == 3.0
+    assert fw.genset_count == 174 and fw.genset_mw == 2.9
     assert fw.genset_rating_basis is GensetRatingBasis.DERIVED
+    assert fw.genset_mw < 3.015  # a generator cannot deliver more than its engine puts in
     assert fw.genset_total_mw is None and fw.genset_total_citation is None
     assert fw.genset_total_approximate is False
+    # The load covers the whole permitted campus, and the profile has to say so.
+    assert fw.load_scope is not None and "not current demand" in fw.load_scope
 
 
 def test_a_cited_backup_total_must_reconcile_with_its_own_fleet() -> None:
@@ -1592,7 +1595,7 @@ def test_facility_feed_carries_the_backup_fleet_across_the_seam() -> None:
     assert lima.genset_total_citation and "313 MW" in lima.genset_total_citation
 
     fw = (build_facility_feed(Settings(site="fort-wayne")) or [])[0]
-    assert fw.genset_count == 34 and fw.genset_mw == 3.0
+    assert fw.genset_count == 174 and fw.genset_mw == 2.9
     assert fw.genset_rating_basis is GensetRatingBasis.DERIVED
     assert fw.genset_total_mw is None and fw.genset_total_citation is None
 

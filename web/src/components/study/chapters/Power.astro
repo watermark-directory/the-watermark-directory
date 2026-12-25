@@ -118,9 +118,9 @@ const pressureStats: FigureStatData[] = pressure
         </p>
       ) : (
         <p class="pow-campusline">
-          The disclosed campus draws ~{Math.round(backdrop.campus.loadMw)} MW — at a{" "}
+          The campus load is modeled at ~{Math.round(backdrop.campus.loadMw)} MW — at a{" "}
           {backdrop.campus.loadFactor} load factor, ~{gwh(backdrop.campus.annualGwh)} GWh/yr, the
-          numerator of every share above. The draw is itself an <code>[inference]</code>.
+          numerator of every share above. That figure is itself an <code>[inference]</code>.
         </p>
       )}
 

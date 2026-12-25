@@ -67,10 +67,15 @@ Both IURC orders are now held and extracted (#1451).
 
 ## 5. The power basis `[inference]`
 
-This section once explained why `SiteProfile.facility` was `None`. It no longer is. The IDEM air permit
-was extracted, and the profile now carries **~90 MW** of IT load, inferred from the 34 permitted
-backup generators. That is an estimate from backup capacity, not a disclosed load. Neither IURC order
-states a megawatt figure for the campus, so they neither confirm nor correct it.
+The profile carries **~445 MW** of IT load (405–485), for the campus as permitted. The operating air permit
+in force ([`48840f.idem.yaml`](../idem/fort-wayne/48840f.idem.yaml), issued 2026-06-01) covers 174 backup
+generators and states each engine's output, 3,015 kW. The load is worked out from that: about 2.9 MW
+electrical per unit, then the network's one-spare-unit convention.
+
+- It is an estimate from backup capacity, not a disclosed load, and it is **not current demand**. The 34
+  generators approved in 2024 account for about 87 MW. How many of the other 140 are built is `[open]`.
+- It replaces ~90 MW, which covered only the first 34 generators and was worked back from heat input.
+- Neither IURC order states a megawatt figure for the campus, so they neither confirm nor correct it.
 
 ## 6. The thesis read `[inference]`
 
@@ -89,7 +94,8 @@ states a megawatt figure for the campus, so they neither confirm nor correct it.
 
 To move these facts from `[reference]`/press to corpus `[verified]` and to populate the power basis:
 
-1. ~~**IDEM air permit** for the campus gensets~~ — extracted (`idem/fort-wayne/47378f.idem.yaml`).
+1. ~~**IDEM air permit** for the campus gensets~~ — extracted (`idem/fort-wayne/47378f.idem.yaml`, and the 2026 finals `48739f.idem.yaml` and
+   `48840f.idem.yaml`).
 2. **IURC docket(s)** — both final orders are extracted (§4). Still to pull: the 46276 S1 ruling, if one
    has issued; Attachment CRL-1R, the less-redacted contract; and the 46097 semi-annual reports.
 3. **Fort Wayne abatement ordinance + development agreement** ("Project Zodiac").

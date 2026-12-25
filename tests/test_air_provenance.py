@@ -85,11 +85,11 @@ def test_lima_draft_rating_stays_a_document_value() -> None:
 
 
 def test_fort_wayne_back_derived_rating_is_an_assumption() -> None:
-    # The permit states heat input, not an electrical rating: the 3.0 MW is an [inference],
+    # The permit states engine output, not an electrical rating: the 2.9 MW is an [inference],
     # even though its citation is an air permit.
     mw = _engine_mw_from_profile(_settings("fort-wayne"))
     assert mw is not None
-    assert mw.value == pytest.approx(3.0)
+    assert mw.value == pytest.approx(2.9)
     assert mw.source == "assumption"
     assert "[inference]" in (mw.citation or "")
 
