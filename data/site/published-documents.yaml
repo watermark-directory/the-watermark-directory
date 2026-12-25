@@ -731,11 +731,8 @@ withhold:
     # attendees gave a street address instead of a department. The minutes name one as a Wood County
     # resident and the other as a solar developer's manager, so at least one address is probably a home.
     #
-    # This is the same kind of entry as the roster in commissioners/10032023.pdf, which the operator
-    # cleared because that file is the only source for the CRA resolution. That reason does not carry
-    # over. This file is cited for one road agreement (26-01324) that is one of four, and nothing rests on
-    # the roster. Withhold is exposure control, not removal: the bytes stay vaulted and the citations
-    # stand. Applied fail-safe by the agent that shelved it. Reversing it is a one-line delete plus
-    # `watermark passages` (the file is a scan with no text layer, so it adds no passage either way).
-    # review: PENDING — withheld by default until the operator confirms or reverses.
+    # A copy with both addresses blacked out is published instead: see redactions.yaml, whose entry
+    # keeps this original off the public site by itself. This rule repeats it, so that deleting the
+    # entry does not publish the original.
+    # review: { by: goedelsoup, date: 2026-12-24, result: withhold; publish the redacted copy }
     - bowling-green/commissioners/11052026-692.pdf

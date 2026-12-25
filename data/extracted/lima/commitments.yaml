@@ -2,9 +2,13 @@
 #
 # ⚠️ The first line above is read VERBATIM as this record's label in the yidam corpus mirror.
 #
-# WHAT THIS IS: each promise in Lima's executed Project BOSC incentive and roadwork agreements
-# restated as one row, with a party, a quantity, a unit and a period, so that a later public
-# record can be set beside it. Issue #2421 (P6 of epic #2415).
+# WHAT THIS IS: the promises and estimates Lima's incentive register carries as terms of the two
+# executed Project BOSC agreements, restated one to a row, with a party, a quantity, a unit and a
+# period, so that a later public record can be set beside it. Issue #2421 (P6 of epic #2415).
+# It is not every covenant in them. The CRA agreement also has the Company supply information to
+# the Tax Incentive Review Council (§4), commit to non-discriminatory hiring (§11), and keep to
+# its conditional use permit and name a local contact (§23). The register carries no term for
+# those, so they have no row here.
 #
 # WHERE IT COMES FROM: nothing here was read from a source afresh. Every row restates one term
 # of the reviewed register beside this file, incentive-instruments.yaml, and names that term.
@@ -20,10 +24,11 @@
 # matched actual for any of them. The three figures in CRA §2 (~$500,000,000 investment, ~50
 # jobs, ~$4,000,000 payroll) are recorded as claims, not commitments, because §2 calls them
 # good-faith estimates under R.C. 3735.671(B)(8) and says actual results may differ
-# significantly. For the $14,500,000 roadwork contribution, two 2026 Port Authority board
-# minutes report BOSC account balances and project-funded expenses without printing a deposit
-# receipt or reconciling the $14,500,000 payment with the "$11 million Project BOSC fund" or the
-# $1.17 million Star account balance. Every other row is open and names who holds the record.
+# significantly. For the $14,500,000 roadwork contribution, three sets of 2026 Port Authority
+# board minutes record BOSC money arriving, an account balance and a project fund. None prints
+# the amount received or the date, or reconciles the $14,500,000 with the "$11 million Project
+# BOSC fund" or the $1.17 million Star account balance. Every other row is open and names who
+# holds the record.
 #
 # HOW A ROW STANDS:
 #   tag        — the standing of the promise. A commitment is a binding term read off an
@@ -39,7 +44,7 @@
 # Page numbers follow each source's convention in the register: 1-based PDF pages for CRA.pdf;
 # 1-based PDF pages (with 0-based and printed agreement pages noted) for PRR-01-bundle.ocr.pdf.
 
-as_of: "2026-12-24"
+as_of: "2026-12-25"
 site: lima
 subject: >-
   Project BOSC (Bistrozzi LLC, American Township, Allen County) — what Allen County, the Port
@@ -53,6 +58,24 @@ register: data/extracted/lima/incentive-instruments.yaml
 # LATER RECORDS — each reading once; a commitment joins one by id.
 # =============================================================================================
 records:
+  - id: PAAC-MINUTES-2026-02-26
+    what: >-
+      Port Authority minutes on the January 2026 financials attribute an increase in the STAR
+      account to incoming Project BOSC funds
+    value: "the increase in the STAR account reflects incoming Project BOSC funds"
+    period: "January 2026 (reported 2026-02-26)"
+    tag: "[verified]"
+    cite:
+      file: data/documents/aedg/PRR-01-bundle.ocr.pdf
+      page: "p. 71 (0-based 70)"
+    register: {instrument: ROADWORK-DEVELOPMENT-AGREEMENT}
+    vintage: >-
+      Port Authority of Allen County Board of Directors meeting minutes, February 26, 2026
+      (native text in PAAC PRR-01 bundle)
+    note: >-
+      States no amount, payer or deposit date. It does not say whether these were the first
+      Project BOSC funds received or the whole of them.
+
   - id: PAAC-MINUTES-2026-03-30
     what: >-
       Port Authority February 2026 financials report the BOSC project Star account balance and
@@ -68,8 +91,8 @@ records:
       Port Authority of Allen County Board of Directors regular meeting minutes, March 30, 2026
       (native text in PAAC PRR-01 bundle)
     note: >-
-      Reports one account balance and accrued interest, not the total received from Bistrozzi
-      LLC or a complete fund ledger.
+      Reports one account balance and the interest earned. It does not say who paid the money in,
+      the total received, or what has been spent from it.
 
   - id: PAAC-MINUTES-2026-04-23
     what: >-
@@ -89,7 +112,8 @@ records:
       Port Authority of Allen County Board of Directors special meeting minutes, April 23, 2026
       (native text in PAAC PRR-01 bundle)
     note: >-
-      Does not print a deposit receipt or reconcile the "$11 million Project BOSC fund" phrasing
+      Names Google, not Bistrozzi LLC, as the contributor. Does not print a deposit receipt or
+      reconcile the "$11 million Project BOSC fund" phrasing
       with the $14,500,000 contribution in §3.2(a) or the $1.17 million Star account balance
       reported on March 30, 2026.
 
@@ -113,7 +137,7 @@ commitments:
     tag: "[verified]"
     cite:
       file: data/documents/legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf
-      page: "pp. 3-12, §3"
+      page: "p. 5, §3"
     register: {instrument: COUNTY-CRA-AGREEMENT, term: EXEMPTION}
     comparison:
       standing: "[open]"
@@ -144,7 +168,7 @@ commitments:
     tag: "[reference]"
     cite:
       file: data/documents/legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf
-      page: "pp. 3-12, §2"
+      page: "pp. 4-5, §2"
     register: {instrument: COUNTY-CRA-AGREEMENT, term: COMPANY-ESTIMATES}
     comparison:
       standing: "[open]"
@@ -178,7 +202,7 @@ commitments:
     tag: "[reference]"
     cite:
       file: data/documents/legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf
-      page: "pp. 3-12, §2"
+      page: "pp. 4-5, §2"
     register: {instrument: COUNTY-CRA-AGREEMENT, term: COMPANY-ESTIMATES}
     comparison:
       standing: "[open]"
@@ -210,7 +234,7 @@ commitments:
     tag: "[reference]"
     cite:
       file: data/documents/legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf
-      page: "pp. 3-12, §2"
+      page: "pp. 4-5, §2"
     register: {instrument: COUNTY-CRA-AGREEMENT, term: COMPANY-ESTIMATES}
     comparison:
       standing: "[open]"
@@ -244,18 +268,19 @@ commitments:
       file: data/documents/aedg/PRR-01-bundle.ocr.pdf
       page: "p. 299 (0-based 298, printed 4), §3.2(a)"
     register: {instrument: ROADWORK-DEVELOPMENT-AGREEMENT, term: COMPANY-CONTRIBUTION}
-    actuals: [PAAC-MINUTES-2026-03-30, PAAC-MINUTES-2026-04-23]
+    actuals: [PAAC-MINUTES-2026-02-26, PAAC-MINUTES-2026-03-30, PAAC-MINUTES-2026-04-23]
     comparison:
       standing: "[inference]"
       unit_matches: false
       geography_matches: true
       period_matches: false
       basis: >-
-        Both sets of Port Authority minutes cover the same Project BOSC roadway improvements and
-        record money on hand funded through Google's contribution. Neither prints a deposit
-        date, a wire receipt, or a fund ledger reconciling the $14,500,000 due under §3.2(a)
-        with the $1.17 million Star account balance reported in March 2026 or "the $11 million
-        Project BOSC fund" cited in April 2026.
+        Three sets of Port Authority minutes bear on the payment. February 2026 attributes an
+        increase in the STAR account to incoming Project BOSC funds, March reports $1.17 million
+        in that account, and April says all project expenses are funded through Google's
+        contribution and cites "the $11 million Project BOSC fund". None prints the amount
+        received, the payer or the deposit date, so the record held does not show whether or
+        when the $14,500,000 due under §3.2(a) was paid in full.
       holder: >-
         The Port Authority of Allen County holds the deposit receipt, bank statements, and
         Project BOSC fund ledger.
@@ -283,11 +308,12 @@ commitments:
       standing: "[open]"
       basis: >-
         Final completion is scheduled for December 31, 2027 (Exhibit C, p. 315), and no
-        Itemized Accounting Statement or certified Total Cost is held. Early Port Authority
-        minutes record partial contract awards (including $3.52 million to Eagle Bridge on
-        April 23, 2026), and the State grants ledger records a $2,000,000 Roadwork Development
-        (629) grant to the Port Authority entered June 17, 2026 without naming a project, so
-        neither final cost nor applicable grant funds are established.
+        Itemized Accounting Statement or certified Total Cost is held. The Port Authority's
+        April 23, 2026 minutes describe an upcoming Eagle Bridge construction award of $3.52
+        million; no executed construction contract is held. The State grants ledger records a
+        $2,000,000 Roadwork Development (629) grant to the Port Authority entered June 17, 2026
+        without naming a project, so neither final cost nor applicable grant funds are
+        established.
       holder: >-
         The Port Authority of Allen County holds the Itemized Accounting Statement, project
         expenditure ledger, and any executed Roadwork Development (629) grant agreement.
@@ -313,9 +339,10 @@ commitments:
     comparison:
       standing: "[open]"
       basis: >-
-        Roadwork construction is underway and final completion is scheduled for December 31,
-        2027 (Exhibit C, p. 315). No dedication instrument, acceptance resolution, or county
-        maintenance-cost estimate is held.
+        The Port Authority's March 30, 2026 minutes (p. 77) say construction on two of the
+        roundabouts was slated to begin in April 2026. No later record of progress is held, and
+        final completion is scheduled for December 31, 2027 (Exhibit C, p. 315). No dedication
+        instrument, acceptance resolution, or county maintenance-cost estimate is held.
       holder: >-
         The Allen County Board of County Commissioners and the Allen County Engineer hold
         roadway dedication acceptances and county road maintenance budgets.
@@ -326,6 +353,11 @@ open_items:
     District (referenced in Res. #494-25 as approved May 20, 2025). It is not held, so its
     dollar terms, schedule, and any escalator cannot be entered as commitments; the $250,000/yr
     figure in Port Authority minutes is a pre-approval proposal.
+  - >-
+    The annual payment to Apollo Career Center. The CRA agreement recites (p. 4) that the Company
+    has agreed to make one "under the same rate and terms as received by the School District". It
+    states no amount and has no numbered section on it, and the rate it points to is in the
+    school agreement that is not held, so it is listed here and not entered as a row.
   - >-
     The Port Authority's Project BOSC fund ledger and deposit receipt reconciling the
     $14,500,000 contribution under §3.2(a) with the $1.17 million Star account balance and the

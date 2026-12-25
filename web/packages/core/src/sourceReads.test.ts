@@ -157,6 +157,15 @@ describe("sourceStages", () => {
     expect(stages.map((s) => s.reached)).toEqual([true, false, true]);
   });
 
+  it("does not call a redacted copy the file as received", () => {
+    const copy = { available: true, redaction: { role: "copy" } } as DocumentEntry;
+    expect(sourceStages(copy, "Minutes", none, anchors)[0].fact).toBe(
+      "Redacted copy, made by Watermark · Minutes",
+    );
+    const original = { available: true, redaction: { role: "original" } } as DocumentEntry;
+    expect(sourceStages(original, "Minutes", none, anchors)[0].fact).toBe("Held as received · Minutes");
+  });
+
   it("says so when the bytes are not held, rather than calling the file ingested as received", () => {
     const stages = sourceStages({ available: false } as DocumentEntry, "AEDG", none, anchors);
     expect(stages[0].fact).toBe("Catalogued · bytes not held · AEDG");

@@ -44,7 +44,7 @@ def test_a_site_with_no_ledger_ships_no_feed(site_bundle: Callable[[str], Path])
 
 def test_lima_ships_its_ledger_over_executed_instruments(lima_bundle: Path) -> None:
     manifest = json.loads((lima_bundle / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["contract_version"] == CONTRACT_VERSION == "2.27.0"
+    assert manifest["contract_version"] == CONTRACT_VERSION
     (ref,) = [f for f in manifest["feeds"] if f["name"] == "commitments"]
     rows = _feed(lima_bundle)
     assert rows is not None
@@ -54,7 +54,7 @@ def test_lima_ships_its_ledger_over_executed_instruments(lima_bundle: Path) -> N
     for item in _items("lima"):
         assert item.instrument_held == "executed", item.id
         assert item.ledger == "data/extracted/lima/commitments.yaml"
-        assert item.as_of == "2026-12-24"
+        assert item.as_of == "2026-12-25"
 
 
 def test_fort_wayne_ships_its_ledger_at_the_current_contract(
@@ -62,7 +62,7 @@ def test_fort_wayne_ships_its_ledger_at_the_current_contract(
 ) -> None:
     bundle = site_bundle("fort-wayne")
     manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["contract_version"] == CONTRACT_VERSION == "2.27.0"
+    assert manifest["contract_version"] == CONTRACT_VERSION == "2.28.0"
     (ref,) = [f for f in manifest["feeds"] if f["name"] == "commitments"]
     rows = _feed(bundle)
     assert rows is not None

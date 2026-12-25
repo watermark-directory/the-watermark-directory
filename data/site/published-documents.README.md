@@ -43,10 +43,26 @@ recorded instrument, a captured page that turned out to carry a live secret) off
 surface without un-clearing its whole boundary. Record the reason with each withhold entry,
 as with a clear.
 
+## Redacted copies: publish a page without what is on it
+
+When one part of a document can't be published and the rest is worth publishing, declare a
+redacted copy in [`redactions.yaml`](redactions.yaml) instead of only withholding the file:
+
+- **The entry withholds its source**, ahead of any clearance or exhibit, with no `withhold` rule
+  needed. A malformed manifest stops the export, because skipping it would publish the original.
+- **`watermark documents redact` makes the copy** in a `<dir>-redacted/` sibling. Each redacted
+  page becomes a flat image with the areas painted out and a printed notice below it. The original
+  page is not in the file. Every other page is carried over and checked to render the same.
+- **Look at every redacted page** before you record the copy's hash. The tool proves that the boxes
+  are black. It cannot know whether they cover the right thing.
+- **The copy still goes through the cleared scope above**, and the site labels it as ours.
+- `watermark documents redact --check` verifies the committed entries against the vault record.
+
 ## The discipline (load-bearing)
 
 Chain of custody holds: the source bytes are immutable and the store serves them
-verbatim. The public gate is **not** byte redaction — it is *exposure control*. A boundary
+verbatim. The public gate is **not** byte redaction — it is *exposure control* (a redacted copy is
+a separate file, never an edit to the source). A boundary
 is cleared in this file **only after a completed
 [document publication review](../../docs/legal/document-publication-review.md)** (#281)
 has confirmed it carries no material that shouldn't be republished (personal PII,

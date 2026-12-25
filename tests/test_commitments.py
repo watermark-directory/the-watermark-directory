@@ -470,7 +470,11 @@ def test_lima_has_four_commitments_three_claims_and_executed_instruments() -> No
     )
     held = ledger.resolve(load_register(ledger, _settings()))
     assert {s.held for s in held.values()} == {"executed"}
-    assert [r.id for r in ledger.records] == ["PAAC-MINUTES-2026-03-30", "PAAC-MINUTES-2026-04-23"]
+    assert [r.id for r in ledger.records] == [
+        "PAAC-MINUTES-2026-02-26",
+        "PAAC-MINUTES-2026-03-30",
+        "PAAC-MINUTES-2026-04-23",
+    ]
     assert all(r.quantity is None for r in ledger.records)
 
 
@@ -485,7 +489,7 @@ def test_lima_cra_estimates_are_claims_and_roadwork_minutes_are_inference() -> N
     contrib = rows["RDA-COMPANY-CONTRIBUTION"]
     assert contrib.kind == "commitment"
     assert contrib.quantity == 14500000
-    assert contrib.actuals == ["PAAC-MINUTES-2026-03-30", "PAAC-MINUTES-2026-04-23"]
+    assert contrib.actuals == [r.id for r in ledger.records]
     assert contrib.comparison.standing == "inference"
     assert contrib.comparison.unit_matches is False
     assert contrib.comparison.geography_matches is True

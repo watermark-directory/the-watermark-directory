@@ -6,12 +6,12 @@ producer:
   kind: manual
   source: >-
     A restatement of the reviewed register data/extracted/lima/incentive-instruments.yaml, one
-    row per promise or stated estimate across the two executed agreements: Allen County CRA
+    row per promise or estimate the register carries as a term of the two executed agreements: Allen County CRA
     No. 1 Agreement (Res. #548-25) and the Roadwork Development Agreement (PAAC Res. O.729-25;
     County Res. #588-25). Nothing was read from a source afresh; every row names the register
     term it restates and cites the same county and Port Authority public-records productions.
-    The later records joined are the Port Authority board minutes of March 30 and April 23,
-    2026, from the same PRR-01 bundle.
+    The later records joined are the Port Authority board minutes of February 26, March 30 and
+    April 23, 2026, from the same PRR-01 bundle.
 license: Public record (Ohio R.C. 149.43)
 access_tier: public
 site_scope: site:lima
@@ -35,8 +35,8 @@ tags:
 - lima
 notes: >-
   Four commitments and three claims, each with a party, quantity, unit, period and tag. One
-  commitment (the $14,500,000 roadwork contribution) is compared, as inference, with two 2026
-  Port Authority board minutes; the other six rows are open and name who holds the record. No
+  commitment (the $14,500,000 roadwork contribution) is compared, as inference, with three sets
+  of 2026 Port Authority board minutes; the other six rows are open and name who holds the record. No
   row is matched. The Elida school compensation agreement is not held and is listed under
   open_items rather than as a ledger row. watermark.commitments refuses the file if it
   disagrees with the register. Regenerate by re-reading the register; nothing here is
