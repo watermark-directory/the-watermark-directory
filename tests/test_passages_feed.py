@@ -549,9 +549,9 @@ def test_a_peers_passages_are_only_its_own_published_documents(
     site_bundle: Callable[[str], Path],
 ) -> None:
     """Fort Wayne publishes two power orders (#1451), ten council papers (#1452), and a water rate
-    order with three city fact sheets (#1454), so its passages come from those files and never from
-    another site's half of the shared index. Three of the council papers are scanned bills with no
-    text layer, so they are published but carry no passage."""
+    order, three city fact sheets and four water-tank permit papers (#1454), so its passages come
+    from those files and never from another site's half of the shared index. Three council papers and
+    three permit papers are scans with no text layer, so they are published but carry no passage."""
     bundle = site_bundle("fort-wayne")
     ref = _feed_ref(bundle, "passages")
     rows = [
@@ -559,7 +559,7 @@ def test_a_peers_passages_are_only_its_own_published_documents(
         for line in (bundle / ref["path"]).read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
-    assert len(rows) == ref["count"] == 166  # 87 power orders, 47 minutes, 32 water
+    assert len(rows) == ref["count"] == 167  # 87 power orders, 47 minutes, 33 water
     assert {r["document_id"] for r in rows} == {
         "grid/fort-wayne/ord_46276_042926.pdf",
         "grid/fort-wayne/ord_46097_021925.pdf",
@@ -574,6 +574,7 @@ def test_a_peers_passages_are_only_its_own_published_documents(
         "fort-wayne/city-utilities/FAQ-Adams-Center-Culvert-1-30-26.pdf",
         "fort-wayne/city-utilities/FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf",
         "fort-wayne/city-utilities/FAQ-East-Transmission-Main-Jan-2026.pdf",
+        "idem/fort-wayne/83931684.pdf",
     }
 
 
