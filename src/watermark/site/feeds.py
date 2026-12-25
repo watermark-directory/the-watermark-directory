@@ -656,7 +656,8 @@ from watermark.sites import (
 #   * `tariffs` — a filed retail electric tariff sheet read verbatim at sheet-and-page level (a
 #     Schedule DCT, a Rate GT territory definition). It is neither an authorization nor an award:
 #     it is the price and the conditions a utility has on file for a class of load. Also a
-#     commission's order approving one customer's contract terms under the rate statutes (#1451).
+#     commission's order approving one customer's contract terms under the rate statutes (#1451),
+#     or setting a utility's general rates, water included (#1454).
 #   * `agreements` — an executed instrument between a public body and a private party: a mutual
 #     NDA, a roadwork development agreement, an intergovernmental wastewater treatment agreement, a
 #     statutory Community Reinvestment Area agreement. `finance` (`award:`) is a grant or contract

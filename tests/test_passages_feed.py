@@ -548,9 +548,10 @@ def test_sibling_site_has_no_published_pdf_passages(site_bundle: Callable[[str],
 def test_a_peers_passages_are_only_its_own_published_documents(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    """Fort Wayne publishes two commission orders (#1451) and ten council papers (#1452), so its
-    passages come from those files and never from another site's half of the shared index. Three of
-    the ten are scanned bills with no text layer, so they are published but carry no passage."""
+    """Fort Wayne publishes two power orders (#1451), ten council papers (#1452), and a water rate
+    order with three city fact sheets (#1454), so its passages come from those files and never from
+    another site's half of the shared index. Three of the council papers are scanned bills with no
+    text layer, so they are published but carry no passage."""
     bundle = site_bundle("fort-wayne")
     ref = _feed_ref(bundle, "passages")
     rows = [
@@ -558,7 +559,7 @@ def test_a_peers_passages_are_only_its_own_published_documents(
         for line in (bundle / ref["path"]).read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
-    assert len(rows) == ref["count"] == 134  # 87 in the orders, 47 in the minutes
+    assert len(rows) == ref["count"] == 166  # 87 power orders, 47 minutes, 32 water
     assert {r["document_id"] for r in rows} == {
         "grid/fort-wayne/ord_46276_042926.pdf",
         "grid/fort-wayne/ord_46097_021925.pdf",
@@ -569,6 +570,10 @@ def test_a_peers_passages_are_only_its_own_published_documents(
         "fort-wayne/common-council/2025-07-09/6-24-25 Minutes.pdf",
         "fort-wayne/common-council/2026-07-17/01-13-26 Minutes.pdf",
         "fort-wayne/common-council/2026-07-17/06-23-26 Minutes.pdf",
+        "fort-wayne/iurc/ord_46311_061726.pdf",
+        "fort-wayne/city-utilities/FAQ-Adams-Center-Culvert-1-30-26.pdf",
+        "fort-wayne/city-utilities/FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf",
+        "fort-wayne/city-utilities/FAQ-East-Transmission-Main-Jan-2026.pdf",
     }
 
 

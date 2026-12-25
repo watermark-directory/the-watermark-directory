@@ -34,8 +34,8 @@ export const RECORD_GROUP_LABELS: Record<string, string> = {
   "siting-cases": "Utility siting — cases & filings",
   "state-legislation": "State legislation — General Assembly bills",
   "statutory-notices": "Statutory notices — served & recorded",
-  // Also a commission order approving one customer's contract terms (#1451), so not "sheets".
-  tariffs: "Tariffs & rate orders — electric service terms",
+  // Also commission orders: one customer's contract terms (#1451), or a water rate case (#1454).
+  tariffs: "Tariffs & rate orders — utility service terms",
   "wetland-determinations": "Wetland determinations — USACE data forms",
   opc: "Cost estimates (OPC)",
 };

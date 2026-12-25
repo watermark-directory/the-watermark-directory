@@ -16,26 +16,59 @@
 leads:
 - id: FW-CAMPUS-WATER-DRAW
   kind: question
-  status: unanswered
+  status: withheld
   tag: open
-  title: How much water the campus draws is undisclosed, so the 120% replenishment pledge has no denominator
+  title: The City gave the state an estimate of the campus's water use, and it is sealed as a trade secret
   detail: >-
-    Google has pledged to replenish 120% of the water it consumes, and funded a land-trust grant
-    claimed to recharge the St. Joseph watershed. A percentage of an undisclosed figure is not a
-    quantity. The 2026 air permits now settle how the campus cools and where the water comes from:
-    64 evaporative cooling towers, supplied by the City's Three Rivers Water Filtration Plant, with
-    the used water sent back for treatment. They state no volume drawn, evaporated or discharged.
-    The 6,000 gallons per minute per tower is water circulating inside the system, not a draw. The
-    City's 2024 tax-increment papers say a data center's water demands "are much greater than the
-    level of service provided at the present time", and plan a 16-inch main, but give no volume. The
-    City Utilities service agreement, or the City's own capacity analysis for the campus, would
-    state what was planned for.
+    In its 2025 water rate case the City filed an estimate of what "a global technology company's data
+    center" would use and pay. The order does not name Google. On 2026-06-17 the Commission sealed the
+    figures at the City's request. The City said a contract and an earlier order require secrecy, and
+    the Commission noted that neither was identified. So the pledge to replenish 120% of the water
+    Google consumes is still a percentage of an undisclosed number. The 2026 air permits show how the
+    campus cools: 64 evaporative towers supplied by the City's Three Rivers plant, with the used water
+    sent back for treatment. They state no volume either. Their 6,000 gallons per minute per tower is
+    water circulating inside the system, not a draw. The next step is a records request to City
+    Utilities for the water service agreement, the capacity study and the contract said to require
+    secrecy.
   source: >-
+    data/extracted/fort-wayne/iurc-46311-water-rates.yaml (order pp. 1, 8, 22-25) ·
     data/extracted/idem/fort-wayne/48840f.idem.yaml (cooling; permit p. 10 and state response
     p. 135) · data/documents/fort-wayne/common-council/2024-10-04/R-24-09-22.pdf (pp. 3, 18) ·
     pledge per readiness(fort-wayne) research sweep 2026-07-10, recorded in #1454
   issue: 1454
   note: The single largest gap in this site's water account.
+
+- id: FW-WATER-RATE-PERCENTAGES
+  kind: question
+  status: unanswered
+  tag: open
+  title: Nine percentages about Fort Wayne's largest water customers were ordered released. Were they?
+  detail: >-
+    The same order found that nine percentages in the City's rate study are not trade secrets, and told
+    the City to publish them. They cover changes in revenue and rates for the customers whose figures
+    are sealed, General Motors and the data center. They are not water volumes. The Commission's filing
+    lists show a compliance filing by the City on 2026-07-10. It has not been read.
+  source: >-
+    data/extracted/fort-wayne/iurc-46311-water-rates.yaml (order pp. 23-25; weekly filing lists for
+    June 22-26 and July 6-10, 2026)
+  issue: 1454
+
+- id: FW-WATER-WORKS-FUNDING
+  kind: question
+  status: unanswered
+  tag: open
+  title: The City says Google is paying for a water main and that a new tank costs ratepayers nothing. Where are the agreements?
+  detail: >-
+    City Utilities says Google is paying all of the $14 million cost of the East Transmission Main,
+    and that a tank worth more than $12 million is being built at no cost to existing ratepayers. Both
+    become City property. Those are the City's own statements; no funding agreement or state
+    construction permit is held for either. The rate order names no campus project, but the capital
+    plan behind it is not held. The City's file named for the water tower is a second copy of its
+    culvert sheet.
+  source: >-
+    data/extracted/fort-wayne/city-utilities-fact-sheets.yaml ·
+    data/extracted/fort-wayne/iurc-46311-water-rates.yaml
+  issue: 1454
 
 - id: FW-OEA-APPEAL
   kind: question
@@ -171,14 +204,17 @@ leads:
 
 - id: FW-CULVERT-AFTER-VOTE
   kind: question
-  status: unanswered
+  status: review
   tag: open
-  title: What happened to the Adams Center Road culvert after Council voted it down?
+  title: The City says Google paid to replace the Adams Center Road culvert. No record of the payment is held
   detail: >-
-    The City's stormwater board signed a contract in October 2025 to pay Hatchworks $197,986.20
-    toward a new culvert at the campus. Council rejected it 9 to 0 on 2026-01-13. No record held says
-    whether the culvert was built or who paid.
+    The City's stormwater board signed a contract in October 2025 to pay Hatchworks $197,986.20 toward
+    a new culvert at the campus. Council rejected it 9 to 0 on 2026-01-13. A City Utilities fact sheet
+    from the end of that month says the culvert was replaced and that Google "ultimately chose to pay
+    the full cost", so the City did not need to seek Council's approval. The sheet does not mention
+    the vote. It gives no date for the work and cites no payment record.
   source: >-
+    data/extracted/fort-wayne/city-utilities-fact-sheets.yaml ·
     data/documents/fort-wayne/common-council/2026-01-09/S-25-11-38.pdf (pp. 2, 9) · minutes of
     2026-01-13 p. 3
-  issue: 1452
+  issue: 1454

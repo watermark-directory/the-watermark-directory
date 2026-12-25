@@ -67,6 +67,11 @@ under `data/extracted/idem/fort-wayne/`.
   [`wwtp-receiving-water.md`](wwtp-receiving-water.md) and `wwtp-in0032191.dmr.yaml`. The permit does not
   name the receiving plant, so that this is the one is an `[inference]`.
 
+- **An estimate exists, under seal** `[verified]`: the City filed one in its water rate case, and the
+  state commission sealed it on 2026-06-17 (Cause No. 46311, pp. 22-25). The order says "a global
+  technology company's data center" and does not name Google `[inference]`. See
+  [`iurc-46311-water-rates.yaml`](iurc-46311-water-rates.yaml).
+
 ## 2 — City of Fort Wayne: proposed moratorium and review commission
 
 - `[reference]` On **2026-09-08** Councilwoman **Rohli Booker** introduced a one-year moratorium on
@@ -88,7 +93,8 @@ under `data/extracted/idem/fort-wayne/`.
 1. ~~IDEM **final** air permits~~ — pulled and extracted 2026-12-25 (§1.2).
 2. IDEM application for the reported 228-generator expansion (permit number, engine rating).
 3. Fort Wayne Common Council journal for the Booker moratorium + commission ordinances.
-4. Make-up water **volume** for the cooling towers (City Utilities agreement). The source is known (§1.3).
+4. Make-up water **volume** for the cooling towers (City Utilities agreement). The source is known, and an
+   estimate is under seal (§1.3). Also the City's 46311 compliance filing of 2026-07-10.
 
 ## Sources
 
@@ -97,6 +103,7 @@ under `data/extracted/idem/fort-wayne/`.
 - `data/documents/idem/fort-wayne/48739f.pdf` and `48840f.pdf` (final permits) `[verified]`
 - `data/documents/idem/fort-wayne/48739d.pdf` (the 2025 hearing draft they replaced) `[verified]`
 - `data/documents/idem/fort-wayne/47378f.pdf` `[verified]`
+- `data/documents/fort-wayne/iurc/ord_46311_061726.pdf` `[verified]`
 - WBOI 2026-04-14: <https://www.wboi.org/business/2026-04-14/idem-grants-google-data-center-developers-permits-for-additional-emergency-generators> `[reference]`
 - WBOI 2026-09-09: <https://www.wboi.org/government/2026-09-09/fort-wayne-city-councilwoman-introduces-ordinances-to-rein-in-future-data-center-development> `[reference]`
 - Wabash Co. Ord. 2026-85-08: <https://secure.in.gov/counties/wabash/files/ordinances/2026-85-08-Ordinance-Imposing-a-Temporary-Moratorium-on-Data-Centers.pdf> `[verified]`

@@ -579,6 +579,17 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
   # ID, date of birth or account number.
   # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-council-record }
   - fort-wayne/common-council/2024-10-04/R-24-09-22.pdf
+  # Fort Wayne's 2026 water rate order (IURC Cause No. 46311) and three City Utilities fact sheets
+  # (#1454), each posted by its agency on its own site. All 32 pages were read in full. None carries
+  # an SSN, tax ID, date of birth, account number, home address, personal phone number or email.
+  # Present: names of commissioners, utility witnesses and staff, a digital signature, and one member
+  # of the public quoted by name from the case's public comments (order p. 23). The customer figures
+  # the order seals are not in it. The "Water-Tower" file is the culvert sheet under another name.
+  # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-agency-record }
+  - fort-wayne/iurc/ord_46311_061726.pdf
+  - fort-wayne/city-utilities/FAQ-Adams-Center-Culvert-1-30-26.pdf
+  - fort-wayne/city-utilities/FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf
+  - fort-wayne/city-utilities/FAQ-East-Transmission-Main-Jan-2026.pdf
   # Ohio EPA Permit-to-Install P0138965 ("Bistrozzi LLC Data Center") — public agency record,
   # no private PII. Was previously public only via the sliced air-permit exhibit's source
   # auto-include (#1301 closed that path); kept public here as an explicit, reviewed entry.

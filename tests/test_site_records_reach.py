@@ -161,6 +161,7 @@ def test_meta_kind_allowlist_claims_exactly_its_members() -> None:
         "tariff-posture": 3,  # + Fort Wayne, IURC 46097 (#1451)
         "transmission-project": 2,
         "utility-contract-order": 1,  # Fort Wayne, IURC 46276 (#1451)
+        "utility-rate-order": 1,  # Fort Wayne water, IURC 46311 (#1454)
     }
     for kind, rels in census.items():
         for rel in rels:

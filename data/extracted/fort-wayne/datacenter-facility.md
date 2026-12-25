@@ -54,7 +54,8 @@ differ they control. See [`incentive-instruments.yaml`](incentive-instruments.ya
   along Adams Center Road outright, and an easement over 0.433 acre of East Paulding Road. The deeds cite
   the deed that brought the two large campus tracts to Hatchworks, Document Number 2024002585. `[verified]`
 - **Council rejected a culvert contract 0-9 on 2026-01-13.** It would have paid Hatchworks $197,986.20.
-  `[verified]`
+  `[verified]` The City has since said the culvert was replaced and Google paid the full cost
+  ([`city-utilities-fact-sheets.yaml`](city-utilities-fact-sheets.yaml)). `[reference]`
 
 ## 4. Energy / grid `[verified / reference]`
 
@@ -106,6 +107,18 @@ electrical per unit, then the network's one-spare-unit convention.
   flagged the wetlands' lost **stormwater-filtering** function; IDEM issued the Phase II permit
   **without the publicly requested hearing** — an opacity-of-process datapoint on the BOSC thesis.
 
+### Water `[verified / reference]`
+
+- **The campus's water use is estimated, on file and sealed.** The City gave the state commission an
+  estimate for "a global technology company's data center" in its water rate case. The order of 2026-06-17
+  (Cause No. 46311) keeps it secret at the City's request (pp. 22-25). `[verified]` The order does not name
+  Google; that this is Google's campus is an `[inference]`. See
+  [`iurc-46311-water-rates.yaml`](iurc-46311-water-rates.yaml).
+- **Rates rise 5% a year for three years.** The order names no campus project among those being paid for.
+  `[verified]` The capital plan behind it is not held, so campus work in it cannot be ruled out. `[open]`
+- **The City says Google is paying** all of the $14 million East Transmission Main. It says a tank worth
+  more than $12 million costs existing ratepayers nothing. `[reference]` No funding agreement is held.
+
 ## 7. Follow-up extraction targets (corpus-grounding) `[open]`
 
 To move these facts from `[reference]`/press to corpus `[verified]` and to populate the power basis:
@@ -118,7 +131,8 @@ To move these facts from `[reference]`/press to corpus `[verified]` and to popul
    and the recorded deed into Hatchworks, Allen County Document Number 2024002585.
 4. **IDEM §401 / wetland permits** (Phases I–III) + the mitigation-bank record — the receiving-water /
    stormwater dimension.
-5. Local **rezoning** record for the Tillman/Adams Center & Paulding parcels (also unblocks the #362
+5. **Water** — the 46311 compliance filing of 2026-07-10, and the City's water service and funding agreements.
+6. Local **rezoning** record for the Tillman/Adams Center & Paulding parcels (also unblocks the #362
    site footprint + SSURGO/GIS work).
 
 ## Sources

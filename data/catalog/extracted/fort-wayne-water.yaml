@@ -1,0 +1,36 @@
+id: fort-wayne-water
+title: Fort Wayne — IURC water rate order (46311) and City Utilities fact sheets on campus water works (Extraction)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    One final order of the Indiana Utility Regulatory Commission, Cause No. 46311, approved 2026-06-17
+    (25 pp.), and three undated City Utilities question-and-answer sheets from early 2026 (7 pp.), all
+    fetched on 2026-12-25 (filename-map.yaml under data/documents/fort-wayne/iurc/ and
+    data/documents/fort-wayne/city-utilities/). Read from the native text layer; the sheets and the
+    order's key pages were checked against rendered pages.
+license: Public record (Ind. Code 5-14-3)
+access_tier: public
+site_scope: site:fort-wayne
+storage:
+- relpath: extracted/fort-wayne/iurc-46311-water-rates.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/fort-wayne/city-utilities-fact-sheets.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- water
+- iurc
+- rates
+- google
+- data-center
+- fort-wayne
+notes: >-
+  Neither source states the campus's water use. The order seals the City's estimate and does not name
+  Google. The fact sheets are the City's own statements and are tagged [reference]. The file the City
+  named for its water tower is a second copy of the culvert sheet.
