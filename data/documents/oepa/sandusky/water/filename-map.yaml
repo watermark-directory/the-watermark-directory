@@ -1,0 +1,193 @@
+# Capture / alias manifest — the Aligned NEO01 water instruments, Ohio EPA DSW, issue #2370.
+#
+# Nine documents read from Ohio EPA's eDocument portal on 2026-12-20 (#1384, PR #2331) and pinned
+# by sha256 in data/extracted/sandusky/data-centers.md, but not filed then because that session had
+# no vault credential. They were fetched again on 2026-12-25 by docid, and ALL NINE MATCHED THEIR
+# 2026-12-20 PINS byte for byte, so the copies here are the copies the register was written from.
+#
+# The portal serves documents by numeric document ID with no filename in the response, so the docid
+# is the as-served identity and the file is named for it; the canonical name is recorded beside it
+# (the oepa/sandusky/air/ and oepa/bowling-green/air/ precedent). Raw bytes are never edited.
+#
+# `content_verified` is read from each file's own page, never from the URL, the portal index or the
+# fetch time.
+#
+# evidence: native_text = born-digital text layer; ocr_image = page images with an OmniPage OCR
+#           layer, identity + date read off the rendered page; image = no text layer, read off the
+#           rendered page.
+meta:
+  subject: >-
+    The Ohio EPA surface-water instruments for the Aligned NEO01 data center, 2509 Hayes Ave,
+    Perkins Township, Erie County — sewer permits-to-install, stormwater coverage, isolated-wetland
+    permits, and the end of the old plant's industrial permit
+  collection: oepa/sandusky/water/
+  captured_by: issue #2370 (file the water instruments cited by #1384)
+  generated_at: '2026-12-25'
+  policy: >-
+    non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so
+    `edoc-<docid>.pdf` preserves the server's own document identity.
+  portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
+
+  scope_warning: >-
+    THIS SUBDIRECTORY IS A DIFFERENT FACILITY FROM ITS PARENT. `oepa/sandusky/` holds the CITY's
+    wastewater instrument (NPDES 2PF00001). `oepa/sandusky/water/` holds a PRIVATE data center's
+    water instruments, as `oepa/sandusky/air/` holds its air permit. The city plant is where the
+    campus sewer drains; it is not the permittee of anything here.
+
+  public_download: >-
+    CLEARED by the operator on 2026-12-25, all nine (recorded in data/site/published-documents.yaml).
+    Read for private details first: they carry business contacts only (names, work e-mail addresses
+    and telephone numbers of applicant staff, engineers and agency staff). No home address, no
+    resident comment and no personal identifier was seen. Some of the applicant contacts' telephone
+    numbers may be personal mobiles, and one plan sheet (edoc-4292822.pdf, PDF p. 16) is a vendor
+    drawing marked proprietary and confidential; the decision was made with both in view.
+
+documents:
+  - filename: edoc-2831261.pdf
+    canonical: 2GC07739-OHC000006-construction-stormwater-NOI-2024-05-07.pdf
+    title: >-
+      Notice of Intent for coverage under construction stormwater general permit OHC000006 —
+      Aligned Data Centers Neo Propco, LLC, "Aligned Data Center", 2GC07739*AG
+    issuer: Aligned Data Centers Neo Propco, LLC (applicant), filed with Ohio EPA DSW
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2831261
+    sha256: 1c035ab40246459798fd375c2661013e63b79e324f29b853ef111e5426e05c97
+    bytes: 9980
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-25T15:23:00Z'
+    content_verified: '2024-05-07'   # p. 1: "Electronically submitted on 05/07/2024"
+    evidence: native_text
+    status: downloaded
+
+  - filename: edoc-4292822.pdf
+    canonical: DSWPTI-250335-permit-and-approved-plan-set-2025-07-21.pdf
+    title: >-
+      Surface Water Permit to Install DSWPTI-250335 (DSW-4142), private sanitary main, 2509 Hayes
+      Ave, with the stamped civil plan set, as forwarded inside Ohio EPA on 2026-10-20
+    issuer: Ohio EPA DSW, Permit to Install Unit (Tony Nosko; John Logue, Director)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4292822
+    sha256: c3720be2b33cfc7dfcc9dbd32cba82c108c254c4d4f13ded006f52c57ee7d95f
+    bytes: 16027471
+    content_type: application/pdf
+    pages: 16
+    fetched_at: '2026-12-25T15:23:00Z'
+    content_verified: '2025-07-21'   # the permit's issuance and effective date, PDF p. 3; letter date line, p. 2
+    evidence: ocr_image
+    status: downloaded
+    note: >-
+      The file as served is an internal e-mail forward dated 2026-10-20 (PDF p. 1) carrying the
+      2025-07-21 issuance e-mail, the permit (pp. 2-7) and nine plan sheets (pp. 8-16). The date
+      recorded is the permit's. The plan sheets carry an unreliable OCR layer: read them as images.
+
+  - filename: edoc-3875587.pdf
+    canonical: DSWPTI-251011-application-2025-10-03.pdf
+    title: >-
+      Permit-to-install application for DSWPTI-251011 (DSW-5669), private sanitary main, Aligned
+      Data Center NEO01 — Ohio EPA's web form with Form B1, Sanitary Sewers
+    issuer: Aligned Data Centers (NEO) PropCo, LLC (applicant), filed with Ohio EPA DSW
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3875587
+    sha256: 8ed8a1778257b355cc0df49eb337347b51c01e040f45d98c01f42bab1901afca
+    bytes: 2074021
+    content_type: application/pdf
+    pages: 18
+    fetched_at: '2026-12-25T15:23:00Z'
+    content_verified: '2025-10-03'   # applicant's date in block 13, PDF p. 18, read off the page image
+    evidence: image
+    status: downloaded
+    note: No text layer on any page. The permit letter records the plans as received 10/7/2025.
+
+  - filename: edoc-3875578.pdf
+    canonical: DSWPTI-251011-permit-to-install-2025-10-22.pdf
+    title: >-
+      Surface Water Permit to Install DSWPTI-251011 (DSW-5669), private sanitary main, 2509 Hayes
+      Ave — approval letter and permit
+    issuer: Ohio EPA DSW, Permit to Install Unit (Tony Nosko, P.E.; John Logue, Director)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3875578
+    sha256: ca0a703ef55351d1a38b630681eed1e3aa33870e863b36e2f010fd76804f46b7
+    bytes: 103485
+    content_type: application/pdf
+    pages: 6
+    fetched_at: '2026-12-25T15:23:00Z'
+    content_verified: '2025-10-22'   # letter date line, p. 1; issuance and effective dates, p. 2
+    evidence: native_text
+    status: downloaded
+
+  - filename: edoc-3881293.pdf
+    canonical: 2IC00011-ND-termination-letter-2025-10-27.pdf
+    title: >-
+      Ohio EPA letter terminating NPDES permit 2IC00011*ND (OH0000264), Kyklos Bearing
+      International, LLC, 2509 Hayes Avenue
+    issuer: Ohio EPA DSW (Ashley Ward, Assistant Chief)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3881293
+    sha256: 2a336d8e9e7f2ee3e31cba4cbc46545909672e94e06ea4a08ff0ceafcba6762a
+    bytes: 139870
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-25T15:23:00Z'
+    content_verified: '2025-10-27'   # letter date line, p. 1
+    evidence: native_text
+    status: downloaded
+
+  - filename: edoc-4058132.pdf
+    canonical: 2GR02489-OHR000007-industrial-stormwater-NOI-2026-03-11.pdf
+    title: >-
+      Notice of Intent for coverage under industrial stormwater general permit OHR000007 — Aligned
+      Data Centers Neo Propco, LLC, 2GR02489*AG
+    issuer: Aligned Data Centers Neo Propco, LLC (applicant), filed with Ohio EPA DSW
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4058132
+    sha256: d03200c096594cf1d38570ab53e92980942abb524bcd0ad0b36d6d35ec458fb0
+    bytes: 8882
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-25T15:23:00Z'
+    content_verified: '2026-03-11'   # p. 1: "Electronically submitted on 03/11/2026"
+    evidence: native_text
+    status: downloaded
+
+  - filename: edoc-4060600.pdf
+    canonical: 2GR02489-OHR000007-approval-2026-03-23.pdf
+    title: >-
+      Ohio EPA approval of industrial stormwater coverage under OHR000007, Sector AD, facility
+      permit 2GR02489*AG, with special conditions and the Outfall 001 monitoring table
+    issuer: Ohio EPA (John Logue, Director)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4060600
+    sha256: 1d134b873eeebe60da24c5aff9375546db3136b6628b9448e6e8295576bfa666
+    bytes: 382300
+    content_type: application/pdf
+    pages: 3
+    fetched_at: '2026-12-25T15:23:00Z'
+    content_verified: '2026-03-23'   # letter date line, p. 1
+    evidence: ocr_image
+    status: downloaded
+
+  - filename: edoc-4124848.pdf
+    canonical: 252279W-isolated-wetland-permit-2026-05-21.pdf
+    title: >-
+      Level Two Isolated Wetland Permit 252279W (DSW401252279W) — Aligned Data Centers, NEO01 Site
+      Storm Sewer
+    issuer: Ohio EPA (John Logue, Director)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4124848
+    sha256: 541cd6e5a20d9371e1a727730e338dab0b2b74f5837139d36f0982d7c89c38a6
+    bytes: 1221091
+    content_type: application/pdf
+    pages: 10
+    fetched_at: '2026-12-25T15:23:00Z'
+    content_verified: '2026-05-21'   # letter date line and Director's Journal stamp, p. 1
+    evidence: native_text
+    status: downloaded
+
+  - filename: edoc-4277524.pdf
+    canonical: 262664W-isolated-wetland-permit-2026-09-30.pdf
+    title: >-
+      Level Two Isolated Wetland Permit 262664W (DSW401262664W) — Aligned Data Centers, NEO01
+      Phase 2
+    issuer: Ohio EPA (John Logue, Director)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4277524
+    sha256: 9669975951387db47694fcb6dbec748fe67027ec6dc5f4d435c26953a0b5dcd7
+    bytes: 1125439
+    content_type: application/pdf
+    pages: 9
+    fetched_at: '2026-12-25T15:23:00Z'
+    content_verified: '2026-09-30'   # letter date line and Director's Journal stamp, p. 1
+    evidence: native_text
+    status: downloaded

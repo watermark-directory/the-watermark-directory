@@ -181,9 +181,9 @@ from the permit unless tagged:
 Resolved as far as instruments allow on 2026-12-20 (#1384). Every Ohio EPA document below was read
 from the eDocument portal (`h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=<n>`,
 found by an Erie County entity search for `*ALIGNED*` and `2509 HAYES*`) and is pinned here by
-sha256. **None is filed under `data/documents/` yet:** filing needs a push to the artifact vault,
-and no vault credential was available to this session. Until they are filed, each is
-`[verified]` as read, not as held.
+sha256. **All nine are now held** (2026-12-25, #2370) under
+`data/documents/oepa/sandusky/water/`, each file named `edoc-<docid>.pdf`. They were fetched again
+from the portal and every one matched its 2026-12-20 pin, so the copies held are the ones read.
 
 ### The answer, in one paragraph
 
@@ -199,9 +199,15 @@ uses it for, is `[open]`.** The company's "closed-loop" cooling statement stays 
 ### Supply
 
 - **Water supply: Erie County.** "Water supply to this development is supplied by Erie County"
-  `[verified]` as the township's written answer (trustees minutes, 2025-03-25). No service
-  agreement, tap permit or volume has been found `[open]`; the Erie County water department was not
-  asked.
+  `[verified]` as the township's written answer (trustees minutes, 2025-03-25). The civil plans Ohio
+  EPA stamped on 2025-07-21 agree: the cover sheet lists "Erie County Water Division" under "Water
+  Service" `[verified]` (docid 4292822, PDF p. 8). No service agreement, tap permit or volume has been
+  found `[open]`; the Erie County water department was not asked.
+- **Two connections are drawn for the first building**, both to an existing 12-inch line: a 4-inch
+  domestic service with its own meter pit, and a separate 10-inch fire line with a fire meter pit
+  `[verified]` as drawn on the approved plans (docid 4292822, PDF p. 11). A pipe size is not a
+  volume, and the plans state none. They also label no cooling or process water connection on that
+  sheet, which is not evidence that none exists `[open]`.
 - Both isolated-wetland permits (below) require the permittee to coordinate with Ohio EPA's
   Division of Drinking and Ground Water "in the event the facility proposes to purchase water, or
   plans to install wells or a surface water intake" `[verified]` (Part II.G of each: 252279W
@@ -234,7 +240,12 @@ uses it for, is `[open]`.** The company's "closed-loop" cooling statement stays 
 - **DSWPTI-250335**, an earlier private sanitary main for the same address, issued 2025-07-21 under
   the facility name "2509 HAYES LLC" `[verified]` (docid 4292822, an internal Ohio EPA forward of the
   issuance email with the stamped plan set). Its notice list includes Erie County and City of
-  Sandusky addresses (PDF p. 1; permit issuance PDF p. 3). Its design flow is not in the text layer of that copy `[open]`.
+  Sandusky addresses (PDF p. 1; permit issuance PDF p. 3). The plan sheets, read as images, give one
+  flow: the on-site pump station's "design flow 705 GPM @ TDH = 18 FT" `[verified]` (PDF p. 15).
+  That is what the pumps are sized to move while running, about 1.0 MGD if they never stopped
+  `[inference]`, and not an expected daily flow. It is far above the 0.027 MGD peak hour in the
+  DSWPTI-251011 application, and neither document explains the margin `[open]`. The average daily
+  flow this permit was approved on is not in the copy held `[open]`; the application was not pulled.
 - **The old plant's industrial NPDES permit is gone.** Ohio EPA terminated permit 2IC00011\*ND
   (OH0000264, Kyklos Bearing International) on 2025-10-27 because it had expired without a renewal
   application `[verified]` (docid 3881293, PDF p. 1).
@@ -307,9 +318,9 @@ uses it for, is `[open]`.** The company's "closed-loop" cooling statement stays 
 1. OPSB 26-0527-EL-BLN Staff Report (2026-07-17) and the Staff data-request responses — hand
    download from PUCO DIS (the LoN itself is read, from the applicant's site).
 2. Ohio EPA VAP file for 2509 Hayes Ave (the reported interim RAP; submission date `[open]`).
-3. File the Ohio EPA water instruments read in §4 into `data/documents/oepa/sandusky/` (needs a
-   vault push; sha256 pins are in Sources), and read the rest of the 2GC07739 file and the VAP
-   file. Any Title V application for facility 0322022037. The air PTI is read (#1377).
+3. The application behind DSWPTI-250335 (its design flow), the rest of the 2GC07739 file, and any
+   Title V application for facility 0322022037. The air PTI is read (#1377), and the nine water
+   instruments in §4 are filed (#2370).
 4. The executed Perkins Twp development agreement and TIF agreement (Res. 2023-184 / 2023-214).
 5. Erie County Recorder deed for the KBI parcel(s); Erie County water service agreement or tap
    record (the supply volume is the open water question).
@@ -353,7 +364,8 @@ uses it for, is `[open]`.** The company's "closed-loop" cooling statement stays 
   <https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3351564> `[verified]`
   (sha256 `2474a26544b8ad6d99fd6b70799307850037047f974d8bd88ad8de7dbdeecd02`, read 2026-12-20);
   the draft (docid 3298300) and the completeness letter (docid 3252475) are filed beside it
-- Ohio EPA eDocument portal, Aligned water instruments (read 2026-12-20, **not filed**; URL form
+- Ohio EPA eDocument portal, Aligned water instruments (read 2026-12-20; filed 2026-12-25 as
+  `data/documents/oepa/sandusky/water/edoc-<docid>.pdf`; URL form
   `https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=<n>`) `[verified]`:
   - docid 3875578, DSWPTI-251011 approval and permit, sha256
     `ca0a703ef55351d1a38b630681eed1e3aa33870e863b36e2f010fd76804f46b7`

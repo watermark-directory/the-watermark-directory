@@ -179,10 +179,20 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   # NOT SHELVED, on the same screen: eDoc 4322636 (a Van Wert notice form reproducing a named person's
   # water bill) and Bowling Green's lead and galvanized service-line notices, which name residents at
   # their home addresses. ⚠️ NO `review:` LINE, as above: this was an agent's screen.
+  # ⚠️ AMENDED 2026-12-25 (#2370) — `oepa/sandusky/water/` added **9 documents (21 MB)**, the Aligned
+  # NEO01 water instruments. They were withheld when filed, on two findings, and the operator then
+  # directed all nine to publish. Screened over all 66 pages, text layer or OCR plus page images:
+  #   · business contacts only: names, work e-mail and telephone of applicant staff, engineers and
+  #     agency staff. Some of the applicant contacts' numbers may be personal mobiles
+  #     (edoc-2831261, -3875578, -4058132, -4292822). No home address and no resident comment.
+  #   · edoc-4292822.pdf p. 16 is a pump vendor's drawing marked proprietary and confidential. It is
+  #     part of the plan set Ohio EPA approved, and the operator's decision names it.
+  # Ohio EPA serves these exact files on its own portal.
   # review: { by: goedelsoup, date: 2026-07-10, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-17, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-22, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-23, result: publish, basis: public-epa-agency-records }
+  # review: { by: goedelsoup, date: 2026-12-25, result: publish, scope: oepa/sandusky/water, basis: public-epa-agency-records }
   - oepa
   # The whole Findlay collection — 171 files (#1265): the Hancock County Commissioners' and
   # Allen Township trustees' meeting minutes, the township zoning book + map, the WARN
