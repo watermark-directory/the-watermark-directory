@@ -1,7 +1,7 @@
 # Sandusky / Erie Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Sandusky watershed point (Sandusky Bay → Lake Erie). Status **as
-of 2026-12-20** (#1283; first opened 2026-11-02). Tags are BOSC evidentiary discipline:
+of 2026-12-25** (#1283; first opened 2026-11-02). Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. The Perkins Township minutes and the county's
@@ -53,8 +53,12 @@ backup, not gas prime power.
   LLC" and its parcel 32-01325.000 `[verified]`.
 - **Owner of record:** ALIGNED DATA CENTERS NEO PROPCO LLC holds parcel 32-01325.000
   `[verified]` (Erie County auditor CAMA, tax year 2025; `bosc-site-footprint.yaml`, #1375). The
-  conveyance from KBI is not on that layer, whose last-sale fields still read 2008, so the deed is
-  `[open]`.
+  conveyance is not on that layer, whose last-sale fields still read 2008, so the deed is `[open]`.
+- **Chain of ownership, as Aligned's cleanup plan states it** `[verified]` as its statement (Ohio EPA
+  docid 4058079, PDF pp. 3-4): General Motors (1945), Delphi (January 1999), Kyklos Bearing
+  International (April 2008), 2509 Hayes, LLC (May 2019), then Aligned in **August 2023**. So the seller
+  was 2509 Hayes, LLC, not KBI, and two transfers since 2008 are missing from the auditor's sale
+  fields. The plan states no price.
 - **Ownership of Aligned:** AIP, MGX and BlackRock's GIP reportedly closed their ~$40B purchase of
   Aligned from Macquarie funds on about **2026-07-20/21** `[reference]` (company press release and
   DCD, seen in search results only). This changes the parent, not the Propco.
@@ -101,6 +105,10 @@ backup, not gas prime power.
   on "the TIF Data Center" `[verified]` as statements made at the meeting (journal, printed p3).
 - The Erie County Auditor's county TIF listing (tax years 2023 and 2024) does not carry this project
   `[verified]` as an absence from that list; consistent with a township TIF, not a county one.
+- **State brownfield grant, to the prior owner:** Aligned's cleanup filing says the previous owner
+  "obtained a $6.5 million Brownfield Remediation Grant from the ODOD to demolish former buildings"
+  `[verified]` as its statement (Ohio EPA docid 4040981, PDF p. 2). The award itself is not held
+  `[open]`.
 
 ## 3 — Generation and transmission
 
@@ -304,20 +312,77 @@ uses it for, is `[open]`.** The company's "closed-loop" cooling statement stays 
 
 - **Zoning: I-2 Heavy Industrial** `[verified]` (trustees minutes, 2025-03-25). No rezoning was
   found.
-- **Brownfield (VAP):** the portal carries a Voluntary Action Program file for the site under
-  322003519001 ("2509 HAYES LLC", 2021-2026) and 322003519002 ("ALIGNED DATA CENTER", 2026)
-  `[verified]` as index entries; none is read. A public-notice listing on Notice Registry
-  (<https://www.noticeregistry.com/ohio/notice/public-hearing-sandusky-271684>) read, in search
-  results, that Aligned Data Centers NEO PropCo LLC submitted a Proposed Interim Remedial Action
-  Plan for the 129-acre site to Ohio EPA's Northwest District (DERR/VAP), with notice dates
-  2026-03-28 and 2026-04-04 `[reference]`. The page now returns HTTP 410 and no copy was kept, so
-  **the submission and its date are `[open]`** until the VAP file is read.
+
+### Brownfield cleanup — Ohio EPA Voluntary Action Program
+
+Read 2026-12-25: all 20 documents the portal lists for project **322003519002**, 2026-02-27 to
+2026-10-09, filed under `data/documents/oepa/sandusky/vap/`. "docid" below is the file's number, and
+pages are the PDF's. What Aligned's consultant (HZW Environmental Consultants) wrote is `[verified]`
+as Aligned's statement to the agency, not as an independent finding. The contamination described is
+the former bearing plant's.
+
+- **Where it stands.** The land entered the program in June 2021 under the prior owner. Aligned filed
+  its own notice on 2026-03-04 (docid 4040981, p. 1) and Ohio EPA acknowledged it on 2026-03-11 (docid
+  4039848). The program ends in a No Further Action letter and, if sought, a covenant not to sue.
+  On 2026-10-09 Aligned's consultant still wrote of the letter as **not yet issued** (docid 4285766,
+  pp. 1, 3 and 13) `[verified]`.
+- **PCBs in soil, removed.** The highest result was **121 mg/kg**, in the area called DU-S8A
+  (docid 4114035, p. 2; sample figure, p. 11). Aligned removed soil above 1 mg/kg from three areas
+  between 2026-02-17 and 2026-04-06 and sent **798.31 tons** to Wayne Disposal in Belleville,
+  Michigan: 228.49 from AOI-44A (some of it concrete), 451.27 from DU-S8A and 118.55 from Oil Area
+  E (pp. 3-4; the manifests sum to those totals). In DU-S8A, two of the 15 first-round floor
+  samples were still above 1 mg/kg (11.5 and 1.73); after another foot was dug out, neither spot
+  showed PCBs (p. 14). Stated cost: about $451,000 (p. 7). The notice gives the source as
+  "unknown" and reads the pattern as releases over time (p. 4). All `[verified]` as stated in
+  Aligned's certified notice to U.S. EPA.
+- **PCBs in concrete, removed.** The broken floor slabs of four former building areas (DUs 3, 5, 6 and
+  8) held more than 1 and less than 50 ppm. U.S. EPA approved their removal on 2026-03-09 (docid
+  4165154, p. 2; the approval letter is not held). Removal was completed 2026-06-19, to Republic's Port
+  Clinton landfill (docid 4226415, p. 2) `[verified]` as stated.
+- **Asbestos in the same pile.** On 2026-04-29 the contractor found broken cement pipe among the slabs.
+  A sample held 20% chrysotile and 10% crocidolite asbestos. About **830 cubic yards** was set apart
+  (docid 4165154, pp. 2-3). Ohio EPA questioned whether fibers had spread and rejected a 1% soil
+  cutoff (docid 4206024, pp. 1-3). Aligned accepted the detection limit instead (docid 4226415, p. 4),
+  and Ohio EPA approved the plan on 2026-08-24 (docid 4241563). The October letter says the asbestos
+  debris has left the site (docid 4285766, p. 5). The removal date and the follow-up soil results are
+  not in this file `[open]`.
+- **Buried wastewater piping, mostly removed.** In February 2026 Aligned dug out about 800 feet of old
+  alkaline-wastewater pipe and a tank to make way for an electrical substation (docid 4058079, pp. 2 and
+  5-6). The residue inside reached 94,500 mg/kg oil-range and 91,100 mg/kg diesel-range petroleum, and
+  1,330 mg/kg lead (Table 1, p. 13). The soil left behind met the program's industrial standards, as
+  stated (p. 7). Ohio EPA approved the disposal plan on 2026-04-30 (docid 4103723).
+- **What stays in the ground.** Parts of two pipe runs were capped and left (docid 4058079, p. 5). The
+  land around the former wastewater plant "will be designated low occupancy under TSCA", which rules
+  out an occupied building there (docid 4285766, p. 10). Crushed concrete from old foundations, from a
+  pile estimated at 40,000 cubic yards, was buried more than 2 feet deep in three areas (docid 4065740,
+  p. 2; docid 4285766, p. 5). The whole property will carry use limits in an environmental covenant
+  (docid 4165159, p. 2). No draft of the covenant is in the file `[open]`.
+- **What is still open, as of 2026-10-09** (docid 4285766):
+  - U.S. EPA's sign-off on the rest of the PCB plan was expected "within the next 14-28 days" (p. 2).
+    Whether it came is `[open]`. In March the notice of entry still listed the former wastewater plant
+    and a retention-basin pump station as PCB cleanup areas (docid 4040981, p. 8).
+  - Vapor from the soil exceeds industrial screening levels in three known areas. Vapor controls are
+    planned for the second building, NEO-02, and under consideration for the third, NEO-03 (p. 4).
+  - Ohio EPA asked for a way to test vapor risk beyond the property line, including homes. Aligned's
+    consultant said it intends to propose one (p. 11). No off-site result is in the file.
+  - Mills Creek: the consultant may sample sediment again before deciding whether cleanup is needed
+    near the site's storm outfall (p. 12). The earlier consultant tested creek sediment for PCBs
+    (p. 5). This file does not give the results `[open]`.
+- **The site plan it implies.** The consultant divides the land into eight areas: four proposed
+  buildings, two electrical substations, the former wastewater plant, and the largely undeveloped west
+  side (docid 4285766, p. 12). An "ADC substation" was "currently under construction" (p. 3).
+- **Not read:** the prior owner's file, 322003519001 (80 documents, 2021 to 2026). Its index lists
+  Ohio EPA technical assistance dated 2026-03-04 (docid 4031352), the date the October letter gives
+  for Ohio EPA's comments on the draft Phase II assessment. The index does not name the assessments,
+  so that they are in it is `[inference]`.
 
 ## Instruments to pull (priority order)
 
 1. OPSB 26-0527-EL-BLN Staff Report (2026-07-17) and the Staff data-request responses — hand
    download from PUCO DIS (the LoN itself is read, from the applicant's site).
-2. Ohio EPA VAP file for 2509 Hayes Ave (the reported interim RAP; submission date `[open]`).
+2. The prior owner's VAP file, 322003519001 (sought: the site-wide assessments, the Mills Creek
+   sediment results and Ohio EPA's comments), and U.S. EPA Region 5's PCB approvals for the site. Aligned's own VAP file is read
+   (§4).
 3. The application behind DSWPTI-250335 (its design flow), the rest of the 2GC07739 file, and any
    Title V application for facility 0322022037. The air PTI is read (#1377), and the nine water
    instruments in §4 are filed (#2370).
@@ -385,6 +450,48 @@ uses it for, is `[open]`.** The company's "closed-loop" cooling statement stays 
     `541cd6e5a20d9371e1a727730e338dab0b2b74f5837139d36f0982d7c89c38a6`
   - docid 4277524, isolated wetland permit 262664W, sha256
     `9669975951387db47694fcb6dbec748fe67027ec6dc5f4d435c26953a0b5dcd7`
+- Ohio EPA eDocument portal, Voluntary Action Program file 322003519002 (read and filed 2026-12-25 as
+  `data/documents/oepa/sandusky/vap/edoc-<docid>.pdf`; same URL form) `[verified]`:
+  - docid 4039848, acknowledgement of entry, sha256
+    `39aed89c2c905aa16f949a23064b2f5f1e448b528386fbf1906560a01b59b6dd`
+  - docid 4040981, notice of entry, sha256
+    `86afd45127327ef90cc9f753ebc85c64a77587a5958ceaa739d018171abc276a`
+  - docid 4058079, interim plan, buried piping, sha256
+    `8dc21f2dd72cdf532195df4a2ad6703a4535fcfeb4b5251130d6178ac1c26fdf`
+  - docid 4065740, footer and foundation concrete sampling plan, sha256
+    `5e2a55903811de47848d4128c2a85e71b03da43fa2e473e63b9ce27b3545e060`
+  - docid 4066812, its Form 3, sha256
+    `1464f75a6e1b1abecc14d3c3e3f5801c3c2002bd7d6804737a283190bc6310a6`
+  - docid 4066815, its public notice, sha256
+    `fb2c9cd21cacae636ec164fbc8f5e311d8affe6482d9a34b38e768638cc3f185`
+  - docid 4073009, affidavit of publication, sha256
+    `f51a9953c085a6731df66bb433e593dda9951590c5380cef77c3386243998660`
+  - docid 4077629, concurrence with the concrete sampling plan, sha256
+    `bffd03231822dc2cbafd37f8a757784aed3f09ceedfe8d1e1f1dd5deb8917088`
+  - docid 4089658, affidavit of publication, second copy, sha256
+    `65b0c4c64fb459467ae931222e2f95f19c9d1a186e1051b46fd9b00fdabc7670`
+  - docid 4090519, soil sample location figure, sha256
+    `a1c5308dbec4df2cc42326eb898ed3700598e52fb056f3618072f813576fdec8`
+  - docid 4090525, soil sample results table, sha256
+    `1950b8e1a2d866c626b13e870a769599b7cd0cd3a90a990660af3b1e3a3acf34`
+  - docid 4103723, approval of the buried-piping plan, sha256
+    `e5a7134d1cfc80b6fe787927d089abdb6611d7741bf62186affb5c6243bf1ebe`
+  - docid 4114035, PCB cleanup completion notification, sha256
+    `87ca329272c92da7ce8f290189ad765874ba901f4b7af3f8fbc5c914d10a3c69`
+  - docid 4165154, interim plan, asbestos, sha256
+    `bbda663ee1e646ceee809f322381dbbdd9e67486f2285030728a512e74c03518`
+  - docid 4165159, its Form 3, sha256
+    `5ac954a430c5b7120d79abbcf2f0c3764974308864455d8a1d9cf632d3d84cc5`
+  - docid 4165165, its public notice, sha256
+    `7ae9cec3306b298b8a9d913cd0f2e7b996b644851a843b04f7e1cb6d31394823`
+  - docid 4206024, Ohio EPA comments on the asbestos plan, sha256
+    `c36faf5e3fcd0c400d1f2cd96686829364588473db67d71ff672eb10c283bb11`
+  - docid 4226415, response to those comments, sha256
+    `092e91b96998269fef9cc34260208909596527a3948a5b886963e84a82d36eb0`
+  - docid 4241563, approval of the asbestos plan, sha256
+    `1355ee350a5a71a28c22a2a7c9a6f2907d325ef8a1864d5c7c0e00ffe28d2931`
+  - docid 4285766, response on the draft Phase II assessment, sha256
+    `301c17c0c9a99fa180fdca383e80f6ada897c3af7a046f2ce26ae4b78f45b6f4`
 - Ohio EPA public notices, isolated wetland permits 252279W and 262664W:
   <https://notices.epa.ohio.gov/notices-view/219453>, <https://notices.epa.ohio.gov/notices-view/221729>,
   <https://notices.epa.ohio.gov/notices-view/223485>, <https://notices.epa.ohio.gov/notices-view/224977>
@@ -395,7 +502,7 @@ uses it for, is `[open]`.** The company's "closed-loop" cooling statement stays 
 - Ohio EPA public notices, P0137086 draft and final:
   <https://notices.epa.ohio.gov/notices-view/207900>, <https://notices.epa.ohio.gov/notices-view/208830>
   `[verified]` (read 2026-12-20)
-- Notice Registry, VAP interim RAP notice (HTTP 410 since; search-result text only, no copy kept):
+- Notice Registry, VAP interim RAP notice (HTTP 410 since; superseded by the notice itself, docid 4066815):
   <https://www.noticeregistry.com/ohio/notice/public-hearing-sandusky-271684> `[reference]`
 - Power Engineering on the Wärtsilä order: <https://www.power-eng.com/?p=132064> `[reference]`
 - ABC6 on OHD000001:

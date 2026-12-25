@@ -56,13 +56,13 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: When did the KBI parcel convey to Aligned, and for how much?
+  title: What does the deed to Aligned say, and how much was paid?
   detail: >
     The Erie County auditor's layer shows ALIGNED DATA CENTERS NEO PROPCO LLC holding parcel
-    32-01325.000, but its last-sale fields still read 2008, so the conveyance from the prior owner
-    (2509 Hayes LLC / KBI) is not on the record. The press figure of about $52M is a report, not an
+    32-01325.000, but its last-sale fields still read 2008. Aligned's cleanup plan says it bought the
+    land from 2509 Hayes, LLC in August 2023; that is its statement, and the deed is not held. The press figure of about $52M is a report, not an
     instrument. The Erie County Recorder deed would give grantor, grantee, date and conveyance fee.
-  source: data/extracted/sandusky/data-centers.md §1.1 (owner of record; deed [open]), §1.2 ($52M [reference]); tracked in #1382
+  source: data/extracted/sandusky/data-centers.md §1.1 (owner of record; chain of ownership; deed [open]), §1.2 ($52M [reference]); tracked in #1382
 - id: OWNERSHIP-CLOSE
   kind: signal
   status: review
@@ -83,9 +83,10 @@ leads:
     The air PTI authorizes generators for four buildings (42 units for NEO01, 140 for NEO02–NEO04),
     and both wetland permits describe four data centers. The sewer permit covers one 214,000 sq ft
     building and notes the "possibility for future buildings on same property to tie into this
-    main". No local or state approval specific to buildings 2–4 has been found, and a PTI authorizes
+    main". An October 2026 cleanup letter plans soil-vapor controls for "NEO-02" and is considering them
+    for "NEO-03". No local or state approval specific to buildings 2–4 has been found, and a PTI authorizes
     installation, not what is built.
-  source: data/extracted/sandusky/data-centers.md §3 (P0137086 building split), §4 (DSWPTI-251011; 252279W); tracked in #1382
+  source: data/extracted/sandusky/data-centers.md §3 (P0137086 building split), §4 (DSWPTI-251011; 252279W; Brownfield cleanup); tracked in #1382
 - id: ENERGIZED
   kind: question
   status: unanswered
@@ -94,7 +95,8 @@ leads:
   detail: >
     An aggregator says phase 1 went live in January 2026; News5 reported the first building would
     finish "this year". The OPSB Letter of Notification schedules the Sandusky South Substation's
-    construction from 2026-08-01 to 2027-12-31, and the PJM slides give other dates. The OPSB Staff
+    construction from 2026-08-01 to 2027-12-31, and the PJM slides give other dates. Aligned's
+    consultant wrote on 2026-10-09 that an "ADC substation" was "currently under construction". The OPSB Staff
     Report (2026-07-17), the Staff data-request responses and the Construction Start Notification
     are on the docket but behind a reCAPTCHA and not read.
   source: data/extracted/sandusky/data-centers.md §1.2 (energized capacity [open]), §3 (schedule; docket not yet read); data/extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml
@@ -118,12 +120,15 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: What does the brownfield cleanup plan leave in the ground, and what are the PCB findings?
+  title: What will the finished cleanup leave in the ground, and has U.S. EPA signed off on the PCBs?
   detail: >
-    Ohio EPA's portal carries a Voluntary Action Program file for 2509 Hayes Ave under two numbers,
-    2021–2026, none of it read. A reported interim remedial action plan notice (March–April 2026)
-    survives only as a search snippet. The site's industrial stormwater coverage requires weekly PCB
-    sampling and a stop to discharge if PCBs are detected, which is a condition about the former
-    bearing plant, not the data center. The VAP file and any eDMR results for 2GR02489 are the
-    instruments.
-  source: data/extracted/sandusky/data-centers.md §4 (Stormwater — 2GR02489; Land — VAP); tracked in #1384
+    Aligned's own cleanup file (Ohio EPA 322003519002, 20 documents, 2026) is read. It reports PCBs up
+    to 121 mg/kg in soil, 798.31 tons of soil and some concrete sent to a Michigan landfill, and PCB
+    and asbestos debris sent to Port Clinton. As of 2026-10-09 the cleanup was not finished: no No
+    Further Action letter, U.S. EPA's sign-off on the rest of the PCB plan expected within weeks, soil
+    vapor above industrial screening levels in three known areas, and no testing yet for vapor beyond
+    the property line. The file says the whole property will carry use limits in an environmental
+    covenant, and no draft is in it. The instruments that would answer are U.S. EPA Region 5's PCB
+    approval, the covenant, the prior owner's file (322003519001), and any monitoring results under
+    stormwater coverage 2GR02489.
+  source: data/extracted/sandusky/data-centers.md §4 (Brownfield cleanup; Stormwater — 2GR02489); tracked in #2364

@@ -1,0 +1,394 @@
+# Capture / alias manifest — the Voluntary Action Program file for the Aligned site, #1384 / #2364.
+#
+# All twenty documents Ohio EPA's eDocument portal listed under project 322003519002 on 2026-12-25.
+# The portal serves documents by numeric ID with no filename in the response, so the docid is the
+# as-served identity and the file is named for it (the oepa/sandusky/water/ precedent). Raw bytes
+# are never edited.
+#
+# `content_verified` is read from each file's own page, never from the URL, the portal index or the
+# fetch time. It is null where the page carries no date.
+#
+# evidence: every file has a text layer. The words were read from it; the figures the register
+#           carries from tables were checked on the page image.
+meta:
+  subject: >-
+    The Voluntary Action Program (brownfield cleanup) file for 2509 Hayes Ave, Perkins Township, Erie
+    County, under Aligned Data Centers (NEO) Propco, LLC, 2026-02-27 to 2026-10-09
+  collection: oepa/sandusky/vap/
+  captured_by: issue #2364 (read the VAP file)
+  generated_at: '2026-12-25'
+  policy: >-
+    non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so
+    `edoc-<docid>.pdf` preserves the server's own document identity.
+  portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
+
+  not_held: >-
+    The prior owner's file for the same land, 322003519001 (2509 Hayes LLC, 80 documents, 2021 to
+    2026), was not fetched. Its index lists Ohio EPA technical assistance dated 2026-03-04 (docid
+    4031352). The Phase I and draft Phase II assessments are probably there; the index does not name
+    them.
+
+  public_download: >-
+    CLEARED by the operator on 2026-12-25, all twenty (recorded in
+    data/site/published-documents.yaml). All 203 pages were screened, text and page images: business
+    contacts only (applicant staff, consultants, laboratory and agency staff). No home address and no
+    resident comment was seen. The site contact's number in edoc-4114035.pdf (PDF p. 3) may be a
+    personal mobile; the decision was made with that in view. The laboratory reports in
+    edoc-4058079.pdf (PDF pp. 22 and 39) print a notice against reproduction without consent, found
+    after the decision and reported to the operator.
+
+documents:
+  - filename: edoc-4065740.pdf
+    canonical: footer-foundation-concrete-sampling-plan-2026-02-27.pdf
+    title: >-
+      Sampling and Analysis Plan for the stockpiled concrete from footers and foundations deeper
+      than 5 feet
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4065740
+    sha256: 5e2a55903811de47848d4128c2a85e71b03da43fa2e473e63b9ce27b3545e060
+    bytes: 1081799
+    content_type: application/pdf
+    pages: 6
+    fetched_at: '2026-12-25T17:15:56Z'
+    content_verified: '2026-02-27'   # memorandum date line, p. 1
+    evidence: text_layer
+    status: downloaded
+    note: >-
+      P. 2 expects a 761.61(a) notification 'in February 2027'. The June plan (edoc-4165154, p. 2)
+      says U.S. EPA approved that work on 2026-03-09, so the year looks like a typo. Recorded as
+      printed.
+
+  - filename: edoc-4040981.pdf
+    canonical: MOA-track-notice-of-entry-2026-03-04.pdf
+    title: >-
+      Notice of Entry into the RCRA and VAP MOA Track (Form 1), updated for the new owner,
+      volunteer and Certified Professional, with three 1990s closure letters
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4040981
+    sha256: 86afd45127327ef90cc9f753ebc85c64a77587a5958ceaa739d018171abc276a
+    bytes: 4954860
+    content_type: application/pdf
+    pages: 17
+    fetched_at: '2026-12-25T17:15:55Z'
+    content_verified: '2026-03-04'   # the agreement on p. 3 names the notice as submitted March 4, 2026
+    evidence: text_layer
+    status: downloaded
+    note: >-
+      Pp. 14-17 are attached letters of 1994-01-27, 1991-04-11 and June 1994 on the former GM
+      plant's hazardous-waste and tank closures. P. 17 is a poor scan.
+
+  - filename: edoc-4039848.pdf
+    canonical: MOA-track-acknowledgement-of-entry-2026-03-11.pdf
+    title: >-
+      Ohio EPA acknowledgement of entry into the VAP MOA Track, project 322003519002
+    issuer: >-
+      Ohio EPA DERR, Northwest District Office (Nathaniel Benedict, Site Coordinator)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4039848
+    sha256: 39aed89c2c905aa16f949a23064b2f5f1e448b528386fbf1906560a01b59b6dd
+    bytes: 261597
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-25T17:15:54Z'
+    content_verified: '2026-03-11'   # letter date line, p. 1
+    evidence: text_layer
+    status: downloaded
+
+  - filename: edoc-4058079.pdf
+    canonical: interim-remedial-action-plan-alkali-sewers-2026-03-23.pdf
+    title: >-
+      Proposed Interim Remedial Action Plan: petroleum-contaminated material from 800 feet of
+      buried wastewater piping, with laboratory reports
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4058079
+    sha256: 8dc21f2dd72cdf532195df4a2ad6703a4535fcfeb4b5251130d6178ac1c26fdf
+    bytes: 17522275
+    content_type: application/pdf
+    pages: 101
+    fetched_at: '2026-12-25T17:15:59Z'
+    content_verified: '2026-03-23'   # schedule, p. 8, and the notice in Appendix B, p. 101
+    evidence: text_layer
+    status: downloaded
+    note: >-
+      The document prints page numbers one lower than the PDF's. P. 5 says the piping was removed
+      'During February 2025'; p. 6 and the sample dates put it in February 2026.
+
+  - filename: edoc-4066812.pdf
+    canonical: interim-remedial-action-plan-alkali-sewers-form-3-2026-03-23.pdf
+    title: >-
+      Form 3, Remedial Action Work Plan Checklist, for the March 2026 interim plan
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4066812
+    sha256: 1464f75a6e1b1abecc14d3c3e3f5801c3c2002bd7d6804737a283190bc6310a6
+    bytes: 1799448
+    content_type: application/pdf
+    pages: 6
+    fetched_at: '2026-12-25T17:15:57Z'
+    content_verified: '2026-03-23'   # attached public notice, p. 6
+    evidence: text_layer
+    status: downloaded
+
+  - filename: edoc-4066815.pdf
+    canonical: interim-remedial-action-plan-alkali-sewers-public-notice-2026-03-23.pdf
+    title: >-
+      Public notice text for the March 2026 interim plan
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4066815
+    sha256: fb2c9cd21cacae636ec164fbc8f5e311d8affe6482d9a34b38e768638cc3f185
+    bytes: 98063
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-25T17:15:57Z'
+    content_verified: '2026-03-23'   # submission date in the notice text, p. 1
+    evidence: text_layer
+    status: downloaded
+
+  - filename: edoc-4073009.pdf
+    canonical: interim-remedial-action-plan-alkali-sewers-affidavit-2026-04-06.pdf
+    title: >-
+      Affidavit of publication, Sandusky Register, 2026-03-28 and 2026-04-04, for the March 2026
+      interim plan
+    issuer: >-
+      Column Software, PBC, agent of the Sandusky Register
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4073009
+    sha256: f51a9953c085a6731df66bb433e593dda9951590c5380cef77c3386243998660
+    bytes: 193799
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-25T17:15:53Z'
+    content_verified: '2026-04-06'   # sworn date, p. 1, read off the page image
+    evidence: text_layer
+    status: downloaded
+    note: >-
+      Same page and text as edoc-4089658.pdf but not the same bytes. The portal files both; both
+      are kept.
+
+  - filename: edoc-4089658.pdf
+    canonical: interim-remedial-action-plan-alkali-sewers-affidavit-2026-04-06-second-copy.pdf
+    title: >-
+      Affidavit of publication, second copy filed on the portal
+    issuer: >-
+      Column Software, PBC, agent of the Sandusky Register
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4089658
+    sha256: 65b0c4c64fb459467ae931222e2f95f19c9d1a186e1051b46fd9b00fdabc7670
+    bytes: 193798
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-25T17:15:53Z'
+    content_verified: '2026-04-06'   # sworn date, p. 1, read off the page image
+    evidence: text_layer
+    status: downloaded
+    note: >-
+      See edoc-4073009.pdf.
+
+  - filename: edoc-4077629.pdf
+    canonical: footer-foundation-concrete-sampling-plan-approval-2026-04-09.pdf
+    title: >-
+      Ohio EPA concurrence with the footer and foundation concrete sampling plan, with
+      recommendations
+    issuer: >-
+      Ohio EPA DERR, Northwest District Office (Nathaniel Benedict, Site Coordinator)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4077629
+    sha256: bffd03231822dc2cbafd37f8a757784aed3f09ceedfe8d1e1f1dd5deb8917088
+    bytes: 321814
+    content_type: application/pdf
+    pages: 3
+    fetched_at: '2026-12-25T17:15:53Z'
+    content_verified: '2026-04-09'   # letter date line, p. 1
+    evidence: text_layer
+    status: downloaded
+
+  - filename: edoc-4090519.pdf
+    canonical: alkali-sewers-soil-sample-location-figure.pdf
+    title: >-
+      Figure: soil samples along and underneath the alkali piping runs, in the footprint of the
+      future FirstEnergy substation
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4090519
+    sha256: a1c5308dbec4df2cc42326eb898ed3700598e52fb056f3618072f813576fdec8
+    bytes: 166646
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-25T17:15:52Z'
+    content_verified: null   # undated; the portal files it under 2026-04-17
+    evidence: text_layer
+    status: downloaded
+    note: >-
+      Labelled 'FIGURE XX'. The approval of 2026-04-30 says clarifying sampling information came
+      by e-mail on April 16 and 17.
+
+  - filename: edoc-4090525.pdf
+    canonical: alkali-sewers-soil-sample-results-table.pdf
+    title: >-
+      Table: soil sample results along and underneath the alkali piping runs
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4090525
+    sha256: 1950b8e1a2d866c626b13e870a769599b7cd0cd3a90a990660af3b1e3a3acf34
+    bytes: 210169
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-25T17:15:52Z'
+    content_verified: null   # undated; latest sample 2026-03-02; the portal files it under 2026-04-17
+    evidence: text_layer
+    status: downloaded
+
+  - filename: edoc-4103723.pdf
+    canonical: interim-remedial-action-plan-alkali-sewers-approval-2026-04-30.pdf
+    title: >-
+      Ohio EPA approval of the March 2026 interim plan
+    issuer: >-
+      Ohio EPA DERR, Northwest District Office (Nathaniel Benedict, Site Coordinator)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4103723
+    sha256: e5a7134d1cfc80b6fe787927d089abdb6611d7741bf62186affb5c6243bf1ebe
+    bytes: 376607
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-25T17:15:53Z'
+    content_verified: '2026-04-30'   # letter date line, p. 1
+    evidence: text_layer
+    status: downloaded
+
+  - filename: edoc-4114035.pdf
+    canonical: TSCA-761.61b-cleanup-completion-notification-2026-05-05.pdf
+    title: >-
+      PCB cleanup completion notification under 40 CFR 761.61(b) to U.S. EPA Region 5, Ohio EPA
+      and the Erie County Health Department
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4114035
+    sha256: 87ca329272c92da7ce8f290189ad765874ba901f4b7af3f8fbc5c914d10a3c69
+    bytes: 3185825
+    content_type: application/pdf
+    pages: 14
+    fetched_at: '2026-12-25T17:15:53Z'
+    content_verified: '2026-05-05'   # letter date line, p. 1; signatures, p. 7
+    evidence: text_layer
+    status: downloaded
+    note: >-
+      P. 4 prints the disposal period as ending 'April 6, 2025'. Every manifest on pp. 3-4 is
+      dated 2026.
+
+  - filename: edoc-4165154.pdf
+    canonical: interim-remedial-action-plan-asbestos-2026-06-19.pdf
+    title: >-
+      Proposed Interim Remedial Action Plan: 830 cubic yards of asbestos-containing debris
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4165154
+    sha256: bbda663ee1e646ceee809f322381dbbdd9e67486f2285030728a512e74c03518
+    bytes: 892218
+    content_type: application/pdf
+    pages: 17
+    fetched_at: '2026-12-25T17:15:51Z'
+    content_verified: '2026-06-19'   # schedule, p. 6, and the notice in Appendix A, p. 17
+    evidence: text_layer
+    status: downloaded
+    note: >-
+      Ohio EPA's letters give both June 16 and June 19 as the date received.
+
+  - filename: edoc-4165159.pdf
+    canonical: interim-remedial-action-plan-asbestos-form-3-2026-06-19.pdf
+    title: >-
+      Form 3, Remedial Action Work Plan Checklist, for the June 2026 interim plan
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4165159
+    sha256: 5ac954a430c5b7120d79abbcf2f0c3764974308864455d8a1d9cf632d3d84cc5
+    bytes: 1974591
+    content_type: application/pdf
+    pages: 6
+    fetched_at: '2026-12-25T17:15:52Z'
+    content_verified: '2026-06-19'   # attached public notice, p. 6
+    evidence: text_layer
+    status: downloaded
+
+  - filename: edoc-4165165.pdf
+    canonical: interim-remedial-action-plan-asbestos-public-notice-2026-06-19.pdf
+    title: >-
+      Public notice text for the June 2026 interim plan
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4165165
+    sha256: 7ae9cec3306b298b8a9d913cd0f2e7b996b644851a843b04f7e1cb6d31394823
+    bytes: 97695
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-25T17:15:51Z'
+    content_verified: '2026-06-19'   # submission date in the notice text, p. 1
+    evidence: text_layer
+    status: downloaded
+
+  - filename: edoc-4206024.pdf
+    canonical: interim-remedial-action-plan-asbestos-ohio-epa-comments-2026-07-28.pdf
+    title: >-
+      Ohio EPA technical-assistance comments on the June 2026 interim plan
+    issuer: >-
+      Ohio EPA DERR, Northwest District Office (Nathaniel Benedict, Site Coordinator)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4206024
+    sha256: c36faf5e3fcd0c400d1f2cd96686829364588473db67d71ff672eb10c283bb11
+    bytes: 446057
+    content_type: application/pdf
+    pages: 4
+    fetched_at: '2026-12-25T17:15:50Z'
+    content_verified: '2026-07-28'   # letter date line, p. 1
+    evidence: text_layer
+    status: downloaded
+
+  - filename: edoc-4226415.pdf
+    canonical: interim-remedial-action-plan-asbestos-response-2026-08-11.pdf
+    title: >-
+      Response to Ohio EPA's comments on the June 2026 interim plan
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4226415
+    sha256: 092e91b96998269fef9cc34260208909596527a3948a5b886963e84a82d36eb0
+    bytes: 1347002
+    content_type: application/pdf
+    pages: 5
+    fetched_at: '2026-12-25T17:15:50Z'
+    content_verified: '2026-08-11'   # letter date line, p. 1
+    evidence: text_layer
+    status: downloaded
+
+  - filename: edoc-4241563.pdf
+    canonical: interim-remedial-action-plan-asbestos-approval-2026-08-24.pdf
+    title: >-
+      Ohio EPA approval of the June 2026 interim plan
+    issuer: >-
+      Ohio EPA DERR, Northwest District Office (Nathaniel Benedict, Site Coordinator)
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4241563
+    sha256: 1355ee350a5a71a28c22a2a7c9a6f2907d325ef8a1864d5c7c0e00ffe28d2931
+    bytes: 387988
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-25T17:15:50Z'
+    content_verified: '2026-08-24'   # letter date line, p. 1
+    evidence: text_layer
+    status: downloaded
+    note: >-
+      P. 1 places the property in 'Sandusky County'. It is in Erie County.
+
+  - filename: edoc-4285766.pdf
+    canonical: draft-phase-II-assessment-response-to-comments-2026-10-09.pdf
+    title: >-
+      Response to Ohio EPA's comments on the prior owner's draft Phase II Property Assessment
+    issuer: >-
+      HZW Environmental Consultants, LLC, for Aligned Data Centers (NEO) Propco, LLC
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4285766
+    sha256: 301c17c0c9a99fa180fdca383e80f6ada897c3af7a046f2ce26ae4b78f45b6f4
+    bytes: 4139962
+    content_type: application/pdf
+    pages: 13
+    fetched_at: '2026-12-25T17:15:51Z'
+    content_verified: '2026-10-09'   # letter date line, p. 1
+    evidence: text_layer
+    status: downloaded
+    note: >-
+      It dates the Ohio EPA comments both March 4 and March 24, 2026. That letter (docid 4031352)
+      is in the prior owner's file, 322003519001, and is not held.
