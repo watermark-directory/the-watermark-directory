@@ -103,6 +103,7 @@ incentive_instruments:
         capital_investment_usd: "~500000000"
         permanent_full_time_jobs: "~50"
         annual_payroll_usd: "~4000000"
+        by: "approximately 2030-12-31"
         section: "§2"
         note: >-
           Read off the agreement, which calls them good-faith estimates and says actual results
@@ -166,6 +167,7 @@ incentive_instruments:
       - id: COMPANY-CONTRIBUTION
         tag: "[verified]"
         amount_usd: 14500000
+        due: "one-time payment within 30 business days after the Effective Date"
         section: "§3.2(a)"
       - id: OVERPAYMENT-REFUND
         tag: "[verified]"
@@ -173,11 +175,19 @@ incentive_instruments:
           If total cost is less than the contribution plus roadwork grant funds, the Authority
           pays the difference back to the Company; grant funds received later are likewise
           refunded.
+        due: >-
+          within 60 days after the Authority delivers the Itemized Accounting Statement; for grant
+          funds received after it, within 60 days after the Authority receives them
         section: "§5.5"
       - id: DEDICATION
         tag: "[verified]"
         value: "Completed improvements are dedicated to the County, which maintains them."
+        due: "following completion of each improvement"
         section: "§3.1(h)"
+      - id: CONSTRUCTION-SCHEDULE
+        tag: "[verified]"
+        value: "substantially complete by 2027-09-01; final completion by 2027-12-31"
+        section: "Exhibit C (PRR-01-bundle.ocr.pdf p. 315)"
     public_cost_note: >-
       [inference] The agreement anticipates State roadwork grants to the Authority, and §5.5 lets
       grant money reduce the Company's net contribution. The public share of the roadwork turns
