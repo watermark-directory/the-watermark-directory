@@ -6,6 +6,7 @@ from watermark.cli._base import (
     console,
     get_settings,
     objectstore_app,
+    read_rel_list,
 )
 
 
@@ -17,18 +18,27 @@ def objectstore_sync_cmd(
     collection: str = typer.Option(
         "", "--collection", help="Limit to one data/documents/<slug> (default: full corpus)."
     ),
+    paths_from: str = typer.Option(
+        "",
+        "--paths-from",
+        help="File naming the documents to upload, one data/- or data/documents-relative path "
+        "per line. Exits 1 if any of them is not in this tree.",
+    ),
     dry_run: bool = typer.Option(False, "--dry-run", help="List planned uploads; upload nothing."),
 ) -> None:
-    """Upload data/documents/** into R2 — incremental, LFS-aware (epic #274 / #279).
+    """Upload data/documents/** into R2, incrementally (epic #274 / #279).
 
-    Skips objects already current (size + ETag) and unresolved Git-LFS pointers. Stamps
-    each object's media_type/render_class so /api/doc serves the right type. Credentials
-    come from WATERMARK_DOCUMENTS_OBJECT_STORE_* (never committed). See docs/object-store.md.
+    Skips objects already current (size + ETag). A document whose bytes are not in this tree
+    (recorded in the vault but not hydrated, or an unresolved Git-LFS pointer) is reported and
+    never uploaded. Stamps each object's media_type/render_class so /api/doc serves the right type.
+    Credentials come from WATERMARK_DOCUMENTS_OBJECT_STORE_* (never committed). See
+    docs/object-store.md.
     """
     from watermark.site.objectstore import (
         ObjectStore,
         ObjectStoreUnconfiguredError,
         RemoteHead,
+        UnknownDocumentError,
         corpus_items,
         run_sync,
         store_from_settings,
@@ -38,8 +48,29 @@ def objectstore_sync_cmd(
         console.print("[red]--target must be 'local' or 'remote'.[/]")
         raise typer.Exit(2)
 
+    if paths_from and collection:
+        console.print("[red]Pass --paths-from or --collection, not both.[/]")
+        raise typer.Exit(2)
+
+    rels: list[str] | None = None
+    if paths_from:
+        try:
+            rels = [r.removeprefix("documents/") for r in read_rel_list(paths_from)]
+        except OSError as exc:
+            console.print(f"[red]Cannot read --paths-from:[/] {exc}")
+            raise typer.Exit(2) from None
+        if not rels:  # an empty list must never widen into "everything"
+            console.print(f"[red]No paths in[/] {paths_from}")
+            raise typer.Exit(2)
+
     settings = get_settings()
-    items = corpus_items(settings.documents_dir, collection=collection or None)
+    try:
+        items = corpus_items(settings.documents_dir, collection=collection or None, rels=rels)
+    except UnknownDocumentError as exc:
+        console.print("[red]Not in the documents catalog — nothing uploaded:[/]")
+        for rel in exc.rels:
+            console.print(f"    {rel}", markup=False)
+        raise typer.Exit(2) from None
     if not items:
         scope = f" under collection '{collection}'" if collection else ""
         console.print(f"[yellow]No documents found{scope}.[/]")
@@ -86,22 +117,34 @@ def objectstore_sync_cmd(
     if dry_run:
         for it in plan.upload:
             console.print(f"  [dim]would upload[/] {it.rel} [dim]({_human(it.size)})[/]")
-    if plan.lfs_skipped:
+    for skipped, what in (
+        (plan.lfs_skipped, "unresolved Git-LFS pointer(s)"),
+        (plan.absent, "document(s) not in this tree"),
+    ):
+        if not skipped:
+            continue
         console.print(
-            f"[yellow]⚠ {len(plan.lfs_skipped)} unresolved Git-LFS pointer(s) skipped — "
-            "run `git lfs pull` to upload them.[/]"
+            f"[yellow]⚠ {len(skipped)} {what}, not uploaded — `watermark documents pull`, then "
+            "`watermark documents hydrate`, brings the bytes here.[/]"
         )
-        for it in plan.lfs_skipped[:10]:
-            console.print(f"    [dim]{it.rel}[/]")
+        # Every one of a named set; a sample of a whole-corpus run, where most are expected.
+        shown = skipped if rels is not None else skipped[:10]
+        for it in shown:
+            console.print(f"    {it.rel}", style="dim", markup=False)
+        if len(skipped) > len(shown):
+            console.print(f"    [dim]… {len(skipped) - len(shown)} more[/]")
 
     verb = "Would upload" if dry_run else "Uploaded"
     n = len(plan.upload) if dry_run else result.uploaded
     nbytes = plan.upload_bytes if dry_run else result.uploaded_bytes
     console.print(
         f"\n[bold]{verb}:[/] {n} file(s), {_human(nbytes)} · "
-        f"unchanged {len(plan.unchanged)} · lfs-skipped {len(plan.lfs_skipped)} "
-        f"→ {target} bucket"
+        f"unchanged {len(plan.unchanged)} · lfs-skipped {len(plan.lfs_skipped)} · "
+        f"not here {len(plan.absent)} → {target} bucket"
     )
+    # Asked for by name and not sent: that is a failure, where in a whole-corpus run it is normal.
+    if rels is not None and (plan.absent or plan.lfs_skipped):
+        raise typer.Exit(1)
 
 
 @objectstore_app.command("audit")
@@ -188,7 +231,7 @@ def objectstore_audit_cmd(
         return
     console.print(
         "\n[red]✗ production cannot serve what it offers.[/] "
-        "Absent objects → `watermark objectstore sync --target remote`; "
+        "Absent objects → `watermark objectstore sync --target remote --paths-from <list>`; "
         "gate-admitted 404s → check the bucket and DOCS_ENABLED."
     )
     raise typer.Exit(1)

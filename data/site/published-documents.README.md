@@ -75,5 +75,10 @@ evidence may embed secrets/tokens — that is *evidence*, not a leak to redact (
 `CLAUDE.md`); the policy (a `withhold` rule, not deletion) is how such a document is kept
 off the public surface.
 
+**Clearing a file does not upload it.** The public download also needs the bytes in the site's own
+bucket, which the artifact vault does not fill. Run `watermark objectstore sync --target remote
+--paths-from list.txt` for the files you cleared, before the deploy that publishes them. See
+[Clearing a document is not enough](../../docs/object-store.md#clearing-a-document-is-not-enough-upload-it-here-too).
+
 When in doubt, leave it out: an uncleared file is never public, and dev/preview still serve
 it.

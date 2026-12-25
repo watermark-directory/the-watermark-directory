@@ -85,6 +85,7 @@ watermark objectstore sync --dry-run                 # list what would upload (s
 watermark objectstore sync --target local            # → watermark-documents-dev (the dev/preview bucket)
 watermark objectstore sync --target remote            # → watermark-documents (prod)
 watermark objectstore sync --target local --collection recorder   # scope to one collection
+watermark objectstore sync --target remote --paths-from list.txt  # exactly these documents
 ```
 
 Behaviour:
@@ -92,11 +93,34 @@ Behaviour:
 - **Key** = the `data/documents` rel (the as-received chain-of-custody name).
 - **Incremental** — an object whose remote size + ETag already match is skipped, so a
   rerun with no changes uploads nothing.
-- **LFS-aware** — an unresolved Git-LFS pointer is **reported and skipped**, never
-  uploaded as a 130-byte stub. Run `git lfs pull` first to upload the real bytes.
+- **Only what this tree holds** — a document recorded in the vault but not hydrated here is
+  **reported and skipped**, and so is an unresolved Git-LFS pointer, which is never uploaded as a
+  130-byte stub. `watermark documents pull` then `watermark documents hydrate` brings the bytes
+  here; both take the same `--paths-from` list.
+- **`--paths-from`** — one `data/`- or `data/documents/`-relative path per line. A name the catalog
+  does not know stops the run before anything is sent (exit 2). A named document whose bytes are
+  not here is listed, the rest still upload, and the command exits 1.
 - **Type-stamping** — each object gets its `Content-Type` plus `media_type` /
   `render_class` metadata (from the documents feed, #275), so `/api/doc` serves the right
   type without re-sniffing.
+
+### Clearing a document is not enough: upload it here too
+
+Clearing a document in `data/site/published-documents.yaml` makes the site *offer* it. The download
+works only once the bytes are in this bucket, and pushing them to the
+[vault](artifact-vault.md) does not put them here: the two are separate keyspaces. On 2026-12-25,
+47 newly cleared documents were in the vault and missing from this bucket, and the 18 of them that
+were already deployed returned 404. So, for each batch you clear:
+
+```sh
+watermark documents pull --paths-from list.txt       # only if the bytes are not already here
+watermark documents hydrate --paths-from list.txt
+watermark objectstore sync --target remote --paths-from list.txt --dry-run
+watermark objectstore sync --target remote --paths-from list.txt
+```
+
+Upload before the deploy that publishes them. The gate keeps an uploaded document private until
+then, so uploading early exposes nothing on the production site.
 
 ## The dev loop
 

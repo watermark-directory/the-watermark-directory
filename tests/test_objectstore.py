@@ -11,13 +11,17 @@ from pathlib import Path
 
 import httpx
 import pytest
+import yaml
+from typer.testing import CliRunner
 
+from watermark.cli import app
 from watermark.config import Settings
 from watermark.site.objectstore import (
     ObjectStoreUnconfiguredError,
     R2Store,
     RemoteHead,
     SyncItem,
+    UnknownDocumentError,
     corpus_items,
     md5_hex,
     plan_sync,
@@ -63,6 +67,16 @@ def test_head_200_parses_size_and_unquoted_etag() -> None:
     store = _store(_FakeClient(resp))
     head = store.head("x/y.pdf")
     assert head == RemoteHead(size=1234, etag="abc123")
+
+
+def test_head_asks_for_the_uncompressed_object() -> None:
+    """A compressed reply hides the size and weakens the ETag, so an HTML object always looked
+    changed and was uploaded again on every run."""
+    client = _FakeClient(httpx.Response(200))
+    _store(client).head("x/page.html")
+    headers = client.calls[-1]["headers"]
+    assert isinstance(headers, dict)
+    assert headers["accept-encoding"] == "identity"
 
 
 def test_head_missing_content_length_defaults_to_zero() -> None:
@@ -186,6 +200,119 @@ def test_plan_sync_skips_unchanged_and_lfs(tmp_path: Path) -> None:
     assert {i.rel for i in plan.unchanged} == {"a.pdf"}
     assert {i.rel for i in plan.upload} == {"b.pdf", "c.pdf"}
     assert {i.rel for i in plan.lfs_skipped} == {"d.pdf"}
+
+
+# A tree as #2147 left it: the record names every document, and the bytes of most are elsewhere.
+HERE = "oepa/here.pdf"
+ABSENT = "oepa/only in the vault.pdf"
+POINTER = "oepa/pointer.pdf"
+_POINTER_TEXT = (
+    b"version https://git-lfs.github.com/spec/v1\noid sha256:" + b"0" * 64 + b"\nsize 4096\n"
+)
+
+
+def _vaulted_tree(data_dir: Path) -> Path:
+    docs = data_dir / "documents"
+    (docs / "oepa").mkdir(parents=True)
+    (docs / HERE).write_bytes(b"%PDF-here")
+    (docs / POINTER).write_bytes(_POINTER_TEXT)
+    recorded = (HERE, ABSENT, POINTER)
+    manifest = {
+        "meta": {
+            "collection": "documents/oepa",
+            "policy": "x",
+            "generated_at": "2026-12-25T00:00:00+00:00",
+            "generated_by": "test",
+            "counts": {"artifacts": 3, "bytes": 3 * 4096, "distinct_addresses": 3},
+        },
+        "artifacts": [
+            {
+                "rel": f"documents/{rel}",
+                "sha256": f"{i:064x}",
+                "bytes": 4096,
+                "media_type": "application/pdf",
+                "redistributable": True,
+            }
+            for i, rel in enumerate(recorded)
+        ],
+    }
+    (docs / "oepa" / "vault.yaml").write_text(
+        yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8"
+    )
+    return docs
+
+
+def test_sync_uploads_only_the_bytes_this_tree_holds(tmp_path: Path) -> None:
+    """Run from the catalog, not from hand-built items: the catalog's own ``available`` is true for
+    a file only the vault record names and for a pointer, so trusting it crashed on the first absent
+    file and would have PUT a pointer's text where the document belongs."""
+    items = corpus_items(_vaulted_tree(tmp_path))
+    assert {i.rel: i.available for i in items} == {HERE: True, ABSENT: False, POINTER: False}
+
+    store = _FakeStore({})
+    plan, result = run_sync(items, store)
+    assert [p[0] for p in store.puts] == [HERE]
+    assert [i.rel for i in plan.absent] == [ABSENT]
+    assert [i.rel for i in plan.lfs_skipped] == [POINTER]
+    assert (result.uploaded, result.absent, result.lfs_skipped) == (1, 1, 1)
+
+
+def test_corpus_items_selects_exactly_the_named_documents(tmp_path: Path) -> None:
+    docs = _vaulted_tree(tmp_path)
+    assert [i.rel for i in corpus_items(docs, rels=[ABSENT, ABSENT])] == [ABSENT]
+    with pytest.raises(UnknownDocumentError) as exc:
+        corpus_items(docs, rels=[HERE, "oepa/typo.pdf"])
+    assert exc.value.rels == ["oepa/typo.pdf"]
+
+
+def _sync_cli(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, listed: str, *extra: str
+) -> tuple[int, str, _FakeStore]:
+    _vaulted_tree(tmp_path)
+    store = _FakeStore({})
+    monkeypatch.setattr(
+        "watermark.cli.objectstore.get_settings", lambda: Settings(data_dir=tmp_path)
+    )
+    monkeypatch.setattr("watermark.site.objectstore.store_from_settings", lambda *a, **k: store)
+    paths = tmp_path / "paths.txt"
+    paths.write_text(listed, encoding="utf-8")
+    result = CliRunner().invoke(app, ["objectstore", "sync", "--paths-from", str(paths), *extra])
+    return result.exit_code, result.output, store
+
+
+@pytest.mark.parametrize("prefix", ["", "documents/", "data/documents/", "./data/documents/"])
+def test_cli_uploads_a_named_document(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, prefix: str
+) -> None:
+    code, _, store = _sync_cli(tmp_path, monkeypatch, f"{prefix}{HERE}\n\n")
+    assert code == 0
+    assert [p[0] for p in store.puts] == [HERE]
+
+
+def test_cli_fails_when_a_named_document_is_not_here(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    code, output, store = _sync_cli(tmp_path, monkeypatch, f"{HERE}\n{ABSENT}\n")
+    assert code == 1  # the one it holds still goes up; the one it lacks is named
+    assert [p[0] for p in store.puts] == [HERE]
+    assert ABSENT in output
+    assert "watermark documents hydrate" in " ".join(output.split())
+
+
+@pytest.mark.parametrize(
+    ("listed", "extra"),
+    [
+        (f"{HERE}\noepa/typo.pdf\n", ()),  # a mistyped name stops the run before any upload
+        ("\n  \n", ()),  # an empty list must not widen into the whole corpus
+        (f"{HERE}\n", ("--collection", "oepa")),
+    ],
+)
+def test_cli_refuses_an_unusable_selection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, listed: str, extra: tuple[str, ...]
+) -> None:
+    code, _, store = _sync_cli(tmp_path, monkeypatch, listed, *extra)
+    assert code == 2
+    assert store.puts == []
 
 
 def test_run_sync_dry_run_uploads_nothing(tmp_path: Path) -> None:
