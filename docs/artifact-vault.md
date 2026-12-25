@@ -487,7 +487,8 @@ watermark documents hydrate --paths-from list.txt   # the selective set (one dat
 and the store's location from `.yidam/config.toml`, and accepts the same `--collection` /
 `--paths-from` / `--check` narrowing as `hydrate`. Every object it fetches is hashed while it
 streams and placed in the cache only if it matches its address, so a wrong store object is
-reported `corrupt` and never becomes reachable.
+reported `corrupt` and never becomes reachable. A `--paths-from` name that no `vault.yaml` records is
+reported `unrecorded`, and the command exits 1.
 
 ### ⚠️ `yidam vault pull` is a no-op on a fresh checkout
 

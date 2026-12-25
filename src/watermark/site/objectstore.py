@@ -6,8 +6,9 @@ walks ``data/documents/**`` and PUTs each file into a Cloudflare R2 bucket
 
 * **incremental** — skips an object whose remote size + ETag already match (so reruns
   upload nothing and only hash a file whose size already matches);
-* **LFS-aware** — refuses to upload an unresolved Git-LFS pointer (a 130-byte stub) and
-  reports it so the operator runs ``git lfs pull``;
+* **honest about bytes it does not hold** — the corpus lives in the artifact vault, so a working
+  tree usually holds a few of its files. A document recorded there and absent here is reported,
+  as is an unresolved Git-LFS pointer (a 130-byte stub), and neither is uploaded;
 * **type-stamping** — sets each object's ``Content-Type`` + ``media_type``/``render_class``
   metadata (from A1 / #275) so B2 serves the right type without re-sniffing.
 
@@ -19,7 +20,7 @@ this only reads source bytes — it never alters one.
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -31,7 +32,7 @@ import httpx
 from watermark.config import Settings
 from watermark.connectors._sigv4 import sigv4_authorization
 from watermark.logging import get_logger
-from watermark.site.documents import build_documents
+from watermark.site.documents import _document_stat, build_documents
 
 log = get_logger(__name__)
 
@@ -55,31 +56,63 @@ class SyncItem:
     size: int
     media_type: str
     render_class: str
-    available: bool  # False == an unresolved Git-LFS pointer (don't upload the stub)
+    available: bool  # the real bytes are in this tree (not absent, not a Git-LFS pointer)
 
 
-def corpus_items(documents_dir: Path, *, collection: str | None = None) -> list[SyncItem]:
+class UnknownDocumentError(ValueError):
+    """Raised when a selected rel is not in the documents catalog. ``rels`` names each one."""
+
+    def __init__(self, rels: list[str]) -> None:
+        self.rels = rels
+        super().__init__(f"not in the documents catalog: {', '.join(rels)}")
+
+
+def _bytes_are_here(path: Path) -> bool:
+    """Whether this tree holds the file's real bytes.
+
+    NOT ``DocumentEntry.available``: that asks whether *anything* holds the bytes, so it is true for
+    a file only the vault record names and for an unresolved pointer. Both are right for a catalog
+    and wrong for an upload, which can only send what it can read.
+    """
+    _, present, is_pointer = _document_stat(path)
+    return present and not is_pointer
+
+
+def corpus_items(
+    documents_dir: Path,
+    *,
+    collection: str | None = None,
+    rels: Collection[str] | None = None,
+) -> list[SyncItem]:
     """Every catalogued source file as a :class:`SyncItem`, reusing the documents catalog.
 
     ``collection`` scopes to one ``data/documents/<slug>`` for a lighter dev loop; the
-    default is the full corpus (the dev-full decision in epic #274).
+    default is the full corpus (the dev-full decision in epic #274). ``rels`` scopes to exactly
+    those documents, and raises :class:`UnknownDocumentError` if the catalog lacks any of them: a
+    mistyped name must not read as an upload that had nothing to do.
     """
+    wanted = None if rels is None else set(rels)
     result = build_documents(documents_dir)
     items: list[SyncItem] = []
     for coll in result.collections:
         if collection is not None and coll.slug != collection:
             continue
         for e in coll.entries:
+            if wanted is not None and e.rel not in wanted:
+                continue
+            path = documents_dir / e.rel
             items.append(
                 SyncItem(
                     rel=e.rel,
-                    path=documents_dir / e.rel,
+                    path=path,
                     size=e.size_bytes,
                     media_type=e.media_type,
                     render_class=e.render_class,
-                    available=e.available,
+                    available=_bytes_are_here(path),
                 )
             )
+    if wanted is not None and (unknown := sorted(wanted - {i.rel for i in items})):
+        raise UnknownDocumentError(unknown)
     return items
 
 
@@ -103,11 +136,12 @@ class ObjectStore(Protocol):
 
 @dataclass
 class SyncPlan:
-    """What a sync would do: upload these, skip those (already current / LFS pointer)."""
+    """What a sync would do: upload these, skip those (current / LFS pointer / not in this tree)."""
 
     upload: list[SyncItem] = field(default_factory=list)
     unchanged: list[SyncItem] = field(default_factory=list)
     lfs_skipped: list[SyncItem] = field(default_factory=list)
+    absent: list[SyncItem] = field(default_factory=list)  # recorded in the vault, not hydrated here
 
     @property
     def upload_bytes(self) -> int:
@@ -129,7 +163,7 @@ def plan_sync(
     *,
     hasher: Callable[[Path], str] = md5_hex,
 ) -> SyncPlan:
-    """Decide what to upload: skip LFS pointers, skip objects whose size + ETag match.
+    """Decide what to upload: skip what this tree cannot read, skip objects already current.
 
     The local hash is computed only when a remote object of the *same size* already
     exists (Python short-circuits ``and``), so a no-change rerun never hashes a file
@@ -138,7 +172,7 @@ def plan_sync(
     plan = SyncPlan()
     for it in items:
         if not it.available:
-            plan.lfs_skipped.append(it)
+            (plan.lfs_skipped if it.path.exists() else plan.absent).append(it)
             continue
         head = store.head(it.rel)
         if head is not None and head.size == it.size and head.etag == hasher(it.path):
@@ -153,6 +187,7 @@ class SyncResult:
     uploaded: int
     unchanged: int
     lfs_skipped: int
+    absent: int
     uploaded_bytes: int
 
 
@@ -184,6 +219,7 @@ def run_sync(
         uploaded=uploaded,
         unchanged=len(plan.unchanged),
         lfs_skipped=len(plan.lfs_skipped),
+        absent=len(plan.absent),
         uploaded_bytes=uploaded_bytes,
     )
 
@@ -253,6 +289,9 @@ class R2Store:
 
     def head(self, key: str) -> RemoteHead | None:
         headers = self._auth_headers("HEAD", key, _EMPTY_SHA256, {})
+        # Cloudflare compresses text for a client that accepts it, and a compressed reply carries
+        # neither the object's length nor its strong ETag: every HTML object then reads as changed.
+        headers["accept-encoding"] = "identity"
         resp = self._client.request("HEAD", self._url(key), headers=headers)
         if resp.status_code == 404:
             return None

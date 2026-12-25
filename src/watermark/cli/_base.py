@@ -11,6 +11,7 @@ The command modules live in sibling files and import from here; the package
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import Any
 
 import typer
@@ -50,6 +51,22 @@ def offline_settings(subsystem: str, offline: bool) -> Settings:
 def wrote(path: object) -> None:
     """Standard ``Wrote <path>`` confirmation — the repeated success line (#596)."""
     console.print(f"[green]Wrote[/] {path}")
+
+
+def read_rel_list(paths_from: str) -> list[str]:
+    """The data/-relative paths in a ``--paths-from`` file, one per line.
+
+    Only the two prefixes are removed; the rest of the line is kept VERBATIM. A source filename is
+    evidence here (three carry no extension, many carry spaces), so a name ending in one must reach
+    the record unchanged and be answered by it rather than quietly trimmed into a false conflict. A
+    whitespace-only line is padding: no recorded rel is whitespace-only, so skipping those costs
+    nothing.
+
+    ``removeprefix``, not ``lstrip("./")``: lstrip takes a CHARACTER SET, so it also ate the
+    leading dot of a legitimate dot-name and any run of slashes.
+    """
+    raw = Path(paths_from).read_text(encoding="utf-8").splitlines()
+    return [line.removeprefix("./").removeprefix("data/") for line in raw if line.strip()]
 
 
 @app.callback()
