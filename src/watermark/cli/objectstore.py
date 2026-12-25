@@ -22,13 +22,14 @@ def _fetch_from_vault(settings: Settings, items: list[SyncItem]) -> None:
     The verified path the rest of the corpus uses: every fetched byte is hashed against the
     committed record before it is placed, and an existing file is never overwritten.
     """
+    from watermark.config import repo_vault_root
     from watermark.documents.store import pull, vault_location
     from watermark.documents.store import store_from_settings as vault_store
     from watermark.documents.vault import hydrate
 
     prefix = settings.documents_dir.relative_to(settings.data_dir).as_posix()
     rels = [f"{prefix}/{it.rel}" for it in items]
-    location = vault_location(settings.data_dir.parent)
+    location = vault_location(repo_vault_root())
     problems = [
         (rel, o.action, o.detail)
         for o in pull(
@@ -143,9 +144,12 @@ def objectstore_sync_cmd(
             size /= 1024
         return f"{size:.1f} GB"
 
-    if not dry_run and (absent := plan_sync(items, store).absent):
-        console.print(f"Fetching {len(absent)} file(s) from the vault that are not on disk …")
-        _fetch_from_vault(settings, absent)
+    if not dry_run:
+        # Only the files not on disk are asked about here; `run_sync` plans the whole set below.
+        absent = plan_sync([it for it in items if not it.path.is_file()], store).absent
+        if absent:
+            console.print(f"Fetching {len(absent)} file(s) from the vault that are not on disk …")
+            _fetch_from_vault(settings, absent)
 
     plan, result = run_sync(
         items,

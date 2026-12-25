@@ -458,3 +458,50 @@ def test_publish_policy_clears_every_sites_exhibits(tmp_path: Path) -> None:
     assert policy.is_published("aedg/lima.pdf")
     assert policy.is_published("fw/campus.pdf")
     assert not policy.is_published("fw/other.pdf")
+
+
+def test_sync_asks_the_bucket_about_a_file_on_disk_only_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class _Counting(_FakeStore):
+        def __init__(self) -> None:
+            super().__init__({})
+            self.asked: list[str] = []
+
+        def head(self, key: str) -> RemoteHead | None:
+            self.asked.append(key)
+            return super().head(key)
+
+    items = [_item(tmp_path, r, b"%PDF") for r in ("town/a.pdf", "town/b.pdf")]
+    store = _Counting()
+    assert _run(monkeypatch, items, store, "sync").exit_code == 0
+    assert store.asked == ["town/a.pdf", "town/b.pdf"]
+
+
+def test_the_vault_fetch_works_with_a_relocated_data_dir(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The vault is declared in the repo's `.yidam/config.toml`, wherever the data lives."""
+    from watermark.cli import objectstore as cli
+    from watermark.documents import store as vault_store
+    from watermark.documents import vault
+
+    pulled: list[tuple[Path, str, list[str]]] = []
+
+    def pull(
+        data_dir: Path,
+        _store: object,
+        location: vault_store.VaultLocation,
+        *,
+        rels: list[str],
+        settings: Settings,
+    ) -> list[object]:
+        pulled.append((data_dir, location.bucket, rels))
+        return []
+
+    monkeypatch.setattr(vault_store, "store_from_settings", lambda *_a: _FakeStore({}))
+    monkeypatch.setattr(vault_store, "pull", pull)
+    monkeypatch.setattr(vault, "hydrate", lambda *_a, **_k: [])
+    elsewhere = Settings(data_dir=tmp_path / "corpus")  # no .yidam/ beside it
+    cli._fetch_from_vault(elsewhere, [_item(tmp_path, "town/a.pdf", b"%PDF")])
+    assert pulled == [(tmp_path / "corpus", "watermark-documents", ["documents/town/a.pdf"])]
