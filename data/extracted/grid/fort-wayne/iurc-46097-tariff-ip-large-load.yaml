@@ -108,7 +108,7 @@ terms:
     notice: at least 42 months before the PJM delivery year concerned
     exit_fee: >-
       The remaining Minimum Charge on the capacity given up beyond the 20 percent, over the rest of the
-      initial term, for no less than one year and no more than five. After the first year it leaves out
+      initial term or of any agreed extension, for no less than one year and no more than five. After the first year it leaves out
       the OSS/PJM Rider's part.
     mitigation: I&M must make reasonable efforts to reduce the fee by reassigning the capacity.
     commission_review: >-
@@ -173,12 +173,14 @@ reporting:
   tag: '[verified]'
   cadence: semi-annual, the first due within six months of the order
   what: >-
-    executed service agreements, termination fees, capacity-reduction notices, the pipeline of
-    prospective customers by stage, I&M's investment to serve them, and total large-load MW and MWh in
+    the NUMBER of executed service and transmission agreements (new and cumulative), termination fees
+    (number and amount), capacity-reduction notices with their MW, the pipeline of prospective customers
+    by stage, I&M's investment to serve them, and total large-load MW and MWh in
     service
   sealed: >-
     The confidential versions are trade secret by this order (p. 50, paragraph 5) and go to the OUCC and
     CAC. A public version was to be agreed among the parties (p. 59).
+  copies_of_agreements: Not part of the report. I&M provides them only if the Commission asks after a report is filed (p. 58).
   held: false
   source: pp. 57-59 (I.A.10); p. 50
 

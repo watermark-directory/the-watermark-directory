@@ -54,8 +54,9 @@ Both IURC orders are now held and extracted (#1451).
   The 2025-12-11 operational date in §1 is a press report of a later event.
 - **The large-load tariff, Cause No. 46097, approved 2025-02-19.** The standard terms for new loads of
   70 MW or more at one site: 12 years or longer after a ramp of up to five, bills never below 80% of
-  contracted capacity, and an exit fee of one to five years of minimum charges. `[verified]` Highly
-  rated companies are exempt from posting collateral, and neither order says whether Google is. See
+  contracted capacity, and an exit fee of one to five years of minimum charges. `[verified]` A
+  company rated at least A- and A3 with liquidity above ten times the requirement is exempt from
+  posting collateral. Neither order says whether Google is. See
   [`iurc-46097-tariff-ip-large-load.yaml`](../grid/fort-wayne/iurc-46097-tariff-ip-large-load.yaml).
 - **What is sealed.** The load, the contract length, the credits and the size of both commitments.
   Subdocket 46276 S1 will decide whether they stay sealed; no ruling is held. `[open]`
