@@ -61,12 +61,15 @@ leads:
   detail: >-
     City Utilities says Google is paying all of the $14 million cost of the East Transmission Main,
     and that a tank worth more than $12 million is being built at no cost to existing ratepayers. Both
-    become City property. Those are the City's own statements; no funding agreement or state
-    construction permit is held for either. The rate order names no campus project, but the capital
-    plan behind it is not held. The City's file named for the water tower is a second copy of its
-    culvert sheet.
+    become City property. Those are the City's own statements, and no funding agreement is held. The
+    state's permit for the tank, issued 2026-01-28, approves 2,000,000 gallons of storage and says
+    nothing about cost or who pays. Its plans were submitted by EMH&T, which was also Hatchworks' agent
+    on the campus's stream and wetland certification; the permit does not say who hired the firm. No
+    state permit for the main was found. The rate order names no campus project, but the capital plan
+    behind it is not held. The next step is a records request to City Utilities for both agreements.
   source: >-
     data/extracted/fort-wayne/city-utilities-fact-sheets.yaml ·
+    data/extracted/idem/fort-wayne/ws-13024.idem.yaml (permit pp. 1-3) ·
     data/extracted/fort-wayne/iurc-46311-water-rates.yaml
   issue: 1454
 

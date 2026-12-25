@@ -13,10 +13,10 @@
 #           7510 Zodiac Way, Fort Wayne, IN 46816 (Allen County). IDEM AI ID 133680;
 #           OAQ Stationary Source ID 1800300530. See watermark.sites _FORT_WAYNE (#360/#362).
 #
-# evidence: native_text = PDF text layer (pypdf) | filename = unambiguous id in the name.
+# evidence: native_text = PDF text layer (pypdf) | image = scan, read from the page image | filename = unambiguous id in the name.
 # policy: non-destructive — originals kept in place; this is an alias layer only.
 meta:
-  subject: IDEM Hatchworks LLC (Project Zodiac) air-permit filename normalization
+  subject: IDEM Hatchworks LLC (Project Zodiac) air-permit filename normalization, and the City's Brunner NPDES and WS-13024 water tank files
   generated_at: 2026-06-27
   source_dir: data/documents/idem/fort-wayne/
   source_portal: https://apps.idem.in.gov/PermitStatusSearch/
@@ -201,6 +201,75 @@ aliases:
       a 1.8 ng/l interim limit; TP 1.0 mg/l; TN monitor-only. Compliance status cites Federal
       Consent Decree 2:07-cv-00445 + IDEM Agreed Order 2008-178333-W (CSO LTCP fully implemented
       2025; Final Post-Construction Monitoring Report still owed). Grounds wwtp-receiving-water.md.
+
+  # --- Drinking-water construction permit WS-13024: the Adams Center Elevated Storage Tank (#1454).
+  # IDEM Office of Water Quality, Drinking Water Branch. The permittee is the City's Three Rivers
+  # Filtration Plant (PWSID IN5202020, IDEM AI ID 110083), not Hatchworks. These are all four files the
+  # state's Virtual File Cabinet listed under this permit on 2026-12-25. The names are the cabinet's
+  # content numbers, as served; `state_file_name` is the name its index shows for each.
+  - file: 83931679.pdf
+    canonical: idem-ws-13024-fort-wayne-adams-center-tank-permit-2026-01-28.pdf
+    date: 2026-01-28
+    evidence: image
+    permit_number: WS-13024
+    permit_level: "Permit for Public Water Supply Construction"
+    stage: final
+    pages: 6
+    sha256: f345d43452a7f2e66ca00a68a20a240b0ed894463c73b47bbe1fb42760d26ad9
+    bytes: 2435334
+    state_file_name: ws13024 Fort Wayne Three Rivers Filtration Plant APPROVAL.pdf
+    source_url: https://ecm.idem.in.gov/cs/idcplg?IdcService=GET_FILE&dID=83923568&dDocName=83931679&Rendition=web&allowInterrupt=1&noSaveAs=1
+    fetched_at: '2026-12-25'
+    note: >-
+      The approval. Page 6 is blank. Approves one 2,000,000-gallon elevated tank; names no data center, cost or payer.
+
+  - file: 83948603.pdf
+    canonical: idem-ws-13024-fort-wayne-adams-center-tank-start-notice-2026-01-29.pdf
+    date: 2026-01-29
+    evidence: image
+    permit_number: WS-13024
+    permit_level: "The permittee's pre-construction notice, by e-mail"
+    stage: correspondence
+    pages: 1
+    sha256: dac0d76a53f26c1a87ebc1f23f4303d38c2e0d4bc6f03f259f3a49577d437118
+    bytes: 41392
+    state_file_name: 13024 CONSTRUCTION START UP INFO.pdf
+    source_url: https://ecm.idem.in.gov/cs/idcplg?IdcService=GET_FILE&dID=83940488&dDocName=83948603&Rendition=web&allowInterrupt=1&noSaveAs=1
+    fetched_at: '2026-12-25'
+    note: >-
+      Gives the site address, a 2026-02-12 start and an estimated completion of 2027-05-28. Prints work e-mail addresses and one work phone number of City, state and engineering staff.
+
+  - file: 83905683.pdf
+    canonical: idem-ws-13024-fort-wayne-adams-center-tank-application-letter-2025-12-16.pdf
+    date: 2025-12-16
+    evidence: image
+    permit_number: WS-13024
+    permit_level: "IDEM letter to the Mayor: application received"
+    stage: application
+    pages: 1
+    sha256: 63cb982c760484d28ef4f9a8d833ba295ab34dffecfae22a5f452b02cd3082a1
+    bytes: 273490
+    state_file_name: 13024 FORT WAYNE THREE RIVERS FILTRATION PLANT letter.pdf
+    source_url: https://ecm.idem.in.gov/cs/idcplg?IdcService=GET_FILE&dID=83900113&dDocName=83905683&Rendition=web&allowInterrupt=1&noSaveAs=1
+    fetched_at: '2026-12-25'
+    note: >-
+      A notice of receipt. It is not the application, which is not in the file.
+
+  - file: 83931684.pdf
+    canonical: idem-ws-13024-fort-wayne-adams-center-tank-public-notice-2025-12-16.pdf
+    date: 2025-12-16
+    evidence: native_text
+    permit_number: WS-13024
+    permit_level: "Public notice of the application"
+    stage: notice
+    pages: 1
+    sha256: f98e9b8fa9acaa07d34b355fec10ebc3024c7a4ce3816f60a97f02cf77489b9b
+    bytes: 229171
+    state_file_name: 13024 FORT WAYNE THREE RIVERS FILTRATION PLANT PN.pdf
+    source_url: https://ecm.idem.in.gov/cs/idcplg?IdcService=GET_FILE&dID=83923573&dDocName=83931684&Rendition=web&allowInterrupt=1&noSaveAs=1
+    fetched_at: '2026-12-25'
+    note: >-
+      Comments due 2026-01-15. IDEM also posted this notice at https://www.in.gov/idem/files/notice_20260115_dw_13024.pdf as a file of 228,100 bytes; that copy is not held.
 
 # NOT INGESTED (recorded so the omission is deliberate, not a gap):
 #   23665f.pdf — a stray file in the source drop: it is "Keller Crescent Company /
