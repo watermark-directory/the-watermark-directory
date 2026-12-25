@@ -35,13 +35,12 @@ meta:
     campus sewer drains; it is not the permittee of anything here.
 
   public_download: >-
-    WITHHELD, pending the operator's decision, by a rule in data/site/published-documents.yaml (the
-    `oepa` collection otherwise publishes by default). All nine were read for private details on 2026-12-25. They carry business contacts
-    only: names, work e-mail addresses and telephone numbers of applicant staff, engineers and
-    agency staff. No home address, no resident comment and no personal identifier was seen. Two
-    things need a decision before any copy is offered: some of the applicant contacts' telephone
+    CLEARED by the operator on 2026-12-25, all nine (recorded in data/site/published-documents.yaml).
+    Read for private details first: they carry business contacts only (names, work e-mail addresses
+    and telephone numbers of applicant staff, engineers and agency staff). No home address, no
+    resident comment and no personal identifier was seen. Some of the applicant contacts' telephone
     numbers may be personal mobiles, and one plan sheet (edoc-4292822.pdf, PDF p. 16) is a vendor
-    drawing marked proprietary and confidential.
+    drawing marked proprietary and confidential; the decision was made with both in view.
 
 documents:
   - filename: edoc-2831261.pdf

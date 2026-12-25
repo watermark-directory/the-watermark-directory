@@ -388,6 +388,15 @@
     "oepa/sandusky/air/edoc-3252475.pdf",
     "oepa/sandusky/air/edoc-3298300.pdf",
     "oepa/sandusky/air/edoc-3351564.pdf",
+    "oepa/sandusky/water/edoc-2831261.pdf",
+    "oepa/sandusky/water/edoc-3875578.pdf",
+    "oepa/sandusky/water/edoc-3875587.pdf",
+    "oepa/sandusky/water/edoc-3881293.pdf",
+    "oepa/sandusky/water/edoc-4058132.pdf",
+    "oepa/sandusky/water/edoc-4060600.pdf",
+    "oepa/sandusky/water/edoc-4124848.pdf",
+    "oepa/sandusky/water/edoc-4277524.pdf",
+    "oepa/sandusky/water/edoc-4292822.pdf",
     "oepa/sidney/1PD00009.c43b66fd.pdf",
     "oepa/sidney/1PD00009.pdf",
     "oepa/sidney/1PV00037.pdf",
@@ -685,6 +694,6 @@
     "west-union/county/12-7-26-minutes.pdf",
     "west-union/county/development-agreement.pdf"
   ],
-  "documents_with_passages": 547,
-  "passage_count": 13647
+  "documents_with_passages": 555,
+  "passage_count": 13694
 }
