@@ -356,6 +356,13 @@ def _activity_summary(facility: SiteFacility | None, count: int) -> str:
         else "IT load [open]"
     )
     extra = f" (+{count - 1} more campus)" if count > 1 else ""
+    if facility.it_load_mw is not None and facility.load_scope:
+        # The load covers a stated part of the campus, which need not be what is running. The status
+        # is the facility's, so it stays off the figure, and the scope is printed with it.
+        return (
+            f"disclosed facility ({facility.status.value}){extra} — IT load modeled at "
+            f"~{facility.it_load_mw:g} MW [inference], covering {facility.load_scope}"
+        )
     return f"disclosed facility ({facility.status.value}) — {load}{extra}"
 
 

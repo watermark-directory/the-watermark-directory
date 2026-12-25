@@ -1180,7 +1180,7 @@ class FacilityItem(BaseModel):
     # The air permit's genset fleet: the count, the per-engine rating, and the grade of that
     # rating (`draft_only` = on the draft, CBI-redacted in the issued permit — Lima;
     # `draft_pending` = on a draft whose final has not issued — Sidney; `derived` = no
-    # electrical rating on the record, back-derived from heat input — Fort Wayne). All None
+    # electrical rating on the record, back-derived — Fort Wayne, from engine output). All None
     # for a facility with no disclosed on-site generation.
     genset_count: int | None = None
     genset_mw: float | None = None  # MW each (ekW)

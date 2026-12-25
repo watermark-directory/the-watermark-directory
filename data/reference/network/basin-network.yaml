@@ -286,8 +286,11 @@ nodes:
     facility_status: live
     operator: Hatchworks LLC (Project Zodiac) — 'a stationary data center'
     end_use: null
-    it_load_mw: 90.0
-    summary: disclosed facility (live) — IT load ~90 MW
+    it_load_mw: 445.0
+    summary: disclosed facility (live) — IT load modeled at ~445 MW [inference], covering
+      the whole permitted campus (174 generators); not current demand. The 34 generators
+      approved in 2024 account for ~87 MW of it; the 140 others were cleared to operate
+      on 2026-06-01, and how many are built is not on the record
 - slug: defiance
   place: Defiance
   county: Defiance County, OH

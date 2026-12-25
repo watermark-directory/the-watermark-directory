@@ -18,18 +18,19 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: The campus's water draw is undisclosed, so the 120% replenishment pledge has no denominator
+  title: How much water the campus draws is undisclosed, so the 120% replenishment pledge has no denominator
   detail: >-
     Google has pledged to replenish 120% of the water it consumes, and funded a land-trust grant
     claimed to recharge the St. Joseph watershed. A percentage of an undisclosed figure is not a
-    quantity. The IDEM air draft for the Phase expansion lists fifteen cooling towers (CT1-15),
-    which implies evaporative cooling for that unit set [inference]; the make-up water source and
-    volume appear in no instrument the corpus holds. The City Utilities service agreement, or the
-    City's own capacity analysis for the campus, would state what was planned for.
+    quantity. The 2026 air permits now settle how the campus cools and where the water comes from:
+    64 evaporative cooling towers, supplied by the City's Three Rivers Water Filtration Plant, with
+    the used water sent back for treatment. They state no volume drawn, evaporated or discharged.
+    The 6,000 gallons per minute per tower is water circulating inside the system, not a draw. The
+    City Utilities service agreement, or the City's own capacity analysis for the campus, would
+    state what was planned for.
   source: >-
-    data/extracted/fort-wayne/data-centers.md §1.3 (cooling towers from
-    data/documents/idem/fort-wayne/48739d.pdf) · pledge per readiness(fort-wayne) research sweep
-    2026-07-10, recorded in #1454
+    data/extracted/idem/fort-wayne/48840f.idem.yaml (cooling; permit p. 10 and state response
+    p. 135) · pledge per readiness(fort-wayne) research sweep 2026-07-10, recorded in #1454
   issue: 1454
   note: The single largest gap in this site's water account.
 
@@ -37,28 +38,41 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: Was an OEA appeal filed against the generator-expansion air permits?
+  title: Was an appeal filed against the generator-expansion air permits?
   detail: >-
-    IDEM's approval of SSM 003-48739-00530 / SPM 003-48840-00530 (140 added emergency generators)
-    was appealable to the Indiana Office of Environmental Adjudication within 18 days. A residents'
-    coalition was reported to be preparing a petition; no filing is confirmed. Filed or not is the
-    finding, and only the OEA docket settles it.
+    IDEM issued the construction approval (003-48739-00530) on 2026-04-10 and the operating permit
+    (003-48840-00530) on 2026-06-01. Each could be challenged within 18 days of its notice, by a
+    petition to the Indiana Office of Administrative Law Proceedings. A residents' coalition was
+    reported to be preparing one; no filing is confirmed. Filed or not is the finding, and only
+    that office's docket settles it.
   source: >-
-    #1455 permit watch (research sweep 2026-07-10) · data/extracted/fort-wayne/data-centers.md §1.2
+    data/documents/idem/fort-wayne/48739f.pdf and 48840f.pdf, p. 1 (the appeal notice) · #1455
+    permit watch (research sweep 2026-07-10)
   issue: 1455
 
-- id: FW-AIR-FINAL-PERMITS
+- id: FW-AIR-228-GENERATORS
   kind: question
   status: unanswered
   tag: open
-  title: The issued air permits, and the reported 228-generator application, are not in the corpus
+  title: The reported application for 228 more generators is not in the corpus
   detail: >-
-    The corpus holds the public-hearing DRAFT of the expansion permit (48739d.pdf), whose 140
-    generators at 3,019.30 kW each imply ~423 MW of added backup nameplate [inference] — a draft
-    rating, not a grounded one. The final permits, recorded as issued 2026-04-10 and 2026-06-01,
-    are not held. A further application for 228 more generators was reported in September 2026;
-    no IDEM permit number for it has been read.
-  source: data/extracted/fort-wayne/data-centers.md §1.2 and "Instruments to pull" 1-2
+    The operating permit in force covers 174 emergency generators. A further application for 228
+    was reported in September 2026. No IDEM permit number for it has been read, so its engine
+    rating, its emission limits and how it would fit under the current 244-ton caps are unknown.
+    Next: find the application on IDEM's permit search and pull the draft when it is noticed.
+  source: data/extracted/fort-wayne/data-centers.md §1.2 (press, [reference])
+  issue: 1455
+
+- id: FW-AIR-HOURS-LOG-COUNT
+  kind: question
+  status: unanswered
+  tag: open
+  title: The operating permit asks for hours from 179 generators but lists 174
+  detail: >-
+    Condition D.1.6 requires monthly hours from "Gen 1 through Gen 179". Every other condition
+    says 174, and no Gen 175 to 179 is described. It reads as a slip [inference], but the
+    condition is how the caps are checked, so which count governs matters. Only IDEM can say.
+  source: data/extracted/idem/fort-wayne/48840f.idem.yaml (discrepancies; permit p. 30)
   issue: 1455
 
 - id: FW-CCA-MW-REDACTED

@@ -90,7 +90,7 @@ describe("gridLoad — the backup figure renders at the grade its record earns (
   });
 
   it("a back-derived rating pulls the total down to an assumption, cited or not", () => {
-    // Fort Wayne: 34 engines are verbatim, but the permit states heat input, not an electrical
+    // Fort Wayne: 174 engines are verbatim, but the permit states engine output, not an electrical
     // rating — so the MW resting on it is the platform's inference and must not read [verified].
     expect(backupRegister({ ...lima, ratingBasis: "derived" })).toBe("assumption");
   });

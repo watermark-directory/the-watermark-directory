@@ -263,14 +263,14 @@ class GensetRatingBasis(StrEnum):
       issues it becomes ``disclosed`` (the final states the rating) or ``draft_only`` (it does
       not), and which one is read off the final, not assumed here.
     * ``derived`` — the permit states no electrical rating at all and the figure is back-derived
-      (Fort Wayne: 26.4 MMBTU/hr heat input per engine at an assumed electrical efficiency).
+      (Fort Wayne: 3,015 kW of engine output per unit at an assumed generator efficiency).
       ``[inference]`` — a backup total resting on it is an inference too, never ``[verified]``.
     """
 
     DISCLOSED = "disclosed"  # the issued permit states the per-engine rating
     DRAFT_ONLY = "draft_only"  # on the draft; CBI-redacted in the issued permit (Lima)
     DRAFT_PENDING = "draft_pending"  # on the draft; no final issued yet (Sidney)
-    DERIVED = "derived"  # no rating on the record — back-derived (Fort Wayne, heat input)
+    DERIVED = "derived"  # no rating on the record — back-derived (Fort Wayne, engine output)
 
 
 def _facility_slug(text: str, *, max_len: int = 64) -> str:
@@ -513,7 +513,7 @@ class SiteFacility(BaseModel):
       (IT ~= backup net of mechanical overhead), never a permit disclosure (#1697). Full power +
       air-dispatch basis. How firmly the backup itself is grounded varies and is declared, not
       assumed: ``genset_rating_basis`` grades the per-engine rating (Lima's survives only on the
-      draft the issued permit redacts; Fort Wayne's is back-derived from heat input), and
+      draft the issued permit redacts; Fort Wayne's is back-derived from engine output), and
       ``genset_total_mw`` carries the **cited** total where the record states one, transcribed
       rather than multiplied out (#1771).
     * **Site-plan-grounded** (Urbana Technology Hub, from the disclosed data-center site plan):
@@ -618,7 +618,7 @@ class SiteFacility(BaseModel):
     genset_mw: float | None = None  # MW each (ekW)
     # How the per-engine rating above is grounded (#1771) — travels with the pair, because the
     # count is a verbatim disclosure everywhere while the rating is not (Lima's survives only on
-    # the redacted permit's draft; Fort Wayne's is back-derived from heat input). Every consumer
+    # the redacted permit's draft; Fort Wayne's is back-derived from engine output). Every consumer
     # of the backup figure branches on this rather than parsing the permit citation's prose.
     genset_rating_basis: GensetRatingBasis | None = None
     # The **cited** backup total, MW — transcribed from the record, NOT computed here (#1771).

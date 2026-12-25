@@ -1,0 +1,247 @@
+# Structured extraction of IDEM Significant Permit Modification 003-48840-00530, the OPERATING
+# permit for Hatchworks LLC / Project Zodiac (Fort Wayne, IN) as it stands since 2026-06-01.
+# Source bytes: data/documents/idem/fort-wayne/48840f.pdf (see that directory's filename-map.yaml).
+#
+# Tag vocabulary: [verified] = stated in the permit; [inference] = derived here with the stated
+# assumption; [open] = not stated in this document. Page cites are 0-based PDF pages.
+#
+# WHAT THE 1,438 PAGES ARE. The permit is pp. 5-46. Behind it sit an attached federal rule
+# (47-113), the state's responses to comments and changes from the draft (the "ATSD", 114-339), its
+# final calculations (340-347), the original technical support document (348-391), and about a
+# thousand pages of public comments, a hearing transcript, petition signatures and mailing labels.
+# A COMMENT IS NOT A FINDING: no figure below comes from one, and no commenter is named.
+#
+# PRIVACY: the PDF carries residents' names, home and e-mail addresses, signatures and health
+# details. It is not cleared for public download and must not be without redaction.
+meta:
+  subject: Hatchworks LLC (Project Zodiac) — IDEM operating permit as modified, 174 generators and 64 cooling towers
+  kind: idem
+  source_path: data/documents/idem/fort-wayne/48840f.pdf
+  permit_number: 003-48840-00530
+  permit_level: Title V Significant Permit Modification (Minor PSD/EO)
+  modifies_permit: T003-47378-00530
+  construction_approval: 003-48739-00530
+  issued: 2026-06-01
+  expires: 2029-09-06
+  issuing_agency: Indiana DEM, Office of Air Quality
+  facility_ai_id: '133680'
+  extracted_at: '2026-12-25'
+  producer:
+    model: claude-opus-5-6
+    run_on: '2026-12-25'
+  method: >-
+    Read from the PDF text layer. Pages 5, 9, 10, 28, 29, 30, 330, 340 and 346 were also read as
+    rendered images: they carry the unit list, the limits, the formula rates, the changed ratings,
+    the emission totals and the cooling-tower sheet. Figures are as printed unless tagged
+    [inference].
+
+timeline:
+  tag: '[verified]'
+  application_received: 2025-02-11          # p. 3
+  public_hearing: 2025-11-13                # p. 139
+  comment_period_closed: 2025-11-17         # p. 139
+  construction_approval_issued: 2026-04-10  # 003-48739-00530
+  operating_approval_issued: 2026-06-01     # p. 5
+  review: >-
+    Appeals of an IDEM decision go to the Indiana Office of Administrative Law Proceedings (p. 1).
+    Whether anyone petitioned is not stated here [open].
+
+facility:
+  applicant: Hatchworks LLC
+  operator_description: '[verified] "The Permittee owns and operates a stationary data center." (A.1, p. 9)'
+  source_address: 7510 Zodiac Way, Fort Wayne, Indiana 46816 (Allen County)  # [verified] p. 9
+  sic_code: '7374'  # [verified] p. 9
+  source_status:    # [verified] p. 9
+    - Part 70 Operating Permit Program
+    - Minor Source, under PSD and Emission Offset Rules
+    - Minor Source, Section 112 of the Clean Air Act
+  not_stated: >-
+    [open] The permit does not name Google, a tenant, a building count, a phase, or any electrical
+    or computing load.
+
+# "Approved for construction" is the permit's phrase. It does not say what is built.
+emission_units:
+  tag: '[verified]'
+  source: Conditions A.2 and A.3, pp. 9-10 (read as images)
+  emergency_generators:
+    - {ids: Gen 1-Gen 34, count: 34, approved_for_construction: 2024, rated_max_bhp: 4043, rated_max_kw: 3015}
+    - {ids: Gen 35-Gen 174, count: 140, approved_for_construction: 2025, rated_max_bhp: 4043, rated_max_kw: 3015}
+  rating_is_engine_power: >-
+    The rating is brake horsepower and its kilowatt equivalent: 4,043 x 0.7457 = 3,015. That is the
+    engine's mechanical output, not what the generator delivers. No electrical rating (ekW) is
+    stated for any unit [open], and neither is a make or model.
+  ancillary_generators:
+    - {ids: DEAG1, count: 1, approved_for_construction: 2024, rated_max_bhp: 595, rated_max_kw: 444}
+    - {ids: DEAG2-DEAG3, count: 2, approved_for_construction: 2025, rated_max_bhp: 595, rated_max_kw: 444}
+  fire_pumps:
+    - {ids: DEP1, count: 1, approved_for_construction: 2024, rated_max_bhp: 557, rated_max_kw: 415}
+    - {ids: DEP2, count: 1, approved_for_construction: 2025, rated_max_bhp: 557, rated_max_kw: 415}
+  diesel_tanks:
+    - {ids: DST1-DST36, count: 36, approved_for_construction: 2024, max_capacity_gal_each: 6000}
+    - {ids: DST37-DST179, count: 143, approved_for_construction: 2025, max_capacity_gal_each: 6000}
+  cooling_towers:
+    - {ids: CT1-CT15, count: 15, approved_for_construction: 2024, max_recirculation_gpm_each: 6000}
+    - {ids: CT16-CT64, count: 49, approved_for_construction: 2025, max_recirculation_gpm_each: 6000}
+  totals:
+    tag: '[inference]'   # sums of the rows above
+    emergency_generators: 174
+    engine_output_mw_mechanical: 524.6   # 174 x 3.015
+    diesel_tanks: 179
+    diesel_tank_capacity_gal: 1074000    # 179 x 6,000, the stated maximum
+    cooling_towers: 64
+
+# The one unit group the limits and formulas name, in the shape watermark.air.permit reads.
+# The electrical rating field (rating_ekw) is absent because the permit states none.
+emission_unit_groups:
+  groups:
+    - group: 1
+      units: Gen 1-Gen 174
+      count: 174
+
+limits:
+  tag: '[verified]'
+  basis: >-
+    Condition D.1.1 (p. 28, read as an image): NOx, CO and VOC from Gen 1 through Gen 174, combined,
+    each no more than 244 tons per twelve consecutive month period, to keep the whole source under
+    the 250 tpy threshold for major-source review (326 IAC 2-2)
+  nox_tpy_combined: 244
+  co_tpy_combined: 244
+  voc_tpy_combined: 244
+  compliance_method: >-
+    An hours formula (D.1.3 to D.1.5, pp. 29-30): tons per month = the sum over the 174 generators
+    of [rate above 25% load x hours above 25% load + rate at or below 25% load x hours at or below
+    25% load] / 2,000. The permittee logs each generator's hours in the two load bins monthly
+    (D.1.6) and reports quarterly (D.1.7). There is no cap on hours (see
+    hours_per_generator).
+  per_engine_rates_lb_per_hr:
+    group_1:
+      nox_gt_25pct_load: 34.08   # D.1.3, p. 29
+      nox_le_25pct_load: 9.83
+      co_gt_25pct_load: 23.30    # D.1.4, p. 29
+      co_le_25pct_load: 6.72
+      voc_gt_25pct_load: 8.52    # D.1.5, pp. 29-30
+      voc_le_25pct_load: 2.46
+  rates_rest_on: >-
+    [verified] ATSD pp. 332-334: the federal Tier 2 standards (NOx 5.12, CO 3.50, VOC 1.28 g/kW-hr)
+    multiplied by an engine output of 3,019.30 kW above 25% load and 871 kW at or below it, "based
+    on the manufacturer's specifications". They are certification-standard rates, not measured ones.
+    The final permit changed the rating to 3,015 kW and left the rates as they were.
+  hours_per_generator: >-
+    [verified] The permit sets no hour cap on a generator beyond the federal emergency-engine rules
+    it incorporates (E.1.2 lists 40 CFR 60.4211(f), p. 33). The state's calculations use 500 hours a
+    year each as a potential-to-emit convention, and its response says "The limit is based on the
+    tons per year emitted, not on number of hours operated" (p. 139). The original technical
+    support document says each generator is limited to 500 hours (p. 356). The condition controls.
+
+superseded_terms:
+  tag: '[verified]'
+  note: What this permit replaced in 003-47378-00530 (47378f.idem.yaml).
+  generators: {was: 34, now: 174}
+  rating: {was: 26.4 MMBTU/hr heat input only, now: '4,043 Bhp (3,015 kW) engine output'}
+  nox_cap_tpy: {was: 240 for Gen 1-34, now: 244 for Gen 1-174}
+  co_and_voc_caps_tpy: {was: none, now: 244 each for Gen 1-174}
+  formula: {was: gallons burned x lb per gallon, now: hours x lb per hour}
+
+calculated_emissions:
+  tag: '[verified]'
+  source: ATSD Appendix A, p. 340 (read as an image). The state's calculation, not a condition.
+  unlimited_tpy:   # 500 hr/yr for each generator
+    generators_1_to_174: {pm: 57.83, pm10: 70.54, pm25: 68.45, so2: 2.13, nox: 1480.34, voc: 370.09, co: 1011.95, haps: 2.10}
+    whole_source: {pm: 78.73, pm10: 82.58, pm25: 75.74, so2: 3.62, nox: 1485.56, voc: 371.55, co: 1016.12, haps: 2.12}
+  limited_tpy:
+    generators_1_to_174: {pm: 57.83, pm10: 70.54, pm25: 68.45, so2: 2.13, nox: 244.00, voc: 244.00, co: 244.00, haps: 2.10}
+    whole_source: {pm: 78.73, pm10: 82.58, pm25: 75.74, so2: 3.62, nox: 249.22, voc: 245.46, co: 248.17, haps: 2.12}
+
+cooling:
+  method:
+    tag: '[verified]'
+    value: evaporative cooling towers with recirculating water
+    source: >-
+      Conditions A.3(g)-(h), p. 10 (64 towers, each with a maximum recirculation rate) and the
+      state's response to comments, p. 135: a portion of the water evaporates, the remainder is
+      recirculated, and a portion called blowdown "is removed and replaced with fresh municipal
+      water".
+  source_water:
+    tag: '[verified]'
+    value: Fort Wayne City Utilities, Three Rivers Water Filtration Plant (p. 135)
+  blowdown_destination:
+    tag: '[verified]'
+    value: '"will be sent back to the local water treatment facility for processing" (p. 135)'
+    not_stated: The receiving plant is not named, and no volume is given [open].
+  design_basis:   # ATSD Appendix A, p. 346 (read as an image)
+    tag: '[verified]'
+    towers: 64
+    cells_per_tower: 2
+    recirculation_gpm_per_tower: 6000
+    recirculation_gpm_total: 384000
+    drift_loss_pct: 0.0005      # "Vendor Data"
+    tds_ppm: 3000               # "design basis"
+    operation_hr_per_yr: 8760
+    pm_tpy: 12.6
+    pm10_tpy: 8.8
+    pm25_tpy: 5.3
+  recirculation_is_not_consumption: >-
+    The state's response calls 6,000 gallons per minute per tower "the maximum water usage"
+    (p. 135). The permit (p. 10) and the calculation sheet (p. 346) use the same number for the
+    water circulating through each tower. The permit's term is followed here. 384,000 gpm is not a
+    withdrawal and must not be published as one.
+  volume_drawn_or_evaporated:
+    tag: '[open]'
+    note: >-
+      Not stated. The response says actual use depends on "ambient conditions and heat load"
+      (p. 135) and that water and energy use are outside an air permit's scope (p. 138).
+  treatment_chemicals: >-
+    [verified] Not finalized. The company told the state they will contain no VOC or HAP components
+    (p. 137).
+
+changes_from_draft:
+  tag: '[verified]'
+  source: ATSD "Additional Changes", from p. 330 (read as an image)
+  items:
+    - The rating became "rated maximum" of 4,043 Bhp (3,015 kW), from an output of 4,049 hp (3,019.30 kW).
+    - '"Using no control" was struck from the unit descriptions.'
+    - The explanation of where the formula rates come from was removed from D.1.3 to D.1.5.
+    - Hours must be logged separately above and at or below 25% load.
+
+discrepancies:
+  - what: How many generators must log their hours
+    as_printed: >-
+      D.1.6(a) (p. 30, read as an image) requires hours from "each 179 diesel-fired emergency
+      generators, identified as Gen 1 through Gen 179". Every other condition, and the construction
+      approval's version of the same paragraph, says 174, and no Gen 175 to 179 is described
+      anywhere.
+    reading: >-
+      [inference] An error. 179 is also 174 plus the three ancillary generators and two fire pumps,
+      and the number of diesel tanks. No instrument held says which was meant. Counted here as 174.
+  - what: Rating behind the formula
+    as_printed: The unit list says 3,015 kW. The formula rates were computed at 3,019.30 kW (p. 332).
+    reading: '[verified] A 0.1% difference. The rates as printed are the enforceable ones.'
+  - what: Permit numbers printed in the supporting pages
+    as_printed: >-
+      ATSD page headers read 039-48739-00086 and 039-48840-00086, and its Appendix A reads
+      033-48739-00530 and 033-48840-00530.
+    reading: >-
+      [inference] Slips. The permit face, both cover letters and every permit page carry 003 and
+      00530.
+
+# Feeds SiteProfile.facility. Everything here is derived: the permit states no electrical rating
+# and no computing load.
+power_basis:
+  tag: '[inference]'
+  genset_count: 174
+  genset_mw_each: 2.9        # 3.015 MW of engine output x ~0.96 generator efficiency [assumption]
+  genset_mw_ceiling: 3.015   # a generator cannot deliver more than its engine puts in
+  backup_mw_total: 504.6     # 174 x 2.9
+  it_load_mw: 445            # 0.88 x backup, the network's one-spare-unit convention
+  it_load_low_mw: 405        # 0.80 x backup
+  it_load_high_mw: 485       # 0.96 x backup
+  first_34_generators: {backup_mw: 98.6, it_load_mw: 87}
+  scope: >-
+    The whole permitted campus. The 34 generators approved in 2024 account for about 87 MW of the
+    445. The other 140 were approved in 2026; this document does not say how many are built.
+  replaces: >-
+    47378f.idem.yaml's 3.0 MW per engine and ~90 MW, which were worked back from heat input. The
+    engine output now stated confirms the old bracket's low end and rules out its high end (3.3 MW).
+  what_would_settle_it: >-
+    The generators' electrical nameplate, or the load in the sealed Google / Indiana Michigan Power
+    contract (IURC Cause No. 46276).

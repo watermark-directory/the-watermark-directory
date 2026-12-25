@@ -3,14 +3,15 @@
 A synthetic-minor permit caps a pollutant in tons a year and then says how the tons are
 counted. The network's committed permits do that two ways:
 
-- **Hours at load** (Lima P0138965, Portsmouth P0140356): tons = the sum over every permitted
-  unit of ``lb/hr rate x hours``, with one rate at <=25% load and one above it. The rates are a
-  table keyed by emission-unit range, so a mixed-rating fleet is several rows of that table.
-- **Fuel use** (Sandusky P0137086, Springfield P0137676, Fort Wayne 003-47378-00530): tons =
-  the sum of ``lb/gal factor x gallons burned``. The permit counts gallons, not hours, so a
-  tonnage per engine-hour exists only where the record also states how much fuel a unit burns
-  in an hour. Where it does not, the tonnage is **not computable** from the permit, and this
-  module says so instead of supplying a burn rate.
+- **Hours at load** (Lima P0138965, Portsmouth P0140356, Fort Wayne 003-48840-00530): tons = the
+  sum over every permitted unit of ``lb/hr rate x hours``, with one rate at <=25% load and one
+  above it. The rates are a table keyed by emission-unit range, so a mixed-rating fleet is
+  several rows of that table.
+- **Fuel use** (Sandusky P0137086, Springfield P0137676, and Fort Wayne's superseded
+  003-47378-00530): tons = the sum of ``lb/gal factor x gallons burned``. The permit counts
+  gallons, not hours, so a tonnage per engine-hour exists only where the record also states how
+  much fuel a unit burns in an hour. Where it does not, the tonnage is **not computable** from the
+  permit, and this module says so instead of supplying a burn rate.
 
 :func:`read_permit_limits` reads one committed extraction into a :class:`PermitLimits`. It reads
 structured fields only (never the extraction's prose), it reads nothing from any other site's
@@ -37,7 +38,11 @@ CapMechanism = Literal["hours_at_load", "fuel_use"]
 LB_PER_TON = 2000.0
 
 # The pollutants a synthetic-minor permit caps, with the extraction's key stem for each.
-_CAP_KEYS: tuple[tuple[Pollutant, str], ...] = (("NOx", "nox"), ("CO", "co"))
+_CAP_KEYS: tuple[tuple[Pollutant, str], ...] = (
+    ("NOx", "nox"),
+    ("CO", "co"),
+    ("VOC", "voc"),
+)
 
 # The extraction's suffix for each of the permit's two load bins.
 _BIN: dict[LoadRegime, str] = {"idle": "le_25pct_load", "load": "gt_25pct_load"}

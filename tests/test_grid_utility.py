@@ -370,6 +370,18 @@ def test_each_load_share_denominator_names_its_own_vintage(grid_settings: Settin
     assert ls.state_retail_gwh.asof is not None and ls.state_retail_gwh.asof[:4] in note
 
 
+@pytest.mark.parametrize("slug", ["fort-wayne", "portsmouth"])
+def test_committed_grid_note_says_what_the_campus_load_covers(slug: str) -> None:
+    """A load sized on a permitted build-out must not read as today's draw (#1450).
+
+    The pages print the megawatts beside this note, so the scope has to travel in it.
+    """
+    gp = load_grid_profile(Settings(site=slug))
+    campus = SITES[slug].campus
+    assert gp is not None and campus is not None and campus.load_scope is not None
+    assert campus.load_scope in gp.note and "not current demand" in gp.note
+
+
 def test_the_committed_denominators_really_are_mixed_vintage(grid_settings: Settings) -> None:
     """The premise of the test above: if all three ever landed on one year, that assertion would
     pass trivially and stop testing anything. Pin the condition it exists to describe."""

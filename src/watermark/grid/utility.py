@@ -472,6 +472,14 @@ def derive_grid_profile(*, settings: Settings | None = None) -> GridProfile:
         if vintages is not None
         else ""
     )
+    # What part of the campus the load covers. The pages print the MW beside this note, and a full
+    # permitted build-out read as today's draw is the misreading it is here to stop (#1450).
+    campus = prof.campus
+    scope_note = (
+        f" What the campus load covers: {campus.load_scope}."
+        if campus is not None and campus.load_scope
+        else ""
+    )
     note = (
         f"Grid foundation layer (#94). The state, {utility_profile.utility}, and {ba_code} "
         f"denominators are now all connector-sourced — {state_label} retail from EIA (shared with "
@@ -480,10 +488,10 @@ def derive_grid_profile(*, settings: Settings | None = None) -> GridProfile:
             "The campus is expressed against the county-benchmark utility's entire retail sales: "
             f"{utility_profile.utility} is the county's EIA-861 benchmark, not the campus's own "
             "retail utility, so the utility share is a sense of scale, not a share of the "
-            f"campus's supplier.{vintage_note}"
+            f"campus's supplier.{vintage_note}{scope_note}"
             if prof.serving_utility_is_county_benchmark
             else "The campus is a single load equal to a material fraction of its serving "
-            f"utility's entire retail sales.{vintage_note}"
+            f"utility's entire retail sales.{vintage_note}{scope_note}"
         )
         if load_share is not None
         else (

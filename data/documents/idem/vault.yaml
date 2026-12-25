@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-09-03T12:25:50+00:00'
+  generated_at: '2026-12-25T14:03:38+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 10
-    bytes: 41061698
-    distinct_addresses: 10
+    artifacts: 12
+    bytes: 252387855
+    distinct_addresses: 12
 artifacts:
 - rel: documents/idem/fort-wayne/043026-IDEM-Hearing-ORIGINAL.pdf
   sha256: 4aeff651cb228a27b39000971042c45d7b81b88274d945996ba68f9394c9c6c6
@@ -30,6 +30,16 @@ artifacts:
 - rel: documents/idem/fort-wayne/48739d.pdf
   sha256: 2cdba4ca304d078ab7e299f67d73a0030ae3881a67604eddf6eebb6bc12cf086
   bytes: 2083664
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/idem/fort-wayne/48739f.pdf
+  sha256: 057ffa467f76b29c96d8f4afd5848af87db7cd279ac932bd6617168265a51274
+  bytes: 105371072
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/idem/fort-wayne/48840f.pdf
+  sha256: fbd4c0ffe8bebb2574a2f2c49b4077bff53cd420526b76951cdb3399d1c3c113
+  bytes: 105955085
   media_type: application/pdf
   redistributable: true
 - rel: documents/idem/fort-wayne/Response-to-Public-Comments-WQC001454-Project-Zodiac-Phase-3-Google-Data-Center.pdf

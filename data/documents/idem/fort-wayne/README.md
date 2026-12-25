@@ -28,15 +28,23 @@ Indiana DEM Permit Status Search — <https://apps.idem.in.gov/PermitStatusSearc
 | `47378PN-JS.pdf` | `003-47378-00530` | NSC/Part 70 — public-comment notice (procedural) | 2024 | 2 |
 | `caats-confidentiality.pdf` | `003-47378C-00530` | **Confidentiality Claim** (CBI on the engine rating) | 2023-12-27 | 1 |
 | `48739d.pdf` | `003-48739-00530` (+ `003-48840-00530`) | Part 70 Significant Modification — public-hearing draft | 2025-11-13 | 187 |
+| `48739f.pdf` | `003-48739-00530` | Significant Source Modification — **final**, approval to construct | 2026-04-10 | 1,440 |
+| `48840f.pdf` | `003-48840-00530` | Significant Permit Modification — **final**, the operating permit in force | 2026-06-01 | 1,438 |
 
-The **confidentiality claim** (`caats-confidentiality.pdf`) is why the air permit discloses only heat
+⚠️ **`48739f.pdf` and `48840f.pdf` are not cleared for public download.** About a thousand pages of each
+are the public-comment record: residents' names, home and e-mail addresses, petition signatures, health
+details and mailing labels. Clearing either needs a redacted copy, not a review of the permit pages.
+
+The **confidentiality claim** (`caats-confidentiality.pdf`) is why the 2024 air permit discloses only heat
 input (26.4 MMBTU/hr) and not the engine electrical rating — the genset nameplate was claimed as CBI
-(received 2023-12-27, contact Robin Fried), so `SiteProfile.facility.genset_mw` stays *derived* (#360).
+(received 2023-12-27, contact Robin Fried), so `SiteProfile.facility.genset_mw` was worked back from it (#360).
+The 2026 permits state the engine output, 4,043 Bhp (3,015 kW), for all 174 generators. They still state no
+electrical rating, so `genset_mw` stays *derived*, now from engine output.
 
 The facility is a **Title V (major) air source** — for a data center, the permitted units
 are the standby/backup engine fleet. The 2024 NSC permit is the construction authorization;
-the 2025 filing is the significant Part 70 operating-permit modification (public-hearing
-stage). Ties to `watermark.sites` `_FORT_WAYNE` (#360/#362) and the Hatchworks parcel assemblage
+the 2026 permits are its significant modification: one approves construction of the expansion, the other its
+operation. Ties to `watermark.sites` `_FORT_WAYNE` (#360/#362) and the Hatchworks parcel assemblage
 (`data/reference/fort-wayne/bosc-parcels.geojson`).
 
 ### §401 Water Quality Certification WQC001454 (Phase 3 — the contested-permit record)
@@ -83,10 +91,10 @@ implemented 2025; Final Post-Construction Monitoring Report still owed).
 
 ## Known gaps & caveats
 
-- The IDEM table lists further authorizations not yet captured here: the issued `003-48739`
-  (2026-04-10) and `003-48840` TV SPM (2026-06-01) final permits, plus a 2023 confidentiality
-  claim (`47378C`) and a Hazardous Waste ID (`INR000158436`, 2025-03-11). Pull as needed.
-- Extraction (structured air-permit data → `data/extracted/idem/fort-wayne/`) is a separate,
-  later effort — the extract pipeline's profiles do not yet cover air permits.
+- The IDEM table also lists a Hazardous Waste ID (`INR000158436`, 2025-03-11), not captured here.
+- The press reports a further application for 228 generators (September 2026). No permit number for it
+  has been read, and nothing from it is held.
+- The air permits are extracted by hand under `data/extracted/idem/fort-wayne/`; the extract pipeline's
+  profiles do not cover them.
 - A stray file in the source drop (`23665f.pdf` = Keller Crescent Company, Indianapolis) was
   **not** ingested; it is an unrelated facility. The exclusion is recorded in `filename-map.yaml`.

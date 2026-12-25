@@ -430,15 +430,16 @@ def test_power_basis_traces_to_the_active_facilitys_permit_not_lima(
     # #360/#607: Fort Wayne's power basis (the first non-Lima facility) must carry ITS OWN IDEM
     # permit + derived figures, never Lima's hardcoded P0138965 / 313 MW / 114 x 2.75 MW.
     fw = derive_power_basis(settings=fw_settings)
-    assert fw is not None and fw.it_load.value == pytest.approx(90.0)
-    assert fw.backup_power.value == pytest.approx(102.0, abs=0.1)  # 34 x 3.0
+    assert fw is not None and fw.it_load.value == pytest.approx(445.0)
+    assert fw.backup_power.value == pytest.approx(504.6, abs=0.1)  # 174 x 2.9
     blob = (
         " ".join(str(getattr(fw, f).citation or "") for f in ("backup_power", "it_load"))
         + fw.cooling_overhead_note
         + fw.generation_note
         + fw.method
     )
-    assert "003-47378" in (fw.it_load.citation or "")  # the IDEM Title V permit
+    assert "003-48840" in (fw.it_load.citation or "")  # the IDEM operating permit in force (#1450)
+    assert "not current demand" in (fw.it_load.citation or "") + (fw.facility_draw.citation or "")
     for lima_literal in ("P0138965", "313", "114 x", "2.75", "250-300"):
         assert lima_literal not in blob, f"Lima literal {lima_literal!r} leaked into Fort Wayne"
     # Lima still carries its own permit.

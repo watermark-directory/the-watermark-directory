@@ -181,10 +181,10 @@ const kappaBand =
           </div>
         ) : (
           <p>
-            The disclosed campus draws <strong>~{Math.round(backdrop.campus.loadMw)} MW</strong>,
+            The campus load is modeled at <strong>~{Math.round(backdrop.campus.loadMw)} MW</strong>,
             which at a {backdrop.campus.loadFactor} load factor is
             <strong> ~{gwh(backdrop.campus.annualGwh)} GWh/yr</strong> — the numerator of every
-            share in the table above. That draw is itself an <code>[inference]</code>.
+            share in the table above. That figure is itself an <code>[inference]</code>.
             {loadReport && (
               <Fragment>
                 {" "}The <a href={loadReport}>load report</a> walks the chain that produces it.

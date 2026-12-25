@@ -215,3 +215,12 @@ def test_the_basin_card_names_an_ended_project_and_prints_no_load() -> None:
     assert line == "data-center project rejected — no load to model"
     assert "MW" not in line
     assert "MW" in _activity_summary(SITES["lima"].facility, 1)
+
+
+def test_the_basin_card_prints_a_scoped_load_with_its_scope() -> None:
+    facility = SITES["fort-wayne"].facility
+    assert facility is not None and facility.load_scope
+    line = _activity_summary(facility, 1)
+    # "live" describes the facility; the load is the permitted campus, not what runs today.
+    assert line.startswith("disclosed facility (live) — IT load modeled at ~445 MW [inference]")
+    assert facility.load_scope in line and "not current demand" in line

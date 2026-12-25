@@ -19,12 +19,18 @@ storage:
 - relpath: extracted/idem/fort-wayne/47378f.idem.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: extracted/idem/fort-wayne/48739f.idem.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/idem/fort-wayne/48840f.idem.yaml
+  media_type: application/x-yaml
+  lfs: false
 - relpath: extracted/idem/fort-wayne/wqc001454.idem.yaml
   media_type: application/x-yaml
   lfs: false
 refresh:
   cadence: on-demand
-  last_refreshed: '2026-06-27'
+  last_refreshed: '2026-12-25'
 provenance: document
 tags:
 - idem
@@ -37,9 +43,11 @@ tags:
 - project-zodiac
 notes: >-
   Structured extractions of the verified facts from IDEM permits for the Hatchworks LLC / Project
-  Zodiac data center (Fort Wayne). 47378f.idem.yaml = the Title V air permit (34 diesel emergency
-  gensets @ 26.4 MMBTU/hr, operator "a stationary data center", NOx 240 tpy) — the power basis
-  feeding SiteProfile.facility (#360). wqc001454.idem.yaml = the §401 Water Quality Certification
+  Zodiac data center (Fort Wayne). 48840f.idem.yaml = the Title V operating permit in force since
+  2026-06-01 (174 diesel emergency gensets @ 3,015 kW engine output, 64 evaporative cooling towers,
+  244 tpy caps on NOx, CO and VOC) — the power basis feeding SiteProfile.facility (#1450).
+  48739f.idem.yaml = its paired approval to construct, 2026-04-10. 47378f.idem.yaml = the 2024
+  permit they modified (34 gensets @ 26.4 MMBTU/hr heat input, NOx 240 tpy). wqc001454.idem.yaml = the §401 Water Quality Certification
   (Phase 3 contested record): the verbatim "Google Data Center" attribution, receiving water (Adams
   Ditch / Maumee HUC 04100005), Phase-3 stream/wetland impacts, and the issued-over-opposition
   posture. Source bytes + chain of custody: data/documents/idem/<site>/ (filename-map.yaml).
