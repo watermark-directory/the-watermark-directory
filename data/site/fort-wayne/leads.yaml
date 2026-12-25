@@ -65,13 +65,17 @@ leads:
   kind: redaction
   status: withheld
   tag: open
-  title: The megawatts in the Google / I&M Clean Capacity Arrangement are redacted
+  title: Google's load and contract terms are sealed while a state subdocket decides
   detail: >-
-    IURC Cause No. 46276, the Google / Indiana Michigan Power special contract approved
-    2026-04-29, carries a Clean Capacity Arrangement and a custom demand-response program for the
-    Fort Wayne campus. It is the direct load-share and curtailment instrument for this site, and
-    its MW figure is redacted in the public filing. The final order is not yet in the corpus.
-  source: readiness(fort-wayne) research sweep 2026-07-10, recorded in #1451 (IURC Cause 46276)
+    The Indiana commission approved the Google / Indiana Michigan Power contract on 2026-04-29
+    (Cause No. 46276). The order is now held, and it states no megawatts. The load, the contract
+    length, the credit calculation, the size of the clean-capacity commitment and the amount
+    Google can cut are all under seal. The commission wrote that it struggled to accept the
+    utility's case for secrecy and opened subdocket 46276 S1 to decide. Filings were still being
+    made there in October 2026. Next: read the subdocket for a ruling, and pull Attachment CRL-1R,
+    the later version of the contract that has less blacked out.
+  source: >-
+    data/extracted/grid/fort-wayne/iurc-46276-google-special-contract.yaml (order pp. 7, 11-13)
   issue: 1451
 
 - id: FW-IM-RATE-CASE
@@ -81,10 +85,14 @@ leads:
   title: I&M's base rate case is where data-center cost allocation gets litigated
   detail: >-
     The IURC's FAC-96 order (2026-06-03) required I&M to file its base rate case between
-    2026-07-01 and 2026-10-31, and the Cause 46097 large-load settlement already directs a 12 CP
-    cost-of-service study into its workpapers. Whether the case was filed, and under what cause
-    number, is not established in the corpus.
-  source: readiness(fort-wayne) research sweep 2026-07-10, recorded in #1451
+    2026-07-01 and 2026-10-31. That order is not held. The 2025-02-19 large-load order (Cause No.
+    46097) left the split of costs among customer classes to later cases, and it requires I&M to
+    put a cost-of-service study based on twelve monthly peaks in its next base rate case. I&M does
+    not have to support that study. Whether the case was filed, and under what cause number, is
+    not established in the corpus.
+  source: >-
+    data/extracted/grid/fort-wayne/iurc-46097-tariff-ip-large-load.yaml (order pp. 45, 50, 60); the
+    filing window is from the readiness(fort-wayne) research sweep 2026-07-10, recorded in #1451
   issue: 1451
 
 - id: FW-COUNCIL-MORATORIUM

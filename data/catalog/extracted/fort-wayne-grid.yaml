@@ -1,0 +1,40 @@
+id: fort-wayne-grid
+title: Fort Wayne — IURC orders on the Google / I&M contract (46276) and large-load Tariff I.P. (46097) (Extraction)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Two final orders of the Indiana Utility Regulatory Commission, fetched from in.gov/iurc on
+    2026-12-25 (data/documents/grid/fort-wayne/filename-map.yaml): Cause No. 46276, approved
+    2026-04-29 (14 pp.), and Cause No. 46097, approved 2025-02-19, with its settlement agreement and
+    marked-up tariff sheets (73 pp.). Read from the native text layer and checked against rendered
+    pages.
+license: Public record (Ind. Code 5-14-3)
+access_tier: public
+site_scope: site:fort-wayne
+storage:
+- relpath: extracted/grid/fort-wayne/iurc-46276-google-special-contract.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/grid/fort-wayne/iurc-46097-tariff-ip-large-load.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- grid
+- iurc
+- tariff
+- demand-response
+- indiana-michigan-power
+- google
+- data-center
+- fort-wayne
+notes: >-
+  Neither order states the campus's load. In 46276 the load, contract length, credit calculation and
+  size of both commitments are sealed on a preliminary basis; subdocket 46276 S1 decides, and no
+  ruling is held. 46097 gives the standard terms for loads of 70 MW or more at one site, not Google's
+  own service agreement. Not held: the contract (Attachment CRL-1 / CRL-1R), the 46097 semi-annual
+  reports, and the tariff sheets now in effect.

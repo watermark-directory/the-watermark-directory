@@ -5,10 +5,10 @@ codename-only "confirmed" placeholder (`GCP`) is now **documented from the publi
 follow the project vocabulary (`[verified]` = primary/press/government source; `[reference]` =
 authoritative outside data; `[inference]`; `[open]`).
 
-This is external public-record discovery, not corpus extraction — **no primary documents (air permit,
-IURC filing, abatement ordinance, IDEM wetland permit) are extracted into the corpus yet**; those are
-the follow-up extraction targets in §7. Accordingly the `SiteProfile.facility` power basis stays
-**`None`** (see §5): it requires air-permit-grounded MW, which is undisclosed here.
+This began as external public-record discovery, before any primary document was in the corpus. Two
+sets have since been extracted: the IDEM permits ([`../idem/fort-wayne/`](../idem/fort-wayne/)) and
+the two IURC orders in §4 ([`../grid/fort-wayne/`](../grid/fort-wayne/)). Where a primary record and
+a press account below disagree, the primary record controls. The campus's load is still undisclosed.
 
 ## 1. The facility `[verified]`
 
@@ -42,23 +42,34 @@ locally. (The full abatement ordinance + the development agreement — described
 
 ## 4. Energy / grid `[verified / reference]`
 
-- **Google–I&M demand-response program**, approved by the **IURC**, to curtail ML-workload power in
-  certain hours/seasons to reduce grid strain. `[verified]`
-- I&M is party (with Amazon, Google, Microsoft) to the **large-load interconnection rules** filed at
-  the IURC for hyperscaler loads. `[verified]`
+Both IURC orders are now held and extracted (#1451).
+
+- **The Google / I&M contract, Cause No. 46276, approved 2026-04-29.** Google transfers accredited
+  generating capacity to I&M and agrees to cut load on call, for bill credits. The commission found
+  that Google bears the capacity arrangement's incremental costs and risks (p. 10). `[verified]` See
+  [`iurc-46276-google-special-contract.yaml`](../grid/fort-wayne/iurc-46276-google-special-contract.yaml).
+- **The order does not say which workloads are cut.** "Machine-learning workloads" is the trade
+  press's description. `[reference]`
+- **I&M energized the site in November 2024** (p. 2). `[verified]` That is when power was connected.
+  The 2025-12-11 operational date in §1 is a press report of a later event.
+- **The large-load tariff, Cause No. 46097, approved 2025-02-19.** The standard terms for new loads of
+  70 MW or more at one site: 12 years or longer after a ramp of up to five, bills never below 80% of
+  contracted capacity, and an exit fee of one to five years of minimum charges. `[verified]` Highly
+  rated companies are exempt from posting collateral, and neither order says whether Google is. See
+  [`iurc-46097-tariff-ip-large-load.yaml`](../grid/fort-wayne/iurc-46097-tariff-ip-large-load.yaml).
+- **What is sealed.** The load, the contract length, the credits and the size of both commitments.
+  Subdocket 46276 S1 will decide whether they stay sealed; no ruling is held. `[open]`
 - Context (system-wide, not the campus alone): I&M projects **peak demand ≈ doubling to ~8,000 MW by
-  2030** (from ~4,000 MW), driven by hyperscaler data centers. `[reference]`
-- **The campus's own MW load is NOT publicly disclosed** — the demand-response framing substitutes for
-  a hard capacity figure. `[open]` (see §5).
+  2030** (from ~4,000 MW), driven by hyperscaler data centers. `[reference]` The 46097 order records a
+  sworn figure for Indiana alone: ~2,800 MW rising past 7,000 MW by about 2030 (p. 4). `[verified]`
+- **The campus's own MW load is NOT publicly disclosed.** `[open]` (see §5).
 
-## 5. Why `SiteProfile.facility` stays `None` `[open]`
+## 5. The power basis `[inference]`
 
-`SiteFacility` is an **air-permit-grounded power basis** (`genset_count` / `genset_mw` / `it_load_mw`
-…), as for Lima (OEPA Air PTI P0138965). Fort Wayne's equivalent — the **IDEM air permit** for the
-campus's emergency gensets — has not been extracted, and no IT-load MW is publicly disclosed. Per data
-discipline (never fabricate a figure), the facility is documented here but `facility=None` /
-`load_share=null` remain correct until that permit is pulled (§7). The data-center *activity* dimension
-is now **confirmed and characterized**; the *power basis* is the open piece.
+This section once explained why `SiteProfile.facility` was `None`. It no longer is. The IDEM air permit
+was extracted, and the profile now carries **~90 MW** of IT load, inferred from the 34 permitted
+backup generators. That is an estimate from backup capacity, not a disclosed load. Neither IURC order
+states a megawatt figure for the campus, so they neither confirm nor correct it.
 
 ## 6. The thesis read `[inference]`
 
@@ -77,9 +88,9 @@ is now **confirmed and characterized**; the *power basis* is the open piece.
 
 To move these facts from `[reference]`/press to corpus `[verified]` and to populate the power basis:
 
-1. **IDEM air permit** for the campus gensets → `SiteFacility` MW (the analog of Lima's OEPA Air PTI).
-2. **IURC docket(s)** — the I&M large-load interconnection agreement + the Google–I&M demand-response
-   approval (the load/curtailment terms).
+1. ~~**IDEM air permit** for the campus gensets~~ — extracted (`idem/fort-wayne/47378f.idem.yaml`).
+2. **IURC docket(s)** — both final orders are extracted (§4). Still to pull: the 46276 S1 ruling, if one
+   has issued; Attachment CRL-1R, the less-redacted contract; and the 46097 semi-annual reports.
 3. **Fort Wayne abatement ordinance + development agreement** ("Project Zodiac").
 4. **IDEM §401 / wetland permits** (Phases I–III) + the mitigation-bank record — the receiving-water /
    stormwater dimension.

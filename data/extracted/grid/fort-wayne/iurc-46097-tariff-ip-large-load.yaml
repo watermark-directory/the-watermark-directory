@@ -1,0 +1,190 @@
+# Structured read: IURC Cause No. 46097, the large-load terms of I&M's Tariff I.P.
+#
+# Provenance vocabulary (see docs/investigative-method/ENRICHMENT.md):
+#   [verified]  = stated in a captured primary record (cite file + page)
+#   [reference] = secondary / self-published source, not a controlling record
+#   [inference] = reasoned from verified facts, labelled as such
+#   [open]      = not established by any captured source; do NOT assert
+#
+# Source bytes: data/documents/grid/fort-wayne/ (see that directory's filename-map.yaml).
+#
+# These are the STANDARD terms for any very large customer in I&M's Indiana territory. They are not a
+# reading of Google's own electric service agreement, which is not held.
+meta:
+  subject: >-
+    IURC Cause No. 46097: Indiana Michigan Power's Tariff I.P. terms for large-load customers, as
+    approved February 19, 2025
+  kind: tariff-posture
+  site: fort-wayne
+  captured_for: issue 1451 (epic 1262)
+  extracted_at: '2026-12-25'
+  producer:
+    model: claude-opus-5-6
+    run_on: '2026-12-25'
+  method: >-
+    The findings, ordering paragraphs, Settlement Agreement terms and tariff sheets (pp. 28-73) and
+    Google's testimony (pp. 18-19) were read from the native text layer. Pages 4, 31, 34, 35, 40, 50, 53, 54, 55,
+    60, 64-66 and 69-73 were also read as rendered images. The other parties' testimony (pp. 3-17
+    and 19-28) was searched for load figures and Fort Wayne mentions but not extracted. No figure is
+    computed.
+  page_convention: >-
+    PDF pages, counted from 1. Order pp. 1-50; concurrence p. 51; Settlement Agreement pp. 52-65;
+    Attachment A (Sheet Nos. 21 to 21.7) pp. 66-73.
+  sources:
+    primary:
+    - file: data/documents/grid/fort-wayne/ord_46097_021925.pdf
+
+docket:
+  tag: '[verified]'
+  agency: Indiana Utility Regulatory Commission
+  cause_number: '46097'
+  petitioner: Indiana Michigan Power Company (I&M)
+  petition_filed: '2024-07-19'
+  settlement_dated: '2024-11-22'
+  approved: '2025-02-19'
+  vote: Huston, Bennett, Freeman, Veleta and Ziegner concur; Huston and Bennett also filed a concurring opinion
+  settling_parties:
+  - Indiana Michigan Power Company
+  - Indiana Office of Utility Consumer Counselor
+  - Citizens Action Coalition of Indiana, Inc.
+  - Amazon Data Services, Inc.
+  - Data Center Coalition
+  - Google, LLC
+  - Microsoft Corporation
+  source: pp. 1, 50-52, 63-65
+
+terms:
+  tag: '[verified]'
+  who_it_applies_to:
+    threshold: contract capacity of at least 70 MW at one plant, or 150 MW aggregated
+    only_new_load: new load, or an expansion of existing load, occurring on or after 2024-01-01
+    source: pp. 52-53 (Settlement I.A.1); p. 69 (Sheet 21.3)
+    wording_differs: >-
+      The tariff sheet also reaches a customer "reasonably expected to grow to exceed" 70 MW or 150 MW
+      (p. 69). The Settlement Agreement's own clause does not say that (p. 52).
+  contract_term:
+    initial_term_years_minimum: 12
+    load_ramp_years_maximum: 5
+    rule: The 12 years start after any load ramp ends, so the ramp is added to the term.
+    source: p. 53 (I.A.2); p. 69 (Sheet 21.3)
+  minimum_billing_demand:
+    percent: 80
+    of: >-
+      the greater of the contract capacity specified for that period of the term, or the highest monthly
+      billing demand of the past 11 months
+    previous_percent: 60
+    source: p. 53 (I.A.3); p. 71 (Sheet 21.5); previous figure pp. 32, 67
+  minimum_monthly_charge:
+    rule: >-
+      The sum of the monthly service charge; the Minimum Demand Charge times the billing demand; the
+      Step 1 Embedded Capacity Charge times the billing demand; and each demand charge in the applicable
+      riders times the billing demand.
+    dollars_per_kw_by_service_voltage:
+    - {tariff_code: 327, voltage: Secondary, minimum_demand_charge: 20.995, step_1_embedded_capacity_charge: 13.289}
+    - {tariff_code: 322, voltage: Primary, minimum_demand_charge: 18.472, step_1_embedded_capacity_charge: 12.427}
+    - {tariff_code: 323, voltage: Subtransmission, minimum_demand_charge: 15.106, step_1_embedded_capacity_charge: 12.271}
+    - {tariff_code: 324, voltage: Transmission, minimum_demand_charge: 14.7, step_1_embedded_capacity_charge: 10.959}
+    vintage: The rates shown in the 2024-2025 case. Later rate changes are not held.
+    source: p. 34; p. 66 (Sheet 21); p. 72 (Sheet 21.6)
+  collateral:
+    amount: >-
+      24 times the maximum expected monthly non-fuel bill in the first contract year, then 24 times the
+      customer's previous maximum monthly non-fuel bill, recomputed yearly
+    full_exemption: >-
+      a customer rated at least A- by S&P and A3 by Moody's with liquidity above ten times the
+      requirement
+    partial_exemption: >-
+      an unrated customer with that liquidity is exempt from 50 percent, capped at a $250 million
+      exemption
+    forms: parent or affiliate guarantee, standby irrevocable letter of credit, or cash
+    source: pp. 54-55 (I.A.5); p. 73 (Sheet 21.7)
+    correction: >-
+      Collateral is not automatic. Issue 1451 describes "two years' non-fuel bill as letter-of-credit
+      collateral" with no mention of the exemption, and a letter of credit is one of three permitted
+      forms.
+  reducing_or_leaving:
+    without_a_fee: up to 20 percent in total, after the first five years
+    with_an_exit_fee: any larger reduction, or termination, after the first five years
+    notice: at least 42 months before the PJM delivery year concerned
+    exit_fee: >-
+      The remaining Minimum Charge on the capacity given up beyond the 20 percent, over the rest of the
+      initial term, for no less than one year and no more than five. After the first year it leaves out
+      the OSS/PJM Rider's part.
+    mitigation: I&M must make reasonable efforts to reduce the fee by reassigning the capacity.
+    commission_review: >-
+      A reduction beyond 20 percent agreed between I&M and the customer must be approved by the
+      Commission before it takes effect. The Commission added this condition itself.
+    source: pp. 55-56 (I.A.6); p. 70 (Sheet 21.4); pp. 40, 49 (ordering paragraph 3)
+  studies: Full planning studies needed for a large-load customer are paid for solely by that customer (p. 57, I.A.8).
+  special_contracts: I&M brings special contracts to the Commission for review and approval (p. 56, I.A.7). Cause No. 46276 is one.
+
+worked_examples:
+  tag: '[verified]'
+  whose: Testimony, for a hypothetical 1,000 MW customer. NOT Google, and not Fort Wayne.
+  minimum_monthly_bill_usd:
+    under_the_old_60_percent_rule: ~14400000
+    under_the_settlement: ~28000000
+    source: p. 35 (CAC, Inskeep)
+  exit_fee: more than $1 billion if service ends five or more years before the contract term does (pp. 39, 40)
+
+system_scale:
+  tag: '[verified]'
+  whose: >-
+    I&M's own testimony, as the order records it. These are the utility's projections for its Indiana
+    system, NOT Google's load and not a Commission finding.
+  peak_load_mw: {current: ~2800, by_about_2030: more than 7000}
+  signed_transmission_agreements_mw: ~3700
+  signed_transmission_agreements_note: total load through 2030 under executed Transmission Letters of Agreement; the customers are not broken out
+  source: p. 4 (Williamson, direct); p. 26 (Williamson, rebuttal)
+
+google_specific:
+  service_under_the_tariff: Google's data center near Fort Wayne "is a new large load that would be directly impacted" (p. 18, Google's witness Farr)
+  community_contribution:
+    tag: '[verified]'
+    parties: Amazon, Microsoft and Google, each
+    recipient: Indiana Community Action Association (INCAA), for income-qualified customers in Indiana
+    usd_per_year_each: 500000
+    years: 5
+    starts: no later than six months after each company's service energization in I&M's territory
+    source: p. 60 (I.A.15); p. 46
+    paid:
+      tag: '[open]'
+      statement: No record held shows whether Google has paid. The 46276 order dates its energization to November 2024.
+  collateral_status:
+    tag: '[open]'
+    statement: >-
+      Neither order says whether Google, or the special purpose entity that signed the 46276 contract,
+      posts collateral or is exempt.
+  contract_capacity:
+    tag: '[open]'
+    statement: Google's contract capacity, ramp and term are set in an electric service agreement that is not held.
+
+not_settled_here:
+  tag: '[verified]'
+  cost_allocation: >-
+    How the cost of serving large loads is split among customer classes was left to later cases (pp. 45,
+    60). For its next base rate case I&M must file a cost-of-service analysis using twelve monthly peaks
+    (12 CP), but need not support it (pp. 45, 50, 60).
+  commission_on_the_limit: >-
+    "While no reasonable term can fully insulate I&M and its other customers," the agreed collateral
+    requirements provide additional protection (p. 36).
+
+reporting:
+  tag: '[verified]'
+  cadence: semi-annual, the first due within six months of the order
+  what: >-
+    executed service agreements, termination fees, capacity-reduction notices, the pipeline of
+    prospective customers by stage, I&M's investment to serve them, and total large-load MW and MWh in
+    service
+  sealed: >-
+    The confidential versions are trade secret by this order (p. 50, paragraph 5) and go to the OUCC and
+    CAC. A public version was to be agreed among the parties (p. 59).
+  held: false
+  source: pp. 57-59 (I.A.10); p. 50
+
+limitations:
+- >-
+  Attachment A is a marked-up copy with its effective dates struck out or blank. I&M had to file the
+  revised tariff for staff approval before using it (p. 49, paragraph 4). The tariff sheets now in force
+  are not held, and later amendments are not checked.
+- The semi-annual reports are not held.

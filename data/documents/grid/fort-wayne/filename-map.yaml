@@ -1,0 +1,61 @@
+# Capture / alias manifest: Fort Wayne grid instruments, issue #1451 (epic #1262).
+#
+# Two final orders of the Indiana Utility Regulatory Commission (IURC), fetched from the
+# Commission's own site. Raw bytes are never edited and each file keeps the name the server gave it
+# (the last URL segment; the server sends no Content-Disposition).
+#
+# `content_verified` is read from the document itself (the "APPROVED:" line on the face page and on
+# the certification page), never from the URL, the PDF metadata or the fetch time.
+meta:
+  subject: >-
+    IURC Cause No. 46276 (the Google / Indiana Michigan Power customer-specific contract) and Cause
+    No. 46097 (the large-load terms of Indiana Michigan Power's Tariff I.P.)
+  collection: grid/fort-wayne/
+  captured_by: issue #1451 (readiness(fort-wayne), the IURC instrument set), epic #1262
+  generated_at: '2026-12-25'
+  policy: non-destructive, as-served bytes under as-served filenames.
+  why_site_scoped: >-
+    Cause No. 46097 covers all of Indiana Michigan Power's Indiana territory, not one campus. It is
+    filed here because the collection root is read into Lima's record, and Lima is served by AEP Ohio
+    under the PUCO, a different utility before a different commission.
+
+documents:
+- filename: ord_46276_042926.pdf
+  canonical: iurc-46276-order-google-im-customer-specific-contract-2026-04-29.pdf
+  title: Order of the Commission, Cause No. 46276, approved April 29, 2026
+  issuer: Indiana Utility Regulatory Commission
+  source_url: https://www.in.gov/iurc/files/ord_46276_042926.pdf
+  sha256: 715a2f936e4a86d36dadbe5e1779d1d205892fb17e0f7dae39cd3eab30f92b97
+  bytes: 271881
+  content_type: application/pdf
+  pages: 14
+  fetched_at: '2026-12-25'
+  content_verified: '2026-04-29'   # p. 1 caption and p. 14 certification: "APPROVED: APR 29 2026"
+  evidence: native_text, checked against the rendered pages
+  status: downloaded
+  page_map: printed page N is PDF page N throughout.
+  note: >-
+    The Contract itself is NOT in this file. The order names Attachments CRL-1 (public),
+    CRL-1C (confidential) and CRL-1R (a later version with less redacted); none is held.
+- filename: ord_46097_021925.pdf
+  canonical: iurc-46097-order-im-tariff-ip-large-load-2025-02-19.pdf
+  title: >-
+    Order of the Commission, Cause No. 46097, approved February 19, 2025, with the concurring opinion,
+    the Stipulation and Settlement Agreement and its Attachment A (Tariff I.P.)
+  issuer: Indiana Utility Regulatory Commission
+  source_url: https://www.in.gov/iurc/files/ord_46097_021925.pdf
+  sha256: b30dff310d647604571a1c21378cd2223effdb90be9a3a4feeb3f930702656f0
+  bytes: 4996194
+  content_type: application/pdf
+  pages: 73
+  fetched_at: '2026-12-25'
+  content_verified: '2025-02-19'   # p. 1 caption and p. 50 certification: "APPROVED: FEB 19 2025"
+  evidence: native_text, checked against the rendered pages; pp. 63-65 (signatures) are partly images
+  status: downloaded
+  page_map: >-
+    Order, printed pp. 1-50 = PDF pp. 1-50. Concurring opinion = p. 51. Settlement Agreement, printed
+    pp. 1-14 = PDF pp. 52-65. Attachment A, Sheet Nos. 21 through 21.7 = PDF pp. 66-73.
+  note: >-
+    The PDF's embedded title reads "2007 Ind. PUC LEXIS 95". That is leftover metadata and does not
+    describe this document. Attachment A is a marked-up copy: the large-load text is underlined as
+    new, and the issue and effective dates on its sheets are struck out or blank.
