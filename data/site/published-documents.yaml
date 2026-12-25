@@ -188,11 +188,22 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   #   · edoc-4292822.pdf p. 16 is a pump vendor's drawing marked proprietary and confidential. It is
   #     part of the plan set Ohio EPA approved, and the operator's decision names it.
   # Ohio EPA serves these exact files on its own portal.
+  # ⚠️ AMENDED 2026-12-25 (#2364) — `oepa/sandusky/vap/` added **20 documents (39 MB)**, Aligned's
+  # Voluntary Action Program (brownfield cleanup) file. They were withheld when filed, and the operator
+  # then directed all 20 to publish. Screened over all 203 pages, text layer plus page images:
+  #   · business contacts only: applicant staff, consultants, laboratory and agency staff. No home
+  #     address and no resident comment. The site contact's number in edoc-4114035.pdf p. 3 may be a
+  #     personal mobile; the operator's decision was made with that in view.
+  #   · edoc-4058079.pdf pp. 22 and 39: the laboratory's standard notice says its reports may not be
+  #     reproduced without its consent or its customer's. Found in the page screen AFTER the decision
+  #     and reported to the operator. The reports are an appendix to the plan filed with Ohio EPA.
+  # Ohio EPA serves these exact files on its own portal.
   # review: { by: goedelsoup, date: 2026-07-10, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-17, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-22, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-23, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-12-25, result: publish, scope: oepa/sandusky/water, basis: public-epa-agency-records }
+  # review: { by: goedelsoup, date: 2026-12-25, result: publish, scope: oepa/sandusky/vap, basis: public-epa-agency-records }
   - oepa
   # The whole Findlay collection — 171 files (#1265): the Hancock County Commissioners' and
   # Allen Township trustees' meeting minutes, the township zoning book + map, the WARN

@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-25T15:27:36+00:00'
+  generated_at: '2026-12-25T17:18:05+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 360
-    bytes: 1835965299
-    distinct_addresses: 352
+    artifacts: 380
+    bytes: 1875617512
+    distinct_addresses: 372
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -915,6 +915,106 @@ artifacts:
 - rel: documents/oepa/sandusky/air/edoc-3351564.pdf
   sha256: 2474a26544b8ad6d99fd6b70799307850037047f974d8bd88ad8de7dbdeecd02
   bytes: 17368524
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4039848.pdf
+  sha256: 39aed89c2c905aa16f949a23064b2f5f1e448b528386fbf1906560a01b59b6dd
+  bytes: 261597
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4040981.pdf
+  sha256: 86afd45127327ef90cc9f753ebc85c64a77587a5958ceaa739d018171abc276a
+  bytes: 4954860
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4058079.pdf
+  sha256: 8dc21f2dd72cdf532195df4a2ad6703a4535fcfeb4b5251130d6178ac1c26fdf
+  bytes: 17522275
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4065740.pdf
+  sha256: 5e2a55903811de47848d4128c2a85e71b03da43fa2e473e63b9ce27b3545e060
+  bytes: 1081799
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4066812.pdf
+  sha256: 1464f75a6e1b1abecc14d3c3e3f5801c3c2002bd7d6804737a283190bc6310a6
+  bytes: 1799448
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4066815.pdf
+  sha256: fb2c9cd21cacae636ec164fbc8f5e311d8affe6482d9a34b38e768638cc3f185
+  bytes: 98063
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4073009.pdf
+  sha256: f51a9953c085a6731df66bb433e593dda9951590c5380cef77c3386243998660
+  bytes: 193799
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4077629.pdf
+  sha256: bffd03231822dc2cbafd37f8a757784aed3f09ceedfe8d1e1f1dd5deb8917088
+  bytes: 321814
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4089658.pdf
+  sha256: 65b0c4c64fb459467ae931222e2f95f19c9d1a186e1051b46fd9b00fdabc7670
+  bytes: 193798
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4090519.pdf
+  sha256: a1c5308dbec4df2cc42326eb898ed3700598e52fb056f3618072f813576fdec8
+  bytes: 166646
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4090525.pdf
+  sha256: 1950b8e1a2d866c626b13e870a769599b7cd0cd3a90a990660af3b1e3a3acf34
+  bytes: 210169
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4103723.pdf
+  sha256: e5a7134d1cfc80b6fe787927d089abdb6611d7741bf62186affb5c6243bf1ebe
+  bytes: 376607
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4114035.pdf
+  sha256: 87ca329272c92da7ce8f290189ad765874ba901f4b7af3f8fbc5c914d10a3c69
+  bytes: 3185825
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4165154.pdf
+  sha256: bbda663ee1e646ceee809f322381dbbdd9e67486f2285030728a512e74c03518
+  bytes: 892218
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4165159.pdf
+  sha256: 5ac954a430c5b7120d79abbcf2f0c3764974308864455d8a1d9cf632d3d84cc5
+  bytes: 1974591
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4165165.pdf
+  sha256: 7ae9cec3306b298b8a9d913cd0f2e7b996b644851a843b04f7e1cb6d31394823
+  bytes: 97695
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4206024.pdf
+  sha256: c36faf5e3fcd0c400d1f2cd96686829364588473db67d71ff672eb10c283bb11
+  bytes: 446057
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4226415.pdf
+  sha256: 092e91b96998269fef9cc34260208909596527a3948a5b886963e84a82d36eb0
+  bytes: 1347002
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4241563.pdf
+  sha256: 1355ee350a5a71a28c22a2a7c9a6f2907d325ef8a1864d5c7c0e00ffe28d2931
+  bytes: 387988
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/vap/edoc-4285766.pdf
+  sha256: 301c17c0c9a99fa180fdca383e80f6ada897c3af7a046f2ce26ae4b78f45b6f4
+  bytes: 4139962
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/sandusky/water/edoc-2831261.pdf
