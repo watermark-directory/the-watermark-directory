@@ -559,9 +559,6 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
   # and, in the deeds' boundary text, the names of neighboring owners with their deed numbers but no
   # address. The minutes' metadata names the clerk's staff member who made them.
   #
-  # ⚠️ HELD BACK: the tenth paper fetched with these, 2024-10-04/R-24-09-22.pdf (the 2024 TIF
-  # amendment). Its Exhibit B (0-based p. 25) lists private owners by name with street address,
-  # assessed value and parcel number, and some of those are likely homes. It needs its own decision.
   # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-council-record }
   - fort-wayne/common-council/2023-12-19/12-12-23 Minutes.pdf
   - fort-wayne/common-council/2024-08-14/6-11-24 Minutes.pdf
@@ -572,6 +569,16 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
   - fort-wayne/common-council/2026-07-17/06-23-26 Minutes.pdf
   - fort-wayne/common-council/2024-06-07/R-24-05-08.pdf
   - fort-wayne/common-council/2026-01-09/S-25-11-38.pdf
+  # The tenth paper fetched with those nine (#1452): R-24-09-22, the 2024 tax-increment amendment,
+  # also posted by the Council on its own document server. Every page was viewed as an image.
+  #
+  # ⚠️ Its Exhibit B (0-based p. 25) lists private owners by name with street address, parcel number
+  # and assessed value, and some of those are likely homes. That was put to goedelsoup on its own,
+  # with a redacted copy offered, and goedelsoup chose to publish the paper whole. Also present: a
+  # city planner's office phone and email, and signatures of officials and a notary. No SSN, tax
+  # ID, date of birth or account number.
+  # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-council-record }
+  - fort-wayne/common-council/2024-10-04/R-24-09-22.pdf
   # Ohio EPA Permit-to-Install P0138965 ("Bistrozzi LLC Data Center") — public agency record,
   # no private PII. Was previously public only via the sliced air-permit exhibit's source
   # auto-include (#1301 closed that path); kept public here as an explicit, reviewed entry.
